@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-15**. Current milestone: first supplied ligand-centered/interface-centered SVG composition.
+Updated: **2026-11-15**. Current milestone: bounded obstacle routing and exact-context interaction panel pins.
 
 ## Product direction
 
@@ -101,7 +101,7 @@ dated historical record, not a live plan counter.
 
 Documentation checks cover local file/anchor links, task IDs/status counts,
 decision/readiness consistency, historical-record preservation and whitespace.
-`npm run check` executes canonical version/lock consistency, strict types, source formatting, 60 synthetic/real-provider-fixture
+`npm run check` executes canonical version/lock consistency, strict types, source formatting, 65 synthetic/real-provider-fixture
 document/controller/scene tests and local link/anchor/ledger checks, plus six
 separately compiled internal experiment tests. `npm run pack:check`
 checks the local tarball's contents, offline independent consumer imports,
@@ -320,6 +320,31 @@ I1.5/I1.6 and I2.1–I2.4/I2.6 are partial. Layout/pins, richer grammar, real
 complex/interface corpora, quantitative inspection and live browser/Qt/3D host
 receiving retain their remaining acceptance. No primary-view gate is complete.
 
+## Received bounded interaction routing and pins
+
+The [layout profile](INTERACTION_LAYOUT_PROFILE.md) adds deterministic rectilinear
+routes around foreign parent/card panels, exact whole-panel pins, atomic conflict
+refusal and conservative same-scientific-context retention. Chemical geometry,
+original native observations and opaque quantities remain unchanged. Layout
+updates advance scene generations independently of accepted document generations;
+old events retire and independent instances/callback disposal remain bounded.
+The demo adds accessible directional movement, conflict feedback and reset.
+
+Five Node controls and three browser controls are added (65 core Node and
+28 browser controls total). All nine native diagram controls now receive automatic
+and pinned presentations: native RDKit receives 52 actual DOM fragment drawings
+for their 26 prepared fragments. Existing molecular drawings/stereo and the
+41 native Python controls retain their separate scopes. Offline packed-consumer
+and draft Conda resource-layout checks receive the new declaration/module surface.
+See the [local receipt](evidence/interaction_layout_20261115.json) for exact
+executed checks and identities. GitHub returned HTTP 403/account suspended during
+this increment; issue publication and exact-head hosted CI remain unreceived.
+
+I2.3 remains partial. Route crossings/overlap, solver comparison, stability across
+changed scientific snapshots, real-complex/dense acceptance and measured budgets
+remain pending. Ledger counts are unchanged: 7 done, 29 partial, 33 todo. No
+primary-view gate, Qt/3D host or public Conda delivery is qualified.
+
 ## Resume here
 
 1. P0.4: resolve the two-pillar ownership/admission and TypeScript-first
@@ -329,7 +354,8 @@ receiving retain their remaining acceptance. No primary-view gate is complete.
 3. Extend owner-native interaction receiving with actual molecular
    parent/participant/coverage context beyond the received ionic inspection profile;
    extend the received two-mode SVG composition into real complexes/interfaces,
-   collision-aware routing, pins, accessible inspection and quantitative grammar.
+   route separation/dense policy, accessible inspection and quantitative grammar.
+   Retain the finite routing/pin profile while receiving broader stable updates.
 4. Continue crowded-structure controls and scientific layers, and reuse prepared
    fragments for ligand-centered/two-sided composition. Preserve the now-received
    P2.5 generation/selection seams while keeping production editing in P6.

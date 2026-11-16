@@ -83,5 +83,7 @@ through explicit reversible grouping. Each native observation remains distinct,
 with complete roles, atom membership and source context. The first
 [two-mode SVG composition](devguide/INTERACTION_SVG_PROFILE.md) reuses prepared
 chemical fragments and offers native/chemical selection, exact context and
-figure export. `npm run demo` links to its gallery. Full layout/quantitative
-grammar and consumer/Qt receiving remain pending.
+figure export. [Bounded routing and pins](devguide/INTERACTION_LAYOUT_PROFILE.md)
+now avoid foreign panels and let users fix whole-fragment/card positions.
+`npm run demo` links to its gallery with movement/reset controls. Dense-layout,
+quantitative grammar and consumer/Qt receiving remain pending.

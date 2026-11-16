@@ -23,6 +23,8 @@ import type { BrowserTextMeasurer } from "./svg.js";
 import { validateSceneOptions } from "./scene.js";
 import type { Theme } from "./scene.js";
 import { snapshotJson } from "./json.js";
+import { sameDiagramLayoutContext } from "./interaction-layout.js";
+import type { InteractionDiagramPin } from "./interaction-layout.js";
 
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
@@ -65,6 +67,7 @@ export class InteractionSvgView {
   #selection: InteractionDiagramPick | null = null;
   #focus = -1;
   #intent = 0;
+  #sceneGeneration = 0;
   #disposed = false;
   #viewport: { width: number; height: number } | null = null;
   #operation: {
@@ -97,7 +100,11 @@ export class InteractionSvgView {
         const scene = buildInteractionDiagramScene(
           document,
           this.#measurer.measure,
-          { ...this.#options, generation: context.requestId },
+          { ...this.#options, generation: ++this.#sceneGeneration },
+          this.#accepted &&
+            sameDiagramLayoutContext(this.#accepted.document, document)
+            ? this.#accepted.scene.pins
+            : [],
         );
         const svg = renderInteractionDiagramSvg(
           scene,
@@ -139,25 +146,17 @@ export class InteractionSvgView {
           "preparation-failed",
           "A coherent diagram candidate is unavailable.",
         );
-      const old = this.#svg;
-      if (old) this.#wire(old, false);
-      if (old?.parentNode === this.#container) old.replaceWith(candidate.svg);
-      else this.#container.append(candidate.svg);
-      this.#svg = candidate.svg;
       this.#candidate = null;
-      this.#selection = null;
-      this.#focus = -1;
-      this.#accepted = Object.freeze({
-        document: result.snapshot.document,
-        documentGeneration: result.snapshot.generation,
-        scene: candidate.scene,
-      });
-      this.#wire(this.#svg, true);
-      this.#operation = Object.freeze({ status: "accepted", error: null });
+      this.#publish(
+        candidate.scene,
+        candidate.svg,
+        result.snapshot.document,
+        result.snapshot.generation,
+      );
       return Object.freeze({
         status: "accepted",
         requestId: result.requestId,
-        accepted: this.#accepted,
+        accepted: this.#accepted!,
       });
     }
     if (this.#candidate?.requestId === result.requestId) this.#candidate = null;
@@ -225,6 +224,40 @@ export class InteractionSvgView {
       );
     this.#select(pick);
   }
+  /** Replace all visual pins atomically; empty pins deliberately restore lanes.
+   * Refuses pending replacement, retired generations and conflicting positions. */
+  setLayoutPins(
+    pins: readonly InteractionDiagramPin[],
+    expectedSceneGeneration: number,
+  ): AcceptedInteractionView {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (
+      !this.#accepted ||
+      expectedSceneGeneration !== this.#accepted.scene.generation ||
+      this.#operation.status === "pending"
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply the exact current diagram generation after replacement settles.",
+      );
+    const current = this.#accepted;
+    const scene = buildInteractionDiagramScene(
+      current.document,
+      this.#measurer.measure,
+      { ...this.#options, generation: ++this.#sceneGeneration },
+      pins,
+    );
+    const svg = renderInteractionDiagramSvg(
+      scene,
+      this.#container.ownerDocument,
+    );
+    const hadSelection = this.#selection !== null;
+    this.#publish(scene, svg, current.document, current.documentGeneration);
+    const accepted = this.#accepted!;
+    if (hadSelection) this.#select(null);
+    return accepted;
+  }
   exportSvg(): string {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
@@ -271,11 +304,40 @@ export class InteractionSvgView {
     this.#measurer.dispose();
     this.#operation = Object.freeze({ status: "disposed", error: null });
   }
+  #publish(
+    scene: InteractionDiagramScene,
+    svg: SVGSVGElement,
+    document: InteractionDiagram,
+    documentGeneration: number,
+  ): void {
+    if (this.#viewport) {
+      svg.style.width = `${this.#viewport.width}px`;
+      svg.style.height = `${this.#viewport.height}px`;
+    }
+    const old = this.#svg,
+      hadFocus = old !== null && old.ownerDocument.activeElement === old;
+    if (old) this.#wire(old, false);
+    if (old?.parentNode === this.#container) old.replaceWith(svg);
+    else this.#container.append(svg);
+    this.#svg = svg;
+    this.#selection = null;
+    this.#focus = -1;
+    this.#accepted = Object.freeze({ document, documentGeneration, scene });
+    this.#wire(svg, true);
+    this.#operation = Object.freeze({ status: "accepted", error: null });
+    if (hadFocus) svg.focus({ preventScroll: true });
+  }
   #select(pick: InteractionDiagramPick | null): void {
+    const accepted = this.#accepted;
     this.#selection = pick;
     drawDiagramIndicator(this.#svg!, this.#accepted!.scene, pick, "selection");
     for (const listener of [...this.#listeners]) {
-      if (this.#disposed || this.#selection !== pick) break;
+      if (
+        this.#disposed ||
+        this.#selection !== pick ||
+        this.#accepted !== accepted
+      )
+        break;
       if (this.#listeners.has(listener)) listener(pick);
     }
   }

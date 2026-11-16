@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-15",
+  "scope": "Bounded I2.3 visual routing and whole-panel pins; no detector, physical coordinate reconstruction, complete primary-view gate or publication",
+  "tracking": {
+    "owningTask": "I2.3",
+    "priorCompositionIssue": "https://github.com/uibcdf/molsyssketcher/issues/10",
+    "newIssue": null,
+    "pending": "Both connected GitHub and local gh api returned HTTP 403: Sorry. Your account was suspended. Publish a scoped implementation receipt when access is restored."
+  },
+  "provider": {
+    "sourceHead": "6deb0200cd7e384128eded46caaf751a57e65bc6",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+904.gff25f1202",
+    "metadataVersion": "0.23.0+904.gff25f1202",
+    "moduleOrigin": "/fast_data/home/liliana/repos@uibcdf/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@uibcdf/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "2dbcf13d148cb3ae13a5908707fcdd61c75a2de5027e50c566ce07de81bdb038",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+6.g7be790b",
+        "origin": "/fast_data/home/liliana/repos@uibcdf/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+3.g5e93eaf",
+        "origin": "/fast_data/home/liliana/repos@uibcdf/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+3.g4a4cd1e",
+        "origin": "/fast_data/home/liliana/repos@uibcdf/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+2.gcc51c8e",
+        "origin": "/fast_data/home/liliana/repos@uibcdf/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+2.ga02820f",
+        "origin": "/fast_data/home/liliana/repos@uibcdf/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/molsyssuite@uibcdf_3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "architecture": {
+    "owner": "MolSysSketcher visual layer",
+    "reused": [
+      "public scene builder",
+      "molecular scene/SVG",
+      "native topology",
+      "browser text measurer",
+      "atomic view publication",
+      "native RDKit DOM drawing oracle"
+    ],
+    "added": "Private bounded obstacle-grid A* plus validated panel pins; consumers call buildInteractionDiagramScene and InteractionSvgView.setLayoutPins",
+    "newRuntimeDependencies": [],
+    "scientificData": "Preserved unchanged; physical records remain opaque in TypeScript"
+  },
+  "controls": {
+    "nativeCases": 9,
+    "preparedFragments": 26,
+    "presentations": [
+      "baseline",
+      "pinned"
+    ],
+    "receivedDomDrawings": 52,
+    "newNodeControls": 5,
+    "coreNodeTotal": 65,
+    "internalNodeControls": 6,
+    "newBrowserControls": 3,
+    "browserTotal": 28,
+    "nativePythonTotal": 41,
+    "syntheticExtent": {
+      "occurrences": 8,
+      "roles": 48,
+      "scope": "Contract-only extent, not a detector result"
+    }
+  },
+  "layout": {
+    "algorithm": "rectilinear-obstacles@1",
+    "obstacleClearance": 10,
+    "bodyGap": 28,
+    "pinCoordinateMagnitude": 8192,
+    "pinCountLimit": 16,
+    "panelPositionUnits": "nonphysical drawing",
+    "fixedCentralLigandOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "compatibleUpdates": "Exact diagram ID, full scientific page, composition and prepared molecules; parent order and object key order ignored. Only display titles/summary groups may change.",
+    "sceneGeneration": "Monotonic independently of document generation; failures keep the complete accepted bundle"
+  },
+  "executed": {
+    "focusedNode": "5 pass",
+    "nativePython": "41 pass with pytest-receptor; includes fresh public Python-to-built-Node receiving",
+    "browser": {
+      "version": "157.0.8103.38",
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeDrawingOracle": {
+      "rdkit": "2026.09.2",
+      "interactionDrawings": 52,
+      "molecularDrawings": 12,
+      "molecularReflectionControls": 4
+    },
+    "visualReview": "Light/dark interface figures and pinned dark ligand gallery inspected; engineering review separate from native scientific controls",
+    "ruff": "pass",
+    "npmInstall": "npm ci --offline --include=dev --cache /tmp/molsyssketcher-npm-cache passed; task cache, no shared environment change",
+    "check": "Canonical version/lock, strict types, format, 65 core Node + 6 internal controls, 35 documentation files/69 unique tasks passed",
+    "atomicBrowserFollowup": "The strengthened native-browser control passed: actual geometric panel conflict preserves selected target/DOM/pins, stale pin call refuses, changed depiction clears pins",
+    "packedIndependentConsumer": {
+      "files": 39,
+      "importsAndReadonlyDeclarations": "pass",
+      "integrity": "sha512-0uAG6AtAnNKRu3RPvWgn/oh/SpegHdvhMFODCbGuP1t/ykJi5tGpnpMAjSoDxDLZF1vdTrLTjlzi5oKTLFQZjA=="
+    },
+    "draftCondaResourceLayout": "39 files staged and relocated; identity/import checks passed; no Conda archive built/installed",
+    "suppliedExamples": "pass",
+    "legacyInteractionDrawingReader": "Prior exact-head CI artifact with 26 drawings still passes the explicit legacy baseline profile"
+  },
+  "pendingLocal": [],
+  "delivery": {
+    "baseHead": "a769a740acb27bb6306fb41ef0dfe5d6b20399df",
+    "issuePublication": "unreceived: GitHub 403/account suspended",
+    "exactHeadCi": "unreceived: GitHub 403/account suspended",
+    "commitAndPush": "Final local checks passed; commit and authorized push attempted during closeout. Actual SHA and remote disposition are in the final handoff; GitHub API/issue/CI receiving remains unavailable under HTTP 403."
+  },
+  "limits": [
+    "Routes may cross/share segments; edge separation/minimum bends not optimized",
+    "Pinned-body collisions, obstructed ports and unsupported compound anchors explicitly refuse",
+    "Stable continuity across changed scientific contexts, drag gestures, force solver comparison and dense/performance qualification remain pending",
+    "No full quantity grammar, complex/interface benchmark, Qt/3D or production transport receiving",
+    "Conda layout receiving does not qualify a built/installed public Conda archive",
+    "No sibling source/shared environment changes or package release"
+  ],
+  "taskLedger": {
+    "total": 69,
+    "done": 7,
+    "partial": 29,
+    "todo": 33
+  }
+}

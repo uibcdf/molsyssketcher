@@ -31,6 +31,13 @@ import {
 } from "./geometry.js";
 import type { AffineTransform, Point, Rect } from "./geometry.js";
 import { snapshotJson } from "./json.js";
+import {
+  DIAGRAM_ROUTING,
+  panelsOverlap,
+  prepareDiagramPins,
+  routeDiagramConnection,
+} from "./interaction-layout.js";
+import type { InteractionDiagramPin } from "./interaction-layout.js";
 
 export interface DiagramText {
   readonly text: string;
@@ -84,6 +91,8 @@ export interface InteractionDiagramScene {
   readonly header: readonly DiagramText[];
   readonly bounds: Rect;
   readonly layout: "fixed-fragments-lanes@1";
+  readonly pins: readonly InteractionDiagramPin[];
+  readonly routing: typeof DIAGRAM_ROUTING;
 }
 export type InteractionDiagramPick =
   | {
@@ -137,11 +146,13 @@ export function buildInteractionDiagramScene(
   input: unknown,
   measure: TextMeasurer,
   options: SceneOptions,
+  layoutPins: readonly InteractionDiagramPin[] = [],
 ): InteractionDiagramScene {
   const settings = snapshotJson(options) as unknown as SceneOptions;
   validateSceneOptions(settings);
   const document = prepareInteractionDiagram(input),
     theme = settings.theme ?? "light";
+  const pins = prepareDiagramPins(layoutPins, document);
   const topology = buildInteractionTopology(document.page, {
     instanceId: settings.instanceId,
     generation: settings.generation,
@@ -190,6 +201,10 @@ export function buildInteractionDiagramScene(
     fixed = false,
   ): DiagramFragment {
     const item = originals.find((f) => f.parentIndex === parent)!;
+    const pin = pins.find(
+      (p) => p.kind === "parent" && p.parentIndex === parent,
+    );
+    if (pin) ({ x, y } = pin.position);
     const box = { x, y, width: item.width, height: item.height };
     const title = text(
       item.title.text,
@@ -295,12 +310,22 @@ export function buildInteractionDiagramScene(
     incidences: DiagramIncidence[] = [];
   topology.observations.forEach((observation, i) => {
     const s = sizes[i]!,
-      box = { x: railX, y: railY, width: s.width, height: s.height };
+      pin = pins.find(
+        (p) =>
+          p.kind === "observation" &&
+          p.occurrenceIndex === observation.occurrenceIndex,
+      ),
+      box = {
+        x: pin?.position.x ?? railX,
+        y: pin?.position.y ?? railY,
+        width: s.width,
+        height: s.height,
+      };
     observations.push({
       id: observation.id,
       occurrenceIndex: observation.occurrenceIndex,
       box,
-      title: text(s.title.text, railX + 16, railY + 12),
+      title: text(s.title.text, box.x + 16, box.y + 12),
       known: Object.hasOwn(NAMES, observation.interactionType),
     });
     observation.participants.forEach((member, j) => {
@@ -311,13 +336,12 @@ export function buildInteractionDiagramScene(
       });
       const anchor = centroid(atoms),
         row = {
-          x: railX + 4,
-          y: railY + 38 + j * 24,
+          x: box.x + 4,
+          y: box.y + 38 + j * 24,
           width: box.width - 8,
           height: 24,
         };
-      const start = { x: railX + 12, y: row.y + 12 },
-        elbow = railX - 18 - j * 4;
+      const start = { x: box.x + 12, y: row.y + 12 };
       incidences.push({
         id: `${observation.id}:participant:${member.participantIndex}`,
         observationId: observation.id,
@@ -326,21 +350,18 @@ export function buildInteractionDiagramScene(
         atoms,
         anchor,
         row,
-        label: text(s.labels[j]!.text, railX + 25, row.y + 5, 12),
-        route: [
-          start,
-          { x: elbow, y: start.y },
-          { x: elbow, y: railY - 20 - j * 5 },
-          { x: anchor.x, y: railY - 20 - j * 5 },
-          anchor,
-        ],
+        label: text(s.labels[j]!.text, box.x + 25, row.y + 5, 12),
+        route: [start, anchor],
       });
     });
     railX += s.width + 48;
   });
   const groups: DiagramGroup[] = [];
   const groupY =
-    Math.max(railY, ...observations.map((o) => o.box.y + o.box.height)) + 36;
+    Math.max(
+      parentBounds.y + parentBounds.height,
+      ...observations.map((o) => o.box.y + o.box.height),
+    ) + 36;
   let groupX = parentBounds.x;
   for (const node of topology.nodes.filter((n) => n.groupId !== null)) {
     const label = `${node.label} · ${node.memberships.length} roles`,
@@ -353,6 +374,55 @@ export function buildInteractionDiagramScene(
     });
     groupX += box.width + 16;
   }
+  const panels = [
+    ...fragments.map((f) => f.box),
+    ...observations.map((o) => o.box),
+    ...groups.map((g) => g.box),
+  ];
+  // Summary chips have their own 16-unit row gap; the movable bodies need ports.
+  const bodies = [
+    ...fragments.map((f) => f.box),
+    ...observations.map((o) => o.box),
+  ];
+  for (let i = 0; i < bodies.length; i++)
+    for (let j = i + 1; j < bodies.length; j++)
+      if (panelsOverlap(bodies[i]!, bodies[j]!, DIAGRAM_ROUTING.panelGap))
+        throw new SketcherError(
+          "invalid-input",
+          "Diagram panels need 28 drawing units of separation; revise the pins.",
+        );
+  const obstacles = panels.map((b) => expandRect(b, DIAGRAM_ROUTING.clearance));
+  incidences.forEach((incidence, i) => {
+    const observation = observations.find(
+        (o) => o.id === incidence.observationId,
+      )!,
+      start = incidence.route[0]!,
+      exit = { x: observation.box.x - 14, y: start.y },
+      parent = fragments.find((f) => inside(incidence.anchor, f.box));
+    if (
+      parent &&
+      !incidence.member.atoms.some((a) => a.parentIndex === parent.parentIndex)
+    )
+      throw new SketcherError(
+        "unsupported-feature",
+        "A compound participant anchor lies inside an unrelated panel; revise the pins.",
+      );
+    const entry = parent
+      ? { x: incidence.anchor.x, y: parent.box.y + parent.box.height + 14 }
+      : incidence.anchor;
+    incidences[i] = {
+      ...incidence,
+      route: [
+        start,
+        ...routeDiagramConnection(exit, entry, obstacles),
+        ...(parent ? [incidence.anchor] : []),
+      ],
+    };
+  });
+  const contentTop = Math.min(
+    parentBounds.y,
+    ...observations.map((o) => o.box.y),
+  );
   const coverage =
     topology.coverage === "evaluated-empty"
       ? "evaluated, no observations"
@@ -367,13 +437,13 @@ export function buildInteractionDiagramScene(
     text(
       `${heading} · frame ${document.page.structureIndex} · ${coverage}${topology.partial ? " · partial page" : ""}`,
       parentBounds.x,
-      parentBounds.y - 70,
+      contentTop - 70,
       16,
     ),
     text(
       "Schematic layout: connection lengths are not physical distances.",
       parentBounds.x,
-      parentBounds.y - 42,
+      contentTop - 42,
       12,
     ),
   ];
@@ -410,6 +480,8 @@ export function buildInteractionDiagramScene(
     header,
     bounds,
     layout: "fixed-fragments-lanes@1",
+    pins,
+    routing: DIAGRAM_ROUTING,
   }) as unknown as InteractionDiagramScene;
 }
 

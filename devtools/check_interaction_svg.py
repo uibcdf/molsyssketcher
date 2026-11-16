@@ -9,7 +9,20 @@ from devtools.check_svg_chemistry import reconstruct
 
 def verify(path):
     drawings = json.loads(Path(path).read_text())
-    assert len(drawings) == 26, "Receive all nine diagram controls and their 26 parent fragments"
+    corpus = json.loads(
+        (
+            Path(__file__).resolve().parent.parent / "tests/data/interaction-diagrams.json"
+        ).read_text()
+    )
+    variants = ["baseline", "pinned"] if len(drawings) == 52 else [None]
+    expected = {
+        f"{case['id']}/{variant + '/' if variant else ''}parent-{parent['parentIndex']}"
+        for case in corpus["cases"]
+        for parent in case["input"]["parents"]
+        for variant in variants
+    }
+    assert len(drawings) == len(expected), "Receive every declared diagram parent and presentation"
+    assert {item["id"] for item in drawings} == expected, "Missing/duplicate diagram presentation"
     results = {}
     for item in drawings:
         received = reconstruct(item)
@@ -20,6 +33,7 @@ def verify(path):
             {
                 "scope": "Composed DOM fragment bonds/coordinates received by native RDKit; no interaction detector revalidation",
                 "receivedFragments": len(results),
+                "presentations": variants if variants[0] else ["legacy baseline"],
             },
             indent=2,
         )

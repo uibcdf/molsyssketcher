@@ -84,3 +84,10 @@ received by `python -m devtools.check_interaction_svg <path>/drawings.json`,
 reusing the established RDKit primitive oracle. CI runs both stored diagrams and
 fresh diagrams generated after the exact native provider build. See the
 [SVG profile](INTERACTION_SVG_PROFILE.md) for their independent finite scopes.
+
+The bounded interaction-layout selector is `tests/interaction-layout.test.mjs`.
+The same browser selector now renders both automatic and pinned presentations;
+the native drawing oracle requires every presentation ID. See the
+[layout profile](INTERACTION_LAYOUT_PROFILE.md). GitHub 403/account suspension
+is recorded as a delivery limitation in the current receipt, not a passing
+hosted run or an implicit implementation issue number.

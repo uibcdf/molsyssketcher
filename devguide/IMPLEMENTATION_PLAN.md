@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-15. Current milestone: first supplied ligand-centered/interface-centered SVG composition.
+Updated: 2026-11-15. Current milestone: bounded obstacle routing and exact-context interaction panel pins.
 
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both
@@ -119,7 +119,7 @@ with no new detector or competing interactions codec.
 | --- | --- | --- |
 | I2.1 | partial | First measured ligand-centered SVG fixes the prepared focus geometry and retains complete typed native participant anchors; real ligand complexes and full interaction grammar remain pending |
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
-| I2.3 | partial | Deterministic bounded fixed-fragment lanes and measured native role cards execute; collision-aware routing, pins, stable updates, solver comparison and accepted budgets remain pending |
+| I2.3 | partial | Deterministic fixed-fragment lanes, obstacle-aware routes, atomic panel pins and same-scientific-context retention execute; crossings/separation, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
 | I2.5 | todo | Residue/feature summaries and reversible chemical detail/grouping; explicit dense-interface presentation policy |
 | I2.6 | partial | Pointer/keyboard native selection, chemical hits, explicit group summaries and coherent resize execute; full filtering, chemical-detail expansion and navigation remain pending |
