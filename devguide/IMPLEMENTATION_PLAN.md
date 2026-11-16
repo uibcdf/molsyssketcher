@@ -1,6 +1,11 @@
 # Living implementation plan
 
-Updated: 2026-11-15. Current milestone: bounded obstacle routing and exact-context interaction panel pins.
+Updated: 2026-11-15. Last implemented milestone: bounded obstacle routing and
+exact-context interaction panel pins. **Work paused by the maintainer until the
+GitHub account suspension is resolved.** No origin/GitHub access or implementation
+continues during this pause. The [checkpoint](CHECKPOINT.md) and dormant
+[restart sequence](RESUMING.md) preserve local delivery/evidence and next work.
+Task counts remain unchanged; pause is a work-state instruction, not task completion.
 
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both
@@ -62,7 +67,7 @@ local product decision.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P1.1 | partial | Supplied molecular projections retain original text, stable local/provider/display maps and monotonic replacement generations; draft/edit/undo behavior remains pending |
+| P1.1 | partial | Supplied molecular projections retain original text, stable local/provider/display maps and monotonic replacement generations; production draft/edit/undo behavior remains pending |
 | P1.2 | partial | Real bounded RDKit Python source adapter has lazy dependency/argument/catalog controls and a finite capability inventory; production host/transport and distributed adapter receiving remain pending |
 | P1.3 | partial | Native SMILES interpretation, generated 2D preparation, exact maps and retained input feed TypeScript; MOL/SMILES references round-trip for 12 controls. General format/export APIs and broader operation scope remain pending |
 | P1.4 | partial | One replacement destination has request intent, one running/one newest queued call, honest cancellation occupancy and stale/disposal rejection; independent destinations, undo and selected-provider size/time/service receiving remain pending |
@@ -103,9 +108,9 @@ without modifying its original declaration.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I1.1 | partial | Exact multi-parent/reference documents and first native ionic page projection exist; complete two-mode visual document remains pending |
+| I1.1 | partial | Exact multi-parent/reference documents, native pages and atomic supplied two-mode diagram bundles exist; full production document/host/native-profile receiving remains pending |
 | I1.2 | partial | Bounded real MolSysMT ionic/pi-pi/hydrogen-bond/water-path source profiles retain native method/profile, producer, analysis-local identifiers, roles and Python-verified quantity records; production host/transport and browser quantity receiving remain pending |
-| I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams, graphical maps/hits and complex/interface receiving remain pending |
+| I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams and exact graphical maps/hits now execute under I2; real complex/interface and full host/scientific receiving remain pending |
 | I1.4 | partial | Native single-frame pages distinguish evaluated-empty, unevaluated and partial scope with bounded copies; broader filters and native failure/missing profiles remain pending |
 | I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute; live external parent invalidation remains pending |
 | I1.6 | partial | Public exact supplied diagram/inspection contract receives nine native mapped controls, export context and real-browser role/atom picks; full host/native profile qualification remains pending |
@@ -252,7 +257,10 @@ The original guide had 35 microsteps. The first conceptual review recorded
 unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 31 new tasks, one documentation completion and 30 pending implementation items.
 
-The next receiving is the remaining P0.4/P0.6 decisions and actual provider/scene
-work from the partial P1 foundation, with both views in scope. Preserve task IDs
-and record acceptance changes explicitly. Update the ledger, checkpoint,
-decisions and receipts together; no scope revision implies executed runtime work.
+The next work is dormant during the maintainer's pause. On resumption, preserve
+and reconcile unpublished I2.3 routing/pin commits and receive their exact-head
+hosted evidence. Continue I2.3 route separation/crossing and dense-policy controls,
+while keeping P0.4/P0.6, richer scientific/host profiles and both primary gates
+visible pending. Read the current checkpoint before selecting a new increment.
+Preserve task IDs; update ledger, checkpoint, decisions and receipts together. A
+pause/documentation revision does not establish new executed product acceptance.

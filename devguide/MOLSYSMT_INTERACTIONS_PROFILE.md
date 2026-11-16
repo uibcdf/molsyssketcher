@@ -48,8 +48,11 @@ later pages. Participants retain roles and variable-length constituent atom
 sets; inspection never flattens a compound participant to an invented pair.
 Actual compound/directed/mediated source controls and reversible presentation
 membership now exist in the [I1.3 profile](INTERACTION_TOPOLOGY_PROFILE.md);
-positioned diagrams and graphical membership remain pending. The original
-synthetic compound-list guard retains its separate contract-only scope.
+positioned diagrams and exact graphical membership were subsequently received
+in the [two-mode SVG profile](INTERACTION_SVG_PROFILE.md), extended by
+[bounded routing/pins](INTERACTION_LAYOUT_PROFILE.md). Real-complex and full
+scientific/host receiving remain pending. The original synthetic compound-list
+guard retains its separate contract-only scope.
 
 ## Coverage and bounds
 

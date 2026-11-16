@@ -18,8 +18,10 @@ not implicit runtime dependencies or supported public installation routes.
 | `../peptidemt` | Peptide-specific chemical/detail workflows |
 | `../molsyssuite` | Canonical governance, admission, reusable tooling and guide synchronization |
 
-The local RDKit, SmilesDrawer and Ketcher heads match the commits in the dated
-conceptual review. Inspect the actual source state before a new experiment.
+At the dated source review, the local RDKit, SmilesDrawer and Ketcher heads
+matched its recorded commits. These sibling states were not freshly audited for
+the pause handoff. Inspect actual local state before a new experiment after
+resumption; do not change siblings/shared environments for checkpoint upkeep.
 No third-party implementation was copied into this first increment.
 
 ## Required support boundaries
@@ -39,11 +41,13 @@ exists. Read their canonical `standards/*_GUIDE.md` before integration:
 The shipped web foundation is TypeScript. The separate RDKit source-development
 adapter now uses ArgDigest, DepDigest and SMonitor plus pytest-receptor; local
 controlled source versions and hosted installed SDK receiving are recorded
-separately. PyUnitWizard host-policy preservation is tested; drawing coordinates
-are nonphysical, so quantity conversion is not applicable yet. No manufactured
-Python distribution or extra web runtime dependency is introduced. TypeScript
-will consume explicit serialized quantities and diagnostics from actual host
-boundaries. Native Node/browser tests retain their selected tools.
+separately. The native MolSysMT source boundary now uses public PyUnitWizard
+records with explicit Python field/unit verification and nondefault host-policy
+controls. Drawing coordinates remain nonphysical and need no quantity conversion.
+TypeScript retains physical records opaquely pending the supported browser route
+under PyUnitWizard #159. No manufactured Python distribution or extra web runtime
+dependency is introduced. Native Node/browser tests retain their selected tools.
+See the [checkpoint](CHECKPOINT.md) for exact source/runtime/native-build identities.
 
 Preserve sibling checkouts, shared environments and human work. Consult owning
 instructions and supported APIs before proposing a provider change. Record exact

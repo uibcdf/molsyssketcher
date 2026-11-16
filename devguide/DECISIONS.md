@@ -2,7 +2,9 @@
 
 Recorded: 2026-11-14. These entries describe maintainer-agreed project direction
 and provisional engineering choices. Implementation and qualification stay in
-the task ledger.
+the task ledger. Dated decision rows preserve the rationale and remaining scope
+at the original increment; use [CHECKPOINT.md](CHECKPOINT.md) for current progress
+and the maintainer-requested pause.
 
 | ID | State | Decision and rationale | Reassessment |
 | --- | --- | --- | --- |

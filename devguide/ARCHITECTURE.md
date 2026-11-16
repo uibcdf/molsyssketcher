@@ -1,9 +1,13 @@
 # Architecture
 
-Status: agreed separation of responsibilities; proposed module/API design.
-The supplied-document validation and replacement-controller subset is implemented
-in `src/`; rendering, chemistry/native-result adapters and the visual stack below
-remain target architecture. See [the executable profile](SUPPLIED_INPUT_PROFILE.md).
+Status: agreed separation of responsibilities with a bounded implemented subset.
+`src/` now includes immutable supplied documents/controllers, molecular SVG and
+both interaction SVG modes with native topology, obstacle routes and panel pins.
+Unshipped Python source-development adapters receive native RDKit/MolSysMT data.
+Broader scientific layers, production adapters, consumer/Qt/3D and the complete
+stack below remain target architecture. The [checkpoint](CHECKPOINT.md) and linked
+profiles distinguish actual APIs/receiving from design requirements and record
+the active maintainer-requested pause.
 
 ## Layers
 

@@ -7,9 +7,14 @@ checkpoint. An experimental supplied-document and replacement-controller
 foundation, a bounded RDKit source adapter and a first molecular SVG surface
 are implemented; full primary views and production scientific adapters remain pending.
 
-Read [PROJECT.md](PROJECT.md), [CHECKPOINT.md](CHECKPOINT.md) and
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) first. The plan is the single
-task ledger; the checkpoint identifies the next work and received evidence.
+**Paused by the maintainer, 2026-11-15, until GitHub account suspension is
+resolved. No origin/GitHub interaction or implementation should run during the
+pause.** Start with [CHECKPOINT.md](CHECKPOINT.md), then the dormant
+[restart sequence](RESUMING.md), [PROJECT.md](PROJECT.md) and
+[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The plan is the single task
+ledger; the checkpoint separates current local state from historical milestones.
+The [retained evidence](evidence/pause_20261115/README.md) survives `/tmp` cleanup
+and remote artifact expiry.
 
 ## Guide map
 
@@ -28,6 +33,7 @@ task ledger; the checkpoint identifies the next work and received evidence.
 | [Editor](EDITOR.md) | How do we preserve a later editing path without building it first? |
 | [Implementation plan](IMPLEMENTATION_PLAN.md) | Which stages and microsteps are done or pending? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
+| [Restart sequence](RESUMING.md) | How do we preserve local work, recover evidence and resume only after the pause? |
 | [Checkpoint](CHECKPOINT.md) | Where do we resume, and what has actually been verified? |
 | [Decisions](DECISIONS.md) | What has been agreed, and what remains provisional? |
 | [Risks and open questions](RISKS_AND_OPEN_QUESTIONS.md) | Which uncertainties need an explicit decision or experiment? |

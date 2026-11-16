@@ -1,17 +1,31 @@
 # Tests and validation
 
-Status: 23 document/controller/version and real-preparation receiving tests execute with the native
-Node runner. `npm run check` receives strict types, format, these tests and
-documentation consistency; `npm run pack:check` receives an independent local
-packed consumer. Own-renderer, browser/Qt and performance qualification remain
-pending. See [the first profile](SUPPLIED_INPUT_PROFILE.md).
-The [RDKit source route](RDKIT_PROVIDER.md) has 40 executed Python tests and
-12 actual provider-prepared controls with native chemical round trips. This is
-bounded preparation receiving, separate from rendering or a host/platform claim.
+Status at the 2026-11-15 pause: local finite code receiving exists for both
+primary surfaces. The [checkpoint](CHECKPOINT.md) is authoritative for current
+scope, source identities and the maintainer-requested stop. No origin/GitHub
+access or implementation continues during the pause.
 
-`npm run pack:conda:check` checks the proposed asset-prefix layout after relocation,
-version identity and file digests. The draft Conda recipe and central profile
-still need actual archive/solver/installed/public-route receiving.
+The most recent implementation receipts record 65 core Node tests plus 6 internal
+experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
+Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in
+automatic/pinned presentations) and 12 molecular drawings with 4 reflection/stereo
+controls. The earlier preparation/editor Python route records 44 tests; it was
+not rerun for routing/pins. These results have distinct selectors/source scopes;
+do not treat them as one universal chemistry/platform qualification.
+
+`npm run check` receives version/lock, strict types, formatting, Node controls and
+documentation consistency. The independent offline packed consumer and draft
+Conda prefix layout/relocation receive 39 files. No Conda archive has been built,
+solved, installed or published. Full scientific, Qt/3D, host, accessibility and
+performance acceptance remain pending. Full product suites were not repeated for
+the documentation-only pause handoff.
+
+See the [layout receipt](evidence/interaction_layout_20261115.json),
+[retained browser/native data](evidence/pause_20261115/README.md), original
+[RDKit profile](RDKIT_PROVIDER.md), [molecular profile](MOLECULAR_SVG_PROFILE.md)
+and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
+receipts describe their original increments. Original input controls are tracked
+under `tests/data/`; compressed pause evidence is excluded from distribution.
 
 ## Evidence levels
 
@@ -81,7 +95,8 @@ Execute the adversarial scenarios in
 [CONCEPTUAL_REVIEW.md](CONCEPTUAL_REVIEW.md) as their owning stages become
 available. Include failed replacement retaining a valid display, non-bijective
 depiction maps, per-operation unsupported features and explicit unknown stereo.
-These are planned guards, not existing test selectors.
+Some of these guards now have executable finite controls in the linked profiles;
+the complete adversarial/provider/host matrix remains planned acceptance.
 
 ## Performance acceptance
 

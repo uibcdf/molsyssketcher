@@ -15,6 +15,15 @@ membership or waive applicable common rules. Local instructions refine the
 common rules within their scope; explicit human/session instructions retain
 their authority.
 
+## Maintainer-requested pause
+
+Work is paused until the GitHub account suspension is resolved. Read the active
+pause instructions in [devguide/CHECKPOINT.md](devguide/CHECKPOINT.md) first.
+Prepare/maintain the local handoff only; do not continue implementation, contact
+origin/GitHub or probe access during the pause. Wait for the maintainer to resume
+work after resolution. The prior direct-push/issue authorization below does not
+override this explicit session instruction.
+
 ## Implementation and checks
 
 Use the pinned Node/npm tools, `npm ci`, `npm run check` and `npm run pack:check`.

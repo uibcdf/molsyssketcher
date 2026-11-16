@@ -1,9 +1,13 @@
 # Engineering, dependencies and delivery
 
-Status: the initial TypeScript package/build/test configuration and a Linux
-foundation CI workflow exist. The first finite molecular SVG/browser and native
-drawing controls are documented in MOLECULAR_SVG_PROFILE.md. Full
-scientific/visual/platform and public delivery qualification remain pending.
+Status: both finite SVG surfaces, source-development scientific adapters and
+local packed/resource-layout checks exist. Current I2.3 routing/pins are local;
+their hosted receipt remains pending. The maintainer has paused work until GitHub
+suspension is resolved; no origin/GitHub requests are allowed during this pause.
+Start with [CHECKPOINT.md](CHECKPOINT.md) and the dormant
+[restart sequence](RESUMING.md). Earlier CI at `a769a74` qualifies the first
+composition, not unpublished pins. Full scientific/host/platform/public delivery
+qualification remains pending.
 
 ## Governance and repository setup
 
@@ -36,12 +40,12 @@ document/link/ledger checks; historical evidence is not reformatted.
 Run `npm ci`, `npm run check`, `npm run pack:check`, `npm run pack:conda:check`
 and `npm run example`.
 Native Node tests import built exports and run with explicit no-isolation mode.
-the P2.5 internal experiment has a separate typed build under ignored `.experiment/`,
+The P2.5 internal experiment has a separate typed build under ignored `.experiment/`,
 six Node model controls and native/browser receiving described in EDITOR.md.
 Its code, fixtures and Python tooling are excluded from distribution.
 The packed-consumer check also verifies declarations and read-only types in a
 temporary independent offline installation. CI pins checkout/setup-node commits
-and exact Node/npm tools. Its first execution is recorded in CHECKPOINT.md.
+and exact Node/npm tools. Current receiving and historical receipts are indexed by CHECKPOINT.md.
 
 Prefer a small core and justified dependencies. Framework independence does
 not require implementing every geometric utility ourselves. Record dependency

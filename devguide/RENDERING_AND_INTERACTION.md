@@ -8,8 +8,11 @@ provider observations. Their projection is defined in
 Status: the bounded [first molecular SVG profile](MOLECULAR_SVG_PROFILE.md)
 implements own primitives, actual font metrics, semantic selection/hover,
 bounded pan/zoom/fit, resize, current-viewport export and owned lifecycle.
-The broader behavior below remains a requirement
-until its applicable receiving; native interaction diagrams remain pending.
+Both [native two-mode SVG diagrams](INTERACTION_SVG_PROFILE.md) and
+[bounded routing/pins](INTERACTION_LAYOUT_PROFILE.md) now reuse this foundation.
+The broader behavior below remains a requirement until its applicable receiving;
+full scientific, dense-layout, accessibility and host qualification remain pending.
+See [CHECKPOINT.md](CHECKPOINT.md) for current local state and the active pause.
 
 ## Scene
 

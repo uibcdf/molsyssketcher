@@ -1,5 +1,10 @@
 # MolSysSketcher
 
+**Work paused by the maintainer (2026-11-15):** GitHub account suspension.
+The local implementation is preserved; do not contact `origin` during the pause.
+Start any future handoff at the [checkpoint](devguide/CHECKPOINT.md) and
+[restart sequence](devguide/RESUMING.md).
+
 An extensible scientific 2D component with two primary capabilities:
 molecular representation/exploration and molecular interaction diagrams.
 Chemical editing follows in a later stage.

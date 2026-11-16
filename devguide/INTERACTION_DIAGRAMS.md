@@ -1,8 +1,11 @@
 # Molecular interaction diagrams
 
 Status: **primary product pillar**, adopted by the maintainer on 2026-11-14.
-The first bounded native ionic inspection profile exists; full scientific,
-diagram API/layout and graphical qualification remain pending.
+Bounded native ionic/pi-pi/H-bond/water-path receiving, compound topology and both
+supplied SVG diagram modes now exist, with local obstacle routing and panel pins.
+Full scientific/graphical/host qualification remains pending. The implementation
+is paused by the maintainer; see [CHECKPOINT.md](CHECKPOINT.md) for current state
+and [the layout profile](INTERACTION_LAYOUT_PROFILE.md) for the latest scope.
 The [living plan](IMPLEMENTATION_PLAN.md) owns implementation states.
 
 The [shared adoption notice](https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6886729818)

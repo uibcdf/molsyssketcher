@@ -19,6 +19,17 @@ commits/pushes to this component. Third-party issue publication requires prior
 explicit permission and confirmation for its destination and concrete content.
 Package publication and cross-owner source changes retain separate authorization.
 
+## Active pause
+
+The maintainer explicitly paused implementation until GitHub suspension is
+resolved and requested local checkpoint preparation without origin interaction.
+This overrides the ordinary push/issue workflow while paused. Do not probe
+GitHub, publish feedback, fetch/pull/push or run Actions inspection during this
+handoff. The local [checkpoint](CHECKPOINT.md), [restart sequence](RESUMING.md)
+and [retained evidence](evidence/pause_20261115/README.md) preserve the deferred
+I2.3 issue/consumer/CI work. Do not invent an issue number or treat old CI as a
+receipt for unpublished code. Resume after the maintainer returns to the work.
+
 ## Executable selectors
 
 For a TypeScript contract guard use one explicit module path under `tests/`,

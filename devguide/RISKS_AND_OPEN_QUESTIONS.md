@@ -33,9 +33,11 @@ provider issues should own concrete implementation work as it is opened.
 - What exact chemical classes/features form the initial supported corpus?
 - Which operations can preserve each feature, and what explicit losses or
   refusals apply to generated export or future editing?
-- Which RDKit access route is first, and which MolSysMT APIs already cover it?
-- Which drawing-preparation fields can that route actually supply with exact
-  semantic/display correspondence?
+- The first source route is native Python RDKit (D22), and native MolSysMT
+  profiles now supply bounded observations. Which supported production host/
+  transport and operation matrix will extend those received routes?
+- Exact preparation/map fields are received for the finite corpus. Which broader
+  chemistry and generated/condensed object profiles can the provider supply?
 - Which additional browser/Qt/provider tools are required beyond the selected
   Node/TypeScript/Prettier/native-test foundation?
 - Which third-party notices apply to future incorporated runtime assets beyond
@@ -72,3 +74,12 @@ refinements within existing tasks, not additional features. The remaining
 open toolchain/profile/layout/budget decisions should be exercised through
 [the first joint slice](FINAL_DESIGN_REVIEW.md), with specific owning follow-up
 if evidence requires a change.
+
+## Operational pause, 2026-11-15
+
+The observed GitHub account suspension blocks remote delivery/issue/Actions
+receiving of local routing/pins. The maintainer explicitly paused implementation
+and prohibited origin interaction; do not probe access during this pause. Local
+commits and hashed evidence are retained under the [checkpoint](CHECKPOINT.md)
+and [restart sequence](RESUMING.md). This is an operational delivery limitation,
+not a new product defect, completed gate or change to scientific task counts.

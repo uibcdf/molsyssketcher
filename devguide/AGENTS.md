@@ -5,6 +5,12 @@ IMPLEMENTATION_PLAN.md before changing the project plan. Consult the
 [canonical MolSysSuite guide](https://github.com/uibcdf/molsyssuite/blob/main/MOLSYSSUITE_GUIDE.md)
 for shared ownership, reporting and admission rules.
 
+The maintainer has paused implementation and origin/GitHub interaction until
+account suspension is resolved. Follow CHECKPOINT.md before any action. This
+handoff is local documentation/evidence work; do not probe access or publish
+an issue while preparing it. Resume only when the maintainer returns to the work
+after resolution. The earlier direct-push authorization does not cancel the pause.
+
 Keep repository prose in English. Preserve the distinction between agreed
 direction, proposed contracts, implementation and executed validation.
 Update the task ledger and checkpoint together when progress changes.
