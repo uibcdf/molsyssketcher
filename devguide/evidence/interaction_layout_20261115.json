@@ -127,7 +127,10 @@
     "baseHead": "a769a740acb27bb6306fb41ef0dfe5d6b20399df",
     "issuePublication": "unreceived: GitHub 403/account suspended",
     "exactHeadCi": "unreceived: GitHub 403/account suspended",
-    "commitAndPush": "Final local checks passed; commit and authorized push attempted during closeout. Actual SHA and remote disposition are in the final handoff; GitHub API/issue/CI receiving remains unavailable under HTTP 403."
+    "commitAndPush": "Implementation committed locally. git push origin main attempted for d23556979ae889d2d6d5de9cbd2637a27b5dab5a and failed (exit 128): ERROR: Your account is suspended. No remote update was reported; implementation and this delivery receipt remain local.",
+    "implementationCommit": "d23556979ae889d2d6d5de9cbd2637a27b5dab5a",
+    "pushStatus": "failed: GitHub account suspended",
+    "resume": "After GitHub access is restored, push the local commits, publish the scoped I2.3 receipt/consumer update and receive exact-head CI plus retained browser/native artifacts using gh-run-receptor and authoritative run/job facts."
   },
   "limits": [
     "Routes may cross/share segments; edge separation/minimum bends not optimized",
