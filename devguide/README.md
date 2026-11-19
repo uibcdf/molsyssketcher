@@ -1,5 +1,8 @@
 # MolSysSketcher developer guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 This guide records two equally important product pillars: molecular
 representation/exploration and molecular interaction diagrams. It contains
 their shared architecture, independent acceptance, stages and continuation
