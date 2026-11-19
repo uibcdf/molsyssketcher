@@ -8,7 +8,7 @@ Numbers cited in the imported source text retain their GitHub meaning.
 
 ## GitHub to Forgejo
 
-The 2026-11-19 export yielded **1 internal issues** (1
+The 2026-11-19 export yielded **1 internal issue** (1
 open and 0 closed) and **4 comments**
 verified in Forgejo. The table records the state at import. Imported
 threads include the original author, dates and links. The comment column
