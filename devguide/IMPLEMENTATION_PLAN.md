@@ -1,9 +1,11 @@
 # Living implementation plan
 
 Updated: 2026-11-20. Last implemented milestone: bounded obstacle routing and
-exact-context interaction panel pins. The maintainer resumed local/Forgejo work;
-GitHub access and mirroring remain paused. The [checkpoint](CHECKPOINT.md) records
-integration of the three legacy commits with the newer TypeScript policy and
+exact-context interaction panel pins. The Forgejo integration is complete; the
+maintainer now pauses product work before restarting the next increment. GitHub access and
+mirroring remain separately paused. The redundant legacy clone has been retired
+after verifying all its history and necessary local files. The
+[checkpoint](CHECKPOINT.md) records integration of the three legacy commits with the newer TypeScript policy and
 issue migration. Task states remain unchanged by clone reconciliation.
 
 This is the single microstep ledger for two equally important product pillars:

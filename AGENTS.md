@@ -43,6 +43,14 @@ verified Forgejo origin; use its tracker for new internal work. Do not contact
 GitHub, probe the suspended account or mirror changes there. Preserve historical
 GitHub references and the recovery list in `devguide/ISSUE_TRACKING.md`.
 
+## Maintainer-requested pause — 2026-11-20
+
+The maintainer requested a pause after final workspace verification and retirement
+of the verified redundant legacy project clone. Finish only that housekeeping,
+checkpoint and authorized Forgejo delivery, then wait for the maintainer to resume
+product implementation. Read `devguide/CHECKPOINT.md` first on return. GitHub
+access and mirroring remain separately paused; do not probe the blocked account.
+
 ## Implementation and checks
 
 Use the pinned Node/npm tools, `npm ci`, `npm run check` and `npm run pack:check`.

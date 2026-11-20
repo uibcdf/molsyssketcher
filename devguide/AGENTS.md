@@ -9,7 +9,12 @@ The maintainer resumed local/Forgejo work on 2026-11-20. Follow CHECKPOINT.md
 and the MolI Git operations guide in `../MolI-git`. GitHub remains unavailable:
 do not contact it or mirror there. Use full Forgejo URLs for new internal work,
 preserve imported GitHub identities and recover inaccessible LMMV records later.
-The active Conda environment is `MolI_dev@3.14`; preserve both shared prefixes.
+The active Conda environment is `MolI_dev@3.14`; do not modify it for checkpoint
+upkeep. The maintainer no longer uses `molsyssuite@uibcdf_3.14` for development
+and authorized retirement of this project's redundant legacy clone. That clone
+was verified and removed; neither environment itself was removed. Product work
+is now paused at the maintainer's request pending a later resumption; checkpoint
+housekeeping and its Forgejo delivery remain authorized.
 
 Keep repository prose in English. Preserve the distinction between agreed
 direction, proposed contracts, implementation and executed validation.

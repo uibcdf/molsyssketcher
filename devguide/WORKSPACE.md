@@ -2,9 +2,11 @@
 
 The active workspace since 2026-11-20 is `repos@MolI/molsyssketcher`, using the
 maintainer-selected `MolI_dev@3.14` environment. The old
-`../../repos@uibcdf/molsyssketcher` clone is a preserved integration input, not the
-working origin. Relative paths below start at this repository root. These are development sources,
-not implicit runtime dependencies or supported public installation routes.
+`../../repos@uibcdf/molsyssketcher` clone was an integration input. It was
+verified redundant and removed on 2026-11-20; it is no longer a development or
+recovery dependency. Relative paths below start at this repository root. These
+are development sources, not implicit runtime dependencies or supported public
+installation routes.
 
 | Local source | Use |
 | --- | --- |
@@ -67,3 +69,15 @@ repository-local npm dependencies. The 705 dependency entries copied from the
 legacy clone match the identical npm lock and were individually verified.
 Regenerate `dist/` and `.experiment/`; exclude old bytecode and test/lint caches.
 Details are recorded in the [migration receipt](evidence/forgejo_integration_20261120.json).
+
+## Pause closure and retired clone
+
+The [retirement audit](evidence/legacy_clone_retirement_20261120.json) verifies
+all 494 old Git objects in a fresh independent Forgejo readback, the 705 copied
+dependency entries and the absence of active links/editables into the old project.
+The old directory and its dispensable caches were removed. Historical absolute
+paths in original receipts remain provenance; do not rewrite them or treat them
+as current import dependencies. The active `.git/objects` store is preserved.
+The old Conda environment is no longer a development requirement; neither prefix
+was deleted or altered in this task. Product work now waits for the maintainer's
+next resumption instruction.

@@ -1,7 +1,8 @@
 # Current checkpoint
 
-Updated: **2026-11-20**, America/Mexico_City. **Local/Forgejo work resumed by the
-maintainer. GitHub access and mirroring remain paused.**
+Updated: **2026-11-20**, America/Mexico_City. **Integration and legacy-clone
+retirement are complete. Product work is paused at the maintainer's request
+before the next increment. GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
 owns task states; [workspace instructions](RESUMING.md) give the active commands.
@@ -34,7 +35,9 @@ not authorize a public release, third-party write or changes to shared environme
 | Local recovery reference | `backup/pre-legacy-integration-20261120`; legacy input also retained as `legacy-local/main` |
 | Owning integration | [Forgejo #2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2); merge contains both original histories, without rebase/force-push |
 
-The legacy clone is preserved unchanged. Five conflicts were documentation-only;
+The legacy clone was preserved unchanged through the integration. It was then
+verified redundant and removed under the maintainer's explicit retirement task;
+see the audit below. Five integration conflicts were documentation-only;
 resolution retains the newer published registration/canonical guides/reporting
 and the recovered implementation/pause evidence. Current runtime tests and local
 development-file disposition are recorded in the
@@ -54,6 +57,43 @@ the original Forgejo and legacy heads above. The documentation-only closing
 receipt is delivered afterward; the exact final main SHA is recorded in
 [Forgejo #2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2). No GitHub access
 or hosted CI claim is involved.
+
+## Final pause and legacy retirement audit — 2026-11-20
+
+The current devguide is the restart checkpoint. Finish this documentation-only
+handoff and its authorized Forgejo push, then wait for the maintainer to resume
+implementation. The next product slice and original limits below remain unchanged;
+no task or primary gate is promoted by cleanup.
+
+The latest [retirement receipt](evidence/legacy_clone_retirement_20261120.json)
+answers the workspace closure questions:
+
+- The previous working tree was clean and matched Forgejo `main` at `bf2c259`.
+  A fresh independent bare clone was read from Forgejo only and passed `git fsck`.
+- All **494** objects in the old Git store were present and reachable from that
+  independently received Forgejo `main`, including all old refs. Both active Git
+  stores are independent, with no object alternates pointing into the legacy clone.
+- All **705** necessary dependency entries were reverified byte-for-byte or as
+  matching in-tree symlinks. Generated outputs were already rebuilt here. There
+  were no nonignored untracked files; old bytecode/test/lint caches were dispensable.
+- No active-clone symlink or `MolI_dev@3.14` editable/path metadata depended on the
+  old project path. Scientific/support imports point into `repos@MolI`.
+- The exact redundant directory `~/repos@uibcdf/molsyssketcher` was removed,
+  including its duplicate Git store/dependencies/generated files/caches. Other
+  repositories and both Conda environments were left untouched. There is no need
+  to recreate that old directory when restarting.
+
+Objects in this active clone's `.git/objects` are Git history, not generic
+scratch files. They were retained. One harmless dangling intermediate merge tree
+was observed; no manual pruning or history rewriting was performed. The old
+store was disposable because every object was already preserved in Forgejo and
+here, not because `.git/objects` is intrinsically temporary.
+
+The commit containing this pause handoff is its identity; its final Forgejo SHA
+and readback are recorded on [integration issue #2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2).
+This task uses documentation/integrity checks and a focused post-removal smoke
+control. The preceding 65+6 Node, 88 Python and 28 browser receiving remains
+valid for the unchanged implementation; it is not relabeled as a new campaign.
 
 ## Product decisions and actual readiness
 
@@ -167,7 +207,9 @@ Local migration receiving uses that available patch runtime; it does not silentl
 change the recorded Node 24.22.1/CI pin or qualify another public platform.
 Scientific/support imports resolve to the new `repos@MolI` siblings. MolSysSketcher
 is a TypeScript package, so it requires no invented Python editable facade.
-The [workspace map](WORKSPACE.md) records development routes; preserve both prefixes.
+The [workspace map](WORKSPACE.md) records development routes. `MolI_dev@3.14`
+is active; the maintainer no longer uses `molsyssuite@uibcdf_3.14` for development.
+No environment itself was changed or removed during clone retirement.
 
 Historical pre-pause MolSysMT source was clean at `6deb0200cd7e384128eded46caaf751a57e65bc6`,
 but its pre-existing native/runtime stamp was `0.23.0+904.gff25f1202`. These are
@@ -196,7 +238,7 @@ under `tests/data/`; runtime/package payloads exclude the guide and evidence.
 
 ## Development files and next work
 
-The legacy clone had no nonignored untracked files. Its ignored inventory held
+Before its verified removal, the legacy clone had no nonignored untracked files. Its ignored inventory held
 791 files/links: 705 Node dependency entries copied byte-for-byte (about 44 MB),
 37 generated `dist/`/`.experiment/` outputs to regenerate, and 49 disposable Python/
 pytest/Ruff caches intentionally excluded. The identical npm lock SHA256 justifies

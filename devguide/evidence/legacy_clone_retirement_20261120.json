@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-20",
+  "purpose": "Verify and retire the duplicate legacy project clone before the maintainer-requested pause.",
+  "target": "/fast_data/home/liliana/repos@uibcdf/molsyssketcher",
+  "activeClone": "/fast_data/home/liliana/repos@MolI/molsyssketcher",
+  "legacyHead": "9266c9890fa3f52b92422d8790b36e41af825798",
+  "legacyRefs": [
+    "9266c9890fa3f52b92422d8790b36e41af825798 refs/heads/main",
+    "a769a740acb27bb6306fb41ef0dfe5d6b20399df refs/remotes/origin/HEAD",
+    "a769a740acb27bb6306fb41ef0dfe5d6b20399df refs/remotes/origin/main"
+  ],
+  "gitObjects": {
+    "legacy": 494,
+    "active": 597,
+    "freshForgejoClone": 584,
+    "oldOnly": 0,
+    "missingFromForgejo": 0,
+    "allLegacyObjectsReachableFromForgejoMain": true,
+    "fsck": "All three stores pass; the active store has one harmless dangling merge-intermediate tree. No manual object pruning.",
+    "alternates": "None; both active and remote verification stores are independent."
+  },
+  "files": {
+    "nonIgnoredUntracked": 0,
+    "ignored": 791,
+    "necessaryDependencyEntriesReverified": 705,
+    "legacyTotalNonDirectoryEntries": 1469,
+    "legacyBytes": 50357751,
+    "sourceAndEvidence": "All legacy tracked files retained through original commits reachable from Forgejo main; needed dependency entries match bytes/symlinks, generated outputs rebuilt, bytecode/test/lint caches dispensable."
+  },
+  "dependencyChecks": {
+    "activeCloneSymlinksToLegacy": 0,
+    "MolI_devReferencesToLegacyProject": 0,
+    "supportImports": "Verified under repos@MolI in MolI_dev@3.14",
+    "oldEnvironment": "No longer used for development by explicit maintainer direction; not modified or deleted by this operation."
+  },
+  "removal": {
+    "status": "removed",
+    "scope": "Only the exact legacy project directory, including its duplicate .git, generated outputs, dependency copy and disposable caches; not the parent workspace or either Conda environment.",
+    "targetAbsent": true,
+    "activeGitObjectsPreserved": true,
+    "approximateBytesRetired": 50357751
+  },
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/2",
+  "preRetirementForgejoHead": "bf2c259ec60bcd3bdb66a44a192512282f5f7249",
+  "postRemovalChecks": {
+    "layoutSmoke": "5 public-module Node controls pass after removal in MolI_dev@3.14",
+    "freshImports": "molsysmt, ArgDigest, DepDigest, SMonitor and PyUnitWizard import successfully from repos@MolI after removal",
+    "documentation": "43 Markdown files, local links/anchors, 69 task IDs/status counts and generated report indexes pass",
+    "format": "Root instructions/README pass Prettier; git diff --check passes",
+    "runtimeScope": "No product code changes or full campaign repeated; preceding 65+6 Node, 88 Python and 28 browser receiving retains its original scope."
+  },
+  "pause": {
+    "requestedByMaintainer": true,
+    "scope": "Pause product implementation after final housekeeping and authorized Forgejo checkpoint delivery; resume on a later maintainer instruction. GitHub access/mirroring remains separately paused.",
+    "checkpointIdentity": "Commit containing this audit and checkpoint update; final Forgejo SHA/readback recorded in issue 2.",
+    "legacyCondaPrefix": "Not needed for further development; not removed or modified in this task.",
+    "activeCondaPrefix": "MolI_dev@3.14 preserved."
+  }
+}

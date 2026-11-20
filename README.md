@@ -9,6 +9,11 @@ is the working origin. The maintainer resumed development in `MolI_dev@3.14` on
 2026-11-20. GitHub access and mirroring remain paused. See the
 [checkpoint](devguide/CHECKPOINT.md) and [workspace instructions](devguide/RESUMING.md).
 
+**Pause checkpoint (2026-11-20):** the reconciled Forgejo clone is the sole active
+workspace. The verified redundant legacy project directory has been removed.
+Product implementation waits for the maintainer to resume; the
+[checkpoint](devguide/CHECKPOINT.md) records preservation and restart details.
+
 An extensible scientific 2D component with two primary capabilities:
 molecular representation/exploration and molecular interaction diagrams.
 Chemical editing follows in a later stage.

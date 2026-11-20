@@ -10,8 +10,10 @@ checkpoint. An experimental supplied-document and replacement-controller
 foundation, a bounded RDKit source adapter and a first molecular SVG surface
 are implemented; full primary views and production scientific adapters remain pending.
 
-**Local/Forgejo development resumed by the maintainer on 2026-11-20. GitHub
-access and mirroring remain paused.** Start with [CHECKPOINT.md](CHECKPOINT.md),
+**Integration is complete; product work is paused at the maintainer's request
+on 2026-11-20 before the next increment.** Forgejo is the working origin and
+`MolI_dev@3.14` the development environment. The verified duplicate legacy clone
+has been removed. GitHub access and mirroring remain separately paused. Start with [CHECKPOINT.md](CHECKPOINT.md),
 [workspace instructions](RESUMING.md), [PROJECT.md](PROJECT.md) and
 [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The plan is the single task
 ledger; the checkpoint separates current local state from historical milestones.

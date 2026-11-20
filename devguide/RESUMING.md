@@ -1,7 +1,8 @@
 # Resuming work after the GitHub pause
 
-Status: **active local/Forgejo workspace, 2026-11-20**. The maintainer resumed
-work using Forgejo and `MolI_dev@3.14`, despite the unresolved GitHub suspension.
+Status: **pause checkpoint ready, 2026-11-20**. The Forgejo workspace and
+`MolI_dev@3.14` are verified. The maintainer requested a pause before the next
+product increment; wait for a later instruction to resume implementation.
 Do not contact GitHub or mirror there. The [checkpoint](CHECKPOINT.md) and
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
 own current state and destinations. The dated pause evidence remains history.
@@ -23,11 +24,18 @@ npm --version
 python --version
 ```
 
+The old project directory was verified redundant and removed. Do not require or
+recreate `~/repos@uibcdf/molsyssketcher` to restart; the active clone is independent.
+Read the retirement receipt from CHECKPOINT.md before interpreting old path references.
+
 The reconciled history preserves three legacy commits after `a769a74` and the
 newer suite policy/Forgejo mapping commits through `11e8ed3`. Preserve both sides
 of the merge and any human work. `legacy-local/main` and the pre-integration
 backup branch retain input identities. Ignored generated/dependency state is not
-source history; the old clone and both shared environments remain unchanged.
+source history. The old clone was removed only after an independent Forgejo
+readback preserved all 494 old objects and necessary files were reverified here.
+Neither Conda environment itself was modified or removed; the old environment
+is no longer used for development.
 
 ## Recover environment and evidence locally
 
