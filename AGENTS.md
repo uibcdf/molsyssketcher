@@ -24,7 +24,7 @@ editing is the final stage.
 Read and follow the applicable
 [canonical MolSysSuite guide](https://github.com/uibcdf/molsyssuite/blob/main/MOLSYSSUITE_GUIDE.md),
 including its [modular reusable tools](https://github.com/uibcdf/molsyssuite/blob/main/MOLSYSSUITE_GUIDE.md#modular-reusable-tools)
-and durable working-instruction rules. The local checkout is `../molsyssuite`.
+and durable working-instruction rules. The local checkout is `../MolSysSuite`.
 The published policy-v1.6.0 registers this primary, active, incubating scientific
 component with the TypeScript-package capability. Engineering adoption and
 remaining component artifact/profile acceptance are tracked in
@@ -32,6 +32,16 @@ remaining component artifact/profile acceptance are tracked in
 guides; membership does not establish either primary view or public qualification.
 Apply the common resource-aware rule before material work, with task-owned
 bounded workloads and explicit missing protection; preserve shared prefixes.
+
+## Active workspace and Git service
+
+The maintainer resumed work on 2026-11-20 using the Forgejo clone in
+`repos@MolI/molsyssketcher` and the `MolI_dev@3.14` Conda environment.
+Read [the MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+(local source: `../MolI-git/MOLI_GIT_GUIDE.md`). Develop and push only to the
+verified Forgejo origin; use its tracker for new internal work. Do not contact
+GitHub, probe the suspended account or mirror changes there. Preserve historical
+GitHub references and the recovery list in `devguide/ISSUE_TRACKING.md`.
 
 ## Implementation and checks
 

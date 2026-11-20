@@ -1,17 +1,21 @@
 # Roadmap
 
+**Local/Forgejo development resumed on 2026-11-20; GitHub access and mirroring
+remain paused.** The [checkpoint](CHECKPOINT.md) records the recovered workspace.
+This migration does not promote product gates or scientific acceptance.
+
 The [living plan](IMPLEMENTATION_PLAN.md) owns task states. MolSysSketcher has
 two primary capabilities with equal product importance: Molecular View and
 Interaction View. Staged delivery reflects dependencies and finite profiles.
 
 | Milestone | Stages | Observable result | Current state |
 | --- | --- | --- | --- |
-| M0 — Product and project foundation | P0 | Two-pillar direction, complete guide and received admission/toolchain/profile decisions | partial: toolchain/license and finite supplied profile received; admission/scientific matrices pending |
+| M0 — Product and project foundation | P0 | Two-pillar direction, complete guide and received admission/toolchain/profile decisions | partial: toolchain/license and finite supplied profile received; original profile/scientific matrices pending |
 | M1 — Shared documents | P1 | Molecular and interaction parent/result boundaries, prepared depiction and exact mappings | partial: supplied-document/reference/controller foundation |
-| M2-M — Molecular representation | P2 | Legible chemical scene, navigation/export and internal editing feasibility | todo |
-| M2-I — Native observation projection | I1 | Exact multi-participant visual document and coverage-aware native results | todo |
-| M3-M — Molecular exploration | P3 | Scientific layers and nonmutating interactive inspection | todo |
-| M3-I — Interaction diagrams | I2 | Ligand-centered and interface-centered modes with usable constrained layout | todo |
+| M2-M — Molecular representation | P2 | Legible chemical scene, navigation/export and internal editing feasibility | partial: measured molecular SVG/navigation/export received; bounded P2.5 done, full chemical/host scope pending |
+| M2-I — Native observation projection | I1 | Exact multi-participant visual document and coverage-aware native results | partial: native finite families, exact compound topology and supplied two-mode diagram bundles received; production/full scientific scope pending |
+| M3-M — Molecular exploration | P3 | Scientific layers and nonmutating interactive inspection | partial: contextual selection/hover and lifecycle received; scientific layers/full accessibility pending |
+| M3-I — Interaction diagrams | I2 | Ligand-centered and interface-centered modes with usable constrained layout | partial: both finite SVG modes, native inspection, obstacle routes and panel pins received locally; dense/full scientific/host scope pending |
 | M4 — Linked baseline | I3.1, I3.4-I3.6, P4 | Reproducible minimum investigation and actual consumer/3D coordination | todo |
 | M5 — Joint exploration qualification | I5, P5; G-J | Both finite minimum profiles received with actual linked host/artifact evidence | todo |
 | M5-D — Full exploration expansion | I3.2/I3.3, I4; G-R | Temporal/comparison breadth and actual quantitative/domain profiles | todo |

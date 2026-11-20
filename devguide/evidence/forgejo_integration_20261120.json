@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-20",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/2",
+  "scope": "Preserve legacy unpublished runtime/checkpoint work and newer policy/reporting/Forgejo history, restore local development continuity in the maintainer-selected environment. No new scientific algorithm, public release or GitHub access.",
+  "git": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "forgejoInput": "11e8ed3e1e0d57a6a14035bc3b3ade95de197a1a",
+    "legacyRoot": "/fast_data/home/liliana/repos@uibcdf/molsyssketcher",
+    "legacyHead": "9266c9890fa3f52b92422d8790b36e41af825798",
+    "commonAncestor": "a769a740acb27bb6306fb41ef0dfe5d6b20399df",
+    "legacyCommits": [
+      "d23556979ae889d2d6d5de9cbd2637a27b5dab5a",
+      "38d13e70f0bff5e6c1e9fde2a60124302e6f36f9",
+      "9266c9890fa3f52b92422d8790b36e41af825798"
+    ],
+    "newerCommits": [
+      "eaebcefd4259ebf5b06c794da4478429cdc84a3d",
+      "e4342fed0a18b5ca6e64e8b21047ee36bf3c1422",
+      "bc08de4",
+      "11e8ed3"
+    ],
+    "conflicts": [
+      "README.md",
+      "devguide/CHECKPOINT.md",
+      "devguide/IMPLEMENTATION_PLAN.md",
+      "devguide/archive/README.md",
+      "devguide/reporting_protocol.md"
+    ],
+    "strategy": "Merge both original histories; retain current policy/admission/issue map, recovered runtime and immutable historical receipts. Supersede only active all-work-pause instructions. No force-push/rebase or legacy clone mutation.",
+    "backup": "backup/pre-legacy-integration-20261120",
+    "result": "Commit containing this receipt; final exact delivery recorded in Forgejo issue."
+  },
+  "localFiles": {
+    "nonIgnoredUntracked": 0,
+    "ignoredEntries": 791,
+    "disposition": {
+      "regenerate": {
+        "entries": 37,
+        "bytes": 195760,
+        "symlinks": 0
+      },
+      "exclude-disposable-cache": {
+        "entries": 49,
+        "bytes": 281320,
+        "symlinks": 0
+      },
+      "copy-local-dependency": {
+        "entries": 705,
+        "bytes": 44264516,
+        "symlinks": 5
+      }
+    },
+    "lockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "transfer": "copytree with relative in-tree symlinks retained; all 705 transferred entries independently compared",
+    "localInventory": "test-results/migration-20261120/legacy-files.json",
+    "localInventorySha256": "2d425e6a2a0e166bbacac84057e71cda98ff26da2ec5822aec1fc03e597ca75e",
+    "secretsOrEnvironmentBinariesTransferred": false,
+    "generatedOutputs": "Regenerate dist and .experiment from merged source; no old bytecode/lint/test cache copied."
+  },
+  "environment": {
+    "selectedByMaintainer": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "nodeObserved": "24.22.3",
+    "nodeSourcePinPreserved": "24.22.1",
+    "npm": "11.19.1",
+    "activation": "Explicit per job; tool shell initially inherited the old environment",
+    "sharedPrefixChanges": false,
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "component": "Private ESM source build; no Python distribution/import or installed Conda resource payload was found, and none was manufactured.",
+    "provider": {
+      "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "sourceStatus": "",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "metadataVersion": "0.23.0+1045.gbe9aadc06",
+      "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+      "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+      "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+      "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+      "support": {
+        "argdigest": {
+          "version": "0.17.1+10.g39e10ff",
+          "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+        },
+        "depdigest": {
+          "version": "0.15.2+7.g60179c1",
+          "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+        },
+        "smonitor": {
+          "version": "0.23.0+7.g0319f65",
+          "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+        },
+        "pyunitwizard": {
+          "version": "0.29.5+5.g4b68ca4",
+          "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+        },
+        "pytest-receptor": {
+          "version": "1.2.3+6.g4687c72",
+          "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+        },
+        "rdkit": {
+          "version": "2026.9.2",
+          "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+        }
+      },
+      "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+    }
+  },
+  "canonicalGuidesSha256Preserved": {
+    "SMONITOR_GUIDE.md": "f7e94a70c4f4344f018925587a4dc5f481822ce312c791300927e62dd794576b",
+    "ARGDIGEST_GUIDE.md": "1bb69c596cabd5d504416534ea952bea5fc7f23e74dea118cee47a4d196b965c",
+    "ACKREDIT_GUIDE.md": "b7206aa1d8627a53f57f816cf99359f31de203b1d49fe9195785695ce8411464",
+    "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+    "PYUNITWIZARD_GUIDE.md": "2bebdab26b9f5ac70bafd35bc48522e1a07535953e2a1b8939e0a3feb6d5b860",
+    "DEPDIGEST_GUIDE.md": "fa2d1af5dc9a7bc5e583fce0920ef988b08edff884e709b1629a977e4230624c",
+    "PYTEST_RECEPTOR_GUIDE.md": "0ef80eac29d785d7431cac942d44eeadc81bf85ce2d9cfe89021c8970e2242f2",
+    "GH_RUN_RECEPTOR_GUIDE.md": "38cd0b08b8739196df5db0aecd8fd4ec1e8cec2d59f194b10c55a7847330c740"
+  },
+  "reporting": {
+    "owner": "Component administrative tooling; historical GitHub references preserved",
+    "change": "Accept exact own Forgejo issue URL and valid cross-repository Forgejo dependencies; index keeps the real URL. Historical checkpoint receives superseded lifecycle metadata under Forgejo issue 2.",
+    "providerReview": "https://git.uibcdf.org/MolI/MolSysSuite/issues/108",
+    "newFocusedControls": 3,
+    "status": "3 pass with pytest-receptor"
+  },
+  "resourceProfile": {
+    "policyLoaded": {
+      "member": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+      "platform": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+    },
+    "scope": "Small serial migration probes only; no dependency solving, native rebuild, parallel browser campaign, simulation or host provisioning.",
+    "estimates": "Per-job RAM: Node/admin under 1 GiB, one browser selector under 1.5 GiB; scratch under 200 MiB; each job under 180 seconds. Estimates, not measured family guarantees.",
+    "observationsBeforeReceiving": "About 44 GiB available RAM; zero memory PSI averages; no swap. Known reservations unavailable.",
+    "limits": "One inherited CPU affinity for the complete family, native thread environment caps 1, Node heap 512 MiB per process, 180-second timeout. Check pressure between jobs; stop owned work on timeout or material pressure.",
+    "missingProtection": "No active host-specific admission/reservation provider or enforceable aggregate RAM limit was discovered. Do not claim concurrency admission or full-family memory protection. Expensive/unbounded work remains deferred."
+  },
+  "executed": {
+    "focusedReporting": "3 pass",
+    "pipCheck": "No broken requirements found in MolI_dev@3.14; no environment mutation",
+    "npmCheck": "Pass in MolI_dev@3.14: version/lock, strict types, format, 65 core Node, 6 internal controls, 43 Markdown files/69-task ledger and generated lifecycle indexes.",
+    "canonicalAndLegacyIntegrity": "Eight canonical guide copies equal Forgejo input; runtime/tests/examples equal legacy main; legacy clone HEAD/worktree unchanged.",
+    "pauseEvidence": "Both historical archives and their 24 original members retain manifest SHA256 values.",
+    "packedConsumer": {
+      "files": 39,
+      "status": "pass outside restricted sandbox; imports and read-only types",
+      "integrity": "sha512-5wCwzODnAZfWXHY28S1wTkk+IgxWpgwSpyU5ZYJQhyQUuMkV3UDl9D0tUH77PGTkgAwkf/pbk73IYrLBY1/WqQ=="
+    },
+    "condaResourceLayout": "39 files, prefix layout/relocation/imports pass; no Conda archive built/installed.",
+    "examples": "supplied document and stored native inspection examples pass",
+    "ruff": "Changed administrative modules: check and format-check pass.",
+    "pythonReceiving": {
+      "command": "python -m pytest --receptor=llm devtools/tests devtools/molsysmt_adapter/tests",
+      "passed": 88,
+      "scope": "44 preparation/editor + 3 administrative Forgejo-reference + 41 real native MolSysMT-adapter controls; new source imports, no native rebuild"
+    },
+    "browser": {
+      "version": "157.0.8103.38",
+      "interactionSelector": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "molecularSelector": {
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "execution": "Separate sequential browser selectors under the bounded new-environment wrapper; no full parallel browser campaign.",
+      "evidenceRoot": "test-results/migration-20261120",
+      "retainedComparisons": [
+        {
+          "path": "interactions/drawings.json",
+          "sha256": "89f3309edde3555f143f68b23a60d66aeaef5d58db6b9c8fc30fce3969415e7d",
+          "matchesRetainedPrePause": true
+        },
+        {
+          "path": "interactions/browser.json",
+          "sha256": "1a5a8d8af0004f82f232aa88401b46c7da6944d6eaf1aa06cdd7e569e4796a98",
+          "matchesRetainedPrePause": true
+        },
+        {
+          "path": "molecular/drawings.json",
+          "sha256": "34cd64df68dd578fc033c200ad7fba17bb6c8ca6b5266c9665adaa29a1b210a4",
+          "matchesRetainedPrePause": true
+        },
+        {
+          "path": "molecular/browser.json",
+          "sha256": "192f1ff312737569c908cc8e5f503ce2be2705cbfd921c8287f40181416484db",
+          "matchesRetainedPrePause": true
+        }
+      ]
+    },
+    "nativeDrawings": {
+      "interactions": 52,
+      "molecular": 12,
+      "reflectionControls": 4,
+      "status": "pass with native RDKit 2026.09.2"
+    },
+    "rdkitCorpus": "12 recorded real preparations match the new environment regeneration",
+    "editorCorpus": "Native P2.5 validation/layout receipts match regeneration in MolI_dev@3.14",
+    "regeneratedOutputs": "dist/ and .experiment/ generated by the current source build; no old generated files copied"
+  },
+  "pendingChecks": [
+    "Forgejo final head verification"
+  ],
+  "delivery": {
+    "githubContacted": false,
+    "forgejoRead": "origin/main fetched and fj repository/tracker inspected; integration issue 2 created",
+    "push": "Prepared for authorized non-force push to the verified Forgejo origin; actual final SHA/remote verification recorded in the owning issue.",
+    "hostedCi": "Not executed or claimed. Historical GitHub runs remain scoped to their old heads; no Forgejo Actions migration is implied."
+  },
+  "remaining": [
+    "I2.3 crossings/shared-route separation, dense budgets and broader scientific-context stability",
+    "Original artifact/profile, consumer/Qt/3D and real complexes/interfaces",
+    "Recovery of inaccessible LMMV GitHub issues/PRs/comments when account access is restored",
+    "Canonical reporting-template Forgejo URL adoption under MolSysSuite 108"
+  ],
+  "taskLedger": {
+    "total": 69,
+    "done": 7,
+    "partial": 29,
+    "todo": 33
+  },
+  "forgejoTopics": {
+    "topics": [
+      "main-member",
+      "molsyssuite-component",
+      "scientific-tool"
+    ],
+    "changed": false,
+    "host": "git.uibcdf.org",
+    "repository": "MolI/molsyssketcher",
+    "scope": "Preserve/verify existing census topics; no GitHub access."
+  },
+  "attempts": [
+    {
+      "command": "npm run pack:check",
+      "context": "restricted sandbox",
+      "outcome": "subprocess npm rejected with EPERM; no component assertion failed",
+      "recovery": "Repeat authorized offline package receiving outside that sandbox with the same source/environment and bounded serial resource profile."
+    }
+  ]
+}

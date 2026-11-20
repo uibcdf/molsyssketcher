@@ -89,6 +89,21 @@
       <button id="export">Save SVG</button>
       <a href="/">Molecular gallery</a>
     </nav>
+    <nav aria-label="Diagram layout">
+      <label
+        >Panel
+        <select id="panel"></select
+      ></label>
+      <button data-move="-40,0" aria-label="Move panel left">←</button>
+      <button data-move="0,-40" aria-label="Move panel up">↑</button>
+      <button data-move="0,40" aria-label="Move panel down">↓</button>
+      <button data-move="40,0" aria-label="Move panel right">→</button>
+      <button id="reset-layout">Restore automatic positions</button>
+    </nav>
+    <p>
+      Move a panel in steps of 40 drawing units. A move fixes its position;
+      conflicting positions are refused. The central ligand stays fixed.
+    </p>
     <p id="status" aria-live="polite"></p>
     <div id="diagram"></div>
     <pre id="inspection" aria-live="polite">
@@ -112,8 +127,13 @@ Select a native observation or participant.</pre
     }
     let view,
       expanded = false,
-      intent = 0;
+      intent = 0,
+      shownCase = null;
     async function show() {
+      const retainedPins =
+        shownCase === choice.value
+          ? (view?.state.accepted?.scene.pins ?? [])
+          : [];
       const ticket = ++intent;
       document.querySelector("#export").disabled = true;
       view?.dispose();
@@ -163,6 +183,40 @@ Select a native observation or participant.</pre
       const current = view;
       const result = await current.replace(input);
       if (ticket !== intent) return;
+      if (result.status === "accepted" && retainedPins.length)
+        current.setLayoutPins(
+          retainedPins,
+          current.state.accepted.scene.generation,
+        );
+      shownCase = choice.value;
+      const panel = document.querySelector("#panel");
+      panel.replaceChildren();
+      if (result.status === "accepted") {
+        const scene = current.state.accepted.scene;
+        for (const fragment of scene.fragments) {
+          if (
+            input.composition.mode === "ligand-centered" &&
+            fragment.parentIndex === input.composition.focusParentIndex
+          )
+            continue;
+          const option = document.createElement("option");
+          option.value = `parent:${fragment.parentIndex}`;
+          option.textContent = input.parents.find(
+            (p) => p.parentIndex === fragment.parentIndex,
+          ).label;
+          panel.append(option);
+        }
+        for (const observation of scene.observations) {
+          const option = document.createElement("option");
+          option.value = `observation:${observation.occurrenceIndex}`;
+          option.textContent = observation.title.text;
+          panel.append(option);
+        }
+      }
+      for (const button of document.querySelectorAll(
+        "[data-move], #reset-layout",
+      ))
+        button.disabled = result.status !== "accepted";
       document.querySelector("#export").disabled = result.status !== "accepted";
       document.querySelector("#status").textContent =
         result.status === "accepted"
@@ -173,6 +227,42 @@ Select a native observation or participant.</pre
         : "Hide group summaries";
       inspection.textContent = "Select a native observation or participant.";
     }
+    function movePanel(dx, dy) {
+      const scene = view.state.accepted.scene,
+        [kind, rawIndex] = document.querySelector("#panel").value.split(":"),
+        index = Number(rawIndex),
+        box =
+          kind === "parent"
+            ? scene.fragments.find((f) => f.parentIndex === index).box
+            : scene.observations.find((o) => o.occurrenceIndex === index).box;
+      const pins = scene.pins.filter(
+        (p) =>
+          !(
+            p.kind === kind &&
+            (kind === "parent" ? p.parentIndex : p.occurrenceIndex) === index
+          ),
+      );
+      pins.push({
+        kind,
+        [kind === "parent" ? "parentIndex" : "occurrenceIndex"]: index,
+        position: { x: box.x + dx, y: box.y + dy },
+      });
+      try {
+        view.setLayoutPins(pins, scene.generation);
+        document.querySelector("#status").textContent =
+          `${scene.document.composition.mode} · ${pins.length} fixed panel(s)`;
+      } catch (error) {
+        document.querySelector("#status").textContent = error.message;
+      }
+    }
+    for (const button of document.querySelectorAll("[data-move]"))
+      button.onclick = () =>
+        movePanel(...button.dataset.move.split(",").map(Number));
+    document.querySelector("#reset-layout").onclick = () => {
+      view.setLayoutPins([], view.state.accepted.scene.generation);
+      document.querySelector("#status").textContent =
+        `${view.state.accepted.document.composition.mode} · automatic positions restored`;
+    };
     choice.onchange = show;
     theme.onchange = show;
     grouping.onclick = () => {

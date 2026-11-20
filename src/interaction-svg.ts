@@ -72,6 +72,8 @@ export function renderInteractionDiagramSvg(
     measureUnits: scene.document.page.native.page.measure_units,
     quantities: "opaque",
     layout: scene.layout,
+    pins: scene.pins,
+    routing: scene.routing,
     coordinates: "nonphysical-drawing",
     theme: scene.theme,
     depictions: scene.document.parents.map((p) => ({

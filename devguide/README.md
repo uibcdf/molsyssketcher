@@ -10,9 +10,13 @@ checkpoint. An experimental supplied-document and replacement-controller
 foundation, a bounded RDKit source adapter and a first molecular SVG surface
 are implemented; full primary views and production scientific adapters remain pending.
 
-Read [PROJECT.md](PROJECT.md), [CHECKPOINT.md](CHECKPOINT.md) and
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) first. The plan is the single
-task ledger; the checkpoint identifies the next work and received evidence.
+**Local/Forgejo development resumed by the maintainer on 2026-11-20. GitHub
+access and mirroring remain paused.** Start with [CHECKPOINT.md](CHECKPOINT.md),
+[workspace instructions](RESUMING.md), [PROJECT.md](PROJECT.md) and
+[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The plan is the single task
+ledger; the checkpoint separates current local state from historical milestones.
+The [retained evidence](evidence/pause_20261115/README.md) survives `/tmp` cleanup
+and remote artifact expiry.
 
 ## Guide map
 
@@ -31,6 +35,7 @@ task ledger; the checkpoint identifies the next work and received evidence.
 | [Editor](EDITOR.md) | How do we preserve a later editing path without building it first? |
 | [Implementation plan](IMPLEMENTATION_PLAN.md) | Which stages and microsteps are done or pending? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
+| [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |
 | [Checkpoint](CHECKPOINT.md) | Where do we resume, and what has actually been verified? |
 | [Decisions](DECISIONS.md) | What has been agreed, and what remains provisional? |
 | [Risks and open questions](RISKS_AND_OPEN_QUESTIONS.md) | Which uncertainties need an explicit decision or experiment? |
@@ -38,6 +43,7 @@ task ledger; the checkpoint identifies the next work and received evidence.
 | [Engineering](ENGINEERING.md) | How will tooling, dependencies, qualification and distribution be introduced? |
 | [Supplied-input profile](SUPPLIED_INPUT_PROFILE.md) | What does the first executable foundation actually accept and guarantee? |
 | [RDKit preparation](RDKIT_PROVIDER.md) | Which real chemical preparation route and native controls have been executed? |
+| [Interaction layout](INTERACTION_LAYOUT_PROFILE.md) | Which bounded obstacle routes, panel pins and exact-context updates are received? |
 | [Interaction SVG](INTERACTION_SVG_PROFILE.md) | Which first two-mode composition, exact mapped fragments and browser/native drawing controls are received? |
 | [Participant topology](INTERACTION_TOPOLOGY_PROFILE.md) | How do compound/directed/mediated participants retain complete native membership through reversible grouping? |
 | [Native interaction inspection](MOLSYSMT_INTERACTIONS_PROFILE.md) | Which bounded native MolSysMT page, mapping, coverage and quantity handshakes have been received? |

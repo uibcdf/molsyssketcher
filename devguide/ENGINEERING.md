@@ -1,15 +1,20 @@
 # Engineering, dependencies and delivery
 
-Status: the initial TypeScript package/build/test configuration and a Linux
-foundation CI workflow exist. The first finite molecular SVG/browser and native
-drawing controls are documented in MOLECULAR_SVG_PROFILE.md. Full
-scientific/visual/platform and public delivery qualification remain pending.
+Status: both finite SVG surfaces, native source-development adapters and private
+packed/resource-layout receiving are preserved in the reconciled Forgejo clone.
+The maintainer resumed work in `MolI_dev@3.14`; only GitHub access/mirroring remain
+paused. See [CHECKPOINT.md](CHECKPOINT.md), [RESUMING.md](RESUMING.md) and the
+[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
+Historical hosted receipts do not qualify this merged head; full host/platform/
+scientific/public delivery receiving remains pending.
 
 ## Governance and repository setup
 
-MolSysSketcher is a proposed suite component. Resolve admission/ownership in
-[suite #199](https://github.com/uibcdf/molsyssuite/issues/199) before treating it
-as a registered provider or requiring a shared contract from another member.
+Published policy-v1.6.0 registers MolSysSketcher as a primary, active, incubating
+TypeScript scientific component. The preserved engineering adoption is tracked
+in [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1), retaining the
+historical suite #199/component #8 references. Original artifact/profile and full
+product receiving remain pending; registration is not scientific qualification.
 
 Use the
 [official starter/admission route](https://github.com/uibcdf/molsyssuite/blob/main/devguide/new_component_starter_kit.md)
@@ -36,12 +41,12 @@ document/link/ledger checks; historical evidence is not reformatted.
 Run `npm ci`, `npm run check`, `npm run pack:check`, `npm run pack:conda:check`
 and `npm run example`.
 Native Node tests import built exports and run with explicit no-isolation mode.
-the P2.5 internal experiment has a separate typed build under ignored `.experiment/`,
+The P2.5 internal experiment has a separate typed build under ignored `.experiment/`,
 six Node model controls and native/browser receiving described in EDITOR.md.
 Its code, fixtures and Python tooling are excluded from distribution.
 The packed-consumer check also verifies declarations and read-only types in a
 temporary independent offline installation. CI pins checkout/setup-node commits
-and exact Node/npm tools. Its first execution is recorded in CHECKPOINT.md.
+and exact Node/npm tools. Current receiving and historical receipts are indexed by CHECKPOINT.md.
 
 Prefer a small core and justified dependencies. Framework independence does
 not require implementing every geometric utility ourselves. Record dependency

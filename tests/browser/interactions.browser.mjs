@@ -102,6 +102,270 @@ async function withPage(work) {
   }
 }
 
+test("layout pins publish atomically, retire events, retain exact compatible scope and reset deliberately", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "pins",
+      });
+      const input = structuredClone(diagrams[0].input);
+      await view.replace(input);
+      const initial = view.state.accepted,
+        root = document.querySelector("#a > svg"),
+        f = initial.scene.fragments.find(
+          (f) => f.parentIndex !== input.composition.focusParentIndex,
+        );
+      let calls = 0;
+      view.subscribeSelection(() => calls++);
+      view.setSelection(
+        initial.scene.incidences[0].id,
+        initial.scene.generation,
+      );
+      root.focus();
+      const pin = {
+        kind: "parent",
+        parentIndex: f.parentIndex,
+        position: { x: f.box.x + 500, y: f.box.y - 60 },
+      };
+      const moved = view.setLayoutPins([pin], initial.scene.generation),
+        newRoot = document.querySelector("#a > svg");
+      const focused = document.activeElement === newRoot;
+      let stale = false,
+        stalePins = false,
+        conflict = false;
+      try {
+        view.setLayoutPins([], initial.scene.generation);
+      } catch {
+        stalePins = true;
+      }
+      view.setSelection(moved.scene.incidences[0].id, moved.scene.generation);
+      const selectionBeforeConflict = view.state.selection;
+      try {
+        view.setSelection(
+          initial.scene.incidences[0].id,
+          initial.scene.generation,
+        );
+      } catch {
+        stale = true;
+      }
+      try {
+        view.setLayoutPins(
+          [
+            {
+              ...pin,
+              position: {
+                x: initial.scene.fragments[0].box.x,
+                y: initial.scene.fragments[0].box.y,
+              },
+            },
+          ],
+          moved.scene.generation,
+        );
+      } catch {
+        conflict = true;
+      }
+      const preserved =
+        view.state.accepted === moved &&
+        document.querySelector("#a > svg") === newRoot &&
+        view.state.selection === selectionBeforeConflict;
+      root.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, clientX: 0, clientY: 0 }),
+      );
+      root.dispatchEvent(
+        new KeyboardEvent("keydown", { bubbles: true, key: "Enter" }),
+      );
+      const retiredCalls = calls;
+      const metadata = JSON.parse(
+        new DOMParser()
+          .parseFromString(view.exportSvg(), "image/svg+xml")
+          .querySelector("metadata").textContent,
+      );
+      const changed = structuredClone(input);
+      changed.groups = [];
+      changed.parents[0].label = "Same chemistry, new title";
+      // Object insertion order carries no identity authority.
+      changed.page = Object.fromEntries(Object.entries(changed.page).reverse());
+      const pending = view.replace(changed);
+      let pendingRefused = false;
+      try {
+        view.setLayoutPins([], moved.scene.generation);
+      } catch {
+        pendingRefused = true;
+      }
+      await pending;
+      const retained =
+        JSON.stringify(view.state.accepted.scene.pins) ===
+        JSON.stringify([pin]);
+      const afterCompatible = view.state.accepted;
+      const bad = structuredClone(changed);
+      bad.parents[0].molecule.context.chemicalState = "retired";
+      const failure = await view.replace(bad),
+        failureRetained = view.state.accepted === afterCompatible;
+      const automaticView = api.createInteractionSvgView(
+        document.querySelector("#b"),
+        { instanceId: "automatic-reference" },
+      );
+      await automaticView.replace(changed);
+      const automaticPosition =
+        automaticView.state.accepted.scene.fragments.find(
+          (p) => p.parentIndex === f.parentIndex,
+        ).box;
+      automaticView.dispose();
+      const reset = view.setLayoutPins([], afterCompatible.scene.generation);
+      const resetPosition = reset.scene.fragments.find(
+        (p) => p.parentIndex === f.parentIndex,
+      ).box;
+      view.setLayoutPins([pin], reset.scene.generation);
+      const newDepiction = structuredClone(changed);
+      newDepiction.parents[1].molecule.depiction.generation =
+        "changed-depiction";
+      await view.replace(newDepiction);
+      const depictionInvalidated = view.state.accepted.scene.pins.length === 0;
+      view.setLayoutPins([pin], view.state.accepted.scene.generation);
+      await view.replace(
+        diagrams.find((c) => c.id === "rings-parallel-interface-centered")
+          .input,
+      );
+      const invalidated = view.state.accepted.scene.pins.length === 0;
+      view.dispose();
+      let disposed = false;
+      try {
+        view.setLayoutPins([], 1);
+      } catch (e) {
+        disposed = e.code === "disposed";
+      }
+      return {
+        focused,
+        stale,
+        stalePins,
+        depictionInvalidated,
+        conflict,
+        preserved,
+        retiredCalls,
+        pendingRefused,
+        retained,
+        failure: failure.status,
+        failureRetained,
+        invalidated,
+        disposed,
+        sourceUnchanged:
+          JSON.stringify(moved.document) === JSON.stringify(initial.document),
+        sameDocumentGeneration:
+          moved.documentGeneration === initial.documentGeneration,
+        advanced: moved.scene.generation > initial.scene.generation,
+        resetPosition,
+        initialPosition: automaticPosition,
+        metadata,
+      };
+    });
+    for (const key of [
+      "focused",
+      "stale",
+      "stalePins",
+      "depictionInvalidated",
+      "conflict",
+      "preserved",
+      "pendingRefused",
+      "retained",
+      "failureRetained",
+      "invalidated",
+      "disposed",
+      "sourceUnchanged",
+      "sameDocumentGeneration",
+      "advanced",
+    ])
+      assert.equal(result[key], true, key);
+    assert.equal(result.failure, "failed");
+    assert.equal(result.retiredCalls, 3);
+    assert.deepEqual(result.resetPosition, result.initialPosition);
+    assert.equal(result.metadata.pins.length, 1);
+    assert.equal(result.metadata.routing.algorithm, "rectilinear-obstacles@1");
+  }));
+
+test("layout selection clearing tolerates callback reentry and independent-instance disposal", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const a = api.createInteractionSvgView(document.querySelector("#a"), {
+          instanceId: "pin-reentry-a",
+        }),
+        b = api.createInteractionSvgView(document.querySelector("#b"), {
+          instanceId: "pin-reentry-b",
+        });
+      await a.replace(diagrams[0].input);
+      await b.replace(diagrams[0].input);
+      const untouched = b.state.accepted;
+      const s = a.state.accepted.scene;
+      a.setSelection(s.incidences[0].id, s.generation);
+      let first = 0,
+        later = 0;
+      a.subscribeSelection((p) => {
+        if (p === null) {
+          first++;
+          a.setLayoutPins([], a.state.accepted.scene.generation);
+        }
+      });
+      a.subscribeSelection(() => later++);
+      a.setLayoutPins([], s.generation);
+      const reentered = first === 1 && later === 0;
+      a.dispose();
+      const isolated = b.state.accepted === untouched;
+      b.dispose();
+      return {
+        reentered,
+        isolated,
+        roots: document.querySelectorAll("[data-molsyssketcher-view]").length,
+        probes: document.querySelectorAll("[data-molsyssketcher-measurement]")
+          .length,
+      };
+    });
+    assert.deepEqual(result, {
+      reentered: true,
+      isolated: true,
+      roots: 0,
+      probes: 0,
+    });
+  }));
+
+test("gallery panel controls fix positions, survive theme/summary changes and restore automatic positions", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        ?.textContent.includes("ligand-centered"),
+    );
+    await page.getByRole("button", { name: "Move panel right" }).click();
+    await page.waitForFunction(() =>
+      document.querySelector("#status").textContent.includes("1 fixed panel"),
+    );
+    const pins = () =>
+      page.evaluate(
+        () =>
+          JSON.parse(
+            document.querySelector("#diagram > svg > metadata").textContent,
+          ).pins,
+      );
+    const fixed = await pins();
+    assert.equal(fixed.length, 1);
+    await page.click("#grouping");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#grouping").textContent ===
+        "Show group summaries",
+    );
+    assert.deepEqual(await pins(), fixed);
+    await page.selectOption("#theme", "dark");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#diagram > svg")?.style.background ===
+        "rgb(21, 32, 43)",
+    );
+    assert.deepEqual(await pins(), fixed);
+    await page.screenshot({ path: join(evidence, "pinned-ligand-dark.png") });
+    await page.click("#reset-layout");
+    assert.deepEqual(await pins(), []);
+  }));
+
 test("diagram text/export remain inert and callback disposal retires owned resources", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {
@@ -155,96 +419,135 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
       for (const c of diagrams) {
         const result = await view.replace(c.input);
         if (result.status !== "accepted") throw Error(c.id);
-        const scene = result.accepted.scene,
-          root = document.querySelector("#a > svg");
-        if (
-          root.querySelectorAll('[data-layer="native-connections"] polyline')
-            .length !== scene.incidences.length
-        )
-          throw Error("Missing native incidence");
-        const mask = root.querySelector("mask");
-        if (!mask) throw Error("Missing shared label mask");
-        const headers = [
-          ...root
-            .querySelector('[data-layer="diagram-header"]')
-            .querySelectorAll("text"),
-        ];
-        headers.forEach((node, i) => {
-          const box = node.getBBox(),
-            g = scene.header[i];
-          if (Math.abs(box.width - g.box.width) > 0.01)
-            throw Error("Header metric mismatch");
-        });
-        for (const fragment of scene.fragments) {
-          const nested = [
-            ...root.querySelector('[data-layer="molecular-fragments"]')
-              .children,
-          ].find((n) => Number(n.dataset.parentIndex) === fragment.parentIndex);
-          const matrix = nested.getScreenCTM();
-          const world = (x, y) => {
-            const p = new DOMPoint(x, y).matrixTransform(matrix);
-            return { x: p.x, y: p.y };
-          };
-          const global = (x, y) => {
-            const p = new DOMPoint(
-              x + fragment.offset.x,
-              y + fragment.offset.y,
-            ).matrixTransform(root.getScreenCTM());
-            return { x: p.x, y: p.y };
-          };
-          for (const atom of fragment.scene.atoms) {
-            const a = world(atom.position.x, atom.position.y),
-              b = global(atom.position.x, atom.position.y);
-            if (Math.hypot(a.x - b.x, a.y - b.y) > 0.01)
-              throw Error("Fragment/anchor transform differs");
+        for (const variant of ["baseline", "pinned"]) {
+          if (variant === "pinned") {
+            const initial = view.state.accepted.scene,
+              fragment = initial.fragments.find(
+                (f) =>
+                  c.input.composition.mode !== "ligand-centered" ||
+                  f.parentIndex !== c.input.composition.focusParentIndex,
+              ),
+              observation = initial.observations[0];
+            view.setLayoutPins(
+              [
+                {
+                  kind: "parent",
+                  parentIndex: fragment.parentIndex,
+                  position: {
+                    x: fragment.box.x + 1200,
+                    y: fragment.box.y - 80,
+                  },
+                },
+                ...(observation
+                  ? [
+                      {
+                        kind: "observation",
+                        occurrenceIndex: observation.occurrenceIndex,
+                        position: {
+                          x: observation.box.x - 600,
+                          y: observation.box.y + 400,
+                        },
+                      },
+                    ]
+                  : []),
+              ],
+              initial.generation,
+            );
           }
-          results.push({
-            id: `${c.id}/parent-${fragment.parentIndex}`,
-            document: c.input.parents.find(
-              (p) => p.parentIndex === fragment.parentIndex,
-            ).molecule,
-            referenceSmiles: c.references.find(
-              (r) => r.parentIndex === fragment.parentIndex,
-            ).referenceSmiles,
-            sceneAtoms: fragment.scene.atoms.map((a) => ({
-              semanticId: a.semanticId,
-              position: world(a.position.x, a.position.y),
-            })),
-            bonds: [
-              ...nested.querySelector('[data-layer="chemical-bonds"]').children,
-            ].map((group) => ({
-              semanticId: group.dataset.bondId,
-              shapes: [...group.children].map((shape) => ({
-                tag: shape.localName,
-                points:
-                  shape.localName === "line"
-                    ? [
-                        world(
-                          Number(shape.getAttribute("x1")),
-                          Number(shape.getAttribute("y1")),
-                        ),
-                        world(
-                          Number(shape.getAttribute("x2")),
-                          Number(shape.getAttribute("y2")),
-                        ),
-                      ]
-                    : shape
-                        .getAttribute("points")
-                        .split(" ")
-                        .map((p) => {
-                          const [x, y] = p.split(",").map(Number);
-                          return world(x, y);
-                        }),
-              })),
-            })),
+          const scene = view.state.accepted.scene,
+            root = document.querySelector("#a > svg");
+          if (
+            root.querySelectorAll('[data-layer="native-connections"] polyline')
+              .length !== scene.incidences.length
+          )
+            throw Error("Missing native incidence");
+          const mask = root.querySelector("mask");
+          if (!mask) throw Error("Missing shared label mask");
+          const headers = [
+            ...root
+              .querySelector('[data-layer="diagram-header"]')
+              .querySelectorAll("text"),
+          ];
+          headers.forEach((node, i) => {
+            const box = node.getBBox(),
+              g = scene.header[i];
+            if (Math.abs(box.width - g.box.width) > 0.01)
+              throw Error("Header metric mismatch");
           });
+          for (const fragment of scene.fragments) {
+            const nested = [
+              ...root.querySelector('[data-layer="molecular-fragments"]')
+                .children,
+            ].find(
+              (n) => Number(n.dataset.parentIndex) === fragment.parentIndex,
+            );
+            const matrix = nested.getScreenCTM();
+            const world = (x, y) => {
+              const p = new DOMPoint(x, y).matrixTransform(matrix);
+              return { x: p.x, y: p.y };
+            };
+            const global = (x, y) => {
+              const p = new DOMPoint(
+                x + fragment.offset.x,
+                y + fragment.offset.y,
+              ).matrixTransform(root.getScreenCTM());
+              return { x: p.x, y: p.y };
+            };
+            for (const atom of fragment.scene.atoms) {
+              const a = world(atom.position.x, atom.position.y),
+                b = global(atom.position.x, atom.position.y);
+              if (Math.hypot(a.x - b.x, a.y - b.y) > 0.01)
+                throw Error("Fragment/anchor transform differs");
+            }
+            results.push({
+              id: `${c.id}/${variant}/parent-${fragment.parentIndex}`,
+              document: c.input.parents.find(
+                (p) => p.parentIndex === fragment.parentIndex,
+              ).molecule,
+              referenceSmiles: c.references.find(
+                (r) => r.parentIndex === fragment.parentIndex,
+              ).referenceSmiles,
+              sceneAtoms: fragment.scene.atoms.map((a) => ({
+                semanticId: a.semanticId,
+                position: world(a.position.x, a.position.y),
+              })),
+              bonds: [
+                ...nested.querySelector('[data-layer="chemical-bonds"]')
+                  .children,
+              ].map((group) => ({
+                semanticId: group.dataset.bondId,
+                shapes: [...group.children].map((shape) => ({
+                  tag: shape.localName,
+                  points:
+                    shape.localName === "line"
+                      ? [
+                          world(
+                            Number(shape.getAttribute("x1")),
+                            Number(shape.getAttribute("y1")),
+                          ),
+                          world(
+                            Number(shape.getAttribute("x2")),
+                            Number(shape.getAttribute("y2")),
+                          ),
+                        ]
+                      : shape
+                          .getAttribute("points")
+                          .split(" ")
+                          .map((p) => {
+                            const [x, y] = p.split(",").map(Number);
+                            return world(x, y);
+                          }),
+                })),
+              })),
+            });
+          }
         }
       }
       view.dispose();
       return results;
     });
     drawings.push(...received);
-    assert.equal(received.length, 26);
+    assert.equal(received.length, 52);
   }));
 
 test("native roles, repeated mediators and chemical atoms are inspectable after CSS resize", async () =>

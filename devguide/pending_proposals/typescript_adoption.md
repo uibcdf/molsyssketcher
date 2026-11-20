@@ -63,3 +63,12 @@ applicable native checks and exact-source immutable caller CI. Keep this report
 and issue partial until the original component Conda archive/profile, installed
 visual consumers, resource/host/platform and public-delivery criteria are received
 or explicitly dispositioned by their owners. Preserve both independent product gates.
+
+## Forgejo continuation — 2026-11-20
+
+The historical GitHub issue identity above is preserved. Its imported current
+owner is [Forgejo issue #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
+The reconciliation preserves policy-v1.6.0, eight synchronized guide copies,
+compiler-AST guard receiving and the generated lifecycle alongside the recovered
+I2.3 runtime. Forgejo URL support is a bounded component adaptation pending the
+shared reporting follow-up in MolSysSuite #108, not a change to canonical guides.

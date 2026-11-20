@@ -5,6 +5,12 @@ IMPLEMENTATION_PLAN.md before changing the project plan. Consult the
 [canonical MolSysSuite guide](https://github.com/uibcdf/molsyssuite/blob/main/MOLSYSSUITE_GUIDE.md)
 for shared ownership, reporting and admission rules.
 
+The maintainer resumed local/Forgejo work on 2026-11-20. Follow CHECKPOINT.md
+and the MolI Git operations guide in `../MolI-git`. GitHub remains unavailable:
+do not contact it or mirror there. Use full Forgejo URLs for new internal work,
+preserve imported GitHub identities and recover inaccessible LMMV records later.
+The active Conda environment is `MolI_dev@3.14`; preserve both shared prefixes.
+
 Keep repository prose in English. Preserve the distinction between agreed
 direction, proposed contracts, implementation and executed validation.
 Update the task ledger and checkpoint together when progress changes.

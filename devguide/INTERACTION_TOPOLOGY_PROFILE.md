@@ -152,3 +152,9 @@ both modes; complete positioned diagram grammar,
 specialist graphical grammar, broad visual membership/hits, complex/interface
 corpora and browser/Qt host receiving remain pending. No primary-view delivery
 gate is completed by this topology.
+
+The positioned composition and graphical membership that followed this topology
+increment are documented in [INTERACTION_SVG_PROFILE.md](INTERACTION_SVG_PROFILE.md)
+and [INTERACTION_LAYOUT_PROFILE.md](INTERACTION_LAYOUT_PROFILE.md). Earlier counts
+and pending statements above retain their original receiving scope. The
+[current checkpoint](CHECKPOINT.md) owns restart state and the GitHub-only access pause.

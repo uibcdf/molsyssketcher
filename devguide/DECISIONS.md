@@ -2,7 +2,9 @@
 
 Recorded: 2026-11-14. These entries describe maintainer-agreed project direction
 and provisional engineering choices. Implementation and qualification stay in
-the task ledger.
+the task ledger. Dated decision rows preserve the rationale and remaining scope
+at the original increment; use [CHECKPOINT.md](CHECKPOINT.md) for current progress
+and the maintainer-requested pause.
 
 | ID | State | Decision and rationale | Reassessment |
 | --- | --- | --- | --- |
@@ -34,6 +36,7 @@ the task ledger.
 | D26 | bounded implementation, 2026-11-15 | Receive unchanged bounded MolSysMT native pages with caller-declared exact parent/source mappings; preserve producer separately from reader and verify explicit physical records in Python while TypeScript retains them opaquely | Component #7 and MOLSYSMT_INTERACTIONS_PROFILE.md; supported browser record reader is PyUnitWizard #159, diagram/transport receiving remains pending |
 | D27 | bounded implementation, 2026-11-15 | Represent each native occurrence as an ordered role-bearing hyperedge; explicit whole-participant groups retain reversible constituents/images and exact context without merging observations or inferring chemical equivalence | Component #9 and INTERACTION_TOPOLOGY_PROFILE.md; positioned diagrams, graphical membership and full host receiving remain pending |
 | D28 | bounded implementation, 2026-11-15 | Receive one atomic native-page/prepared-parent bundle; translate fixed chemical scenes into explicit two-mode lanes and retain complete role/constituent incidence inspection with nonphysical schematic geometry | Component #10 and INTERACTION_SVG_PROFILE.md; collision-aware routing, specialist/quantitative grammar, live invalidation and full host receiving remain pending |
+| D29 | bounded implementation, 2026-11-15 | Keep whole-panel pins separate from scientific documents; deterministic rectilinear routes avoid foreign panels, conflicting positions refuse atomically, and only exact scientific/depiction contexts retain pins | INTERACTION_LAYOUT_PROFILE.md; route separation, solver comparison, broader continuity and dense/performance receiving remain pending |
 
 ## Consequences
 

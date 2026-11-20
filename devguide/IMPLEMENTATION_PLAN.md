@@ -1,6 +1,10 @@
 # Living implementation plan
 
-Updated: 2026-11-16. Current milestone: first supplied ligand-centered/interface-centered SVG composition.
+Updated: 2026-11-20. Last implemented milestone: bounded obstacle routing and
+exact-context interaction panel pins. The maintainer resumed local/Forgejo work;
+GitHub access and mirroring remain paused. The [checkpoint](CHECKPOINT.md) records
+integration of the three legacy commits with the newer TypeScript policy and
+issue migration. Task states remain unchanged by clone reconciliation.
 
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both
@@ -56,13 +60,13 @@ P6 is the final production capability.
 
 Review the official starter/profile without inventing an unused Python package
 for a TypeScript-first component. Published registration and engineering adoption
-remain independent of the local product decision and full delivery qualification.
+are preserved; original artifact/profile and full product receiving remain pending.
 
 ## P1 — Shared documents and scientific boundaries (partial)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P1.1 | partial | Supplied molecular projections retain original text, stable local/provider/display maps and monotonic replacement generations; draft/edit/undo behavior remains pending |
+| P1.1 | partial | Supplied molecular projections retain original text, stable local/provider/display maps and monotonic replacement generations; production draft/edit/undo behavior remains pending |
 | P1.2 | partial | Real bounded RDKit Python source adapter has lazy dependency/argument/catalog controls and a finite capability inventory; production host/transport and distributed adapter receiving remain pending |
 | P1.3 | partial | Native SMILES interpretation, generated 2D preparation, exact maps and retained input feed TypeScript; MOL/SMILES references round-trip for 12 controls. General format/export APIs and broader operation scope remain pending |
 | P1.4 | partial | One replacement destination has request intent, one running/one newest queued call, honest cancellation occupancy and stale/disposal rejection; independent destinations, undo and selected-provider size/time/service receiving remain pending |
@@ -103,9 +107,9 @@ without modifying its original declaration.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I1.1 | partial | Exact multi-parent/reference documents and first native ionic page projection exist; complete two-mode visual document remains pending |
+| I1.1 | partial | Exact multi-parent/reference documents, native pages and atomic supplied two-mode diagram bundles exist; full production document/host/native-profile receiving remains pending |
 | I1.2 | partial | Bounded real MolSysMT ionic/pi-pi/hydrogen-bond/water-path source profiles retain native method/profile, producer, analysis-local identifiers, roles and Python-verified quantity records; production host/transport and browser quantity receiving remain pending |
-| I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams, graphical maps/hits and complex/interface receiving remain pending |
+| I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams and exact graphical maps/hits now execute under I2; real complex/interface and full host/scientific receiving remain pending |
 | I1.4 | partial | Native single-frame pages distinguish evaluated-empty, unevaluated and partial scope with bounded copies; broader filters and native failure/missing profiles remain pending |
 | I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute; live external parent invalidation remains pending |
 | I1.6 | partial | Public exact supplied diagram/inspection contract receives nine native mapped controls, export context and real-browser role/atom picks; full host/native profile qualification remains pending |
@@ -119,7 +123,7 @@ with no new detector or competing interactions codec.
 | --- | --- | --- |
 | I2.1 | partial | First measured ligand-centered SVG fixes the prepared focus geometry and retains complete typed native participant anchors; real ligand complexes and full interaction grammar remain pending |
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
-| I2.3 | partial | Deterministic bounded fixed-fragment lanes and measured native role cards execute; collision-aware routing, pins, stable updates, solver comparison and accepted budgets remain pending |
+| I2.3 | partial | Deterministic fixed-fragment lanes, obstacle-aware routes, atomic panel pins and same-scientific-context retention execute; crossings/separation, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
 | I2.5 | todo | Residue/feature summaries and reversible chemical detail/grouping; explicit dense-interface presentation policy |
 | I2.6 | partial | Pointer/keyboard native selection, chemical hits, explicit group summaries and coherent resize execute; full filtering, chemical-detail expansion and navigation remain pending |
@@ -252,7 +256,10 @@ The original guide had 35 microsteps. The first conceptual review recorded
 unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 31 new tasks, one documentation completion and 30 pending implementation items.
 
-The next receiving is the remaining P0.4/P0.6 decisions and actual provider/scene
-work from the partial P1 foundation, with both views in scope. Preserve task IDs
-and record acceptance changes explicitly. Update the ledger, checkpoint,
-decisions and receipts together; no scope revision implies executed runtime work.
+The recovered finite I2.3 increment retains its local controls and both commit
+histories. Continue route separation/crossing and dense-policy receiving after
+the integration receipt, keeping P0.4/P0.6, richer scientific/host profiles and
+both primary gates visible pending. Use Forgejo for new owning issues; preserve
+historical GitHub identities and their unresolved recovery queue. Update ledger,
+checkpoint, decisions and receipts together; no migration implies new scientific
+acceptance, hosted CI or a public release.

@@ -14,8 +14,15 @@ OPEN_STATUSES = ("active", "partial", "blocked", "open")
 CLOSED_STATUSES = ("resolved", "withdrawn", "superseded")
 VERIFICATIONS = {"reproduced", "measured", "inspected", "upstream", "asserted"}
 SEVERITIES = {"critical", "high", "medium", "low"}
-OWN_ISSUE = re.compile(rf"^{re.escape(REPOSITORY)}#[1-9]\d*$")
-ISSUE = re.compile(r"^[\w.-]+/[\w.-]+#[1-9]\d*$")
+FORGEJO_REPOSITORY = "https://git.uibcdf.org/MolI/molsyssketcher"
+OWN_ISSUE = re.compile(
+    rf"^(?:{re.escape(REPOSITORY)}#[1-9]\d*|"
+    rf"{re.escape(FORGEJO_REPOSITORY)}/issues/[1-9]\d*)$"
+)
+ISSUE = re.compile(
+    r"^(?:[\w.-]+/[\w.-]+#[1-9]\d*|"
+    r"https://git\.uibcdf\.org/[\w.-]+/[\w.-]+/issues/[1-9]\d*)$"
+)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCATIONS = (
     ("pending_bugs", "bug", False),
@@ -85,7 +92,9 @@ def validate_report(report: Report) -> list[str]:
         if not fields.get(key)
     ]
     if not OWN_ISSUE.fullmatch(str(fields.get("issue", ""))):
-        errors.append(f"{prefix}: issue must be {REPOSITORY}#<positive integer>")
+        errors.append(
+            f"{prefix}: issue must identify this repository in Forgejo or historical {REPOSITORY}#<positive integer>"
+        )
     if not DATE.fullmatch(str(fields.get("opened", ""))):
         errors.append(f"{prefix}: opened must be an ISO date")
 
@@ -130,9 +139,7 @@ def validate_report(report: Report) -> list[str]:
             check=False,
         )
         if result.returncode:
-            errors.append(
-                f"{prefix}: Node guard does not resolve to a static node:test module"
-            )
+            errors.append(f"{prefix}: Node guard does not resolve to a static node:test module")
     if fields.get("normative") and not (ROOT / str(fields["normative"])).is_file():
         errors.append(f"{prefix}: normative document is missing")
     return errors

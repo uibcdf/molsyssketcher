@@ -5,9 +5,12 @@ and native interaction-result projection are distinct adapter roles.
 A saved native-result reader does not activate a detector just to display
 its observations. Product centrality does not require every backend at startup.
 
-Status: provider requirements plus a bounded implemented
-[RDKit source-development route](RDKIT_PROVIDER.md). The web runtime loads no
-engine implicitly; production adapters and native interaction receiving remain pending.
+Status: provider requirements plus bounded implemented
+[RDKit preparation](RDKIT_PROVIDER.md) and [native MolSysMT interaction](MOLSYSMT_INTERACTIONS_PROFILE.md)
+source-development routes, including compound/mediated topology and supplied
+SVG composition. The web runtime loads no engine implicitly. Production adapters,
+broader scientific profiles and real host receiving remain pending. See the
+[checkpoint](CHECKPOINT.md) for exact executed scope and the GitHub-only access pause.
 
 ## Provider role
 

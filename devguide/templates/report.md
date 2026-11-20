@@ -1,6 +1,6 @@
 ---
 summary: One line describing the independently closable theme.
-issue: uibcdf/molsyssketcher#1
+issue: https://git.uibcdf.org/MolI/molsyssketcher/issues/2
 status: open
 opened: 2026-01-01
 closed:

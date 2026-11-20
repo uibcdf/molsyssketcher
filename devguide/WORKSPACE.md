@@ -1,11 +1,14 @@
 # Local source and tool map
 
-Locations supplied by the maintainer and verified on 2026-11-15. Relative paths
-below start at the MolSysSketcher repository root. These are development sources,
+The active workspace since 2026-11-20 is `repos@MolI/molsyssketcher`, using the
+maintainer-selected `MolI_dev@3.14` environment. The old
+`../../repos@uibcdf/molsyssketcher` clone is a preserved integration input, not the
+working origin. Relative paths below start at this repository root. These are development sources,
 not implicit runtime dependencies or supported public installation routes.
 
 | Local source | Use |
 | --- | --- |
+| `../MolI-git` | Canonical Forgejo operations, internal destinations and account-recovery procedure |
 | `../molsysmt` | Molecular interoperability, supported chemistry and owner-native interaction results |
 | `../molsysviewer` | Separate 3D view, current-model correspondence and host integration |
 | `$HOME/repos@others/rdkit` | Chemical provider and prepared-depiction reference |
@@ -16,10 +19,12 @@ not implicit runtime dependencies or supported public installation routes.
 | `../bindingmt` | Binding-specific analysis and characterization |
 | `../topomt` | Pocket/topography and physical projection context |
 | `../peptidemt` | Peptide-specific chemical/detail workflows |
-| `../molsyssuite` | Canonical governance, admission, reusable tooling and guide synchronization |
+| `../MolSysSuite` | Canonical governance, admission, reusable tooling and guide synchronization |
 
-The local RDKit, SmilesDrawer and Ketcher heads match the commits in the dated
-conceptual review. Inspect the actual source state before a new experiment.
+At the dated source review, the local RDKit, SmilesDrawer and Ketcher heads
+matched its recorded commits. These sibling states were not freshly audited for
+the pause handoff. Inspect actual local state before a new experiment after
+resumption; do not change siblings/shared environments for checkpoint upkeep.
 No third-party implementation was copied into this first increment.
 
 ## Required support boundaries
@@ -39,12 +44,26 @@ exists. Read their canonical `standards/*_GUIDE.md` before integration:
 The shipped web foundation is TypeScript. The separate RDKit source-development
 adapter now uses ArgDigest, DepDigest and SMonitor plus pytest-receptor; local
 controlled source versions and hosted installed SDK receiving are recorded
-separately. PyUnitWizard host-policy preservation is tested; drawing coordinates
-are nonphysical, so quantity conversion is not applicable yet. No manufactured
-Python distribution or extra web runtime dependency is introduced. TypeScript
-will consume explicit serialized quantities and diagnostics from actual host
-boundaries. Native Node/browser tests retain their selected tools.
+separately. The native MolSysMT source boundary now uses public PyUnitWizard
+records with explicit Python field/unit verification and nondefault host-policy
+controls. Drawing coordinates remain nonphysical and need no quantity conversion.
+TypeScript retains physical records opaquely pending the supported browser route
+under PyUnitWizard #159. No manufactured Python distribution or extra web runtime
+dependency is introduced. Native Node/browser tests retain their selected tools.
+See the [checkpoint](CHECKPOINT.md) for exact source/runtime/native-build identities.
 
 Preserve sibling checkouts, shared environments and human work. Consult owning
 instructions and supported APIs before proposing a provider change. Record exact
 versions and source/artifact scope for each executed integration experiment.
+
+## Environment and local dependency continuity
+
+Tool sessions may inherit the old Conda prefix despite the caller's shell.
+Activate `MolI_dev@3.14` explicitly and verify `sys.prefix`, interpreter/tool
+versions and actual scientific/support import origins. Do not replace a shared
+environment or copy its native binaries into this clone. This ESM component has
+no Python distribution/import facade; `src/` builds to `dist/` and uses the
+repository-local npm dependencies. The 705 dependency entries copied from the
+legacy clone match the identical npm lock and were individually verified.
+Regenerate `dist/` and `.experiment/`; exclude old bytecode and test/lint caches.
+Details are recorded in the [migration receipt](evidence/forgejo_integration_20261120.json).

@@ -80,8 +80,10 @@ native occurrences and 48 participant incidences**. Canvas extents are at most
 16384 drawing units per axis. The existing native page/JSON bounds also apply.
 Over-budget input refuses; the host must explicitly query a smaller page.
 These bounds are not accepted responsiveness or dense-interface budgets.
-The reproducible baseline does not promise collision-free routing, user pins,
-continuity across changed contexts or an optimized force/constraint solver.
+The [bounded layout extension](INTERACTION_LAYOUT_PROFILE.md) adds foreign-panel
+obstacle routing and user pins without changing the supplied scientific bundle.
+Edge crossings/separation, continuity across changed scientific contexts and an
+optimized force/constraint solver remain pending.
 
 ## Mounted view and inspection
 
@@ -168,6 +170,6 @@ retained for 14 days. Exact candidate runs and artifacts are recorded in issue
 runtime/binary identity, commands and limits separately.
 
 I1.5/I1.6 and I2.1–I2.4/I2.6 are partial. Real complex/interface receiving,
-graphical specialist/quantitative grammar, routing/pins, dense policy, live
+graphical specialist/quantitative grammar, richer routing/dense policy, live
 parent invalidation, browser/Qt/3D host transport and every primary-view delivery
 gate retain their remaining acceptance.

@@ -11,7 +11,11 @@ Interaction View consumes original/native references and depiction fragments;
 it does not depend on an existing visible Molecular View. Selection retains
 exact source/model/analysis generation and participant membership.
 
-Status: target contracts; no consumer has received this component yet.
+Status: finite host-neutral molecular/interaction SVG APIs and an independent
+offline packed-module consumer are received locally. The broader contracts below
+remain targets: no Sabueso product journey, Qt host, current-model 3D pair or public
+installed-artifact profile has been qualified. See [CHECKPOINT.md](CHECKPOINT.md)
+for the current surfaces, evidence and maintainer-requested pause.
 
 ## Host-neutral web surface
 

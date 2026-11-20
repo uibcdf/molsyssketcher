@@ -114,7 +114,10 @@ npm run corpus:check
 npm run check
 ```
 
-The current controls are 40 Python tests and 23 Node tests. They receive actual
+The original #2 increment received 40 Python tests and 23 Node tests. Later
+P2.5 controls extend the preparation/editor Python selector to 44; other Node,
+interaction and browser counts are recorded in the [current checkpoint](CHECKPOINT.md).
+These original preparation controls receive actual
 native preparation, its admitted chemical round trips, exact mappings and JSON
 handoff into the built TypeScript boundary. They do not qualify another RDKit
 version, a published companion/Conda archive, an own SVG renderer, actual browser/

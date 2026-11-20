@@ -6,8 +6,11 @@ Published policy-v1.6.0 registers this component and provides its immutable nati
 TypeScript engineering gate. Component #8 receives actual adoption and the remaining
 original artifact/profile acceptance; suite #199 owns the shared contract.
 
-Use `uibcdf/molsyssketcher#<number>` for component work and provider repositories
-for provider behavior. Every queued or archived report has a local owning issue.
+Use the [Forgejo tracker](https://git.uibcdf.org/MolI/molsyssketcher/issues) for
+new internal component work and the owning provider tracker for provider behavior.
+New report metadata uses the full `https://git.uibcdf.org/MolI/molsyssketcher/issues/N`
+URL. Historical `uibcdf/molsyssketcher#N` references retain their GitHub identity;
+do not rewrite their numbers to Forgejo. See [ISSUE_TRACKING.md](ISSUE_TRACKING.md). Every queued or archived report has a local owning issue.
 An incoming issue or a maintained plan need not acquire a queued report.
 Open the owning issue before adding a report from `templates/report.md`.
 Open bugs live in `pending_bugs/`, proposals in `pending_proposals/` and all
@@ -33,6 +36,22 @@ The maintainer authorizes issue publication in UIBCDF repositories and direct
 commits/pushes to this component. Third-party issue publication requires prior
 explicit permission and confirmation for its destination and concrete content.
 Package publication and cross-owner source changes retain separate authorization.
+
+## Git service and environment
+
+The maintainer resumed local/Forgejo development on 2026-11-20 under the
+[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
+GitHub access, account probes and mirroring remain paused. Use `fj` for everyday
+Forgejo issues/PRs, explicit-host API calls for automation, and verify origin's
+push URL before delivery. The active environment is `MolI_dev@3.14`.
+
+The generated TypeScript report validator/index originally accepted GitHub
+shorthand only. This component's bounded adaptation also receives exact own
+Forgejo issue URLs and cross-repository Forgejo dependencies without relabeling
+historical reports. Its controls are `devtools/tests/test_devguide_reports.py`;
+central adoption is tracked in [MolSysSuite #108](https://git.uibcdf.org/MolI/MolSysSuite/issues/108).
+The historical checkpoint receives lifecycle metadata under the
+[integration issue](https://git.uibcdf.org/MolI/molsyssketcher/issues/2).
 
 ## Executable selectors
 
@@ -111,3 +130,9 @@ Run `npm run build` and `node --test --test-isolation=none <module>` for actual
 execution; static addressability never proves relevance or scientific validity.
 Administrative Python/index tooling calls this resolver after npm ci, offline.
 It is not shipped or installed as a Python package or scientific runtime.
+The bounded interaction-layout selector is `tests/interaction-layout.test.mjs`.
+The same browser selector now renders both automatic and pinned presentations;
+the native drawing oracle requires every presentation ID. See the
+[layout profile](INTERACTION_LAYOUT_PROFILE.md). GitHub 403/account suspension
+is recorded as a delivery limitation in the current receipt, not a passing
+hosted run or an implicit implementation issue number.

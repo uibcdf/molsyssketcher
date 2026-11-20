@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-15",
+  "timezone": "America/Mexico_City",
+  "purpose": "Durable local evidence for the maintainer-requested pause. No origin/GitHub interaction was made while preparing this checkpoint.",
+  "pause": {
+    "authority": "Maintainer explicitly paused implementation until GitHub account suspension is resolved; requested a local checkpoint and no origin operations.",
+    "status": "paused",
+    "resume": "Wait for the maintainer to resume work after resolution; do not poll or probe remote access during the pause."
+  },
+  "source": {
+    "branch": "main",
+    "headBeforeCheckpoint": "38d13e70f0bff5e6c1e9fde2a60124302e6f36f9",
+    "implementationCommit": "d23556979ae889d2d6d5de9cbd2637a27b5dab5a",
+    "cachedOriginMain": "a769a740acb27bb6306fb41ef0dfe5d6b20399df",
+    "unpublishedCommitsBeforeCheckpoint": 2,
+    "checkpointIdentity": "The commit containing this manifest; final local git log is authoritative. The cached origin ref was not refreshed."
+  },
+  "previousHostedReceiving": {
+    "head": "a769a740acb27bb6306fb41ef0dfe5d6b20399df",
+    "run": 43799616525,
+    "attempt": 2,
+    "conclusion": "success, all three jobs, as previously observed before suspension",
+    "url": "https://github.com/uibcdf/molsyssketcher/actions/runs/43799616525",
+    "qualifiesLocalPins": false,
+    "networkRecheckedDuringPause": false
+  },
+  "archives": [
+    {
+      "path": "local-browser-evidence.zip",
+      "scope": "Actual local Chrome 157 browser evidence for the I2.3 runtime: 52 interaction fragment drawings, 12 molecular drawings, metadata and figures. The later strengthened atomic control was separately received; its empty drawing output is intentionally excluded.",
+      "sha256": "57f93244eb6de73accdc512767e155d178374148650fb39c4bb1a6744fc4affb",
+      "bytes": 957305,
+      "entries": [
+        {
+          "path": "interactions/browser.json",
+          "bytes": 103,
+          "sha256": "1a5a8d8af0004f82f232aa88401b46c7da6944d6eaf1aa06cdd7e569e4796a98"
+        },
+        {
+          "path": "interactions/drawings.json",
+          "bytes": 418297,
+          "sha256": "89f3309edde3555f143f68b23a60d66aeaef5d58db6b9c8fc30fce3969415e7d"
+        },
+        {
+          "path": "interactions/interface-dark.png",
+          "bytes": 72910,
+          "sha256": "83433c69322c3107b8d9d6db6ae83adb29e24187b148061cc0bbd6bb270f69aa"
+        },
+        {
+          "path": "interactions/interface-light.png",
+          "bytes": 72372,
+          "sha256": "e07b004d6ef829a5076d9119bf5c13a3671c755b34e9e8d896cc71fb86fd2a7a"
+        },
+        {
+          "path": "interactions/ligand-dark.png",
+          "bytes": 75177,
+          "sha256": "d40657adf8b6432728ece0fb65ef7178b3f074b0ff3249109404e11bb74fef18"
+        },
+        {
+          "path": "interactions/ligand-light.png",
+          "bytes": 74582,
+          "sha256": "b8dcde421c6e56d8cc94d6b4797d85439204dd49d004107777e6dd9788ea4f53"
+        },
+        {
+          "path": "interactions/pinned-ligand-dark.png",
+          "bytes": 122027,
+          "sha256": "f30371e9a71165a18c3a2dc54a307f4a358d801c77c2080c4cd2312878a89cb6"
+        },
+        {
+          "path": "molecular/browser.json",
+          "bytes": 151,
+          "sha256": "192f1ff312737569c908cc8e5f503ce2be2705cbfd921c8287f40181416484db"
+        },
+        {
+          "path": "molecular/drawings.json",
+          "bytes": 202364,
+          "sha256": "34cd64df68dd578fc033c200ad7fba17bb6c8ca6b5266c9665adaa29a1b210a4"
+        },
+        {
+          "path": "molecular/editor-experiment.png",
+          "bytes": 118941,
+          "sha256": "51c307d92259334826063a6a30829666f74a02fa528496a531ed24b6461b97c4"
+        },
+        {
+          "path": "molecular/editor-receipts.json",
+          "bytes": 192,
+          "sha256": "e2a7273d0fa75f8c653f7884adf6b52fe1804e072a7925b774fa6d652ae0e1ce"
+        },
+        {
+          "path": "molecular/gallery-dark.png",
+          "bytes": 228986,
+          "sha256": "65dac1c3934c1b1a04456ec223585a7bc149c6e749ab0d39da7f431f0c6ee906"
+        },
+        {
+          "path": "molecular/gallery-light.png",
+          "bytes": 227062,
+          "sha256": "dab2a67ab75bff53bb4f1fb6ddef65efbbf7e6a80a6077313413c60ab65678fa"
+        },
+        {
+          "path": "molecular/navigation.png",
+          "bytes": 16734,
+          "sha256": "206609ea761269461b8ada7cbd3f0cedf844b4032a8ac51e9c18444ac59d7d9d"
+        }
+      ]
+    },
+    {
+      "path": "previous-ci-native-evidence.zip",
+      "scope": "Previously downloaded native evidence for a769a740acb27bb6306fb41ef0dfe5d6b20399df, run 43799616525 attempt 2; nine fresh native diagram cases and 26 pre-pin DOM drawings. Locally reconstructed ZIP, not the original GitHub artifact ZIP.",
+      "sha256": "b0add15531425a661b9407940ef12ec031c37d0e2f3db93153312925edeb6072",
+      "bytes": 352940,
+      "entries": [
+        {
+          "path": "diagram-pages.json",
+          "bytes": 464612,
+          "sha256": "41ceac3307d5a5d63117c0d936822cd4b6f78a97ff81817c232d2a79ddb31392"
+        },
+        {
+          "path": "native-pages.json",
+          "bytes": 77829,
+          "sha256": "b8638f6e2e465427f55d1fec4f746e10b286a5fb7cff39f87e25caa53c222993"
+        },
+        {
+          "path": "origin.json",
+          "bytes": 1845,
+          "sha256": "549ad695792002b3926296d3719aa25b32b7faa53e1e35f1b3692cb5b5d48b32"
+        },
+        {
+          "path": "participant-pages.json",
+          "bytes": 215898,
+          "sha256": "1a7a72b9e4cba375cac2a34fd9bbf3e860f8e086280b8dd3cb410b8996749823"
+        },
+        {
+          "path": "svg/browser.json",
+          "bytes": 102,
+          "sha256": "8945d79a94a149e29b15a4613ac8ef506783cc5bad747db8c8b4ecdf0b944cee"
+        },
+        {
+          "path": "svg/drawings.json",
+          "bytes": 208886,
+          "sha256": "b9e1114a418f1ea1997692d5c3417f163d835b3ae4e59a19b2663f2749eb816d"
+        },
+        {
+          "path": "svg/interface-dark.png",
+          "bytes": 80286,
+          "sha256": "90966ab735c8bb7d0580114fc6b30b7436c3ac93d90846673f4fec2b282c25b7"
+        },
+        {
+          "path": "svg/interface-light.png",
+          "bytes": 79677,
+          "sha256": "8b86f07e9856e2e06bbc793e8097b5b4215a17a2cd9dc66e1bc3c08ac2354e07"
+        },
+        {
+          "path": "svg/ligand-dark.png",
+          "bytes": 75677,
+          "sha256": "2796989e4b1f71450ba41552d29b68f886bd8d21493704fdf81601b241ac5ab5"
+        },
+        {
+          "path": "svg/ligand-light.png",
+          "bytes": 75158,
+          "sha256": "5d69c9b85d6a50b242d82776bb45da94912861ebfa858ecaa78a1080c8d92f16"
+        }
+      ]
+    }
+  ],
+  "qualification": "Captured files retain the original analytical/source/browser scope. ZIP SHA256 authenticates this retained local snapshot, not original GitHub ZIP identity or a public install. Earlier dated receipts remain unchanged.",
+  "checkpointChecks": {
+    "status": "passed locally; no origin/GitHub interaction",
+    "documentation": "node devtools/check-docs.mjs passed: 38 Markdown files, local links/anchors, 69 unique tasks; 7 done, 29 partial, 33 todo",
+    "formatting": "prettier --check AGENTS.md README.md passed; devguide prose uses its own local link/whitespace profile",
+    "whitespace": "git diff --check passed",
+    "ledger": "Every microstep ID/status matches pre-handoff 38d13e7; no task completion or acceptance promoted",
+    "scope": "No changes to src/, tests/, devtools/, .github/, package.json or package-lock.json; existing dated receipt JSON files unchanged",
+    "archives": "Both archive sizes/SHA256, ordered member inventories, CRC and all 24 original member sizes/SHA256 verified; temporary extraction removed",
+    "retainedDrawingReaders": "Established RDKit readers passed on extracted local 52 interaction drawings, 12 molecular drawings + 4 reflection controls, and 26 legacy CI drawings. These are artifact-readback checks, not fresh provider/browser runs.",
+    "codeTests": "Previously received implementation checks remain in ../interaction_layout_20261115.json. No code change, new browser run, full regression, remote probe or hosted run was performed for this documentation-only checkpoint.",
+    "commit": "Commit containing this manifest is the local pause handoff identity; final git status/log determines unpublished commit count."
+  }
+}

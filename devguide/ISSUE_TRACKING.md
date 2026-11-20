@@ -40,3 +40,13 @@ Verify authorship and availability when the source becomes accessible.
 Append recovered comments to the mapped thread using their original IDs and
 provenance. Extend the table with the source ID and Forgejo number when a
 missing issue is recovered.
+
+## Forgejo-native continuation — 2026-11-20
+
+[Internal #2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2) owns integration
+of three unpublished legacy commits with the newer suite policy/issue-migration
+history and transfer of useful local development state. This is a new Forgejo
+identity, not a recovered GitHub issue or a replacement for inaccessible #1–#10.
+The original export/missing-record table remains unchanged. GitHub was not
+queried during reconciliation; inaccessible LMMV issues/PRs/comments retain their
+pending recovery until account access is restored. New work continues in Forgejo.

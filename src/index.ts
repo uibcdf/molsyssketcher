@@ -108,3 +108,5 @@ export type {
   InteractionTopology,
   InteractionTopologyPick,
 } from "./interaction-topology.js";
+
+export type { InteractionDiagramPin } from "./interaction-layout.js";
