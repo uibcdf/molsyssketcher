@@ -48,6 +48,13 @@ Neither historical result qualifies the reconciled head's hosted CI. No GitHub
 request or new hosted run is part of this integration. Forgejo source delivery,
 local validation and future CI infrastructure remain separate facts.
 
+The integration merge `ce6d41ee4c341c9aaa664180c0c2d4a30d66d383` was pushed
+successfully to Forgejo and read back from `refs/heads/main`. Its two parents are
+the original Forgejo and legacy heads above. The documentation-only closing
+receipt is delivered afterward; the exact final main SHA is recorded in
+[Forgejo #2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2). No GitHub access
+or hosted CI claim is involved.
+
 ## Product decisions and actual readiness
 
 MolSysSketcher has two equally important primary capabilities: Molecular View
