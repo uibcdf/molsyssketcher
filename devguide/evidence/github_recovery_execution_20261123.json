@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "scope": "Selected maintainer-authorized partial offline history recovery into the three owning private Forgejo repositories",
+  "sourceBaseHead": "da42bf49274f50d2509e3a1e99d005d868ee473c",
+  "ownerCoordination": "https://git.uibcdf.org/MolI/MolI-git/issues/3",
+  "authorization": "Maintainer explicitly requested execution and new Forgejo issues for the complete or partial recoverable histories. The selected source-6 historical dossier is separate from its operational continuation, following that latest direction.",
+  "operationProfile": {
+    "route": "One-off operator session through the direct Forgejo API under the MolI-git runbook; no reusable toolkit installed in this component",
+    "host": "https://git.uibcdf.org",
+    "schema": "Live instance swagger inspected before writes",
+    "identity": "Visible Original source URL is the provisional issue key; native GitHub global issue IDs remain null; known numeric comment markers retained",
+    "credentials": "Existing operator token read in-process; never printed, captured in receipts or embedded in command arguments",
+    "mutations": "Serialized; exact readback and before/after complete inventories; unknown acknowledgements stop without blind retry",
+    "unexecutedReceiving": "Generic owner SDK/schema adoption and later canonical source-ID reconciliation remain separate work"
+  },
+  "counts": {
+    "newHistoricalIssues": 11,
+    "originalCreationBodies": 9,
+    "commentFragmentRootDossiers": 2,
+    "copiedHistoricalComments": 23,
+    "historicalClosedSnapshots": 8,
+    "openRecoveryDossiers": 3,
+    "existingSource8ImportPreserved": true,
+    "newCuratorNoticesInRecoveredAndContinuationThreads": 3
+  },
+  "records": [
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/5",
+      "destinationNumber": 5,
+      "destinationId": 1980,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "5ad0ce529a14a41e17def4a840020c8ee171a5243bff8d408f7f331c960cb172",
+      "bodySha256": "b880082531981ce482804f80c5c20aed79919722763c95c5e317b11235ed61c5",
+      "sourceBodySha256": "b81b9ab2435791645c907697c6b7cc79a1bcfe82827f08cc93f659dad49d2f68",
+      "comments": [
+        {
+          "sourceId": 6897928133,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/2#issuecomment-6897928133",
+          "destinationId": 8773,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/5#issuecomment-8773",
+          "sourceTextSha256": "ec0320595c382b19be6ffac6226cc45dba3af939f54150f6d1c8d8452e5ed33d",
+          "bodySha256": "fcc5acc1bf3a64cef6d955b9464a8721baa7382525e6a9acdb3e5eb5df6cb8cd",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/6",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/6",
+      "destinationNumber": 6,
+      "destinationId": 1981,
+      "state": "open",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "48d3e9dc187fc4034b51f6269f6de5b03a194edd85bb2e71dbee570386976493",
+      "bodySha256": "1ee092788bad5340531812d71ec875fea8b60a21900343a43d98029d03d12a73",
+      "sourceBodySha256": null,
+      "comments": [
+        {
+          "sourceId": 6904825747,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/6#issuecomment-6904825747",
+          "destinationId": 8776,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/6#issuecomment-8776",
+          "sourceTextSha256": "3bdd172e8dca3b8ebfbf5ad4663d69d726bcb47cf80bd4976339b67218d39aa7",
+          "bodySha256": "93c9332b30edb121c6e7fd047a34424b85156a3a2ec9383ec00dce8355f2e944",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6905641708,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/6#issuecomment-6905641708",
+          "destinationId": 8777,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/6#issuecomment-8777",
+          "sourceTextSha256": "36a9ef0fb31ad069bfba5fb94b3b29377c6ae4c4e23ca29550205eb767fd9547",
+          "bodySha256": "5e74a2f653818e31893a8725026ad83b29830dd490540e8ff4c6a8b4ce9a8257",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6906817689,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/6#issuecomment-6906817689",
+          "destinationId": 8778,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/6#issuecomment-8778",
+          "sourceTextSha256": "bb5e481506d01a5fd154863f0bf4a8bad1dc8e119587344cc6183477798c6b79",
+          "bodySha256": "0fcc15a65583b2beec43c299f129f62acf0a7f469e4cd85f71c9e6419402985c",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/1",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/7",
+      "destinationNumber": 7,
+      "destinationId": 1982,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "5a210f1da8050781f9881ee3bd9eaa08afb372bc857ac527d4d3807b32e99393",
+      "bodySha256": "f50168dd5a74d069a3e34126496e3bddfe39f0d6a464eb21dd4563b90ae5170e",
+      "sourceBodySha256": "136c5ae8eab691b3f1ac217329a8f5dccea7e2cbe357d728cceed229416e0db7",
+      "comments": [
+        {
+          "sourceId": 6890855074,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/1#issuecomment-6890855074",
+          "destinationId": 8781,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/7#issuecomment-8781",
+          "sourceTextSha256": "4f02de6b48a4e37519e7cfa917c7c2a38b2e3df8ecc3a45f60816abc120308f7",
+          "bodySha256": "cefe5da08e1a58473e5c810c60bcf8b93520cf1173594a9da905c95caed62609",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/8",
+      "destinationNumber": 8,
+      "destinationId": 1983,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "fdb085daf62651f756a0da73329e2ab762d916f5f18a085a43dac09731a8094a",
+      "bodySha256": "3c53024a68e2ae16f23d011c4f3e4320bd7a2085421b76d2e7f967fd602cac00",
+      "sourceBodySha256": "4a3534b836532497fd12f496ed9b4003f0d38316948d79998b23442bbc6fa265",
+      "comments": [
+        {
+          "sourceId": 6906510641,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10#issuecomment-6906510641",
+          "destinationId": 8784,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/8#issuecomment-8784",
+          "sourceTextSha256": "91737df4cd1fea169100ec18352fc6d39d109ca2b7b145130af7a8b389e86b2f",
+          "bodySha256": "38240b1cf86679adc303f9fe8320b28b79072b76be1bcfbb533e2b20c1a01243",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6906641028,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10#issuecomment-6906641028",
+          "destinationId": 8785,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/8#issuecomment-8785",
+          "sourceTextSha256": "82ef4f2f31ce145c828a6344c353a4cc84c4b4047df32ed4e9200427eda5da5a",
+          "bodySha256": "42ac878570332225dae1773aec8197bb3e97887321a9425e802eec497cc4b535",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6906686307,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10#issuecomment-6906686307",
+          "destinationId": 8786,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/8#issuecomment-8786",
+          "sourceTextSha256": "2bb6dabe87baf04c17672794652cb43d4b7c6911db465f53d138d4ac457ccbf0",
+          "bodySha256": "989127eab6dfb924a65caa94759c01f2933bc0d13c7d2b552fe203389d88a49e",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6906812670,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10#issuecomment-6906812670",
+          "destinationId": 8787,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/8#issuecomment-8787",
+          "sourceTextSha256": "12853845adc3204879d76ac4bdf396f90ebf187dfea7e62f2236a54254468e74",
+          "bodySha256": "35220156e17d7844186ad5c28fed9b17c26f04f94b02517b4e75e29250c0c55f",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/3",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/9",
+      "destinationNumber": 9,
+      "destinationId": 1984,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "b5a9e2506443927765b3d31ef6f0b09fedec2e78487ebae90adc27d6c503fe44",
+      "bodySha256": "0d62acd541ee073071c52973670352f640b2ba4b6d4536b5bba8c4100164df70",
+      "sourceBodySha256": "9796f124d22475ffa460cd3801a5fa91394a4e80f315bf59bda3978c0ea420c8",
+      "comments": [
+        {
+          "sourceId": 6899355952,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/3#issuecomment-6899355952",
+          "destinationId": 8790,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/9#issuecomment-8790",
+          "sourceTextSha256": "411a847e904d3b0aacb0345b27334d7df1e8a5ef0455db2ac6e7f7aef77342e1",
+          "bodySha256": "8761c7eb808d7cdb77c0517b28de6246e38c0716fc275a0a39427b162137d1f1",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/4",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/10",
+      "destinationNumber": 10,
+      "destinationId": 1985,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "48bcd955cf18789325f83b23df573382b2ac15e78ab89de332a4f1014a5900fc",
+      "bodySha256": "de10d2f19acb333005e6e16611a32c95ec26e22802c67dfeb201685766279c27",
+      "sourceBodySha256": "6d9b3ec864f57f325ddd053a634a52b01a98df5986dd994ad7bd5d892ddc1143",
+      "comments": [
+        {
+          "sourceId": 6900910432,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/4#issuecomment-6900910432",
+          "destinationId": 8793,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/10#issuecomment-8793",
+          "sourceTextSha256": "83a2cf38367eafe37778aa1d08d1e5332e8c938127811cd87a5f5b6a9ac0ca94",
+          "bodySha256": "2fe5b6f94ebb844800a2df5d9eb782939ff92d95f67f25c8cf95f25d045a5aba",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/5",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/11",
+      "destinationNumber": 11,
+      "destinationId": 1986,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "f1babf615bb23fe6af9c64cee5ebaf62364e7629771f17f19dd6f425ae15e7bc",
+      "bodySha256": "ae9aa6265060aa7953fc3dbf79a93de8f1d55762772976a783ea2da9ded8ebfd",
+      "sourceBodySha256": "e07db22c247f4c4f9ce67abcd3ad7c5758a2b5bebaa4573212a97c40b5231bd4",
+      "comments": [
+        {
+          "sourceId": 6903877573,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/5#issuecomment-6903877573",
+          "destinationId": 8796,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/11#issuecomment-8796",
+          "sourceTextSha256": "7a58f23557198bbd020f0d4b602c5ee79ff4167f1c1efe7448f7f7976cad953c",
+          "bodySha256": "edf8b074db60e29201b49f962d6572608eeaa0f232843a1096211994a2e81dbc",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/7",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/12",
+      "destinationNumber": 12,
+      "destinationId": 1987,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "d53967d8a1df38c4fb5e21c181e89050ed418b29a2b91fcd2d1c3578e9b423b4",
+      "bodySha256": "dc6bfe5b2aa617a604510c79c5e693ebbd7b8628a6483ff65dce8af62f9aae63",
+      "sourceBodySha256": "a0e2db8ede3de05aef7cd7752bfc37bfec47968d0757707bd8f0150dbf8ee077",
+      "comments": [
+        {
+          "sourceId": 6904740723,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/7#issuecomment-6904740723",
+          "destinationId": 8799,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/12#issuecomment-8799",
+          "sourceTextSha256": "10f88faa25588e44c16cd79615722ddf26c5f5d4e639f4ca2daa5f4d04a5b333",
+          "bodySha256": "0eab3d01a05264d9d0e42c93e7d91624f7532ee562c59ef7492679fd73a15ff0",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6904822856,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/7#issuecomment-6904822856",
+          "destinationId": 8800,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/12#issuecomment-8800",
+          "sourceTextSha256": "6be9d47201b6b49745ff1f6a1634a99570ce5aa37c08177711f70792277c0e02",
+          "bodySha256": "3c8addf29c0529ae7b6e89d2135cc99d19faa9982aeaece1b5c7f5a8fdd4f335",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9",
+      "targetRepo": "MolI/molsyssketcher",
+      "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/13",
+      "destinationNumber": 13,
+      "destinationId": 1988,
+      "state": "closed",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "1e8cec855a6fe3b877151d0363c7ebb5c845a74606a1a20653b39d7b5bfdd6b2",
+      "bodySha256": "c24224815599d71917210e1dcdd77cff229022affd0426276716e715dc19a0cd",
+      "sourceBodySha256": "65d9e85dd30b075a327e9c9e8c07e8f380a452c03cdf784b36e84f070310fcaa",
+      "comments": [
+        {
+          "sourceId": 6905318446,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9#issuecomment-6905318446",
+          "destinationId": 8803,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/13#issuecomment-8803",
+          "sourceTextSha256": "240ef8d202aee3796b29bed94d9467b27e02e04cad2efcd1c454adb84c6a6a85",
+          "bodySha256": "cdc7815fd8dcc0b4fcc84d70098325fdbecfe1472a64c33d0edaf79d2deb5a1b",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6905554115,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9#issuecomment-6905554115",
+          "destinationId": 8804,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/13#issuecomment-8804",
+          "sourceTextSha256": "9a9c17a6f86ea07342a78163684a8f1eb0e793292862ea64ac3bda9712f64389",
+          "bodySha256": "14f6bfb57aa78ada3d53131a726efb6b001cfc820f78392688ee5028b7910b27",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6905572477,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9#issuecomment-6905572477",
+          "destinationId": 8805,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/13#issuecomment-8805",
+          "sourceTextSha256": "8dd1055e6eae7a635330614d00369e7c54f0939b643f53375064700c8e579c19",
+          "bodySha256": "cb2245e26f3ed387bbdf7e382bceec8c2941495c6556350e4431756470ac9889",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6905640363,
+          "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9#issuecomment-6905640363",
+          "destinationId": 8806,
+          "destinationUrl": "https://git.uibcdf.org/MolI/molsyssketcher/issues/13#issuecomment-8806",
+          "sourceTextSha256": "be881562027e31d9de07451ed0e24524babf3469cb2c3b1a7d38342436abf2c0",
+          "bodySha256": "2927132e2d2a2cab71d29eed499539527b23abf11c24f752559fdade6b354523",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199",
+      "targetRepo": "MolI/MolSysSuite",
+      "destinationUrl": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110",
+      "destinationNumber": 110,
+      "destinationId": 1989,
+      "state": "open",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "4b87feaca4dfbff0ad5dd576460ad5d3730aa72488dcd32c7eb3044e07413e78",
+      "bodySha256": "c5cdb679761a3c24552a8d0a32d9204ade47f57e69a5d5bfdf80a0cb570e15f4",
+      "sourceBodySha256": null,
+      "comments": [
+        {
+          "sourceId": 6890500934,
+          "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6890500934",
+          "destinationId": 8808,
+          "destinationUrl": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110#issuecomment-8808",
+          "sourceTextSha256": "c41acec9378000b42d8f454e263e609368a591df315476c85471d709b921ce22",
+          "bodySha256": "eba8c53b716510006fa30e561568fcf698530ffaf69c913b9fbcbdef02cedc1a",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6890741865,
+          "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6890741865",
+          "destinationId": 8809,
+          "destinationUrl": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110#issuecomment-8809",
+          "sourceTextSha256": "f3761548ba65ab61468c94b9eb1cd9034fdcda74d4ed4ee52ff8ff494baa06d9",
+          "bodySha256": "dd8392ed505335ccf0b8de9107fb6edbb6513ad26fd08c7916ea82497254b923",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6890856378,
+          "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6890856378",
+          "destinationId": 8810,
+          "destinationUrl": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110#issuecomment-8810",
+          "sourceTextSha256": "149430fff51d6a39c202a173f10c1cbb741bd858950e03f68556838210579ed8",
+          "bodySha256": "17f2590674c96feb997c032d3a71eeac2baeaa6be12cccf7e27167a45ebfc5dc",
+          "readback": "exact"
+        },
+        {
+          "sourceId": 6897929544,
+          "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6897929544",
+          "destinationId": 8811,
+          "destinationUrl": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110#issuecomment-8811",
+          "sourceTextSha256": "10bb5dbc236d4b87d3eb4992ccd86eb9d8533187926811ce027f9bd8cbf10330",
+          "bodySha256": "53a3a4d9e254a5461263db310ccdb1e664ea8bfa764468789f38598f5c4a4613",
+          "readback": "exact"
+        }
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/pyunitwizard/issues/159",
+      "targetRepo": "MolI/pyunitwizard",
+      "destinationUrl": "https://git.uibcdf.org/MolI/pyunitwizard/issues/82",
+      "destinationNumber": 82,
+      "destinationId": 1990,
+      "state": "open",
+      "sourceGlobalIssueId": null,
+      "identity": "Original source URL, visibly labelled; no invented canonical global-ID marker",
+      "titleSha256": "d40bc66eb0ed6a081164e01d30e31bcb6704c9ac3fdf0d7129b7632e70fc7a7d",
+      "bodySha256": "fabfb1402bdd9cb993461fb34105ce0d1eeb9a73843927fe3646030a2f4e7d08",
+      "sourceBodySha256": "e8ba61514f92a04ab1adec703983a66c74e8f5783ae3ede4c1f62e00254fc26a",
+      "comments": [
+        {
+          "sourceId": 6904824939,
+          "sourceUrl": "https://github.com/uibcdf/pyunitwizard/issues/159#issuecomment-6904824939",
+          "destinationId": 8813,
+          "destinationUrl": "https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-8813",
+          "sourceTextSha256": "0f3eb91aa220685f785e1e5c91785f019defe0e18278d9c00ea7f35968f93d37",
+          "bodySha256": "5ce02f732c5391de68fa74f095d55f27cda350663c797b098a76cf439edb5256",
+          "readback": "exact"
+        }
+      ]
+    }
+  ],
+  "independentBackup": {
+    "ownerIssue": "https://git.uibcdf.org/MolI/MolI-git/issues/3",
+    "attachment": {
+      "id": 1,
+      "name": "molsyssketcher-offline-recovery-20261123-ebb3081dfa0f.zip",
+      "size": 88811,
+      "download_count": 0,
+      "created_at": "2026-11-23T16:56:15-06:00",
+      "uuid": "2cce03f9-3b01-4c07-bc6e-292d844c8123",
+      "browser_download_url": "https://git.uibcdf.org/attachments/2cce03f9-3b01-4c07-bc6e-292d844c8123",
+      "type": "attachment"
+    },
+    "sha256": "ebb3081dfa0f9ee2a43c10a5ffce6158a771b29040ec29ff643a8294d8b62c73",
+    "bytes": 88811,
+    "restoredPayloadFiles": 16,
+    "restoredRecords": {
+      "issues": 9,
+      "comments": 23,
+      "updates": 8
+    },
+    "readbackAndRestore": "pass",
+    "operatorStateCopyOutsideClone": true,
+    "qualification": "Independent private Forgejo attachment storage and read/restore of selected archive; not a full server disaster-recovery backup qualification",
+    "unauthenticatedDownloadStatus": 303
+  },
+  "inventoryScopes": {
+    "MolI/molsyssketcher": {
+      "before": {
+        "issues": {
+          "records": 4,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 4,
+              "sha256": "1406bb1e9a41bec1bf3eb5e04f6cbf59d1ffd8e1482d87b9a8be1456c58bf8b5",
+              "headers": {
+                "X-Total-Count": "4",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "4",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 4
+        },
+        "issues/comments": {
+          "records": 7,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 7,
+              "sha256": "34498aca828a4731d9dd198aff220a715595a3c62a334e1b8bd1d3432549173f",
+              "headers": {
+                "X-Total-Count": "7",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "7",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 7
+        }
+      },
+      "after": {
+        "issues": {
+          "records": 13,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 13,
+              "sha256": "b87c5c96a876a0273f09df94c6a890b1baa207f017d6cac0449f03ad2df504a0",
+              "headers": {
+                "X-Total-Count": "13",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "13",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 13
+        },
+        "issues/comments": {
+          "records": 26,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 26,
+              "sha256": "e58b8c2b5c4c65d646003e6704794852e09235165ffe02b16df5c4c6773dc35f",
+              "headers": {
+                "X-Total-Count": "26",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "26",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 26
+        }
+      }
+    },
+    "MolI/MolSysSuite": {
+      "before": {
+        "issues": {
+          "records": 108,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "0d31d6a2bfaab2e95da9caf765e1a41e61962477c80827204ea40b3a167f8fdd",
+              "headers": {
+                "X-Total-Count": "108",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"last\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "0cd64d55b78688567af2a3537f6eaf04ff2b94e38927a07508e93ea13d8beb36",
+              "headers": {
+                "X-Total-Count": "108",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"last\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 8,
+              "sha256": "0db9ff44011d628730b5e2565c19b8104e50805a93aaa59a2fca74461e758200",
+              "headers": {
+                "X-Total-Count": "108",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "108",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 108
+        },
+        "issues/comments": {
+          "records": 444,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "dfd00208e1c398c35cd469307f5210fbba1ce638e6b9bde44497395ce183cab3",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "17cd90250e01e1fbbd48a0760da7fb7673cbb9ec2c83da561819c12587c8c83d",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 50,
+              "sha256": "82be5fd177cc93b6a81b7a87b47955d958b15461b95528de116b77dac8ac6d54",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 50,
+              "sha256": "4f5d4c95b2ea08930614180adf4fd6bbd3afe1d1d695ff3a5d0c802ea32a6b35",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 5,
+              "records": 50,
+              "sha256": "f2d7fd5a47db758de2b6201f69d5c660611f16506c46ac1a8933c744b0c87f57",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 6,
+              "records": 50,
+              "sha256": "521d8a9c726e1411cb0e8ffc08ec6dc49919139b37df2d3148ce0b3282a6490c",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 7,
+              "records": 50,
+              "sha256": "8585acb2b22cd10568923444107b6fce49f5603c8b84882073e6b498db1f800a",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 8,
+              "records": 50,
+              "sha256": "d665c4e6bc32eb5b6a94a0316c3ab4e34244267dbce499ab09e4a9183a98a8c4",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 9,
+              "records": 44,
+              "sha256": "7ffb8b42e879608ec24d4ae3f8f01dd5a2571dcc7905eb4da757e5a96f4b8a1d",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 10,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "444",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 444
+        }
+      },
+      "after": {
+        "issues": {
+          "records": 109,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "a7829d39080b2617698bfd2a39b3e75f445d36ed6f50777cf7b549ec91c2821c",
+              "headers": {
+                "X-Total-Count": "109",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"last\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "720bec633882eb56c9010a28e9e5fa7094d3aa74b4ffafe561147f8aca7d3afa",
+              "headers": {
+                "X-Total-Count": "109",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=3&state=all&type=issues>; rel=\"last\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 9,
+              "sha256": "961957ed0312d765b7fbc69805edd9a015392522620f5c9d6229c60b86da638f",
+              "headers": {
+                "X-Total-Count": "109",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "109",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/MolSysSuite/issues?limit=50&page=2&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 109
+        },
+        "issues/comments": {
+          "records": 449,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "dfd00208e1c398c35cd469307f5210fbba1ce638e6b9bde44497395ce183cab3",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "17cd90250e01e1fbbd48a0760da7fb7673cbb9ec2c83da561819c12587c8c83d",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 50,
+              "sha256": "82be5fd177cc93b6a81b7a87b47955d958b15461b95528de116b77dac8ac6d54",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 50,
+              "sha256": "4f5d4c95b2ea08930614180adf4fd6bbd3afe1d1d695ff3a5d0c802ea32a6b35",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 5,
+              "records": 50,
+              "sha256": "f2d7fd5a47db758de2b6201f69d5c660611f16506c46ac1a8933c744b0c87f57",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 6,
+              "records": 50,
+              "sha256": "521d8a9c726e1411cb0e8ffc08ec6dc49919139b37df2d3148ce0b3282a6490c",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 7,
+              "records": 50,
+              "sha256": "8585acb2b22cd10568923444107b6fce49f5603c8b84882073e6b498db1f800a",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 8,
+              "records": 50,
+              "sha256": "d665c4e6bc32eb5b6a94a0316c3ab4e34244267dbce499ab09e4a9183a98a8c4",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 9,
+              "records": 49,
+              "sha256": "a2e77cd32d5edd425432a3eb2e73231e876b7da15f625064462a5c77d8953c23",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 10,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "449",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 449
+        }
+      }
+    },
+    "MolI/pyunitwizard": {
+      "before": {
+        "issues": {
+          "records": 81,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "49835aec7131c39440f38168bf4620fec1148b1e2e46fd72fa9b7107ec3ca970",
+              "headers": {
+                "X-Total-Count": "81",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=2&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=2&state=all&type=issues>; rel=\"last\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 31,
+              "sha256": "c277b0cce3e0e6b6693661d6ed106f229a950b62767d310c7bde7b0c3207238b",
+              "headers": {
+                "X-Total-Count": "81",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "81",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 81
+        },
+        "issues/comments": {
+          "records": 182,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "b46d29a68b99f1f940cbfc808164a45c28e28d05b8fd940ee89f9d70a28bce36",
+              "headers": {
+                "X-Total-Count": "182",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "e8fff98b89bdadcd3b090d92424025e4f3d8ca3b75eeadfc3eb7d67bbb1e7c66",
+              "headers": {
+                "X-Total-Count": "182",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 50,
+              "sha256": "f658cbd65d059ae8aa3e39cf63999c724153d121c685044d2b5f391d12157e51",
+              "headers": {
+                "X-Total-Count": "182",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 32,
+              "sha256": "856201c43f078fb061f448188e1a8e5e8a1a280b61e4eccc4ee86ef1e594d3f5",
+              "headers": {
+                "X-Total-Count": "182",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 5,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "182",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 182
+        }
+      },
+      "after": {
+        "issues": {
+          "records": 82,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "63bd37679c9e2b604087e312c248a812843638f9d1e6b18c09fffb23ffcc2938",
+              "headers": {
+                "X-Total-Count": "82",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=2&state=all&type=issues>; rel=\"next\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=2&state=all&type=issues>; rel=\"last\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 32,
+              "sha256": "006f1f9f50fcf1fd6b5da962a194186784cc1bdda835cef7a629079d5cf7fcfd",
+              "headers": {
+                "X-Total-Count": "82",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "82",
+                "Link": "<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"first\",<https://git.uibcdf.org/api/v1/repos/MolI/pyunitwizard/issues?limit=50&page=1&state=all&type=issues>; rel=\"prev\"",
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 82
+        },
+        "issues/comments": {
+          "records": 184,
+          "complete": true,
+          "pages": [
+            {
+              "page": 1,
+              "records": 50,
+              "sha256": "b46d29a68b99f1f940cbfc808164a45c28e28d05b8fd940ee89f9d70a28bce36",
+              "headers": {
+                "X-Total-Count": "184",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 2,
+              "records": 50,
+              "sha256": "e8fff98b89bdadcd3b090d92424025e4f3d8ca3b75eeadfc3eb7d67bbb1e7c66",
+              "headers": {
+                "X-Total-Count": "184",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 3,
+              "records": 50,
+              "sha256": "f658cbd65d059ae8aa3e39cf63999c724153d121c685044d2b5f391d12157e51",
+              "headers": {
+                "X-Total-Count": "184",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 4,
+              "records": 34,
+              "sha256": "e4e247a38d0ca9910b6797ed0106ed25a6d0da1003980d02b60750e4d8c7f95c",
+              "headers": {
+                "X-Total-Count": "184",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            },
+            {
+              "page": 5,
+              "records": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "headers": {
+                "X-Total-Count": "184",
+                "Link": null,
+                "Content-Type": "application/json;charset=utf-8"
+              }
+            }
+          ],
+          "reportedTotal": 184
+        }
+      }
+    }
+  },
+  "pilot": {
+    "mode": "pilot",
+    "records": 2,
+    "mutations": 6,
+    "sourceUrls": [
+      "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "https://github.com/uibcdf/molsyssketcher/issues/6"
+    ]
+  },
+  "pilotReplay": {
+    "mode": "replay-pilot",
+    "records": 2,
+    "mutations": 0,
+    "sourceUrls": [
+      "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "https://github.com/uibcdf/molsyssketcher/issues/6"
+    ]
+  },
+  "remainingBatch": {
+    "mode": "all",
+    "records": 11,
+    "mutations": 28,
+    "sourceUrls": [
+      "https://github.com/uibcdf/molsyssketcher/issues/1",
+      "https://github.com/uibcdf/molsyssketcher/issues/10",
+      "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "https://github.com/uibcdf/molsyssketcher/issues/3",
+      "https://github.com/uibcdf/molsyssketcher/issues/4",
+      "https://github.com/uibcdf/molsyssketcher/issues/5",
+      "https://github.com/uibcdf/molsyssketcher/issues/6",
+      "https://github.com/uibcdf/molsyssketcher/issues/7",
+      "https://github.com/uibcdf/molsyssketcher/issues/9",
+      "https://github.com/uibcdf/molsyssuite/issues/199",
+      "https://github.com/uibcdf/pyunitwizard/issues/159"
+    ]
+  },
+  "fullReplay": {
+    "mode": "replay-all",
+    "records": 11,
+    "mutations": 0,
+    "sourceUrls": [
+      "https://github.com/uibcdf/molsyssketcher/issues/1",
+      "https://github.com/uibcdf/molsyssketcher/issues/10",
+      "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "https://github.com/uibcdf/molsyssketcher/issues/3",
+      "https://github.com/uibcdf/molsyssketcher/issues/4",
+      "https://github.com/uibcdf/molsyssketcher/issues/5",
+      "https://github.com/uibcdf/molsyssketcher/issues/6",
+      "https://github.com/uibcdf/molsyssketcher/issues/7",
+      "https://github.com/uibcdf/molsyssketcher/issues/9",
+      "https://github.com/uibcdf/molsyssuite/issues/199",
+      "https://github.com/uibcdf/pyunitwizard/issues/159"
+    ]
+  },
+  "preservationAndVerification": {
+    "preservedExistingIssueTitlesBodiesStates": 193,
+    "preservedExistingCommentBodies": 633,
+    "missing": [],
+    "changed": [],
+    "unrelatedNewIssuesPreserved": [],
+    "newRecoveryIssues": 11,
+    "copiedHistoricalComments": 23,
+    "finalRecordReadback": "pass",
+    "fullReplayMutations": 0
+  },
+  "coordinationNotices": [
+    {
+      "url": "https://git.uibcdf.org/MolI/molsyssketcher/issues/4#issuecomment-8959",
+      "repository": "MolI/molsyssketcher",
+      "issue": 4,
+      "kind": "new curator coordination notice, not a recovered historical comment"
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110#issuecomment-8961",
+      "repository": "MolI/MolSysSuite",
+      "issue": 110,
+      "kind": "new curator coordination notice, not a recovered historical comment"
+    },
+    {
+      "url": "https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-8962",
+      "repository": "MolI/pyunitwizard",
+      "issue": 82,
+      "kind": "new curator coordination notice, not a recovered historical comment"
+    }
+  ],
+  "resources": {
+    "workload": "Selected 89 kB archive, bounded serial API JSON inventories and item receipts, private stdlib preparation; no scientific or native rebuild job",
+    "cpu": "Single allowed CPU for inventory/apply Python processes",
+    "pythonAddressSpaceMiB": 256,
+    "perRequestTimeoutSeconds": 15,
+    "perResponseMaxMiB": 8,
+    "inventoryScopeMaxMiB": 32,
+    "paginationMaxPages": 100,
+    "perCommandTimeoutSeconds": 180,
+    "memoryObservation": {
+      "MemAvailableKiB": 53305180,
+      "PSIsomeAvg10": 0,
+      "PSIfullAvg10": 0
+    },
+    "protectionLimits": "No aggregate cgroup or scheduler reservation claimed; only small one-process sequential operations selected",
+    "outcome": "No timeout, OOM, request-unknown outcome or retry observed"
+  },
+  "retention": {
+    "privateSourceSeed": "test-results/github-recovery-20261123",
+    "privateOperationalEvidence": "test-results/github-recovery-execution-20261123",
+    "portableArchiveSha256": "ebb3081dfa0f9ee2a43c10a5ffce6158a771b29040ec29ff643a8294d8b62c73",
+    "privateOperationalEvidenceSha256": {
+      "before-inventory.json": "35aa4b2fade224478629444327440e33d5dbe60508e2ae9c172ab747afccd695",
+      "after-inventory.json": "582e9992fc246ca5fa8b1081ed733f3cdc80d297a5fe5cc323eecd6d00612130",
+      "preview.json": "452a5f5e7b7971d6f9dc02d687cab14e4c2eef2369a4792cf3091cf340f24f19",
+      "applied-records.json": "e9ca10c402a9b4c112f076a1a62578f8c015d413bdf197772e8f4cbae2b59db6",
+      "journal.jsonl": "1dbc32ca40acb5531dcc9ec709d7d7cf300e84ee683bb815582bcbbb9976065b",
+      "backup-verified.json": "5754ed0c35951e175b5e49d76c79736af91e124d981481c817b1a5658c3bafe5",
+      "final-verification.json": "f4e7cd288be56994be79b10927a647fcb2f2f345c37a0fd0f447b98d522da564"
+    },
+    "rawCapturesInGit": false,
+    "maintainedDocumentSha256": {
+      "devguide/GITHUB_RECOVERY_PLAN.md": "f02c19a9aaf96892fe23e102652c923fd9d610de63d3808ef333265bdccfa92c",
+      "devguide/ISSUE_TRACKING.md": "1dba41de78d06d2786f138da783523d500a7c6bf96659dd7c0a0f39f94d7c5f7",
+      "devguide/CHECKPOINT.md": "8d807125dc2e9c81c1d7f8ef0be6de623495bf288e155cfa2cfc985792b63f15",
+      "devguide/IMPLEMENTATION_PLAN.md": "df41861b989181e761b63faf41c0b490a9cfecf8f3b90103e9b17c73123157b4"
+    }
+  },
+  "limits": [
+    "All records remain partial in metadata or later-history coverage; nine initial bodies and eight closed snapshots are exact saved content, not full account recovery.",
+    "Original comment authors/server dates and global GitHub issue IDs are unknown.",
+    "Source #6 and suite #199 creation bodies are missing; new titles for their dossiers are explicit curator descriptions.",
+    "Discussions/PR reviews were not recovered from this seed; broader source discovery and fresh GitHub reconciliation remain pending.",
+    "The provider owners are notified to adopt their provisional mapping in their own devguides; this run does not edit sibling repository sources.",
+    "Existing product task states and scientific acceptance are unchanged."
+  ],
+  "validation": {
+    "selectedIssueAndCommentReadback": "exact",
+    "uniqueOriginalCommentIds": 23,
+    "pilotReplayMutations": 0,
+    "fullReplayMutations": 0,
+    "documentationAndReports": {
+      "status": "pass",
+      "documentationFiles": 44,
+      "ledger": {
+        "total": 69,
+        "done": 7,
+        "partial": 29,
+        "todo": 33
+      },
+      "reportIndexes": "current",
+      "whitespace": "pass"
+    }
+  },
+  "delivery": {
+    "identity": "The commit containing this receipt identifies the source documentation. Final Forgejo readback is reported to the owning coordination issue.",
+    "githubRequests": 0,
+    "sharedEnvironmentChanges": 0,
+    "packagePublication": false
+  }
+}

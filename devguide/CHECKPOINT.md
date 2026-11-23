@@ -22,29 +22,40 @@ historical issue/PR references and the recovery queue in [ISSUE_TRACKING.md](ISS
 Direct component commits/pushes and internal issue work are authorized. This does
 not authorize a public release, third-party write or changes to shared environments.
 
-## Offline history recovery study — 2026-11-23
+## Selected offline history recovery received — 2026-11-23
 
-The maintainer requested a study and transitional plan based on existing local
-records. The [plan](GITHUB_RECOVERY_PLAN.md) and
-[sanitized receipt](evidence/github_recovery_study_20261123.json) retain the result;
-[MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3) owns the reusable
-procedure/identity gaps. No historical issue/comment was imported by this study.
+The maintainer authorized execution and creation of new recovery issues after the
+[initial study](evidence/github_recovery_study_20261123.json). The maintained
+[plan](GITHUB_RECOVERY_PLAN.md), [current map](ISSUE_TRACKING.md) and
+[execution receipt](evidence/github_recovery_execution_20261123.json) record the
+selected result under [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3).
 
-The private ignored seed in `test-results/github-recovery-20261123/` contains
-nine creation bodies, twenty-three comment texts/IDs and eight closed-state
-snapshots across eleven original threads. Forty selected events match the source
-session records; sixteen payload hashes pass. Eight issue bodies belong to
-MolSysSketcher and one to PyUnitWizard #159; all nine creation responses name LMMV.
-Comment authors/server dates and global issue IDs remain missing. The local copy
-is verified; an independent protected copy/restore is not yet received.
+Eleven new historical dossiers preserve nine creation bodies and twenty-three
+published comment texts/IDs across the three owners. Eight are closed, explicitly
+dated historical snapshots; three are open recovery dossiers. Original comment
+authors/server dates and global GitHub issue IDs remain unknown. Literal source
+text, known original metadata, native comment IDs and source hashes are retained;
+new operator identities/dates do not impersonate original posts.
 
-Forgejo #1 remains the GitHub #8 import. Existing Forgejo #4 explicitly continues
-GitHub #6, so its three recovered comments belong in a dated annex without
-replacing the active request. Source #199/#159 and future Discussions remain
-owner-scoped partial work. The proposed pilot is one small historical thread
-plus the existing #6 continuation, after identity/destination preview receiving.
-Product counts and all scientific acceptance remain unchanged. GitHub remains
-uncontacted; later live-source reconciliation requires restored, authorized access.
+The portable selected archive is stored independently as an attachment in the
+private coordination repository and in protected operator state outside this
+clone. Independent download/restore and sixteen payload hashes pass. The local
+original seed remains in `test-results/github-recovery-20261123/`; private
+operational receipts are retained outside Git. This is selected-archive receiving,
+not full Forgejo server disaster-recovery qualification.
+
+Complete before/after destination inventories receive all three owners. Exact
+issue/comment readback and pilot/full replay pass with zero duplicate writes.
+All 193 preexisting issue titles/bodies/states and 633 comment bodies are
+preserved. GitHub #8 remains the existing Forgejo #1 import; the live Forgejo #4
+request now points to the separate partial source-6 historical dossier in Forgejo
+#6. Owner #199/#159 dossiers are in MolSysSuite #110 and PyUnitWizard #82, with
+owner-guide mapping adoption requested there; sibling sources were not edited.
+
+This completes the selected seed's operator recovery. Broader discovery,
+Discussions/PR-review recovery, generic owner-tool adoption and later authorized
+source-ID/history reconciliation remain pending. Product counts and scientific
+acceptance remain unchanged. No GitHub access or mirroring was performed.
 
 ## Reconciled Git state
 

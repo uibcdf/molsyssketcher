@@ -18,11 +18,13 @@ shows the number copied and the count reported by GitHub.
 | --- | --- | --- | ---: |
 | [#8](https://github.com/uibcdf/molsyssketcher/issues/8) | [#1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) | open | 4 / 4 |
 
-## Historical references awaiting recovery
+## Historical references absent from the 2026-11-19 export
 
 These references occur in versioned documents or commits and were absent
 from the authenticated GitHub listing. The evidence identifies the reference.
-Verify authorship and availability when the source becomes accessible.
+These are the original missing-reference observations. The selected offline
+recoveries below now provide partial destinations; missing source metadata and
+later history remain pending.
 
 | GitHub | Type | Evidence |
 | --- | --- | --- |
@@ -84,3 +86,49 @@ GitHub #8 → Forgejo #1 import. Proposed recovery attaches #6 history without
 replacing the live request; complete destination inspection and an idempotent
 preview/pilot precede historical writes. The local seed is verified, while an
 independent protected backup/restore remains pending.
+
+## Selected offline recovery delivered — 2026-11-23
+
+The maintainer subsequently authorized execution and new issues for the
+recoverable histories. Eleven new dossiers and twenty-three original comment
+copies are received. The table below supersedes the study's pending execution
+status, while the original export/missing-reference tables retain their dates.
+The [execution receipt](evidence/github_recovery_execution_20261123.json) binds
+native destination IDs, exact text hashes, complete inventories and readback.
+
+| Original GitHub issue | Working Forgejo destination | Recovery state | Received comments / last known snapshot |
+| --- | --- | --- | ---: |
+| [molsyssketcher #1](https://github.com/uibcdf/molsyssketcher/issues/1) | [#7](https://git.uibcdf.org/MolI/molsyssketcher/issues/7) | Creation body and closed historical snapshot; metadata partial | 1 / 1 |
+| [molsyssketcher #2](https://github.com/uibcdf/molsyssketcher/issues/2) | [#5](https://git.uibcdf.org/MolI/molsyssketcher/issues/5) | Creation body and closed historical snapshot; metadata partial | 1 / 1 |
+| [molsyssketcher #3](https://github.com/uibcdf/molsyssketcher/issues/3) | [#9](https://git.uibcdf.org/MolI/molsyssketcher/issues/9) | Creation body and closed historical snapshot; metadata partial | 1 / 1 |
+| [molsyssketcher #4](https://github.com/uibcdf/molsyssketcher/issues/4) | [#10](https://git.uibcdf.org/MolI/molsyssketcher/issues/10) | Creation body and closed historical snapshot; metadata partial | 1 / 1 |
+| [molsyssketcher #5](https://github.com/uibcdf/molsyssketcher/issues/5) | [#11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11) | Creation body and closed historical snapshot; metadata partial | 1 / 1 |
+| [molsyssketcher #6](https://github.com/uibcdf/molsyssketcher/issues/6) | [#6](https://git.uibcdf.org/MolI/molsyssketcher/issues/6) | Open partial historical dossier; missing original creation body/state | 3 / unknown |
+| [molsyssketcher #7](https://github.com/uibcdf/molsyssketcher/issues/7) | [#12](https://git.uibcdf.org/MolI/molsyssketcher/issues/12) | Creation body and closed historical snapshot; metadata partial | 2 / 2 |
+| [molsyssketcher #8](https://github.com/uibcdf/molsyssketcher/issues/8) | [#1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) | Existing 2026-11-19 import preserved; not recreated | 4 / 4 at original import |
+| [molsyssketcher #9](https://github.com/uibcdf/molsyssketcher/issues/9) | [#13](https://git.uibcdf.org/MolI/molsyssketcher/issues/13) | Creation body and closed historical snapshot; metadata partial | 4 / 4 |
+| [molsyssketcher #10](https://github.com/uibcdf/molsyssketcher/issues/10) | [#8](https://git.uibcdf.org/MolI/molsyssketcher/issues/8) | Creation body and closed historical snapshot; metadata partial | 4 / 4 |
+| [molsyssuite #199](https://github.com/uibcdf/molsyssuite/issues/199) | [MolSysSuite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) | Open partial coordination dossier; missing original creation body/state | 4 / unknown |
+| [pyunitwizard #159](https://github.com/uibcdf/pyunitwizard/issues/159) | [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) | Open dossier with complete saved creation body; later history/metadata partial | 1 / unknown |
+
+The source-6 historical dossier is separate from the live
+[integration continuation #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
+They link each other; the current integration request is preserved. The later
+instruction to create new recovery issues selected this arrangement over the
+study's earlier proposal to attach all historical text directly to #4.
+
+Issue identity uses the visible original source URL and an explicit null global
+GitHub issue ID. The operation introduced no invented canonical marker or author.
+All twenty-three copied comments retain their actual
+`moli-git:github-comment:<id>` markers, source URLs and exact literal text.
+New curator notices are distinguished from those historical comments. Original
+comment authors/server dates, later source history and global issue IDs remain
+unknown; Forgejo operator dates are not substituted for them.
+
+Complete inventories and exact readback pass; pilot/full replay makes zero
+additional writes. All 193 preexisting issue titles/bodies/states and 633 comment
+bodies are preserved. A private independent archive was downloaded/restored and
+verified; its unauthenticated download is gated. Provider owners have the map
+and requested guide adoption in their new threads; sibling sources were not
+edited. Broader discovery, Discussions/review recovery and later authorized
+GitHub reconciliation remain pending under MolI-git #3.

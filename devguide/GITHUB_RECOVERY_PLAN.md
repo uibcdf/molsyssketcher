@@ -1,7 +1,9 @@
 # Partial offline GitHub recovery
 
-Study date: 2026-11-23. Status: **proposed execution plan; no historical
-records imported by this study**. The maintainer requested a useful transitional
+Study and selected execution date: 2026-11-23. Status: **eleven historical
+recovery dossiers and twenty-three comment copies received in Forgejo**.
+Broader source discovery and source-ID reconciliation remain pending.
+The maintainer requested a useful transitional
 state while LMMV's GitHub access is unavailable. GitHub access, probes and
 mirroring remain paused. Product implementation and its 69-task ledger retain
 their own scope.
@@ -26,9 +28,9 @@ and SHA256. Original conversations remain outside the repository payload.
 | Source | Recovered content | Useful transitional disposition |
 | --- | --- | --- |
 | MolSysSketcher GitHub #1–#5, #7, #9, #10 | Eight creation bodies/titles, fifteen comments and eight returned closed-state snapshots | Historical reference records with exact text and dated last-known state |
-| MolSysSketcher GitHub #6 | Three published comment texts/IDs; creation body missing | Historical annex to the existing operational continuation, Forgejo #4 |
-| PyUnitWizard GitHub #159 | Creation body/title, verified author LMMV and one published comment | Owner-side recovered issue or attachment to an existing exact continuation after full destination inspection |
-| MolSysSuite GitHub #199 | Four published comment texts/IDs; creation body missing | A clearly partial coordination dossier or annex in its owning repository |
+| MolSysSketcher GitHub #6 | Three published comment texts/IDs; creation body missing | Separate partial historical dossier, Forgejo #6, linked from operational Forgejo #4 |
+| PyUnitWizard GitHub #159 | Creation body/title, verified author LMMV and one published comment | Received in PyUnitWizard Forgejo #82 after complete destination inspection |
+| MolSysSuite GitHub #199 | Four published comment texts/IDs; creation body missing | Received as a partial coordination dossier in MolSysSuite Forgejo #110 |
 | MolSysSketcher GitHub #8 | Existing 2026-11-19 import, outside this seed | Preserve Forgejo #1 and its four imported comments |
 | Discussions / PR reviews | No specific recoverable contribution established by this seed | Separate inventory with explicit unknown coverage |
 
@@ -80,10 +82,12 @@ only when actually observed. MolI-git already uses
 `<!-- moli-git:github-issue:<id> -->`,
 `<!-- moli-git:github-pr:<id> -->` and
 `<!-- moli-git:github-comment:<id> -->`.
-Reuse known canonical IDs/markers. MolI-git must receive a URL-keyed provisional
-identity/receipt contract before automating issues whose global IDs are missing;
-this document does not invent an incompatible canonical marker. The private
-archive remains immediately usable while that extension is designed.
+Reuse known canonical IDs/markers. Receiving a URL-keyed provisional identity/
+receipt contract for future reusable automation belongs to MolI-git where global
+IDs are missing. The selected maintainer-directed operator session below uses visible
+original URLs and verified receipts; it introduces no incompatible canonical
+marker or installed recovery toolkit. Canonical source-ID reconciliation remains
+pending, while the private archive and recovered dossiers are immediately usable.
 
 Before deciding absence or a destination, receive a complete paginated Forgejo
 snapshot of all relevant issue states and comments, including source markers,
@@ -97,9 +101,10 @@ the study: it is the existing GitHub #8 import, with marker
 [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) explicitly
 continues GitHub #6 and links the live
 [Sabueso consumer request](https://git.uibcdf.org/MolI/sabueso/issues/124).
-That relationship is `continuation_of`, not a complete source import. Attach
-recovered #6 material there without replacing the current request. The tracker
-map must distinguish exact import, partial reconstruction and continuation.
+That relationship is `continuation_of`, not a complete source import. The
+maintainer's later request for new recovery issues selected a separate historical
+dossier in Forgejo #6, with a pointer from #4. The current request is preserved.
+The tracker map distinguishes import, partial reconstruction and continuation.
 
 Provider histories stay with their owners. Do not attach MolSysSuite #199 or
 PyUnitWizard #159 material to an unrelated component issue. When only comments
@@ -114,14 +119,47 @@ separate from recovered source text. Keep original issue/PR/Discussion types.
 | R0 — preserve | Operator/MolI-git seals the selected seed, creates a portable private copy and stores it independently of this working clone | Manifest verification and a test read/restore from the independent copy; local ignored files alone are not a completed backup |
 | R1 — inventory | MolI-git indexes sources by repository/type and expands the bounded session search; operator supplies permitted existing Ixtlilton captures | Per-source coverage, record counts, hashes, unknowns and conflicts; existing source files remain untouched |
 | R2 — preview | Receive complete Forgejo destination inventories; resolve known mappings; produce create/attach/skip/conflict actions and rendered bodies offline | Explicit origin/destination for each proposed write, expected state, metadata gaps and identity/duplicate checks; no tracker changes |
-| R3 — pilot | In MolSysSketcher, receive one small historical thread, preferably GitHub #2, and the three #6 comments on existing Forgejo #4 | Read back exact body/text/IDs/state and missing-field notices; repeat the same preview and observe zero additional writes |
+| R3 — pilot | In MolSysSketcher, receive GitHub #2 and the three #6 comments in a separate historical dossier linked to existing operational Forgejo #4 | Read back exact body/text/IDs/state and missing-field notices; repeat the same preview and observe zero additional writes |
 | R4 — useful expansion | Apply verified batches in each owner; prioritize active #6/#159/#199 context, then remaining closed histories | Checkpoint/receipt after each item, no duplicate source identities, preserved live Forgejo content, updated per-repository maps |
 | R5 — reconcile | After the maintainer restores and authorizes GitHub reads, acquire fresh complete source snapshots and compare by original identity | Add missing metadata/content/versions, bind provisional and canonical IDs, retain local history and record remaining gaps |
 
-R0's local integrity check is done; its independent backup/restore is pending.
-R1 has the seed and source census; comprehensive discovery is pending. R2 has
-the mapping observations above, not full destination inventories. R3–R5 are
-unexecuted. No full source recovery or new historical Forgejo import is claimed.
+R0 is received for the selected portable archive: independent private Forgejo
+storage, download/restore and sixteen payload hashes pass. R1 has the seed and
+source census; comprehensive discovery remains pending. R2 received complete
+destination inventories and a selected preview. R3 and R4 are received for
+eleven selected dossiers and twenty-three exact comment copies, including
+zero-write pilot/full replay. R5 remains pending authorized source access.
+No full account recovery is claimed.
+
+## Selected execution received — 2026-11-23
+
+The maintainer explicitly requested execution and new Forgejo issues for the
+recoverable histories. A one-off operator session followed the existing direct
+API route, with visible original source URLs as provisional issue keys and
+per-item receipts. It added no invented global issue IDs or canonical marker
+syntax. The generic owner toolkit/schema extension remains separate work under
+MolI-git #3; the selected operator profile and its limits were recorded there.
+
+The pilot recovered GitHub #2 into Forgejo #5 and the partial GitHub #6 into
+Forgejo #6. Exact readback passed; pilot replay wrote nothing. The remaining
+batch completed nine additional dossiers across the three owners. Full replay
+also wrote nothing. The [current map](ISSUE_TRACKING.md#selected-offline-recovery-delivered--2026-11-23)
+and [execution receipt](evidence/github_recovery_execution_20261123.json) record
+all destinations, comment IDs, hashes and source gaps.
+
+Eight dossiers are closed historical snapshots. The source-6 dossier, suite-199
+dossier and PyUnitWizard-159 dossier remain open for missing context or metadata.
+The new Forgejo state is labelled as recovery state; native original authors
+and server dates are not impersonated or backdated. All 193 preexisting issue
+titles/bodies/states and 633 preexisting comment bodies were preserved. The
+source-8 import and active source-6 continuation retain their current work.
+
+The protected 88811-byte portable archive is attached to the private MolI-git
+coordination issue, was independently downloaded/restored, and has a separate
+operator-state copy outside this clone. This receives the selected archive's
+preservation, not the whole Forgejo server's disaster-recovery system. Raw
+source/operational captures remain outside Git. Provider-owner mapping adoption
+is requested in their new recovery threads; sibling sources were not edited.
 
 The pilot must validate uncertain outcomes as well as success. Use one writer
 and serialized requests. If a POST succeeds but its acknowledgement is lost,
