@@ -22,6 +22,30 @@ historical issue/PR references and the recovery queue in [ISSUE_TRACKING.md](ISS
 Direct component commits/pushes and internal issue work are authorized. This does
 not authorize a public release, third-party write or changes to shared environments.
 
+## Offline history recovery study — 2026-11-23
+
+The maintainer requested a study and transitional plan based on existing local
+records. The [plan](GITHUB_RECOVERY_PLAN.md) and
+[sanitized receipt](evidence/github_recovery_study_20261123.json) retain the result;
+[MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3) owns the reusable
+procedure/identity gaps. No historical issue/comment was imported by this study.
+
+The private ignored seed in `test-results/github-recovery-20261123/` contains
+nine creation bodies, twenty-three comment texts/IDs and eight closed-state
+snapshots across eleven original threads. Forty selected events match the source
+session records; sixteen payload hashes pass. Eight issue bodies belong to
+MolSysSketcher and one to PyUnitWizard #159; all nine creation responses name LMMV.
+Comment authors/server dates and global issue IDs remain missing. The local copy
+is verified; an independent protected copy/restore is not yet received.
+
+Forgejo #1 remains the GitHub #8 import. Existing Forgejo #4 explicitly continues
+GitHub #6, so its three recovered comments belong in a dated annex without
+replacing the active request. Source #199/#159 and future Discussions remain
+owner-scoped partial work. The proposed pilot is one small historical thread
+plus the existing #6 continuation, after identity/destination preview receiving.
+Product counts and all scientific acceptance remain unchanged. GitHub remains
+uncontacted; later live-source reconciliation requires restored, authorized access.
+
 ## Reconciled Git state
 
 | Item | Identity / disposition |
@@ -291,5 +315,6 @@ residual-crossing controls, retaining pins, exact fixed chemical geometry, nativ
 roles/occurrences and atomic failure. Real complexes/interfaces, richer scientific/
 accessible inspection, persistence/reopen, production transport and Qt/current-model
 2D↔3D remain separate pending work. Keep the two independent primary-view gates
-and production chemical editing last. GitHub mirroring/recovery waits for account
-resolution; local/Forgejo development does not.
+and production chemical editing last. Live GitHub acquisition and mirroring wait
+for restored, authorized access. The separate offline recovery plan uses existing
+evidence; local/Forgejo development continues.

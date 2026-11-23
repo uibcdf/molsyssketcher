@@ -8,6 +8,12 @@ GitHub access and mirroring remain separately paused. The
 record the finite receiving under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3).
 I2.3 remains partial; no primary-view gate or public artifact is promoted.
 
+The maintainer also requested an operational
+[partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
+under [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3). Its proposed
+execution phases are separate from the 69 product microsteps. The verified local
+seed is available; historical tracker import and independent backup remain pending.
+
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both
 views have explicit functional/scientific acceptance before production editing.

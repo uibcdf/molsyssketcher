@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "scope": "Study and proposed transitional offline recovery plan; not historical import, independent backup, global account audit or scientific work",
+  "coordinationIssue": "https://git.uibcdf.org/MolI/MolI-git/issues/3",
+  "componentBaseHead": "26ba7b2527532160732f8dc6bebaedeb1edbde5e",
+  "privateSeed": {
+    "relativePath": "test-results/github-recovery-20261123",
+    "manifestSha256": "722b879b30ca537de79035b0fdcf8632906b4f826b35c3698f3f913feae8db04",
+    "verifiedPayloadFiles": 16,
+    "selectedEventsIndependentlyMatched": 40,
+    "creationBodies": 9,
+    "commentTextsAndIds": 23,
+    "closedIssueSnapshots": 8,
+    "historicalThreads": 11,
+    "independentProtectedBackupAndRestore": "not received",
+    "rawPayloadPublishedToGit": false
+  },
+  "inventory": [
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/1",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "136c5ae8eab691b3f1ac217329a8f5dccea7e2cbe357d728cceed229416e0db7",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-15T07:07:51Z",
+      "lastObservedCommentCount": 1,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/2",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "b81b9ab2435791645c907697c6b7cc79a1bcfe82827f08cc93f659dad49d2f68",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-15T16:51:19Z",
+      "lastObservedCommentCount": 1,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/3",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "9796f124d22475ffa460cd3801a5fa91394a4e80f315bf59bda3978c0ea420c8",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-15T18:41:48Z",
+      "lastObservedCommentCount": 1,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/4",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "6d9b3ec864f57f325ddd053a634a52b01a98df5986dd994ad7bd5d892ddc1143",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-15T20:31:49Z",
+      "lastObservedCommentCount": 1,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/5",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "e07db22c247f4c4f9ce67abcd3ad7c5758a2b5bebaa4573212a97c40b5231bd4",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-16T00:22:01Z",
+      "lastObservedCommentCount": 1,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/7",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "a0e2db8ede3de05aef7cd7752bfc37bfec47968d0757707bd8f0150dbf8ee077",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 2,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-16T01:30:20Z",
+      "lastObservedCommentCount": 2,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/pyunitwizard/issues/159",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "e8ba61514f92a04ab1adec703983a66c74e8f5783ae3ede4c1f62e00254fc26a",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 1,
+      "lastObservedState": "open",
+      "lastObservedUpdatedAt": "2026-11-16T00:56:39Z",
+      "lastObservedCommentCount": 0,
+      "countMatchesLastUpdate": null,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/9",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "65d9e85dd30b075a327e9c9e8c07e8f380a452c03cdf784b36e84f070310fcaa",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 4,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-16T02:29:50Z",
+      "lastObservedCommentCount": 4,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/10",
+      "creationBodyAvailable": true,
+      "creationBodySha256": "4a3534b836532497fd12f496ed9b4003f0d38316948d79998b23442bbc6fa265",
+      "creationAuthor": "LMMV",
+      "recoveredComments": 4,
+      "lastObservedState": "closed",
+      "lastObservedUpdatedAt": "2026-11-16T03:54:50Z",
+      "lastObservedCommentCount": 4,
+      "countMatchesLastUpdate": true,
+      "globalIssueId": null,
+      "threadCompleteness": "unknown beyond returned snapshots and missing metadata"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssketcher/issues/6",
+      "creationBodyAvailable": false,
+      "recoveredComments": 3,
+      "lastObservedState": null,
+      "globalIssueId": null,
+      "threadCompleteness": "partial fragments"
+    },
+    {
+      "sourceUrl": "https://github.com/uibcdf/molsyssuite/issues/199",
+      "creationBodyAvailable": false,
+      "recoveredComments": 4,
+      "lastObservedState": null,
+      "globalIssueId": null,
+      "threadCompleteness": "partial fragments"
+    }
+  ],
+  "metadataGaps": {
+    "nativeGlobalIssueIdsReturned": 0,
+    "commentAuthorsReturned": 0,
+    "commentServerCreationDatesReturned": 0,
+    "publicationConfirmation": "23 successful write replies with comment IDs; event timestamps kept separately",
+    "verifiedIssueCreators": "9 creation responses identify LMMV",
+    "missingRootBodies": [
+      "uibcdf/molsyssketcher#6",
+      "uibcdf/molsyssuite#199"
+    ],
+    "discussionContributionsConfirmed": 0,
+    "fullAccountCoverage": "unknown"
+  },
+  "sourceCensus": {
+    "sessionFiles": 436,
+    "observedBytes": 2015480668,
+    "largestObservedFileBytes": 387540308,
+    "scope": "metadata-only observation; mutable session store",
+    "seedSearch": "10 project-associated logs, about 35 MiB; other content not comprehensively searched"
+  },
+  "forgejoObservations": {
+    "method": "fj with explicit git.uibcdf.org host; bounded selected reads/searches",
+    "historical8": {
+      "destination": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+      "original": "https://github.com/uibcdf/molsyssketcher/issues/8",
+      "canonicalMarker": "moli-git:github-issue:6411982458",
+      "commentsReported": 4,
+      "relation": "existing import"
+    },
+    "historical6": {
+      "destination": "https://git.uibcdf.org/MolI/molsyssketcher/issues/4",
+      "original": "https://github.com/uibcdf/molsyssketcher/issues/6",
+      "relation": "explicit operational continuation, not full historical import",
+      "consumer": "https://git.uibcdf.org/MolI/sabueso/issues/124",
+      "disposition": "proposed dated annex; existing request untouched"
+    },
+    "providerKeywordQueries": "Discovery only, not complete inventories or absence evidence",
+    "completeDestinationInventory": "not acquired; required before create/attach/deduplication mutations"
+  },
+  "inspectedOwners": {
+    "MolI-git": {
+      "head": "009a1553c99fc7b43b62eea6a185bedaeefa5b1b",
+      "documentSha256": {
+        "MOLI_GIT_GUIDE.md": "79da508dda473d376c9c8ae09a6307e41663eea46c0f7feb35380fe37163c74d",
+        "devguide/migracion-progresiva.md": "599255c759e16b98ec3e54d1cd616dc3ac44a0604f05b697cf54fe0724f86c9b",
+        "devguide/decisions/0012-traspaso-de-issues-internos.md": "fa74665e99a658dbc9de8e007651475b54447164881a52e92b5f17eaf957ca9e",
+        "devguide/entornos/uibcdf/README.md": "5a813d2fe719d5a9abd806f66f92ceeabc85588f1a8d6da99949ef17625d74d5"
+      },
+      "missingCapability": "Reusable bounded offline extraction, URL-keyed provisional source identity, preview/apply/readback and reconciliation contract"
+    },
+    "MolSysSuite": {
+      "head": "b23caf00d17fa6afb6bd4babfce3d9121be3db90",
+      "reusedDesignReferences": [
+        "devguide/shared_tools.md",
+        "devguide/github_inventories.md"
+      ],
+      "githubInventoryOperation": "Inspected supported route for later authorized complete source acquisition; not invoked during the GitHub pause"
+    }
+  },
+  "execution": {
+    "planDocument": "devguide/GITHUB_RECOVERY_PLAN.md",
+    "currentWork": "study and consumer plan delivered through containing commit; owning issue records exact Forgejo delivery",
+    "historicalRecordsCreated": 0,
+    "historicalCommentsAttached": 0,
+    "existingHistoricalRecordsModified": 0,
+    "newCoordinationIssues": 1,
+    "newCoordinationIssueScope": "Proposed owner contract and phased plan only",
+    "R0": "local integrity verified; independent backup/restore pending",
+    "R1": "seed and metadata census only; broad discovery pending",
+    "R2": "selected mappings observed; complete destination inventory and preview pending",
+    "R3_R4_R5": "unexecuted",
+    "githubRequests": 0,
+    "environmentOrSiblingSourceChanges": 0,
+    "planSha256": "d5f31be9a22b0b02592e44ec817f8c9aa953c49fc65a951ff496cb1c0c6f3745"
+  },
+  "validation": {
+    "evidenceIntegrity": "pass: 16 payload hashes, 40 original source events, unique issue URLs/comment IDs and eight last-snapshot comment-count matches",
+    "documentationAndReportChecks": {
+      "status": "pass",
+      "documentationFiles": 44,
+      "taskLedger": {
+        "total": 69,
+        "done": 7,
+        "partial": 29,
+        "todo": 33
+      },
+      "reportIndexes": "current",
+      "whitespace": "pass"
+    },
+    "productScientificSuites": "not run; no product/test/provider source changed",
+    "resourceScope": "Ordinary bounded metadata/evidence reads and selected Forgejo requests; source recheck serial with one allowed CPU and a 45-second command timeout. No full source-store scan or native worker fan-out."
+  }
+}

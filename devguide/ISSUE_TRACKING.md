@@ -36,7 +36,8 @@ Verify authorship and availability when the source becomes accessible.
 | [#9](https://github.com/uibcdf/molsyssketcher/issues/9) | Issue | [molsyssketcher, CHECKPOINT.md:267](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/e4342fed0a18b5ca6e64e8b21047ee36bf3c1422/devguide/CHECKPOINT.md#L267) |
 | [#10](https://github.com/uibcdf/molsyssketcher/issues/10) | Issue | [molsyssketcher, CHECKPOINT.md:297](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/e4342fed0a18b5ca6e64e8b21047ee36bf3c1422/devguide/CHECKPOINT.md#L297) |
 
-0 comments remain pending across 0 imported threads.
+At that import snapshot, 0 comments remained pending across 0 incomplete imported
+threads. This count does not describe inaccessible threads or the later local seed.
 Append recovered comments to the mapped thread using their original IDs and
 provenance. Extend the table with the source ID and Forgejo number when a
 missing issue is recovered.
@@ -57,3 +58,29 @@ pending recovery until account access is restored. New work continues in Forgejo
 I2.3 coordinated-routing/port separation, bounded fallback and complete native
 inspection traces. It is a Forgejo-native implementation issue, separate from
 the inaccessible historical GitHub #3. GitHub access remains paused.
+
+## Verified offline seed and proposed recovery — 2026-11-23
+
+The maintainer requested a study and plan for transitional recovery from existing
+local evidence. The [plan](GITHUB_RECOVERY_PLAN.md) is coordinated in
+[MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3); the
+[study receipt](evidence/github_recovery_study_20261123.json) records its finite
+scope. No historical thread was imported by this study, and the original import
+table above retains its 2026-11-19 meaning.
+
+The private seed holds eight MolSysSketcher issue bodies (#1–#5, #7, #9, #10),
+eighteen comment texts/IDs and eight closed-state snapshots. Fifteen of those
+comments belong to the eight closed threads, matching their last returned counts;
+the other three belong to GitHub #6. PyUnitWizard #159 adds one body/one comment;
+MolSysSuite #199 adds four comments. This is selected content, not full account
+or Discussion coverage. Global issue IDs and comment authors/server dates are
+missing and must remain explicit.
+
+Live Forgejo inspection confirms that
+[internal #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) explicitly
+continues historical GitHub #6 and links Sabueso's current integration request.
+Record that relationship as an operational continuation, distinct from the exact
+GitHub #8 → Forgejo #1 import. Proposed recovery attaches #6 history without
+replacing the live request; complete destination inspection and an idempotent
+preview/pilot precede historical writes. The local seed is verified, while an
+independent protected backup/restore remains pending.

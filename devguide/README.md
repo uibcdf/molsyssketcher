@@ -39,6 +39,7 @@ and remote artifact expiry.
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
 | [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |
 | [Checkpoint](CHECKPOINT.md) | Where do we resume, and what has actually been verified? |
+| [Partial history recovery](GITHUB_RECOVERY_PLAN.md) | How can verified local GitHub fragments support transitional Forgejo work and later reconciliation? |
 | [Decisions](DECISIONS.md) | What has been agreed, and what remains provisional? |
 | [Risks and open questions](RISKS_AND_OPEN_QUESTIONS.md) | Which uncertainties need an explicit decision or experiment? |
 | [Tests and validation](TESTS_AND_VALIDATION.md) | What would establish chemical, interactive and integration correctness? |
