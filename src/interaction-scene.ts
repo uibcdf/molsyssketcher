@@ -35,9 +35,10 @@ import {
   DIAGRAM_ROUTING,
   panelsOverlap,
   prepareDiagramPins,
-  routeDiagramConnection,
 } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
+import { routeDiagramConnections } from "./interaction-routing.js";
+import type { DiagramRoutingQuality } from "./interaction-routing.js";
 
 export interface DiagramText {
   readonly text: string;
@@ -93,6 +94,7 @@ export interface InteractionDiagramScene {
   readonly layout: "fixed-fragments-lanes@1";
   readonly pins: readonly InteractionDiagramPin[];
   readonly routing: typeof DIAGRAM_ROUTING;
+  readonly routeQuality: DiagramRoutingQuality;
 }
 export type InteractionDiagramPick =
   | {
@@ -392,13 +394,8 @@ export function buildInteractionDiagramScene(
           "Diagram panels need 28 drawing units of separation; revise the pins.",
         );
   const obstacles = panels.map((b) => expandRect(b, DIAGRAM_ROUTING.clearance));
-  incidences.forEach((incidence, i) => {
-    const observation = observations.find(
-        (o) => o.id === incidence.observationId,
-      )!,
-      start = incidence.route[0]!,
-      exit = { x: observation.box.x - 14, y: start.y },
-      parent = fragments.find((f) => inside(incidence.anchor, f.box));
+  const destinations = incidences.map((incidence) => {
+    const parent = fragments.find((f) => inside(incidence.anchor, f.box));
     if (
       parent &&
       !incidence.member.atoms.some((a) => a.parentIndex === parent.parentIndex)
@@ -407,15 +404,51 @@ export function buildInteractionDiagramScene(
         "unsupported-feature",
         "A compound participant anchor lies inside an unrelated panel; revise the pins.",
       );
-    const entry = parent
-      ? { x: incidence.anchor.x, y: parent.box.y + parent.box.height + 14 }
-      : incidence.anchor;
+    return parent;
+  });
+  const ports = new Map<number, Point>();
+  for (const parent of fragments) {
+    const members = incidences
+      .map((incidence, i) => ({ incidence, i }))
+      .filter(({ i }) => destinations[i] === parent)
+      .sort(
+        (a, b) =>
+          a.incidence.anchor.x - b.incidence.anchor.x ||
+          a.incidence.anchor.y - b.incidence.anchor.y ||
+          a.i - b.i,
+      );
+    members.forEach(({ i }, rank) =>
+      ports.set(i, {
+        x:
+          parent.box.x +
+          14 +
+          ((rank + 1) * (parent.box.width - 28)) / (members.length + 1),
+        y: parent.box.y + parent.box.height,
+      }),
+    );
+  }
+  const connections = incidences.map((incidence, i) => {
+    const observation = observations.find(
+        (o) => o.id === incidence.observationId,
+      )!,
+      start = incidence.route[0]!,
+      exit = { x: observation.box.x - 14, y: start.y },
+      port = ports.get(i);
+    const entry = port ? { x: port.x, y: port.y + 14 } : incidence.anchor;
+    return { start: exit, end: entry };
+  });
+  const { routes, quality: routeQuality } = routeDiagramConnections(
+    connections,
+    obstacles,
+  );
+  incidences.forEach((incidence, i) => {
+    const port = ports.get(i);
     incidences[i] = {
       ...incidence,
       route: [
-        start,
-        ...routeDiagramConnection(exit, entry, obstacles),
-        ...(parent ? [incidence.anchor] : []),
+        incidence.route[0]!,
+        ...routes[i]!,
+        ...(port ? [port, incidence.anchor] : []),
       ],
     };
   });
@@ -447,6 +480,17 @@ export function buildInteractionDiagramScene(
       12,
     ),
   ];
+  if (routeQuality.status !== "clear")
+    header.push(
+      text(
+        routeQuality.status === "limited"
+          ? "Routing limit reached; use the role rows to inspect every connection."
+          : "Some connections overlap or cross; use the role rows for exact inspection.",
+        parentBounds.x,
+        contentTop - 18,
+        12,
+      ),
+    );
   const routeBounds = incidences.flatMap((r) =>
     r.route.map((p) => ({ x: p.x, y: p.y, width: 1, height: 1 })),
   );
@@ -482,6 +526,7 @@ export function buildInteractionDiagramScene(
     layout: "fixed-fragments-lanes@1",
     pins,
     routing: DIAGRAM_ROUTING,
+    routeQuality,
   }) as unknown as InteractionDiagramScene;
 }
 
@@ -567,15 +612,20 @@ export function hitTestInteractionDiagramScene(
       });
     }
   }
+  let nearest: DiagramIncidence | null = null,
+    distance = 6;
   for (const r of scene.incidences)
-    for (let i = 1; i < r.route.length; i++)
-      if (
-        distanceToSegment(
-          point,
-          transformPoint(r.route[i - 1]!, transform),
-          transformPoint(r.route[i]!, transform),
-        ) <= 6
-      )
-        return inspectDiagramTarget(scene, r.id);
-  return null;
+    for (let i = 1; i < r.route.length; i++) {
+      const candidate = distanceToSegment(
+        point,
+        transformPoint(r.route[i - 1]!, transform),
+        transformPoint(r.route[i]!, transform),
+      );
+      // Equal distances follow SVG paint order: the last route is on top.
+      if (candidate <= distance) {
+        distance = candidate;
+        nearest = r;
+      }
+    }
+  return nearest ? inspectDiagramTarget(scene, nearest.id) : null;
 }

@@ -135,4 +135,10 @@ The same browser selector now renders both automatic and pinned presentations;
 the native drawing oracle requires every presentation ID. See the
 [layout profile](INTERACTION_LAYOUT_PROFILE.md). GitHub 403/account suspension
 is recorded as a delivery limitation in the current receipt, not a passing
-hosted run or an implicit implementation issue number.
+hosted run or an implicit implementation issue number. The resumed finite
+congestion/inspection scope is owned by
+[Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3), with three added
+public Node controls and two added browser controls in those same selectors.
+Fresh composition receiving uses
+`python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py`;
+the other previously received native selectors are not reclassified as new runs.

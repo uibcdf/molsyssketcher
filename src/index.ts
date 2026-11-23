@@ -89,6 +89,10 @@ export type {
   DiagramText,
 } from "./interaction-scene.js";
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
+export type {
+  DiagramRouteMetrics,
+  DiagramRoutingQuality,
+} from "./interaction-routing.js";
 export {
   InteractionSvgView,
   createInteractionSvgView,

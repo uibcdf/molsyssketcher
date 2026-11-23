@@ -50,7 +50,10 @@ Replaced titles may change automatic panel dimensions/positions; explicit pins
 stay absolute or cause an atomic conflict refusal. Continuous positions for
 unpinned nodes across different scientific snapshots remain pending.
 
-## Connections and conflicts
+## Initial connections and conflicts — 2026-11-15
+
+The following describes the original obstacle baseline. The coordinated routing
+section below supersedes its shared-path behavior; panel/pin contracts remain.
 
 `rectilinear-obstacles@1` uses deterministic Manhattan A* on the grid formed by
 panel obstacle edges and connection ports. Chemical/card bodies require a gap
@@ -76,7 +79,7 @@ keyboard-accessible directional buttons (40 drawing units), visible conflict
 feedback and explicit reset. Theme and summary changes preserve that gallery's
 same-case pins. Drag gestures are not part of this increment.
 
-## Executed receiving and remaining work
+## Initial receiving — 2026-11-15
 
 Five added public-module Node controls cover all nine native cases, deterministic
 obstacle avoidance, exact fragment translations, unsafe/conflicting pins,
@@ -105,3 +108,73 @@ updates, dense/real-complex controls and accepted performance budgets remain.
 Scientific quantities, richer grammar, filtering, full accessibility, Qt/3D,
 production transport and actual Conda artifact receiving retain their own work.
 Neither primary-view gate is complete; no public release is implied.
+
+## Coordinated routes and inspection — 2026-11-23
+
+The current `rectilinear-congestion@1` visual helper remains private behind
+`buildInteractionDiagramScene` and `InteractionSvgView`. No external layout
+engine, new dependency or scientific operation is introduced. Both diagram
+modes use the same visual owner and unchanged native/provider boundaries.
+
+Each participating parent receives separate bottom ports, ordered by anchor
+coordinates and original incidence order. Ports occupy the panel width with
+14-unit margins. The external path stays rectilinear; a terminal straight leader
+inside its own parent joins the exact original anchor. That leader may be
+diagonal and may cross bonds or other leaders. Complete chemical geometry,
+constituents, opaque quantities and original native occurrences remain unchanged.
+
+The router first computes complete independent obstacle paths using the new
+ports. A shared grid adds 8-unit tracks outside expanded panel edges. Two
+bounded A* passes consider forward and reverse incidence order, penalizing
+shared/nearby path length, orthogonal contacts and bends. Incoming direction is
+part of search state. Foreign panel interiors remain forbidden. The complete
+independent candidate is always retained for comparison; a coordinated candidate
+is accepted only with a strictly lower total quality score. This is a
+deterministic heuristic, without a minimum-crossing or optimal-bend guarantee.
+
+The shared grid is capped at 65536 nodes and each individual search at 4096
+expanded states. There are at most two coordinated searches per incidence and
+three whole-diagram candidates, including the independent baseline. A limited
+search uses that incidence's already valid baseline route. An oversized grid
+keeps the complete baseline. Limits never discard a role or observation. Invalid
+panel geometry/ports still refuse atomically under the original contract.
+
+Immutable `scene.routeQuality` and SVG metadata expose the following receipt:
+
+| Field | Meaning |
+| --- | --- |
+| `scope` | `external-incidence-paths`; excludes row exits, parent gate/anchor leaders and all chemical strokes |
+| `baseline`, `received` | Shared length, nearby length, crossings, total length, bends and score for independent and selected routes with the same separate ports |
+| `status` | `clear`, `crowded` or `limited`; `clear` applies only to this external-path scope |
+| `searchesLimited`, `candidates` | Number of limited incidence searches, and whole-diagram candidates considered |
+
+All lengths are nonphysical drawing values. Nearby length is weighted by
+`1 - gap/8` for distinct parallel paths less than 8 units apart. Crossings count
+distinct orthogonal contact positions per route pair, including bends, except
+convergence at both routes' endpoints. The score is `10*sharedLength +
+2*nearbyLength + 64*crossings + 8*bends + 0.01*length`. Search costs use actual
+edge length plus congestion/turn penalties; the final score compares whole
+candidates. These diagnostics are presentation evidence, never scientific
+measurements or a dense-readability qualification.
+
+A crowded or limited scene adds a visible header and accessible description
+directing readers to exact role rows. Selection/focus traces the complete
+participant, observation or summary paths as well as constituent atoms. Traces
+use the chemical-label mask and are removed from exported figures. Pointer
+inspection chooses the nearest route centerline within six CSS pixels; exact
+ties follow SVG paint order. Role rows and keyboard targets remain available
+even at coincident paths. These finite controls do not establish full accessibility.
+
+The public-module controls receive all nine native cases, independent geometric
+trunk checks, distinct ports, nearest/tied CSS picks and synthetic scattered
+eight-occurrence/48-role fallback. Browser controls receive full masked traces,
+crowding notices, all 48 roles under search exhaustion and clean contextual
+exports. Native DOM reconstruction receives the same 52 baseline/pinned chemical
+drawings. Counts and identities belong to the
+[current receipt](evidence/interaction_routing_20261123.json) and
+[Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3).
+
+I2.3 remains partial. Residual crossings, parent-internal leader/bond overlap,
+the dense presentation policy, solver comparison, broader stable updates and
+real-complex/performance qualification remain pending. Both primary-view gates,
+actual Conda publication and Qt/3D receiving retain their separate acceptance.

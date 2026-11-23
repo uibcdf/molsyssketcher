@@ -92,3 +92,17 @@ remain paused. The histories are merged without discarding the newer policy or
 unpublished runtime, and original pause evidence remains immutable. The current
 [checkpoint](CHECKPOINT.md) and [integration issue](https://git.uibcdf.org/MolI/molsyssketcher/issues/2)
 own workspace/delivery receiving. No public release or hosted CI is implied.
+
+## Residual interaction congestion — 2026-11-23
+
+The bounded coordinated router separates all external shared trunks in the nine
+native controls, with residual crossings in hydrogen-bond/water paths. Its
+quality receipt excludes row exits and parent-internal leaders; a `clear` result
+cannot qualify chemical-bond overlap or dense readability. A scattered synthetic
+48-role layout reaches the search limit and retains every route, but its fit
+view is too small for useful reading. This is explicit bounded fallback evidence,
+not an accepted dense-interface policy. I2.3/I2.5 must receive a declared dense
+presentation and targeted residual-crossing controls before claiming that scope.
+See [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3) and the
+[layout profile](INTERACTION_LAYOUT_PROFILE.md). Product work resumed on
+2026-11-23; only GitHub access/mirroring remains paused.

@@ -10,8 +10,8 @@ checkpoint. An experimental supplied-document and replacement-controller
 foundation, a bounded RDKit source adapter and a first molecular SVG surface
 are implemented; full primary views and production scientific adapters remain pending.
 
-**Integration is complete; product work is paused at the maintainer's request
-on 2026-11-20 before the next increment.** Forgejo is the working origin and
+**Product implementation resumed on 2026-11-23 after the verified integration
+and retirement checkpoint.** Forgejo is the working origin and
 `MolI_dev@3.14` the development environment. The verified duplicate legacy clone
 has been removed. GitHub access and mirroring remain separately paused. Start with [CHECKPOINT.md](CHECKPOINT.md),
 [workspace instructions](RESUMING.md), [PROJECT.md](PROJECT.md) and

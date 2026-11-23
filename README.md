@@ -9,10 +9,10 @@ is the working origin. The maintainer resumed development in `MolI_dev@3.14` on
 2026-11-20. GitHub access and mirroring remain paused. See the
 [checkpoint](devguide/CHECKPOINT.md) and [workspace instructions](devguide/RESUMING.md).
 
-**Pause checkpoint (2026-11-20):** the reconciled Forgejo clone is the sole active
+**Implementation resumed (2026-11-23):** the reconciled Forgejo clone is the sole active
 workspace. The verified redundant legacy project directory has been removed.
-Product implementation waits for the maintainer to resume; the
-[checkpoint](devguide/CHECKPOINT.md) records preservation and restart details.
+Product work continues from the
+[checkpoint](devguide/CHECKPOINT.md), which records preservation and restart details.
 
 An extensible scientific 2D component with two primary capabilities:
 molecular representation/exploration and molecular interaction diagrams.
@@ -100,6 +100,8 @@ with complete roles, atom membership and source context. The first
 [two-mode SVG composition](devguide/INTERACTION_SVG_PROFILE.md) reuses prepared
 chemical fragments and offers native/chemical selection, exact context and
 figure export. [Bounded routing and pins](devguide/INTERACTION_LAYOUT_PROFILE.md)
-now avoid foreign panels and let users fix whole-fragment/card positions.
+now avoid foreign panels, coordinate external routes and let users fix
+whole-fragment/card positions. Role selection highlights complete connections;
+crowded or limited layouts remain explicit and retain every native role.
 `npm run demo` links to its gallery with movement/reset controls. Dense-layout,
 quantitative grammar and consumer/Qt receiving remain pending.

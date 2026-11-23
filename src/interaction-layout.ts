@@ -17,10 +17,18 @@ export type InteractionDiagramPin =
     };
 
 export const DIAGRAM_ROUTING = Object.freeze({
-  algorithm: "rectilinear-obstacles@1",
+  algorithm: "rectilinear-congestion@1",
   clearance: 10,
   panelGap: 28,
-  edgeCrossings: "not-optimized",
+  trackSpacing: 8,
+  bendPenalty: 8,
+  sharedLengthPenalty: 10,
+  nearbyLengthPenalty: 2,
+  crossingPenalty: 64,
+  maxGridNodes: 65536,
+  maxSearchStates: 4096,
+  candidateOrders: 2,
+  edgeCrossings: "bounded-heuristic",
 } as const);
 
 export function prepareDiagramPins(
@@ -121,6 +129,46 @@ export function panelsOverlap(a: Rect, b: Rect, gap = 0): boolean {
 const interior = (p: Point, r: Rect) =>
   p.x > r.x && p.x < r.x + r.width && p.y > r.y && p.y < r.y + r.height;
 
+/** Private stable priority queue reused by both visual routing searches. */
+export function createRouteQueue() {
+  // Shared by baseline and coordinated searches; stable ties use state identity.
+  const heap: { id: number; cost: number }[] = [];
+  const less = (
+    a: { id: number; cost: number },
+    b: { id: number; cost: number },
+  ) => a.cost < b.cost || (a.cost === b.cost && a.id < b.id);
+  const push = (id: number, cost: number) => {
+    const entry = { id, cost };
+    let i = heap.length;
+    heap.push(entry);
+    while (i) {
+      const parent = (i - 1) >> 1;
+      if (!less(entry, heap[parent]!)) break;
+      heap[i] = heap[parent]!;
+      i = parent;
+    }
+    heap[i] = entry;
+  };
+  const pop = () => {
+    const first = heap[0]!,
+      last = heap.pop()!;
+    if (heap.length) {
+      let i = 0;
+      while (2 * i + 1 < heap.length) {
+        let child = 2 * i + 1;
+        if (child + 1 < heap.length && less(heap[child + 1]!, heap[child]!))
+          child++;
+        if (!less(heap[child]!, last)) break;
+        heap[i] = heap[child]!;
+        i = child;
+      }
+      heap[i] = last;
+    }
+    return first.id;
+  };
+  return { push, pop, size: () => heap.length };
+}
+
 /** Shortest rectilinear path on the obstacle-edge grid. Deterministic Manhattan
  * A*; open rectangle interiors are forbidden. Boundaries already include clearance.
  * Private visual primitive; no chemical or physical geometry is reconstructed. */
@@ -159,41 +207,7 @@ export function routeDiagramConnection(
   const distances = new Float64Array(size).fill(Infinity),
     previous = new Int32Array(size).fill(-1),
     closed = new Uint8Array(size);
-  // A binary heap keeps the finite grid search bounded without a runtime dependency.
-  const heap: { id: number; cost: number }[] = [];
-  const less = (
-    a: { id: number; cost: number },
-    b: { id: number; cost: number },
-  ) => a.cost < b.cost || (a.cost === b.cost && a.id < b.id);
-  const push = (id: number, cost: number) => {
-    const entry = { id, cost };
-    let i = heap.length;
-    heap.push(entry);
-    while (i) {
-      const parent = (i - 1) >> 1;
-      if (!less(entry, heap[parent]!)) break;
-      heap[i] = heap[parent]!;
-      i = parent;
-    }
-    heap[i] = entry;
-  };
-  const pop = () => {
-    const first = heap[0]!,
-      last = heap.pop()!;
-    if (heap.length) {
-      let i = 0;
-      while (2 * i + 1 < heap.length) {
-        let child = 2 * i + 1;
-        if (child + 1 < heap.length && less(heap[child + 1]!, heap[child]!))
-          child++;
-        if (!less(heap[child]!, last)) break;
-        heap[i] = heap[child]!;
-        i = child;
-      }
-      heap[i] = last;
-    }
-    return first.id;
-  };
+  const { push, pop, size: queued } = createRouteQueue();
   const clear = (a: Point, b: Point) =>
     !obstacles.some((r) =>
       a.y === b.y
@@ -208,7 +222,7 @@ export function routeDiagramConnection(
     );
   distances[source] = 0;
   push(source, Math.abs(start.x - end.x) + Math.abs(start.y - end.y));
-  while (heap.length) {
+  while (queued()) {
     const id = pop();
     if (closed[id]) continue;
     closed[id] = 1;

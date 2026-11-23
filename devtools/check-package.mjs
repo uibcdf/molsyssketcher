@@ -105,7 +105,9 @@ const pinnedScene=buildInteractionDiagramScene(diagramScene.document,
   [{kind:'parent',parentIndex:parent.parentIndex,position:{x:parent.box.x+500,y:parent.box.y-60}}]);
 assert.equal(pinnedScene.pins.length,1);
 assert.equal(pinnedScene.fragments[1].offset.x,parent.offset.x+500);
-assert.equal(pinnedScene.routing.algorithm,'rectilinear-obstacles@1');
+assert.equal(pinnedScene.routing.algorithm,'rectilinear-congestion@1');
+assert.equal(pinnedScene.routeQuality.scope,'external-incidence-paths');
+assert.ok(pinnedScene.routeQuality.received.score<=pinnedScene.routeQuality.baseline.score);
 molecular.dispose(); diagram.dispose();
 assert.equal(molecular.state.accepted, null);
 `,
@@ -128,6 +130,8 @@ diagramScene.fragments[0].offset.x=99;
 diagramScene.pins.push({kind:'parent',parentIndex:1,position:{x:0,y:0}});
 // @ts-expect-error Pin positions are immutable too.
 diagramScene.pins[0].position.x=99;
+// @ts-expect-error Routing diagnostics are immutable too.
+diagramScene.routeQuality.received.crossings=0;
 // @ts-expect-error Native scientific context is read-only.
 diagramScene.document.page.analysis.generation='changed';
 const page = prepareInteractionPage({});

@@ -1,11 +1,10 @@
 # Resuming work after the GitHub pause
 
-Status: **pause checkpoint ready, 2026-11-20**. The Forgejo workspace and
-`MolI_dev@3.14` are verified. The maintainer requested a pause before the next
-product increment; wait for a later instruction to resume implementation.
-Do not contact GitHub or mirror there. The [checkpoint](CHECKPOINT.md) and
-[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
-own current state and destinations. The dated pause evidence remains history.
+Status: **implementation resumed, 2026-11-23**. The Forgejo workspace and
+`MolI_dev@3.14` remain active after the verified integration and legacy retirement.
+Continue from the [checkpoint](CHECKPOINT.md) and
+[MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
+Do not contact GitHub or mirror there. Dated pause evidence remains historical.
 
 ## Read and preserve the local state
 
@@ -134,8 +133,10 @@ the merged source remain separate from successful local receiving.
 
 ## Next implementation slice
 
-Recommended: continue I2.3 with connection separation/crossing controls and an
-explicit finite dense-layout policy. Inspect the existing visual owner before
+Recommended: continue I2.3 with a declared dense-layout policy and targeted
+receiving for residual crossings. The bounded coordinated routing and inspection
+traces are received under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3);
+this does not qualify dense interfaces or complete I2.3. Inspect the existing visual owner before
 adding a layout dependency. Retain whole-panel pins, exact zero ligand offset,
 native occurrences/roles/compound constituents, source mappings, opaque quantities,
 atomic refusal, generation-bound selection and independent view disposal.

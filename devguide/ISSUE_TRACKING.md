@@ -50,3 +50,10 @@ identity, not a recovered GitHub issue or a replacement for inaccessible #1–#1
 The original export/missing-record table remains unchanged. GitHub was not
 queried during reconciliation; inaccessible LMMV issues/PRs/comments retain their
 pending recovery until account access is restored. New work continues in Forgejo.
+
+## Resumed implementation — 2026-11-23
+
+[Internal #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3) owns the finite
+I2.3 coordinated-routing/port separation, bounded fallback and complete native
+inspection traces. It is a Forgejo-native implementation issue, separate from
+the inaccessible historical GitHub #3. GitHub access remains paused.

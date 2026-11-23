@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "scope": "Finite I2.3 coordinated visual routing, separate parent ports and exact native inspection; no dense-interface or primary-view qualification",
+  "tracking": {
+    "owner": "https://git.uibcdf.org/MolI/molsyssketcher/issues/3",
+    "task": "I2.3",
+    "state": "partial",
+    "ledger": {
+      "total": 69,
+      "done": 7,
+      "partial": 29,
+      "todo": 33
+    }
+  },
+  "source": {
+    "baseHead": "c9603189c69fb346f2fa0c02d952f2e938ed4072",
+    "identity": "The commit containing this receipt identifies the received source; the owning Forgejo issue records the delivered SHA/readback.",
+    "fileSha256": {
+      "README.md": "69ae52c9e9fff5697d2726bc7a7c4d8c07cc93f55ab47b69ac45f4ac4a62334c",
+      "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+      "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+      "src/index.ts": "be410d1c17993f49e52b46149234725c8f0d752d20e81eb0f1f13b7508addec6",
+      "src/interaction-layout.ts": "7600f7773cfc307b74be83c7d276efe9b1baf16cb09987008cd83026612c7de0",
+      "src/interaction-routing.ts": "05dc535b2c090ec83a29e2d80f2331ee6682c90f7a9ec563d72dbd8136012a39",
+      "src/interaction-scene.ts": "dbadc3adff82f06121d29c635c7d04d093224eb18f5b69e2f489962b4aea2cb8",
+      "src/interaction-svg.ts": "5aaba9177aa51c2e00fac4d7d91b917137832419dba1f7fff0aa167823b9dbcc",
+      "tests/interaction-layout.test.mjs": "3fe8232a11bb487e3eebd96a9cd9ad789e5c209a8692a9671fdfdfb3db40e1de",
+      "tests/helpers/interaction-extent.mjs": "738883993b5d7613f1852c1dda67974479c392ed597a43eef984c6ac4495a3ee",
+      "tests/browser/interactions.browser.mjs": "dc20a4e1494ed492c5b7300d681de9d242f7efc429f81bd9fac1bddf717f7d92",
+      "devtools/check-package.mjs": "1d66764a1b47ed0e5d2d6a71b8036706b879df125c64de20cbbfa53f13d1c81b",
+      "tests/data/interaction-diagrams.json": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+      "tests/data/molsysmt-interactions.json": "47bbc3311574be13481efb0d7dff81e30bea52cd688d503335763efd695c64f6",
+      "tests/data/molsysmt-participants.json": "f3cb66d7ac476ee9b4777fa39cd17726dd64a571e1d6f6a196c0e1da581dd7f9"
+    }
+  },
+  "runtime": {
+    "environment": "MolI_dev@3.14",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "modules": {
+      "molsysmt": {
+        "version": "0.23.0+1045.gbe9aadc06",
+        "metadataVersion": "0.23.0+1045.gbe9aadc06",
+        "origin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.09.2",
+        "metadataVersion": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "metadataVersion": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "metadataVersion": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "metadataVersion": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "metadataVersion": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "pytest_receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "metadataVersion": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      }
+    },
+    "nativeBinary": {
+      "path": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+      "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+    },
+    "providerSource": {
+      "head": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "status": ""
+    }
+  },
+  "architecture": {
+    "owner": "MolSysSketcher visual scene/rendering; existing interaction-layout primitive extended privately",
+    "reused": [
+      "exact supplied diagram/native topology",
+      "immutable fixed molecular scenes",
+      "obstacle routing baseline and stable queue",
+      "public scene builder and atomic view/pins",
+      "browser text measurer and chemical label mask",
+      "native RDKit DOM geometry oracle"
+    ],
+    "newRuntimeDependencies": [],
+    "newScientificOrOptionalEngineBoundary": false,
+    "pythonSupportScope": "Existing native MolSysMT/RDKit controls retain PyUnitWizard, ArgDigest, SMonitor and DepDigest boundaries. No Python scientific implementation changed.",
+    "sharedContractChange": false
+  },
+  "routing": {
+    "algorithm": "rectilinear-congestion@1",
+    "clearance": 10,
+    "panelGap": 28,
+    "trackSpacing": 8,
+    "maxGridNodes": 65536,
+    "maxSearchStates": 4096,
+    "candidateOrders": 2,
+    "maximumCandidates": 3,
+    "fallback": "Retain complete independent valid routes for skipped/limited incidence searches; select a candidate only with strictly lower whole external-path score.",
+    "qualityScope": "External paths only; excludes source row exits, parent gate/anchor leaders and all chemical strokes. Lengths and score are nonphysical.",
+    "metrics": {
+      "measure": "tests/interaction-layout.test.mjs nonphysical deterministic text metric; not browser glyph metrics",
+      "baseline": "Independent obstacle routing with the same distinct parent ports; excludes row exits and parent leaders",
+      "native": [
+        {
+          "id": "rings-parallel-ligand-centered",
+          "incidences": 2,
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 560,
+            "bends": 2,
+            "score": 1445.6
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 616,
+            "bends": 3,
+            "score": 30.16
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "rings-parallel-interface-centered",
+          "incidences": 2,
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 810,
+            "bends": 2,
+            "score": 1448.1
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "rings-edge-interface-centered",
+          "incidences": 2,
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 810,
+            "bends": 2,
+            "score": 1448.1
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "rings-empty-interface-centered",
+          "incidences": 0,
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "searchesLimited": 0,
+          "candidates": 1
+        },
+        {
+          "id": "hydrogen-bonds-interface-centered",
+          "incidences": 6,
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 2068.0384387633057,
+            "nearbyLength": 189,
+            "crossings": 19,
+            "length": 3211.115316289918,
+            "bends": 12,
+            "score": 22402.495540795957
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 30.66026020611565,
+            "crossings": 3,
+            "length": 3283.115316289918,
+            "bends": 19,
+            "score": 438.1516735751305
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "one-water-interface-centered",
+          "incidences": 6,
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 2998.779479587769,
+            "nearbyLength": 0,
+            "crossings": 15,
+            "length": 2244.2153162899185,
+            "bends": 6,
+            "score": 31018.236949040587
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 44,
+            "crossings": 4,
+            "length": 2682.7345356715714,
+            "bends": 14,
+            "score": 482.82734535671574
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "two-water-interface-centered",
+          "incidences": 9,
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8581.910260206116,
+            "nearbyLength": 177.82500000000002,
+            "crossings": 36,
+            "length": 4141.865316289918,
+            "bends": 11,
+            "score": 88608.17125522405
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 117.62980484541326,
+            "crossings": 17,
+            "length": 5193.361413198184,
+            "bends": 27,
+            "score": 1591.1932238228082
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "two-water-reverse-interface-centered",
+          "incidences": 9,
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8207.62052041223,
+            "nearbyLength": 237.10000000000002,
+            "crossings": 36,
+            "length": 3969.8653162899177,
+            "bends": 11,
+            "score": 84982.1038572852
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 90,
+            "crossings": 17,
+            "length": 4975.849881569192,
+            "bends": 25,
+            "score": 1517.7584988156918
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        {
+          "id": "two-water-periodic-interface-centered",
+          "incidences": 9,
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8581.910260206116,
+            "nearbyLength": 177.82500000000002,
+            "crossings": 36,
+            "length": 4141.865316289918,
+            "bends": 11,
+            "score": 88608.17125522405
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 117.62980484541326,
+            "crossings": 17,
+            "length": 5193.361413198184,
+            "bends": 27,
+            "score": 1591.1932238228082
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        }
+      ],
+      "synthetic": {
+        "scope": "Presentation-only extent, not native detector evidence",
+        "automatic": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 93328.54832075411,
+            "nearbyLength": 22329.415546637254,
+            "crossings": 683,
+            "length": 34464.44619610075,
+            "bends": 96,
+            "score": 1022768.9587627766
+          },
+          "received": {
+            "sharedLength": 5535.594544962446,
+            "nearbyLength": 5913.496628992736,
+            "crossings": 605,
+            "length": 45928.4157138324,
+            "bends": 330,
+            "score": 109002.22286474824
+          },
+          "searchesLimited": 0,
+          "candidates": 3
+        },
+        "scattered": {
+          "pins": [
+            {
+              "kind": "observation",
+              "occurrenceIndex": 0,
+              "position": {
+                "x": -4000,
+                "y": -1800
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 1,
+              "position": {
+                "x": -2200,
+                "y": -1800
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 2,
+              "position": {
+                "x": -400,
+                "y": -1800
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 3,
+              "position": {
+                "x": 1400,
+                "y": -1800
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 4,
+              "position": {
+                "x": -4000,
+                "y": 3000
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 5,
+              "position": {
+                "x": -2200,
+                "y": 3000
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 6,
+              "position": {
+                "x": -400,
+                "y": 3000
+              }
+            },
+            {
+              "kind": "observation",
+              "occurrenceIndex": 7,
+              "position": {
+                "x": 1400,
+                "y": 3000
+              }
+            }
+          ],
+          "scope": "external-incidence-paths",
+          "status": "limited",
+          "baseline": {
+            "sharedLength": 477737.1625804961,
+            "nearbyLength": 37238.72979242224,
+            "crossings": 1183,
+            "length": 212038.63999705255,
+            "bends": 173,
+            "score": 4931065.471789775
+          },
+          "received": {
+            "sharedLength": 9540.04907650107,
+            "nearbyLength": 6077.812053173257,
+            "crossings": 663,
+            "length": 223519.20556541655,
+            "bends": 283,
+            "score": 154487.30692701138
+          },
+          "searchesLimited": 1,
+          "candidates": 3
+        }
+      }
+    }
+  },
+  "controls": {
+    "focusedPublicNode": {
+      "selector": "tests/interaction-layout.test.mjs",
+      "passed": 8
+    },
+    "coreNode": 68,
+    "internalExperimentNode": 6,
+    "nativeComposition": {
+      "selector": "devtools/molsysmt_adapter/tests/test_diagrams.py",
+      "passed": 5,
+      "runner": "pytest --receptor=llm",
+      "seconds": 5.29,
+      "scope": "Fresh native calculations/quantity verification, exact maps/chemistry, full and partial public built scenes; selected scope, not a rerun of all 41 native controls"
+    },
+    "interactionBrowser": {
+      "selector": "tests/browser/interactions.browser.mjs",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "browser": "158.0.8127.36",
+      "initialAttempt": {
+        "passed": 11,
+        "failed": 1,
+        "cause": "New test interpolated a JSON-valued native visual ID into an invalid CSS attribute selector. Fixed the test to compare dataset values; no product failure.",
+        "finalAttempt": "All 12 pass after the test correction."
+      }
+    },
+    "nativeDrawingOracle": {
+      "command": "python -m devtools.check_interaction_svg <evidence>/interactions/drawings.json",
+      "receivedFragments": 52,
+      "nativeCases": 9,
+      "presentations": [
+        "baseline",
+        "pinned"
+      ],
+      "rdkit": "2026.09.2"
+    },
+    "package": {
+      "command": "npm_config_offline=true npm_config_update_notifier=false npm run pack:check",
+      "files": 41,
+      "integrity": "sha512-tEmfZfi1sg15tcYNIft0pUkzPJt0TaCVCFjNcn17BMnCkEB9q3H3kIRfv7IAaucGfdbKVqX3yRL5TsnCjhXdRA==",
+      "importsAndReadonlyDeclarations": "pass"
+    },
+    "condaLayout": {
+      "files": 41,
+      "layoutAndRelocation": "pass",
+      "archiveBuiltOrInstalled": false
+    },
+    "examples": "pass",
+    "finalCheck": {
+      "status": "pass",
+      "coreNode": 68,
+      "internalExperimentNode": 6,
+      "strictTypesVersionAndFormat": "pass",
+      "documentationFiles": 43,
+      "tasks": {
+        "total": 69,
+        "done": 7,
+        "partial": 29,
+        "todo": 33
+      },
+      "reportLifecycle": "pass"
+    },
+    "visualReview": "Light interface full-path selection, dark pinned ligand and limited synthetic extent inspected. Traces are readable in the finite native case; the scattered 48-role fit view is too small to qualify dense readability.",
+    "notRerun": [
+      "18 molecular browser controls",
+      "all 41 native tests",
+      "44 RDKit preparation/editor controls",
+      "3 unchanged administrative Python controls"
+    ],
+    "ghRunReceptor": "Not applicable: no hosted Actions run; GitHub requests prohibited.",
+    "dependencyInstallation": "Existing project-local Node dependencies retained with unchanged package-lock; no dependency solve/shared-prefix installation. Standard restoration remains npm ci."
+  },
+  "resources": {
+    "policySources": [
+      "MOLSYSSUITE_GUIDE.md",
+      "../MolSysSuite/devguide/resource_aware_execution.md"
+    ],
+    "estimates": {
+      "nodeAdmin": "under 1 GiB",
+      "singleBrowser": "under 1.5 GiB",
+      "scratch": "under 200 MiB",
+      "duration": "under 180 seconds per selected command"
+    },
+    "containment": {
+      "cpu": "taskset to one allowed CPU for each owned process family",
+      "threads": "OMP/OpenBLAS/MKL/NumExpr and libuv one; V8 worker pool one",
+      "nodeHeapMiBPerProcess": 512,
+      "timeoutSeconds": 180,
+      "terminationGraceSeconds": 5,
+      "campaign": "Sequential builds/checks/browsers/native selectors; no environment solve, shared install, native rebuild or broad scientific campaign"
+    },
+    "missingProtection": "No task cgroup/aggregate RAM enforcement or site reservation/admission service discovered; Node heap is per process, CPU affinity is not a reservation. Work narrowed to bounded selectors instead of claiming aggregate protection.",
+    "observations": [
+      {
+        "MemAvailableKiB": 53450968,
+        "PSIsomeAvg10": 0.15,
+        "PSIfullAvg10": 0.14
+      },
+      {
+        "MemAvailableKiB": 53310464,
+        "PSIsomeAvg10": 0.0,
+        "PSIfullAvg10": 0.0
+      },
+      {
+        "MemAvailableKiB": 53437852,
+        "PSIsomeAvg10": 0.0,
+        "PSIfullAvg10": 0.0
+      }
+    ],
+    "outcome": "No timeout, OOM or pressure-triggered cancellation observed; no persistent task server retained."
+  },
+  "evidence": {
+    "archive": "interaction_routing_20261123.zip",
+    "status": "sealed and independently read back",
+    "retention": "Own browser figures/52 DOM drawings, runtime identities, deterministic metrics and selected logs. Archived source corpora remain under tests/data; prior pause receipts remain immutable.",
+    "sha256": "5313b77ad66d52d8f34e6ccf7af2792e03919c854e4686c0f230c898ce715dac",
+    "bytes": 556810,
+    "members": {
+      "README.txt": {
+        "bytes": 1494,
+        "sha256": "c2b0e9a6dda420425ba2a91dfcd2ab95d4b1eec56e54a06d3c9c8fefe8d68b77"
+      },
+      "check.log": {
+        "bytes": 9177,
+        "sha256": "c5eade4e9a9f6de5d7f30fdcbb600ec497b1a2fca0d8e3fb8107c1c015ba60c5"
+      },
+      "conda.log": {
+        "bytes": 365,
+        "sha256": "6e9000007e7af28445a1d476f2a3d2913502354ffc9acfa519124434cb9495c8"
+      },
+      "examples.log": {
+        "bytes": 8623,
+        "sha256": "af3ffcf7d29117037a24c6560470d6e257049c0b928c430e34281ec145e7a27f"
+      },
+      "interactions/browser.json": {
+        "bytes": 103,
+        "sha256": "2873cc18feb73b1dc4fc16f8f44112fb772b0b3a97e8ee92e4b8fb3ce68cd418"
+      },
+      "interactions/drawings.json": {
+        "bytes": 418256,
+        "sha256": "65622cd8d14ae09f6334138bf214dff46676a03860fdcbaff05662e8b22110e5"
+      },
+      "interactions/interface-dark.png": {
+        "bytes": 83707,
+        "sha256": "7d616889effc44ea248b3174802b2f79972fdafd857f656cad6b27d898d8227a"
+      },
+      "interactions/interface-light.png": {
+        "bytes": 83491,
+        "sha256": "e675313e059e6aa87f2b415ae14310df077cd0116b4dcebf1db043c3e5d00388"
+      },
+      "interactions/ligand-dark.png": {
+        "bytes": 74469,
+        "sha256": "22b253495906a00ebf20622ed67466f5aadcee94f0f89256955e89b92b93d8cb"
+      },
+      "interactions/ligand-light.png": {
+        "bytes": 73916,
+        "sha256": "67555067efb6e72712104a2435554f050ad7eb4774c95c09feccf31d08dfcbc9"
+      },
+      "interactions/limited-extent.png": {
+        "bytes": 132913,
+        "sha256": "e88c399d0e20db595e5a3045eab638abb01fe8b6276503e438cd1127bd46d0bd"
+      },
+      "interactions/pinned-ligand-dark.png": {
+        "bytes": 122304,
+        "sha256": "93a713ff176750a002dd84ffe3ba83b0775337be3a31c7a714cf1b09c5f46025"
+      },
+      "metrics.json": {
+        "bytes": 8358,
+        "sha256": "cb05f9592340c5cd3d4e49722d6b5de665e2733fffce651b3d78c427fb420117"
+      },
+      "pack.log": {
+        "bytes": 332,
+        "sha256": "9da4401d8cc8d99d4f73511e8533d64c95f85d97b5fda29c3da1385d9ae6a706"
+      },
+      "runtime.json": {
+        "bytes": 1889,
+        "sha256": "bee06e16b831dcb9d5b3fd7cf3786355570e1a1f244927d49c0d2a29893a42e3"
+      }
+    }
+  },
+  "delivery": {
+    "destination": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "record": "Exact containing commit, authorized Forgejo push and authoritative main readback are recorded on the owning issue after delivery.",
+    "github": "No GitHub fetch, API call, account probe, push or mirror. Historical references retain original identities.",
+    "hostedCi": "Not executed or claimed",
+    "publication": "No public package, Conda archive or release"
+  },
+  "limits": [
+    "Residual crossings remain in native hydrogen-bond/water paths.",
+    "clear is external-path scope only, not internal-leader/bond overlap or overall readability.",
+    "Dense presentation policy, solver comparison, broader stable updates and real complexes/performance budgets remain pending.",
+    "No full accessibility, production host/transport, Qt/3D, browser quantity decoder or complete primary-view gate.",
+    "Node 24.22.3 is the provisioned patch runtime; declared Node pin remains 24.22.1.",
+    "Retirement of the old project clone and shared environments are unchanged."
+  ]
+}

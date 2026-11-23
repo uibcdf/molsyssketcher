@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { before, after, test } from "node:test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
 import { startBrowserServer } from "../../devtools/browser-server.mjs";
+import { createSyntheticInteractionExtent } from "../helpers/interaction-extent.mjs";
 const evidence = resolve(
   process.env.MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR ??
     "/tmp/molsyssketcher-interaction-review",
@@ -101,6 +102,141 @@ async function withPage(work) {
     await context.close();
   }
 }
+
+test("crowded native connections expose masked complete selection/focus traces and clean exports", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "route-traces",
+      });
+      await view.replace(
+        diagrams.find((c) => c.id === "two-water-interface-centered").input,
+      );
+      const scene = view.state.accepted.scene,
+        root = document.querySelector("#a > svg"),
+        edges = root.querySelector('[data-layer="native-connections"]'),
+        mask = edges.getAttribute("mask");
+      const received = [];
+      for (const incidence of scene.incidences) {
+        view.setSelection(incidence.id, scene.generation);
+        const traces = root.querySelectorAll(
+          '[data-layer="diagram-selection"] polyline',
+        );
+        received.push(
+          traces.length === 1 &&
+            traces[0].dataset.incidenceId === incidence.id &&
+            traces[0].getAttribute("points") ===
+              [...edges.querySelectorAll("polyline")]
+                .find((line) => line.dataset.incidenceId === incidence.id)
+                .getAttribute("points") &&
+            traces[0].getAttribute("mask") === mask &&
+            view.state.selection.member.role === incidence.member.role,
+        );
+      }
+      root.focus();
+      root.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+      );
+      const focus = root.querySelectorAll(
+        '[data-layer="diagram-focus"] polyline',
+      ).length;
+      view.setSelection(scene.groups[0].id, scene.generation);
+      const group = root.querySelectorAll(
+        '[data-layer="diagram-selection"] polyline',
+      ).length;
+      const exported = new DOMParser().parseFromString(
+          view.exportSvg(),
+          "image/svg+xml",
+        ),
+        metadata = JSON.parse(exported.querySelector("metadata").textContent);
+      const answer = {
+        received,
+        focus,
+        group,
+        roleCount: scene.incidences.length,
+        notice: root.querySelector('[data-layer="diagram-header"]').textContent,
+        description: root.querySelector("desc").textContent,
+        status: scene.routeQuality.status,
+        quality: scene.routeQuality,
+        exportQuality: metadata.routeQuality,
+        transient:
+          exported.querySelector('[data-layer="diagram-selection"]').children
+            .length +
+          exported.querySelector('[data-layer="diagram-focus"]').children
+            .length,
+        sourceUnchanged:
+          JSON.stringify(scene.document) ===
+          JSON.stringify(
+            diagrams.find((c) => c.id === "two-water-interface-centered").input,
+          ),
+      };
+      view.dispose();
+      return answer;
+    });
+    assert.equal(result.status, "crowded");
+    assert.ok(result.received.every(Boolean));
+    assert.equal(result.focus, result.roleCount);
+    assert.ok(result.group > 1);
+    assert.match(result.notice, /overlap or cross/);
+    assert.match(result.description, /Use the role rows/);
+    assert.deepEqual(result.exportQuality, result.quality);
+    assert.equal(result.transient, 0);
+    assert.equal(result.sourceUnchanged, true);
+  }));
+
+test("scattered synthetic extent remains inspectable when the browser routing search is limited", async () =>
+  withPage(async (page) => {
+    const source = JSON.parse(
+        readFileSync(
+          new URL("../data/interaction-diagrams.json", import.meta.url),
+        ),
+      ).cases.find((c) => c.id === "one-water-interface-centered").input,
+      input = createSyntheticInteractionExtent(source);
+    const result = await page.evaluate(async (input) => {
+      window.view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "limited-routes",
+      });
+      await view.replace(input);
+      const scene = view.state.accepted.scene;
+      view.setLayoutPins(
+        Array.from({ length: 8 }, (_, i) => ({
+          kind: "observation",
+          occurrenceIndex: i,
+          position: { x: (i % 4) * 1800 - 4000, y: i < 4 ? -1800 : 3000 },
+        })),
+        scene.generation,
+      );
+      const accepted = view.state.accepted,
+        root = document.querySelector("#a > svg");
+      let inspectable = 0;
+      for (const i of accepted.scene.incidences) {
+        view.setSelection(i.id, accepted.scene.generation);
+        if (
+          view.state.selection.member.role === i.member.role &&
+          root.querySelectorAll('[data-layer="diagram-selection"] polyline')
+            .length === 1
+        )
+          inspectable++;
+      }
+      return {
+        quality: accepted.scene.routeQuality,
+        inspectable,
+        notice: root.querySelector('[data-layer="diagram-header"]').textContent,
+        connections: root.querySelectorAll(
+          '[data-layer="native-connections"] polyline',
+        ).length,
+        unchanged: JSON.stringify(accepted.document) === JSON.stringify(input),
+      };
+    }, input);
+    assert.equal(result.quality.status, "limited");
+    assert.ok(result.quality.searchesLimited > 0);
+    assert.equal(result.connections, 48);
+    assert.equal(result.inspectable, 48);
+    assert.equal(result.unchanged, true);
+    assert.match(result.notice, /Routing limit reached/);
+    await page.screenshot({ path: join(evidence, "limited-extent.png") });
+    await page.evaluate(() => view.dispose());
+  }));
 
 test("layout pins publish atomically, retire events, retain exact compatible scope and reset deliberately", async () =>
   withPage(async (page) => {
@@ -279,7 +415,7 @@ test("layout pins publish atomically, retire events, retain exact compatible sco
     assert.equal(result.retiredCalls, 3);
     assert.deepEqual(result.resetPosition, result.initialPosition);
     assert.equal(result.metadata.pins.length, 1);
-    assert.equal(result.metadata.routing.algorithm, "rectilinear-obstacles@1");
+    assert.equal(result.metadata.routing.algorithm, "rectilinear-congestion@1");
   }));
 
 test("layout selection clearing tolerates callback reentry and independent-instance disposal", async () =>

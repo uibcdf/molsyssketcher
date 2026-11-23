@@ -1,8 +1,9 @@
 # Current checkpoint
 
-Updated: **2026-11-20**, America/Mexico_City. **Integration and legacy-clone
-retirement are complete. Product work is paused at the maintainer's request
-before the next increment. GitHub access and mirroring remain separately paused.**
+Updated: **2026-11-23**, America/Mexico_City. **Product implementation has
+resumed after the verified Forgejo integration and legacy-clone retirement.
+The bounded I2.3 coordinated-routing increment is received locally.
+GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
 owns task states; [workspace instructions](RESUMING.md) give the active commands.
@@ -60,10 +61,10 @@ or hosted CI claim is involved.
 
 ## Final pause and legacy retirement audit — 2026-11-20
 
-The current devguide is the restart checkpoint. Finish this documentation-only
-handoff and its authorized Forgejo push, then wait for the maintainer to resume
-implementation. The next product slice and original limits below remain unchanged;
-no task or primary gate is promoted by cleanup.
+On 2026-11-20, the maintainer paused after the documentation-only handoff and
+authorized Forgejo push. That pause ended with the 2026-11-23 instruction to
+continue implementation. The retirement audit below remains historical evidence;
+no task or primary gate was promoted by cleanup.
 
 The latest [retirement receipt](evidence/legacy_clone_retirement_20261120.json)
 answers the workspace closure questions:
@@ -114,7 +115,7 @@ preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
 The ledger has **69 microsteps: 7 done, 29 partial and 33 todo**. No task is
-promoted by clone integration; the finite I2.3 scope and both primary gates keep
+promoted by clone integration or this finite routing increment; I2.3 and both primary gates keep
 their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
@@ -124,7 +125,7 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
 | Molecular View | Own measured SVG, chemical label masks, native drawings, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export and owned disposal | Crowded chemistry, scientific layers, full accessibility, broader scientific/consumer/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
-| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; obstacle routes, exact panel pins and conservative compatible retention | Crossings/shared-route separation, dense policy, richer grammar, filtering/navigation/accessibility and real complex/host qualification |
+| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, filtering/navigation/accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer plus draft Conda prefix layout/relocation | Actual Conda archive/build/solve/install, public channel, original component profile and real consumer/Qt/3D |
 
@@ -144,18 +145,47 @@ Layout advances scene generation independently of document generation and retire
 old events. Pins survive only an exact scientific-page/depiction/composition match;
 display titles and explicit summary groups may change.
 
-`rectilinear-obstacles@1` routes around foreign parent/card/summary panels with
-10-unit clearance and 28-unit body separation. Only terminal segments enter their
-own card/participating parent. Routes may still cross/share segments; individual
-role rows/keyboard targets preserve access. Source quantities and PBC images are
-unchanged. The gallery supplies directional panel movement, conflict feedback,
-reset, theme and summary controls. There is no drag gesture implementation.
+`rectilinear-congestion@1` retains foreign-panel clearance/body separation and
+adds distinct parent ports plus coordinated forward/reverse searches. The best
+of two coordinated candidates and the complete independent baseline is retained.
+Search is bounded at 65536 grid nodes/4096 expanded states per incidence; limit
+exhaustion retains valid baseline paths and every native role. Only the terminal
+leader inside its own participating parent may be diagonal. Fragment chemistry,
+source quantities, PBC images and atomic pin failure remain unchanged.
+
+Immutable `scene.routeQuality` and SVG metadata distinguish `clear`, `crowded`
+and `limited` external paths. Crowded/limited headers direct readers to exact role
+rows. Selection/focus traces complete participant/observation/summary connections
+using chemical-label masks; exports remove those transient traces. Pointer hits
+use the nearest centerline within six CSS pixels, with SVG paint-order ties.
+All nine native baseline controls have no shared external trunks after routing;
+water/hydrogen-bond paths retain crossings. Internal leaders, dense readability,
+optimality and full accessibility remain unqualified. The gallery still supplies
+40-unit directional panel movement, reset, theme and summary controls; no drag.
 
 Bounds remain 8 parents, 128 depicted atoms, 8 occurrences, 48 incidences and a
 16384-unit canvas per axis; at most 16 pins with coordinates within ±8192.
 These are finite refusal bounds, not accepted dense-interface/performance budgets.
 See the [layout contract](INTERACTION_LAYOUT_PROFILE.md) and its
 [implementation receipt](evidence/interaction_layout_20261115.json).
+
+## Current routing receiving — 2026-11-23
+
+[Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3) owns this finite
+increment. In `MolI_dev@3.14`, 68 core Node and 6 internal controls pass, alongside
+12 interaction browser controls, 52 baseline/pinned DOM chemical reconstructions
+and 5 freshly calculated native composition controls through pytest-receptor.
+The native MolSysMT source/runtime/binary identities are observed separately;
+Chrome is now 158.0.8127.36. The independent packed consumer and draft Conda
+layout/relocation receive 41 files. Supplied examples, report lifecycle and the
+69-task ledger pass. These are selected local checks, with no new hosted CI,
+public Conda archive, Qt or complete primary-view qualification.
+
+The [routing receipt](evidence/interaction_routing_20261123.json) records source,
+actual checks, metrics, resources, retained figures/DOM evidence and limits.
+Its containing commit identifies the source; the closing Forgejo issue records
+the exact delivered head/readback. Existing molecular/provider results below
+retain their dates; they were not all rerun for this interaction-only change.
 
 ## Current integration receiving — 2026-11-20
 
@@ -230,7 +260,7 @@ under `tests/data/`; runtime/package payloads exclude the guide and evidence.
 | Public API / immutable documents | `src/index.ts`, `src/types.ts`, `src/documents.ts`, `src/controller.ts` |
 | Molecular scene / SVG / navigation | `src/scene.ts`, `src/svg.ts`, `src/view.ts`, `src/viewport.ts` |
 | Native receiving / topology | `src/interaction-page.ts`, `src/interaction-topology.ts` |
-| Diagram input / routing / view | `src/interaction-diagram.ts`, `src/interaction-layout.ts`, `src/interaction-scene.ts`, `src/interaction-svg.ts`, `src/interaction-view.ts` |
+| Diagram input / routing / view | `src/interaction-diagram.ts`, `src/interaction-layout.ts`, `src/interaction-routing.ts`, `src/interaction-scene.ts`, `src/interaction-svg.ts`, `src/interaction-view.ts` |
 | Source-development adapters | `devtools/rdkit_adapter/`, `devtools/molsysmt_adapter/`; unshipped |
 | Focused controls | `tests/interaction-layout.test.mjs`, `tests/interaction-diagram.test.mjs`, `tests/browser/interactions.browser.mjs` |
 | Native drawing checks | `devtools/check_svg_chemistry.py`, `devtools/check_interaction_svg.py` |
@@ -256,8 +286,8 @@ historical GitHub shorthand and admits exact Forgejo ownership/dependencies;
 shared template adoption is tracked in
 [MolSysSuite #108](https://git.uibcdf.org/MolI/MolSysSuite/issues/108).
 
-After workspace reconciliation, continue I2.3 route separation/crossing controls
-and explicit dense policy, retaining pins, exact fixed chemical geometry, native
+Next, continue I2.3/I2.5 with an explicit dense presentation policy and targeted
+residual-crossing controls, retaining pins, exact fixed chemical geometry, native
 roles/occurrences and atomic failure. Real complexes/interfaces, richer scientific/
 accessible inspection, persistence/reopen, production transport and Qt/current-model
 2D↔3D remain separate pending work. Keep the two independent primary-view gates

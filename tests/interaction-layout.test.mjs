@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { createSyntheticInteractionExtent } from "./helpers/interaction-extent.mjs";
 import {
   buildInteractionDiagramScene,
   hitTestInteractionDiagramScene,
@@ -50,7 +51,8 @@ function receiveRoutes(scene) {
     for (let i = 1; i < incidence.route.length; i++) {
       const a = incidence.route[i - 1],
         b = incidence.route[i];
-      assert.ok(a.x === b.x || a.y === b.y, "rectilinear segment");
+      if (i !== incidence.route.length - 1)
+        assert.ok(a.x === b.x || a.y === b.y, "rectilinear external segment");
       for (const panel of panels) {
         if (i === 1 && panel.observation === incidence.observationId) continue;
         if (
@@ -74,7 +76,62 @@ test("all nine native diagrams route around foreign chemical/card panels determi
     const first = build(c.input);
     receiveRoutes(first);
     assert.deepEqual(build(c.input), first);
-    assert.equal(first.routing.algorithm, "rectilinear-obstacles@1");
+    assert.equal(first.routing.algorithm, "rectilinear-congestion@1");
+  }
+});
+
+test("coordinated native routes separate external trunks and allocate distinct parent ports", () => {
+  for (const c of cases) {
+    const scene = build(c.input),
+      q = scene.routeQuality;
+    assert.equal(q.scope, "external-incidence-paths");
+    assert.ok(Object.isFrozen(q.received));
+    assert.ok(q.received.score <= q.baseline.score);
+    assert.equal(q.searchesLimited, 0);
+    assert.equal(q.received.sharedLength, 0);
+    assert.ok(q.received.crossings <= q.baseline.crossings);
+    assert.equal(q.candidates, scene.incidences.length ? 3 : 1);
+    const external = [];
+    for (const parent of scene.fragments) {
+      const owned = scene.incidences.filter(
+        (i) =>
+          i.anchor.x >= parent.box.x &&
+          i.anchor.x <= parent.box.x + parent.box.width &&
+          i.anchor.y >= parent.box.y &&
+          i.anchor.y <= parent.box.y + parent.box.height,
+      );
+      const ports = owned.map((i) => i.route.at(-2));
+      assert.equal(new Set(ports.map((p) => p.x)).size, ports.length);
+      for (const p of ports)
+        assert.equal(p.y, parent.box.y + parent.box.height);
+      for (const incidence of owned) {
+        const core = incidence.route.slice(1, -2);
+        for (let j = 1; j < core.length; j++)
+          external.push({ id: incidence.id, a: core[j - 1], b: core[j] });
+      }
+    }
+    // Receive actual path intervals independently of the reported quality score.
+    for (let i = 0; i < external.length; i++)
+      for (let j = i + 1; j < external.length; j++) {
+        const a = external[i],
+          b = external[j];
+        if (a.id === b.id) continue;
+        const h = a.a.y === a.b.y;
+        if (h !== (b.a.y === b.b.y)) continue;
+        const fixed = h ? "y" : "x",
+          varying = h ? "x" : "y";
+        if (Math.abs(a.a[fixed] - b.a[fixed]) > 1e-6) continue;
+        const left = Math.max(
+          Math.min(a.a[varying], a.b[varying]),
+          Math.min(b.a[varying], b.b[varying]),
+        );
+        const right = Math.min(
+          Math.max(a.a[varying], a.b[varying]),
+          Math.max(b.a[varying], b.b[varying]),
+        );
+        assert.ok(right - left < 1e-6, `shared external trunk in ${c.id}`);
+      }
+    assert.equal(scene.header.length, q.status === "clear" ? 2 : 3);
   }
 });
 
@@ -219,31 +276,63 @@ test("CSS-pixel picks still reach a translated chemical atom and a rerouted nati
   receiveRoutes(scene);
 });
 
+const extentInput = () =>
+  createSyntheticInteractionExtent(
+    cases.find((c) => c.id === "one-water-interface-centered").input,
+  );
+
 test("the finite eight-occurrence/48-role synthetic extent routes without dropping a native role", () => {
-  const input = structuredClone(
-      cases.find((c) => c.id === "one-water-interface-centered").input,
-    ),
-    page = input.page.native.page;
-  page.method = "synthetic.diagram.extent";
-  page.parameters = { scope: "contract-only extent; not a detector result" };
-  page.software = { "synthetic-control": "1" };
-  page.total_count = 8;
-  page.occurrence_indices = Array.from({ length: 8 }, (_, i) => i);
-  page.structure_indices = Array(8).fill(0);
-  page.relation_indices = Array(8).fill(0);
-  page.evidence = Array(8).fill("synthetic");
-  for (const field of Object.keys(page.measurements))
-    page.measurements[field] = Array(8).fill(page.measurements[field][0]);
-  if (page.image_vectors !== null) {
-    const vectors = page.image_vectors;
-    page.image_vectors = Array.from({ length: 8 }, () => vectors).flat();
-    page.image_offsets = Array.from(
-      { length: 9 },
-      (_, i) => i * vectors.length,
-    );
-  }
-  const scene = build(input);
+  const scene = build(extentInput());
   assert.equal(scene.observations.length, 8);
   assert.equal(scene.incidences.length, 48);
   receiveRoutes(scene);
+});
+
+test("a bounded search keeps complete valid routes and exposes limited receiving for scattered synthetic cards", () => {
+  const input = extentInput(),
+    pins = Array.from({ length: 8 }, (_, i) => ({
+      kind: "observation",
+      occurrenceIndex: i,
+      position: { x: (i % 4) * 1800 - 4000, y: i < 4 ? -1800 : 3000 },
+    })),
+    scene = build(input, pins);
+  assert.equal(scene.routeQuality.status, "limited");
+  assert.ok(scene.routeQuality.searchesLimited > 0);
+  assert.ok(scene.routeQuality.searchesLimited <= 2 * 48);
+  assert.ok(
+    scene.routeQuality.received.score <= scene.routeQuality.baseline.score,
+  );
+  assert.equal(scene.incidences.length, 48);
+  assert.equal(scene.observations.length, 8);
+  assert.deepEqual(scene.document, input);
+  assert.deepEqual(build(input, pins).incidences, scene.incidences);
+  assert.match(scene.header.at(-1).text, /Routing limit reached/);
+  receiveRoutes(scene);
+});
+
+test("route picking chooses the nearest CSS centerline and resolves exact ties in paint order", () => {
+  const original = build(cases[0].input);
+  // Isolate public hit-testing from labels/panels with controlled scene geometry.
+  const scene = {
+      ...original,
+      fragments: [],
+      groups: [],
+      observations: [],
+      incidences: original.incidences.map((i, index) => ({
+        ...i,
+        row: { x: -1000, y: -1000, width: 1, height: 1 },
+        route: [
+          { x: 0, y: index * 4 },
+          { x: 100, y: index * 4 },
+        ],
+      })),
+    },
+    transform = { a: 2, b: 0, c: 0, d: 2, e: 20, f: 40 };
+  const hit = (y) =>
+    hitTestInteractionDiagramScene(scene, { x: 100, y: 40 + y * 2 }, transform);
+  assert.equal(hit(3).visualId, scene.incidences[1].id);
+  assert.equal(hit(1).visualId, scene.incidences[0].id);
+  assert.equal(hit(2).visualId, scene.incidences[1].id);
+  assert.equal(hit(7).visualId, scene.incidences[1].id); // Exactly six CSS pixels.
+  assert.equal(hit(7.01), null);
 });

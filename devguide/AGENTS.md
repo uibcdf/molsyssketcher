@@ -12,9 +12,8 @@ preserve imported GitHub identities and recover inaccessible LMMV records later.
 The active Conda environment is `MolI_dev@3.14`; do not modify it for checkpoint
 upkeep. The maintainer no longer uses `molsyssuite@uibcdf_3.14` for development
 and authorized retirement of this project's redundant legacy clone. That clone
-was verified and removed; neither environment itself was removed. Product work
-is now paused at the maintainer's request pending a later resumption; checkpoint
-housekeeping and its Forgejo delivery remain authorized.
+was verified and removed; neither environment itself was removed. The maintainer resumed product implementation on 2026-11-23; the separate
+GitHub pause remains in force.
 
 Keep repository prose in English. Preserve the distinction between agreed
 direction, proposed contracts, implementation and executed validation.

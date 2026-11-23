@@ -1,12 +1,12 @@
 # Living implementation plan
 
-Updated: 2026-11-20. Last implemented milestone: bounded obstacle routing and
-exact-context interaction panel pins. The Forgejo integration is complete; the
-maintainer now pauses product work before restarting the next increment. GitHub access and
-mirroring remain separately paused. The redundant legacy clone has been retired
-after verifying all its history and necessary local files. The
-[checkpoint](CHECKPOINT.md) records integration of the three legacy commits with the newer TypeScript policy and
-issue migration. Task states remain unchanged by clone reconciliation.
+Updated: 2026-11-23. Last implemented milestone: coordinated bounded interaction
+routing, separate parent ports and complete native inspection traces. Product
+work has resumed after the verified Forgejo integration/legacy-clone retirement;
+GitHub access and mirroring remain separately paused. The
+[checkpoint](CHECKPOINT.md) and [routing profile](INTERACTION_LAYOUT_PROFILE.md)
+record the finite receiving under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3).
+I2.3 remains partial; no primary-view gate or public artifact is promoted.
 
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both
@@ -125,7 +125,7 @@ with no new detector or competing interactions codec.
 | --- | --- | --- |
 | I2.1 | partial | First measured ligand-centered SVG fixes the prepared focus geometry and retains complete typed native participant anchors; real ligand complexes and full interaction grammar remain pending |
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
-| I2.3 | partial | Deterministic fixed-fragment lanes, obstacle-aware routes, atomic panel pins and same-scientific-context retention execute; crossings/separation, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
+| I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
 | I2.5 | todo | Residue/feature summaries and reversible chemical detail/grouping; explicit dense-interface presentation policy |
 | I2.6 | partial | Pointer/keyboard native selection, chemical hits, explicit group summaries and coherent resize execute; full filtering, chemical-detail expansion and navigation remain pending |

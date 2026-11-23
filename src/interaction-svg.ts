@@ -46,6 +46,9 @@ export function renderInteractionDiagramSvg(
   title.textContent = `${scene.document.composition.mode}: ${scene.observations.length} native observations.`;
   const description = create("desc", { id: `${prefix}-description` });
   description.textContent = `Read-only schematic interaction diagram. Arrow keys choose native observations and roles; Enter selects, Escape clears. Connections retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Measurements are retained without browser interpretation. Method: ${scene.document.page.native.page.method}.`;
+  if (scene.routeQuality.status !== "clear")
+    description.textContent +=
+      " Connections may overlap or cross. Use the role rows to inspect each complete connection.";
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -74,6 +77,7 @@ export function renderInteractionDiagramSvg(
     layout: scene.layout,
     pins: scene.pins,
     routing: scene.routing,
+    routeQuality: scene.routeQuality,
     coordinates: "nonphysical-drawing",
     theme: scene.theme,
     depictions: scene.document.parents.map((p) => ({
@@ -315,6 +319,32 @@ export function drawDiagramIndicator(
   const layer = root.querySelector(`[data-layer="diagram-${role}"]`)!;
   layer.replaceChildren();
   if (!pick) return;
+  const incidences =
+    pick.kind === "molecular"
+      ? []
+      : scene.incidences.filter((i) =>
+          pick.kind === "participant"
+            ? i.id === pick.visualId
+            : pick.kind === "observation"
+              ? i.observationId === pick.visualId
+              : i.nodeId === pick.visualId,
+        );
+  for (const incidence of incidences) {
+    const line = root.ownerDocument.createElementNS(NS, "polyline");
+    for (const [key, value] of Object.entries({
+      points: incidence.route.map((p) => `${p.x},${p.y}`).join(" "),
+      fill: "none",
+      stroke: SVG_COLORS[scene.theme].selection,
+      "stroke-width": role === "focus" ? "3" : "4",
+      "stroke-dasharray": role === "focus" ? "2 2" : "none",
+      mask: root
+        .querySelector('[data-layer="native-connections"]')!
+        .getAttribute("mask")!,
+      "data-incidence-id": incidence.id,
+    }))
+      line.setAttribute(key, value);
+    layer.append(line);
+  }
   const points =
     pick.kind === "molecular"
       ? scene.fragments
@@ -333,15 +363,7 @@ export function drawDiagramIndicator(
                 y: a.position.y + f.offset.y,
               })),
           )
-      : scene.incidences
-          .filter((i) =>
-            pick.kind === "participant"
-              ? i.id === pick.visualId
-              : pick.kind === "observation"
-                ? i.observationId === pick.visualId
-                : i.nodeId === pick.visualId,
-          )
-          .flatMap((i) => i.atoms);
+      : incidences.flatMap((i) => i.atoms);
   for (const p of points) {
     const circle = root.ownerDocument.createElementNS(NS, "circle");
     for (const [k, v] of Object.entries({
