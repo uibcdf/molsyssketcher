@@ -2,8 +2,9 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Versioned interaction snapshots now retain original/native inputs and visual
-intent for atomic reopen. The BTS development handoff awaits actual consumer Card/Deck integration.
+Shared bounded camera navigation now serves both primary SVG surfaces, with
+current browser/Qt receiving. Sabueso confirms the pinned BTS artifact in its
+actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -160,10 +161,9 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 32 partial and 30 todo**. I3.4 now has a
-finite snapshot/reopen profile and remains partial. P4.2 is partial
-for the molecular Qt example; P4.3 remains todo for actual consumer product
-integration. I2.3/I2.5 and both primary gates keep their remaining acceptance.
+The ledger has **69 microsteps: 7 done, 33 partial and 29 todo**. I3.4 remains
+partial for snapshot/reopen. P4.2 remains partial for the finite SVG/Qt profiles;
+P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -216,7 +216,49 @@ These are finite refusal bounds, not accepted dense-interface/performance budget
 See the [layout contract](INTERACTION_LAYOUT_PROFILE.md) and its
 [implementation receipt](evidence/interaction_layout_20261115.json).
 
-## Current snapshot/reopen receiving — 2026-11-24
+## Current shared navigation and consumer receiving — 2026-11-24
+
+[Forgejo #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) receives bounded
+Interaction View `fit`, positive cursor-anchored `zoomBy`, CSS-pixel `panBy` and
+immutable `state.viewport`. Both primary views use the existing pure viewport
+tools and one private SVG input/lifetime adapter. Source documents, chemistry,
+native roles, pins/detail, selection and generations remain unchanged during
+navigation. Failed replacement preserves the camera; new scene publication fits
+its bounds. Wheel, capture/drag versus click, keyboard, resize cancellation,
+retired roots, independent disposal and contextual SVG crop are received.
+
+Current controls pass 79 core and 6 internal Node tests, 19 molecular and
+22 interaction browser tests, 22 BTS Qt checks and 58 interaction Qt checks.
+Native RDKit receives 12 molecular DOM drawings plus four reflection controls,
+104 interaction drawings including zoomed/panned reopen, 26 current Qt fragment
+drawings and the BTS Qt drawing. Five fresh native composition controls pass
+through pytest-receptor. Independent ESM/declarations and draft Conda-prefix
+relocation receive 47 files; examples, Ruff and document/report/ledger checks pass.
+See [the navigation profile](INTERACTION_NAVIGATION_PROFILE.md) and
+[receipt](evidence/interaction_navigation_20261124.json) for source/asset/runtime,
+resource and evidence scope. No public Conda archive, release or hosted run is implied.
+
+Staging and Qt orchestration reuse common component-owned operations and
+Sabueso's committed Qt/CDP/process primitives. The first interaction Qt attempt
+was blocked by the server's existing CSP because the gallery used inline code;
+staging now externalizes that module, with a regression control. The policy was
+not relaxed. All owned probe processes terminated; sibling work and shared
+prefixes were preserved. These are finite, separate surface profiles, not full
+joint/OS/scientific qualification.
+
+Sabueso's actual consumer commit `94a90c847394ab08c6a34edc6ba0a08a17da96ba`
+confirms the original provider `81520178`/ZIP in its React Card/Deck workspace.
+Its own receipt reports 16 Qt and 75 offline checks for exact source/member,
+selection, source/Back with camera, pinned-reference continuity, save/reopen and
+exit disposal. These are reviewed consumer-owned results, separate from current
+provider runs. [The handoff](SABUESO_HANDOFF.md) retains both exact sources;
+its bounded #4 request is received. P4.3 becomes partial; complex/interface,
+researcher and broader delivery receiving remain pending. The original artifact
+is unchanged and is not implicitly upgraded to the current shared adapter.
+The ledger is 69 tasks: 7 done, 33 partial, 29 todo. All complete primary-view
+and public-artifact gates remain pending.
+
+## Snapshot/reopen receiving — 2026-11-24
 
 [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15) receives the
 first bounded I3.4 persistence profile. Immutable `InteractionDiagramSnapshot`
@@ -440,18 +482,15 @@ historical GitHub shorthand and admits exact Forgejo ownership/dependencies;
 shared template adoption is tracked in
 [MolSysSuite #108](https://git.uibcdf.org/MolI/MolSysSuite/issues/108).
 
-Next, receive consumer feedback on the [Sabueso molecular development handoff](SABUESO_HANDOFF.md)
-under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). The retained
-BTS input/preparation, exact mappings, reproducible module/asset profile and
-current Qt source/Back example are delivered. Actual source-Card/Deck integration
-is owned by Sabueso #124 and remains pending. I2.3/I2.5 retain richer dense/real-interface and performance
-receiving; persistence, richer scientific inspection, production transport and
-Qt/current-model 2D↔3D remain distinct pending work. Keep both primary-view gates
-and production chemical editing last. Historical recovery is paused unless new
-source evidence arrives; GitHub acquisition/mirroring remain separately paused.
+The bounded [Sabueso molecular handoff](SABUESO_HANDOFF.md) now has actual
+Card/Deck receiving at its pinned provider/consumer commits. Broader preparation,
+researcher and complex/interface work remains with consumer #124. The shared
+navigation increment has separate current provider browser/Qt evidence; existing
+BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
+recovery, GitHub access and mirroring remain paused.
 
-While actual consumer feedback is pending, the next bounded provider increment
-is Interaction View camera navigation (pan/zoom/fit) over the existing shared
-viewport primitives, followed by its current Qt receiving. The snapshot profile
-already preserves scientific inputs and visual intent; richer filtering,
-context/legend export and full persistence/consumer acceptance remain separate.
+Next prioritize richer interaction inspection/filtering and reproducible figure
+context over the retained native page, plus real complex/interface receiving.
+Keep scientific meaning/units with their owners and preserve accepted state on
+failure. Broader two-view host composition, 2D/3D mapping, artifact qualification
+and human acceptance remain distinct work. Production editing remains P6.

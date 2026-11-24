@@ -113,6 +113,9 @@
       >
       <label><input type="checkbox" id="compare" /> Compare full detail</label>
       <button id="export">Save SVG</button>
+      <button id="fit">Fit diagram</button>
+      <button id="zoom-in">Zoom in</button>
+      <button id="zoom-out">Zoom out</button>
       <button id="save-snapshot">Save diagram</button>
       <label
         >Open diagram
@@ -134,7 +137,9 @@
     </nav>
     <p>
       Move a panel in steps of 40 drawing units. A move fixes its position;
-      conflicting positions are refused. The central ligand stays fixed.
+      conflicting positions are refused. The central ligand stays fixed. Drag
+      the drawing to pan; use the wheel to zoom at the cursor. W/A/S/D pan, +/-
+      zoom and Home fits the diagram. Arrow keys continue to inspect roles.
     </p>
     <p id="status" aria-live="polite"></p>
     <p>
@@ -180,6 +185,12 @@ Select a native observation or participant.</pre
       intent = 0,
       shownCase = null,
       savedDetail = { collapsedParents: [] };
+    // Developer receiving handle; application hosts own their integration API.
+    window.interactionExample = {
+      get view() {
+        return view;
+      },
+    };
     async function show() {
       if (
         shownCase === choice.value &&
@@ -200,6 +211,7 @@ Select a native observation or participant.</pre
         instanceId: `interaction-gallery-${ticket}`,
         theme: theme.value,
       });
+      updateControls();
       view.subscribeSelection((pick) => {
         if (!pick) {
           inspection.textContent =
@@ -319,7 +331,7 @@ Select a native observation or participant.</pre
         }
       }
       for (const button of document.querySelectorAll(
-        "[data-move], #reset-layout",
+        "[data-move], #reset-layout, #toggle-detail, #fit, #zoom-in, #zoom-out",
       ))
         button.disabled = !accepted;
       document.querySelector("#export").disabled = !accepted;
@@ -409,6 +421,9 @@ Select a native observation or participant.</pre
       link.click();
       URL.revokeObjectURL(url);
     };
+    document.querySelector("#fit").onclick = () => view.fit();
+    document.querySelector("#zoom-in").onclick = () => view.zoomBy(1.25);
+    document.querySelector("#zoom-out").onclick = () => view.zoomBy(1 / 1.25);
     document.querySelector("#save-snapshot").onclick = () => {
       const url = URL.createObjectURL(
         new Blob([JSON.stringify(view.exportSnapshot(), null, 2)], {

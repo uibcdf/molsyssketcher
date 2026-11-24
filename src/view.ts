@@ -23,13 +23,8 @@ import type {
 } from "./types.js";
 import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
-import {
-  fitViewport,
-  panViewport,
-  zoomViewport,
-  viewportBounds,
-} from "./viewport.js";
-import type { ViewportState } from "./viewport.js";
+import { viewportBounds } from "./viewport.js";
+import { SvgNavigation } from "./svg-navigation.js";
 
 export interface MolecularSvgViewOptions {
   readonly instanceId: string;
@@ -79,8 +74,6 @@ export class MolecularSvgView {
   readonly #controller: DocumentController<PreparedMolecule>;
   readonly #listeners = new Set<(pick: ScenePick | null) => void>();
   readonly #hoverListeners = new Set<(pick: ScenePick | null) => void>();
-  readonly #resizeObserver: ResizeObserver;
-  #observedSize: { width: number; height: number } | null = null;
   #candidate: {
     requestId: number;
     scene: MolecularScene;
@@ -90,14 +83,7 @@ export class MolecularSvgView {
   #svg: SVGSVGElement | null = null;
   #selection: ScenePick | null = null;
   #hover: ScenePick | null = null;
-  #camera: ViewportState | null = null;
-  #gesture: {
-    pointerId: number;
-    start: Point;
-    last: Point;
-    dragging: boolean;
-  } | null = null;
-  #suppressClick = false;
+  #navigation: SvgNavigation | null = null;
   #focus = -1;
   #intent = 0;
   #disposed = false;
@@ -116,26 +102,11 @@ export class MolecularSvgView {
     validateSceneOptions({ ...options, generation: 1 });
     this.#container = container;
     this.#options = Object.freeze({ ...options });
-    const Observer = container.ownerDocument.defaultView?.ResizeObserver;
-    if (!Observer)
+    if (!container.ownerDocument.defaultView?.ResizeObserver)
       throw new SketcherError(
         "unsupported-feature",
         "This browser lacks viewport resize observation.",
       );
-    this.#resizeObserver = new Observer((entries) => {
-      const entry = entries.find((entry) => entry.target === this.#svg);
-      if (!entry || this.#disposed) return;
-      const { width, height } = entry.contentRect;
-      const previous = this.#observedSize;
-      this.#observedSize = { width, height };
-      if (
-        previous &&
-        (width !== previous.width || height !== previous.height)
-      ) {
-        this.#cancelGesture();
-        this.#setHover(null);
-      }
-    });
     this.#measurer = createBrowserTextMeasurer(container.ownerDocument);
     this.ready = this.#measurer.ready;
     this.#controller = createMolecularController({
@@ -170,7 +141,7 @@ export class MolecularSvgView {
       operation: this.#operation,
       selection: this.#selection,
       hover: this.#hover,
-      viewport: this.#camera,
+      viewport: this.#navigation?.state ?? null,
     });
   }
 
@@ -261,9 +232,17 @@ export class MolecularSvgView {
           "preparation-failed",
           "A coherent drawing candidate is unavailable.",
         );
+      const navigation = new SvgNavigation(
+        candidate.svg,
+        candidate.scene.bounds,
+        {
+          hover: (event) => this.#setHover(event ? this.#pick(event) : null),
+          cursor: () => (this.#hover ? "pointer" : "grab"),
+        },
+      );
       const previous = this.#svg;
-      this.#cancelGesture();
-      this.#resizeObserver.disconnect();
+      this.#navigation?.dispose();
+      this.#navigation = null;
       if (previous?.parentNode === this.#container)
         previous.replaceWith(candidate.svg);
       else this.#container.append(candidate.svg);
@@ -277,13 +256,8 @@ export class MolecularSvgView {
       this.#candidate = null;
       this.#selection = null;
       this.#focus = -1;
-      this.#camera = fitViewport(candidate.scene.bounds);
-      this.#svg.style.touchAction = "none";
-      this.#svg.style.userSelect = "none";
-      this.#svg.style.cursor = "grab";
+      this.#navigation = navigation;
       this.#wire(this.#svg, true);
-      this.#observedSize = null;
-      this.#resizeObserver.observe(this.#svg);
       this.#operation = Object.freeze({ status: "accepted", error: null });
       this.#setHover(null);
       if (this.#disposed)
@@ -340,8 +314,7 @@ export class MolecularSvgView {
       this.#svg.style.width = `${width}px`;
       this.#svg.style.height = `${height}px`;
     }
-    this.#cancelGesture();
-    this.#setHover(null);
+    this.#navigation?.cancel();
   }
 
   subscribeHover(listener: (pick: ScenePick | null) => void): () => void {
@@ -420,35 +393,17 @@ export class MolecularSvgView {
   }
 
   fit(): void {
-    const { scene } = this.#liveCamera();
-    this.#cancelGesture();
-    this.#applyCamera(fitViewport(scene.bounds));
+    this.#liveNavigation().fit();
   }
 
   /** Positive zoom, optionally anchored at a client CSS-pixel position. */
   zoomBy(factor: number, clientPoint?: Point): void {
-    const { scene, camera } = this.#liveCamera();
-    const anchor = clientPoint ? this.#clientPoint(clientPoint) : camera.center;
-    if (!anchor)
-      throw new SketcherError(
-        "unsupported-feature",
-        "A visible viewport is required for anchored zoom.",
-      );
-    const next = zoomViewport(scene.bounds, camera, factor, anchor);
-    this.#cancelGesture();
-    this.#applyCamera(next);
+    this.#liveNavigation().zoomBy(factor, clientPoint);
   }
 
   /** Move the drawing by client CSS pixels without changing source coordinates. */
   panBy(dx: number, dy: number): void {
-    this.#liveCamera();
-    if (![dx, dy].every((n) => Number.isFinite(n) && Math.abs(n) <= 16384))
-      throw new SketcherError(
-        "invalid-input",
-        "Invalid CSS-pixel displacement.",
-      );
-    this.#cancelGesture();
-    this.#pan(dx, dy);
+    this.#liveNavigation().panBy(dx, dy);
   }
 
   exportSvg(): string {
@@ -464,11 +419,9 @@ export class MolecularSvgView {
     const bounds = this.#svg.getBoundingClientRect();
     svg.setAttribute("width", String(Math.max(1, bounds.width)));
     svg.setAttribute("height", String(Math.max(1, bounds.height)));
-    if (this.#camera) {
-      const cameraBounds = viewportBounds(
-        this.#accepted.scene.bounds,
-        this.#camera,
-      );
+    const camera = this.#navigation?.state;
+    if (camera) {
+      const cameraBounds = viewportBounds(this.#accepted.scene.bounds, camera);
       svg.setAttribute(
         "viewBox",
         `${cameraBounds.x} ${cameraBounds.y} ${cameraBounds.width} ${cameraBounds.height}`,
@@ -477,7 +430,7 @@ export class MolecularSvgView {
       metadata.textContent = JSON.stringify({
         ...JSON.parse(metadata.textContent!),
         viewport: {
-          camera: this.#camera,
+          camera,
           viewBox: cameraBounds,
           width: Math.max(1, bounds.width),
           height: Math.max(1, bounds.height),
@@ -494,9 +447,8 @@ export class MolecularSvgView {
     ++this.#intent;
     this.#controller.dispose();
     this.#measurer.dispose();
-    this.#resizeObserver.disconnect();
-    this.#observedSize = null;
-    this.#cancelGesture();
+    this.#navigation?.dispose();
+    this.#navigation = null;
     if (this.#svg) this.#wire(this.#svg, false);
     this.#svg?.remove();
     this.#svg = null;
@@ -504,7 +456,6 @@ export class MolecularSvgView {
     this.#candidate = null;
     this.#selection = null;
     this.#hover = null;
-    this.#camera = null;
     this.#listeners.clear();
     this.#hoverListeners.clear();
     this.#operation = Object.freeze({ status: "disposed", error: null });
@@ -564,63 +515,19 @@ export class MolecularSvgView {
     }
   }
 
-  #liveCamera() {
+  #liveNavigation(): SvgNavigation {
     if (this.#disposed)
       throw new SketcherError("disposed", "The view has been disposed.");
-    if (!this.#svg || !this.#accepted || !this.#camera)
+    if (!this.#navigation || !this.#accepted)
       throw new SketcherError(
         "invalid-input",
         "An accepted drawing is required for navigation.",
       );
-    return {
-      svg: this.#svg,
-      scene: this.#accepted.scene,
-      camera: this.#camera,
-    };
+    return this.#navigation;
   }
-
-  #applyCamera(camera: ViewportState): void {
-    const { svg, scene } = this.#liveCamera();
-    const bounds = viewportBounds(scene.bounds, camera);
-    this.#camera = camera;
-    svg.setAttribute(
-      "viewBox",
-      `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`,
-    );
-    this.#setHover(null);
-  }
-
-  #clientPoint(point: Point): Point | null {
-    if (![point.x, point.y].every(Number.isFinite))
-      throw new SketcherError("invalid-input", "Invalid client position.");
-    const inverse = this.#svg?.getScreenCTM()?.inverse();
-    if (
-      !inverse ||
-      ![inverse.a, inverse.b, inverse.c, inverse.d, inverse.e, inverse.f].every(
-        Number.isFinite,
-      )
-    )
-      return null;
-    return {
-      x: inverse.a * point.x + inverse.c * point.y + inverse.e,
-      y: inverse.b * point.x + inverse.d * point.y + inverse.f,
-    };
-  }
-
-  #pan(dx: number, dy: number): void {
-    const { svg, scene, camera } = this.#liveCamera();
-    const inverse = svg.getScreenCTM()?.inverse();
-    if (
-      !inverse ||
-      ![inverse.a, inverse.b, inverse.c, inverse.d].every(Number.isFinite)
-    )
-      return;
-    this.#applyCamera(
-      panViewport(scene.bounds, camera, {
-        x: -(inverse.a * dx + inverse.c * dy),
-        y: -(inverse.b * dx + inverse.d * dy),
-      }),
-    );
+  #liveCamera() {
+    const navigation = this.#liveNavigation();
+    return { scene: this.#accepted!.scene, camera: navigation.state };
   }
 
   #setHover(pick: ScenePick | null): void {
@@ -636,7 +543,7 @@ export class MolecularSvgView {
     this.#hover = pick;
     this.#drawIndicator(pick, "hover");
     if (this.#svg)
-      this.#svg.style.cursor = this.#gesture?.dragging
+      this.#svg.style.cursor = this.#navigation?.dragging
         ? "grabbing"
         : pick
           ? "pointer"
@@ -666,161 +573,14 @@ export class MolecularSvgView {
     );
   }
 
-  #cancelGesture(): void {
-    const gesture = this.#gesture;
-    this.#gesture = null;
-    if (!gesture) return;
-    this.#suppressClick = true;
-    if (this.#svg?.hasPointerCapture(gesture.pointerId))
-      this.#svg.releasePointerCapture(gesture.pointerId);
-    if (this.#svg) this.#svg.style.cursor = this.#hover ? "pointer" : "grab";
-  }
-
   #wire(svg: SVGSVGElement, attach: boolean): void {
-    const listeners: Record<string, EventListener> = {
-      click: this.#onClick as EventListener,
-      keydown: this.#onKeyDown as EventListener,
-      pointerdown: this.#onPointerDown as EventListener,
-      pointermove: this.#onPointerMove as EventListener,
-      pointerup: this.#onPointerUp as EventListener,
-      pointercancel: this.#onPointerCancel as EventListener,
-      lostpointercapture: this.#onPointerCancel as EventListener,
-      pointerleave: this.#onPointerLeave as EventListener,
-      wheel: this.#onWheel as EventListener,
-      blur: this.#onBlur as EventListener,
-    };
-    for (const [name, listener] of Object.entries(listeners)) {
-      if (attach) svg.addEventListener(name, listener, { passive: false });
-      else svg.removeEventListener(name, listener);
-    }
+    for (const [name, listener] of [
+      ["click", this.#onClick],
+      ["keydown", this.#onKeyDown],
+    ] as const)
+      if (attach) svg.addEventListener(name, listener as EventListener);
+      else svg.removeEventListener(name, listener as EventListener);
   }
-
-  readonly #onPointerDown = (event: PointerEvent): void => {
-    const svg = this.#svg;
-    if (
-      this.#disposed ||
-      !svg ||
-      !this.#accepted ||
-      event.currentTarget !== svg ||
-      !event.isPrimary ||
-      event.button !== 0 ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    )
-      return;
-    this.#cancelGesture();
-    this.#suppressClick = false;
-    this.#gesture = {
-      pointerId: event.pointerId,
-      start: { x: event.clientX, y: event.clientY },
-      last: { x: event.clientX, y: event.clientY },
-      dragging: false,
-    };
-    svg.setPointerCapture(event.pointerId);
-    svg.focus({ preventScroll: true });
-  };
-
-  readonly #onPointerMove = (event: PointerEvent): void => {
-    const svg = this.#svg;
-    if (
-      this.#disposed ||
-      !svg ||
-      !this.#accepted ||
-      event.currentTarget !== svg ||
-      !event.isPrimary
-    )
-      return;
-    const gesture = this.#gesture;
-    if (gesture) {
-      if (event.pointerId !== gesture.pointerId) return;
-      // Capture may be released before its pending acquisition generates a
-      // lostpointercapture event. Treat its absence as cancellation as well.
-      if (!svg.hasPointerCapture(gesture.pointerId)) {
-        this.#cancelGesture();
-        this.#setHover(null);
-        return;
-      }
-      if (
-        !gesture.dragging &&
-        Math.hypot(
-          event.clientX - gesture.start.x,
-          event.clientY - gesture.start.y,
-        ) < 4
-      )
-        return;
-      const previous = gesture.dragging ? gesture.last : gesture.start;
-      gesture.dragging = true;
-      gesture.last = { x: event.clientX, y: event.clientY };
-      svg.style.cursor = "grabbing";
-      event.preventDefault();
-      this.#pan(event.clientX - previous.x, event.clientY - previous.y);
-    } else if (event.pointerType !== "touch" && event.buttons === 0)
-      this.#setHover(this.#pick(event));
-  };
-
-  readonly #onPointerUp = (event: PointerEvent): void => {
-    if (
-      this.#disposed ||
-      event.currentTarget !== this.#svg ||
-      event.pointerId !== this.#gesture?.pointerId
-    )
-      return;
-    const dragged = this.#gesture.dragging;
-    this.#cancelGesture();
-    this.#suppressClick = dragged;
-    if (event.pointerType !== "touch") this.#setHover(this.#pick(event));
-  };
-
-  readonly #onPointerCancel = (event: PointerEvent): void => {
-    if (
-      event.currentTarget !== this.#svg ||
-      event.pointerId !== this.#gesture?.pointerId
-    )
-      return;
-    this.#cancelGesture();
-    this.#setHover(null);
-  };
-
-  readonly #onPointerLeave = (event: PointerEvent): void => {
-    if (event.currentTarget === this.#svg && !this.#disposed)
-      this.#setHover(null);
-  };
-
-  readonly #onBlur = (): void => {
-    this.#cancelGesture();
-    this.#setHover(null);
-  };
-
-  readonly #onWheel = (event: WheelEvent): void => {
-    const svg = this.#svg;
-    if (
-      this.#disposed ||
-      !svg ||
-      !this.#accepted ||
-      event.currentTarget !== svg ||
-      !event.deltaY ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey ||
-      event.shiftKey
-    )
-      return;
-    const pixels =
-      event.deltaY *
-      (event.deltaMode === 1
-        ? 16
-        : event.deltaMode === 2
-          ? svg.getBoundingClientRect().height
-          : 1);
-    if (!Number.isFinite(pixels)) return;
-    event.preventDefault();
-    this.zoomBy(Math.exp(-Math.max(-240, Math.min(240, pixels)) * 0.002), {
-      x: event.clientX,
-      y: event.clientY,
-    });
-  };
 
   readonly #onClick = (event: MouseEvent): void => {
     const svg = this.#svg;
@@ -831,10 +591,7 @@ export class MolecularSvgView {
       !this.#accepted
     )
       return;
-    if (this.#suppressClick) {
-      this.#suppressClick = false;
-      return;
-    }
+    if (this.#navigation?.consumeClick()) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;
     this.#select(this.#pick(event));
@@ -851,19 +608,7 @@ export class MolecularSvgView {
       (event.shiftKey && event.key !== "+")
     )
       return;
-    const key = event.key.toLowerCase();
-    if (["+", "=", "-", "home", "0", "w", "a", "s", "d"].includes(key)) {
-      event.preventDefault();
-      if (["home", "0"].includes(key)) this.fit();
-      else if (["+", "=", "-"].includes(key))
-        this.zoomBy(key === "-" ? 1 / 1.25 : 1.25);
-      else
-        this.panBy(
-          key === "a" ? -40 : key === "d" ? 40 : 0,
-          key === "w" ? -40 : key === "s" ? 40 : 0,
-        );
-      return;
-    }
+    if (this.#navigation?.handleKey(event)) return;
     const scene = this.#accepted.scene;
     const targets = [
       ...scene.atoms.map((a) => ({ kind: "atom" as const, ...a })),

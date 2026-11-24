@@ -164,3 +164,59 @@ test("actual scene hits expose the declared ScenePick fields for atom and bond e
     );
   }
 });
+
+test("the interaction gallery stages the same mapped native sources and rejects unsupported server profiles", () => {
+  const temp = mkdtempSync(join(tmpdir(), "mss-interaction-site-"));
+  try {
+    const site = join(temp, "site");
+    const result = spawnSync(
+      process.execPath,
+      [join(root, "devtools/stage-interaction-example.mjs"), site],
+      { encoding: "utf8", timeout: 30000 },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const manifest = JSON.parse(
+      readFileSync(join(site, "handoff-manifest.json")),
+    );
+    assert.equal(manifest.kind, "interaction-navigation-example");
+    for (const file of manifest.files)
+      assert.equal(
+        createHash("sha256")
+          .update(readFileSync(join(site, file.path)))
+          .digest("hex"),
+        file.sha256,
+      );
+    assert.deepEqual(
+      readFileSync(join(site, "diagrams.json")),
+      readFileSync(join(root, "tests/data/interaction-diagrams.json")),
+    );
+    const html = readFileSync(join(site, "index.html"), "utf8");
+    const script = readFileSync(join(site, "app.mjs"), "utf8");
+    assert.ok(script.includes("./assets/share/molsyssketcher/dist/index.js"));
+    assert.ok(script.includes('"./diagrams.json"'));
+    assert.ok(html.includes('src="./app.mjs"'));
+    assert.ok(!html.includes('<script type="module">'));
+    assert.ok(!html.includes('href="/"'));
+    assert.notEqual(
+      spawnSync(
+        process.execPath,
+        [join(root, "devtools/stage-interaction-example.mjs"), site],
+        { encoding: "utf8", timeout: 30000 },
+      ).status,
+      0,
+    );
+    manifest.kind = "unsupported-site";
+    writeFileSync(
+      join(site, "handoff-manifest.json"),
+      JSON.stringify(manifest),
+    );
+    const refused = spawnSync(process.execPath, [join(site, "server.mjs")], {
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /finite staged 2D example manifest/);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});

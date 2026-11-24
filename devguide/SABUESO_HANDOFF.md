@@ -1,11 +1,11 @@
 # Sabueso source-linked molecular handoff
 
-Reviewed: **2026-11-24**. The provider development example is ready for bounded
-consumer integration testing under
+Reviewed: **2026-11-24**. Sabueso has received the pinned development example
+in its actual React Card/Deck workspace under
 [MolSysSketcher #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
 [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) owns the actual
-Card/Deck journey and researcher receiving. Both issues retain their remaining
-acceptance. The separate [dense-diagram work](INTERACTION_LAYOUT_PROFILE.md)
+Card/Deck journey and researcher receiving. The bounded provider handoff is
+received; broader consumer/scientific acceptance remains pending. The separate [dense-diagram work](INTERACTION_LAYOUT_PROFILE.md)
 does not qualify this molecular handoff.
 
 ## Delivered boundary
@@ -130,10 +130,29 @@ original Sabueso knowledge, distinct from prepared drawing data. Earlier 27-chec
 consumer Qt receiving at provider `bda182d` remains historical, not the current
 BTS result. Current provider checks and their actual counts belong to the receipt.
 
-Next, Sabueso should receive the exact development artifact in the actual React
-Card/Deck workspace, bind the retained Card/source and exact reading occurrence,
-and verify source/Back, reopen/replacement and disposal alongside the pinned
-reference. Request that concrete receiving on #4/#124. Provider #4 stays open
-pending consumer feedback. P4.2 is partial for this molecular Qt profile; P4.3,
-actual consumer product integration, remains todo. Neither primary-view gate,
-public Conda qualification, 2D/3D coordination nor production editing is complete.
+## Actual consumer receiving — 2026-11-24
+
+Sabueso confirmed the actual source-linked BTS journey at consumer commit
+`94a90c847394ab08c6a34edc6ba0a08a17da96ba`, using exactly provider
+`81520178b63dc035e4c515e43ba6b9733dc90476` and the original ZIP SHA256 above.
+[The consumer-owned receipt](https://git.uibcdf.org/MolI/sabueso/src/commit/94a90c847394ab08c6a34edc6ba0a08a17da96ba/devguide/evidence/interactive_bts_sketcher_checkpoint_20261124.json)
+records 16 actual Qt checks and 75 selected offline checks, fresh preparation
+matching the artifact, the exact original Card/Deck member/source assertion,
+pointer bond and keyboard atom selection, original-source/Back with selection
+and camera, pinned-reference continuity, save/reopen with a fresh drawing and
+retirement on leaving the occurrence. Its original public Card pin differs from
+the earlier fixture-derived provider control; both exact identities retain their
+own scope. No SMILES/index equality is used as a substitute.
+
+The provider reviewed that saved receipt and source commit; these are dated
+consumer-owned results, not new provider executions. The bounded BTS handoff
+under #4 is complete. P4.3 becomes partial for this actual molecular consumer
+journey; complex/interface consumers, researcher walkthrough and broader delivery
+remain pending. P4.2 and both primary-view gates retain their remaining scope.
+The route is available for the bounded independent BTS walkthrough.
+
+The newer [shared camera navigation](INTERACTION_NAVIGATION_PROFILE.md) and its
+current provider Qt receiving have separate source/runtime records. Sabueso's
+received ZIP remains unchanged and is not implicitly upgraded. Public Conda
+qualification, general preparation, exact CCD atom-name/3D correspondence and
+production editing retain their own acceptance.

@@ -134,6 +134,11 @@ assert.equal(molecular.state.accepted, null);
     `
 import { createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
+diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
+if (diagramView.state.viewport) {
+  // @ts-expect-error The diagram camera remains immutable.
+  diagramView.state.viewport.center.x = 1;
+}
 const savedDiagram=diagramView.exportSnapshot();
 diagramView.replace(savedDiagram);
 // @ts-expect-error Saved scientific provenance is immutable.

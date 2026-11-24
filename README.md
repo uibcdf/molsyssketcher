@@ -115,3 +115,9 @@ receiving remain pending. [Versioned diagram snapshots](devguide/INTERACTION_SNA
 now retain the original scientific bundle, pins and detail for atomic reopen;
 the interaction gallery supplies Save/Open controls. The next consumer priority is the
 [Sabueso source-linked ligand handoff](devguide/SABUESO_HANDOFF.md).
+
+Both SVG surfaces now share bounded camera input; Interaction View supports
+pan/zoom/fit with exact native picking and viewport-aware export. The
+[navigation profile](devguide/INTERACTION_NAVIGATION_PROFILE.md) records current
+browser/Qt receiving. Sabueso has received the pinned BTS artifact in its actual
+Card/Deck workspace; broader consumer and primary-view qualification remains pending.

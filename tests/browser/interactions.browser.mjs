@@ -76,9 +76,10 @@ test("the local diagram gallery switches modes/themes and toggles native group s
       1,
     );
   }));
-async function withPage(work) {
+async function withPage(work, options = {}) {
   const context = await browser.newContext({
       viewport: { width: 1300, height: 1100 },
+      ...options,
     }),
     page = await context.newPage();
   page.setDefaultTimeout(10000);
@@ -569,6 +570,8 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
               JSON.stringify(view.exportSnapshot()) !== JSON.stringify(saved)
             )
               throw Error("Reopened snapshot differs");
+            view.zoomBy(1.4);
+            view.panBy(25, -15);
           }
           if (variant === "restored") {
             const old = view.state.accepted.scene;
@@ -1521,4 +1524,365 @@ test("gallery saves and reopens native diagram files while refusing invalid inpu
     await page.screenshot({
       path: join(evidence, "reopened-diagram-dark.png"),
     });
+  }));
+
+test("diagram cameras preserve scientific inputs, native selection and saved layout while exporting the current viewport", async () =>
+  withPage(async (page) => {
+    const rows = await page.evaluate(async () => {
+      const rows = [];
+      for (const id of [
+        "rings-parallel-ligand-centered",
+        "two-water-interface-centered",
+      ]) {
+        const view = api.createInteractionSvgView(
+          document.querySelector("#a"),
+          { instanceId: "camera-api" },
+        );
+        let beforeAccept = false;
+        try {
+          view.fit();
+        } catch (e) {
+          beforeAccept = e.code === "invalid-input";
+        }
+        await view.replace(diagrams.find((c) => c.id === id).input);
+        const initial = view.state.accepted,
+          parent = initial.scene.fragments.find(
+            (f) =>
+              initial.document.composition.mode !== "ligand-centered" ||
+              f.parentIndex !== initial.document.composition.focusParentIndex,
+          );
+        view.setLayoutPins(
+          [
+            {
+              kind: "parent",
+              parentIndex: parent.parentIndex,
+              position: { x: parent.box.x + 1200, y: parent.box.y - 80 },
+            },
+          ],
+          initial.scene.generation,
+        );
+        view.setSelection(
+          view.state.accepted.scene.incidences[0].id,
+          view.state.accepted.scene.generation,
+        );
+        const accepted = view.state.accepted,
+          selection = view.state.selection,
+          saved = JSON.stringify(view.exportSnapshot()),
+          fitted = JSON.stringify(view.state.viewport);
+        const root = document.querySelector("#a > svg"),
+          box = root.getBoundingClientRect();
+        const anchor = {
+          x: box.x + box.width * 0.65,
+          y: box.y + box.height * 0.55,
+        };
+        const before = new DOMPoint(anchor.x, anchor.y).matrixTransform(
+          root.getScreenCTM().inverse(),
+        );
+        view.zoomBy(1.6, anchor);
+        const after = new DOMPoint(before.x, before.y).matrixTransform(
+          root.getScreenCTM(),
+        );
+        const anchored =
+          Math.hypot(anchor.x - after.x, anchor.y - after.y) < 0.01;
+        view.panBy(20, -10);
+        const camera = JSON.stringify(view.state.viewport),
+          svg = view.exportSvg(),
+          parsed = new DOMParser().parseFromString(svg, "image/svg+xml"),
+          metadata = JSON.parse(parsed.querySelector("metadata").textContent);
+        let invalid = 0;
+        for (const op of [
+          () => view.zoomBy(0),
+          () => view.zoomBy(NaN),
+          () => view.zoomBy(-1),
+          () => view.zoomBy(2, { x: NaN, y: 1 }),
+          () => view.panBy(Infinity, 0),
+          () => view.panBy(16385, 0),
+        ])
+          try {
+            op();
+          } catch (e) {
+            if (e.code === "invalid-input") invalid++;
+          }
+        const unchangedInvalid = JSON.stringify(view.state.viewport) === camera;
+        const failed = await view.replace({});
+        const failedRetained =
+          failed.status === "failed" &&
+          view.state.accepted === accepted &&
+          view.state.selection === selection &&
+          JSON.stringify(view.state.viewport) === camera;
+        rows.push({
+          id,
+          beforeAccept,
+          anchored,
+          invalid,
+          unchangedInvalid,
+          failedRetained,
+          sourceSame: JSON.stringify(view.exportSnapshot()) === saved,
+          selectionSame: view.state.selection === selection,
+          sceneSame: view.state.accepted === accepted,
+          immutable:
+            Object.isFrozen(view.state.viewport) &&
+            Object.isFrozen(view.state.viewport.center),
+          exportCamera: JSON.stringify(metadata.viewport.camera) === camera,
+          exportCrop:
+            parsed.documentElement.getAttribute("viewBox") ===
+            root.getAttribute("viewBox"),
+          cleanExport:
+            !parsed.querySelector('[data-layer="diagram-selection"]')?.children
+              .length && !parsed.documentElement.style.cursor,
+        });
+        view.fit();
+        rows.at(-1).fitted = JSON.stringify(view.state.viewport) === fitted;
+        view.zoomBy(1000);
+        rows.at(-1).max = view.state.viewport.zoom === 8;
+        view.zoomBy(1e-100);
+        rows.at(-1).min = view.state.viewport.zoom === 0.25;
+        await view.replace(JSON.parse(saved));
+        rows.at(-1).reopenFits = view.state.viewport.zoom === 1;
+        view.dispose();
+        let disposed = false;
+        try {
+          view.panBy(1, 2);
+        } catch (e) {
+          disposed = e.code === "disposed";
+        }
+        rows.at(-1).disposed = disposed && view.state.viewport === null;
+      }
+      return rows;
+    });
+    for (const row of rows) {
+      assert.equal(row.invalid, 6);
+      for (const [key, value] of Object.entries(row))
+        if (!["id", "invalid"].includes(key)) assert.equal(value, true, key);
+    }
+    writeFileSync(
+      join(evidence, "navigation-api.json"),
+      JSON.stringify(rows, null, 2),
+    );
+  }));
+
+test("real wheel, drag capture, native role and chemical picking remain correct after camera and CSS changes", async () =>
+  withPage(
+    async (page) => {
+      await page.evaluate(async () => {
+        window.navView = api.createInteractionSvgView(
+          document.querySelector("#a"),
+          { instanceId: "camera-input" },
+        );
+        await navView.replace(
+          diagrams.find((c) => c.id === "two-water-interface-centered").input,
+        );
+        navView.resize(760, 560);
+        window.navSaved = JSON.stringify(navView.exportSnapshot());
+      });
+      const rect = await page.locator("#a > svg").boundingBox();
+      const wheelAnchor = await page.evaluate(() => {
+        const r = navView.state.accepted.scene.incidences[2].row;
+        const p = new DOMPoint(r.x + 30, r.y + 12).matrixTransform(
+          document.querySelector("#a > svg").getScreenCTM(),
+        );
+        return { x: p.x, y: p.y };
+      });
+      await page.mouse.move(wheelAnchor.x, wheelAnchor.y);
+      await page.mouse.wheel(0, -120);
+      await page.waitForFunction(() => navView.state.viewport.zoom > 1);
+      const point = await page.evaluate(() => {
+        const r = navView.state.accepted.scene.incidences[2].row;
+        const p = new DOMPoint(r.x + 30, r.y + 12).matrixTransform(
+          document.querySelector("#a > svg").getScreenCTM(),
+        );
+        return { x: p.x, y: p.y };
+      });
+      await page.mouse.click(point.x, point.y);
+      assert.equal(
+        await page.evaluate(() => navView.state.selection.member.role),
+        "leg_1_acceptor",
+      );
+      const selection = await page.evaluate(() =>
+        JSON.stringify(navView.state.selection),
+      );
+      const before = await page.evaluate(() =>
+        JSON.stringify(navView.state.viewport),
+      );
+      await page.mouse.move(rect.x + 20, rect.y + 20);
+      await page.mouse.down();
+      await page.mouse.move(rect.x + 90, rect.y + 55, { steps: 5 });
+      await page.mouse.up();
+      assert.notEqual(
+        await page.evaluate(() => JSON.stringify(navView.state.viewport)),
+        before,
+      );
+      assert.equal(
+        await page.evaluate(() => JSON.stringify(navView.state.selection)),
+        selection,
+      );
+      await page.evaluate(() => navView.fit());
+      const atom = await page.evaluate(() => {
+        const f = navView.state.accepted.scene.fragments[1],
+          a = f.scene.atoms[0];
+        const p = new DOMPoint(
+          a.position.x + f.offset.x,
+          a.position.y + f.offset.y,
+        ).matrixTransform(document.querySelector("#a > svg").getScreenCTM());
+        return { x: p.x, y: p.y, id: a.semanticId };
+      });
+      await page.mouse.click(atom.x, atom.y);
+      assert.equal(
+        await page.evaluate(() => navView.state.selection.molecular.semanticId),
+        atom.id,
+      );
+      const gestures = await page.evaluate(async () => {
+        const root = document.querySelector("#a > svg");
+        const wheel = new WheelEvent("wheel", {
+          deltaY: 200,
+          ctrlKey: true,
+          bubbles: true,
+          cancelable: true,
+        });
+        const before = JSON.stringify(navView.state.viewport);
+        root.dispatchEvent(wheel);
+        const preserved =
+          !wheel.defaultPrevented &&
+          JSON.stringify(navView.state.viewport) === before;
+        return {
+          preserved,
+          source: JSON.stringify(navView.exportSnapshot()) === navSaved,
+        };
+      });
+      assert.deepEqual(gestures, { preserved: true, source: true });
+      await page.screenshot({ path: join(evidence, "navigation-water.png") });
+    },
+    { deviceScaleFactor: 2 },
+  ));
+
+test("keyboard camera controls retain native role focus and gesture lifetime across resize, relayout and independent disposal", async () =>
+  withPage(async (page) => {
+    await page.evaluate(async () => {
+      window.navView = api.createInteractionSvgView(
+        document.querySelector("#a"),
+        { instanceId: "camera-life" },
+      );
+      window.otherNav = api.createInteractionSvgView(
+        document.querySelector("#b"),
+        { instanceId: "camera-independent" },
+      );
+      await navView.replace(diagrams[0].input);
+      await otherNav.replace(diagrams[0].input);
+      navView.resize(760, 560);
+    });
+    await page.locator("#a > svg").focus();
+    await page.keyboard.press("+");
+    assert.ok(await page.evaluate(() => navView.state.viewport.zoom > 1));
+    await page.keyboard.press("d");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await page.evaluate(() => navView.state.selection.kind),
+      "observation",
+    );
+    const selected = await page.evaluate(() =>
+      JSON.stringify(navView.state.selection),
+    );
+    await page.keyboard.press("Home");
+    assert.equal(await page.evaluate(() => navView.state.viewport.zoom), 1);
+    assert.equal(
+      await page.evaluate(() => JSON.stringify(navView.state.selection)),
+      selected,
+    );
+    const state = await page.evaluate(() => {
+      const root = document.querySelector("#a > svg"),
+        before = JSON.stringify(navView.state.viewport);
+      const modified = new KeyboardEvent("keydown", {
+        key: "d",
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      root.dispatchEvent(modified);
+      return (
+        !modified.defaultPrevented &&
+        JSON.stringify(navView.state.viewport) === before
+      );
+    });
+    assert.equal(state, true);
+    const rect = await page.locator("#a > svg").boundingBox();
+    await page.mouse.move(rect.x + 30, rect.y + 20);
+    await page.mouse.down();
+    await page.evaluate(() => {
+      document.querySelector("#a > svg").style.width = "720px";
+    });
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    const before = await page.evaluate(() =>
+      JSON.stringify(navView.state.viewport),
+    );
+    await page.mouse.move(rect.x + 100, rect.y + 45);
+    await page.mouse.up();
+    assert.equal(
+      await page.evaluate(() => JSON.stringify(navView.state.viewport)),
+      before,
+    );
+    const lifetime = await page.evaluate(async () => {
+      const old = document.querySelector("#a > svg");
+      navView.zoomBy(2);
+      navView.setPresentation(
+        { collapsedParents: [1] },
+        navView.state.accepted.scene.generation,
+      );
+      const fit = navView.state.viewport.zoom === 1;
+      const camera = JSON.stringify(navView.state.viewport);
+      old.dispatchEvent(
+        new WheelEvent("wheel", { deltaY: -100, bubbles: true }),
+      );
+      const retired = JSON.stringify(navView.state.viewport) === camera;
+      navView.dispose();
+      otherNav.zoomBy(2);
+      return {
+        fit,
+        retired,
+        independent: otherNav.state.viewport.zoom === 2,
+        probes: document.querySelectorAll("[data-molsyssketcher-measurement]")
+          .length,
+      };
+    });
+    assert.deepEqual(lifetime, {
+      fit: true,
+      retired: true,
+      independent: true,
+      probes: 1,
+    });
+    await page.evaluate(() => otherNav.dispose());
+  }));
+
+test("gallery camera controls zoom and fit while preserving saved scientific inputs", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        ?.textContent.includes("ligand-centered"),
+    );
+    const fitted = await page.locator("#diagram > svg").getAttribute("viewBox");
+    await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+    assert.notEqual(
+      await page.locator("#diagram > svg").getAttribute("viewBox"),
+      fitted,
+    );
+    const ready = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Save diagram", exact: true })
+      .click();
+    const saved = JSON.parse(readFileSync(await (await ready).path(), "utf8"));
+    assert.equal(Object.hasOwn(saved, "viewport"), false);
+    await page
+      .getByRole("button", { name: "Fit diagram", exact: true })
+      .click();
+    assert.equal(
+      await page.locator("#diagram > svg").getAttribute("viewBox"),
+      fitted,
+    );
   }));

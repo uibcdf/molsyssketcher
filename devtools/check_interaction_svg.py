@@ -7,19 +7,24 @@ from pathlib import Path
 from devtools.check_svg_chemistry import reconstruct
 
 
-def verify(path):
+def verify(path, profile=None):
     drawings = json.loads(Path(path).read_text())
     corpus = json.loads(
         (
             Path(__file__).resolve().parent.parent / "tests/data/interaction-diagrams.json"
         ).read_text()
     )
-    variants = {
-        26: [None],
-        52: ["baseline", "pinned"],
-        78: ["baseline", "pinned", "restored"],
-        104: ["baseline", "pinned", "restored", "reopened"],
-    }.get(len(drawings))
+    assert profile in (None, "qt-navigation"), "Unsupported explicit drawing profile"
+    variants = (
+        ["qt-navigation"]
+        if profile == "qt-navigation"
+        else {
+            26: [None],
+            52: ["baseline", "pinned"],
+            78: ["baseline", "pinned", "restored"],
+            104: ["baseline", "pinned", "restored", "reopened"],
+        }.get(len(drawings))
+    )
     assert variants is not None, "Unsupported or incomplete diagram drawing profile"
     expected = {
         f"{case['id']}/{variant + '/' if variant else ''}parent-{parent['parentIndex']}"
@@ -47,4 +52,4 @@ def verify(path):
 
 
 if __name__ == "__main__":
-    verify(sys.argv[1])
+    verify(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

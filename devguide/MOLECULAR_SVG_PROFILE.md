@@ -161,6 +161,12 @@ retained-source example, including one current Qt profile.
 
 ## Executed receiving and reproduction
 
+The [shared camera adapter](INTERACTION_NAVIGATION_PROFILE.md) now serves this
+surface and Interaction View. Molecular navigation/hover APIs retain their
+existing contract; all 19 molecular browser controls and current BTS Qt receiving
+guard the extraction. The original pinned Sabueso consumer artifact retains its
+separate exact source and receipt.
+
 Run the finite browser controls with a managed Chromium runtime:
 
 ```bash

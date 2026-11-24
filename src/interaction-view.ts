@@ -29,6 +29,9 @@ import type { InteractionDiagramPresentation } from "./interaction-presentation.
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
+import { SvgNavigation } from "./svg-navigation.js";
+import type { Point } from "./geometry.js";
+
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
   readonly theme?: Theme;
@@ -68,6 +71,7 @@ export class InteractionSvgView {
   #accepted: AcceptedInteractionView | null = null;
   #svg: SVGSVGElement | null = null;
   #selection: InteractionDiagramPick | null = null;
+  #navigation: SvgNavigation | null = null;
   #focus = -1;
   #intent = 0;
   #sceneGeneration = 0;
@@ -88,6 +92,11 @@ export class InteractionSvgView {
     ) as unknown as InteractionSvgViewOptions;
     validateSceneOptions({ ...this.#options, generation: 1 });
     this.#container = container;
+    if (!container.ownerDocument.defaultView?.ResizeObserver)
+      throw new SketcherError(
+        "unsupported-feature",
+        "This browser lacks viewport resize observation.",
+      );
     this.#measurer = createBrowserTextMeasurer(container.ownerDocument);
     this.ready = this.#measurer.ready;
     this.#controller = createInteractionDiagramController({
@@ -144,6 +153,7 @@ export class InteractionSvgView {
       accepted: this.#accepted,
       operation: this.#operation,
       selection: this.#selection,
+      viewport: this.#navigation?.state ?? null,
     });
   }
   async replace(input: unknown): Promise<InteractionViewReplacementResult> {
@@ -219,6 +229,28 @@ export class InteractionSvgView {
       this.#svg.style.width = `${width}px`;
       this.#svg.style.height = `${height}px`;
     }
+    this.#navigation?.cancel();
+  }
+  fit(): void {
+    this.#liveNavigation().fit();
+  }
+  /** Positive zoom, optionally anchored at a client CSS-pixel position. */
+  zoomBy(factor: number, clientPoint?: Point): void {
+    this.#liveNavigation().zoomBy(factor, clientPoint);
+  }
+  /** Move the drawing by client CSS pixels; scientific positions are immutable. */
+  panBy(dx: number, dy: number): void {
+    this.#liveNavigation().panBy(dx, dy);
+  }
+  #liveNavigation(): SvgNavigation {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (!this.#navigation)
+      throw new SketcherError(
+        "invalid-input",
+        "Accept a diagram before navigating.",
+      );
+    return this.#navigation;
   }
   setSelection(visualId: string | null, expectedSceneGeneration: number): void {
     if (this.#disposed)
@@ -322,11 +354,14 @@ export class InteractionSvgView {
         height: viewport.height,
         units: "CSS pixels",
         viewBox: copy.getAttribute("viewBox"),
+        camera: this.#navigation!.state,
       },
     });
     for (const role of ["selection", "focus"])
       copy.querySelector(`[data-layer="diagram-${role}"]`)!.replaceChildren();
     copy.removeAttribute("tabindex");
+    for (const property of ["cursor", "touch-action", "user-select"])
+      copy.style.removeProperty(property);
     return new XMLSerializer().serializeToString(copy);
   }
   /** Capture the accepted scientific bundle and visual intent, including during
@@ -356,6 +391,8 @@ export class InteractionSvgView {
     ++this.#intent;
     this.#controller.dispose();
     this.#listeners.clear();
+    this.#navigation?.dispose();
+    this.#navigation = null;
     this.#candidate = null;
     this.#selection = null;
     this.#accepted = null;
@@ -377,12 +414,15 @@ export class InteractionSvgView {
       svg.style.width = `${this.#viewport.width}px`;
       svg.style.height = `${this.#viewport.height}px`;
     }
+    const navigation = new SvgNavigation(svg, scene.bounds);
     const old = this.#svg,
       hadFocus = old !== null && old.ownerDocument.activeElement === old;
+    this.#navigation?.dispose();
     if (old) this.#wire(old, false);
     if (old?.parentNode === this.#container) old.replaceWith(svg);
     else this.#container.append(svg);
     this.#svg = svg;
+    this.#navigation = navigation;
     this.#selection = null;
     this.#focus = -1;
     this.#accepted = Object.freeze({ document, documentGeneration, scene });
@@ -413,15 +453,10 @@ export class InteractionSvgView {
       else svg.removeEventListener(name, listener as EventListener);
   }
   readonly #click = (event: MouseEvent): void => {
-    if (
-      this.#disposed ||
-      event.currentTarget !== this.#svg ||
-      !this.#accepted ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    )
+    if (this.#disposed || event.currentTarget !== this.#svg || !this.#accepted)
+      return;
+    if (this.#navigation?.consumeClick()) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;
     const matrix = this.#svg!.getScreenCTM();
     if (!matrix) return;
@@ -449,9 +484,10 @@ export class InteractionSvgView {
       event.altKey ||
       event.ctrlKey ||
       event.metaKey ||
-      event.shiftKey
+      (event.shiftKey && event.key !== "+")
     )
       return;
+    if (this.#navigation?.handleKey(event)) return;
     const scene = this.#accepted.scene,
       ids = [
         ...scene.observations.map((o) => o.id),

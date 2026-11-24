@@ -17,11 +17,13 @@ const root = realpathSync(dirname(fileURLToPath(import.meta.url)));
 const manifest = JSON.parse(readFileSync(join(root, "handoff-manifest.json")));
 if (
   manifest.schemaVersion !== 1 ||
-  manifest.kind !== "molecular-source-example" ||
+  !["molecular-source-example", "interaction-navigation-example"].includes(
+    manifest.kind,
+  ) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256
 )
-  throw Error("Supply a finite staged molecular example manifest.");
+  throw Error("Supply a finite staged 2D example manifest.");
 const files = new Map();
 let bytes = 0;
 for (const entry of manifest.files) {

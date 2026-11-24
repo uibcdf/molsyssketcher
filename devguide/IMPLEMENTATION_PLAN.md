@@ -1,15 +1,15 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Last implemented milestone: versioned, source-preserving
-interaction diagram snapshots with explicit pins/detail and atomic reopen.
-The BTS molecular development handoff remains available for consumer integration. Product
-work has resumed after the verified Forgejo integration/legacy-clone retirement;
-GitHub access and mirroring remain separately paused. The
-[checkpoint](CHECKPOINT.md) and [routing profile](INTERACTION_LAYOUT_PROFILE.md)
-record the finite receiving under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15)
-and the [snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md). I3.4 becomes partial;
-P4.2 remains partial for one molecular Qt profile, and P4.3 remains todo until actual consumer product integration.
-I2.3 and I2.5 remain partial; no primary-view gate or public artifact is promoted.
+Updated: 2026-11-24. Last implemented milestone: shared bounded SVG camera
+navigation for both interaction modes, with current browser/Qt receiving.
+Sabueso has confirmed the pinned BTS artifact in its actual Card/Deck workspace.
+Product work remains on Forgejo; GitHub access and mirroring remain paused.
+The [checkpoint](CHECKPOINT.md), [navigation profile](INTERACTION_NAVIGATION_PROFILE.md)
+and [consumer handoff](SABUESO_HANDOFF.md) retain exact scopes under
+[Forgejo #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) and
+[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
+P4.3 becomes partial for the molecular consumer journey. I2.3/I2.5/I2.6, I3.4
+and P4.2 remain partial; no complete primary-view or public artifact gate is promoted.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -39,7 +39,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 32 partial and 30 todo**. Five completed steps
+There are **69 microsteps: 7 done, 33 partial and 29 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -142,7 +142,7 @@ with no new detector or competing interactions codec.
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
 | I2.5 | partial | Explicit reversible per-parent chemical summaries, complete role inspection and atomic detail/pin lifecycle execute; richer residue/feature summaries and accepted real dense-interface policy remain pending |
-| I2.6 | partial | Pointer/keyboard native selection, chemical hits, explicit group summaries and coherent resize execute; full filtering, chemical-detail expansion and navigation remain pending |
+| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; filtering, richer detail/navigation and full accessibility remain pending |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
 atoms stay fixed during context layout; drawing length is not physical distance.
@@ -195,8 +195,8 @@ screenshots or a single happy-path diagram do not replace these checks.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P4.1 | partial | Both finite SVG surfaces mount and exercise lifecycle in Chromium; installed visual assets, production host and full consumer qualification remain pending |
-| P4.2 | partial | Retained BTS example executes in the existing Sabueso PySide6/QWebEngine window with source/Back, exact selection, resize, independent lifecycle and shutdown; actual consumer workspace, Interaction View/composition and broader host receiving remain pending |
-| P4.3 | todo | Sabueso source-linked molecular and complex/interface journeys preserve original Cards and distinguish calculated layers |
+| P4.2 | partial | Both finite SVG surfaces execute separately in the existing Sabueso Qt window with exact input/navigation and owned lifecycle; joint composition, broader host/OS and complete per-view receiving remain pending |
+| P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in its actual Card/Deck workspace with exact source/member, source/Back, reference continuity and save/reopen; complex/interface, researcher and broader delivery receiving remain pending |
 | P4.4 | todo | Actual current 2D/3D coordinated selection plus absent/partial/stale safeguards for the linked profile |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
 
@@ -273,7 +273,7 @@ unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 31 new tasks, one documentation completion and 30 pending implementation items.
 
 The recovered finite I2.3 increment retains its local controls and both commit
-histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now awaits actual consumer Card/Deck receiving, keeping P0.4/P0.6, richer scientific/host profiles and
+histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now has bounded actual BTS Card/Deck receiving, keeping P0.4/P0.6, richer scientific/host profiles and
 both primary gates visible pending.
 The first [snapshot/reopen profile](INTERACTION_SNAPSHOT_PROFILE.md) is received
 under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15); broader

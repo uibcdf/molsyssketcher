@@ -145,9 +145,9 @@ private assets and current QWebEngine source/Back example. Verify its developmen
 ZIP and per-member manifest before restoring to a new owned directory. Follow
 [the example instructions](../examples/SOURCE_LINKED_MOLECULE.md) to reproduce
 with new destinations; keep builds and visual probes sequential. Next receive
-Sabueso's actual Card/Deck integration feedback on that exact artifact. P4.2 is
-partial for this molecular Qt profile; P4.3 remains todo for the consumer product
-journey. Older Qt controls retain their dates and independent scope.
+Sabueso's broader receiving on that exact artifact. Consumer commit `94a90c84`
+confirms its bounded real BTS Card/Deck journey; P4.3 is now partial, with
+complex/interface and researcher acceptance remaining. Older Qt controls retain their dates and independent scope.
 
 The first [interaction snapshot/reopen profile](INTERACTION_SNAPSHOT_PROFILE.md)
 is received under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15).
@@ -164,3 +164,14 @@ actual Qt/current-model 2D↔3D. Preserve fixed prepared chemistry, exact native
 roles, pins and atomic failure. Production editing remains P6. GitHub access,
 mirroring and broad historical recovery remain paused pending new evidence or
 restored, authorized source access.
+
+The [shared navigation profile](INTERACTION_NAVIGATION_PROFILE.md) under
+[Forgejo #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) receives both
+surface browser regressions and separate current Qt examples. Use
+`tests/interaction-navigation.test.mjs` for the public-module guard. Stage the
+interaction gallery and use `receive-interaction-example-qt.mjs` with new owned
+directories; receive its 26 fragment drawings with the explicit `qt-navigation`
+profile. Preserve the pinned consumer artifact; a new provider source does not
+upgrade it automatically. Next work is richer native inspection/filtering and
+reproducible figure context, with actual complex/interface and human receiving
+still explicit.

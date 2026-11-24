@@ -1,15 +1,8 @@
-import { execFileSync } from "node:child_process";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { prepareSuppliedMolecule } from "../dist/index.js";
+import { stageExample } from "./staged-example.mjs";
 
 const [output, preparedPath, sourcePath, pointer, consumerPath] =
   process.argv.slice(2);
@@ -52,97 +45,34 @@ for (const part of parts) {
 if (document.original.format !== "smiles" || value !== document.original.data)
   throw Error("The exact retained declaration and prepared original differ.");
 const consumerContext = consumerPath ? JSON.parse(bounded(consumerPath)) : null;
-const version = JSON.parse(readFileSync(join(root, "package.json"))).version;
-mkdirSync(dirname(destination), { recursive: true });
-mkdirSync(destination, { mode: 0o700 });
-try {
-  execFileSync(
-    process.execPath,
-    [
-      join(root, "devtools/stage-conda-assets.mjs"),
-      join(destination, "assets"),
-      version,
-    ],
-    { stdio: "inherit" },
-  );
-  copyFileSync(
-    join(root, "examples/source-linked-molecule.html"),
-    join(destination, "index.html"),
-  );
-  copyFileSync(
-    join(root, "examples/source-linked-molecule.mjs"),
-    join(destination, "app.mjs"),
-  );
-  copyFileSync(
-    join(root, "examples/SOURCE_LINKED_MOLECULE.md"),
-    join(destination, "README.md"),
-  );
-  copyFileSync(
-    join(root, "devtools/serve-molecular-example.mjs"),
-    join(destination, "server.mjs"),
-  );
-  writeFileSync(
-    join(destination, "document.json"),
-    JSON.stringify(document, null, 2) + "\n",
-  );
-  writeFileSync(
-    join(destination, "reference.json"),
-    JSON.stringify(prepared.reference ?? null, null, 2) + "\n",
-  );
-  writeFileSync(join(destination, "source.json"), source);
-  writeFileSync(
-    join(destination, "binding.json"),
-    JSON.stringify(
-      {
-        schemaVersion: 1,
-        sourceReference: document.original.source,
-        sourceSha256: hash(source),
-        declarationPointer: pointer,
-        consumerContext,
-        atomIdentityScope:
-          "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred",
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  const assetsRoot = "assets/share/molsyssketcher";
-  const assets = JSON.parse(
-    readFileSync(join(destination, assetsRoot, "asset-manifest.json")),
-  );
-  const files = [
-    "index.html",
-    "app.mjs",
-    "README.md",
-    "server.mjs",
-    "document.json",
-    "reference.json",
-    "source.json",
-    "binding.json",
-    `${assetsRoot}/asset-manifest.json`,
-    ...assets.files.map((f) => `${assetsRoot}/${f.path}`),
-  ];
-  writeFileSync(
-    join(destination, "handoff-manifest.json"),
-    JSON.stringify(
-      {
-        schemaVersion: 1,
-        kind: "molecular-source-example",
-        version,
-        module: `${assetsRoot}/dist/index.js`,
-        files: files.sort().map((path) => ({
-          path,
-          sha256: hash(readFileSync(join(destination, path))),
-        })),
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  console.log(
-    "Staged a source-linked molecular example; no public package was published.",
-  );
-} catch (error) {
-  rmSync(destination, { recursive: true, force: true });
-  throw error;
-}
+stageExample(destination, {
+  kind: "molecular-source-example",
+  files: {
+    "index.html": readFileSync(
+      join(root, "examples/source-linked-molecule.html"),
+    ),
+    "app.mjs": readFileSync(join(root, "examples/source-linked-molecule.mjs")),
+    "README.md": readFileSync(join(root, "examples/SOURCE_LINKED_MOLECULE.md")),
+    "document.json": JSON.stringify(document, null, 2) + "\n",
+    "reference.json":
+      JSON.stringify(prepared.reference ?? null, null, 2) + "\n",
+    "source.json": source,
+    "binding.json":
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          sourceReference: document.original.source,
+          sourceSha256: hash(source),
+          declarationPointer: pointer,
+          consumerContext,
+          atomIdentityScope:
+            "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred",
+        },
+        null,
+        2,
+      ) + "\n",
+  },
+});
+console.log(
+  "Staged a source-linked molecular example; no public package was published.",
+);

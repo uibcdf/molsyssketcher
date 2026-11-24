@@ -18,6 +18,12 @@ installed-artifact profiles await qualification. One retained BTS development
 example now executes in Sabueso's existing Qt window; see
 [the handoff](SABUESO_HANDOFF.md) and [CHECKPOINT.md](CHECKPOINT.md) for exact scope.
 
+Sabueso subsequently confirmed that exact BTS artifact in its actual React
+Card/Deck workspace at `94a90c84`, with original-source/Back and pinned-reference
+continuity. This bounded molecular product journey makes P4.3 partial; broader
+complex/interface and researcher receiving remains pending. New shared-camera
+source has separate provider receiving and does not upgrade that pinned artifact.
+
 ## Host-neutral web surface
 
 The initial integration accepts a container, document/layout and configuration.

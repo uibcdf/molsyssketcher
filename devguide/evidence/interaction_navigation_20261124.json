@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "state": "passed",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/16",
+  "sourceBaseHead": "0f08b298b7ff6a5b04cb9c13377244d04d1be0b8",
+  "sourceIdentity": "Containing commit identifies the source; delivered Forgejo SHA/readback is recorded on the owning issue.",
+  "sourceFilesSha256": {
+    "README.md": "61576e7942716ba1208a74031e6b8be2661648a92146dcfd0cff431734659245",
+    "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/svg-navigation.ts": "f088eb10837e1ce7a989a8930b90cefe23f7b845b7c41d458e2928c21112b297",
+    "src/view.ts": "a7b030965ceba27db2e47a189264b8706ce0c0350b69dc323899ae414b2055a2",
+    "src/interaction-view.ts": "58f8f24c5c5fc431385ea70cb2ad0dc7f6432aced0a7d720c42b671307a923d5",
+    "src/interaction-svg.ts": "b8d6190399bb7073892dbce76edc7c60a5c09a9215ef6c1c0da80607f064d4fc",
+    "examples/interaction-gallery.html": "510de7ce50f7ff1ac967bcd429a1ac83fb06a0ddf8d18316baf68abfbd85c1ce",
+    "tests/interaction-navigation.test.mjs": "30eb7df3222be9261c63c2fc04db94ee3997a02bb6cf7945fb7bea63ba37df6e",
+    "tests/browser/interactions.browser.mjs": "9487b51e65d8c6e52bc712c061b6b7334db168f9d3daedd5da0dbb7c397bafb5",
+    "tests/handoff-assets.test.mjs": "7a819e725ca64f231ad07ba0cf4a4c50938f36c3f843366c64269f9b700a01cd",
+    "devtools/check-package.mjs": "3ad2bf33b6af34140a8a5ce149440cd60cb1c435d60fdf61c0fc96b630cf0386",
+    "devtools/check_interaction_svg.py": "ae18b3e988010c091d6b8c5966ec45775f387fc263d59f3ad7fddea6fdba7a9b",
+    "devtools/qt-example.mjs": "a6d4bb5fe02ff10e660d3c75404536606a582a840bc5c3e8af0a2d6152670b94",
+    "devtools/receive-molecular-example-qt.mjs": "a00be6404c27f3794580d0983fc7a999c43a26594cdb0b698f6e4810216bf1b6",
+    "devtools/receive-interaction-example-qt.mjs": "55ccc783add300f5b7aa397ac21560d8833c856e8e81545ba787f749b535befb",
+    "devtools/staged-example.mjs": "f4c1224d77d9fd285a3f968f442b87a1d7e266fe4e3256e145275b7fb8a9c5c3",
+    "devtools/stage-molecular-example.mjs": "9f065ef981cd9d82c91e6d9034030e28178aa3370fd5458b34ce60822ed84353",
+    "devtools/stage-interaction-example.mjs": "ac89f16a0c4e81fff8dfa1dd5c944aa0afdcff0bbcd27a6461209fc5405735cb",
+    "devtools/serve-staged-example.mjs": "ed3758b416cd8d02c9d21b8858a5f51ad4f8f6ff69d2946f31f2e0ebec171671"
+  },
+  "scope": {
+    "publicAPI": [
+      "InteractionSvgView.fit",
+      "InteractionSvgView.zoomBy",
+      "InteractionSvgView.panBy",
+      "InteractionSvgView.state.viewport",
+      "current camera in InteractionSvgView SVG export"
+    ],
+    "reuse": "One private SvgNavigation adapter over existing pure viewport operations serves both primary surfaces. Existing molecular navigation/hover signatures and contracts are preserved. Scientific/provider ownership unchanged. Common staged-example and Qt operations reuse the existing Conda asset tool and Sabueso Qt/CDP/owned-process primitives.",
+    "newDependencies": [],
+    "siblingSourceChanges": false,
+    "sharedEnvironmentChanges": false,
+    "acceptance": "I2.6/P4.2 remain partial. P4.3 becomes partial from separately reviewed consumer BTS receiving. Ledger 69 tasks: 7 done, 33 partial, 29 todo; no full primary-view/public-artifact gate complete."
+  },
+  "navigation": {
+    "coordinates": "Nonphysical camera and client CSS-pixel input; not a physical displacement",
+    "zoom": [
+      0.25,
+      8
+    ],
+    "panExtent": "Four fitted scene widths/heights from center; public pan increments within +/-16384 CSS pixels",
+    "gesture": "Primary unmodified pointer, four CSS-pixel drag threshold, capture ownership and generated-click suppression",
+    "keyboard": "W/A/S/D pan, +/- zoom, Home/0 fit; native arrow/Enter inspection preserved; modified shortcuts untouched except Shift+",
+    "preserves": [
+      "accepted document and original/native source data",
+      "prepared chemistry and complete native roles",
+      "pins/detail and semantic selection",
+      "scene/document generations during camera changes"
+    ],
+    "lifetime": "Invalid/failed replacement retains accepted camera. New scene publication and snapshot reopen fit new bounds. Resize preserves camera and cancels input; retired roots and independent disposal have controls. Snapshot schema 1 still excludes camera/host state.",
+    "export": "Current root crop and immutable camera in figure metadata; selection/focus and transient input styles excluded."
+  },
+  "toolchain": {
+    "environment": "MolI_dev@3.14",
+    "actualNode": "24.22.3",
+    "declaredNodePin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "dependencies": "Unchanged locked Node dependencies reused; no repeated npm ci, solve, native rebuild or shared installation."
+  },
+  "nativeProvider": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "coreTests": 79,
+      "internalTests": 6,
+      "documents": 47,
+      "microsteps": 69
+    },
+    {
+      "command": "node --test --test-isolation=none tests/interaction-navigation.test.mjs",
+      "exitCode": 0,
+      "tests": 1,
+      "scope": "All nine native diagram sources retain exact source/role picking through positive camera transforms"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/svg.browser.mjs",
+      "exitCode": 0,
+      "tests": 19,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Full existing finite molecular rendering/navigation/hover regression for the shared adapter"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/interactions.browser.mjs",
+      "exitCode": 0,
+      "tests": 22,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Both modes, new API and actual wheel/drag/keyboard, device scale 2, CSS resize cancellation, native/chemical picks, failure/reopen/lifetime/export and gallery controls"
+    },
+    {
+      "command": "python devtools/check_svg_chemistry.py OWNED/molecular/drawings.json",
+      "exitCode": 0,
+      "drawings": 12,
+      "reflectionControls": 4
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/interactions/drawings.json",
+      "exitCode": 0,
+      "drawings": 104,
+      "scope": "Baseline/pinned/expanded/reopened presentations, with reopen zoomed/panned; actual strokes and supplied identities, not general image recognition"
+    },
+    {
+      "command": "node devtools/receive-molecular-example-qt.mjs OWNED_BTS_SITE ../sabueso NEW_OUTPUT",
+      "exitCode": 0,
+      "checks": 22
+    },
+    {
+      "command": "node devtools/receive-interaction-example-qt.mjs OWNED_INTERACTION_SITE ../sabueso NEW_OUTPUT",
+      "exitCode": 0,
+      "checks": 58,
+      "sources": 9,
+      "scope": "Exact native role/visual-ID and chemical picks, wheel/drag/keyboard, source invariance, failed replacement, snapshot reopen, independent disposal and native capture"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/qt-final/drawings.json qt-navigation",
+      "exitCode": 0,
+      "drawings": 26,
+      "scope": "Explicit Qt profile, all native fragments through actual transformed DOM strokes"
+    },
+    {
+      "command": "devtools.check_svg_chemistry.reconstruct(ownedBtsQtDrawing)",
+      "exitCode": 0,
+      "state": "passed",
+      "isomericSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1",
+      "atoms": 17,
+      "bonds": 18
+    },
+    {
+      "command": "python -m devtools.rdkit_adapter examples/data/bts-request.json NEW_OUTPUT",
+      "exitCode": 0,
+      "exactFrozenMatch": true
+    },
+    {
+      "command": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py",
+      "exitCode": 0,
+      "tests": 5,
+      "scope": "Fresh native mapped composition, source chemistry, nondefault quantity policy, public snapshot transfer and exact partial-page receiving"
+    },
+    {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 47,
+      "integrity": "sha512-IeLDdpvKx7CnQazXug0rENFMi6cQFkMPaRFemg1dibdSYYLAmZsyB16ofkQyCzqhVT0gee9M8ahftXyt01bKCA==",
+      "scope": "Independent offline ESM/declaration installation and immutable public camera declaration checks"
+    },
+    {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 47,
+      "scope": "Draft resource-prefix identity/import/relocation; no actual Conda archive built/installed"
+    },
+    {
+      "command": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "example"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "qt": {
+    "molecular": {
+      "schemaVersion": 1,
+      "scope": "Retained BTS source example and current public ESM in the existing Sabueso QWebEngine window; no React Card/Deck product integration, 3D, release or full primary-view qualification",
+      "hostHead": "94a90c847394ab08c6a34edc6ba0a08a17da96ba",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "905e5b0d395b2e703b75de73238cda5f087c8424d4f9576269f51236f1a56b60",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "selection_resolves_retained_source_and_display": true,
+        "source_navigation_retains_accepted_drawing": true,
+        "consumer_context_remains_explicit": true,
+        "back_retains_same_document_and_selection": true,
+        "back_retains_original_declaration": true,
+        "actual_pointer_selects_exact_bond": true,
+        "actual_keyboard_selects_atom": true,
+        "failed_preserves_source": true,
+        "public_zoom_pan_fit_resize": true,
+        "stale_selection_refuses": true,
+        "independent_instance_survives_disposal": true,
+        "disposed_inspection_refuses": true,
+        "original_still_unchanged": true,
+        "export_has_no_access_url": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "source": {
+        "atoms": 17,
+        "bonds": 18,
+        "original": {
+          "format": "smiles",
+          "data": "c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O",
+          "source": {
+            "owner": "sabueso-retained-source",
+            "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+            "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+          }
+        },
+        "binding": {
+          "schemaVersion": 1,
+          "sourceReference": {
+            "owner": "sabueso-retained-source",
+            "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+            "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+          },
+          "sourceSha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+          "declarationPointer": "/rcsb_chem_comp_descriptor/SMILES_stereo",
+          "consumerContext": null,
+          "atomIdentityScope": "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred"
+        }
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "interactions": {
+      "schemaVersion": 1,
+      "scope": "Both finite Interaction View modes and shared camera/lifecycle in the existing Sabueso QWebEngine window; no actual complex/interface Card workspace, 3D, public artifact or complete primary-view qualification",
+      "hostHead": "94a90c847394ab08c6a34edc6ba0a08a17da96ba",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "65897016e6b67ad30c1f8fb26ae6bb63c1e0661ac3845aa53cf26f4e00f1d4f8",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "rings-parallel-ligand-centered/actual_wheel_and_source": true,
+        "rings-parallel-ligand-centered/actual_native_role_pick": true,
+        "rings-parallel-ligand-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-ligand-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-ligand-centered/actual_chemical_pick": true,
+        "rings-parallel-ligand-centered/failure_and_snapshot_lifetime": true,
+        "rings-parallel-interface-centered/actual_wheel_and_source": true,
+        "rings-parallel-interface-centered/actual_native_role_pick": true,
+        "rings-parallel-interface-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-interface-centered/actual_chemical_pick": true,
+        "rings-parallel-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-edge-interface-centered/actual_wheel_and_source": true,
+        "rings-edge-interface-centered/actual_native_role_pick": true,
+        "rings-edge-interface-centered/actual_drag_preserves_selection": true,
+        "rings-edge-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-edge-interface-centered/actual_chemical_pick": true,
+        "rings-edge-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-empty-interface-centered/actual_wheel_and_source": true,
+        "rings-empty-interface-centered/actual_chemical_pick": true,
+        "rings-empty-interface-centered/failure_and_snapshot_lifetime": true,
+        "hydrogen-bonds-interface-centered/actual_wheel_and_source": true,
+        "hydrogen-bonds-interface-centered/actual_native_role_pick": true,
+        "hydrogen-bonds-interface-centered/actual_drag_preserves_selection": true,
+        "hydrogen-bonds-interface-centered/actual_keyboard_role_and_fit": true,
+        "hydrogen-bonds-interface-centered/actual_chemical_pick": true,
+        "hydrogen-bonds-interface-centered/failure_and_snapshot_lifetime": true,
+        "one-water-interface-centered/actual_wheel_and_source": true,
+        "one-water-interface-centered/actual_native_role_pick": true,
+        "one-water-interface-centered/actual_drag_preserves_selection": true,
+        "one-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "one-water-interface-centered/actual_chemical_pick": true,
+        "one-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-interface-centered/actual_wheel_and_source": true,
+        "two-water-interface-centered/actual_native_role_pick": true,
+        "two-water-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-interface-centered/actual_chemical_pick": true,
+        "two-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-reverse-interface-centered/actual_wheel_and_source": true,
+        "two-water-reverse-interface-centered/actual_native_role_pick": true,
+        "two-water-reverse-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-reverse-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-reverse-interface-centered/actual_chemical_pick": true,
+        "two-water-reverse-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-periodic-interface-centered/actual_wheel_and_source": true,
+        "two-water-periodic-interface-centered/actual_native_role_pick": true,
+        "two-water-periodic-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-periodic-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-periodic-interface-centered/actual_chemical_pick": true,
+        "two-water-periodic-interface-centered/failure_and_snapshot_lifetime": true,
+        "independent_disposal": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "progress": "independent lifecycle and native capture",
+      "nativeCases": [
+        {
+          "id": "rings-parallel-ligand-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-parallel-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-edge-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-empty-interface-centered",
+          "roles": 0,
+          "fragments": 2
+        },
+        {
+          "id": "hydrogen-bonds-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "one-water-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "two-water-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-reverse-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-periodic-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        }
+      ],
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "assets": {
+      "bts-site": {
+        "manifestSha256": "905e5b0d395b2e703b75de73238cda5f087c8424d4f9576269f51236f1a56b60",
+        "runtimeCodeAndDeclarationFiles": 44,
+        "runtimeCodeAndDeclarationsSha256": "91ce0d071178daf4ad17f34ca7baa3bda0e8114942f42aba25f00a051c1b6e7f",
+        "currentBuiltModuleBytesMatch": true,
+        "scope": "Exact staged manifest received by Qt. Package/prefix checks have their own artifact bytes; this is not an installed Conda archive."
+      },
+      "interaction-site-v2": {
+        "manifestSha256": "65897016e6b67ad30c1f8fb26ae6bb63c1e0661ac3845aa53cf26f4e00f1d4f8",
+        "runtimeCodeAndDeclarationFiles": 44,
+        "runtimeCodeAndDeclarationsSha256": "91ce0d071178daf4ad17f34ca7baa3bda0e8114942f42aba25f00a051c1b6e7f",
+        "currentBuiltModuleBytesMatch": true,
+        "scope": "Exact staged manifest received by Qt. Package/prefix checks have their own artifact bytes; this is not an installed Conda archive."
+      }
+    },
+    "hostScope": "Existing committed Sabueso QWebEngine window with source-development examples, not an actual interaction Card/Deck workspace or joint current-model 3D host"
+  },
+  "resolvedAttempts": [
+    {
+      "scope": "First interaction Qt example",
+      "state": "failed with four preliminary checks then corrected",
+      "cause": "Existing strict CSP refused the gallery inline module. Staging now externalizes it; script policy was not relaxed. The asset test guards the external module and all final Qt checks pass.",
+      "ownedProcessesTerminated": true
+    }
+  ],
+  "consumerReceiving": {
+    "owner": "https://git.uibcdf.org/MolI/sabueso/issues/124",
+    "providerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/4",
+    "consumerCommit": "94a90c847394ab08c6a34edc6ba0a08a17da96ba",
+    "providerCommit": "81520178b63dc035e4c515e43ba6b9733dc90476",
+    "artifactSha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "ownerReceiptSha256": "3340e17752c3d6d431838bd6243e40155a2ce9b5e92acd63f521d6a2cb72feca",
+    "reportedQtChecks": 16,
+    "reportedOfflineChecks": 75,
+    "scope": "Actual React Card/Deck BTS, exact original Card/member/source assertion, pointer bond/keyboard atom, source/Back selection/camera, pinned reference, save/reopen and exit disposal. Dated consumer-owned evidence reviewed from its exact source, not reexecuted by this provider turn or upgraded to this current source.",
+    "nativeBinding": {
+      "card": "sabueso:small_molecule:inchikey:XBNHRNFODJOFRU-UHFFFAOYSA-N@sha256:73c5c059a128de3a40acd6835731cd4e62dcd0d5c1d90b0bf2427b4a4b29895e",
+      "view": "XV_1b36a94dda0dee66c0dba85a6ca7f9ca860d1f8d0ce5c9932eecde1a36a08b01",
+      "member": "DM_40da77dccee5c7c0e53ab8bac27374aafbc29357a6b84b5ea915260f9d254479",
+      "source": "SA_PDB CCD_BTS_b88f545bd55bbf61",
+      "source_sha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+    },
+    "disposition": "Bounded #4 handoff received; P4.3 partial, with complex/interface, researcher and broad delivery acceptance pending."
+  },
+  "evidence": {
+    "path": "devguide/evidence/interaction_navigation_20261124.zip",
+    "bytes": 355613,
+    "sha256": "bb012050290a955bc73ebfb6be6957daef3643052104ed940f27c2871ee5b2a5",
+    "members": 19,
+    "payloadHashesVerified": 18,
+    "independentRestore": "All selected member digests verified before extracting to a new owned directory."
+  },
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "initial": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "meminfo": {
+        "MemTotal": "63455508 kB",
+        "MemAvailable": "52167828 kB"
+      },
+      "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16885615\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16571667\n",
+      "scratchFreeBytes": 23016886272,
+      "estimates": {
+        "nodeFamilyRam": "under 1 GiB",
+        "oneBrowserOrQtFamilyRam": "under 1.5 GiB",
+        "scratch": "under 200 MiB",
+        "perCommandSeconds": 180
+      },
+      "limits": "Serial workloads; one allowed CPU, native/UV/V8 pools 1, Node heap 512 MiB, timeout 180s/grace5s",
+      "missingProtection": "No task cgroup, family RAM enforcement or discovered reservation; affinity is not a reservation. Finite existing workload only."
+    },
+    "measuredCommands": {
+      "molecular": {
+        "elapsed": "0:17.85",
+        "maximumResidentSetKiB": 223348,
+        "exitCode": 0
+      },
+      "interaction": {
+        "elapsed": "0:33.53",
+        "maximumResidentSetKiB": 280232,
+        "exitCode": 0
+      },
+      "qt-bts": {
+        "elapsed": "0:10.77",
+        "maximumResidentSetKiB": 487700,
+        "exitCode": 0
+      },
+      "qt-final": {
+        "elapsed": "0:17.39",
+        "maximumResidentSetKiB": 476600,
+        "exitCode": 0
+      },
+      "native": {
+        "elapsed": "0:06.47",
+        "maximumResidentSetKiB": 218468,
+        "exitCode": 0
+      },
+      "check": {
+        "elapsed": "0:31.61",
+        "maximumResidentSetKiB": 314616,
+        "exitCode": 0
+      },
+      "package": {
+        "elapsed": "0:10.77",
+        "maximumResidentSetKiB": 316984,
+        "exitCode": 0
+      },
+      "conda": {
+        "elapsed": "0:06.91",
+        "maximumResidentSetKiB": 318480,
+        "exitCode": 0
+      }
+    },
+    "measurementLimit": "GNU time RSS is process/child high-water observation, not aggregate simultaneous family RSS. No discovered reservation or task cgroup/family memory enforcement; finite sequential workloads only.",
+    "finalMemoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16911972\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16597936",
+    "cleanup": "Both Qt receipts confirm owned direct processes terminated; browser/server hooks awaited. Existing package/prefix tools clean their temporary consumers. Useful owned evidence scratch retained, unrelated/sibling work and shared prefixes preserved."
+  },
+  "workspace": "Bounded suite_status --no-fetch observation: expected own worktree attention, five selected provider/SDK siblings current and clean; not a refreshed remote inventory.",
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub request, account probe, fetch/push or mirror; broad recovery remains paused.",
+    "hostedCI": "Not executed or claimed; exact-source hosted/candidate and original/public artifact receiving remain owned under Forgejo component #1.",
+    "release": "No public package, public tag/release or actual Conda archive built/published."
+  },
+  "remaining": [
+    "Full primary-view and joint host/composition qualification",
+    "Filtering, richer native/scientific/accessible inspection and figure legend/context",
+    "Real complex/interface and researcher/performance acceptance",
+    "Exact CCD atom-name/current-model 2D/3D correspondence",
+    "Broad preparation/installed artifact/OS profiles and public Conda qualification",
+    "Production chemical editing remains P6"
+  ]
+}

@@ -69,6 +69,13 @@ selector. Its native drawing profile now receives 104 fragment drawings,
 including snapshot reopen; previous profiles remain explicitly readable. See
 [the snapshot contract](INTERACTION_SNAPSHOT_PROFILE.md).
 
+The shared camera selector is `tests/interaction-navigation.test.mjs`. Actual
+input/lifetime and both-view regression stay in the molecular/interaction browser
+selectors. Current Qt operations are `receive-molecular-example-qt.mjs` and
+`receive-interaction-example-qt.mjs`; the latter's 26 native fragment drawings use
+the explicit `qt-navigation` oracle profile. See
+[the navigation contract](INTERACTION_NAVIGATION_PROFILE.md) for exact scope.
+
 The current test command imports the built public ESM module and runs named
 tests in one process. This explicit Node runner mode exposes individual test
 counts in the local environment. Preserve its native exit status and failure

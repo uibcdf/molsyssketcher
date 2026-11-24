@@ -79,5 +79,5 @@ The old directory and its dispensable caches were removed. Historical absolute
 paths in original receipts remain provenance; do not rewrite them or treat them
 as current import dependencies. The active `.git/objects` store is preserved.
 The old Conda environment is no longer a development requirement; neither prefix
-was deleted or altered in this task. Product work now waits for the maintainer's
-next resumption instruction.
+was deleted or altered in that task. Product work has resumed; the current
+checkpoint owns its implementation and executed receiving state.

@@ -115,8 +115,11 @@ coefficients need not be enumerable.
 Arrow keys traverse observation/role/group targets; Enter selects and Escape
 clears. Focus and selection are separate. `setSelection(visualId, expectedSceneGeneration)`
 admits only current native presentation targets, or null. Independent molecular
-atom keyboard navigation, hover, pan/zoom, advanced accessible inspection,
-interactive chemical-detail expansion and filters remain pending for this view.
+atom keyboard navigation, hover, richer accessible inspection, broader chemical
+detail and filters remain pending for this view.
+The subsequent [camera profile](INTERACTION_NAVIGATION_PROFILE.md) now supplies
+shared bounded pan/zoom/fit, wheel/capture/keyboard input and contextual viewport
+export. It preserves native selection and exact chemical/native correspondence.
 
 SVG export retains exact native/parent references, method/parameters, producer
 and reader, frame, scope, page truncation, original unit declarations, grouping,
