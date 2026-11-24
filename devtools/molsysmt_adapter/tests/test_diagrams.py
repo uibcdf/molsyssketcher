@@ -70,7 +70,27 @@ def test_fresh_and_recorded_diagrams_cross_built_atomic_contract_and_scene(corpu
                 "node",
                 "--input-type=module",
                 "-e",
-                "import fs from 'node:fs'; import {prepareInteractionDiagram,buildInteractionDiagramScene} from './dist/index.js'; const measure=(t,s)=>({x:0,y:-s,width:t.length*s*.55,height:s}); for(const c of JSON.parse(fs.readFileSync(process.argv[1])).cases) buildInteractionDiagramScene(prepareInteractionDiagram(c.input),measure,{instanceId:'fresh',generation:1});",
+                """
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {prepareInteractionDiagram, prepareInteractionDiagramSnapshot,
+        buildInteractionDiagramScene} from './dist/index.js';
+const measure=(t,s)=>({x:0,y:-s,width:t.length*s*.55,height:s});
+for(const c of JSON.parse(fs.readFileSync(process.argv[1])).cases) {
+  const scene=buildInteractionDiagramScene(prepareInteractionDiagram(c.input),
+    measure,{instanceId:'fresh',generation:1});
+  const saved=prepareInteractionDiagramSnapshot({schemaVersion:1,
+    kind:'interaction-diagram-snapshot',coordinateSystem:'nonphysical-drawing-units',
+    routingAlgorithm:scene.routing.algorithm,document:scene.document,
+    pins:scene.pins,presentation:scene.presentation});
+  const received=prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved)));
+  const reopened=buildInteractionDiagramScene(received.document,measure,
+    {instanceId:'fresh-reopened',generation:2},received.pins,received.presentation);
+  assert.deepEqual(reopened.document,c.input);
+  assert.deepEqual(reopened.document.page.native,c.input.page.native);
+  assert.deepEqual(reopened.incidences.map(i=>i.member.role),scene.incidences.map(i=>i.member.role));
+}
+""",
                 str(path),
             ],
             cwd=ROOT,
@@ -122,7 +142,25 @@ def test_actual_last_native_page_stays_partial_in_the_public_diagram_scene(corpu
             "node",
             "--input-type=module",
             "-e",
-            "import fs from 'node:fs'; import {buildInteractionDiagramScene} from './dist/index.js'; const s=buildInteractionDiagramScene(JSON.parse(fs.readFileSync(process.argv[1])),(t,n)=>({x:0,y:-n,width:t.length*n*.55,height:n}),{instanceId:'partial',generation:1}); if(!s.topology.partial || s.observations.length!==1 || s.observations[0].occurrenceIndex!==1 || !s.header[0].text.includes('partial page')) process.exit(1);",
+            """
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {buildInteractionDiagramScene,prepareInteractionDiagramSnapshot} from './dist/index.js';
+const input=JSON.parse(fs.readFileSync(process.argv[1]));
+const measure=(t,n)=>({x:0,y:-n,width:t.length*n*.55,height:n});
+const s=buildInteractionDiagramScene(input,measure,{instanceId:'partial',generation:1});
+const saved=prepareInteractionDiagramSnapshot({schemaVersion:1,
+  kind:'interaction-diagram-snapshot',coordinateSystem:'nonphysical-drawing-units',
+  routingAlgorithm:s.routing.algorithm,document:s.document,pins:s.pins,presentation:s.presentation});
+const received=prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved)));
+const reopened=buildInteractionDiagramScene(received.document,measure,
+  {instanceId:'partial-reopened',generation:2},received.pins,received.presentation);
+assert.deepEqual(reopened.document,input);
+assert.equal(reopened.topology.partial,true);
+assert.equal(reopened.observations.length,1);
+assert.equal(reopened.observations[0].occurrenceIndex,1);
+assert.ok(reopened.header[0].text.includes('partial page'));
+""",
             str(path),
         ],
         cwd=ROOT,

@@ -557,8 +557,19 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
         const result = await view.replace(c.input);
         const baselineMs = performance.now() - started;
         if (result.status !== "accepted") throw Error(c.id);
-        for (const variant of ["baseline", "pinned", "restored"]) {
+        for (const variant of ["baseline", "pinned", "restored", "reopened"]) {
           const changeStarted = performance.now();
+          if (variant === "reopened") {
+            const saved = view.exportSnapshot();
+            const result = await view.replace(
+              JSON.parse(JSON.stringify(saved)),
+            );
+            if (
+              result.status !== "accepted" ||
+              JSON.stringify(view.exportSnapshot()) !== JSON.stringify(saved)
+            )
+              throw Error("Reopened snapshot differs");
+          }
           if (variant === "restored") {
             const old = view.state.accepted.scene;
             view.setPresentation(
@@ -721,7 +732,7 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
       return results;
     });
     drawings.push(...received);
-    assert.equal(received.length, 78);
+    assert.equal(received.length, 104);
   }));
 
 test("native roles, repeated mediators and chemical atoms are inspectable after CSS resize", async () =>
@@ -1207,4 +1218,307 @@ test("actual pointer and keyboard reach an exact summarized parent in both diagr
       );
     }
     await page.evaluate(() => summaryView.dispose());
+  }));
+
+test("saved diagrams reopen with exact source and explicit presentation in independent live scopes", async () =>
+  withPage(async (page) => {
+    const results = await page.evaluate(async () => {
+      const rows = [];
+      for (const id of [
+        "rings-parallel-ligand-centered",
+        "two-water-interface-centered",
+      ]) {
+        const input = diagrams.find((c) => c.id === id).input;
+        const writer = api.createInteractionSvgView(
+          document.querySelector("#a"),
+          { instanceId: "snapshot-writer" },
+        );
+        const reader = api.createInteractionSvgView(
+          document.querySelector("#b"),
+          { instanceId: "snapshot-reader" },
+        );
+        await writer.replace(input);
+        let earlyRefused = false;
+        try {
+          reader.exportSnapshot();
+        } catch (e) {
+          earlyRefused = e.code === "invalid-input";
+        }
+        const original = writer.state.accepted;
+        const parent = original.scene.fragments.find(
+          (f) =>
+            input.composition.mode !== "ligand-centered" ||
+            f.parentIndex !== input.composition.focusParentIndex,
+        );
+        writer.setLayoutPins(
+          [
+            {
+              kind: "parent",
+              parentIndex: parent.parentIndex,
+              position: { x: parent.box.x + 1200, y: parent.box.y - 80 },
+            },
+          ],
+          original.scene.generation,
+        );
+        writer.setPresentation(
+          { collapsedParents: [parent.parentIndex] },
+          writer.state.accepted.scene.generation,
+        );
+        writer.setSelection(
+          writer.state.accepted.scene.incidences[0].id,
+          writer.state.accepted.scene.generation,
+        );
+        const selected = writer.state.selection,
+          oldRoot = document.querySelector("#a > svg");
+        const saved = writer.exportSnapshot(),
+          text = JSON.stringify(saved);
+        const reopened = await writer.replace(JSON.parse(text));
+        let stale = false;
+        try {
+          writer.setSelection(selected.visualId, selected.sceneGeneration);
+        } catch {
+          stale = true;
+        }
+        let events = 0;
+        writer.subscribeSelection(() => events++);
+        oldRoot.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, clientX: 10, clientY: 10 }),
+        );
+        const noOldEvents = events === 0;
+        await reader.replace(JSON.parse(text));
+        const pick = reader.state.accepted.scene.incidences[0];
+        reader.setSelection(pick.id, reader.state.accepted.scene.generation);
+        const exactMembership =
+          JSON.stringify(reader.state.selection.native.memberships) ===
+          JSON.stringify(selected.native.memberships);
+        const doc = writer.state.accepted.document;
+        const row = {
+          id,
+          earlyRefused,
+          status: reopened.status,
+          unchangedSource: JSON.stringify(doc) === JSON.stringify(input),
+          exactSnapshot: JSON.stringify(writer.exportSnapshot()) === text,
+          freshGeneration:
+            writer.state.accepted.scene.generation > selected.sceneGeneration &&
+            writer.state.accepted.documentGeneration >
+              original.documentGeneration,
+          selectionCleared: writer.state.selection === null,
+          noOldEvents,
+          stale,
+          exactMembership,
+          noLiveScope: !text.includes("snapshot-writer"),
+          frozen:
+            Object.isFrozen(saved.document.page.native) &&
+            Object.isFrozen(saved.pins[0].position),
+          saved,
+        };
+        writer.dispose();
+        row.independent =
+          reader.state.lifecycle === "ready" &&
+          JSON.stringify(reader.exportSnapshot()) === text;
+        reader.dispose();
+        let disposedRefused = false;
+        try {
+          reader.exportSnapshot();
+        } catch (e) {
+          disposedRefused = e.code === "disposed";
+        }
+        row.disposedRefused = disposedRefused;
+        rows.push(row);
+      }
+      return rows;
+    });
+    for (const row of results) {
+      assert.equal(row.status, "accepted");
+      for (const [key, value] of Object.entries(row))
+        if (!["id", "status", "saved"].includes(key))
+          assert.equal(value, true, key);
+    }
+    writeFileSync(
+      join(evidence, "snapshot-roundtrips.json"),
+      JSON.stringify(results, null, 2),
+    );
+  }));
+
+test("failed, superseded and disposed snapshot replacement preserve accepted state and explicit empty layout", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "snapshot-failures",
+      });
+      await view.replace(diagrams[0].input);
+      const empty = view.exportSnapshot(),
+        initial = view.state.accepted;
+      const partner = initial.scene.fragments[1];
+      view.setLayoutPins(
+        [
+          {
+            kind: "parent",
+            parentIndex: 1,
+            position: { x: partner.box.x + 1200, y: partner.box.y - 80 },
+          },
+        ],
+        initial.scene.generation,
+      );
+      view.setPresentation(
+        { collapsedParents: [1] },
+        view.state.accepted.scene.generation,
+      );
+      view.setSelection(
+        view.state.accepted.scene.incidences[0].id,
+        view.state.accepted.scene.generation,
+      );
+      const accepted = view.state.accepted,
+        selection = view.state.selection,
+        root = document.querySelector("#a > svg"),
+        saved = view.exportSnapshot();
+      let getters = 0,
+        refusals = 0;
+      const foreign = structuredClone(saved);
+      foreign.document.parents[0].molecule.context.structure = "foreign";
+      const conflict = structuredClone(saved);
+      conflict.pins[0].position = {
+        x: accepted.scene.fragments[0].box.x,
+        y: accepted.scene.fragments[0].box.y,
+      };
+      const unsafe = { ...saved };
+      Object.defineProperty(unsafe, "document", {
+        enumerable: true,
+        get() {
+          getters++;
+          return saved.document;
+        },
+      });
+      for (const bad of [
+        { ...saved, schemaVersion: 2 },
+        foreign,
+        conflict,
+        unsafe,
+      ]) {
+        const failed = await view.replace(bad);
+        if (
+          failed.status === "failed" &&
+          view.state.accepted === accepted &&
+          view.state.selection === selection &&
+          document.querySelector("#a > svg") === root &&
+          JSON.stringify(view.exportSnapshot()) === JSON.stringify(saved)
+        )
+          refusals++;
+      }
+      const one = view.replace(saved),
+        two = view.replace(diagrams.at(-1).input),
+        mutable = structuredClone(empty),
+        three = view.replace(mutable);
+      mutable.document.id = "caller-mutated-after-request";
+      const whilePending =
+        JSON.stringify(view.exportSnapshot()) === JSON.stringify(saved);
+      const receipts = await Promise.all([one, two, three]);
+      const explicitEmpty =
+        view.state.accepted.scene.pins.length === 0 &&
+        view.state.accepted.scene.presentation.collapsedParents.length === 0 &&
+        view.state.accepted.document.id === empty.document.id;
+      const pending = view.replace(saved);
+      view.dispose();
+      const disposed = await pending;
+      return {
+        refusals,
+        getters,
+        whilePending,
+        statuses: receipts.map((r) => r.status),
+        explicitEmpty,
+        disposed: disposed.status,
+        resources: document.querySelectorAll(
+          "[data-molsyssketcher-measurement]",
+        ).length,
+      };
+    });
+    assert.equal(result.refusals, 4);
+    assert.equal(result.getters, 0);
+    assert.equal(result.whilePending, true);
+    assert.deepEqual(result.statuses, ["superseded", "superseded", "accepted"]);
+    assert.equal(result.explicitEmpty, true);
+    assert.equal(result.disposed, "disposed");
+    assert.equal(result.resources, 0);
+  }));
+
+test("gallery saves and reopens native diagram files while refusing invalid inputs without replacing the drawing", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        ?.textContent.includes("ligand-centered"),
+    );
+    await page.getByRole("button", { name: "Move panel right" }).click();
+    await page
+      .getByRole("button", { name: "Toggle selected fragment detail" })
+      .click();
+    const downloadReady = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Save diagram", exact: true })
+      .click();
+    const download = await downloadReady;
+    const text = readFileSync(await download.path(), "utf8"),
+      saved = JSON.parse(text);
+    assert.equal(saved.pins.length, 1);
+    assert.deepEqual(saved.presentation.collapsedParents, [1]);
+    await page.selectOption("#case", "two-water-interface-centered");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.includes("interface-centered"),
+    );
+    await page.locator("#open-snapshot").setInputFiles({
+      name: "saved.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(text),
+    });
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.startsWith("Saved diagram reopened"),
+    );
+    const metadata = () =>
+      page.evaluate(() =>
+        JSON.parse(
+          document.querySelector("#diagram > svg > metadata").textContent,
+        ),
+      );
+    assert.deepEqual((await metadata()).pins, saved.pins);
+    assert.deepEqual((await metadata()).presentation, saved.presentation);
+    await page.selectOption("#theme", "dark");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#diagram > svg")?.style.background ===
+        "rgb(21, 32, 43)",
+    );
+    assert.deepEqual((await metadata()).pins, saved.pins);
+    assert.deepEqual((await metadata()).presentation, saved.presentation);
+    const before = await page
+      .locator("#diagram > svg")
+      .evaluate((node) => node.outerHTML);
+    for (const [name, buffer] of [
+      ["bad.json", Buffer.from("{")],
+      [
+        "future.json",
+        Buffer.from(JSON.stringify({ ...saved, schemaVersion: 2 })),
+      ],
+      ["oversized.json", Buffer.alloc(8 * 1024 ** 2 + 1, 32)],
+    ]) {
+      await page
+        .locator("#open-snapshot")
+        .setInputFiles({ name, mimeType: "application/json", buffer });
+      await page.waitForFunction(() =>
+        document
+          .querySelector("#status")
+          .textContent.startsWith("Unable to open diagram"),
+      );
+      assert.equal(
+        await page.locator("#diagram > svg").evaluate((node) => node.outerHTML),
+        before,
+      );
+    }
+    await page.screenshot({
+      path: join(evidence, "reopened-diagram-dark.png"),
+    });
   }));

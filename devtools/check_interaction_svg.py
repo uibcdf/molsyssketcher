@@ -14,13 +14,13 @@ def verify(path):
             Path(__file__).resolve().parent.parent / "tests/data/interaction-diagrams.json"
         ).read_text()
     )
-    variants = (
-        ["baseline", "pinned", "restored"]
-        if len(drawings) == 78
-        else ["baseline", "pinned"]
-        if len(drawings) == 52
-        else [None]
-    )
+    variants = {
+        26: [None],
+        52: ["baseline", "pinned"],
+        78: ["baseline", "pinned", "restored"],
+        104: ["baseline", "pinned", "restored", "reopened"],
+    }.get(len(drawings))
+    assert variants is not None, "Unsupported or incomplete diagram drawing profile"
     expected = {
         f"{case['id']}/{variant + '/' if variant else ''}parent-{parent['parentIndex']}"
         for case in corpus["cases"]

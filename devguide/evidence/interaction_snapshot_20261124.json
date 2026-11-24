@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "state": "passed",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/15",
+  "sourceBaseHead": "81520178b63dc035e4c515e43ba6b9733dc90476",
+  "sourceIdentity": "The containing commit identifies the source; the owning issue records the delivered Forgejo SHA and remote main readback.",
+  "sourceFilesSha256": {
+    "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "README.md": "a6385d65d4f19edfe16803e172f12782331a2fd8944900bd6bff3d167338e7cf",
+    "src/index.ts": "7dbdf2c7a0064539b7530062dc084d8af1e9502607ac4ee08f807a3d6d78e91d",
+    "src/interaction-snapshot.ts": "75c8487ca093f3814c8a91a7ae44e33928780955e572d76e0d4a0500bd6016aa",
+    "src/interaction-view.ts": "b0be21f5557bd839e08939f81a45c69f76a1502944f564fd2e2b771dde31a750",
+    "tests/interaction-snapshot.test.mjs": "dc3ede637aaefb625b31c13f517a1b19453ba5c14eb84dad2623b1ea3def85e9",
+    "tests/browser/interactions.browser.mjs": "988f9a190d0cc8a1a7332186f60432a5315fd7c4d842971e8aa027c553029d3f",
+    "devtools/check-package.mjs": "99b588184c0ef642a004bcb2f40c621b78753e229841fb39028acb7b5205b918",
+    "devtools/check_interaction_svg.py": "57bb162431a2833bb95a259645fcc68e46204e30ab9ce21f47efe88024267196",
+    "devtools/molsysmt_adapter/tests/test_diagrams.py": "a1c59ea953704942834cf425a4b856b9efc18c041e42adfbd25a4d7e1c70107e",
+    "examples/interaction-gallery.html": "920190374c18b0fe597f6ff528882f8c7dccb17076542edf302779d95ccba839"
+  },
+  "scope": {
+    "newPublicAPI": [
+      "InteractionDiagramSnapshot",
+      "prepareInteractionDiagramSnapshot",
+      "InteractionSvgView.exportSnapshot",
+      "InteractionSvgView.replace recognizes the explicit saved snapshot kind"
+    ],
+    "ownership": "Library-owned immutable diagram/pin/detail snapshots over existing validators and queued replacement; host owns JSON parsing, storage, Cards/Decks and live model correspondence. Scientific interpretation, preparation and interaction detection retain their providers.",
+    "newDependencies": [],
+    "siblingSourceChanges": false,
+    "sharedEnvironmentChanges": false,
+    "acceptance": "I3.4 becomes partial. 69 tasks: 7 done, 32 partial, 30 todo. No full primary-view or public artifact gate is complete."
+  },
+  "snapshot": {
+    "schemaVersion": 1,
+    "kind": "interaction-diagram-snapshot",
+    "coordinateSystem": "nonphysical-drawing-units (panel pins only; native quantities retain their original units)",
+    "routingAlgorithm": "rectilinear-congestion@2",
+    "retained": [
+      "complete supplied InteractionDiagram",
+      "original prepared declarations and exact semantic/display/native maps",
+      "native page, producer/reader/provenance, frame, coverage/truncation and opaque quantity records",
+      "composition and explicit groups",
+      "explicit whole-panel pins",
+      "reversible chemical-detail presentation"
+    ],
+    "excluded": [
+      "live instance/generation IDs",
+      "selection/focus and DOM resources",
+      "measured glyph/route geometry",
+      "theme and viewport size",
+      "host file paths, Cards/Decks, credentials or application history"
+    ],
+    "reopen": "Same one-running/newest-queued atomic replace boundary. A snapshot explicitly restores even empty pins/detail; ordinary document replacement retains its exact-context compatibility rule. Fresh visual scope and retired DOM events; failed candidates preserve all accepted state.",
+    "validation": "Existing native document, pin and detail validators; unknown schema/routing/physical coordinates, unsafe JSON and mismatched contexts refuse. Geometric conflicts are checked during measured scene receiving. Declared historical data is not externally authenticated. No scientific recalculation on capture/reopen.",
+    "gallery": "Save diagram / Open diagram, 8 MiB pre-read file limit, exact restoration, theme retention and visible refusal preserving the current drawing. Core JSON/diagram/pin/detail bounds also apply."
+  },
+  "toolchain": {
+    "environment": "MolI_dev@3.14",
+    "node": "24.22.3",
+    "declaredNodePin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "dependencyRestoration": "Existing unchanged locked Node dependencies reused; no manifest change, repeated npm ci, native rebuild, Conda solve or shared-prefix install."
+  },
+  "nativeProvider": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "coreTests": 77,
+      "internalTests": 6,
+      "documents": 46,
+      "microsteps": 69,
+      "scope": "Strict types, format, built-public-module tests, internal experiment and document/report/ledger checks"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/interaction-snapshot.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "scope": "All nine native mapped sources in both modes, exact native/original data, pin/detail round trips, fresh scope and schema/unsafe/context/extent refusals"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/interactions.browser.mjs",
+      "exitCode": 0,
+      "tests": 18,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Actual snapshot reopen, independent scopes, invalid/superseded/disposed replacement, explicit empty presentation and Save/Open file refusals, plus existing interaction controls"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/browser/drawings.json",
+      "exitCode": 0,
+      "drawings": 104,
+      "presentations": [
+        "baseline",
+        "pinned",
+        "restored",
+        "reopened"
+      ],
+      "scope": "26 prepared parent fragments reconstructed from actual DOM bond strokes and explicit supplied atom identity through native RDKit; no general image recognition or detector requalification"
+    },
+    {
+      "command": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py",
+      "exitCode": 0,
+      "tests": 5,
+      "scope": "Fresh native composition/maps/chemistry, nondefault PyUnitWizard policy, built public snapshot transfer and exact partial-page reopen retaining occurrence index 1 and truncation"
+    },
+    {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 45,
+      "integrity": "sha512-gBpD8ZtGTo2CTXU/KhrzI+s5WufzG8kQGLnPm0xXacaThCKkUxuY9Ku/YtOy8AVRGlLzDDJAD7T6ZbBtrMcUMQ==",
+      "scope": "Independent offline installed ESM import/snapshot round trip and immutable public declarations"
+    },
+    {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 45,
+      "scope": "Draft resource-prefix manifest/import/relocation; no actual Conda archive built or installed"
+    },
+    {
+      "command": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "example"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": "Independent ZIP restore and public-module reopen of archived snapshot-roundtrips.json",
+      "exitCode": 0,
+      "payloadHashesVerified": 7,
+      "nativeSnapshotsReopened": 2,
+      "scope": "Actual archived ligand/interface snapshot data, pins and detail re-admitted and rebuilt in a new instance"
+    }
+  ],
+  "evidence": {
+    "path": "devguide/evidence/interaction_snapshot_20261124.zip",
+    "bytes": 166193,
+    "sha256": "06135475db628c2e8fa700c232af8bdcca6ee5d92dd8a690a0fdc4cd3a23674f",
+    "members": 8,
+    "payloadHashesVerified": 7
+  },
+  "visualReview": "The selected dark gallery capture visibly retains the ligand diagram and summarized partner after an oversized-file refusal. Engineering review only; researcher/maintainer scientific and accessibility acceptance remains pending.",
+  "priorEvidence": {
+    "btsSourceCommit": "81520178b63dc035e4c515e43ba6b9733dc90476",
+    "btsDevelopmentArtifactSha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "disposition": "Original BTS artifact and Qt evidence unchanged. No new molecular browser, Qt or actual consumer workspace receiving is claimed for this interaction increment. Provider issue #4 remains open for actual Card/Deck feedback."
+  },
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "estimates": {
+      "nodeFamilyRam": "under 1 GiB",
+      "singleBrowserFamilyRam": "under 1.5 GiB based on the existing finite profile",
+      "nativeCompositionFamilyRam": "under 1 GiB for the existing analytical sources",
+      "scratch": "under 200 MiB",
+      "perCommandSeconds": 180
+    },
+    "limits": {
+      "cpu": "One allowed CPU inherited by each family",
+      "nativeThreads": 1,
+      "uvPoolSize": 1,
+      "v8PoolSize": 1,
+      "nodeHeapMiBPerProcess": 512,
+      "timeoutSeconds": 180,
+      "killGraceSeconds": 5,
+      "execution": "Serial builds, checks, one browser family and native receiving. No provider rebuild, GPU workload, solve or shared install."
+    },
+    "missingProtection": "No discovered site reservation, task cgroup or enforced aggregate family memory limit. Affinity is not a reservation and heap caps do not enforce family RAM. Work reduced to finite existing selectors.",
+    "observations": {
+      "initial": {
+        "cpuAffinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "meminfo": {
+          "MemTotal": "63455508 kB",
+          "MemAvailable": "52920600 kB"
+        },
+        "memoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16884951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16571004\n",
+        "scratchFreeBytes": 23058087936
+      },
+      "afterBrowser": {
+        "meminfo": {
+          "MemAvailable": "52721308 kB"
+        },
+        "memoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16885615\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16571667\n"
+      },
+      "measuredCommands": {
+        "check": {
+          "elapsed": "0:31.16",
+          "maximumResidentSetKiB": 316292,
+          "exitCode": 0
+        },
+        "browser": {
+          "elapsed": "0:23.65",
+          "maximumResidentSetKiB": 280140,
+          "exitCode": 0
+        },
+        "native": {
+          "elapsed": "0:06.64",
+          "maximumResidentSetKiB": 218140,
+          "exitCode": 0
+        },
+        "package": {
+          "elapsed": "0:11.39",
+          "maximumResidentSetKiB": 311676,
+          "exitCode": 0
+        },
+        "conda": {
+          "elapsed": "0:06.26",
+          "maximumResidentSetKiB": 314540,
+          "exitCode": 0
+        }
+      },
+      "measurementLimit": "GNU time maximum RSS is a process/child high-water observation, not aggregate simultaneous family RSS.",
+      "retainedScratchBytes": 3212307
+    },
+    "cleanup": "Browser/server close hooks were awaited and their runner exited. Existing offline package/prefix checks clean owned temporary consumers. Selected source/evidence scratch is retained while useful; no unrelated processes, source or shared environments were removed."
+  },
+  "workspaceObservation": {
+    "tool": "MolSysSuite suite_status.py --no-fetch with six explicit repository selectors",
+    "scope": "Bounded offline observation, not refreshed remote state",
+    "outcome": "Own worktree attention is the expected implementation delta; all five selected provider/SDK siblings are current and clean. Existing locked dependencies and shared prefixes preserved."
+  },
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub request, account probe, fetch/push or mirror; broad history recovery remains paused.",
+    "hostedCI": "Not executed or claimed. Exact-source hosted/candidate and original/public artifact acceptance remain owned under Forgejo component #1.",
+    "release": "No public package, tag/release or built Conda archive published."
+  },
+  "remaining": [
+    "Scientific filters and richer reproducible context/legend export",
+    "Broader historical schema/renderer migration and font/geometry receiving",
+    "Actual consumer storage and current Qt Interaction View/composition",
+    "Public ligand-complex/interface, accessibility/performance and researcher acceptance",
+    "Actual Sabueso Card/Deck source-linked integration and its exact occurrence",
+    "Exact current-model 2D/3D coordination",
+    "Actual Conda build/solve/install/public channel and original artifact qualification",
+    "Production chemical editing remains P6"
+  ]
+}

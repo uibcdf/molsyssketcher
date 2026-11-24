@@ -108,10 +108,16 @@
         <select id="detail">
           <option value="chemical">Chemical detail</option>
           <option value="summary">Summarized surroundings</option>
+          <option value="saved" disabled>Saved detail</option>
         </select></label
       >
       <label><input type="checkbox" id="compare" /> Compare full detail</label>
       <button id="export">Save SVG</button>
+      <button id="save-snapshot">Save diagram</button>
+      <label
+        >Open diagram
+        <input id="open-snapshot" type="file" accept=".json,application/json"
+      /></label>
       <a href="/">Molecular gallery</a>
     </nav>
     <nav aria-label="Diagram layout">
@@ -151,7 +157,10 @@ Select a native observation or participant.</pre
     >
   </main>
   <script type="module">
-    import { createInteractionSvgView } from "/dist/index.js";
+    import {
+      createInteractionSvgView,
+      prepareInteractionDiagramSnapshot,
+    } from "/dist/index.js";
     const cases = (
       await (await fetch("/tests/data/interaction-diagrams.json")).json()
     ).cases;
@@ -169,14 +178,22 @@ Select a native observation or participant.</pre
       comparisonView,
       expanded = false,
       intent = 0,
-      shownCase = null;
+      shownCase = null,
+      savedDetail = { collapsedParents: [] };
     async function show() {
+      if (
+        shownCase === choice.value &&
+        document.querySelector("#detail").value === "saved" &&
+        view?.state.accepted
+      )
+        savedDetail = view.state.accepted.scene.presentation;
       const retainedPins =
         shownCase === choice.value
           ? (view?.state.accepted?.scene.pins ?? [])
           : [];
       const ticket = ++intent;
       document.querySelector("#export").disabled = true;
+      document.querySelector("#save-snapshot").disabled = true;
       view?.dispose();
       comparisonView?.dispose();
       view = createInteractionSvgView(document.querySelector("#diagram"), {
@@ -227,6 +244,14 @@ Select a native observation or participant.</pre
       if (ticket !== intent) return;
       if (
         result.status === "accepted" &&
+        document.querySelector("#detail").value === "saved"
+      )
+        current.setPresentation(
+          savedDetail,
+          current.state.accepted.scene.generation,
+        );
+      if (
+        result.status === "accepted" &&
         document.querySelector("#detail").value === "summary"
       )
         current.setPresentation(
@@ -247,10 +272,32 @@ Select a native observation or participant.</pre
           current.state.accepted.scene.generation,
         );
       shownCase = choice.value;
+      updateControls();
+      document.querySelector("#status").textContent =
+        result.status === "accepted"
+          ? status()
+          : `Unable to display: ${result.status}`;
+      grouping.textContent = expanded
+        ? "Show group summaries"
+        : "Hide group summaries";
+      inspection.textContent = "Select a native observation or participant.";
+      const compare = document.querySelector("#compare").checked;
+      document.querySelector("#views").classList.toggle("comparing", compare);
+      document.querySelector("#reference").hidden = !compare;
+      if (compare) {
+        comparisonView = createInteractionSvgView(
+          document.querySelector("#comparison"),
+          { instanceId: `comparison-${ticket}`, theme: theme.value },
+        );
+        await comparisonView.replace(input);
+      }
+    }
+    function updateControls() {
+      const accepted = view.state.accepted;
       const panel = document.querySelector("#panel");
       panel.replaceChildren();
-      if (result.status === "accepted") {
-        const scene = current.state.accepted.scene;
+      if (accepted) {
+        const { scene, document: input } = accepted;
         for (const fragment of scene.fragments) {
           if (
             input.composition.mode === "ligand-centered" &&
@@ -274,26 +321,9 @@ Select a native observation or participant.</pre
       for (const button of document.querySelectorAll(
         "[data-move], #reset-layout",
       ))
-        button.disabled = result.status !== "accepted";
-      document.querySelector("#export").disabled = result.status !== "accepted";
-      document.querySelector("#status").textContent =
-        result.status === "accepted"
-          ? status()
-          : `Unable to display: ${result.status}`;
-      grouping.textContent = expanded
-        ? "Show group summaries"
-        : "Hide group summaries";
-      inspection.textContent = "Select a native observation or participant.";
-      const compare = document.querySelector("#compare").checked;
-      document.querySelector("#views").classList.toggle("comparing", compare);
-      document.querySelector("#reference").hidden = !compare;
-      if (compare) {
-        comparisonView = createInteractionSvgView(
-          document.querySelector("#comparison"),
-          { instanceId: `comparison-${ticket}`, theme: theme.value },
-        );
-        await comparisonView.replace(input);
-      }
+        button.disabled = !accepted;
+      document.querySelector("#export").disabled = !accepted;
+      document.querySelector("#save-snapshot").disabled = !accepted;
     }
     function status() {
       const s = view.state.accepted.scene;
@@ -357,7 +387,11 @@ Select a native observation or participant.</pre
       document.querySelector("#status").textContent =
         `${view.state.accepted.document.composition.mode} · automatic positions restored`;
     };
-    choice.onchange = show;
+    choice.onchange = () => {
+      if (document.querySelector("#detail").value === "saved")
+        document.querySelector("#detail").value = "chemical";
+      show();
+    };
     theme.onchange = show;
     document.querySelector("#detail").onchange = show;
     document.querySelector("#compare").onchange = show;
@@ -374,6 +408,67 @@ Select a native observation or participant.</pre
       link.download = `${choice.value}.svg`;
       link.click();
       URL.revokeObjectURL(url);
+    };
+    document.querySelector("#save-snapshot").onclick = () => {
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(view.exportSnapshot(), null, 2)], {
+          type: "application/json",
+        }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "interaction-diagram.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+    document.querySelector("#open-snapshot").onchange = async (event) => {
+      const file = event.currentTarget.files[0];
+      if (!file) return;
+      const ticket = ++intent,
+        current = view;
+      try {
+        if (file.size > 8 * 1024 ** 2)
+          throw Error("This example accepts saved diagrams up to 8 MiB.");
+        const saved = prepareInteractionDiagramSnapshot(
+          JSON.parse(await file.text()),
+        );
+        if (ticket !== intent || current !== view) return;
+        const result = await current.replace(saved);
+        if (ticket !== intent || current !== view) return;
+        if (result.status !== "accepted")
+          throw Error(result.error?.message ?? result.status);
+        const id = "saved-diagram";
+        const entry = cases.find((c) => c.id === id);
+        if (entry) entry.input = saved.document;
+        else {
+          cases.push({ id, input: saved.document });
+          const option = document.createElement("option");
+          option.value = id;
+          option.textContent = "Opened diagram";
+          option.disabled = true;
+          choice.append(option);
+        }
+        choice.value = shownCase = id;
+        savedDetail = saved.presentation;
+        document.querySelector("#detail").value = "saved";
+        expanded = false;
+        grouping.textContent = "Hide group summaries";
+        comparisonView?.dispose();
+        document.querySelector("#compare").checked = false;
+        document.querySelector("#views").classList.remove("comparing");
+        document.querySelector("#reference").hidden = true;
+        inspection.textContent = "Select a native observation or participant.";
+        updateControls();
+        document.querySelector("#status").textContent =
+          `Saved diagram reopened · ${status()}`;
+      } catch (error) {
+        if (ticket === intent && current === view)
+          document.querySelector("#status").textContent =
+            `Unable to open diagram: ${error.message}`;
+      } finally {
+        if (ticket === intent)
+          document.querySelector("#open-snapshot").value = "";
+      }
     };
     window.addEventListener(
       "pagehide",

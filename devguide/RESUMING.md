@@ -149,8 +149,17 @@ Sabueso's actual Card/Deck integration feedback on that exact artifact. P4.2 is
 partial for this molecular Qt profile; P4.3 remains todo for the consumer product
 journey. Older Qt controls retain their dates and independent scope.
 
+The first [interaction snapshot/reopen profile](INTERACTION_SNAPSHOT_PROFILE.md)
+is received under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15).
+Use `tests/interaction-snapshot.test.mjs` for public-module admission/round trips
+and the interaction browser selector for actual Save/Open, lifetime and drawing
+receiving. Native DOM evidence now has 104 baseline/pinned/expanded/reopened
+fragments; receive it with the existing native oracle. Keep older 26/52/78
+artifacts at their recorded source and scope. Broader persistence/Qt and filters
+remain pending.
+
 Broader interaction follow-up remains real complex/interface receiving, richer
-scientific/accessible inspection, persistence/reopen, production transport and
+scientific/accessible inspection, production transport and
 actual Qt/current-model 2D↔3D. Preserve fixed prepared chemistry, exact native
 roles, pins and atomic failure. Production editing remains P6. GitHub access,
 mirroring and broad historical recovery remain paused pending new evidence or

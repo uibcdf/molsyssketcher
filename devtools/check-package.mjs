@@ -95,6 +95,7 @@ const node=findInteractionParticipantNode(topology,participantKey);
 assert.equal(inspectInteractionTopology(topology,node.id).memberships.length,2);
 assert.equal(topology.observations[0].participants.length,9);
 assert.equal(typeof createInteractionSvgView,'function');
+const {prepareInteractionDiagramSnapshot}=await import('@uibcdf/molsyssketcher');
 const diagramScene=buildInteractionDiagramScene(prepareInteractionDiagram(${JSON.stringify(diagramInput)}),
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
 assert.equal(diagramScene.fragments.length,2);
@@ -114,6 +115,12 @@ assert.equal(summarized.fragments[1].summary!==null,true);
 const nativeMembers=s=>s.incidences.map(({member:{nodeId,...native}})=>native);
 assert.deepEqual(nativeMembers(summarized),nativeMembers(diagramScene));
 assert.notEqual(summarized.incidences[0].nodeId,diagramScene.incidences[0].nodeId);
+const saved=prepareInteractionDiagramSnapshot({schemaVersion:1,kind:'interaction-diagram-snapshot',
+ coordinateSystem:'nonphysical-drawing-units',routingAlgorithm:summarized.routing.algorithm,
+ document:summarized.document,pins:summarized.pins,presentation:summarized.presentation});
+const received=prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved)));
+assert.deepEqual(received.document,diagramScene.document);
+assert.deepEqual(received.presentation,{collapsedParents:[1]});
 molecular.dispose(); diagram.dispose();
 assert.equal(molecular.state.accepted, null);
 `,
@@ -127,6 +134,14 @@ assert.equal(molecular.state.accepted, null);
     `
 import { createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
+const savedDiagram=diagramView.exportSnapshot();
+diagramView.replace(savedDiagram);
+// @ts-expect-error Saved scientific provenance is immutable.
+savedDiagram.document.page.analysis.generation='changed';
+// @ts-expect-error Saved pins are immutable too.
+savedDiagram.pins.push({kind:'parent',parentIndex:1,position:{x:0,y:0}});
+// @ts-expect-error Saved detail is immutable too.
+savedDiagram.presentation.collapsedParents.push(1);
 diagramView.subscribeSelection(pick=>console.log(pick?.kind));
 diagramView.setLayoutPins([{kind:'parent',parentIndex:1,position:{x:500,y:0}}],1);
 diagramView.setPresentation({collapsedParents:[1]},1);

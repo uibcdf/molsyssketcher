@@ -122,7 +122,10 @@ SVG export retains exact native/parent references, method/parameters, producer
 and reader, frame, scope, page truncation, original unit declarations, grouping,
 layout and depiction provenance. It excludes transient selection/focus and does not add prepared
 raw-input text. This is a figure-context record, not native analysis persistence or
-reopen support. Generic fonts are not embedded. Physical quantity interpretation
+reopen support. Generic fonts are not embedded. The separate
+[snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md) now saves the complete supplied
+document and explicit pins/detail for atomic reopen; SVG metadata retains its
+narrower figure scope. Physical quantity interpretation
 remains pending [PyUnitWizard #159](https://github.com/uibcdf/pyunitwizard/issues/159).
 
 ## Native preparation and executed receiving

@@ -1,14 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Last implemented milestone: retained BTS source-linked
-molecular preparation, mapped inspection and a relocatable development example
-received in Sabueso's existing QWebEngine window. Product
+Updated: 2026-11-24. Last implemented milestone: versioned, source-preserving
+interaction diagram snapshots with explicit pins/detail and atomic reopen.
+The BTS molecular development handoff remains available for consumer integration. Product
 work has resumed after the verified Forgejo integration/legacy-clone retirement;
 GitHub access and mirroring remain separately paused. The
 [checkpoint](CHECKPOINT.md) and [routing profile](INTERACTION_LAYOUT_PROFILE.md)
-record the finite receiving under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4)
-and the [Sabueso handoff](SABUESO_HANDOFF.md). P4.2 becomes partial for one molecular
-Qt profile; P4.3 remains todo until actual consumer product integration.
+record the finite receiving under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15)
+and the [snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md). I3.4 becomes partial;
+P4.2 remains partial for one molecular Qt profile, and P4.3 remains todo until actual consumer product integration.
 I2.3 and I2.5 remain partial; no primary-view gate or public artifact is promoted.
 
 The maintainer also requested an operational
@@ -39,7 +39,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 31 partial and 31 todo**. Five completed steps
+There are **69 microsteps: 7 done, 32 partial and 30 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -147,14 +147,14 @@ with no new detector or competing interactions codec.
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
 atoms stay fixed during context layout; drawing length is not physical distance.
 
-## I3 — Interaction View: investigation and reproducibility (todo)
+## I3 — Interaction View: investigation and reproducibility (partial)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I3.1 | todo | Actual host-mediated 2D/3D mapping and highlight/focus, with absent/partial/stale/echo controls |
 | I3.2 | todo | Single-frame and supplied-aggregate navigation with evaluated denominator, weighting and non-simultaneity semantics |
 | I3.3 | todo | Side-by-side/comparative contexts retaining method/state/coverage differences and explicit correspondence for differences |
-| I3.4 | todo | Versioned diagram persistence/reopen with original/native references, pins/filters and no implicit recalculation |
+| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Filters, broader migrations, consumer storage/Qt and researcher receiving remain pending |
 | I3.5 | todo | Vector export plus reproducible context/legend record retaining criteria, frame, filters, truncation and units |
 | I3.6 | todo | Parent/frame/edit invalidation, retained historical inspection and independent multi-view lifecycle |
 
@@ -274,7 +274,10 @@ unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 
 The recovered finite I2.3 increment retains its local controls and both commit
 histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now awaits actual consumer Card/Deck receiving, keeping P0.4/P0.6, richer scientific/host profiles and
-both primary gates visible pending. Use Forgejo for new owning issues; preserve
+both primary gates visible pending.
+The first [snapshot/reopen profile](INTERACTION_SNAPSHOT_PROFILE.md) is received
+under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15); broader
+persistence/host/scientific acceptance remains explicit. Use Forgejo for new owning issues; preserve
 historical GitHub identities and their unresolved recovery queue. Update ledger,
 checkpoint, decisions and receipts together; no migration implies new scientific
 acceptance, hosted CI or a public release.

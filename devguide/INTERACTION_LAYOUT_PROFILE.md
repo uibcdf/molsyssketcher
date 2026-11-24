@@ -74,7 +74,9 @@ rows and keyboard targets retain access when lines overlap.
 
 SVG figure metadata includes the full pins and routing declaration, in addition
 to the original scientific context. It remains a figure receipt, not full native
-analysis persistence/reopen. The local gallery supplies panel selection,
+analysis persistence/reopen. The separate [snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md)
+now receives the complete supplied diagram and explicit pins/detail for atomic
+reopen. The local gallery supplies panel selection,
 keyboard-accessible directional buttons (40 drawing units), visible conflict
 feedback and explicit reset. Theme and summary changes preserve that gallery's
 same-case pins. Drag gestures are not part of this increment.

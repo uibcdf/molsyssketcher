@@ -63,6 +63,12 @@ npm run build
 node --test --test-isolation=none tests/controller.test.mjs
 ```
 
+The I3.4 snapshot selector is `tests/interaction-snapshot.test.mjs`; actual
+Save/Open and fresh-scene lifetime controls remain in the interaction browser
+selector. Its native drawing profile now receives 104 fragment drawings,
+including snapshot reopen; previous profiles remain explicitly readable. See
+[the snapshot contract](INTERACTION_SNAPSHOT_PROFILE.md).
+
 The current test command imports the built public ESM module and runs named
 tests in one process. This explicit Node runner mode exposes individual test
 counts in the local environment. Preserve its native exit status and failure

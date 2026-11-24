@@ -1,0 +1,100 @@
+# Interaction diagram snapshot profile
+
+The first bounded I3.4 persistence increment is owned by
+[Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15).
+It saves the supplied scientific bundle and explicit presentation for reopening
+without a scientific calculation. It does not persist a host Card, Deck, file
+location, service session or live view. The [receipt](evidence/interaction_snapshot_20261124.json)
+records exact source/runtime, selectors, artifacts and remaining acceptance.
+
+## Capture and reopen
+
+```javascript
+import {
+  createInteractionSvgView,
+  prepareInteractionDiagramSnapshot,
+} from "@uibcdf/molsyssketcher";
+
+const view = createInteractionSvgView(mount, { instanceId: "current-diagram" });
+await view.replace(suppliedDiagram);
+const saved = view.exportSnapshot();
+const text = JSON.stringify(saved);
+// The host owns file/storage selection and JSON parsing.
+const received = prepareInteractionDiagramSnapshot(JSON.parse(text));
+const result = await view.replace(received);
+```
+
+`InteractionDiagramSnapshot` is an immutable JSON object with these exact fields:
+
+| Field | Current meaning |
+| --- | --- |
+| `schemaVersion` | Exactly `1` |
+| `kind` | `interaction-diagram-snapshot` |
+| `coordinateSystem` | `nonphysical-drawing-units` |
+| `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
+| `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
+| `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
+| `presentation` | Complete current chemical-detail declaration; empty `collapsedParents` deliberately restores full detail |
+
+The existing diagram, pin and detail validators retain ownership of their
+contracts. The coordinate declaration applies to panel pins; native quantity
+records retain their original units and declarations. Source/context mismatches, incomplete maps, unsupported schemas,
+physical-coordinate declarations, stale indices, unsafe JSON, unknown fields and
+bounds violations refuse explicitly. Pure snapshot admission validates retained
+data; font measurement and geometric pin conflicts are checked when reopening
+in a view. This validates a supplied historical declaration, not its external
+authenticity or scientific correctness. No quantity is decoded in TypeScript.
+
+`exportSnapshot()` captures the accepted state, including while another request
+is pending or has failed. It refuses before acceptance and after disposal.
+Returned records and nested source data are immutable. The original text/native
+records are retained as data; JSON formatting of the enclosing file is host-owned.
+The existing depth/node/text, native-page, diagram, pin and detail limits apply.
+The gallery's file picker additionally caps a file at 8 MiB before reading it.
+
+## Atomic replacement and lifetime
+
+A snapshot reopens through the existing one-running/newest-queued `replace`
+operation. It supplies its own pins and detail even for the same scientific
+context; ordinary diagram replacement keeps its existing compatibility rule.
+Document, scene and SVG publish together. An invalid or conflicting snapshot
+preserves the accepted document, scene, original inputs, pins, detail, selection
+and DOM. Superseded requests and disposed views cannot publish late results.
+
+Reopening rebuilds measured glyphs and layout, with a fresh scene generation,
+local visual IDs and owned DOM resources. It clears transient selection/focus
+and retires old DOM events. Independent instances remain independent. Snapshots
+do not serialize live instance/generation IDs, selection, measured geometry,
+theme, viewport size, credentials or external application state. They are not
+pixel-identical render archives: host fonts/metrics can differ, and a pin conflict
+then refuses rather than moving a saved panel. Chemical preparation and native
+interaction detection are never rerun by capture or reopen.
+
+## Development example and executed receiving
+
+`npm run demo` links to the interaction gallery. **Save diagram** downloads the
+current snapshot; **Open diagram** restores a saved file or visibly refuses it
+with the drawing preserved. A reopened source appears as **Opened diagram**;
+its partial detail and pins survive theme changes. Opening a new snapshot closes
+the gallery's separate comparison so it cannot show an unrelated old reference.
+File/storage and broader application journeys remain host-owned.
+
+Three public-module controls cover all nine mapped native diagrams in both
+modes, exact retained inputs/quantities/original declarations, pin/detail round
+trips, fresh visual scope, invalid/unsafe/oversized inputs and deferred measured
+conflicts. Three added browser controls receive independent reopen, lifetime,
+failed/burst/disposed replacement, explicit empty layout and actual Save/Open
+with malformed, unsupported and oversized file refusals. Existing chemical DOM
+receiving now includes 104 drawings: 26 prepared fragments in baseline, pinned,
+summarized-then-expanded and snapshot-reopened presentations. Native RDKit
+reconstructs the actual painted chemical bonds and compares native round trips.
+The earlier 26/52/78 drawing profiles retain their original scope and remain
+readable. Fresh native composition receiving crosses the same built snapshot API
+through pytest-receptor; this does not requalify the interaction detectors.
+
+I3.4 is partial. Scientific filters, broader historical/renderer migrations,
+actual consumer storage/Qt receiving and researcher reproducibility acceptance
+remain pending. The separate [BTS handoff](SABUESO_HANDOFF.md), both primary-view
+minimums, current-model 2D/3D, actual Conda archive/publication and production
+editing retain their own acceptance. No sibling source or shared environment
+is changed by this profile.

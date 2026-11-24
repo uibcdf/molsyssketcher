@@ -38,6 +38,13 @@ request's error separately.
 The core has no required React, Qt, notebook or desktop-shell dependency.
 Provide a thin adapter only when a consumer needs one.
 
+The [interaction snapshot profile](INTERACTION_SNAPSHOT_PROFILE.md) exposes
+immutable scientific inputs and visual intent for host-owned storage.
+`exportSnapshot()` returns JSON data; `replace(snapshot)` atomically reopens it
+with fresh local scene resources. Capture/reopen never modifies a source Card
+or calculates interactions. The host owns file parsing, storage, permissions,
+application history and any current-model correspondence.
+
 ## Sabueso
 
 Sabueso is the first concrete consumer. Its 0.16.0 direction uses a portable web

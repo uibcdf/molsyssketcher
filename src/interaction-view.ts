@@ -26,6 +26,8 @@ import { snapshotJson } from "./json.js";
 import { sameDiagramLayoutContext } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
+import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
+import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
@@ -97,19 +99,31 @@ export class InteractionSvgView {
             "disposed",
             "The diagram candidate has retired.",
           );
-        const document = prepareInteractionDiagram(input);
+        const saved =
+          input &&
+          typeof input === "object" &&
+          !Array.isArray(input) &&
+          "kind" in input &&
+          input.kind === "interaction-diagram-snapshot"
+            ? prepareInteractionDiagramSnapshot(input)
+            : null;
+        const document = saved?.document ?? prepareInteractionDiagram(input);
         const scene = buildInteractionDiagramScene(
           document,
           this.#measurer.measure,
           { ...this.#options, generation: ++this.#sceneGeneration },
-          this.#accepted &&
-            sameDiagramLayoutContext(this.#accepted.document, document)
-            ? this.#accepted.scene.pins
-            : [],
-          this.#accepted &&
-            sameDiagramLayoutContext(this.#accepted.document, document)
-            ? this.#accepted.scene.presentation
-            : { collapsedParents: [] },
+          saved
+            ? saved.pins
+            : this.#accepted &&
+                sameDiagramLayoutContext(this.#accepted.document, document)
+              ? this.#accepted.scene.pins
+              : [],
+          saved
+            ? saved.presentation
+            : this.#accepted &&
+                sameDiagramLayoutContext(this.#accepted.document, document)
+              ? this.#accepted.scene.presentation
+              : { collapsedParents: [] },
         );
         const svg = renderInteractionDiagramSvg(
           scene,
@@ -314,6 +328,27 @@ export class InteractionSvgView {
       copy.querySelector(`[data-layer="diagram-${role}"]`)!.replaceChildren();
     copy.removeAttribute("tabindex");
     return new XMLSerializer().serializeToString(copy);
+  }
+  /** Capture the accepted scientific bundle and visual intent, including during
+   * pending/failed replacement. Live IDs, selection, DOM and host files are not persisted. */
+  exportSnapshot(): InteractionDiagramSnapshot {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (!this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "Accept a diagram before saving it.",
+      );
+    const { document, scene } = this.#accepted;
+    return prepareInteractionDiagramSnapshot({
+      schemaVersion: 1,
+      kind: "interaction-diagram-snapshot",
+      coordinateSystem: "nonphysical-drawing-units",
+      routingAlgorithm: scene.routing.algorithm,
+      document,
+      pins: scene.pins,
+      presentation: scene.presentation,
+    });
   }
   dispose(): void {
     if (this.#disposed) return;

@@ -111,5 +111,7 @@ whole-fragment/card positions. Role selection highlights complete connections;
 crowded or limited layouts remain explicit and retain every native role.
 `npm run demo` links to its gallery with movement/reset controls. Explicit fragment summaries and bounded route refinement now support reversible
 chemical detail. Richer dense-interface, quantitative grammar and consumer/Qt
-receiving remain pending. The next consumer priority is the
+receiving remain pending. [Versioned diagram snapshots](devguide/INTERACTION_SNAPSHOT_PROFILE.md)
+now retain the original scientific bundle, pins and detail for atomic reopen;
+the interaction gallery supplies Save/Open controls. The next consumer priority is the
 [Sabueso source-linked ligand handoff](devguide/SABUESO_HANDOFF.md).
