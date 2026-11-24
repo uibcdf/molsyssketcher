@@ -46,6 +46,7 @@ and remote artifact expiry.
 | [Engineering](ENGINEERING.md) | How will tooling, dependencies, qualification and distribution be introduced? |
 | [Supplied-input profile](SUPPLIED_INPUT_PROFILE.md) | What does the first executable foundation actually accept and guarantee? |
 | [RDKit preparation](RDKIT_PROVIDER.md) | Which real chemical preparation route and native controls have been executed? |
+| [Sabueso handoff](SABUESO_HANDOFF.md) | What does the first consumer need, what is already received, and what blocks source-linked BTS integration? |
 | [Interaction layout](INTERACTION_LAYOUT_PROFILE.md) | Which bounded obstacle routes, panel pins and exact-context updates are received? |
 | [Interaction SVG](INTERACTION_SVG_PROFILE.md) | Which first two-mode composition, exact mapped fragments and browser/native drawing controls are received? |
 | [Participant topology](INTERACTION_TOPOLOGY_PROFILE.md) | How do compound/directed/mediated participants retain complete native membership through reversible grouping? |

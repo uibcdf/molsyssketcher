@@ -415,7 +415,7 @@ test("layout pins publish atomically, retire events, retain exact compatible sco
     assert.equal(result.retiredCalls, 3);
     assert.deepEqual(result.resetPosition, result.initialPosition);
     assert.equal(result.metadata.pins.length, 1);
-    assert.equal(result.metadata.routing.algorithm, "rectilinear-congestion@1");
+    assert.equal(result.metadata.routing.algorithm, "rectilinear-congestion@2");
   }));
 
 test("layout selection clearing tolerates callback reentry and independent-instance disposal", async () =>
@@ -553,9 +553,43 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
       });
       const results = [];
       for (const c of diagrams) {
+        const started = performance.now();
         const result = await view.replace(c.input);
+        const baselineMs = performance.now() - started;
         if (result.status !== "accepted") throw Error(c.id);
-        for (const variant of ["baseline", "pinned"]) {
+        for (const variant of ["baseline", "pinned", "restored"]) {
+          const changeStarted = performance.now();
+          if (variant === "restored") {
+            const old = view.state.accepted.scene;
+            view.setPresentation(
+              {
+                collapsedParents: c.input.parents
+                  .map((p) => p.parentIndex)
+                  .filter(
+                    (i) =>
+                      c.input.composition.mode !== "ligand-centered" ||
+                      i !== c.input.composition.focusParentIndex,
+                  ),
+              },
+              old.generation,
+            );
+            const collapsed = view.state.accepted.scene;
+            if (
+              document.querySelectorAll('#a [data-parent-detail="summary"]')
+                .length !== collapsed.presentation.collapsedParents.length
+            )
+              throw Error("Summary DOM missing");
+            if (
+              document.querySelectorAll(
+                '#a [data-layer="native-connections"] polyline',
+              ).length !== old.incidences.length
+            )
+              throw Error("Hidden role in summary");
+            view.setPresentation(
+              { collapsedParents: [] },
+              collapsed.generation,
+            );
+          }
           if (variant === "pinned") {
             const initial = view.state.accepted.scene,
               fragment = initial.fragments.find(
@@ -637,6 +671,10 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
             }
             results.push({
               id: `${c.id}/${variant}/parent-${fragment.parentIndex}`,
+              presentationMs:
+                variant === "baseline"
+                  ? baselineMs
+                  : performance.now() - changeStarted,
               document: c.input.parents.find(
                 (p) => p.parentIndex === fragment.parentIndex,
               ).molecule,
@@ -683,7 +721,7 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
       return results;
     });
     drawings.push(...received);
-    assert.equal(received.length, 52);
+    assert.equal(received.length, 78);
   }));
 
 test("native roles, repeated mediators and chemical atoms are inspectable after CSS resize", async () =>
@@ -890,4 +928,283 @@ test("light/dark two-mode gallery and SVG export retain native context while exc
       await page.screenshot({ path: join(evidence, `ligand-${theme}.png`) });
       await page.evaluate(() => view.dispose());
     }
+  }));
+
+test("summary presentation is atomic, generation-bound and source-exact across selection, replacement and disposal", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const container = document.querySelector("#a"),
+        view = api.createInteractionSvgView(container, {
+          instanceId: "summary-life",
+        }),
+        other = api.createInteractionSvgView(document.querySelector("#b"), {
+          instanceId: "summary-other",
+        });
+      const input = diagrams.find(
+        (c) => c.id === "two-water-interface-centered",
+      ).input;
+      await view.replace(input);
+      await other.replace(input);
+      const otherAccepted = other.state.accepted;
+      const initial = view.state.accepted,
+        f = initial.scene.fragments[1];
+      const pin = {
+        kind: "parent",
+        parentIndex: f.parentIndex,
+        position: { x: f.box.x + 1200, y: f.box.y - 80 },
+      };
+      view.setLayoutPins([pin], initial.scene.generation);
+      const before = view.state.accepted;
+      const oldSvg = container.querySelector("svg");
+      oldSvg.focus();
+      let calls = 0;
+      view.subscribeSelection(() => calls++);
+      view.setSelection(
+        before.scene.observations[0].id,
+        before.scene.generation,
+      );
+      const accepted = view.setPresentation(
+        { collapsedParents: [f.parentIndex] },
+        before.scene.generation,
+      );
+      const svg = container.querySelector("svg"),
+        summary = accepted.scene.fragments.find(
+          (p) => p.parentIndex === f.parentIndex,
+        ).summary;
+      const metadata = JSON.parse(
+        new DOMParser()
+          .parseFromString(view.exportSvg(), "image/svg+xml")
+          .querySelector("metadata").textContent,
+      );
+      const focused = document.activeElement === svg,
+        cleared = calls === 2 && view.state.selection === null;
+      oldSvg.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+      const retired = calls === 2;
+      let stale = false,
+        invalid = false;
+      try {
+        view.setPresentation({ collapsedParents: [] }, before.scene.generation);
+      } catch {
+        stale = true;
+      }
+      try {
+        view.setPresentation(
+          { collapsedParents: [999] },
+          accepted.scene.generation,
+        );
+      } catch {
+        invalid =
+          view.state.accepted === accepted &&
+          container.querySelector("svg") === svg;
+      }
+      view.setSelection(summary.id, accepted.scene.generation);
+      const selected = view.state.selection;
+      const outline =
+        svg.querySelector(
+          '[data-layer="diagram-selection"] [data-summary-parent-index]',
+        ) !== null;
+      const changed = structuredClone(input);
+      changed.parents[1].label = "Retained source, new display label";
+      const pending = view.replace(changed);
+      let pendingRefused = false;
+      try {
+        view.setPresentation(
+          { collapsedParents: [] },
+          accepted.scene.generation,
+        );
+      } catch {
+        pendingRefused = true;
+      }
+      await pending;
+      const retained =
+        JSON.stringify(view.state.accepted.scene.presentation) ===
+        JSON.stringify({ collapsedParents: [f.parentIndex] });
+      const restored = view.setPresentation(
+        { collapsedParents: [] },
+        view.state.accepted.scene.generation,
+      );
+      const detailRestored =
+        container.querySelectorAll('[data-layer="molecular-fragments"] > svg')
+          .length === input.parents.length;
+      view.setPresentation(
+        { collapsedParents: [f.parentIndex] },
+        restored.scene.generation,
+      );
+      changed.parents[1].molecule.depiction.generation = "new-depiction";
+      await view.replace(changed);
+      const reset =
+        view.state.accepted.scene.presentation.collapsedParents.length === 0;
+      const independent = other.state.accepted === otherAccepted;
+      other.dispose();
+      view.dispose();
+      let disposed = false;
+      try {
+        view.setPresentation({ collapsedParents: [] }, 1);
+      } catch (e) {
+        disposed = e.code === "disposed";
+      }
+      return {
+        focused,
+        cleared,
+        retired,
+        stale,
+        invalid,
+        outline,
+        pendingRefused,
+        retained,
+        detailRestored,
+        reset,
+        independent,
+        disposed,
+        selected,
+        metadata,
+        pins: accepted.scene.pins,
+        expectedPins: [pin],
+        sameGeneration:
+          accepted.documentGeneration === before.documentGeneration,
+        sameSource:
+          JSON.stringify(accepted.document) === JSON.stringify(before.document),
+        roles: accepted.scene.incidences.length,
+      };
+    });
+    for (const key of [
+      "focused",
+      "cleared",
+      "retired",
+      "stale",
+      "invalid",
+      "outline",
+      "pendingRefused",
+      "retained",
+      "detailRestored",
+      "reset",
+      "independent",
+      "disposed",
+      "sameGeneration",
+      "sameSource",
+    ])
+      assert.equal(result[key], true, key);
+    assert.equal(result.selected.kind, "parent-summary");
+    assert.ok(result.selected.memberships.length);
+    assert.deepEqual(result.metadata.presentation.collapsedParents, [1]);
+    assert.deepEqual(result.pins, result.expectedPins);
+    assert.equal(result.roles, 9);
+  }));
+
+test("gallery compares summarized and full chemical detail with reversible parent controls in both themes", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(() =>
+      document.querySelector("#status").textContent.includes("ligand-centered"),
+    );
+    await page.selectOption("#case", "one-water-interface-centered");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.includes("interface-centered"),
+    );
+    await page.selectOption("#detail", "summary");
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll('#diagram [data-parent-detail="summary"]')
+          .length === 3,
+    );
+    await page.check("#compare");
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll('#comparison [data-parent-detail="chemical"]')
+          .length === 3,
+    );
+    assert.equal(
+      await page
+        .locator('#diagram [data-layer="native-connections"] polyline')
+        .count(),
+      6,
+    );
+    await page.screenshot({
+      path: join(evidence, "dense-comparison-light.png"),
+      fullPage: true,
+    });
+    await page.selectOption("#theme", "dark");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#comparison > svg")?.style.background ===
+        "rgb(21, 32, 43)",
+    );
+    await page.screenshot({
+      path: join(evidence, "dense-comparison-dark.png"),
+      fullPage: true,
+    });
+    await page.selectOption("#panel", "parent:0");
+    await page.click("#toggle-detail");
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll('#diagram [data-parent-detail="summary"]')
+          .length === 2,
+    );
+    assert.equal(
+      await page.locator('#comparison [data-parent-detail="chemical"]').count(),
+      3,
+    );
+    assert.equal(
+      await page.locator("[data-molsyssketcher-measurement]").count(),
+      2,
+    );
+  }));
+
+test("actual pointer and keyboard reach an exact summarized parent in both diagram modes", async () =>
+  withPage(async (page) => {
+    for (const id of [
+      "rings-parallel-ligand-centered",
+      "one-water-interface-centered",
+    ]) {
+      const expected = await page.evaluate(async (id) => {
+        window.summaryView?.dispose();
+        window.summaryView = api.createInteractionSvgView(
+          document.querySelector("#a"),
+          { instanceId: "summary-input" },
+        );
+        const input = diagrams.find((c) => c.id === id).input;
+        await summaryView.replace(input);
+        const index = input.composition.mode === "ligand-centered" ? 1 : 0;
+        summaryView.setPresentation(
+          { collapsedParents: [index] },
+          summaryView.state.accepted.scene.generation,
+        );
+        summaryView.resize(560, 760);
+        const scene = summaryView.state.accepted.scene,
+          f = scene.fragments.find((f) => f.parentIndex === index),
+          root = document.querySelector("#a > svg");
+        const p = new DOMPoint(
+          f.box.x + f.box.width / 2,
+          f.box.y + f.box.height / 2,
+        ).matrixTransform(root.getScreenCTM());
+        return {
+          x: p.x,
+          y: p.y,
+          index,
+          steps:
+            scene.observations.length +
+            scene.incidences.length +
+            scene.groups.length +
+            1,
+        };
+      }, id);
+      await page.mouse.click(expected.x, expected.y);
+      const pointer = await page.evaluate(() => summaryView.state.selection);
+      assert.equal(pointer.kind, "parent-summary");
+      assert.equal(pointer.parentIndex, expected.index);
+      assert.ok(pointer.memberships.length);
+      await page.focus("#a > svg");
+      for (let i = 0; i < expected.steps; i++)
+        await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("Enter");
+      assert.deepEqual(
+        await page.evaluate(() => summaryView.state.selection),
+        pointer,
+      );
+    }
+    await page.evaluate(() => summaryView.dispose());
   }));

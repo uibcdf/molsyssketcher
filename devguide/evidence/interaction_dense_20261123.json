@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/14",
+  "sourceBaseHead": "4428e040657a61f63a8efc73feea196e6dee5469",
+  "sourceIdentity": "The containing commit identifies the accepted source; delivery/readback is recorded on the owning issue.",
+  "sourceFilesSha256": {
+    "ruff.toml": "d7901b78936326dcfb02120b621559277b19e83dc0fe99ddc1de28e80a89a667",
+    "src/interaction-presentation.ts": "3c8a89b48567344c41ecc91039774029395a83d7b36432eedd0d63eac682ae5b",
+    "src/interaction-routing.ts": "f50e3c5a2f6eb64e0d7fcc5fdf76d5c6dec57f3d028fcaca22b63a5ef5832917",
+    "src/interaction-scene.ts": "983b7d24f903950c51688669985b13a462a0bb59758b0cda71f287af6d20bc8f",
+    "src/interaction-view.ts": "3a869ce89f4ba1bb7468cda9d1781be04df13dc4a6ead083cf9160aa51344d15",
+    "src/interaction-svg.ts": "d321cce8416189a0f69277fecbb3cd5a583a523c09e0d1022b6168bb883b4c42",
+    "tests/interaction-layout.test.mjs": "db07e78e2aa4d1225fd1a9f3ffa91b5b7277520e2a038d69bef4bf52b1ae537b",
+    "tests/browser/interactions.browser.mjs": "4c2e822987c6431aa1220c2f5d76d2b0a99a81e02398277c38241b58ebbd1b37",
+    "devtools/check-package.mjs": "135474b43cfc1795ea85525353b07325f76bad877cbfc04b548d768ab128e9a4",
+    "devtools/check_interaction_svg.py": "b84a38f91744a2d60c1a16d759d66b1c0488cd58d1748ff2f57ed839a2eec1ca",
+    "tests/data/interaction-diagrams.json": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c"
+  },
+  "toolchain": {
+    "actualNode": "24.22.3",
+    "declaredNodePin": "24.22.1",
+    "npm": "11.19.1",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "nodeLimit": "Provisioned patch runtime is recorded separately; recorded Node/CI pin is unchanged."
+  },
+  "scope": {
+    "owner": "MolSysSketcher visual routing/presentation over existing supported scene, topology and atomic view tools",
+    "newDependencies": [],
+    "scientificChanges": false,
+    "publicAPI": [
+      "InteractionDiagramPresentation",
+      "buildInteractionDiagramScene optional fifth detail argument",
+      "InteractionSvgView.setPresentation",
+      "generation/instance/document-bound parent-summary picks"
+    ],
+    "acceptance": "I2.3 and I2.5 partial; 69 tasks: 7 done, 30 partial, 32 todo"
+  },
+  "routing": {
+    "algorithm": "rectilinear-congestion@2",
+    "maxGridNodes": 65536,
+    "maxSearchStates": 4096,
+    "coordinatedOrders": 2,
+    "maximumRefinementTrials": 4,
+    "acceptanceRule": "Strictly lower whole external-path score with no increase in crossings or shared length. Complete accepted paths remain on failed/limited searches.",
+    "measuredNativeCrossings": [
+      {
+        "id": "rings-parallel-ligand-centered",
+        "beforeRefinement": 0,
+        "afterRefinement": 0,
+        "attempts": 2,
+        "accepted": 0
+      },
+      {
+        "id": "rings-parallel-interface-centered",
+        "beforeRefinement": 0,
+        "afterRefinement": 0,
+        "attempts": 2,
+        "accepted": 0
+      },
+      {
+        "id": "rings-edge-interface-centered",
+        "beforeRefinement": 0,
+        "afterRefinement": 0,
+        "attempts": 2,
+        "accepted": 0
+      },
+      {
+        "id": "rings-empty-interface-centered",
+        "beforeRefinement": 0,
+        "afterRefinement": 0,
+        "attempts": 0,
+        "accepted": 0
+      },
+      {
+        "id": "hydrogen-bonds-interface-centered",
+        "beforeRefinement": 3,
+        "afterRefinement": 2,
+        "attempts": 4,
+        "accepted": 3
+      },
+      {
+        "id": "one-water-interface-centered",
+        "beforeRefinement": 4,
+        "afterRefinement": 3,
+        "attempts": 4,
+        "accepted": 2
+      },
+      {
+        "id": "two-water-interface-centered",
+        "beforeRefinement": 17,
+        "afterRefinement": 16,
+        "attempts": 4,
+        "accepted": 2
+      },
+      {
+        "id": "two-water-reverse-interface-centered",
+        "beforeRefinement": 17,
+        "afterRefinement": 15,
+        "attempts": 4,
+        "accepted": 3
+      },
+      {
+        "id": "two-water-periodic-interface-centered",
+        "beforeRefinement": 17,
+        "afterRefinement": 16,
+        "attempts": 4,
+        "accepted": 2
+      }
+    ],
+    "limits": "External-path quality only; no guaranteed global optimum, zero crossings, real dense-interface acceptance or accepted performance budget."
+  },
+  "presentation": {
+    "selection": "Explicit current parent indices; no inferred biological grouping. Fixed central ligand stays detailed.",
+    "retention": "Complete native occurrences/roles/atoms, original source context, opaque quantities, prepared chemical scenes and pins remain retained.",
+    "failure": "Pending/stale/disposed/invalid/conflicting candidates refuse atomically; earlier accepted source/scene/DOM remains.",
+    "viewLifecycle": "Independent instances, exact generation, old DOM retirement, focus ownership, selection clearing, same-context retention and changed-context reset.",
+    "geometry": "Summary edges terminate at separate frame ports outside text; expansion restores native received chemical drawing.",
+    "limits": "Summary shape can change crossings or canvas size; no universal readability claim. Richer residue/feature grammar and filtering remain pending."
+  },
+  "validation": {
+    "npmCi": "pass: four exact lock dependencies restored; offline cache misses preceded allowed registry.npmjs.org acquisition to task-owned cache, scripts disabled; no shared environment change",
+    "ruff": {
+      "check": "pass",
+      "format": "pass: 83 files",
+      "profile": "All Python sources remain in scope. Formatter-only *_GUIDE.md exclusion preserves synchronized canonical guide bytes; Ruff 0.16.5 otherwise reformats their Markdown Python fences. No canonical guide was edited."
+    },
+    "fullCheck": "pass",
+    "coreNode": 71,
+    "internalExperiment": 6,
+    "interactionBrowser": 15,
+    "browserVersion": "158.0.8127.36",
+    "nativeChemicalDOMReconstructions": 78,
+    "presentations": [
+      "baseline",
+      "pinned",
+      "restored"
+    ],
+    "freshNativeComposition": {
+      "passed": 5,
+      "runner": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py"
+    },
+    "packedConsumer": {
+      "files": 43,
+      "integrity": "sha512-QawXoCSJArvt2mNiDMFwXpoDWe79fhPvW9NuF+yxt3YQC3oG9VoY+ZXkHzAg5MTEUwtMDS8vFgM2OxYOQIKMFQ==",
+      "scope": "Offline independent installation/imports and read-only TypeScript declarations, including explicit summaries and native memberships across independent scene identities."
+    },
+    "draftCondaProfile": {
+      "files": 43,
+      "result": "prefix-layout/relocation/import receiving passed; no Conda archive built or public route qualified"
+    },
+    "examples": "pass",
+    "docs": "45 Markdown files; 69 unique tasks: 7 done, 30 partial, 32 todo; report indexes current",
+    "notes": [
+      "Earlier packed-consumer launcher was blocked by sandbox EPERM; bounded elevated local verification completed.",
+      "An initial new consumer assertion compared view-local node IDs across independent instances; corrected to compare native memberships while asserting distinct visual identities."
+    ]
+  },
+  "runtime": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]"
+  },
+  "supportVersions": {
+    "argdigest": "0.17.1+10.g39e10ff",
+    "depdigest": "0.15.2+7.g60179c1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytest-receptor": "1.2.3+6.g4687c72",
+    "rdkit": "2026.9.2"
+  },
+  "metrics": {
+    "scope": "Single bounded observations, not accepted performance budgets; Node uses deterministic synthetic text widths. Browser elapsed observations include native SVG measurement/publication and initial DOM inspection.",
+    "node": [
+      {
+        "id": "rings-parallel-ligand-centered",
+        "incidences": 2,
+        "fullMs": 33.038264,
+        "summaryMs": 15.08193399999999,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 560,
+            "bends": 2,
+            "score": 1445.6
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 616,
+            "bends": 3,
+            "score": 30.16
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 616,
+            "bends": 3,
+            "score": 30.16
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 626.7692193816531,
+            "bends": 4,
+            "score": 1462.2676921938166
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 682.769219381653,
+            "bends": 3,
+            "score": 30.82769219381653
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 682.769219381653,
+            "bends": 3,
+            "score": 30.82769219381653
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "fullBounds": {
+          "x": -106,
+          "y": -199.56921938165306,
+          "width": 476,
+          "height": 502.1384387633061
+        },
+        "summaryBounds": {
+          "x": -106,
+          "y": -199.56921938165306,
+          "width": 502.4,
+          "height": 502.1384387633061
+        }
+      },
+      {
+        "id": "rings-parallel-interface-centered",
+        "incidences": 2,
+        "fullMs": 7.626538000000011,
+        "summaryMs": 12.500837000000018,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 810,
+            "bends": 2,
+            "score": 1448.1
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 836.4,
+            "bends": 2,
+            "score": 1448.364
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 892.4,
+            "bends": 3,
+            "score": 32.924
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 892.4,
+            "bends": 3,
+            "score": 32.924
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "fullBounds": {
+          "x": -288,
+          "y": -184.56921938165306,
+          "width": 726,
+          "height": 502.1384387633061
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -131,
+          "width": 778.8,
+          "height": 395
+        }
+      },
+      {
+        "id": "rings-edge-interface-centered",
+        "incidences": 2,
+        "fullMs": 12.187246000000016,
+        "summaryMs": 8.300494000000015,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 810,
+            "bends": 2,
+            "score": 1448.1
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 866,
+            "bends": 3,
+            "score": 32.66
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 136,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 836.4,
+            "bends": 2,
+            "score": 1448.364
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 892.4,
+            "bends": 3,
+            "score": 32.924
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 892.4,
+            "bends": 3,
+            "score": 32.924
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 2,
+          "refinementsAccepted": 0
+        },
+        "fullBounds": {
+          "x": -288,
+          "y": -184.56921938165306,
+          "width": 726,
+          "height": 502.1384387633061
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -131,
+          "width": 778.8,
+          "height": 395
+        }
+      },
+      {
+        "id": "rings-empty-interface-centered",
+        "incidences": 0,
+        "fullMs": 5.794302000000016,
+        "summaryMs": 5.856075999999973,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "searchesLimited": 0,
+          "candidates": 1,
+          "refinementAttempts": 0,
+          "refinementsAccepted": 0
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "clear",
+          "baseline": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 0,
+            "length": 0,
+            "bends": 0,
+            "score": 0
+          },
+          "searchesLimited": 0,
+          "candidates": 1,
+          "refinementAttempts": 0,
+          "refinementsAccepted": 0
+        },
+        "fullBounds": {
+          "x": -288,
+          "y": -184.56921938165306,
+          "width": 726,
+          "height": 299.1384387633061
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -131,
+          "width": 778.8,
+          "height": 192
+        }
+      },
+      {
+        "id": "hydrogen-bonds-interface-centered",
+        "incidences": 6,
+        "fullMs": 16.66348499999998,
+        "summaryMs": 18.32387399999999,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 2068.0384387633057,
+            "nearbyLength": 189,
+            "crossings": 19,
+            "length": 3211.115316289918,
+            "bends": 12,
+            "score": 22402.495540795957
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 30.66026020611565,
+            "crossings": 3,
+            "length": 3283.115316289918,
+            "bends": 19,
+            "score": 438.1516735751305
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 2.6602602061156517,
+            "crossings": 2,
+            "length": 3291.115316289918,
+            "bends": 20,
+            "score": 326.23167357513046
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 3
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 1845.4,
+            "nearbyLength": 189.00000000000006,
+            "crossings": 19,
+            "length": 2957.2,
+            "bends": 12,
+            "score": 20173.572
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 30,
+            "crossings": 4,
+            "length": 3159.7333333333327,
+            "bends": 18,
+            "score": 491.5973333333333
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 0,
+            "crossings": 1,
+            "length": 3213.999999999999,
+            "bends": 16,
+            "score": 224.14
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 3
+        },
+        "fullBounds": {
+          "x": -287.0384387633061,
+          "y": -294,
+          "width": 714.0768775266122,
+          "height": 745
+        },
+        "summaryBounds": {
+          "x": -332.4,
+          "y": -188,
+          "width": 796.8,
+          "height": 533
+        }
+      },
+      {
+        "id": "one-water-interface-centered",
+        "incidences": 6,
+        "fullMs": 9.808063000000004,
+        "summaryMs": 8.354319999999973,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 2998.779479587769,
+            "nearbyLength": 0,
+            "crossings": 15,
+            "length": 2244.2153162899185,
+            "bends": 6,
+            "score": 31018.236949040587
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 44,
+            "crossings": 4,
+            "length": 2682.7345356715714,
+            "bends": 14,
+            "score": 482.82734535671574
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 14,
+            "crossings": 3,
+            "length": 2618.7960969082656,
+            "bends": 16,
+            "score": 374.18796096908267
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 2
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 3294.8833333333337,
+            "nearbyLength": 0,
+            "crossings": 15,
+            "length": 2284.3,
+            "bends": 6,
+            "score": 33979.67633333334
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 78,
+            "crossings": 4,
+            "length": 2632.2000000000003,
+            "bends": 16,
+            "score": 566.322
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 14,
+            "crossings": 3,
+            "length": 2640.2000000000003,
+            "bends": 16,
+            "score": 374.402
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 2
+        },
+        "fullBounds": {
+          "x": -277.0384387633061,
+          "y": -184,
+          "width": 707.1153162899183,
+          "height": 658
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -131,
+          "width": 819.1999999999999,
+          "height": 552
+        }
+      },
+      {
+        "id": "two-water-interface-centered",
+        "incidences": 9,
+        "fullMs": 24.28862700000002,
+        "summaryMs": 27.632338000000004,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8581.910260206116,
+            "nearbyLength": 177.82500000000002,
+            "crossings": 36,
+            "length": 4141.865316289918,
+            "bends": 11,
+            "score": 88608.17125522405
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 117.62980484541326,
+            "crossings": 17,
+            "length": 5193.361413198184,
+            "bends": 27,
+            "score": 1591.1932238228082
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 53.62980484541326,
+            "crossings": 16,
+            "length": 5193.361413198184,
+            "bends": 29,
+            "score": 1415.1932238228082
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 2
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8048.6833333333325,
+            "nearbyLength": 177.82500000000005,
+            "crossings": 38,
+            "length": 4064.95,
+            "bends": 15,
+            "score": 83435.13283333332
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 176.97500000000002,
+            "crossings": 17,
+            "length": 5108.549999999999,
+            "bends": 27,
+            "score": 1709.0355
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 54,
+            "crossings": 17,
+            "length": 4945.149999999999,
+            "bends": 27,
+            "score": 1461.4515
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 3
+        },
+        "fullBounds": {
+          "x": -277.0384387633061,
+          "y": -246,
+          "width": 707.1153162899183,
+          "height": 854
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -188,
+          "width": 819.1999999999999,
+          "height": 738
+        }
+      },
+      {
+        "id": "two-water-reverse-interface-centered",
+        "incidences": 9,
+        "fullMs": 39.343421999999975,
+        "summaryMs": 24.834255999999982,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8207.62052041223,
+            "nearbyLength": 237.10000000000002,
+            "crossings": 36,
+            "length": 3969.8653162899177,
+            "bends": 11,
+            "score": 84982.1038572852
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 90,
+            "crossings": 17,
+            "length": 4975.849881569192,
+            "bends": 25,
+            "score": 1517.7584988156918
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 26,
+            "crossings": 15,
+            "length": 4983.849881569192,
+            "bends": 28,
+            "score": 1285.838498815692
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 3
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 7900.166666666667,
+            "nearbyLength": 237.10000000000005,
+            "crossings": 38,
+            "length": 3950.95,
+            "bends": 15,
+            "score": 82067.37616666667
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 148,
+            "crossings": 19,
+            "length": 4964.176666666665,
+            "bends": 25,
+            "score": 1761.6417666666666
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 54,
+            "crossings": 17,
+            "length": 4798.91,
+            "bends": 26,
+            "score": 1451.9891
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 2
+        },
+        "fullBounds": {
+          "x": -277.0384387633061,
+          "y": -246,
+          "width": 707.1153162899183,
+          "height": 854
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -188,
+          "width": 819.1999999999999,
+          "height": 738
+        }
+      },
+      {
+        "id": "two-water-periodic-interface-centered",
+        "incidences": 9,
+        "fullMs": 34.82663200000002,
+        "summaryMs": 37.10996499999999,
+        "fullQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8581.910260206116,
+            "nearbyLength": 177.82500000000002,
+            "crossings": 36,
+            "length": 4141.865316289918,
+            "bends": 11,
+            "score": 88608.17125522405
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 117.62980484541326,
+            "crossings": 17,
+            "length": 5193.361413198184,
+            "bends": 27,
+            "score": 1591.1932238228082
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 53.62980484541326,
+            "crossings": 16,
+            "length": 5193.361413198184,
+            "bends": 29,
+            "score": 1415.1932238228082
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 2
+        },
+        "summaryQuality": {
+          "scope": "external-incidence-paths",
+          "status": "crowded",
+          "baseline": {
+            "sharedLength": 8048.6833333333325,
+            "nearbyLength": 177.82500000000005,
+            "crossings": 38,
+            "length": 4064.95,
+            "bends": 15,
+            "score": 83435.13283333332
+          },
+          "coordinated": {
+            "sharedLength": 0,
+            "nearbyLength": 176.97500000000002,
+            "crossings": 17,
+            "length": 5108.549999999999,
+            "bends": 27,
+            "score": 1709.0355
+          },
+          "received": {
+            "sharedLength": 0,
+            "nearbyLength": 54,
+            "crossings": 17,
+            "length": 4945.149999999999,
+            "bends": 27,
+            "score": 1461.4515
+          },
+          "searchesLimited": 0,
+          "candidates": 3,
+          "refinementAttempts": 4,
+          "refinementsAccepted": 3
+        },
+        "fullBounds": {
+          "x": -277.0384387633061,
+          "y": -246,
+          "width": 707.1153162899183,
+          "height": 854
+        },
+        "summaryBounds": {
+          "x": -314.4,
+          "y": -188,
+          "width": 819.1999999999999,
+          "height": 738
+        }
+      }
+    ],
+    "browserPresentationElapsedMs": {
+      "rings-parallel-ligand-centered/baseline": 44.09999990463257,
+      "rings-parallel-ligand-centered/pinned": 20.40000009536743,
+      "rings-parallel-ligand-centered/restored": 20.200000047683716,
+      "rings-parallel-interface-centered/baseline": 39.60000014305115,
+      "rings-parallel-interface-centered/pinned": 6.5,
+      "rings-parallel-interface-centered/restored": 14.099999904632568,
+      "rings-edge-interface-centered/baseline": 11.199999809265137,
+      "rings-edge-interface-centered/pinned": 6.400000095367432,
+      "rings-edge-interface-centered/restored": 11.099999904632568,
+      "rings-empty-interface-centered/baseline": 8.900000095367432,
+      "rings-empty-interface-centered/pinned": 4.400000095367432,
+      "rings-empty-interface-centered/restored": 8.399999856948853,
+      "hydrogen-bonds-interface-centered/baseline": 32.19999980926514,
+      "hydrogen-bonds-interface-centered/pinned": 11.299999952316284,
+      "hydrogen-bonds-interface-centered/restored": 27.200000047683716,
+      "one-water-interface-centered/baseline": 33.200000047683716,
+      "one-water-interface-centered/pinned": 20,
+      "one-water-interface-centered/restored": 28.700000047683716,
+      "two-water-interface-centered/baseline": 21.09999990463257,
+      "two-water-interface-centered/pinned": 26.200000047683716,
+      "two-water-interface-centered/restored": 72.5,
+      "two-water-reverse-interface-centered/baseline": 28.09999990463257,
+      "two-water-reverse-interface-centered/pinned": 18.100000143051147,
+      "two-water-reverse-interface-centered/restored": 40.200000047683716,
+      "two-water-periodic-interface-centered/baseline": 38.80000019073486,
+      "two-water-periodic-interface-centered/pinned": 31.40000009536743,
+      "two-water-periodic-interface-centered/restored": 28.700000047683716
+    }
+  },
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "estimates": {
+      "nodeFamilyRam": "under 1 GiB",
+      "singleChromiumFamilyRam": "under 1.5 GiB",
+      "scratch": "under 200 MiB",
+      "commandDurationSeconds": 180
+    },
+    "limits": {
+      "cpu": "one allowed CPU inherited by owned process families",
+      "nativeThreads": 1,
+      "nodeHeapMiBPerProcess": 512,
+      "v8PoolSize": 1,
+      "timeoutSeconds": 180,
+      "killGraceSeconds": 5,
+      "campaign": "Sequential builds, Node checks, one browser, native reconstruction/composition; no provider rebuild, environment solve, GPU or shared install"
+    },
+    "missingProtection": "No discovered site reservation or task cgroup/aggregate memory enforcement. Affinity is not a reservation and per-process heap is not a family memory guarantee. Scope narrowed to finite existing selectors.",
+    "observations": {
+      "beforeMemAvailableKiB": 53166516,
+      "duringMemAvailableKiB": 53021040,
+      "memoryPressureSomeAvg10": 0.0,
+      "memoryPressureFullAvg10": 0.0
+    },
+    "outcome": "Final selected commands completed; no OOM/timeout/pressure cancellation; owned browser/server hooks closed."
+  },
+  "consumerReview": {
+    "providerRequest": "https://git.uibcdf.org/MolI/molsyssketcher/issues/4",
+    "consumerIssue": "https://git.uibcdf.org/MolI/sabueso/issues/124",
+    "consumerHead": "553ba6650264e6de562935f5f70aaf9d1c4ca89d",
+    "consumerDocumentBlobSha": "eac6528852571daa903e5f605728163264038293",
+    "commentsReceived": 9,
+    "history": "Earlier consumer reported 27 Qt controls at provider bda182df54091ebf0138695f22aed5ffeb4d3a5f; no actual BTS source-Card preparation/binding or current-head Qt receiving.",
+    "nextPriority": "Source-bound BTS molecular preparation/module/asset handoff and actual QWebEngine selection/source/Back receiving before further dense-route polishing.",
+    "requestState": "Open, not a readiness notification.",
+    "siblingSourceChanges": false
+  },
+  "evidence": {
+    "archive": "interaction_dense_20261123.zip",
+    "bytes": 945368,
+    "sha256": "e00824c88f41140b1e9af92edab5aa599a8e1d9d8b3e73635d33a0988eaa2c3d",
+    "members": 22,
+    "payloadHashesVerified": 21
+  },
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub account probe, fetch/push/mirror or API contact; broad historical recovery remains paused.",
+    "hostedCI": "Not executed or claimed: GitHub access remains paused. Exact-source hosted/candidate receiving remains pending under the open admission/artifact issue https://git.uibcdf.org/MolI/molsyssketcher/issues/1 before qualification/publication.",
+    "release": "No public package, release or actual Conda archive"
+  }
+}

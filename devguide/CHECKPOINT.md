@@ -2,7 +2,7 @@
 
 Updated: **2026-11-23**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-The bounded I2.3 coordinated-routing increment is received locally.
+The finite I2.3/I2.5 reversible-detail and route-refinement increment is received locally.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -213,6 +213,34 @@ These are finite refusal bounds, not accepted dense-interface/performance budget
 See the [layout contract](INTERACTION_LAYOUT_PROFILE.md) and its
 [implementation receipt](evidence/interaction_layout_20261115.json).
 
+## Current dense presentation receiving — 2026-11-23
+
+[Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14) receives
+bounded route refinement and reversible per-parent chemical detail. The current
+ledger has **69 microsteps: 7 done, 30 partial and 32 todo**. I2.5 moves to partial;
+I2.3 remains partial, with real dense-interface/performance acceptance still due.
+
+Current local controls receive 71 core Node and 6 internal tests, 15 interaction
+browser tests, 78 baseline/pinned/restored chemical DOM reconstructions and five
+fresh native composition controls through pytest-receptor. The independent
+packed consumer and draft Conda prefix/relocation controls receive 43 files.
+No public archive, new hosted CI, current Qt or complete primary-view acceptance
+is implied. Existing molecular/preparation evidence retains its prior source.
+
+The [dense-detail receipt](evidence/interaction_dense_20261123.json) retains actual
+metrics, native/runtime identities, figures, resource limits and known gaps.
+Summaries retain complete native roles and use supplied labels; they can change
+crossings and do not guarantee a smaller or clearer diagram. Selection includes
+exact context and reversible prepared chemical detail, with atomic failure and
+whole-panel pins preserved. See [the layout profile](INTERACTION_LAYOUT_PROFILE.md).
+
+The [Sabueso intake](SABUESO_HANDOFF.md) records the subsequent review of current
+provider #4, consumer #124 and its nine comments at consumer commit
+`553ba6650264e6de562935f5f70aaf9d1c4ca89d`. Its requested BTS source-linked molecular
+preparation/module/Qt handoff is the next priority; the earlier 27-control Qt
+probe is historical consumer evidence, not current BTS readiness. Provider #4
+remains open; no readiness notification or sibling source change is implied.
+
 ## Current routing receiving — 2026-11-23
 
 [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3) owns this finite
@@ -330,11 +358,13 @@ historical GitHub shorthand and admits exact Forgejo ownership/dependencies;
 shared template adoption is tracked in
 [MolSysSuite #108](https://git.uibcdf.org/MolI/MolSysSuite/issues/108).
 
-Next, continue I2.3/I2.5 with an explicit dense presentation policy and targeted
-residual-crossing controls, retaining pins, exact fixed chemical geometry, native
-roles/occurrences and atomic failure. Real complexes/interfaces, richer scientific/
-accessible inspection, persistence/reopen, production transport and Qt/current-model
-2D↔3D remain separate pending work. Keep the two independent primary-view gates
-and production chemical editing last. Live GitHub acquisition and mirroring wait
-for restored, authorized access. The separate offline recovery plan uses existing
-evidence; local/Forgejo development continues.
+Next, prioritize the [Sabueso source-linked molecular handoff](SABUESO_HANDOFF.md)
+under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). Its team
+requests the retained BTS declaration/preparation example, exact mappings and a
+reproducible module/asset profile for QWebEngine source/Back integration. The
+older consumer Qt probe and current Chromium controls do not qualify that actual
+source-Card journey. I2.3/I2.5 retain richer dense/real-interface and performance
+receiving; persistence, richer scientific inspection, production transport and
+Qt/current-model 2D↔3D remain distinct pending work. Keep both primary-view gates
+and production chemical editing last. Historical recovery is paused unless new
+source evidence arrives; GitHub acquisition/mirroring remain separately paused.

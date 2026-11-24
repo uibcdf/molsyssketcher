@@ -44,12 +44,29 @@
       background: white;
       color: inherit;
     }
-    #diagram {
+    #diagram,
+    #comparison {
       height: 780px;
       background: white;
       border: 1px solid #c7d5dd;
       border-radius: 12px;
       overflow: hidden;
+    }
+    #views.comparing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    #reference[hidden] {
+      display: none;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    @media (max-width: 850px) {
+      #views.comparing {
+        grid-template-columns: 1fr;
+      }
     }
     pre {
       white-space: pre-wrap;
@@ -86,6 +103,14 @@
         </select></label
       >
       <button id="grouping">Hide group summaries</button>
+      <label
+        >Detail
+        <select id="detail">
+          <option value="chemical">Chemical detail</option>
+          <option value="summary">Summarized surroundings</option>
+        </select></label
+      >
+      <label><input type="checkbox" id="compare" /> Compare full detail</label>
       <button id="export">Save SVG</button>
       <a href="/">Molecular gallery</a>
     </nav>
@@ -99,13 +124,28 @@
       <button data-move="0,40" aria-label="Move panel down">↓</button>
       <button data-move="40,0" aria-label="Move panel right">→</button>
       <button id="reset-layout">Restore automatic positions</button>
+      <button id="toggle-detail">Toggle selected fragment detail</button>
     </nav>
     <p>
       Move a panel in steps of 40 drawing units. A move fixes its position;
       conflicting positions are refused. The central ligand stays fixed.
     </p>
     <p id="status" aria-live="polite"></p>
-    <div id="diagram"></div>
+    <p>
+      Summaries use the supplied fragment labels and retain every native role.
+      Restore detail at any time; the central ligand stays detailed. Summaries
+      can change crossings, so inspect the reported routing state.
+    </p>
+    <div id="views">
+      <section>
+        <h2>Interactive diagram</h2>
+        <div id="diagram"></div>
+      </section>
+      <section id="reference" hidden>
+        <h2>Full chemical detail · automatic positions</h2>
+        <div id="comparison"></div>
+      </section>
+    </div>
     <pre id="inspection" aria-live="polite">
 Select a native observation or participant.</pre
     >
@@ -126,6 +166,7 @@ Select a native observation or participant.</pre
       choice.append(option);
     }
     let view,
+      comparisonView,
       expanded = false,
       intent = 0,
       shownCase = null;
@@ -137,6 +178,7 @@ Select a native observation or participant.</pre
       const ticket = ++intent;
       document.querySelector("#export").disabled = true;
       view?.dispose();
+      comparisonView?.dispose();
       view = createInteractionSvgView(document.querySelector("#diagram"), {
         instanceId: `interaction-gallery-${ticket}`,
         theme: theme.value,
@@ -149,7 +191,7 @@ Select a native observation or participant.</pre
         }
         const accepted = view.state.accepted.document;
         const members =
-          pick.kind === "molecular"
+          pick.kind === "molecular" || pick.kind === "parent-summary"
             ? pick.memberships
             : pick.member
               ? [pick.member]
@@ -183,6 +225,22 @@ Select a native observation or participant.</pre
       const current = view;
       const result = await current.replace(input);
       if (ticket !== intent) return;
+      if (
+        result.status === "accepted" &&
+        document.querySelector("#detail").value === "summary"
+      )
+        current.setPresentation(
+          {
+            collapsedParents: input.parents
+              .map((p) => p.parentIndex)
+              .filter(
+                (i) =>
+                  input.composition.mode !== "ligand-centered" ||
+                  i !== input.composition.focusParentIndex,
+              ),
+          },
+          current.state.accepted.scene.generation,
+        );
       if (result.status === "accepted" && retainedPins.length)
         current.setLayoutPins(
           retainedPins,
@@ -220,13 +278,49 @@ Select a native observation or participant.</pre
       document.querySelector("#export").disabled = result.status !== "accepted";
       document.querySelector("#status").textContent =
         result.status === "accepted"
-          ? `${input.composition.mode} · ${result.accepted.scene.topology.coverage} · ${result.accepted.scene.observations.length} native observation(s)`
+          ? status()
           : `Unable to display: ${result.status}`;
       grouping.textContent = expanded
         ? "Show group summaries"
         : "Hide group summaries";
       inspection.textContent = "Select a native observation or participant.";
+      const compare = document.querySelector("#compare").checked;
+      document.querySelector("#views").classList.toggle("comparing", compare);
+      document.querySelector("#reference").hidden = !compare;
+      if (compare) {
+        comparisonView = createInteractionSvgView(
+          document.querySelector("#comparison"),
+          { instanceId: `comparison-${ticket}`, theme: theme.value },
+        );
+        await comparisonView.replace(input);
+      }
     }
+    function status() {
+      const s = view.state.accepted.scene;
+      return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length} native observation(s) · ${s.presentation.collapsedParents.length} summarized fragments · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
+    }
+    document.querySelector("#toggle-detail").onclick = () => {
+      const [kind, raw] = document.querySelector("#panel").value.split(":");
+      if (kind !== "parent") {
+        document.querySelector("#status").textContent =
+          "Choose a fragment panel to change chemical detail.";
+        return;
+      }
+      const scene = view.state.accepted.scene,
+        index = Number(raw),
+        collapsed = new Set(scene.presentation.collapsedParents);
+      if (collapsed.has(index)) collapsed.delete(index);
+      else collapsed.add(index);
+      try {
+        view.setPresentation(
+          { collapsedParents: [...collapsed] },
+          scene.generation,
+        );
+        document.querySelector("#status").textContent = status();
+      } catch (error) {
+        document.querySelector("#status").textContent = error.message;
+      }
+    };
     function movePanel(dx, dy) {
       const scene = view.state.accepted.scene,
         [kind, rawIndex] = document.querySelector("#panel").value.split(":"),
@@ -265,6 +359,8 @@ Select a native observation or participant.</pre
     };
     choice.onchange = show;
     theme.onchange = show;
+    document.querySelector("#detail").onchange = show;
+    document.querySelector("#compare").onchange = show;
     grouping.onclick = () => {
       expanded = !expanded;
       show();
@@ -279,7 +375,14 @@ Select a native observation or participant.</pre
       link.click();
       URL.revokeObjectURL(url);
     };
-    window.addEventListener("pagehide", () => view?.dispose(), { once: true });
+    window.addEventListener(
+      "pagehide",
+      () => {
+        view?.dispose();
+        comparisonView?.dispose();
+      },
+      { once: true },
+    );
     await show();
   </script>
 </html>

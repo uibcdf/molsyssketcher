@@ -114,3 +114,4 @@ export type {
 } from "./interaction-topology.js";
 
 export type { InteractionDiagramPin } from "./interaction-layout.js";
+export type { InteractionDiagramPresentation } from "./interaction-presentation.js";

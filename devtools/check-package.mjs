@@ -105,9 +105,15 @@ const pinnedScene=buildInteractionDiagramScene(diagramScene.document,
   [{kind:'parent',parentIndex:parent.parentIndex,position:{x:parent.box.x+500,y:parent.box.y-60}}]);
 assert.equal(pinnedScene.pins.length,1);
 assert.equal(pinnedScene.fragments[1].offset.x,parent.offset.x+500);
-assert.equal(pinnedScene.routing.algorithm,'rectilinear-congestion@1');
+assert.equal(pinnedScene.routing.algorithm,'rectilinear-congestion@2');
 assert.equal(pinnedScene.routeQuality.scope,'external-incidence-paths');
 assert.ok(pinnedScene.routeQuality.received.score<=pinnedScene.routeQuality.baseline.score);
+const summarized=buildInteractionDiagramScene(diagramScene.document,
+  (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-summary',generation:1},[],{collapsedParents:[1]});
+assert.equal(summarized.fragments[1].summary!==null,true);
+const nativeMembers=s=>s.incidences.map(({member:{nodeId,...native}})=>native);
+assert.deepEqual(nativeMembers(summarized),nativeMembers(diagramScene));
+assert.notEqual(summarized.incidences[0].nodeId,diagramScene.incidences[0].nodeId);
 molecular.dispose(); diagram.dispose();
 assert.equal(molecular.state.accepted, null);
 `,
@@ -123,6 +129,7 @@ import { createMolecularController, createMolecularSvgView, prepareInteractionPa
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.subscribeSelection(pick=>console.log(pick?.kind));
 diagramView.setLayoutPins([{kind:'parent',parentIndex:1,position:{x:500,y:0}}],1);
+diagramView.setPresentation({collapsedParents:[1]},1);
 const diagramScene=buildInteractionDiagramScene({},(text,size)=>({x:0,y:-size,width:text.length*size,height:size}),{instanceId:'typed-diagram-scene',generation:1});
 // @ts-expect-error Composed fragment geometry is read-only.
 diagramScene.fragments[0].offset.x=99;
@@ -130,6 +137,8 @@ diagramScene.fragments[0].offset.x=99;
 diagramScene.pins.push({kind:'parent',parentIndex:1,position:{x:0,y:0}});
 // @ts-expect-error Pin positions are immutable too.
 diagramScene.pins[0].position.x=99;
+// @ts-expect-error Chemical-detail summaries are immutable too.
+diagramScene.presentation.collapsedParents.push(1);
 // @ts-expect-error Routing diagnostics are immutable too.
 diagramScene.routeQuality.received.crossings=0;
 // @ts-expect-error Native scientific context is read-only.

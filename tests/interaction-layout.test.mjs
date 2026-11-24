@@ -76,7 +76,7 @@ test("all nine native diagrams route around foreign chemical/card panels determi
     const first = build(c.input);
     receiveRoutes(first);
     assert.deepEqual(build(c.input), first);
-    assert.equal(first.routing.algorithm, "rectilinear-congestion@1");
+    assert.equal(first.routing.algorithm, "rectilinear-congestion@2");
   }
 });
 
@@ -298,7 +298,10 @@ test("a bounded search keeps complete valid routes and exposes limited receiving
     scene = build(input, pins);
   assert.equal(scene.routeQuality.status, "limited");
   assert.ok(scene.routeQuality.searchesLimited > 0);
-  assert.ok(scene.routeQuality.searchesLimited <= 2 * 48);
+  assert.ok(
+    scene.routeQuality.searchesLimited <=
+      2 * 48 + scene.routing.refinementLimit,
+  );
   assert.ok(
     scene.routeQuality.received.score <= scene.routeQuality.baseline.score,
   );
@@ -335,4 +338,192 @@ test("route picking chooses the nearest CSS centerline and resolves exact ties i
   assert.equal(hit(2).visualId, scene.incidences[1].id);
   assert.equal(hit(7).visualId, scene.incidences[1].id); // Exactly six CSS pixels.
   assert.equal(hit(7.01), null);
+});
+
+test("bounded refinement reduces native water/hydrogen crossings without hiding roles or worsening congestion", () => {
+  let improved = 0;
+  for (const c of cases) {
+    const scene = build(c.input),
+      q = scene.routeQuality;
+    receiveRoutes(scene);
+    assert.ok(q.refinementAttempts <= scene.routing.refinementLimit);
+    assert.ok(q.refinementsAccepted <= q.refinementAttempts);
+    assert.ok(q.received.score <= q.coordinated.score);
+    assert.ok(q.received.crossings <= q.coordinated.crossings);
+    assert.ok(q.received.sharedLength <= q.coordinated.sharedLength + 1e-8);
+    if (q.received.crossings < q.coordinated.crossings) improved++;
+    const contacts = new Set();
+    for (let i = 0; i < scene.incidences.length; i++)
+      for (let j = i + 1; j < scene.incidences.length; j++) {
+        const first = scene.incidences[i].route.slice(1, -2),
+          second = scene.incidences[j].route.slice(1, -2);
+        for (let a = 1; a < first.length; a++)
+          for (let b = 1; b < second.length; b++) {
+            let h = [first[a - 1], first[a]],
+              v = [second[b - 1], second[b]];
+            if ((h[0].y === h[1].y) === (v[0].y === v[1].y)) continue;
+            if (h[0].y !== h[1].y) [h, v] = [v, h];
+            const x = v[0].x,
+              y = h[0].y;
+            if (
+              x >= Math.min(h[0].x, h[1].x) &&
+              x <= Math.max(h[0].x, h[1].x) &&
+              y >= Math.min(v[0].y, v[1].y) &&
+              y <= Math.max(v[0].y, v[1].y)
+            )
+              contacts.add(`${i}:${j}:${x}:${y}`);
+          }
+      }
+    assert.equal(contacts.size, q.received.crossings, c.id);
+  }
+  assert.ok(
+    improved >= 3,
+    "multiple real native role arrangements receive fewer crossings",
+  );
+});
+
+test("explicit parent summaries preserve complete native roles and exactly restore chemical detail in both modes", () => {
+  for (const c of cases) {
+    const initial = build(c.input);
+    const collapsedParents = c.input.parents
+      .map((p) => p.parentIndex)
+      .filter(
+        (i) =>
+          c.input.composition.mode !== "ligand-centered" ||
+          i !== c.input.composition.focusParentIndex,
+      );
+    const small = buildInteractionDiagramScene(c.input, measure, options, [], {
+      collapsedParents,
+    });
+    receiveRoutes(small);
+    assert.deepEqual(small.document, initial.document);
+    assert.deepEqual(small.topology, initial.topology);
+    assert.deepEqual(
+      small.incidences.map((i) => i.member),
+      initial.incidences.map((i) => i.member),
+    );
+    for (const i of small.incidences) {
+      const parent = small.fragments.find(
+        (f) =>
+          f.summary &&
+          i.member.atoms.every((a) => a.parentIndex === f.parentIndex),
+      );
+      if (parent) {
+        assert.equal(
+          i.anchor.y,
+          parent.box.y + parent.box.height,
+          "summary leader avoids its label",
+        );
+        assert.equal(i.visibleAtoms.length, 0);
+      }
+    }
+    assert.equal(
+      small.fragments.filter((f) => f.summary).length,
+      collapsedParents.length,
+    );
+    assert.deepEqual(
+      small.fragments.map((f) => f.scene),
+      initial.fragments.map((f) => f.scene),
+    );
+    for (const f of small.fragments.filter((f) => f.summary)) {
+      const transform = { a: 0.8, b: 0, c: 0, d: 0.8, e: 20, f: 30 };
+      const hit = hitTestInteractionDiagramScene(
+        small,
+        {
+          x: (f.box.x + f.box.width / 2) * 0.8 + 20,
+          y: (f.box.y + f.box.height / 2) * 0.8 + 30,
+        },
+        transform,
+      );
+      assert.equal(hit.kind, "parent-summary");
+      assert.equal(hit.instanceId, options.instanceId);
+      assert.equal(hit.documentId, c.input.id);
+      assert.equal(hit.parentIndex, f.parentIndex);
+      assert.deepEqual(hit.analysis, c.input.page.analysis);
+      assert.deepEqual(hit.context, c.input.page.document.parents);
+      assert.deepEqual(
+        hit.memberships,
+        small.incidences
+          .filter((i) =>
+            i.member.atoms.some((a) => a.parentIndex === f.parentIndex),
+          )
+          .map((i) => i.member),
+      );
+    }
+    if (c.input.composition.mode === "ligand-centered")
+      assert.deepEqual(
+        small.fragments.find(
+          (f) => f.parentIndex === c.input.composition.focusParentIndex,
+        ).offset,
+        { x: 0, y: 0 },
+      );
+    const restored = buildInteractionDiagramScene(
+      c.input,
+      measure,
+      options,
+      [],
+      { collapsedParents: [] },
+    );
+    assert.deepEqual(restored, initial);
+    collapsedParents.push(999);
+    assert.ok(!small.presentation.collapsedParents.includes(999));
+    assert.ok(Object.isFrozen(small.presentation.collapsedParents));
+  }
+});
+
+test("summary validation refuses ambiguous indices, hidden fixed ligands, extra fields and getters", () => {
+  const c = cases[0],
+    initial = build(c.input);
+  const index = c.input.parents.find(
+    (p) => p.parentIndex !== c.input.composition.focusParentIndex,
+  ).parentIndex;
+  let called = 0;
+  const unsafe = {};
+  Object.defineProperty(unsafe, "collapsedParents", {
+    get() {
+      called++;
+      return [index];
+    },
+    enumerable: true,
+  });
+  for (const input of [
+    null,
+    [],
+    {},
+    { collapsedParents: [index, index] },
+    { collapsedParents: [99] },
+    { collapsedParents: [c.input.composition.focusParentIndex] },
+    { collapsedParents: [index], extra: true },
+    { collapsedParents: ["0"] },
+    unsafe,
+  ])
+    assert.throws(() =>
+      buildInteractionDiagramScene(c.input, measure, options, [], input),
+    );
+  assert.equal(called, 0);
+  assert.deepEqual(build(c.input), initial);
+  const pin = {
+    kind: "parent",
+    parentIndex: index,
+    position: { x: 1200, y: -100 },
+  };
+  const small = buildInteractionDiagramScene(c.input, measure, options, [pin], {
+    collapsedParents: [index],
+  });
+  const restored = buildInteractionDiagramScene(
+    c.input,
+    measure,
+    options,
+    small.pins,
+    { collapsedParents: [] },
+  );
+  assert.deepEqual(restored.pins, [pin]);
+  assert.equal(
+    restored.fragments.find((f) => f.parentIndex === index).box.x,
+    1200,
+  );
+  assert.deepEqual(
+    restored.fragments.find((f) => f.parentIndex === index).scene,
+    initial.fragments.find((f) => f.parentIndex === index).scene,
+  );
 });

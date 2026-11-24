@@ -25,6 +25,7 @@ import type { Theme } from "./scene.js";
 import { snapshotJson } from "./json.js";
 import { sameDiagramLayoutContext } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
+import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
@@ -105,6 +106,10 @@ export class InteractionSvgView {
             sameDiagramLayoutContext(this.#accepted.document, document)
             ? this.#accepted.scene.pins
             : [],
+          this.#accepted &&
+            sameDiagramLayoutContext(this.#accepted.document, document)
+            ? this.#accepted.scene.presentation
+            : { collapsedParents: [] },
         );
         const svg = renderInteractionDiagramSvg(
           scene,
@@ -230,6 +235,28 @@ export class InteractionSvgView {
     pins: readonly InteractionDiagramPin[],
     expectedSceneGeneration: number,
   ): AcceptedInteractionView {
+    return this.#relayout(
+      pins,
+      this.#accepted?.scene.presentation ?? { collapsedParents: [] },
+      expectedSceneGeneration,
+    );
+  }
+  /** Change visual detail without replacing scientific inputs or filtering roles. */
+  setPresentation(
+    presentation: InteractionDiagramPresentation,
+    expectedSceneGeneration: number,
+  ): AcceptedInteractionView {
+    return this.#relayout(
+      this.#accepted?.scene.pins ?? [],
+      presentation,
+      expectedSceneGeneration,
+    );
+  }
+  #relayout(
+    pins: readonly InteractionDiagramPin[],
+    presentation: InteractionDiagramPresentation,
+    expectedSceneGeneration: number,
+  ): AcceptedInteractionView {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
     if (
@@ -247,6 +274,7 @@ export class InteractionSvgView {
       this.#measurer.measure,
       { ...this.#options, generation: ++this.#sceneGeneration },
       pins,
+      presentation,
     );
     const svg = renderInteractionDiagramSvg(
       scene,
@@ -394,6 +422,7 @@ export class InteractionSvgView {
         ...scene.observations.map((o) => o.id),
         ...scene.incidences.map((i) => i.id),
         ...scene.groups.map((g) => g.id),
+        ...scene.fragments.flatMap((f) => (f.summary ? [f.summary.id] : [])),
       ];
     if (
       ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key) &&

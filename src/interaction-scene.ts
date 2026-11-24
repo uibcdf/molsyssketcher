@@ -39,6 +39,8 @@ import {
 import type { InteractionDiagramPin } from "./interaction-layout.js";
 import { routeDiagramConnections } from "./interaction-routing.js";
 import type { DiagramRoutingQuality } from "./interaction-routing.js";
+import { prepareDiagramPresentation } from "./interaction-presentation.js";
+import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 
 export interface DiagramText {
   readonly text: string;
@@ -53,6 +55,7 @@ export interface DiagramFragment {
   readonly offset: Point;
   readonly box: Rect;
   readonly title: DiagramText;
+  readonly summary: { readonly id: string; readonly title: DiagramText } | null;
 }
 export interface DiagramIncidence {
   readonly id: string;
@@ -60,6 +63,7 @@ export interface DiagramIncidence {
   readonly nodeId: string;
   readonly member: InteractionMembership;
   readonly atoms: readonly Point[];
+  readonly visibleAtoms: readonly Point[];
   readonly anchor: Point;
   readonly route: readonly Point[];
   readonly label: DiagramText;
@@ -93,10 +97,23 @@ export interface InteractionDiagramScene {
   readonly bounds: Rect;
   readonly layout: "fixed-fragments-lanes@1";
   readonly pins: readonly InteractionDiagramPin[];
+  readonly presentation: InteractionDiagramPresentation;
   readonly routing: typeof DIAGRAM_ROUTING;
   readonly routeQuality: DiagramRoutingQuality;
 }
 export type InteractionDiagramPick =
+  | {
+      readonly kind: "parent-summary";
+      readonly instanceId: string;
+      readonly documentId: string;
+      readonly sceneGeneration: number;
+      readonly visualId: string;
+      readonly parentIndex: number;
+      readonly context: InteractionTopologyPick["parents"];
+      readonly analysis: InteractionTopologyPick["analysis"];
+      readonly structureIndex: number;
+      readonly memberships: readonly InteractionMembership[];
+    }
   | {
       readonly kind: "molecular";
       readonly sceneGeneration: number;
@@ -149,12 +166,14 @@ export function buildInteractionDiagramScene(
   measure: TextMeasurer,
   options: SceneOptions,
   layoutPins: readonly InteractionDiagramPin[] = [],
+  detail: InteractionDiagramPresentation = { collapsedParents: [] },
 ): InteractionDiagramScene {
   const settings = snapshotJson(options) as unknown as SceneOptions;
   validateSceneOptions(settings);
   const document = prepareInteractionDiagram(input),
     theme = settings.theme ?? "light";
   const pins = prepareDiagramPins(layoutPins, document);
+  const presentation = prepareDiagramPresentation(detail, document);
   const topology = buildInteractionTopology(document.page, {
     instanceId: settings.instanceId,
     generation: settings.generation,
@@ -187,12 +206,26 @@ export function buildInteractionDiagramScene(
       instanceId: `${settings.instanceId.slice(0, 220)}:parent:${p.parentIndex}`,
     });
     const title = text(p.label, 0, 0);
+    const roles = topology.observations
+      .flatMap((o) => o.participants)
+      .filter((m) =>
+        m.atoms.some((a) => a.parentIndex === p.parentIndex),
+      ).length;
+    const summary = presentation.collapsedParents.includes(p.parentIndex)
+      ? text(`${scene.atoms.length} atoms · ${roles} native roles`, 0, 0, 12)
+      : null;
     return {
       parentIndex: p.parentIndex,
       scene,
-      width: Math.max(150, scene.bounds.width + 32, title.box.width + 32),
-      height: scene.bounds.height + title.box.height + 48,
+      width: Math.max(
+        150,
+        (summary?.box.width ?? scene.bounds.width) + 32,
+        title.box.width + 32,
+      ),
+      height:
+        (summary?.box.height ?? scene.bounds.height) + title.box.height + 48,
       title,
+      summary,
     };
   });
   const fragments: DiagramFragment[] = [];
@@ -226,6 +259,22 @@ export function buildInteractionDiagramScene(
       box,
       title,
       offset,
+      summary: item.summary
+        ? {
+            id: JSON.stringify([
+              settings.instanceId,
+              settings.generation,
+              "parent-summary",
+              parent,
+            ]),
+            title: text(
+              item.summary.text,
+              x + 16,
+              y + item.title.box.height + 28,
+              12,
+            ),
+          }
+        : null,
     };
     fragments.push(fragment);
     return fragment;
@@ -336,7 +385,22 @@ export function buildInteractionDiagramScene(
           a = f.scene.atoms.find((a) => a.semanticId === binding.atomId)!;
         return { x: a.position.x + f.offset.x, y: a.position.y + f.offset.y };
       });
-      const anchor = centroid(atoms),
+      const visibleAtoms = atoms.filter(
+        (_, i) =>
+          !fragments.find(
+            (f) => f.parentIndex === member.atoms[i]!.parentIndex,
+          )!.summary,
+      );
+      const anchor = centroid(
+          atoms.map((p, i) => {
+            const f = fragments.find(
+              (f) => f.parentIndex === member.atoms[i]!.parentIndex,
+            )!;
+            return f.summary
+              ? { x: f.box.x + f.box.width / 2, y: f.box.y + f.box.height / 2 }
+              : p;
+          }),
+        ),
         row = {
           x: box.x + 4,
           y: box.y + 38 + j * 24,
@@ -350,6 +414,7 @@ export function buildInteractionDiagramScene(
         nodeId: member.nodeId,
         member,
         atoms,
+        visibleAtoms,
         anchor,
         row,
         label: text(s.labels[j]!.text, box.x + 25, row.y + 5, 12),
@@ -427,6 +492,12 @@ export function buildInteractionDiagramScene(
       }),
     );
   }
+  // Summary ports terminate at the frame, never through the summary's text.
+  // Original atom coordinates and native constituent membership stay retained.
+  incidences.forEach((incidence, i) => {
+    if (destinations[i]?.summary && ports.has(i))
+      incidences[i] = { ...incidence, anchor: ports.get(i)! };
+  });
   const connections = incidences.map((incidence, i) => {
     const observation = observations.find(
         (o) => o.id === incidence.observationId,
@@ -525,6 +596,7 @@ export function buildInteractionDiagramScene(
     bounds,
     layout: "fixed-fragments-lanes@1",
     pins,
+    presentation,
     routing: DIAGRAM_ROUTING,
     routeQuality,
   }) as unknown as InteractionDiagramScene;
@@ -534,6 +606,26 @@ export function inspectDiagramTarget(
   scene: InteractionDiagramScene,
   id: string,
 ): InteractionDiagramPick | null {
+  const fragment = scene.fragments.find((f) => f.summary?.id === id);
+  if (fragment)
+    return Object.freeze({
+      kind: "parent-summary",
+      instanceId: scene.instanceId,
+      documentId: scene.document.id,
+      sceneGeneration: scene.generation,
+      visualId: id,
+      parentIndex: fragment.parentIndex,
+      context: scene.document.page.document.parents,
+      analysis: scene.document.page.analysis,
+      structureIndex: scene.document.page.structureIndex,
+      memberships: Object.freeze(
+        scene.incidences
+          .filter((i) =>
+            i.member.atoms.some((a) => a.parentIndex === fragment.parentIndex),
+          )
+          .map((i) => i.member),
+      ),
+    });
   const incidence = scene.incidences.find((i) => i.id === id);
   const kind = incidence
     ? "participant"
@@ -576,6 +668,7 @@ export function hitTestInteractionDiagramScene(
     if (inside(local, o.box)) return inspectDiagramTarget(scene, o.id);
   for (const f of scene.fragments) {
     if (!inside(local, f.box)) continue;
+    if (f.summary) return inspectDiagramTarget(scene, f.summary.id);
     const molecular = hitTestMolecularScene(f.scene, point, {
       a: transform.a,
       b: transform.b,

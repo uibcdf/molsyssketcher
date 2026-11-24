@@ -1,12 +1,12 @@
 # Living implementation plan
 
-Updated: 2026-11-23. Last implemented milestone: coordinated bounded interaction
-routing, separate parent ports and complete native inspection traces. Product
+Updated: 2026-11-23. Last implemented milestone: reversible parent-detail summaries and bounded
+refinement of residual interaction-route crossings. Product
 work has resumed after the verified Forgejo integration/legacy-clone retirement;
 GitHub access and mirroring remain separately paused. The
 [checkpoint](CHECKPOINT.md) and [routing profile](INTERACTION_LAYOUT_PROFILE.md)
 record the finite receiving under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3).
-I2.3 remains partial; no primary-view gate or public artifact is promoted.
+I2.3 and I2.5 remain partial; no primary-view gate or public artifact is promoted.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -36,7 +36,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 29 partial and 33 todo**. Five completed steps
+There are **69 microsteps: 7 done, 30 partial and 32 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -138,7 +138,7 @@ with no new detector or competing interactions codec.
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
-| I2.5 | todo | Residue/feature summaries and reversible chemical detail/grouping; explicit dense-interface presentation policy |
+| I2.5 | partial | Explicit reversible per-parent chemical summaries, complete role inspection and atomic detail/pin lifecycle execute; richer residue/feature summaries and accepted real dense-interface policy remain pending |
 | I2.6 | partial | Pointer/keyboard native selection, chemical hits, explicit group summaries and coherent resize execute; full filtering, chemical-detail expansion and navigation remain pending |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
@@ -270,8 +270,7 @@ unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 31 new tasks, one documentation completion and 30 pending implementation items.
 
 The recovered finite I2.3 increment retains its local controls and both commit
-histories. Continue route separation/crossing and dense-policy receiving after
-the integration receipt, keeping P0.4/P0.6, richer scientific/host profiles and
+histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). Prioritize the [Sabueso source-linked molecular handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) next, keeping P0.4/P0.6, richer scientific/host profiles and
 both primary gates visible pending. Use Forgejo for new owning issues; preserve
 historical GitHub identities and their unresolved recovery queue. Update ledger,
 checkpoint, decisions and receipts together; no migration implies new scientific

@@ -103,5 +103,7 @@ figure export. [Bounded routing and pins](devguide/INTERACTION_LAYOUT_PROFILE.md
 now avoid foreign panels, coordinate external routes and let users fix
 whole-fragment/card positions. Role selection highlights complete connections;
 crowded or limited layouts remain explicit and retain every native role.
-`npm run demo` links to its gallery with movement/reset controls. Dense-layout,
-quantitative grammar and consumer/Qt receiving remain pending.
+`npm run demo` links to its gallery with movement/reset controls. Explicit fragment summaries and bounded route refinement now support reversible
+chemical detail. Richer dense-interface, quantitative grammar and consumer/Qt
+receiving remain pending. The next consumer priority is the
+[Sabueso source-linked ligand handoff](devguide/SABUESO_HANDOFF.md).

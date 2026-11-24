@@ -165,3 +165,15 @@ unverified. All preexisting destination titles/bodies/states/comments are
 preserved. Owner-guide mapping adoption is coordinated in
 [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3); sibling sources were
 not edited and GitHub access remains paused.
+
+## Dense detail and consumer intake — 2026-11-23
+
+[Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14) owns the finite
+I2.3/I2.5 reversible-detail/refinement increment. It is separate from the earlier
+closed #3 routing slice and all recovered historical identities.
+[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) remains the live
+Sabueso readiness request. The [consumer intake](SABUESO_HANDOFF.md) records its
+current requirements, available provider evidence and next bounded delivery;
+[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) retains consumer
+implementation/source navigation. A historical recovery or dense-diagram
+milestone does not close this readiness request.

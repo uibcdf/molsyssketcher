@@ -111,7 +111,7 @@ Neither primary-view gate is complete; no public release is implied.
 
 ## Coordinated routes and inspection — 2026-11-23
 
-The current `rectilinear-congestion@1` visual helper remains private behind
+The first `rectilinear-congestion@1` visual helper remained private behind
 `buildInteractionDiagramScene` and `InteractionSvgView`. No external layout
 engine, new dependency or scientific operation is introduced. Both diagram
 modes use the same visual owner and unchanged native/provider boundaries.
@@ -178,3 +178,76 @@ I2.3 remains partial. Residual crossings, parent-internal leader/bond overlap,
 the dense presentation policy, solver comparison, broader stable updates and
 real-complex/performance qualification remain pending. Both primary-view gates,
 actual Conda publication and Qt/3D receiving retain their separate acceptance.
+
+## Reversible parent detail and bounded refinement — 2026-11-23
+
+[Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14) receives the
+next finite I2.3/I2.5 increment. The earlier congestion receipt above retains its
+original source scope. Current `rectilinear-congestion@2` keeps the independent
+baseline and the two coordinated passes, then tries at most four single-route
+refinements against the other accepted paths. Highest-contribution paths are
+considered first with deterministic ties. A refinement is accepted only if the
+whole-scene score decreases and neither crossings nor shared length increases.
+Search/grid bounds remain unchanged. Failed searches preserve the accepted
+complete route and increment the limited-search count; no role is discarded.
+
+`routeQuality.coordinated` retains the score/metrics before refinement;
+`refinementAttempts` and `refinementsAccepted` record the actual bounded work.
+There remain three full ordering candidates, plus up to four refinement trials.
+This is a finite visual heuristic, not a minimum-crossing solver or accepted
+whole-interface performance profile. External-path diagnostics continue to
+exclude internal chemical leaders and bonds.
+
+`InteractionDiagramPresentation` declares `collapsedParents`, a complete list of
+explicit current parent indices. The scene builder accepts it as an optional
+fifth argument; default empty detail preserves the original chemical display.
+`scene.presentation` is immutable. Duplicate/unknown indices, getters, extra
+fields and summarizing the fixed central ligand are refused.
+
+```javascript
+view.setPresentation({collapsedParents: [1]}, view.state.accepted.scene.generation);
+view.setPresentation({collapsedParents: []}, view.state.accepted.scene.generation);
+```
+
+A summarized frame displays its supplied parent label, retained atom count and
+number of whole native roles involving that parent. No residue, feature or
+biological classification is inferred. Every observation and role row remains
+visible. Full prepared chemical scenes, original native membership, source
+contexts and quantities remain retained. Only chemical glyphs/atom anchors are
+omitted from that parent; connections end at separate frame ports, outside the
+summary text. Expansion restores the exact prepared chemistry.
+
+`setPresentation` uses the same atomic publication boundary as pins: settled
+replacement, exact current generation, retained document generation, immutable
+pins, failed-candidate preservation, retired DOM events, cleared selection and
+owned focus. A changed detail extent can conflict with existing pins; that
+candidate refuses instead of moving or dropping them. Same-context replacement
+retains detail and pins; changed scientific/depiction context resets both.
+
+A `parent-summary` pick returns the exact parent index, source contexts, analysis,
+frame and whole native memberships involving that parent. It introduces no
+synthetic native observation or cross-model correspondence. Pointer and keyboard
+selection reach these summaries; highlights outline hidden-detail frames and
+trace complete selected roles without drawing hidden atom circles. SVG export
+records the presentation alongside pins, routing and scientific context.
+
+The gallery offers full/summarized detail, single-parent expansion and a separate
+full-detail automatic-position reference. Summarizing is an explicit visual
+choice: it can change or increase crossings and does not guarantee a smaller
+canvas. Crowded/limited notices and role inspection remain available.
+
+Three additional core controls receive exact reversible detail, invalid inputs,
+pins, independent crossing counts and bounded refinement. Three browser controls
+receive atomic/generation/lifecycle behavior, two-theme comparison and actual
+pointer/keyboard summary selection in both modes. The native drawing oracle now
+receives 78 drawings: all 26 prepared fragments in baseline, pinned and
+summarized-then-restored presentations; 26/52 historical profiles remain readable.
+The [current receipt](evidence/interaction_dense_20261123.json) retains actual
+counts, metrics, runtime identities, figures and limitations.
+
+I2.3 and I2.5 remain partial. Richer residue/feature presentation, real dense
+complex/interface acceptance, solver comparison, broader stable updates and
+accepted performance budgets remain pending. The next bounded priority is the
+[Sabueso molecular handoff](SABUESO_HANDOFF.md), independently of those remaining
+Interaction View requirements. Neither primary view, Qt/current-model 2D/3D or
+public Conda publication is qualified by this increment.

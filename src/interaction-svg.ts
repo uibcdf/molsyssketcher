@@ -45,7 +45,7 @@ export function renderInteractionDiagramSvg(
   const title = create("title", { id: `${prefix}-title` });
   title.textContent = `${scene.document.composition.mode}: ${scene.observations.length} native observations.`;
   const description = create("desc", { id: `${prefix}-description` });
-  description.textContent = `Read-only schematic interaction diagram. Arrow keys choose native observations and roles; Enter selects, Escape clears. Connections retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Measurements are retained without browser interpretation. Method: ${scene.document.page.native.page.method}.`;
+  description.textContent = `Read-only schematic interaction diagram. Arrow keys choose native observations, roles and fragment summaries; Enter selects, Escape clears. Connections retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Measurements are retained without browser interpretation. Method: ${scene.document.page.native.page.method}.`;
   if (scene.routeQuality.status !== "clear")
     description.textContent +=
       " Connections may overlap or cross. Use the role rows to inspect each complete connection.";
@@ -76,6 +76,7 @@ export function renderInteractionDiagramSvg(
     quantities: "opaque",
     layout: scene.layout,
     pins: scene.pins,
+    presentation: scene.presentation,
     routing: scene.routing,
     routeQuality: scene.routeQuality,
     coordinates: "nonphysical-drawing",
@@ -114,6 +115,7 @@ export function renderInteractionDiagramSvg(
     const box = fragment.box;
     const group = create("g", {
       "data-parent-index": String(fragment.parentIndex),
+      "data-parent-detail": fragment.summary ? "summary" : "chemical",
     });
     group.append(
       create("rect", {
@@ -128,6 +130,12 @@ export function renderInteractionDiagramSvg(
       }),
       text(fragment.title),
     );
+    if (fragment.summary) {
+      group.setAttribute("data-summary-id", fragment.summary.id);
+      const info = create("title");
+      info.textContent = `${fragment.title.text}. ${fragment.summary.title.text}. Chemical detail is summarized; every native role remains available. Expand this exact parent to restore its prepared chemistry.`;
+      group.append(text(fragment.summary.title, muted), info);
+    }
     frame.append(group);
   }
   root.append(frame);
@@ -150,7 +158,7 @@ export function renderInteractionDiagramSvg(
       fill: "white",
     }),
   );
-  for (const f of scene.fragments)
+  for (const f of scene.fragments.filter((f) => !f.summary))
     for (const g of f.scene.glyphs)
       mask.append(
         create("rect", {
@@ -183,7 +191,7 @@ export function renderInteractionDiagramSvg(
   }
   root.append(edges);
   const molecules = create("g", { "data-layer": "molecular-fragments" });
-  for (const fragment of scene.fragments) {
+  for (const fragment of scene.fragments.filter((f) => !f.summary)) {
     const nested = renderMolecularSvg(fragment.scene, document),
       box = fragment.scene.bounds;
     nested.dataset.parentIndex = String(fragment.parentIndex);
@@ -207,7 +215,7 @@ export function renderInteractionDiagramSvg(
   });
   for (const incidence of scene.incidences) {
     const group = create("g", { "data-incidence-id": incidence.id });
-    for (const atom of incidence.atoms)
+    for (const atom of incidence.visibleAtoms)
       group.append(
         create("circle", {
           cx: String(atom.x),
@@ -219,7 +227,7 @@ export function renderInteractionDiagramSvg(
           "stroke-dasharray": "2 2",
         }),
       );
-    if (incidence.atoms.length > 1)
+    if (incidence.visibleAtoms.length > 1)
       group.append(
         create("circle", {
           cx: String(incidence.anchor.x),
@@ -327,7 +335,9 @@ export function drawDiagramIndicator(
             ? i.id === pick.visualId
             : pick.kind === "observation"
               ? i.observationId === pick.visualId
-              : i.nodeId === pick.visualId,
+              : pick.kind === "parent-summary"
+                ? i.member.atoms.some((a) => a.parentIndex === pick.parentIndex)
+                : i.nodeId === pick.visualId,
         );
   for (const incidence of incidences) {
     const line = root.ownerDocument.createElementNS(NS, "polyline");
@@ -363,7 +373,30 @@ export function drawDiagramIndicator(
                 y: a.position.y + f.offset.y,
               })),
           )
-      : incidences.flatMap((i) => i.atoms);
+      : incidences.flatMap((i) => i.visibleAtoms);
+  for (const f of scene.fragments.filter(
+    (f) =>
+      f.summary &&
+      ((pick.kind === "parent-summary" && pick.parentIndex === f.parentIndex) ||
+        incidences.some((i) =>
+          i.member.atoms.some((a) => a.parentIndex === f.parentIndex),
+        )),
+  )) {
+    const outline = root.ownerDocument.createElementNS(NS, "rect");
+    for (const [k, v] of Object.entries({
+      x: f.box.x,
+      y: f.box.y,
+      width: f.box.width,
+      height: f.box.height,
+      rx: 12,
+      fill: "none",
+      stroke: SVG_COLORS[scene.theme].selection,
+      "stroke-width": 3,
+      "data-summary-parent-index": f.parentIndex,
+    }))
+      outline.setAttribute(k, String(v));
+    layer.append(outline);
+  }
   for (const p of points) {
     const circle = root.ownerDocument.createElementNS(NS, "circle");
     for (const [k, v] of Object.entries({

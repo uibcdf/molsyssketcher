@@ -133,21 +133,21 @@ the merged source remain separate from successful local receiving.
 
 ## Next implementation slice
 
-Recommended: continue I2.3 with a declared dense-layout policy and targeted
-receiving for residual crossings. The bounded coordinated routing and inspection
-traces are received under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3);
-this does not qualify dense interfaces or complete I2.3. Inspect the existing visual owner before
-adding a layout dependency. Retain whole-panel pins, exact zero ligand offset,
-native occurrences/roles/compound constituents, source mappings, opaque quantities,
-atomic refusal, generation-bound selection and independent view disposal.
+The finite I2.3/I2.5 dense-detail increment is received under
+[Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14): reversible
+parent summaries, complete role inspection and bounded route refinement. Both
+steps remain partial; see the [layout profile](INTERACTION_LAYOUT_PROFILE.md).
 
-Use analytical controls in both diagram modes, including repeated mediators and
-parallel occurrences. Check readability and accessible role inspection separately
-from native chemical reconstruction. Compare candidate layout strategies and
-measure against an agreed corpus before claiming performance/dense acceptance.
-Do not infer contacts, physical projections or missing biological classifications.
+Next prioritize [the Sabueso molecular handoff](SABUESO_HANDOFF.md) under
+[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). Receive the
+actual retained BTS declaration/capture, supported preparation/module/asset
+profile and exact source-Card mappings, then the real QWebEngine source/Back
+journey. Existing Chromium and older consumer Qt controls retain their own
+scope; an interaction-gallery increment does not qualify that handoff.
 
-Broader follow-up remains real complex/interface receiving, scientific/accessible
-inspection, persistence/reopen, production transport and actual Qt/current-model
-2D↔3D integration. Suite #199/component #8, component #6, Sabueso #154, Viewer #368
-and PyUnitWizard #159 retain their distinct ownership. Production editing is P6.
+Broader interaction follow-up remains real complex/interface receiving, richer
+scientific/accessible inspection, persistence/reopen, production transport and
+actual Qt/current-model 2D↔3D. Preserve fixed prepared chemistry, exact native
+roles, pins and atomic failure. Production editing remains P6. GitHub access,
+mirroring and broad historical recovery remain paused pending new evidence or
+restored, authorized source access.

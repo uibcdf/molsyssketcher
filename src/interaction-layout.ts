@@ -17,7 +17,7 @@ export type InteractionDiagramPin =
     };
 
 export const DIAGRAM_ROUTING = Object.freeze({
-  algorithm: "rectilinear-congestion@1",
+  algorithm: "rectilinear-congestion@2",
   clearance: 10,
   panelGap: 28,
   trackSpacing: 8,
@@ -28,6 +28,7 @@ export const DIAGRAM_ROUTING = Object.freeze({
   maxGridNodes: 65536,
   maxSearchStates: 4096,
   candidateOrders: 2,
+  refinementLimit: 4,
   edgeCrossings: "bounded-heuristic",
 } as const);
 

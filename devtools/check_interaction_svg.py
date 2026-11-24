@@ -14,7 +14,13 @@ def verify(path):
             Path(__file__).resolve().parent.parent / "tests/data/interaction-diagrams.json"
         ).read_text()
     )
-    variants = ["baseline", "pinned"] if len(drawings) == 52 else [None]
+    variants = (
+        ["baseline", "pinned", "restored"]
+        if len(drawings) == 78
+        else ["baseline", "pinned"]
+        if len(drawings) == 52
+        else [None]
+    )
     expected = {
         f"{case['id']}/{variant + '/' if variant else ''}parent-{parent['parentIndex']}"
         for case in corpus["cases"]

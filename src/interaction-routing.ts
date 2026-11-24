@@ -21,9 +21,12 @@ export interface DiagramRoutingQuality {
   readonly scope: "external-incidence-paths";
   readonly status: "clear" | "crowded" | "limited";
   readonly baseline: DiagramRouteMetrics;
+  readonly coordinated: DiagramRouteMetrics;
   readonly received: DiagramRouteMetrics;
   readonly searchesLimited: number;
   readonly candidates: number;
+  readonly refinementAttempts: number;
+  readonly refinementsAccepted: number;
 }
 interface Grid {
   xs: number[];
@@ -315,11 +318,14 @@ export function routeDiagramConnections(
   let routes = baseline,
     received = before,
     limited = 0,
-    candidates = 1;
+    candidates = 1,
+    refinementAttempts = 0,
+    refinementsAccepted = 0;
+  let coordinated = before;
   if (requests.length) {
     const grid = gridFor(requests, obstacles);
     if (!grid) limited = requests.length;
-    else
+    else {
       for (const reverse of [false, true]) {
         grid.costH.fill(0);
         grid.costV.fill(0);
@@ -339,6 +345,42 @@ export function routeDiagramConnections(
           received = metrics;
         }
       }
+      coordinated = received;
+      // Reroute a bounded number of expensive paths against all other accepted
+      // routes. Whole-scene comparison prevents local gains hiding regressions.
+      const remainderScores = routes.map(
+        (_, i) => measureDiagramRoutes(routes.filter((_, j) => j !== i)).score,
+      );
+      const order = routes
+        .map((_, i) => i)
+        .sort((a, b) => remainderScores[a]! - remainderScores[b]! || a - b)
+        .slice(0, DIAGRAM_ROUTING.refinementLimit);
+      for (const i of order) {
+        grid.costH.fill(0);
+        grid.costV.fill(0);
+        routes.forEach((route, j) => {
+          if (i !== j) occupy(grid, route);
+        });
+        refinementAttempts++;
+        const path = search(grid, requests[i]!);
+        if (!path) {
+          limited++;
+          continue;
+        }
+        const candidate = routes.slice();
+        candidate[i] = path;
+        const metrics = measureDiagramRoutes(candidate);
+        if (
+          metrics.score < received.score - 1e-8 &&
+          metrics.crossings <= received.crossings &&
+          metrics.sharedLength <= received.sharedLength + 1e-8
+        ) {
+          routes = candidate;
+          received = metrics;
+          refinementsAccepted++;
+        }
+      }
+    }
   }
   const crowded =
     received.sharedLength > 1e-6 ||
@@ -350,9 +392,12 @@ export function routeDiagramConnections(
       scope: "external-incidence-paths",
       status: limited ? "limited" : crowded ? "crowded" : "clear",
       baseline: before,
+      coordinated,
       received,
       searchesLimited: limited,
       candidates,
+      refinementAttempts,
+      refinementsAccepted,
     },
   };
 }
