@@ -22,40 +22,49 @@ historical issue/PR references and the recovery queue in [ISSUE_TRACKING.md](ISS
 Direct component commits/pushes and internal issue work are authorized. This does
 not authorize a public release, third-party write or changes to shared environments.
 
-## Selected offline history recovery received — 2026-11-23
+## Offline history recovery received — 2026-11-23
 
-The maintainer authorized execution and creation of new recovery issues after the
-[initial study](evidence/github_recovery_study_20261123.json). The maintained
-[plan](GITHUB_RECOVERY_PLAN.md), [current map](ISSUE_TRACKING.md) and
-[execution receipt](evidence/github_recovery_execution_20261123.json) record the
-selected result under [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3).
+The first pass delivered eleven historical dossiers and twenty-three comment
+copies; its [receipt](evidence/github_recovery_execution_20261123.json) remains
+a dated snapshot. The maintainer then authorized a comprehensive second offline
+pass under [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3).
 
-Eleven new historical dossiers preserve nine creation bodies and twenty-three
-published comment texts/IDs across the three owners. Eight are closed, explicitly
-dated historical snapshots; three are open recovery dossiers. Original comment
-authors/server dates and global GitHub issue IDs remain unknown. Literal source
-text, known original metadata, native comment IDs and source hashes are retained;
-new operator identities/dates do not impersonate original posts.
+All 438 frozen local session prefixes were scanned. The second pass received
+**407 source threads and 1,404 comment identities**, creating **190 new recovery
+issues** and enriching **217 existing destinations** across eighteen private
+repositories. It includes thirty Discussion archives and three PR archives,
+with actual original types and available metadata preserved. Published additions
+are 1,333 source comments, 69 original-body supplements and 250 metadata notices;
+71 selected comment texts were already represented.
 
-The portable selected archive is stored independently as an attachment in the
-private coordination repository and in protected operator state outside this
-clone. Independent download/restore and sixteen payload hashes pass. The local
-original seed remains in `test-results/github-recovery-20261123/`; private
-operational receipts are retained outside Git. This is selected-archive receiving,
-not full Forgejo server disaster-recovery qualification.
+MolSysSketcher GitHub #6 now has its saved original body, original author/date,
+observed native ID and four known comments in the existing historical
+[Forgejo #6](https://git.uibcdf.org/MolI/molsyssketcher/issues/6). The active
+[integration #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) remains
+separate. MolSysSuite #199's saved body and ten comments now complement
+[its existing dossier](https://git.uibcdf.org/MolI/MolSysSuite/issues/110).
+The original source-8 import and every current continuation are preserved.
 
-Complete before/after destination inventories receive all three owners. Exact
-issue/comment readback and pilot/full replay pass with zero duplicate writes.
-All 193 preexisting issue titles/bodies/states and 633 comment bodies are
-preserved. GitHub #8 remains the existing Forgejo #1 import; the live Forgejo #4
-request now points to the separate partial source-6 historical dossier in Forgejo
-#6. Owner #199/#159 dossiers are in MolSysSuite #110 and PyUnitWizard #82, with
-owner-guide mapping adoption requested there; sibling sources were not edited.
+Of the new dossiers, 71 are closed on explicit dated returned closure evidence
+and 119 remain open. No existing issue was closed or otherwise rewritten.
+All 1,909 preexisting issue titles/bodies/states and 2,929 comment bodies are
+unchanged. Exact readback and pilot/full/addendum replay pass with zero further
+writes. No claim is made about later reopening or complete account coverage.
 
-This completes the selected seed's operator recovery. Broader discovery,
-Discussions/PR-review recovery, generic owner-tool adoption and later authorized
-source-ID/history reconciliation remain pending. Product counts and scientific
-acceptance remain unchanged. No GitHub access or mirroring was performed.
+Two independently restored private archives, with five and seventy
+payload hashes verified, preserve selected variants and supplementary native
+PR/GraphQL responses. Both have protected operator copies outside this clone.
+This qualifies the selected archives, not full Forgejo disaster recovery.
+Private operational evidence is retained outside Git. Five internal holding
+dossiers preserve unavailable-owner histories; no third-party write occurred.
+
+The [current local map](ISSUE_TRACKING.md),
+[complete cross-repository map](evidence/github_recovery_second_pass_map_20261123.json),
+[second-pass receipt](evidence/github_recovery_second_pass_20261123.json) and
+[recovery plan](GITHUB_RECOVERY_PLAN.md) are the continuation checkpoint. Unknown
+source metadata, later history, canonical IDs and reusable owner-tool receiving
+remain pending. No GitHub request, sibling source edit, environment change or
+product qualification was performed. Product counts remain unchanged.
 
 ## Reconciled Git state
 

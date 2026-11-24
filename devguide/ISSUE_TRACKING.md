@@ -132,3 +132,36 @@ verified; its unauthenticated download is gated. Provider owners have the map
 and requested guide adoption in their new threads; sibling sources were not
 edited. Broader discovery, Discussions/review recovery and later authorized
 GitHub reconciliation remain pending under MolI-git #3.
+
+## Second offline recovery delivered — 2026-11-23
+
+The first-pass table above retains its original snapshot meaning. The
+maintainer's second pass subsequently added saved bodies, comments and source
+metadata without replacing any existing issue body or state. The original
+source-8 import remains unchanged.
+
+| Original source | Current historical dossier | Additional recovered information |
+| --- | --- | --- |
+| [MolSysSketcher #6](https://github.com/uibcdf/molsyssketcher/issues/6) | [Forgejo #6](https://git.uibcdf.org/MolI/molsyssketcher/issues/6) | Original saved body, author LMMV, server creation date, observed native ID and four known comments; last recorded state open |
+| [MolSysSuite #199](https://github.com/uibcdf/molsyssuite/issues/199) | [MolSysSuite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) | Original saved body, author/server metadata, native ID and ten known comments |
+| [PyUnitWizard #159](https://github.com/uibcdf/pyunitwizard/issues/159) | [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) | Original metadata and observed native ID complement the first-pass body/comment |
+| MolSysSketcher #1–#5, #7, #9, #10 | Existing destinations in the first-pass table | Additional original source metadata; all earlier text and historical states retained |
+
+The [complete source/destination map](evidence/github_recovery_second_pass_map_20261123.json)
+covers 407 source roots and 1,404 comment identities across eighteen private
+repositories. It records actual destination IDs, source kinds, text hashes and
+whether a new publication or an existing copy represents each item. The
+[second-pass receipt](evidence/github_recovery_second_pass_20261123.json) records
+190 new issues, 217 existing destinations, thirty Discussion archives, three PR
+archives, closure evidence, five internal holding dossiers, exact readback and
+zero-write replay. The operational source-6 continuation remains Forgejo #4.
+
+All 438 frozen local session prefixes were scanned; this establishes local scan
+coverage, not complete account history. Two independently restored private
+archives preserve selected source variants and supplementary PR/GraphQL fields.
+New issue/comment dates identify the recovering operator's publication. Original
+authors/server dates remain null when absent, and later GitHub history remains
+unverified. All preexisting destination titles/bodies/states/comments are
+preserved. Owner-guide mapping adoption is coordinated in
+[MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3); sibling sources were
+not edited and GitHub access remains paused.

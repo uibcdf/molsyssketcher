@@ -11,10 +11,13 @@ I2.3 remains partial; no primary-view gate or public artifact is promoted.
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
 under [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3). Its execution
-phases are separate from the 69 product microsteps. The selected seed now has
-eleven new historical dossiers, twenty-three comment copies and a verified
-independent archive/restore. Broader discovery and source reconciliation remain
-pending; see the [execution receipt](evidence/github_recovery_execution_20261123.json).
+phases are separate from the 69 product microsteps. The first pass delivered
+eleven dossiers and twenty-three comments. The comprehensive second offline pass
+received 407 source threads/1,404 comment identities, created 190 recovery issues
+and enriched 217 existing destinations, including thirty Discussions and three
+PR archives. Independent backup/restore, preservation and zero-write replay pass;
+see the [second-pass receipt](evidence/github_recovery_second_pass_20261123.json).
+Later authorized source-history/identity reconciliation remains pending.
 
 This is the single microstep ledger for two equally important product pillars:
 Molecular View and Interaction View. Shared work is implemented once. Both

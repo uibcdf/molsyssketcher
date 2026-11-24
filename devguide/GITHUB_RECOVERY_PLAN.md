@@ -1,8 +1,9 @@
 # Partial offline GitHub recovery
 
-Study and selected execution date: 2026-11-23. Status: **eleven historical
-recovery dossiers and twenty-three comment copies received in Forgejo**.
-Broader source discovery and source-ID reconciliation remain pending.
+Study and execution date: 2026-11-23. The first eleven dossiers and twenty-three
+comment copies are retained. The maintainer then authorized a comprehensive
+second offline pass; its current result and source-to-destination map are recorded
+below. Later source history and canonical identity reconciliation remain pending.
 The maintainer requested a useful transitional
 state while LMMV's GitHub access is unavailable. GitHub access, probes and
 mirroring remain paused. Product implementation and its 69-task ledger retain
@@ -16,7 +17,7 @@ This proposal supplements MolI-git's migration procedure with **existing local
 evidence**; it does not resume acquisition from GitHub or amend that owner's
 canonical instructions from this component.
 
-## What the study establishes
+## What the first study established
 
 The private seed is in `test-results/github-recovery-20261123/`, ignored by Git.
 Its README provides eleven readable thread fragments; normalized JSON retains
@@ -124,8 +125,8 @@ separate from recovered source text. Keep original issue/PR/Discussion types.
 | R5 — reconcile | After the maintainer restores and authorizes GitHub reads, acquire fresh complete source snapshots and compare by original identity | Add missing metadata/content/versions, bind provisional and canonical IDs, retain local history and record remaining gaps |
 
 R0 is received for the selected portable archive: independent private Forgejo
-storage, download/restore and sixteen payload hashes pass. R1 has the seed and
-source census; comprehensive discovery remains pending. R2 received complete
+storage, download/restore and sixteen payload hashes pass. R1 initially had the seed and
+source census; the second pass below expands that bounded discovery. R2 received complete
 destination inventories and a selected preview. R3 and R4 are received for
 eleven selected dossiers and twenty-three exact comment copies, including
 zero-write pilot/full replay. R5 remains pending authorized source access.
@@ -182,9 +183,10 @@ its own ID/URL, root, reply parent, body versions, author and server dates when
 present; accepted-answer status is known only from saved evidence. References
 alone remain references. A bounded search with no match is not proof of absence.
 
-Use a separate discussion archive/index until MolI-git selects a supported
-presentation on the actual Forgejo instance. A coordinating issue may link the
-archive, but does not impersonate a migrated Discussion or invent its reply tree.
+The maintainer subsequently selected new Forgejo issues as the transitional
+presentation, including recoverable Discussions. Preserve the original Discussion
+identity/type and reply metadata in those explicitly labelled historical dossiers;
+this does not recreate a native forum or invent an accepted-answer relationship.
 PRs, review comments and approvals similarly retain their original types and
 associated commits; ordinary issue comments cannot establish a review approval.
 
@@ -218,10 +220,72 @@ Future scans start with source metadata and one file at a time; stream bounded
 records, checkpoint between batches and stop with explicit incomplete coverage
 on size/time/pressure limits. Apply the active resource policy before broader
 work, with no native/scientific dependency or environment installation. This
-study used ordinary bounded metadata/seed reads and selected Forgejo requests;
-it did not scan the entire session store or run product/scientific test suites.
+initial study used bounded metadata/seed reads and selected Forgejo requests;
+its scope did not include the entire session store. The second pass below records
+the subsequent frozen-prefix scan. Neither pass ran product/scientific suites.
 
 The [study receipt](evidence/github_recovery_study_20261123.json) records inspected
 identities, seed integrity, confirmed mapping observations and pending execution.
-Validate documentation/ledger/report consistency for this design-only change;
-future extractor/importer receiving belongs to MolI-git and the actual pilot.
+It remains an immutable study snapshot. The execution receipts separately receive
+documentation/ledger/report consistency and the actual operator pilot; reusable
+extractor/importer receiving remains with MolI-git.
+
+## Comprehensive second offline pass received — 2026-11-23
+
+The maintainer requested a second pass over everything recoverable locally. All
+**438 frozen session prefixes, 2,026,623,290 bytes**, were scanned with no malformed
+or oversized skipped records. The catalog adds exact saved GraphQL receipts and
+one further native-command-confirmed comment. Source files were read without
+modification; neither GitHub nor the blocked account was contacted.
+
+The received selection has **407 source threads and 1,404 comment identities**:
+374 issues, three PRs and thirty Discussions. **190 new recovery issues** were
+created across seventeen repositories; **217 existing destinations** were
+enriched across eighteen repositories. Existing PharmacophoreMT, TopoMT and
+PeptideMT identity formats supplied 178 additional matches before their scopes
+were written, correcting the initial 368-new/39-existing preview. Operational
+continuations remain distinct from historical dossiers.
+
+The pass published **1,333 source comment copies**, 69 source-body supplements
+and 250 metadata notices. Another 71 selected comment texts/identities were
+already represented and preserved. All saved variants remain in the archives;
+the live dossiers show selected versions with explicit source keys. One source
+root has only a surviving fragment; saved body text exists for the other 406,
+without a whole-thread or complete-body guarantee. Known original authors,
+server dates and native IDs supplement earlier gaps, including MolSysSketcher
+#6 and MolSysSuite #199. Missing fields remain explicit.
+
+**71 new dossiers are closed only on dated, returned historical closure
+evidence; 119 remain open recovery dossiers.** No existing state was changed.
+A later source reopening is unknown. Three PRs and thirty Discussions are
+labelled issue archives at the maintainer's request; native merge/review/answer
+semantics are not inferred. The documented DockingMT → BindingMT rename and
+proven PR/issue-form aliases retain their observed original URLs.
+
+Five holding dossiers in MolI-git preserve three UIBCDF owners absent from the
+received target census and two own original third-party contributions. Their
+original namespaces remain visible; no third-party write or new repository was
+created. The [complete map](evidence/github_recovery_second_pass_map_20261123.json)
+binds every selected source to its actual destination. The
+[second-pass receipt](evidence/github_recovery_second_pass_20261123.json) records
+counts, text hashes, coverage, resource bounds and remaining gaps.
+
+Complete before/after inventories confirm all **1,909 preexisting issue
+titles/bodies/states and 2,929 comment bodies** are unchanged. Exact readback
+passes for every new publication. Pilot replay, all 407 main targets and 34
+addendum targets propose zero further writes. Requests use one writer with
+five writes/second, bounded batches and no blind retry.
+
+The sealed 407-root/1,403-comment private archive and its one-comment/PR/GraphQL
+addendum are attached to [MolI-git #3](https://git.uibcdf.org/MolI/MolI-git/issues/3).
+Both were independently downloaded/restored; five and seventy payload hashes
+pass, and unauthenticated downloads are gated. Protected operator copies exist
+outside this clone. Original selected PR responses and 66 local GraphQL response
+files preserve fields beyond the normalized first archive. Raw conversations,
+credentials and unrelated workflow logs are excluded.
+
+This completes the selected second-pass operator recovery. Fresh source history,
+unknown metadata and canonical identity reconciliation await restored, authorized
+GitHub access. Generic extraction/import tooling belongs to MolI-git; no migration
+SDK, sibling source change, scientific run or product acceptance is introduced
+here. The 69 product steps remain 7 done, 29 partial and 33 todo.

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "sourceBaseHead": "344fcfe2927fff781ce776aa93701bc06ddb4d04",
+  "scope": "Maintainer-authorized second offline recovery; selected saved contributions and owned Discussion archives, not full account reconstruction",
+  "ownerCoordination": "https://git.uibcdf.org/MolI/MolI-git/issues/3",
+  "counts": {
+    "sourceRoots": 407,
+    "sourceComments": 1404,
+    "newHistoricalIssues": 190,
+    "existingDestinationsEnriched": 217,
+    "sourceIssueRoots": 374,
+    "sourcePRRoots": 3,
+    "sourceDiscussionRoots": 30,
+    "newClosedHistoricalSnapshots": 71,
+    "newOpenRecoveryDossiers": 119,
+    "holdingDossiers": 5,
+    "newCommentsTotal": 1652,
+    "newSourceCommentCopies": 1333,
+    "newSourceBodySupplements": 69,
+    "newMetadataNotices": 250,
+    "preexistingIssuesPreserved": 1909,
+    "preexistingCommentBodiesPreserved": 2929,
+    "affectedRepositories": 18,
+    "receivingRepositoriesWithNewIssues": 17
+  },
+  "sourceCoverage": {
+    "sourceFiles": 438,
+    "bytesRead": 2026623290,
+    "uniqueGithubEvents": 5461,
+    "duplicateGithubEventsExcluded": 1134,
+    "uniqueShellCandidates": 148,
+    "oversizedRecords": [],
+    "malformedRecords": 0,
+    "itemKinds": {
+      "": 313970,
+      "UserMessage": 4515,
+      "AgentMessage": 12115,
+      "CommandExecution": 51528,
+      "Reasoning": 71413,
+      "SubAgentActivity": 2252,
+      "McpToolCall": 6595,
+      "FileChange": 5670,
+      "ContextCompaction": 232,
+      "CollabAgentToolCall": 64,
+      "Extension": 711,
+      "ImageView": 127
+    },
+    "githubTools": {
+      "github.fetch_issue": 1461,
+      "github.search_issues": 347,
+      "github.fetch_issue_comments": 797,
+      "github.fetch_file": 676,
+      "github.update_issue": 378,
+      "github.fetch_commit": 157,
+      "github.create_issue": 266,
+      "github.add_comment_to_issue": 976,
+      "github.fetch": 1121,
+      "github.update_issue_comment": 49,
+      "github.add_issue_labels": 28,
+      "github.compare_commits": 20,
+      "github.fetch_workflow_run_jobs": 166,
+      "github.fetch_workflow_run_artifacts": 15,
+      "github.download_workflow_artifact": 15,
+      "github.fetch_workflow_job_logs": 38,
+      "github.create_pull_request": 2,
+      "github.rerun_failed_workflow_run_jobs": 2,
+      "github.get_repo": 44,
+      "github.remove_issue_label": 1,
+      "github.create_tree": 2,
+      "github.create_commit": 2,
+      "github.create_branch": 1,
+      "github.get_pr_info": 4,
+      "github.update_ref": 1,
+      "github.update_pull_request": 1,
+      "github.fetch_workflow_job_steps": 7,
+      "github.search_branches": 3,
+      "github.fetch_blob": 8,
+      "github.rerun_workflow_job": 1,
+      "github.fetch_commit_workflow_runs": 1,
+      "github.search_repositories": 1,
+      "github.search_commits": 3,
+      "github.get_user_login": 1
+    },
+    "seconds": 36.06,
+    "limits": {
+      "oneAllowedCpu": true,
+      "addressSpaceMiB": 768,
+      "recordLimitMiB": 32,
+      "timeoutSeconds": 180
+    }
+  },
+  "sourceSelection": {
+    "roots": 407,
+    "sourceKinds": {
+      "issue": 374,
+      "pull_request": 3,
+      "discussion": 30
+    },
+    "commentsIncludingNativeAddendum": 1404,
+    "bodyTextPresentRoots": 406,
+    "bodyFragmentOnlyRoots": 1,
+    "knownSingleAuthorRoots": 373,
+    "knownSingleServerCreationDateRoots": 373,
+    "rootsWithObservedNativeIdentifiers": 90,
+    "savedLocalGraphQLResponses": 66,
+    "originalSelectedPREvents": 8,
+    "nativeSubmissionAddendum": "One additional native gh-confirmed comment with exact retained text cross-checked against its recorded AST preparation template; original author/server dates remain unknown"
+  },
+  "delivery": {
+    "map": "github_recovery_second_pass_map_20261123.json",
+    "mapSha256": "533eb456396b41f07ec3be86da849bcdbf977d7dee4f7f4a6644b6b32efda92a",
+    "newByRepository": {
+      "MolI/argdigest": 1,
+      "MolI/pharmacophoremt": 41,
+      "MolI/MolI-git": 5,
+      "MolI/bindingmt": 51,
+      "MolI/depdigest": 1,
+      "MolI/gh-run-receptor": 3,
+      "MolI/hydramp": 8,
+      "MolI/MolI": 4,
+      "MolI/molsysmt": 27,
+      "MolI/MolSysSuite": 18,
+      "MolI/molsysviewer": 3,
+      "MolI/peptidemt": 1,
+      "MolI/pytest-receptor": 2,
+      "MolI/pyunitwizard": 5,
+      "MolI/sabueso": 17,
+      "MolI/smonitor": 2,
+      "MolI/topomt": 1
+    },
+    "readback": "All created issues/comments exact, with original item/identity linkage",
+    "preservation": "All preexisting issue titles/bodies/states and comment bodies unchanged",
+    "replay": "407 roots and 34 addendum targets; zero proposed writes",
+    "proposedReplayWrites": 0,
+    "existingIdentityExpansion": {
+      "additionalExistingMatches": 178,
+      "repositories": {
+        "MolI/pharmacophoremt": 101,
+        "MolI/topomt": 69,
+        "MolI/peptidemt": 8
+      },
+      "method": "Explicit original identity fields or independently observed source markers; resolved before those scopes were written. Continuations remain separate."
+    },
+    "historicalClosureRule": "Only new dossiers with explicit returned dated closed_at and no unresolved contrary undated state were created closed. No existing issue state was changed. Later source reopening remains unknown.",
+    "repositoryAlias": "The documented DockingMT to BindingMT rename is canonicalized; original observed URLs are retained. PR issue-form aliases are bound only by real PR responses.",
+    "identity": "Original source URLs and record types, observed native IDs and known original comment markers; no guessed author, server date, global ID, answer or review approval. Different saved comment versions retain their earlier copies.",
+    "holdingDossiers": "Five internal MolI-git archives: three UIBCDF owners without a received Forgejo destination and two own original third-party issues. No external write or repository creation.",
+    "mutations": "One writer, maximum five writes per second, exact per-item GET, journaled unknown acknowledgements, no blind retry, no PATCH or DELETE.",
+    "ownerGuideAdoption": "Global mapping and independent archives are delivered to MolI-git #3; sibling repository sources remain untouched.",
+    "unrelatedConcurrentIssueAdditionsPreserved": [
+      {
+        "repository": "MolI/pharmacophoremt",
+        "issueIds": [
+          2126,
+          2315
+        ]
+      },
+      {
+        "repository": "MolI/peptidemt",
+        "issueIds": [
+          2122,
+          2123
+        ]
+      }
+    ]
+  },
+  "independentBackups": [
+    {
+      "sha256": "df141677561709f924cbdc8044d9da0a251f01ad975b50cb2ded657119d21d9b",
+      "bytes": 3312199,
+      "rootsRestored": 407,
+      "commentsRestored": 1403,
+      "payloadsVerified": 5,
+      "authenticatedReadback": "pass",
+      "unauthenticatedStatus": 303,
+      "qualifiedScope": "Independent selected private archive read/restore, not complete Forgejo disaster recovery",
+      "url": "https://git.uibcdf.org/attachments/a3f57952-061d-45fa-b102-bcdc78d9c1d0",
+      "name": "moli-offline-recovery-second-pass-20261123-df1416775617.zip"
+    },
+    {
+      "sha256": "fab53d894e9e8b2d4d6be4cb422b5d52ca19de6a292110504dfbd7ff1245856c",
+      "bytes": 231437,
+      "additionalCommentsRestored": 1,
+      "sourcePREvents": 8,
+      "savedLocalResponseFiles": 66,
+      "payloadsVerified": 70,
+      "authenticatedReadback": "pass",
+      "unauthenticatedStatus": 303,
+      "qualifiedScope": "Independent selected private archive read/restore, not complete Forgejo disaster recovery",
+      "url": "https://git.uibcdf.org/attachments/bbc3ef27-e17a-4648-ab26-79e06f18320d",
+      "name": "moli-offline-recovery-second-pass-addendum-20261123-fab53d894e9e.zip"
+    }
+  ],
+  "resourceProfile": {
+    "scan": {
+      "oneAllowedCpu": true,
+      "addressSpaceMiB": 768,
+      "recordMiB": 32,
+      "timeoutSeconds": 180,
+      "frozenPrefixBytes": 2026623290
+    },
+    "operator": {
+      "singleWriter": true,
+      "maximumWritesPerSecond": 5,
+      "perRequestTimeoutSeconds": 15,
+      "perResponseMiB": 8,
+      "perScopeMiB": 48,
+      "maximumPages": 100,
+      "batchRootLimit": 20,
+      "batchTimeoutSeconds": 180
+    },
+    "protectionLimits": "CPU affinity and per-process address-space limits; no cgroup reservation or whole-server capacity claim. Shared scientific environments and native workloads unchanged."
+  },
+  "limitations": [
+    "All 438 frozen local session prefixes were scanned; this is not a complete account or filesystem export. No authoritative total of inaccessible contributions is known.",
+    "Original server metadata is incomplete for some records; local observation and new Forgejo publication dates are separate.",
+    "Every unique selected saved body/comment variant is archived. A live dossier shows selected text and appended supplements, not guaranteed complete chronological history.",
+    "Discussion answer/reply and PR branch/review data are retained only when supplied by actual saved responses. A recovery issue does not create a native forum, pull request, merge or approval.",
+    "Later authorized fresh GitHub acquisition, canonical source-ID reconciliation and generic owner-tool qualification remain pending.",
+    "Selected independent private archive receiving does not qualify whole Forgejo server disaster recovery."
+  ],
+  "validation": {
+    "documentationLinksAndLedger": "pass: 44 Markdown files; 69 unique tasks; 7 done, 29 partial, 33 todo",
+    "reportMetadata": "pass: generated report indexes current",
+    "fullProductOrNativeTests": "Not rerun: documentation and historical tracker recovery only; 69 product microsteps unchanged.",
+    "whitespaceAndSanitizedMap": "pass: git diff --check; 407 mapped roots; no operator absolute paths or credential patterns"
+  },
+  "githubContact": false,
+  "thirdPartyWrites": false,
+  "scientificEnvironmentChanges": false
+}
