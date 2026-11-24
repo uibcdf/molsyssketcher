@@ -19,6 +19,7 @@ export async function startBrowserServer() {
         "/tests/data/rdkit-prepared.json",
         "/tests/data/editor-experiment.json",
         "/tests/data/interaction-diagrams.json",
+        "/devtools/svg-drawing.mjs",
       ].includes(path);
     if (!allowed) {
       response.writeHead(404);
@@ -28,7 +29,7 @@ export async function startBrowserServer() {
     try {
       response.setHeader(
         "Content-Type",
-        path.endsWith(".js")
+        /\.(?:m?js)$/.test(path)
           ? "application/javascript"
           : path.endsWith(".json")
             ? "application/json"

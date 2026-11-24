@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MolSysSketcher · Source-linked molecule</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #193342;
+      background: #edf3f6;
+    }
+    body {
+      margin: 24px auto;
+      max-width: 1000px;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 8px;
+      margin: 4px;
+    }
+    #drawing {
+      height: 480px;
+      background: white;
+      border: 1px solid #b0c5ce;
+      border-radius: 12px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    p {
+      line-height: 1.5;
+    }
+  </style>
+  <h1>Explore a retained molecular declaration</h1>
+  <p>
+    Read-only 2D exploration. Select an atom or bond to inspect its exact
+    prepared mapping, then open the retained source declaration. Drawing
+    positions are schematic.
+  </p>
+  <nav aria-label="Molecular exploration">
+    <button id="fit">Fit</button><button id="zoom-in">Zoom in</button
+    ><button id="zoom-out">Zoom out</button>
+    <button id="source" disabled>Original declaration</button>
+    <label
+      >Theme
+      <select id="theme">
+        <option>light</option>
+        <option>dark</option>
+      </select></label
+    >
+  </nav>
+  <p id="status" role="status" aria-live="polite">
+    Loading the supplied preparation…
+  </p>
+  <section id="reading">
+    <div id="drawing"></div>
+    <h2>Selection</h2>
+    <pre id="selection" aria-live="polite">Choose an atom or bond.</pre>
+  </section>
+  <section id="original" hidden>
+    <button id="back">Back to the same drawing</button>
+    <h2>Retained original</h2>
+    <pre id="capture"></pre>
+  </section>
+  <p>
+    The host owns source navigation and its Card/reading revision. This example
+    shows the supplied capture without fetching another source. CCD atom names
+    and 3D correspondence remain unavailable unless supplied separately.
+  </p>
+  <script type="module" src="./app.mjs"></script>
+</html>

@@ -448,7 +448,8 @@ export function hitTestMolecularScene(
   ): ScenePick =>
     Object.freeze({
       kind,
-      ...target,
+      semanticId: target.semanticId,
+      displayId: target.displayId,
       instanceId: scene.instanceId,
       documentId: scene.documentId,
       sceneGeneration: scene.generation,

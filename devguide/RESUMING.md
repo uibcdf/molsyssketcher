@@ -138,12 +138,16 @@ The finite I2.3/I2.5 dense-detail increment is received under
 parent summaries, complete role inspection and bounded route refinement. Both
 steps remain partial; see the [layout profile](INTERACTION_LAYOUT_PROFILE.md).
 
-Next prioritize [the Sabueso molecular handoff](SABUESO_HANDOFF.md) under
-[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). Receive the
-actual retained BTS declaration/capture, supported preparation/module/asset
-profile and exact source-Card mappings, then the real QWebEngine source/Back
-journey. Existing Chromium and older consumer Qt controls retain their own
-scope; an interaction-gallery increment does not qualify that handoff.
+The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under
+[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now includes the
+retained BTS declaration, fresh preparation, exact mapped inspection, relocatable
+private assets and current QWebEngine source/Back example. Verify its development
+ZIP and per-member manifest before restoring to a new owned directory. Follow
+[the example instructions](../examples/SOURCE_LINKED_MOLECULE.md) to reproduce
+with new destinations; keep builds and visual probes sequential. Next receive
+Sabueso's actual Card/Deck integration feedback on that exact artifact. P4.2 is
+partial for this molecular Qt profile; P4.3 remains todo for the consumer product
+journey. Older Qt controls retain their dates and independent scope.
 
 Broader interaction follow-up remains real complex/interface receiving, richer
 scientific/accessible inspection, persistence/reopen, production transport and

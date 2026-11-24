@@ -1,11 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-23. Last implemented milestone: reversible parent-detail summaries and bounded
-refinement of residual interaction-route crossings. Product
+Updated: 2026-11-24. Last implemented milestone: retained BTS source-linked
+molecular preparation, mapped inspection and a relocatable development example
+received in Sabueso's existing QWebEngine window. Product
 work has resumed after the verified Forgejo integration/legacy-clone retirement;
 GitHub access and mirroring remain separately paused. The
 [checkpoint](CHECKPOINT.md) and [routing profile](INTERACTION_LAYOUT_PROFILE.md)
-record the finite receiving under [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3).
+record the finite receiving under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4)
+and the [Sabueso handoff](SABUESO_HANDOFF.md). P4.2 becomes partial for one molecular
+Qt profile; P4.3 remains todo until actual consumer product integration.
 I2.3 and I2.5 remain partial; no primary-view gate or public artifact is promoted.
 
 The maintainer also requested an operational
@@ -36,7 +39,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 30 partial and 32 todo**. Five completed steps
+There are **69 microsteps: 7 done, 31 partial and 31 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -108,7 +111,7 @@ P2.5 does not deliver the production editor.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P3.1 | partial | Read-only pointer/keyboard selection and deduplicated hover return exact context; navigation retains CSS-pixel picking and distinct focus. Full inspection/accessibility and scientific layers remain pending |
+| P3.1 | partial | Read-only pointer/keyboard selection, hover and current-selection inspection retain exact source/context and semantic/display maps; navigation retains CSS-pixel picking and distinct focus. Full inspection/accessibility and scientific layers remain pending |
 | P3.2 | todo | Anchored labels, halos, arrows/regions, layer roles and explicit pointer policy |
 | P3.3 | todo | Shared typed scientific-layer surface with exact dependencies, mappings, units, legends and missing-value policy |
 | P3.4 | partial | Bounded selection/hover subscriptions, independent molecular instances, reentry, unsubscription, retired DOM events, gesture/resize ownership and disposal have browser controls; full layer/interaction callbacks remain pending |
@@ -192,7 +195,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P4.1 | partial | Both finite SVG surfaces mount and exercise lifecycle in Chromium; installed visual assets, production host and full consumer qualification remain pending |
-| P4.2 | todo | Both surfaces and their composition execute in actual PySide6/QWebEngine with readiness, resize and shutdown |
+| P4.2 | partial | Retained BTS example executes in the existing Sabueso PySide6/QWebEngine window with source/Back, exact selection, resize, independent lifecycle and shutdown; actual consumer workspace, Interaction View/composition and broader host receiving remain pending |
 | P4.3 | todo | Sabueso source-linked molecular and complex/interface journeys preserve original Cards and distinguish calculated layers |
 | P4.4 | todo | Actual current 2D/3D coordinated selection plus absent/partial/stale safeguards for the linked profile |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
@@ -270,7 +273,7 @@ unchanged as historical evidence. This expansion adds P0.8, P1.8 and I1-I5:
 31 new tasks, one documentation completion and 30 pending implementation items.
 
 The recovered finite I2.3 increment retains its local controls and both commit
-histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). Prioritize the [Sabueso source-linked molecular handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) next, keeping P0.4/P0.6, richer scientific/host profiles and
+histories. The finite dense-presentation increment is received under [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14). The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now awaits actual consumer Card/Deck receiving, keeping P0.4/P0.6, richer scientific/host profiles and
 both primary gates visible pending. Use Forgejo for new owning issues; preserve
 historical GitHub identities and their unresolved recovery queue. Update ledger,
 checkpoint, decisions and receipts together; no migration implies new scientific

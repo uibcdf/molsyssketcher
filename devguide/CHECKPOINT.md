@@ -1,8 +1,9 @@
 # Current checkpoint
 
-Updated: **2026-11-23**, America/Mexico_City. **Product implementation has
+Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-The finite I2.3/I2.5 reversible-detail and route-refinement increment is received locally.
+The retained BTS molecular development handoff is received in the existing
+Sabueso Qt window; actual consumer Card/Deck integration remains pending.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -151,23 +152,24 @@ Presentation editing belongs to exploration; production chemical editing is last
 MIT is selected. Conda is the intended public distribution route. Own versions,
 tags and release titles use exactly `X.Y.Z`; private `0.0.0` is a development
 placeholder. The private ESM package ships declarations and no runtime dependencies.
-No public package, qualified platform, production provider service or Qt/3D host
-integration exists. Published policy-v1.6.0 registers this primary, active,
+No public package, broadly qualified platform, production provider service or
+current-model 3D integration exists. One finite molecular Qt development example
+is received below. Published policy-v1.6.0 registers this primary, active,
 incubating scientific component with TypeScript-package capability. The newer
 engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 29 partial and 33 todo**. No task is
-promoted by clone integration or this finite routing increment; I2.3 and both primary gates keep
-their remaining acceptance.
+The ledger has **69 microsteps: 7 done, 31 partial and 31 todo**. P4.2 is partial
+for the molecular Qt example; P4.3 remains todo for actual consumer product
+integration. I2.3/I2.5 and both primary gates keep their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, chemical label masks, native drawings, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export and owned disposal | Crowded chemistry, scientific layers, full accessibility, broader scientific/consumer/Qt receiving |
+| Molecular View | Own measured SVG, chemical label masks, native drawings, exact mapped source inspection, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export, owned disposal and retained BTS Qt example | Crowded chemistry, scientific layers, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
 | Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, filtering/navigation/accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
@@ -178,7 +180,7 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
-## Last completed increment: I2.3, still partial
+## Initial layout/pins increment: I2.3, still partial
 
 `InteractionSvgView.setLayoutPins(pins, expectedSceneGeneration)` and the scene
 builder's optional fourth argument accept whole parent/observation panel pins.
@@ -213,7 +215,51 @@ These are finite refusal bounds, not accepted dense-interface/performance budget
 See the [layout contract](INTERACTION_LAYOUT_PROFILE.md) and its
 [implementation receipt](evidence/interaction_layout_20261115.json).
 
-## Current dense presentation receiving — 2026-11-23
+## Current molecular handoff receiving — 2026-11-24
+
+[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) receives the
+[source-linked BTS development handoff](SABUESO_HANDOFF.md). The exact retained
+511-byte source, selected declaration, fresh RDKit preparation (17 atoms,
+18 bonds), complete semantic/display maps and provider attribution are preserved.
+`MolecularSvgView.inspectSelection` resolves only exact current selections to
+their immutable semantic/depiction records and accepted original declaration.
+The initial Qt probe exposed extra internal fields in actual pointer events;
+the corrected public hit contract has a regression control. Staging rejects a
+different capture even when its selected SMILES matches.
+
+The private [53-member example ZIP](evidence/bts_handoff_20261124.zip) is
+independently restored and digest-verified before actual receiving in Sabueso's
+unchanged Qt window. Twenty-one Qt checks receive mouse/keyboard atom/bond
+selection, caller context, source/Back with the same document/selection/camera,
+failed replacement, navigation/resize, stale/disposed refusal, independent
+instances, themes and export. Native RDKit reconstructs BTS from actual DOM
+strokes plus explicit supplied atom identity. Runtime is QWebEngine 6.11.2/
+Chrome 140 on Linux/Xvfb/software rendering, not all Qt hosts.
+
+Current local checks receive 74 core Node and 6 internal controls, 19 molecular
+and 15 interaction browser controls, 12 molecular native DOM drawings plus four
+reflection controls, 78 interaction fragment reconstructions and the BTS Qt
+drawing. The native 12-case preparation corpus, fresh BTS preparation, independent
+43-file packed consumer, draft Conda-prefix relocation, supplied examples,
+Ruff and report/document/ledger checks pass. The
+[receipt](evidence/bts_handoff_20261124.json) separates exact source/runtime,
+artifact/evidence hashes, selectors, resources and remaining acceptance.
+
+The caller binding includes a fixture-derived native Sabueso Card pin and
+SourceAssertion, verified against the retained fields with networking blocked.
+Its capture stays unchanged; this is not an actual saved product Card/Deck
+reading or Deck occurrence. CCD atom-name and 3D correspondence are unavailable.
+The existing source-development adapter remains unshipped. No sibling source,
+shared prefix, new hosted run, public release or built Conda archive is involved.
+
+P4.2 becomes partial for this molecular Qt profile. P4.3 remains todo until
+Sabueso receives the exact artifact in its actual React Card/Deck workspace,
+including retained source/occurrence, pinned reference and reopen/disposal.
+Provider #4 stays open for that feedback; consumer #124 owns integration and
+researcher receiving. The current ledger is 69 tasks: 7 done, 31 partial, 31 todo.
+Both primary-view gates and production chemical editing retain their stages.
+
+## Dense presentation receiving — 2026-11-23
 
 [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14) receives
 bounded route refinement and reversible per-parent chemical detail. The current
@@ -241,7 +287,7 @@ preparation/module/Qt handoff is the next priority; the earlier 27-control Qt
 probe is historical consumer evidence, not current BTS readiness. Provider #4
 remains open; no readiness notification or sibling source change is implied.
 
-## Current routing receiving — 2026-11-23
+## Routing receiving — 2026-11-23
 
 [Forgejo #3](https://git.uibcdf.org/MolI/molsyssketcher/issues/3) owns this finite
 increment. In `MolI_dev@3.14`, 68 core Node and 6 internal controls pass, alongside
@@ -259,7 +305,7 @@ Its containing commit identifies the source; the closing Forgejo issue records
 the exact delivered head/readback. Existing molecular/provider results below
 retain their dates; they were not all rerun for this interaction-only change.
 
-## Current integration receiving — 2026-11-20
+## Integration receiving — 2026-11-20
 
 In `MolI_dev@3.14`, the reconciled source passes 65 core Node and 6 internal
 controls, 88 Python tests (44 preparation/editor + 3 Forgejo administrative + 41
@@ -358,12 +404,11 @@ historical GitHub shorthand and admits exact Forgejo ownership/dependencies;
 shared template adoption is tracked in
 [MolSysSuite #108](https://git.uibcdf.org/MolI/MolSysSuite/issues/108).
 
-Next, prioritize the [Sabueso source-linked molecular handoff](SABUESO_HANDOFF.md)
-under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). Its team
-requests the retained BTS declaration/preparation example, exact mappings and a
-reproducible module/asset profile for QWebEngine source/Back integration. The
-older consumer Qt probe and current Chromium controls do not qualify that actual
-source-Card journey. I2.3/I2.5 retain richer dense/real-interface and performance
+Next, receive consumer feedback on the [Sabueso molecular development handoff](SABUESO_HANDOFF.md)
+under [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4). The retained
+BTS input/preparation, exact mappings, reproducible module/asset profile and
+current Qt source/Back example are delivered. Actual source-Card/Deck integration
+is owned by Sabueso #124 and remains pending. I2.3/I2.5 retain richer dense/real-interface and performance
 receiving; persistence, richer scientific inspection, production transport and
 Qt/current-model 2D↔3D remain distinct pending work. Keep both primary-view gates
 and production chemical editing last. Historical recovery is paused unless new

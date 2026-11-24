@@ -80,6 +80,12 @@ See the [molecular SVG profile](devguide/MOLECULAR_SVG_PROFILE.md) for the API,
 actual browser/native drawing checks and remaining limits. This finite surface
 does not complete either primary view or qualify Qt, a public package or all platforms.
 
+The [source-linked BTS example](examples/SOURCE_LINKED_MOLECULE.md) now supplies
+a retained declaration, exact mapped inspection and relocatable local assets.
+It has finite receiving in Sabueso's existing QWebEngine window; actual Card/Deck
+integration and broader host qualification remain pending. See the
+[consumer handoff](devguide/SABUESO_HANDOFF.md) for preparation and evidence.
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to it. Experimental tooling is

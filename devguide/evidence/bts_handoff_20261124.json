@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "state": "passed",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/4",
+  "consumerIssue": "https://git.uibcdf.org/MolI/sabueso/issues/124",
+  "sourceBaseHead": "533138d379cdad35721db61b91e98c457fcc739c",
+  "sourceIdentity": "The containing commit identifies the accepted source. Exact Forgejo SHA, artifact download/readback and consumer notification are recorded on the owning issue.",
+  "sourceFilesSha256": {
+    ".prettierignore": "4fd9309f226e10c24f673c1e4218f2935f58897c738c576aa95d6c24e959272f",
+    "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "README.md": "8ef0f45b4e73d8d615ffc4c996efea7e74a5bbd0d1d1070cec3cacc65fd5d775",
+    "src/index.ts": "bad137e462cdc324a2a57461cf156a5fb9b8653a739ff91185ea9ff236c55aea",
+    "src/scene.ts": "032548957c8f513240ebed302c0fbc97e97272ecda614bc1fff58de38f67db7a",
+    "src/view.ts": "467607f94f84808dcdebc72db0bd9a1424adfe7646af7557f955838c12102e8e",
+    "devtools/browser-server.mjs": "53d3d8a08aec29b8a2da47f4cd18e885ccd6173c9c6b65cec833660ac12afc30",
+    "devtools/check-package.mjs": "6f6f525a35f1a6c660ac7cb690e85d13d76b9d301e0c4571669e3c8d4c281284",
+    "devtools/receive-molecular-example-qt.mjs": "e48e019e48aad6375d8ea96d70563f3d49b644a93f8411338eaa1e3f7c7ed515",
+    "devtools/serve-molecular-example.mjs": "73cfe618fafd816319209a3564dd3a208f9336b17b86a99e31cdbd7ad10438b7",
+    "devtools/stage-molecular-example.mjs": "162a5e4ddf067e288be498380e51169a6b9638bf004f3a909bea77a8ac92e712",
+    "devtools/svg-drawing.mjs": "196528b50a8d7f9d32b34ba2af56a03f47888e99abf1d49e332dba4d728d3c1e",
+    "tests/handoff-assets.test.mjs": "6201b7138debc62b0cadc6627218b59d9ca7d0e8c30ac3885f1882ed57206ca1",
+    "tests/browser/harness.html": "5bede971a255939df9a03a5ab3b0e03eaeee0c5e939aa3de9213e918fc455ab5",
+    "tests/browser/svg.browser.mjs": "c650d59ee070b2078c2046fd2cc7c5d13ed62cfaff4dadbeded812aceca2983f",
+    "examples/SOURCE_LINKED_MOLECULE.md": "7f757f7c6631edbbdc9ef4e60aba24cdbe15090ca2f6d5ce43f1a90f7fd5b9b7",
+    "examples/source-linked-molecule.html": "9834f46153cd6e4271167b5cf3f3dc4b5f76a3c8b083f05a4798ef80b58e16d1",
+    "examples/source-linked-molecule.mjs": "40ee91471e45719992a06b2ca17051891c433ccb7962a5eb21787f6e7c997e80",
+    "examples/data/README.md": "a828a90d11d6d8019d4ebd7acbe50f261b99a70c38886fdc7172e50e20904304",
+    "examples/data/bts-source.json": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+    "examples/data/bts-request.json": "06bb599ba528fa32a6a7382effe4b95134d1e021feb926653d7d0794292de1f3",
+    "examples/data/bts-prepared.json": "70c8ba5bc2f221923e595eba11baddf066fbe3740d39cc0a5c3ab4aeb9c70376"
+  },
+  "toolchain": {
+    "actualNode": "v24.22.3",
+    "declaredNodePin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "environment": "MolI_dev@3.14",
+    "dependencyRestoration": "Existing unchanged locked Node dependencies reused; no dependency change, repeated npm ci, native rebuild, Conda solve or shared-prefix installation."
+  },
+  "nativePackages": {
+    "rdkit": "2026.9.2",
+    "PySide6": "6.11.2",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "smonitor": "0.23.0+7.g0319f65",
+    "depdigest": "0.15.2+7.g60179c1"
+  },
+  "scope": {
+    "publicAPI": [
+      "MolecularSvgView.inspectSelection",
+      "MolecularSelectionInspection"
+    ],
+    "eventFix": "Actual molecular hit events expose only the eight declared public ScenePick fields, matching programmatic selection. Strict exact context/generation/pair checks are retained.",
+    "owners": "RDKit interprets chemistry and prepares layout; Sabueso owns Card/Deck/reading/source navigation; MolSysSketcher supplies immutable prepared-graph inspection and read-only drawing.",
+    "newDependencies": [],
+    "siblingSourceChanges": false,
+    "acceptance": "69 tasks: 7 done, 31 partial, 31 todo. P4.2 partial for one molecular Qt development profile; P4.3 actual product Card/Deck integration remains todo. No primary-view gate complete."
+  },
+  "source": {
+    "path": "examples/data/bts-source.json",
+    "bytes": 511,
+    "sha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+    "declarationPointer": "/rcsb_chem_comp_descriptor/SMILES_stereo",
+    "originalSmiles": "c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O",
+    "sourceReference": {
+      "owner": "sabueso-retained-source",
+      "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+      "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+    },
+    "atoms": 17,
+    "bonds": 18,
+    "freshPreparationExactlyMatchesFrozen": true,
+    "preparationEntry": "python -m devtools.rdkit_adapter REQUEST NEW_OUTPUT or devtools.rdkit_adapter.prepare_smiles(request)",
+    "profile": "Unshipped source-development adapter in provisioned environment; document is rendering input and reference is native verification output. Existing ArgDigest/DepDigest/SMonitor boundaries, PyUnitWizard when physical records occur. No physical quantity in this depiction.",
+    "integrity": "Whole retained-source SHA256 must equal prepared original source generation. Identical selected SMILES alone cannot admit a different capture. Caller integrity token, not native revision authentication.",
+    "mapping": "Complete provider-interpreted semantic/display atom/bond bijections and original origin properties. CCD atom-name and 3D correspondence are explicitly unavailable.",
+    "unknown": [
+      "original acquisition time",
+      "native CCD/RCSB record revision",
+      "actual consumer Deck reading occurrence"
+    ],
+    "credit": "Retained public RCSB PDB/wwPDB CCD source; reviewed Sabueso fixture notice records CC0-1.0. Library remains MIT."
+  },
+  "callerCardReceiving": {
+    "state": "passed",
+    "api": "sabueso.core.card.Card.from_dict and pinned_ref",
+    "network": "socket connection acquisition refused",
+    "card": "sabueso:small_molecule:inchikey:XBNHRNFODJOFRU-UHFFFAOYSA-N@sha256:e15b3e19d1caa2b95021c712b0881f1574db12d46d4c296edc91962c05b7ae05",
+    "captureSha256": "a0476f94b0415ce0669340a8cfc5caa63f6a569b4967fc7aa1ca6eb066424e15",
+    "sourceAssertionId": "SA_PDB CCD_BTS_b88f545bd55bbf61",
+    "subjectRef": "pdb.ligand:BTS",
+    "originalFieldsMatch": [
+      "chem_comp",
+      "rcsb_chem_comp_descriptor"
+    ],
+    "fileBytesUnchanged": true,
+    "scope": "Native fixture-derived captured Card for provider receiving; not the consumer product workspace or a Deck occurrence"
+  },
+  "privateInputRetention": "Original native Card capture, caller context, fresh preparation and offline suite observation retained unchanged under ignored test-results/bts-handoff-20261124/. No raw Card is added to the public runtime contract. This capture is fixture-derived, not an actual reopened product Card/Deck workspace.",
+  "artifact": {
+    "path": "devguide/evidence/bts_handoff_20261124.zip",
+    "sha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "bytes": 89140,
+    "memberCount": 53,
+    "manifestSha256": "b80d40cae567cbbdc223405bbf259ba6b483dbdb730b6ac2f637c1618a23b964",
+    "runtimeFileCount": 43,
+    "independentRestore": "all members and manifest digests verified byte for byte"
+  },
+  "artifactReproduction": "Freshly staged again after the source-generation guard; all 53 files exactly match the independently restored, Qt-received example. Archive and every listed runtime/example member are digest-verified.",
+  "webAssets": {
+    "module": "assets/share/molsyssketcher/dist/index.js",
+    "declarations": "Adjacent dist/index.d.ts and referenced declarations",
+    "runtimeManifest": "assets/share/molsyssketcher/asset-manifest.json",
+    "exampleManifest": "handoff-manifest.json",
+    "runtimeFileCount": 43,
+    "externalCDNWorkerWasm": false,
+    "service": "Developer-only static capability-bearing loopback origin; verified bounded manifest assets, same-origin restrictions, GET/HEAD only and owned private access-file cleanup. Consumer owns production transport.",
+    "version": "0.0.0 private development placeholder; no public tag or release"
+  },
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "coreTests": 74,
+      "internalExperimentTests": 6,
+      "documents": 45,
+      "microsteps": 69,
+      "scope": "Types/compiler, formatting, public-module Node contracts, internal experiment, links/anchors/ledger and report indexes"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/svg.browser.mjs",
+      "exitCode": 0,
+      "passed": 19,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Finite molecular Chromium control and selection/source inspection"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/interactions.browser.mjs",
+      "exitCode": 0,
+      "passed": 15,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Finite Interaction View regression for the shared molecular hit contract"
+    },
+    {
+      "command": "python devtools/check_svg_chemistry.py OWNED_MOLECULAR/drawings.json",
+      "exitCode": 0,
+      "drawings": 12,
+      "reflectionControls": 4,
+      "scope": "Native RDKit interpretation of actual DOM bond/wedge strokes with supplied atom identity"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED_INTERACTIONS/drawings.json",
+      "exitCode": 0,
+      "fragments": 78,
+      "presentations": [
+        "baseline",
+        "pinned",
+        "restored"
+      ],
+      "scope": "No new native interaction-detector validation"
+    },
+    {
+      "command": "python -m devtools.rdkit_adapter.corpus --check",
+      "exitCode": 0,
+      "preparations": 12
+    },
+    {
+      "command": "python -m devtools.rdkit_adapter examples/data/bts-request.json NEW_OUTPUT",
+      "exitCode": 0,
+      "atoms": 17,
+      "bonds": 18,
+      "exactFrozenMatch": true
+    },
+    {
+      "command": "devtools.check_svg_chemistry.reconstruct(actualBtsQtDrawing)",
+      "exitCode": 0,
+      "isomericSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1",
+      "scope": "Native MOL round trip from the Qt DOM; no general image recognition"
+    },
+    {
+      "command": "node devtools/receive-molecular-example-qt.mjs RESTORED_SITE ../sabueso NEW_EVIDENCE",
+      "exitCode": 0,
+      "passed": 21,
+      "scope": "Existing committed Sabueso QWebEngine window hosting the provider example; not the React product workspace"
+    },
+    {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 43,
+      "integrity": "sha512-PJo7rquSlb7i/yiBdLLa9qTBlBvOMJ+8l2642LsrJVhnlQYgojjAtaBdl/vKKllNay4tJatkRzmvWlnIpyG9nA==",
+      "scope": "Independent offline installed ESM and read-only TypeScript declarations; no public package publication"
+    },
+    {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 43,
+      "scope": "Draft resource-prefix identity/import/relocation; no built or installed Conda archive"
+    },
+    {
+      "name": "ruff-check",
+      "command": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "ruff-format",
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "example",
+      "command": [
+        "npm",
+        "run",
+        "example"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "qt": {
+    "schemaVersion": 1,
+    "scope": "Retained BTS source example and current public ESM in the existing Sabueso QWebEngine window; no React Card/Deck product integration, 3D, release or full primary-view qualification",
+    "hostHead": "dddd54ff3c690c76b2b2620ff6606e1056a43fe6",
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "preservedConsumerWork": [
+      "M devtools/standalone_probe/receive_reference.mjs",
+      " M frontend/explorer/src/app.tsx",
+      " M sabueso/explorer/_assets/app.js",
+      "?? frontend/explorer/src/comparison_layout.ts"
+    ],
+    "manifestSha256": "b80d40cae567cbbdc223405bbf259ba6b483dbdb730b6ac2f637c1618a23b964",
+    "checks": {
+      "unauthenticated_origin_refuses": true,
+      "foreign_origin_refuses": true,
+      "write_methods_refuse": true,
+      "retained_bts_counts": true,
+      "actual_pointer_selects_exact_atom": true,
+      "selection_resolves_retained_source_and_display": true,
+      "source_navigation_retains_accepted_drawing": true,
+      "consumer_context_remains_explicit": true,
+      "back_retains_same_document_and_selection": true,
+      "back_retains_original_declaration": true,
+      "actual_pointer_selects_exact_bond": true,
+      "actual_keyboard_selects_atom": true,
+      "failed_preserves_source": true,
+      "public_zoom_pan_fit_resize": true,
+      "stale_selection_refuses": true,
+      "independent_instance_survives_disposal": true,
+      "disposed_inspection_refuses": true,
+      "original_still_unchanged": true,
+      "export_has_no_access_url": true,
+      "example_assets_and_host_module_unchanged": true,
+      "no_page_script_errors": true
+    },
+    "errors": [],
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "source": {
+      "atoms": 17,
+      "bonds": 18,
+      "original": {
+        "format": "smiles",
+        "data": "c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O",
+        "source": {
+          "owner": "sabueso-retained-source",
+          "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+          "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+        }
+      },
+      "binding": {
+        "schemaVersion": 1,
+        "sourceReference": {
+          "owner": "sabueso-retained-source",
+          "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+          "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+        },
+        "sourceSha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+        "declarationPointer": "/rcsb_chem_comp_descriptor/SMILES_stereo",
+        "consumerContext": {
+          "owner": "Sabueso",
+          "card": "sabueso:small_molecule:inchikey:XBNHRNFODJOFRU-UHFFFAOYSA-N@sha256:e15b3e19d1caa2b95021c712b0881f1574db12d46d4c296edc91962c05b7ae05",
+          "captureSha256": "a0476f94b0415ce0669340a8cfc5caa63f6a569b4967fc7aa1ca6eb066424e15",
+          "scope": "Native fixture-derived captured Card for provider receiving; not the consumer product workspace or a Deck occurrence",
+          "sourceAssertionId": "SA_PDB CCD_BTS_b88f545bd55bbf61"
+        },
+        "atomIdentityScope": "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred"
+      }
+    },
+    "state": "passed",
+    "ownedProcessesTerminated": true
+  },
+  "resolvedAttempts": [
+    {
+      "attempt": "initial Qt probe",
+      "state": "failed then corrected",
+      "finding": "Pointer events exposed extra scene fields; strict inspection refused the event. Fixed the public hit factory, added public-module atom/bond shape regression and re-received real pointer paths. Owned processes terminated."
+    },
+    {
+      "attempt": "second Qt probe",
+      "state": "failed then corrected",
+      "finding": "The reused CDP evaluate helper requires a function, not an already invoked expression. Corrected only the receiving script callback and reran. Owned processes terminated."
+    },
+    {
+      "attempt": "initial package check in sandbox",
+      "state": "sandbox EPERM then passed with execution escalation",
+      "finding": "Offline npm child-process launch was refused before consumer execution; unchanged package check passed with task-owned cache/consumer outside that confinement."
+    }
+  ],
+  "evidence": {
+    "path": "devguide/evidence/bts_qt_20261124.zip",
+    "bytes": 376579,
+    "sha256": "4812167d8e20f27dee261d1902c13e1c8a68502ebcc43ac215556c2d68211018",
+    "members": 15,
+    "payloadHashesVerified": 14
+  },
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "estimates": {
+      "nodeFamilyRam": "under 1 GiB",
+      "oneBrowserOrQtFamilyRam": "under 1.5 GiB based on the existing finite profile",
+      "scratch": "under 200 MiB",
+      "perCommandSeconds": 180
+    },
+    "limits": {
+      "cpu": "one allowed CPU inherited by each owned family",
+      "nativeThreads": 1,
+      "uvPool": 1,
+      "v8Pool": 1,
+      "nodeHeapMiBPerProcess": 512,
+      "timeoutSeconds": 180,
+      "killGraceSeconds": 5,
+      "execution": "Serial builds, Node checks, one browser/Qt family, native controls and isolated offline consumers; no provider rebuild, GPU workload, solve or shared install"
+    },
+    "missingProtection": "No discovered task cgroup, aggregate family memory limit or site reservation. CPU affinity is not a reservation and per-process heap is not family RAM enforcement. Finite existing workload narrowed accordingly.",
+    "observations": {
+      "initialMemAvailableKiB": 52585876,
+      "finalMemAvailable": "50504896 kB",
+      "memoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16884951\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16571004",
+      "gnuTimeRuns": {
+        "qt-final": {
+          "elapsed": "0:11.04",
+          "maximumResidentSetKiB": 474176,
+          "exitCode": 0
+        },
+        "check": {
+          "elapsed": "0:33.51",
+          "maximumResidentSetKiB": 318136,
+          "exitCode": 0
+        },
+        "molecular": {
+          "elapsed": "0:16.98",
+          "maximumResidentSetKiB": 223004,
+          "exitCode": 0
+        },
+        "interaction": {
+          "elapsed": "0:17.85",
+          "maximumResidentSetKiB": 216956,
+          "exitCode": 0
+        },
+        "package": {
+          "elapsed": "0:11.86",
+          "maximumResidentSetKiB": 310688,
+          "exitCode": 0
+        },
+        "conda-layout": {
+          "elapsed": "0:07.09",
+          "maximumResidentSetKiB": 308888,
+          "exitCode": 0
+        }
+      },
+      "measurementLimit": "GNU time maximum RSS is a process/child high-water observation, not measured aggregate simultaneous family RSS."
+    },
+    "cleanup": "All owned Qt/Xvfb/server processes terminated; browser/server hooks closed. Only owned temporary consumers/access resources cleaned. Private input/evidence retained; unrelated consumer work and shared prefixes preserved."
+  },
+  "consumerReview": {
+    "latestInspectedHead": "dddd54ff3c690c76b2b2620ff6606e1056a43fe6",
+    "consumerCommentsReceived": 12,
+    "providerCommentsReceivedBeforeDelivery": 2,
+    "next": "Consumer-owned actual React Card/Deck mount with exact source/reading occurrence, pinned reference, source/Back, replacement/reopen/disposal; then researcher receiving. Provider #4 remains open for feedback."
+  },
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub account probe, request, fetch/push or mirror. Broad historical recovery remains paused.",
+    "hostedCI": "Not executed or claimed. Exact-source hosted/candidate and public artifact acceptance remain under Forgejo component #1.",
+    "release": "No public package, public release/tag or actual Conda archive built/published."
+  },
+  "remaining": [
+    "Actual Sabueso React Card/Deck product and exact Deck occurrence receiving",
+    "Interaction View/composition in current Qt and full independent primary-view qualification",
+    "Crowded chemistry, scientific layers and broader accessibility/OS profiles",
+    "Production preparation/transport and distributed companion acceptance",
+    "Exact CCD atom-name/3D correspondence and current-model linked actions",
+    "Actual Conda artifact/build/solve/install/public-channel qualification",
+    "Production chemical editing remains P6"
+  ]
+}

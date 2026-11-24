@@ -12,3 +12,7 @@ tests/data/interaction-diagrams.json
 
 # Canonical source-owned guides must retain exact synchronized bytes.
 *GUIDE.md
+
+# Retained source bytes and native prepared drawing output.
+examples/data/bts-source.json
+examples/data/bts-prepared.json

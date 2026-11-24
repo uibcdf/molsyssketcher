@@ -148,6 +148,17 @@ selection. Returned events use that scene's exact display/context IDs. This is
 a read-only exploration seam, not a chemical edit or implicit cross-view mapping.
 See [the internal experiment](EDITOR.md#received-p25-experiment-2026-11-15).
 
+`inspectSelection(pick)` resolves an exact current `ScenePick` to immutable
+semantic and depiction records, accepted document generation, provider and
+original declaration (`MolecularSelectionInspection`). It checks instance,
+document, scene/depiction generation, full molecular context and the explicit
+semantic/display pair. Foreign, stale, extra-field, unmapped, unsafe and disposed
+inputs refuse; failed replacement preserves the accepted correspondence. Pointer
+and programmatic selection now expose the same eight public fields. The host
+owns its Card/source/reading identity and navigation; no CCD atom-name or 3D map
+is inferred. The [BTS handoff](SABUESO_HANDOFF.md) receives this boundary in a
+retained-source example, including one current Qt profile.
+
 ## Executed receiving and reproduction
 
 Run the finite browser controls with a managed Chromium runtime:
@@ -166,16 +177,18 @@ in the library. CI installs Playwright's own Chromium and records its actual
 version on an explicit Ubuntu 24.04 runner. Playwright 1.57.0 refused the first
 CI attempt on the moving Ubuntu 26.04 default before executing browser controls;
 the provider/browser job now selects its supported Ubuntu runtime explicitly.
-Neither route qualifies Firefox, Safari or Qt/QWebEngine.
+Neither browser route qualifies Firefox, Safari or Qt/QWebEngine. Separate
+current molecular Qt receiving is recorded in the [BTS handoff](SABUESO_HANDOFF.md).
 
-The eighteen real-browser tests cover the twelve actual RDKit preparations, glyph
+The nineteen real-browser tests cover the twelve actual RDKit preparations, glyph
 bounds at multiple viewport sizes and relative zooms 0.25/1.75/8, pointer labels/atoms/bonds, keyboard focus
 and selection, modified shortcuts, burst/failing replacement, retired DOM events,
 independent disposal, safe literal labels, host typography, export metadata,
 axis/endpoint controls and light/dark comparison galleries. Navigation controls
 include cursor anchoring, all wheel delta modes, capture/blur/cancel, drag versus
 click, keyboard pan/zoom/fit, observed resize, hover bounds/deduplication/reentry,
-retired DOM events and export crop/context. Painted-stroke hit tests also execute
+retired DOM events, export crop/context and current-selection/source inspection.
+Painted-stroke hit tests also execute
 at device scale factor 2. The 31 Node tests include pure camera invariants;
 synthetic geometry tests are separate from real font receiving.
 
@@ -210,5 +223,5 @@ fragment separation and native E/Z pair distinguishable. Symmetric double
 strokes have visible corner joins/gaps relative to RDKit's inner-ring style.
 The gallery is an engineering review, not maintainer/researcher scientific or
 accessibility acceptance. Crowded structures, pinch, edit feasibility,
-native interaction diagrams, actual Qt and both installed visual journeys
+broader native interaction diagrams, full Qt profiles and both installed visual journeys
 remain pending; no G-M/G-I/G-J gate is complete.

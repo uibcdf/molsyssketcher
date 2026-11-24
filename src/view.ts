@@ -1,7 +1,7 @@
 import { createMolecularController } from "./controller.js";
 import type { DocumentController, ReplacementResult } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
-import { prepareSuppliedMolecule } from "./documents.js";
+import { prepareSuppliedMolecule, sameMolecularContext } from "./documents.js";
 import {
   buildMolecularScene,
   hitTestMolecularScene,
@@ -14,7 +14,13 @@ import {
   SVG_COLORS,
 } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
-import type { PreparedMolecule } from "./types.js";
+import type {
+  PreparedMolecule,
+  SemanticAtom,
+  SemanticBond,
+  DepictionAtom,
+  DepictionBond,
+} from "./types.js";
 import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
 import {
@@ -35,6 +41,24 @@ export interface AcceptedMolecularView {
   readonly documentGeneration: number;
   readonly scene: MolecularScene;
 }
+/** Current prepared-graph correspondence and original declaration, not a 3D map. */
+export type MolecularSelectionInspection = {
+  readonly selection: ScenePick;
+  readonly documentGeneration: number;
+  readonly original: PreparedMolecule["original"];
+  readonly provider: PreparedMolecule["provider"];
+} & (
+  | {
+      readonly kind: "atom";
+      readonly semantic: SemanticAtom;
+      readonly depiction: DepictionAtom;
+    }
+  | {
+      readonly kind: "bond";
+      readonly semantic: SemanticBond;
+      readonly depiction: DepictionBond;
+    }
+);
 export type ViewReplacementResult =
   | {
       readonly status: "accepted";
@@ -148,6 +172,74 @@ export class MolecularSvgView {
       hover: this.#hover,
       viewport: this.#camera,
     });
+  }
+
+  /** Resolve a current event through explicit semantic/display correspondence.
+   * Host Card revisions and source navigation remain owned by the caller. */
+  inspectSelection(selection: ScenePick): MolecularSelectionInspection {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The view has been disposed.");
+    const input = snapshotJson(selection) as unknown as ScenePick;
+    const fail = (): never => {
+      throw new SketcherError(
+        "invalid-input",
+        "Supply an exact current molecular selection and context.",
+      );
+    };
+    const current = this.#accepted;
+    if (
+      !current ||
+      !input ||
+      typeof input !== "object" ||
+      Array.isArray(input) ||
+      Object.keys(input).length !== 8 ||
+      !["atom", "bond"].includes(input.kind) ||
+      typeof input.semanticId !== "string" ||
+      typeof input.displayId !== "string"
+    )
+      return fail();
+    const { scene, document } = current;
+    const context = input.context;
+    const reference = (v: unknown): boolean =>
+      !!v &&
+      typeof v === "object" &&
+      !Array.isArray(v) &&
+      Object.keys(v).sort().join() === "generation,id,owner";
+    if (
+      input.instanceId !== scene.instanceId ||
+      input.documentId !== document.id ||
+      input.sceneGeneration !== scene.generation ||
+      input.depictionGeneration !== scene.depictionGeneration ||
+      !context ||
+      typeof context !== "object" ||
+      Array.isArray(context) ||
+      Object.keys(context).sort().join() !==
+        "chemicalState,molecule,preparation,structure" ||
+      !reference(context.molecule) ||
+      !reference(context.preparation) ||
+      !sameMolecularContext(context, document.context)
+    )
+      return fail();
+    const base = {
+      selection: input,
+      documentGeneration: current.documentGeneration,
+      original: document.original,
+      provider: document.provider,
+    };
+    if (input.kind === "atom") {
+      const semantic = document.atoms.find((a) => a.id === input.semanticId);
+      const depiction = document.depiction.atoms.find(
+        (a) => a.id === input.displayId && a.atomId === input.semanticId,
+      );
+      if (!semantic || !depiction) return fail();
+      return Object.freeze({ ...base, kind: "atom", semantic, depiction });
+    }
+    const semantic = document.bonds.find((b) => b.id === input.semanticId);
+    const depiction = document.depiction.bonds.find(
+      (b) => b.id === input.displayId && b.bondId === input.semanticId,
+    );
+    if (!semantic || !depiction) return fail();
+    return Object.freeze({ ...base, kind: "bond", semantic, depiction });
   }
 
   async replace(input: unknown): Promise<ViewReplacementResult> {

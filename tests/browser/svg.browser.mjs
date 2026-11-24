@@ -116,51 +116,15 @@ test("twelve real preparations have coherent rendered glyph/mask bounds and orig
         view.fit();
         view.zoomBy(1.4);
         view.panBy(12, -8);
-        const project = (x, y, element = root) => {
-          const point = new DOMPoint(x, y).matrixTransform(
-            element.getScreenCTM(),
-          );
-          return { x: point.x, y: point.y };
-        };
-        const bonds = [...root.querySelectorAll("[data-bond-id]")].map(
-          (group) => ({
-            semanticId: group.getAttribute("data-bond-id"),
-            shapes: [...group.children].map((shape) => ({
-              tag: shape.localName,
-              ...(shape.localName === "line"
-                ? {
-                    points: [
-                      project(
-                        +shape.getAttribute("x1"),
-                        +shape.getAttribute("y1"),
-                        shape,
-                      ),
-                      project(
-                        +shape.getAttribute("x2"),
-                        +shape.getAttribute("y2"),
-                        shape,
-                      ),
-                    ],
-                  }
-                : {
-                    points: [...shape.points].map((p) =>
-                      project(p.x, p.y, shape),
-                    ),
-                  }),
-            })),
-          }),
-        );
         results.push({
-          id: item.id,
-          document: item.document,
-          referenceSmiles: item.reference.isomericSmiles,
-          sceneAtoms: scene.atoms.map((atom) => ({
-            ...atom,
-            position: project(atom.position.x, atom.position.y),
-          })),
-          drawingCoordinates: "client-css-pixels",
+          ...captureDrawing(
+            scene,
+            root,
+            item.document,
+            item.reference.isomericSmiles,
+            item.id,
+          ),
           viewport: view.state.viewport,
-          bonds,
           maxError,
           glyphCount: scene.glyphs.length,
           maskCount: root.querySelectorAll("[data-label-mask]").length,
@@ -1206,3 +1170,103 @@ test("native-reference gallery renders all twelve controls in both themes for vi
     await context.close();
   }
 });
+
+test("current molecular selections resolve explicit atom/bond maps and retained source without accepting foreign or stale scope", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const view = api.createMolecularSvgView(document.querySelector("#a"), {
+        instanceId: "source-inspection",
+      });
+      const input = corpus.find((c) => c.id === "tetra-a").document;
+      await view.replace(input);
+      const initial = view.state.accepted;
+      const source = JSON.stringify(initial.document.original);
+      const rows = [];
+      for (const [kind, objects] of [
+        ["atom", input.atoms],
+        ["bond", input.bonds],
+      ]) {
+        view.setSelection(
+          { kind, semanticId: objects[0].id },
+          initial.scene.generation,
+        );
+        const pick = view.state.selection,
+          detail = view.inspectSelection(pick);
+        rows.push({
+          kind: detail.kind,
+          sameSemantic:
+            JSON.stringify(detail.semantic) === JSON.stringify(objects[0]),
+          exactDisplay: detail.depiction.id === pick.displayId,
+          original: JSON.stringify(detail.original) === source,
+          frozen: Object.isFrozen(detail) && Object.isFrozen(detail.semantic),
+          generation: detail.documentGeneration === initial.documentGeneration,
+        });
+      }
+      const pick = view.state.selection;
+      let rejected = 0;
+      for (const bad of [
+        null,
+        {},
+        { ...pick, instanceId: "foreign" },
+        { ...pick, documentId: "foreign" },
+        { ...pick, sceneGeneration: 0 },
+        { ...pick, depictionGeneration: "foreign" },
+        { ...pick, displayId: "absent" },
+        { ...pick, semanticId: "absent" },
+        { ...pick, extra: true },
+        { ...pick, context: { ...pick.context, structure: "foreign" } },
+      ]) {
+        try {
+          view.inspectSelection(bad);
+        } catch (e) {
+          if (e.code === "invalid-input") rejected++;
+        }
+      }
+      let getters = 0;
+      const unsafe = {};
+      Object.defineProperty(unsafe, "kind", {
+        get() {
+          getters++;
+          return "atom";
+        },
+        enumerable: true,
+      });
+      try {
+        view.inspectSelection(unsafe);
+      } catch {}
+      const failure = await view.replace({});
+      const failedPreserved =
+        failure.status === "failed" &&
+        view.inspectSelection(pick).kind === "bond" &&
+        view.state.accepted === initial;
+      await view.replace(input);
+      let stale = false;
+      try {
+        view.inspectSelection(pick);
+      } catch (e) {
+        stale = e.code === "invalid-input";
+      }
+      view.dispose();
+      let disposed = false;
+      try {
+        view.inspectSelection(pick);
+      } catch (e) {
+        disposed = e.code === "disposed";
+      }
+      return { rows, rejected, getters, failedPreserved, stale, disposed };
+    });
+    for (const row of result.rows)
+      for (const key of [
+        "sameSemantic",
+        "exactDisplay",
+        "original",
+        "frozen",
+        "generation",
+      ])
+        assert.equal(row[key], true, key);
+    assert.equal(result.rejected, 10);
+    assert.equal(result.getters, 0);
+    assert.equal(result.failedPreserved, true);
+    assert.equal(result.stale, true);
+    assert.equal(result.disposed, true);
+  }));

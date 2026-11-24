@@ -1,80 +1,139 @@
 # Sabueso source-linked molecular handoff
 
-Reviewed: 2026-11-23. Provider work is owned by
-[MolSysSketcher #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4);
+Reviewed: **2026-11-24**. The provider development example is ready for bounded
+consumer integration testing under
+[MolSysSketcher #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
 [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) owns the actual
-consumer journey. This is a current intake and delivery checklist, not a readiness
-announcement. The separate [dense-diagram increment](INTERACTION_LAYOUT_PROFILE.md)
-does not establish source-Card or Qt qualification.
+Card/Deck journey and researcher receiving. Both issues retain their remaining
+acceptance. The separate [dense-diagram work](INTERACTION_LAYOUT_PROFILE.md)
+does not qualify this molecular handoff.
 
-## First requested journey
+## Delivered boundary
 
-Open the retained BTS ligand declaration from a Card, explore its read-only 2D
-view, select an atom or bond, navigate to the exact retained structure source and
-return to the same reading. Activity, assay and publication remain original
-Sabueso knowledge, separate from calculated/prepared drawing data.
+The retained BTS declaration now has a reproducible preparation input, public
+ESM assets, a relocatable source-linked example and current native Qt receiving.
+Select an atom or bond, inspect its exact semantic/display correspondence, open
+the supplied original source and return to the same accepted drawing, selection
+and camera. Failed replacement preserves that accepted state.
 
-The provider request asks for an exact Forgejo commit, tag or reproducible private
-development artifact, the preparation entry point, an example input, supported
-local web assets, explicit atom/bond mappings and lifecycle/selection limits.
-A bounded private handoff need not wait for a public package release. It does
-not itself qualify public Conda distribution or dependency admission.
+The [runnable instructions](../examples/SOURCE_LINKED_MOLECULE.md) cover source
+preparation, staging, local serving and Qt receiving. The exact delivered commit
+and private artifact download are recorded on provider #4. The versioned
+[development ZIP](evidence/bts_handoff_20261124.zip) contains that example and its
+immutable manifests; [the receipt](evidence/bts_handoff_20261124.json) records
+payload hashes, native/runtime identities, selectors and limits. The archive is
+private development evidence, not a public release or built Conda package.
 
-## Inspected current evidence
+The source entry point is `devtools.rdkit_adapter.prepare_smiles(request)`, or:
 
-The consumer handoff was read from Sabueso commit
-`553ba6650264e6de562935f5f70aaf9d1c4ca89d`,
-[its maintained proposal](https://git.uibcdf.org/MolI/sabueso/src/commit/553ba6650264e6de562935f5f70aaf9d1c4ca89d/devguide/pending_proposals/interactive_2d_component_0160.md).
-The complete current provider issue inventory and repository comment inventory
-were read; consumer #124 and all nine comments were received. Later tracker
-changes require fresh inspection.
+```bash
+npm run build
+python -m devtools.rdkit_adapter examples/data/bts-request.json /tmp/new-bts-prepared.json
+node devtools/stage-molecular-example.mjs /tmp/new-bts-site /tmp/new-bts-prepared.json examples/data/bts-source.json /rcsb_chem_comp_descriptor/SMILES_stereo
+node /tmp/new-bts-site/server.mjs
+```
 
-Sabueso reports 27 actual QWebEngine checks against the earlier provider source
-`bda182df54091ebf0138695f22aed5ffeb4d3a5f`, loaded through an isolated private ESM
-artifact with twelve frozen synthetic RDKit preparations. This is consumer-owned
-historical evidence, not a new run by MolSysSketcher or current-head Qt receiving.
-It did not prepare the retained BTS declaration afresh, integrate the actual
-React Card workspace or establish Card/atom correspondence.
+The output contains `document` for `view.replace(prepared.document)` and native
+`reference` outputs for verification. The existing Python adapter uses the real
+ArgDigest, DepDigest and SMonitor boundaries; quantity verification belongs to
+PyUnitWizard when physical records are present. This depiction has no physical
+quantity. The adapter is source-development tooling, not an installed companion
+or a production preparation service. No sibling source or shared environment
+was changed.
 
-Recent #124 updates concern workspace reopening and target-resolution costs.
-The latest inspected update reports 104 selected offline and ten Qt checks at
-that consumer commit; source-linked 2D remains pending. Those consumer counts do
-not qualify the provider's molecular or interaction surfaces.
+The module is `assets/share/molsyssketcher/dist/index.js`, relative to the staged
+site; TypeScript declarations accompany it. The runtime manifest receives the
+existing draft Conda resource-prefix layout. The handoff manifest additionally
+identifies source, preparation, reference, binding, example and server files.
+The web runtime requires no external script, worker, CDN or WASM. The developer
+server verifies bounded, regular, in-tree assets before serving immutable bytes
+on a private capability-bearing loopback URL; it refuses foreign origins and
+write methods and cleans only its own access file. Application transport remains
+Sabueso-owned.
 
-| Requested boundary | Current provider evidence | Remaining receiving |
-| --- | --- | --- |
-| Supplied declaration preparation | [Source-development RDKit adapter](RDKIT_PROVIDER.md), `prepare_smiles(request)` and explicit two-path CLI; original input, provider/options and complete semantic/display atom/bond bijections retained | Actual BTS declaration/capture identity, admitted chemistry and explicit failures; supported host/preparation delivery profile |
-| Web module and assets | Public built ESM entry `dist/index.js`, types and private offline-consumer checks; molecular runtime has no external script/CDN/WASM requirement | Supported consumer URL/prefix manifest, exact asset identity and local-origin service integration |
-| Read-only exploration | `createMolecularSvgView`, pointer/keyboard selection, hover, zoom/pan/fit, resize and independent lifecycle have finite Chromium controls | Current artifact in actual QWebEngine and the BTS source/Back journey |
-| Selection correspondence | `ScenePick` supplies kind, semantic/display IDs, instance/document IDs, scene/depiction generations and exact molecular context | Bind those references to the retained Card revision, source capture and exact Deck occurrence; never infer by SMILES, order or coordinates |
-| Replacement and disposal | Failed replacement retains accepted state; stale events, reentry, independent instances and disposal are controlled | Actual consumer mount/reopen/replacement/disposal and source navigation under its host |
+## Exact input and caller context
 
-The Python adapter is unshipped development tooling, not an installed companion
-or authenticated preparation service. Existing executable examples are the
-molecular gallery and the frozen documents in `tests/data/rdkit-prepared.json`;
-they are reproducible controls, not a BTS example. The CLI output contains the
-prepared document plus native reference outputs; the renderer consumes its
-`document`. The public molecule type and scene/depiction mappings are documented
-in [the supplied-input profile](SUPPLIED_INPUT_PROFILE.md).
+The input preserves all 511 bytes of Sabueso's retained
+`temp_data/pdb_ccd/BTS.json`, SHA256
+`12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8`.
+The selected field is `/rcsb_chem_comp_descriptor/SMILES_stereo`, exactly:
 
-## Next bounded implementation priority
+```text
+c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O
+```
 
-1. Receive one exact retained BTS declaration through a documented provider
-   preparation boundary, retaining input/capture identity, native attribution,
-   semantic/display maps and explicit unsupported outcomes. Preserve the
-   accepted drawing if replacement preparation fails.
-2. Deliver a minimal local example and reproducible private artifact with exact
-   source/dependency identity, module/asset paths and a declared preparation
-   profile. Keep original source/Back and Card/Deck ownership with Sabueso.
-3. Exercise that same artifact/input in the real QWebEngine host, with selection
-   context, source/Back, resize, repeated replacement/disposal and independent
-   views. Qualify supported scope jointly with the consumer.
-4. Post the concrete readiness receipt on provider #4 for the Sabueso team.
-   Until that receiving passes, leave the issue open and distinguish progress
-   updates from readiness notifications.
+RDKit 2026.09.2 freshly prepares 17 atoms and 18 bonds, matching the frozen
+[example](../examples/data/README.md) exactly. Complete semantic/display atom and
+bond bijections, native origin properties, original text and provider/options
+are retained. Native verification reconstructs the graph from actual Qt DOM
+bond strokes and supplied atom identities, then compares the native chemical
+round trip. This is not general chemical-image recognition.
 
-This molecular handoff is the next priority before more dense-route polishing.
-Both primary views keep their independent acceptance. Interaction-domain
-receiving, persistence, exact mapped 2D/3D, public artifact qualification and
-production chemical editing retain their own staged work. No sibling source,
-shared environment, new chemistry detector or GitHub service is changed here.
+Staging requires the whole retained-source SHA256 to equal the prepared original
+source generation; matching SMILES alone cannot bind a different source capture.
+The raw payload lacks CCD atom definitions, acquisition time and a native
+record revision. Its SHA256 generation is an explicit caller integrity token.
+CCD atom-name and 3D correspondence remain unavailable; no equality of indices,
+SMILES, labels or coordinates supplies either mapping. Source-data credit goes
+to RCSB PDB/wwPDB CCD; the reviewed fixture notice records CC0-1.0.
+
+For this receiving, Sabueso's existing fixture client and Card builder created
+a native fixture-derived captured Card with networking blocked. Its exact pin,
+capture digest and SourceAssertion ID are retained opaquely in `binding.json`.
+The assertion's `subject_ref` identifies `pdb.ligand:BTS`, and its original
+`chem_comp` and descriptor fields were checked against the retained bytes.
+The Card capture itself was kept private and unchanged. This is a provider
+control over that captured Card, not a reopened product workspace or exact Deck
+occurrence. Sabueso must supply those original reading identities during product
+integration. Staging accepts that optional caller-owned context without decoding
+or inventing the Card codec.
+
+## Public selection inspection
+
+`view.inspectSelection(pick)` returns a `MolecularSelectionInspection` with the
+accepted original declaration, provider, document generation and discriminated
+atom/bond semantic and depiction records. It validates the exact current public
+`ScenePick`: instance/document identity, scene/depiction generation, molecular
+context and semantic/display pair. Returned records are immutable. Foreign,
+stale, unmapped, extra-field, executable and disposed inputs refuse explicitly.
+Failed replacement retains the accepted document and valid correspondence.
+The caller owns source navigation and its retained Card/reading revision.
+
+The first actual Qt run found that pointer hits included internal renderer
+fields while programmatic selection returned the declared public fields.
+`hitTestMolecularScene` now returns exactly the public event contract for both
+atoms and bonds. A public-module Node regression and actual pointer receiving
+cover the correction; the inspector keeps its strict correspondence checks.
+
+## Executed receiving and remaining consumer work
+
+The optional selector is:
+
+```bash
+node devtools/receive-molecular-example-qt.mjs /tmp/new-bts-site ../sabueso /tmp/new-bts-qt-evidence
+```
+
+It reuses Sabueso's existing committed Qt window and CDP/owned-process helpers,
+without copying or modifying its frontend/service. Current PySide6/QWebEngine
+6.11.2 (Chrome 140), Linux/Xvfb/software rendering receives actual BTS asset
+loading, mouse atom/bond picks, keyboard selection, source/Back, caller context,
+failed replacement, camera commands, resize, stale/disposed refusal, independent
+instances, themes, SVG export and native window capture. The receipt identifies
+the exact Qt module bytes and observed moving consumer checkout; unrelated
+consumer work was preserved. This is one finite molecular Qt profile. Interaction
+View/composition and broad host/OS receiving remain pending.
+
+The consumer thread was re-read through its 2026-11-24 BTS navigation update at
+`dddd54ff3c690c76b2b2620ff6606e1056a43fe6` (twelve comments at inspection).
+Its retained ligand/assay/publication navigation and measured activity remain
+original Sabueso knowledge, distinct from prepared drawing data. Earlier 27-check
+consumer Qt receiving at provider `bda182d` remains historical, not the current
+BTS result. Current provider checks and their actual counts belong to the receipt.
+
+Next, Sabueso should receive the exact development artifact in the actual React
+Card/Deck workspace, bind the retained Card/source and exact reading occurrence,
+and verify source/Back, reopen/replacement and disposal alongside the pinned
+reference. Request that concrete receiving on #4/#124. Provider #4 stays open
+pending consumer feedback. P4.2 is partial for this molecular Qt profile; P4.3,
+actual consumer product integration, remains todo. Neither primary-view gate,
+public Conda qualification, 2D/3D coordination nor production editing is complete.

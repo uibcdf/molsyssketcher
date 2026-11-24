@@ -1,0 +1,23 @@
+{
+  "smiles": "c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O",
+  "documentId": "bts-retained-smiles",
+  "source": {
+    "owner": "sabueso-retained-source",
+    "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+    "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+  },
+  "context": {
+    "molecule": {
+      "owner": "PDB-CCD",
+      "id": "BTS",
+      "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+    },
+    "chemicalState": "retained-SMILES_stereo",
+    "structure": "no-physical-structure",
+    "preparation": {
+      "owner": "molsyssketcher-rdkit",
+      "id": "bts-retained-smiles",
+      "generation": "1"
+    }
+  }
+}

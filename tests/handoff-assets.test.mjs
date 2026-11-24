@@ -1,0 +1,166 @@
+import assert from "node:assert/strict";
+import {
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import {
+  prepareSuppliedMolecule,
+  MolecularSvgView,
+  buildMolecularScene,
+  hitTestMolecularScene,
+} from "../dist/index.js";
+const root = resolve(import.meta.dirname, ".."),
+  source = join(root, "examples/data/bts-source.json"),
+  prepared = join(root, "examples/data/bts-prepared.json");
+const pointer = "/rcsb_chem_comp_descriptor/SMILES_stereo";
+const stage = (out, input = prepared, capture = source, path = pointer) =>
+  spawnSync(
+    process.execPath,
+    [
+      join(root, "devtools/stage-molecular-example.mjs"),
+      out,
+      input,
+      capture,
+      path,
+    ],
+    { encoding: "utf8", timeout: 30000 },
+  );
+
+test("BTS handoff binds the retained declaration to a complete mapped preparation and relocatable asset manifest", () => {
+  const temp = mkdtempSync(join(tmpdir(), "mss-handoff-"));
+  try {
+    const site = join(temp, "site"),
+      run = stage(site);
+    assert.equal(run.status, 0, run.stderr);
+    const original = readFileSync(source),
+      doc = prepareSuppliedMolecule(
+        JSON.parse(readFileSync(join(site, "document.json"))),
+      );
+    assert.equal(
+      typeof MolecularSvgView.prototype.inspectSelection,
+      "function",
+    );
+    assert.equal(doc.atoms.length, 17);
+    assert.equal(doc.bonds.length, 18);
+    assert.equal(
+      doc.original.data,
+      JSON.parse(original).rcsb_chem_comp_descriptor.SMILES_stereo,
+    );
+    assert.deepEqual(readFileSync(join(site, "source.json")), original);
+    const binding = JSON.parse(readFileSync(join(site, "binding.json")));
+    assert.equal(
+      binding.sourceSha256,
+      createHash("sha256").update(original).digest("hex"),
+    );
+    assert.deepEqual(binding.sourceReference, doc.original.source);
+    const manifest = JSON.parse(
+      readFileSync(join(site, "handoff-manifest.json")),
+    );
+    for (const f of manifest.files)
+      assert.equal(
+        createHash("sha256")
+          .update(readFileSync(join(site, f.path)))
+          .digest("hex"),
+        f.sha256,
+      );
+    assert.ok(manifest.files.some((f) => f.path === manifest.module));
+    assert.ok(
+      readFileSync(join(site, "app.mjs"), "utf8").includes(
+        "./assets/share/molsyssketcher/dist/index.js",
+      ),
+    );
+    assert.deepEqual(
+      doc.depiction.atoms.map((a) => a.atomId).sort(),
+      doc.atoms.map((a) => a.id).sort(),
+    );
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("mismatched source fields and existing destinations refuse without replacing accepted caller outputs", () => {
+  const temp = mkdtempSync(join(tmpdir(), "mss-handoff-refusal-"));
+  try {
+    for (const path of [
+      "/missing",
+      "/chem_comp/id",
+      "/__proto__/polluted",
+      "bad-pointer",
+      "/bad~3",
+    ]) {
+      const site = join(temp, "bad");
+      assert.notEqual(stage(site, prepared, source, path).status, 0);
+      assert.equal(existsSync(site), false);
+    }
+    const occupied = join(temp, "occupied");
+    writeFileSync(occupied, "preserve");
+    assert.notEqual(stage(occupied).status, 0);
+    assert.equal(readFileSync(occupied, "utf8"), "preserve");
+    const otherCapture = join(temp, "other-source.json");
+    const changed = JSON.parse(readFileSync(source));
+    changed.chem_comp.name = "A different retained record with the same SMILES";
+    writeFileSync(otherCapture, JSON.stringify(changed));
+    const refused = join(temp, "different-capture");
+    assert.notEqual(stage(refused, prepared, otherCapture).status, 0);
+    assert.equal(existsSync(refused), false);
+    const site = join(temp, "site");
+    assert.equal(stage(site).status, 0);
+    writeFileSync(join(site, "app.mjs"), "tampered");
+    const result = spawnSync(process.execPath, [join(site, "server.mjs")], {
+      encoding: "utf8",
+      timeout: 10000,
+    });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /digest mismatch/);
+    assert.ok(!result.stdout.includes('"ready":true'));
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("actual scene hits expose the declared ScenePick fields for atom and bond events", () => {
+  const document = JSON.parse(readFileSync(prepared)).document;
+  const scene = buildMolecularScene(
+    document,
+    (t, s) => ({ x: 0, y: -s, width: t.length * s * 0.5, height: s }),
+    { instanceId: "event-shape", generation: 1 },
+  );
+  const atom = scene.atoms[0],
+    bond = scene.bonds[0],
+    a = scene.atoms.find((a) => a.displayId === bond.atoms[0]),
+    b = scene.atoms.find((a) => a.displayId === bond.atoms[1]);
+  for (const [point, kind] of [
+    [atom.position, "atom"],
+    [
+      {
+        x: (a.position.x + b.position.x) / 2,
+        y: (a.position.y + b.position.y) / 2,
+      },
+      "bond",
+    ],
+  ]) {
+    const pick = hitTestMolecularScene(scene, point);
+    assert.equal(pick.kind, kind);
+    assert.deepEqual(
+      Object.keys(pick).sort(),
+      [
+        "kind",
+        "semanticId",
+        "displayId",
+        "instanceId",
+        "documentId",
+        "sceneGeneration",
+        "depictionGeneration",
+        "context",
+      ].sort(),
+    );
+  }
+});

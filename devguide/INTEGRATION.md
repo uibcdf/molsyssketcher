@@ -13,9 +13,10 @@ exact source/model/analysis generation and participant membership.
 
 Status: finite host-neutral molecular/interaction SVG APIs and an independent
 offline packed-module consumer are received locally. The broader contracts below
-remain targets: no Sabueso product journey, Qt host, current-model 3D pair or public
-installed-artifact profile has been qualified. See [CHECKPOINT.md](CHECKPOINT.md)
-for the current surfaces, evidence and maintainer-requested pause.
+remain targets: actual Sabueso product journeys, current-model 3D pairs and public
+installed-artifact profiles await qualification. One retained BTS development
+example now executes in Sabueso's existing Qt window; see
+[the handoff](SABUESO_HANDOFF.md) and [CHECKPOINT.md](CHECKPOINT.md) for exact scope.
 
 ## Host-neutral web surface
 
@@ -47,6 +48,15 @@ The first journey opens a source-linked small molecule, renders it, selects
 atoms/bonds, inspects a declared layer and returns to the original source.
 The original Card remains unchanged. A layer is visibly calculated or
 source-declared according to its actual provenance.
+
+The [source-linked BTS development handoff](SABUESO_HANDOFF.md) supplies an exact
+retained input, source-development preparation, complete semantic/display maps,
+relocatable ESM assets and a current QWebEngine example. Its
+`view.inspectSelection(pick)` resolves the accepted original declaration and
+mapped records only for the exact current context/generation. Sabueso supplies
+the immutable Card/source and exact reading occurrence as caller context and
+owns source/Back navigation. The example's fixture-derived Card binding is a
+provider control, not actual React Card/Deck product integration.
 
 Chemical editing later creates an explicit draft derived from a retained
 declaration. It must not overwrite the source Card or silently assert a new

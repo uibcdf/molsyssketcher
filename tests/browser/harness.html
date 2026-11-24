@@ -15,6 +15,9 @@
   <div id="c" class="host"></div>
   <script type="module">
     window.api = await import("/dist/index.js");
+    window.captureDrawing = (
+      await import("/devtools/svg-drawing.mjs")
+    ).captureMolecularDrawing;
     window.corpus = (
       await (await fetch("/tests/data/rdkit-prepared.json")).json()
     ).cases;

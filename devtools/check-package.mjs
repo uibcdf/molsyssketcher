@@ -162,6 +162,16 @@ surface.subscribeSelection((pick: ScenePick | null) => console.log(pick?.context
 surface.subscribeHover((pick: ScenePick | null) => console.log(pick?.context));
 surface.fit(); surface.zoomBy(2); surface.panBy(5, 10);
 surface.setSelection(null, 1);
+surface.subscribeSelection(selection => {
+  if (!selection) return;
+  const inspection = surface.inspectSelection(selection);
+  console.log(inspection.original.source, inspection.depiction.id);
+  // @ts-expect-error The original declaration remains read-only.
+  inspection.original.data = 'changed';
+  // @ts-expect-error The selected semantic identity remains read-only.
+  inspection.semantic.id = 'changed';
+  if (inspection.kind === 'bond') console.log(inspection.semantic.atoms);
+});
 if (surface.state.viewport) {
   // @ts-expect-error Camera state is read-only.
   surface.state.viewport.center.x = 2;
