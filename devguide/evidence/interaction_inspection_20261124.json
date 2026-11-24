@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "state": "passed",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/17",
+  "sourceBaseCommit": "ba40f870d25c3d18f728478cdd689d58fed0b27a",
+  "sourceIdentity": "The containing commit and closing Forgejo issue identify final delivery; source/runtime hashes below identify the received implementation.",
+  "sourceFilesSha256": {
+    "README.md": "e71397753c045c9906f6d212c3a6a3d960771c0546407d8e3e59f33aa60de3fc",
+    "devtools/check-package.mjs": "4c6209cf6b966d88f84956cea438ee8504ff4d7d09afc3f4c954ed2238aa572e",
+    "devtools/check_interaction_svg.py": "f611b9159ab19bc713c4f90d4487948489114bb41ea325d1f1ed409d2e8dbe3f",
+    "devtools/molsysmt_adapter/tests/test_diagrams.py": "708f8338dcab7e452ba3e8a59cd8a2576c990a4d50fc8d8a6ef0735c53e2f4e8",
+    "devtools/qt-example.mjs": "a6d4bb5fe02ff10e660d3c75404536606a582a840bc5c3e8af0a2d6152670b94",
+    "devtools/receive-interaction-example-qt.mjs": "525e024fd303e676a72e86e3e36f19f668c46eff65cd4f1c3b96229ca9d7e230",
+    "devtools/serve-staged-example.mjs": "ed3758b416cd8d02c9d21b8858a5f51ad4f8f6ff69d2946f31f2e0ebec171671",
+    "devtools/stage-interaction-example.mjs": "ac89f16a0c4e81fff8dfa1dd5c944aa0afdcff0bbcd27a6461209fc5405735cb",
+    "devtools/staged-example.mjs": "f4c1224d77d9fd285a3f968f442b87a1d7e266fe4e3256e145275b7fb8a9c5c3",
+    "examples/interaction-gallery.html": "0d2f28f39de4b6915087e70e69f22840a562bfa55f5489a44d718fd590b7660a",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+    "src/controller.ts": "7622c23435251ba98903fa3f367226589d5dd3f7cf1f1584c412bc30eeee8827",
+    "src/diagnostics.ts": "9f1d1553218f1f847dceb85b1b61d60c04f4fc387619bac2bcbd632c83ffddcf",
+    "src/documents.ts": "1ec79de4111a133d0aa0ed536c8c5c2e344fc3950b454db62e0b51b4f05458b3",
+    "src/geometry.ts": "e677bcc477e98fd9d7bfac6ca83492f9b755d00d6ac25c3f204c84b573d7d870",
+    "src/index.ts": "b3657d93ddc41aa41a385a748e2d8351c53ee3bb894b5bbf9a655f4149c86116",
+    "src/interaction-diagram.ts": "b8f22f70fcfb780aea687ef34be1822d7d8ec5f5bf28caaac4167be9593299d6",
+    "src/interaction-filter.ts": "e8769f4433e2000f3a9839aa8a3d4d24d49fae6673be13a5607c2c1dfbf6699c",
+    "src/interaction-inspection.ts": "4d4482eacbac9124d6f290c2c35557f8283aa52142b2ba9a048024915a93585e",
+    "src/interaction-layout.ts": "bed0769d32d41cb92e8f1d20a26f340ae8510ae516cc6067cd8798df6edfbe05",
+    "src/interaction-page.ts": "40c9524a3a0f8c094b08b9351b6e34b0beeab67e0e4a64035ae30a0e4ce6df74",
+    "src/interaction-presentation.ts": "3c8a89b48567344c41ecc91039774029395a83d7b36432eedd0d63eac682ae5b",
+    "src/interaction-routing.ts": "f50e3c5a2f6eb64e0d7fcc5fdf76d5c6dec57f3d028fcaca22b63a5ef5832917",
+    "src/interaction-scene.ts": "9960431750ee456bd8581ea3cef79825635c6095d56bf43a6791016e110cb192",
+    "src/interaction-snapshot.ts": "7c489a0f72ab61abe95fc1dca8f1241fb224d5712c08837aa4798f84f0e3a1d8",
+    "src/interaction-svg.ts": "1c627fd6a40a5e31d58ad77d85784975ab383df667792a2a1add86082f5ef110",
+    "src/interaction-topology.ts": "aa4cddf4540b7341e1dc73f4a73c033e5389c69cf09ced1c153dc76410344c26",
+    "src/interaction-view.ts": "22c8e794e17266cfd5877c5720e9677cfcc7f245fbe856d744d1791434545443",
+    "src/json.ts": "2cc5303eac2ea0a2d2d537ee879d4bb346e07d4b4c9fa86285a4528397bdc187",
+    "src/scene.ts": "032548957c8f513240ebed302c0fbc97e97272ecda614bc1fff58de38f67db7a",
+    "src/svg-navigation.ts": "f088eb10837e1ce7a989a8930b90cefe23f7b845b7c41d458e2928c21112b297",
+    "src/svg.ts": "57ca1fea61d895bf5c535b60e38fe28a3ed5fb484095746b5beabafe0de22586",
+    "src/types.ts": "0868e184fa1b9bcf407ca43f131ced2e1990011eba7b07d3ca63f34bd84a4710",
+    "src/view.ts": "a7b030965ceba27db2e47a189264b8706ce0c0350b69dc323899ae414b2055a2",
+    "src/viewport.ts": "22e00ae90d1fd9ee6f5ba71915eff6b97dac0995da9f47c5903d5487e2a75438",
+    "tests/browser/interactions.browser.mjs": "242bd48d1724178ffbf67181caea29faafa02b437392b012f33115ab1ebb0d59",
+    "tests/interaction-filter.test.mjs": "21c58a15820c0a9b6b98d43cd171f4e688924464bafa3c938e65a9e5a535540f",
+    "tests/interaction-snapshot.test.mjs": "6c0c2e2a5098c6f79615b0dcb2d10b4a6017097e0a419d140f5c799500b04f44"
+  },
+  "scope": "Whole retained-observation display filtering in both diagram modes, explicit source/visible inspection, SVG/JSON figure context/legend and filtered snapshot reopen. Complete ordered native participants, retained topology, source coverage/partial page, exact bindings/images and opaque physical records remain unchanged.",
+  "snapshotCompatibility": {
+    "schema1": "Exact original seven fields; export remains schema 1 for null filter and reopening explicitly resets to all retained.",
+    "schema2": "Required filter for an explicit exact native occurrence-index set, including empty/full sets; older readers do not support schema 2.",
+    "excluded": "Live identities, selection, theme, camera, credentials and host storage remain outside snapshots."
+  },
+  "toolchain": {
+    "environment": "MolI_dev@3.14",
+    "nodeActual": "24.22.3",
+    "nodeDeclaredPin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "dependencies": "npm ci --offline --ignore-scripts using an owned copy of the existing offline cache: 4 packages, no network install, solve, provider rebuild, shared prefix or sibling-source edit. Actual Node patch differs from the declared pin; no claim of a run on the unavailable declared patch."
+  },
+  "nativeProvider": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "checks": [
+    {
+      "command": "npm ci --offline --ignore-scripts --cache OWNED_CACHE",
+      "exitCode": 0,
+      "packages": 4
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "coreTests": 83,
+      "internalTests": 6,
+      "documents": 48,
+      "microsteps": 69
+    },
+    {
+      "command": "node --test --test-isolation=none tests/interaction-filter.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "scope": "Public module semantic/immutable/identity/filter/pin/inspection and snapshot controls; supplied/synthetic contracts, not detector qualification"
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/interactions.browser.mjs",
+      "exitCode": 0,
+      "tests": 24,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Both modes, real checkbox/sidecar/Save/Open, native role/chemical picking, camera/failure/lifetime and 130 DOM fragment drawings"
+    },
+    {
+      "command": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py",
+      "exitCode": 0,
+      "tests": 5,
+      "scope": "Fresh native mapped composition, exact roles/criteria/opaque units, schema transfer and native offset-1 partial page after filtering"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/browser/drawings.json",
+      "exitCode": 0,
+      "drawings": 130,
+      "presentations": [
+        "baseline",
+        "pinned",
+        "restored",
+        "reopened",
+        "filtered"
+      ]
+    },
+    {
+      "command": "node devtools/receive-interaction-example-qt.mjs OWNED_SITE ../sabueso NEW_OUTPUT",
+      "exitCode": 0,
+      "checks": 84,
+      "sources": 9,
+      "scope": "Existing committed QWebEngine development window; real mouse filter input, source/role/quantity retention, filtered reopen, SVG/inspection equality, camera/native picking, independent disposal and owned cleanup"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/qt/drawings.json qt-navigation",
+      "exitCode": 0,
+      "drawings": 26
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/qt/filtered-drawings.json qt-filter",
+      "exitCode": 0,
+      "drawings": 26
+    },
+    {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 51,
+      "integrity": "sha512-MIRaFV+S+a2e24+2UcgxDQCamFgewZOwSEBicRzWyv+NHw6ibbdw/TrJrT5Uihr0yux8bZg+oQgQHn+EoTsasA==",
+      "scope": "Independent offline installed ESM and readonly declaration receiving for filter, inspection and snapshot union"
+    },
+    {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 51,
+      "scope": "Draft asset-prefix identity/import/relocation; no actual Conda archive built/installed"
+    },
+    {
+      "command": "ruff check .",
+      "exitCode": 0
+    },
+    {
+      "command": "ruff format --check .",
+      "exitCode": 0,
+      "files": 88
+    }
+  ],
+  "qt": {
+    "receipt": {
+      "schemaVersion": 1,
+      "scope": "Both finite Interaction View modes and shared camera/lifecycle in the existing Sabueso QWebEngine window; no actual complex/interface Card workspace, 3D, public artifact or complete primary-view qualification",
+      "hostHead": "6e504683a91d60ffa44ea65b7bcac61cfc1eccb5",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [
+        " M devguide/CHECKPOINT.md",
+        " M devguide/DECISIONS.md",
+        " M devguide/pending_proposals/interactive_implementation_0160.md",
+        " M devguide/pending_proposals/interactive_workspace_cost_0160.md"
+      ],
+      "manifestSha256": "87b3dbe3b0f741c4fe46b98768a42e8e23cb309a9a67233487c9802f1b2ec771",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "rings-parallel-ligand-centered/actual_wheel_and_source": true,
+        "rings-parallel-ligand-centered/actual_native_role_pick": true,
+        "rings-parallel-ligand-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-ligand-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-ligand-centered/actual_chemical_pick": true,
+        "rings-parallel-ligand-centered/failure_and_snapshot_lifetime": true,
+        "rings-parallel-ligand-centered/actual_filter_empty_and_retained_source": true,
+        "rings-parallel-ligand-centered/actual_whole_native_observation_checkbox": true,
+        "rings-parallel-ligand-centered/filtered_snapshot_and_figure_context": true,
+        "rings-parallel-interface-centered/actual_wheel_and_source": true,
+        "rings-parallel-interface-centered/actual_native_role_pick": true,
+        "rings-parallel-interface-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-interface-centered/actual_chemical_pick": true,
+        "rings-parallel-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-parallel-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-parallel-interface-centered/actual_whole_native_observation_checkbox": true,
+        "rings-parallel-interface-centered/filtered_snapshot_and_figure_context": true,
+        "rings-edge-interface-centered/actual_wheel_and_source": true,
+        "rings-edge-interface-centered/actual_native_role_pick": true,
+        "rings-edge-interface-centered/actual_drag_preserves_selection": true,
+        "rings-edge-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-edge-interface-centered/actual_chemical_pick": true,
+        "rings-edge-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-edge-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-edge-interface-centered/actual_whole_native_observation_checkbox": true,
+        "rings-edge-interface-centered/filtered_snapshot_and_figure_context": true,
+        "rings-empty-interface-centered/actual_wheel_and_source": true,
+        "rings-empty-interface-centered/actual_chemical_pick": true,
+        "rings-empty-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-empty-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-empty-interface-centered/filtered_snapshot_and_figure_context": true,
+        "hydrogen-bonds-interface-centered/actual_wheel_and_source": true,
+        "hydrogen-bonds-interface-centered/actual_native_role_pick": true,
+        "hydrogen-bonds-interface-centered/actual_drag_preserves_selection": true,
+        "hydrogen-bonds-interface-centered/actual_keyboard_role_and_fit": true,
+        "hydrogen-bonds-interface-centered/actual_chemical_pick": true,
+        "hydrogen-bonds-interface-centered/failure_and_snapshot_lifetime": true,
+        "hydrogen-bonds-interface-centered/actual_filter_empty_and_retained_source": true,
+        "hydrogen-bonds-interface-centered/actual_whole_native_observation_checkbox": true,
+        "hydrogen-bonds-interface-centered/filtered_snapshot_and_figure_context": true,
+        "one-water-interface-centered/actual_wheel_and_source": true,
+        "one-water-interface-centered/actual_native_role_pick": true,
+        "one-water-interface-centered/actual_drag_preserves_selection": true,
+        "one-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "one-water-interface-centered/actual_chemical_pick": true,
+        "one-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "one-water-interface-centered/actual_filter_empty_and_retained_source": true,
+        "one-water-interface-centered/actual_whole_native_observation_checkbox": true,
+        "one-water-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-interface-centered/actual_wheel_and_source": true,
+        "two-water-interface-centered/actual_native_role_pick": true,
+        "two-water-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-interface-centered/actual_chemical_pick": true,
+        "two-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-reverse-interface-centered/actual_wheel_and_source": true,
+        "two-water-reverse-interface-centered/actual_native_role_pick": true,
+        "two-water-reverse-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-reverse-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-reverse-interface-centered/actual_chemical_pick": true,
+        "two-water-reverse-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-reverse-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-reverse-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-reverse-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-periodic-interface-centered/actual_wheel_and_source": true,
+        "two-water-periodic-interface-centered/actual_native_role_pick": true,
+        "two-water-periodic-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-periodic-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-periodic-interface-centered/actual_chemical_pick": true,
+        "two-water-periodic-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-periodic-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-periodic-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-periodic-interface-centered/filtered_snapshot_and_figure_context": true,
+        "independent_disposal": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "progress": "independent lifecycle and native capture",
+      "nativeCases": [
+        {
+          "id": "rings-parallel-ligand-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-parallel-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-edge-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-empty-interface-centered",
+          "roles": 0,
+          "fragments": 2
+        },
+        {
+          "id": "hydrogen-bonds-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "one-water-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "two-water-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-reverse-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-periodic-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        }
+      ],
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "stagedManifestSha256": "87b3dbe3b0f741c4fe46b98768a42e8e23cb309a9a67233487c9802f1b2ec771",
+    "runtimeCodeAndDeclarationFiles": 48,
+    "currentBuiltModuleBytesMatch": true,
+    "runtimeFiles": [
+      {
+        "path": "dist/controller.d.ts",
+        "sha256": "9680345429594fa6fd548cc2106cbcfce220d3ff41ff5bc0b3d28586095b4757"
+      },
+      {
+        "path": "dist/controller.js",
+        "sha256": "fb590639f6f897772ddb1d84c177a1ffc5b8468d03914921538445c42df99fce"
+      },
+      {
+        "path": "dist/diagnostics.d.ts",
+        "sha256": "333029f60bea3fa69d4082327aa075065658637aa91d6f14f4f2feac2ff4569b"
+      },
+      {
+        "path": "dist/diagnostics.js",
+        "sha256": "86d3e739e11068a2531ba2414ff0426fb9c94baf04b6e7264f3cd48d03e0dae0"
+      },
+      {
+        "path": "dist/documents.d.ts",
+        "sha256": "6762c739df74357fd7e26d80bbfd9f6dd12767ac192b27afea46c76afc4f60cd"
+      },
+      {
+        "path": "dist/documents.js",
+        "sha256": "90c52682c5d0420eb78774cba580582805c3a02266be41b303ec49e23bbccb06"
+      },
+      {
+        "path": "dist/geometry.d.ts",
+        "sha256": "293ac94b702c5aff5a82b5f0ac760fe79c675a0cad402f5566bb1141fe6985c7"
+      },
+      {
+        "path": "dist/geometry.js",
+        "sha256": "a0b066b36024ab81250f05973084698619f12747b9479f0481b7015a6c37d5a6"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "bfaf1d1b912cd740bf80483bdcfb5b4fec6d32e3af4a850d3a2bd83efa703479"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "5659696a1691305fee454402de7bad506a4dd4b89640666281c999bca7fc63b2"
+      },
+      {
+        "path": "dist/interaction-diagram.d.ts",
+        "sha256": "45b798c9427c0758e0784a25a13cce181088fb156099d13dfaeccd6beeef85f9"
+      },
+      {
+        "path": "dist/interaction-diagram.js",
+        "sha256": "6b0ae6c64578888ed3774fa5174a97cb2a60393819d1769d3efdfdc244ff2e47"
+      },
+      {
+        "path": "dist/interaction-filter.d.ts",
+        "sha256": "f26b1ee94945c177860c7c892e9927d814a21bef9963e9132830cfcb0966743f"
+      },
+      {
+        "path": "dist/interaction-filter.js",
+        "sha256": "78699e17d7a28aefc452a40b0fcfb0d2cefae5771bc9f2e98256bc0208e5ee13"
+      },
+      {
+        "path": "dist/interaction-inspection.d.ts",
+        "sha256": "76ecb2936103588b88c24d5d959391c86e5c0aaff4af82ed0f525a028f1fc33d"
+      },
+      {
+        "path": "dist/interaction-inspection.js",
+        "sha256": "32f2de492f8121274a1d8dc8caa9da0a65d4b1485d9df5c5d389b97402957e54"
+      },
+      {
+        "path": "dist/interaction-layout.d.ts",
+        "sha256": "e221609763f15080a116d6d841e37caf078b174e259f4bcea6e3b3f06b6d6964"
+      },
+      {
+        "path": "dist/interaction-layout.js",
+        "sha256": "745faa6e8aa8c9acd79d7b573b1b32c75e82b8bcb1ed8178426109674102b9c7"
+      },
+      {
+        "path": "dist/interaction-page.d.ts",
+        "sha256": "4352997817c4df027542480ead39cb2eba0693c8a2bf932b35860b4b57674b44"
+      },
+      {
+        "path": "dist/interaction-page.js",
+        "sha256": "7cd807a2f4778171345aa01b3adc2bf9c662e8e75a28c4873db6c69ff470fd6c"
+      },
+      {
+        "path": "dist/interaction-presentation.d.ts",
+        "sha256": "db605be6649e38949510c1d1682a3d0dbd98457925e376aeef658b89aaefe083"
+      },
+      {
+        "path": "dist/interaction-presentation.js",
+        "sha256": "3fe0fa193ac92b73413af0a30ae4e9a9bd9997bcc26e745da7d8824d91f732a5"
+      },
+      {
+        "path": "dist/interaction-routing.d.ts",
+        "sha256": "c66490589d9ad2470262c47622f1683a9bb7e0c386ebd8e1bfbc32930939d321"
+      },
+      {
+        "path": "dist/interaction-routing.js",
+        "sha256": "6fed05e19e62df1bab08c61ca45f41ce9d6d69cfb35cc9597ee8b16cb88e0772"
+      },
+      {
+        "path": "dist/interaction-scene.d.ts",
+        "sha256": "99fb6936c1df01e5a5c335146224c655a602b9e26050800fd6f4a402b4d77d5d"
+      },
+      {
+        "path": "dist/interaction-scene.js",
+        "sha256": "ded1af2bb294b5a433996a3ed987e0905c50f298c451acfbf05e8097ea8f919e"
+      },
+      {
+        "path": "dist/interaction-snapshot.d.ts",
+        "sha256": "5e706233b8b8daea65db6299f2928eb44beb04e33dda60db84cdba12d2bcd1db"
+      },
+      {
+        "path": "dist/interaction-snapshot.js",
+        "sha256": "0a6cbd50a3b3abda014729ad75bef09188330a195a1c29ac7a065b3a2fbf38bd"
+      },
+      {
+        "path": "dist/interaction-svg.d.ts",
+        "sha256": "041f7d4b73b5479441778c6e7ee677427ddbcfea0bdc2f85f61b2c0336808080"
+      },
+      {
+        "path": "dist/interaction-svg.js",
+        "sha256": "72e8d2c81a1c96237ad590f1c72927ca08d565eb66647e7cc543d3fc6c946102"
+      },
+      {
+        "path": "dist/interaction-topology.d.ts",
+        "sha256": "79069efd25e9a2c6eb7649aec28d6ee00f938621981731431a487b4d3b2f4fb9"
+      },
+      {
+        "path": "dist/interaction-topology.js",
+        "sha256": "6148353a73953e1ae6789f62f36dda9220957a92c9156212626f985b6a579fa3"
+      },
+      {
+        "path": "dist/interaction-view.d.ts",
+        "sha256": "fefb1e52b52fa4ccae087a9ef6a89eacfdd42740b2610d609939b25b764f3cf5"
+      },
+      {
+        "path": "dist/interaction-view.js",
+        "sha256": "64545a0a1c287467e71701432fb3184bb2f72b331e59361f1c347f3a25430fb0"
+      },
+      {
+        "path": "dist/json.d.ts",
+        "sha256": "67f40f24a2d351710da1822d797af7fd85149f7424cd5b47404c5fdaf25a099b"
+      },
+      {
+        "path": "dist/json.js",
+        "sha256": "df19caccc830252a9afbca940ed732c77628bd97a394a005c20e604841901ba7"
+      },
+      {
+        "path": "dist/scene.d.ts",
+        "sha256": "ae611666895a96d9660fbba365d096855cdefc71a9b421f42fc8d3d5c4ea5cfb"
+      },
+      {
+        "path": "dist/scene.js",
+        "sha256": "7fc217ef1bdd4915f2a41dffbbc8c19be815606c2b3c70fefdd9d907d5dc1243"
+      },
+      {
+        "path": "dist/svg-navigation.d.ts",
+        "sha256": "320e2e12a67024f515b1a661c9b0f701b494531443e9431b1fecca86b2dd3324"
+      },
+      {
+        "path": "dist/svg-navigation.js",
+        "sha256": "6685717b3c1e866f356e68a5be6ade95583ff0df58f56335e1dea4356b99337e"
+      },
+      {
+        "path": "dist/svg.d.ts",
+        "sha256": "ff35076a8774c853d12df39dcf150d8c21731fc6f0482d2d985014260764e4fa"
+      },
+      {
+        "path": "dist/svg.js",
+        "sha256": "9723753767dada4690a2f58620f966a33562156b31e7929e57e279602fead865"
+      },
+      {
+        "path": "dist/types.d.ts",
+        "sha256": "65461a0dfeb5be291340901fe11cb307080023f3a0e237d4208d62b18a01c56d"
+      },
+      {
+        "path": "dist/types.js",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      {
+        "path": "dist/view.d.ts",
+        "sha256": "f4fcac0f48f3238a507b720d4ff8e5f36fe8b3789c5e29648c7d8540f726458e"
+      },
+      {
+        "path": "dist/view.js",
+        "sha256": "45660c22e0366c0fde86d4eb6169544633202d211648296268745ca0fcd82bf9"
+      },
+      {
+        "path": "dist/viewport.d.ts",
+        "sha256": "80bd14b85904086aa3bb25972f469b32eda2e226b786f7fd21e37f7c295b5917"
+      },
+      {
+        "path": "dist/viewport.js",
+        "sha256": "5c6c227ee36d0860893cd33ad22df57f24838b91406bcf2f48cfaf56b1c939f3"
+      }
+    ],
+    "assetScope": "Exact staged manifest was received by Qt. Its README is the staging-time snapshot before final documentation edits; all staged runtime/declaration bytes match the current build. The private package/prefix checks receive their separate actual artifacts. No actual interaction-complex Card/Deck integration is inferred."
+  },
+  "evidence": {
+    "path": "devguide/evidence/interaction_inspection_20261124.zip",
+    "bytes": 479294,
+    "sha256": "bd45cb16665821b97dfcace29e9a7583c217f9f43b0b382b358d1a59cf7b7c5f",
+    "members": 94,
+    "payloads": 93,
+    "independentRestore": "All CRCs, members and payload SHA256s verified in a new directory. Frozen actual Qt staging and selected browser/Qt drawings, inspection, image, logs and resource/native records survive scratch deletion. No private loopback capability or credential file is archived."
+  },
+  "resources": {
+    "initial": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory": {
+        "MemAvailable": "52776248 kB"
+      },
+      "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16911984\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16597947\n",
+      "scratchFreeBytes": 23009792000,
+      "workload": "Serial existing finite native/browser/Qt/profile controls; one allowed CPU, native/UV/V8 pools1, Node heap512MiB, timeout180s/grace5s; estimated family RAM under1GiB Node/native or1.5GiB browser/Qt, scratch under200MiB.",
+      "missingProtection": "No discovered reservation, task cgroup or aggregate family RAM enforcement; affinity is not reservation. Finite bounded workloads only."
+    },
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "measuredCommands": {
+      "native": {
+        "elapsed": "0:07.02",
+        "maximumResidentSetKiB": 218152,
+        "exitCode": 0
+      },
+      "browser": {
+        "elapsed": "0:36.61",
+        "maximumResidentSetKiB": 250376,
+        "exitCode": 0
+      },
+      "qt": {
+        "elapsed": "0:22.40",
+        "maximumResidentSetKiB": 490396,
+        "exitCode": 0
+      },
+      "check": {
+        "elapsed": "0:36.89",
+        "maximumResidentSetKiB": 315400,
+        "exitCode": 0
+      },
+      "package": {
+        "elapsed": "0:11.22",
+        "maximumResidentSetKiB": 321104,
+        "exitCode": 0
+      },
+      "conda": {
+        "elapsed": "0:06.44",
+        "maximumResidentSetKiB": 318340,
+        "exitCode": 0
+      }
+    },
+    "measurementLimit": "GNU time RSS is a process/child high-water observation, not simultaneous aggregate family RSS. Affinity is not reservation. No task cgroup or aggregate family RAM enforcement was discovered; finite material jobs ran serially.",
+    "finalMemoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16952889\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16637280",
+    "cleanup": "Qt receipt confirms owned direct processes terminated; browser/server hooks awaited. Package/prefix tools removed their own temporary consumers. Useful task scratch retained; shared environments and unrelated processes/work preserved."
+  },
+  "resolvedAttempts": [
+    {
+      "scope": "Browser launch configuration",
+      "state": "resolved",
+      "cause": "Default Playwright cache absent; no browser controls executed in that attempt. Reran successfully using the already provisioned /usr/bin/google-chrome from RESUMING.md."
+    },
+    {
+      "scope": "First npm run check",
+      "state": "resolved",
+      "cause": "New browser selector needed Prettier formatting; corrected and full check passed."
+    },
+    {
+      "scope": "First offline packed consumer",
+      "state": "resolved",
+      "cause": "Sandbox blocked nested npm with EPERM before packing. Reran the same bounded offline command with granted escalation; all runtime/declaration checks passed."
+    }
+  ],
+  "workspace": "Bounded suite_status --no-fetch observes expected own dirty-worktree attention (exit 1) and all five selected provider/SDK siblings current/clean. This is a local observation, not a remote refresh. Qt separately preserves the unrelated Sabueso work listed in its receipt.",
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub contact, account probe or mirror. Historical recovery remains paused.",
+    "release": "No public package/tag/release or Conda archive publication.",
+    "hostedCI": "Not executed or claimed; original/public artifact acceptance remains separate under Forgejo #1."
+  },
+  "ledger": {
+    "microsteps": 69,
+    "done": 7,
+    "partial": 34,
+    "todo": 28,
+    "change": "I3.5 todo to partial; I2.6/I3.4/P4.2 and both primary-view gates retain their remaining acceptance."
+  },
+  "remaining": [
+    "Method/type convenience filters, numerical/quantitative inspection and full accessibility",
+    "Real complex/interface source and actual consumer workspace receiving",
+    "Scientific/researcher publication-layout/reproducibility acceptance and measured dense/performance budgets",
+    "Frame/aggregate, comparison, exact current-model 2D/3D and joint host composition",
+    "Broader snapshot/renderer migrations, actual host storage and installed public Conda artifact qualification",
+    "Production chemical editing remains P6"
+  ]
+}

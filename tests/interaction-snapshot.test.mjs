@@ -103,7 +103,7 @@ test("saved diagrams refuse unknown schema, routing, physical coordinates, trans
   const initial = snapshot(baseline());
   for (const mutate of [
     (s) => {
-      s.schemaVersion = 2;
+      s.schemaVersion = 3;
     },
     (s) => {
       s.routingAlgorithm = "future-router@1";

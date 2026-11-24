@@ -95,7 +95,7 @@ const node=findInteractionParticipantNode(topology,participantKey);
 assert.equal(inspectInteractionTopology(topology,node.id).memberships.length,2);
 assert.equal(topology.observations[0].participants.length,9);
 assert.equal(typeof createInteractionSvgView,'function');
-const {prepareInteractionDiagramSnapshot}=await import('@uibcdf/molsyssketcher');
+const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram}=await import('@uibcdf/molsyssketcher');
 const diagramScene=buildInteractionDiagramScene(prepareInteractionDiagram(${JSON.stringify(diagramInput)}),
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
 assert.equal(diagramScene.fragments.length,2);
@@ -121,6 +121,16 @@ const saved=prepareInteractionDiagramSnapshot({schemaVersion:1,kind:'interaction
 const received=prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved)));
 assert.deepEqual(received.document,diagramScene.document);
 assert.deepEqual(received.presentation,{collapsedParents:[1]});
+const filtered=buildInteractionDiagramScene(diagramScene.document,(t,s)=>({x:0,y:-s,width:t.length*s*.55,height:s}),
+ {instanceId:'installed-filter',generation:1},[],{collapsedParents:[]},{occurrenceIndices:[]});
+assert.equal(filtered.observations.length,0);
+assert.deepEqual(filtered.document,diagramScene.document);
+const filterSaved=prepareInteractionDiagramSnapshot({...saved,schemaVersion:2,filter:filtered.filter});
+assert.deepEqual(filterSaved.filter,{occurrenceIndices:[]});
+const inspection=inspectInteractionDiagram(filtered);
+assert.equal(inspection.display.status,'filtered-empty');
+assert.equal(inspection.display.retainedCount,1);
+assert.deepEqual(inspection.quantities.records,diagramScene.document.page.native.quantityRecords);
 molecular.dispose(); diagram.dispose();
 assert.equal(molecular.state.accepted, null);
 `,
@@ -132,7 +142,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -147,6 +157,18 @@ savedDiagram.document.page.analysis.generation='changed';
 savedDiagram.pins.push({kind:'parent',parentIndex:1,position:{x:0,y:0}});
 // @ts-expect-error Saved detail is immutable too.
 savedDiagram.presentation.collapsedParents.push(1);
+diagramView.setFilter({occurrenceIndices:[]},1);
+const inspection=diagramView.inspect();
+// @ts-expect-error Figure context observations are immutable.
+inspection.observations[0].participants.pop();
+// @ts-expect-error Visible occurrence indices are immutable.
+inspection.display.visibleOccurrenceIndices.push(1);
+// @ts-expect-error Opaque quantities are immutable too.
+inspection.quantities.records.changed = null;
+if (savedDiagram.schemaVersion===2) {
+  // @ts-expect-error Schema-2 filter indices are immutable.
+  savedDiagram.filter.occurrenceIndices?.push(1);
+}
 diagramView.subscribeSelection(pick=>console.log(pick?.kind));
 diagramView.setLayoutPins([{kind:'parent',parentIndex:1,position:{x:500,y:0}}],1);
 diagramView.setPresentation({collapsedParents:[1]},1);

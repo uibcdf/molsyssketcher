@@ -177,3 +177,17 @@ current requirements, available provider evidence and next bounded delivery;
 [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) retains consumer
 implementation/source navigation. A historical recovery or dense-diagram
 milestone does not close this readiness request.
+
+## Current product continuation — 2026-11-24
+
+The dated intake above precedes the actual BTS consumer receiving. The bounded
+[handoff #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) is now closed on
+Sabueso's exact Card/Deck receipt, with broader acceptance still owned by
+[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124). Historical
+[recovery #6](https://git.uibcdf.org/MolI/molsyssketcher/issues/6) remains open and
+separate. [Snapshots #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15) and
+[shared navigation #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) have
+their own closed finite profiles. The next bounded
+[filter/figure-context #17](https://git.uibcdf.org/MolI/molsyssketcher/issues/17)
+owns [the inspection profile](INTERACTION_INSPECTION_PROFILE.md). These milestones
+do not close admission #1, the broader primary-view gates or historical recovery.

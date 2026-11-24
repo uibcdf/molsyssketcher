@@ -42,6 +42,9 @@ import type { DiagramRoutingQuality } from "./interaction-routing.js";
 import { prepareDiagramPresentation } from "./interaction-presentation.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 
+import { prepareDiagramFilter } from "./interaction-filter.js";
+import type { InteractionDiagramFilter } from "./interaction-filter.js";
+
 export interface DiagramText {
   readonly text: string;
   readonly x: number;
@@ -98,6 +101,7 @@ export interface InteractionDiagramScene {
   readonly layout: "fixed-fragments-lanes@1";
   readonly pins: readonly InteractionDiagramPin[];
   readonly presentation: InteractionDiagramPresentation;
+  readonly filter: InteractionDiagramFilter;
   readonly routing: typeof DIAGRAM_ROUTING;
   readonly routeQuality: DiagramRoutingQuality;
 }
@@ -113,6 +117,7 @@ export type InteractionDiagramPick =
       readonly analysis: InteractionTopologyPick["analysis"];
       readonly structureIndex: number;
       readonly memberships: readonly InteractionMembership[];
+      readonly visibleMemberships: readonly InteractionMembership[];
     }
   | {
       readonly kind: "molecular";
@@ -121,6 +126,7 @@ export type InteractionDiagramPick =
       readonly molecular: ScenePick;
       readonly context: InteractionTopologyPick["parents"];
       readonly memberships: readonly InteractionMembership[];
+      readonly visibleMemberships: readonly InteractionMembership[];
     }
   | {
       readonly kind: "participant" | "observation" | "group";
@@ -128,6 +134,7 @@ export type InteractionDiagramPick =
       readonly visualId: string;
       readonly native: InteractionTopologyPick;
       readonly member: InteractionMembership | null;
+      readonly visibleMemberships: readonly InteractionMembership[];
     };
 
 const NAMES: Readonly<Record<string, string>> = {
@@ -167,6 +174,7 @@ export function buildInteractionDiagramScene(
   options: SceneOptions,
   layoutPins: readonly InteractionDiagramPin[] = [],
   detail: InteractionDiagramPresentation = { collapsedParents: [] },
+  display: InteractionDiagramFilter = { occurrenceIndices: null },
 ): InteractionDiagramScene {
   const settings = snapshotJson(options) as unknown as SceneOptions;
   validateSceneOptions(settings);
@@ -174,11 +182,18 @@ export function buildInteractionDiagramScene(
     theme = settings.theme ?? "light";
   const pins = prepareDiagramPins(layoutPins, document);
   const presentation = prepareDiagramPresentation(detail, document);
+  const filter = prepareDiagramFilter(display, document);
   const topology = buildInteractionTopology(document.page, {
     instanceId: settings.instanceId,
     generation: settings.generation,
     groups: document.groups,
   });
+  const visible = (index: number) =>
+    filter.occurrenceIndices === null ||
+    filter.occurrenceIndices.includes(index);
+  const visibleObservations = topology.observations.filter((o) =>
+    visible(o.occurrenceIndex),
+  );
   function text(value: string, x: number, y: number, size = 14): DiagramText {
     const m = measure(value, size);
     if (
@@ -212,7 +227,23 @@ export function buildInteractionDiagramScene(
         m.atoms.some((a) => a.parentIndex === p.parentIndex),
       ).length;
     const summary = presentation.collapsedParents.includes(p.parentIndex)
-      ? text(`${scene.atoms.length} atoms · ${roles} native roles`, 0, 0, 12)
+      ? text(
+          `${scene.atoms.length} atoms · ${
+            filter.occurrenceIndices === null
+              ? roles
+              : `${
+                  topology.observations
+                    .filter((o) => visible(o.occurrenceIndex))
+                    .flatMap((o) => o.participants)
+                    .filter((m) =>
+                      m.atoms.some((a) => a.parentIndex === p.parentIndex),
+                    ).length
+                }/${roles} shown/retained`
+          } native roles`,
+          0,
+          0,
+          12,
+        )
       : null;
     return {
       parentIndex: p.parentIndex,
@@ -329,7 +360,7 @@ export function buildInteractionDiagramScene(
   fragments.sort((a, b) => a.parentIndex - b.parentIndex);
   const parentBounds = unionRects(fragments.map((f) => f.box));
   const railY = parentBounds.y + parentBounds.height + 100;
-  const sizes = topology.observations.map((o) => {
+  const sizes = visibleObservations.map((o) => {
     const title = text(
       `${Object.hasOwn(NAMES, o.interactionType) ? NAMES[o.interactionType] : "Unknown interaction"} · ${o.occurrenceIndex}`,
       0,
@@ -359,7 +390,7 @@ export function buildInteractionDiagramScene(
   let railX = parentBounds.x + (parentBounds.width - totalWidth) / 2;
   const observations: DiagramObservation[] = [],
     incidences: DiagramIncidence[] = [];
-  topology.observations.forEach((observation, i) => {
+  visibleObservations.forEach((observation, i) => {
     const s = sizes[i]!,
       pin = pins.find(
         (p) =>
@@ -431,7 +462,11 @@ export function buildInteractionDiagramScene(
     ) + 36;
   let groupX = parentBounds.x;
   for (const node of topology.nodes.filter((n) => n.groupId !== null)) {
-    const label = `${node.label} · ${node.memberships.length} roles`,
+    const shown = node.memberships.filter((m) =>
+      visible(m.occurrenceIndex),
+    ).length;
+    if (!shown) continue;
+    const label = `${node.label} · ${filter.occurrenceIndices === null ? node.memberships.length : `${shown}/${node.memberships.length} shown/retained`} roles`,
       m = text(label, 0, 0, 12),
       box = { x: groupX, y: groupY, width: m.box.width + 28, height: 36 };
     groups.push({
@@ -551,6 +586,15 @@ export function buildInteractionDiagramScene(
       12,
     ),
   ];
+  if (filter.occurrenceIndices !== null)
+    header.push(
+      text(
+        `Visual filter: showing ${observations.length} of ${topology.observations.length} retained observations.`,
+        parentBounds.x,
+        contentTop - 96,
+        12,
+      ),
+    );
   if (routeQuality.status !== "clear")
     header.push(
       text(
@@ -597,6 +641,7 @@ export function buildInteractionDiagramScene(
     layout: "fixed-fragments-lanes@1",
     pins,
     presentation,
+    filter,
     routing: DIAGRAM_ROUTING,
     routeQuality,
   }) as unknown as InteractionDiagramScene;
@@ -619,6 +664,13 @@ export function inspectDiagramTarget(
       analysis: scene.document.page.analysis,
       structureIndex: scene.document.page.structureIndex,
       memberships: Object.freeze(
+        scene.topology.observations
+          .flatMap((o) => o.participants)
+          .filter((m) =>
+            m.atoms.some((a) => a.parentIndex === fragment.parentIndex),
+          ),
+      ),
+      visibleMemberships: Object.freeze(
         scene.incidences
           .filter((i) =>
             i.member.atoms.some((a) => a.parentIndex === fragment.parentIndex),
@@ -645,6 +697,11 @@ export function inspectDiagramTarget(
     visualId: id,
     native,
     member: incidence?.member ?? null,
+    visibleMemberships: Object.freeze(
+      native.memberships.filter((m) =>
+        scene.observations.some((o) => o.occurrenceIndex === m.occurrenceIndex),
+      ),
+    ),
   });
 }
 
@@ -687,14 +744,14 @@ export function hitTestInteractionDiagramScene(
                 (id) =>
                   f.scene.atoms.find((a) => a.displayId === id)!.semanticId,
               );
-      const memberships = scene.incidences
-        .filter((i) =>
-          i.member.atoms.some(
+      const memberships = scene.topology.observations
+        .flatMap((o) => o.participants)
+        .filter((m) =>
+          m.atoms.some(
             (a) =>
               a.parentIndex === f.parentIndex && atomIds.includes(a.atomId),
           ),
-        )
-        .map((i) => i.member);
+        );
       return Object.freeze({
         kind: "molecular",
         sceneGeneration: scene.generation,
@@ -702,6 +759,13 @@ export function hitTestInteractionDiagramScene(
         molecular,
         context: scene.document.page.document.parents,
         memberships: Object.freeze(memberships),
+        visibleMemberships: Object.freeze(
+          memberships.filter((m) =>
+            scene.observations.some(
+              (o) => o.occurrenceIndex === m.occurrenceIndex,
+            ),
+          ),
+        ),
       });
     }
   }

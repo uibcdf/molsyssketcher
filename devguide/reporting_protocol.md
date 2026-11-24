@@ -65,9 +65,14 @@ node --test --test-isolation=none tests/controller.test.mjs
 
 The I3.4 snapshot selector is `tests/interaction-snapshot.test.mjs`; actual
 Save/Open and fresh-scene lifetime controls remain in the interaction browser
-selector. Its native drawing profile now receives 104 fragment drawings,
+selector. Its current native drawing profile receives 130 fragment drawings,
 including snapshot reopen; previous profiles remain explicitly readable. See
 [the snapshot contract](INTERACTION_SNAPSHOT_PROFILE.md).
+
+The whole-observation filter/figure-context selector is
+`tests/interaction-filter.test.mjs`. Its browser/native/Qt and installed-asset
+receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);
+the additional Qt native drawing profile is explicitly `qt-filter`.
 
 The shared camera selector is `tests/interaction-navigation.test.mjs`. Actual
 input/lifetime and both-view regression stay in the molecular/interaction browser

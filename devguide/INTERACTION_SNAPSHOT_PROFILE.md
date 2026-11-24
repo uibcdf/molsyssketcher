@@ -28,13 +28,18 @@ const result = await view.replace(received);
 
 | Field | Current meaning |
 | --- | --- |
-| `schemaVersion` | Exactly `1` |
+| `schemaVersion` | `1` for the original seven-field format; `2` adds required `filter` |
 | `kind` | `interaction-diagram-snapshot` |
 | `coordinateSystem` | `nonphysical-drawing-units` |
 | `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
 | `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
 | `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
 | `presentation` | Complete current chemical-detail declaration; empty `collapsedParents` deliberately restores full detail |
+
+Schema 1 stays exact and means all retained observations. Schema 2 adds the
+required whole-observation `filter`; older readers cannot read schema 2. Capture
+emits schema 1 for `occurrenceIndices: null`, schema 2 for an explicit set. See the
+[filter/inspection extension](INTERACTION_INSPECTION_PROFILE.md) for current receiving.
 
 The existing diagram, pin and detail validators retain ownership of their
 contracts. The coordinate declaration applies to panel pins; native quantity
@@ -92,8 +97,8 @@ The earlier 26/52/78 drawing profiles retain their original scope and remain
 readable. Fresh native composition receiving crosses the same built snapshot API
 through pytest-receptor; this does not requalify the interaction detectors.
 
-I3.4 is partial. Scientific filters, broader historical/renderer migrations,
-actual consumer storage/Qt receiving and researcher reproducibility acceptance
+I3.4 is partial. The bounded visual-filter/Qt extension is received separately; broader
+historical/renderer migrations, actual consumer storage and researcher reproducibility acceptance
 remain pending. The separate [BTS handoff](SABUESO_HANDOFF.md), both primary-view
 minimums, current-model 2D/3D, actual Conda archive/publication and production
 editing retain their own acceptance. No sibling source or shared environment

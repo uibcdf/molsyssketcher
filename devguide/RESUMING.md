@@ -175,3 +175,11 @@ profile. Preserve the pinned consumer artifact; a new provider source does not
 upgrade it automatically. Next work is richer native inspection/filtering and
 reproducible figure context, with actual complex/interface and human receiving
 still explicit.
+
+The current interaction filter/figure-context increment is recorded in
+[its profile](INTERACTION_INSPECTION_PROFILE.md). Run the public selector
+`node --test --test-isolation=none tests/interaction-filter.test.mjs` after build.
+The existing interaction browser selector now receives 130 native fragment
+drawings. The Qt operation additionally writes `filtered-drawings.json` (receive
+with `python -m devtools.check_interaction_svg <new-qt-output>/filtered-drawings.json qt-filter`)
+and `inspections.json`. Keep the original `qt-navigation` baseline receiving too.

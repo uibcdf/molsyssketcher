@@ -13,6 +13,8 @@ await receiveQtExample({
   receive: async ({ page, receipt, check, site, output, until }) => {
     const corpus = JSON.parse(readFileSync(join(site, "diagrams.json")));
     const drawings = [],
+      filteredDrawings = [],
+      inspections = [],
       cases = [];
     const mouse = async (type, p, extra = {}) =>
       page.send("Input.dispatchMouseEvent", { type, x: p.x, y: p.y, ...extra });
@@ -200,7 +202,8 @@ await receiveQtExample({
           );
         }, atom),
       );
-      const captured = await page.evaluate(`() => {
+      const capture = (profile) =>
+        page.evaluate(`() => {
         const view=interactionExample.view;
         view.zoomBy(1.3); view.panBy(12,-8);
         const scene=view.state.accepted.scene, root=document.querySelector('#diagram > svg');
@@ -208,9 +211,10 @@ await receiveQtExample({
           const nested=[...root.querySelector('[data-layer="molecular-fragments"]').children].find(n=>Number(n.dataset.parentIndex)===fragment.parentIndex);
           const document=scene.document.parents.find(p=>p.parentIndex===fragment.parentIndex).molecule;
           const reference=${JSON.stringify(c.references)}.find(r=>r.parentIndex===fragment.parentIndex).referenceSmiles;
-          return (${captureMolecularDrawing.toString()})(fragment.scene,nested,document,reference,${JSON.stringify(c.id)}+'/qt-navigation/parent-'+fragment.parentIndex);
+          return (${captureMolecularDrawing.toString()})(fragment.scene,nested,document,reference,${JSON.stringify(c.id)}+'/'+${JSON.stringify(profile)}+'/parent-'+fragment.parentIndex);
         });
       }`);
+      const captured = await capture("qt-navigation");
       drawings.push(...captured);
       const stability = await page.evaluate(async () => {
         const view = interactionExample.view,
@@ -236,6 +240,96 @@ await receiveQtExample({
         `${c.id}/failure_and_snapshot_lifetime`,
         Object.values(stability).every(Boolean),
       );
+      const clickControl = async (selector) => {
+        const position = await page.evaluate((selector) => {
+          const node = document.querySelector(selector);
+          node.scrollIntoView({ block: "center" });
+          const b = node.getBoundingClientRect();
+          return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+        }, selector);
+        await click(position);
+      };
+      await clickControl("#show-none");
+      await page.waitForFunction(
+        () =>
+          interactionExample.view.state.accepted.scene.filter.occurrenceIndices
+            ?.length === 0,
+      );
+      check(
+        `${c.id}/actual_filter_empty_and_retained_source`,
+        await page.evaluate(() => {
+          const v = interactionExample.view,
+            info = v.inspect();
+          const original = JSON.parse(qtReading.saved);
+          return (
+            info.display.status === "filtered-empty" &&
+            info.display.visibleCount === 0 &&
+            JSON.stringify(v.state.accepted.document) ===
+              JSON.stringify(original.document) &&
+            JSON.stringify(info.quantities.records) ===
+              JSON.stringify(original.document.page.native.quantityRecords) &&
+            document
+              .querySelector("#figure-legend")
+              .textContent.includes(
+                `Showing 0 of ${info.display.retainedCount}`,
+              )
+          );
+        }),
+      );
+      if (c.input.page.native.page.occurrence_indices.length) {
+        const index = c.input.page.native.page.occurrence_indices[0];
+        await clickControl(
+          `#observation-filter [data-occurrence-index="${index}"]`,
+        );
+        await page.waitForFunction(
+          (index) =>
+            interactionExample.view.state.accepted.scene.observations[0]
+              ?.occurrenceIndex === index,
+          index,
+        );
+        check(
+          `${c.id}/actual_whole_native_observation_checkbox`,
+          await page.evaluate((index) => {
+            const v = interactionExample.view,
+              s = v.state.accepted.scene;
+            return (
+              s.observations.length === 1 &&
+              s.observations[0].occurrenceIndex === index &&
+              s.incidences.length ===
+                s.topology.observations.find((o) => o.occurrenceIndex === index)
+                  .participants.length
+            );
+          }, index),
+        );
+      }
+      const context = await page.evaluate(async () => {
+        const v = interactionExample.view,
+          saved = v.exportSnapshot();
+        if (
+          saved.schemaVersion !== 2 ||
+          (await v.replace(saved)).status !== "accepted"
+        )
+          throw Error("Filtered Qt reopen failed");
+        const info = v.inspect();
+        const metadata = JSON.parse(
+          new DOMParser()
+            .parseFromString(v.exportSvg(), "image/svg+xml")
+            .querySelector("metadata").textContent,
+        );
+        if (JSON.stringify(metadata.inspection) !== JSON.stringify(info))
+          throw Error("Qt figure context differs");
+        document
+          .querySelector("#diagram > svg")
+          .scrollIntoView({ block: "center" });
+        return info;
+      });
+      inspections.push({ id: c.id, context });
+      check(
+        `${c.id}/filtered_snapshot_and_figure_context`,
+        context.display.status === "filtered" ||
+          context.display.status === "filtered-empty",
+      );
+      filteredDrawings.push(...(await capture("qt-filter")));
       cases.push({
         id: c.id,
         roles: initial.roles,
@@ -247,6 +341,14 @@ await receiveQtExample({
     writeFileSync(
       join(output, "drawings.json"),
       JSON.stringify(drawings, null, 2) + "\n",
+    );
+    writeFileSync(
+      join(output, "filtered-drawings.json"),
+      JSON.stringify(filteredDrawings, null, 2) + "\n",
+    );
+    writeFileSync(
+      join(output, "inspections.json"),
+      JSON.stringify(inspections, null, 2) + "\n",
     );
     const lifecycle = await page.evaluate(async () => {
       const view = interactionExample.view,

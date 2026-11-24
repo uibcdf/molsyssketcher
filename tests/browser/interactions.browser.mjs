@@ -558,8 +558,30 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
         const result = await view.replace(c.input);
         const baselineMs = performance.now() - started;
         if (result.status !== "accepted") throw Error(c.id);
-        for (const variant of ["baseline", "pinned", "restored", "reopened"]) {
+        for (const variant of [
+          "baseline",
+          "pinned",
+          "restored",
+          "reopened",
+          "filtered",
+        ]) {
           const changeStarted = performance.now();
+          if (variant === "filtered") {
+            view.setFilter(
+              {
+                occurrenceIndices:
+                  c.input.page.native.page.occurrence_indices.slice(-1),
+              },
+              view.state.accepted.scene.generation,
+            );
+            const saved = view.exportSnapshot();
+            if (
+              saved.schemaVersion !== 2 ||
+              (await view.replace(JSON.parse(JSON.stringify(saved)))).status !==
+                "accepted"
+            )
+              throw Error("Filtered snapshot failed");
+          }
           if (variant === "reopened") {
             const saved = view.exportSnapshot();
             const result = await view.replace(
@@ -735,7 +757,7 @@ test("nine real native two-mode diagrams have measured labels, complete roles an
       return results;
     });
     drawings.push(...received);
-    assert.equal(received.length, 104);
+    assert.equal(received.length, 130);
   }));
 
 test("native roles, repeated mediators and chemical atoms are inspectable after CSS resize", async () =>
@@ -1884,5 +1906,294 @@ test("gallery camera controls zoom and fit while preserving saved scientific inp
     assert.equal(
       await page.locator("#diagram > svg").getAttribute("viewBox"),
       fitted,
+    );
+  }));
+
+test("whole-observation filters preserve retained science and refuse stale, unsafe and conflicting changes atomically", async () =>
+  withPage(async (page) => {
+    const report = await page.evaluate(async () => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "filter-lifecycle",
+      });
+      const reports = [];
+      for (const c of diagrams) {
+        await view.replace(c.input);
+        view.setFilter(
+          { occurrenceIndices: null },
+          view.state.accepted.scene.generation,
+        );
+        const oldSnapshot = view.exportSnapshot(),
+          full = view.state.accepted;
+        if (full.scene.incidences.length)
+          view.setSelection(full.scene.incidences[0].id, full.scene.generation);
+        view.zoomBy(1.5);
+        view.panBy(20, -10);
+        const accepted = view.state.accepted,
+          selection = view.state.selection,
+          camera = JSON.stringify(view.state.viewport),
+          root = document.querySelector("#a > svg");
+        let refused = 0;
+        const unsafe = Object.defineProperty({}, "occurrenceIndices", {
+          enumerable: true,
+          get() {
+            throw Error("Getter executed");
+          },
+        });
+        for (const [filter, generation] of [
+          [{ occurrenceIndices: [99999] }, accepted.scene.generation],
+          [{ occurrenceIndices: [] }, accepted.scene.generation - 1],
+          [unsafe, accepted.scene.generation],
+        ]) {
+          try {
+            view.setFilter(filter, generation);
+          } catch (e) {
+            if (e.code !== "invalid-input") throw e;
+            refused++;
+          }
+          if (
+            view.state.accepted !== accepted ||
+            view.state.selection !== selection ||
+            JSON.stringify(view.state.viewport) !== camera ||
+            document.querySelector("#a > svg") !== root
+          )
+            throw Error("Refused filter lost accepted state");
+        }
+        view.setFilter({ occurrenceIndices: [] }, accepted.scene.generation);
+        const hidden = view.state.accepted,
+          info = view.inspect();
+        if (
+          view.state.selection !== null ||
+          view.state.viewport.zoom !== 1 ||
+          hidden.scene.incidences.length ||
+          hidden.scene.observations.length
+        )
+          throw Error("Filter publication not coherent");
+        if (
+          JSON.stringify(hidden.document) !==
+            JSON.stringify(accepted.document) ||
+          hidden.documentGeneration !== accepted.documentGeneration ||
+          info.coverage !== accepted.scene.topology.coverage ||
+          info.partial !== accepted.scene.topology.partial ||
+          info.display.status !== "filtered-empty"
+        )
+          throw Error("Source changed");
+        if (
+          JSON.stringify(info.quantities.records) !==
+          JSON.stringify(c.input.page.native.quantityRecords)
+        )
+          throw Error("Quantity loss");
+        const metadata = JSON.parse(
+          new DOMParser()
+            .parseFromString(view.exportSvg(), "image/svg+xml")
+            .querySelector("metadata").textContent,
+        );
+        if (JSON.stringify(metadata.inspection) !== JSON.stringify(info))
+          throw Error("SVG inspection diverged");
+        if (JSON.stringify(info).includes('"original"'))
+          throw Error("Raw declaration in figure context");
+        const saved = view.exportSnapshot();
+        if (
+          saved.schemaVersion !== 2 ||
+          (await view.replace(saved)).status !== "accepted" ||
+          view.inspect().display.status !== "filtered-empty"
+        )
+          throw Error("Filter reopen failed");
+        await view.replace(oldSnapshot);
+        if (
+          view.exportSnapshot().schemaVersion !== 1 ||
+          view.state.accepted.scene.filter.occurrenceIndices !== null
+        )
+          throw Error("Legacy snapshot inherited filter");
+        const renamed = structuredClone(c.input);
+        renamed.parents[0].label += " renamed";
+        view.setFilter(
+          { occurrenceIndices: [] },
+          view.state.accepted.scene.generation,
+        );
+        await view.replace(renamed);
+        if (view.inspect().display.status !== "filtered-empty")
+          throw Error("Compatible replacement lost filter");
+        reports.push({
+          id: c.id,
+          refused,
+          retained: info.display.retainedCount,
+          coverage: info.coverage,
+        });
+      }
+      const c = diagrams.find(
+        (c) => c.id === "hydrogen-bonds-interface-centered",
+      );
+      await view.replace(c.input);
+      view.setFilter(
+        { occurrenceIndices: null },
+        view.state.accepted.scene.generation,
+      );
+      const old = view.state.accepted.scene,
+        obs = old.observations[0];
+      const pin = {
+        kind: "observation",
+        occurrenceIndex: obs.occurrenceIndex,
+        position: { x: 2200, y: 1600 },
+      };
+      view.setLayoutPins([pin], old.generation);
+      view.setFilter(
+        { occurrenceIndices: [] },
+        view.state.accepted.scene.generation,
+      );
+      if (JSON.stringify(view.exportSnapshot().pins) !== JSON.stringify([pin]))
+        throw Error("Hidden pin lost");
+      view.setFilter(
+        { occurrenceIndices: null },
+        view.state.accepted.scene.generation,
+      );
+      if (view.state.accepted.scene.observations[0].box.x !== pin.position.x)
+        throw Error("Pin failed to restore");
+      view.setFilter(
+        { occurrenceIndices: [] },
+        view.state.accepted.scene.generation,
+      );
+      view.setLayoutPins(
+        [pin, { kind: "parent", parentIndex: 0, position: pin.position }],
+        view.state.accepted.scene.generation,
+      );
+      const hidden = view.state.accepted,
+        root = document.querySelector("#a > svg");
+      try {
+        view.setFilter({ occurrenceIndices: null }, hidden.scene.generation);
+        throw Error("Accepted conflicting unhide");
+      } catch (e) {
+        if (e.code !== "invalid-input") throw e;
+      }
+      if (
+        view.state.accepted !== hidden ||
+        document.querySelector("#a > svg") !== root
+      )
+        throw Error("Unhide failure lost accepted data");
+      const pending = view.replace(c.input);
+      try {
+        view.setFilter({ occurrenceIndices: [] }, hidden.scene.generation);
+        throw Error("Filtered during replacement");
+      } catch (e) {
+        if (e.code !== "invalid-input") throw e;
+      }
+      await pending;
+      view.dispose();
+      for (const op of [
+        () => view.inspect(),
+        () => view.setFilter({ occurrenceIndices: null }, 1),
+      ]) {
+        try {
+          op();
+          throw Error("Disposed operation accepted");
+        } catch (e) {
+          if (e.code !== "disposed") throw e;
+        }
+      }
+      return reports;
+    });
+    assert.equal(report.length, 9);
+    assert.ok(report.every((r) => r.refused === 3));
+    writeFileSync(
+      join(evidence, "filter-lifecycle.json"),
+      JSON.stringify(report, null, 2),
+    );
+  }));
+
+test("gallery checkboxes, figure context download and schema-2 Save/Open retain the exact displayed subset across presentation changes", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(
+      () => window.interactionExample?.view?.state.accepted,
+    );
+    await page.selectOption("#case", "hydrogen-bonds-interface-centered");
+    await page.waitForFunction(() =>
+      interactionExample.view.state.accepted?.document.id.includes(
+        "hydrogen-bonds",
+      ),
+    );
+    await page.locator('[data-occurrence-index="0"]').uncheck();
+    assert.deepEqual(
+      await page.evaluate(
+        () =>
+          interactionExample.view.inspect().display.visibleOccurrenceIndices,
+      ),
+      [1],
+    );
+    for (const selector of ["#theme", "#detail"]) {
+      await page.selectOption(
+        selector,
+        selector === "#theme" ? "dark" : "summary",
+      );
+      await page.waitForFunction(
+        () =>
+          interactionExample.view.state.accepted &&
+          !document.querySelector("#save-snapshot").disabled,
+      );
+      assert.deepEqual(
+        await page.evaluate(
+          () =>
+            interactionExample.view.inspect().display.visibleOccurrenceIndices,
+        ),
+        [1],
+      );
+    }
+    await page.click("#grouping");
+    await page.waitForFunction(
+      () =>
+        interactionExample.view.state.accepted &&
+        !document.querySelector("#save-snapshot").disabled,
+    );
+    const contextDownload = page.waitForEvent("download");
+    await page.click("#figure-context");
+    const context = JSON.parse(
+      readFileSync(await (await contextDownload).path(), "utf8"),
+    );
+    assert.equal(context.display.visibleCount, 1);
+    assert.equal(context.display.retainedCount, 2);
+    assert.deepEqual(context.display.hiddenOccurrenceIndices, [0]);
+    assert.equal(context.observations[0].participants.length, 3);
+    const snapshotDownload = page.waitForEvent("download");
+    await page.click("#save-snapshot");
+    const saved = readFileSync(await (await snapshotDownload).path());
+    assert.equal(JSON.parse(saved).schemaVersion, 2);
+    await page.click("#show-all");
+    assert.equal(
+      await page.locator("#observation-filter input:checked").count(),
+      2,
+    );
+    await page.locator("#open-snapshot").setInputFiles({
+      name: "filtered.json",
+      mimeType: "application/json",
+      buffer: saved,
+    });
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.includes("Saved diagram reopened"),
+    );
+    assert.equal(
+      await page.locator("#observation-filter input:checked").count(),
+      1,
+    );
+    await page.click("#show-none");
+    assert.equal(
+      await page.locator("#observation-filter input:checked").count(),
+      0,
+    );
+    assert.ok(
+      (await page.locator("#figure-legend").textContent()).includes(
+        "Showing 0 of 2",
+      ),
+    );
+    assert.equal(
+      await page.evaluate(() => interactionExample.view.inspect().coverage),
+      "evaluated",
+    );
+    await page.click("#show-all");
+    assert.equal(
+      await page.evaluate(
+        () => interactionExample.view.exportSnapshot().schemaVersion,
+      ),
+      1,
     );
   }));

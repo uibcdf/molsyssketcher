@@ -74,7 +74,7 @@ def test_fresh_and_recorded_diagrams_cross_built_atomic_contract_and_scene(corpu
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {prepareInteractionDiagram, prepareInteractionDiagramSnapshot,
-        buildInteractionDiagramScene} from './dist/index.js';
+        buildInteractionDiagramScene, inspectInteractionDiagram} from './dist/index.js';
 const measure=(t,s)=>({x:0,y:-s,width:t.length*s*.55,height:s});
 for(const c of JSON.parse(fs.readFileSync(process.argv[1])).cases) {
   const scene=buildInteractionDiagramScene(prepareInteractionDiagram(c.input),
@@ -86,6 +86,16 @@ for(const c of JSON.parse(fs.readFileSync(process.argv[1])).cases) {
   const received=prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved)));
   const reopened=buildInteractionDiagramScene(received.document,measure,
     {instanceId:'fresh-reopened',generation:2},received.pins,received.presentation);
+  const indices=c.input.page.native.page.occurrence_indices.slice(-1);
+  const filtered=buildInteractionDiagramScene(c.input,measure,
+    {instanceId:'fresh-filter',generation:3},[],{collapsedParents:[]},{occurrenceIndices:indices});
+  const info=inspectInteractionDiagram(filtered);
+  assert.deepEqual(info.display.visibleOccurrenceIndices,indices);
+  assert.deepEqual(info.quantities.records,c.input.page.native.quantityRecords);
+  assert.deepEqual(info.quantities.measureUnits,c.input.page.native.page.measure_units);
+  assert.deepEqual(info.parameters,c.input.page.native.page.parameters);
+  assert.deepEqual(info.observations.flatMap(o=>o.participants.map(p=>p.role)),c.input.page.native.page.participant_roles);
+  assert.deepEqual(filtered.document,c.input);
   assert.deepEqual(reopened.document,c.input);
   assert.deepEqual(reopened.document.page.native,c.input.page.native);
   assert.deepEqual(reopened.incidences.map(i=>i.member.role),scene.incidences.map(i=>i.member.role));
@@ -145,7 +155,7 @@ def test_actual_last_native_page_stays_partial_in_the_public_diagram_scene(corpu
             """
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {buildInteractionDiagramScene,prepareInteractionDiagramSnapshot} from './dist/index.js';
+import {buildInteractionDiagramScene,prepareInteractionDiagramSnapshot,inspectInteractionDiagram} from './dist/index.js';
 const input=JSON.parse(fs.readFileSync(process.argv[1]));
 const measure=(t,n)=>({x:0,y:-n,width:t.length*n*.55,height:n});
 const s=buildInteractionDiagramScene(input,measure,{instanceId:'partial',generation:1});
@@ -160,6 +170,17 @@ assert.equal(reopened.topology.partial,true);
 assert.equal(reopened.observations.length,1);
 assert.equal(reopened.observations[0].occurrenceIndex,1);
 assert.ok(reopened.header[0].text.includes('partial page'));
+const hidden=buildInteractionDiagramScene(input,measure,{instanceId:'partial-filter',generation:3},
+  [],{collapsedParents:[]},{occurrenceIndices:[]});
+const info=inspectInteractionDiagram(hidden);
+assert.equal(info.partial,true);
+assert.equal(info.coverage,'evaluated');
+assert.equal(info.display.status,'filtered-empty');
+assert.deepEqual(info.display.hiddenOccurrenceIndices,[1]);
+assert.equal(info.pagination.offset,1);
+assert.equal(info.pagination.total,2);
+assert.equal(info.pagination.nextOffset,null);
+assert.deepEqual(info.quantities.records,input.page.native.quantityRecords);
 """,
             str(path),
         ],

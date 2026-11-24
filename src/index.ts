@@ -118,3 +118,7 @@ export type { InteractionDiagramPin } from "./interaction-layout.js";
 export type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 export { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 export type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
+
+export type { InteractionDiagramFilter } from "./interaction-filter.js";
+export { inspectInteractionDiagram } from "./interaction-inspection.js";
+export type { InteractionDiagramInspection } from "./interaction-inspection.js";

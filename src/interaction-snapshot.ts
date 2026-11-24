@@ -7,9 +7,11 @@ import type { InteractionDiagramPin } from "./interaction-layout.js";
 import { prepareDiagramPresentation } from "./interaction-presentation.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 
+import { prepareDiagramFilter } from "./interaction-filter.js";
+import type { InteractionDiagramFilter } from "./interaction-filter.js";
+
 /** Retained scientific inputs and explicit visual intent, independent of a live view. */
-export interface InteractionDiagramSnapshot {
-  readonly schemaVersion: 1;
+interface SnapshotInputs {
   readonly kind: "interaction-diagram-snapshot";
   readonly coordinateSystem: "nonphysical-drawing-units";
   readonly routingAlgorithm: typeof DIAGRAM_ROUTING.algorithm;
@@ -17,6 +19,12 @@ export interface InteractionDiagramSnapshot {
   readonly pins: readonly InteractionDiagramPin[];
   readonly presentation: InteractionDiagramPresentation;
 }
+
+export type InteractionDiagramSnapshot = SnapshotInputs &
+  (
+    | { readonly schemaVersion: 1 }
+    | { readonly schemaVersion: 2; readonly filter: InteractionDiagramFilter }
+  );
 
 /** Validate retained inputs without contacting providers or measuring a new scene.
  * Actual layout conflicts are checked atomically when a view reopens the snapshot. */
@@ -42,13 +50,14 @@ export function prepareInteractionDiagramSnapshot(
     "pins",
     "presentation",
   ];
+  if (root.schemaVersion === 2) fields.push("filter");
   if (
     Object.keys(root).length !== fields.length ||
     fields.some((key) => !Object.hasOwn(root, key))
   )
     return fail();
   if (
-    root.schemaVersion !== 1 ||
+    (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
     root.kind !== "interaction-diagram-snapshot" ||
     root.coordinateSystem !== "nonphysical-drawing-units" ||
     root.routingAlgorithm !== DIAGRAM_ROUTING.algorithm
@@ -59,7 +68,12 @@ export function prepareInteractionDiagramSnapshot(
     );
   const document = prepareInteractionDiagram(root.document);
   return Object.freeze({
-    schemaVersion: 1,
+    ...(root.schemaVersion === 2
+      ? {
+          schemaVersion: 2 as const,
+          filter: prepareDiagramFilter(root.filter, document),
+        }
+      : { schemaVersion: 1 as const }),
     kind: "interaction-diagram-snapshot",
     coordinateSystem: "nonphysical-drawing-units",
     routingAlgorithm: DIAGRAM_ROUTING.algorithm,

@@ -1,15 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Last implemented milestone: shared bounded SVG camera
-navigation for both interaction modes, with current browser/Qt receiving.
-Sabueso has confirmed the pinned BTS artifact in its actual Card/Deck workspace.
-Product work remains on Forgejo; GitHub access and mirroring remain paused.
-The [checkpoint](CHECKPOINT.md), [navigation profile](INTERACTION_NAVIGATION_PROFILE.md)
-and [consumer handoff](SABUESO_HANDOFF.md) retain exact scopes under
-[Forgejo #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) and
-[Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
-P4.3 becomes partial for the molecular consumer journey. I2.3/I2.5/I2.6, I3.4
-and P4.2 remain partial; no complete primary-view or public artifact gate is promoted.
+Updated: 2026-11-24. Last implemented milestone: whole-observation interaction
+filters and immutable figure context/legend, with versioned filtered snapshots.
+Both modes retain complete native inputs and have current browser/native/Qt
+receiving. Product work remains on Forgejo; GitHub access and mirroring remain paused.
+The [checkpoint](CHECKPOINT.md) and [inspection profile](INTERACTION_INSPECTION_PROFILE.md)
+record scope under [Forgejo #17](https://git.uibcdf.org/MolI/molsyssketcher/issues/17).
+The [consumer handoff](SABUESO_HANDOFF.md) retains the separately pinned BTS artifact.
+I3.5 becomes partial; I2.3/I2.5/I2.6/I3.4/P4.2/P4.3 remain partial. No complete
+primary-view or public artifact gate is promoted.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -39,7 +38,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 33 partial and 29 todo**. Five completed steps
+There are **69 microsteps: 7 done, 34 partial and 28 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -142,7 +141,7 @@ with no new detector or competing interactions codec.
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
 | I2.5 | partial | Explicit reversible per-parent chemical summaries, complete role inspection and atomic detail/pin lifecycle execute; richer residue/feature summaries and accepted real dense-interface policy remain pending |
-| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; filtering, richer detail/navigation and full accessibility remain pending |
+| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; whole-observation filtering and source/visible inspection are received; richer detail/navigation, real complexes and full accessibility remain pending |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
 atoms stay fixed during context layout; drawing length is not physical distance.
@@ -154,8 +153,8 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | I3.1 | todo | Actual host-mediated 2D/3D mapping and highlight/focus, with absent/partial/stale/echo controls |
 | I3.2 | todo | Single-frame and supplied-aggregate navigation with evaluated denominator, weighting and non-simultaneity semantics |
 | I3.3 | todo | Side-by-side/comparative contexts retaining method/state/coverage differences and explicit correspondence for differences |
-| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Filters, broader migrations, consumer storage/Qt and researcher receiving remain pending |
-| I3.5 | todo | Vector export plus reproducible context/legend record retaining criteria, frame, filters, truncation and units |
+| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Schema-2 visual filters and finite Qt receiving are added; broader migrations, actual consumer storage and researcher receiving remain pending |
+| I3.5 | partial | SVG metadata and an immutable downloadable context/legend retain exact native criteria, frame, display filter, source pagination/coverage, opaque units/records and visual intent; browser/native/finite Qt and installed assets are received. Researcher publication layout, real complexes and broader reproducibility acceptance remain pending |
 | I3.6 | todo | Parent/frame/edit invalidation, retained historical inspection and independent multi-view lifecycle |
 
 Gate: a researcher can investigate, compare and reproduce diagrams without

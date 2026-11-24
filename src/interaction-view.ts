@@ -27,6 +27,9 @@ import { sameDiagramLayoutContext } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
+import type { InteractionDiagramFilter } from "./interaction-filter.js";
+import { inspectInteractionDiagram } from "./interaction-inspection.js";
+import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 import { SvgNavigation } from "./svg-navigation.js";
@@ -133,6 +136,14 @@ export class InteractionSvgView {
                 sameDiagramLayoutContext(this.#accepted.document, document)
               ? this.#accepted.scene.presentation
               : { collapsedParents: [] },
+          saved
+            ? saved.schemaVersion === 2
+              ? saved.filter
+              : { occurrenceIndices: null }
+            : this.#accepted &&
+                sameDiagramLayoutContext(this.#accepted.document, document)
+              ? this.#accepted.scene.filter
+              : { occurrenceIndices: null },
         );
         const svg = renderInteractionDiagramSvg(
           scene,
@@ -285,6 +296,7 @@ export class InteractionSvgView {
       pins,
       this.#accepted?.scene.presentation ?? { collapsedParents: [] },
       expectedSceneGeneration,
+      this.#accepted?.scene.filter ?? { occurrenceIndices: null },
     );
   }
   /** Change visual detail without replacing scientific inputs or filtering roles. */
@@ -296,12 +308,26 @@ export class InteractionSvgView {
       this.#accepted?.scene.pins ?? [],
       presentation,
       expectedSceneGeneration,
+      this.#accepted?.scene.filter ?? { occurrenceIndices: null },
+    );
+  }
+  /** Change only whole-observation visibility; retains the complete native page. */
+  setFilter(
+    filter: InteractionDiagramFilter,
+    expectedSceneGeneration: number,
+  ): AcceptedInteractionView {
+    return this.#relayout(
+      this.#accepted?.scene.pins ?? [],
+      this.#accepted?.scene.presentation ?? { collapsedParents: [] },
+      expectedSceneGeneration,
+      filter,
     );
   }
   #relayout(
     pins: readonly InteractionDiagramPin[],
     presentation: InteractionDiagramPresentation,
     expectedSceneGeneration: number,
+    filter: InteractionDiagramFilter,
   ): AcceptedInteractionView {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
@@ -321,6 +347,7 @@ export class InteractionSvgView {
       { ...this.#options, generation: ++this.#sceneGeneration },
       pins,
       presentation,
+      filter,
     );
     const svg = renderInteractionDiagramSvg(
       scene,
@@ -331,6 +358,16 @@ export class InteractionSvgView {
     const accepted = this.#accepted!;
     if (hadSelection) this.#select(null);
     return accepted;
+  }
+  inspect(): InteractionDiagramInspection {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (!this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "Accept a diagram before inspecting it.",
+      );
+    return inspectInteractionDiagram(this.#accepted.scene);
   }
   exportSvg(): string {
     if (this.#disposed)
@@ -376,7 +413,9 @@ export class InteractionSvgView {
       );
     const { document, scene } = this.#accepted;
     return prepareInteractionDiagramSnapshot({
-      schemaVersion: 1,
+      ...(scene.filter.occurrenceIndices === null
+        ? { schemaVersion: 1 }
+        : { schemaVersion: 2, filter: scene.filter }),
       kind: "interaction-diagram-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
       routingAlgorithm: scene.routing.algorithm,

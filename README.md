@@ -113,8 +113,11 @@ crowded or limited layouts remain explicit and retain every native role.
 chemical detail. Richer dense-interface, quantitative grammar and consumer/Qt
 receiving remain pending. [Versioned diagram snapshots](devguide/INTERACTION_SNAPSHOT_PROFILE.md)
 now retain the original scientific bundle, pins and detail for atomic reopen;
-the interaction gallery supplies Save/Open controls. The next consumer priority is the
-[Sabueso source-linked ligand handoff](devguide/SABUESO_HANDOFF.md).
+the interaction gallery supplies Save/Open controls.
+[Whole-observation filters and figure context](devguide/INTERACTION_INSPECTION_PROFILE.md)
+now retain source coverage, complete roles and opaque native quantities while
+saving the displayed subset and exporting a matching SVG/JSON legend record.
+Real complex/interface and researcher acceptance remain pending.
 
 Both SVG surfaces now share bounded camera input; Interaction View supports
 pan/zoom/fit with exact native picking and viewport-aware export. The

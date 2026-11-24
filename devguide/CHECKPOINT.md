@@ -2,8 +2,8 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Shared bounded camera navigation now serves both primary SVG surfaces, with
-current browser/Qt receiving. Sabueso confirms the pinned BTS artifact in its
+Whole-observation interaction filters and reproducible figure context now retain
+exact native source meaning, with browser/native/Qt receiving. Sabueso confirms the pinned BTS artifact in its
 actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
 GitHub access and mirroring remain separately paused.**
 
@@ -161,8 +161,8 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 33 partial and 29 todo**. I3.4 remains
-partial for snapshot/reopen. P4.2 remains partial for the finite SVG/Qt profiles;
+The ledger has **69 microsteps: 7 done, 34 partial and 28 todo**. I3.4 remains
+partial for snapshot/reopen; I3.5 becomes partial for figure context/legend. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
@@ -172,7 +172,7 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
 | Molecular View | Own measured SVG, chemical label masks, native drawings, exact mapped source inspection, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export, owned disposal and retained BTS Qt example | Crowded chemistry, scientific layers, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
-| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, filtering/navigation/accessibility and real complex/host qualification |
+| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, quantitative inspection, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer plus draft Conda prefix layout/relocation | Actual Conda archive/build/solve/install, public channel, original component profile and real consumer/Qt/3D |
 
@@ -180,6 +180,40 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Whole-observation filters and figure context — 2026-11-24
+
+[Forgejo #17](https://git.uibcdf.org/MolI/molsyssketcher/issues/17) owns the
+[inspection profile](INTERACTION_INSPECTION_PROFILE.md) and
+[receipt](evidence/interaction_inspection_20261124.json). `setFilter` selects exact
+retained native occurrence indices as whole observations. Full document/topology,
+ordered roles, atom/image bindings, source coverage, pagination and opaque physical
+records remain retained. Empty display is explicit and never changes native
+scientific coverage. Hidden pins stay retained; conflicting unhide refuses
+atomically. Failed/stale/pending mutations preserve the accepted scene; disposed views cannot publish.
+
+One immutable `inspectInteractionDiagram`/`view.inspect()` record supplies SVG
+metadata and the gallery's downloadable context/legend. It retains exact native
+criteria, frame, source/display counts, units/records, provenance and visual intent,
+without raw molecular declarations or quantity interpretation. Schema 1 stays exact
+and reopens all retained observations; explicit filters emit schema 2. The gallery
+preserves complete intent across theme/group/detail changes and Save/Open.
+
+Current receiving passes **83 core + 6 internal Node controls, 24 interaction
+browser controls, five fresh-native Python controls and 84 Qt checks**. RDKit
+receives 130 browser and 52 Qt fragment drawings. The offline packed consumer and
+proposed Conda prefix each receive 51 files; no actual Conda archive is built.
+The independently restored evidence ZIP has 94 members (479,294 bytes), SHA256
+`bd45cb16665821b97dfcace29e9a7583c217f9f43b0b382b358d1a59cf7b7c5f`.
+Exact source/runtime/resource identities and limits are in the receipt. The public selector is
+`tests/interaction-filter.test.mjs`; browser receiving covers 130 native fragment
+drawings, including filtered reopen. Fresh native MolSysMT transfers and its partial
+last page are received through pytest-receptor. Actual Qt example input, schema-2
+reopen/context, baseline/filtered drawings and installed declarations/assets are
+received separately. This is finite source-development evidence. The older BTS
+handoff/actual Card acceptance remains pinned to its original provider artifact.
+No hosted run, actual complex/interface consumer, public Conda archive, broad
+scientific/researcher qualification or complete primary-view gate is inferred.
 
 ## Initial layout/pins increment: I2.3, still partial
 
@@ -489,8 +523,9 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next prioritize richer interaction inspection/filtering and reproducible figure
-context over the retained native page, plus real complex/interface receiving.
-Keep scientific meaning/units with their owners and preserve accepted state on
-failure. Broader two-view host composition, 2D/3D mapping, artifact qualification
-and human acceptance remain distinct work. Production editing remains P6.
+Next prioritize real complex/interface source receiving and useful scientific
+inspection over exact native inputs. Method/type convenience filtering, frame/
+aggregate and comparison semantics, richer numerical quantities and researcher
+review remain explicit. Keep scientific meaning/units with their owners and
+preserve accepted state on failure. Broader two-view host composition, 2D/3D
+mapping, actual Conda artifact qualification and production editing remain separate.

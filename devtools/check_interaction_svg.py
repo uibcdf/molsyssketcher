@@ -14,15 +14,16 @@ def verify(path, profile=None):
             Path(__file__).resolve().parent.parent / "tests/data/interaction-diagrams.json"
         ).read_text()
     )
-    assert profile in (None, "qt-navigation"), "Unsupported explicit drawing profile"
+    assert profile in (None, "qt-navigation", "qt-filter"), "Unsupported explicit drawing profile"
     variants = (
-        ["qt-navigation"]
-        if profile == "qt-navigation"
+        [profile]
+        if profile in ("qt-navigation", "qt-filter")
         else {
             26: [None],
             52: ["baseline", "pinned"],
             78: ["baseline", "pinned", "restored"],
             104: ["baseline", "pinned", "restored", "reopened"],
+            130: ["baseline", "pinned", "restored", "reopened", "filtered"],
         }.get(len(drawings))
     )
     assert variants is not None, "Unsupported or incomplete diagram drawing profile"

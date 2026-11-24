@@ -113,6 +113,7 @@
       >
       <label><input type="checkbox" id="compare" /> Compare full detail</label>
       <button id="export">Save SVG</button>
+      <button id="figure-context">Save figure context</button>
       <button id="fit">Fit diagram</button>
       <button id="zoom-in">Zoom in</button>
       <button id="zoom-out">Zoom out</button>
@@ -141,6 +142,16 @@
       the drawing to pan; use the wheel to zoom at the cursor. W/A/S/D pan, +/-
       zoom and Home fits the diagram. Arrow keys continue to inspect roles.
     </p>
+    <fieldset>
+      <legend>Displayed native observations</legend>
+      <p>
+        Filtering changes the drawing only. Every retained observation keeps its
+        complete native roles.
+      </p>
+      <button id="show-all">Show all retained</button>
+      <button id="show-none">Hide all observations</button>
+      <div id="observation-filter"></div>
+    </fieldset>
     <p id="status" aria-live="polite"></p>
     <p>
       Summaries use the supplied fragment labels and retain every native role.
@@ -157,6 +168,10 @@
         <div id="comparison"></div>
       </section>
     </div>
+    <details>
+      <summary>Figure legend and source context</summary>
+      <pre id="figure-legend"></pre>
+    </details>
     <pre id="inspection" aria-live="polite">
 Select a native observation or participant.</pre
     >
@@ -202,6 +217,10 @@ Select a native observation or participant.</pre
         shownCase === choice.value
           ? (view?.state.accepted?.scene.pins ?? [])
           : [];
+      const retainedFilter =
+        shownCase === choice.value
+          ? (view?.state.accepted?.scene.filter ?? { occurrenceIndices: null })
+          : { occurrenceIndices: null };
       const ticket = ++intent;
       document.querySelector("#export").disabled = true;
       document.querySelector("#save-snapshot").disabled = true;
@@ -230,6 +249,7 @@ Select a native observation or participant.</pre
           `Selection: ${pick.kind}`,
           `Frame: ${accepted.page.structureIndex}`,
           `Method: ${method.method} / ${method.profile}`,
+          `Retained roles: ${members.length}; visible roles for this target: ${pick.visibleMemberships.length}`,
         ];
         for (const member of members) {
           const names = member.atoms.map(
@@ -241,7 +261,7 @@ Select a native observation or participant.</pre
           );
         }
         if (!members.length)
-          lines.push("No displayed observation involves this atom.");
+          lines.push("No retained observation involves this atom.");
         lines.push(
           "Connection geometry is schematic. Measurements are retained; numerical inspection is not available yet.",
         );
@@ -252,37 +272,34 @@ Select a native observation or participant.</pre
       );
       if (expanded) input.groups = [];
       const current = view;
-      const result = await current.replace(input);
+      const detail = document.querySelector("#detail").value;
+      const presentation =
+        detail === "saved"
+          ? savedDetail
+          : {
+              collapsedParents:
+                detail === "summary"
+                  ? input.parents
+                      .map((p) => p.parentIndex)
+                      .filter(
+                        (i) =>
+                          input.composition.mode !== "ligand-centered" ||
+                          i !== input.composition.focusParentIndex,
+                      )
+                  : [],
+            };
+      const result = await current.replace({
+        ...(retainedFilter.occurrenceIndices === null
+          ? { schemaVersion: 1 }
+          : { schemaVersion: 2, filter: retainedFilter }),
+        kind: "interaction-diagram-snapshot",
+        coordinateSystem: "nonphysical-drawing-units",
+        routingAlgorithm: "rectilinear-congestion@2",
+        document: input,
+        pins: retainedPins,
+        presentation,
+      });
       if (ticket !== intent) return;
-      if (
-        result.status === "accepted" &&
-        document.querySelector("#detail").value === "saved"
-      )
-        current.setPresentation(
-          savedDetail,
-          current.state.accepted.scene.generation,
-        );
-      if (
-        result.status === "accepted" &&
-        document.querySelector("#detail").value === "summary"
-      )
-        current.setPresentation(
-          {
-            collapsedParents: input.parents
-              .map((p) => p.parentIndex)
-              .filter(
-                (i) =>
-                  input.composition.mode !== "ligand-centered" ||
-                  i !== input.composition.focusParentIndex,
-              ),
-          },
-          current.state.accepted.scene.generation,
-        );
-      if (result.status === "accepted" && retainedPins.length)
-        current.setLayoutPins(
-          retainedPins,
-          current.state.accepted.scene.generation,
-        );
       shownCase = choice.value;
       updateControls();
       document.querySelector("#status").textContent =
@@ -307,9 +324,41 @@ Select a native observation or participant.</pre
     function updateControls() {
       const accepted = view.state.accepted;
       const panel = document.querySelector("#panel");
+      const panelValue = panel.value;
       panel.replaceChildren();
+      const filters = document.querySelector("#observation-filter");
+      filters.replaceChildren();
       if (accepted) {
         const { scene, document: input } = accepted;
+        for (const observation of scene.topology.observations) {
+          const label = document.createElement("label");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.dataset.occurrenceIndex = observation.occurrenceIndex;
+          checkbox.checked = scene.observations.some(
+            (o) => o.occurrenceIndex === observation.occurrenceIndex,
+          );
+          checkbox.onchange = () =>
+            applyFilter({
+              occurrenceIndices: [
+                ...filters.querySelectorAll("input:checked"),
+              ].map((c) => Number(c.dataset.occurrenceIndex)),
+            });
+          label.append(
+            checkbox,
+            ` ${observation.interactionType} · native occurrence ${observation.occurrenceIndex} `,
+          );
+          filters.append(label);
+        }
+        const context = view.inspect();
+        document.querySelector("#figure-legend").textContent =
+          context.legend.join("\n") +
+          "\nCriteria: " +
+          JSON.stringify(context.parameters) +
+          "\nSource page: " +
+          JSON.stringify(context.pagination) +
+          "\nNative unit declarations (opaque): " +
+          JSON.stringify(context.quantities.measureUnits);
         for (const fragment of scene.fragments) {
           if (
             input.composition.mode === "ligand-centered" &&
@@ -330,8 +379,10 @@ Select a native observation or participant.</pre
           panel.append(option);
         }
       }
+      if ([...panel.options].some((o) => o.value === panelValue))
+        panel.value = panelValue;
       for (const button of document.querySelectorAll(
-        "[data-move], #reset-layout, #toggle-detail, #fit, #zoom-in, #zoom-out",
+        "[data-move], #reset-layout, #toggle-detail, #fit, #zoom-in, #zoom-out, #show-all, #show-none, #figure-context",
       ))
         button.disabled = !accepted;
       document.querySelector("#export").disabled = !accepted;
@@ -339,8 +390,34 @@ Select a native observation or participant.</pre
     }
     function status() {
       const s = view.state.accepted.scene;
-      return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length} native observation(s) · ${s.presentation.collapsedParents.length} summarized fragments · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
+      return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length}/${s.topology.observations.length} shown/retained native observation(s) · ${s.presentation.collapsedParents.length} summarized fragments · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
     }
+    function applyFilter(filter) {
+      try {
+        view.setFilter(filter, view.state.accepted.scene.generation);
+        document.querySelector("#status").textContent = status();
+        updateControls();
+      } catch (error) {
+        document.querySelector("#status").textContent = error.message;
+      }
+      updateControls();
+    }
+    document.querySelector("#show-all").onclick = () =>
+      applyFilter({ occurrenceIndices: null });
+    document.querySelector("#show-none").onclick = () =>
+      applyFilter({ occurrenceIndices: [] });
+    document.querySelector("#figure-context").onclick = () => {
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(view.inspect(), null, 2)], {
+          type: "application/json",
+        }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "interaction-figure-context.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    };
     document.querySelector("#toggle-detail").onclick = () => {
       const [kind, raw] = document.querySelector("#panel").value.split(":");
       if (kind !== "parent") {
@@ -359,6 +436,7 @@ Select a native observation or participant.</pre
           scene.generation,
         );
         document.querySelector("#status").textContent = status();
+        updateControls();
       } catch (error) {
         document.querySelector("#status").textContent = error.message;
       }

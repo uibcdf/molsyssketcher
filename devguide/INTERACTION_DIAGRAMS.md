@@ -3,9 +3,10 @@
 Status: **primary product pillar**, adopted by the maintainer on 2026-11-14.
 Bounded native ionic/pi-pi/H-bond/water-path receiving, compound topology and both
 supplied SVG diagram modes now exist, with local obstacle routing and panel pins.
-Full scientific/graphical/host qualification remains pending. The implementation
-is paused by the maintainer; see [CHECKPOINT.md](CHECKPOINT.md) for current state
-and [the layout profile](INTERACTION_LAYOUT_PROFILE.md) for the latest scope.
+Full scientific/graphical/host qualification remains pending. Implementation
+has resumed locally/on Forgejo; see [CHECKPOINT.md](CHECKPOINT.md) and
+[the inspection profile](INTERACTION_INSPECTION_PROFILE.md) for current scope.
+GitHub access and mirroring remain separately paused.
 The [living plan](IMPLEMENTATION_PLAN.md) owns implementation states.
 
 The [shared adoption notice](https://github.com/uibcdf/molsyssuite/issues/199#issuecomment-6886729818)
