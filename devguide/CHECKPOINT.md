@@ -2,10 +2,9 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Both visual profiles run from the private Conda installation in Qt. The
-prepared barnase–barstar link also runs inside a disposable copy of Sabueso's
-actual Card/Deck for one retained source and occurrence. Sabueso's earlier
-pinned BTS integration and the pending owner adoption remain separately tracked.
+The versioned Conda recipe built a private archive that runs both visual
+profiles in Chromium and Qt after independent installation. The earlier
+linked Card/Deck prototype is available for owner review in Sabueso.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -154,8 +153,8 @@ Presentation editing belongs to exploration; production chemical editing is last
 MIT is selected. Conda is the intended public distribution route. Own versions,
 tags and release titles use exactly `X.Y.Z`; private `0.0.0` is a development
 placeholder. The private ESM package ships declarations and no runtime dependencies.
-The private archive and finite installed Qt controls are received. The
-current-model 3D link runs for the declared prepared control. Broader platform,
+The versioned recipe and finite private browser/Qt installation checks are
+received. The current-model 3D link runs for the declared prepared control. Broader platform,
 production provider and public distribution work remains pending.
 Published policy-v1.6.0 registers this primary, active,
 incubating scientific component with TypeScript-package capability. The newer
@@ -177,12 +176,35 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
 | Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, quantitative inspection, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
-| Delivery | Offline packed consumer, private Conda build/install and both finite installed Qt profiles | Original producer recipe, full host/platform matrix, actual consumer adoption and exact public candidate |
+| Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
 Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Versioned Conda recipe and installed visual receiving — 2026-11-24
+
+Conda-build 25.11.1 built the private `noarch/molsyssketcher-0.0.0-res_0.tar.bz2`
+from the versioned recipe at source commit
+`0d7b5917063f1378388993fcf28e9af8fcf68016`. The embedded recipe and script
+match that commit byte for byte. Python and Node are tools of the build or
+test prefix. The package has 54 resource files and zero runtime dependencies.
+The recipe-owned test passed offline against the same archive.
+[Build procedure](../devtools/conda-build/README.md)
+
+The archive SHA-256 identifies the independent installation, relocated
+resource tree and both staged visual sites. On Linux, BTS passed 5 Chromium
+and 22 Qt controls. The linked barnase–barstar control passed 8 Chromium
+and 14 Qt controls, including exact projection of source atom 431 to viewer
+index 29. Native RDKit received the 18 BTS bonds from the installed Qt drawing.
+[Exact receipt](evidence/conda_recipe_20261124.json)
+
+P5.3 remains partial for the broader installed host matrix and exact public
+candidate. The earlier Card/Deck prototype has its own input archive and
+owner review. [Package #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
+[Sabueso draft PR #150](https://git.uibcdf.org/MolI/sabueso/pulls/150)
 
 ## Installed visual profiles and the Card/Deck review — 2026-11-24
 
@@ -203,8 +225,8 @@ BTS ZIP behavior. [Linked profile](LINKED_VIEW_PROFILE.md) ·
 
 I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 remain partial. Sabueso owns adoption,
 layout and lifecycle in the product. Its separate molecular dock keeps its
-existing contract. The public package still needs the original producer and
-exact-candidate checks. [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) ·
+existing contract. This check predates the build with the versioned recipe.
+[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) ·
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
 ## Linked interaction selection and private Conda receiving — 2026-11-24
@@ -631,7 +653,7 @@ BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
 Next receive Sabueso's decision on the source-bound Card/Deck adapter and
-exercise reference chemistry from MolSysMT #662 when it is available. Build and
-receive the original producer recipe for the first release candidate. Reverse,
-comparison, broader interfaces, researcher acceptance and production editing
-retain their separate milestones.
+exercise reference chemistry from MolSysMT #662 when it is available. Fix the
+first release scope and apply the versioned recipe and receiving gates to the
+exact public candidate once selected. Reverse, comparison, broader interfaces,
+researcher acceptance and production editing retain their separate milestones.

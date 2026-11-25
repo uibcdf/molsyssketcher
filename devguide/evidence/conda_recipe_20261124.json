@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "source": {
+    "commit": "0d7b5917063f1378388993fcf28e9af8fcf68016",
+    "gitArchiveSha256": "3019611522993c2708f0e0455281993c4f4a9d881e31bac4a533cb1910de449b",
+    "embeddedRecipeFileSha256": {
+      "meta.yaml": "c5bcc5b3ba648dc50bbc1f01e0f5ca1e1d0328cd405ea0e8a6fbcfff6224b1b2",
+      "build.sh": "07263ff29cd4428d8ee91d422ff3f0ce41bed084c26c6f180b3f1c05bbec8f53",
+      "run_test.mjs": "c48ab4b7e60185b6ff057fd1201de0e056b94bfe2b69c8f5ad12e4ba7306ba99"
+    }
+  },
+  "producer": {
+    "tools": {
+      "conda": {
+        "version": "25.11.1",
+        "archive": "conda-25.11.1-py312h7900ff3_0.conda",
+        "sha256": "4e4b0a5452c6e40b89810231d2c9ff508cc0205c772fb0ee2f66b597b365e75c"
+      },
+      "conda-build": {
+        "version": "25.11.1",
+        "archive": "conda-build-25.11.1-py312ha128529_0.conda",
+        "sha256": "f02ef1f2f1f015788ee7cf05389fe7610b41215fe286b92a857334e9002eb701"
+      },
+      "conda-index": {
+        "version": "0.5.0",
+        "archive": "conda-index-0.5.0-pyhd8ed1ab_0.conda",
+        "sha256": "05a9fe18fedf8ea151a9a4d3665f069b668cc149e77b923b4244c5ee48d3ce04"
+      },
+      "conda-libmamba-solver": {
+        "version": "25.11.0",
+        "archive": "conda-libmamba-solver-25.11.0-pyhd8ed1ab_1.conda",
+        "sha256": "001812b000c9791db53a85b0f215952b7497ca1fd6e3070314e20f707556765b"
+      }
+    },
+    "builderPython": "3.12.8",
+    "builderClosurePackages": 117,
+    "recipeBuildPython": "3.14.10",
+    "recipeNode": "24.22.1",
+    "recipeNpm": "11.19.1",
+    "buildCheck": {
+      "state": "passed",
+      "coreTests": 92,
+      "internalTests": 6
+    },
+    "recipeTest": {
+      "state": "passed",
+      "method": "Standalone conda-build --test with libmamba and verified local index cache, offline.",
+      "dependencies": [
+        "nodejs 24.22.1.*"
+      ],
+      "archiveSha256Unchanged": true
+    },
+    "packagingScope": "The combined invocation completed packaging before its test-stage interruption. The separate successful recipe test received that exact archive."
+  },
+  "archive": {
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "profile": "generic-resources",
+    "sha256": "4460b9360b11dc1b99c171479a00a9046e70dc6548a1b6c78b6aa06cc625ca77",
+    "bytes": 56971,
+    "runtimeDependencies": [],
+    "resourcesIncludingManifest": 54,
+    "manifestSha256": "b9465882f374ee121c34a065ede3cdd4c6951f474c8c890d3a6d7d269317a1da",
+    "esmSha256": "fa15ba89e8b79081dc7e7bd71d985fb3d677d1c1b0c5628beec098285bafb6a2",
+    "declarationSha256": "93ef00c80b2ed805dce4ba67da82c40b451bb517bbf3d6f9b0b8b7e9be4c3ee3",
+    "localRetentionPath": "test-results/recipe-conda-20261124/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "privateDownload": {
+      "url": "https://git.uibcdf.org/attachments/5b6c524d-e674-4fd1-8c4f-64ce423ef883",
+      "id": 6,
+      "transport": "molsyssketcher-0.0.0-versioned-recipe.zip",
+      "transportSha256": "8798400d32afd54165776aa7dca1d7499f1fccca4bda64227da5e927b8810811",
+      "authenticatedBytesMatch": true,
+      "anonymousAccessDenied": true
+    }
+  },
+  "independentInstall": {
+    "inspectorSourceHead": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+    "inspectorSchema": "molsyssuite.generic-resources@1",
+    "installer": "conda 24.11.1, fresh offline prefix from exact file",
+    "archiveInstalledAndRelocatedFilesEqual": true,
+    "compiledFilesIdenticalToEarlierReview": 50,
+    "consumer": {
+      "state": "passed",
+      "molecularAtoms": 17,
+      "nativeObservations": 2,
+      "participantRows": 6,
+      "sourceIndices": [
+        431
+      ],
+      "viewerIndices": [
+        29
+      ],
+      "viewerAtoms": 48,
+      "frameGuard": "stale",
+      "nodeVersion": "24.22.1"
+    },
+    "stagedSiteResourcesMatchInstalled": true
+  },
+  "visual": {
+    "molecularChromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "516cc09605287513a805c77efb26f375b1c549c4f37c6ea239ba24844c54a9ed",
+      "checks": {
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "source_navigation_preserves_capture": true,
+        "back_preserves_drawing_selection_and_camera": true,
+        "view_disposed": true
+      },
+      "errors": []
+    },
+    "linkedChromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "c093d257af7bdcdaee7c0b5adaaa28e99a09122b48a67563808458a9d050cd84",
+      "checks": {
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true
+      },
+      "errors": []
+    },
+    "molecularQt": {
+      "schemaVersion": 1,
+      "scope": "Retained BTS source example and current public ESM in the existing Sabueso QWebEngine window; no React Card/Deck product integration, 3D, release or full primary-view qualification",
+      "hostHead": "2027df3acffa8f8b5699474377aa48da98ef8c90",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "516cc09605287513a805c77efb26f375b1c549c4f37c6ea239ba24844c54a9ed",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "selection_resolves_retained_source_and_display": true,
+        "source_navigation_retains_accepted_drawing": true,
+        "consumer_context_remains_explicit": true,
+        "back_retains_same_document_and_selection": true,
+        "back_retains_original_declaration": true,
+        "actual_pointer_selects_exact_bond": true,
+        "actual_keyboard_selects_atom": true,
+        "failed_preserves_source": true,
+        "public_zoom_pan_fit_resize": true,
+        "stale_selection_refuses": true,
+        "independent_instance_survives_disposal": true,
+        "disposed_inspection_refuses": true,
+        "original_still_unchanged": true,
+        "export_has_no_access_url": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "linkedQt": {
+      "schemaVersion": 1,
+      "scope": "Actual native interaction role linked to the live MolSysViewer canvas in the Qt development host",
+      "hostHead": "2027df3acffa8f8b5699474377aa48da98ef8c90",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "c093d257af7bdcdaee7c0b5adaaa28e99a09122b48a67563808458a9d050cd84",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "viewerRuntime": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    }
+  },
+  "nativeDrawingReceiving": {
+    "state": "passed",
+    "version": "2026.09.2",
+    "referenceSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1",
+    "drawnBonds": 18
+  },
+  "otherComponentChecks": {
+    "npmCiOffline": "passed",
+    "npmPackCheck": "passed",
+    "npmPackCondaCheck": "passed"
+  },
+  "resourceExecution": {
+    "environment": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "preflight": {
+      "policySha256": {
+        "MOLSYSSUITE_GUIDE.md": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb",
+        "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+        "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+      },
+      "memAvailable": "MemAvailable:   51671124 kB",
+      "memoryPressure": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=17050233",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=16732626"
+      ],
+      "scratchFreeBytes": 22443528192,
+      "allowedCpuCount": 20,
+      "scope": "Serial offline builds and visual controls. One CPU and native thread pools of one, 512 MiB Node heap, 180 s timeout and 5 s grace per operation, no claimed reservation or family-wide cap. Estimated under 1.5 GiB family RAM and 1 GiB scratch including the private package tools. Use a bounded file channel and avoid a full remote solver.",
+      "scratchRevision": {
+        "observedBeforeRetry": "1.1 GiB after selecting the declared build dependencies",
+        "scratchFreeBytes": 20748189696,
+        "budget": "1.5 GiB observed scratch ceiling for the private tool, package cache, exact source copies and serial receivers"
+      }
+    },
+    "builderInstall": {
+      "maximumProcessRssKiB": 229628,
+      "exitCode": 0
+    },
+    "recipeTest": {
+      "maximumProcessRssKiB": 153432,
+      "exitCode": 0
+    },
+    "independentInstall": {
+      "maximumProcessRssKiB": 58360,
+      "exitCode": 0
+    },
+    "molecularChromium": {
+      "maximumProcessRssKiB": 207528,
+      "exitCode": 0
+    },
+    "linkedChromium": {
+      "maximumProcessRssKiB": 226524,
+      "exitCode": 0
+    },
+    "molecularQt": {
+      "maximumProcessRssKiB": 479948,
+      "exitCode": 0
+    },
+    "linkedQt": {
+      "maximumProcessRssKiB": 676748,
+      "exitCode": 0
+    },
+    "interruptedCombinedTest": {
+      "observedBuilderRssKiB": 2349296,
+      "observedScratch": "1.7 GiB during inherited channel indexing",
+      "exit": 143,
+      "recovery": "Stopped the owned process and removed only task-owned remote index entries and the completed work tree. The exact archive then passed the offline libmamba test."
+    }
+  },
+  "scopeLimits": [
+    "The successful command validates the versioned recipe's private original bytes and four finite installed Linux visual lanes. The optional conda-verify module was absent; MolSysSuite's independent generic resource inspector and both installed consumers passed.",
+    "The earlier Sabueso Card/Deck prototype used the temporary-recipe archive. The 50 compiled files match, and Sabueso adoption and the first public candidate retain separate gates."
+  ],
+  "visualInput": {
+    "btsPreparedSha256": "70c8ba5bc2f221923e595eba11baddf066fbe3740d39cc0a5c3ab4aeb9c70376",
+    "linkedInputSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42"
+  }
+}

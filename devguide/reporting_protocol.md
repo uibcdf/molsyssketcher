@@ -88,6 +88,11 @@ refusal of a modified module. The installed Node receiver separately loads the
 two prepared controls through the exact Conda resource prefix.
 [Linked and installed receiving](LINKED_VIEW_PROFILE.md)
 
+The versioned recipe runs the producer test from the built Conda archive.
+Independent installation receives both Chromium and Qt examples from its
+manifest-checked prefix. The molecular browser selector is
+`devtools/receive-molecular-example-browser.mjs`. [Recipe evidence](evidence/conda_recipe_20261124.json)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

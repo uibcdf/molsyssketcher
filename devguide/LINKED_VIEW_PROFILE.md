@@ -87,8 +87,9 @@ node receive-prepared.mjs "$PREFIX" bts-prepared.json linked.json
 [`devtools/conda-build`](../devtools/conda-build/).
 The BTS input is [bts-prepared.json](../examples/data/bts-prepared.json) and
 `linked.json` comes from the regeneration above. The exact archive SHA-256 and
-local retention path are in the receipt. The original producer recipe, installed
-visual matrix beyond these controls and exact public-candidate gates remain under
+local retention path are in the receipt. The separate versioned-recipe control
+is documented in the [Conda recipe](../devtools/conda-build/README.md).
+The broader installed visual matrix and exact public-candidate gates remain under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
 ## Visual receiving from the private Conda install
@@ -107,6 +108,8 @@ MOLSYSSKETCHER_INSTALLED_PREFIX="$PREFIX" node devtools/stage-molecular-example.
   /rcsb_chem_comp_descriptor/SMILES_stereo
 MOLSYSSKETCHER_INSTALLED_PREFIX="$PREFIX" node devtools/stage-linked-example.mjs \
   /tmp/linked-model ../molsysviewer /tmp/installed-linked
+node devtools/receive-molecular-example-browser.mjs /tmp/installed-bts /tmp/installed-bts-browser
+node devtools/receive-linked-browser.mjs /tmp/installed-linked /tmp/installed-linked-browser
 node devtools/receive-molecular-example-qt.mjs /tmp/installed-bts ../sabueso /tmp/installed-bts-qt
 node devtools/receive-linked-qt.mjs /tmp/installed-linked ../sabueso /tmp/installed-linked-qt
 ```
@@ -118,6 +121,10 @@ atom/structure binding and disposal. Chromium also receives eight linked
 controls, and the native RDKit drawing check receives all 18 BTS bonds.
 Both visual profiles use the privately installed
 `noarch/molsyssketcher-0.0.0-res_0.tar.bz2`. [Receiving evidence](evidence/installed_visual_card_deck_20261124.json)
+
+The subsequent versioned-recipe archive independently receives both Chromium
+and Qt profiles using the same staged installed-byte boundary. It has its own
+SHA-256, Conda test and Linux receipt. [Versioned recipe receiving](evidence/conda_recipe_20261124.json)
 
 ## Card/Deck owner review
 
@@ -140,7 +147,7 @@ bundle preserves the exact public Deck bytes, prepared linked input, patch
 and executable receiving instructions. The owner review uses the embedded
 model for this control and leaves the separate molecular dock's existing
 correspondence policy in place. Product adoption, dock integration,
-researcher review and an original production Conda candidate remain open.
+researcher review and the exact public Conda candidate remain open.
 [Review bundle on Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21) ·
 [Receiving evidence](evidence/installed_visual_card_deck_20261124.json) ·
 [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124)

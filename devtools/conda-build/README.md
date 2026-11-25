@@ -1,4 +1,4 @@
-# Draft Conda resource package
+# Conda resource package
 
 The maintainer selected Conda as the public distribution route. The current
 TypeScript-only payload uses `noarch: generic`, with ESM, declarations,
@@ -7,24 +7,52 @@ license, metadata and an integrity manifest below
 does not require installing Node or an unused Python facade.
 
 The suite accepts the generic-resource artifact profile under MolSysSuite #199.
-The original producer recipe and public route remain under component
+The versioned producer recipe has been exercised with the private development
+archive documented below. Exact public-candidate work remains under component
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 [Shared generic-resource profile](https://git.uibcdf.org/MolI/MolSysSuite/src/commit/b23caf00d17fa6afb6bd4babfce3d9121be3db90/devguide/generic_resource_conda.md)
 
 `npm run pack:conda:check` tests resource staging, relocation, file digests,
-canonical version identity and ESM imports from a staged prefix. A separate
-private control built and installed an actual `0.0.0` Conda archive. It used
-the checked-in build script from an exact commit and a temporary Rattler-Build
-recipe. Both visual examples subsequently ran in Qt using the manifest-verified
-files from a fresh actual installation. The
-[linked profile](../../devguide/LINKED_VIEW_PROFILE.md) identifies the retained
-archive, the visual selectors and the Card/Deck owner-review control.
+canonical version identity and ESM imports from a staged prefix. The temporary
+Rattler-Build archive and Sabueso Card/Deck prototype are earlier separate
+controls. [Linked profile](../../devguide/LINKED_VIEW_PROFILE.md)
 
-The draft recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical
+## Build and test the private recipe
+
+The recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical
 `X.Y.Z`, equal to `package.json`; `0.0.0` remains the private development
-placeholder. Node 24.22.1/npm 11.19.1 and the committed npm lockfile are build
-inputs. Before a public release, pin the producer and publication tools, build
-and test the exact archive outside source, verify the claimed hosts/assets and
-public dependency closure, and receive the staging/promotion plan with the
-required independent verification. Public tags and release titles use exactly
-`X.Y.Z`.
+placeholder. In the build prefix, Node 24.22.1/npm 11.19.1 compile the locked
+TypeScript source and Python 3.14 runs developer report checks. The empty host
+prefix receives only the resource tree. Separate prefixes prevent build-tool
+exports from becoming installed runtime dependencies.
+
+The private check uses Conda and conda-build 25.11.1 with libmamba. Provide an
+exact source export at `$RECIPE_SOURCE`, a bounded channel with the declared
+build and test inputs at `$RECIPE_CHANNEL`, and task-owned output paths.
+Populate the Conda cache from the local channel and provide the locked npm
+dependencies in a task-owned cache for the offline check shown here.
+Keep inherited remote indices out of the tool cache.
+
+```bash
+export MOLSYSSKETCHER_VERSION=0.0.0
+export MOLSYSSKETCHER_NPM_CACHE="$RECIPE_NPM_CACHE"
+export npm_config_offline=true CONDA_OFFLINE=true CONDA_SOLVER=libmamba
+conda-build "$RECIPE_SOURCE/devtools/conda-build" \
+  --override-channels -c "$RECIPE_CHANNEL" --croot "$RECIPE_WORK" \
+  --output-folder "$RECIPE_OUTPUT" --package-format .tar.bz2 \
+  --no-anaconda-upload --no-test
+conda-build --test "$RECIPE_OUTPUT/noarch/molsyssketcher-0.0.0-res_0.tar.bz2" \
+  --override-channels -c "$RECIPE_CHANNEL" --croot "$RECIPE_TEST_WORK" \
+  --output-folder "$RECIPE_OUTPUT" --no-anaconda-upload
+```
+
+Compare the original archive's SHA-256 before and after testing. Inspect its
+generic resource payload with MolSysSuite, install the original archive in a
+fresh prefix, and run the separate Node and visual consumers on that prefix.
+[Conda-build command reference](https://docs.conda.io/projects/conda-build/en/latest/resources/commands/conda-build.html)
+
+The private receipt identifies the exact source, archive, installed controls and
+selected Linux browser/Qt profiles. The public staging/promotion plan, installed
+checks for the exact public candidate, and selected release scope remain pending.
+Public tags and release titles use exactly `X.Y.Z`.
+[Versioned recipe receiving](../../devguide/evidence/conda_recipe_20261124.json)

@@ -59,15 +59,16 @@ npm run example
 ```
 
 The private ESM package includes TypeScript declarations and has no runtime
-dependencies. Conda is the intended public distribution route; the
-[draft resource recipe](devtools/conda-build/README.md) has a local prefix-layout
-check, with actual Conda archive/publication receiving still pending. npm is
-the development/build boundary. Versions use exactly `X.Y.Z`; `0.0.0` is a
-development placeholder. See the
-[supplied-input profile](devguide/SUPPLIED_INPUT_PROFILE.md) for the implemented
-API and its limits. The original example and synthetic contract tests do not
+dependencies. Conda is the intended public distribution route. The versioned
+resource recipe has built and tested a private archive, which also passes
+independent installed visualization checks on Linux. npm is the
+development/build boundary. Versions use exactly `X.Y.Z`. `0.0.0` is a
+development placeholder. [Conda resource recipe](devtools/conda-build/README.md)
+
+The supplied-input profile describes the implemented API and its limits.
+The original example and synthetic contract tests do not
 establish chemical or visual correctness. Real-provider preparation receiving
-is described below. Licensed under MIT.
+is described below. Licensed under MIT. [Supplied-input profile](devguide/SUPPLIED_INPUT_PROFILE.md)
 
 For the selected RDKit source route in a provisioned Python environment, run
 `npm run test:provider` and `npm run corpus:check`. The 12-case native corpus is

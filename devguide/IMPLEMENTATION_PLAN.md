@@ -1,8 +1,8 @@
 # Living implementation plan
 
-Updated: 2026-11-24. The two visual profiles receive the private Conda resources
-in Qt. The linked prepared control also runs in a disposable copy of Sabueso's
-actual Card/Deck with one explicit source and Deck occurrence.
+Updated: 2026-11-24. The versioned Conda recipe builds the private archive
+received by both visual profiles in Chromium and Qt. The earlier linked
+Card/Deck prototype has a separate owner-review draft.
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
@@ -193,7 +193,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P4.1 | partial | Both finite SVG surfaces mount and exercise lifecycle in Chromium; installed visual assets, production host and full consumer qualification remain pending |
+| P4.1 | partial | Both finite SVG profiles load from the versioned recipe's private installed assets in Chromium and exercise selection and lifetime. Broader browser/consumer qualification remains pending |
 | P4.2 | partial | Both finite SVG surfaces execute from the private installed Conda assets in the existing Sabueso Qt window with exact input/navigation and owned lifecycle. Broader host/OS and complete per-view receiving remain pending |
 | P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
 | P4.4 | partial | The live MolSysViewer runtime receives mapped selection in the linked development host and an authenticated Card/Deck prototype. The first host exercises unavailable/partial correspondence and model/frame invalidation. Adoption in the actual application and broader state coverage remain pending |
@@ -209,7 +209,7 @@ longer completes P4.4.
 | --- | --- | --- |
 | P5.1 | todo | Both minimum profiles pass applicable robustness, chemical/observation fidelity, accessibility and lifecycle checks |
 | P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
-| P5.3 | partial | The private generic Conda archive is independently installed and inspected. Both finite Qt visual profiles and the linked Card/Deck prototype receive its exact installed resources. The original producer recipe, broader installed host matrix and exact public-candidate qualification remain pending |
+| P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks; publication remains separately authorized |
 
 Gate: both primary minimum profiles and the shared host/artifact boundary are
