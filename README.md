@@ -131,3 +131,7 @@ pan/zoom/fit with exact native picking and viewport-aware export. The
 [navigation profile](devguide/INTERACTION_NAVIGATION_PROFILE.md) records current
 browser/Qt receiving. Sabueso has received the pinned BTS artifact in its actual
 Card/Deck workspace; broader consumer and primary-view qualification remains pending.
+
+The [linked development example](devguide/LINKED_VIEW_PROFILE.md) projects
+native interaction role selections into a live MolSysViewer model using exact
+source atom and structure correspondence.

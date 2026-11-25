@@ -1,14 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Interaction View navigates all eight pages of the declared
-prepared barnase–barstar query. Native calculations remain with MolSysMT.
-[Pagination profile](INTERACTION_PAGINATION_PROFILE.md) ·
-[Forgejo #19](https://git.uibcdf.org/MolI/molsyssketcher/issues/19)
+Updated: 2026-11-24. The first linked development journey selects an exact
+native participant in the live MolSysViewer model. A separate private Conda
+receiving control exercises the generic resource archive and installation.
+[Linked profile](LINKED_VIEW_PROFILE.md) ·
+[Forgejo #20](https://git.uibcdf.org/MolI/molsyssketcher/issues/20)
 
-I2.6 and I5.2 remain partial. Full reference chemistry belongs to
-[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
-The [checkpoint](CHECKPOINT.md) and [BTS handoff](SABUESO_HANDOFF.md) retain
-the earlier evidence. Product work remains on Forgejo.
+I3.1, I5.3 and P4.4 become partial. P5.3 retains its partial state for private
+archive receiving. The [checkpoint](CHECKPOINT.md) distinguishes executed
+development receiving, actual consumer integration and public artifact gates.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -38,7 +38,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 35 partial and 27 todo**. Five completed steps
+There are **69 microsteps: 7 done, 38 partial and 24 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -150,7 +150,7 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I3.1 | todo | Actual host-mediated 2D/3D mapping and highlight/focus, with absent/partial/stale/echo controls |
+| I3.1 | partial | Actual native role selection projects all exact participant constituents to a live MolSysViewer model. Missing/partial/stale mapping and echo guards are received. Reverse, focus and broader host integration remain pending |
 | I3.2 | todo | Single-frame and supplied-aggregate navigation with evaluated denominator, weighting and non-simultaneity semantics |
 | I3.3 | todo | Side-by-side/comparative contexts retaining method/state/coverage differences and explicit correspondence for differences |
 | I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Snapshot schemas 1/2 retain original diagrams; schema 3 retains source-summary diagrams and filters, with finite Qt receiving. Broader migrations, actual consumer storage and researcher receiving remain pending |
@@ -182,7 +182,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | --- | --- | --- |
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
 | I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
-| I5.3 | todo | Actual browser/Qt linked-view journey, repeated replacement/disposal and missing/stale correspondence cases |
+| I5.3 | partial | The linked development journey receives native participant clicks, model/frame retirement, missing and stale correspondence, and disposal. Actual complex consumer and broader lifecycle matrix remain pending |
 | I5.4 | todo | Bounded sparse/dense diagram measurements including layout, query/source residency, projection limits and responsive interaction |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
@@ -196,7 +196,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 | P4.1 | partial | Both finite SVG surfaces mount and exercise lifecycle in Chromium; installed visual assets, production host and full consumer qualification remain pending |
 | P4.2 | partial | Both finite SVG surfaces execute separately in the existing Sabueso Qt window with exact input/navigation and owned lifecycle; joint composition, broader host/OS and complete per-view receiving remain pending |
 | P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in its actual Card/Deck workspace with exact source/member, source/Back, reference continuity and save/reopen; complex/interface, researcher and broader delivery receiving remain pending |
-| P4.4 | todo | Actual current 2D/3D coordinated selection plus absent/partial/stale safeguards for the linked profile |
+| P4.4 | partial | The linked development host receives current-model selection, unavailable/partial correspondence and model/frame invalidation with the real 3D runtime. The actual product route remains pending |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
 
 Standalone 2D milestones can be received without a 3D runtime. The linked
@@ -209,7 +209,7 @@ longer completes P4.4.
 | --- | --- | --- |
 | P5.1 | todo | Both minimum profiles pass applicable robustness, chemical/observation fidelity, accessibility and lifecycle checks |
 | P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
-| P5.3 | partial | Private ESM/declaration tarball and independent offline foundation consumer pass; draft Conda assets/recipe have local layout receiving. Actual Conda archive/profile, both visual surfaces and full artifact/public-route qualification remain pending |
+| P5.3 | partial | Private ESM/declaration tarball and independent offline foundation consumer pass; draft Conda assets/recipe have local layout receiving. A private generic Conda archive is independently installed and inspected. The final producer recipe, installed host matrix and full public-route qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks; publication remains separately authorized |
 
 Gate: both primary minimum profiles and the shared host/artifact boundary are

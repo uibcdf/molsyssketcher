@@ -79,6 +79,12 @@ The page-navigation selectors are `tests/interaction-page.test.mjs` and
 receives all eight query windows, and the Qt operation clicks through their real
 controls. See [the pagination profile](INTERACTION_PAGINATION_PROFILE.md).
 
+The participant correspondence selector is `tests/interaction-link.test.mjs`.
+The linked profile uses `devtools/receive-linked-browser.mjs` and
+`devtools/receive-linked-qt.mjs` to exercise the live MolSysViewer canvas.
+The installed Node receiver loads the two prepared controls through the exact
+Conda resource prefix. [Linked and installed receiving](LINKED_VIEW_PROFILE.md)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

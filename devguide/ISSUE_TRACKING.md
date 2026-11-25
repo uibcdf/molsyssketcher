@@ -61,6 +61,11 @@ I2.3 coordinated-routing/port separation, bounded fallback and complete native
 inspection traces. It is a Forgejo-native implementation issue, separate from
 the inaccessible historical GitHub #3. GitHub access remains paused.
 
+[Internal #20](https://git.uibcdf.org/MolI/molsyssketcher/issues/20) owns the
+first linked 2D/3D development journey. The private Conda archive and remaining
+package acceptance are tracked under [internal #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
+The [linked profile](LINKED_VIEW_PROFILE.md) records the scope of both.
+
 ## Verified offline seed and proposed recovery — 2026-11-23
 
 The maintainer requested a study and plan for transitional recovery from existing

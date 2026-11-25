@@ -49,6 +49,7 @@ and remote artifact expiry.
 | [Sabueso handoff](SABUESO_HANDOFF.md) | What does the first consumer need, what is already received, and what blocks source-linked BTS integration? |
 | [Interaction layout](INTERACTION_LAYOUT_PROFILE.md) | Which bounded obstacle routes, panel pins and exact-context updates are received? |
 | [Interaction snapshots](INTERACTION_SNAPSHOT_PROFILE.md) | How are original/native diagram inputs and visual intent saved and atomically reopened without scientific recalculation? |
+| [Linked 2D/3D development example](LINKED_VIEW_PROFILE.md) | How does an exact native participant select atoms in a live MolSysViewer model? |
 | [Interaction pagination](INTERACTION_PAGINATION_PROFILE.md) | How do hosts supply neighboring pages and preserve the accepted view on failure? |
 | [Real-interface source summaries](REAL_INTERFACE_PROFILE.md) | How are real native context/roles received without inventing unavailable residue chemistry? |
 | [Interaction inspection](INTERACTION_INSPECTION_PROFILE.md) | How do whole-observation filters retain native science and share reproducible SVG/JSON figure context? |

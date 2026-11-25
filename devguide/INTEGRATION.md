@@ -81,6 +81,10 @@ does not automatically complete Sabueso's release acceptance.
 
 ## MolSysViewer
 
+The [linked development example](LINKED_VIEW_PROFILE.md) uses exact native
+participant bindings in the live current model. The host serializes navigation
+and selections. Actual product integration and reverse selection remain pending.
+
 MolSysViewer owns the separate 3D representation. Its embedding/current-model
 contract is tracked under
 [Viewer #368](https://github.com/uibcdf/molsysviewer/issues/368).

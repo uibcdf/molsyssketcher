@@ -2,9 +2,9 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Interaction View now navigates all eight supplied windows of the prepared
-barnase–barstar query. MolSysMT owns the native calculations, and the source
-summaries keep unavailable chemical detail explicit. Sabueso confirms the pinned BTS artifact in its
+The declared prepared barnase–barstar control now links a native 2D participant
+to the live MolSysViewer model with exact atom and structure correspondence.
+Private Conda archive receiving is recorded separately. Sabueso confirms the pinned BTS artifact in its
 actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
 GitHub access and mirroring remain separately paused.**
 
@@ -162,7 +162,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 35 partial and 27 todo**. I3.4 remains
+The ledger has **69 microsteps: 7 done, 38 partial and 24 todo**. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
@@ -182,6 +182,23 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Linked interaction selection and private Conda receiving — 2026-11-24
+
+The [first linked profile](LINKED_VIEW_PROFILE.md) receives native participant
+selection in MolSysViewer's current model with explicit source atom and frame
+correspondence. The prepared source subset deliberately changes atom order.
+Model reload and frame changes retire older bindings, and absent or partial
+bindings preserve the 2D inspection without a 3D projection. MolSysMT supplies
+the original interaction and mapping axes. MolSysViewer supplies the real canvas
+and native selection. The example receives the 2D-to-3D direction.
+
+The [receipt](evidence/linked_view_20261124.json) distinguishes this development
+journey from the private Conda build, installed consumer, and future product
+and package acceptance. [Forgejo #20](https://git.uibcdf.org/MolI/molsyssketcher/issues/20)
+tracks the link, and [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+tracks the remaining Conda work. I3.1, I5.3 and P4.4 are partial. A first release
+tag depends on the agreed shipped scope and a qualified exact candidate.
 
 ## Native interaction page navigation — 2026-11-24
 
@@ -589,9 +606,8 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next exercise host-mediated 2D/3D selection with exact source correspondences.
-Receive the owner-managed chemistry/reference route under MolSysMT #662 before
-expanding the provisional control's chemical claims. Ligand-complex controls,
-frame/aggregate/comparison, actual complex Card/Deck, broader accessibility,
-researcher and Conda-artifact acceptance remain separate. Production editing
-remains P6.
+Next extend the validated forward link to an actual consumer workspace and
+exercise reference chemistry from MolSysMT #662 when it is available. Complete
+the original-recipe and installed host acceptance for the first release
+candidate. Reverse, comparison, broader interfaces, researcher acceptance and
+production editing retain their separate milestones.

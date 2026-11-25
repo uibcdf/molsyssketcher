@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "issues": {
+    "linkedDevelopment": "https://git.uibcdf.org/MolI/molsyssketcher/issues/20",
+    "condaAcceptance": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+    "referenceChemistry": "https://git.uibcdf.org/MolI/molsysmt/issues/662"
+  },
+  "source": {
+    "commit": "6c4c9a21b7e698701bd493517b56ccb624e45e0c",
+    "fixture": "Prepared barnase–barstar (1BRS) native interface, first supplied page",
+    "sourceStructure": 0,
+    "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "linkedInputSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42",
+    "viewerAtoms": 48,
+    "viewerStructures": 2,
+    "mapping": "MolSysMT original atom indices -> extracted subset -> owner permutation report -> viewer axis. The identical second viewer frame deliberately has no analysis binding.",
+    "molsysmt": {
+      "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "sourceStatus": "",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "metadataVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+      "identityScope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+    },
+    "molsysviewer": {
+      "sourceHead": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+      "runtimeAssetCommit": "95d87988ec9be281139b7d5f1936af77eefe6ddd",
+      "runtimeGitBlob": "d43f27a9785aabcc06f32df92409699ced74032e",
+      "runtimeVersion": "0.24.0+501.g2a58c31d",
+      "runtimeSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+    }
+  },
+  "engineering": {
+    "environment": "MolI_dev@3.14",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "npmCi": "passed using a task-owned offline cache",
+    "npmCheck": {
+      "state": "passed",
+      "coreTests": 91,
+      "internalTests": 6,
+      "mappingControlsInCore": 3
+    },
+    "npmPackCheck": "passed offline clean consumer",
+    "npmPackCondaCheck": "passed separate prefix-layout/relocation check",
+    "ruff": "check and format passed for the linked native generator"
+  },
+  "liveHosts": {
+    "manifestSha256": "72c1a73417a0df3fbfc1eb411bfb5b81259892ae1cf5d701a2c85af4d426c37c",
+    "scope": "Actual source-staged Chromium and Sabueso Qt development host with the committed MolSysViewer bundle.",
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "checks": {
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true
+      },
+      "errors": []
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "Actual native interaction role linked to the live MolSysViewer canvas in the Qt development host",
+      "hostHead": "41b55ccf9983d93d1faee4ec94c43d263df58b90",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "72c1a73417a0df3fbfc1eb411bfb5b81259892ae1cf5d701a2c85af4d426c37c",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "viewerRuntime": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "sourceModelReload": "A fresh live model object with a new host generation replayed the same owner payload."
+  },
+  "privateConda": {
+    "state": "passed",
+    "version": "0.0.0",
+    "subdir": "noarch",
+    "build": "res_0",
+    "filename": "molsyssketcher-0.0.0-res_0.tar.bz2",
+    "localRetentionPath": "test-results/linked-conda-20261124/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "archiveSha256": "d60be43e0fb41bc20070067ea1b93b2f44b74d77563c3dfe6e09c94e5a08193f",
+    "archiveBytes": 50580,
+    "runtimeDependencies": [],
+    "producer": {
+      "tool": "rattler-build 0.81.0",
+      "builderArchive": "rattler-build-0.81.0-hf01adef_0.conda",
+      "builderArchiveSha256": "4e1706b13e42d904c7ef05c624371fdf5b70e245c19f1dd6a68d00f3b1fdaa8d",
+      "sourceCommit": "6c4c9a21b7e698701bd493517b56ccb624e45e0c",
+      "temporaryRecipeSha256": "e8e70a75e9cabed5115090441fd6f5ceee73d480a14440aba6831544a9c8f98c",
+      "projectBuildScriptSha256": "497b0a70413fa486855e4a3e01ef478180df1d9ed1f9d6e3c70a2190bcab45b9",
+      "scope": "Fresh git archive, empty file:// Conda channel, task-owned offline npm cache, declared toolchain, project build script, and three Rattler package-content controls. Temporary Rattler recipe bypasses the draft production meta.yaml."
+    },
+    "installer": "conda 24.11.1, offline local exact archive in a new task-owned prefix",
+    "inspector": {
+      "sourceHead": "b23caf00d17fa6afb6bd4babfce3d9121be3db90",
+      "schema": "molsyssuite.generic-resources@1",
+      "resourceRoot": "share/molsyssketcher",
+      "entriesExcludingManifest": 53,
+      "manifestSha256": "ad9b8011293ed0c072e35a7a46daf7168074b8e6e714d191bef154ea1c0f4449",
+      "esmEntrySha256": "fa15ba89e8b79081dc7e7bd71d985fb3d677d1c1b0c5628beec098285bafb6a2",
+      "declarationEntrySha256": "93ef00c80b2ed805dce4ba67da82c40b451bb517bbf3d6f9b0b8b7e9be4c3ee3",
+      "matchedArchiveInstalledRelocated": true,
+      "condaRecordArchiveSha256": "d60be43e0fb41bc20070067ea1b93b2f44b74d77563c3dfe6e09c94e5a08193f",
+      "compiledFilesIdenticalToLiveHandoff": 50
+    },
+    "consumer": {
+      "scope": "Node started outside the source clones and imported ESM from the installed and relocated resource roots.",
+      "baseInstalledImports": "passed",
+      "nativeReceiverSha256": "95f6b77a4bbe2610eee9549cc8b0379a7eba28f5fae78280777d93fa8dbb9825",
+      "btsInputSha256": "70c8ba5bc2f221923e595eba11baddf066fbe3740d39cc0a5c3ab4aeb9c70376",
+      "preparedScenes": {
+        "state": "passed",
+        "molecularAtoms": 17,
+        "nativeObservations": 2,
+        "participantRows": 6,
+        "sourceIndices": [
+          431
+        ],
+        "viewerIndices": [
+          29
+        ],
+        "viewerAtoms": 48,
+        "frameGuard": "stale",
+        "nodeVersion": "24.22.1"
+      },
+      "relocatedSameResult": true
+    }
+  },
+  "resourceExecution": {
+    "preflight": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "availableMemory": "MemAvailable:   50752740 kB",
+      "memoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16957188\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16641580\n",
+      "scratchFreeBytes": 22878732288,
+      "workload": "Serial finite one-CPU jobs, native/V8/UV pools of one, Node 512 MiB heap, 180 s timeout and 5 s grace. Native under 1 GiB, browser family expected under 1.5 GiB, private Conda tooling and temporary installs under 350 MiB scratch with no open channel solver. No reservation or cgroup/family RAM enforcement. Monitor pressure and cancel owned jobs on budget breach.",
+      "policySha256": {
+        "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+        "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+        "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+      }
+    },
+    "core": {
+      "maximumProcessRssKiB": 321912,
+      "exitCode": 0
+    },
+    "browser": {
+      "maximumProcessRssKiB": 224520,
+      "exitCode": 0
+    },
+    "qt": {
+      "maximumProcessRssKiB": 792444,
+      "exitCode": 0
+    },
+    "privateBuild": {
+      "maximumProcessRssKiB": 322364,
+      "exitCode": 0
+    }
+  },
+  "scopeLimits": [
+    "Development 2D-to-3D native participant selection for one prepared interface, one loaded atom axis and the declared first frame. Reverse navigation, focus, actual Sabueso Card/Deck linked receiving and reference chemistry are pending.",
+    "The exact private generic archive was installed and executed in Node on Linux. Live browser/Qt used the source-staged handoff with identical compiled modules. Installed visual host and platform qualification, the original production producer recipe and public-candidate gates are pending."
+  ]
+}
