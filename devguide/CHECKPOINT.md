@@ -218,6 +218,12 @@ The [comparison](TESTS_AND_VALIDATION.md#refinement-scoring-comparison) records
 exact score parity and the same paths and diagnostics in Chromium. The median
 dense replacement through SVG bounds fell from 262.30 to 149.15 ms.
 
+The coordinated search now visits neighbors directly with the same order,
+priority and expansion limit. In a separate six-launch comparison with the
+shared scorer as baseline, the median dense replacement fell from 148.50 to
+115.55 ms. All captures received the same 48 paths and diagnostics.
+[Route search comparison](TESTS_AND_VALIDATION.md#route-search-allocations)
+
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 
 Both SVG roots expose the current keyboard target in Chromium's computed

@@ -303,6 +303,47 @@ raw timing observations, stack attribution, exact inputs and process totals.
 [Comparison receipt](evidence/refinement_scoring_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Route search allocations
+
+A diagnostic Chromium launch used `--no-turbo-inlining --no-maglev` to expose
+the search's call boundaries. Of its sampled coordinated search time, 57.8%
+was attributed to the search function itself, 37.2% to priority queue frames
+and 5.0% to constructing points. These shares describe that diagnostic runtime.
+The wall-time comparison uses the browser's default engine settings.
+
+Coordinated search now visits adjacent states directly in the same left, right,
+up, down order. It computes queue priorities from the grid coordinates and
+constructs points when reconstructing the accepted path. The state identity,
+floating-point priority evaluation, stable queue, closed-set rules, expansion
+limit and fallback retain their original semantics.
+
+The development comparison received 1,178 ordered searches across 63 grids,
+including 68 unavailable results, successive congestion updates, repeated
+coordinates and both direction orders. A separate connected-grid control
+exhausted the expansion budget in both builds. The public regression uses the
+same eleven legacy diagram scenarios and requires identical route points and
+diagnostics, including the scattered limit control.
+
+The default-engine measurement used three fresh Chromium 158.0.8127.36
+launches per build in the interleaved order recorded in the receipt. Each
+build has 36 unprofiled and 36 profiled replacements. All six captures agree on
+the 48 paths, installed SVG coordinates, native memberships and quality metrics.
+
+| Dense replacement measurement | Baseline `509df44` | Direct neighbor traversal |
+| --- | ---: | ---: |
+| Median without profiler, through SVG bounds read | 148.50 ms | 115.55 ms |
+| Range without profiler, through SVG bounds read | 122.50–286.00 ms | 94.80–193.80 ms |
+| Range of unprofiled medians across launches | 128.75–180.60 ms | 104.95–117.45 ms |
+| Mean sampled search time per replacement | 106.36 ms | 63.16 ms |
+
+The median through the bounds read fell by 22.19% on this control. The mean
+sampled search time fell by 40.61%. Launch-to-launch variation and full timing
+observations are retained for both builds. Input-to-paint and host-wide budgets
+remain separate acceptance work.
+
+[Comparison receipt](evidence/route_search_allocations_20261124.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 Documentation-only changes need applicable link/status/whitespace checks.

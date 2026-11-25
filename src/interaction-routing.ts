@@ -295,15 +295,42 @@ function search(
   const size = horizontal.length * 3,
     distances = new Float64Array(size).fill(Infinity),
     previous = new Int32Array(size).fill(-1),
-    closed = new Uint8Array(size),
-    queue = createRouteQueue();
+    closed = new Uint8Array(size);
+  const { push, pop, size: queued } = createRouteQueue();
+  const relax = (
+    state: number,
+    axis: number,
+    neighbor: number,
+    direction: 1 | 2,
+    cost: number,
+  ): void => {
+    const value =
+        distances[state]! +
+        cost +
+        (axis && axis !== direction ? DIAGRAM_ROUTING.bendPenalty : 0),
+      nextState = neighbor * 3 + direction;
+    if (
+      !Number.isFinite(value) ||
+      closed[nextState] ||
+      value >= distances[nextState]!
+    )
+      return;
+    distances[nextState] = value;
+    previous[nextState] = state;
+    push(
+      nextState,
+      value +
+        Math.abs(xs[neighbor % w]! - request.end.x) +
+        Math.abs(ys[Math.floor(neighbor / w)]! - request.end.y),
+    );
+  };
   const first = source * 3;
   distances[first] = 0;
-  queue.push(first, 0);
+  push(first, 0);
   let expanded = 0,
     found = -1;
-  while (queue.size()) {
-    const state = queue.pop();
+  while (queued()) {
+    const state = pop();
     if (closed[state]) continue;
     closed[state] = 1;
     if (++expanded > DIAGRAM_ROUTING.maxSearchStates) return null;
@@ -315,27 +342,13 @@ function search(
     }
     const x = id % w,
       y = Math.floor(id / w);
-    const next: [number, number, number][] = [];
-    if (x) next.push([id - 1, 1, horizontal[id - 1]! + costH[id - 1]!]);
-    if (x + 1 < w) next.push([id + 1, 1, horizontal[id]! + costH[id]!]);
-    if (y) next.push([id - w, 2, vertical[id - w]! + costV[id - w]!]);
-    if (y + 1 < ys.length) next.push([id + w, 2, vertical[id]! + costV[id]!]);
-    for (const [n, direction, cost] of next) {
-      const value =
-          distances[state]! +
-          cost +
-          (axis && axis !== direction ? DIAGRAM_ROUTING.bendPenalty : 0),
-        ns = n * 3 + direction;
-      if (!Number.isFinite(value) || closed[ns] || value >= distances[ns]!)
-        continue;
-      distances[ns] = value;
-      previous[ns] = state;
-      const p = point(n);
-      queue.push(
-        ns,
-        value + Math.abs(p.x - request.end.x) + Math.abs(p.y - request.end.y),
-      );
-    }
+    // Keep the same relaxation order and priority arithmetic without building
+    // a list of neighbors for each expanded state.
+    if (x) relax(state, axis, id - 1, 1, horizontal[id - 1]! + costH[id - 1]!);
+    if (x + 1 < w) relax(state, axis, id + 1, 1, horizontal[id]! + costH[id]!);
+    if (y) relax(state, axis, id - w, 2, vertical[id - w]! + costV[id - w]!);
+    if (y + 1 < ys.length)
+      relax(state, axis, id + w, 2, vertical[id]! + costV[id]!);
   }
   if (found < 0) return null;
   const path: Point[] = [];
