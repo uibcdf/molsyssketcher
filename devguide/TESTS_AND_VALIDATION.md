@@ -174,9 +174,9 @@ Linux Chromium 158.0.8127.36 produced these medians in milliseconds over
 | Dense synthetic diagram (8 observations, 48 roles) | 244.70 | 241.65 | 0.20 | 1.00 | 3.00 | 0.20 |
 | BTS and real interface together | 34.95 | 43.20 | 0.20 | 0.40 | 2.30 | 0.15 |
 
-Dense warm replacement ranged from 220.50 to 266.00 ms. Profile validation,
-scene construction, routing and SVG layout separately on that workload before
-choosing an optimization. The real-only and combined ranges overlap. Keep these
+Dense warm replacement ranged from 220.50 to 266.00 ms. The
+[dense replacement profile](#dense-replacement-profile) identifies the main
+work inside that interval. The real-only and combined ranges overlap. Keep these
 workloads separate when selecting budgets. Input-to-paint, representative dense
 chemistry, Qt and retained memory require their own evidence.
 
@@ -204,6 +204,65 @@ All generated fixture bytes matched the browser input file. The browser's real
 case displays page zero from this fixture.
 
 [Raw samples and resource receipt](evidence/performance_baseline_20261124.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Dense replacement profile
+
+The [profiling driver](../devtools/profile-dense-replacement.mjs) uses the built
+public module and the same one-water synthetic extent with eight observations
+and 48 roles. Each Chromium launch opens two successive mounts. For each mount,
+three warm-ups precede twelve replacements of the same in-memory document. The
+first mount supplies wall times without the profiler. The second adds Chromium
+DevTools CPU sampling at a requested interval of 1 ms. Each replacement
+verifies a new accepted generation, retirement of the old root and SVG bounds
+of 440 × 300 CSS pixels. Both mounts deliver identical native memberships,
+route points in the scene and live SVG, and route-quality diagnostics.
+
+Wall time distinguishes `replace()` completion from the subsequent read of the
+new SVG bounding box. Sampling attributes time deltas to exclusive categories
+using the stack ancestry in the compiled modules. Validation includes all
+descendants of `prepareInteractionDiagram`. Snapshots outside the named phases
+are counted separately. Construction covers `buildInteractionDiagramScene`
+outside routing and validation. SVG creation and publication use their own
+frames. The profile keeps unclassified time and garbage collection visible.
+These estimates depend on sampled stacks and process scheduling. The bounding
+box measurement ends before display presentation.
+
+Across two launches, 24 unprofiled replacements took 252.40 ms median through
+acceptance and 256.10 ms through the bounds read (245.80–367.20 ms). The isolated
+bounds read took 3.25 ms median. The 24 profiled replacements took 258.00 ms
+median through the bounds read. Chromium 158.0.8127.36 supplied 5,862 stack
+samples across both profiled batches.
+
+| Work attributed by stack | Share of sampled time |
+| --- | ---: |
+| Routing | 86.1% |
+| Document validation and snapshots outside named stages | 2.1% |
+| Scene construction outside routing and validation | 1.8% |
+| SVG creation and publication | 2.2% |
+| Garbage collection | 2.2% |
+| Other | 5.6% |
+
+Pair scoring accounted for 43.2% of the total and route search for 36.5%.
+The callback that recomputes the full score after excluding each route to rank
+it for refinement accounted for 37.8% of the total. The same 48 paths and the
+same routing diagnostics were received in all batches, including 540 external
+crossings and zero accepted refinements. Next evaluate whether deriving ranking
+from per-route score contributions preserves the existing tie order, chosen
+paths and diagnostics. The sampled timings describe this synthetic control on
+the local host, with product performance budgets still open.
+
+Use the pinned Node/npm tools, a fresh output directory and an admitted local
+workload. The driver writes a raw Chromium CPU profile and a timing receipt.
+
+```bash
+npm run build
+profile_output=$(mktemp -d)
+MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
+  node devtools/profile-dense-replacement.mjs "$profile_output"
+```
+
+[Sample attribution and resource receipt](evidence/dense_replacement_profile_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Selecting checks and reporting

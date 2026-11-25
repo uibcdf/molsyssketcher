@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "measuredProductSourceCommit": "70d7e57b9c94eaf6983cecae2e4c2ee66ec00f9e",
+  "scope": "Linux Chromium, one-water synthetic eight-observation and 48-role diagram, two fresh launches. In each launch a warm unprofiled batch precedes a warm sampled batch with a fresh mount. Profiled and unprofiled results matched exactly, including accepted native memberships, scene paths, live SVG points and route-quality diagnostics. Each accepted replacement retired the old root.",
+  "fixture": {
+    "path": "tests/data/interaction-diagrams.json",
+    "case": "one-water-interface-centered",
+    "extent": "createSyntheticInteractionExtent"
+  },
+  "runtime": {
+    "chromium": "158.0.8127.36",
+    "node": "v24.22.1",
+    "fixtureSha256": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "inputSha256": "4d66994a803fa9feef3847acc30305a74869f8d7a5ad47d7c40fe5950163c2ca",
+    "receivedPathsSha256": "259ac927c3474f620001430189f15f433ab29eb1ada7cfea7fa78c4732360056",
+    "routeQuality": {
+      "scope": "external-incidence-paths",
+      "status": "crowded",
+      "baseline": {
+        "sharedLength": 103965.31322255252,
+        "nearbyLength": 27908.54786868141,
+        "crossings": 639,
+        "length": 32713.220736097373,
+        "bends": 90,
+        "score": 1137413.3601702491
+      },
+      "coordinated": {
+        "sharedLength": 5072.037190924595,
+        "nearbyLength": 5576.774557618524,
+        "crossings": 540,
+        "length": 40480.963219644356,
+        "bends": 299,
+        "score": 99230.73065667944
+      },
+      "received": {
+        "sharedLength": 5072.037190924595,
+        "nearbyLength": 5576.774557618524,
+        "crossings": 540,
+        "length": 40480.963219644356,
+        "bends": 299,
+        "score": 99230.73065667944
+      },
+      "searchesLimited": 0,
+      "candidates": 3,
+      "refinementAttempts": 4,
+      "refinementsAccepted": 0
+    },
+    "measurementCount": 12,
+    "warmupCount": 3,
+    "samplingIntervalUs": 1000,
+    "conda": "MolI_dev@3.14",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "viewportCssPx": [
+      1200,
+      900
+    ],
+    "svgCssPx": [
+      440,
+      300
+    ],
+    "deviceScaleFactor": 1
+  },
+  "sourceFilesSha256": {
+    "devtools/profile-dense-replacement.mjs": "2c5adc3c709d9e923937dc3d21a7d26cce46c051da049fdf527edce6b4c7d276",
+    "devtools/browser-server.mjs": "4ade087a193868cf2b25eefe77a95cd687558e23a3e3439c0e0d75f4b9fa4db0",
+    "tests/browser/harness.html": "5bede971a255939df9a03a5ab3b0e03eaeee0c5e939aa3de9213e918fc455ab5",
+    "tests/helpers/interaction-extent.mjs": "738883993b5d7613f1852c1dda67974479c392ed597a43eef984c6ac4495a3ee",
+    "dist/interaction-routing.js": "6fed05e19e62df1bab08c61ca45f41ce9d6d69cfb35cc9597ee8b16cb88e0772",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "summary": {
+    "wall": {
+      "unprofiledMs": {
+        "replaceMs": {
+          "median": 252.4,
+          "min": 242.2,
+          "max": 364.3
+        },
+        "boundsReadMs": {
+          "median": 3.25,
+          "min": 2.8,
+          "max": 5.5
+        },
+        "totalMs": {
+          "median": 256.1,
+          "min": 245.8,
+          "max": 367.2
+        }
+      },
+      "profiledMs": {
+        "replaceMs": {
+          "median": 254.2,
+          "min": 247.8,
+          "max": 346.8
+        },
+        "boundsReadMs": {
+          "median": 3.4,
+          "min": 2.9,
+          "max": 4.3
+        },
+        "totalMs": {
+          "median": 258.0,
+          "min": 251.2,
+          "max": 350.5
+        }
+      }
+    },
+    "samplingIntervalUs": 1000,
+    "sampleCount": 5862,
+    "sampledTimeUs": 6699367,
+    "exclusiveStackAttribution": {
+      "stagesUs": {
+        "validation": {
+          "sampledUs": 107020,
+          "percentOfSampledTime": 1.5975
+        },
+        "snapshots": {
+          "sampledUs": 36409,
+          "percentOfSampledTime": 0.5435
+        },
+        "construction": {
+          "sampledUs": 118789,
+          "percentOfSampledTime": 1.7731
+        },
+        "routing": {
+          "sampledUs": 5767577,
+          "percentOfSampledTime": 86.0914
+        },
+        "renderSvg": {
+          "sampledUs": 132606,
+          "percentOfSampledTime": 1.9794
+        },
+        "publishSvg": {
+          "sampledUs": 11574,
+          "percentOfSampledTime": 0.1728
+        },
+        "garbageCollection": {
+          "sampledUs": 147028,
+          "percentOfSampledTime": 2.1947
+        },
+        "other": {
+          "sampledUs": 378364,
+          "percentOfSampledTime": 5.6478
+        }
+      },
+      "routingUs": {
+        "pairScoring": {
+          "sampledUs": 2893704,
+          "percentOfSampledTime": 43.1937
+        },
+        "search": {
+          "sampledUs": 2446107,
+          "percentOfSampledTime": 36.5125
+        },
+        "baselinePaths": {
+          "sampledUs": 45478,
+          "percentOfSampledTime": 0.6788
+        },
+        "grid": {
+          "sampledUs": 31699,
+          "percentOfSampledTime": 0.4732
+        },
+        "occupancy": {
+          "sampledUs": 119608,
+          "percentOfSampledTime": 1.7854
+        },
+        "other": {
+          "sampledUs": 230981,
+          "percentOfSampledTime": 3.4478
+        }
+      },
+      "scoringCallersUs": {
+        "interaction-routing.js:routeDiagramConnections:233": {
+          "sampledUs": 362271,
+          "percentOfSampledTime": 5.4075
+        },
+        "interaction-routing.js::265": {
+          "sampledUs": 2531433,
+          "percentOfSampledTime": 37.7862
+        }
+      }
+    },
+    "refinementRankingCaller": {
+      "key": "interaction-routing.js::265",
+      "compiledSource": "const remainderScores = routes.map((_, i) => measureDiagramRoutes(routes.filter((_, j) => j !== i)).score);",
+      "tsSource": "src/interaction-routing.ts"
+    }
+  },
+  "runs": [
+    {
+      "profileSha256": "703d6575e110cdeebe800b87df58b6bab5ea1d87ec022f70d93e4282a2b42043",
+      "unprofiledMs": [
+        {
+          "replaceMs": 267.7999999523163,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 270.89999985694885
+        },
+        {
+          "replaceMs": 247.10000014305115,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 250.20000004768372
+        },
+        {
+          "replaceMs": 244.59999990463257,
+          "boundsReadMs": 2.8000001907348633,
+          "totalMs": 247.40000009536743
+        },
+        {
+          "replaceMs": 364.2999999523163,
+          "boundsReadMs": 2.8999998569488525,
+          "totalMs": 367.19999980926514
+        },
+        {
+          "replaceMs": 245.10000014305115,
+          "boundsReadMs": 2.8999998569488525,
+          "totalMs": 248
+        },
+        {
+          "replaceMs": 248.30000019073486,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 251.60000014305115
+        },
+        {
+          "replaceMs": 249.29999995231628,
+          "boundsReadMs": 4.299999952316284,
+          "totalMs": 253.59999990463257
+        },
+        {
+          "replaceMs": 254.70000004768372,
+          "boundsReadMs": 3.1000001430511475,
+          "totalMs": 257.80000019073486
+        },
+        {
+          "replaceMs": 253.30000019073486,
+          "boundsReadMs": 3.1999998092651367,
+          "totalMs": 256.5
+        },
+        {
+          "replaceMs": 258.40000009536743,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 261.7000000476837
+        },
+        {
+          "replaceMs": 249.5,
+          "boundsReadMs": 2.9000000953674316,
+          "totalMs": 252.40000009536743
+        },
+        {
+          "replaceMs": 243.5,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 246.89999985694885
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 279.2000000476837,
+          "boundsReadMs": 3.8999998569488525,
+          "totalMs": 283.09999990463257
+        },
+        {
+          "replaceMs": 268.7999999523163,
+          "boundsReadMs": 3.8999998569488525,
+          "totalMs": 272.69999980926514
+        },
+        {
+          "replaceMs": 250.80000019073486,
+          "boundsReadMs": 3.6999998092651367,
+          "totalMs": 254.5
+        },
+        {
+          "replaceMs": 249.60000014305115,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 252.80000019073486
+        },
+        {
+          "replaceMs": 254.69999980926514,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 258.09999990463257
+        },
+        {
+          "replaceMs": 247.79999995231628,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 251.20000004768372
+        },
+        {
+          "replaceMs": 256.89999985694885,
+          "boundsReadMs": 3,
+          "totalMs": 259.89999985694885
+        },
+        {
+          "replaceMs": 252.60000014305115,
+          "boundsReadMs": 2.8999998569488525,
+          "totalMs": 255.5
+        },
+        {
+          "replaceMs": 253.70000004768372,
+          "boundsReadMs": 4.200000047683716,
+          "totalMs": 257.90000009536743
+        },
+        {
+          "replaceMs": 257.59999990463257,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 260.89999985694885
+        },
+        {
+          "replaceMs": 288.60000014305115,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 292.30000019073486
+        },
+        {
+          "replaceMs": 346.7999999523163,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 350.5
+        }
+      ],
+      "attribution": {
+        "sampleCount": 2945,
+        "stagesUs": {
+          "validation": 50217,
+          "snapshots": 21492,
+          "construction": 59568,
+          "routing": 2899668,
+          "renderSvg": 65447,
+          "publishSvg": 5261,
+          "garbageCollection": 70850,
+          "idle": 0,
+          "other": 185846
+        },
+        "routingUs": {
+          "pairScoring": 1450668,
+          "search": 1225671,
+          "baselinePaths": 27312,
+          "grid": 13862,
+          "occupancy": 60803,
+          "other": 121352
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:routeDiagramConnections:233": 172251,
+          "interaction-routing.js::265": 1278417
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11953,
+        "sampledPeakProcessFamilyRssKiB": 1190160,
+        "sampledPeakAccountedMemoryKiB": 808068,
+        "maxProcessesUsingRssFallback": 3,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 4405326
+      }
+    },
+    {
+      "profileSha256": "37c58f0901a3eedcc5b928efae43a470c646a3020daa45c028e6f3c6b0213a93",
+      "unprofiledMs": [
+        {
+          "replaceMs": 260.2999999523163,
+          "boundsReadMs": 3.5,
+          "totalMs": 263.7999999523163
+        },
+        {
+          "replaceMs": 242.19999980926514,
+          "boundsReadMs": 3.6000001430511475,
+          "totalMs": 245.79999995231628
+        },
+        {
+          "replaceMs": 249.5,
+          "boundsReadMs": 3,
+          "totalMs": 252.5
+        },
+        {
+          "replaceMs": 336.7000000476837,
+          "boundsReadMs": 3,
+          "totalMs": 339.7000000476837
+        },
+        {
+          "replaceMs": 251.79999995231628,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 255.09999990463257
+        },
+        {
+          "replaceMs": 250.30000019073486,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 253.40000009536743
+        },
+        {
+          "replaceMs": 250.30000019073486,
+          "boundsReadMs": 5.5,
+          "totalMs": 255.80000019073486
+        },
+        {
+          "replaceMs": 253,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 256.39999985694885
+        },
+        {
+          "replaceMs": 253.79999995231628,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 257
+        },
+        {
+          "replaceMs": 260.5,
+          "boundsReadMs": 3.799999952316284,
+          "totalMs": 264.2999999523163
+        },
+        {
+          "replaceMs": 273.5,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 276.80000019073486
+        },
+        {
+          "replaceMs": 265.09999990463257,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 268.7999999523163
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 267.89999985694885,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 271.2999999523163
+        },
+        {
+          "replaceMs": 252.79999995231628,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 256.2000000476837
+        },
+        {
+          "replaceMs": 250.70000004768372,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 253.79999995231628
+        },
+        {
+          "replaceMs": 249.30000019073486,
+          "boundsReadMs": 3.5,
+          "totalMs": 252.80000019073486
+        },
+        {
+          "replaceMs": 262.5,
+          "boundsReadMs": 3.5999999046325684,
+          "totalMs": 266.09999990463257
+        },
+        {
+          "replaceMs": 253.90000009536743,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 257
+        },
+        {
+          "replaceMs": 248.40000009536743,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 251.60000014305115
+        },
+        {
+          "replaceMs": 251.79999995231628,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 255.09999990463257
+        },
+        {
+          "replaceMs": 254.5,
+          "boundsReadMs": 4.299999952316284,
+          "totalMs": 258.7999999523163
+        },
+        {
+          "replaceMs": 252.39999985694885,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 255.69999980926514
+        },
+        {
+          "replaceMs": 297.60000014305115,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 301
+        },
+        {
+          "replaceMs": 343.5,
+          "boundsReadMs": 3.5,
+          "totalMs": 347
+        }
+      ],
+      "attribution": {
+        "sampleCount": 2917,
+        "stagesUs": {
+          "validation": 56803,
+          "snapshots": 14917,
+          "construction": 59221,
+          "routing": 2867909,
+          "renderSvg": 67159,
+          "publishSvg": 6313,
+          "garbageCollection": 76178,
+          "idle": 0,
+          "other": 192518
+        },
+        "routingUs": {
+          "pairScoring": 1443036,
+          "search": 1220436,
+          "baselinePaths": 18166,
+          "grid": 17837,
+          "occupancy": 58805,
+          "other": 109629
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:routeDiagramConnections:233": 190020,
+          "interaction-routing.js::265": 1253016
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11968,
+        "sampledPeakProcessFamilyRssKiB": 1180320,
+        "sampledPeakAccountedMemoryKiB": 560938,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 4449587
+      }
+    }
+  ],
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+      "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+      "../MolI-Infraestructura/operations/ixtlilton-local-ci.md": "5099748f0fa23fced6432a79b0657d714d5c501adc8aa0b52b18dd3552c39062"
+    },
+    "scope": "One browser process family at a time, one Linux logical CPU, single native thread pools and 512 MiB Node heap. Direct local developer workload, outside automated CI. Stop limits of 45 s, 1 GiB sampled summed proportional memory with RSS fallback per unreadable process, and 256 MiB scratch per profiling workload. Capacity observations were about 46 GiB available and zero avg10 memory pressure. Kernel family limits and reserved capacity were unavailable. Verified zero surviving owned Chrome processes after completion.",
+    "preliminaryProfileRuns": [
+      {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11944,
+        "sampledPeakProcessFamilyRssKiB": 1188000,
+        "sampledPeakAccountedMemoryKiB": 654348,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 4248822
+      },
+      {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11974,
+        "sampledPeakProcessFamilyRssKiB": 1189228,
+        "sampledPeakAccountedMemoryKiB": 563298,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 4259836
+      }
+    ]
+  }
+}
