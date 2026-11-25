@@ -51,6 +51,14 @@ export interface NativeInteractionPage {
   readonly limit: number;
   readonly next_offset: number | null;
 }
+export interface InteractionNativeQuery {
+  readonly mode:
+    | "involving_selection"
+    | "within_selection"
+    | "across_selection_boundary";
+  /** Exact supplied native atom indices, independent of display filtering. */
+  readonly atomIndices: readonly number[];
+}
 /** Inspection envelope around an unchanged owner-native page, not persistence. */
 export interface InteractionPage {
   readonly schemaVersion: 1;
@@ -58,6 +66,7 @@ export interface InteractionPage {
   readonly document: InteractionDocument;
   readonly analysis: ResourceReference;
   readonly structureIndex: number;
+  readonly query?: InteractionNativeQuery;
   readonly correspondence: {
     readonly authority: "caller-declared@1";
     readonly atoms: readonly InteractionAtomBinding[];
@@ -81,6 +90,35 @@ export interface InteractionPage {
 }
 
 export type InteractionPageDirection = "previous" | "next";
+
+/** Status of the retained native window, independent of any display filter. */
+export function getInteractionPageStatus(page: InteractionPage) {
+  const native = page.native.page;
+  if (!native.evaluated_structure_indices.includes(page.structureIndex))
+    return "unevaluated" as const;
+  if (native.total_count === 0) return "evaluated-empty" as const;
+  if (native.occurrence_indices.length === 0) return "window-empty" as const;
+  return "observations" as const;
+}
+
+/** Values supplied directly in the native page. Sealed records stay opaque. */
+export function getInteractionObservationMeasurements(
+  page: InteractionPage,
+  occurrenceIndex: number,
+) {
+  const native = page.native.page;
+  const row = native.occurrence_indices.indexOf(occurrenceIndex);
+  if (row < 0) return null;
+  return Object.freeze(
+    Object.entries(native.measurements).map(([field, values]) =>
+      Object.freeze({
+        field,
+        value: values[row]!,
+        unit: native.measure_units[field]!,
+      }),
+    ),
+  );
+}
 
 /** Row positions in the provider's current query, independent of occurrence IDs. */
 export function getInteractionPageWindow(page: InteractionPage) {
@@ -116,6 +154,7 @@ export function requireAdjacentInteractionPage(
       analysis: page.analysis,
       mode: page.document.mode,
       structureIndex: page.structureIndex,
+      query: page.query ?? null,
       evaluationScope: page.native.evaluationScope,
       coverage: native.evaluated_structure_indices,
       atomSourceIndices: native.atom_source_indices,
@@ -243,6 +282,7 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
     "correspondence",
     "native",
     "reader",
+    ...(Object.hasOwn(root, "query") ? ["query"] : []),
   ]);
   if (root.schemaVersion !== 1 || root.kind !== "interaction-page")
     throw new SketcherError(
@@ -317,6 +357,22 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
   const frame = number(root.structureIndex, 0, nFrames - 1);
   const atomMap = indices(page.atom_source_indices, -1, sourceAtoms - 1),
     frameMap = indices(page.structure_source_indices, -1, sourceFrames - 1);
+  let queryAtoms: Set<number> | undefined;
+  let queryMode: unknown;
+  if (Object.hasOwn(root, "query")) {
+    const query = object(root.query);
+    keys(query, ["mode", "atomIndices"]);
+    queryMode = query.mode;
+    if (
+      queryMode !== "involving_selection" &&
+      queryMode !== "within_selection" &&
+      queryMode !== "across_selection_boundary"
+    )
+      fail("Unsupported native atom-query mode.");
+    const selected = indices(query.atomIndices, 0, nAtoms - 1);
+    unique(selected);
+    queryAtoms = new Set(selected);
+  }
   if (atomMap.length !== nAtoms || frameMap.length !== nFrames)
     fail("Native source-map dimensions differ.");
   if (page.source_id !== null) text(page.source_id);
@@ -400,8 +456,22 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
   let memberships = 0;
   for (const relation of relations) {
     const i = catalog.indexOf(relation);
-    memberships +=
-      atomOffsets[relationOffsets[i + 1]!]! - atomOffsets[relationOffsets[i]!]!;
+    const start = atomOffsets[relationOffsets[i]!]!;
+    const end = atomOffsets[relationOffsets[i + 1]!]!;
+    memberships += end - start;
+    if (queryAtoms) {
+      const members = atoms.slice(start, end);
+      const includes = members.some((index) => queryAtoms.has(index));
+      const excludes = members.some((index) => !queryAtoms.has(index));
+      if (
+        !includes ||
+        (queryMode === "within_selection" && excludes) ||
+        (queryMode === "across_selection_boundary" && !excludes)
+      )
+        fail(
+          "A retained relation disagrees with the declared native atom query.",
+        );
+    }
   }
   if (memberships > 2048)
     fail("Native participant membership exceeds the page budget.");

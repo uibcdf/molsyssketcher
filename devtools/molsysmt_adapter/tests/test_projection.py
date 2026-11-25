@@ -83,6 +83,27 @@ def test_actual_periodic_native_images_and_distance():
     assert page["parameters"]["pbc"] is True
 
 
+def test_native_atom_modes_preserve_evaluated_scope_and_complete_roles(analysis):
+    for mode, atoms, expected in (
+        ("involving_selection", [1], [0, 1]),
+        ("within_selection", [1, 2], [1]),
+        ("across_selection_boundary", [0], [0]),
+        ("within_selection", [0, 2], []),
+    ):
+        query = {"mode": mode, "atomIndices": atoms}
+        projected = project_interactions(analysis, {**request_for(), "query": query})
+        native = projected["native"]
+        assert projected["query"] == query
+        assert native["page"]["occurrence_indices"] == expected
+        assert native["page"]["total_count"] == len(expected)
+        assert native["page"]["evaluated_structure_indices"] == [0]
+        assert native["evaluationScope"] == project_interactions(analysis, request_for())["native"]["evaluationScope"]
+        assert len(native["page"]["participant_atoms"]) == 2 * len(expected)
+        verify_quantity_records(native["page"], native["quantityRecords"])
+    with pytest.raises(CorrespondenceError):
+        project_interactions(analysis, {**request_for(), "query": {"mode": "within_selection", "atomIndices": [3]}})
+
+
 @pytest.mark.parametrize(
     "mutation", ["missing-atom", "wrong-source", "duplicate", "wrong-frame", "old-analysis"]
 )

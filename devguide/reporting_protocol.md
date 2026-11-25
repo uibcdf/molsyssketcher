@@ -74,6 +74,12 @@ The whole-observation filter/figure-context selector is
 receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);
 the additional Qt native drawing profile is explicitly `qt-filter`.
 
+For native atom queries, use `devtools/molsysmt_adapter/tests/test_projection.py`
+through pytest-receptor and `tests/interaction-page.test.mjs`. The shared
+`devtools/receive-interaction-reading.mjs` selector receives glyphs and native
+numeric columns, keyboard and pointer targets, layer-preserving file reopen
+and complete figures. [Reading profile](INTERACTION_INSPECTION_PROFILE.md#interaction-reading-and-complete-figures)
+
 The page-navigation selectors are `tests/interaction-page.test.mjs` and
 `tests/browser/interactions.browser.mjs`. The real-interface native selector
 receives all eight query windows, and the Qt operation clicks through their real

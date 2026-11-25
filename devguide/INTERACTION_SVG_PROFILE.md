@@ -62,10 +62,11 @@ physical distances. No interaction detector or quantity decoder runs in the web
 runtime.
 
 Known native types receive explicit names; unknown types retain inspection with
-an explicit unknown label. The generic dotted incidence grammar preserves roles
-without imposing an unsupported universal arrow convention. Method-defined
-specialist glyphs and quantitative tooltips remain pending. Explicit topology
-groups appear as selectable summary targets, while every native role remains
+an explicit unknown label. The dotted incidence grammar preserves exact roles.
+Observation cards distinguish the four received classes with measured names and
+symbols. Their tooltips expose native numeric columns and the declared units.
+[Reading and figure profile](INTERACTION_INSPECTION_PROFILE.md#interaction-reading-and-complete-figures)
+Explicit topology groups appear as selectable summary targets, while every native role remains
 visible. Hiding a summary does not hide or aggregate scientific observations.
 
 `renderInteractionDiagramSvg(scene, document)` reuses the molecular renderer,
@@ -112,11 +113,11 @@ retain all roles rather than an invented pair. Hits use the actual positive SVG
 screen transform and a six CSS-pixel line tolerance; native `DOMMatrix`
 coefficients need not be enumerable.
 
-Arrow keys traverse observation/role/group targets; Enter selects and Escape
-clears. Focus and selection are separate. `setSelection(visualId, expectedSceneGeneration)`
-admits only current native presentation targets, or null. Independent molecular
-atom keyboard navigation, hover, richer accessible inspection, broader chemical
-detail and filters remain pending for this view.
+Arrow keys traverse observations, roles, groups and fragment summaries. Enter
+and Space select, and Escape clears focus and selection.
+`setSelection(visualId, expectedSceneGeneration)` admits current native
+presentation targets or null. Both focus and selection have computed accessible
+descriptions. Molecular atom keyboard navigation and hover remain pending.
 The subsequent [camera profile](INTERACTION_NAVIGATION_PROFILE.md) now supplies
 shared bounded pan/zoom/fit, wheel/capture/keyboard input and contextual viewport
 export. It preserves native selection and exact chemical/native correspondence.

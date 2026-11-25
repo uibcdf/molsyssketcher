@@ -137,8 +137,15 @@ export type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 export type { InteractionDiagramFilter } from "./interaction-filter.js";
 export { inspectInteractionDiagram } from "./interaction-inspection.js";
 export type { InteractionDiagramInspection } from "./interaction-inspection.js";
-export { getInteractionPageWindow } from "./interaction-page.js";
-export type { InteractionPageDirection } from "./interaction-page.js";
+export {
+  getInteractionPageStatus,
+  getInteractionPageWindow,
+  getInteractionObservationMeasurements,
+} from "./interaction-page.js";
+export type {
+  InteractionPageDirection,
+  InteractionNativeQuery,
+} from "./interaction-page.js";
 
 export { mapInteractionParticipantToViewer } from "./interaction-link.js";
 export type {

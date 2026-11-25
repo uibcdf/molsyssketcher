@@ -839,7 +839,10 @@ test("keyboard and generation-bound API inspect every native observation without
     await page.keyboard.press("ArrowRight");
     const first = await readSvgAccessibility(page, root);
     assert.equal(first.name, initial.name);
-    assert.match(first.description, /^Focused Hydrogen bond · 0\./);
+    assert.match(
+      first.description,
+      /^Focused Hydrogen bond, occurrence 0, 3 roles,/,
+    );
     await page.keyboard.press("Enter");
     assert.equal(
       await page.evaluate(() => events.at(-1).native.memberships.length),
@@ -856,7 +859,7 @@ test("keyboard and generation-bound API inspect every native observation without
     await page.keyboard.press("ArrowRight");
     const role = await readSvgAccessibility(page, root);
     assert.equal(role.name, initial.name);
-    assert.match(role.description, /^Focused Donor · 1 atom, occurrence 0\./);
+    assert.match(role.description, /^Focused donor, occurrence 0, Ammonia A/);
     const cleanExport = await page.evaluate(() => {
       const exportDocument = new DOMParser().parseFromString(
         view.exportSvg(),
@@ -877,7 +880,7 @@ test("keyboard and generation-bound API inspect every native observation without
     });
     await page.keyboard.press("Escape");
     assert.equal(await page.evaluate(() => view.state.selection), null);
-    assert.deepEqual(await readSvgAccessibility(page, root), role);
+    assert.deepEqual(await readSvgAccessibility(page, root), initial);
     const state = await page.evaluate(() => {
       const s = view.state.accepted.scene;
       view.setSelection(s.incidences[0].id, s.generation);

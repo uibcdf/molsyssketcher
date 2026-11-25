@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   createInteractionPageController,
+  getInteractionObservationMeasurements,
+  getInteractionPageStatus,
   getInteractionPageWindow,
   inspectInteractionPage,
   prepareInteractionPage,
@@ -77,6 +79,49 @@ test("native navigation uses query offsets and exposes no adjacent offset for a 
     assert.equal(range.nextOffset, nextOffset);
     assert.equal(range.total, 2);
     assert.ok(Object.isFrozen(range));
+  }
+});
+
+test("reports exact page states and reads measurements by occurrence ID, including a nonzero page", () => {
+  for (const [id, status] of [
+    ["observed", "observations"],
+    ["last-page", "observations"],
+    ["zero-limit", "window-empty"],
+    ["evaluated-empty", "evaluated-empty"],
+    ["unevaluated", "unevaluated"],
+  ])
+    assert.equal(
+      getInteractionPageStatus(prepareInteractionPage(fixture(id))),
+      status,
+    );
+  const page = prepareInteractionPage(fixture("last-page"));
+  assert.equal(getInteractionObservationMeasurements(page, 0), null);
+  const entries = getInteractionObservationMeasurements(page, 1);
+  assert.deepEqual(
+    entries.find((entry) => entry.field === "distance"),
+    {
+      field: "distance",
+      value: page.native.page.measurements.distance[0],
+      unit: "nm",
+    },
+  );
+  assert.ok(Object.isFrozen(entries[0]) && Object.isFrozen(entries));
+});
+
+test("preserves the declared native atom query and refuses a false relation or malformed selection", () => {
+  const input = fixture("last-page");
+  const query = { mode: "within_selection", atomIndices: [1, 2] };
+  assert.deepEqual(prepareInteractionPage({ ...input, query }).query, query);
+  for (const invalid of [
+    { ...query, atomIndices: [1, 1] },
+    { ...query, atomIndices: [3] },
+    { ...query, atomIndices: [0, 1] },
+    { ...query, mode: "across_selection_boundary" },
+    { ...query, mode: "unknown" },
+  ]) {
+    assert.throws(() => prepareInteractionPage({ ...input, query: invalid }), {
+      code: "invalid-input",
+    });
   }
 });
 

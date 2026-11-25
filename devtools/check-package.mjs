@@ -102,10 +102,15 @@ const node=findInteractionParticipantNode(topology,participantKey);
 assert.equal(inspectInteractionTopology(topology,node.id).memberships.length,2);
 assert.equal(topology.observations[0].participants.length,9);
 assert.equal(typeof createInteractionSvgView,'function');
-const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractionPageWindow,InteractionSvgView}=await import('@uibcdf/molsyssketcher');
+const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractionPageWindow,getInteractionPageStatus,getInteractionObservationMeasurements,InteractionSvgView}=await import('@uibcdf/molsyssketcher');
 assert.equal(typeof InteractionSvgView.prototype.replaceFrame, 'function');
 assert.equal(typeof InteractionSvgView.prototype.invalidate, 'function');
-const diagramScene=buildInteractionDiagramScene(prepareInteractionDiagram(${JSON.stringify(diagramInput)}),
+assert.equal(typeof InteractionSvgView.prototype.exportFigureSvg, 'function');
+const diagramDocument=prepareInteractionDiagram(${JSON.stringify(diagramInput)});
+const numericalPage=diagramDocument.page;
+assert.equal(getInteractionPageStatus(numericalPage),'observations');
+assert.ok(getInteractionObservationMeasurements(numericalPage,numericalPage.native.page.occurrence_indices[0]).length);
+const diagramScene=buildInteractionDiagramScene(diagramDocument,
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
 assert.equal(diagramScene.fragments.length,2);
 assert.equal(diagramScene.incidences[0].atoms.length,6);

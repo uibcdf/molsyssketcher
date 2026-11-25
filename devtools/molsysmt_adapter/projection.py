@@ -101,9 +101,13 @@ def project_interactions(analysis, request):
         or request["structureIndex"] >= analysis.n_structures
     ):
         raise UnsupportedProfileError(reason="native axis extent")
+    query = request.get("query")
+    if query is not None and any(i >= analysis.n_atoms for i in query["atomIndices"]):
+        raise CorrespondenceError()
     units = physical_fields(analysis.method, analysis.parameters)
+    options = {} if query is None else {"atom_indices": query["atomIndices"], "mode": query["mode"]}
     try:
-        page = analysis.query(structure_indices=[request["structureIndex"]]).to_page(
+        page = analysis.query(structure_indices=[request["structureIndex"]], **options).to_page(
             offset=request["offset"], limit=request["limit"], max_participant_atoms=2048
         )
     except Exception as error:
@@ -148,6 +152,7 @@ def project_interactions(analysis, request):
             "document": request["document"],
             "analysis": request["analysis"],
             "structureIndex": request["structureIndex"],
+            **({"query": query} if query is not None else {}),
             "correspondence": request["correspondence"],
             "native": {
                 "page": page,

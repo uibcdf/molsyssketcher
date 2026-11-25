@@ -172,24 +172,26 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 15 done, 39 partial and 15 todo**. P2.3, P3.1
-and P3.4 receive measured label fitting, exact inspection and scoped events.
+The ledger has **69 microsteps: 18 done, 36 partial and 15 todo**. I1.4, I2.4
+and I2.6 receive native query scope, observation symbols and exact interaction
+exploration. I3.4 and I3.5 advance through layer-preserving files and complete
+SVG figures. P2.3, P3.1 and P3.4 receive measured label fitting, exact inspection
+and scoped events.
 P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
-views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
-captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
-partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
-becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
-P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
+views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2
+and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
+I5.2 retains the declared real-interface source journey. P4.2 retains finite
+SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P2.3, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I3.3/I3.6 and I4.1.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.4/I2.6, I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
 | Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
-| Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
-| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, scoped comparable layers on prepared participants, atomic view lifecycle and export with coordinated routing | Residual crossings/internal leaders, dense policy, broader domain profiles, full accessibility and real complex/host qualification |
+| Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, additional methods and production adapters |
+| Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
@@ -197,6 +199,30 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Interaction reading, saved layers and figures — 2026-11-25
+
+MolSysMT owns the three received atom-query modes. The reader retains their
+declaration alongside the unchanged native page and its separate evaluation
+scope. An evaluated query with zero matches, an unevaluated frame, a retained
+window with zero rows and a display-hidden page remain distinct. The three-ion
+control retains original occurrence 1 after querying atoms 1 and 2, with the
+same two native roles and `0.3 nm` distance. Both hosts distinguish the four
+received interaction symbols using shape and text and expose real keyboard
+focus and role selection in computed accessibility descriptions.
+
+Schema-4 files restore atom layers with their exact result, prepared placement,
+scale, units and filter. Invalid layer references preserve the accepted scene.
+The full figure keeps the visible diagram outside the current camera crop,
+with a caption, source counts, units, symbols and the active layer legend.
+Chromium and Sabueso Qt receive both the analytical water-path figure and the
+real 1BRS source-summary figure, which shows two retained observations of 16.
+Researcher publication review and actual application storage remain open.
+The local 181L bond chemistry and 1ATP connectivity probes were refused by
+MolSysMT. Chemistry-ready reference receiving remains with the owner.
+[Profile](INTERACTION_INSPECTION_PROFILE.md#interaction-reading-and-complete-figures) ·
+[Evidence](evidence/interaction_reading_20261125.json) ·
+[Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
 
 ## Molecular reading, typography and host events — 2026-11-25
 

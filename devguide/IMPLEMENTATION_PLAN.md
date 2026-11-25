@@ -22,6 +22,10 @@ P2.3, P3.1 and P3.4 receive opt-in measured label fitting, exact molecular
 inspection and scoped interaction subscriptions in Chromium and Sabueso Qt.
 [Forgejo #26](https://git.uibcdf.org/MolI/molsyssketcher/issues/26) records the
 native crowding controls. Joint spoken screen-reader receiving remains P5.1.
+I1.4, I2.4 and I2.6 receive a continuous interaction-reading journey with
+native atom queries, labeled symbols, numeric inspection and exact keyboard
+and pointer targets. I3.4 and I3.5 advance through layer-preserving files and
+complete SVG figures with a visible legend. [Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -51,7 +55,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 15 done, 39 partial and 15 todo**. Five completed steps
+There are **69 microsteps: 18 done, 36 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -138,7 +142,7 @@ without modifying its original declaration.
 | I1.1 | partial | Exact multi-parent/reference documents, native pages and atomic supplied two-mode diagram bundles exist; full production document/host/native-profile receiving remains pending |
 | I1.2 | partial | Bounded real MolSysMT ionic/pi-pi/hydrogen-bond/water-path source profiles retain native method/profile, producer, analysis-local identifiers, roles and Python-verified quantity records; production host/transport and browser quantity receiving remain pending |
 | I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams and exact graphical maps/hits now execute under I2; real complex/interface and full host/scientific receiving remain pending |
-| I1.4 | partial | Native single-frame pages distinguish evaluated-empty, unevaluated and partial scope with bounded copies; broader filters and native failure/missing profiles remain pending |
+| I1.4 | done | Bounded owner-native pages retain exact atom query modes, source tuples, evaluation and page windows. Chromium and Qt distinguish evaluated-empty, unevaluated, unretained-window and display-filtered states. Native missing, unsupported and failed operations stay distinct |
 | I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute. The view accepts exact host revision notifications under I3.6. Wider application adoption remains pending |
 | I1.6 | partial | Public exact supplied diagram/inspection contract receives nine native mapped controls, export context and real-browser role/atom picks; full host/native profile qualification remains pending |
 
@@ -152,9 +156,9 @@ with no new detector or competing interactions codec.
 | I2.1 | partial | First measured ligand-centered SVG fixes the prepared focus geometry and retains complete typed native participant anchors; real ligand complexes and full interaction grammar remain pending |
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
-| I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
+| I2.4 | done | Each received interaction class has a distinct measured label and SVG symbol. Exact owner-supplied row magnitudes and declared units reach observation tips, the reading panel and the computed accessible tree. Unknown types use an explicit generic symbol. Spoken and joint human review remain P5.1/I5.5 |
 | I2.5 | partial | Reversible prepared-chemical summaries and source-only context panels retain exact native atom/role membership, unavailable detail and atomic lifecycle; eight real-interface pages are received under an explicit control declaration. Full chemical fragment scope, richer features and accepted dense-interface policy remain pending |
-| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; whole-observation filtering, source/visible inspection and native adjacent-page navigation execute. Richer detail, real complexes and full accessibility remain pending |
+| I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
 atoms stay fixed during context layout; drawing length is not physical distance.
@@ -166,8 +170,8 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | I3.1 | partial | Actual native role selection projects all exact participant constituents to a live MolSysViewer model. Missing/partial/stale mapping and echo guards are received. Reverse, focus and broader host integration remain pending |
 | I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
 | I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
-| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Snapshot schemas 1/2 retain original diagrams; schema 3 retains source-summary diagrams and filters, with finite Qt receiving. Broader migrations, actual consumer storage and researcher receiving remain pending |
-| I3.5 | partial | SVG metadata and an immutable downloadable context/legend retain exact native criteria, frame, display filter, source pagination/coverage, opaque units/records and visual intent; browser/native/finite Qt and installed assets are received. Researcher publication layout, real complexes and broader reproducibility acceptance remain pending |
+| I3.4 | partial | Snapshot schema 4 preserves exact comparable atom layers as well as the filter, pins and prepared/source detail. Chromium and Qt reopen a layered file in a fresh scene and keep the accepted state on refusal. Schemas 1–3 remain readable. Actual consumer storage and researcher receiving remain pending |
+| I3.5 | partial | A complete SVG figure with visible symbols, layer scale, units and retained/native counts complements current-viewport export and matching figure context. Chromium and Qt receive analytical layer and real 1BRS source-summary figures. Researcher publication layout and broader chemistry-ready complex acceptance remain pending |
 | I3.6 | done | Exact live instance/generation frame, parent and edit notifications retire pending work, DOM and selection while retaining immutable historical science and presentation. Recovery has monotonic generations, foreign events refuse, and independently mounted peers survive retirement and disposal in Chromium and Sabueso Qt |
 
 Gate: a researcher can investigate, compare and reproduce diagrams without

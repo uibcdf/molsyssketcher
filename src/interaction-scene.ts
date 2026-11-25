@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import { prepareInteractionDiagram } from "./interaction-diagram.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
+import { getInteractionPageStatus } from "./interaction-page.js";
 import {
   buildInteractionTopology,
   inspectInteractionTopology,
@@ -143,6 +144,9 @@ const NAMES: Readonly<Record<string, string>> = {
   hbond: "Hydrogen bond",
   water_bridge: "Water-mediated path",
 };
+export function interactionTypeLabel(type: string): string {
+  return Object.hasOwn(NAMES, type) ? NAMES[type]! : "Unknown interaction";
+}
 function roleLabel(role: string): string {
   const leg = /^leg_(\d+)_(donor|hydrogen|acceptor)$/.exec(role);
   const labels: Record<string, string> = {
@@ -367,7 +371,7 @@ export function buildInteractionDiagramScene(
   const railY = parentBounds.y + parentBounds.height + 100;
   const sizes = visibleObservations.map((o) => {
     const title = text(
-      `${Object.hasOwn(NAMES, o.interactionType) ? NAMES[o.interactionType] : "Unknown interaction"} · ${o.occurrenceIndex}`,
+      `${interactionTypeLabel(o.interactionType)} · ${o.occurrenceIndex}`,
       0,
       0,
     );
@@ -571,12 +575,12 @@ export function buildInteractionDiagramScene(
     parentBounds.y,
     ...observations.map((o) => o.box.y),
   );
-  const coverage =
-    topology.coverage === "evaluated-empty"
-      ? "evaluated, no observations"
-      : topology.coverage === "unevaluated"
-        ? "not evaluated"
-        : "evaluated";
+  const coverage = {
+    "evaluated-empty": "evaluated, no observations",
+    unevaluated: "not evaluated",
+    "window-empty": "evaluated, no rows retained in this page window",
+    observations: "evaluated",
+  }[getInteractionPageStatus(document.page)];
   const heading =
     composition.mode === "ligand-centered"
       ? "Ligand-centered diagram"

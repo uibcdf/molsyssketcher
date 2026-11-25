@@ -16,6 +16,7 @@ import type {
 } from "./interaction-scene.js";
 import {
   renderInteractionDiagramSvg,
+  renderInteractionFigure,
   drawDiagramIndicator,
   showInteractionAtomLayers,
 } from "./interaction-svg.js";
@@ -32,7 +33,10 @@ import type { InteractionDiagramPin } from "./interaction-layout.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramFilter } from "./interaction-filter.js";
-import { inspectInteractionDiagram } from "./interaction-inspection.js";
+import {
+  describeInteractionTarget,
+  inspectInteractionDiagram,
+} from "./interaction-inspection.js";
 import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
@@ -90,6 +94,7 @@ export class InteractionSvgView {
     requestId: number;
     scene: InteractionDiagramScene;
     svg: SVGSVGElement;
+    atomLayers: InteractionAtomLayers | null;
   } | null = null;
   #accepted: AcceptedInteractionView | null = null;
   #historical: HistoricalInteractionView | null = null;
@@ -97,7 +102,7 @@ export class InteractionSvgView {
   #atomLayers: InteractionAtomLayers | null = null;
   #selection: InteractionDiagramPick | null = null;
   #navigation: SvgNavigation | null = null;
-  #focus = -1;
+  #focus: string | null = null;
   #intent = 0;
   #sceneGeneration = 0;
   #disposed = false;
@@ -175,7 +180,12 @@ export class InteractionSvgView {
           svg.style.width = `${this.#viewport.width}px`;
           svg.style.height = `${this.#viewport.height}px`;
         }
-        this.#candidate = { requestId: context.requestId, scene, svg };
+        this.#candidate = {
+          requestId: context.requestId,
+          scene,
+          svg,
+          atomLayers: saved?.schemaVersion === 4 ? saved.atomLayers : null,
+        };
         return document;
       },
     });
@@ -216,6 +226,7 @@ export class InteractionSvgView {
         candidate.svg,
         result.snapshot.document,
         result.snapshot.generation,
+        candidate.atomLayers,
       );
       return Object.freeze({
         status: "accepted",
@@ -550,6 +561,23 @@ export class InteractionSvgView {
       copy.style.removeProperty(property);
     return new XMLSerializer().serializeToString(copy);
   }
+  /** Export the complete visible diagram with a printed source legend. */
+  exportFigureSvg(): string {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (!this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "Accept a diagram before exporting it.",
+      );
+    const figure = renderInteractionFigure(
+      this.#accepted.scene,
+      this.#container.ownerDocument,
+      this.#measurer.measure,
+      this.#atomLayers,
+    );
+    return new XMLSerializer().serializeToString(figure);
+  }
   /** Capture the accepted scientific bundle and visual intent, including during
    * pending/failed replacement. Live IDs, selection, DOM and host files are not persisted. */
   exportSnapshot(): InteractionDiagramSnapshot {
@@ -562,11 +590,17 @@ export class InteractionSvgView {
       );
     const { document, scene } = this.#accepted;
     return prepareInteractionDiagramSnapshot({
-      ...(document.schemaVersion === 2
-        ? { schemaVersion: 3, filter: scene.filter }
-        : scene.filter.occurrenceIndices === null
-          ? { schemaVersion: 1 }
-          : { schemaVersion: 2, filter: scene.filter }),
+      ...(this.#atomLayers
+        ? {
+            schemaVersion: 4,
+            filter: scene.filter,
+            atomLayers: this.#atomLayers,
+          }
+        : document.schemaVersion === 2
+          ? { schemaVersion: 3, filter: scene.filter }
+          : scene.filter.occurrenceIndices === null
+            ? { schemaVersion: 1 }
+            : { schemaVersion: 2, filter: scene.filter }),
       kind: "interaction-diagram-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
       routingAlgorithm: scene.routing.algorithm,
@@ -603,7 +637,7 @@ export class InteractionSvgView {
     this.#accepted = null;
     this.#svg = null;
     this.#atomLayers = null;
-    this.#focus = -1;
+    this.#focus = null;
     if (svg) {
       this.#wire(svg, false);
       if (svg.parentNode === this.#container) svg.remove();
@@ -632,7 +666,7 @@ export class InteractionSvgView {
     this.#atomLayers = atomLayers;
     this.#navigation = navigation;
     this.#selection = null;
-    this.#focus = -1;
+    this.#focus = null;
     this.#accepted = Object.freeze({ document, documentGeneration, scene });
     this.#wire(svg, true);
     this.#operation = Object.freeze({ status: "accepted", error: null });
@@ -642,6 +676,7 @@ export class InteractionSvgView {
     const accepted = this.#accepted;
     this.#selection = pick;
     drawDiagramIndicator(this.#svg!, this.#accepted!.scene, pick, "selection");
+    this.#syncAccessibility();
     for (const listener of [...this.#listeners]) {
       if (
         this.#disposed ||
@@ -651,6 +686,15 @@ export class InteractionSvgView {
         break;
       if (this.#listeners.has(listener)) listener(pick);
     }
+  }
+  #syncAccessibility(): void {
+    const scene = this.#accepted!.scene;
+    const focused = this.#focus && inspectDiagramTarget(scene, this.#focus);
+    setSvgKeyboardTarget(
+      this.#svg!,
+      focused ? describeInteractionTarget(scene, focused) : null,
+      this.#selection && describeInteractionTarget(scene, this.#selection),
+    );
   }
   #wire(svg: SVGSVGElement, attach: boolean): void {
     for (const [name, listener] of [
@@ -696,48 +740,41 @@ export class InteractionSvgView {
     )
       return;
     if (this.#navigation?.handleKey(event)) return;
-    const scene = this.#accepted.scene,
-      targets = [
-        ...scene.observations.map((o) => ({ id: o.id, label: o.title.text })),
-        ...scene.incidences.map((i) => ({
-          id: i.id,
-          label: `${i.label.text}, occurrence ${i.member.occurrenceIndex}`,
-        })),
-        ...scene.groups.map((g) => ({ id: g.id, label: g.title.text })),
-        ...scene.fragments.flatMap((f) =>
-          f.summary
-            ? [
-                {
-                  id: f.summary.id,
-                  label: `${f.title.text}, ${f.summary.title.text}`,
-                },
-              ]
-            : [],
-        ),
-      ];
+    const scene = this.#accepted.scene;
     if (
-      ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key) &&
-      targets.length
+      ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)
     ) {
+      const targets = [
+        ...scene.observations.map((o) => o.id),
+        ...scene.incidences.map((i) => i.id),
+        ...scene.groups.map((g) => g.id),
+        ...scene.fragments.flatMap((f) => (f.summary ? [f.summary.id] : [])),
+      ];
+      if (!targets.length) return;
       event.preventDefault();
-      this.#focus =
-        (this.#focus +
-          (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1) +
-          targets.length) %
-        targets.length;
-      const target = targets[this.#focus]!;
-      setSvgKeyboardTarget(this.#svg!, target.label);
+      const direction = ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1;
+      const current = this.#focus === null ? -1 : targets.indexOf(this.#focus);
+      const next =
+        current < 0
+          ? direction > 0
+            ? 0
+            : targets.length - 1
+          : (current + direction + targets.length) % targets.length;
+      this.#focus = targets[next]!;
       drawDiagramIndicator(
         this.#svg!,
         scene,
-        inspectDiagramTarget(scene, target.id),
+        inspectDiagramTarget(scene, this.#focus),
         "focus",
       );
-    } else if (event.key === "Enter" && this.#focus >= 0) {
+      this.#syncAccessibility();
+    } else if ((event.key === "Enter" || event.key === " ") && this.#focus) {
       event.preventDefault();
-      this.#select(inspectDiagramTarget(scene, targets[this.#focus]!.id));
+      this.#select(inspectDiagramTarget(scene, this.#focus));
     } else if (event.key === "Escape") {
       event.preventDefault();
+      this.#focus = null;
+      drawDiagramIndicator(this.#svg!, scene, null, "focus");
       this.#select(null);
     }
   };

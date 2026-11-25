@@ -39,7 +39,7 @@ def validate_request(value, ctx):
             reason="expected exact attributed document, native analysis, one frame, bounded page and explicit correspondences"
         )
 
-    if type(value) is not dict or set(value) != {
+    if type(value) is not dict or set(value) - {"query"} != {
         "document",
         "analysis",
         "structureIndex",
@@ -48,6 +48,22 @@ def validate_request(value, ctx):
         "limit",
     }:
         invalid()
+    if "query" in value:
+        query = value["query"]
+        if type(query) is not dict or set(query) != {"mode", "atomIndices"}:
+            invalid()
+        if query["mode"] not in (
+            "involving_selection", "within_selection", "across_selection_boundary"
+        ):
+            invalid()
+        atoms = query["atomIndices"]
+        if (
+            type(atoms) is not list
+            or len(atoms) > 4096
+            or not all(integer(i, 4095) for i in atoms)
+            or len(set(atoms)) != len(atoms)
+        ):
+            invalid()
     document = value["document"]
     if type(document) is not dict or set(document) != {
         "schemaVersion",

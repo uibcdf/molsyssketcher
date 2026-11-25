@@ -1,5 +1,58 @@
-import type { InteractionDiagramScene } from "./interaction-scene.js";
+import type {
+  InteractionDiagramPick,
+  InteractionDiagramScene,
+} from "./interaction-scene.js";
+import { interactionTypeLabel } from "./interaction-scene.js";
+import {
+  getInteractionObservationMeasurements,
+  getInteractionPageStatus,
+} from "./interaction-page.js";
 import { snapshotJson } from "./json.js";
+
+/** Accessible description of a target already resolved in this scene. */
+export function describeInteractionTarget(
+  scene: InteractionDiagramScene,
+  pick: InteractionDiagramPick,
+): string {
+  const parent = (index: number) =>
+    scene.document.parents.find((p) => p.parentIndex === index)!.label;
+  if (pick.kind === "molecular")
+    return `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+  if (pick.kind === "parent-summary") {
+    const document = scene.document.parents.find(
+      (p) => p.parentIndex === pick.parentIndex,
+    )!;
+    const fragment = scene.fragments.find(
+      (f) => f.parentIndex === pick.parentIndex,
+    )!;
+    const label = `${fragment.title.text}, ${fragment.summary!.title.text}`;
+    return "summary" in document
+      ? `${label}. ${document.summary.reason}`
+      : label;
+  }
+  if (pick.kind === "group") {
+    const node = scene.topology.nodes.find((n) => n.id === pick.visualId)!;
+    return `${node.label}, ${pick.visibleMemberships.length} visible of ${node.memberships.length} retained roles`;
+  }
+  if (pick.member) {
+    const { atoms, role, occurrenceIndex } = pick.member;
+    return `${role.replaceAll("_", " ")}, occurrence ${occurrenceIndex}, ${atoms.map((a) => `${parent(a.parentIndex)} ${a.atomId}`).join(", ")}`;
+  }
+  const observation = scene.topology.observations.find(
+    (o) => o.id === pick.visualId,
+  )!;
+  const values = getInteractionObservationMeasurements(
+    scene.document.page,
+    observation.occurrenceIndex,
+  )!;
+  return [
+    `${interactionTypeLabel(observation.interactionType)}, occurrence ${observation.occurrenceIndex}, ${observation.participants.length} roles`,
+    ...values.map(
+      ({ field, value, unit }) =>
+        `${field.replaceAll("_", " ")} ${value} ${unit}`,
+    ),
+  ].join(", ");
+}
 
 /** Figure context, without molecular declarations or browser interpretation of quantities.
  * Retained-page coverage and pagination never describe the visual subset. */
@@ -22,6 +75,7 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     producer: native.software,
     reader: page.reader,
     evaluationScope: page.native.evaluationScope,
+    query: page.query ?? null,
     coverage: scene.topology.coverage,
     partial: scene.topology.partial,
     pagination: {
@@ -29,6 +83,7 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
       limit: native.limit,
       total: native.total_count,
       nextOffset: native.next_offset,
+      status: getInteractionPageStatus(page),
     },
     display: {
       filter: scene.filter,
@@ -52,6 +107,10 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
       evidence: o.evidence,
       visible: visibleIndices.includes(o.occurrenceIndex),
       participants: o.participants.map(({ nodeId: _nodeId, ...m }) => m),
+      measurements: getInteractionObservationMeasurements(
+        page,
+        o.occurrenceIndex,
+      )!,
     })),
     quantities: {
       interpretation: "opaque" as const,
@@ -87,7 +146,7 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
       `Source: ${scene.topology.coverage}${scene.topology.partial ? "; partial page" : ""}; frame ${page.structureIndex}; method ${native.method}.`,
       "Each observation retains its complete ordered native participants; rows identify roles and constituent atom counts.",
       "Fragment summaries and participant groups are visual presentations; original atom bindings remain retained. Source summaries declare unavailable chemical detail and cannot be expanded without an actual prepared depiction.",
-      "Connection lengths are nonphysical; physical records and units are retained without browser interpretation.",
+      "Connection lengths are nonphysical. Numeric columns use the native units. Sealed physical records are retained opaquely.",
       "No displayed observations does not establish absence of interactions outside the retained/evaluated source page.",
     ],
   };

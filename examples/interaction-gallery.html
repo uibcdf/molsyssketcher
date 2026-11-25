@@ -113,7 +113,8 @@
         </select></label
       >
       <label><input type="checkbox" id="compare" /> Compare full detail</label>
-      <button id="export">Save SVG</button>
+      <button id="export">Save current SVG</button>
+      <button id="export-figure">Save diagram with legend</button>
       <button id="figure-context">Save figure context</button>
       <button id="fit">Fit diagram</button>
       <button id="zoom-in">Zoom in</button>
@@ -186,6 +187,8 @@ Select a native observation or participant.</pre
   <script type="module">
     import {
       createInteractionSvgView,
+      getInteractionObservationMeasurements,
+      getInteractionPageStatus,
       getInteractionPageWindow,
       prepareInteractionDiagramSnapshot,
     } from "/dist/index.js";
@@ -245,8 +248,11 @@ Select a native observation or participant.</pre
         shownCase === choice.value
           ? (view?.state.accepted?.scene.filter ?? { occurrenceIndices: null })
           : { occurrenceIndices: null };
+      const retainedLayers =
+        shownCase === choice.value ? view?.state.atomLayers : null;
       const ticket = ++intent;
       document.querySelector("#export").disabled = true;
+      document.querySelector("#export-figure").disabled = true;
       document.querySelector("#save-snapshot").disabled = true;
       view?.dispose();
       comparisonView?.dispose();
@@ -286,8 +292,21 @@ Select a native observation or participant.</pre
         }
         if (!members.length)
           lines.push("No retained observation involves this atom.");
+        for (const occurrence of new Set(
+          members.map((member) => member.occurrenceIndex),
+        )) {
+          const values = getInteractionObservationMeasurements(
+            accepted.page,
+            occurrence,
+          );
+          if (values?.length) {
+            lines.push(`Native occurrence ${occurrence} measurements`);
+            for (const { field, value, unit } of values)
+              lines.push(`  ${field.replaceAll("_", " ")}: ${value} ${unit}`);
+          }
+        }
         lines.push(
-          "Connection geometry is schematic. Measurements are retained; numerical inspection is not available yet.",
+          "Connection lengths are schematic. Numerical columns use the original native units.",
         );
         inspection.textContent = lines.join("\n");
       });
@@ -314,11 +333,17 @@ Select a native observation or participant.</pre
                   : [],
             };
       const result = await current.replace({
-        ...(input.schemaVersion === 2
-          ? { schemaVersion: 3, filter: retainedFilter }
-          : retainedFilter.occurrenceIndices === null
-            ? { schemaVersion: 1 }
-            : { schemaVersion: 2, filter: retainedFilter }),
+        ...(retainedLayers
+          ? {
+              schemaVersion: 4,
+              filter: retainedFilter,
+              atomLayers: retainedLayers,
+            }
+          : input.schemaVersion === 2
+            ? { schemaVersion: 3, filter: retainedFilter }
+            : retainedFilter.occurrenceIndices === null
+              ? { schemaVersion: 1 }
+              : { schemaVersion: 2, filter: retainedFilter }),
         kind: "interaction-diagram-snapshot",
         coordinateSystem: "nonphysical-drawing-units",
         routingAlgorithm: "rectilinear-congestion@2",
@@ -414,6 +439,7 @@ Select a native observation or participant.</pre
       ))
         button.disabled = !accepted;
       document.querySelector("#export").disabled = !accepted;
+      document.querySelector("#export-figure").disabled = !accepted;
       document.querySelector("#save-snapshot").disabled = !accepted;
     }
     function status() {
@@ -440,8 +466,14 @@ Select a native observation or participant.</pre
       const rows = range.count
         ? `${range.offset + 1}–${range.offset + range.count}`
         : "None";
+      const scope = {
+        unevaluated: " · Frame not evaluated",
+        "evaluated-empty": " · Evaluated without observations",
+        "window-empty": " · Native query has observations outside this window",
+        observations: "",
+      }[getInteractionPageStatus(page)];
       document.querySelector("#page-range").textContent =
-        `${rows} of ${range.total} query observations loaded · ${accepted.scene.observations.length} shown`;
+        `${rows} of ${range.total} query observations loaded · ${accepted.scene.observations.length} shown${scope}`;
     }
     async function turnPage(direction) {
       const current = view,
@@ -585,16 +617,18 @@ Select a native observation or participant.</pre
       expanded = !expanded;
       show();
     };
-    document.querySelector("#export").onclick = () => {
+    function downloadSvg(svg, suffix) {
       const link = document.createElement("a"),
-        url = URL.createObjectURL(
-          new Blob([view.exportSvg()], { type: "image/svg+xml" }),
-        );
+        url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
       link.href = url;
-      link.download = `${choice.value}.svg`;
+      link.download = `${choice.value}${suffix}.svg`;
       link.click();
       URL.revokeObjectURL(url);
-    };
+    }
+    document.querySelector("#export").onclick = () =>
+      downloadSvg(view.exportSvg(), "");
+    document.querySelector("#export-figure").onclick = () =>
+      downloadSvg(view.exportFigureSvg(), "-figure");
     document.querySelector("#fit").onclick = () => view.fit();
     document.querySelector("#zoom-in").onclick = () => view.zoomBy(1.25);
     document.querySelector("#zoom-out").onclick = () => view.zoomBy(1 / 1.25);

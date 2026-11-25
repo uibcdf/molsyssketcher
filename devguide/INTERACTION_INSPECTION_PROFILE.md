@@ -66,8 +66,8 @@ composition and depiction compatibility relation. A new context resets it.
 
 [Snapshot schema 1](INTERACTION_SNAPSHOT_PROFILE.md) keeps its exact original
 seven fields and means all retained observations, even when opened over a
-filtered scene. `exportSnapshot()` continues emitting schema 1 when the filter is
-`null`. An explicit set (including `[]` or an explicit full set) emits schema 2,
+filtered scene. `exportSnapshot()` emits schema 1 for an original layer-free
+diagram when the filter is `null`. An explicit set (including `[]` or an explicit full set) emits schema 2,
 which adds the required `filter` field. Both versions use the same native/pin/
 detail validators and explicit coordinate/router declarations. Version 2 without
 a filter, version 1 with a filter and unsupported versions refuse. Older readers
@@ -80,11 +80,10 @@ bounded, versioned migration, not a promise to read arbitrary historical rendere
 `InteractionDiagramInspection`: exact source analysis/parent references, frame,
 method and native criteria/provenance, source coverage/evaluation scope, pagination
 including `nextOffset`, visible/hidden occurrence indices, every retained ordered
-participant and evidence record, native unit declarations and opaque quantity
-records, pins/detail/filter/router diagnostics, theme and depiction provenance.
-Physical values are neither decoded nor reformatted in TypeScript; their owner
-remains MolSysMT/PyUnitWizard. Original molecular declarations stay in the saved
-diagram, outside figure context.
+participant and evidence record, native numeric columns with their declared units,
+opaque quantity records, pins/detail/filter/router diagnostics, theme and
+depiction provenance. MolSysMT supplies the values and PyUnitWizard verifies
+the records in Python. Original molecular declarations stay in the saved diagram.
 
 Its `legend` explains complete roles, display versus source coverage, summaries,
 nonphysical connection geometry and the limits of an empty display. The SVG's
@@ -99,6 +98,52 @@ The gallery offers exact native observation checkboxes, **Show all retained** an
 **Hide all observations**. It preserves filter, pins and detail atomically across
 theme/group changes and Save/Open. Its full-detail comparison remains a separate,
 unfiltered reference with its own context.
+
+## Interaction reading and complete figures
+
+Observation cards use separate plus/minus, paired-ring, directed dash and
+mediator symbols for the received ionic, pi–pi, hydrogen-bond and water-path
+types. A generic diamond and explicit label preserve unknown type identities.
+Card tooltips and the gallery reading panel show exact magnitudes from the
+native page and their declared units. Symbols identify the observation class.
+Directions and roles continue to come from the native constituents, including
+each leg of a mediated path. The browser keeps sealed physical records opaque.
+
+Arrow keys move between the visible observations, roles, summaries and groups.
+Enter and Space choose the current target. Escape clears both focus and
+selection. The computed accessible description includes the selected native
+occurrence or the exact bound role and parent. Observation descriptions include
+native field values and units. A polite host live region receives inspection
+updates. [Joint accessible receiving](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+`view.exportFigureSvg()` renders the complete visible scene with its original
+nonphysical bounds, static title, source scope, distinct interaction symbols,
+native unit declarations and an active atom-layer legend. The figure's metadata
+retains the same inspection, including exact query, criteria, filter and
+pagination, and records scope `complete-visible-diagram`. The current camera
+is available through `view.exportSvg()`, which keeps its existing crop. Both
+exports retain the prepared geometry and layer definitions and omit ephemeral
+selection/focus indicators. The development gallery offers both download
+controls and reopens files with the active comparable layer in schema 4.
+
+The focused receiver takes fresh MolSysMT scope controls and RDKit/PyUnitWizard
+mass layers. Both Chromium and Sabueso Qt test real input, computed accessible
+descriptions and the gallery's file input. The complete figures cover both an
+analytical two-water path with a calibrated atom layer and the first retained
+1BRS source-summary page with exact partial coverage. Spoken output, actual
+consumer file storage and publication layout review remain open.
+
+```bash
+npm run build
+reading_work=$(mktemp -d)
+python -m devtools.interaction_reading_example "$reading_work/inputs.json"
+node devtools/stage-interaction-example.mjs "$reading_work/site"
+node devtools/receive-interaction-reading.mjs chromium "$reading_work/site" "$reading_work/chromium" "$reading_work/inputs.json"
+node devtools/receive-interaction-reading.mjs qt "$reading_work/site" "$reading_work/qt" "$reading_work/inputs.json" "$sabueso_checkout"
+```
+
+[Evidence](evidence/interaction_reading_20261125.json) ·
+[Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
 
 ## Executed selectors and limits
 
@@ -132,7 +177,5 @@ heap/timeout limits and missing reservation/family-RAM enforcement. Run the norm
 `npm run check`, `npm run pack:check`, `npm run pack:conda:check` and the explicit
 browser/native/Qt selectors from [resuming](RESUMING.md).
 
-I2.6/I3.4/I3.5/P4.2 remain partial. Method/type convenience filters, richer numerical
-inspection, frame/aggregate semantics, real complex/interface scientific and
-human review, complete accessibility, broader migrations/consumer storage,
-actual Conda build/install/publication and the primary-view gates remain pending.
+Frame aggregates, broader real-complex science, human review, spoken
+accessibility and consumer storage retain their separate acceptance work.

@@ -3,6 +3,7 @@ import type {
   DiagramText,
   InteractionDiagramPick,
 } from "./interaction-scene.js";
+import { interactionTypeLabel } from "./interaction-scene.js";
 import {
   renderMolecularSvg,
   showMolecularAtomLayer,
@@ -12,9 +13,55 @@ import {
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 import { inspectInteractionDiagram } from "./interaction-inspection.js";
+import {
+  getInteractionObservationMeasurements,
+  getInteractionPageStatus,
+} from "./interaction-page.js";
+import type { TextMeasurer } from "./scene.js";
 
 const NS = "http://www.w3.org/2000/svg";
 let serial = 0;
+
+function svgElements(document: Document) {
+  return <K extends keyof SVGElementTagNameMap>(
+    tag: K,
+    attrs: Record<string, string> = {},
+  ) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attrs))
+      node.setAttribute(key, value);
+    return node;
+  };
+}
+
+const SYMBOLS: Readonly<Record<string, string>> = {
+  ionic_contact: "M-5 0h4m-2-2v4m4-2h4",
+  pi_pi: "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
+  hbond: "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
+  water_bridge: "M-5 0h2l3-4 3 4-3 4-3-4m6 0h2",
+};
+function interactionGlyph(
+  document: Document,
+  type: string,
+  x: number,
+  y: number,
+  color: string,
+): SVGPathElement {
+  const path = document.createElementNS(NS, "path");
+  for (const [key, value] of Object.entries({
+    d: Object.hasOwn(SYMBOLS, type) ? SYMBOLS[type]! : "M0-4l4 4-4 4-4-4z",
+    transform: `translate(${x} ${y})`,
+    "data-interaction-symbol": type,
+    "aria-hidden": "true",
+    "pointer-events": "none",
+    stroke: color,
+    "stroke-width": "1.25",
+    "stroke-linecap": "round",
+    fill: "none",
+  }))
+    path.setAttribute(key, value);
+  return path;
+}
 
 export function showInteractionAtomLayers(
   svg: SVGSVGElement,
@@ -45,15 +92,7 @@ export function renderInteractionDiagramSvg(
   scene: InteractionDiagramScene,
   document: Document,
 ): SVGSVGElement {
-  const create = <K extends keyof SVGElementTagNameMap>(
-    tag: K,
-    attrs: Record<string, string> = {},
-  ): SVGElementTagNameMap[K] => {
-    const node = document.createElementNS(NS, tag);
-    for (const [key, value] of Object.entries(attrs))
-      node.setAttribute(key, value);
-    return node;
-  };
+  const create = svgElements(document);
   const colors = SVG_COLORS[scene.theme],
     accent = scene.theme === "dark" ? "#79cdd7" : "#167a88",
     muted = scene.theme === "dark" ? "#b9cbd5" : "#516574";
@@ -77,10 +116,16 @@ export function renderInteractionDiagramSvg(
   const title = create("title", { id: `${prefix}-title` });
   title.textContent = `${scene.document.composition.mode}: ${scene.observations.length} displayed / ${scene.topology.observations.length} retained native observations.`;
   const description = create("desc", { id: `${prefix}-description` });
-  description.textContent = `Read-only schematic interaction diagram. Drag to pan; wheel zooms at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter selects, Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Measurements are retained without browser interpretation. Method: ${scene.document.page.native.page.method}.`;
+  description.textContent = `Read-only schematic interaction diagram. Drag to pan; wheel zooms at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter or Space selects; Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Native measurement columns retain their units. Method: ${scene.document.page.native.page.method}.`;
   if (scene.routeQuality.status !== "clear")
     description.textContent +=
       " Connections may overlap or cross. Use the role rows to inspect each complete connection.";
+  if (getInteractionPageStatus(scene.document.page) === "window-empty")
+    description.textContent +=
+      " The native query includes observations outside this retained window.";
+  if (scene.topology.observations.length && !scene.observations.length)
+    description.textContent +=
+      " The display filter hides all retained observations.";
   const metadata = create("metadata");
   const inspection = inspectInteractionDiagram(scene);
   metadata.textContent = JSON.stringify({
@@ -289,7 +334,15 @@ export function renderInteractionDiagramSvg(
     const native = scene.topology.observations.find(
       (o) => o.id === observation.id,
     )!;
-    detail.textContent = `${observation.title.text}. ${native.participants.length} roles. Evidence: ${native.evidence.replaceAll("_", " ")}. Original occurrence ${native.occurrenceIndex}, relation ${native.relationIndex}.`;
+    const measurements = getInteractionObservationMeasurements(
+      scene.document.page,
+      native.occurrenceIndex,
+    )!;
+    const values = measurements.map(
+      ({ field, value, unit }) =>
+        `${field.replaceAll("_", " ")} ${value} ${unit}`,
+    );
+    detail.textContent = `${interactionTypeLabel(native.interactionType)}. ${native.participants.length} roles. Evidence: ${native.evidence.replaceAll("_", " ")}. Original occurrence ${native.occurrenceIndex}, relation ${native.relationIndex}. ${values.join("; ")}`;
     group.append(
       create("rect", {
         x: String(box.x),
@@ -302,6 +355,13 @@ export function renderInteractionDiagramSvg(
         "stroke-width": "1.5",
       }),
       text(observation.title),
+      interactionGlyph(
+        document,
+        native.interactionType,
+        box.x + box.width - 10,
+        box.y + 19,
+        observation.known ? accent : muted,
+      ),
       detail,
     );
     for (const incidence of scene.incidences.filter(
@@ -358,6 +418,140 @@ export function renderInteractionDiagramSvg(
     }),
   );
   return root;
+}
+
+/** Place the whole accepted drawing and a visible source legend on one SVG page. */
+export function renderInteractionFigure(
+  scene: InteractionDiagramScene,
+  document: Document,
+  measure: TextMeasurer,
+  atomLayers: InteractionAtomLayers | null,
+): SVGSVGElement {
+  const create = svgElements(document);
+  const { width, height } = scene.bounds;
+  const pageWidth = Math.max(760, width + 48);
+  const figures = inspectInteractionDiagram(scene);
+  const colors = SVG_COLORS[scene.theme];
+  const title = create("title");
+  const description = create("desc");
+  title.textContent = `Interaction diagram · ${scene.document.id}`;
+  const print = create("g", { "data-layer": "figure-legend" });
+  function line(label: string, x: number, y: number, size: number) {
+    const node = create("text", {
+      x: String(x),
+      y: String(y),
+      fill: colors.foreground,
+    });
+    textStyle(node, size);
+    node.textContent = label;
+    const maxWidth = pageWidth - x - 24;
+    if (measure(label, size).width > maxWidth) {
+      node.setAttribute("textLength", String(maxWidth));
+      node.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+    print.append(node);
+  }
+  line(title.textContent, 24, 30, 19);
+  const diagram = renderInteractionDiagramSvg(scene, document);
+  if (atomLayers) showInteractionAtomLayers(diagram, scene, atomLayers);
+  for (const [key, value] of Object.entries({
+    x: (pageWidth - width) / 2,
+    y: 46,
+    width,
+    height,
+  })) {
+    diagram.setAttribute(key, String(value));
+    if (key === "width" || key === "height")
+      diagram.style.setProperty(key, `${value}px`);
+  }
+  diagram.removeAttribute("tabindex");
+  diagram.setAttribute("aria-hidden", "true");
+  const metadata = diagram.querySelector(":scope > metadata")!;
+  metadata.textContent = JSON.stringify({
+    ...JSON.parse(metadata.textContent!),
+    ...(atomLayers && { atomLayers }),
+    figure: { scope: "complete-visible-diagram", bounds: scene.bounds },
+  });
+  let y = height + 77;
+  line("Legend and source scope", 24, y, 16);
+  for (const type of new Set(
+    figures.observations.filter((o) => o.visible).map((o) => o.interactionType),
+  )) {
+    y += 21;
+    print.append(
+      interactionGlyph(document, type, 30, y - 4, colors.foreground),
+    );
+    const name = interactionTypeLabel(type);
+    line(
+      name === "Unknown interaction" ? `${name} (${type})` : name,
+      45,
+      y,
+      14,
+    );
+  }
+  const { pagination, coverage, structureIndex, display, method } = figures;
+  const physical = Object.entries(figures.quantities.measureUnits).map(
+    ([field, unit]) => `${field.replaceAll("_", " ")} (${unit})`,
+  );
+  const details = [
+    `${display.visibleCount} shown of ${display.retainedCount} retained · ${pagination.total} in native query · frame ${structureIndex} · ${coverage}`,
+    `Method: ${method}`,
+    "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
+    ...physical,
+  ];
+  if (figures.query)
+    details.splice(
+      2,
+      0,
+      `Native atom query: ${figures.query.mode.replaceAll("_", " ")} · ${figures.query.atomIndices.length} selected atom indices`,
+    );
+  for (const text of details) {
+    y += 21;
+    line(text, 24, y, 13);
+  }
+  const layer = atomLayers?.layers[0]?.layer;
+  if (layer) {
+    y += 27;
+    const domain = layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
+    const label = `${layer.label} (${layer.quantity.unit})${domain}`;
+    details.push(label);
+    line(label, 24, y, 14);
+    for (const entry of layer.legend) {
+      y += 21;
+      print.append(
+        create("rect", {
+          x: "25",
+          y: String(y - 10),
+          width: "11",
+          height: "11",
+          fill: entry.color,
+        }),
+      );
+      line(entry.label, 45, y, 13);
+    }
+  }
+  description.textContent = details.join(". ");
+  const pageHeight = y + 24;
+  const figure = create("svg", {
+    viewBox: `0 0 ${pageWidth} ${pageHeight}`,
+    width: String(pageWidth),
+    height: String(pageHeight),
+    role: "img",
+    "data-molsyssketcher-figure": "interactions",
+  });
+  figure.append(
+    title,
+    description,
+    metadata,
+    create("rect", {
+      width: String(pageWidth),
+      height: String(pageHeight),
+      fill: colors.background,
+    }),
+    diagram,
+    print,
+  );
+  return figure;
 }
 
 export function drawDiagramIndicator(

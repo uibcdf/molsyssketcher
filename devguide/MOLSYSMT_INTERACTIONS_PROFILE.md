@@ -125,6 +125,23 @@ preservation and stale/disposal guards. It does not rebind an old analysis to a
 new parent generation. Cross-component live parent invalidation remains I1.5.
 `npm run example` includes the seven recorded native inspection controls.
 
+The optional `query` on the source request and returned inspection envelope
+declares `mode` and the exact local `atomIndices`. The reader passes the request
+to native `Interactions.query` using `involving_selection`, `within_selection`
+or `across_selection_boundary`. The calculation scope, native occurrence IDs,
+all constituent roles and original physical records are retained. The reader
+rejects invalid or duplicate local indices and pages whose retained relations
+contradict the declaration. Page and frame navigation compare the exact query.
+
+`getInteractionPageStatus(page)` distinguishes an evaluated query with rows, an
+evaluated query with zero results, an unevaluated frame and an empty retained
+window inside a query with results. The diagram's whole-observation display
+filter remains a separate presentation. `getInteractionObservationMeasurements(page,
+occurrenceIndex)` reads the numeric columns and their declared units by exact
+analysis-local occurrence ID. A missing occurrence returns null. Existing
+opaque record retention and Python seal verification continue unchanged.
+[Evidence](evidence/interaction_reading_20261125.json)
+
 ## Evidence and reproduction
 
 `tests/data/molsysmt-interactions.json` contains seven pages from actual public

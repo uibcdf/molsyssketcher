@@ -28,22 +28,33 @@ const result = await view.replace(received);
 
 | Field | Current meaning |
 | --- | --- |
-| `schemaVersion` | `1` for the original seven-field format; `2` adds `filter` for original diagrams; `3` adds source-summary document support with required `filter` |
+| `schemaVersion` | `1` for the original seven-field format, `2` for an explicit filter in original diagrams, `3` for source summaries with a filter, `4` for a comparable atom-layer bundle with a filter |
 | `kind` | `interaction-diagram-snapshot` |
 | `coordinateSystem` | `nonphysical-drawing-units` |
 | `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
 | `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
 | `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
 | `presentation` | Complete current chemical-detail declaration; empty `collapsedParents` deliberately restores full detail |
+| `filter` | Required for schemas 2–4. `occurrenceIndices: null` shows all retained native observations |
+| `atomLayers` | Required for schema 4. Exact comparable prepared-participant layers, including native results, units, scale, atom bindings and missing values |
 
-Source-summary diagram schema 2 requires snapshot schema 3; original diagram
-schema 1 keeps snapshot schemas 1/2. Older readers reject the new versions. See
+For layer-free files, source-summary diagram schema 2 uses snapshot schema 3
+and original diagram schema 1 uses schemas 1/2. Schema 4 admits both diagram
+schemas with a valid layer on at least one prepared parent. Older readers reject
+newer versions. See
 [the source-summary extension](REAL_INTERFACE_PROFILE.md) for exact receiving.
 
 Schema 1 stays exact and means all retained observations. Schema 2 adds the
 required whole-observation `filter`; older readers cannot read schema 2. Capture
 emits schema 1 for `occurrenceIndices: null`, schema 2 for an explicit set. See the
 [filter/inspection extension](INTERACTION_INSPECTION_PROFILE.md) for current receiving.
+
+Capture emits schema 4 whenever a quantitative layer is active. Admission uses
+the normal `prepareInteractionAtomLayers` validator and requires exact page,
+parent and provider correspondence. Reopen restores the layer and its filter
+with a fresh scene and a fitted camera. A stale layer rejects the whole incoming
+snapshot. The gallery receives a new JSON file through its existing file input
+in Chromium and Sabueso Qt. [Evidence](evidence/interaction_reading_20261125.json)
 
 The existing diagram, pin and detail validators retain ownership of their
 contracts. The coordinate declaration applies to panel pins; native quantity

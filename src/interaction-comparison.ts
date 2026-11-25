@@ -20,6 +20,7 @@ function frameSource(page: InteractionPage) {
     units: native.measure_units,
     producer: native.software,
     evaluationScope: page.native.evaluationScope,
+    query: page.query ?? null,
     parentIdentities: page.document.parents.map(
       ({ molecule, chemicalState, preparation }) => ({
         molecule,
@@ -47,6 +48,7 @@ function target(diagram: InteractionDiagram) {
       page.native.page.structure_source_indices[page.structureIndex]!,
     offset: page.native.page.offset,
     occurrenceIndices: page.native.page.occurrence_indices,
+    ...(page.query && { query: page.query }),
     parents: page.document.parents,
   };
 }

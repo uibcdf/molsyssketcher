@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "baseCommit": "b310ad25c679010c2a34a805cd7f39597e1bca84",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/27",
+  "closedMicrosteps": [
+    "I1.4",
+    "I2.4",
+    "I2.6"
+  ],
+  "advancedPartialMicrosteps": [
+    "I3.4",
+    "I3.5"
+  ],
+  "sourceSha256": {
+    "devtools/check-package.mjs": "8dd93601938e99f86e077d0f41af8ec527196b2e8ea5964f2eba9defcd7bc4ae",
+    "devtools/interaction_reading_example.py": "171482c5e8b8b61d9ca4f77f6b0e368632135dd5993a11b0a2ea5f808fa874e3",
+    "devtools/molsysmt_adapter/_private/arguments.py": "1596f7505f8edc80d6681f42ff4d4629df7fc8e35883f14a24665a2e2c2e1aca",
+    "devtools/molsysmt_adapter/projection.py": "d3e3b8a9d4bf5ed71b77239722e46ebdb921bb89bfdc6bafba0690579e7afd14",
+    "devtools/molsysmt_adapter/tests/test_projection.py": "5ae8e3c54afaf2e388f9796a06859e73846689d13730ff50f56334fc6fe611c5",
+    "devtools/receive-interaction-reading.mjs": "7f477b8a4da2c4d848d5904b191a6be852338579b2333a55ef30911c6d2a6228",
+    "examples/interaction-gallery.html": "93298878a194ae35df5d3cb65a8fda64f29e880e53a27c36978cdd017d8e1c77",
+    "src/index.ts": "4bcfc2b25b6be8750842c25f3d298ca8af05da11ade7367734f4220df4ec39f2",
+    "src/interaction-comparison.ts": "9d18cad53dae8af25e61fcc6dade72c847f70d6abe5ae7680d420d04b5332a71",
+    "src/interaction-inspection.ts": "cd80d271fb619d9d90b2e30f15341e8dc2ade8afd9ab72aa165052ac3a960535",
+    "src/interaction-page.ts": "2bae012a08be5929553b53d79f3df33fd8cbfed4806a7a3215e14d20a7f92d4e",
+    "src/interaction-scene.ts": "fb04948b584da2732f8b8fa4c58ede48637cf9560ed7e6ab273aa5e93adf1989",
+    "src/interaction-snapshot.ts": "707170fe4541f1e90e6745fa188f393cb2b4b1a0260fd28a7fdc7ba9467db22f",
+    "src/interaction-svg.ts": "fc0e617e32db0d47254ceffde88fd2a21c27599e3e3eb771f4afca476de05c33",
+    "src/interaction-view.ts": "984b02daff2bce44e521414c991a2a715a42700f5b532409aeebea34cc70cb0e",
+    "tests/browser/interactions.browser.mjs": "40633a4d8eb0f4d365c950bb3ff9431aeeac81160436d3b9d10fb9128fcd15b7",
+    "tests/interaction-page.test.mjs": "962e8a2ace9e9c6c8c6a8d77668b3ae2c27abc89061cc485e720d2bfc22803e3",
+    "tests/interaction-snapshot.test.mjs": "d8eb83db83bb076ef79e3e434d1f1c283cc74524ad90156890e15f6e007b9db8"
+  },
+  "inputs": {
+    "nativeInputsSha256": "8a18cf092ab444af1b1ed4bac97de20cdfb1b515e4a067868ab1d4c6d681581c",
+    "nativeSoftware": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06"
+    },
+    "rdkit": "2026.09.2",
+    "molsysmtSource": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "realInterfaceFixtureSha256": "1c7780989f20d9e705c205a0f2d8d0017ea3824fdf0cef6c91af7b11e933af6d",
+    "preparedAnalyticalFixtureSha256": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c"
+  },
+  "staging": {
+    "manifestSha256": "01ff5d4645d40fdfdc5c023eab5c859ba4cf4c0b017c9845151de0bb06a2d14d",
+    "entries": 65,
+    "exactCompiledModules": 28
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "01ff5d4645d40fdfdc5c023eab5c859ba4cf4c0b017c9845151de0bb06a2d14d",
+      "checks": {
+        "native_scope_distinguishes_evaluation_window_and_display_filter": true,
+        "exact_native_atom_query_survives_and_conflicting_scope_refuses_atomically": true,
+        "four_native_symbols_and_all_native_numeric_columns_reach_the_cards": true,
+        "computed_ax_focus_reaches_exact_nonzero_native_occurrence_and_units": true,
+        "space_selects_focused_observation_and_host_renders_numeric_columns": true,
+        "actual_pointer_role_exposes_exact_named_source_atom": true,
+        "escape_clears_focus_selection_and_description": true,
+        "complete_static_figure_keeps_scope_and_layer_without_live_camera_or_targets": true,
+        "invalid_saved_layer_keeps_current_science_selection_and_saved_presentation": true,
+        "gallery_opens_layered_file_as_fresh_scene": true,
+        "real_interface_figure_exposes_partial_native_scope_and_unavailable_chemistry": true
+      },
+      "errors": [],
+      "scopes": {
+        "received": [
+          {
+            "id": "ionic-native-frame-0",
+            "status": "observations",
+            "total": 2,
+            "query": null,
+            "shown": 2
+          },
+          {
+            "id": "ionic-native-frame-1",
+            "status": "evaluated-empty",
+            "total": 0,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "ionic-native-frame-2",
+            "status": "unevaluated",
+            "total": 0,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "window-empty",
+            "status": "window-empty",
+            "total": 2,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "native-atom-query",
+            "status": "observations",
+            "total": 1,
+            "query": {
+              "mode": "within_selection",
+              "atomIndices": [
+                1,
+                2
+              ]
+            },
+            "shown": 1
+          }
+        ],
+        "refused": true,
+        "display": {
+          "filter": {
+            "occurrenceIndices": []
+          },
+          "retainedCount": 1,
+          "visibleCount": 0,
+          "visibleOccurrenceIndices": [],
+          "hiddenOccurrenceIndices": [
+            1
+          ],
+          "status": "filtered-empty"
+        },
+        "pagination": {
+          "offset": 0,
+          "limit": 50,
+          "total": 1,
+          "nextOffset": null,
+          "status": "observations"
+        }
+      },
+      "glyphs": [
+        {
+          "kind": "ionic_contact",
+          "path": "M-5 0h4m-2-2v4m4-2h4",
+          "physical": true,
+          "count": 3
+        },
+        {
+          "kind": "pi_pi",
+          "path": "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
+          "physical": true,
+          "count": 8
+        },
+        {
+          "kind": "hbond",
+          "path": "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
+          "physical": true,
+          "count": 5
+        },
+        {
+          "kind": "water_bridge",
+          "path": "M-5 0h2l3-4 3 4-3 4-3-4m6 0h2",
+          "physical": true,
+          "count": 15
+        }
+      ],
+      "figuresSha256": {
+        "1brs-figure.svg": "2108802e0aaf490e677bfbe4656d933863fb6c3b4522915869da013a383c8423",
+        "complete-figure.svg": "456014c2f4b6ca429923a8098f6b8a8eba5419f5d51991801e2718ed0cb55ba9"
+      }
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "Native interaction figures, reading, and layered file reopen in the Sabueso Qt development window",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "01ff5d4645d40fdfdc5c023eab5c859ba4cf4c0b017c9845151de0bb06a2d14d",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "native_scope_distinguishes_evaluation_window_and_display_filter": true,
+        "exact_native_atom_query_survives_and_conflicting_scope_refuses_atomically": true,
+        "four_native_symbols_and_all_native_numeric_columns_reach_the_cards": true,
+        "computed_ax_focus_reaches_exact_nonzero_native_occurrence_and_units": true,
+        "space_selects_focused_observation_and_host_renders_numeric_columns": true,
+        "actual_pointer_role_exposes_exact_named_source_atom": true,
+        "escape_clears_focus_selection_and_description": true,
+        "complete_static_figure_keeps_scope_and_layer_without_live_camera_or_targets": true,
+        "invalid_saved_layer_keeps_current_science_selection_and_saved_presentation": true,
+        "gallery_opens_layered_file_as_fresh_scene": true,
+        "real_interface_figure_exposes_partial_native_scope_and_unavailable_chemistry": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "scopes": {
+        "received": [
+          {
+            "id": "ionic-native-frame-0",
+            "status": "observations",
+            "total": 2,
+            "query": null,
+            "shown": 2
+          },
+          {
+            "id": "ionic-native-frame-1",
+            "status": "evaluated-empty",
+            "total": 0,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "ionic-native-frame-2",
+            "status": "unevaluated",
+            "total": 0,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "window-empty",
+            "status": "window-empty",
+            "total": 2,
+            "query": null,
+            "shown": 0
+          },
+          {
+            "id": "native-atom-query",
+            "status": "observations",
+            "total": 1,
+            "query": {
+              "mode": "within_selection",
+              "atomIndices": [
+                1,
+                2
+              ]
+            },
+            "shown": 1
+          }
+        ],
+        "refused": true,
+        "display": {
+          "filter": {
+            "occurrenceIndices": []
+          },
+          "retainedCount": 1,
+          "visibleCount": 0,
+          "visibleOccurrenceIndices": [],
+          "hiddenOccurrenceIndices": [
+            1
+          ],
+          "status": "filtered-empty"
+        },
+        "pagination": {
+          "offset": 0,
+          "limit": 50,
+          "total": 1,
+          "nextOffset": null,
+          "status": "observations"
+        }
+      },
+      "glyphs": [
+        {
+          "kind": "ionic_contact",
+          "path": "M-5 0h4m-2-2v4m4-2h4",
+          "physical": true,
+          "count": 3
+        },
+        {
+          "kind": "pi_pi",
+          "path": "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
+          "physical": true,
+          "count": 8
+        },
+        {
+          "kind": "hbond",
+          "path": "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
+          "physical": true,
+          "count": 5
+        },
+        {
+          "kind": "water_bridge",
+          "path": "M-5 0h2l3-4 3 4-3 4-3-4m6 0h2",
+          "physical": true,
+          "count": 15
+        }
+      ],
+      "figuresSha256": {
+        "1brs-figure.svg": "84d7d92dae963cd77f3e1a1295098db94f57296ebd7c63ce530e7f8b7b6260f7",
+        "complete-figure.svg": "afdb7d78e8b0c08ce2430480088e2e7f8040c4ce9bfecfa3478ba730dd9483b2"
+      }
+    }
+  },
+  "validation": {
+    "offlineNpmCi": true,
+    "nativeMolSysMTTestsThroughPytestReceptor": 45,
+    "nativeProviderWarnings": [
+      "LegacyH5MSMWarning for the retained 1BRS control"
+    ],
+    "browserRegression": 48,
+    "chemicalDrawingRegression": {
+      "interactionFragments": {
+        "scope": "Composed DOM fragment bonds/coordinates received by native RDKit; no interaction detector revalidation",
+        "receivedFragments": 130,
+        "presentations": [
+          "baseline",
+          "pinned",
+          "restored",
+          "reopened",
+          "filtered"
+        ]
+      },
+      "molecularDrawings": 12,
+      "mirrorControls": 4
+    },
+    "independentLayeredFigureRasterSha256": "136060b926b5021718e0cc12ae876e66205aa18854bf14b542999b7b7b7c6182",
+    "packedConsumerFiles": 59,
+    "condaPrefixLayoutAndRelocation": true,
+    "ownedScratchProcessesRemaining": 0,
+    "nodeCore": 102,
+    "nodeInternal": 6,
+    "docsAndReporting": true
+  },
+  "ligandChemistryProbe": {
+    "sourceSha256": {
+      "181l.h5msm": "9d4093f5f74efab74386f2c8be2b5934bb0d15c3d675e3b8af673ba45dc48178",
+      "t4_lysozyme_L99A.h5msm": "6139eb7f24f610fd82a67c4e202bcfa17e6057b071b36fce66d9be831aadb0d6",
+      "1atp.bcif.gz": "d06e53ec8f5bf0083161ffb60d047ceb047c03a8dc6ac69156853561a014da2c"
+    },
+    "observedOutcome": "The two 181L H5MSM inputs lack bond chemistry columns. The 1ATP BCIF input lacks declared complete connectivity. Native hydrophobic and hydrogen-bond calculations refused the supplied models.",
+    "ownerIssue": "https://git.uibcdf.org/MolI/molsysmt/issues/662"
+  },
+  "scope": {
+    "accessibility": "Computed AX and actual pointer/keyboard input. Spoken screen-reader and user review are pending.",
+    "persistenceAndExport": "Schema-4 development gallery file receiving and static SVG figures, with consumer storage and publication layout review pending.",
+    "realInterface": "Retained 1BRS display uses the declared source-summary profile. Chemistry-ready real ligand and protein complexes require native owner support.",
+    "packaging": "Offline packed consumer and Conda prefix-layout controls."
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "platform": "Linux x86_64",
+    "nativeThreadLimit": 1,
+    "parallelCells": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "memoryStopKiB": 1572864,
+    "hostHeadroomStopKiB": 16777216,
+    "scratchStopBytes": 268435456,
+    "resourcePolicySha256": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+    "sitePolicySha256": "5099748f0fa23fced6432a79b0657d714d5c501adc8aa0b52b18dd3552c39062",
+    "manualRouteProtectionGap": "Aggregate kernel memory cap and reserved host capacity unavailable."
+  },
+  "resources": {
+    "install": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 2143,
+      "sampledPeakProcessFamilyRssKiB": 145032,
+      "sampledPeakAccountedMemoryKiB": 136303,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 221395
+    },
+    "ligand-probe": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3191,
+      "sampledPeakProcessFamilyRssKiB": 232576,
+      "sampledPeakAccountedMemoryKiB": 221579,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 221141
+    },
+    "receipt-inputs": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 2740,
+      "sampledPeakProcessFamilyRssKiB": 196272,
+      "sampledPeakAccountedMemoryKiB": 156240,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 4715621
+    },
+    "interactions-native": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 22296,
+      "sampledPeakProcessFamilyRssKiB": 533640,
+      "sampledPeakAccountedMemoryKiB": 390889,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 5637164
+    },
+    "build-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6208,
+      "sampledPeakProcessFamilyRssKiB": 446700,
+      "sampledPeakAccountedMemoryKiB": 352734,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 17898634
+    },
+    "stage-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 549,
+      "sampledPeakProcessFamilyRssKiB": 28616,
+      "sampledPeakAccountedMemoryKiB": 18620,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 17898890
+    },
+    "final-chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4122,
+      "sampledPeakProcessFamilyRssKiB": 1176236,
+      "sampledPeakAccountedMemoryKiB": 439297,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 21063484
+    },
+    "final-qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 12547,
+      "sampledPeakProcessFamilyRssKiB": 1073864,
+      "sampledPeakAccountedMemoryKiB": 793113,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 8,
+      "sampledPeakScratchBytes": 20531027
+    },
+    "pack-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11336,
+      "sampledPeakProcessFamilyRssKiB": 514996,
+      "sampledPeakAccountedMemoryKiB": 372592,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 21133756
+    },
+    "conda-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6786,
+      "sampledPeakProcessFamilyRssKiB": 520740,
+      "sampledPeakAccountedMemoryKiB": 378318,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 20532239
+    },
+    "browser-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 66975,
+      "sampledPeakProcessFamilyRssKiB": 2147076,
+      "sampledPeakAccountedMemoryKiB": 1029351,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 22,
+      "sampledPeakScratchBytes": 26416803
+    },
+    "verify-native-geometry": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 547,
+      "sampledPeakProcessFamilyRssKiB": 10980,
+      "sampledPeakAccountedMemoryKiB": 6050,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 25520898
+    },
+    "verify-molecular-geometry": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 547,
+      "sampledPeakProcessFamilyRssKiB": 11092,
+      "sampledPeakAccountedMemoryKiB": 6030,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 25521401
+    },
+    "visual-figure": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 547,
+      "sampledPeakProcessFamilyRssKiB": 11596,
+      "sampledPeakAccountedMemoryKiB": 9179,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 25522333
+    },
+    "check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 38158,
+      "sampledPeakProcessFamilyRssKiB": 663652,
+      "sampledPeakAccountedMemoryKiB": 422790,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 10,
+      "sampledPeakScratchBytes": 28148176
+    }
+  }
+}
