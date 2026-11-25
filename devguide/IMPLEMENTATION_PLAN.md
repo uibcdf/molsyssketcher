@@ -10,8 +10,8 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 
 I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
 to partial with finite keyboard accessibility receiving on both SVG roots.
-P5.2 and I5.4 have an initial performance baseline with captured frames in
-Chromium and Sabueso's Qt development window. The
+P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
+and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
 
@@ -188,7 +188,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
 | I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
 | I5.3 | partial | Both the linked development journey and the exact Card/Deck prototype receive native participant clicks in a live 3D model. The development host exercises model/frame retirement, missing and stale correspondence, and disposal. Owner adoption, chemistry-ready references and broader lifecycle receiving remain pending |
-| I5.4 | partial | Chromium measures the real source-summary page and synthetic eight-observation/48-role layout. Shared refinement scoring and direct neighbor traversal preserve exact legacy paths and diagnostics in the finite controls. Separate MolSysMT calculation timing receives the native fixture. Native query/source residency, dense scientific coverage and accepted budgets remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| I5.4 | partial | Chromium measures the real source-summary page and synthetic eight-observation/48-role layout. Shared refinement scoring and direct neighbor traversal preserve exact legacy paths and diagnostics in the finite controls. Separate MolSysMT calculation timing receives the native fixture. Qt CPU sampling attributes most identified dense replacement work to routing with matched paths and captures. Native query/source residency, dense scientific coverage and accepted budgets remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,
@@ -213,7 +213,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
-| P5.2 | partial | Separate molecular, interaction and combined-host controls measure trusted click through the first captured changed compositor frame. Interaction View zoom and dense replacement have per-host p95 proposals checked on independent sessions, with individual tail observations retained. Budget acceptance, broader tail sampling, physical-display and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| P5.2 | partial | Molecular, interaction and combined controls measure trusted click through the first captured changed compositor frame and sample renderer heap/DOM counters after repeated view disposal. A further Qt control shows between-launch dense replacement variation beyond the proposed p95. A defined load profile, accepted budgets, physical-display and longer native/host memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 

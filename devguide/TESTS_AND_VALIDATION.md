@@ -508,6 +508,116 @@ host and physical display profile remains P5.2 work.
 [Proposal and independent observations](evidence/interaction_frame_budget_20261125.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Qt dense replacement attribution
+
+The receiver profiles the same trusted click and changed compositor frame as
+the budget proposal. It arms the prepared barnase–barstar page before opening
+the renderer CPU profile and stops the profile when the receiver observes the
+DOM commit. It receives and validates the captured frame separately. The
+profile requests one sample per millisecond. Stack attribution
+assigns each sample once, including samples in validation, routing, other scene
+construction, SVG creation and publication, plus garbage collection and idle
+time. These are sample-weighted estimates for the renderer thread. The paired
+event-to-commit and commit-to-capture intervals are wall-clock measurements.
+The latter can include rendering, scheduling and capture.
+
+Control and CPU-profile launches verify the eight observation indices, the 48
+mapped role routes, the path installed for each role and the route diagnostics
+after each timed click. The comparison retains both the semantic/path digest
+and the decoded SVG pixel-region digest alongside the timings.
+
+Six fresh Qt sessions yielded 30 controls and 30 profiled replacements.
+All six matched the route and diagnostic digests for each trial position,
+and all 60 captures matched the changed SVG pixel-region digest. All 25
+compiled JavaScript modules and the staged inputs match the preceding budget
+run byte for byte.
+
+| Qt mode | Click-to-commit median | Commit-to-capture median | Click-to-capture median | Click-to-capture p95 | Individual captures above 300 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Control | 201.35 ms | 35.70 ms | 243.71 ms | 621.74 ms | 6/30 |
+| CPU sampling | 232.55 ms | 47.45 ms | 287.34 ms | 610.67 ms | 10/30 |
+
+All six control captures above 300 ms occurred in the first launch. The
+slowest reached the DOM at 596.30 ms and capture at 748.14 ms. The 300 ms p95
+proposal is sensitive to launch conditions and remains provisional.
+
+Across the profiled clicks, median attributed routing was 163.07 ms, including
+medians of 104.14 ms for route search and 35.15 ms for pair scoring. Routing
+represented a median 78.9% of samples weighted by duration across the
+identified replacement stages. Other scene construction and SVG creation had
+medians of 15.53 ms and 12.58 ms. The slowest sampled click reached the DOM
+at 559.50 ms and capture at 657.78 ms, with 349.35 ms attributed to routing.
+Idle and unattributed intervals stay in the receipt. Their durations include
+the receiver's profile window outside the measured click and commit.
+
+```bash
+PYTHONPATH="$sabueso_checkout" \
+  node devtools/receive-frame-latency.mjs qt "$frame_work/site" \
+    "$frame_work/qt-control-01" "$sabueso_checkout" \
+    --scenario interaction --operations replace --samples 10 --dense-profile control
+PYTHONPATH="$sabueso_checkout" \
+  node devtools/receive-frame-latency.mjs qt "$frame_work/site" \
+    "$frame_work/qt-cpu-01" "$sabueso_checkout" \
+    --scenario interaction --operations replace --samples 10 --dense-profile cpu
+```
+
+### Repeated view lifetime and renderer memory
+
+The lifetime receiver runs from the same staged built module and prepared
+inputs as the frame receiver. A cycle mounts a fresh view, accepts and lays
+out its initial and replacement generations, then disposes the view. The
+combined scenario performs both view lifetimes together. Each cycle verifies
+retirement of the old root, the final disposed state, empty owned mounts and
+removal of the text-measurement SVG.
+
+With a new renderer per session, two warm-up cycles precede the first memory
+reading. The receiver then executes four six-cycle blocks. It reads the heap
+and DOM counters before and after a DevTools-requested garbage collection at
+baseline and at each block boundary. Post-collection heap deltas describe
+retention for this finite lifetime. Pre-collection readings can reflect
+temporary allocation. Process-family peaks are sampled separately, and
+neither metric covers all native memory or long-run application lifetime.
+
+Two fresh sessions per scenario and host received 288 measured cycles.
+After each requested collection, each session retained one document and 36
+DOM nodes. Listener counts stayed at their own baseline of 16 in Chromium
+and 3 in Qt.
+
+| Scenario | Chromium JS heap change at cycle 24 | Sabueso Qt JS heap change at cycle 24 |
+| --- | ---: | ---: |
+| Molecular View | +85.4 KiB in both sessions | +91.8 KiB in both sessions |
+| Interaction View | +97.1 and +98.3 KiB | +140.5 and +151.9 KiB |
+| Both views | +111.5 and +112.2 KiB | +176.1 and +186.0 KiB |
+
+Across the final six-cycle blocks, post-collection heap changes ranged
+from −4.5 to +22.2 KiB across all 12 sessions. The Qt interaction and
+combined views warrant longer host and native-memory receiving.
+
+```bash
+for scenario in molecular interaction combined; do
+  MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
+    node devtools/receive-frame-latency.mjs chromium "$frame_work/site" \
+    "$frame_work/lifetime-$scenario-browser" --scenario "$scenario" --lifecycle
+  PYTHONPATH="$sabueso_checkout" node devtools/receive-frame-latency.mjs qt \
+    "$frame_work/site" "$frame_work/lifetime-$scenario-qt" \
+    "$sabueso_checkout" --scenario "$scenario" --lifecycle
+done
+```
+
+Manual development runs used one logical CPU and serial sessions with software
+rendering. The process-family monitor sampled every 500 ms, with stops at
+1.5 GiB accounted memory, 256 MiB scratch, less than 16 GiB host headroom or
+65 seconds per receiver. Manual execution had no host reservation or
+enforced aggregate memory limit. Slurm pilot job 6 was cancelled in the
+queue because the test node was ineligible. Automatic CI capacity remains
+tracked by [MolI-git #9](https://git.uibcdf.org/MolI/MolI-git/issues/9).
+The highest sampled process-family memory was 1,099,807 KiB in the dense
+Qt timing sessions and 696,667 KiB in the lifecycle sessions, accounting for
+proportional set size with RSS fallback when unavailable.
+
+[Paired Qt samples and renderer-lifetime counters](evidence/qt_replacement_and_lifecycle_20261125.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 Documentation-only changes need applicable link/status/whitespace checks.

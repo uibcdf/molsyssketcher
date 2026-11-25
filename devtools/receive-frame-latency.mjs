@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -8,6 +9,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { createSyntheticInteractionExtent } from "../tests/helpers/interaction-extent.mjs";
 import { receiveBrowserExample } from "./browser-example.mjs";
+import { attributeReplacementSamples } from "./frame-latency/cpu-attribution.mjs";
+import { receiveLifecycle } from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
 
@@ -20,6 +23,7 @@ const readJson = (path) =>
 const warmups = 1;
 const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
+const samplingIntervalUs = 1000;
 
 function stage(site) {
   const bts = readJson("examples/data/bts-prepared.json");
@@ -104,9 +108,19 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   }
 
   const workloads = [];
-  const { selectedScenarios, selectedOperations, measured } = plan;
+  const { selectedScenarios, selectedOperations, measured, denseProfile } =
+    plan;
+  const profileClicks = denseProfile === "cpu";
+  let profilerEnabled = false;
   let sequence = 0;
   try {
+    if (profileClicks) {
+      await send("Profiler.enable");
+      profilerEnabled = true;
+      await send("Profiler.setSamplingInterval", {
+        interval: samplingIntervalUs,
+      });
+    }
     await send("Page.startScreencast", {
       format: "png",
       everyNthFrame: 1,
@@ -130,30 +144,38 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           assert.deepEqual(arm.viewport, viewport);
           const ready = await next(arm, colors.ready, readyMs - 25);
           await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
-          await send("Input.dispatchMouseEvent", {
-            type: "mousePressed",
-            x,
-            y,
-            button: "left",
-            buttons: 1,
-            clickCount: 1,
-          });
-          await send("Input.dispatchMouseEvent", {
-            type: "mouseReleased",
-            x,
-            y,
-            button: "left",
-            buttons: 0,
-            clickCount: 1,
-          });
-          await page.waitForFunction(
-            () => !!frameLatency.completion,
-            undefined,
-            { timeout: 5000 },
-          );
-          const { inputMs, commitMs } = await page.evaluate(
-            () => frameLatency.completion,
-          );
+          const timed = sample >= warmups;
+          const profiling = timed && profileClicks;
+          if (profiling) await send("Profiler.start");
+          let inputMs, commitMs, profile;
+          try {
+            await send("Input.dispatchMouseEvent", {
+              type: "mousePressed",
+              x,
+              y,
+              button: "left",
+              buttons: 1,
+              clickCount: 1,
+            });
+            await send("Input.dispatchMouseEvent", {
+              type: "mouseReleased",
+              x,
+              y,
+              button: "left",
+              buttons: 0,
+              clickCount: 1,
+            });
+            await page.waitForFunction(
+              () => !!frameLatency.completion,
+              undefined,
+              { timeout: 5000 },
+            );
+            ({ inputMs, commitMs } = await page.evaluate(
+              () => frameLatency.completion,
+            ));
+          } finally {
+            if (profiling) ({ profile } = await send("Profiler.stop"));
+          }
           assert.ok(inputMs >= readyMs && commitMs >= inputMs);
           const complete = await next(arm, colors.complete, inputMs);
           assert.equal(complete.hashes.length, ready.hashes.length);
@@ -161,12 +183,18 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             complete.hashes.every((hash, i) => hash !== ready.hashes[i]),
             `${scenario}/${operation} must change every measured SVG region`,
           );
-          if (sample >= warmups)
+          if (timed)
             samples.push({
               inputToCommitMs: commitMs - inputMs,
               inputToFrameMs: complete.frameMs - inputMs,
               baselinePixels: ready.hashes,
               updatedPixels: complete.hashes,
+              ...(denseProfile && {
+                receivedPathsSha256: await receiveDensePaths(page),
+              }),
+              ...(profiling && {
+                cpuProfile: attributeReplacementSamples(profile),
+              }),
             });
         }
         console.log(
@@ -182,7 +210,15 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     writeFileSync(
       join(output, "frame-latency.json"),
       JSON.stringify(
-        { schemaVersion: 1, scope, warmups, measured, workloads },
+        {
+          schemaVersion: 1,
+          scope,
+          warmups,
+          measured,
+          ...(denseProfile && { denseProfile }),
+          ...(profileClicks && { samplingIntervalUs }),
+          workloads,
+        },
         null,
         2,
       ) + "\n",
@@ -193,12 +229,31 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     try {
       if (started) await send("Page.stopScreencast");
     } finally {
-      codec.stdin.end();
-      await replies.return();
-      const [code] = await exited;
-      assert.equal(code, 0, "PNG decoder exit");
+      try {
+        if (profilerEnabled) await send("Profiler.disable");
+      } finally {
+        codec.stdin.end();
+        await replies.return();
+        const [code] = await exited;
+        assert.equal(code, 0, "PNG decoder exit");
+      }
     }
   }
+}
+
+async function receiveDensePaths(page) {
+  const result = await page.evaluate(() =>
+    frameLatency.inspectDenseReplacement(),
+  );
+  assert.equal(new Set(result.occurrences).size, 8);
+  assert.equal(result.incidences.length, 48);
+  assert.deepEqual(
+    result.paths,
+    result.incidences.map(({ route }) =>
+      route.map(({ x, y }) => `${x},${y}`).join(" "),
+    ),
+  );
+  return createHash("sha256").update(JSON.stringify(result)).digest("hex");
 }
 
 const { positionals, values } = parseArgs({
@@ -207,6 +262,8 @@ const { positionals, values } = parseArgs({
     scenario: { type: "string" },
     operations: { type: "string" },
     samples: { type: "string" },
+    "dense-profile": { type: "string" },
+    lifecycle: { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
@@ -231,7 +288,24 @@ assert.ok(
     63,
   "Split the workload across launches to keep every ready marker distinct",
 );
-const plan = { selectedScenarios, selectedOperations, measured };
+const denseProfile = values["dense-profile"];
+assert.ok(
+  !denseProfile ||
+    (["control", "cpu"].includes(denseProfile) &&
+      only === "interaction" &&
+      values.operations === "replace" &&
+      !values.lifecycle),
+  "Dense profiling requires --scenario interaction --operations replace and a control or cpu mode",
+);
+assert.ok(
+  !values.lifecycle || (only && !values.operations && !values.samples),
+  "Lifecycle receiving requires exactly one scenario and uses fixed cycles",
+);
+const plan = { selectedScenarios, selectedOperations, measured, denseProfile };
+const receive = (transport) =>
+  values.lifecycle
+    ? receiveLifecycle({ ...transport, scenario: only })
+    : receiveFrames({ ...transport, plan });
 if (mode === "stage" && site) {
   stage(site);
 } else if (mode === "chromium") {
@@ -242,11 +316,10 @@ if (mode === "stage" && site) {
     receive: async ({ page, check }) => {
       const session = await page.context().newCDPSession(page);
       try {
-        await receiveFrames({
+        await receive({
           page,
           output,
           check,
-          plan,
           send: session.send.bind(session),
           listen: (handler) => {
             session.on("Page.screencastFrame", handler);
@@ -263,13 +336,14 @@ if (mode === "stage" && site) {
     site,
     output,
     sabueso,
-    scope,
+    scope: values.lifecycle
+      ? "Repeated SVG view lifetime and renderer counters"
+      : scope,
     receive: async ({ page, check }) => {
-      await receiveFrames({
+      await receive({
         page,
         output,
         check,
-        plan,
         send: page.send.bind(page),
         listen: (handler) => {
           const receive = (event) => {
@@ -285,6 +359,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations or --samples",
+    "Usage: receive-frame-latency.mjs stage SITE | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile or --lifecycle",
   );
 }

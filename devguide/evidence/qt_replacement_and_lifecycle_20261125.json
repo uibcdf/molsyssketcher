@@ -1,0 +1,3873 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "baseCommit": "2dc526cd9ff501a80661328a39e7b2671ecbb2ed",
+  "toolSourceSha256": {
+    "devtools/receive-frame-latency.mjs": "4ccba1e05a0a58bcc58b862b9e8fb710561da7d12de7b1240563889808eb59cd",
+    "devtools/frame-latency/app.mjs": "bc02eed34a1d27c685f0b2ab86d59e1615cc3b30c8ffa14bed1bf79690c98f8e",
+    "devtools/frame-latency/cpu-attribution.mjs": "b7a3b0ab4d65a0f949b85e3d16317ce221f0ba98ebd5b1eb454bb580710ae745",
+    "devtools/frame-latency/lifecycle.mjs": "0a55333460db2c8de81fe634a3461cf02678c5d1a1d3087c5f5ef680a06cd10d",
+    "devtools/frame-latency/harness.html": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861",
+    "devtools/frame-latency/decode_frame.py": "2e07191632f0567a16877a4be1de2a188862fa2056539889231d975b6ab97847",
+    "devtools/profile-dense-replacement.mjs": "390843a65ed7f7b8a903caa13451b7c9a6ec2bfc5c669e19dbd8518ec470b1ba",
+    "devtools/qt-example.mjs": "a6d4bb5fe02ff10e660d3c75404536606a582a840bc5c3e8af0a2d6152670b94",
+    "devtools/browser-example.mjs": "b95bfeb2b975266eb4ec98b36ab7fb11dccba7d96a2e6a01240985330fa0eed5",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "inputsAndBuild": {
+    "siteManifestSha256": "5821e078eca4e5c47ae77d64dfc5ebb62143302e27e6a0214aec9b90c1337426",
+    "stagedInputsSha256": "9b3396c9e5e8d4b95a2aeeb4e0e1707609e199cc1ec54144ef27a9e4cf3afdc8",
+    "compiledModulesMatchingIndependentBudgetRun": 25,
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "conda": "MolI_dev@3.14",
+    "platform": "Linux x86_64"
+  },
+  "execution": {
+    "sitePolicySha256": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+    "suitePolicySha256": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+    "slurmPilot": {
+      "jobId": 6,
+      "requestedMiB": 1900,
+      "requestedCpus": 1,
+      "outcome": "cancelled in queue without an allocation",
+      "reason": "tests node drained with 61968 MiB detected against 62000 MiB configured; remaining nodes unresponsive"
+    },
+    "route": "Bounded manual development; scheduled automatic CI remains deferred",
+    "concurrentCells": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "nativeThreadPoolLimit": 1,
+    "softwareRendering": "Chromium headless; Qt/Xvfb; one raster thread requested",
+    "sampledFamilyMemoryStopKiB": 1572864,
+    "scratchStopBytes": 268435456,
+    "hostMemoryHeadroomStopKiB": 16777216,
+    "perReceiverWallStopSeconds": 65,
+    "missingProtection": "No reserved capacity or kernel-enforced aggregate task memory cap on the manual development route"
+  },
+  "qtDenseReplacement": {
+    "scope": "Synthetic dense presentation and routing following the prepared native source-summary page.",
+    "runtime": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "nativeHostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "nativeHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    "sampleIntervalUs": 1000,
+    "warmupClicksPerSession": 1,
+    "matchedSemanticPathDigestsByTrial": [
+      "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+      "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+      "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+      "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+      "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+      "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+      "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+      "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+      "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+      "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf"
+    ],
+    "matchedChangedPixelDigest": "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee",
+    "observationCount": 60,
+    "percentileMethod": "Nearest rank for p95",
+    "summary": {
+      "control": {
+        "latencyMs": {
+          "inputToCommitMs": {
+            "median": 201.3499755859375,
+            "p95": 498.099853515625,
+            "max": 596.300048828125
+          },
+          "commitToFrameMs": {
+            "median": 35.6971435546875,
+            "p95": 123.643798828125,
+            "max": 151.837890625
+          },
+          "inputToFrameMs": {
+            "median": 243.70654296875,
+            "p95": 621.74365234375,
+            "max": 748.137939453125
+          }
+        },
+        "clickedFramesAbove300Ms": 6,
+        "slowestFrame": {
+          "session": "qt-control-01",
+          "trial": 7,
+          "inputToCommitMs": 596.300048828125,
+          "inputToFrameMs": 748.137939453125,
+          "commitToFrameMs": 151.837890625
+        }
+      },
+      "cpu": {
+        "latencyMs": {
+          "inputToCommitMs": {
+            "median": 232.550048828125,
+            "p95": 510.7998046875,
+            "max": 559.5
+          },
+          "commitToFrameMs": {
+            "median": 47.445068359375,
+            "p95": 98.281005859375,
+            "max": 99.872314453125
+          },
+          "inputToFrameMs": {
+            "median": 287.3350830078125,
+            "p95": 610.672119140625,
+            "max": 657.781005859375
+          }
+        },
+        "clickedFramesAbove300Ms": 10,
+        "slowestFrame": {
+          "session": "qt-cpu-01",
+          "trial": 3,
+          "inputToCommitMs": 559.5,
+          "inputToFrameMs": 657.781005859375,
+          "cpuProfile": {
+            "sampleCount": 207,
+            "stagesUs": {
+              "validation": 42976,
+              "snapshots": 3856,
+              "construction": 87244,
+              "routing": 349345,
+              "renderSvg": 27929,
+              "publishSvg": 1927,
+              "garbageCollection": 20886,
+              "idle": 12617,
+              "other": 1254216
+            },
+            "routingUs": {
+              "pairScoring": 95424,
+              "search": 202317,
+              "baselinePaths": 13667,
+              "grid": 10133,
+              "occupancy": 16972,
+              "other": 10832
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 72520,
+              "interaction-routing.js:routeDiagramConnections:283": 22904
+            }
+          },
+          "commitToFrameMs": 98.281005859375
+        },
+        "medianStageUs": {
+          "validation": 11778.5,
+          "snapshots": 2529.5,
+          "construction": 15532.5,
+          "routing": 163073.0,
+          "renderSvg": 12576.5,
+          "publishSvg": 0.0,
+          "garbageCollection": 4874.0,
+          "idle": 2926.5,
+          "other": 513124.0
+        },
+        "medianRoutingUs": {
+          "pairScoring": 35150.5,
+          "search": 104142.0,
+          "baselinePaths": 7158.5,
+          "grid": 4258.0,
+          "occupancy": 7526.0,
+          "other": 4276.5
+        },
+        "routingFractionOfIdentifiedReplacementWork": {
+          "median": 0.7894487271764157,
+          "p95": 0.816365169020497,
+          "max": 0.8230791729660922
+        }
+      }
+    },
+    "sessions": [
+      {
+        "session": "qt-control-01",
+        "mode": "control",
+        "samples": [
+          {
+            "inputToCommitMs": 224.300048828125,
+            "inputToFrameMs": 277.31005859375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "commitToFrameMs": 53.010009765625
+          },
+          {
+            "inputToCommitMs": 195,
+            "inputToFrameMs": 247.6259765625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "commitToFrameMs": 52.6259765625
+          },
+          {
+            "inputToCommitMs": 207.699951171875,
+            "inputToFrameMs": 239.787109375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "commitToFrameMs": 32.087158203125
+          },
+          {
+            "inputToCommitMs": 280.39990234375,
+            "inputToFrameMs": 316.411865234375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "commitToFrameMs": 36.011962890625
+          },
+          {
+            "inputToCommitMs": 220,
+            "inputToFrameMs": 254.84765625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "commitToFrameMs": 34.84765625
+          },
+          {
+            "inputToCommitMs": 279.699951171875,
+            "inputToFrameMs": 320.325927734375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "commitToFrameMs": 40.6259765625
+          },
+          {
+            "inputToCommitMs": 596.300048828125,
+            "inputToFrameMs": 748.137939453125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "commitToFrameMs": 151.837890625
+          },
+          {
+            "inputToCommitMs": 498.099853515625,
+            "inputToFrameMs": 621.74365234375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "commitToFrameMs": 123.643798828125
+          },
+          {
+            "inputToCommitMs": 450,
+            "inputToFrameMs": 525.343017578125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "commitToFrameMs": 75.343017578125
+          },
+          {
+            "inputToCommitMs": 253.89990234375,
+            "inputToFrameMs": 353.183837890625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "commitToFrameMs": 99.283935546875
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "99be4c6229235d9d77328c1f7124c33fc12de96ad12c0bf2562cbabbc03c70eb",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 21214,
+          "sampledPeakProcessFamilyRssKiB": 1376404,
+          "sampledPeakAccountedMemoryKiB": 908614,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5372324
+        }
+      },
+      {
+        "session": "qt-cpu-01",
+        "mode": "cpu",
+        "samples": [
+          {
+            "inputToCommitMs": 510.7998046875,
+            "inputToFrameMs": 610.672119140625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "cpuProfile": {
+              "sampleCount": 193,
+              "stagesUs": {
+                "validation": 30169,
+                "snapshots": 13538,
+                "construction": 31409,
+                "routing": 341811,
+                "renderSvg": 29155,
+                "publishSvg": 0,
+                "garbageCollection": 23450,
+                "idle": 8016,
+                "other": 941320
+              },
+              "routingUs": {
+                "pairScoring": 79479,
+                "search": 203743,
+                "baselinePaths": 25120,
+                "grid": 13046,
+                "occupancy": 8844,
+                "other": 11579
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 54890,
+                "interaction-routing.js:routeDiagramConnections:283": 24589
+              }
+            },
+            "commitToFrameMs": 99.872314453125
+          },
+          {
+            "inputToCommitMs": 362.10009765625,
+            "inputToFrameMs": 447.127197265625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "cpuProfile": {
+              "sampleCount": 181,
+              "stagesUs": {
+                "validation": 20712,
+                "snapshots": 1928,
+                "construction": 19077,
+                "routing": 252976,
+                "renderSvg": 22236,
+                "publishSvg": 3069,
+                "garbageCollection": 20681,
+                "idle": 2388,
+                "other": 1058113
+              },
+              "routingUs": {
+                "pairScoring": 58929,
+                "search": 163275,
+                "baselinePaths": 4412,
+                "grid": 3949,
+                "occupancy": 11232,
+                "other": 11179
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 47668,
+                "interaction-routing.js:routeDiagramConnections:283": 11261
+              }
+            },
+            "commitToFrameMs": 85.027099609375
+          },
+          {
+            "inputToCommitMs": 559.5,
+            "inputToFrameMs": 657.781005859375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "cpuProfile": {
+              "sampleCount": 207,
+              "stagesUs": {
+                "validation": 42976,
+                "snapshots": 3856,
+                "construction": 87244,
+                "routing": 349345,
+                "renderSvg": 27929,
+                "publishSvg": 1927,
+                "garbageCollection": 20886,
+                "idle": 12617,
+                "other": 1254216
+              },
+              "routingUs": {
+                "pairScoring": 95424,
+                "search": 202317,
+                "baselinePaths": 13667,
+                "grid": 10133,
+                "occupancy": 16972,
+                "other": 10832
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 72520,
+                "interaction-routing.js:routeDiagramConnections:283": 22904
+              }
+            },
+            "commitToFrameMs": 98.281005859375
+          },
+          {
+            "inputToCommitMs": 402.199951171875,
+            "inputToFrameMs": 486.125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "cpuProfile": {
+              "sampleCount": 185,
+              "stagesUs": {
+                "validation": 17743,
+                "snapshots": 8333,
+                "construction": 23900,
+                "routing": 306868,
+                "renderSvg": 19053,
+                "publishSvg": 0,
+                "garbageCollection": 8674,
+                "idle": 5226,
+                "other": 1541863
+              },
+              "routingUs": {
+                "pairScoring": 76965,
+                "search": 167640,
+                "baselinePaths": 11619,
+                "grid": 1173,
+                "occupancy": 18497,
+                "other": 30974
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 58009,
+                "interaction-routing.js:routeDiagramConnections:283": 18956
+              }
+            },
+            "commitToFrameMs": 83.925048828125
+          },
+          {
+            "inputToCommitMs": 466.699951171875,
+            "inputToFrameMs": 564.60205078125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "cpuProfile": {
+              "sampleCount": 200,
+              "stagesUs": {
+                "validation": 39188,
+                "snapshots": 6268,
+                "construction": 28916,
+                "routing": 299417,
+                "renderSvg": 22723,
+                "publishSvg": 0,
+                "garbageCollection": 29417,
+                "idle": 21407,
+                "other": 2121892
+              },
+              "routingUs": {
+                "pairScoring": 74300,
+                "search": 182519,
+                "baselinePaths": 7430,
+                "grid": 9556,
+                "occupancy": 15194,
+                "other": 10418
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 56316,
+                "interaction-routing.js:routeDiagramConnections:283": 17984
+              }
+            },
+            "commitToFrameMs": 97.902099609375
+          },
+          {
+            "inputToCommitMs": 326.199951171875,
+            "inputToFrameMs": 385.4990234375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "cpuProfile": {
+              "sampleCount": 206,
+              "stagesUs": {
+                "validation": 13646,
+                "snapshots": 3333,
+                "construction": 33711,
+                "routing": 213316,
+                "renderSvg": 18151,
+                "publishSvg": 1071,
+                "garbageCollection": 26716,
+                "idle": 0,
+                "other": 1397288
+              },
+              "routingUs": {
+                "pairScoring": 47999,
+                "search": 144501,
+                "baselinePaths": 6887,
+                "grid": 1934,
+                "occupancy": 10945,
+                "other": 1050
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 42654,
+                "interaction-routing.js:routeDiagramConnections:283": 5345
+              }
+            },
+            "commitToFrameMs": 59.299072265625
+          },
+          {
+            "inputToCommitMs": 228.300048828125,
+            "inputToFrameMs": 287.82421875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "cpuProfile": {
+              "sampleCount": 170,
+              "stagesUs": {
+                "validation": 11780,
+                "snapshots": 4910,
+                "construction": 13254,
+                "routing": 155149,
+                "renderSvg": 13183,
+                "publishSvg": 0,
+                "garbageCollection": 22323,
+                "idle": 6572,
+                "other": 182895
+              },
+              "routingUs": {
+                "pairScoring": 29357,
+                "search": 94795,
+                "baselinePaths": 10606,
+                "grid": 11774,
+                "occupancy": 7551,
+                "other": 1066
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 22958,
+                "interaction-routing.js:routeDiagramConnections:283": 6399
+              }
+            },
+            "commitToFrameMs": 59.524169921875
+          },
+          {
+            "inputToCommitMs": 266.5,
+            "inputToFrameMs": 322.120849609375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "cpuProfile": {
+              "sampleCount": 167,
+              "stagesUs": {
+                "validation": 17262,
+                "snapshots": 2085,
+                "construction": 16106,
+                "routing": 199800,
+                "renderSvg": 7494,
+                "publishSvg": 0,
+                "garbageCollection": 1954,
+                "idle": 2176,
+                "other": 127321
+              },
+              "routingUs": {
+                "pairScoring": 28261,
+                "search": 136563,
+                "baselinePaths": 8508,
+                "grid": 8527,
+                "occupancy": 14705,
+                "other": 3236
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 21821,
+                "interaction-routing.js:routeDiagramConnections:283": 6440
+              }
+            },
+            "commitToFrameMs": 55.620849609375
+          },
+          {
+            "inputToCommitMs": 252.10009765625,
+            "inputToFrameMs": 300.862060546875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "cpuProfile": {
+              "sampleCount": 169,
+              "stagesUs": {
+                "validation": 11001,
+                "snapshots": 2677,
+                "construction": 14970,
+                "routing": 185534,
+                "renderSvg": 19293,
+                "publishSvg": 0,
+                "garbageCollection": 0,
+                "idle": 0,
+                "other": 75216
+              },
+              "routingUs": {
+                "pairScoring": 41580,
+                "search": 114797,
+                "baselinePaths": 9611,
+                "grid": 5484,
+                "occupancy": 10861,
+                "other": 3201
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 35199,
+                "interaction-routing.js:routeDiagramConnections:283": 6381
+              }
+            },
+            "commitToFrameMs": 48.761962890625
+          },
+          {
+            "inputToCommitMs": 209.5,
+            "inputToFrameMs": 262.195068359375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "cpuProfile": {
+              "sampleCount": 160,
+              "stagesUs": {
+                "validation": 11650,
+                "snapshots": 4095,
+                "construction": 11327,
+                "routing": 156958,
+                "renderSvg": 9152,
+                "publishSvg": 855,
+                "garbageCollection": 0,
+                "idle": 5349,
+                "other": 59371
+              },
+              "routingUs": {
+                "pairScoring": 25953,
+                "search": 101448,
+                "baselinePaths": 15573,
+                "grid": 5322,
+                "occupancy": 8662,
+                "other": 0
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 18920,
+                "interaction-routing.js:routeDiagramConnections:283": 7033
+              }
+            },
+            "commitToFrameMs": 52.695068359375
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "cbb55e220f1e5b4a0b9b182546d4cb605dcabf6eac531d5eab52f94a14d9c638",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 33016,
+          "sampledPeakProcessFamilyRssKiB": 1397196,
+          "sampledPeakAccountedMemoryKiB": 1098770,
+          "maxProcessesUsingRssFallback": 2,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5390125
+        }
+      },
+      {
+        "session": "qt-cpu-02",
+        "mode": "cpu",
+        "samples": [
+          {
+            "inputToCommitMs": 182.599853515625,
+            "inputToFrameMs": 223.356689453125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "cpuProfile": {
+              "sampleCount": 174,
+              "stagesUs": {
+                "validation": 10076,
+                "snapshots": 2387,
+                "construction": 10682,
+                "routing": 137749,
+                "renderSvg": 12044,
+                "publishSvg": 0,
+                "garbageCollection": 0,
+                "idle": 5585,
+                "other": 333566
+              },
+              "routingUs": {
+                "pairScoring": 33810,
+                "search": 86970,
+                "baselinePaths": 3217,
+                "grid": 2122,
+                "occupancy": 7219,
+                "other": 4411
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 25296,
+                "interaction-routing.js:routeDiagramConnections:283": 8514
+              }
+            },
+            "commitToFrameMs": 40.7568359375
+          },
+          {
+            "inputToCommitMs": 229.39990234375,
+            "inputToFrameMs": 289.48486328125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "cpuProfile": {
+              "sampleCount": 189,
+              "stagesUs": {
+                "validation": 11777,
+                "snapshots": 2160,
+                "construction": 16095,
+                "routing": 158672,
+                "renderSvg": 10686,
+                "publishSvg": 1043,
+                "garbageCollection": 9582,
+                "idle": 11165,
+                "other": 536616
+              },
+              "routingUs": {
+                "pairScoring": 35297,
+                "search": 93705,
+                "baselinePaths": 5253,
+                "grid": 3048,
+                "occupancy": 6382,
+                "other": 14987
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 28904,
+                "interaction-routing.js:routeDiagramConnections:283": 6393
+              }
+            },
+            "commitToFrameMs": 60.0849609375
+          },
+          {
+            "inputToCommitMs": 221.5,
+            "inputToFrameMs": 262.72802734375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "cpuProfile": {
+              "sampleCount": 182,
+              "stagesUs": {
+                "validation": 7486,
+                "snapshots": 2796,
+                "construction": 21144,
+                "routing": 156094,
+                "renderSvg": 11754,
+                "publishSvg": 1049,
+                "garbageCollection": 12607,
+                "idle": 3209,
+                "other": 597935
+              },
+              "routingUs": {
+                "pairScoring": 38548,
+                "search": 93235,
+                "baselinePaths": 5312,
+                "grid": 2155,
+                "occupancy": 14711,
+                "other": 2133
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 27958,
+                "interaction-routing.js:routeDiagramConnections:283": 10590
+              }
+            },
+            "commitToFrameMs": 41.22802734375
+          },
+          {
+            "inputToCommitMs": 253.300048828125,
+            "inputToFrameMs": 295.954833984375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "cpuProfile": {
+              "sampleCount": 180,
+              "stagesUs": {
+                "validation": 17421,
+                "snapshots": 1068,
+                "construction": 16522,
+                "routing": 191789,
+                "renderSvg": 8542,
+                "publishSvg": 1094,
+                "garbageCollection": 1061,
+                "idle": 2289,
+                "other": 820899
+              },
+              "routingUs": {
+                "pairScoring": 51168,
+                "search": 104911,
+                "baselinePaths": 17098,
+                "grid": 4251,
+                "occupancy": 10067,
+                "other": 4294
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 31965,
+                "interaction-routing.js:routeDiagramConnections:283": 19203
+              }
+            },
+            "commitToFrameMs": 42.65478515625
+          },
+          {
+            "inputToCommitMs": 156.300048828125,
+            "inputToFrameMs": 194.181884765625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "cpuProfile": {
+              "sampleCount": 161,
+              "stagesUs": {
+                "validation": 8583,
+                "snapshots": 0,
+                "construction": 9996,
+                "routing": 117037,
+                "renderSvg": 7470,
+                "publishSvg": 1050,
+                "garbageCollection": 3221,
+                "idle": 1275,
+                "other": 880301
+              },
+              "routingUs": {
+                "pairScoring": 33305,
+                "search": 70492,
+                "baselinePaths": 2629,
+                "grid": 2140,
+                "occupancy": 5285,
+                "other": 3186
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 22702,
+                "interaction-routing.js:routeDiagramConnections:283": 10603
+              }
+            },
+            "commitToFrameMs": 37.8818359375
+          },
+          {
+            "inputToCommitMs": 327.699951171875,
+            "inputToFrameMs": 376.2890625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "cpuProfile": {
+              "sampleCount": 213,
+              "stagesUs": {
+                "validation": 21839,
+                "snapshots": 2273,
+                "construction": 28769,
+                "routing": 190042,
+                "renderSvg": 14027,
+                "publishSvg": 0,
+                "garbageCollection": 52260,
+                "idle": 2154,
+                "other": 1134039
+              },
+              "routingUs": {
+                "pairScoring": 38387,
+                "search": 126985,
+                "baselinePaths": 6423,
+                "grid": 4998,
+                "occupancy": 8728,
+                "other": 4521
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 30213,
+                "interaction-routing.js:routeDiagramConnections:283": 8174
+              }
+            },
+            "commitToFrameMs": 48.589111328125
+          },
+          {
+            "inputToCommitMs": 173.199951171875,
+            "inputToFrameMs": 214.999755859375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "cpuProfile": {
+              "sampleCount": 162,
+              "stagesUs": {
+                "validation": 9610,
+                "snapshots": 1697,
+                "construction": 19218,
+                "routing": 109978,
+                "renderSvg": 9644,
+                "publishSvg": 0,
+                "garbageCollection": 15636,
+                "idle": 0,
+                "other": 176977
+              },
+              "routingUs": {
+                "pairScoring": 26606,
+                "search": 69202,
+                "baselinePaths": 4616,
+                "grid": 3192,
+                "occupancy": 5318,
+                "other": 1044
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:routeDiagramConnections:283": 11749,
+                "interaction-routing.js:measureDiagramRoutes:96": 14857
+              }
+            },
+            "commitToFrameMs": 41.7998046875
+          },
+          {
+            "inputToCommitMs": 174.599853515625,
+            "inputToFrameMs": 215.2177734375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "cpuProfile": {
+              "sampleCount": 156,
+              "stagesUs": {
+                "validation": 7482,
+                "snapshots": 5735,
+                "construction": 12188,
+                "routing": 122659,
+                "renderSvg": 7527,
+                "publishSvg": 0,
+                "garbageCollection": 1060,
+                "idle": 1561,
+                "other": 104578
+              },
+              "routingUs": {
+                "pairScoring": 21289,
+                "search": 82519,
+                "baselinePaths": 4919,
+                "grid": 3279,
+                "occupancy": 6377,
+                "other": 4276
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 15980,
+                "interaction-routing.js:routeDiagramConnections:283": 5309
+              }
+            },
+            "commitToFrameMs": 40.617919921875
+          },
+          {
+            "inputToCommitMs": 209.800048828125,
+            "inputToFrameMs": 247.394775390625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "cpuProfile": {
+              "sampleCount": 169,
+              "stagesUs": {
+                "validation": 7563,
+                "snapshots": 2672,
+                "construction": 18887,
+                "routing": 159904,
+                "renderSvg": 14045,
+                "publishSvg": 0,
+                "garbageCollection": 622,
+                "idle": 2180,
+                "other": 68272
+              },
+              "routingUs": {
+                "pairScoring": 35836,
+                "search": 104045,
+                "baselinePaths": 4186,
+                "grid": 5311,
+                "occupancy": 6177,
+                "other": 4349
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 22560,
+                "interaction-routing.js:routeDiagramConnections:283": 13276
+              }
+            },
+            "commitToFrameMs": 37.5947265625
+          },
+          {
+            "inputToCommitMs": 180.7998046875,
+            "inputToFrameMs": 219.938720703125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "cpuProfile": {
+              "sampleCount": 155,
+              "stagesUs": {
+                "validation": 8584,
+                "snapshots": 1150,
+                "construction": 13403,
+                "routing": 135087,
+                "renderSvg": 9626,
+                "publishSvg": 0,
+                "garbageCollection": 0,
+                "idle": 1068,
+                "other": 68219
+              },
+              "routingUs": {
+                "pairScoring": 30920,
+                "search": 86822,
+                "baselinePaths": 5148,
+                "grid": 6378,
+                "occupancy": 4723,
+                "other": 1096
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 26649,
+                "interaction-routing.js:routeDiagramConnections:283": 4271
+              }
+            },
+            "commitToFrameMs": 39.138916015625
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "f76a2d45c4f2978e79ac1a0f6d4462a7cda72fd953a30ba6dd73953fee7b3a11",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 22961,
+          "sampledPeakProcessFamilyRssKiB": 1375540,
+          "sampledPeakAccountedMemoryKiB": 1099807,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5432507
+        }
+      },
+      {
+        "session": "qt-control-02",
+        "mode": "control",
+        "samples": [
+          {
+            "inputToCommitMs": 165,
+            "inputToFrameMs": 198.13818359375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "commitToFrameMs": 33.13818359375
+          },
+          {
+            "inputToCommitMs": 164.599853515625,
+            "inputToFrameMs": 199.0458984375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "commitToFrameMs": 34.446044921875
+          },
+          {
+            "inputToCommitMs": 194,
+            "inputToFrameMs": 227.075927734375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "commitToFrameMs": 33.075927734375
+          },
+          {
+            "inputToCommitMs": 183.599853515625,
+            "inputToFrameMs": 218.63916015625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "commitToFrameMs": 35.039306640625
+          },
+          {
+            "inputToCommitMs": 154.5,
+            "inputToFrameMs": 188.30029296875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "commitToFrameMs": 33.80029296875
+          },
+          {
+            "inputToCommitMs": 241.800048828125,
+            "inputToFrameMs": 278.255126953125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "commitToFrameMs": 36.455078125
+          },
+          {
+            "inputToCommitMs": 169.699951171875,
+            "inputToFrameMs": 203.86083984375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "commitToFrameMs": 34.160888671875
+          },
+          {
+            "inputToCommitMs": 155.7001953125,
+            "inputToFrameMs": 187.36328125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "commitToFrameMs": 31.6630859375
+          },
+          {
+            "inputToCommitMs": 251.60009765625,
+            "inputToFrameMs": 291.522216796875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "commitToFrameMs": 39.922119140625
+          },
+          {
+            "inputToCommitMs": 154,
+            "inputToFrameMs": 186.998046875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "commitToFrameMs": 32.998046875
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "a1c7b022c7b8bc424c778f5015892071505c7fc8180bff4873d0e117b8468119",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 15923,
+          "sampledPeakProcessFamilyRssKiB": 1356176,
+          "sampledPeakAccountedMemoryKiB": 1080053,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5441683
+        }
+      },
+      {
+        "session": "qt-control-03",
+        "mode": "control",
+        "samples": [
+          {
+            "inputToCommitMs": 234,
+            "inputToFrameMs": 271.745361328125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "commitToFrameMs": 37.745361328125
+          },
+          {
+            "inputToCommitMs": 168.199951171875,
+            "inputToFrameMs": 200.597900390625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "commitToFrameMs": 32.39794921875
+          },
+          {
+            "inputToCommitMs": 240.5,
+            "inputToFrameMs": 277.993896484375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "commitToFrameMs": 37.493896484375
+          },
+          {
+            "inputToCommitMs": 213.699951171875,
+            "inputToFrameMs": 253.2880859375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "commitToFrameMs": 39.588134765625
+          },
+          {
+            "inputToCommitMs": 142.699951171875,
+            "inputToFrameMs": 174.71630859375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "commitToFrameMs": 32.016357421875
+          },
+          {
+            "inputToCommitMs": 225.89990234375,
+            "inputToFrameMs": 264.863037109375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "commitToFrameMs": 38.963134765625
+          },
+          {
+            "inputToCommitMs": 178.5,
+            "inputToFrameMs": 216.979248046875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "commitToFrameMs": 38.479248046875
+          },
+          {
+            "inputToCommitMs": 192.5,
+            "inputToFrameMs": 227.88232421875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "commitToFrameMs": 35.38232421875
+          },
+          {
+            "inputToCommitMs": 170.099853515625,
+            "inputToFrameMs": 203.06201171875,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "commitToFrameMs": 32.962158203125
+          },
+          {
+            "inputToCommitMs": 141.39990234375,
+            "inputToFrameMs": 171.66015625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "commitToFrameMs": 30.26025390625
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "4c18513cbdd1f384fd11339e6d2c1a32d5f4b07e194a90f63a280639e7e4261d",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 15917,
+          "sampledPeakProcessFamilyRssKiB": 1395108,
+          "sampledPeakAccountedMemoryKiB": 1059219,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5450873
+        }
+      },
+      {
+        "session": "qt-cpu-03",
+        "mode": "cpu",
+        "samples": [
+          {
+            "inputToCommitMs": 230.60009765625,
+            "inputToFrameMs": 274.424072265625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a",
+            "cpuProfile": {
+              "sampleCount": 171,
+              "stagesUs": {
+                "validation": 14084,
+                "snapshots": 844,
+                "construction": 13076,
+                "routing": 165216,
+                "renderSvg": 12262,
+                "publishSvg": 0,
+                "garbageCollection": 7477,
+                "idle": 7419,
+                "other": 340745
+              },
+              "routingUs": {
+                "pairScoring": 38986,
+                "search": 99761,
+                "baselinePaths": 15820,
+                "grid": 0,
+                "occupancy": 5334,
+                "other": 5315
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 29414,
+                "interaction-routing.js:routeDiagramConnections:283": 9572
+              }
+            },
+            "commitToFrameMs": 43.823974609375
+          },
+          {
+            "inputToCommitMs": 177.60009765625,
+            "inputToFrameMs": 216.857177734375,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55",
+            "cpuProfile": {
+              "sampleCount": 164,
+              "stagesUs": {
+                "validation": 6680,
+                "snapshots": 2179,
+                "construction": 14410,
+                "routing": 127597,
+                "renderSvg": 14690,
+                "publishSvg": 0,
+                "garbageCollection": 2791,
+                "idle": 2644,
+                "other": 489632
+              },
+              "routingUs": {
+                "pairScoring": 34794,
+                "search": 76165,
+                "baselinePaths": 9115,
+                "grid": 3225,
+                "occupancy": 3235,
+                "other": 1063
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 26296,
+                "interaction-routing.js:routeDiagramConnections:283": 8498
+              }
+            },
+            "commitToFrameMs": 39.257080078125
+          },
+          {
+            "inputToCommitMs": 277.5,
+            "inputToFrameMs": 319.218017578125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6",
+            "cpuProfile": {
+              "sampleCount": 194,
+              "stagesUs": {
+                "validation": 13780,
+                "snapshots": 2108,
+                "construction": 21363,
+                "routing": 215089,
+                "renderSvg": 12891,
+                "publishSvg": 0,
+                "garbageCollection": 3555,
+                "idle": 6409,
+                "other": 577605
+              },
+              "routingUs": {
+                "pairScoring": 57106,
+                "search": 123100,
+                "baselinePaths": 2136,
+                "grid": 4095,
+                "occupancy": 15460,
+                "other": 13192
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 48508,
+                "interaction-routing.js:routeDiagramConnections:283": 8598
+              }
+            },
+            "commitToFrameMs": 41.718017578125
+          },
+          {
+            "inputToCommitMs": 237.900146484375,
+            "inputToFrameMs": 279.4970703125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850",
+            "cpuProfile": {
+              "sampleCount": 165,
+              "stagesUs": {
+                "validation": 24864,
+                "snapshots": 1068,
+                "construction": 8432,
+                "routing": 178305,
+                "renderSvg": 9637,
+                "publishSvg": 1073,
+                "garbageCollection": 6193,
+                "idle": 1088,
+                "other": 893730
+              },
+              "routingUs": {
+                "pairScoring": 40831,
+                "search": 111447,
+                "baselinePaths": 10111,
+                "grid": 7373,
+                "occupancy": 4266,
+                "other": 4277
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 30265,
+                "interaction-routing.js:routeDiagramConnections:283": 10566
+              }
+            },
+            "commitToFrameMs": 41.596923828125
+          },
+          {
+            "inputToCommitMs": 155.800048828125,
+            "inputToFrameMs": 196.757080078125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188",
+            "cpuProfile": {
+              "sampleCount": 160,
+              "stagesUs": {
+                "validation": 6434,
+                "snapshots": 4156,
+                "construction": 10646,
+                "routing": 114208,
+                "renderSvg": 7472,
+                "publishSvg": 0,
+                "garbageCollection": 2114,
+                "idle": 5869,
+                "other": 887188
+              },
+              "routingUs": {
+                "pairScoring": 35004,
+                "search": 70321,
+                "baselinePaths": 1411,
+                "grid": 2124,
+                "occupancy": 4284,
+                "other": 1064
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 21760,
+                "interaction-routing.js:routeDiagramConnections:283": 13244
+              }
+            },
+            "commitToFrameMs": 40.95703125
+          },
+          {
+            "inputToCommitMs": 230.400146484375,
+            "inputToFrameMs": 270.97509765625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e",
+            "cpuProfile": {
+              "sampleCount": 184,
+              "stagesUs": {
+                "validation": 6484,
+                "snapshots": 2835,
+                "construction": 20465,
+                "routing": 154961,
+                "renderSvg": 16020,
+                "publishSvg": 1068,
+                "garbageCollection": 19749,
+                "idle": 3246,
+                "other": 929984
+              },
+              "routingUs": {
+                "pairScoring": 32988,
+                "search": 106969,
+                "baselinePaths": 3193,
+                "grid": 2142,
+                "occupancy": 7501,
+                "other": 2168
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 24465,
+                "interaction-routing.js:routeDiagramConnections:283": 8523
+              }
+            },
+            "commitToFrameMs": 40.574951171875
+          },
+          {
+            "inputToCommitMs": 165.89990234375,
+            "inputToFrameMs": 215.49072265625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f",
+            "cpuProfile": {
+              "sampleCount": 153,
+              "stagesUs": {
+                "validation": 9572,
+                "snapshots": 13800,
+                "construction": 8504,
+                "routing": 101158,
+                "renderSvg": 10682,
+                "publishSvg": 0,
+                "garbageCollection": 14531,
+                "idle": 1031,
+                "other": 156297
+              },
+              "routingUs": {
+                "pairScoring": 19111,
+                "search": 61800,
+                "baselinePaths": 8557,
+                "grid": 4265,
+                "occupancy": 5285,
+                "other": 2140
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 13747,
+                "interaction-routing.js:routeDiagramConnections:283": 5364
+              }
+            },
+            "commitToFrameMs": 49.5908203125
+          },
+          {
+            "inputToCommitMs": 234.5,
+            "inputToFrameMs": 286.845947265625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83",
+            "cpuProfile": {
+              "sampleCount": 164,
+              "stagesUs": {
+                "validation": 9614,
+                "snapshots": 3298,
+                "construction": 14129,
+                "routing": 160930,
+                "renderSvg": 27065,
+                "publishSvg": 0,
+                "garbageCollection": 0,
+                "idle": 13541,
+                "other": 136367
+              },
+              "routingUs": {
+                "pairScoring": 27455,
+                "search": 103958,
+                "baselinePaths": 6632,
+                "grid": 10709,
+                "occupancy": 6701,
+                "other": 5475
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:routeDiagramConnections:283": 9580,
+                "interaction-routing.js:measureDiagramRoutes:96": 17875
+              }
+            },
+            "commitToFrameMs": 52.345947265625
+          },
+          {
+            "inputToCommitMs": 247.5,
+            "inputToFrameMs": 293.801025390625,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "516c82c7a7a24875bb068a3608146f244981e416d974fa8db81aaf68a73c0154",
+            "cpuProfile": {
+              "sampleCount": 172,
+              "stagesUs": {
+                "validation": 13956,
+                "snapshots": 2282,
+                "construction": 14844,
+                "routing": 181100,
+                "renderSvg": 8557,
+                "publishSvg": 1098,
+                "garbageCollection": 0,
+                "idle": 4909,
+                "other": 77704
+              },
+              "routingUs": {
+                "pairScoring": 33555,
+                "search": 104239,
+                "baselinePaths": 7486,
+                "grid": 6443,
+                "occupancy": 10183,
+                "other": 19194
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 20846,
+                "interaction-routing.js:routeDiagramConnections:283": 12709
+              }
+            },
+            "commitToFrameMs": 46.301025390625
+          },
+          {
+            "inputToCommitMs": 235.7998046875,
+            "inputToFrameMs": 298.811767578125,
+            "baselinePixels": [
+              "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+            ],
+            "updatedPixels": [
+              "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+            ],
+            "receivedPathsSha256": "adb72e715cef89ecc1d22dc40911975602161a31f2ec45d150c01a005161bcbf",
+            "cpuProfile": {
+              "sampleCount": 162,
+              "stagesUs": {
+                "validation": 16690,
+                "snapshots": 0,
+                "construction": 12788,
+                "routing": 165322,
+                "renderSvg": 18282,
+                "publishSvg": 1073,
+                "garbageCollection": 0,
+                "idle": 1051,
+                "other": 73498
+              },
+              "routingUs": {
+                "pairScoring": 30396,
+                "search": 110514,
+                "baselinePaths": 11017,
+                "grid": 6164,
+                "occupancy": 7231,
+                "other": 0
+              },
+              "scoringCallersUs": {
+                "interaction-routing.js:measureDiagramRoutes:96": 24041,
+                "interaction-routing.js:routeDiagramConnections:283": 6355
+              }
+            },
+            "commitToFrameMs": 63.011962890625
+          }
+        ],
+        "receiptSha256": "11a96c9954f7198d2793020b71f062faec352ff6acbd5fbcb3ada83df33d52ac",
+        "observationSha256": "242b161fb61796cf21e74708745e796191295f99bde57b546400d787aaf70eb2",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 21259,
+          "sampledPeakProcessFamilyRssKiB": 1375388,
+          "sampledPeakAccountedMemoryKiB": 1093130,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 5468516
+        }
+      }
+    ]
+  },
+  "rendererLifetime": {
+    "scope": "Fresh SVG view, two accepted generations, disposed state and heap/DOM counters before and after requested collection.",
+    "warmupsPerSession": 2,
+    "measuredCyclesPerSession": 24,
+    "totalReceivedCycles": 288,
+    "runtimes": {
+      "chromium": "158.0.8127.36",
+      "qt": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      }
+    },
+    "summary": {
+      "chromium": {
+        "molecular": [
+          {
+            "session": "life-chromium-molecular-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 87496,
+              "embedderHeapUsedSize": 1200,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -4652,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          },
+          {
+            "session": "life-chromium-molecular-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 87496,
+              "embedderHeapUsedSize": 288,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -4644,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          }
+        ],
+        "interaction": [
+          {
+            "session": "life-chromium-interaction-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 100660,
+              "embedderHeapUsedSize": 13704,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 1448,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          },
+          {
+            "session": "life-chromium-interaction-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 99472,
+              "embedderHeapUsedSize": 15920,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -3164,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          }
+        ],
+        "combined": [
+          {
+            "session": "life-chromium-combined-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 114852,
+              "embedderHeapUsedSize": 15760,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -416,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          },
+          {
+            "session": "life-chromium-combined-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 114180,
+              "embedderHeapUsedSize": 14712,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 308,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 16
+              }
+            ]
+          }
+        ]
+      },
+      "qt": {
+        "molecular": [
+          {
+            "session": "life-qt-molecular-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 93976,
+              "embedderHeapUsedSize": 97600,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -4592,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          },
+          {
+            "session": "life-qt-molecular-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 93976,
+              "embedderHeapUsedSize": -14736,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": -4592,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          }
+        ],
+        "interaction": [
+          {
+            "session": "life-qt-interaction-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 143884,
+              "embedderHeapUsedSize": -78192,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 2940,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          },
+          {
+            "session": "life-qt-interaction-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 155568,
+              "embedderHeapUsedSize": -47720,
+              "backingStorageSize": -154,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 16796,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          }
+        ],
+        "combined": [
+          {
+            "session": "life-qt-combined-01",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 180364,
+              "embedderHeapUsedSize": 19224,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 22728,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          },
+          {
+            "session": "life-qt-combined-02",
+            "afterCollectionEndMinusBaseline": {
+              "usedSize": 190508,
+              "embedderHeapUsedSize": -6880,
+              "backingStorageSize": 0,
+              "documents": 0,
+              "nodes": 0,
+              "jsEventListeners": 0
+            },
+            "afterCollectionLastBlockHeapDeltaBytes": 2496,
+            "afterCollectionDomCounters": [
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              },
+              {
+                "documents": 1,
+                "nodes": 36,
+                "jsEventListeners": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sessions": [
+      {
+        "session": "life-chromium-molecular-01",
+        "host": "chromium",
+        "scenario": "molecular",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "886bec8f65e9c1fb59d383d5b5f1bb035ab0adbe1b1752a5c7101e26f603f440",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 4590,
+          "sampledPeakProcessFamilyRssKiB": 1112428,
+          "sampledPeakAccountedMemoryKiB": 381050,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 6481563
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 2899456,
+              "totalSize": 5283840,
+              "embedderHeapUsedSize": 1734184,
+              "backingStorageSize": 296835,
+              "documents": 3,
+              "nodes": 269,
+              "jsEventListeners": 96
+            },
+            "afterCollection": {
+              "usedSize": 1665080,
+              "totalSize": 2662400,
+              "embedderHeapUsedSize": 485448,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 1848452,
+              "totalSize": 6856704,
+              "embedderHeapUsedSize": 2313880,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1729496,
+              "totalSize": 2662400,
+              "embedderHeapUsedSize": 486184,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 1916196,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2071480,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1757156,
+              "totalSize": 2662400,
+              "embedderHeapUsedSize": 486184,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 1881512,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2104888,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1757228,
+              "totalSize": 2662400,
+              "embedderHeapUsedSize": 486184,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 2336080,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2055536,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1752576,
+              "totalSize": 2662400,
+              "embedderHeapUsedSize": 486648,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-chromium-interaction-01",
+        "host": "chromium",
+        "scenario": "interaction",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "8150ca9aa985b0b57df963ed7aa1675815d8ff5755a861bed9f3d4f8eec2a1f9",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 8849,
+          "sampledPeakProcessFamilyRssKiB": 1146756,
+          "sampledPeakAccountedMemoryKiB": 413343,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 7185957
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 6398092,
+              "totalSize": 13934592,
+              "embedderHeapUsedSize": 3929520,
+              "backingStorageSize": 561665,
+              "documents": 3,
+              "nodes": 1595,
+              "jsEventListeners": 96
+            },
+            "afterCollection": {
+              "usedSize": 2428696,
+              "totalSize": 2924544,
+              "embedderHeapUsedSize": 501872,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 2615864,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 883120,
+              "backingStorageSize": 1065649,
+              "documents": 1,
+              "nodes": 148,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2500796,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 504112,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 4662736,
+              "totalSize": 22585344,
+              "embedderHeapUsedSize": 4786040,
+              "backingStorageSize": 750384,
+              "documents": 1,
+              "nodes": 2329,
+              "jsEventListeners": 136
+            },
+            "afterCollection": {
+              "usedSize": 2529968,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 509496,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 2644084,
+              "totalSize": 22061056,
+              "embedderHeapUsedSize": 1196488,
+              "backingStorageSize": 624601,
+              "documents": 1,
+              "nodes": 148,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2527908,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 511624,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 2646376,
+              "totalSize": 22585344,
+              "embedderHeapUsedSize": 947112,
+              "backingStorageSize": 974155,
+              "documents": 1,
+              "nodes": 3037,
+              "jsEventListeners": 176
+            },
+            "afterCollection": {
+              "usedSize": 2529356,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 515576,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-chromium-combined-01",
+        "host": "chromium",
+        "scenario": "combined",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "f15e0e3ef7f8f8efa89b4d331b88112a60eeee1df95db6d654dac5ca41b78ab7",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 10567,
+          "sampledPeakProcessFamilyRssKiB": 1139424,
+          "sampledPeakAccountedMemoryKiB": 400594,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 7156323
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 4935692,
+              "totalSize": 14196736,
+              "embedderHeapUsedSize": 4468016,
+              "backingStorageSize": 473493,
+              "documents": 3,
+              "nodes": 1819,
+              "jsEventListeners": 176
+            },
+            "afterCollection": {
+              "usedSize": 2428800,
+              "totalSize": 2924544,
+              "embedderHeapUsedSize": 505128,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 6848296,
+              "totalSize": 22061056,
+              "embedderHeapUsedSize": 2658296,
+              "backingStorageSize": 674058,
+              "documents": 1,
+              "nodes": 1117,
+              "jsEventListeners": 96
+            },
+            "afterCollection": {
+              "usedSize": 2508172,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 508576,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 2666196,
+              "totalSize": 22585344,
+              "embedderHeapUsedSize": 1288800,
+              "backingStorageSize": 793320,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2543120,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 513256,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 2667084,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 1017840,
+              "backingStorageSize": 793320,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2544068,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 516048,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 2669136,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 1042224,
+              "backingStorageSize": 518838,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2543652,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 520888,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-molecular-01",
+        "host": "qt",
+        "scenario": "molecular",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "79b397e33be9768f8235b45277fcda698e332b326d4f544d22cf4ca09ad35194",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11206,
+          "sampledPeakProcessFamilyRssKiB": 911220,
+          "sampledPeakAccountedMemoryKiB": 644773,
+          "maxProcessesUsingRssFallback": 2,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5485523
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 4242788,
+              "totalSize": 5767168,
+              "embedderHeapUsedSize": 1728112,
+              "backingStorageSize": 331300,
+              "documents": 2,
+              "nodes": 265,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1029920,
+              "totalSize": 1572864,
+              "embedderHeapUsedSize": 428592,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 2055700,
+              "totalSize": 9437184,
+              "embedderHeapUsedSize": 1093472,
+              "backingStorageSize": 247787,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1103376,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 501352,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 2078608,
+              "totalSize": 7340032,
+              "embedderHeapUsedSize": 1096160,
+              "backingStorageSize": 247787,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1127984,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 383680,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 1825208,
+              "totalSize": 7077888,
+              "embedderHeapUsedSize": 1070448,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1128488,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 554920,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 1394248,
+              "totalSize": 6291456,
+              "embedderHeapUsedSize": 888408,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 148,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1123896,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 526192,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-interaction-01",
+        "host": "qt",
+        "scenario": "interaction",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "494c46c5b2ef72fc719cb023afc96b9a95eb26e80efb3b5e6a21d7ca9ca3d99b",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 21884,
+          "sampledPeakProcessFamilyRssKiB": 954056,
+          "sampledPeakAccountedMemoryKiB": 696667,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5492732
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 125613512,
+              "totalSize": 126353408,
+              "embedderHeapUsedSize": 4511608,
+              "backingStorageSize": 20016897,
+              "documents": 2,
+              "nodes": 1591,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1718472,
+              "totalSize": 2097152,
+              "embedderHeapUsedSize": 541448,
+              "backingStorageSize": 242302,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 11591412,
+              "totalSize": 12582912,
+              "embedderHeapUsedSize": 2622192,
+              "backingStorageSize": 563664,
+              "documents": 1,
+              "nodes": 1405,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1849312,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 500728,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 6205620,
+              "totalSize": 13107200,
+              "embedderHeapUsedSize": 2473352,
+              "backingStorageSize": 655154,
+              "documents": 1,
+              "nodes": 1404,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1877984,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 504440,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 6184024,
+              "totalSize": 12845056,
+              "embedderHeapUsedSize": 2509664,
+              "backingStorageSize": 655154,
+              "documents": 1,
+              "nodes": 1404,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1859416,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 473984,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 10584380,
+              "totalSize": 12582912,
+              "embedderHeapUsedSize": 2714328,
+              "backingStorageSize": 563818,
+              "documents": 1,
+              "nodes": 1515,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1862356,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 463256,
+              "backingStorageSize": 242302,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-combined-01",
+        "host": "qt",
+        "scenario": "combined",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "02716685882602ad796201f894e05103d3d838a29567162b15cb1b3323d98865",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 23974,
+          "sampledPeakProcessFamilyRssKiB": 984584,
+          "sampledPeakAccountedMemoryKiB": 571219,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5499784
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 104739440,
+              "totalSize": 105381888,
+              "embedderHeapUsedSize": 4898304,
+              "backingStorageSize": 20027984,
+              "documents": 2,
+              "nodes": 1815,
+              "jsEventListeners": 163
+            },
+            "afterCollection": {
+              "usedSize": 1716204,
+              "totalSize": 2097152,
+              "embedderHeapUsedSize": 493184,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 6321468,
+              "totalSize": 12582912,
+              "embedderHeapUsedSize": 2092584,
+              "backingStorageSize": 3492002,
+              "documents": 1,
+              "nodes": 887,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1871472,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 486216,
+              "backingStorageSize": 242682,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 4065548,
+              "totalSize": 12320768,
+              "embedderHeapUsedSize": 2141448,
+              "backingStorageSize": 745677,
+              "documents": 1,
+              "nodes": 886,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1868796,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 526448,
+              "backingStorageSize": 242682,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 6200008,
+              "totalSize": 11534336,
+              "embedderHeapUsedSize": 2125736,
+              "backingStorageSize": 2943044,
+              "documents": 1,
+              "nodes": 887,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1873840,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 513216,
+              "backingStorageSize": 242682,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 3997708,
+              "totalSize": 12845056,
+              "embedderHeapUsedSize": 2210600,
+              "backingStorageSize": 745849,
+              "documents": 1,
+              "nodes": 886,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1896568,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 512408,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-molecular-02",
+        "host": "qt",
+        "scenario": "molecular",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "7bbdd7b932fad2ea90f3a1c5ee7f5eb9ba4c32f4d55a7e2d80c6945d9115d5e1",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11205,
+          "sampledPeakProcessFamilyRssKiB": 917520,
+          "sampledPeakAccountedMemoryKiB": 508629,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5506823
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 4242292,
+              "totalSize": 4980736,
+              "embedderHeapUsedSize": 1732760,
+              "backingStorageSize": 331300,
+              "documents": 2,
+              "nodes": 265,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1029920,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 423800,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 1779980,
+              "totalSize": 9175040,
+              "embedderHeapUsedSize": 1041544,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1103376,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 527976,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 1796636,
+              "totalSize": 7864320,
+              "embedderHeapUsedSize": 1045704,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1127984,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 403064,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 1823812,
+              "totalSize": 7340032,
+              "embedderHeapUsedSize": 1064168,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 230,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1128488,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 403128,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 1398316,
+              "totalSize": 6553600,
+              "embedderHeapUsedSize": 997632,
+              "backingStorageSize": 243740,
+              "documents": 1,
+              "nodes": 148,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1123896,
+              "totalSize": 1835008,
+              "embedderHeapUsedSize": 409064,
+              "backingStorageSize": 241826,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-interaction-02",
+        "host": "qt",
+        "scenario": "interaction",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "abaec212db0e10a508ee47e60e8de7c4a6a4d98d0b898bb21f79529c5f2f4069",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 21227,
+          "sampledPeakProcessFamilyRssKiB": 1027332,
+          "sampledPeakAccountedMemoryKiB": 620905,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5513879
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 123414084,
+              "totalSize": 123994112,
+              "embedderHeapUsedSize": 4511288,
+              "backingStorageSize": 20016897,
+              "documents": 2,
+              "nodes": 1591,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1721156,
+              "totalSize": 2359296,
+              "embedderHeapUsedSize": 546856,
+              "backingStorageSize": 242302,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 10758756,
+              "totalSize": 13631488,
+              "embedderHeapUsedSize": 1992488,
+              "backingStorageSize": 563818,
+              "documents": 1,
+              "nodes": 779,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1870204,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 531632,
+              "backingStorageSize": 242302,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 3987760,
+              "totalSize": 12058624,
+              "embedderHeapUsedSize": 2075248,
+              "backingStorageSize": 562155,
+              "documents": 1,
+              "nodes": 777,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1861056,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 535344,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 6759276,
+              "totalSize": 12058624,
+              "embedderHeapUsedSize": 2057680,
+              "backingStorageSize": 746652,
+              "documents": 1,
+              "nodes": 779,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1859928,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 472008,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 6121528,
+              "totalSize": 12845056,
+              "embedderHeapUsedSize": 1977776,
+              "backingStorageSize": 746648,
+              "documents": 1,
+              "nodes": 778,
+              "jsEventListeners": 43
+            },
+            "afterCollection": {
+              "usedSize": 1876724,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 499136,
+              "backingStorageSize": 242148,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-qt-combined-02",
+        "host": "qt",
+        "scenario": "combined",
+        "receiptSha256": "2f46e439e6358a0704b52eb9bd78e3cf0ae1a92e700f185a3fb02bfc80aa595b",
+        "observationSha256": "c3507ea256711b6ae5f0e0202e7ca7df1db60cf8521306694a7282bac89c60b8",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 19998,
+          "sampledPeakProcessFamilyRssKiB": 980168,
+          "sampledPeakAccountedMemoryKiB": 571082,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5520932
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 101999780,
+              "totalSize": 103284736,
+              "embedderHeapUsedSize": 4898672,
+              "backingStorageSize": 20027984,
+              "documents": 2,
+              "nodes": 1815,
+              "jsEventListeners": 163
+            },
+            "afterCollection": {
+              "usedSize": 1715340,
+              "totalSize": 2097152,
+              "embedderHeapUsedSize": 493184,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 4051064,
+              "totalSize": 13369344,
+              "embedderHeapUsedSize": 2170000,
+              "backingStorageSize": 745831,
+              "documents": 1,
+              "nodes": 886,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1850884,
+              "totalSize": 2359296,
+              "embedderHeapUsedSize": 486216,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 6392688,
+              "totalSize": 12320768,
+              "embedderHeapUsedSize": 2187336,
+              "backingStorageSize": 4864566,
+              "documents": 1,
+              "nodes": 887,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1906352,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 489928,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 6259936,
+              "totalSize": 12845056,
+              "embedderHeapUsedSize": 2124952,
+              "backingStorageSize": 4132620,
+              "documents": 1,
+              "nodes": 887,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1903352,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 483440,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 4038740,
+              "totalSize": 13107200,
+              "embedderHeapUsedSize": 2164184,
+              "backingStorageSize": 745849,
+              "documents": 1,
+              "nodes": 886,
+              "jsEventListeners": 83
+            },
+            "afterCollection": {
+              "usedSize": 1905848,
+              "totalSize": 2621440,
+              "embedderHeapUsedSize": 486304,
+              "backingStorageSize": 242836,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 3
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-chromium-molecular-02",
+        "host": "chromium",
+        "scenario": "molecular",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "c8a3cbd85624014b754432cb018a7c4a171e98a52ca74e0b26f3769084d5f5a9",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 4002,
+          "sampledPeakProcessFamilyRssKiB": 1106576,
+          "sampledPeakAccountedMemoryKiB": 453687,
+          "maxProcessesUsingRssFallback": 4,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 6443654
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 2885640,
+              "totalSize": 5021696,
+              "embedderHeapUsedSize": 1733784,
+              "backingStorageSize": 296835,
+              "documents": 3,
+              "nodes": 269,
+              "jsEventListeners": 96
+            },
+            "afterCollection": {
+              "usedSize": 1665080,
+              "totalSize": 2400256,
+              "embedderHeapUsedSize": 485616,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 2734484,
+              "totalSize": 5808128,
+              "embedderHeapUsedSize": 2313504,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1729488,
+              "totalSize": 2400256,
+              "embedderHeapUsedSize": 485904,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 1897832,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2077976,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1757148,
+              "totalSize": 2400256,
+              "embedderHeapUsedSize": 485904,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 1897892,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2109128,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1757220,
+              "totalSize": 2400256,
+              "embedderHeapUsedSize": 486928,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 2333772,
+              "totalSize": 4759552,
+              "embedderHeapUsedSize": 2059016,
+              "backingStorageSize": 220240,
+              "documents": 1,
+              "nodes": 708,
+              "jsEventListeners": 256
+            },
+            "afterCollection": {
+              "usedSize": 1752576,
+              "totalSize": 2400256,
+              "embedderHeapUsedSize": 485904,
+              "backingStorageSize": 215104,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-chromium-interaction-02",
+        "host": "chromium",
+        "scenario": "interaction",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "b812f9b42775d43d70d690b0d44dad0f0a6af62109ebc1570e962c30960a0d7d",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 8820,
+          "sampledPeakProcessFamilyRssKiB": 1148060,
+          "sampledPeakAccountedMemoryKiB": 482376,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 7246635
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 4894764,
+              "totalSize": 13934592,
+              "embedderHeapUsedSize": 3926784,
+              "backingStorageSize": 470219,
+              "documents": 3,
+              "nodes": 1595,
+              "jsEventListeners": 96
+            },
+            "afterCollection": {
+              "usedSize": 2424676,
+              "totalSize": 2924544,
+              "embedderHeapUsedSize": 501696,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 6456712,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 4744472,
+              "backingStorageSize": 1207854,
+              "documents": 1,
+              "nodes": 2329,
+              "jsEventListeners": 136
+            },
+            "afterCollection": {
+              "usedSize": 2497572,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 505448,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 2642244,
+              "totalSize": 22061056,
+              "embedderHeapUsedSize": 857968,
+              "backingStorageSize": 441613,
+              "documents": 1,
+              "nodes": 148,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2526472,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 507576,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 4738800,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 4760496,
+              "backingStorageSize": 841796,
+              "documents": 1,
+              "nodes": 2329,
+              "jsEventListeners": 136
+            },
+            "afterCollection": {
+              "usedSize": 2527312,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 514120,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 6854292,
+              "totalSize": 22585344,
+              "embedderHeapUsedSize": 5923768,
+              "backingStorageSize": 561968,
+              "documents": 1,
+              "nodes": 3104,
+              "jsEventListeners": 176
+            },
+            "afterCollection": {
+              "usedSize": 2524148,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 517616,
+              "backingStorageSize": 215440,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      },
+      {
+        "session": "life-chromium-combined-02",
+        "host": "chromium",
+        "scenario": "combined",
+        "receiptSha256": "ec3db9d2d8a2e5869b2ced6785b813f882650699087db080c01b6811b6292826",
+        "observationSha256": "b7844f7fff8c6ea60fa8d291ad9a65c25da5fea406779b22008d0d9b665c8344",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 8289,
+          "sampledPeakProcessFamilyRssKiB": 1136760,
+          "sampledPeakAccountedMemoryKiB": 513285,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 7249941
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 4898508,
+              "totalSize": 13672448,
+              "embedderHeapUsedSize": 4468016,
+              "backingStorageSize": 473493,
+              "documents": 3,
+              "nodes": 1819,
+              "jsEventListeners": 176
+            },
+            "afterCollection": {
+              "usedSize": 2427668,
+              "totalSize": 2924544,
+              "embedderHeapUsedSize": 504952,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 2629048,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 970288,
+              "backingStorageSize": 1067802,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2508388,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 508224,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 2664376,
+              "totalSize": 22585344,
+              "embedderHeapUsedSize": 970328,
+              "backingStorageSize": 610332,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2541440,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 517160,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 2664552,
+              "totalSize": 22847488,
+              "embedderHeapUsedSize": 969928,
+              "backingStorageSize": 793320,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2541540,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 516896,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 2664864,
+              "totalSize": 23109632,
+              "embedderHeapUsedSize": 973040,
+              "backingStorageSize": 976308,
+              "documents": 1,
+              "nodes": 233,
+              "jsEventListeners": 16
+            },
+            "afterCollection": {
+              "usedSize": 2541848,
+              "totalSize": 3186688,
+              "embedderHeapUsedSize": 519664,
+              "backingStorageSize": 215904,
+              "documents": 1,
+              "nodes": 36,
+              "jsEventListeners": 16
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "npmCiOffline": "passed",
+    "npmCheck": {
+      "core": 93,
+      "internal": 6
+    },
+    "packedConsumerFiles": 53,
+    "chromiumDenseRegression": {
+      "profiled": 12,
+      "control": 12,
+      "receivedPathsSha256": "259ac927c3474f620001430189f15f433ab29eb1ada7cfea7fa78c4732360056"
+    },
+    "chromiumUnprofiledFrameRegression": {
+      "workloadCells": 9,
+      "timedCaptures": 18
+    },
+    "ownedScratchProcessesRemaining": 0,
+    "resources": {
+      "build": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 7677,
+        "sampledPeakProcessFamilyRssKiB": 435036,
+        "sampledPeakAccountedMemoryKiB": 343929,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 4,
+        "sampledPeakScratchBytes": 1425184
+      },
+      "stage": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 1078,
+        "sampledPeakProcessFamilyRssKiB": 80492,
+        "sampledPeakAccountedMemoryKiB": 72281,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 1,
+        "sampledPeakScratchBytes": 2786023
+      },
+      "check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 39443,
+        "sampledPeakProcessFamilyRssKiB": 647160,
+        "sampledPeakAccountedMemoryKiB": 410107,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 10,
+        "sampledPeakScratchBytes": 9520902
+      },
+      "pack-check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 10681,
+        "sampledPeakProcessFamilyRssKiB": 503384,
+        "sampledPeakAccountedMemoryKiB": 364448,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 6,
+        "sampledPeakScratchBytes": 7900008
+      },
+      "chromium-regression": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 5889,
+        "sampledPeakProcessFamilyRssKiB": 1188148,
+        "sampledPeakAccountedMemoryKiB": 558473,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 8321643
+      },
+      "chromium-frame-regression": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 18549,
+        "sampledPeakProcessFamilyRssKiB": 1279396,
+        "sampledPeakAccountedMemoryKiB": 633691,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 9971470
+      }
+    }
+  }
+}

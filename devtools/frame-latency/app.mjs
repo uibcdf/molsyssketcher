@@ -24,6 +24,20 @@ let active = [];
 let currentScenario;
 let armed;
 
+function mountScenario(scenario) {
+  const kinds = scenario === "combined" ? Object.keys(mounts) : [scenario];
+  for (const [kind, mount] of Object.entries(mounts))
+    mount.hidden = !kinds.includes(kind);
+  return kinds.map((kind) => ({
+    kind,
+    view: (kind === "molecular"
+      ? createMolecularSvgView
+      : createInteractionSvgView)(mounts[kind], {
+      instanceId: `latency-${kind}`,
+    }),
+  }));
+}
+
 async function replace(entry, phase) {
   const result = await entry.view.replace(inputs[entry.kind][phase]);
   if (result.status !== "accepted")
@@ -66,17 +80,7 @@ window.frameLatency = {
     this.completion = null;
     if (scenario !== currentScenario) {
       for (const { view } of active) view.dispose();
-      const kinds = scenario === "combined" ? Object.keys(mounts) : [scenario];
-      for (const [kind, mount] of Object.entries(mounts))
-        mount.hidden = !kinds.includes(kind);
-      active = kinds.map((kind) => ({
-        kind,
-        view: (kind === "molecular"
-          ? createMolecularSvgView
-          : createInteractionSvgView)(mounts[kind], {
-          instanceId: `latency-${kind}`,
-        }),
-      }));
+      active = mountScenario(scenario);
       currentScenario = scenario;
     }
     await Promise.all(active.map((entry) => replace(entry, "initial")));
@@ -97,6 +101,72 @@ window.frameLatency = {
       viewport: { width: innerWidth, height: innerHeight },
       colors: { ready, complete },
     };
+  },
+  inspectDenseReplacement() {
+    if (
+      currentScenario !== "interaction" ||
+      active[0].view.state.accepted.document.id !== inputs.interaction.next.id
+    )
+      throw Error("Expected the dense interaction extent");
+    const { scene } = active[0].view.state.accepted;
+    return {
+      occurrences: scene.observations.map(
+        ({ occurrenceIndex }) => occurrenceIndex,
+      ),
+      incidences: scene.incidences.map(({ member, route }) => ({
+        member,
+        route,
+      })),
+      routeQuality: scene.routeQuality,
+      paths: Array.from(
+        mounts.interaction.querySelectorAll(
+          '[data-layer="native-connections"] polyline',
+        ),
+        (element) => element.getAttribute("points"),
+      ),
+    };
+  },
+  async exerciseLifecycle({ scenario, cycles }) {
+    if (active.length) throw Error("Use a fresh page for lifecycle receiving");
+    const root = ({ kind }) => mounts[kind].querySelector(":scope > svg");
+    for (let i = 0; i < cycles; i++) {
+      const entries = mountScenario(scenario);
+      try {
+        const initial = await Promise.all(
+          entries.map((entry) => replace(entry, "initial")),
+        );
+        const previous = entries.map(root);
+        if (
+          initial.some((generation) => generation !== 1) ||
+          previous.some((svg) => !svg?.getBoundingClientRect().width)
+        )
+          throw Error("Expected a fresh laid-out generation");
+        const next = await Promise.all(
+          entries.map((entry) => replace(entry, "next")),
+        );
+        if (
+          next.some((generation) => generation !== 2) ||
+          previous.some((svg) => svg.isConnected) ||
+          entries.map(root).some((svg) => !svg?.getBoundingClientRect().width)
+        )
+          throw Error("Expected a fresh laid-out replacement");
+      } finally {
+        for (const { view } of entries) view.dispose();
+      }
+      if (
+        entries.some(
+          ({ kind, view }) =>
+            view.state.lifecycle !== "disposed" ||
+            view.state.accepted !== null ||
+            mounts[kind].childElementCount,
+        ) ||
+        document.querySelector("[data-molsyssketcher-measurement]")
+      )
+        throw Error("Disposal left an accepted view or owned SVG");
+      await new Promise(requestAnimationFrame);
+    }
+    await new Promise(requestAnimationFrame);
+    return cycles;
   },
 };
 

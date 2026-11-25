@@ -173,8 +173,8 @@ preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
 The ledger has **69 microsteps: 7 done, 41 partial and 21 todo**. P5.1 has
-bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have an
-initial Chromium performance baseline. I3.4 remains
+bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
+captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
@@ -249,6 +249,19 @@ fit the proposal. A Chromium zoom again exceeded 100 ms, and three Qt dense
 replacements exceeded 300 ms individually. The proposal and raw observations
 are recorded for budget acceptance and follow-up.
 [Proposed budgets](TESTS_AND_VALIDATION.md#proposed-interaction-view-budgets)
+
+A further six Qt launches received 60 dense replacements with matched
+routes, diagnostics and changed SVG pixels. The three unprofiled launches
+reached 621.74 ms p95, with all six captures above 300 ms in one launch.
+Routing had a median 78.9% share of the identified replacement work in the
+sampled clicks. The proposed ceiling remains provisional. The lifecycle
+receiver passed 288 cycles with both views separately and together in fresh
+Chromium and Qt renderers. Post-collection DOM and listener counts stayed
+constant. The combined Qt sessions retained 176.1 and 186.0 KiB more JS heap
+than their warm baseline after 24 cycles. Longer native and application
+lifetime receiving remains open.
+[Qt attribution](TESTS_AND_VALIDATION.md#qt-dense-replacement-attribution) ·
+[Renderer lifetime](TESTS_AND_VALIDATION.md#repeated-view-lifetime-and-renderer-memory)
 
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 
