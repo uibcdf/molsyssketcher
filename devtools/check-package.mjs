@@ -106,12 +106,15 @@ const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractio
 assert.equal(typeof InteractionSvgView.prototype.replaceFrame, 'function');
 assert.equal(typeof InteractionSvgView.prototype.invalidate, 'function');
 assert.equal(typeof InteractionSvgView.prototype.exportFigureSvg, 'function');
+const {mapViewerSelectionToInteractionRoles}=await import('@uibcdf/molsyssketcher');
 const diagramDocument=prepareInteractionDiagram(${JSON.stringify(diagramInput)});
 const numericalPage=diagramDocument.page;
 assert.equal(getInteractionPageStatus(numericalPage),'observations');
 assert.ok(getInteractionObservationMeasurements(numericalPage,numericalPage.native.page.occurrence_indices[0]).length);
 const diagramScene=buildInteractionDiagramScene(diagramDocument,
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
+const viewerTarget={model:{owner:'offline-host',id:'view',generation:'1'},structureIndex:0,atomCount:12};
+assert.deepEqual(mapViewerSelectionToInteractionRoles(diagramScene,{target:viewerTarget,instanceId:diagramScene.instanceId,sceneGeneration:1,atomIndices:[]},null,viewerTarget),{status:'unavailable'});
 assert.equal(diagramScene.fragments.length,2);
 assert.equal(diagramScene.incidences[0].atoms.length,6);
 const parent=diagramScene.fragments[1];

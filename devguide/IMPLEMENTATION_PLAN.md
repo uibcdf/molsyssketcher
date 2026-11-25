@@ -8,7 +8,7 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
-I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
+I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
 to partial with finite keyboard accessibility receiving on both SVG roots.
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
@@ -26,6 +26,9 @@ I1.4, I2.4 and I2.6 receive a continuous interaction-reading journey with
 native atom queries, labeled symbols, numeric inspection and exact keyboard
 and pointer targets. I3.4 and I3.5 advance through layer-preserving files and
 complete SVG figures with a visible legend. [Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
+I3.1 receives bidirectional live selection and explicit 3D focus. The shared
+flow advances I5.3, P4.1, P4.2 and P4.4 in the declared development hosts.
+[Forgejo #28](https://git.uibcdf.org/MolI/molsyssketcher/issues/28)
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -55,7 +58,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 18 done, 36 partial and 15 todo**. Five completed steps
+There are **69 microsteps: 19 done, 35 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -167,7 +170,7 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I3.1 | partial | Actual native role selection projects all exact participant constituents to a live MolSysViewer model. Missing/partial/stale mapping and echo guards are received. Reverse, focus and broader host integration remain pending |
+| I3.1 | done | The declared 48-atom model supports bidirectional live selection and owner camera focus. User source groups resolve exact complete roles or present distinct candidate choices. Hidden, incomplete, unavailable, stale and translated-image states are explicit. Chromium and Qt receive the path without selection echo |
 | I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
 | I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
 | I3.4 | partial | Snapshot schema 4 preserves exact comparable atom layers as well as the filter, pins and prepared/source detail. Chromium and Qt reopen a layered file in a fresh scene and keep the accepted state on refusal. Schemas 1–3 remain readable. Actual consumer storage and researcher receiving remain pending |
@@ -199,7 +202,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | --- | --- | --- |
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
 | I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
-| I5.3 | partial | Both the linked development journey and the exact Card/Deck prototype receive native participant clicks in a live 3D model. The development host exercises model/frame retirement, missing and stale correspondence, and disposal. Owner adoption, chemistry-ready references and broader lifecycle receiving remain pending |
+| I5.3 | partial | The linked development journey receives actual 3D source-group picks, exact reverse roles, ambiguity, owner camera focus and retirement after a frame change initiated by the viewer. The Card/Deck prototype retains forward receiving. Owner adoption and chemistry-ready references remain pending |
 | I5.4 | partial | Chromium measures the real source-summary page and synthetic eight-observation/48-role layout. Shared refinement scoring and direct neighbor traversal preserve exact legacy paths and diagnostics in the finite controls. Separate MolSysMT calculation timing receives the native fixture. Qt CPU sampling attributes most identified dense replacement work to routing with matched paths and captures. Native query/source residency, dense scientific coverage and accepted budgets remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
@@ -210,10 +213,10 @@ screenshots or a single happy-path diagram do not replace these checks.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P4.1 | partial | Both finite SVG profiles load from the versioned recipe's private installed assets in Chromium and exercise selection and lifetime. Broader browser/consumer qualification remains pending |
-| P4.2 | partial | Both finite SVG surfaces execute from the private installed Conda assets in the existing Sabueso Qt window with exact input/navigation and owned lifecycle. Broader host/OS and complete per-view receiving remain pending |
+| P4.1 | partial | Chromium receives the current Molecular View and the linked Interaction View, including two-way selection and focus, from one independently installed private Conda archive. Broader browser/consumer qualification remains pending |
+| P4.2 | partial | Both finite profiles receive the exact current private Conda resources in the Sabueso Qt development window. The linked view receives trusted source-group picks, frame/model retirement and disposal alongside the molecular source journey. Broader host/OS and complete per-view receiving remain pending |
 | P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
-| P4.4 | partial | The live MolSysViewer runtime receives mapped selection in the linked development host and an authenticated Card/Deck prototype. The first host exercises unavailable/partial correspondence and model/frame invalidation. Adoption in the actual application and broader state coverage remain pending |
+| P4.4 | partial | The live MolSysViewer development host receives linked navigation in both directions, explicit focus and exact binding retirement. The authenticated Card/Deck prototype retains its verified forward scope. Application adoption of the bidirectional profile remains pending |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
 
 Standalone 2D milestones can be received without a 3D runtime. The linked

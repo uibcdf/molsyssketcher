@@ -33,13 +33,18 @@
     }
   </style>
   <h1>Barnase–barstar interaction and structure</h1>
-  <p>Choose a participant row to select its source atom in MolSysViewer.</p>
+  <p>
+    Choose a participant in the diagram or select its source group in the 3D
+    viewer.
+  </p>
   <nav aria-label="3D model and structure">
     <button id="other-frame" disabled>Switch structure</button>
     <button id="reload-model" disabled>Reload model</button>
     <button id="bind-model" disabled>Connect current model</button>
+    <button id="focus-participant" disabled>Focus participant in 3D</button>
   </nav>
   <p id="status" role="status">Opening model</p>
+  <div id="role-candidates" aria-label="Matching diagram roles"></div>
   <main>
     <section>
       <h2>Interaction diagram</h2>

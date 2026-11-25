@@ -147,9 +147,15 @@ export type {
   InteractionNativeQuery,
 } from "./interaction-page.js";
 
-export { mapInteractionParticipantToViewer } from "./interaction-link.js";
+export {
+  mapInteractionParticipantToViewer,
+  mapViewerSelectionToInteractionRoles,
+} from "./interaction-link.js";
 export type {
   InteractionViewerBinding,
+  InteractionViewerPick,
+  InteractionViewerRole,
+  InteractionViewerRoleSelection,
   InteractionViewerSelection,
   InteractionViewerTarget,
 } from "./interaction-link.js";

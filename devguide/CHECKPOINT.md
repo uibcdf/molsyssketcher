@@ -172,7 +172,8 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 18 done, 36 partial and 15 todo**. I1.4, I2.4
+The ledger has **69 microsteps: 19 done, 35 partial and 15 todo**. I3.1 receives
+bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
 SVG figures. P2.3, P3.1 and P3.4 receive measured label fitting, exact inspection
@@ -183,7 +184,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P2.3, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.4/I2.6, I3.3/I3.6 and I4.1.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -199,6 +200,27 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Bidirectional interaction and structure navigation — 2026-11-25
+
+The exact prepared 1BRS subset has 48 atoms in an owner-verified nonidentity
+order. A picked 2D role selects the complete corresponding viewer atoms.
+Explicit focus sends those same atoms to MolSysViewer's camera operation.
+In the other direction, an actual pick on the viewer's THR 42 control selects
+the unique acceptor at original source atom 2400. LYS 27 offers four roles
+from two native occurrences, with no default choice. Choosing a displayed
+role leaves the original viewer selection independent. Diagram filtering
+reports hidden matches. A frame change initiated by the viewer retires its
+old choices and the mirrored diagram target.
+
+The installed molecular and linked interaction examples use the exact current
+private Conda artifact in Chromium and the Sabueso Qt development window.
+The task's code, browser evidence and artifact identities are recorded together.
+Broader browser and Qt qualification, the actual Card/Deck consumer adoption,
+spoken review and a chemistry-ready ligand reference retain their own scopes.
+[Linked profile](LINKED_VIEW_PROFILE.md#reverse-selection-and-explicit-focus) ·
+[Evidence](evidence/reverse_link_20261125.json) ·
+[Forgejo #28](https://git.uibcdf.org/MolI/molsyssketcher/issues/28)
 
 ## Interaction reading, saved layers and figures — 2026-11-25
 

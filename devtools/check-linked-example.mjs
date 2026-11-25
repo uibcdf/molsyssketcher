@@ -59,6 +59,38 @@ export async function checkLinkedExample({ page, check, data }) {
     ),
   );
 
+  const priorCamera = await page.evaluate(() =>
+    Array.from(linkedExample.viewer.getCameraSnapshot().target),
+  );
+  await page.locator("#focus-participant").click();
+  await page.waitForFunction(() =>
+    document.querySelector("#status").textContent.startsWith("Focused"),
+  );
+  await page.waitForFunction(
+    (priorCamera) =>
+      Array.from(linkedExample.viewer.getCameraSnapshot().target).some(
+        (value, i) => Math.abs(value - priorCamera[i]) > 1e-3,
+      ),
+    priorCamera,
+  );
+  check(
+    "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+    await page.evaluate(
+      ({ priorCamera, events, viewerIndex }) => {
+        const { viewer } = linkedExample;
+        return (
+          Array.from(viewer.getCameraSnapshot().target).some(
+            (value, i) => Math.abs(value - priorCamera[i]) > 1e-3,
+          ) &&
+          viewer.currentActiveSelection.atom_indices.join(",") ===
+            String(viewerIndex) &&
+          linkedExample.nativeSelectionEvents === events
+        );
+      },
+      { ...expected, priorCamera },
+    ),
+  );
+
   await page.locator("#other-frame").click();
   await page.waitForFunction(
     () => linkedExample.target()?.structureIndex === 1,
@@ -150,5 +182,177 @@ export async function checkLinkedExample({ page, check, data }) {
         linkedExample.viewer.currentActiveSelection.atom_indices[0] === index,
       expected.viewerIndex,
     ),
+  );
+
+  async function clickViewerControl(selector) {
+    const position = await page.evaluate((selector) => {
+      const frame = document.querySelector("#structure");
+      const button = frame.contentDocument.querySelector(selector);
+      button.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const box = button.getBoundingClientRect();
+      if (box.width <= 0 || box.height <= 0)
+        throw new Error(`Unavailable viewer control: ${selector}`);
+      return {
+        x: frame.clientLeft + box.x + box.width / 2,
+        y: frame.clientTop + box.y + box.height / 2,
+      };
+    }, selector);
+    await page.locator("#structure").click({ position, force: true });
+  }
+
+  const groupToggle = '[data-molsysviewer-group-panel-toggle="true"]';
+  const group = (name) =>
+    `[data-molsysviewer-group-item][data-group-name="${name}"]`;
+  await page.waitForFunction(
+    (selector) =>
+      !!document
+        .querySelector("#structure")
+        .contentDocument.querySelector(selector),
+    groupToggle,
+  );
+  const threonine = group("THR 42"),
+    lysine = group("LYS 27");
+  const isVisible = (selector) => {
+    const doc = document.querySelector("#structure").contentDocument;
+    const node = doc.querySelector(selector);
+    if (!node) return false;
+    const box = node.getBoundingClientRect();
+    return node.contains(
+      doc.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+    );
+  };
+  if (
+    !(await page.evaluate(() => linkedExample.viewer.groupPanel.isExpanded()))
+  )
+    await clickViewerControl(groupToggle);
+  await page.waitForFunction(isVisible, threonine);
+  await page.evaluate(() => {
+    window.trustedGroupClicks = 0;
+    document.querySelector("#structure").contentDocument.addEventListener(
+      "click",
+      (event) => {
+        if (
+          event.isTrusted &&
+          event.target.closest("[data-molsysviewer-group-item]")
+        )
+          ++window.trustedGroupClicks;
+      },
+      true,
+    );
+  });
+  await clickViewerControl(threonine);
+  await page.waitForFunction(
+    () => linkedExample.reverseResult?.status === "mapped",
+  );
+  check(
+    "trusted_owner_group_pick_selects_the_unique_exact_native_role",
+    await page.evaluate(() => {
+      const { diagram, viewer, reverseResult, applied, nativeSelectionEvents } =
+        linkedExample;
+      const selection = diagram.state.selection;
+      return (
+        window.trustedGroupClicks === 1 &&
+        nativeSelectionEvents > 0 &&
+        selection?.visualId === reverseResult.roles[0].visualId &&
+        selection.member.role === "acceptor" &&
+        selection.member.atoms[0].sourceIndex === 2400 &&
+        viewer.currentActiveSelection.atom_indices.length > 1 &&
+        applied.length === 0
+      );
+    }),
+  );
+  await clickViewerControl(lysine);
+  await page.waitForFunction(
+    () => linkedExample.reverseResult?.status === "ambiguous",
+  );
+  const ambiguity = await page.evaluate(() => {
+    const host = linkedExample;
+    return {
+      empty: host.diagram.state.selection === null,
+      rows: host.reverseResult.roles.map(({ occurrenceIndex, role }) => [
+        occurrenceIndex,
+        role,
+      ]),
+      events: host.nativeSelectionEvents,
+      indices: host.viewer.currentActiveSelection.atom_indices.join(","),
+    };
+  });
+  check(
+    "repeated_native_roles_remain_distinct_without_an_automatic_choice",
+    ambiguity.empty &&
+      JSON.stringify(ambiguity.rows) ===
+        JSON.stringify([
+          [0, "donor"],
+          [0, "hydrogen"],
+          [1, "donor"],
+          [1, "hydrogen"],
+        ]),
+  );
+  await page.locator("#role-candidates button").first().click();
+  check(
+    "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection",
+    await page.evaluate(
+      ({ events, indices }) =>
+        linkedExample.diagram.state.selection?.member?.role === "donor" &&
+        linkedExample.nativeSelectionEvents === events &&
+        linkedExample.viewer.currentActiveSelection.atom_indices.join(",") ===
+          indices &&
+        linkedExample.applied.length === 0,
+      ambiguity,
+    ),
+  );
+
+  await page.evaluate(() => linkedExample.viewer.setTrajectoryFrame(1));
+  await page.waitForFunction(
+    () => linkedExample.target()?.structureIndex === 1,
+  );
+  check(
+    "owner_frame_change_retires_reverse_choices_and_focus",
+    await page.evaluate(
+      () =>
+        linkedExample.reverseResult === null &&
+        linkedExample.diagram.state.selection === null &&
+        document.querySelector("#focus-participant").disabled &&
+        !document.querySelector("#role-candidates button"),
+    ),
+  );
+  await page.evaluate(() => linkedExample.viewer.setTrajectoryFrame(0));
+  await page.waitForFunction(
+    () => linkedExample.target()?.structureIndex === 0,
+  );
+
+  await page.evaluate(() => {
+    const { diagram } = linkedExample;
+    diagram.setFilter(
+      { occurrenceIndices: [] },
+      diagram.state.accepted.scene.generation,
+    );
+  });
+  await page.waitForFunction(() => linkedExample.target());
+  await clickViewerControl(threonine);
+  await page.waitForFunction(
+    () => linkedExample.reverseResult?.status === "hidden",
+  );
+  check(
+    "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection",
+    await page.evaluate(
+      () =>
+        linkedExample.reverseResult.hiddenCount === 1 &&
+        linkedExample.diagram.state.selection === null &&
+        linkedExample.viewer.currentActiveSelection.atom_indices.length > 1,
+    ),
+  );
+  await page.evaluate(() => {
+    const { diagram } = linkedExample;
+    diagram.setFilter(
+      { occurrenceIndices: null },
+      diagram.state.accepted.scene.generation,
+    );
+  });
+  await clickFirst();
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent.startsWith("Selected") &&
+      !!linkedExample.target(),
   );
 }

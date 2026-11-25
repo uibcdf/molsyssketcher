@@ -26,8 +26,41 @@ writes and clears the selection it owns before retiring its target. After model
 reload the previous binding remains stale until the host reconnects the exact
 loaded model. MolSysViewer's selection projection applies to the actual canvas.
 Its programmatic selection does not echo as a native user-selection event.
-The development example and the Card/Deck prototype receive the 2D-to-3D
-direction. Reverse navigation and general transport remain pending.
+
+## Reverse selection and explicit focus
+
+`mapViewerSelectionToInteractionRoles(scene, pick, binding, current)` receives
+one host-stamped native user selection. Its `InteractionViewerPick` records the
+live viewer target, diagram instance, scene generation and exact viewer atom
+indices. The host stamps the event when it receives it. The operation checks
+both stamps and reuses the bidirectional one-to-one source map. It accepts up
+to 4,096 distinct atom indices from the current viewer. It returns separate
+results for an empty selection, unmapped indices, incomplete native roles, no
+intersection, stale binding and unsupported exact-image correspondence.
+
+A candidate requires every native constituent of a role in the source group.
+An occurrence and participant index retain each complete role independently.
+One visible match is `mapped`. Multiple visible matches are `ambiguous` and
+return all candidates in native order. The result counts complete hidden
+matches without exposing them as selectable targets. When every complete
+match is hidden, it returns `hidden`. Translated periodic copies require
+separate correspondence before either direction can act on them.
+
+The linked example uses MolSysViewer's `interaction_active_selection_changed`
+event and its existing source-group controls. An unambiguous role selects the
+matching 2D row. Multiple roles produce explicit choice buttons. Mirroring a
+viewer event never sends a selection back to the viewer. A user-owned 3D
+selection remains independent of the selection owned by the diagram. The host
+discards candidates on frame/model changes and checks the diagram generation
+again when the user chooses a stale button.
+
+**Focus participant in 3D** sends the same exact mapped constituent indices to
+the owner's `zoom` operation, which computes camera placement in the viewer.
+The 3D scope is validated as for forward selection. The internal app and host
+selectors exercise this on the retained 48-atom source subset. The separate
+Card/Deck prototype receives forward selection. Consumer adoption and broader
+transport remain with [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124).
+[Forgejo #28](https://git.uibcdf.org/MolI/molsyssketcher/issues/28)
 
 ## Reproduce the development example
 
@@ -125,6 +158,13 @@ Both visual profiles use the privately installed
 The subsequent versioned-recipe archive independently receives both Chromium
 and Qt profiles using the same staged installed-byte boundary. It has its own
 SHA-256, Conda test and Linux receipt. [Versioned recipe receiving](evidence/conda_recipe_20261124.json)
+
+The current bidirectional profile receives a newly built private archive through
+the same versioned recipe. Both installed examples run in Chromium and Sabueso
+Qt. The linked control checks original atom 2400 from the trusted THR 42 group
+pick, explicit choice among the four LYS 27 native roles, focus, hidden matches
+and native viewer frame retirement. The molecular control keeps its independent
+source, inspection and lifecycle checks. [Current evidence](evidence/reverse_link_20261125.json)
 
 ## Card/Deck owner review
 

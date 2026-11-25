@@ -92,7 +92,8 @@ two mounted panes and explicit revision events. [Investigation profile](INTERACT
 
 The participant correspondence selector is `tests/interaction-link.test.mjs`.
 The linked profile uses `devtools/receive-linked-browser.mjs` and
-`devtools/receive-linked-qt.mjs` to exercise the live MolSysViewer canvas.
+`devtools/receive-linked-qt.mjs` to exercise the live MolSysViewer canvas,
+owner source-group input, focus and generation-bound reverse navigation.
 Both visual examples can stage from `MOLSYSSKETCHER_INSTALLED_PREFIX`; the
 `tests/handoff-assets.test.mjs` guard covers installed byte preservation and
 refusal of a modified module. The installed Node receiver separately loads the

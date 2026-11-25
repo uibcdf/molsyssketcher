@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/28",
+  "baseCommit": "bc8d7019d460f8d64a6c595ce48ce6fe1027cda5",
+  "completedMicrosteps": [
+    "I3.1"
+  ],
+  "advancedPartialMicrosteps": [
+    "I5.3",
+    "P4.1",
+    "P4.2",
+    "P4.4"
+  ],
+  "sourceSha256": {
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/index.ts": "a5f32d083b01ac386e441c4cb83bf4a2c45a0b1550e433d6ade0f5d53983f393",
+    "src/interaction-link.ts": "8d1c9d5aee6c1b503d44c512d79101c62cce5db2addd2e039d540c7aa926e885",
+    "examples/linked/index.html": "804e2b4b51a521aef01382e6748d79a2186108ac5b9cd2843b01ce7f27aaaa0e",
+    "examples/linked/linked.mjs": "d9aa64dc570d4579bf49301de596f91a3e78198d9debaddbaea48fe2bf18c6ea",
+    "tests/interaction-link.test.mjs": "af0d332a202518fe6c2ee4f35f837b8009c082276f58b1ec702b7cc552f99d46",
+    "devtools/check-linked-example.mjs": "e88e6b9d0de7f717b305a1c3608eb42fb9561ad69683808838b0d7a8116582d5",
+    "devtools/check-package.mjs": "75ca43a1261e364670778c5526e862254263db76742d1aff70750a7b4c598360",
+    "devtools/molsysmt_adapter/linked_view.py": "2ddd6ab176e5c599cf6d8d287e85a045caf58cebb7ad3d3cdaf4290139799a92",
+    "devtools/conda-build/meta.yaml": "c5bcc5b3ba648dc50bbc1f01e0f5ca1e1d0328cd405ea0e8a6fbcfff6224b1b2",
+    "devtools/conda-build/build.sh": "07263ff29cd4428d8ee91d422ff3f0ce41bed084c26c6f180b3f1c05bbec8f53",
+    "devtools/conda-build/run_test.mjs": "c48ab4b7e60185b6ff057fd1201de0e056b94bfe2b69c8f5ad12e4ba7306ba99"
+  },
+  "nativeSource": {
+    "sha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "file": "barnase_barstar.h5msm",
+    "frame": 0,
+    "fixtureSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "molsysmtSource": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "molSysViewerSource": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+    "viewerRuntime": {
+      "version": "0.24.0+501.g2a58c31d",
+      "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+    },
+    "modelAtoms": 48,
+    "viewerFrames": 2,
+    "sourceFrameCorrespondence": [
+      0
+    ],
+    "nativeSelectionControls": {
+      "forward": {
+        "sourceAtomIndex": 431,
+        "viewerAtomIndex": 29
+      },
+      "reverseUnique": {
+        "viewerGroup": "THR 42",
+        "sourceAtomIndex": 2400,
+        "role": "acceptor"
+      },
+      "reverseAmbiguous": {
+        "viewerGroup": "LYS 27",
+        "roles": [
+          [
+            0,
+            "donor"
+          ],
+          [
+            0,
+            "hydrogen"
+          ],
+          [
+            1,
+            "donor"
+          ],
+          [
+            1,
+            "hydrogen"
+          ]
+        ]
+      }
+    },
+    "developmentWarning": "MolSysViewer reported that optional beartype checks were unavailable."
+  },
+  "privateConda": {
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "sha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "bytes": 69156,
+    "sourceSnapshotSha256": "f36d7bc3e09e34904c9252f676dc80cb1f532773f5f123c909f4bbc32f39139d",
+    "retainedLocalDirectory": "test-results/reverse-link-20261125",
+    "buildRoute": "Versioned parent recipe, locked npm and local-channel Conda input, compiled from the identified development source snapshot.",
+    "builderCondaBuild": "25.11.1",
+    "buildAttempts": [
+      "An added periodic control initially used the ring fixture; the fixture was corrected and rechecked.",
+      "Conda metadata initially exposed an empty inherited defaults multichannel; the private local-channel configuration resolved it.",
+      "The versioned recipe, standalone recipe test and fresh installation passed."
+    ],
+    "recipeTestPassed": true,
+    "independentArchiveInstallation": true,
+    "payloadMatch": true,
+    "compiledDevelopmentAndInstalledBytesMatch": true,
+    "runtimeDependencies": [],
+    "manifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "staging": {
+      "installed-link": {
+        "manifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+        "installedFilesVerified": 60
+      },
+      "installed-molecular": {
+        "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+        "installedFilesVerified": 60
+      }
+    }
+  },
+  "hosts": {
+    "source-chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+      "checks": {
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role": true,
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice": true,
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection": true,
+        "owner_frame_change_retires_reverse_choices_and_focus": true,
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection": true,
+        "both_views_disposed": true
+      },
+      "errors": [],
+      "screenshotsSha256": {
+        "initial.png": "0c7e9d2f558c31519dca5715afe4a22e6c13a8b115f356e5a9eaa42f86693f3a",
+        "linked.png": "7c1bbaf2eabe10e884c7c1ee48dbb89df69e2d2523a4ac77aeb06b2d2f285757"
+      }
+    },
+    "source-qt": {
+      "schemaVersion": 1,
+      "scope": "Actual native interaction role linked to the live MolSysViewer canvas in the Qt development host",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role": true,
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice": true,
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection": true,
+        "owner_frame_change_retires_reverse_choices_and_focus": true,
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection": true,
+        "both_views_disposed": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "viewerRuntime": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "screenshotsSha256": {
+        "linked.png": "81adb551bd061cdcff030636fed2d1f2fc70e4d7e1952a31c7485197baa86c18",
+        "native.png": "9f27a4dc9ac3ea4cffdae9806b47b77fdf406e158c8b23efc0a36459f42b580f"
+      }
+    },
+    "browser-link": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+      "checks": {
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role": true,
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice": true,
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection": true,
+        "owner_frame_change_retires_reverse_choices_and_focus": true,
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection": true,
+        "both_views_disposed": true
+      },
+      "errors": [],
+      "screenshotsSha256": {
+        "initial.png": "0c7e9d2f558c31519dca5715afe4a22e6c13a8b115f356e5a9eaa42f86693f3a",
+        "linked.png": "7c1bbaf2eabe10e884c7c1ee48dbb89df69e2d2523a4ac77aeb06b2d2f285757"
+      }
+    },
+    "qt-link": {
+      "schemaVersion": 1,
+      "scope": "Actual native interaction role linked to the live MolSysViewer canvas in the Qt development host",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role": true,
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice": true,
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection": true,
+        "owner_frame_change_retires_reverse_choices_and_focus": true,
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection": true,
+        "both_views_disposed": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "viewerRuntime": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "screenshotsSha256": {
+        "linked.png": "81adb551bd061cdcff030636fed2d1f2fc70e4d7e1952a31c7485197baa86c18",
+        "native.png": "9f27a4dc9ac3ea4cffdae9806b47b77fdf406e158c8b23efc0a36459f42b580f"
+      }
+    },
+    "browser-molecular": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "checks": {
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "source_navigation_preserves_capture": true,
+        "back_preserves_drawing_selection_and_camera": true,
+        "view_disposed": true
+      },
+      "errors": [],
+      "screenshotsSha256": {
+        "bts.png": "00d9b4ea6064b35b038817baa62e8e22afd121e15c9f50595bc7f8c40f143d1d"
+      }
+    },
+    "qt-molecular": {
+      "schemaVersion": 1,
+      "scope": "Retained BTS source example and current public ESM in the existing Sabueso QWebEngine window; no React Card/Deck product integration, 3D, release or full primary-view qualification",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "selection_resolves_retained_source_and_display": true,
+        "source_navigation_retains_accepted_drawing": true,
+        "consumer_context_remains_explicit": true,
+        "back_retains_same_document_and_selection": true,
+        "back_retains_original_declaration": true,
+        "actual_pointer_selects_exact_bond": true,
+        "actual_keyboard_selects_atom": true,
+        "failed_preserves_source": true,
+        "public_zoom_pan_fit_resize": true,
+        "stale_selection_refuses": true,
+        "independent_instance_survives_disposal": true,
+        "disposed_inspection_refuses": true,
+        "original_still_unchanged": true,
+        "export_has_no_access_url": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "source": {
+        "atoms": 17,
+        "bonds": 18,
+        "original": {
+          "format": "smiles",
+          "data": "c1ccc2c(c1)nc(s2)SCCCS(=O)(=O)O",
+          "source": {
+            "owner": "sabueso-retained-source",
+            "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+            "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+          }
+        },
+        "binding": {
+          "schemaVersion": 1,
+          "sourceReference": {
+            "owner": "sabueso-retained-source",
+            "id": "pdb.ligand:BTS/rcsb_chem_comp_descriptor/SMILES_stereo",
+            "generation": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8"
+          },
+          "sourceSha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+          "declarationPointer": "/rcsb_chem_comp_descriptor/SMILES_stereo",
+          "consumerContext": null,
+          "atomIdentityScope": "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred"
+        }
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "screenshotsSha256": {
+        "drawing.png": "a7c2217e84d5755a9200bd940e83fd9c8feefeba2ca010cb6af503195e3f2dd6",
+        "native.png": "c6ac5b4a0c872b79cb3c3487c0f9b29c2d2763e77d02dda2a01fe3818e98e8d3",
+        "original-source.png": "b0ca8b2a8a1827796bacc7535c110af3610d137928bc1b9e8b96ad57e4a94110"
+      }
+    }
+  },
+  "validation": {
+    "offlineDependencyInstall": true,
+    "scopedNodeMappingTests": 5,
+    "recipeNodeCore": 104,
+    "recipeNodeInternal": 6,
+    "browserRegression": 48,
+    "offlinePackedConsumerFiles": 59,
+    "condaPrefixRelocation": true,
+    "rdkitInstalledMolecularSvg": {
+      "bonds": 18,
+      "rdkit": "2026.09.2",
+      "isomericSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1"
+    },
+    "ownedScratchProcessesRemaining": 0
+  },
+  "scope": {
+    "viewerInput": "Trusted source-group controls and actual camera in the live MolSysViewer model, alongside trusted diagram input.",
+    "deliveredHosts": "Linux Chromium and Sabueso Qt development window from the current private installed archive.",
+    "remaining": "Bidirectional Card/Deck adoption, broader chemistry-ready references and other browser/OS qualification."
+  },
+  "environment": {
+    "condaDevelopment": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "parallelCells": 1,
+    "nativeThreadLimit": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "memoryStopKiB": 1572864,
+    "hostHeadroomStopKiB": 16777216,
+    "scratchStopBytesIncludingPrivateRecipe": 1610612736,
+    "resourcePolicySha256": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+    "sitePolicySha256": "5099748f0fa23fced6432a79b0657d714d5c501adc8aa0b52b18dd3552c39062",
+    "manualRouteProtectionGap": "Aggregate kernel memory cap and reserved host capacity unavailable."
+  },
+  "resources": {
+    "install": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 2128,
+      "sampledPeakProcessFamilyRssKiB": 151092,
+      "sampledPeakAccountedMemoryKiB": 144165,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 4303
+    },
+    "native-model": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4933,
+      "sampledPeakProcessFamilyRssKiB": 361488,
+      "sampledPeakAccountedMemoryKiB": 349358,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 4741888
+    },
+    "final-unit": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 905,
+      "sampledPeakProcessFamilyRssKiB": 28612,
+      "sampledPeakAccountedMemoryKiB": 21127,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 829717743
+    },
+    "final-chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 30599,
+      "sampledPeakProcessFamilyRssKiB": 1503476,
+      "sampledPeakAccountedMemoryKiB": 856083,
+      "maxProcessesUsingRssFallback": 2,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 25005130
+    },
+    "final-qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 34521,
+      "sampledPeakProcessFamilyRssKiB": 1474244,
+      "sampledPeakAccountedMemoryKiB": 1195855,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 24969152
+    },
+    "recipe-build": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 61559,
+      "sampledPeakProcessFamilyRssKiB": 855300,
+      "sampledPeakAccountedMemoryKiB": 597690,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 1318176496
+    },
+    "recipe-test": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6589,
+      "sampledPeakProcessFamilyRssKiB": 239544,
+      "sampledPeakAccountedMemoryKiB": 195737,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 1007633982
+    },
+    "recipe-install": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1955,
+      "sampledPeakProcessFamilyRssKiB": 30184,
+      "sampledPeakAccountedMemoryKiB": 13959,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 2,
+      "sampledPeakScratchBytes": 1008082271
+    },
+    "stage-installed-molecular": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 976,
+      "sampledPeakProcessFamilyRssKiB": 11900,
+      "sampledPeakAccountedMemoryKiB": 5836,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 1008095787
+    },
+    "stage-installed-link": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 972,
+      "sampledPeakProcessFamilyRssKiB": 10140,
+      "sampledPeakAccountedMemoryKiB": 8055,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 1008501512
+    },
+    "installed-browser-molecular": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4040,
+      "sampledPeakProcessFamilyRssKiB": 1124000,
+      "sampledPeakAccountedMemoryKiB": 389806,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 1017726321
+    },
+    "installed-browser-link": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 30200,
+      "sampledPeakProcessFamilyRssKiB": 1502368,
+      "sampledPeakAccountedMemoryKiB": 745059,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 1020082475
+    },
+    "installed-qt-molecular": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11687,
+      "sampledPeakProcessFamilyRssKiB": 934556,
+      "sampledPeakAccountedMemoryKiB": 652608,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 1017439627
+    },
+    "installed-qt-link": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 28360,
+      "sampledPeakProcessFamilyRssKiB": 1455176,
+      "sampledPeakAccountedMemoryKiB": 1168236,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 1017777935
+    },
+    "pack": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11879,
+      "sampledPeakProcessFamilyRssKiB": 512556,
+      "sampledPeakAccountedMemoryKiB": 370140,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 1018398479
+    },
+    "conda-layout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8954,
+      "sampledPeakProcessFamilyRssKiB": 518900,
+      "sampledPeakAccountedMemoryKiB": 376102,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 1017789405
+    },
+    "browser-regression": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 75531,
+      "sampledPeakProcessFamilyRssKiB": 2142152,
+      "sampledPeakAccountedMemoryKiB": 893053,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 22,
+      "sampledPeakScratchBytes": 1023095875
+    },
+    "native-drawing": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 981,
+      "sampledPeakProcessFamilyRssKiB": 11368,
+      "sampledPeakAccountedMemoryKiB": 5595,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 1017778196
+    }
+  }
+}
