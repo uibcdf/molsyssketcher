@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Linked interaction and structure</title>
+  <style>
+    body {
+      margin: 1rem;
+      font:
+        15px system-ui,
+        sans-serif;
+      color: #182b3d;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    section {
+      min-width: 0;
+    }
+    .surface {
+      height: 480px;
+      border: 1px solid #9ab;
+      position: relative;
+    }
+    #structure {
+      width: 100%;
+    }
+    @media (max-width: 700px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <h1>Barnase–barstar interaction and structure</h1>
+  <p>Choose a participant row to select its source atom in MolSysViewer.</p>
+  <nav aria-label="3D model and structure">
+    <button id="other-frame" disabled>Switch structure</button>
+    <button id="reload-model" disabled>Reload model</button>
+    <button id="bind-model" disabled>Connect current model</button>
+  </nav>
+  <p id="status" role="status">Opening model</p>
+  <main>
+    <section>
+      <h2>Interaction diagram</h2>
+      <div id="diagram" class="surface"></div>
+    </section>
+    <section>
+      <h2>3D source subset</h2>
+      <iframe
+        id="structure"
+        class="surface"
+        title="MolSysViewer model"
+      ></iframe>
+    </section>
+  </main>
+  <script type="module" src="./linked.mjs"></script>
+</html>

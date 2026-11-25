@@ -126,3 +126,10 @@ export { inspectInteractionDiagram } from "./interaction-inspection.js";
 export type { InteractionDiagramInspection } from "./interaction-inspection.js";
 export { getInteractionPageWindow } from "./interaction-page.js";
 export type { InteractionPageDirection } from "./interaction-page.js";
+
+export { mapInteractionParticipantToViewer } from "./interaction-link.js";
+export type {
+  InteractionViewerBinding,
+  InteractionViewerSelection,
+  InteractionViewerTarget,
+} from "./interaction-link.js";

@@ -9,6 +9,7 @@ source:
 build:
   noarch: generic
   number: 0
+  string: res_0
   script: bash devtools/conda-build/build.sh
 
 requirements:

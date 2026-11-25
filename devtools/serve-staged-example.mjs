@@ -17,9 +17,11 @@ const root = realpathSync(dirname(fileURLToPath(import.meta.url)));
 const manifest = JSON.parse(readFileSync(join(root, "handoff-manifest.json")));
 if (
   manifest.schemaVersion !== 1 ||
-  !["molecular-source-example", "interaction-navigation-example"].includes(
-    manifest.kind,
-  ) ||
+  ![
+    "molecular-source-example",
+    "interaction-navigation-example",
+    "linked-interaction-example",
+  ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256
 )
@@ -72,7 +74,10 @@ const server = createServer((request, response) => {
   if (!data) return reject(404);
   response.setHeader(
     "Content-Security-Policy",
-    "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'",
+    "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'" +
+      (manifest.kind === "linked-interaction-example"
+        ? "; frame-src 'self'"
+        : ""),
   );
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "no-referrer");

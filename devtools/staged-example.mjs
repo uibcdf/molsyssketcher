@@ -15,9 +15,11 @@ export function stageExample(output, { kind, files }) {
   if (existsSync(destination))
     throw Error("Refusing to overwrite an existing site.");
   if (
-    !["molecular-source-example", "interaction-navigation-example"].includes(
-      kind,
-    )
+    ![
+      "molecular-source-example",
+      "interaction-navigation-example",
+      "linked-interaction-example",
+    ].includes(kind)
   )
     throw Error("Unsupported example profile.");
   for (const name of Object.keys(files))
