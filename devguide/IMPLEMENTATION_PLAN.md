@@ -2,7 +2,9 @@
 
 Updated: 2026-11-24. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The earlier linked
-Card/Deck prototype has a separate owner-review draft.
+Card/Deck prototype has a separate owner-review draft. The annotated Forgejo
+tag `0.1.0` records the development checkpoint. Release creation and Conda
+publication are deferred under D33 in [Decisions](DECISIONS.md).
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
@@ -210,7 +212,7 @@ longer completes P4.4.
 | P5.1 | todo | Both minimum profiles pass applicable robustness, chemical/observation fidelity, accessibility and lifecycle checks |
 | P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
-| P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks; publication remains separately authorized |
+| P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 
 Gate: both primary minimum profiles and the shared host/artifact boundary are
 received. Never declare the joint exploration baseline complete from molecular

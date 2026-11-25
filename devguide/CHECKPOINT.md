@@ -24,6 +24,16 @@ historical issue/PR references and the recovery queue in [ISSUE_TRACKING.md](ISS
 Direct component commits/pushes and internal issue work are authorized. This does
 not authorize a public release, third-party write or changes to shared environments.
 
+## Development tag `0.1.0` — 2026-11-24
+
+The annotated [Forgejo tag `0.1.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.1.0)
+pins `089d010697bf836e557d1d558563f3b225e562bf`, the commit that records the
+versioned recipe and its independent installed-visual receiving. The archive
+in the [recipe receipt](evidence/conda_recipe_20261124.json) was built from the
+earlier source commit named in that receipt and retains version `0.0.0` for
+private development. The maintainer deferred release creation and Conda
+publication. Development continues on `main` with the P5 product gates open.
+
 ## Offline history recovery received — 2026-11-23
 
 The first pass delivered eleven historical dossiers and twenty-three comment
@@ -652,8 +662,9 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next receive Sabueso's decision on the source-bound Card/Deck adapter and
-exercise reference chemistry from MolSysMT #662 when it is available. Fix the
-first release scope and apply the versioned recipe and receiving gates to the
-exact public candidate once selected. Reverse, comparison, broader interfaces,
-researcher acceptance and production editing retain their separate milestones.
+Continue qualifying both primary views while Sabueso reviews the source-bound
+Card/Deck adapter, and exercise reference chemistry from MolSysMT #662 when it
+is available. Apply the versioned recipe and receiving gates to the exact public
+candidate after the maintainer selects its scope and authorizes publication.
+Reverse, comparison, broader interfaces, researcher acceptance and production
+editing retain their separate milestones.
