@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { chromium } from "playwright";
 import { startBrowserServer } from "../../devtools/browser-server.mjs";
+import { readSvgAccessibility } from "../helpers/svg-accessibility.mjs";
 
 const evidence = resolve(
   process.env.MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR ??
@@ -228,9 +229,23 @@ test("keyboard navigation selects read-only semantic targets and respects modifi
       window.events = [];
       view.subscribeSelection((hit) => events.push(hit));
       await view.replace(corpus[0].document);
-      document.querySelector("#a svg").focus();
     });
+    const root = "#a > svg";
+    const initial = await readSvgAccessibility(page, root);
+    assert.match(initial.name, /^Molecule /);
+    assert.match(
+      initial.description,
+      /Arrow keys move between atoms and bonds/,
+    );
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator(`${root}:focus`).count(), 1);
     await page.keyboard.press("ArrowRight");
+    const atom = await readSvgAccessibility(page, root);
+    assert.equal(atom.name, initial.name);
+    assert.match(
+      atom.description,
+      /^Focused atom .+Read-only molecular drawing/,
+    );
     assert.equal(await page.evaluate(() => view.state.selection), null);
     assert.equal(
       await page.locator('#a [data-layer="selection"] circle').count(),
@@ -246,10 +261,15 @@ test("keyboard navigation selects read-only semantic targets and respects modifi
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => events.at(-1).kind), "bond");
+    const bond = await readSvgAccessibility(page, root);
+    assert.equal(bond.name, initial.name);
+    assert.match(bond.description, /^Focused bond /);
     await page.keyboard.press("Control+ArrowRight");
     assert.equal(await page.evaluate(() => events.length), 2);
+    assert.deepEqual(await readSvgAccessibility(page, root), bond);
     await page.keyboard.press("Escape");
     assert.equal(await page.evaluate(() => events.at(-1)), null);
+    assert.deepEqual(await readSvgAccessibility(page, root), initial);
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => events.at(-1).kind), "bond");

@@ -18,7 +18,7 @@ import {
   renderInteractionDiagramSvg,
   drawDiagramIndicator,
 } from "./interaction-svg.js";
-import { createBrowserTextMeasurer } from "./svg.js";
+import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
 import { validateSceneOptions } from "./scene.js";
 import type { Theme } from "./scene.js";
@@ -428,6 +428,7 @@ export class InteractionSvgView {
     });
     for (const role of ["selection", "focus"])
       copy.querySelector(`[data-layer="diagram-${role}"]`)!.replaceChildren();
+    setSvgKeyboardTarget(copy, null);
     copy.removeAttribute("tabindex");
     for (const property of ["cursor", "touch-action", "user-select"])
       copy.style.removeProperty(property);
@@ -562,31 +563,45 @@ export class InteractionSvgView {
       return;
     if (this.#navigation?.handleKey(event)) return;
     const scene = this.#accepted.scene,
-      ids = [
-        ...scene.observations.map((o) => o.id),
-        ...scene.incidences.map((i) => i.id),
-        ...scene.groups.map((g) => g.id),
-        ...scene.fragments.flatMap((f) => (f.summary ? [f.summary.id] : [])),
+      targets = [
+        ...scene.observations.map((o) => ({ id: o.id, label: o.title.text })),
+        ...scene.incidences.map((i) => ({
+          id: i.id,
+          label: `${i.label.text}, occurrence ${i.member.occurrenceIndex}`,
+        })),
+        ...scene.groups.map((g) => ({ id: g.id, label: g.title.text })),
+        ...scene.fragments.flatMap((f) =>
+          f.summary
+            ? [
+                {
+                  id: f.summary.id,
+                  label: `${f.title.text}, ${f.summary.title.text}`,
+                },
+              ]
+            : [],
+        ),
       ];
     if (
       ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key) &&
-      ids.length
+      targets.length
     ) {
       event.preventDefault();
       this.#focus =
         (this.#focus +
           (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1) +
-          ids.length) %
-        ids.length;
+          targets.length) %
+        targets.length;
+      const target = targets[this.#focus]!;
+      setSvgKeyboardTarget(this.#svg!, target.label);
       drawDiagramIndicator(
         this.#svg!,
         scene,
-        inspectDiagramTarget(scene, ids[this.#focus]!),
+        inspectDiagramTarget(scene, target.id),
         "focus",
       );
     } else if (event.key === "Enter" && this.#focus >= 0) {
       event.preventDefault();
-      this.#select(inspectDiagramTarget(scene, ids[this.#focus]!));
+      this.#select(inspectDiagramTarget(scene, targets[this.#focus]!.id));
     } else if (event.key === "Escape") {
       event.preventDefault();
       this.#select(null);

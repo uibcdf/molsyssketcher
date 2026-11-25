@@ -35,6 +35,26 @@ export function textStyle(text: SVGTextElement, size: number): void {
     text.style.setProperty(name, value, "important");
 }
 
+/** Expose the live keyboard target alongside the static drawing description. */
+export function setSvgKeyboardTarget(svg: SVGSVGElement, label: string | null) {
+  const description = svg.querySelector(":scope > desc")!;
+  const targetId = `${description.id}-keyboard-target`;
+  const current = svg.querySelector(":scope > desc[data-keyboard-target]");
+  if (label === null) {
+    current?.remove();
+    svg.setAttribute("aria-describedby", description.id);
+    return;
+  }
+  const target = current ?? svg.ownerDocument.createElementNS(SVG_NS, "desc");
+  target.textContent = `Focused ${label}.`;
+  if (current === null) {
+    target.id = targetId;
+    target.setAttribute("data-keyboard-target", "");
+    svg.append(target);
+    svg.setAttribute("aria-describedby", `${targetId} ${description.id}`);
+  }
+}
+
 export interface BrowserTextMeasurer {
   readonly ready: Promise<void>;
   readonly measure: TextMeasurer;

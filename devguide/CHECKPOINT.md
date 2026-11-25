@@ -172,7 +172,8 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 38 partial and 24 todo**. I3.4 remains
+The ledger has **69 microsteps: 7 done, 39 partial and 23 todo**. P5.1 has
+bounded keyboard accessibility receiving for both views. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
@@ -192,6 +193,18 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Keyboard focus accessibility in both SVG views — 2026-11-24
+
+Both SVG roots expose the current keyboard target in Chromium's computed
+accessible description while preserving the view name and navigation guidance.
+Molecular targets use their atom/bond semantic IDs. The diagram uses its native
+observation, role, group and parent-summary labels. The export retains the
+static description. The browser controls exercise this through the built public
+module and real Tab/arrow input. P5.1 remains partial pending the full
+per-view accessibility, scientific and host matrix.
+[Validation scope](TESTS_AND_VALIDATION.md#keyboard-focus-accessibility) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ## Versioned Conda recipe and installed visual receiving — 2026-11-24
 

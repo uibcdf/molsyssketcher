@@ -8,7 +8,8 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
-I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. The
+I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
+to partial with finite keyboard accessibility receiving on both SVG roots. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
 
@@ -40,7 +41,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 38 partial and 24 todo**. Five completed steps
+There are **69 microsteps: 7 done, 39 partial and 23 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -209,7 +210,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | todo | Both minimum profiles pass applicable robustness, chemical/observation fidelity, accessibility and lifecycle checks |
+| P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
 | P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |

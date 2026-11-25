@@ -5,7 +5,7 @@ resumed local/Forgejo work on 2026-11-20; only GitHub access/mirroring remain pa
 The [checkpoint](CHECKPOINT.md) and migration receipt separate new environment/
 merged checks from the historical pre-pause results summarized below.
 
-The most recent implementation receipts record 65 core Node tests plus 6 internal
+The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in
 automatic/pinned presentations) and 12 molecular drawings with 4 reflection/stereo
@@ -13,12 +13,11 @@ controls. The earlier preparation/editor Python route records 44 tests; it was
 not rerun for routing/pins. These results have distinct selectors/source scopes;
 do not treat them as one universal chemistry/platform qualification.
 
-`npm run check` receives version/lock, strict types, formatting, Node controls and
-documentation consistency. The independent offline packed consumer and draft
-Conda prefix layout/relocation receive 39 files. No Conda archive has been built,
-solved, installed or published. Full scientific, Qt/3D, host, accessibility and
-performance acceptance remain pending. Full product suites were not repeated for
-the documentation-only pause handoff.
+The pre-pause `npm run check` received version/lock, strict types, formatting,
+Node controls and documentation consistency. The independent offline packed
+consumer and draft Conda prefix layout/relocation received 39 files at that
+checkpoint. The current developer checkpoint records later private Conda,
+Chromium and Qt receiving. Full product acceptance remains pending.
 
 See the [layout receipt](evidence/interaction_layout_20261115.json),
 [retained browser/native data](evidence/pause_20261115/README.md), original
@@ -26,6 +25,30 @@ See the [layout receipt](evidence/interaction_layout_20261115.json),
 and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
+
+## Keyboard focus accessibility
+
+The browser selectors in `tests/browser/svg.browser.mjs` and
+`tests/browser/interactions.browser.mjs` use real Tab and arrow input and read
+the rendered SVG's computed accessibility name and description through Chromium
+DevTools Protocol. Both selectors detected the missing target on the `0.1.0`
+source checkpoint. With the correction, the atom, bond, native observation,
+participant role and summarized-parent controls expose the focused target
+alongside static navigation guidance. Escape clears molecular focus and diagram
+selection through their existing respective keyboard behavior. SVG export keeps
+the static description and omits transient focus text. Coverage is finite
+Chromium browser receiving with the built public module. Screen-reader output,
+broader browser/Qt combinations and researcher review remain pending.
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+Linux Chromium 158.0.8127.36 passed 19 molecular and 29 interaction controls.
+Offline `npm ci`, `npm run check` (92 core and 6 internal controls) and
+`npm run pack:check` (53 files in a clean consumer) passed with Node 24.22.1
+and npm 11.19.1 in `MolI_dev@3.14`. The serial browser suites used one CPU,
+single-thread native pools and a 90-second timeout each. Maximum individual
+process RSS was 227096 KiB for Molecular View and 283380 KiB for Interaction
+View. Aggregate process-family memory enforcement and reserved host capacity
+were unavailable for these local runs.
 
 ## Evidence levels
 

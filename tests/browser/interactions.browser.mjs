@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { chromium } from "playwright";
 import { startBrowserServer } from "../../devtools/browser-server.mjs";
 import { createSyntheticInteractionExtent } from "../helpers/interaction-extent.mjs";
+import { readSvgAccessibility } from "../helpers/svg-accessibility.mjs";
 const evidence = resolve(
   process.env.MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR ??
     "/tmp/molsyssketcher-interaction-review",
@@ -829,8 +830,16 @@ test("keyboard and generation-bound API inspect every native observation without
       );
       window.original = JSON.stringify(view.state.accepted.document);
     });
-    await page.locator("#a > svg").focus();
+    const root = "#a > svg";
+    const initial = await readSvgAccessibility(page, root);
+    assert.match(initial.name, /^interface-centered: 2 displayed/);
+    assert.match(initial.description, /Arrow keys choose native observations/);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator(`${root}:focus`).count(), 1);
     await page.keyboard.press("ArrowRight");
+    const first = await readSvgAccessibility(page, root);
+    assert.equal(first.name, initial.name);
+    assert.match(first.description, /^Focused Hydrogen bond · 0\./);
     await page.keyboard.press("Enter");
     assert.equal(
       await page.evaluate(() => events.at(-1).native.memberships.length),
@@ -844,8 +853,31 @@ test("keyboard and generation-bound API inspect every native observation without
       ),
       1,
     );
+    await page.keyboard.press("ArrowRight");
+    const role = await readSvgAccessibility(page, root);
+    assert.equal(role.name, initial.name);
+    assert.match(role.description, /^Focused Donor · 1 atom, occurrence 0\./);
+    const cleanExport = await page.evaluate(() => {
+      const exportDocument = new DOMParser().parseFromString(
+        view.exportSvg(),
+        "image/svg+xml",
+      );
+      const svg = exportDocument.documentElement;
+      return {
+        targetDescriptions: svg.querySelectorAll("[data-keyboard-target]")
+          .length,
+        keepsStaticDescription:
+          svg.getAttribute("aria-describedby") ===
+          svg.querySelector(":scope > desc").id,
+      };
+    });
+    assert.deepEqual(cleanExport, {
+      targetDescriptions: 0,
+      keepsStaticDescription: true,
+    });
     await page.keyboard.press("Escape");
     assert.equal(await page.evaluate(() => view.state.selection), null);
+    assert.deepEqual(await readSvgAccessibility(page, root), role);
     const state = await page.evaluate(() => {
       const s = view.state.accepted.scene;
       view.setSelection(s.incidences[0].id, s.generation);
@@ -1221,6 +1253,7 @@ test("actual pointer and keyboard reach an exact summarized parent in both diagr
           x: p.x,
           y: p.y,
           index,
+          focusedSummary: `Focused ${f.title.text}, ${f.summary.title.text}.`,
           steps:
             scene.observations.length +
             scene.incidences.length +
@@ -1236,6 +1269,11 @@ test("actual pointer and keyboard reach an exact summarized parent in both diagr
       await page.focus("#a > svg");
       for (let i = 0; i < expected.steps; i++)
         await page.keyboard.press("ArrowRight");
+      assert.ok(
+        (await readSvgAccessibility(page, "#a > svg")).description.startsWith(
+          expected.focusedSummary,
+        ),
+      );
       await page.keyboard.press("Enter");
       assert.deepEqual(
         await page.evaluate(() => summaryView.state.selection),

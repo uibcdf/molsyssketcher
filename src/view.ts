@@ -11,6 +11,7 @@ import type { MolecularScene, ScenePick, Theme } from "./scene.js";
 import {
   createBrowserTextMeasurer,
   renderMolecularSvg,
+  setSvgKeyboardTarget,
   SVG_COLORS,
 } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
@@ -615,10 +616,8 @@ export class MolecularSvgView {
       ...scene.bonds.map((b) => ({ kind: "bond" as const, ...b })),
     ];
     if (
-      event.key === "ArrowRight" ||
-      event.key === "ArrowDown" ||
-      event.key === "ArrowLeft" ||
-      event.key === "ArrowUp"
+      targets.length &&
+      ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)
     ) {
       event.preventDefault();
       const direction =
@@ -630,10 +629,7 @@ export class MolecularSvgView {
             : targets.length - 1
           : (this.#focus + direction + targets.length) % targets.length;
       const target = targets[this.#focus]!;
-      this.#svg?.setAttribute(
-        "aria-label",
-        `${target.kind} ${target.semanticId} of molecule ${scene.documentId}. Enter selects; Escape clears.`,
-      );
+      setSvgKeyboardTarget(this.#svg!, `${target.kind} ${target.semanticId}`);
       this.#drawIndicator(
         {
           kind: target.kind,
@@ -669,7 +665,7 @@ export class MolecularSvgView {
       event.preventDefault();
       this.#focus = -1;
       this.#drawIndicator(null, "focus");
-      this.#svg?.removeAttribute("aria-label");
+      setSvgKeyboardTarget(this.#svg!, null);
       this.#select(null);
     }
   };
