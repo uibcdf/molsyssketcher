@@ -472,6 +472,42 @@ python devtools/frame-latency/summarize.py "$frame_work"/qt-[0-9][0-9]/
 [Repeated observations and resource receipt](evidence/interaction_frame_tail_20261125.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Proposed Interaction View budgets
+
+The proposal covers the p95 from trusted click through the first captured
+compositor frame with the expected visual change. It applies to Interaction
+View zoom on the prepared barnase–barstar page and replacement into the
+48-role synthetic extent. The reference environments are the same recorded
+Chromium and Sabueso Qt/Xvfb profiles as in the repeated measurement.
+
+The proposed ceilings add 20% to the initial p95, then round upward to a
+multiple of 5 ms for zoom and 10 ms for replacement. This margin is a starting point
+for local performance review. The proposal was fixed before the independent
+repeat. Zoom observations above 100 ms remain visible alongside p95, since
+rare slow frames can coexist with a p95 below the proposed limit.
+
+| Host | Operation | Reference p95 | Proposed p95 ceiling | Independent p95 | Individual samples above ceiling |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chromium | Zoom | 31.37 ms | 40 ms | 31.34 ms | 1/60 |
+| Chromium | Dense replacement | 164.19 ms | 200 ms | 180.48 ms | 1/60 |
+| Sabueso Qt | Zoom | 71.21 ms | 90 ms | 72.26 ms | 1/60 |
+| Sabueso Qt | Dense replacement | 245.81 ms | 300 ms | 284.71 ms | 3/60 |
+
+The independent check used the [same receiver and percentile method](#repeated-interaction-view-measurements).
+It received six fresh sessions per host and ten timed observations per operation
+per session, with interleaved host and operation order. All four p95 results fit
+the fixed proposal. The original 100 observations per cell remain a separate
+reference. The independent receipt retains the launch order and all 240 values.
+
+The Chromium zoom observation above 100 ms took 135.31 ms through capture and
+0.40 ms through DOM commit. The slowest Qt dense replacement took 467.93 ms
+through capture and 401.50 ms through DOM commit. These values identify different
+parts of the measured interval for follow-up. Accepting budgets for a supported
+host and physical display profile remains P5.2 work.
+
+[Proposal and independent observations](evidence/interaction_frame_budget_20261125.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 Documentation-only changes need applicable link/status/whitespace checks.

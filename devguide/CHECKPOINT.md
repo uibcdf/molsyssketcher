@@ -243,6 +243,13 @@ Chromium reproduced two zoom frames above 100 ms with sub-millisecond DOM
 commits. Budget acceptance and wider host/workload receiving remain open.
 [Repeated measurements](TESTS_AND_VALIDATION.md#repeated-interaction-view-measurements)
 
+An independent repeat with 240 captured frames checked the proposed local p95
+ceilings for Interaction View zoom and dense replacement. All four p95 values
+fit the proposal. A Chromium zoom again exceeded 100 ms, and three Qt dense
+replacements exceeded 300 ms individually. The proposal and raw observations
+are recorded for budget acceptance and follow-up.
+[Proposed budgets](TESTS_AND_VALIDATION.md#proposed-interaction-view-budgets)
+
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 
 Both SVG roots expose the current keyboard target in Chromium's computed
