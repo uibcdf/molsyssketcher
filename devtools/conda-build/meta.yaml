@@ -1,4 +1,4 @@
-# Draft generic-resource profile: central receiving remains in MolSysSuite #199.
+# Generic-resource profile accepted under MolSysSuite #199.
 package:
   name: molsyssketcher
   version: "{{ environ['MOLSYSSKETCHER_VERSION'] }}"
@@ -10,15 +10,19 @@ build:
   noarch: generic
   number: 0
   string: res_0
-  script: bash devtools/conda-build/build.sh
+  merge_build_host: false
+  script_env:
+    - MOLSYSSKETCHER_NPM_CACHE
+    - npm_config_offline
 
 requirements:
   build:
     - nodejs 24.22.1
+    - python 3.14.*
 
 test:
   requires:
-    - nodejs >=24
+    - nodejs 24.22.1
   source_files:
     - devtools/conda-build/run_test.mjs
   commands:
