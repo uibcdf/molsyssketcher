@@ -57,7 +57,8 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
-    #reference[hidden] {
+    #reference[hidden],
+    #page-navigation[hidden] {
       display: none;
     }
     h2 {
@@ -153,6 +154,11 @@
       <div id="observation-filter"></div>
     </fieldset>
     <p id="status" aria-live="polite"></p>
+    <nav id="page-navigation" aria-label="Interaction pages" hidden>
+      <button id="previous-page" disabled>Previous</button>
+      <button id="next-page" disabled>Next</button>
+      <span id="page-range" aria-live="polite"></span>
+    </nav>
     <p>
       Summaries use the supplied fragment labels and retain every native role.
       Restore available prepared detail at any time; source-only panels explain
@@ -180,23 +186,38 @@ Select a native observation or participant.</pre
   <script type="module">
     import {
       createInteractionSvgView,
+      getInteractionPageWindow,
       prepareInteractionDiagramSnapshot,
     } from "/dist/index.js";
-    const cases = [
-      ...(await (await fetch("/tests/data/interaction-diagrams.json")).json())
-        .cases,
-      ...(await (await fetch("/tests/data/real-interface.json")).json()).cases,
-    ];
+    const analytical = await (
+      await fetch("/tests/data/interaction-diagrams.json")
+    ).json();
+    const real = await (await fetch("/tests/data/real-interface.json")).json();
+    const cases = [...analytical.cases, ...real.cases];
+    const realPages = new Map(
+      real.cases.map((entry) => [entry.input.page.native.page.offset, entry]),
+    );
     const choice = document.querySelector("#case"),
       theme = document.querySelector("#theme"),
       grouping = document.querySelector("#grouping"),
-      inspection = document.querySelector("#inspection");
+      inspection = document.querySelector("#inspection"),
+      detail = document.querySelector("#detail"),
+      comparison = document.querySelector("#compare"),
+      previousPage = document.querySelector("#previous-page"),
+      nextPage = document.querySelector("#next-page");
+    const interfaceOptions = document.createElement("optgroup");
+    interfaceOptions.label = "Barnase–barstar interaction query";
     for (const item of cases) {
       const option = document.createElement("option");
       option.value = item.id;
       option.textContent = item.id.replaceAll("-", " ");
-      choice.append(option);
+      if (real.cases.includes(item)) {
+        const range = getInteractionPageWindow(item.input.page);
+        option.textContent = `Observations ${range.offset + 1}–${range.offset + range.count}`;
+        interfaceOptions.append(option);
+      } else choice.append(option);
     }
+    choice.append(interfaceOptions);
     let view,
       comparisonView,
       expanded = false,
@@ -329,6 +350,7 @@ Select a native observation or participant.</pre
     }
     function updateControls() {
       const accepted = view.state.accepted;
+      updatePageControls();
       const panel = document.querySelector("#panel");
       const panelValue = panel.value;
       panel.replaceChildren();
@@ -398,6 +420,66 @@ Select a native observation or participant.</pre
       const s = view.state.accepted.scene;
       return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length}/${s.topology.observations.length} shown/retained native observation(s) · ${s.presentation.collapsedParents.length} summarized prepared fragments${s.fragments.some((f) => f.scene === null) ? ` · ${s.fragments.filter((f) => f.scene === null).length} source summaries (chemical detail unavailable)` : ""} · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
     }
+    function updatePageControls() {
+      const accepted = view.state.accepted;
+      const nav = document.querySelector("#page-navigation");
+      nav.hidden = !accepted;
+      if (!accepted) return;
+      const page = accepted.document.page;
+      const range = getInteractionPageWindow(page);
+      const known = realPages.get(range.offset);
+      const source = known?.input.page.analysis;
+      const available =
+        known?.id === accepted.document.id &&
+        source?.owner === page.analysis.owner &&
+        source.id === page.analysis.id &&
+        source.generation === page.analysis.generation &&
+        view.state.operation.status !== "pending";
+      previousPage.disabled = !available || range.previousOffset === null;
+      nextPage.disabled = !available || range.nextOffset === null;
+      const rows = range.count
+        ? `${range.offset + 1}–${range.offset + range.count}`
+        : "None";
+      document.querySelector("#page-range").textContent =
+        `${rows} of ${range.total} query observations loaded · ${accepted.scene.observations.length} shown`;
+    }
+    async function turnPage(direction) {
+      const current = view,
+        accepted = current.state.accepted;
+      const range = getInteractionPageWindow(accepted.document.page);
+      const offset =
+        direction === "next" ? range.nextOffset : range.previousOffset;
+      const ticket = ++intent;
+      try {
+        const entry = realPages.get(offset);
+        if (!entry) throw Error("The source did not supply that page.");
+        const pending = current.replacePage(
+          direction,
+          accepted.documentGeneration,
+          entry.input,
+        );
+        updatePageControls();
+        const result = await pending;
+        if (ticket !== intent || current !== view) return;
+        if (result.status !== "accepted")
+          throw Error(result.error?.message ?? result.status);
+        choice.value = shownCase = entry.id;
+        expanded = false;
+        grouping.textContent = "Hide group summaries";
+        detail.value = "chemical";
+        inspection.textContent = "Select a native observation or participant.";
+        document.querySelector("#status").textContent = status();
+        updateControls();
+        if (comparison.checked) await comparisonView?.replace(entry.input);
+      } catch (error) {
+        if (ticket !== intent || current !== view) return;
+        document.querySelector("#status").textContent =
+          `Unable to open page: ${error.message}`;
+        updatePageControls();
+      }
+    }
+    previousPage.onclick = () => turnPage("previous");
+    nextPage.onclick = () => turnPage("next");
     function applyFilter(filter) {
       try {
         view.setFilter(filter, view.state.accepted.scene.generation);

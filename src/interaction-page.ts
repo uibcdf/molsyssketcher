@@ -5,7 +5,7 @@ import {
   prepareSuppliedInteractionDocument,
   sameMolecularContext,
 } from "./documents.js";
-import { snapshotJson } from "./json.js";
+import { sameJson, snapshotJson } from "./json.js";
 import type {
   InteractionDocument,
   JsonValue,
@@ -78,6 +78,91 @@ export interface InteractionPage {
     readonly version: string;
     readonly quantityVerification: "python-only";
   };
+}
+
+export type InteractionPageDirection = "previous" | "next";
+
+/** Row positions in the provider's current query, independent of occurrence IDs. */
+export function getInteractionPageWindow(page: InteractionPage) {
+  const native = page.native.page;
+  const count = native.occurrence_indices.length;
+  // A fixed-size preceding window can only abut the current offset if it fits.
+  return Object.freeze({
+    offset: native.offset,
+    limit: native.limit,
+    total: native.total_count,
+    count,
+    previousOffset:
+      count > 0 && native.offset >= native.limit
+        ? native.offset - native.limit
+        : null,
+    nextOffset: native.next_offset,
+  });
+}
+
+/** References name the exact host query generation. Parent subsets may vary by page. */
+export function requireAdjacentInteractionPage(
+  current: InteractionPage,
+  incoming: InteractionPage,
+  direction: InteractionPageDirection,
+): void {
+  const window = getInteractionPageWindow(current);
+  const offset =
+    direction === "next" ? window.nextOffset : window.previousOffset;
+  const native = incoming.native.page;
+  const scope = (page: InteractionPage) => {
+    const native = page.native.page;
+    return {
+      analysis: page.analysis,
+      mode: page.document.mode,
+      structureIndex: page.structureIndex,
+      evaluationScope: page.native.evaluationScope,
+      coverage: native.evaluated_structure_indices,
+      atomSourceIndices: native.atom_source_indices,
+      structureSourceIndices: native.structure_source_indices,
+      source: [
+        native.source_id,
+        native.source_n_atoms,
+        native.source_n_structures,
+      ],
+      method: native.method,
+      parameters: native.parameters,
+      producer: native.software,
+      units: native.measure_units,
+      limit: native.limit,
+      total: native.total_count,
+    };
+  };
+  if (
+    offset === null ||
+    native.offset !== offset ||
+    (direction === "previous" && native.next_offset !== window.offset) ||
+    !sameJson(scope(current), scope(incoming)) ||
+    native.occurrence_indices.some((id) =>
+      current.native.page.occurrence_indices.includes(id),
+    )
+  )
+    fail(
+      "The supplied page is not adjacent within the same interaction query.",
+    );
+
+  const previousBindings = new Map(
+    current.correspondence.atoms.map((atom) => [atom.index, atom]),
+  );
+  for (const atom of incoming.correspondence.atoms) {
+    const previous = previousBindings.get(atom.index);
+    if (
+      previous &&
+      (previous.atomId !== atom.atomId ||
+        !sameMolecularContext(
+          current.document.parents[previous.parentIndex]!,
+          incoming.document.parents[atom.parentIndex]!,
+        ))
+    )
+      fail(
+        "A shared source atom has a different parent or atom identity on this page.",
+      );
+  }
 }
 
 const fail = (message: string): never => {

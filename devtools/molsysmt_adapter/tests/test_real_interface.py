@@ -18,14 +18,17 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
     fresh = generate()
     stored = json.loads(OUTPUT.read_text())
     assert fresh["declaration"] == stored["declaration"]
-    assert len(fresh["cases"]) == 3
+    assert len(fresh["cases"]) == 8
+    received = []
     for c in fresh["cases"]:
         page = c["input"]["page"]["native"]
         verify_quantity_records(page["page"], page["quantityRecords"])
         native = page["page"]
         assert native["total_count"] == 16
-        assert native["offset"] in (0, 2, 14)
+        assert native["offset"] == len(received)
         assert native["occurrence_indices"] == list(range(native["offset"], native["offset"] + 2))
+        received.extend(native["occurrence_indices"])
+        assert native["next_offset"] == (len(received) if len(received) < 16 else None)
         record = puw.QuantityRecord.from_dict(c["reference"]["participantCoordinates"])
         xyz = puw.get_value(
             record.to_quantity(field="participant_coordinates", unit="nm", form="pint"),
@@ -59,6 +62,7 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
                 puw.get_value(q, to_unit=unit), value, rtol=1e-12, atol=1e-12
             )
         assert native["parameters"]["assume_complete_connectivity"] is True
+    assert received == list(range(16))
     path = tmp_path / "fresh.json"
     path.write_text(json.dumps(fresh, allow_nan=False))
     subprocess.run(

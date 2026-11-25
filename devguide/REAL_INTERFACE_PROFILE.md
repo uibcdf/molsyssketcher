@@ -72,7 +72,9 @@ admit diagram schema 2; snapshot 3 requires it. All versions preserve source inp
 pins/detail and the existing explicit coordinate/router declarations. Unknown
 versions refuse. Older readers explicitly reject the new diagram/snapshot schemas.
 
-The gallery combines the analytical controls with three real-interface pages.
+The gallery combines the analytical controls with the complete eight-page real
+interface query. The [pagination profile](INTERACTION_PAGINATION_PROFILE.md)
+records how to navigate its supplied windows.
 Save/Open, theme changes and figure context preserve the page/filter and missing
 chemical state. **Toggle selected fragment detail** explains an unavailable source
 summary; it does not manufacture an expanded residue. A separate full-detail
@@ -103,9 +105,9 @@ or scientific qualification of all protein chemistry.
 
 MolSysMT's `baker_hubbard` / `nitrogen_oxygen` definition calculates **16** native
 cross-protein observations with `selection_mode="between"`, structure 0 and
-`pbc=False`. Three pages (offsets 0, 2, 14; limit 2) retain original occurrence and
-relation indices. They show 3/3/4 source groups with 48/51/65 declared atoms, two
-observations and six ordered roles per page. Every native source atom index is
+`pbc=False`. The original receiving used three pages at offsets 0, 2 and 14. The active
+catalog contains all eight pages with limit two. Each retains its original
+occurrence and relation indices and six ordered roles. Every native source atom index is
 explicit; group/protein/atom names and IDs are retained as provenance. Repeated
 labels across the proteins are never identities. Each page stays `partial`,
 including the last page with `next_offset: null`.

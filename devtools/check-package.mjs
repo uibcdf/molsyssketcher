@@ -95,7 +95,7 @@ const node=findInteractionParticipantNode(topology,participantKey);
 assert.equal(inspectInteractionTopology(topology,node.id).memberships.length,2);
 assert.equal(topology.observations[0].participants.length,9);
 assert.equal(typeof createInteractionSvgView,'function');
-const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram}=await import('@uibcdf/molsyssketcher');
+const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractionPageWindow,InteractionSvgView}=await import('@uibcdf/molsyssketcher');
 const diagramScene=buildInteractionDiagramScene(prepareInteractionDiagram(${JSON.stringify(diagramInput)}),
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
 assert.equal(diagramScene.fragments.length,2);
@@ -135,6 +135,8 @@ const realInput=${JSON.stringify(JSON.parse(readFileSync(join(root, "tests/data/
 const real=buildInteractionDiagramScene(realInput,(t,s)=>({x:0,y:-s,width:t.length*s*.5,height:s}),{instanceId:'installed-real',generation:1});
 assert.ok(real.fragments.every(f=>f.scene===null && f.summary));
 assert.equal(inspectInteractionDiagram(real).pagination.total,16);
+assert.deepEqual(getInteractionPageWindow(real.document.page),{offset:0,limit:2,total:16,count:2,previousOffset:null,nextOffset:2});
+assert.equal(typeof InteractionSvgView.prototype.replacePage,'function');
 const realSaved=prepareInteractionDiagramSnapshot({schemaVersion:3,kind:'interaction-diagram-snapshot',coordinateSystem:'nonphysical-drawing-units',routingAlgorithm:real.routing.algorithm,document:real.document,pins:real.pins,presentation:real.presentation,filter:real.filter});
 assert.deepEqual(realSaved.document,realInput);
 molecular.dispose(); diagram.dispose();

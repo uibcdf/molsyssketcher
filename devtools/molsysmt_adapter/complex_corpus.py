@@ -119,9 +119,14 @@ def generate(source=None):
             "generation": digest,
         }
 
+    query = analysis.query(structure_indices=[0])
     cases = []
-    for offset in [0, 2, 14]:
-        raw = analysis.query(structure_indices=[0]).to_page(offset=offset, limit=2)
+    offset = 0
+    while offset is not None:
+        previous_offset = offset
+        raw = query.to_page(offset=offset, limit=2)
+        offset = raw["next_offset"]
+        assert offset is None or previous_offset < offset < query.n_interactions
         participating = sorted({int(atom_groups[int(i)]) for i in raw["participant_atoms"]})
         contexts, parents, bindings, sources = [], [], [], []
         for parent, group in enumerate(participating):
@@ -178,7 +183,7 @@ def generate(source=None):
             )
         assert len(parents) <= 8 and len(bindings) <= 128
         result_ref = ref("1BRS-prepared/between-proteins/baker-hubbard")
-        identifier = f"barnase-barstar-interface-page-{offset}"
+        identifier = f"barnase-barstar-interface-page-{previous_offset}"
         request = {
             "document": {
                 "schemaVersion": 1,
@@ -190,7 +195,7 @@ def generate(source=None):
             },
             "analysis": result_ref,
             "structureIndex": 0,
-            "offset": offset,
+            "offset": previous_offset,
             "limit": 2,
             "correspondence": {
                 "authority": "caller-declared@1",
@@ -206,8 +211,14 @@ def generate(source=None):
                 ],
             },
         }
-        projection = project_interactions(analysis, request)
-        indices = [int(i) for i in raw["participant_atoms"]]
+        projection = project_interactions(query, request)
+        indices = []
+        for relation in raw["relation_indices"]:
+            row = raw["relation_catalog_indices"].tolist().index(relation)
+            start, stop = raw["relation_participant_offsets"][row : row + 2]
+            first = raw["participant_atom_offsets"][start]
+            last = raw["participant_atom_offsets"][stop]
+            indices.extend(int(i) for i in raw["participant_atoms"][first:last])
         geometry = puw.QuantityRecord.from_quantity(
             coordinates[:, indices, :], field="participant_coordinates"
         ).to_dict()
@@ -252,7 +263,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
     print(
-        "Prepared three exact native pages from the declared real-interface control; chemical detail stays unavailable."
+        f"Prepared {len(data['cases'])} exact native pages from the declared real-interface control."
     )
 
 

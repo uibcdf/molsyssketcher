@@ -11,6 +11,21 @@ export const INPUT_LIMITS = Object.freeze({
   maxAnalyses: 64,
 });
 
+/** Compare already admitted JSON with ordered arrays and unordered object keys. */
+export function sameJson(left: unknown, right: unknown): boolean {
+  const canonical = (value: unknown) =>
+    JSON.stringify(value, (_, item: unknown) =>
+      item && typeof item === "object" && !Array.isArray(item)
+        ? Object.fromEntries(
+            Object.keys(item)
+              .sort()
+              .map((key) => [key, (item as Record<string, unknown>)[key]]),
+          )
+        : item,
+    );
+  return canonical(left) === canonical(right);
+}
+
 /** Take an owned immutable JSON snapshot with bounded traversal and text. */
 export function snapshotJson(input: unknown): JsonValue {
   let nodes = 0;

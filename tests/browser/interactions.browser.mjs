@@ -2274,7 +2274,7 @@ test("real interface pages render exact source summaries, native roles and schem
       window.realSummaryView = view;
       return reports;
     });
-    assert.equal(reports.length, 3);
+    assert.equal(reports.length, 8);
     writeFileSync(
       join(evidence, "real-interface-exports.json"),
       JSON.stringify(reports, null, 2),
@@ -2422,4 +2422,152 @@ test("a native chemical ligand stays inspectable beside a source-summary context
       join(evidence, "mixed-drawing.json"),
       JSON.stringify(drawing, null, 2),
     );
+  }));
+
+test("the gallery follows every native page forward and back without conflating filters and query rows", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.selectOption("#case", "barnase-barstar-interface-page-0");
+    await page.waitForFunction(() =>
+      interactionExample.view.state.accepted?.document.id.endsWith("page-0"),
+    );
+    assert.equal(await page.locator("#previous-page").isDisabled(), true);
+    await page.click("#show-none");
+    assert.equal(
+      await page.locator("#page-range").textContent(),
+      "1–2 of 16 query observations loaded · 0 shown",
+    );
+    const snapshot = await page.evaluate(() =>
+      interactionExample.view.exportSnapshot(),
+    );
+    const seen = [];
+    for (let offset = 0; offset < 16; offset += 2) {
+      if (offset) await page.click("#next-page");
+      await page.waitForFunction(
+        (offset) =>
+          interactionExample.view.inspect().pagination.offset === offset,
+        offset,
+      );
+      const info = await page.evaluate(() => interactionExample.view.inspect());
+      seen.push(...info.observations.map((o) => o.occurrenceIndex));
+      assert.equal(info.partial, true);
+      assert.equal(info.pagination.total, 16);
+      assert.equal(
+        await page.locator("#page-range").textContent(),
+        `${offset + 1}–${offset + 2} of 16 query observations loaded · ${offset ? 2 : 0} shown`,
+      );
+    }
+    assert.deepEqual(
+      seen,
+      Array.from({ length: 16 }, (_, index) => index),
+    );
+    assert.equal(await page.locator("#next-page").isDisabled(), true);
+    for (let offset = 12; offset >= 0; offset -= 2) {
+      await page.click("#previous-page");
+      await page.waitForFunction(
+        (offset) =>
+          interactionExample.view.inspect().pagination.offset === offset,
+        offset,
+      );
+    }
+    assert.equal(await page.locator("#previous-page").isDisabled(), true);
+    await page.locator("#open-snapshot").setInputFiles({
+      name: "first-page.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(snapshot)),
+    });
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.startsWith("Saved diagram reopened"),
+    );
+    assert.equal(await page.locator("#next-page").isEnabled(), true);
+    await page.click("#next-page");
+    await page.waitForFunction(
+      () => interactionExample.view.inspect().pagination.offset === 2,
+    );
+    assert.equal(
+      await page.evaluate(async (previousPage) => {
+        const view = interactionExample.view;
+        const generation = view.state.accepted.documentGeneration;
+        await view.replace(view.exportSnapshot());
+        try {
+          await view.replacePage("previous", generation, previousPage);
+          return false;
+        } catch (error) {
+          return (
+            error.code === "invalid-input" &&
+            view.inspect().pagination.offset === 2
+          );
+        }
+      }, snapshot.document),
+      true,
+    );
+  }));
+
+test("a missing or foreign page preserves the accepted SVG, selection and viewport", async () =>
+  withPage(async (page) => {
+    await page.route("**/tests/data/real-interface.json", async (route) => {
+      const file = JSON.parse(
+        readFileSync(
+          new URL("../data/real-interface.json", import.meta.url),
+          "utf8",
+        ),
+      );
+      const incoming = file.cases.find(
+        (entry) => entry.input.page.native.page.offset === 2,
+      );
+      const page = incoming.input.page;
+      page.analysis.generation = "foreign-query";
+      page.document.analyses[0].result.generation = "foreign-query";
+      file.cases = file.cases.filter(
+        (entry) => entry.input.page.native.page.offset !== 4,
+      );
+      await route.fulfill({ json: file });
+    });
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    for (const [offset, message] of [
+      [0, "not adjacent"],
+      [2, "did not supply"],
+    ]) {
+      await page.selectOption(
+        "#case",
+        `barnase-barstar-interface-page-${offset}`,
+      );
+      await page.waitForFunction(
+        (offset) =>
+          interactionExample.view.state.accepted?.document.id.endsWith(
+            `page-${offset}`,
+          ),
+        offset,
+      );
+      await page.evaluate(() => {
+        const view = interactionExample.view;
+        const scene = view.state.accepted.scene;
+        view.setSelection(scene.incidences[0].id, scene.generation);
+        view.zoomBy(1.25);
+        window.beforePage = {
+          state: view.state,
+          svg: document.querySelector("#diagram > svg"),
+        };
+      });
+      await page.click("#next-page");
+      assert.match(
+        await page.locator("#status").textContent(),
+        new RegExp(message),
+      );
+      assert.equal(
+        await page.evaluate(() => {
+          const now = interactionExample.view.state;
+          return (
+            now.accepted === beforePage.state.accepted &&
+            now.selection === beforePage.state.selection &&
+            JSON.stringify(now.viewport) ===
+              JSON.stringify(beforePage.state.viewport) &&
+            document.querySelector("#diagram > svg") === beforePage.svg
+          );
+        }),
+        true,
+      );
+    }
   }));

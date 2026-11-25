@@ -2,9 +2,9 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Explicit source summaries now receive three bounded native pages from a real
-prepared protein-interface model; all calculations remain with MolSysMT and
-unavailable chemical detail stays explicit. Sabueso confirms the pinned BTS artifact in its
+Interaction View now navigates all eight supplied windows of the prepared
+barnase–barstar query. MolSysMT owns the native calculations, and the source
+summaries keep unavailable chemical detail explicit. Sabueso confirms the pinned BTS artifact in its
 actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
 GitHub access and mirroring remain separately paused.**
 
@@ -182,6 +182,23 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Native interaction page navigation — 2026-11-24
+
+Previous and Next traverse all 16 observations of the prepared barnase–barstar
+control in eight windows of two. The view verifies adjacent native row offsets,
+the exact analysis generation and source axes, and shared atom identities.
+Failed, missing and stale pages preserve the current drawing. The gallery shows
+the loaded range, query total and visible count separately.
+
+The [pagination profile](INTERACTION_PAGINATION_PROFILE.md) documents the
+host-supplied page boundary. The [receipt](evidence/interaction_pagination_20261124.json)
+records current browser, Qt and native results alongside a distinct installed
+package check. [Forgejo #19](https://git.uibcdf.org/MolI/molsyssketcher/issues/19)
+
+I2.6 and I5.2 remain partial. The next integration step is host-mediated 2D/3D
+selection with exact native source mappings. Full chemistry-ready references
+and fragment detail await [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
 
 ## Source summaries and first real-interface control — 2026-11-24
 
@@ -572,9 +589,9 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next receive the owner-managed chemistry/reference route under MolSysMT #662
-before expanding the provisional control's chemical claims. Continue source-exact
-complex/interface inspection, ligand-complex controls and useful method/type
-filtering while preserving explicit missing chemistry. Frame/aggregate/comparison,
-current-model 2D/3D, actual complex Card/Deck, broader accessibility, researcher and
-Conda-artifact acceptance remain separate. Production editing remains P6.
+Next exercise host-mediated 2D/3D selection with exact source correspondences.
+Receive the owner-managed chemistry/reference route under MolSysMT #662 before
+expanding the provisional control's chemical claims. Ligand-complex controls,
+frame/aggregate/comparison, actual complex Card/Deck, broader accessibility,
+researcher and Conda-artifact acceptance remain separate. Production editing
+remains P6.

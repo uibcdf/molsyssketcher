@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   createInteractionPageController,
+  getInteractionPageWindow,
   inspectInteractionPage,
   prepareInteractionPage,
 } from "../dist/index.js";
@@ -62,6 +63,21 @@ test("distinguishes evaluated empty, unevaluated and partial pages including the
     [0, 0, 0],
     [-1, 0, 0],
   ]);
+});
+
+test("native navigation uses query offsets and exposes no adjacent offset for a zero-limit page", () => {
+  for (const [id, previousOffset, nextOffset] of [
+    ["first-page", null, 1],
+    ["last-page", 0, null],
+    ["zero-limit", null, null],
+  ]) {
+    const input = prepareInteractionPage(fixture(id));
+    const range = getInteractionPageWindow(input);
+    assert.equal(range.previousOffset, previousOffset);
+    assert.equal(range.nextOffset, nextOffset);
+    assert.equal(range.total, 2);
+    assert.ok(Object.isFrozen(range));
+  }
 });
 
 test("retains producer attribution separately from the current reader and opaque quantity records", () => {

@@ -74,6 +74,11 @@ The whole-observation filter/figure-context selector is
 receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);
 the additional Qt native drawing profile is explicitly `qt-filter`.
 
+The page-navigation selectors are `tests/interaction-page.test.mjs` and
+`tests/browser/interactions.browser.mjs`. The real-interface native selector
+receives all eight query windows, and the Qt operation clicks through their real
+controls. See [the pagination profile](INTERACTION_PAGINATION_PROFILE.md).
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

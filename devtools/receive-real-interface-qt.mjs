@@ -8,22 +8,39 @@ await receiveQtExample({
   sabueso,
   output,
   scope:
-    "Three bounded pages of a declared prepared 1BRS interface, native source summaries, roles, filtering and schema-3 reopen in the existing Qt development window; chemical depictions, actual complex Card/3D, experimental-state and researcher qualification remain pending",
+    "Eight adjacent pages of the declared prepared 1BRS interface with native role and source selection, filtering and schema-3 reopen in the existing Qt development window",
   receive: async ({ page, receipt, check, site, output, until }) => {
     const corpus = JSON.parse(readFileSync(join(site, "real-interface.json")));
     const results = [];
     await page.waitForFunction(
       () => window.interactionExample?.view?.state.accepted,
     );
-    for (const c of corpus.cases) {
-      await page.evaluate((id) => {
-        const node = document.querySelector("#case");
-        node.value = id;
-        node.dispatchEvent(new Event("change"));
-      }, c.id);
+    await page.evaluate((id) => {
+      const node = document.querySelector("#case");
+      node.value = id;
+      node.dispatchEvent(new Event("change"));
+    }, corpus.cases[0].id);
+    for (const [index, c] of corpus.cases.entries()) {
+      if (index > 0) await page.locator("#next-page").click();
       await page.waitForFunction(
         (id) => interactionExample.view.state.accepted?.document.id === id,
         c.input.id,
+      );
+      const offset = c.input.page.native.page.offset;
+      check(
+        `${c.id}/page_range_and_bounds`,
+        await page.evaluate(
+          (offset) =>
+            document
+              .querySelector("#page-range")
+              .textContent.startsWith(
+                `${offset + 1}–${offset + 2} of 16 query observations loaded`,
+              ) &&
+            document.querySelector("#previous-page").disabled ===
+              (offset === 0) &&
+            document.querySelector("#next-page").disabled === (offset === 14),
+          offset,
+        ),
       );
       await page.evaluate(() => {
         interactionExample.view.resize(1000, 500);

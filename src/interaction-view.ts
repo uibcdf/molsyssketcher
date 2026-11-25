@@ -34,6 +34,8 @@ import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 import { SvgNavigation } from "./svg-navigation.js";
 import type { Point } from "./geometry.js";
+import { requireAdjacentInteractionPage } from "./interaction-page.js";
+import type { InteractionPageDirection } from "./interaction-page.js";
 
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
@@ -206,6 +208,36 @@ export class InteractionSvgView {
         error: result.error,
       });
     return result;
+  }
+  /** Accept a host-supplied adjacent diagram for the previously observed document generation. */
+  async replacePage(
+    direction: InteractionPageDirection,
+    expectedDocumentGeneration: number,
+    input: unknown,
+  ): Promise<InteractionViewReplacementResult> {
+    const current = this.#accepted,
+      intent = this.#intent;
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (
+      !current ||
+      this.#operation.status === "pending" ||
+      current.documentGeneration !== expectedDocumentGeneration ||
+      (direction !== "previous" && direction !== "next")
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a page for the current accepted diagram generation.",
+      );
+    const candidate = prepareInteractionDiagram(input);
+    requireAdjacentInteractionPage(
+      current.document.page,
+      candidate.page,
+      direction,
+    );
+    if (this.#intent !== intent)
+      throw new SketcherError("invalid-input", "The page request has retired.");
+    return this.replace(candidate);
   }
   subscribeSelection(
     listener: (pick: InteractionDiagramPick | null) => void,

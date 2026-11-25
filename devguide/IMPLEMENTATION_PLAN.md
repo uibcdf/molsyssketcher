@@ -1,15 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Last implemented milestone: explicit source summaries and
-three bounded native pages from a declared prepared 1BRS protein-interface model.
-MolSysMT owns all interaction calculation; unavailable chemical detail stays explicit.
-Product work remains on Forgejo; GitHub access and mirroring remain paused.
-The [checkpoint](CHECKPOINT.md), [real-interface profile](REAL_INTERFACE_PROFILE.md)
-and [component #18](https://git.uibcdf.org/MolI/molsyssketcher/issues/18) record scope.
-Full chemistry/reference receiving belongs to
+Updated: 2026-11-24. Interaction View navigates all eight pages of the declared
+prepared barnase–barstar query. Native calculations remain with MolSysMT.
+[Pagination profile](INTERACTION_PAGINATION_PROFILE.md) ·
+[Forgejo #19](https://git.uibcdf.org/MolI/molsyssketcher/issues/19)
+
+I2.6 and I5.2 remain partial. Full reference chemistry belongs to
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
-I5.2 becomes partial; I2.5/I2.6/I3.4/I3.5/P4.2/P4.3 remain partial. No complete
-primary-view or public artifact gate is promoted; the earlier BTS artifact stays pinned.
+The [checkpoint](CHECKPOINT.md) and [BTS handoff](SABUESO_HANDOFF.md) retain
+the earlier evidence. Product work remains on Forgejo.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -141,8 +140,8 @@ with no new detector or competing interactions codec.
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
-| I2.5 | partial | Reversible prepared-chemical summaries and source-only context panels retain exact native atom/role membership, unavailable detail and atomic lifecycle; three real-interface pages are received under an explicit control declaration. Full chemical fragment scope, richer features and accepted dense-interface policy remain pending |
-| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; whole-observation filtering and source/visible inspection are received; richer detail/navigation, real complexes and full accessibility remain pending |
+| I2.5 | partial | Reversible prepared-chemical summaries and source-only context panels retain exact native atom/role membership, unavailable detail and atomic lifecycle; eight real-interface pages are received under an explicit control declaration. Full chemical fragment scope, richer features and accepted dense-interface policy remain pending |
+| I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; whole-observation filtering, source/visible inspection and native adjacent-page navigation execute. Richer detail, real complexes and full accessibility remain pending |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
 atoms stay fixed during context layout; drawing length is not physical distance.
@@ -182,7 +181,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
-| I5.2 | partial | Three owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
+| I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
 | I5.3 | todo | Actual browser/Qt linked-view journey, repeated replacement/disposal and missing/stale correspondence cases |
 | I5.4 | todo | Bounded sparse/dense diagram measurements including layout, query/source residency, projection limits and responsive interaction |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |

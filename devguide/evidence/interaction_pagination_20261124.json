@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/19",
+  "chemistryReferenceIssue": "https://git.uibcdf.org/MolI/molsysmt/issues/662",
+  "sourceBaseCommit": "3d7ffdc72a6e9b7447c93abc215417d13031ecc4",
+  "sourceFilesSha256": {
+    "src/interaction-page.ts": "fbba27185ceef1d63f796bc45387ac0cedce3cc7676589935908ac5bccec4f10",
+    "src/interaction-view.ts": "7d0d856439a918a98d4a03a877696fe9efcd26c13861b623a8ee2bcdb0818557",
+    "src/interaction-layout.ts": "ef00df9456e416b3997ec01b8b9a12fafab545af284e189404501a1412618423",
+    "src/json.ts": "adfafd8c55c43ac5588330dd5076d5d164c77bbf11fb394411e6e1f6d3feb3bd",
+    "src/index.ts": "04ff51c5240fc89077680b3186d4b3af1426cc9203e8f547dfbe29f71ecbda2f",
+    "examples/interaction-gallery.html": "8740d27c216551efef1d72a46eb4dee64200732eed9d1ee206856794536d6bb1",
+    "devtools/molsysmt_adapter/complex_corpus.py": "c3db24134a7a1b08d50b7d30ece5d344466e4cae55c90f89a6eb6eab51015bd0",
+    "devtools/molsysmt_adapter/tests/test_real_interface.py": "c5725e93322e4b9ef473c708ff71aee0ed9c018b8789313c55c6484c627baa37",
+    "tests/interaction-page.test.mjs": "30d03460e84f1d38b3ab7f92d0124a7980a66996115202998802089fa4497066",
+    "tests/browser/interactions.browser.mjs": "dd0fb57c9363fe73c8428d6377f5094629b03785507153217fdc5ad79339c398",
+    "devtools/receive-real-interface-qt.mjs": "919f6a2aa6a10ac6138a1fa66880771cf311829fe1ff003e2faffe634ab0a924",
+    "devtools/check-package.mjs": "dda18699bb208839803e06d0699323fb52a8967f87ed5beadf36b17af6fc6b5b",
+    "tests/data/real-interface.json": "1c7780989f20d9e705c205a0f2d8d0017ea3824fdf0cef6c91af7b11e933af6d",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "README.md": "fa75f0208defdfea395b505b3668709774569e1b397d6ca41c9b25a6167eb433"
+  },
+  "scope": "Adjacent pages of a single native structure query, with generation and source checks, explicit range and visible count, and atomic failure handling.",
+  "control": {
+    "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "nativeQuery": "MolSysMT baker_hubbard / nitrogen_oxygen, structure 0, between the two proteins in the declared prepared 1BRS model",
+    "total": 16,
+    "limit": 2,
+    "pages": [
+      {
+        "offset": 0,
+        "nextOffset": 2,
+        "occurrenceIds": [
+          0,
+          1
+        ],
+        "parents": 3,
+        "declaredAtoms": 48
+      },
+      {
+        "offset": 2,
+        "nextOffset": 4,
+        "occurrenceIds": [
+          2,
+          3
+        ],
+        "parents": 3,
+        "declaredAtoms": 51
+      },
+      {
+        "offset": 4,
+        "nextOffset": 6,
+        "occurrenceIds": [
+          4,
+          5
+        ],
+        "parents": 4,
+        "declaredAtoms": 66
+      },
+      {
+        "offset": 6,
+        "nextOffset": 8,
+        "occurrenceIds": [
+          6,
+          7
+        ],
+        "parents": 3,
+        "declaredAtoms": 43
+      },
+      {
+        "offset": 8,
+        "nextOffset": 10,
+        "occurrenceIds": [
+          8,
+          9
+        ],
+        "parents": 2,
+        "declaredAtoms": 36
+      },
+      {
+        "offset": 10,
+        "nextOffset": 12,
+        "occurrenceIds": [
+          10,
+          11
+        ],
+        "parents": 2,
+        "declaredAtoms": 36
+      },
+      {
+        "offset": 12,
+        "nextOffset": 14,
+        "occurrenceIds": [
+          12,
+          13
+        ],
+        "parents": 4,
+        "declaredAtoms": 62
+      },
+      {
+        "offset": 14,
+        "nextOffset": null,
+        "occurrenceIds": [
+          14,
+          15
+        ],
+        "parents": 4,
+        "declaredAtoms": 65
+      }
+    ],
+    "retainedDetail": "Source summaries with unavailable chemical detail under the existing provisional declaration.",
+    "previousReceiving": "devguide/evidence/real_interface_20261124.json"
+  },
+  "nativeProvider": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "toolchain": {
+    "environment": "MolI_dev@3.14",
+    "node": "24.22.3",
+    "declaredNodePin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "dependencyInstall": "npm ci --offline --ignore-scripts from a task-owned copy of the existing cache"
+  },
+  "checks": {
+    "core": {
+      "command": "npm run check",
+      "nodeTests": 88,
+      "internalTests": 6,
+      "documents": 50,
+      "reportIndexes": "current"
+    },
+    "native": {
+      "command": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py devtools/molsysmt_adapter/tests/test_real_interface.py",
+      "tests": 7,
+      "warnings": 1,
+      "scope": "Fresh full native query, geometry and quantities, source-byte refusal, prior projection round trips and opaque records."
+    },
+    "browser": {
+      "selector": "tests/browser/interactions.browser.mjs",
+      "runtime": "158.0.8127.36",
+      "tests": 29,
+      "scope": "Full forward and reverse clicks, filter counts, snapshot reopen, missing or foreign page failure and stale generation refusal with retained state."
+    },
+    "nativeChemicalOracle": {
+      "scope": "Composed DOM fragment bonds/coordinates received by native RDKit; no interaction detector revalidation",
+      "receivedFragments": 130,
+      "presentations": [
+        "baseline",
+        "pinned",
+        "restored",
+        "reopened",
+        "filtered"
+      ]
+    },
+    "qt": {
+      "checks": 65,
+      "sources": 8,
+      "hostHead": "4f09ee0b9a736cae79fff64bb3cd17101c6d5e47",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "ownedProcessesTerminated": true,
+      "siteManifestSha256": "f136e7d04d83fc428bddfee56da2adb4793795b9db462081874b627a41170ba2",
+      "scope": "Qt development gallery using actual next clicks and first/last bounds, role and filter interactions, snapshots and disposal."
+    },
+    "installedPackage": {
+      "files": 51,
+      "integrity": "sha512-lowlgtaQMawy5PXu7Oycwnkp/5YolHMIP0XuQzacVYEqEg2S5Cnbq4Jx58T04IJiF8O5q3ZSOq4YmLCb9ZYbfA==",
+      "scope": "Offline npm consumer and declarations"
+    },
+    "conda": {
+      "files": 51,
+      "scope": "Proposed prefix layout, imports and relocation"
+    },
+    "ruff": {
+      "check": "passed",
+      "format": "92 files already formatted"
+    }
+  },
+  "resources": {
+    "preflight": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "availableMemory": "MemAvailable:   52351112 kB",
+      "memoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16957048\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16641440",
+      "scratchFreeBytes": 22911606784,
+      "limits": "Serial finite local jobs, one CPU, native and UV/V8 pools sized to one, Node heap 512 MiB, 180 s timeout with 5 s termination grace. Estimate under 1 GiB for Node/Python and under 1.5 GiB for browser/Qt family, under 200 MiB scratch. No reservation or task cgroup/family memory limit. Monitor memory and stop owned work at adverse pressure.",
+      "policies": {
+        "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+        "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+        "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+      }
+    },
+    "measured": {
+      "check": {
+        "elapsed": "0:37.26",
+        "maxResidentKiB": 317080,
+        "exitCode": 0
+      },
+      "browser": {
+        "elapsed": "0:44.67",
+        "maxResidentKiB": 280168,
+        "exitCode": 0
+      },
+      "qt": {
+        "elapsed": "0:16.98",
+        "maxResidentKiB": 487740,
+        "exitCode": 0
+      },
+      "native-final": {
+        "elapsed": "0:08.61",
+        "maxResidentKiB": 262316,
+        "exitCode": 0
+      },
+      "package": {
+        "elapsed": "0:12.13",
+        "maxResidentKiB": 320216,
+        "exitCode": 0
+      },
+      "conda": {
+        "elapsed": "0:06.94",
+        "maxResidentKiB": 319856,
+        "exitCode": 0
+      }
+    },
+    "measurementScope": "GNU time reports the process/child high-water RSS and does not enforce simultaneous family limits.",
+    "finalMemoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16957141\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16641533"
+  },
+  "remaining": [
+    "Live provider transport belongs to the host. The gallery uses a finite corpus of actual MolSysMT pages.",
+    "Owner-managed chemistry and fragments remain with MolSysMT #662.",
+    "Actual complex Card/Deck, current-model 2D/3D, broader scientific and researcher acceptance.",
+    "Public package and actual Conda archive qualification."
+  ],
+  "delivery": "The containing commit identifies the verified Forgejo source. Hosted GitHub workflow execution remains paused."
+}

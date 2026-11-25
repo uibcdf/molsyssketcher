@@ -1,7 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
 import type { Point, Rect } from "./geometry.js";
-import { snapshotJson } from "./json.js";
+import { sameJson, snapshotJson } from "./json.js";
 
 /** Absolute panel top-left in nonphysical drawing units, never atom coordinates. */
 export type InteractionDiagramPin =
@@ -111,15 +111,7 @@ export function sameDiagramLayoutContext(
           : { parentIndex: p.parentIndex, summary: p.summary },
       ),
   });
-  const canonical = (v: unknown): string =>
-    JSON.stringify(v, (_, item: unknown) =>
-      item && typeof item === "object" && !Array.isArray(item)
-        ? Object.fromEntries(
-            Object.entries(item).sort(([x], [y]) => x.localeCompare(y)),
-          )
-        : item,
-    );
-  return canonical(scope(a)) === canonical(scope(b));
+  return sameJson(scope(a), scope(b));
 }
 
 export function panelsOverlap(a: Rect, b: Rect, gap = 0): boolean {

@@ -122,6 +122,10 @@ native pages from a declared prepared protein-interface control. MolSysMT comput
 the observations; missing chemical detail remains explicit. Full complex chemistry,
 scientific/researcher and actual consumer acceptance remain pending.
 
+The interaction gallery can traverse the eight pages of the barnase–barstar
+control and shows its loaded range alongside the native total and visible count.
+See the [pagination profile](devguide/INTERACTION_PAGINATION_PROFILE.md).
+
 Both SVG surfaces now share bounded camera input; Interaction View supports
 pan/zoom/fit with exact native picking and viewport-aware export. The
 [navigation profile](devguide/INTERACTION_NAVIGATION_PROFILE.md) records current

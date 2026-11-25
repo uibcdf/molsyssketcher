@@ -201,3 +201,8 @@ chemistry-ready source/fragment proposal. All native interactions remain provide
 calculations. Missing chemistry and the provisional control's limits are in
 [the profile](REAL_INTERFACE_PROFILE.md); scientific/researcher and actual complex
 consumer acceptance remain pending. Historical recovery states are unchanged.
+
+[Interaction pagination #19](https://git.uibcdf.org/MolI/molsyssketcher/issues/19)
+owns adjacent-page navigation for the same native query. The
+[pagination profile](INTERACTION_PAGINATION_PROFILE.md) records the eight-window
+barnase–barstar control and the host boundary.
