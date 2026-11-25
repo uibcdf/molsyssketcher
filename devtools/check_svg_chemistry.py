@@ -6,10 +6,10 @@ wedge polarity/origin come from DOM primitives, never depiction style/from tags.
 RDKit alone interprets the reconstructed graph and its nonphysical 2D geometry.
 """
 
+import argparse
 import copy
 import json
 import math
-import sys
 from pathlib import Path
 
 from rdkit import Chem, rdBase
@@ -142,5 +142,21 @@ def verify(path):
     )
 
 
+def verify_reading(path):
+    drawings = json.loads(Path(path).read_text())
+    expected = {"charged-branches", "polyphosphate", "hydroxy-ring", "wedge"}
+    assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
+    results = []
+    for item in drawings:
+        result = reconstruct(item)
+        assert result == item["referenceSmiles"], (item["id"], result, item["referenceSmiles"])
+        results.append({"id": item["id"], "bonds": len(item["bonds"]), "isomericSmiles": result})
+    print(json.dumps({"rdkit": rdBase.rdkitVersion, "received": results}, indent=2))
+
+
 if __name__ == "__main__":
-    verify(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("drawings", type=Path)
+    parser.add_argument("--reading", action="store_true", help="receive the molecular reading corpus")
+    args = parser.parse_args()
+    (verify_reading if args.reading else verify)(args.drawings)

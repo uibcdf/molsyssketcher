@@ -98,6 +98,12 @@ Independent installation receives both Chromium and Qt examples from its
 manifest-checked prefix. The molecular browser selector is
 `devtools/receive-molecular-example-browser.mjs`. [Recipe evidence](evidence/conda_recipe_20261124.json)
 
+The typography and molecular reading selector is
+`devtools/receive-molecular-reading.mjs`, exercised in both Chromium and Sabueso
+Qt with inputs from `python -m devtools.rdkit_adapter.reading`. The selector
+records computed AX nodes, live-region status, host event delivery, measured
+label bounds and native drawing captures. [Molecular reading profile](MOLECULAR_SVG_PROFILE.md#molecular-inspection-and-host-events)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

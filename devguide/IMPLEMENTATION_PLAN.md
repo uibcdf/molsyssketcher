@@ -18,6 +18,10 @@ P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
 I3.3 and I3.6 receive native frame comparison and revision-bound history.
 I3.2 receives exact single-frame navigation and awaits the aggregate owner contract.
+P2.3, P3.1 and P3.4 receive opt-in measured label fitting, exact molecular
+inspection and scoped interaction subscriptions in Chromium and Sabueso Qt.
+[Forgejo #26](https://git.uibcdf.org/MolI/molsyssketcher/issues/26) records the
+native crowding controls. Joint spoken screen-reader receiving remains P5.1.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -47,7 +51,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 12 done, 42 partial and 15 todo**. Five completed steps
+There are **69 microsteps: 15 done, 39 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -108,7 +112,7 @@ molecular/analysis contexts can be composed without implicit identity changes.
 | --- | --- | --- |
 | P2.1 | partial | Own immutable molecular primitives, measured label masks, positive fit transforms and semantic hits execute in Chromium; first native interaction-fragment composition is received; broader scene/grammar receiving remains pending |
 | P2.2 | partial | Twelve real RDKit drawings, native reconstruction from DOM strokes/wedges, tetrahedral/E/Z pairs and axis/endpoint controls pass; broader chemical matrix/scientific review remains pending |
-| P2.3 | partial | Actual generic sans-serif glyph bounds at multiple viewport sizes, light/dark galleries and label hits pass; custom fonts and crowded-structure acceptance remain pending |
+| P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | partial | Molecular bounded pan/zoom/fit/resize, current-viewport contextual SVG export, coherent replacement and owned disposal execute in Chromium; complete two-view/host receiving remains pending |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |
 
@@ -119,10 +123,10 @@ P2.5 does not deliver the production editor.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P3.1 | partial | Read-only pointer/keyboard selection, hover and current-selection inspection retain exact source/context and semantic/display maps. The layer gallery shows exact selected atom values. Full inspection, accessibility and broader scientific source receiving remain pending |
+| P3.1 | done | Read-only focus, selection and inspection expose exact semantic/depiction correspondence, original source, isotope, charge, directed stereo origin and present or missing atom-layer values. Chromium and Qt receive computed accessible descriptions and a host live region |
 | P3.2 | done | Molecular SVG receives atom-anchored halos, measured labels, directed arrows and bounded regions. Independent annotation and scientific layers preserve chemical picking, selection and camera under Chromium and Qt receiving |
 | P3.3 | done | Typed atom layers bind exact depiction, atom/index and result references to categorical or calibrated linear scales, explicit units, legends, opaque records and missing reasons. RDKit/PyUnitWizard provide the calibrated data. Both primary views receive the shared rendering and export contract under [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24) |
-| P3.4 | partial | Bounded selection/hover subscriptions, independent molecular instances, reentry, unsubscription, retired DOM events, gesture/resize ownership and disposal have browser controls; full layer/interaction callbacks remain pending |
+| P3.4 | done | Immutable scene, focus, selection, hover, layer and annotation events carry exact live scope. Reentry, unsubscription, replacement, disposal and independent instances receive focused Chromium and Qt controls alongside the existing selection/hover API |
 
 Gate: a host can explore an admitted molecule and a meaningful scientific layer
 without modifying its original declaration.
@@ -216,7 +220,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
+| P5.1 | partial | Both SVG roots expose keyboard focus in Chromium's computed accessibility tree. Molecular chemical inspection and a host live region also receive Qt AX controls. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns spoken screen-reader and joint human receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
 | P5.2 | partial | Molecular, interaction and combined controls measure trusted click through the first captured changed compositor frame and sample renderer heap/DOM counters after repeated view disposal. A further Qt control shows between-launch dense replacement variation beyond the proposed p95. A defined load profile, accepted budgets, physical-display and longer native/host memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |

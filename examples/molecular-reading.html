@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Read a prepared molecule</title>
+  <style>
+    @font-face {
+      font-family: "MolSys Reading Serif";
+      src: local("DejaVu Serif");
+    }
+    body {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 22px;
+      background: #eef4f5;
+      color: #162c36;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    select,
+    button {
+      font: inherit;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    article {
+      min-width: 0;
+      padding: 16px;
+      background: white;
+      border: 1px solid #bbced4;
+      border-radius: 10px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    .mount {
+      height: 450px;
+    }
+    output {
+      display: block;
+    }
+    .announcement {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .mount {
+        height: 320px;
+      }
+    }
+  </style>
+  <h1>Read a prepared molecule</h1>
+  <label
+    >Molecule
+    <select id="molecule"></select
+  ></label>
+  <main>
+    <article>
+      <h2>Depiction</h2>
+      <div class="mount" id="drawing"></div>
+      <p id="label-status"></p>
+    </article>
+    <article>
+      <h2>Inspection</h2>
+      <p id="selection">Choose an atom or bond.</p>
+      <details>
+        <summary>Retained source and context</summary>
+        <pre id="source"></pre>
+      </details>
+      <output
+        class="announcement"
+        id="announcement"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></output>
+    </article>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</html>

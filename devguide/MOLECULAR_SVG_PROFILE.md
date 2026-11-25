@@ -37,12 +37,13 @@ view.dispose();
 Here `container`, `preparedDocument`, `inspect` and `saveFigure` belong to the
 host. The view creates only its measurement probe and one SVG root; it preserves
 host siblings. Instances have independent documents, masks, listeners, selection
-and disposal. Each host supplies an instance identity. Selection and hover each
-allow at most 32 subscriptions; unsubscription and disposal remove owned listeners.
+and disposal. Each host supplies an instance identity. Selection, hover and
+interaction each allow at most 32 subscriptions. Unsubscription and disposal
+remove owned listeners.
 The view also owns and disconnects its viewport resize observer.
 
-`state` separates accepted document/scene, operation status, selection, hover
-and immutable viewport camera.
+`state` separates accepted document/scene, operation status, selection, hover,
+focus and immutable viewport camera.
 `replace` reports accepted, failed, superseded or disposed. It inherits one
 running/one newest queued preparation and retires stale intent. A document,
 measured scene and detached SVG are prepared before publishing the accepted
@@ -120,12 +121,12 @@ quantity conversion or new Python runtime dependency.
 | Coordinates | Normalize median bond length to 48 scene units; convert declared y-up to screen y-down once | Drawing units are nonphysical; no physical projection or reflection control |
 | Bond strokes | Single, symmetric double, triple, solid directed triangle, eight widening hatches, wavy polyline | No ring perception or inner-ring offset policy; triple/wavy have geometric controls only |
 | Stereo | Explicit wedge origin is independent of tuple order; native tetrahedral/E/Z controls preserve meaning | No CIP/stereo perception in the web core; broader stereo profiles remain refused by the provider |
-| Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs | Other labels stay literal text; no chemical text parser, abbreviation expansion or collision solver |
-| Typography | Actual browser SVG `getBBox`, fixed generic sans-serif, regular weight, geometric precision, bounded cache | No bundled/downloaded fonts, custom typography, font embedding or cross-platform font equivalence |
-| Masks/hits | Label masks and painted bond strokes share scene geometry; six CSS-pixel slop stays constant under uniform camera zoom | External shear/stretch uses a conservative stroke bound; dense/crowded chemistry still needs an accepted policy |
+| Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs. Opt-in fitting repositions supported H groups and reduces size in bounded steps | Other labels stay literal text. Broader abbreviation and dense-structure policies remain pending |
+| Typography | Actual browser SVG `getBBox` using generic sans-serif or one loaded host face, regular weight, geometric precision and a bounded measurement cache | Embedding and cross-platform font equivalence remain outside this profile |
+| Masks/hits | Label masks and painted bond strokes share measured scene geometry; six CSS-pixel slop stays constant under uniform camera zoom | External shear/stretch uses a conservative stroke bound. Remaining overlaps are reported |
 | Themes | Light/dark, monochrome chemical strokes and labels, separate selection/focus overlays and fixed scientific category colors | Full palette accessibility and calibrated continuous scales remain pending |
-| Exploration | Pointer selection/hover, bounded pan/zoom/fit, keyboard navigation, exact contextual events and the first atom-anchored scientific layer | Pinch, multiselection, full accessible inspection, broader scientific marks and human usability receiving remain pending |
-| Export | Own SVG primitives/text with exact context, provider/options, coverage, theme, camera/viewBox and nonphysical-coordinate record | Selection/focus/hover and original input text are excluded; generic fonts are not embedded; chemical export is separate |
+| Exploration | Pointer and keyboard inspection, bounded camera, scoped callbacks and exact scientific layer inspection including missing rows | Pinch, multiselection, broader scientific marks and human accessibility receiving remain pending |
+| Export | Own SVG primitives/text with exact context, provider/options, coverage, theme, font policy, camera/viewBox and nonphysical-coordinate record | The recipient supplies the declared face. Chemical export is separate |
 
 The scene admits at most 256 atoms and 512 bonds; labels have at most 128 UTF-16
 code units and font size is 10–32 scene units (default 18). Raw coordinates are
@@ -158,6 +159,68 @@ and programmatic selection now expose the same eight public fields. The host
 owns its Card/source/reading identity and navigation; no CCD atom-name or 3D map
 is inferred. The [BTS handoff](SABUESO_HANDOFF.md) receives this boundary in a
 retained-source example, including one current Qt profile.
+
+## Molecular inspection and host events
+
+`view.describeSelection(pick)` applies the exact `inspectSelection` checks and
+describes the target with its stable atom or bond ID. Atom descriptions retain
+element, isotope, formal charge and hydrogen count. Bond descriptions include
+the style and the directed wedge's semantic origin. When a scientific layer is
+active, atom inspection has a `measurement` with the field, result reference,
+unit and exact present or missing row. Description text uses the formatted
+owner value or explicit missing reason. The SVG exposes separate focus and
+selection descriptions in its computed accessibility tree. The example connects
+selection to a host-owned polite live region and shows the retained source and
+exact inspection in adjacent panels.
+
+`view.subscribeInteraction(listener)` delivers immutable `MolecularInteractionEvent`
+values. `scene` carries the accepted snapshot. `focus`, `selection` and `hover`
+carry an exact pick or null. `atom-layer` and `annotations` carry their active
+value or null. Each event carries `instanceId`, `documentId` and `sceneGeneration`.
+Use the scene event to refresh dependents on successful replacement, which
+resets transient targets and presentation layers. Changes deliver synchronously
+after publication. Legacy selection and hover callbacks run first. Unsubscribed
+listeners, disposed views, superseded same-kind changes and retired replacement
+intent stop outdated delivery. The host owns its panels, cross-view maps and
+lifetime of subscriptions.
+
+### Host fonts and dense labels
+
+The default face is generic sans-serif. `fontFamily` optionally names one CSS
+face registered by the host with `@font-face`. Await `view.ready` and handle
+font-loading failure before staging the view. The browser loads the declared
+normal-weight face and measures the actual glyph runs. Rendered text and masks
+use those same runs and sizes. The exported SVG declares the resolved font
+policy. The examples use a local DejaVu Serif face under a host alias.
+
+`labelLayout: 'fit'` first measures the requested size and counts overlapping
+glyph pairs belonging to different atoms. It can flip supported hydrogen groups
+in one deterministic traversal, then tries 85%, 70%, 55% and a 10-unit floor.
+It keeps the largest size that attains the lowest received overlap count and
+stops at zero. The scene records the requested size, effective size and overlap
+counts, and residual overlaps yield an accessible warning. Prepared coordinates,
+chemical data and all label text stay intact. The default reports overlaps at
+the requested size.
+
+The staged native example received actual keyboard input, computed AX trees,
+live-region properties, host event delivery and measured bounding boxes in
+Chromium and Sabueso Qt. RDKit reconstructed the fully supplied fragments from
+their rendered bond primitives. Spoken output, general font portability and
+broader research usability remain joint acceptance work.
+
+```bash
+npm run build
+reading_work=$(mktemp -d)
+python -m devtools.rdkit_adapter.reading "$reading_work/inputs.json"
+node devtools/stage-molecular-reading.mjs "$reading_work/site" "$reading_work/inputs.json"
+node devtools/receive-molecular-reading.mjs chromium "$reading_work/site" "$reading_work/chromium"
+node devtools/receive-molecular-reading.mjs qt "$reading_work/site" "$reading_work/qt" "$sabueso_checkout"
+python devtools/check_svg_chemistry.py --reading "$reading_work/chromium/drawings.json"
+python devtools/check_svg_chemistry.py --reading "$reading_work/qt/drawings.json"
+```
+
+[Evidence](evidence/molecular_reading_20261125.json) ·
+[Forgejo #26](https://git.uibcdf.org/MolI/molsyssketcher/issues/26)
 
 ## Scientific atom layer
 

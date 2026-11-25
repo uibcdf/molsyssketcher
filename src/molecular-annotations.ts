@@ -122,7 +122,7 @@ export function showMolecularAnnotations(
         y: y + 3 - textBox.y,
         fill: colors.foreground,
       });
-      textStyle(text, fontSize);
+      textStyle(text, fontSize, scene.font.family);
       text.textContent = mark.text;
       node.append(
         line(p, { x: x + width / 2, y: y < p.y ? y + height : y }),

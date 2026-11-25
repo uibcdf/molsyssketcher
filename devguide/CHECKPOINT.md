@@ -172,21 +172,22 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 12 done, 42 partial and 15 todo**. P3.2, P3.3
-and I4.1 receive annotations and a shared calibrated layer in both views. P5.1 has
-bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
+The ledger has **69 microsteps: 15 done, 39 partial and 15 todo**. P2.3, P3.1
+and P3.4 receive measured label fitting, exact inspection and scoped events.
+P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
+views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
 captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, the bounded P2.5
-experiment, P3.2/P3.3, I3.3/I3.6 and I4.1.
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P2.3, the bounded P2.5
+experiment, P3.1/P3.2/P3.3/P3.4, I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, exact mapped inspection, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Crowded chemistry, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
+| Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
 | Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, scoped comparable layers on prepared participants, atomic view lifecycle and export with coordinated routing | Residual crossings/internal leaders, dense policy, broader domain profiles, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
@@ -196,6 +197,30 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Molecular reading, typography and host events — 2026-11-25
+
+The molecular view exposes exact provider/source inspection and separate focus
+and selection descriptions. Host panels receive immutable scene, focus,
+selection, hover, scientific-layer and annotation notifications. The staged
+BTS inspector demonstrates keyboard input and a polite live region with the
+actual RDKit/PyUnitWizard atomic mass, exact selected atom, and an explicit
+missing-row control. Isotope, charge and directed stereo origin use the accepted
+semantic/depiction correspondence.
+
+Headless Chromium passed 13 focused controls and the Sabueso Qt development
+host passed 19 checks including its application boundary. Both measured the
+same host-registered DejaVu Serif face. At a requested 32 scene units, fitting
+removed 11 overlapping glyph pairs from charged branches and one from
+polyphosphate, using 22.4 scene units. The hydroxylated ring kept 32. A synthetic
+overlap that cannot be resolved retains a visible and accessible warning.
+Native RDKit reconstructed eight DOM drawings with 76 bonds and matched the
+source isomeric SMILES in each, including the directed wedge. Those controls
+received compiled source assets. Spoken screen-reader output and human review
+remain open under the joint [accessibility issue #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22).
+[Profile](MOLECULAR_SVG_PROFILE.md#molecular-inspection-and-host-events) ·
+[Evidence](evidence/molecular_reading_20261125.json) ·
+[Forgejo #26](https://git.uibcdf.org/MolI/molsyssketcher/issues/26)
 
 ## Molecular View reference atomic-mass layer — 2026-11-25
 

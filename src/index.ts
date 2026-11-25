@@ -41,6 +41,8 @@ export type {
   MolecularSvgViewOptions,
   AcceptedMolecularView,
   MolecularSelectionInspection,
+  MolecularAtomMeasurement,
+  MolecularInteractionEvent,
   ViewReplacementResult,
 } from "./view.js";
 export type { Point, Rect, AffineTransform } from "./geometry.js";

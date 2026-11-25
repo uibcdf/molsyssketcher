@@ -12,7 +12,7 @@ import {
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
-import type { MolecularScene, ScenePick, Theme } from "./scene.js";
+import type { MolecularScene, SceneOptions, ScenePick } from "./scene.js";
 import {
   createBrowserTextMeasurer,
   renderMolecularSvg,
@@ -25,6 +25,7 @@ import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type {
   PreparedMolecule,
   MolecularAtomLayer,
+  MolecularAtomLayerRow,
   MolecularAnnotations,
   SemanticAtom,
   SemanticBond,
@@ -36,15 +37,18 @@ import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
 
-export interface MolecularSvgViewOptions {
-  readonly instanceId: string;
-  readonly theme?: Theme;
-  readonly fontSize?: number;
-}
+export type MolecularSvgViewOptions = Omit<SceneOptions, "generation">;
 export interface AcceptedMolecularView {
   readonly document: PreparedMolecule;
   readonly documentGeneration: number;
   readonly scene: MolecularScene;
+}
+export interface MolecularAtomMeasurement {
+  readonly label: string;
+  readonly result: MolecularAtomLayer["result"];
+  readonly field: string;
+  readonly unit: string;
+  readonly row: MolecularAtomLayerRow;
 }
 /** Current prepared-graph correspondence and original declaration, not a 3D map. */
 export type MolecularSelectionInspection = {
@@ -57,6 +61,7 @@ export type MolecularSelectionInspection = {
       readonly kind: "atom";
       readonly semantic: SemanticAtom;
       readonly depiction: DepictionAtom;
+      readonly measurement?: MolecularAtomMeasurement;
     }
   | {
       readonly kind: "bond";
@@ -64,6 +69,23 @@ export type MolecularSelectionInspection = {
       readonly depiction: DepictionBond;
     }
 );
+type MolecularInteractionChange =
+  | {
+      readonly kind: "selection" | "hover" | "focus";
+      readonly pick: ScenePick | null;
+    }
+  | { readonly kind: "scene"; readonly accepted: AcceptedMolecularView }
+  | { readonly kind: "atom-layer"; readonly layer: MolecularAtomLayer | null }
+  | {
+      readonly kind: "annotations";
+      readonly annotations: MolecularAnnotations | null;
+    };
+
+export type MolecularInteractionEvent = MolecularInteractionChange & {
+  readonly instanceId: string;
+  readonly documentId: string;
+  readonly sceneGeneration: number;
+};
 export type ViewReplacementResult =
   | {
       readonly status: "accepted";
@@ -84,6 +106,12 @@ export class MolecularSvgView {
   readonly #controller: DocumentController<PreparedMolecule>;
   readonly #listeners = new Set<(pick: ScenePick | null) => void>();
   readonly #hoverListeners = new Set<(pick: ScenePick | null) => void>();
+  readonly #interactionListeners = new Set<
+    (event: MolecularInteractionEvent) => void
+  >();
+  readonly #eventVersions: Partial<
+    Record<MolecularInteractionEvent["kind"], number>
+  > = {};
   #candidate: {
     requestId: number;
     scene: MolecularScene;
@@ -96,7 +124,7 @@ export class MolecularSvgView {
   #selection: ScenePick | null = null;
   #hover: ScenePick | null = null;
   #navigation: SvgNavigation | null = null;
-  #focus = -1;
+  #focus: ScenePick | null = null;
   #intent = 0;
   #disposed = false;
   #viewport: { width: number; height: number } | null = null;
@@ -119,18 +147,25 @@ export class MolecularSvgView {
         "unsupported-feature",
         "This browser lacks viewport resize observation.",
       );
-    this.#measurer = createBrowserTextMeasurer(container.ownerDocument);
+    this.#measurer = createBrowserTextMeasurer(
+      container.ownerDocument,
+      this.#options.fontFamily,
+    );
     this.ready = this.#measurer.ready;
     this.#controller = createMolecularController({
       instanceId: options.instanceId,
       prepare: async (input, context) => {
         await this.ready;
+        const document = prepareSuppliedMolecule(input);
+        if (this.#measurer.loadText)
+          await this.#measurer.loadText(
+            document.depiction.atoms.map(({ label }) => label).join(""),
+          );
         if (context.signal.aborted || this.#disposed)
           throw new SketcherError(
             "disposed",
             "The drawing preparation has retired.",
           );
-        const document = prepareSuppliedMolecule(input);
         const scene = buildMolecularScene(document, this.#measurer.measure, {
           ...this.#options,
           generation: context.requestId,
@@ -155,6 +190,7 @@ export class MolecularSvgView {
       atomLayer: this.#atomLayer,
       annotations: this.#annotations,
       hover: this.#hover,
+      focus: this.#focus,
       viewport: this.#navigation?.state ?? null,
     });
   }
@@ -217,7 +253,27 @@ export class MolecularSvgView {
         (a) => a.id === input.displayId && a.atomId === input.semanticId,
       );
       if (!semantic || !depiction) return fail();
-      return Object.freeze({ ...base, kind: "atom", semantic, depiction });
+      const layer = this.#atomLayer;
+      const row = layer?.atoms.find(
+        ({ displayId }) => displayId === depiction.id,
+      );
+      const measurement =
+        row && layer
+          ? Object.freeze({
+              label: layer.label,
+              result: layer.result,
+              field: layer.quantity.field,
+              unit: layer.quantity.unit,
+              row,
+            })
+          : undefined;
+      return Object.freeze({
+        ...base,
+        kind: "atom",
+        semantic,
+        depiction,
+        ...(measurement && { measurement }),
+      });
     }
     const semantic = document.bonds.find((b) => b.id === input.semanticId);
     const depiction = document.depiction.bonds.find(
@@ -225,6 +281,35 @@ export class MolecularSvgView {
     );
     if (!semantic || !depiction) return fail();
     return Object.freeze({ ...base, kind: "bond", semantic, depiction });
+  }
+
+  /** Describe the exact current target using prepared attributes and presentation data. */
+  describeSelection(selection: ScenePick): string {
+    const info = this.inspectSelection(selection);
+    if (info.kind === "bond") {
+      const style = info.depiction.style.replace("-", " ");
+      const origin = this.#accepted!.document.depiction.atoms.find(
+        ({ id }) => id === info.depiction.from,
+      )?.atomId;
+      return (
+        `bond ${info.semantic.id}, ${style}, between ${info.semantic.atoms.join(" and ")}` +
+        (origin ? `, directed from ${origin}` : "")
+      );
+    }
+    const atom = info.semantic;
+    let label = `atom ${atom.id}, ${atom.element}`;
+    if (atom.isotope !== null) label += `, isotope ${atom.isotope}`;
+    if (atom.formalCharge) label += `, formal charge ${atom.formalCharge}`;
+    if (atom.hydrogenCount !== null)
+      label += `, ${atom.hydrogenCount} attached hydrogens`;
+    if (info.measurement) {
+      const { label: quantity, row, unit } = info.measurement;
+      label +=
+        row.status === "present"
+          ? `, ${quantity} ${row.formattedValue} ${unit}`
+          : `, ${quantity} unavailable. ${row.reason}`;
+    }
+    return label;
   }
 
   async replace(input: unknown): Promise<ViewReplacementResult> {
@@ -271,11 +356,13 @@ export class MolecularSvgView {
       this.#atomLayer = null;
       this.#annotations = null;
       this.#selection = null;
-      this.#focus = -1;
+      this.#focus = null;
       this.#navigation = navigation;
       this.#wire(this.#svg, true);
       this.#operation = Object.freeze({ status: "accepted", error: null });
       this.#setHover(null);
+      if (!this.#disposed && intent === this.#intent)
+        this.#emitInteraction({ kind: "scene", accepted: this.#accepted! });
       if (this.#disposed)
         return Object.freeze({
           status: "disposed",
@@ -302,20 +389,7 @@ export class MolecularSvgView {
   }
 
   subscribeSelection(listener: (pick: ScenePick | null) => void): () => void {
-    if (this.#disposed)
-      throw new SketcherError("disposed", "The view has been disposed.");
-    if (typeof listener !== "function")
-      throw new SketcherError(
-        "invalid-input",
-        "A selection listener must be a function.",
-      );
-    if (this.#listeners.size >= 32)
-      throw new SketcherError(
-        "input-limit",
-        "The initial view supports at most 32 selection subscriptions.",
-      );
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
+    return this.#subscribe(this.#listeners, listener);
   }
 
   resize(width: number, height: number): void {
@@ -334,20 +408,33 @@ export class MolecularSvgView {
   }
 
   subscribeHover(listener: (pick: ScenePick | null) => void): () => void {
+    return this.#subscribe(this.#hoverListeners, listener);
+  }
+
+  subscribeInteraction(
+    listener: (event: MolecularInteractionEvent) => void,
+  ): () => void {
+    return this.#subscribe(this.#interactionListeners, listener);
+  }
+
+  #subscribe<T>(
+    listeners: Set<(event: T) => void>,
+    listener: (event: T) => void,
+  ): () => void {
     if (this.#disposed)
       throw new SketcherError("disposed", "The view has been disposed.");
     if (typeof listener !== "function")
       throw new SketcherError(
         "invalid-input",
-        "A hover listener must be a function.",
+        "An interaction listener must be a function.",
       );
-    if (this.#hoverListeners.size >= 32)
+    if (listeners.size >= 32)
       throw new SketcherError(
         "input-limit",
-        "The view supports at most 32 hover subscriptions.",
+        "The view supports at most 32 subscriptions per channel.",
       );
-    this.#hoverListeners.add(listener);
-    return () => this.#hoverListeners.delete(listener);
+    listeners.add(listener);
+    return () => listeners.delete(listener);
   }
 
   /** Host-controlled exploration selection; never infer a target across scenes. */
@@ -434,6 +521,8 @@ export class MolecularSvgView {
       input === null ? null : prepareMolecularAtomLayer(input, document);
     showMolecularAtomLayer(svg, scene, layer);
     this.#atomLayer = layer;
+    this.#syncAccessibility();
+    this.#emitInteraction({ kind: "atom-layer", layer });
   }
 
   /** Replace host annotation marks on the exact current molecular scene. */
@@ -448,6 +537,7 @@ export class MolecularSvgView {
       input === null ? null : prepareMolecularAnnotations(input, document);
     showMolecularAnnotations(svg, scene, annotations, this.#measurer.measure);
     this.#annotations = annotations;
+    this.#emitInteraction({ kind: "annotations", annotations });
   }
 
   #presentationTarget(expectedSceneGeneration: number) {
@@ -527,17 +617,67 @@ export class MolecularSvgView {
     this.#candidate = null;
     this.#selection = null;
     this.#hover = null;
+    this.#focus = null;
     this.#listeners.clear();
     this.#hoverListeners.clear();
+    this.#interactionListeners.clear();
     this.#operation = Object.freeze({ status: "disposed", error: null });
   }
 
   #select(pick: ScenePick | null): void {
     this.#selection = pick;
     this.#drawIndicator(pick, "selection");
-    for (const listener of [...this.#listeners]) {
-      if (this.#disposed) break;
-      listener(pick);
+    this.#syncAccessibility();
+    this.#emitInteraction({ kind: "selection", pick });
+  }
+
+  #setFocus(pick: ScenePick | null): void {
+    if (this.#focus === pick) return;
+    this.#focus = pick;
+    this.#drawIndicator(pick, "focus");
+    this.#syncAccessibility();
+    this.#emitInteraction({ kind: "focus", pick });
+  }
+
+  #syncAccessibility(): void {
+    if (!this.#svg) return;
+    setSvgKeyboardTarget(
+      this.#svg,
+      this.#focus && this.describeSelection(this.#focus),
+      this.#selection && this.describeSelection(this.#selection),
+    );
+  }
+
+  #emitInteraction(change: MolecularInteractionChange): void {
+    const accepted = this.#accepted;
+    if (!accepted || this.#disposed) return;
+    const { kind } = change,
+      intent = this.#intent;
+    const version = (this.#eventVersions[kind] ?? 0) + 1;
+    this.#eventVersions[kind] = version;
+    const observers = [...this.#interactionListeners];
+    const current = () =>
+      !this.#disposed &&
+      this.#accepted === accepted &&
+      this.#intent === intent &&
+      this.#eventVersions[kind] === version;
+    if (kind === "selection" || kind === "hover") {
+      const listeners =
+        kind === "selection" ? this.#listeners : this.#hoverListeners;
+      for (const listener of [...listeners]) {
+        if (!current()) return;
+        if (listeners.has(listener)) listener(change.pick);
+      }
+    }
+    const event = Object.freeze({
+      ...change,
+      instanceId: accepted.scene.instanceId,
+      documentId: accepted.scene.documentId,
+      sceneGeneration: accepted.scene.generation,
+    });
+    for (const listener of observers) {
+      if (!current()) return;
+      if (this.#interactionListeners.has(listener)) listener(event);
     }
   }
 
@@ -619,10 +759,7 @@ export class MolecularSvgView {
         : pick
           ? "pointer"
           : "grab";
-    for (const listener of [...this.#hoverListeners]) {
-      if (this.#disposed || this.#hover !== pick) break;
-      if (this.#hoverListeners.has(listener)) listener(pick);
-    }
+    this.#emitInteraction({ kind: "hover", pick });
   }
 
   #pick(event: MouseEvent): ScenePick | null {
@@ -680,46 +817,31 @@ export class MolecularSvgView {
     )
       return;
     if (this.#navigation?.handleKey(event)) return;
-    const scene = this.#accepted.scene;
-    const targets = [
-      ...scene.atoms.map((a) => ({ kind: "atom" as const, ...a })),
-      ...scene.bonds.map((b) => ({ kind: "bond" as const, ...b })),
-    ];
+    const accepted = this.#accepted;
+    const scene = accepted.scene;
     if (
-      targets.length &&
       ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)
     ) {
+      const targets = [
+        ...scene.atoms.map((a) => ({ kind: "atom" as const, ...a })),
+        ...scene.bonds.map((b) => ({ kind: "bond" as const, ...b })),
+      ];
+      if (!targets.length) return;
       event.preventDefault();
       const direction =
         event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
-      this.#focus =
-        this.#focus < 0
+      const current = targets.findIndex(
+        ({ kind, semanticId }) =>
+          kind === this.#focus?.kind && semanticId === this.#focus?.semanticId,
+      );
+      const next =
+        current < 0
           ? direction > 0
             ? 0
             : targets.length - 1
-          : (this.#focus + direction + targets.length) % targets.length;
-      const target = targets[this.#focus]!;
-      setSvgKeyboardTarget(this.#svg!, `${target.kind} ${target.semanticId}`);
-      this.#drawIndicator(
-        {
-          kind: target.kind,
-          semanticId: target.semanticId,
-          displayId: target.displayId,
-          instanceId: scene.instanceId,
-          documentId: scene.documentId,
-          sceneGeneration: scene.generation,
-          depictionGeneration: scene.depictionGeneration,
-          context: scene.context,
-        },
-        "focus",
-      );
-    } else if (
-      (event.key === "Enter" || event.key === " ") &&
-      this.#focus >= 0
-    ) {
-      event.preventDefault();
-      const target = targets[this.#focus]!;
-      this.#select(
+          : (current + direction + targets.length) % targets.length;
+      const target = targets[next]!;
+      this.#setFocus(
         Object.freeze({
           kind: target.kind,
           semanticId: target.semanticId,
@@ -731,12 +853,19 @@ export class MolecularSvgView {
           context: scene.context,
         }),
       );
+    } else if ((event.key === "Enter" || event.key === " ") && this.#focus) {
+      event.preventDefault();
+      this.#select(this.#focus);
     } else if (event.key === "Escape") {
       event.preventDefault();
-      this.#focus = -1;
-      this.#drawIndicator(null, "focus");
-      setSvgKeyboardTarget(this.#svg!, null);
-      this.#select(null);
+      const previousSelection = this.#selection;
+      this.#setFocus(null);
+      if (
+        this.#accepted === accepted &&
+        this.#focus === null &&
+        this.#selection === previousSelection
+      )
+        this.#select(null);
     }
   };
 }

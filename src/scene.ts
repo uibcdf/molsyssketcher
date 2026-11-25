@@ -28,6 +28,8 @@ export interface SceneOptions {
   readonly generation: number;
   readonly theme?: Theme;
   readonly fontSize?: number;
+  readonly fontFamily?: string;
+  readonly labelLayout?: "report" | "fit";
 }
 export interface SceneAtom {
   readonly semanticId: string;
@@ -68,9 +70,15 @@ export interface MolecularScene {
   readonly coverage: PreparedMolecule["depiction"]["coverage"];
   readonly theme: Theme;
   readonly font: {
-    readonly family: "sans-serif";
+    readonly family: string;
     readonly size: number;
-    readonly policy: "browser-generic-sans";
+    readonly policy: "browser-generic-sans" | "browser-host-font";
+  };
+  readonly labelLayout?: {
+    readonly policy: "fit";
+    readonly requestedSize: number;
+    readonly initialOverlaps: number;
+    readonly remainingOverlaps: number;
   };
   readonly strokeWidth: number;
   readonly bounds: Rect;
@@ -102,12 +110,44 @@ export function validateSceneOptions(options: SceneOptions): void {
     !Number.isFinite(size) ||
     size < 10 ||
     size > 32 ||
-    !["light", "dark"].includes(theme)
+    !["light", "dark"].includes(theme) ||
+    !["report", "fit"].includes(options.labelLayout ?? "report")
   )
     throw new SketcherError(
       "invalid-input",
       "Invalid scene identity, generation, typography or theme.",
     );
+  validateFontFamily(options.fontFamily ?? "sans-serif");
+}
+
+export function validateFontFamily(family: string): void {
+  if (
+    typeof family !== "string" ||
+    !/^[A-Za-z][A-Za-z0-9 -]{0,63}$/u.test(family) ||
+    family.trim() !== family
+  )
+    throw new SketcherError(
+      "invalid-input",
+      "Supply one declared browser font family.",
+    );
+}
+
+function labelsOverlap(a: SceneGlyph, b: SceneGlyph): boolean {
+  return (
+    a.semanticId !== b.semanticId &&
+    a.box.x < b.box.x + b.box.width &&
+    b.box.x < a.box.x + a.box.width &&
+    a.box.y < b.box.y + b.box.height &&
+    b.box.y < a.box.y + a.box.height
+  );
+}
+
+function countLabelOverlaps(glyphs: readonly SceneGlyph[]): number {
+  let count = 0;
+  for (let i = 0; i < glyphs.length; i++)
+    for (let j = i + 1; j < glyphs.length; j++)
+      if (labelsOverlap(glyphs[i]!, glyphs[j]!)) count++;
+  return count;
 }
 
 function chemicalLabel(atom: SemanticAtom): string | null {
@@ -301,8 +341,9 @@ export function buildMolecularScene(
   options: SceneOptions,
 ): MolecularScene {
   const document = prepareSuppliedMolecule(input);
-  const size = options.fontSize ?? 18,
-    theme = options.theme ?? "light";
+  const requestedSize = options.fontSize ?? 18,
+    theme = options.theme ?? "light",
+    family = options.fontFamily ?? "sans-serif";
   validateSceneOptions(options);
   if (document.atoms.length > 256 || document.bonds.length > 512)
     throw new SketcherError(
@@ -347,23 +388,73 @@ export function buildMolecularScene(
     displayId: a.id,
     position: points.get(a.id)!,
   }));
-  const glyphs = display.flatMap((a) => {
-    const neighbors = document.depiction.bonds
-      .filter((b) => b.atoms.includes(a.id))
-      .map((b) => points.get(b.atoms[0] === a.id ? b.atoms[1] : b.atoms[0])!);
-    const position = points.get(a.id)!;
-    const leading =
-      neighbors.length > 0 &&
-      neighbors.reduce((sum, p) => sum + p.x - position.x, 0) > 1;
-    return labelRuns(
-      semanticAtoms.get(a.atomId)!,
-      a,
-      position,
-      leading,
-      size,
-      measureText,
-    );
-  });
+  const labelDirections = new Map(
+    display.map((a) => {
+      const neighbors = document.depiction.bonds
+        .filter((b) => b.atoms.includes(a.id))
+        .map((b) => points.get(b.atoms[0] === a.id ? b.atoms[1] : b.atoms[0])!);
+      const position = points.get(a.id)!;
+      const leading =
+        neighbors.length > 0 &&
+        neighbors.reduce((sum, p) => sum + p.x - position.x, 0) > 1;
+      return [a.id, leading] as const;
+    }),
+  );
+  const measureLabels = (size: number, seekDirections = false) => {
+    const runs = (a: DepictionAtom, leading: boolean) =>
+      labelRuns(
+        semanticAtoms.get(a.atomId)!,
+        a,
+        points.get(a.id)!,
+        leading,
+        size,
+        measureText,
+      );
+    const groups = display.map((a) => runs(a, labelDirections.get(a.id)!));
+    if (seekDirections) {
+      for (const [index, atom] of display.entries()) {
+        const current = groups[index]!;
+        if (
+          current.length < 2 ||
+          !semanticAtoms.get(atom.atomId)!.hydrogenCount
+        )
+          continue;
+        const others = groups.flatMap((group, i) => (i === index ? [] : group));
+        const overlaps = (glyphs: readonly SceneGlyph[]) =>
+          glyphs.reduce(
+            (count, a) =>
+              count + others.filter((b) => labelsOverlap(a, b)).length,
+            0,
+          );
+        const overlap = overlaps(current);
+        if (overlap === 0) continue;
+        const alternate = runs(atom, !labelDirections.get(atom.id));
+        if (overlaps(alternate) < overlap) groups[index] = alternate;
+      }
+    }
+    return groups.flat();
+  };
+  let size = requestedSize,
+    glyphs = measureLabels(size);
+  const initialOverlaps = countLabelOverlaps(glyphs);
+  let remainingOverlaps = initialOverlaps;
+  if (options.labelLayout === "fit" && initialOverlaps > 0) {
+    const candidates = new Set([
+      requestedSize,
+      ...[0.85, 0.7, 0.55].map((ratio) => Math.max(10, requestedSize * ratio)),
+      10,
+    ]);
+    for (const candidate of candidates) {
+      const measured = measureLabels(candidate, true);
+      const overlaps = countLabelOverlaps(measured);
+      if (overlaps < remainingOverlaps) {
+        size = candidate;
+        glyphs = measured;
+        remainingOverlaps = overlaps;
+      }
+      if (overlaps === 0) break;
+    }
+  }
   const bonds = document.depiction.bonds.map((b) => ({
     semanticId: b.bondId,
     displayId: b.id,
@@ -371,22 +462,7 @@ export function buildMolecularScene(
     atoms: b.atoms,
     primitives: bondPrimitives(b, points),
   }));
-  const warnings: string[] = [];
-  for (let i = 0; i < glyphs.length; i++)
-    for (let j = i + 1; j < glyphs.length; j++) {
-      const a = glyphs[i]!,
-        b = glyphs[j]!;
-      if (
-        a.semanticId !== b.semanticId &&
-        a.box.x < b.box.x + b.box.width &&
-        b.box.x < a.box.x + a.box.width &&
-        a.box.y < b.box.y + b.box.height &&
-        b.box.y < a.box.y + a.box.height
-      ) {
-        if (!warnings.includes("overlapping-labels"))
-          warnings.push("overlapping-labels");
-      }
-    }
+  const warnings = remainingOverlaps ? ["overlapping-labels"] : [];
   const bounds = expandRect(
     unionRects([
       ...atoms.map((a) =>
@@ -415,7 +491,20 @@ export function buildMolecularScene(
     provider: document.provider,
     coverage: document.depiction.coverage,
     theme,
-    font: { family: "sans-serif", size, policy: "browser-generic-sans" },
+    font: {
+      family,
+      size,
+      policy:
+        family === "sans-serif" ? "browser-generic-sans" : "browser-host-font",
+    },
+    ...(options.labelLayout === "fit" && {
+      labelLayout: {
+        policy: "fit",
+        requestedSize,
+        initialOverlaps,
+        remainingOverlaps,
+      },
+    }),
     strokeWidth: 1.8,
     bounds,
     atoms,

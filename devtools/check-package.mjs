@@ -75,6 +75,8 @@ assert.equal(typeof prepareMolecularAnnotations, 'function');
 assert.equal(typeof prepareInteractionAtomLayers, 'function');
 assert.equal(typeof compareInteractionDiagrams, 'function');
 assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
+assert.equal(typeof MolecularSvgView.prototype.describeSelection, 'function');
+assert.equal(typeof MolecularSvgView.prototype.subscribeInteraction, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
 const diagram = createInteractionController({ instanceId: 'clean-diagram' });
 const moleculeResult = await molecular.replace(${JSON.stringify(molecule())});
@@ -157,7 +159,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type MolecularInteractionEvent, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -232,7 +234,14 @@ page.native.page.method = 'changed';
 // @ts-expect-error Participant membership is read-only.
 page.correspondence.atoms[0].atomId = 'changed';
 const mount = document.createElement('div');
-const surface = createMolecularSvgView(mount, {instanceId:'typed-surface'});
+const surface = createMolecularSvgView(mount, {instanceId:'typed-surface', fontFamily:'Host Serif', labelLayout:'fit'});
+const stop = surface.subscribeInteraction((event: MolecularInteractionEvent) => {
+  if (event.kind === 'atom-layer') console.log(event.layer?.quantity.unit);
+  if (event.kind === 'focus' && event.pick) console.log(surface.describeSelection(event.pick));
+  // @ts-expect-error Live interaction scope is immutable.
+  event.sceneGeneration = 2;
+});
+stop();
 surface.subscribeSelection((pick: ScenePick | null) => console.log(pick?.context));
 surface.subscribeHover((pick: ScenePick | null) => console.log(pick?.context));
 surface.fit(); surface.zoomBy(2); surface.panBy(5, 10);

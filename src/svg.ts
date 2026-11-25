@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
+import { validateFontFamily } from "./scene.js";
 import type { MolecularAtomLayer } from "./types.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -18,9 +19,16 @@ export const SVG_COLORS = Object.freeze({
   }),
 });
 
-export function textStyle(text: SVGTextElement, size: number): void {
+const cssFontFamily = (family: string) =>
+  family === "sans-serif" ? family : `"${family}"`;
+
+export function textStyle(
+  text: SVGTextElement,
+  size: number,
+  family = "sans-serif",
+): void {
   for (const [name, value] of Object.entries({
-    "font-family": "sans-serif",
+    "font-family": cssFontFamily(family),
     "font-size": `${size}px`,
     "font-weight": "400",
     "font-style": "normal",
@@ -37,35 +45,51 @@ export function textStyle(text: SVGTextElement, size: number): void {
 }
 
 /** Expose the live keyboard target alongside the static drawing description. */
-export function setSvgKeyboardTarget(svg: SVGSVGElement, label: string | null) {
+export function setSvgKeyboardTarget(
+  svg: SVGSVGElement,
+  label: string | null,
+  selection: string | null = null,
+) {
   const description = svg.querySelector(":scope > desc")!;
-  const targetId = `${description.id}-keyboard-target`;
-  const current = svg.querySelector(":scope > desc[data-keyboard-target]");
-  if (label === null) {
-    current?.remove();
-    svg.setAttribute("aria-describedby", description.id);
-    return;
-  }
-  const target = current ?? svg.ownerDocument.createElementNS(SVG_NS, "desc");
-  target.textContent = `Focused ${label}.`;
-  if (current === null) {
-    target.id = targetId;
-    target.setAttribute("data-keyboard-target", "");
-    svg.append(target);
-    svg.setAttribute("aria-describedby", `${targetId} ${description.id}`);
-  }
+  const update = (attr: string, text: string | null) => {
+    let node = svg.querySelector(`:scope > desc[data-${attr}]`);
+    if (text === null) {
+      node?.remove();
+      return null;
+    }
+    if (!node) {
+      node = svg.ownerDocument.createElementNS(SVG_NS, "desc");
+      node.id = `${description.id}-${attr}`;
+      node.setAttribute(`data-${attr}`, "");
+      svg.append(node);
+    }
+    node.textContent = text;
+    return node.id;
+  };
+  const focusId = update("keyboard-target", label && `Focused ${label}.`);
+  const selectionId = update(
+    "selection-target",
+    selection && `Selected ${selection}.`,
+  );
+  svg.setAttribute(
+    "aria-describedby",
+    [focusId, description.id, selectionId].filter(Boolean).join(" "),
+  );
 }
 
 export interface BrowserTextMeasurer {
   readonly ready: Promise<void>;
   readonly measure: TextMeasurer;
+  readonly loadText?: (text: string) => Promise<void>;
   dispose(): void;
 }
 
 /** Actual SVG glyph bounds in the browser; no estimated character widths. */
 export function createBrowserTextMeasurer(
   document: Document,
+  family = "sans-serif",
 ): BrowserTextMeasurer {
+  validateFontFamily(family);
   if (!document.fonts?.load || !document.documentElement)
     throw new SketcherError(
       "unsupported-feature",
@@ -83,12 +107,28 @@ export function createBrowserTextMeasurer(
   (document.body ?? document.documentElement).append(root);
   const cache = new Map<string, Rect>();
   let disposed = false;
-  const ready = document.fonts
-    .load("18px sans-serif", "CHNO0123456789+-")
-    .then(() => undefined);
+  const declared = family !== "sans-serif";
+  const load = async (text: string) => {
+    const faces = await document.fonts.load(
+      `18px ${cssFontFamily(family)}`,
+      text,
+    );
+    if (declared && !faces.length)
+      throw new SketcherError(
+        "unsupported-feature",
+        "The declared browser font could not be loaded.",
+      );
+  };
+  const ready = load("CHNO0123456789+-");
   void ready.catch(() => undefined);
   return {
     ready,
+    ...(declared && {
+      async loadText(text: string) {
+        if (text) await load(text);
+        cache.clear();
+      },
+    }),
     measure(text, size) {
       if (disposed)
         throw new SketcherError(
@@ -98,7 +138,7 @@ export function createBrowserTextMeasurer(
       const key = `${size}:${text}`;
       const cached = cache.get(key);
       if (cached) return cached;
-      textStyle(node, size);
+      textStyle(node, size, family);
       node.textContent = text;
       const box = node.getBBox();
       const result = Object.freeze({
@@ -157,6 +197,9 @@ export function renderMolecularSvg(
   title.textContent = `Molecule ${scene.documentId}: ${scene.atoms.length} atoms, ${scene.bonds.length} bonds.`;
   const description = create("desc", { id: `${prefix}-description` });
   description.textContent = `Read-only molecular drawing. Drag to pan; wheel to zoom at the cursor. Arrow keys move between atoms and bonds; Enter selects; Escape clears selection. W/A/S/D pan; +/- zoom; Home fits the molecule. Preparation: ${scene.coverage.status}. ${scene.coverage.missing.join("; ")}`;
+  if (scene.warnings.includes("overlapping-labels"))
+    description.textContent +=
+      " Some labels overlap. Use the keyboard to inspect exact atoms.";
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -170,6 +213,7 @@ export function renderMolecularSvg(
     coordinates: "nonphysical-drawing",
     coverage: scene.coverage,
     font: scene.font,
+    ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,
     warnings: scene.warnings,
   });
@@ -268,7 +312,7 @@ export function renderMolecularSvg(
       "data-atom-id": glyph.semanticId,
       "data-display-id": glyph.displayId,
     });
-    textStyle(text, glyph.fontSize);
+    textStyle(text, glyph.fontSize, scene.font.family);
     text.textContent = glyph.text;
     labels.append(text);
   }

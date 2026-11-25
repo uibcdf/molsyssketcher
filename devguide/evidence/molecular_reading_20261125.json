@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/26",
+  "jointAccessibilityIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "baseCommit": "2121bcb2787b1bbdd4ee9337617f57d997572ccf",
+  "closedMicrosteps": [
+    "P2.3",
+    "P3.1",
+    "P3.4"
+  ],
+  "sourcesSha256": {
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/index.ts": "dda39e97e339e021099c0b1a0a366b527a73092262877b3a2d176759b4d4c4d1",
+    "src/scene.ts": "5247281fd55d01c26a790d152031725d9ca11a37fc957136354b87707ecb60b6",
+    "src/svg.ts": "27c4a962e47ea136ea3f450edb8a3984b127fe96b9da23ad90465fe56160b07c",
+    "src/view.ts": "0d45c11a082bb70a17a1f0a865a08699707f6a72ac4e2625dcc72bcb9b392bfb",
+    "src/molecular-annotations.ts": "1cfaf48b2628d80e300131a70bcdf605c387356b8f151aa8196ad952d314c1f4",
+    "devtools/rdkit_adapter/reading.py": "f8b98bf90bc84004e76a01863fd30f653bf3e27d2bbacc1275c8d71b0249680c",
+    "devtools/check_svg_chemistry.py": "a70cad3766299617fe9be4fe9ae1d77059fc0c0aae2d8034506f03d257083bc1",
+    "devtools/check-package.mjs": "dbafedd11f0c7832389cc8cbd1c4527a319e456dd32ff449feb1e538b83773e3",
+    "devtools/staged-example.mjs": "42dce30433085a76bd5f4966006bef2c809e27e846e813e9786e3486de795c98",
+    "devtools/serve-staged-example.mjs": "7a6d64c39ed0f48464e105d3f01b8271e466a777426a2fdc3fa18175b44c5b59",
+    "devtools/stage-molecular-reading.mjs": "3e3d365b06f89b4222d46506a146ff232e3cd22e68838614e87c2e59f1c6ec7b",
+    "devtools/receive-molecular-reading.mjs": "4cfa7307b6389c36ded4d343f0766f4c36d7587e8a6ff194b387462503d7c350",
+    "examples/molecular-reading.html": "c1909e77885128c2999883000a94bae2dfaed6e172c15387fbd31d210ffc09d1",
+    "examples/molecular-reading.mjs": "527707c2cb33c9834ed9318507924475f65108a61b075d7d280ef145946be8a1"
+  },
+  "staging": {
+    "manifestSha256": "17772e31026d2fb2c8b20b4b522b12943f0d2a5f2340e2456a82247fa937f846",
+    "manifestEntries": 64,
+    "inputsSha256": "aefe0926c0e29d31f04db84d42c9353be221b9101d5d7e866cb2352f2a28b443",
+    "nativeInputs": [
+      "bts",
+      "charged-branches",
+      "polyphosphate",
+      "hydroxy-ring",
+      "isotope",
+      "wedge",
+      "salt"
+    ],
+    "exactCompiledModules": 28,
+    "retainedBtsSourceMatches": true,
+    "font": {
+      "family": "MolSys Reading Serif",
+      "registeredSource": "local(DejaVu Serif)",
+      "installedFontSha256": "a52c2a69dfc93d0b511b98c1019a57eb3d6a62d328bdf1387f00851b02e3a315"
+    }
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "17772e31026d2fb2c8b20b4b522b12943f0d2a5f2340e2456a82247fa937f846",
+      "checks": {
+        "actual_keyboard_ax_focus_exposes_exact_atom_and_unit": true,
+        "keyboard_selection_reaches_ax_status_and_live_value": true,
+        "source_measurement_and_missing_state_retain_exact_target": true,
+        "export_keeps_declared_font_and_layer_without_transient_targets": true,
+        "escape_clears_both_targets_and_live_selection": true,
+        "keyboard_inspection_exposes_isotope": true,
+        "directed_bond_description_uses_the_semantic_origin": true,
+        "custom_font_matches_live_glyph_masks_and_retains_native_geometry": true,
+        "fit_reduces_real_crowding_and_announces_unresolved_overlaps": true,
+        "real_pointer_hover_exposes_the_exact_scene_generation": true,
+        "reentrant_selection_delivers_only_current_pick_and_respects_unsubscribe": true,
+        "reentrant_layers_annotations_and_scene_publish_generation_bound_events": true,
+        "missing_host_font_refuses_and_independent_view_survives_disposal": true
+      },
+      "errors": [],
+      "captureSha256": "65bbdaf160a2b3aefe0726254a2c7b5c7af23e14bb88da0e43aee84ef36addd0",
+      "drawingsSha256": "338efc894d2c7a810601be17b02e9df1dc5e3fa257286d22ec6aa8f29b670409",
+      "labelLayout": {
+        "measurements": [
+          {
+            "id": "charged-branches",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 11,
+            "remainingOverlaps": 0,
+            "effectiveSize": 22.4,
+            "glyphs": 24,
+            "masks": 24,
+            "largestBboxError": 3.814697265625e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          },
+          {
+            "id": "polyphosphate",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 1,
+            "remainingOverlaps": 0,
+            "effectiveSize": 22.4,
+            "glyphs": 18,
+            "masks": 18,
+            "largestBboxError": 5.514465556188952e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          },
+          {
+            "id": "hydroxy-ring",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 0,
+            "remainingOverlaps": 0,
+            "effectiveSize": 32,
+            "glyphs": 12,
+            "masks": 12,
+            "largestBboxError": 3.3995366379713232e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          }
+        ],
+        "unresolved": true
+      },
+      "nativeDrawingOracle": {
+        "rdkit": "2026.09.2",
+        "received": [
+          {
+            "id": "charged-branches",
+            "bonds": 9,
+            "isomericSmiles": "[NH3+]CC([NH3+])([NH3+])C([NH3+])([NH3+])C[NH3+]"
+          },
+          {
+            "id": "polyphosphate",
+            "bonds": 12,
+            "isomericSmiles": "O=P(O)(O)OP(=O)(O)OP(=O)(O)O"
+          },
+          {
+            "id": "hydroxy-ring",
+            "bonds": 12,
+            "isomericSmiles": "Oc1c(O)c(O)c(O)c(O)c1O"
+          },
+          {
+            "id": "wedge",
+            "bonds": 5,
+            "isomericSmiles": "C[C@H](N)C(=O)O"
+          }
+        ]
+      }
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "Molecular reading, typography and AX API in the Sabueso Qt development window",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "17772e31026d2fb2c8b20b4b522b12943f0d2a5f2340e2456a82247fa937f846",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "actual_keyboard_ax_focus_exposes_exact_atom_and_unit": true,
+        "keyboard_selection_reaches_ax_status_and_live_value": true,
+        "source_measurement_and_missing_state_retain_exact_target": true,
+        "export_keeps_declared_font_and_layer_without_transient_targets": true,
+        "escape_clears_both_targets_and_live_selection": true,
+        "keyboard_inspection_exposes_isotope": true,
+        "directed_bond_description_uses_the_semantic_origin": true,
+        "custom_font_matches_live_glyph_masks_and_retains_native_geometry": true,
+        "fit_reduces_real_crowding_and_announces_unresolved_overlaps": true,
+        "real_pointer_hover_exposes_the_exact_scene_generation": true,
+        "reentrant_selection_delivers_only_current_pick_and_respects_unsubscribe": true,
+        "reentrant_layers_annotations_and_scene_publish_generation_bound_events": true,
+        "missing_host_font_refuses_and_independent_view_survives_disposal": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "captureSha256": "aba90cf63ccefcd6bdb54b33aaf94c7c2fe2f455dad2d85512caaf130eb31761",
+      "drawingsSha256": "13e3f30ba4a3ccc5ae44e3de41df6c917f6b6c6bb9780b763b26dfa0f8813d00",
+      "labelLayout": {
+        "measurements": [
+          {
+            "id": "charged-branches",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 11,
+            "remainingOverlaps": 0,
+            "effectiveSize": 22.4,
+            "glyphs": 24,
+            "masks": 24,
+            "largestBboxError": 3.814697265625e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          },
+          {
+            "id": "polyphosphate",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 1,
+            "remainingOverlaps": 0,
+            "effectiveSize": 22.4,
+            "glyphs": 18,
+            "masks": 18,
+            "largestBboxError": 5.514465556188952e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          },
+          {
+            "id": "hydroxy-ring",
+            "policy": "fit",
+            "requestedSize": 32,
+            "initialOverlaps": 0,
+            "remainingOverlaps": 0,
+            "effectiveSize": 32,
+            "glyphs": 12,
+            "masks": 12,
+            "largestBboxError": 3.3995366379713232e-06,
+            "measuredFont": true,
+            "sameGeometry": true,
+            "sameLabelText": true
+          }
+        ],
+        "unresolved": true
+      },
+      "nativeDrawingOracle": {
+        "rdkit": "2026.09.2",
+        "received": [
+          {
+            "id": "charged-branches",
+            "bonds": 9,
+            "isomericSmiles": "[NH3+]CC([NH3+])([NH3+])C([NH3+])([NH3+])C[NH3+]"
+          },
+          {
+            "id": "polyphosphate",
+            "bonds": 12,
+            "isomericSmiles": "O=P(O)(O)OP(=O)(O)OP(=O)(O)O"
+          },
+          {
+            "id": "hydroxy-ring",
+            "bonds": 12,
+            "isomericSmiles": "Oc1c(O)c(O)c(O)c(O)c1O"
+          },
+          {
+            "id": "wedge",
+            "bonds": 5,
+            "isomericSmiles": "C[C@H](N)C(=O)O"
+          }
+        ]
+      }
+    }
+  },
+  "validation": {
+    "offlineDependencyInstall": true,
+    "nativePytestReceptor": 50,
+    "browserRegression": 48,
+    "nativeRegressionDrawings": 12,
+    "nativeRegressionMirrorControls": 4,
+    "packedConsumerFiles": 59,
+    "condaPrefixLayoutRelocation": true,
+    "ownedScratchProcessesRemaining": 0,
+    "nodeCore": 100,
+    "nodeInternal": 6,
+    "docsAndReporting": true
+  },
+  "scope": {
+    "accessibility": "Real keyboard input, computed AX descriptions and a host live-region control. Spoken output and joint human review remain P5.1.",
+    "typography": "Finite fit cases with a host-loaded face and synthetic residual-overlap control.",
+    "chemistry": "Prepared atom attributes and endpoints are supplied. RDKit reconstructs bond orders and directed stereo from captured SVG primitives.",
+    "delivery": "Compiled staging, offline packed consumer and local Conda prefix layout."
+  },
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux x86_64",
+    "prefixName": "MolI_dev@3.14",
+    "rdkit": "2026.9.2",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytestReceptor": "1.2.3+6.g4687c72",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "parallelCells": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "nativeThreadLimit": 1,
+    "memoryStopKiB": 1572864,
+    "hostHeadroomStopKiB": 16777216,
+    "scratchStopBytes": 268435456,
+    "manualRouteProtectionGap": "Aggregate kernel memory cap and reserved host capacity unavailable."
+  },
+  "resources": {
+    "build": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8516,
+      "sampledPeakProcessFamilyRssKiB": 451864,
+      "sampledPeakAccountedMemoryKiB": 361417,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 2783436
+    },
+    "input-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1087,
+      "sampledPeakProcessFamilyRssKiB": 81212,
+      "sampledPeakAccountedMemoryKiB": 70356,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 3208333
+    },
+    "build-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6131,
+      "sampledPeakProcessFamilyRssKiB": 465008,
+      "sampledPeakAccountedMemoryKiB": 375328,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 6039579
+    },
+    "stage-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 545,
+      "sampledPeakProcessFamilyRssKiB": 28616,
+      "sampledPeakAccountedMemoryKiB": 22432,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 6039834
+    },
+    "chromium-receiving": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4079,
+      "sampledPeakProcessFamilyRssKiB": 1160056,
+      "sampledPeakAccountedMemoryKiB": 528650,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 7633851
+    },
+    "qt-receiving": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11284,
+      "sampledPeakProcessFamilyRssKiB": 966548,
+      "sampledPeakAccountedMemoryKiB": 693658,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 6930018
+    },
+    "native-chromium-reading": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 547,
+      "sampledPeakProcessFamilyRssKiB": 10628,
+      "sampledPeakAccountedMemoryKiB": 5598,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 12325850
+    },
+    "native-qt-reading": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 545,
+      "sampledPeakProcessFamilyRssKiB": 10392,
+      "sampledPeakAccountedMemoryKiB": 5482,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 12326606
+    },
+    "native-provider": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 9608,
+      "sampledPeakProcessFamilyRssKiB": 520232,
+      "sampledPeakAccountedMemoryKiB": 385031,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 7374847
+    },
+    "browser-regression": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 73383,
+      "sampledPeakProcessFamilyRssKiB": 2135188,
+      "sampledPeakAccountedMemoryKiB": 1186583,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 22,
+      "sampledPeakScratchBytes": 12877837
+    },
+    "native-regression-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 548,
+      "sampledPeakProcessFamilyRssKiB": 10488,
+      "sampledPeakAccountedMemoryKiB": 5514,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 12327362
+    },
+    "offline-pack": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11802,
+      "sampledPeakProcessFamilyRssKiB": 518256,
+      "sampledPeakAccountedMemoryKiB": 378758,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 7926053
+    },
+    "conda-layout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6780,
+      "sampledPeakProcessFamilyRssKiB": 519896,
+      "sampledPeakAccountedMemoryKiB": 381139,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 7666675
+    },
+    "full-check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 36292,
+      "sampledPeakProcessFamilyRssKiB": 678284,
+      "sampledPeakAccountedMemoryKiB": 440926,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 10,
+      "sampledPeakScratchBytes": 15828460
+    }
+  }
+}

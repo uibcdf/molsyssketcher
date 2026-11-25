@@ -24,6 +24,7 @@ if (
     "frame-latency-example",
     "scientific-layer-example",
     "interaction-investigation-example",
+    "molecular-reading-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256
