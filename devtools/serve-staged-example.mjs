@@ -21,6 +21,7 @@ if (
     "molecular-source-example",
     "interaction-navigation-example",
     "linked-interaction-example",
+    "frame-latency-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256

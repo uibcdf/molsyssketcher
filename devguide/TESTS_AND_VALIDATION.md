@@ -344,6 +344,76 @@ remain separate acceptance work.
 [Comparison receipt](evidence/route_search_allocations_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Captured-frame latency in Chromium and Qt
+
+The [frame receiver](../devtools/receive-frame-latency.mjs) stages the same
+built public resources for both hosts. It drives trusted mouse clicks on host
+buttons for selection, zoom and replacement. Selection picks the first atom
+of BTS or the first native role in the prepared barnase–barstar page. Zoom
+applies a factor of 1.25. Replacement opens the prepared methanol control or
+the finite synthetic diagram with eight observations and 48 roles. The combined
+workload mounts both panels and applies the operation to both in one click.
+
+Each trial restores its initial documents and receives a baseline compositor
+frame with a trial-specific marker. A trusted click records the DOM event
+timestamp. After the requested public-module actions settle and pass the state
+checks, the harness changes the marker. The receiver uses the timestamp from the
+first subsequent lossless `Page.screencastFrame` with that marker. Independently
+decoded pixel hashes verify that every active SVG region changed from its
+baseline. The marker and controls are outside the hashed regions. Both the
+DOM commit interval and the captured-frame interval start at the same event.
+[Chromium screencast timestamp implementation](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/browser/devtools/protocol/page_handler.cc)
+
+The observed endpoint is a captured compositor frame. Capture can skip frames
+and adds instrumentation overhead. These bounded measurements use software
+rendering and synthetic trusted input on the local host. Physical display timing
+requires a separate display measurement. Cross-host medians are descriptive for
+the recorded engines, viewports and process layouts.
+
+Each host received six timed clicks per operation and scenario after one warm-up.
+Chromium 158.0.8127.36 used a 1240 × 850 CSS-pixel viewport. Sabueso's committed
+Qt window at `e620c28` used QtWebEngine 6.11.2 and a 1280 × 900 viewport on Xvfb,
+with a new host process per scenario. Both used 440 × 300 CSS-pixel SVG mounts.
+The table shows median click-to-captured-frame time in milliseconds.
+
+| Workload | Chromium | Sabueso Qt |
+| --- | ---: | ---: |
+| Molecular selection | 24.2 | 35.6 |
+| Molecular zoom | 30.6 | 38.6 |
+| Molecular replacement | 23.6 | 34.2 |
+| Interaction selection | 25.3 | 26.1 |
+| Interaction zoom | 23.4 | 25.2 |
+| Interaction replacement with dense diagram | 146.1 | 201.2 |
+| Combined selection | 24.2 | 29.4 |
+| Combined zoom | 26.9 | 26.9 |
+| Combined replacement | 139.4 | 186.6 |
+
+For standalone dense replacement, the median DOM commit interval was 124.4 ms
+in Chromium and 160.2 ms in Qt. The receipt keeps both measurements and their
+ranges separately. Chromium's interaction zoom reached 165.8 ms in one trial.
+Tail latency and acceptable thresholds need a larger run with a declared host
+and display profile. The figures establish a finite starting point for P5.2.
+
+Run in the pinned Node/npm and `MolI_dev@3.14` environment with Pillow for
+PNG decoding. Use an admitted workload and fresh output directories. The Qt
+path reuses the Sabueso development window and its existing Xvfb and CDP tools.
+
+```bash
+npm run build
+frame_work=$(mktemp -d)
+node devtools/receive-frame-latency.mjs stage "$frame_work/site"
+MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
+  node devtools/receive-frame-latency.mjs chromium "$frame_work/site" "$frame_work/chromium"
+sabueso_checkout=$(realpath ../sabueso)
+for scenario in molecular interaction combined; do
+  PYTHONPATH="$sabueso_checkout" node devtools/receive-frame-latency.mjs qt \
+    "$frame_work/site" "$frame_work/qt-$scenario" "$sabueso_checkout" "$scenario"
+done
+```
+
+[Captured-frame observations and resources](evidence/captured_frame_latency_20261125.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 Documentation-only changes need applicable link/status/whitespace checks.

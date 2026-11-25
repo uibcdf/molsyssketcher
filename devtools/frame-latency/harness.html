@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>MolSysSketcher frame measurements</title>
+  <style>
+    body {
+      margin: 12px;
+    }
+    #marker {
+      width: 28px;
+      height: 28px;
+      background: rgb(28, 36, 44);
+    }
+    #controls {
+      margin: 12px 0;
+    }
+    #views {
+      display: flex;
+      gap: 12px;
+    }
+    .mount {
+      width: 440px;
+      height: 300px;
+      flex: none;
+    }
+    .mount[hidden] {
+      display: none;
+    }
+  </style>
+  <div id="marker" aria-hidden="true"></div>
+  <div id="controls">
+    <button type="button" id="select">Select target</button>
+    <button type="button" id="zoom">Zoom in</button>
+    <button type="button" id="replace">Replace drawing</button>
+  </div>
+  <div id="views">
+    <div class="mount" id="molecular"></div>
+    <div class="mount" id="interaction"></div>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</html>

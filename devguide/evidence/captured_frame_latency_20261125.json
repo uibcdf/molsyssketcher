@@ -1,0 +1,1838 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "measuredProductSourceCommit": "c202177fb58ed9b4765a4163900dc6fcf05f7ff8",
+  "toolSourceSha256": {
+    "devtools/receive-frame-latency.mjs": "fdc670dc0e71c576f1de4d8535662d82bf6af59a5d984635a03c9c9d56000ed6",
+    "devtools/frame-latency/harness.html": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861",
+    "devtools/frame-latency/app.mjs": "584d38c1dc0a4cb4902e1bb9ca31d45437c6166bcc91ec8c977a47d73fb3076f",
+    "devtools/frame-latency/decode_frame.py": "2e07191632f0567a16877a4be1de2a188862fa2056539889231d975b6ab97847",
+    "devtools/qt-example.mjs": "a6d4bb5fe02ff10e660d3c75404536606a582a840bc5c3e8af0a2d6152670b94",
+    "devtools/browser-example.mjs": "b95bfeb2b975266eb4ec98b36ab7fb11dccba7d96a2e6a01240985330fa0eed5",
+    "devtools/staged-example.mjs": "53cd059701d316cb8b72a4149a2aa6e3526d6e33b3f508d9a92f852a99f54a0d",
+    "devtools/serve-staged-example.mjs": "0fa27dddf7aa93f8420016369e1e07e672ae9b3c55cfb0e22ba9442475413761",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "pillow": "13.0.0",
+    "platform": "Linux x86_64",
+    "capture": "Lossless PNG Page.screencastFrame, everyNthFrame 1, at most 640 by 450 pixels. View mounts are 440 by 300 CSS pixels."
+  },
+  "site": {
+    "manifestSha256": "0cad168c9252952f567e405b35dda646e8cec55e74e366dbf2c7f5db0d5009de",
+    "inputsSha256": "9b3396c9e5e8d4b95a2aeeb4e0e1707609e199cc1ec54144ef27a9e4cf3afdc8",
+    "assetManifestSha256": "2a31868d86d76d87c92ea4f46bd4b7f7c6e4c95b493be0771adcc291b067bec4",
+    "selectionAndZoom": "BTS and prepared barnase\u2013barstar page 0. An exact atom or native role is selected, or the view scales by 1.25.",
+    "replacement": "BTS to methanol and prepared real-interface page 0 to the 48-role synthetic one-water extent. Combined applies both replacements in the same trusted click."
+  },
+  "scope": "One timed Chromium launch and three Sabueso development QWebEngine/Xvfb launches, one per scenario. Each host received nine workload cells with one warm-up and six recorded clicks per cell. The interval ends at the first captured compositor frame with the action marker and changed pixels in every active SVG area. Physical display scan-out and tail-latency budgets need separate measurement.",
+  "runs": {
+    "chromium-final": {
+      "receiver": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "0cad168c9252952f567e405b35dda646e8cec55e74e366dbf2c7f5db0d5009de",
+        "checks": {
+          "trusted_input_and_changed_svg_pixels": true
+        },
+        "errors": []
+      },
+      "measurements": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "warmups": 1,
+        "measured": 6,
+        "workloads": [
+          {
+            "scenario": "molecular",
+            "operation": "select",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 21.96923828125,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 24.459228515625,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 29.84912109375,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 21.405029296875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 23.89501953125,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 31.48486328125,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "5fc1ced11171ac532926e62a4ae620f6a61d909c5818808610ef460b5750c7aa"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 24.1771,
+                "min": 21.405,
+                "max": 31.4849
+              },
+              "inputToCommitMs": {
+                "median": 0.4001,
+                "min": 0.3,
+                "max": 0.5
+              }
+            }
+          },
+          {
+            "scenario": "molecular",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 30.992919921875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.199951171875,
+                "inputToFrameMs": 30.2490234375,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 30.905029296875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.2998046875,
+                "inputToFrameMs": 24.294921875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 28.951171875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 31.007080078125,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "d731569d1bf96f8c546312430a609bd7148d30427ea60a80e54d186d772b8425"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 30.577,
+                "min": 24.2949,
+                "max": 31.0071
+              },
+              "inputToCommitMs": {
+                "median": 0.35,
+                "min": 0.2,
+                "max": 0.3999
+              }
+            }
+          },
+          {
+            "scenario": "molecular",
+            "operation": "replace",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 1.39990234375,
+                "inputToFrameMs": 18.4091796875,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.5,
+                "inputToFrameMs": 25.631103515625,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.39990234375,
+                "inputToFrameMs": 23.52099609375,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.10009765625,
+                "inputToFrameMs": 23.611083984375,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.2998046875,
+                "inputToFrameMs": 29.200927734375,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.199951171875,
+                "inputToFrameMs": 22.591064453125,
+                "baselinePixels": [
+                  "09e7971bd4fb1372fd921ee21b0701983fa84d65740a92dafc425443aa36afa2"
+                ],
+                "updatedPixels": [
+                  "c36dd5f0bb15d8c7a3ae7eb1d596cc00a4d3cbf9c6cb0bbd2ce5785f21c11c4c"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 23.566,
+                "min": 18.4092,
+                "max": 29.2009
+              },
+              "inputToCommitMs": {
+                "median": 1.3499,
+                "min": 1.1001,
+                "max": 1.5
+              }
+            }
+          },
+          {
+            "scenario": "interaction",
+            "operation": "select",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 25.317138671875,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 27.863037109375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 25.30908203125,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 17.821044921875,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 29.467041015625,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 17.546142578125,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99515e85ed3773a24eeb198bf9b3cd59ef7615f22f6211602276ca377191e6b"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 25.3131,
+                "min": 17.5461,
+                "max": 29.467
+              },
+              "inputToCommitMs": {
+                "median": 0.5,
+                "min": 0.3999,
+                "max": 0.6001
+              }
+            }
+          },
+          {
+            "scenario": "interaction",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 17.4931640625,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 18.173095703125,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 27.153076171875,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 19.6669921875,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.199951171875,
+                "inputToFrameMs": 165.80908203125,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.2998046875,
+                "inputToFrameMs": 30.85498046875,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "e99bf474d09b23bef7716b3e958915d2945368b84e062fed28f42e58d99a02b8"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 23.41,
+                "min": 17.4932,
+                "max": 165.8091
+              },
+              "inputToCommitMs": {
+                "median": 0.3,
+                "min": 0.2,
+                "max": 0.4001
+              }
+            }
+          },
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 117,
+                "inputToFrameMs": 144.037109375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              },
+              {
+                "inputToCommitMs": 131.89990234375,
+                "inputToFrameMs": 148.193115234375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              },
+              {
+                "inputToCommitMs": 113.60009765625,
+                "inputToFrameMs": 139.616943359375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              },
+              {
+                "inputToCommitMs": 106.10009765625,
+                "inputToFrameMs": 134.2412109375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              },
+              {
+                "inputToCommitMs": 144.89990234375,
+                "inputToFrameMs": 164.697021484375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              },
+              {
+                "inputToCommitMs": 142.699951171875,
+                "inputToFrameMs": 174.787109375,
+                "baselinePixels": [
+                  "641392db7b505423db645173f03f06b4e93e19d178431a731bfe55703c2b500d"
+                ],
+                "updatedPixels": [
+                  "76842a32cd3d536ebaf48c3f5b99d4b317a42d20c37a62d337d1bd950f333d9e"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 146.1151,
+                "min": 134.2412,
+                "max": 174.7871
+              },
+              "inputToCommitMs": {
+                "median": 124.45,
+                "min": 106.1001,
+                "max": 144.8999
+              }
+            }
+          },
+          {
+            "scenario": "combined",
+            "operation": "select",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 21.685302734375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 28.865234375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 19.445068359375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 30.724853515625,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 22.439208984375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 25.953125,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "8b874f775f33a136efe47443ba7de4a01fa897505bd624b275eec14b65f0c2c5",
+                  "3510b970dec2d5e4002d2d99d696abbe3852bfa2fe2c4f5c2bfcabf2fcb4e3e2"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 24.1962,
+                "min": 19.4451,
+                "max": 30.7249
+              },
+              "inputToCommitMs": {
+                "median": 0.5,
+                "min": 0.3999,
+                "max": 0.6001
+              }
+            }
+          },
+          {
+            "scenario": "combined",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 22.5751953125,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 28.689208984375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 29.335205078125,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.2998046875,
+                "inputToFrameMs": 25.114990234375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 31.129150390625,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.300048828125,
+                "inputToFrameMs": 24.843017578125,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "fa7ac4a37dcbba5f35e2b7b8372f4d044e4025344bccd5e12a07b238a07b7794",
+                  "2fe43e583ec3c3825f28924844ebf5c86323e637f4109ff8ad83de3e996022ae"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 26.9021,
+                "min": 22.5752,
+                "max": 31.1292
+              },
+              "inputToCommitMs": {
+                "median": 0.3,
+                "min": 0.2998,
+                "max": 0.4001
+              }
+            }
+          },
+          {
+            "scenario": "combined",
+            "operation": "replace",
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 115,
+                "inputToFrameMs": 142.129150390625,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              },
+              {
+                "inputToCommitMs": 101.699951171875,
+                "inputToFrameMs": 121.118896484375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              },
+              {
+                "inputToCommitMs": 113.7001953125,
+                "inputToFrameMs": 134.941162109375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              },
+              {
+                "inputToCommitMs": 109.099853515625,
+                "inputToFrameMs": 137.69677734375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              },
+              {
+                "inputToCommitMs": 134.5,
+                "inputToFrameMs": 160.781005859375,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              },
+              {
+                "inputToCommitMs": 120.2001953125,
+                "inputToFrameMs": 141.13720703125,
+                "baselinePixels": [
+                  "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+                  "fab80fd0a5fc8490daca116a0f865d2738fede67e985b2d33051b126171ac86b"
+                ],
+                "updatedPixels": [
+                  "c9d1b9caa3ee18720605ec0b487172c6bad061f1dc3584ecef927aa561a4cafe",
+                  "a833d5f2d95881d744fe263192c14bcca668410f5d69a898e91a0210886e9587"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 139.417,
+                "min": 121.1189,
+                "max": 160.781
+              },
+              "inputToCommitMs": {
+                "median": 114.3501,
+                "min": 101.7,
+                "max": 134.5
+              }
+            }
+          }
+        ]
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 41698,
+        "sampledPeakProcessFamilyRssKiB": 1300836,
+        "sampledPeakAccountedMemoryKiB": 652351,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 8536951
+      }
+    },
+    "qt-molecular": {
+      "receiver": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "0cad168c9252952f567e405b35dda646e8cec55e74e366dbf2c7f5db0d5009de",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "trusted_input_and_changed_svg_pixels": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true,
+        "preservedConsumerWorkCount": 3
+      },
+      "measurements": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "warmups": 1,
+        "measured": 6,
+        "workloads": [
+          {
+            "scenario": "molecular",
+            "operation": "select",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.699951171875,
+                "inputToFrameMs": 56.81201171875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.699951171875,
+                "inputToFrameMs": 68.792236328125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 41.01416015625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.900146484375,
+                "inputToFrameMs": 30.18212890625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.7001953125,
+                "inputToFrameMs": 19.25439453125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 28.4921875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 35.5981,
+                "min": 19.2544,
+                "max": 68.7922
+              },
+              "inputToCommitMs": {
+                "median": 0.7,
+                "min": 0.5,
+                "max": 0.9001
+              }
+            }
+          },
+          {
+            "scenario": "molecular",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 2.89990234375,
+                "inputToFrameMs": 44.998046875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.599853515625,
+                "inputToFrameMs": 55.06201171875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 16.03125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              },
+              {
+                "inputToCommitMs": 4.7998046875,
+                "inputToFrameMs": 32.208984375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.400146484375,
+                "inputToFrameMs": 16.979248046875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.7001953125,
+                "inputToFrameMs": 54.168212890625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 38.6035,
+                "min": 16.0312,
+                "max": 55.062
+              },
+              "inputToCommitMs": {
+                "median": 1.15,
+                "min": 0.4001,
+                "max": 4.7998
+              }
+            }
+          },
+          {
+            "scenario": "molecular",
+            "operation": "replace",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 7.900146484375,
+                "inputToFrameMs": 33.519287109375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              },
+              {
+                "inputToCommitMs": 3.599853515625,
+                "inputToFrameMs": 21.2138671875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.800048828125,
+                "inputToFrameMs": 49.51123046875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              },
+              {
+                "inputToCommitMs": 2,
+                "inputToFrameMs": 17.322021484375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              },
+              {
+                "inputToCommitMs": 2.099853515625,
+                "inputToFrameMs": 34.93994140625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              },
+              {
+                "inputToCommitMs": 2.5,
+                "inputToFrameMs": 34.97216796875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 34.2296,
+                "min": 17.322,
+                "max": 49.5112
+              },
+              "inputToCommitMs": {
+                "median": 2.2999,
+                "min": 1.8,
+                "max": 7.9001
+              }
+            }
+          }
+        ]
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 13845,
+        "sampledPeakProcessFamilyRssKiB": 997700,
+        "sampledPeakAccountedMemoryKiB": 722352,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6017802
+      }
+    },
+    "qt-interaction-final": {
+      "receiver": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "0cad168c9252952f567e405b35dda646e8cec55e74e366dbf2c7f5db0d5009de",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "trusted_input_and_changed_svg_pixels": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true,
+        "preservedConsumerWorkCount": 3
+      },
+      "measurements": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "warmups": 1,
+        "measured": 6,
+        "workloads": [
+          {
+            "scenario": "interaction",
+            "operation": "select",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.699951171875,
+                "inputToFrameMs": 25.10498046875,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 5.699951171875,
+                "inputToFrameMs": 81.725830078125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.699951171875,
+                "inputToFrameMs": 28.226806640625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 19.18896484375,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.599853515625,
+                "inputToFrameMs": 27.1708984375,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.599853515625,
+                "inputToFrameMs": 24.27294921875,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 26.1379,
+                "min": 19.189,
+                "max": 81.7258
+              },
+              "inputToCommitMs": {
+                "median": 0.65,
+                "min": 0.5999,
+                "max": 5.7
+              }
+            }
+          },
+          {
+            "scenario": "interaction",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 18.100830078125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 22.869873046875,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 75.112060546875,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.599853515625,
+                "inputToFrameMs": 27.435791015625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 19.137939453125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.39990234375,
+                "inputToFrameMs": 28.61767578125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 25.1528,
+                "min": 18.1008,
+                "max": 75.1121
+              },
+              "inputToCommitMs": {
+                "median": 0.5,
+                "min": 0.3999,
+                "max": 0.6001
+              }
+            }
+          },
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 145.60009765625,
+                "inputToFrameMs": 177.345947265625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 169.5,
+                "inputToFrameMs": 219.4619140625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 151,
+                "inputToFrameMs": 182.86572265625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 195.5,
+                "inputToFrameMs": 232.3369140625,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 213.400146484375,
+                "inputToFrameMs": 252.18798828125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 141,
+                "inputToFrameMs": 172.0439453125,
+                "baselinePixels": [
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 201.1638,
+                "min": 172.0439,
+                "max": 252.188
+              },
+              "inputToCommitMs": {
+                "median": 160.25,
+                "min": 141,
+                "max": 213.4001
+              }
+            }
+          }
+        ]
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 16627,
+        "sampledPeakProcessFamilyRssKiB": 1473680,
+        "sampledPeakAccountedMemoryKiB": 1046094,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6058368
+      }
+    },
+    "qt-combined-final": {
+      "receiver": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "0cad168c9252952f567e405b35dda646e8cec55e74e366dbf2c7f5db0d5009de",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "trusted_input_and_changed_svg_pixels": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true,
+        "preservedConsumerWorkCount": 3
+      },
+      "measurements": {
+        "schemaVersion": 1,
+        "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+        "warmups": 1,
+        "measured": 6,
+        "workloads": [
+          {
+            "scenario": "combined",
+            "operation": "select",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.699951171875,
+                "inputToFrameMs": 34.60400390625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.800048828125,
+                "inputToFrameMs": 35.475830078125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.89990234375,
+                "inputToFrameMs": 32.82666015625,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 1.099853515625,
+                "inputToFrameMs": 26.081787109375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 23.51904296875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.7998046875,
+                "inputToFrameMs": 25.2529296875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "92fd2d4acfd9a79debfb772abdd350bb1ed9734c33b249552af0a358ba9659d8",
+                  "222428ef003a3a19c8de1fab2ac8aae138b0af5ea4f3670d4c4b4c9d8c7f6d02"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 29.4542,
+                "min": 23.519,
+                "max": 35.4758
+              },
+              "inputToCommitMs": {
+                "median": 0.7999,
+                "min": 0.6001,
+                "max": 1.0999
+              }
+            }
+          },
+          {
+            "scenario": "combined",
+            "operation": "zoom",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 26.322998046875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.599853515625,
+                "inputToFrameMs": 31.524658203125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 24.934814453125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.7001953125,
+                "inputToFrameMs": 27.387939453125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.5,
+                "inputToFrameMs": 87.696044921875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              },
+              {
+                "inputToCommitMs": 0.60009765625,
+                "inputToFrameMs": 25.5537109375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "39a2be1a5b2dc523335e996a0776a890aa89e256b29801d9bef2104609249c93",
+                  "2c7496b3987535df99b4f309d47bb77d3e5a801de514abc631482c34fea93976"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 26.8555,
+                "min": 24.9348,
+                "max": 87.696
+              },
+              "inputToCommitMs": {
+                "median": 0.5499,
+                "min": 0.5,
+                "max": 0.7002
+              }
+            }
+          },
+          {
+            "scenario": "combined",
+            "operation": "replace",
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "samples": [
+              {
+                "inputToCommitMs": 142.099853515625,
+                "inputToFrameMs": 178.923583984375,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 227.5,
+                "inputToFrameMs": 267.135986328125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 156.5,
+                "inputToFrameMs": 194.296875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 135.699951171875,
+                "inputToFrameMs": 173.49267578125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 183.400146484375,
+                "inputToFrameMs": 219.469970703125,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              },
+              {
+                "inputToCommitMs": 132.199951171875,
+                "inputToFrameMs": 170.572998046875,
+                "baselinePixels": [
+                  "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+                  "aeecd3e91c48a17be07970593eea49c3bd6f82f2b341fac579d65b023c383dde"
+                ],
+                "updatedPixels": [
+                  "bb3c60b542d38bfa7f552cad95859f4aadab1a08fb3d577a4ba12f6883088877",
+                  "44272e6ce444929ff0b102bc78912bf0edf927b02ac1ce108972d0b6779b35ee"
+                ]
+              }
+            ],
+            "summaryMs": {
+              "inputToFrameMs": {
+                "median": 186.6102,
+                "min": 170.573,
+                "max": 267.136
+              },
+              "inputToCommitMs": {
+                "median": 149.2999,
+                "min": 132.2,
+                "max": 227.5
+              }
+            }
+          }
+        ]
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 17196,
+        "sampledPeakProcessFamilyRssKiB": 1523628,
+        "sampledPeakAccountedMemoryKiB": 1200479,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6072896
+      }
+    }
+  },
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+      "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+      "../MolI-Infraestructura/operations/ixtlilton-local-ci.md": "5099748f0fa23fced6432a79b0657d714d5c501adc8aa0b52b18dd3552c39062"
+    },
+    "scope": "Serial developer runs pinned to one logical CPU with single native thread pools and 512 MiB Node heap. Chromium and molecular Qt used a 1 GiB sampled process-family stop condition. The restarted single-scenario interaction and combined Qt receivers used a 1.5 GiB sampled stop condition and shorter 0.5 s checks after observing 1.06\u20131.17 million KiB peaks on the first attempts. Host preflight retained about 45 GiB available with zero avg10 pressure. Kernel family quotas and reservations were unavailable. Zero surviving task-owned processes were verified after the Qt runs.",
+    "stoppedQtAttempts": {
+      "qt": {
+        "exitCode": -15,
+        "monitorStop": "Task memory, scratch, site headroom or wall-time stop condition",
+        "elapsedMs": 13128,
+        "sampledPeakProcessFamilyRssKiB": 1407720,
+        "sampledPeakAccountedMemoryKiB": 1133329,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6006032
+      },
+      "qt-interaction": {
+        "exitCode": -15,
+        "monitorStop": "Task memory, scratch, site headroom or wall-time stop condition",
+        "elapsedMs": 8751,
+        "sampledPeakProcessFamilyRssKiB": 1328172,
+        "sampledPeakAccountedMemoryKiB": 1060745,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6020085
+      },
+      "qt-combined": {
+        "exitCode": -15,
+        "monitorStop": "Task memory, scratch, site headroom or wall-time stop condition",
+        "elapsedMs": 9869,
+        "sampledPeakProcessFamilyRssKiB": 1444580,
+        "sampledPeakAccountedMemoryKiB": 1168667,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 6022329
+      }
+    },
+    "chromiumPilot": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 40582,
+      "sampledPeakProcessFamilyRssKiB": 1304736,
+      "sampledPeakAccountedMemoryKiB": 656951,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 13,
+      "sampledPeakScratchBytes": 6325641
+    }
+  },
+  "validation": {
+    "npmCiOffline": "passed",
+    "npmCheck": {
+      "core": 93,
+      "internal": 6
+    },
+    "packedConsumerFiles": 53,
+    "observations": {
+      "chromium": 54,
+      "qt": 54
+    },
+    "resources": {
+      "check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 37170,
+        "sampledPeakProcessFamilyRssKiB": 650056,
+        "sampledPeakAccountedMemoryKiB": 413009,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 10,
+        "sampledPeakScratchBytes": 9276541
+      },
+      "pack-check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11780,
+        "sampledPeakProcessFamilyRssKiB": 511752,
+        "sampledPeakAccountedMemoryKiB": 372142,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 6,
+        "sampledPeakScratchBytes": 7648680
+      }
+    }
+  }
+}

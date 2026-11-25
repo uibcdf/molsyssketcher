@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
+Updated: **2026-11-25**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
 The versioned Conda recipe built a private archive that runs both visual
 profiles in Chromium and Qt after independent installation. The earlier
@@ -223,6 +223,18 @@ priority and expansion limit. In a separate six-launch comparison with the
 shared scorer as baseline, the median dense replacement fell from 148.50 to
 115.55 ms. All captures received the same 48 paths and diagnostics.
 [Route search comparison](TESTS_AND_VALIDATION.md#route-search-allocations)
+
+## Captured-frame latency in Chromium and Sabueso Qt — 2026-11-25
+
+The matching staged harness received selection, zoom and replacement in each
+view and in the combined host. All 108 timed click observations have a verified
+changed compositor frame in every active SVG region. Standalone dense
+replacement took 146.1 ms median through capture in Chromium and 201.2 ms in
+Sabueso's Qt development window on Xvfb. The receipt separates the DOM commit
+interval, captured-frame interval, and respective host conditions. Display
+timing and budget acceptance remain open.
+[Method and results](TESTS_AND_VALIDATION.md#captured-frame-latency-in-chromium-and-qt) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 

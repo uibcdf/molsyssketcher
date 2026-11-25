@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-24. The versioned Conda recipe builds the private archive
+Updated: 2026-11-25. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The earlier linked
 Card/Deck prototype has a separate owner-review draft. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
@@ -10,7 +10,8 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 
 I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
 to partial with finite keyboard accessibility receiving on both SVG roots.
-P5.2 and I5.4 have a first source-browser performance baseline. The
+P5.2 and I5.4 have an initial performance baseline with captured frames in
+Chromium and Sabueso's Qt development window. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
 
@@ -212,7 +213,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
-| P5.2 | partial | Separate molecular, interaction and combined-host Chromium baseline with repeated samples. Dense before/after Chromium profiles measure shared refinement scoring and direct neighbor traversal with identical published paths and diagnostics. Accepted budgets, input-to-paint, Qt and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| P5.2 | partial | Separate molecular, interaction and combined-host controls in Chromium and Sabueso Qt measure trusted click through the first captured changed compositor frame. The dense renderer comparison receives identical published paths and diagnostics. Accepted budgets, physical-display and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 
