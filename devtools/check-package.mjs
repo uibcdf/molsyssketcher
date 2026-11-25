@@ -68,9 +68,11 @@ try {
     join(temporary, "consumer.mjs"),
     `
 import assert from 'node:assert/strict';
-import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
+import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
 assert.equal(typeof createMolecularSvgView, 'function');
 assert.equal(typeof prepareMolecularAtomLayer, 'function');
+assert.equal(typeof prepareMolecularAnnotations, 'function');
+assert.equal(typeof prepareInteractionAtomLayers, 'function');
 assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
 const diagram = createInteractionController({ instanceId: 'clean-diagram' });
@@ -152,7 +154,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type MolecularAnnotations, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -168,6 +170,8 @@ savedDiagram.pins.push({kind:'parent',parentIndex:1,position:{x:0,y:0}});
 // @ts-expect-error Saved detail is immutable too.
 savedDiagram.presentation.collapsedParents.push(1);
 diagramView.setFilter({occurrenceIndices:[]},1);
+const participantLayers: InteractionAtomLayers | null = diagramView.state.atomLayers;
+diagramView.setAtomLayers(participantLayers,1);
 const inspection=diagramView.inspect();
 // @ts-expect-error Figure context observations are immutable.
 inspection.observations[0].participants.pop();
@@ -228,6 +232,8 @@ surface.fit(); surface.zoomBy(2); surface.panBy(5, 10);
 surface.setSelection(null, 1);
 const atomLayer: MolecularAtomLayer | null = surface.state.atomLayer;
 surface.setAtomLayer(atomLayer, 1);
+const annotations: MolecularAnnotations | null = surface.state.annotations;
+surface.setAnnotations(annotations, 1);
 if (atomLayer) {
   // @ts-expect-error Layer-to-source correspondence is immutable.
   atomLayer.atoms[0].providerIndex = 0;

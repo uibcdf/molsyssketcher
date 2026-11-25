@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/24",
+  "baseCommit": "9897783becd50832ec4e383d6836e44d2ab17439",
+  "closedMicrosteps": [
+    "P3.2",
+    "P3.3",
+    "I4.1"
+  ],
+  "sourcesSha256": {
+    "README.md": "6e0cee61d1bfe747c6ef5cd7415855b75648be2db86d3c1f6069b1a5740af388",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/types.ts": "3c418517005dce0cf35f8b6fba4e95007abe5fb8e5f7fb82f001401c6a282a21",
+    "src/documents.ts": "ab1137ed882975bd56ba5b8c6c0bda7602a8dc5cb30b66326ba6105c398f5e9b",
+    "src/view.ts": "090ce67a946c272ef4887ecea43de3349e06bc3312037e4cf48955d5d252eb38",
+    "src/svg.ts": "a6784c4c0bb5d01efd4a1e435196fcc2ed0a0b23c944525cabed58a706bb857e",
+    "src/index.ts": "6e2b4b7577983407f83b8c84ed19c1ac87b57b7a6329e8967d6f3eb765a0c498",
+    "src/molecular-annotations.ts": "1c4dbbcd1de5c2d405beea84720478ea9c5686b4b1e488a0a1973ad197f14ade",
+    "src/interaction-atom-layers.ts": "097ac1345e489b998336cee0a1270d631cc39bc52fafcbbd096b8cfa50dcffeb",
+    "src/interaction-view.ts": "089360fd91782d12a985381c1f6ae15c9f30dedb49a4eefe059bd4a8512346f3",
+    "src/interaction-svg.ts": "d5e8423777e84464cc65bb8a348bb2e7f1bd303dd490c82c76b3b149de20fc3f",
+    "devtools/rdkit_adapter/atom_mass.py": "026abffe05df27d26f7525cd4c9a6d049ebaa580a2fcbfdecb23c6e6ee956a91",
+    "devtools/scientific_layer_example.py": "ac4fa651b3f712e544ad16d50c9594e8ca9cfe27b5256fe069564ad563f0675a",
+    "devtools/stage-scientific-layers.mjs": "db30aa22be924760e6ce36907473f211e0871c7bf518a0ee99bea98fb50a51b2",
+    "devtools/receive-scientific-layers.mjs": "0032917b9125b8ce322d30f52ddf13b050fea673d8567f9cd29b968f6f2bebd1",
+    "devtools/staged-example.mjs": "008d521367002b0d931ef72f7aa0e99ccbb873075cd8b91676bf485be5dbd103",
+    "devtools/serve-staged-example.mjs": "0fbee1c82815d90644a445deca2bfb9b13390d85f1a300a3d03a5e0e0809dd33",
+    "examples/scientific-layers.html": "9ceb078f72590e96d573817117b8670de0b642adeaa3503d32571328edc7d1e3",
+    "examples/scientific-layers.mjs": "eb64c09018fec94213c79cf89fc840a6faceaee07b705fc1fadcfaa640d75bb9",
+    "examples/data/bts-prepared.json": "70c8ba5bc2f221923e595eba11baddf066fbe3740d39cc0a5c3ab4aeb9c70376",
+    "tests/data/interaction-diagrams.json": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "tests/atom-layer.test.mjs": "1aa239ad729654e6b618aa0da3e49c3290741b03d6e77b2fc1837b0020d17b2b",
+    "devtools/tests/test_atom_mass.py": "e149fc20d0afeea4960cfd6b5679d51f0edb61f193a2b310e4b63fa5e16c2d23",
+    "devtools/molsysmt_adapter/tests/test_diagrams.py": "708f8338dcab7e452ba3e8a59cd8a2576c990a4d50fc8d8a6ef0735c53e2f4e8",
+    "devtools/check-package.mjs": "c6609dac24df1672021da15b7523b74995273facfd27d4757c22be3013083a07"
+  },
+  "artifact": {
+    "stagedManifestSha256": "e5ca4325d29566e0734a9a1743cd3cca046b18305b1d925bd864e9b0b1bc9d01",
+    "inputsSha256": "82914277b62b27fb76108efcbdcdda3f232f783236b5167db0404d02424c4591",
+    "exactCompiledModules": 27,
+    "molecularSource": {
+      "owner": "RDKit/2026.09.2",
+      "id": "periodic-table-reference-atomic-mass/1",
+      "generation": "57e1f8ca94fa7b825980401c908ea1c9daf47b3909f4d9b7f8631559f705a210"
+    },
+    "nativeObservationAnalyses": [
+      {
+        "owner": "analytical-participant-fixture",
+        "id": "water-2-analysis",
+        "generation": "1"
+      },
+      {
+        "owner": "analytical-participant-fixture",
+        "id": "rings-analysis",
+        "generation": "1"
+      }
+    ],
+    "nativeObservationMethods": [
+      "molsysmt.interactions.water_bridges.get_water_bridges",
+      "molsysmt.interactions.pi_pi.get_pi_pi_interactions"
+    ],
+    "quantity": {
+      "field": "atomic_mass",
+      "unit": "dalton",
+      "scale": {
+        "kind": "linear",
+        "domain": [
+          0,
+          40
+        ]
+      }
+    },
+    "atomsByProfile": {
+      "molecularBTS": 17,
+      "twoWaterInterface": 14,
+      "ligandRings": 12
+    },
+    "missingEvidence": "Separate synthetic missing-data control rendered three dashed water-atom marks."
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "checks": {
+        "actual_participant_atom_pick_resolves_the_shared_quantity": true,
+        "actual_pointer_reaches_chemical_atom_and_native_role_under_overlays": true,
+        "all_annotation_kinds_match_semantic_geometry": true,
+        "linear_colors_match_four_interface_participants_and_molecular_anchors": true,
+        "figures_include_annotations_units_records_and_calibration": true,
+        "foreign_inputs_and_failed_replacements_preserve_accepted_overlays": true,
+        "toggles_preserve_existing_pick_camera_and_other_overlays": true,
+        "summary_and_filter_recomposition_preserve_exact_parent_layers": true,
+        "missing_parent_values_render_dashed_without_an_opaque_record": true,
+        "new_scene_retires_molecular_overlays_and_ligand_mode_rebinds": true,
+        "disposal_retires_both_owned_roots": true
+      },
+      "figureSha256": {
+        "molecule": "da184eed55dde23e2c4697e10cc31585c31951b6f80cbed79d3eab3deab44d15",
+        "diagram": "5b55d8b8007a3fc91bfad295bedf3f010c7914c703666ffcba4f2e6ee14085aa",
+        "ligand": "ac8d15d25af2654e925b6b2173a57dc73df643d608884b5489aa61837aa46b3e"
+      },
+      "captureSha256": "ca65a831f6b869620fb7d7286ed58f339c707afa9fb983da88c57ab2db35a881"
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "actual_participant_atom_pick_resolves_the_shared_quantity": true,
+        "actual_pointer_reaches_chemical_atom_and_native_role_under_overlays": true,
+        "all_annotation_kinds_match_semantic_geometry": true,
+        "linear_colors_match_four_interface_participants_and_molecular_anchors": true,
+        "figures_include_annotations_units_records_and_calibration": true,
+        "foreign_inputs_and_failed_replacements_preserve_accepted_overlays": true,
+        "toggles_preserve_existing_pick_camera_and_other_overlays": true,
+        "summary_and_filter_recomposition_preserve_exact_parent_layers": true,
+        "missing_parent_values_render_dashed_without_an_opaque_record": true,
+        "new_scene_retires_molecular_overlays_and_ligand_mode_rebinds": true,
+        "disposal_retires_both_owned_roots": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "figureSha256": {
+        "molecule": "439cc5ed1610a0db7b4c4198dc925fc20f9d01368aee3da10e4fdaaf20736826",
+        "diagram": "c3545a2e479d6e1cbb30ba0eb010804dd4a26449b0f2f7ade45619e606ccd47f",
+        "ligand": "d4429ad170d65cbdf638fec69a1dcb5b66df1e1e85419c685cfcd2482c744d62"
+      },
+      "captureSha256": "054066c37aeac0dc53e6f09506649056db7d26eca06b9b04c04c1f4e09de422c",
+      "qtWindowHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "qtWindowSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "ownedProcessesTerminated": true
+    }
+  },
+  "validation": {
+    "offlineInstall": true,
+    "nativeMassPytestReceptor": 3,
+    "nativeMolSysMTDiagramPytestReceptor": 5,
+    "nodeCore": 97,
+    "nodeInternal": 6,
+    "browserRegression": 48,
+    "packedConsumerFiles": 57,
+    "condaPrefixLayoutRelocation": true
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "platform": "Linux x86_64",
+    "rdkit": "2026.09.2",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytestReceptor": "1.2.3+6.g4687c72",
+    "sitePolicySha256": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+    "parallelCells": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "nativeThreadLimit": 1,
+    "memoryStopKiB": 1572864,
+    "scratchStopBytes": 268435456,
+    "manualRouteProtectionGap": "Aggregate kernel memory cap and reserved host capacity unavailable."
+  },
+  "resources": {
+    "pilot": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 9551,
+      "sampledPeakProcessFamilyRssKiB": 447724,
+      "sampledPeakAccountedMemoryKiB": 353309,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 2784012
+    },
+    "generate": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1046,
+      "sampledPeakProcessFamilyRssKiB": 81288,
+      "sampledPeakAccountedMemoryKiB": 65423,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 2784299
+    },
+    "build-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6087,
+      "sampledPeakProcessFamilyRssKiB": 444520,
+      "sampledPeakAccountedMemoryKiB": 336457,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 3566854
+    },
+    "native-diagrams": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8310,
+      "sampledPeakProcessFamilyRssKiB": 300800,
+      "sampledPeakAccountedMemoryKiB": 278162,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 2,
+      "sampledPeakScratchBytes": 7187722
+    },
+    "stage-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 541,
+      "sampledPeakProcessFamilyRssKiB": 28608,
+      "sampledPeakAccountedMemoryKiB": 9309,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 7171657
+    },
+    "chromium-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4695,
+      "sampledPeakProcessFamilyRssKiB": 1167484,
+      "sampledPeakAccountedMemoryKiB": 584913,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 8880366
+    },
+    "qt-delivery": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11831,
+      "sampledPeakProcessFamilyRssKiB": 1001552,
+      "sampledPeakAccountedMemoryKiB": 524051,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 8098735
+    },
+    "check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 40186,
+      "sampledPeakProcessFamilyRssKiB": 654912,
+      "sampledPeakAccountedMemoryKiB": 408421,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 10,
+      "sampledPeakScratchBytes": 10190652
+    },
+    "pack-check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 10695,
+      "sampledPeakProcessFamilyRssKiB": 506544,
+      "sampledPeakAccountedMemoryKiB": 364695,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 10369832
+    },
+    "conda-layout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 7336,
+      "sampledPeakProcessFamilyRssKiB": 539064,
+      "sampledPeakAccountedMemoryKiB": 397077,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 10130796
+    },
+    "browser-regression": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 70808,
+      "sampledPeakProcessFamilyRssKiB": 2131000,
+      "sampledPeakAccountedMemoryKiB": 888392,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 22,
+      "sampledPeakScratchBytes": 15323590
+    }
+  }
+}

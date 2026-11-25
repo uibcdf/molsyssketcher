@@ -18,6 +18,8 @@ LEGEND = (
     ("middle", "14 to below 20", "#8b5bc1"),
     ("high", "20 and above", "#aa5819"),
 )
+LINEAR_DOMAIN = (0, 40)
+LINEAR_LEGEND = (("low", "0", "#168078"), ("high", "40 or more", "#a74980"))
 
 
 @signal(tags=["molsyssketcher", "rdkit", "atom-mass"], capture_policy=METADATA_ONLY)
@@ -26,7 +28,7 @@ LEGEND = (
     capture_policy=METADATA_ONLY,
     map={"request": {"kind": "molsyssketcher_rdkit", "rules": ["request"]}},
 )
-def prepare_atom_mass_layer(request):
+def prepare_atom_mass_layer(request, *, linear: bool = False):
     """Bind RDKit standard atomic weights or explicit isotope masses to one preparation."""
     document = prepare_smiles(request)["document"]
     check_dependency("pyunitwizard", caller="molsyssketcher.rdkit.prepare_atom_mass_layer")
@@ -52,13 +54,16 @@ def prepare_atom_mass_layer(request):
         if mass <= 0:
             row.update(status="missing", reason="RDKit has no reference mass for this isotope.")
         else:
-            category = "low" if mass < 14 else "middle" if mass < 20 else "high"
             row.update(
                 status="present",
                 recordIndex=len(masses),
-                category=category,
                 formattedValue=f"{mass:.5f}",
             )
+            if linear:
+                lower, upper = LINEAR_DOMAIN
+                row["fraction"] = min(1.0, (mass - lower) / (upper - lower))
+            else:
+                row["category"] = "low" if mass < 14 else "middle" if mass < 20 else "high"
             masses.append(mass)
         rows.append(row)
 
@@ -83,10 +88,13 @@ def prepare_atom_mass_layer(request):
         },
         "quantity": {"field": FIELD, "unit": UNIT, "record": record},
         "legend": [
-            {"id": category, "label": label, "color": color} for category, label, color in LEGEND
+            {"id": category, "label": label, "color": color}
+            for category, label, color in (LINEAR_LEGEND if linear else LEGEND)
         ],
         "atoms": rows,
     }
+    if linear:
+        layer["scale"] = {"kind": "linear", "domain": list(LINEAR_DOMAIN)}
     layer["result"] = {
         "owner": f"RDKit/{rdBase.rdkitVersion}",
         "id": "periodic-table-reference-atomic-mass/1",

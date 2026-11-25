@@ -95,17 +95,31 @@ export interface PreparedMolecule {
   };
 }
 
+export interface MolecularDepictionTarget {
+  readonly documentId: string;
+  readonly context: MolecularContext;
+  readonly depictionGeneration: string;
+}
+
+export interface MolecularLinearScale {
+  readonly kind: "linear";
+  /** Bounds in the layer's declared unit. Positions are supplied by the owner. */
+  readonly domain: readonly [number, number];
+}
+
 export type MolecularAtomLayerRow = {
   readonly atomId: string;
   readonly displayId: string;
   readonly providerIndex: number;
 } & (
-  | {
+  | ({
       readonly status: "present";
       readonly recordIndex: number;
-      readonly category: string;
       readonly formattedValue: string;
-    }
+    } & (
+      | { readonly category: string; readonly fraction?: never }
+      | { readonly fraction: number; readonly category?: never }
+    ))
   | { readonly status: "missing"; readonly reason: string }
 );
 
@@ -115,11 +129,7 @@ export interface MolecularAtomLayer {
   readonly kind: "molecular-atom-layer";
   readonly id: string;
   readonly label: string;
-  readonly target: {
-    readonly documentId: string;
-    readonly context: MolecularContext;
-    readonly depictionGeneration: string;
-  };
+  readonly target: MolecularDepictionTarget;
   readonly result: ResourceReference;
   readonly quantity: {
     readonly field: string;
@@ -132,7 +142,24 @@ export interface MolecularAtomLayer {
     readonly label: string;
     readonly color: string;
   }[];
+  /** When present, the two legend entries are the lower and upper endpoints. */
+  readonly scale?: MolecularLinearScale;
   readonly atoms: readonly MolecularAtomLayerRow[];
+}
+
+/** Read-only host marks, anchored to semantic atoms in one exact depiction. */
+export type MolecularAnnotation = { readonly id: string } & (
+  | { readonly kind: "label"; readonly atomId: string; readonly text: string }
+  | { readonly kind: "arrow"; readonly from: string; readonly to: string }
+  | { readonly kind: "region"; readonly atomIds: readonly string[] }
+);
+
+export interface MolecularAnnotations {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-annotations";
+  readonly id: string;
+  readonly target: MolecularDepictionTarget;
+  readonly marks: readonly MolecularAnnotation[];
 }
 
 /** References an owner-native result; no observation/result codec is defined here. */

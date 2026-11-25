@@ -172,22 +172,23 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 43 partial and 19 todo**. P3.2 and P3.3
-have a first atom-anchored reference-mass layer. P5.1 has
+The ledger has **69 microsteps: 10 done, 41 partial and 18 todo**. P3.2, P3.3
+and I4.1 receive annotations and a shared calibrated layer in both views. P5.1 has
 bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
 captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, the bounded P2.5
+experiment, P3.2/P3.3 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, chemical label masks, native drawings, exact mapped source inspection, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export, atom-anchored reference masses and retained BTS Qt example | Crowded chemistry, broader scientific layers, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
+| Molecular View | Own measured SVG, exact mapped inspection, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Crowded chemistry, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
-| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, quantitative inspection, full accessibility and real complex/host qualification |
+| Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, scoped comparable layers on prepared participants, atomic view lifecycle and export with coordinated routing | Residual crossings/internal leaders, dense policy, broader domain profiles, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
@@ -211,6 +212,29 @@ drawing. The packed consumer, 95 core and 6 internal Node tests, 2 native
 provider tests and 48 browser regressions passed.
 [Molecular layer profile](MOLECULAR_SVG_PROFILE.md#scientific-atom-layer) ·
 [Exact evidence](evidence/molecular_atom_mass_20261125.json) ·
+[Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
+
+## Molecular annotations and shared quantitative layers — 2026-11-25
+
+Molecular View receives measured labels, directed arrows and regions anchored
+to exact atoms. The figures retain these marks and the original molecular
+context. Independent annotation and quantity toggles preserve selection and
+camera. The linear scale uses provider-calibrated color positions and retains
+the explicit domain, field, dalton unit and opaque PyUnitWizard records.
+
+The same scale received all 17 BTS atoms and prepared participants in MolSysMT
+two-water interface and ligand-centered ring diagrams, with 14 and 12 atom
+marks respectively. Shared participant layers survive within-page visual
+recomposition, explicitly hide collapsed fragments and retire on native page
+replacement. Chromium passed 11 shared gallery checks and Sabueso Qt passed
+17 checks including the owned host controls. Five native MolSysMT diagram
+tests received fresh calculations and preserved their correspondence and
+quantities. These profiles close P3.2, P3.3 and I4.1.
+The 97 core and six internal Node controls, 48 browser regressions, clean
+packed consumer and local Conda prefix checks passed.
+[Annotations and calibration](MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales) ·
+[Participant layers](INTERACTION_SVG_PROFILE.md#quantitative-participant-layers) ·
+[Exact evidence](evidence/shared_scientific_layers_20261125.json) ·
 [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
 ## First performance baseline for both views — 2026-11-24

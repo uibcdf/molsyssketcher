@@ -14,8 +14,8 @@ P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
-P3.2 and P3.3 have a first atom-anchored reference-mass layer with an exact
-provider record, legend and molecular lifetime evidence.
+P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
+quantitative atom-layer surface in Chromium and Sabueso Qt.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -45,7 +45,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 43 partial and 19 todo**. Five completed steps
+There are **69 microsteps: 10 done, 41 partial and 18 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -117,9 +117,9 @@ P2.5 does not deliver the production editor.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P3.1 | partial | Read-only pointer/keyboard selection, hover and current-selection inspection retain exact source/context and semantic/display maps; navigation retains CSS-pixel picking and distinct focus. Full inspection/accessibility and scientific layers remain pending |
-| P3.2 | partial | Atom-anchored SVG halos receive supplied categories and dashed missing marks. Pointer handling stays with the chemical scene, and layer-only changes preserve selection and camera. Anchored text, arrows, regions and additional mark roles remain pending |
-| P3.3 | partial | One typed atomic layer binds a full depiction and result reference to explicit mapped rows, units, legend and missing reasons. RDKit reference masses use an opaque PyUnitWizard record with native field/unit receiving. General scales, shared interaction-scene layers and broader scientific acceptance remain pending |
+| P3.1 | partial | Read-only pointer/keyboard selection, hover and current-selection inspection retain exact source/context and semantic/display maps. The layer gallery shows exact selected atom values. Full inspection, accessibility and broader scientific source receiving remain pending |
+| P3.2 | done | Molecular SVG receives atom-anchored halos, measured labels, directed arrows and bounded regions. Independent annotation and scientific layers preserve chemical picking, selection and camera under Chromium and Qt receiving |
+| P3.3 | done | Typed atom layers bind exact depiction, atom/index and result references to categorical or calibrated linear scales, explicit units, legends, opaque records and missing reasons. RDKit/PyUnitWizard provide the calibrated data. Both primary views receive the shared rendering and export contract under [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24) |
 | P3.4 | partial | Bounded selection/hover subscriptions, independent molecular instances, reentry, unsubscription, retired DOM events, gesture/resize ownership and disposal have browser controls; full layer/interaction callbacks remain pending |
 
 Gate: a host can explore an admitted molecule and a meaningful scientific layer
@@ -167,11 +167,11 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 Gate: a researcher can investigate, compare and reproduce diagrams without
 changing their original scientific inputs. A saved aggregate is not a new pose.
 
-## I4 — Interaction View: quantitative and domain profiles (todo)
+## I4 — Interaction View: quantitative and domain profiles (partial)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I4.1 | todo | Multi-participant quantitative layers using the shared layer surface with exact scope, units/scales and missing-value semantics |
+| I4.1 | done | The shared layer renders comparable RDKit masses across exact prepared participants in both diagram modes. Page/frame, parent, provider, unit and scale mismatches refuse. Native MolSysMT observations, explicit missing marks, visual recomposition and retained SVG records receive headless Chromium and Sabueso Qt checks |
 | I4.2 | todo | Received method-defined energetic/contribution profile with correct labels, decomposition scope and actual provider provenance |
 | I4.3 | todo | Received schematic environment/burial/pocket layer with explicit rule and linked original topographic measures |
 | I4.4 | todo | Received observed/hypothesized pharmacophore layer preserving roles, geometry, directions and tolerance meaning |

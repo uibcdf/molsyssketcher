@@ -17,7 +17,10 @@ import type {
 import {
   renderInteractionDiagramSvg,
   drawDiagramIndicator,
+  showInteractionAtomLayers,
 } from "./interaction-svg.js";
+import { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
+import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
 import { validateSceneOptions } from "./scene.js";
@@ -75,6 +78,7 @@ export class InteractionSvgView {
   } | null = null;
   #accepted: AcceptedInteractionView | null = null;
   #svg: SVGSVGElement | null = null;
+  #atomLayers: InteractionAtomLayers | null = null;
   #selection: InteractionDiagramPick | null = null;
   #navigation: SvgNavigation | null = null;
   #focus = -1;
@@ -166,6 +170,7 @@ export class InteractionSvgView {
       accepted: this.#accepted,
       operation: this.#operation,
       selection: this.#selection,
+      atomLayers: this.#atomLayers,
       viewport: this.#navigation?.state ?? null,
     });
   }
@@ -355,6 +360,29 @@ export class InteractionSvgView {
       filter,
     );
   }
+  /** Install comparable owner-prepared layers across the current prepared participants. */
+  setAtomLayers(
+    input: InteractionAtomLayers | null,
+    expectedSceneGeneration: number,
+  ): void {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    if (
+      !this.#accepted ||
+      !this.#svg ||
+      expectedSceneGeneration !== this.#accepted.scene.generation ||
+      this.#operation.status === "pending"
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply the exact current diagram generation after replacement settles.",
+      );
+    const { document, scene } = this.#accepted;
+    const layers =
+      input === null ? null : prepareInteractionAtomLayers(input, document);
+    showInteractionAtomLayers(this.#svg, scene, layers);
+    this.#atomLayers = layers;
+  }
   #relayout(
     pins: readonly InteractionDiagramPin[],
     presentation: InteractionDiagramPresentation,
@@ -386,7 +414,13 @@ export class InteractionSvgView {
       this.#container.ownerDocument,
     );
     const hadSelection = this.#selection !== null;
-    this.#publish(scene, svg, current.document, current.documentGeneration);
+    this.#publish(
+      scene,
+      svg,
+      current.document,
+      current.documentGeneration,
+      this.#atomLayers,
+    );
     const accepted = this.#accepted!;
     if (hadSelection) this.#select(null);
     return accepted;
@@ -418,6 +452,7 @@ export class InteractionSvgView {
     const metadata = copy.querySelector("metadata")!;
     metadata.textContent = JSON.stringify({
       ...JSON.parse(metadata.textContent!),
+      ...(this.#atomLayers && { atomLayers: this.#atomLayers }),
       viewport: {
         width: viewport.width,
         height: viewport.height,
@@ -475,6 +510,7 @@ export class InteractionSvgView {
       if (this.#svg.parentNode === this.#container) this.#svg.remove();
     }
     this.#svg = null;
+    this.#atomLayers = null;
     this.#measurer.dispose();
     this.#operation = Object.freeze({ status: "disposed", error: null });
   }
@@ -483,7 +519,9 @@ export class InteractionSvgView {
     svg: SVGSVGElement,
     document: InteractionDiagram,
     documentGeneration: number,
+    atomLayers: InteractionAtomLayers | null = null,
   ): void {
+    if (atomLayers) showInteractionAtomLayers(svg, scene, atomLayers);
     if (this.#viewport) {
       svg.style.width = `${this.#viewport.width}px`;
       svg.style.height = `${this.#viewport.height}px`;
@@ -496,6 +534,7 @@ export class InteractionSvgView {
     if (old?.parentNode === this.#container) old.replaceWith(svg);
     else this.#container.append(svg);
     this.#svg = svg;
+    this.#atomLayers = atomLayers;
     this.#navigation = navigation;
     this.#selection = null;
     this.#focus = -1;

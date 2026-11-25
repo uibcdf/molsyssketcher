@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  prepareMolecularAnnotations,
   prepareMolecularAtomLayer,
   prepareSuppliedMolecule,
 } from "../dist/index.js";
@@ -38,6 +39,58 @@ const overlay = () => ({
       formattedValue: "1",
     },
   ],
+});
+
+test("validates a calibrated layer without reading the opaque quantity values", () => {
+  const input = overlay();
+  input.scale = { kind: "linear", domain: [0, 4] };
+  input.legend.push({ id: "upper", label: "Upper", color: "#991111" });
+  delete input.atoms[1].category;
+  input.atoms[1].fraction = 0.25;
+  assert.deepEqual(prepareMolecularAtomLayer(input, document), input);
+  const invalid = [
+    (layer) => {
+      layer.scale.domain = [4, 0];
+    },
+    (layer) => {
+      layer.atoms[1].fraction = 1.1;
+    },
+    (layer) => {
+      layer.legend.pop();
+    },
+  ];
+  for (const change of invalid) {
+    const broken = structuredClone(input);
+    change(broken);
+    assert.throws(() => prepareMolecularAtomLayer(broken, document), {
+      code: "invalid-input",
+    });
+  }
+});
+
+test("anchors each annotation kind to an admitted atom and refuses foreign references", () => {
+  const input = {
+    schemaVersion: 1,
+    kind: "molecular-annotations",
+    id: "marks",
+    target: overlay().target,
+    marks: [
+      { id: "label", kind: "label", atomId: "oxygen", text: "<literal>" },
+      { id: "arrow", kind: "arrow", from: "carbon", to: "oxygen" },
+      { id: "region", kind: "region", atomIds: ["oxygen", "carbon"] },
+    ],
+  };
+  const admitted = prepareMolecularAnnotations(input, document);
+  assert.deepEqual(admitted, input);
+  assert.ok(Object.isFrozen(admitted.marks[2].atomIds));
+  input.marks[1].to = "carbon";
+  assert.throws(() => prepareMolecularAnnotations(input, document), {
+    code: "invalid-input",
+  });
+  input.marks[1].to = "retired-id";
+  assert.throws(() => prepareMolecularAnnotations(input, document), {
+    code: "invalid-input",
+  });
 });
 
 test("prepares an exact owned atom layer with ordered opaque records and explicit missing values", () => {

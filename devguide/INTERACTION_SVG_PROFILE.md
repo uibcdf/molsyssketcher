@@ -179,3 +179,34 @@ I1.5/I1.6 and I2.1–I2.4/I2.6 are partial. Real complex/interface receiving,
 graphical specialist/quantitative grammar, richer routing/dense policy, live
 parent invalidation, browser/Qt/3D host transport and every primary-view delivery
 gate retain their remaining acceptance.
+
+## Quantitative participant layers
+
+`prepareInteractionAtomLayers(input, diagram)` admits comparable atom layers
+for prepared participants. The envelope names the diagram, analysis resource,
+structure index, native page offset and exact occurrence indices. An entry
+names one parent index and its exact molecular depiction. All entries share
+the producing method, quantity field, unit, legend and calibration. Result
+generations remain separate for each parent. Atom rows bind semantic, display
+and native provider indices and use the same categorical or linear contract
+as Molecular View.
+
+`view.setAtomLayers(input, expectedSceneGeneration)` publishes all entries
+together after validation or clears them with null. Selection and camera
+survive layer-only changes. Filters and layout changes preserve the accepted
+layer bundle. Collapsing a chemical fragment hides its marks and expanding
+restores them on its exact atoms. Source-summary parents require actual
+prepared geometry before they can receive a layer. Successful document or
+native-page replacement retires the layer bundle. SVG export retains the
+active bundle and its records, while the host reapplies overlays to a reopened
+diagram snapshot.
+
+The shared gallery receives RDKit reference atomic mass in dalton for four
+prepared parents of a two-water interface and two parents of a ligand-centered
+ring diagram. MolSysMT remains the owner of the native observations and their
+quantities. PyUnitWizard verifies both sets of records. The dashed unavailable
+control uses a separate presentation bundle.
+
+[Exact receiving evidence](evidence/shared_scientific_layers_20261125.json) ·
+[Shared gallery and calibration](MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales) ·
+[Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)

@@ -212,6 +212,42 @@ carbon-13 under an alternate PyUnitWizard configuration.
 [Exact evidence](evidence/molecular_atom_mass_20261125.json) ·
 [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
+### Anchored annotations and calibrated scales
+
+`prepareMolecularAnnotations(input, document)` receives up to 32 host marks in
+one exact depiction. A measured label and leader use one semantic atom, a
+directed arrow uses two distinct atoms, and a padded schematic region encloses
+two or more atom anchors. The label position stays within the base figure
+bounds. The annotation group is separate from the scientific halos and
+chemical picking, with pointer events disabled. `view.setAnnotations(input,
+expectedSceneGeneration)` replaces this group or clears it with null.
+Layer and annotation toggles preserve the accepted molecule, camera and
+selection. Successful molecule replacement retires both overlays.
+
+The optional `scale: {kind: "linear", domain: [lower, upper]}` extends the
+categorical layer. Its two ordered legend entries are the endpoints.
+Present rows supply an owner-calibrated `fraction` between zero and one.
+The renderer interpolates sRGB channels at that position. The physical domain,
+explicit unit, formatted value and opaque owner record remain available to
+consumers and in SVG metadata. The source-development example normalizes the
+verified mass in dalton over 0–40 and clamps larger values to the high swatch
+while retaining the exact record. Missing rows use dashed marks. The legend
+draws the same sRGB ramp as the marks.
+
+Run the shared gallery from the built public module:
+
+```bash
+npm run build
+layer_work=$(mktemp -d)
+python -m devtools.scientific_layer_example "$layer_work/inputs.json"
+node devtools/stage-scientific-layers.mjs "$layer_work/site" "$layer_work/inputs.json"
+node "$layer_work/site/server.mjs"
+```
+
+[Exact Chromium, Qt and provider evidence](evidence/shared_scientific_layers_20261125.json) ·
+[Interaction layers](INTERACTION_SVG_PROFILE.md#quantitative-participant-layers) ·
+[Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
+
 ## Executed receiving and reproduction
 
 The [shared camera adapter](INTERACTION_NAVIGATION_PROFILE.md) now serves this

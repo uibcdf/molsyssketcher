@@ -22,6 +22,7 @@ if (
     "interaction-navigation-example",
     "linked-interaction-example",
     "frame-latency-example",
+    "scientific-layer-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256

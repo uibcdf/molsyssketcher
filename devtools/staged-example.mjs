@@ -86,6 +86,7 @@ export function stageExample(
       "interaction-navigation-example",
       "linked-interaction-example",
       "frame-latency-example",
+      "scientific-layer-example",
     ].includes(kind)
   )
     throw Error("Unsupported example profile.");

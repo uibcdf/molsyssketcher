@@ -313,12 +313,22 @@ export function showMolecularAtomLayer(
   group.setAttribute("pointer-events", "none");
   const rows = new Map(layer.atoms.map((row) => [row.displayId, row]));
   const colors = new Map(layer.legend.map(({ id, color }) => [id, color]));
+  const stops = layer.scale
+    ? layer.legend.map(({ color }) =>
+        [1, 3, 5].map((start) =>
+          Number.parseInt(color.slice(start, start + 2), 16),
+        ),
+      )
+    : null;
   for (const { displayId, position } of scene.atoms) {
     const row = rows.get(displayId)!;
     const missing = row.status === "missing";
-    const color = missing
-      ? SVG_COLORS[scene.theme].foreground
-      : colors.get(row.category)!;
+    let color: string = SVG_COLORS[scene.theme].foreground;
+    if (!missing)
+      color =
+        row.fraction === undefined
+          ? colors.get(row.category)!
+          : `rgb(${stops![0]!.map((start, i) => Math.round(start + (stops![1]![i]! - start) * row.fraction!)).join(", ")})`;
     const mark = document.createElementNS(SVG_NS, "circle");
     for (const [key, value] of Object.entries({
       cx: position.x,

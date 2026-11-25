@@ -33,6 +33,8 @@ an early feasibility check to protect that path.
 accepts supplied prepared molecular data and exact interaction-result references.
 An experimental read-only molecular SVG surface now renders prepared documents,
 with measured labels, semantic selection/hover, pan/zoom, fit/resize and graphical export.
+Both views receive calibrated scientific atom layers, and the Molecular View
+also accepts anchored labels, arrows and regions. [Shared scientific gallery](devguide/MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
 The first supplied interaction SVG surface now composes both diagram modes;
 production provider/host adapters and full view qualification remain pending.
 An explicit [RDKit source-development route](devguide/RDKIT_PROVIDER.md) now

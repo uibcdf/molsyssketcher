@@ -3,6 +3,7 @@ import { INPUT_LIMITS, snapshotJson } from "./json.js";
 import type {
   InteractionDocument,
   JsonValue,
+  MolecularAnnotations,
   MolecularAtomLayer,
   MolecularContext,
   PreparedMolecule,
@@ -388,6 +389,73 @@ function layerText(value: JsonValue | undefined, path: string): string {
   return text;
 }
 
+function requireDepiction(
+  value: JsonValue | undefined,
+  molecule: PreparedMolecule,
+): void {
+  const target = record(value, "$.target");
+  fields(
+    target,
+    ["documentId", "context", "depictionGeneration"],
+    [],
+    "$.target",
+  );
+  if (
+    target.documentId !== molecule.id ||
+    target.depictionGeneration !== molecule.depiction.generation ||
+    !sameMolecularContext(
+      context(target.context, "$.target.context"),
+      molecule.context,
+    )
+  )
+    fail("$.target", "Layer targets a different molecular depiction.");
+}
+
+/** Admit bounded host annotations against the exact depicted semantic atoms. */
+export function prepareMolecularAnnotations(
+  input: unknown,
+  molecule: PreparedMolecule,
+): MolecularAnnotations {
+  const value = header(input, "molecular-annotations");
+  fields(value, ["schemaVersion", "kind", "id", "target", "marks"], [], "$");
+  requireDepiction(value.target, molecule);
+  const atoms = new Set(molecule.depiction.atoms.map(({ atomId }) => atomId));
+  const ids = new Set<string>();
+  array(value.marks, "$.marks", 32, 1).forEach((item, i) => {
+    const path = `$.marks[${i}]`;
+    const mark = record(item, path);
+    const kind = choice(
+      mark.kind,
+      ["label", "arrow", "region"],
+      `${path}.kind`,
+    );
+    unique(ids, layerText(mark.id, `${path}.id`), `${path}.id`);
+    const anchor = (name: JsonValue | undefined, key: string) => {
+      const atom = string(name, key);
+      if (!atoms.has(atom))
+        fail(key, "Annotation anchor is not a depicted atom.");
+      return atom;
+    };
+    if (kind === "label") {
+      fields(mark, ["kind", "id", "atomId", "text"], [], path);
+      anchor(mark.atomId, `${path}.atomId`);
+      layerText(mark.text, `${path}.text`);
+    } else if (kind === "arrow") {
+      fields(mark, ["kind", "id", "from", "to"], [], path);
+      if (anchor(mark.from, `${path}.from`) === anchor(mark.to, `${path}.to`))
+        fail(path, "An arrow needs two distinct atoms.");
+    } else {
+      fields(mark, ["kind", "id", "atomIds"], [], path);
+      const region = new Set<string>();
+      array(mark.atomIds, `${path}.atomIds`, 32, 2).forEach((atom, j) => {
+        const key = `${path}.atomIds[${j}]`;
+        unique(region, anchor(atom, key), key);
+      });
+    }
+  });
+  return value as unknown as MolecularAnnotations;
+}
+
 /** Admit presentation and correspondence. Quantity-record reading stays with its owner. */
 export function prepareMolecularAtomLayer(
   input: unknown,
@@ -407,45 +475,49 @@ export function prepareMolecularAtomLayer(
       "legend",
       "atoms",
     ],
-    [],
+    ["scale"],
     "$",
   );
   layerText(value.label, "$.label");
-  const target = record(value.target, "$.target");
-  fields(
-    target,
-    ["documentId", "context", "depictionGeneration"],
-    [],
-    "$.target",
-  );
-  if (
-    target.documentId !== molecule.id ||
-    target.depictionGeneration !== molecule.depiction.generation ||
-    !sameMolecularContext(
-      context(target.context, "$.target.context"),
-      molecule.context,
-    )
-  )
-    fail("$.target", "Layer targets a different molecular depiction.");
+  requireDepiction(value.target, molecule);
   reference(value.result, "$.result");
   const quantity = record(value.quantity, "$.quantity");
   fields(quantity, ["field", "unit", "record"], [], "$.quantity");
   layerText(quantity.field, "$.quantity.field");
   layerText(quantity.unit, "$.quantity.unit");
+  const linear = Object.hasOwn(value, "scale");
+  if (linear) {
+    const scale = record(value.scale, "$.scale");
+    fields(scale, ["kind", "domain"], [], "$.scale");
+    choice(scale.kind, ["linear"], "$.scale.kind");
+    const [lower, upper] = array(scale.domain, "$.scale.domain", 2, 2);
+    if (
+      typeof lower !== "number" ||
+      typeof upper !== "number" ||
+      lower >= upper ||
+      !Number.isFinite(upper - lower)
+    )
+      fail(
+        "$.scale.domain",
+        "A linear scale needs finite increasing endpoints.",
+      );
+  }
 
   const categories = new Set<string>();
   const colors = new Set<string>();
-  array(value.legend, "$.legend", 8).forEach((item, i) => {
-    const path = `$.legend[${i}]`;
-    const category = record(item, path);
-    fields(category, ["id", "label", "color"], [], path);
-    unique(categories, layerText(category.id, `${path}.id`), `${path}.id`);
-    layerText(category.label, `${path}.label`);
-    const color = string(category.color, `${path}.color`);
-    if (!/^#[\da-f]{6}$/iu.test(color))
-      fail(`${path}.color`, "Use a six-digit hexadecimal color.");
-    unique(colors, color.toLowerCase(), `${path}.color`);
-  });
+  array(value.legend, "$.legend", linear ? 2 : 8, linear ? 2 : 0).forEach(
+    (item, i) => {
+      const path = `$.legend[${i}]`;
+      const category = record(item, path);
+      fields(category, ["id", "label", "color"], [], path);
+      unique(categories, layerText(category.id, `${path}.id`), `${path}.id`);
+      layerText(category.label, `${path}.label`);
+      const color = string(category.color, `${path}.color`);
+      if (!/^#[\da-f]{6}$/iu.test(color))
+        fail(`${path}.color`, "Use a six-digit hexadecimal color.");
+      unique(colors, color.toLowerCase(), `${path}.color`);
+    },
+  );
 
   const semantic = new Map(
     molecule.atoms.map((atom) => [atom.id, atom.providerIndex]),
@@ -463,7 +535,12 @@ export function prepareMolecularAtomLayer(
     fields(
       row,
       status === "present"
-        ? [...mapping, "recordIndex", "category", "formattedValue"]
+        ? [
+            ...mapping,
+            "recordIndex",
+            linear ? "fraction" : "category",
+            "formattedValue",
+          ]
         : [...mapping, "reason"],
       [],
       path,
@@ -485,7 +562,17 @@ export function prepareMolecularAtomLayer(
       layerText(row.reason, `${path}.reason`);
       return;
     }
-    if (!categories.has(string(row.category, `${path}.category`)))
+    if (linear) {
+      if (
+        typeof row.fraction !== "number" ||
+        row.fraction < 0 ||
+        row.fraction > 1
+      )
+        fail(
+          `${path}.fraction`,
+          "A calibrated color position must be between zero and one.",
+        );
+    } else if (!categories.has(string(row.category, `${path}.category`)))
       fail(`${path}.category`, "Layer row has no legend category.");
     layerText(row.formattedValue, `${path}.formattedValue`);
     unique(

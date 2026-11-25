@@ -2,6 +2,7 @@ import { createMolecularController } from "./controller.js";
 import type { DocumentController, ReplacementResult } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
 import {
+  prepareMolecularAnnotations,
   prepareMolecularAtomLayer,
   prepareSuppliedMolecule,
   sameMolecularContext,
@@ -20,9 +21,11 @@ import {
   SVG_COLORS,
 } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
+import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type {
   PreparedMolecule,
   MolecularAtomLayer,
+  MolecularAnnotations,
   SemanticAtom,
   SemanticBond,
   DepictionAtom,
@@ -89,6 +92,7 @@ export class MolecularSvgView {
   #accepted: AcceptedMolecularView | null = null;
   #svg: SVGSVGElement | null = null;
   #atomLayer: MolecularAtomLayer | null = null;
+  #annotations: MolecularAnnotations | null = null;
   #selection: ScenePick | null = null;
   #hover: ScenePick | null = null;
   #navigation: SvgNavigation | null = null;
@@ -149,6 +153,7 @@ export class MolecularSvgView {
       operation: this.#operation,
       selection: this.#selection,
       atomLayer: this.#atomLayer,
+      annotations: this.#annotations,
       hover: this.#hover,
       viewport: this.#navigation?.state ?? null,
     });
@@ -264,6 +269,7 @@ export class MolecularSvgView {
       });
       this.#candidate = null;
       this.#atomLayer = null;
+      this.#annotations = null;
       this.#selection = null;
       this.#focus = -1;
       this.#navigation = navigation;
@@ -421,6 +427,30 @@ export class MolecularSvgView {
     input: MolecularAtomLayer | null,
     expectedSceneGeneration: number,
   ): void {
+    const { svg, document, scene } = this.#presentationTarget(
+      expectedSceneGeneration,
+    );
+    const layer =
+      input === null ? null : prepareMolecularAtomLayer(input, document);
+    showMolecularAtomLayer(svg, scene, layer);
+    this.#atomLayer = layer;
+  }
+
+  /** Replace host annotation marks on the exact current molecular scene. */
+  setAnnotations(
+    input: MolecularAnnotations | null,
+    expectedSceneGeneration: number,
+  ): void {
+    const { svg, document, scene } = this.#presentationTarget(
+      expectedSceneGeneration,
+    );
+    const annotations =
+      input === null ? null : prepareMolecularAnnotations(input, document);
+    showMolecularAnnotations(svg, scene, annotations, this.#measurer.measure);
+    this.#annotations = annotations;
+  }
+
+  #presentationTarget(expectedSceneGeneration: number) {
     if (this.#disposed)
       throw new SketcherError("disposed", "The view has been disposed.");
     if (
@@ -430,13 +460,10 @@ export class MolecularSvgView {
     )
       throw new SketcherError(
         "invalid-input",
-        "Supply the current scene generation for an atom layer.",
+        "Supply the current scene generation for a molecular overlay.",
       );
     const { document, scene } = this.#accepted;
-    const layer =
-      input === null ? null : prepareMolecularAtomLayer(input, document);
-    showMolecularAtomLayer(this.#svg, scene, layer);
-    this.#atomLayer = layer;
+    return { svg: this.#svg, document, scene };
   }
 
   exportSvg(): string {
@@ -450,6 +477,12 @@ export class MolecularSvgView {
       this.#container.ownerDocument,
     );
     showMolecularAtomLayer(svg, this.#accepted.scene, this.#atomLayer);
+    showMolecularAnnotations(
+      svg,
+      this.#accepted.scene,
+      this.#annotations,
+      this.#measurer.measure,
+    );
     const bounds = this.#svg.getBoundingClientRect();
     svg.setAttribute("width", String(Math.max(1, bounds.width)));
     svg.setAttribute("height", String(Math.max(1, bounds.height)));
@@ -464,6 +497,7 @@ export class MolecularSvgView {
       metadata.textContent = JSON.stringify({
         ...JSON.parse(metadata.textContent!),
         ...(this.#atomLayer && { atomLayer: this.#atomLayer }),
+        ...(this.#annotations && { annotations: this.#annotations }),
         viewport: {
           camera,
           viewBox: cameraBounds,
@@ -488,6 +522,7 @@ export class MolecularSvgView {
     this.#svg?.remove();
     this.#svg = null;
     this.#atomLayer = null;
+    this.#annotations = null;
     this.#accepted = null;
     this.#candidate = null;
     this.#selection = null;

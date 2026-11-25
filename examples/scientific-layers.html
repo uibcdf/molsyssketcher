@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MolSysSketcher scientific layers</title>
+  <style>
+    body {
+      margin: 0 auto;
+      padding: 24px;
+      max-width: 1280px;
+      font-family: system-ui, sans-serif;
+      background: #eef4f5;
+      color: #162c36;
+    }
+    h1 {
+      margin: 0 0 16px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    label,
+    output {
+      display: block;
+    }
+    select,
+    input {
+      font: inherit;
+    }
+    .controls {
+      display: flex;
+      gap: 16px 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .scale {
+      margin: 0;
+      min-width: 150px;
+    }
+    .scale figcaption {
+      font-size: 14px;
+    }
+    #ramp {
+      height: 8px;
+      margin: 4px 0;
+      border-radius: 4px;
+    }
+    .ends {
+      display: flex;
+      justify-content: space-between;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 16px;
+    }
+    article {
+      min-width: 0;
+      padding: 14px;
+      background: white;
+      border: 1px solid #b8cbd1;
+      border-radius: 10px;
+    }
+    .mount {
+      height: 390px;
+    }
+    output {
+      min-height: 2.5em;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .mount {
+        height: 310px;
+      }
+    }
+  </style>
+  <h1>Scientific layers</h1>
+  <div class="controls">
+    <label
+      ><input id="quantity" type="checkbox" checked /> Reference atomic
+      mass</label
+    >
+    <label
+      ><input id="annotations" type="checkbox" checked /> Molecular
+      annotations</label
+    >
+    <label
+      >Diagram
+      <select id="case">
+        <option value="0">Two-water interface</option>
+        <option value="1">Ligand-centered rings</option>
+      </select>
+    </label>
+    <figure class="scale" id="scale">
+      <figcaption id="unit"></figcaption>
+      <div id="ramp" aria-hidden="true"></div>
+      <div class="ends"><span id="lower"></span><span id="upper"></span></div>
+    </figure>
+  </div>
+  <main>
+    <article>
+      <h2>Molecular View · BTS</h2>
+      <div class="mount" id="molecule"></div>
+      <output id="molecular-pick">Select an atom to inspect its value.</output>
+    </article>
+    <article>
+      <h2>Interaction View</h2>
+      <div class="mount" id="diagram"></div>
+      <output id="diagram-pick"
+        >Select a participant atom or native role.</output
+      >
+    </article>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</html>

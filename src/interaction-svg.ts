@@ -3,12 +3,42 @@ import type {
   DiagramText,
   InteractionDiagramPick,
 } from "./interaction-scene.js";
-import { renderMolecularSvg, SVG_COLORS, textStyle } from "./svg.js";
+import {
+  renderMolecularSvg,
+  showMolecularAtomLayer,
+  SVG_COLORS,
+  textStyle,
+} from "./svg.js";
+import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 import { inspectInteractionDiagram } from "./interaction-inspection.js";
 
 const NS = "http://www.w3.org/2000/svg";
 let serial = 0;
+
+export function showInteractionAtomLayers(
+  svg: SVGSVGElement,
+  scene: InteractionDiagramScene,
+  layers: InteractionAtomLayers | null,
+): void {
+  const byParent = new Map(
+    layers?.layers.map(({ parentIndex, layer }) => [parentIndex, layer]),
+  );
+  const molecules = svg.querySelector(
+    ':scope > [data-layer="molecular-fragments"]',
+  )!;
+  for (const fragment of scene.fragments) {
+    if (!fragment.scene || fragment.summary) continue;
+    const nested = molecules.querySelector<SVGSVGElement>(
+      `:scope > svg[data-parent-index="${fragment.parentIndex}"]`,
+    )!;
+    showMolecularAtomLayer(
+      nested,
+      fragment.scene,
+      byParent.get(fragment.parentIndex) ?? null,
+    );
+  }
+}
 
 /** Render the accepted scene; all source/user labels remain text nodes. */
 export function renderInteractionDiagramSvg(
