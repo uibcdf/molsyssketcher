@@ -51,60 +51,112 @@ const segments = (points: readonly Point[]) =>
     .map((b, i) => ({ a: points[i]!, b, h: points[i]!.y === b.y }))
     .filter((s) => !same(s.a, s.b));
 
-/** Pairwise nonphysical external-path metrics; shared endpoint convergence is
- * allowed, while crossings at bends count once per route pair and position. */
+type RouteTotals = {
+  -readonly [Key in Exclude<
+    keyof DiagramRouteMetrics,
+    "score"
+  >]: DiagramRouteMetrics[Key];
+};
+type ScoringPath = {
+  points: readonly Point[];
+  segments: ReturnType<typeof segments>;
+};
+
+/** Shared endpoint convergence is allowed. Crossings at bends count once per
+ * route pair and position. Apply each term to all sets containing the pair. */
+function addRoutePair(
+  first: ScoringPath,
+  second: ScoringPath,
+  included: readonly RouteTotals[],
+): void {
+  const contacts = new Set<string>();
+  for (const a of first.segments)
+    for (const b of second.segments) {
+      if (a.h === b.h) {
+        const gap = Math.abs(a.h ? a.a.y - b.a.y : a.a.x - b.a.x);
+        if (!(gap < DIAGRAM_ROUTING.trackSpacing)) continue;
+        const common = a.h
+          ? overlap(a.a.x, a.b.x, b.a.x, b.b.x)
+          : overlap(a.a.y, a.b.y, b.a.y, b.b.y);
+        if (common === 0) continue;
+        if (gap === 0) {
+          for (const totals of included) totals.sharedLength += common;
+        } else {
+          const nearby = common * (1 - gap / DIAGRAM_ROUTING.trackSpacing);
+          for (const totals of included) totals.nearbyLength += nearby;
+        }
+      } else {
+        const h = a.h ? a : b,
+          v = a.h ? b : a,
+          p = { x: v.a.x, y: h.a.y };
+        if (!between(p.x, h.a.x, h.b.x) || !between(p.y, v.a.y, v.b.y))
+          continue;
+        if (
+          (same(p, first.points[0]!) || same(p, first.points.at(-1)!)) &&
+          (same(p, second.points[0]!) || same(p, second.points.at(-1)!))
+        )
+          continue;
+        contacts.add(`${p.x},${p.y}`);
+      }
+    }
+  for (const totals of included) totals.crossings += contacts.size;
+}
+
+function measureRouteSets(
+  routes: readonly (readonly Point[])[],
+  omissions: readonly (number | null)[],
+): DiagramRouteMetrics[] {
+  const sets = omissions.map((omitted) => ({
+    omitted,
+    totals: {
+      sharedLength: 0,
+      nearbyLength: 0,
+      crossings: 0,
+      length: 0,
+      bends: 0,
+    },
+  }));
+  const paths = routes.map((points) => ({
+    points,
+    segments: segments(points),
+  }));
+  for (const [index, path] of paths.entries()) {
+    const bends = Math.max(0, path.segments.length - 1);
+    const lengths = path.segments.map(
+      ({ a, b }) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y),
+    );
+    for (const { omitted, totals } of sets) {
+      if (omitted === index) continue;
+      totals.bends += bends;
+      for (const length of lengths) totals.length += length;
+    }
+  }
+  // Broadcast individual terms in the same order as scoring each subset. Pair
+  // sums or subtraction from the whole score can change floating-point ties.
+  const included: RouteTotals[] = [];
+  for (let i = 0; i < paths.length; i++)
+    for (let j = i + 1; j < paths.length; j++) {
+      included.length = 0;
+      for (const { omitted, totals } of sets)
+        if (omitted !== i && omitted !== j) included.push(totals);
+      if (included.length) addRoutePair(paths[i]!, paths[j]!, included);
+    }
+  return sets.map(({ totals }) => ({
+    ...totals,
+    score:
+      totals.sharedLength * DIAGRAM_ROUTING.sharedLengthPenalty +
+      totals.nearbyLength * DIAGRAM_ROUTING.nearbyLengthPenalty +
+      totals.crossings * DIAGRAM_ROUTING.crossingPenalty +
+      totals.bends * DIAGRAM_ROUTING.bendPenalty +
+      totals.length * 0.01,
+  }));
+}
+
+/** Pairwise nonphysical external-path metrics for the complete route set. */
 export function measureDiagramRoutes(
   routes: readonly (readonly Point[])[],
 ): DiagramRouteMetrics {
-  let sharedLength = 0,
-    nearbyLength = 0,
-    crossings = 0,
-    length = 0,
-    bends = 0;
-  const paths = routes.map(segments);
-  for (const path of paths) {
-    bends += Math.max(0, path.length - 1);
-    for (const s of path)
-      length += Math.abs(s.a.x - s.b.x) + Math.abs(s.a.y - s.b.y);
-  }
-  for (let i = 0; i < paths.length; i++)
-    for (let j = i + 1; j < paths.length; j++) {
-      const contacts = new Set<string>();
-      for (const a of paths[i]!)
-        for (const b of paths[j]!) {
-          if (a.h === b.h) {
-            const gap = Math.abs(a.h ? a.a.y - b.a.y : a.a.x - b.a.x),
-              common = a.h
-                ? overlap(a.a.x, a.b.x, b.a.x, b.b.x)
-                : overlap(a.a.y, a.b.y, b.a.y, b.b.y);
-            if (gap === 0) sharedLength += common;
-            else if (gap < DIAGRAM_ROUTING.trackSpacing)
-              nearbyLength += common * (1 - gap / DIAGRAM_ROUTING.trackSpacing);
-          } else {
-            const h = a.h ? a : b,
-              v = a.h ? b : a,
-              p = { x: v.a.x, y: h.a.y };
-            if (!between(p.x, h.a.x, h.b.x) || !between(p.y, v.a.y, v.b.y))
-              continue;
-            const first = routes[i]!,
-              second = routes[j]!;
-            if (
-              (same(p, first[0]!) || same(p, first.at(-1)!)) &&
-              (same(p, second[0]!) || same(p, second.at(-1)!))
-            )
-              continue;
-            contacts.add(`${p.x},${p.y}`);
-          }
-        }
-      crossings += contacts.size;
-    }
-  const score =
-    sharedLength * DIAGRAM_ROUTING.sharedLengthPenalty +
-    nearbyLength * DIAGRAM_ROUTING.nearbyLengthPenalty +
-    crossings * DIAGRAM_ROUTING.crossingPenalty +
-    bends * DIAGRAM_ROUTING.bendPenalty +
-    length * 0.01;
-  return { sharedLength, nearbyLength, crossings, length, bends, score };
+  return measureRouteSets(routes, [null])[0]!;
 }
 
 function gridFor(
@@ -348,12 +400,13 @@ export function routeDiagramConnections(
       coordinated = received;
       // Reroute a bounded number of expensive paths against all other accepted
       // routes. Whole-scene comparison prevents local gains hiding regressions.
-      const remainderScores = routes.map(
-        (_, i) => measureDiagramRoutes(routes.filter((_, j) => j !== i)).score,
+      const remainder = measureRouteSets(
+        routes,
+        routes.map((_, i) => i),
       );
       const order = routes
         .map((_, i) => i)
-        .sort((a, b) => remainderScores[a]! - remainderScores[b]! || a - b)
+        .sort((a, b) => remainder[a]!.score - remainder[b]!.score || a - b)
         .slice(0, DIAGRAM_ROUTING.refinementLimit);
       for (const i of order) {
         grid.costH.fill(0);

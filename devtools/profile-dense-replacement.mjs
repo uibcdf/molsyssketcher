@@ -53,6 +53,7 @@ function attributeSamples(profile) {
   };
   const routingFrames = new Map([
     ["interaction-routing.js:measureDiagramRoutes", "pairScoring"],
+    ["interaction-routing.js:measureRouteSets", "pairScoring"],
     ["interaction-routing.js:search", "search"],
     ["interaction-layout.js:routeDiagramConnection", "baselinePaths"],
     ["interaction-routing.js:gridFor", "grid"],
@@ -79,8 +80,8 @@ function attributeSamples(profile) {
         "other";
       routing[work] += duration;
       if (work === "pairScoring") {
-        const scoringIndex = frames.indexOf(
-          "interaction-routing.js:measureDiagramRoutes",
+        const scoringIndex = frames.findIndex(
+          (frame) => routingFrames.get(frame) === "pairScoring",
         );
         const caller = stack[scoringIndex + 1];
         const location = `${frames[scoringIndex + 1]}:${caller.lineNumber + 1}`;

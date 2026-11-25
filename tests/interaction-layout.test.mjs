@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createSyntheticInteractionExtent } from "./helpers/interaction-extent.mjs";
@@ -280,6 +281,35 @@ const extentInput = () =>
   createSyntheticInteractionExtent(
     cases.find((c) => c.id === "one-water-interface-centered").input,
   );
+const scatteredExtentPins = Array.from({ length: 8 }, (_, i) => ({
+  kind: "observation",
+  occurrenceIndex: i,
+  position: { x: (i % 4) * 1800 - 4000, y: i < 4 ? -1800 : 3000 },
+}));
+
+test("refinement preserves the selected paths and diagnostics of the previous scoring order", () => {
+  const extent = extentInput();
+  const inputs = [
+    ...cases.map(({ id, input }) => [id, input, []]),
+    ["dense", extent, []],
+    ["limited", extent, scatteredExtentPins],
+  ];
+  const received = inputs.map(([id, input, pins]) => {
+    const scene = build(input, pins);
+    return [
+      id,
+      {
+        quality: scene.routeQuality,
+        routes: scene.incidences.map(({ route }) => route),
+      },
+    ];
+  });
+  // Frozen from commit 244a8ae using the deterministic metrics above.
+  assert.equal(
+    createHash("sha256").update(JSON.stringify(received)).digest("hex"),
+    "cbceacc57c90352d061e9dcf0d796a74bcfb4c683de1cf97db932917d3a0a1f8",
+  );
+});
 
 test("the finite eight-occurrence/48-role synthetic extent routes without dropping a native role", () => {
   const scene = build(extentInput());
@@ -290,12 +320,7 @@ test("the finite eight-occurrence/48-role synthetic extent routes without droppi
 
 test("a bounded search keeps complete valid routes and exposes limited receiving for scattered synthetic cards", () => {
   const input = extentInput(),
-    pins = Array.from({ length: 8 }, (_, i) => ({
-      kind: "observation",
-      occurrenceIndex: i,
-      position: { x: (i % 4) * 1800 - 4000, y: i < 4 ? -1800 : 3000 },
-    })),
-    scene = build(input, pins);
+    scene = build(input, scatteredExtentPins);
   assert.equal(scene.routeQuality.status, "limited");
   assert.ok(scene.routeQuality.searchesLimited > 0);
   assert.ok(
@@ -308,7 +333,10 @@ test("a bounded search keeps complete valid routes and exposes limited receiving
   assert.equal(scene.incidences.length, 48);
   assert.equal(scene.observations.length, 8);
   assert.deepEqual(scene.document, input);
-  assert.deepEqual(build(input, pins).incidences, scene.incidences);
+  assert.deepEqual(
+    build(input, scatteredExtentPins).incidences,
+    scene.incidences,
+  );
   assert.match(scene.header.at(-1).text, /Routing limit reached/);
   receiveRoutes(scene);
 });

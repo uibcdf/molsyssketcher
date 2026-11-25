@@ -212,6 +212,12 @@ input-to-paint, Qt and retained memory remain pending in P5.2 and I5.4.
 [Dense replacement profile](TESTS_AND_VALIDATION.md#dense-replacement-profile) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+The refinement scorer now evaluates each pair's geometry once and preserves the
+original order of floating-point additions for every omitted-route score.
+The [comparison](TESTS_AND_VALIDATION.md#refinement-scoring-comparison) records
+exact score parity and the same paths and diagnostics in Chromium. The median
+dense replacement through SVG bounds fell from 262.30 to 149.15 ms.
+
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 
 Both SVG roots expose the current keyboard target in Chromium's computed

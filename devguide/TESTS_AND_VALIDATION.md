@@ -247,10 +247,10 @@ Pair scoring accounted for 43.2% of the total and route search for 36.5%.
 The callback that recomputes the full score after excluding each route to rank
 it for refinement accounted for 37.8% of the total. The same 48 paths and the
 same routing diagnostics were received in all batches, including 540 external
-crossings and zero accepted refinements. Next evaluate whether deriving ranking
-from per-route score contributions preserves the existing tie order, chosen
-paths and diagnostics. The sampled timings describe this synthetic control on
-the local host, with product performance budgets still open.
+crossings and zero accepted refinements. The sampled timings describe this
+synthetic control on the local host, with product performance budgets still
+open. The subsequent [refinement scoring comparison](#refinement-scoring-comparison)
+measures the focused change against this implementation.
 
 Use the pinned Node/npm tools, a fresh output directory and an admitted local
 workload. The driver writes a raw Chromium CPU profile and a timing receipt.
@@ -263,6 +263,44 @@ MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
 ```
 
 [Sample attribution and resource receipt](evidence/dense_replacement_profile_20261124.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Refinement scoring comparison
+
+The refinement ranking evaluates each route pair's geometry once. Each score
+for an omitted route receives the individual shared length, nearby length and
+crossing terms in their original order. The length and bend terms keep
+their original order too. Retaining the addition order preserves floating-point
+ties and near ties. The existing index tie-breaker and whole-candidate quality
+checks continue to choose the paths.
+
+The development parity check compared 1,907 whole-set and omitted-route metrics
+against the built baseline on 166 inputs. It covered exact ties, near ties,
+empty and degenerate routes, seeded orthogonal paths at different scales, and
+32- and 48-route cases. The public-module regression test verifies the legacy
+paths and diagnostics for nine native diagrams and the dense and limited
+synthetic controls.
+
+The comparison used the same profiler and Chromium 158.0.8127.36 on both
+builds. Two launches of each build were interleaved in baseline, candidate,
+candidate, baseline order. Each build has 24 replacements without the profiler
+and 24 replacements with it. All captures agreed on the 48 route paths in the
+scene and SVG, native memberships and complete route diagnostics.
+
+| Dense replacement measurement | Baseline `244a8ae` | Shared scoring |
+| --- | ---: | ---: |
+| Median without profiler, through SVG bounds read | 262.30 ms | 149.15 ms |
+| Range without profiler, through SVG bounds read | 249.40–383.00 ms | 133.60–224.00 ms |
+| Mean sampled scoring time per replacement | 124.25 ms | 15.38 ms |
+| Mean sampled route search time per replacement | 108.22 ms | 104.01 ms |
+
+The median through the bounds read fell by 43.14% for this synthetic extent.
+Route search accounts for the largest remaining sampled cost. To reproduce the
+comparison, build both source revisions with the pinned tools and run the same
+profiling driver against each build. The receipt preserves the launch order,
+raw timing observations, stack attribution, exact inputs and process totals.
+
+[Comparison receipt](evidence/refinement_scoring_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Selecting checks and reporting

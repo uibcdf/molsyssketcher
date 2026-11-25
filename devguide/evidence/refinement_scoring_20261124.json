@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "baseCommit": "244a8aea051a4c69d93920ecb352d448930af635",
+  "baseCompiledRoutingSha256": "6fed05e19e62df1bab08c61ca45f41ce9d6d69cfb35cc9597ee8b16cb88e0772",
+  "candidateFilesSha256": {
+    "src/interaction-routing.ts": "75bba070b85a6259248a049e45c2625fe3b5ade49a2ae9d42069a03d817dfbc5",
+    "dist/interaction-routing.js": "db495e97cbd12f4af4bc83fcb026be9ce848bea3d8bac8faaf15f823febb1414",
+    "devtools/profile-dense-replacement.mjs": "e3467b5e66f3cfffcd39c5d43848a7ee489434ca58160bd88b47cdf9d2d0a3dd",
+    "devtools/browser-server.mjs": "4ade087a193868cf2b25eefe77a95cd687558e23a3e3439c0e0d75f4b9fa4db0",
+    "tests/browser/harness.html": "5bede971a255939df9a03a5ab3b0e03eaeee0c5e939aa3de9213e918fc455ab5",
+    "tests/helpers/interaction-extent.mjs": "738883993b5d7613f1852c1dda67974479c392ed597a43eef984c6ac4495a3ee",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "tests/interaction-layout.test.mjs": "b98fdd3da27dc703fabbdff73384820844b65c7ec3192f55f983e7dcad350763"
+  },
+  "scope": "Paired local Chromium comparison on the exact eight-observation, 48-role synthetic extent. Two fresh launches per build were interleaved baseline, candidate, candidate, baseline. In every launch two separate mounts supplied unprofiled and sampled batches. The attested document memberships, installed polyline coordinates, scene routes, and complete diagnostics match across all captures.",
+  "runtime": {
+    "chromium": "158.0.8127.36",
+    "node": "v24.22.1",
+    "fixtureSha256": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "inputSha256": "4d66994a803fa9feef3847acc30305a74869f8d7a5ad47d7c40fe5950163c2ca",
+    "receivedPathsSha256": "259ac927c3474f620001430189f15f433ab29eb1ada7cfea7fa78c4732360056",
+    "routeQuality": {
+      "scope": "external-incidence-paths",
+      "status": "crowded",
+      "baseline": {
+        "sharedLength": 103965.31322255252,
+        "nearbyLength": 27908.54786868141,
+        "crossings": 639,
+        "length": 32713.220736097373,
+        "bends": 90,
+        "score": 1137413.3601702491
+      },
+      "coordinated": {
+        "sharedLength": 5072.037190924595,
+        "nearbyLength": 5576.774557618524,
+        "crossings": 540,
+        "length": 40480.963219644356,
+        "bends": 299,
+        "score": 99230.73065667944
+      },
+      "received": {
+        "sharedLength": 5072.037190924595,
+        "nearbyLength": 5576.774557618524,
+        "crossings": 540,
+        "length": 40480.963219644356,
+        "bends": 299,
+        "score": 99230.73065667944
+      },
+      "searchesLimited": 0,
+      "candidates": 3,
+      "refinementAttempts": 4,
+      "refinementsAccepted": 0
+    },
+    "warmupCount": 3,
+    "measurementCount": 12,
+    "samplingIntervalUs": 1000,
+    "conda": "MolI_dev@3.14",
+    "playwright": "1.57.0",
+    "npm": "11.19.1",
+    "platform": "Linux x86_64"
+  },
+  "parity": {
+    "wholeAndOmittedRouteSets": 1907,
+    "inputs": 166,
+    "method": "Compared every metric exactly against the previous scorer before and after each omission. Included exact ties and near ties, empty/degenerate routes, seeded orthogonal paths across four coordinate scales and 32/48-path cases. The private batch scorer was exposed only in a temporary copy of the built module.",
+    "publicScenePayloads": 11,
+    "publicSceneDigest": "cbceacc57c90352d061e9dcf0d796a74bcfb4c683de1cf97db932917d3a0a1f8",
+    "publicScenesWithAcceptedRefinement": 7,
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3096,
+      "sampledPeakProcessFamilyRssKiB": 107072,
+      "sampledPeakAccountedMemoryKiB": 100418,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 5291492
+    }
+  },
+  "summary": {
+    "base": {
+      "wall": {
+        "unprofiledMs": {
+          "replaceMs": {
+            "median": 258.55,
+            "min": 246.4,
+            "max": 379.7
+          },
+          "boundsReadMs": {
+            "median": 3.3,
+            "min": 3,
+            "max": 4.4
+          },
+          "totalMs": {
+            "median": 262.3,
+            "min": 249.4,
+            "max": 383
+          }
+        },
+        "profiledMs": {
+          "replaceMs": {
+            "median": 265.85,
+            "min": 258.8,
+            "max": 384.6
+          },
+          "boundsReadMs": {
+            "median": 3.45,
+            "min": 3,
+            "max": 4.3
+          },
+          "totalMs": {
+            "median": 269.4,
+            "min": 262.3,
+            "max": 388.2
+          }
+        }
+      },
+      "meanSampledRoutingMsPerReplacement": {
+        "pairScoring": 124.24542,
+        "search": 108.22237,
+        "baselinePaths": 2.03946,
+        "grid": 1.15092,
+        "occupancy": 4.75162,
+        "other": 10.28396
+      }
+    },
+    "candidate": {
+      "wall": {
+        "unprofiledMs": {
+          "replaceMs": {
+            "median": 145.55,
+            "min": 130.4,
+            "max": 217.5
+          },
+          "boundsReadMs": {
+            "median": 3.2,
+            "min": 3,
+            "max": 9.3
+          },
+          "totalMs": {
+            "median": 149.15,
+            "min": 133.6,
+            "max": 224
+          }
+        },
+        "profiledMs": {
+          "replaceMs": {
+            "median": 147.2,
+            "min": 139,
+            "max": 258.2
+          },
+          "boundsReadMs": {
+            "median": 3.4,
+            "min": 2.9,
+            "max": 4
+          },
+          "totalMs": {
+            "median": 150.65,
+            "min": 142.2,
+            "max": 261.9
+          }
+        }
+      },
+      "meanSampledRoutingMsPerReplacement": {
+        "pairScoring": 15.38367,
+        "search": 104.01462,
+        "baselinePaths": 1.78067,
+        "grid": 1.48887,
+        "occupancy": 5.38025,
+        "other": 4.01658
+      }
+    },
+    "medianUnprofiledTotalReductionPercent": 43.1376
+  },
+  "runs": [
+    {
+      "label": "base-1",
+      "profileSha256": "e6af26a8160fdb0667956c13ae7df22b096ffbd00b33d170d7a97207476e528c",
+      "unprofiledMs": [
+        {
+          "replaceMs": 282,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 285.7000000476837
+        },
+        {
+          "replaceMs": 257.2000000476837,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 260.2999999523163
+        },
+        {
+          "replaceMs": 255,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 258.30000019073486
+        },
+        {
+          "replaceMs": 379.69999980926514,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 383
+        },
+        {
+          "replaceMs": 254.29999995231628,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 257.59999990463257
+        },
+        {
+          "replaceMs": 258.60000014305115,
+          "boundsReadMs": 3.8999998569488525,
+          "totalMs": 262.5
+        },
+        {
+          "replaceMs": 264.40000009536743,
+          "boundsReadMs": 4.400000095367432,
+          "totalMs": 268.80000019073486
+        },
+        {
+          "replaceMs": 268.39999985694885,
+          "boundsReadMs": 3.6000001430511475,
+          "totalMs": 272
+        },
+        {
+          "replaceMs": 277.39999985694885,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 280.7999999523163
+        },
+        {
+          "replaceMs": 273.7999999523163,
+          "boundsReadMs": 4.1000001430511475,
+          "totalMs": 277.90000009536743
+        },
+        {
+          "replaceMs": 257.2999999523163,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 260.39999985694885
+        },
+        {
+          "replaceMs": 256.40000009536743,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 259.60000014305115
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 282.90000009536743,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 286.2000000476837
+        },
+        {
+          "replaceMs": 264.5,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 268.2000000476837
+        },
+        {
+          "replaceMs": 263.60000014305115,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 267
+        },
+        {
+          "replaceMs": 272.5,
+          "boundsReadMs": 3.5,
+          "totalMs": 276
+        },
+        {
+          "replaceMs": 266,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 269.2999999523163
+        },
+        {
+          "replaceMs": 263.40000009536743,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 266.80000019073486
+        },
+        {
+          "replaceMs": 263.59999990463257,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 266.89999985694885
+        },
+        {
+          "replaceMs": 265.2999999523163,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 268.7000000476837
+        },
+        {
+          "replaceMs": 268,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 271.7000000476837
+        },
+        {
+          "replaceMs": 267.89999985694885,
+          "boundsReadMs": 3.5,
+          "totalMs": 271.39999985694885
+        },
+        {
+          "replaceMs": 312.39999985694885,
+          "boundsReadMs": 4.200000047683716,
+          "totalMs": 316.59999990463257
+        },
+        {
+          "replaceMs": 354.40000009536743,
+          "boundsReadMs": 3.5,
+          "totalMs": 357.90000009536743
+        }
+      ],
+      "attribution": {
+        "sampleCount": 3074,
+        "stagesUs": {
+          "validation": 53901,
+          "snapshots": 18300,
+          "construction": 62568,
+          "routing": 3014167,
+          "renderSvg": 68699,
+          "publishSvg": 6536,
+          "garbageCollection": 77753,
+          "idle": 0,
+          "other": 191859
+        },
+        "routingUs": {
+          "pairScoring": 1523201,
+          "search": 1290239,
+          "baselinePaths": 22126,
+          "grid": 12702,
+          "occupancy": 46540,
+          "other": 119359
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:routeDiagramConnections:233": 199247,
+          "interaction-routing.js::265": 1323954
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11996,
+        "sampledPeakProcessFamilyRssKiB": 1197820,
+        "sampledPeakAccountedMemoryKiB": 565298,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 6288543
+      }
+    },
+    {
+      "label": "candidate-1",
+      "profileSha256": "b1787bf1a9657310f858383b9777e0ba0f9254557187f5b7a61d484794cd2b6f",
+      "unprofiledMs": [
+        {
+          "replaceMs": 207.90000009536743,
+          "boundsReadMs": 3,
+          "totalMs": 210.90000009536743
+        },
+        {
+          "replaceMs": 145.60000014305115,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 149
+        },
+        {
+          "replaceMs": 145.5,
+          "boundsReadMs": 3.799999952316284,
+          "totalMs": 149.29999995231628
+        },
+        {
+          "replaceMs": 209.89999985694885,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 213.09999990463257
+        },
+        {
+          "replaceMs": 169.79999995231628,
+          "boundsReadMs": 9.300000190734863,
+          "totalMs": 179.10000014305115
+        },
+        {
+          "replaceMs": 138.90000009536743,
+          "boundsReadMs": 3.1999998092651367,
+          "totalMs": 142.09999990463257
+        },
+        {
+          "replaceMs": 136.20000004768372,
+          "boundsReadMs": 4.5,
+          "totalMs": 140.70000004768372
+        },
+        {
+          "replaceMs": 136.80000019073486,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 139.90000009536743
+        },
+        {
+          "replaceMs": 140.40000009536743,
+          "boundsReadMs": 3.5,
+          "totalMs": 143.90000009536743
+        },
+        {
+          "replaceMs": 134.69999980926514,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 138
+        },
+        {
+          "replaceMs": 130.40000009536743,
+          "boundsReadMs": 3.1999998092651367,
+          "totalMs": 133.59999990463257
+        },
+        {
+          "replaceMs": 131.40000009536743,
+          "boundsReadMs": 3,
+          "totalMs": 134.40000009536743
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 152.10000014305115,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 155.5
+        },
+        {
+          "replaceMs": 142.80000019073486,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 146.20000004768372
+        },
+        {
+          "replaceMs": 139,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 142.20000004768372
+        },
+        {
+          "replaceMs": 146.20000004768372,
+          "boundsReadMs": 3.3999998569488525,
+          "totalMs": 149.59999990463257
+        },
+        {
+          "replaceMs": 143.20000004768372,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 146.60000014305115
+        },
+        {
+          "replaceMs": 144.59999990463257,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 148
+        },
+        {
+          "replaceMs": 146.29999995231628,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 149.70000004768372
+        },
+        {
+          "replaceMs": 142.69999980926514,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 146
+        },
+        {
+          "replaceMs": 146.59999990463257,
+          "boundsReadMs": 3.8000001907348633,
+          "totalMs": 150.40000009536743
+        },
+        {
+          "replaceMs": 142.59999990463257,
+          "boundsReadMs": 3.5999999046325684,
+          "totalMs": 146.19999980926514
+        },
+        {
+          "replaceMs": 147.40000009536743,
+          "boundsReadMs": 3.5,
+          "totalMs": 150.90000009536743
+        },
+        {
+          "replaceMs": 258.2000000476837,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 261.90000009536743
+        }
+      ],
+      "attribution": {
+        "sampleCount": 1675,
+        "stagesUs": {
+          "validation": 60687,
+          "snapshots": 18298,
+          "construction": 54287,
+          "routing": 1549498,
+          "renderSvg": 64317,
+          "publishSvg": 4305,
+          "garbageCollection": 74189,
+          "idle": 0,
+          "other": 190516
+        },
+        "routingUs": {
+          "pairScoring": 187258,
+          "search": 1205325,
+          "baselinePaths": 22523,
+          "grid": 21889,
+          "occupancy": 68733,
+          "other": 43770
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:measureDiagramRoutes:96": 148015,
+          "interaction-routing.js:routeDiagramConnections:278": 39243
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 7623,
+        "sampledPeakProcessFamilyRssKiB": 1174428,
+        "sampledPeakAccountedMemoryKiB": 550589,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 6355235
+      }
+    },
+    {
+      "label": "candidate-2",
+      "profileSha256": "e870923793a72cf69ed7240bcf93f9ecec784f03c230166b02802e568cc4e7dc",
+      "unprofiledMs": [
+        {
+          "replaceMs": 196.5,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 199.59999990463257
+        },
+        {
+          "replaceMs": 151.59999990463257,
+          "boundsReadMs": 3.1000001430511475,
+          "totalMs": 154.70000004768372
+        },
+        {
+          "replaceMs": 152.29999995231628,
+          "boundsReadMs": 4.799999952316284,
+          "totalMs": 157.09999990463257
+        },
+        {
+          "replaceMs": 198.20000004768372,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 201.5
+        },
+        {
+          "replaceMs": 217.5,
+          "boundsReadMs": 6.5,
+          "totalMs": 224
+        },
+        {
+          "replaceMs": 160.79999995231628,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 164.5
+        },
+        {
+          "replaceMs": 162.10000014305115,
+          "boundsReadMs": 4.299999952316284,
+          "totalMs": 166.40000009536743
+        },
+        {
+          "replaceMs": 142.70000004768372,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 145.90000009536743
+        },
+        {
+          "replaceMs": 138.80000019073486,
+          "boundsReadMs": 3,
+          "totalMs": 141.80000019073486
+        },
+        {
+          "replaceMs": 146.89999985694885,
+          "boundsReadMs": 3,
+          "totalMs": 149.89999985694885
+        },
+        {
+          "replaceMs": 136.20000004768372,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 139.29999995231628
+        },
+        {
+          "replaceMs": 139,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 142.20000004768372
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 172.29999995231628,
+          "boundsReadMs": 2.9000000953674316,
+          "totalMs": 175.20000004768372
+        },
+        {
+          "replaceMs": 152.70000004768372,
+          "boundsReadMs": 3.6000001430511475,
+          "totalMs": 156.30000019073486
+        },
+        {
+          "replaceMs": 147.29999995231628,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 150.5
+        },
+        {
+          "replaceMs": 150.79999995231628,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 154.09999990463257
+        },
+        {
+          "replaceMs": 147.20000004768372,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 150.90000009536743
+        },
+        {
+          "replaceMs": 147.20000004768372,
+          "boundsReadMs": 3.5999999046325684,
+          "totalMs": 150.79999995231628
+        },
+        {
+          "replaceMs": 146.79999995231628,
+          "boundsReadMs": 3.6000001430511475,
+          "totalMs": 150.40000009536743
+        },
+        {
+          "replaceMs": 156.29999995231628,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 159.39999985694885
+        },
+        {
+          "replaceMs": 148.30000019073486,
+          "boundsReadMs": 3.799999952316284,
+          "totalMs": 152.10000014305115
+        },
+        {
+          "replaceMs": 146,
+          "boundsReadMs": 3.1999998092651367,
+          "totalMs": 149.19999980926514
+        },
+        {
+          "replaceMs": 178.30000019073486,
+          "boundsReadMs": 3.5,
+          "totalMs": 181.80000019073486
+        },
+        {
+          "replaceMs": 251.69999980926514,
+          "boundsReadMs": 4,
+          "totalMs": 255.69999980926514
+        }
+      ],
+      "attribution": {
+        "sampleCount": 1749,
+        "stagesUs": {
+          "validation": 57232,
+          "snapshots": 18349,
+          "construction": 66288,
+          "routing": 1620054,
+          "renderSvg": 61497,
+          "publishSvg": 6425,
+          "garbageCollection": 85412,
+          "idle": 0,
+          "other": 198204
+        },
+        "routingUs": {
+          "pairScoring": 181950,
+          "search": 1291026,
+          "baselinePaths": 20213,
+          "grid": 13844,
+          "occupancy": 60393,
+          "other": 52628
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:measureDiagramRoutes:96": 147662,
+          "interaction-routing.js:routeDiagramConnections:278": 34288
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 8702,
+        "sampledPeakProcessFamilyRssKiB": 1172804,
+        "sampledPeakAccountedMemoryKiB": 586704,
+        "maxProcessesUsingRssFallback": 3,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 6460105
+      }
+    },
+    {
+      "label": "base-2",
+      "profileSha256": "f2cecc9356b5b60702283c07c509724bef639c42e51b910b35f00f2fd7346a88",
+      "unprofiledMs": [
+        {
+          "replaceMs": 286.5,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 289.7999999523163
+        },
+        {
+          "replaceMs": 253.90000009536743,
+          "boundsReadMs": 3,
+          "totalMs": 256.90000009536743
+        },
+        {
+          "replaceMs": 246.40000009536743,
+          "boundsReadMs": 3,
+          "totalMs": 249.40000009536743
+        },
+        {
+          "replaceMs": 326.89999985694885,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 330.59999990463257
+        },
+        {
+          "replaceMs": 250.5,
+          "boundsReadMs": 3.700000047683716,
+          "totalMs": 254.20000004768372
+        },
+        {
+          "replaceMs": 269.10000014305115,
+          "boundsReadMs": 3.0999999046325684,
+          "totalMs": 272.2000000476837
+        },
+        {
+          "replaceMs": 258.5,
+          "boundsReadMs": 3.5999999046325684,
+          "totalMs": 262.09999990463257
+        },
+        {
+          "replaceMs": 270.2000000476837,
+          "boundsReadMs": 3,
+          "totalMs": 273.2000000476837
+        },
+        {
+          "replaceMs": 253.29999995231628,
+          "boundsReadMs": 3.200000047683716,
+          "totalMs": 256.5
+        },
+        {
+          "replaceMs": 264.2999999523163,
+          "boundsReadMs": 3.799999952316284,
+          "totalMs": 268.09999990463257
+        },
+        {
+          "replaceMs": 254.70000004768372,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 258
+        },
+        {
+          "replaceMs": 258.2999999523163,
+          "boundsReadMs": 3,
+          "totalMs": 261.2999999523163
+        }
+      ],
+      "profiledMs": [
+        {
+          "replaceMs": 288.2000000476837,
+          "boundsReadMs": 3,
+          "totalMs": 291.2000000476837
+        },
+        {
+          "replaceMs": 258.7999999523163,
+          "boundsReadMs": 3.6000001430511475,
+          "totalMs": 262.40000009536743
+        },
+        {
+          "replaceMs": 260.59999990463257,
+          "boundsReadMs": 3.4000000953674316,
+          "totalMs": 264
+        },
+        {
+          "replaceMs": 259.19999980926514,
+          "boundsReadMs": 3.1000001430511475,
+          "totalMs": 262.2999999523163
+        },
+        {
+          "replaceMs": 263.09999990463257,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 266.39999985694885
+        },
+        {
+          "replaceMs": 260.89999985694885,
+          "boundsReadMs": 4.300000190734863,
+          "totalMs": 265.2000000476837
+        },
+        {
+          "replaceMs": 265.69999980926514,
+          "boundsReadMs": 3.8000001907348633,
+          "totalMs": 269.5
+        },
+        {
+          "replaceMs": 269.39999985694885,
+          "boundsReadMs": 3.299999952316284,
+          "totalMs": 272.69999980926514
+        },
+        {
+          "replaceMs": 269.09999990463257,
+          "boundsReadMs": 3.5,
+          "totalMs": 272.59999990463257
+        },
+        {
+          "replaceMs": 264.19999980926514,
+          "boundsReadMs": 3.3000001907348633,
+          "totalMs": 267.5
+        },
+        {
+          "replaceMs": 281.59999990463257,
+          "boundsReadMs": 3.9000000953674316,
+          "totalMs": 285.5
+        },
+        {
+          "replaceMs": 384.59999990463257,
+          "boundsReadMs": 3.5999999046325684,
+          "totalMs": 388.19999980926514
+        }
+      ],
+      "attribution": {
+        "sampleCount": 3042,
+        "stagesUs": {
+          "validation": 53818,
+          "snapshots": 15003,
+          "construction": 56171,
+          "routing": 3002483,
+          "renderSvg": 62406,
+          "publishSvg": 6917,
+          "garbageCollection": 91819,
+          "idle": 0,
+          "other": 188470
+        },
+        "routingUs": {
+          "pairScoring": 1458689,
+          "search": 1307098,
+          "baselinePaths": 26821,
+          "grid": 14920,
+          "occupancy": 67499,
+          "other": 127456
+        },
+        "scoringCallersUs": {
+          "interaction-routing.js:routeDiagramConnections:233": 177729,
+          "interaction-routing.js::265": 1280960
+        }
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 12016,
+        "sampledPeakProcessFamilyRssKiB": 1188140,
+        "sampledPeakAccountedMemoryKiB": 564695,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 6504753
+      }
+    }
+  ],
+  "resources": {
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+      "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+      "../MolI-Infraestructura/operations/ixtlilton-local-ci.md": "5099748f0fa23fced6432a79b0657d714d5c501adc8aa0b52b18dd3552c39062"
+    },
+    "scope": "One serial Chromium family, one logical CPU, single native thread pools, 512 MiB Node heap. Limit of 45 s, 1 GiB sampled family proportional memory with RSS fallback, and 256 MiB task scratch. Host preflight observed about 47 GiB available and zero avg10 memory pressure. Enforceable family quotas and reserved capacity were unavailable. Zero surviving owned Chrome processes after the comparison.",
+    "incompleteBaselineSiteAttempt": {
+      "exitCode": 1,
+      "monitorStop": null,
+      "elapsedMs": 32748,
+      "sampledPeakProcessFamilyRssKiB": 1055160,
+      "sampledPeakAccountedMemoryKiB": 650776,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 6377079,
+      "outcome": "Browser readiness timed out because the temporary snapshot of the baseline harness was missing its SVG drawing helper. Replayed with the complete local harness."
+    }
+  },
+  "validation": {
+    "npmCiOffline": "passed",
+    "npmCheck": {
+      "core": 93,
+      "internal": 6
+    },
+    "packedConsumerFiles": 53,
+    "chromium": {
+      "molecular": 19,
+      "interaction": 29
+    },
+    "resources": {
+      "check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 40367,
+        "sampledPeakProcessFamilyRssKiB": 647308,
+        "sampledPeakAccountedMemoryKiB": 408609,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 10,
+        "sampledPeakScratchBytes": 6276294
+      },
+      "pack-check": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11655,
+        "sampledPeakProcessFamilyRssKiB": 507148,
+        "sampledPeakAccountedMemoryKiB": 366453,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 6,
+        "sampledPeakScratchBytes": 6474644
+      },
+      "browser-molecular": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 18576,
+        "sampledPeakProcessFamilyRssKiB": 1163936,
+        "sampledPeakAccountedMemoryKiB": 634422,
+        "maxProcessesUsingRssFallback": 2,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 7508744
+      },
+      "browser-interaction": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 48310,
+        "sampledPeakProcessFamilyRssKiB": 1515344,
+        "sampledPeakAccountedMemoryKiB": 866976,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 10766813
+      }
+    }
+  }
+}
