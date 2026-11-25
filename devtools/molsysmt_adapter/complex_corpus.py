@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from time import perf_counter_ns
 
 from . import project_interactions
 
@@ -19,7 +20,7 @@ EXPECTED_SOURCE_SHA256 = "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/real-interface.json"
 
 
-def generate(source=None):
+def generate(source=None, *, timings=None):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
@@ -46,6 +47,7 @@ def generate(source=None):
     # Caller-declared preparation of this control only, delegated to the owner.
     # No missing order, charge, stereo, H, edge or coordinate is inferred here.
     msm.set(model, element="bond", bond_type="covalent")
+    native_started = perf_counter_ns()
     analysis = msm.interactions.hbonds.get_hbonds(
         model,
         method="baker_hubbard",
@@ -56,6 +58,8 @@ def generate(source=None):
         pbc=False,
         assume_complete_connectivity=True,
     )
+    if timings is not None:
+        timings["nativeCalculationMs"] = (perf_counter_ns() - native_started) / 1e6
     assert analysis.n_interactions == 16
     np.testing.assert_array_equal(msm.get(model, element="bond", bonded_atom_pairs=True), edges)
     np.testing.assert_array_equal(
@@ -258,10 +262,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--timings-output", type=Path)
     args = parser.parse_args()
-    data = generate(args.source)
+    if args.timings_output and args.timings_output.resolve() == args.output.resolve():
+        parser.error("The fixture and timings require distinct outputs.")
+    timings = {} if args.timings_output else None
+    started = perf_counter_ns()
+    data = generate(args.source, timings=timings)
+    generation_ms = (perf_counter_ns() - started) / 1e6
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")
+    if args.timings_output:
+        timings["generationMs"] = generation_ms
+        native = data["cases"][0]["input"]["page"]["native"]["page"]
+        timings["producer"] = native["software"]
+        timings["sourceSha256"] = data["declaration"]["source"]["sha256"]
+        timings["observations"] = native["total_count"]
+        timings["pages"] = len(data["cases"])
+        args.timings_output.write_text(json.dumps(timings, allow_nan=False, indent=2) + "\n")
     print(
         f"Prepared {len(data['cases'])} exact native pages from the declared real-interface control."
     )

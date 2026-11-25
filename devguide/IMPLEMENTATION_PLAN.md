@@ -9,7 +9,8 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
 I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
-to partial with finite keyboard accessibility receiving on both SVG roots. The
+to partial with finite keyboard accessibility receiving on both SVG roots.
+P5.2 and I5.4 have a first source-browser performance baseline. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
 
@@ -41,7 +42,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 39 partial and 23 todo**. Five completed steps
+There are **69 microsteps: 7 done, 41 partial and 21 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -186,7 +187,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
 | I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
 | I5.3 | partial | Both the linked development journey and the exact Card/Deck prototype receive native participant clicks in a live 3D model. The development host exercises model/frame retirement, missing and stale correspondence, and disposal. Owner adoption, chemistry-ready references and broader lifecycle receiving remain pending |
-| I5.4 | todo | Bounded sparse/dense diagram measurements including layout, query/source residency, projection limits and responsive interaction |
+| I5.4 | partial | Chromium measures the real source-summary page and synthetic eight-observation/48-role layout. Separate MolSysMT calculation timing receives the native fixture. Stage-level profiling, native query/source residency, dense scientific coverage and accepted budgets remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,
@@ -211,7 +212,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
-| P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
+| P5.2 | partial | Separate molecular, interaction and combined-host Chromium baseline with exact fixtures and repeated samples. Accepted budgets, input-to-paint, Qt and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 

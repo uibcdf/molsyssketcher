@@ -124,8 +124,8 @@ the complete adversarial/provider/host matrix remains planned acceptance.
 ## Performance acceptance
 
 Agree numerical budgets against a named corpus and environment before
-acceptance. No latency, memory, thermal or large-scale performance claims have
-been measured for MolSysSketcher.
+acceptance. The initial Chromium measurements below establish a finite developer
+baseline. Supported platform budgets and large-scale acceptance remain pending.
 
 Measure cold initialization, first useful drawing, warm replacement,
 selection/hover responsiveness, layout/validation latency, graphical export,
@@ -139,6 +139,72 @@ transport and startup time. Use bounded representative runs first.
 For many-molecule dashboards, separately measure lazy visibility, scrolling,
 thumbnail/cache limits and disposal. Other projects' 3D host benchmarks are
 context, not performance evidence for this new 2D component.
+
+### First Chromium performance baseline
+
+The [browser driver](../devtools/benchmark-svg-browser.mjs) loads the built
+public module on loopback. Each run uses one headless Chromium process family,
+one page, a 1200 × 900 viewport at device scale 1, and 440 × 300 SVG mounts.
+Each workload discards two warm-ups and retains twelve samples from fresh mounts
+in each browser launch. The combined workload opens both mounts and performs each
+operation on both views in the same timing interval.
+
+First layout includes view creation, document acceptance, SVG insertion and
+browser layout. Warm replacement publishes a new generation from the same
+in-memory input. Selection uses the public generation-bound API and verifies the
+exact target. Zoom uses the public API and checks the camera. Both timings
+include layout. SVG serialization and disposal are timed separately. The driver
+checks that each disposal leaves the mounts and measurement helpers clean.
+The timed interval ends at layout and excludes browser launch, input transfer,
+physical pointer dispatch and presentation to the display.
+
+The prepared barnase–barstar page has two native observations and six roles.
+Its parents use source summaries. The dense control repeats the existing
+one-water input to exercise eight synthetic observations and 48 roles with
+prepared depictions. The combined host uses BTS and the real source-summary
+page. These cases have different input and diagram extents.
+
+Linux Chromium 158.0.8127.36 produced these medians in milliseconds over
+24 samples per workload. The receipt retains each sample and its per-run origin.
+
+| Workload | First SVG layout | Warm replacement | Selection | Zoom | SVG export | Dispose |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BTS (17 atoms, 18 bonds) | 5.65 | 3.95 | 0.10 | 0.20 | 0.90 | 0.10 |
+| Real interface (2 observations, 6 roles) | 39.55 | 43.50 | 0.20 | 0.40 | 1.70 | 0.10 |
+| Dense synthetic diagram (8 observations, 48 roles) | 244.70 | 241.65 | 0.20 | 1.00 | 3.00 | 0.20 |
+| BTS and real interface together | 34.95 | 43.20 | 0.20 | 0.40 | 2.30 | 0.15 |
+
+Dense warm replacement ranged from 220.50 to 266.00 ms. Profile validation,
+scene construction, routing and SVG layout separately on that workload before
+choosing an optimization. The real-only and combined ranges overlap. Keep these
+workloads separate when selecting budgets. Input-to-paint, representative dense
+chemistry, Qt and retained memory require their own evidence.
+
+Run from the pinned Node/npm and `MolI_dev@3.14` tools. Use a fresh output
+directory and an admitted, bounded workload.
+
+```bash
+npm run build
+benchmark_output=$(mktemp -d)
+MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
+  node devtools/benchmark-svg-browser.mjs "$benchmark_output/browser.json"
+python -m devtools.molsysmt_adapter.complex_corpus \
+  --output "$benchmark_output/real-interface.json" \
+  --timings-output "$benchmark_output/provider.json"
+cmp "$benchmark_output/real-interface.json" tests/data/real-interface.json
+```
+
+The provider timer covers the public MolSysMT `get_hbonds` call after model
+preparation. Generation time covers the complete eight-page generator, including
+imports and preparation, through in-memory output. JSON file writing and the
+browser use separate clocks and processes. Three fresh Python processes received
+all 16 native observations. Median native calculation was 129.91 ms
+(126.71–130.17 ms). Median generation was 1938.97 ms (1897.55–2051.44 ms).
+All generated fixture bytes matched the browser input file. The browser's real
+case displays page zero from this fixture.
+
+[Raw samples and resource receipt](evidence/performance_baseline_20261124.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Selecting checks and reporting
 
