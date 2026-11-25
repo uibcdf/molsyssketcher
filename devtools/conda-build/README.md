@@ -15,8 +15,10 @@ The original producer recipe and public route remain under component
 canonical version identity and ESM imports from a staged prefix. A separate
 private control built and installed an actual `0.0.0` Conda archive. It used
 the checked-in build script from an exact commit and a temporary Rattler-Build
-recipe. The [linked profile](../../devguide/LINKED_VIEW_PROFILE.md) documents
-which installed controls ran and identifies the retained artifact.
+recipe. Both visual examples subsequently ran in Qt using the manifest-verified
+files from a fresh actual installation. The
+[linked profile](../../devguide/LINKED_VIEW_PROFILE.md) identifies the retained
+archive, the visual selectors and the Card/Deck owner-review control.
 
 The draft recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical
 `X.Y.Z`, equal to `package.json`; `0.0.0` remains the private development

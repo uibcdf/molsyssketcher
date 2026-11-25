@@ -1,14 +1,14 @@
 # Living implementation plan
 
-Updated: 2026-11-24. The first linked development journey selects an exact
-native participant in the live MolSysViewer model. A separate private Conda
-receiving control exercises the generic resource archive and installation.
+Updated: 2026-11-24. The two visual profiles receive the private Conda resources
+in Qt. The linked prepared control also runs in a disposable copy of Sabueso's
+actual Card/Deck with one explicit source and Deck occurrence.
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
-[Forgejo #20](https://git.uibcdf.org/MolI/molsyssketcher/issues/20)
+[Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
-I3.1, I5.3 and P4.4 become partial. P5.3 retains its partial state for private
-archive receiving. The [checkpoint](CHECKPOINT.md) distinguishes executed
-development receiving, actual consumer integration and public artifact gates.
+I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. The
+[checkpoint](CHECKPOINT.md) records the installed visual controls, actual
+application prototype, remaining owner adoption and public artifact gates.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -182,7 +182,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | --- | --- | --- |
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
 | I5.2 | partial | Eight navigable owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
-| I5.3 | partial | The linked development journey receives native participant clicks, model/frame retirement, missing and stale correspondence, and disposal. Actual complex consumer and broader lifecycle matrix remain pending |
+| I5.3 | partial | Both the linked development journey and the exact Card/Deck prototype receive native participant clicks in a live 3D model. The development host exercises model/frame retirement, missing and stale correspondence, and disposal. Owner adoption, chemistry-ready references and broader lifecycle receiving remain pending |
 | I5.4 | todo | Bounded sparse/dense diagram measurements including layout, query/source residency, projection limits and responsive interaction |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
@@ -194,9 +194,9 @@ screenshots or a single happy-path diagram do not replace these checks.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P4.1 | partial | Both finite SVG surfaces mount and exercise lifecycle in Chromium; installed visual assets, production host and full consumer qualification remain pending |
-| P4.2 | partial | Both finite SVG surfaces execute separately in the existing Sabueso Qt window with exact input/navigation and owned lifecycle; joint composition, broader host/OS and complete per-view receiving remain pending |
-| P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in its actual Card/Deck workspace with exact source/member, source/Back, reference continuity and save/reopen; complex/interface, researcher and broader delivery receiving remain pending |
-| P4.4 | partial | The linked development host receives current-model selection, unavailable/partial correspondence and model/frame invalidation with the real 3D runtime. The actual product route remains pending |
+| P4.2 | partial | Both finite SVG surfaces execute from the private installed Conda assets in the existing Sabueso Qt window with exact input/navigation and owned lifecycle. Broader host/OS and complete per-view receiving remain pending |
+| P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
+| P4.4 | partial | The live MolSysViewer runtime receives mapped selection in the linked development host and an authenticated Card/Deck prototype. The first host exercises unavailable/partial correspondence and model/frame invalidation. Adoption in the actual application and broader state coverage remain pending |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
 
 Standalone 2D milestones can be received without a 3D runtime. The linked
@@ -209,7 +209,7 @@ longer completes P4.4.
 | --- | --- | --- |
 | P5.1 | todo | Both minimum profiles pass applicable robustness, chemical/observation fidelity, accessibility and lifecycle checks |
 | P5.2 | todo | Separate molecular/interaction and combined-host performance budgets measured and accepted |
-| P5.3 | partial | Private ESM/declaration tarball and independent offline foundation consumer pass; draft Conda assets/recipe have local layout receiving. A private generic Conda archive is independently installed and inspected. The final producer recipe, installed host matrix and full public-route qualification remain pending |
+| P5.3 | partial | The private generic Conda archive is independently installed and inspected. Both finite Qt visual profiles and the linked Card/Deck prototype receive its exact installed resources. The original producer recipe, broader installed host matrix and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks; publication remains separately authorized |
 
 Gate: both primary minimum profiles and the shared host/artifact boundary are

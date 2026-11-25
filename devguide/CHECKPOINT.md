@@ -2,10 +2,10 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-The declared prepared barnase–barstar control now links a native 2D participant
-to the live MolSysViewer model with exact atom and structure correspondence.
-Private Conda archive receiving is recorded separately. Sabueso confirms the pinned BTS artifact in its
-actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
+Both visual profiles run from the private Conda installation in Qt. The
+prepared barnase–barstar link also runs inside a disposable copy of Sabueso's
+actual Card/Deck for one retained source and occurrence. Sabueso's earlier
+pinned BTS integration and the pending owner adoption remain separately tracked.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -154,9 +154,10 @@ Presentation editing belongs to exploration; production chemical editing is last
 MIT is selected. Conda is the intended public distribution route. Own versions,
 tags and release titles use exactly `X.Y.Z`; private `0.0.0` is a development
 placeholder. The private ESM package ships declarations and no runtime dependencies.
-No public package, broadly qualified platform, production provider service or
-current-model 3D integration exists. One finite molecular Qt development example
-is received below. Published policy-v1.6.0 registers this primary, active,
+The private archive and finite installed Qt controls are received. The
+current-model 3D link runs for the declared prepared control. Broader platform,
+production provider and public distribution work remains pending.
+Published policy-v1.6.0 registers this primary, active,
 incubating scientific component with TypeScript-package capability. The newer
 engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
@@ -176,12 +177,35 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
 | Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, quantitative inspection, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
-| Delivery | Offline packed consumer plus draft Conda prefix layout/relocation | Actual Conda archive/build/solve/install, public channel, original component profile and real consumer/Qt/3D |
+| Delivery | Offline packed consumer, private Conda build/install and both finite installed Qt profiles | Original producer recipe, full host/platform matrix, actual consumer adoption and exact public candidate |
 
 Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Installed visual profiles and the Card/Deck review — 2026-11-24
+
+The checksum-pinned private `0.0.0` Conda archive was installed offline in a
+fresh task-owned prefix. The two staged visual examples receive the complete
+installed resources byte for byte. Qt exercises the BTS drawing and its
+source navigation independently from the native barnase–barstar link. Source
+atom 431 selects viewer atom 29 in the latter.
+
+A disposable copy of Sabueso's actual Card/Deck application embeds the linked
+control for one retained RCSB 1BRS assertion, exact Card snapshot and Deck
+occurrence. The repeated occurrence of the same Card refuses the link. Native
+source/Back retains both views and selection. Workspace reopen restores the
+retained reading and starts fresh visuals. The review patch keeps the existing
+BTS ZIP behavior. [Linked profile](LINKED_VIEW_PROFILE.md) ·
+[Receiving evidence](evidence/installed_visual_card_deck_20261124.json) ·
+[Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
+
+I3.1, I5.3, P4.2, P4.3, P4.4 and P5.3 remain partial. Sabueso owns adoption,
+layout and lifecycle in the product. Its separate molecular dock keeps its
+existing contract. The public package still needs the original producer and
+exact-candidate checks. [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) ·
+[Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
 ## Linked interaction selection and private Conda receiving — 2026-11-24
 
@@ -606,8 +630,8 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next extend the validated forward link to an actual consumer workspace and
-exercise reference chemistry from MolSysMT #662 when it is available. Complete
-the original-recipe and installed host acceptance for the first release
-candidate. Reverse, comparison, broader interfaces, researcher acceptance and
-production editing retain their separate milestones.
+Next receive Sabueso's decision on the source-bound Card/Deck adapter and
+exercise reference chemistry from MolSysMT #662 when it is available. Build and
+receive the original producer recipe for the first release candidate. Reverse,
+comparison, broader interfaces, researcher acceptance and production editing
+retain their separate milestones.

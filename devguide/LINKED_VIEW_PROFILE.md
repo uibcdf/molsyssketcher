@@ -26,8 +26,8 @@ writes and clears the selection it owns before retiring its target. After model
 reload the previous binding remains stale until the host reconnects the exact
 loaded model. MolSysViewer's selection projection applies to the actual canvas.
 Its programmatic selection does not echo as a native user-selection event.
-The development example receives the 2D-to-3D direction. Reverse navigation,
-actual Sabueso Card/Deck receiving and general transport remain pending.
+The development example and the Card/Deck prototype receive the 2D-to-3D
+direction. Reverse navigation and general transport remain pending.
 
 ## Reproduce the development example
 
@@ -88,5 +88,59 @@ node receive-prepared.mjs "$PREFIX" bts-prepared.json linked.json
 The BTS input is [bts-prepared.json](../examples/data/bts-prepared.json) and
 `linked.json` comes from the regeneration above. The exact archive SHA-256 and
 local retention path are in the receipt. The original producer recipe, installed
-visual consumer matrix and exact public-candidate gates remain under
+visual matrix beyond these controls and exact public-candidate gates remain under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
+
+## Visual receiving from the private Conda install
+
+After inspecting a fresh Conda prefix with MolSysSuite's shared resource
+inspector, pass the prefix as `MOLSYSSKETCHER_INSTALLED_PREFIX` to the staging
+commands. This copies the regular files named in the installed manifest only
+after verifying their hashes, version and public entries. Both staged resource
+trees match the installed bytes, including metadata and declarations. A changed
+module refuses staging and leaves the requested output absent. The staging
+command still uses the workspace tools to read and prepare supplied inputs.
+
+```bash
+MOLSYSSKETCHER_INSTALLED_PREFIX="$PREFIX" node devtools/stage-molecular-example.mjs \
+  /tmp/installed-bts examples/data/bts-prepared.json examples/data/bts-source.json \
+  /rcsb_chem_comp_descriptor/SMILES_stereo
+MOLSYSSKETCHER_INSTALLED_PREFIX="$PREFIX" node devtools/stage-linked-example.mjs \
+  /tmp/linked-model ../molsysviewer /tmp/installed-linked
+node devtools/receive-molecular-example-qt.mjs /tmp/installed-bts ../sabueso /tmp/installed-bts-qt
+node devtools/receive-linked-qt.mjs /tmp/installed-linked ../sabueso /tmp/installed-linked-qt
+```
+
+In QtWebEngine 6.11.2, the BTS selector receives 22 controls for drawing,
+pointer/keyboard, exact retained-source navigation and lifetime. The linked
+selector receives 14 controls, including a live MolSysViewer canvas, strict
+atom/structure binding and disposal. Chromium also receives eight linked
+controls, and the native RDKit drawing check receives all 18 BTS bonds.
+Both visual profiles use the privately installed
+`noarch/molsyssketcher-0.0.0-res_0.tar.bz2`. [Receiving evidence](evidence/installed_visual_card_deck_20261124.json)
+
+## Card/Deck owner review
+
+The trial applies a patch to a disposable copy of Sabueso
+`2027df3acffa8f8b5699474377aa48da98ef8c90`. Its authenticated service
+serves the verified installed resources, and its actual Qt React reading
+embeds the two views together. The host binds one exact Deck occurrence,
+the captured P00648 Card snapshot and its retained RCSB PDB assertion for
+`pdb:1BRS`. A separate digest identifies the prepared MolSysMT control.
+The retained assertion supplies the reading context. The scientific input
+and 2D/3D correspondence come from the prepared control.
+
+The native pointer selects source atom 431 as viewer index 29. Source/Back
+retains the two live views and selection. Workspace reopening retains the
+original reading and starts fresh visual instances. A repeated Card pin in
+another Deck occurrence receives no linked view. The BTS route receives its
+existing retained input from the pinned ZIP and uses the installed ESM.
+Its actual bond selection is part of the 15 Card/Deck checks. The review
+bundle preserves the exact public Deck bytes, prepared linked input, patch
+and executable receiving instructions. The owner review uses the embedded
+model for this control and leaves the separate molecular dock's existing
+correspondence policy in place. Product adoption, dock integration,
+researcher review and an original production Conda candidate remain open.
+[Review bundle on Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21) ·
+[Receiving evidence](evidence/installed_visual_card_deck_20261124.json) ·
+[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124)

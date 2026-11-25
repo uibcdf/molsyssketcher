@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "issues": {
+    "work": "https://git.uibcdf.org/MolI/molsyssketcher/issues/21",
+    "package": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+    "consumerAdoption": "https://git.uibcdf.org/MolI/sabueso/issues/124",
+    "referenceChemistry": "https://git.uibcdf.org/MolI/molsysmt/issues/662"
+  },
+  "privateArchive": {
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "sourceCommit": "6c4c9a21b7e698701bd493517b56ccb624e45e0c",
+    "sha256": "d60be43e0fb41bc20070067ea1b93b2f44b74d77563c3dfe6e09c94e5a08193f",
+    "bytes": 50580,
+    "installer": "conda 24.11.1",
+    "method": "Fresh offline installation of the verified local archive. Both staged resource roots are byte-identical to the complete installed resource tree.",
+    "installedManifestSha256": "ad9b8011293ed0c072e35a7a46daf7168074b8e6e714d191bef154ea1c0f4449",
+    "installedResourceFiles": 54,
+    "installedPublicEsmSha256": "fa15ba89e8b79081dc7e7bd71d985fb3d677d1c1b0c5628beec098285bafb6a2",
+    "inspector": "MolSysSuite generic_resources.py",
+    "reviewDownload": {
+      "url": "https://git.uibcdf.org/attachments/153cefde-ee31-49f6-a2b5-33ce3f282f5c",
+      "id": 5,
+      "transport": "molsyssketcher-0.0.0-conda-review.zip",
+      "transportSha256": "41b25ecf5e058858304fcb418bb1819acb6bdc0019b9abe2a60d13fa60d882d2",
+      "condaSha256": "d60be43e0fb41bc20070067ea1b93b2f44b74d77563c3dfe6e09c94e5a08193f",
+      "authenticatedBytesMatch": true,
+      "anonymousAccessDenied": true
+    }
+  },
+  "installVisualControls": {
+    "molecularQt": {
+      "hostHead": "2027df3acffa8f8b5699474377aa48da98ef8c90",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "bb805df2a60db790eddf475f9cec92096050f60cb9380781b0a9b8df1bce3b2d",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "retained_bts_counts": true,
+        "actual_pointer_selects_exact_atom": true,
+        "selection_resolves_retained_source_and_display": true,
+        "source_navigation_retains_accepted_drawing": true,
+        "consumer_context_remains_explicit": true,
+        "back_retains_same_document_and_selection": true,
+        "back_retains_original_declaration": true,
+        "actual_pointer_selects_exact_bond": true,
+        "actual_keyboard_selects_atom": true,
+        "failed_preserves_source": true,
+        "public_zoom_pan_fit_resize": true,
+        "stale_selection_refuses": true,
+        "independent_instance_survives_disposal": true,
+        "disposed_inspection_refuses": true,
+        "original_still_unchanged": true,
+        "export_has_no_access_url": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "ownedProcessesTerminated": true,
+      "nativeSvgChemistry": {
+        "state": "passed",
+        "version": "2026.09.2",
+        "referenceSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1",
+        "drawnBonds": 18
+      }
+    },
+    "linkedQt": {
+      "schemaVersion": 1,
+      "scope": "Actual native interaction role linked to the live MolSysViewer canvas in the Qt development host",
+      "hostHead": "2027df3acffa8f8b5699474377aa48da98ef8c90",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "72c1a73417a0df3fbfc1eb411bfb5b81259892ae1cf5d701a2c85af4d426c37c",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "viewerRuntime": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "linkedChromium": {
+      "browser": "158.0.8127.36",
+      "checks": {
+        "live_native_model_with_nonidentity_axis": true,
+        "actual_pointer_selects_in_molstar_without_echo": true,
+        "different_actual_structure_refuses_and_clears_owned_selection": true,
+        "replaced_live_model_refuses_the_retired_binding": true,
+        "missing_binding_preserves_the_2d_pick": true,
+        "partial_mapping_dispatches_no_viewer_subset": true,
+        "explicit_rebinding_selects_in_the_new_model": true,
+        "both_views_disposed": true
+      },
+      "errors": []
+    }
+  },
+  "consumerPrototype": {
+    "sourceHead": "2027df3acffa8f8b5699474377aa48da98ef8c90",
+    "scope": "Actual React frontend, authenticated reading service, original Card/Deck reader and native Sabueso Qt window in a disposable copy with the owner-review patch. A same-reading embedded prepared preview owns the linked model. The separate unbound molecular dock retains its contract.",
+    "frontendBundleSha256": "45ce418614e89215bbde5e939c7c40dfc80baa1f4744d8ddf3834a71fbfec758",
+    "reviewPatchSha256": "65891f40ce3fd8e1fae2b0e74b96f3b9ee6dffbf1ba47a0daf98efc226dc32b3",
+    "reviewArchiveLocalPath": "test-results/card-deck-20261124/sabueso-card-deck-review.zip",
+    "reviewArchiveSha256": "9b41c2b049a8fc19cf007db8ac6e4ba41a3e5b55309d0a4a19daef75d356eb92",
+    "reviewArchiveBytes": 96282,
+    "inputBindingSha256": "f45db55229cc205fe50e1390e1a621e010da784317c59fd8259083b9b11d619d",
+    "preparedInputSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42",
+    "originalBtsHandoffSha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "qt": {
+      "format": "sabueso.deck_explorer_journey@1",
+      "scope": "Actual Sabueso Qt Deck with one exact Card/occurrence and installed MolSysSketcher assets embedded by the local owner-review patch",
+      "checks": {
+        "linked_assets_unavailable_at_deck_root": true,
+        "original_bts_still_available": true,
+        "molecular_card_receives_same_installed_esm": true,
+        "installed_bts_pointer_selects_exact_bond": true,
+        "bound_to_exact_original_card_snapshot_and_occurrence": true,
+        "authenticated_own_route_and_installed_esm_bytes": true,
+        "actual_pointer_selects_exact_live_atom_without_echo": true,
+        "native_source_opens_on_same_occurrence": true,
+        "stale_source_action_rejected": true,
+        "back_preserves_both_live_views_and_selection": true,
+        "reopen_preserves_original_reading_and_starts_fresh_visuals": true,
+        "same_card_other_occurrence_refuses_link": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "errors": [],
+      "binding": {
+        "url": "/api/sketcher/linked/index.html",
+        "card_ref": "sabueso:protein:uniprot:P00648@sha256:077f917d025281bd3c67440fb26c4392264e15006af0d60938b7855aafb6b6b1",
+        "snapshot_id": "sha256:077f917d025281bd3c67440fb26c4392264e15006af0d60938b7855aafb6b6b1",
+        "deck_occurrence": "DM_80c06b317b051a5e32cbb1348c95531a084a8152fdef7f2a696f1f95dac71bfd",
+        "source_assertion_id": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee"
+      },
+      "pointer": {
+        "x": 533.6908331381276,
+        "y": 628.6869827047708,
+        "source": 431
+      },
+      "mapping": {
+        "sourceIndex": 431,
+        "viewerIndex": 29
+      },
+      "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "input_sha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "state": "passed"
+    },
+    "offlineReceptor": "PASS exit=0 | 6 passed | 5.09s",
+    "frontendTypecheckAndBuild": "passed",
+    "pythonLintAndFormat": "passed using the Sabueso checkout's settings",
+    "reviewDownload": {
+      "url": "https://git.uibcdf.org/attachments/2b323cf0-6f60-42e7-a946-508d22d83848",
+      "id": 4,
+      "archiveSha256": "9b41c2b049a8fc19cf007db8ac6e4ba41a3e5b55309d0a4a19daef75d356eb92",
+      "authenticatedBytesMatch": true,
+      "anonymousAccessDenied": true
+    }
+  },
+  "componentChecks": {
+    "environment": "MolI_dev@3.14",
+    "platform": "Linux x86_64",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "npmCi": "passed offline",
+    "npmCheck": {
+      "state": "passed",
+      "coreTests": 92,
+      "internalTests": 6
+    },
+    "npmPackCheck": "passed",
+    "npmPackCondaCheck": "passed"
+  },
+  "resourceExecution": {
+    "preflight": {
+      "policySha256": {
+        "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+        "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+        "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "memAvailable": "MemAvailable:   51367636 kB",
+      "pressure": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=16964360",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=16647098"
+      ],
+      "scratchFreeBytes": 22528454656,
+      "scope": "Serial finite controls, one CPU and native thread pools of one, 512 MiB Node heap, 180 s timeout plus 5 s grace. Whole-family estimate up to 1.5 GiB for Qt/software WebGL and less than 450 MiB task-owned scratch. No claimed reservation or enforced family cap. Check pressure and observed RSS between jobs."
+    },
+    "core": {
+      "maximumProcessRssKiB": 323392,
+      "exitCode": 0
+    },
+    "molecularQt": {
+      "maximumProcessRssKiB": 479132,
+      "exitCode": 0
+    },
+    "linkedQt": {
+      "maximumProcessRssKiB": 691464,
+      "exitCode": 0
+    },
+    "linkedBrowser": {
+      "maximumProcessRssKiB": 226460,
+      "exitCode": 0
+    },
+    "cardDeck": {
+      "maximumProcessRssKiB": 737092,
+      "exitCode": 0
+    }
+  },
+  "scopeLimits": [
+    "The installed visual controls cover one Linux desktop host and the two prepared views. The final production Conda recipe, public artifact, broader host matrix and generated release version are pending.",
+    "Sabueso adoption remains with its team. Frozen Deck and owner-review patch use public inputs and one explicit occurrence. Fresh acquisition with a newer Sabueso producer restamped the Card and Deck pins, so the review retains exact original bytes.",
+    "An initial Card/Deck pointer probe targeted a row outside the scroll viewport and timed out. The passing attempt scrolls to the native row before dispatch. First-run errors are not included as passes."
+  ]
+}

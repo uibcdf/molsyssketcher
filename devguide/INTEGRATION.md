@@ -79,11 +79,18 @@ The consumer's internal plan remains
 [Sabueso #154](https://github.com/uibcdf/sabueso/issues/154). A sketcher milestone
 does not automatically complete Sabueso's release acceptance.
 
+The linked Card/Deck prototype verifies retained 1BRS source access, exact
+occurrence binding and a live molecular selection in a disposable copy of the
+application. Sabueso owns adoption and supplies the reading identity.
+[Linked profile](LINKED_VIEW_PROFILE.md) ·
+[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124)
+
 ## MolSysViewer
 
 The [linked development example](LINKED_VIEW_PROFILE.md) uses exact native
 participant bindings in the live current model. The host serializes navigation
-and selections. Actual product integration and reverse selection remain pending.
+and selections. The same development view is received in a temporary Card/Deck
+copy. Product adoption and reverse selection remain pending.
 
 MolSysViewer owns the separate 3D representation. Its embedding/current-model
 contract is tracked under

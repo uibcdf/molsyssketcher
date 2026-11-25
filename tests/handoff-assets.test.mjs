@@ -21,7 +21,13 @@ const root = resolve(import.meta.dirname, ".."),
   source = join(root, "examples/data/bts-source.json"),
   prepared = join(root, "examples/data/bts-prepared.json");
 const pointer = "/rcsb_chem_comp_descriptor/SMILES_stereo";
-const stage = (out, input = prepared, capture = source, path = pointer) =>
+const stage = (
+  out,
+  input = prepared,
+  capture = source,
+  path = pointer,
+  installedPrefix,
+) =>
   spawnSync(
     process.execPath,
     [
@@ -31,7 +37,14 @@ const stage = (out, input = prepared, capture = source, path = pointer) =>
       capture,
       path,
     ],
-    { encoding: "utf8", timeout: 30000 },
+    {
+      encoding: "utf8",
+      timeout: 30000,
+      env: {
+        ...process.env,
+        MOLSYSSKETCHER_INSTALLED_PREFIX: installedPrefix ?? "",
+      },
+    },
   );
 
 test("BTS handoff binds the retained declaration to a complete mapped preparation and relocatable asset manifest", () => {
@@ -121,6 +134,35 @@ test("mismatched source fields and existing destinations refuse without replacin
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /digest mismatch/);
     assert.ok(!result.stdout.includes('"ready":true'));
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("example staging preserves installed resource bytes and rejects a changed module", () => {
+  const temp = mkdtempSync(join(tmpdir(), "mss-installed-handoff-"));
+  try {
+    const initial = join(temp, "initial");
+    const staged = stage(initial);
+    assert.equal(staged.status, 0, staged.stderr);
+    const prefix = join(initial, "assets"),
+      target = join(temp, "copy");
+    const receive = (out) => stage(out, prepared, source, pointer, prefix);
+    const accepted = receive(target);
+    assert.equal(accepted.status, 0, accepted.stderr);
+    assert.deepEqual(
+      readFileSync(join(target, "handoff-manifest.json")),
+      readFileSync(join(initial, "handoff-manifest.json")),
+    );
+    writeFileSync(
+      join(prefix, "share/molsyssketcher/dist/index.js"),
+      "changed",
+    );
+    const bad = join(temp, "bad"),
+      refused = receive(bad);
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /Installed resource digest mismatch/);
+    assert.equal(existsSync(bad), false);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
