@@ -213,7 +213,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose their focused keyboard target in Chromium's computed accessibility tree. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns further accessibility receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
-| P5.2 | partial | Separate molecular, interaction and combined-host controls in Chromium and Sabueso Qt measure trusted click through the first captured changed compositor frame. The dense renderer comparison receives identical published paths and diagnostics. Accepted budgets, physical-display and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| P5.2 | partial | Separate molecular, interaction and combined-host controls measure trusted click through the first captured changed compositor frame. Repeated Interaction View zoom and dense replacement have per-host p95 values across ten launches each. Accepted budgets, broader tail sampling, physical-display and lifecycle-memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 

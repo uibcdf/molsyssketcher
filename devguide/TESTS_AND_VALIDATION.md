@@ -391,8 +391,9 @@ The table shows median click-to-captured-frame time in milliseconds.
 For standalone dense replacement, the median DOM commit interval was 124.4 ms
 in Chromium and 160.2 ms in Qt. The receipt keeps both measurements and their
 ranges separately. Chromium's interaction zoom reached 165.8 ms in one trial.
-Tail latency and acceptable thresholds need a larger run with a declared host
-and display profile. The figures establish a finite starting point for P5.2.
+The [repeated Interaction View measurements](#repeated-interaction-view-measurements)
+expand both priority operations. These initial figures remain the baseline for
+the other workload cells.
 
 Run in the pinned Node/npm and `MolI_dev@3.14` environment with Pillow for
 PNG decoding. Use an admitted workload and fresh output directories. The Qt
@@ -412,6 +413,63 @@ done
 ```
 
 [Captured-frame observations and resources](evidence/captured_frame_latency_20261125.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Repeated Interaction View measurements
+
+This comparison targets zoom on the prepared barnase–barstar page and
+replacement from that page into the 48-role synthetic extent. It reuses the
+captured-frame endpoint, the exact staged manifest and the host conditions of
+the initial work. The Qt receiver uses the committed Sabueso window at `e620c28`
+from a task-owned sparse checkout.
+
+Each fresh host launch receives one warm-up and ten measured clicks per
+operation. Rollups group samples by host and operation while retaining the
+chronological launch order and metrics per launch. The p95 uses nearest rank,
+the value at position `ceil(0.95 × n)` in the sorted values. The median uses
+the middle value or the average of the two middle values. Frame and DOM
+intervals are summarized independently. The commit-to-capture interval uses
+each observation's paired timestamps. Counts above 100 ms describe the
+observed tail and are exploratory.
+
+Ten fresh launches per host received 100 measurements per operation. Five
+launches per host started with each operation. The Chromium and Qt launches
+were interleaved. The table reports milliseconds through the captured frame
+along with the p95 through DOM commit.
+
+| Host | Operation | Median frame | p95 frame | Max frame | p95 DOM commit |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chromium | Zoom | 26.62 | 31.37 | 154.98 | 0.50 |
+| Chromium | Dense replacement | 126.28 | 164.19 | 249.17 | 141.70 |
+| Sabueso Qt | Zoom | 21.83 | 71.21 | 82.19 | 1.80 |
+| Sabueso Qt | Dense replacement | 186.39 | 245.81 | 288.78 | 215.70 |
+
+Chromium zoom exceeded 100 ms twice, at 138.19 and 154.98 ms in distinct
+launches. Their DOM commits took 0.30 and 0.60 ms respectively. Qt's 100 zoom
+observations stayed below 100 ms. Its zoom p95 between commit
+and capture was 70.51 ms. The observed zoom tail is concentrated after DOM
+commit. Dense replacement already has a substantial interval through DOM
+commit in both hosts. These distributions support separate operation budgets
+once the host and timing endpoint are accepted.
+
+Use the staged site and host setup from the initial profile, and switch the
+operation and host order between launches. Use a new output directory on each
+launch. The summarizer accepts one host's session directories at a time and
+checks their runtime, host module, viewport, staged manifest and changed pixels.
+
+```bash
+MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
+  node devtools/receive-frame-latency.mjs chromium "$frame_work/site" \
+    "$frame_work/chromium-01" --scenario interaction \
+    --operations zoom,replace --samples 10
+PYTHONPATH="$sabueso_checkout" node devtools/receive-frame-latency.mjs qt \
+  "$frame_work/site" "$frame_work/qt-01" "$sabueso_checkout" \
+  --scenario interaction --operations zoom,replace --samples 10
+python devtools/frame-latency/summarize.py "$frame_work"/chromium-[0-9][0-9]/
+python devtools/frame-latency/summarize.py "$frame_work"/qt-[0-9][0-9]/
+```
+
+[Repeated observations and resource receipt](evidence/interaction_frame_tail_20261125.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Selecting checks and reporting

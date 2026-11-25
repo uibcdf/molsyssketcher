@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
+import { parseArgs } from "node:util";
 import { createSyntheticInteractionExtent } from "../tests/helpers/interaction-extent.mjs";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
@@ -16,9 +17,9 @@ const scope =
 const directory = join(import.meta.dirname, "frame-latency");
 const readJson = (path) =>
   JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
-const measured = 6;
 const warmups = 1;
 const scenarios = ["molecular", "interaction", "combined"];
+const operations = ["select", "zoom", "replace"];
 
 function stage(site) {
   const bts = readJson("examples/data/bts-prepared.json");
@@ -44,7 +45,7 @@ function stage(site) {
   });
 }
 
-async function receiveFrames({ page, send, listen, output, check, only }) {
+async function receiveFrames({ page, send, listen, output, check, plan }) {
   await page.waitForFunction(() => !!window.frameLatency);
   const codec = spawn("python", ["-u", join(directory, "decode_frame.py")], {
     stdio: ["pipe", "pipe", "inherit"],
@@ -103,7 +104,8 @@ async function receiveFrames({ page, send, listen, output, check, only }) {
   }
 
   const workloads = [];
-  const selected = only ? [only] : scenarios;
+  const { selectedScenarios, selectedOperations, measured } = plan;
+  let sequence = 0;
   try {
     await send("Page.startScreencast", {
       format: "png",
@@ -112,9 +114,8 @@ async function receiveFrames({ page, send, listen, output, check, only }) {
       maxHeight: 450,
     });
     started = true;
-    for (const scenario of selected) {
-      let sequence = scenarios.indexOf(scenario) * 3 * (measured + warmups);
-      for (const operation of ["select", "zoom", "replace"]) {
+    for (const scenario of selectedScenarios) {
+      for (const operation of selectedOperations) {
         const samples = [];
         let viewport;
         for (let sample = 0; sample < measured + warmups; sample++) {
@@ -176,7 +177,7 @@ async function receiveFrames({ page, send, listen, output, check, only }) {
     }
     check(
       "trusted_input_and_changed_svg_pixels",
-      workloads.length === 3 * selected.length,
+      workloads.length === selectedOperations.length * selectedScenarios.length,
     );
     writeFileSync(
       join(output, "frame-latency.json"),
@@ -200,7 +201,37 @@ async function receiveFrames({ page, send, listen, output, check, only }) {
   }
 }
 
-const [mode, site, output, sabueso, only] = process.argv.slice(2);
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: {
+    scenario: { type: "string" },
+    operations: { type: "string" },
+    samples: { type: "string" },
+  },
+});
+const [mode, site, output, sabueso, nativeScenario] = positionals;
+const only = values.scenario ?? nativeScenario;
+assert.ok(!only || scenarios.includes(only), "Unknown scenario");
+assert.ok(!nativeScenario || !values.scenario, "Supply the scenario once");
+const selectedScenarios = only ? [only] : scenarios;
+const selectedOperations = values.operations?.split(",") ?? operations;
+assert.ok(
+  new Set(selectedOperations).size === selectedOperations.length &&
+    selectedOperations.every((operation) => operations.includes(operation)),
+  "Supply distinct operations from select, zoom and replace",
+);
+const measured = Number(values.samples ?? 6);
+assert.ok(
+  Number.isSafeInteger(measured) && measured > 0,
+  "Expected a positive sample count",
+);
+// The harness uses seven green and nine blue levels for unique ready markers.
+assert.ok(
+  selectedScenarios.length * selectedOperations.length * (measured + warmups) <=
+    63,
+  "Split the workload across launches to keep every ready marker distinct",
+);
+const plan = { selectedScenarios, selectedOperations, measured };
 if (mode === "stage" && site) {
   stage(site);
 } else if (mode === "chromium") {
@@ -215,6 +246,7 @@ if (mode === "stage" && site) {
           page,
           output,
           check,
+          plan,
           send: session.send.bind(session),
           listen: (handler) => {
             session.on("Page.screencastFrame", handler);
@@ -227,7 +259,6 @@ if (mode === "stage" && site) {
     },
   });
 } else if (mode === "qt") {
-  assert.ok(!only || scenarios.includes(only), "Unknown Qt scenario");
   await receiveQtExample({
     site,
     output,
@@ -238,7 +269,7 @@ if (mode === "stage" && site) {
         page,
         output,
         check,
-        only,
+        plan,
         send: page.send.bind(page),
         listen: (handler) => {
           const receive = (event) => {
@@ -254,6 +285,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [molecular|interaction|combined]",
+    "Usage: receive-frame-latency.mjs stage SITE | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations or --samples",
   );
 }

@@ -236,6 +236,13 @@ timing and budget acceptance remain open.
 [Method and results](TESTS_AND_VALIDATION.md#captured-frame-latency-in-chromium-and-qt) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+Ten further sessions per host received 100 Interaction View zoom and 100 dense
+replacement observations per host. Zoom p95 through capture was 31.37 ms in
+Chromium and 71.21 ms in Qt. Dense replacement p95 was 164.19 and 245.81 ms.
+Chromium reproduced two zoom frames above 100 ms with sub-millisecond DOM
+commits. Budget acceptance and wider host/workload receiving remain open.
+[Repeated measurements](TESTS_AND_VALIDATION.md#repeated-interaction-view-measurements)
+
 ## Keyboard focus accessibility in both SVG views — 2026-11-24
 
 Both SVG roots expose the current keyboard target in Chromium's computed
