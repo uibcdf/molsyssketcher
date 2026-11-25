@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MolSysSketcher interaction investigation</title>
+  <style>
+    body {
+      max-width: 1240px;
+      padding: 20px;
+      margin: 0 auto;
+      background: #eef4f5;
+      color: #162c36;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0 0 10px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    article {
+      min-width: 0;
+      padding: 14px;
+      background: white;
+      border: 1px solid #b8cbd1;
+      border-radius: 10px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    label,
+    button,
+    select {
+      margin: 2px 4px 2px 0;
+      font: inherit;
+    }
+    .mount {
+      height: 370px;
+      margin-top: 10px;
+    }
+    .context {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    details pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    #comparison {
+      background: white;
+      border: 1px solid #b8cbd1;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    #comparison h2 {
+      margin-top: 8px;
+    }
+    #comparison p,
+    #comparison ul {
+      margin: 8px 0;
+    }
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .mount {
+        height: 280px;
+      }
+    }
+  </style>
+  <h1>Compare native interaction frames</h1>
+  <main>
+    <article>
+      <h2>Left frame</h2>
+      <label
+        >Structure
+        <select id="left-frame">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select></label
+      >
+      <button id="retire-left">Retire left frame</button>
+      <p class="context" id="left-context"></p>
+      <div class="mount" id="left-view"></div>
+      <details id="left-history" hidden>
+        <summary id="left-history-label"></summary>
+        <pre id="left-history-details"></pre>
+      </details>
+      <details>
+        <summary>Native criteria and provenance</summary>
+        <pre id="left-details"></pre>
+      </details>
+    </article>
+    <article>
+      <h2>Right frame</h2>
+      <label
+        >Structure
+        <select id="right-frame">
+          <option value="0">0</option>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+        </select></label
+      >
+      <p class="context" id="right-context"></p>
+      <div class="mount" id="right-view"></div>
+      <details id="right-history" hidden>
+        <summary id="right-history-label"></summary>
+        <pre id="right-history-details"></pre>
+      </details>
+      <details>
+        <summary>Native criteria and provenance</summary>
+        <pre id="right-details"></pre>
+      </details>
+    </article>
+  </main>
+  <section id="comparison">
+    <label
+      ><input id="mapped" type="checkbox" checked /> Use the declared atom
+      correspondence</label
+    >
+    <h2>Native presence comparison</h2>
+    <output id="comparison-status" aria-live="polite"></output>
+    <ul id="presence"></ul>
+  </section>
+  <script type="module" src="./app.mjs"></script>
+</html>

@@ -51,6 +51,7 @@ and remote artifact expiry.
 | [Interaction snapshots](INTERACTION_SNAPSHOT_PROFILE.md) | How are original/native diagram inputs and visual intent saved and atomically reopened without scientific recalculation? |
 | [Linked 2D/3D development example](LINKED_VIEW_PROFILE.md) | How does an exact native participant select atoms in a live MolSysViewer model? |
 | [Interaction pagination](INTERACTION_PAGINATION_PROFILE.md) | How do hosts supply neighboring pages and preserve the accepted view on failure? |
+| [Frame investigation](INTERACTION_INVESTIGATION_PROFILE.md) | How do hosts compare native frames, validate source correspondence and preserve history on revision? |
 | [Real-interface source summaries](REAL_INTERFACE_PROFILE.md) | How are real native context/roles received without inventing unavailable residue chemistry? |
 | [Interaction inspection](INTERACTION_INSPECTION_PROFILE.md) | How do whole-observation filters retain native science and share reproducible SVG/JSON figure context? |
 | [Interaction navigation](INTERACTION_NAVIGATION_PROFILE.md) | How are camera input, exact source picking and lifecycle shared across both SVG surfaces and received in browser/Qt? |

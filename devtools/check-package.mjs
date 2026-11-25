@@ -68,11 +68,12 @@ try {
     join(temporary, "consumer.mjs"),
     `
 import assert from 'node:assert/strict';
-import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
+import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, compareInteractionDiagrams, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
 assert.equal(typeof createMolecularSvgView, 'function');
 assert.equal(typeof prepareMolecularAtomLayer, 'function');
 assert.equal(typeof prepareMolecularAnnotations, 'function');
 assert.equal(typeof prepareInteractionAtomLayers, 'function');
+assert.equal(typeof compareInteractionDiagrams, 'function');
 assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
 const diagram = createInteractionController({ instanceId: 'clean-diagram' });
@@ -100,6 +101,8 @@ assert.equal(inspectInteractionTopology(topology,node.id).memberships.length,2);
 assert.equal(topology.observations[0].participants.length,9);
 assert.equal(typeof createInteractionSvgView,'function');
 const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractionPageWindow,InteractionSvgView}=await import('@uibcdf/molsyssketcher');
+assert.equal(typeof InteractionSvgView.prototype.replaceFrame, 'function');
+assert.equal(typeof InteractionSvgView.prototype.invalidate, 'function');
 const diagramScene=buildInteractionDiagramScene(prepareInteractionDiagram(${JSON.stringify(diagramInput)}),
   (text,size)=>({x:0,y:-size,width:text.length*size/2,height:size}),{instanceId:'clean-diagram-scene',generation:1});
 assert.equal(diagramScene.fragments.length,2);
@@ -154,7 +157,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type MolecularAnnotations, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -172,6 +175,10 @@ savedDiagram.presentation.collapsedParents.push(1);
 diagramView.setFilter({occurrenceIndices:[]},1);
 const participantLayers: InteractionAtomLayers | null = diagramView.state.atomLayers;
 diagramView.setAtomLayers(participantLayers,1);
+const cause: InteractionInvalidation = {kind:"edit", parentIndex:0, instanceId:"typed-diagram", sceneGeneration:1};
+const historical: HistoricalInteractionView = diagramView.invalidate(cause);
+void historical.inspection;
+void diagramView.replaceFrame(1, historical.snapshot.document);
 const inspection=diagramView.inspect();
 // @ts-expect-error Figure context observations are immutable.
 inspection.observations[0].participants.pop();

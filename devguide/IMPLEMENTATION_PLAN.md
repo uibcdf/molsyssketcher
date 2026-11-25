@@ -16,6 +16,8 @@ and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. 
 application prototype, remaining owner adoption and public artifact gates.
 P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
+I3.3 and I3.6 receive native frame comparison and revision-bound history.
+I3.2 receives exact single-frame navigation and awaits the aggregate owner contract.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -45,7 +47,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 10 done, 41 partial and 18 todo**. Five completed steps
+There are **69 microsteps: 12 done, 42 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -133,7 +135,7 @@ without modifying its original declaration.
 | I1.2 | partial | Bounded real MolSysMT ionic/pi-pi/hydrogen-bond/water-path source profiles retain native method/profile, producer, analysis-local identifiers, roles and Python-verified quantity records; production host/transport and browser quantity receiving remain pending |
 | I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams and exact graphical maps/hits now execute under I2; real complex/interface and full host/scientific receiving remain pending |
 | I1.4 | partial | Native single-frame pages distinguish evaluated-empty, unevaluated and partial scope with bounded copies; broader filters and native failure/missing profiles remain pending |
-| I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute; live external parent invalidation remains pending |
+| I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute. The view accepts exact host revision notifications under I3.6. Wider application adoption remains pending |
 | I1.6 | partial | Public exact supplied diagram/inspection contract receives nine native mapped controls, export context and real-browser role/atom picks; full host/native profile qualification remains pending |
 
 Gate: native results project into a coherent multi-participant visual document,
@@ -158,11 +160,11 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I3.1 | partial | Actual native role selection projects all exact participant constituents to a live MolSysViewer model. Missing/partial/stale mapping and echo guards are received. Reverse, focus and broader host integration remain pending |
-| I3.2 | todo | Single-frame and supplied-aggregate navigation with evaluated denominator, weighting and non-simultaneity semantics |
-| I3.3 | todo | Side-by-side/comparative contexts retaining method/state/coverage differences and explicit correspondence for differences |
+| I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
+| I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
 | I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Snapshot schemas 1/2 retain original diagrams; schema 3 retains source-summary diagrams and filters, with finite Qt receiving. Broader migrations, actual consumer storage and researcher receiving remain pending |
 | I3.5 | partial | SVG metadata and an immutable downloadable context/legend retain exact native criteria, frame, display filter, source pagination/coverage, opaque units/records and visual intent; browser/native/finite Qt and installed assets are received. Researcher publication layout, real complexes and broader reproducibility acceptance remain pending |
-| I3.6 | todo | Parent/frame/edit invalidation, retained historical inspection and independent multi-view lifecycle |
+| I3.6 | done | Exact live instance/generation frame, parent and edit notifications retire pending work, DOM and selection while retaining immutable historical science and presentation. Recovery has monotonic generations, foreign events refuse, and independently mounted peers survive retirement and disposal in Chromium and Sabueso Qt |
 
 Gate: a researcher can investigate, compare and reproduce diagrams without
 changing their original scientific inputs. A saved aggregate is not a new pose.

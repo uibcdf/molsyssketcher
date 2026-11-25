@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/25",
+  "aggregateOwnerIssue": "https://git.uibcdf.org/MolI/molsysmt/issues/665",
+  "baseCommit": "824305c25a56d8b9484b313543197a7eb96211d8",
+  "closedMicrosteps": [
+    "I3.3",
+    "I3.6"
+  ],
+  "partialMicrosteps": [
+    "I3.2"
+  ],
+  "sourcesSha256": {
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/controller.ts": "a605f51141013f4d26e5e0364040842166b3adb8091e265b9c590b90773d26e6",
+    "src/index.ts": "4e102c40fe24190a3afbcc23a60df9a82e55a43687569d4ff84a49061a9130f8",
+    "src/interaction-comparison.ts": "842c2d050866bdf27e042ce9dd32c6779121fcdcd29f8bd352ce0abb18716198",
+    "src/interaction-view.ts": "a65bf4dc8334b84115ad19c72f4ac182aa4e49c40ffa9f2437f7181ac76dcdf4",
+    "devtools/molsysmt_adapter/corpus.py": "3546eefd551e385b0dc82b7465cc3edc21e3cb7ff17ed23ffae72730cb88a48e",
+    "devtools/molsysmt_adapter/investigation.py": "f716674b71cfe79b9c932015779d23972af2f2de62760c49966ddc0c41073ce1",
+    "devtools/molsysmt_adapter/tests/test_investigation.py": "494f757614d860e83370dd3e194811fb24c71188d451ce46ae2ce185f4d6661a",
+    "devtools/staged-example.mjs": "30a620a5968151e9ee5598d89bd03b66f7cbf09734795c1f791544732b4a4271",
+    "devtools/serve-staged-example.mjs": "89025ecf55b94b5d241c9c51d28e7ce0eedbe822f3d9311461af7298c925fa80",
+    "devtools/receive-interaction-investigation.mjs": "bec69678d885cb14b42039e97c7ce8867a8118f823f7a3760408b17dd948488a",
+    "devtools/stage-interaction-investigation.mjs": "865df29641e88b11c465bcfc1ca0cebd1c35224189a5d41dac41c1c8f44f7e25",
+    "examples/interaction-investigation.html": "7dccaf4b5636626b743950e24e642fa336048feec390202fc7390ed88c1e0a24",
+    "examples/interaction-investigation.mjs": "cffc97bdc64f6a3fef1bccef0c2d505399b373ecb147a30bd43d35cf80a0f638",
+    "tests/interaction-investigation.test.mjs": "1d1967e2b89aa9e7732fa1dd846d5c7707e36b226e438df5ba3522dd27a0de22",
+    "devtools/check-package.mjs": "7acaad08db7e242b9cfe063d7c3953584c93aa2f81d85f9411aa9231edf8f034"
+  },
+  "nativeInput": {
+    "analysis": {
+      "owner": "analytical-ion-fixture",
+      "id": "three-ions-ionic-analysis",
+      "generation": "1"
+    },
+    "method": "molsysmt.interactions.ionic.get_ionic_interactions",
+    "frameIndices": [
+      0,
+      1,
+      2
+    ],
+    "nativeCounts": [
+      2,
+      0,
+      0
+    ],
+    "coverage": [
+      "evaluated",
+      "evaluated-empty",
+      "unevaluated"
+    ],
+    "nativeOccurrenceIds": [
+      0,
+      1
+    ],
+    "mappedSourceAtoms": [
+      0,
+      1,
+      2
+    ]
+  },
+  "staging": {
+    "manifestSha256": "8601c426e72dc3f6ffecb790aa56a004d69667d43f797edb9c0b19efb77c41d8",
+    "inputsSha256": "6cf838bb57582bffbb59fddbc6e839c071b57624235995e7cae704b76ae61218",
+    "exactCompiledModules": 28
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "checks": {
+        "real_pointer_selects_only_the_exact_left_native_role": true,
+        "both_panes_inspect_exact_native_scope_and_coverage": true,
+        "explicit_mapping_receives_two_absent_right_native_role_groups": true,
+        "unmapped_comparison_keeps_contexts_without_presence_claims": true,
+        "frame_change_preserves_evaluated_empty_history_and_distinguishes_unevaluated": true,
+        "wrong_frame_generation_is_refused": true,
+        "revision_notifications_refuse_foreign_instances": true,
+        "frame_retirement_cancels_pending_work_and_releases_retired_events": true,
+        "recovery_keeps_history_and_monotonic_generations": true,
+        "parent_and_edit_notifications_preserve_exact_historical_source": true,
+        "independent_panes_survive_other_pane_retirement_and_disposal": true
+      },
+      "figureSha256": {
+        "left": "4999956cd5d44477ba3dca7916cae461106c04f24403f14bdc87f31472a9dfee",
+        "right": "4fc2671f67b81cd23acbc55d99caf72c19fb520ef8bb9e9e0b8e336b6793b408"
+      },
+      "historicalRecordSha256": "14bce1b1563d4466ed80aa14dc9a70b04d1646ca122f4a1dab6b38853890200b",
+      "captureSha256": "5c15806c7c0750e0d046c8feb1bfc284bba4a4fe4bcec12a81cf58eb2e86dd35"
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "real_pointer_selects_only_the_exact_left_native_role": true,
+        "both_panes_inspect_exact_native_scope_and_coverage": true,
+        "explicit_mapping_receives_two_absent_right_native_role_groups": true,
+        "unmapped_comparison_keeps_contexts_without_presence_claims": true,
+        "frame_change_preserves_evaluated_empty_history_and_distinguishes_unevaluated": true,
+        "wrong_frame_generation_is_refused": true,
+        "revision_notifications_refuse_foreign_instances": true,
+        "frame_retirement_cancels_pending_work_and_releases_retired_events": true,
+        "recovery_keeps_history_and_monotonic_generations": true,
+        "parent_and_edit_notifications_preserve_exact_historical_source": true,
+        "independent_panes_survive_other_pane_retirement_and_disposal": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "figureSha256": {
+        "left": "fa91e34ae73dfa05cbad51693aacf474bbe559bc1ff830635d95c62f4d7a4fdd",
+        "right": "d1713b909633026c9562f3b19b8244251dbe164ab5ca63980a9bdcb7216348d5"
+      },
+      "historicalRecordSha256": "d229a08f4d9e58c146b8f41cecf40c0ebbfbe0931b8d01d61e3638404ecb18ae",
+      "captureSha256": "301c0477404cddcdb8e43fa3f86d123216995289ef58a45f7e414ee9dc1b1190",
+      "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "qtHostCommit": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "ownedProcessesTerminated": true
+    }
+  },
+  "validation": {
+    "offlineInstall": true,
+    "nodeCore": 100,
+    "nodeInternal": 6,
+    "nativePytestReceptor": 44,
+    "browserRegression": 48,
+    "packedConsumerFiles": 59,
+    "condaPrefixLayoutRelocation": true,
+    "ownedScratchProcessesRemaining": 0,
+    "nativeWarnings": [
+      "LegacyH5MSMWarning from the existing H5MSM 0.4 fixture"
+    ]
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "platform": "Linux x86_64",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "molsysmtSource": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytestReceptor": "1.2.3+6.g4687c72",
+    "sitePolicySha256": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb",
+    "parallelCells": 1,
+    "cpuAffinity": [
+      0
+    ],
+    "nativeThreadLimit": 1,
+    "memoryStopKiB": 1572864,
+    "scratchStopBytes": 268435456,
+    "manualRouteProtectionGap": "Aggregate kernel memory cap and reserved host capacity unavailable."
+  },
+  "resources": {
+    "pilot": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 10608,
+      "sampledPeakProcessFamilyRssKiB": 454524,
+      "sampledPeakAccountedMemoryKiB": 361298,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 2992492
+    },
+    "generate": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1580,
+      "sampledPeakProcessFamilyRssKiB": 138228,
+      "sampledPeakAccountedMemoryKiB": 128351,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 2992748
+    },
+    "build-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 6092,
+      "sampledPeakProcessFamilyRssKiB": 469236,
+      "sampledPeakAccountedMemoryKiB": 378010,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 3438239
+    },
+    "targeted-core": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 541,
+      "sampledPeakProcessFamilyRssKiB": 28616,
+      "sampledPeakAccountedMemoryKiB": 21122,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 3438494
+    },
+    "stage-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 542,
+      "sampledPeakProcessFamilyRssKiB": 28620,
+      "sampledPeakAccountedMemoryKiB": 21135,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 3439160
+    },
+    "chromium-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4041,
+      "sampledPeakProcessFamilyRssKiB": 1130052,
+      "sampledPeakAccountedMemoryKiB": 498417,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 4892994
+    },
+    "qt-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11160,
+      "sampledPeakProcessFamilyRssKiB": 972776,
+      "sampledPeakAccountedMemoryKiB": 700515,
+      "maxProcessesUsingRssFallback": 2,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 6277081
+    },
+    "check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 37049,
+      "sampledPeakProcessFamilyRssKiB": 669468,
+      "sampledPeakAccountedMemoryKiB": 431966,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 10,
+      "sampledPeakScratchBytes": 8344924
+    },
+    "pack-check": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 12382,
+      "sampledPeakProcessFamilyRssKiB": 535632,
+      "sampledPeakAccountedMemoryKiB": 394867,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 8575052
+    },
+    "conda-layout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 7890,
+      "sampledPeakProcessFamilyRssKiB": 516976,
+      "sampledPeakAccountedMemoryKiB": 376107,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 8010712
+    },
+    "native-suite": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 21421,
+      "sampledPeakProcessFamilyRssKiB": 516828,
+      "sampledPeakAccountedMemoryKiB": 376049,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 8932022
+    },
+    "browser-regression": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 75539,
+      "sampledPeakProcessFamilyRssKiB": 2142052,
+      "sampledPeakAccountedMemoryKiB": 984504,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 22,
+      "sampledPeakScratchBytes": 15485878
+    }
+  }
+}

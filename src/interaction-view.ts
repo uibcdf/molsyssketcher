@@ -21,6 +21,7 @@ import {
 } from "./interaction-svg.js";
 import { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+import { requireInteractionSiblingFrame } from "./interaction-comparison.js";
 import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
 import { validateSceneOptions } from "./scene.js";
@@ -50,6 +51,20 @@ export interface AcceptedInteractionView {
   readonly documentGeneration: number;
   readonly scene: InteractionDiagramScene;
 }
+export type InteractionInvalidation = {
+  readonly instanceId: string;
+  readonly sceneGeneration: number;
+} & (
+  | { readonly kind: "frame" }
+  | { readonly kind: "parent" | "edit"; readonly parentIndex: number }
+);
+
+export interface HistoricalInteractionView {
+  readonly cause: InteractionInvalidation;
+  readonly snapshot: InteractionDiagramSnapshot;
+  readonly inspection: InteractionDiagramInspection;
+  readonly atomLayers: InteractionAtomLayers | null;
+}
 export type InteractionViewReplacementResult =
   | {
       readonly status: "accepted";
@@ -77,6 +92,7 @@ export class InteractionSvgView {
     svg: SVGSVGElement;
   } | null = null;
   #accepted: AcceptedInteractionView | null = null;
+  #historical: HistoricalInteractionView | null = null;
   #svg: SVGSVGElement | null = null;
   #atomLayers: InteractionAtomLayers | null = null;
   #selection: InteractionDiagramPick | null = null;
@@ -168,6 +184,7 @@ export class InteractionSvgView {
     return Object.freeze({
       lifecycle: this.#disposed ? ("disposed" as const) : ("ready" as const),
       accepted: this.#accepted,
+      historical: this.#historical,
       operation: this.#operation,
       selection: this.#selection,
       atomLayers: this.#atomLayers,
@@ -243,6 +260,70 @@ export class InteractionSvgView {
     if (this.#intent !== intent)
       throw new SketcherError("invalid-input", "The page request has retired.");
     return this.replace(candidate);
+  }
+
+  /** Navigate the same native analysis, preserving the prior frame if the next is accepted. */
+  async replaceFrame(
+    expectedDocumentGeneration: number,
+    input: unknown,
+  ): Promise<InteractionViewReplacementResult> {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    const current = this.#accepted;
+    if (
+      !current ||
+      current.documentGeneration !== expectedDocumentGeneration ||
+      this.#operation.status === "pending"
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a frame for the current accepted diagram generation.",
+      );
+    const candidate = prepareInteractionDiagram(input);
+    requireInteractionSiblingFrame(current.document.page, candidate.page);
+    const previous = this.#captureHistory({
+      kind: "frame",
+      instanceId: current.scene.instanceId,
+      sceneGeneration: current.scene.generation,
+    });
+    const result = await this.replace(candidate);
+    if (result.status === "accepted" && this.#accepted === result.accepted)
+      this.#historical = previous;
+    return result;
+  }
+
+  /** Retire one exact live dependency after a host frame, parent or chemical revision. */
+  invalidate(input: InteractionInvalidation): HistoricalInteractionView {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The diagram has been disposed.");
+    const cause = snapshotJson(input) as unknown as InteractionInvalidation;
+    const current = this.#accepted;
+    if (
+      !current ||
+      !cause ||
+      typeof cause !== "object" ||
+      Array.isArray(cause) ||
+      cause.instanceId !== current.scene.instanceId ||
+      cause.sceneGeneration !== current.scene.generation ||
+      !(cause.kind === "frame"
+        ? Object.keys(cause).length === 3
+        : (cause.kind === "parent" || cause.kind === "edit") &&
+          Object.keys(cause).length === 4 &&
+          current.document.parents.some(
+            ({ parentIndex }) => parentIndex === cause.parentIndex,
+          ))
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a change notification for the exact current diagram.",
+      );
+    const historical = this.#captureHistory(cause);
+    ++this.#intent;
+    this.#historical = historical;
+    this.#operation = Object.freeze({ status: "idle", error: null });
+    this.#controller.retire();
+    this.#releaseDrawing();
+    return historical;
   }
   subscribeSelection(
     listener: (pick: InteractionDiagramPick | null) => void,
@@ -500,19 +581,33 @@ export class InteractionSvgView {
     ++this.#intent;
     this.#controller.dispose();
     this.#listeners.clear();
+    this.#releaseDrawing();
+    this.#historical = null;
+    this.#measurer.dispose();
+    this.#operation = Object.freeze({ status: "disposed", error: null });
+  }
+  #captureHistory(cause: InteractionInvalidation): HistoricalInteractionView {
+    return Object.freeze({
+      cause: Object.freeze(cause),
+      snapshot: this.exportSnapshot(),
+      inspection: this.inspect(),
+      atomLayers: this.#atomLayers,
+    });
+  }
+  #releaseDrawing(): void {
+    const svg = this.#svg;
     this.#navigation?.dispose();
     this.#navigation = null;
     this.#candidate = null;
     this.#selection = null;
     this.#accepted = null;
-    if (this.#svg) {
-      this.#wire(this.#svg, false);
-      if (this.#svg.parentNode === this.#container) this.#svg.remove();
-    }
     this.#svg = null;
     this.#atomLayers = null;
-    this.#measurer.dispose();
-    this.#operation = Object.freeze({ status: "disposed", error: null });
+    this.#focus = -1;
+    if (svg) {
+      this.#wire(svg, false);
+      if (svg.parentNode === this.#container) svg.remove();
+    }
   }
   #publish(
     scene: InteractionDiagramScene,

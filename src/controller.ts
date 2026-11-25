@@ -162,6 +162,20 @@ export class DocumentController<T> {
     });
   }
 
+  /** Drop the accepted snapshot and retire pending work while keeping this destination usable. */
+  retire(): void {
+    if (this.#disposed) return;
+    const requestId = ++this.#intent;
+    const queued = this.#queued;
+    this.#queued = null;
+    this.#accepted = null;
+    this.#operation = Object.freeze({ requestId, status: "idle", error: null });
+    queued?.resolve(
+      Object.freeze({ status: "superseded", requestId: queued.id }),
+    );
+    this.#running?.abort();
+  }
+
   dispose(): void {
     if (this.#disposed) return;
     this.#disposed = true;

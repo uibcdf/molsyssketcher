@@ -96,6 +96,11 @@ export type {
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
 export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 export type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+export { compareInteractionDiagrams } from "./interaction-comparison.js";
+export type {
+  InteractionComparisonCorrespondence,
+  InteractionComparisonTarget,
+} from "./interaction-comparison.js";
 export type {
   DiagramRouteMetrics,
   DiagramRoutingQuality,
@@ -106,6 +111,8 @@ export {
 } from "./interaction-view.js";
 export type {
   InteractionSvgViewOptions,
+  InteractionInvalidation,
+  HistoricalInteractionView,
   AcceptedInteractionView,
   InteractionViewReplacementResult,
 } from "./interaction-view.js";

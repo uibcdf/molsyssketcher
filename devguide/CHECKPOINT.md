@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 10 done, 41 partial and 18 todo**. P3.2, P3.3
+The ledger has **69 microsteps: 12 done, 42 partial and 15 todo**. P3.2, P3.3
 and I4.1 receive annotations and a shared calibrated layer in both views. P5.1 has
 bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
 captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
@@ -180,7 +180,7 @@ partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.
 becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, the bounded P2.5
-experiment, P3.2/P3.3 and I4.1.
+experiment, P3.2/P3.3, I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -236,6 +236,29 @@ packed consumer and local Conda prefix checks passed.
 [Participant layers](INTERACTION_SVG_PROFILE.md#quantitative-participant-layers) ·
 [Exact evidence](evidence/shared_scientific_layers_20261125.json) ·
 [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
+
+## Native frame investigation and revision history — 2026-11-25
+
+The frame investigation gallery mounts two independent Interaction Views.
+The exact MolSysMT ionic source reports two observations in frame 0, an
+evaluated-empty frame 1 and an unevaluated frame 2. The gallery distinguishes
+all three. Complete frames with a declared one-to-one source map receive
+presence comparisons by native role and constituent set, with all occurrence
+identities preserved. Each pane retains its own native criteria and figure.
+
+Frame, parent and edit notifications retire the exact live scene, queued
+work and input handlers. The accepted science and presentation remain
+inspectable in one immutable historical record. The other pane remains live,
+and recovery accepts a higher generation. Chromium passed 11 journey checks
+and the Sabueso Qt developer window passed 17 including native host checks.
+I3.3 and I3.6 are complete. I3.2 remains partial for the native aggregate
+projection. The 44 native interaction tests, 100 core and six internal Node
+controls, 48 browser regressions, packed consumer and local Conda prefix
+layout checks passed.
+[Investigation profile](INTERACTION_INVESTIGATION_PROFILE.md) ·
+[Exact evidence](evidence/interaction_investigation_20261125.json) ·
+[Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) ·
+[MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665)
 
 ## First performance baseline for both views — 2026-11-24
 

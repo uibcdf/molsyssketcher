@@ -79,6 +79,11 @@ The page-navigation selectors are `tests/interaction-page.test.mjs` and
 receives all eight query windows, and the Qt operation clicks through their real
 controls. See [the pagination profile](INTERACTION_PAGINATION_PROFILE.md).
 
+The frame investigation selector is `tests/interaction-investigation.test.mjs`.
+The source control uses `devtools/molsysmt_adapter/tests/test_investigation.py`
+through pytest-receptor. The shared Chromium and Qt receiver exercises the
+two mounted panes and explicit revision events. [Investigation profile](INTERACTION_INVESTIGATION_PROFILE.md)
+
 The participant correspondence selector is `tests/interaction-link.test.mjs`.
 The linked profile uses `devtools/receive-linked-browser.mjs` and
 `devtools/receive-linked-qt.mjs` to exercise the live MolSysViewer canvas.
