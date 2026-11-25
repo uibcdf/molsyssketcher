@@ -131,6 +131,12 @@ const inspection=inspectInteractionDiagram(filtered);
 assert.equal(inspection.display.status,'filtered-empty');
 assert.equal(inspection.display.retainedCount,1);
 assert.deepEqual(inspection.quantities.records,diagramScene.document.page.native.quantityRecords);
+const realInput=${JSON.stringify(JSON.parse(readFileSync(join(root, "tests/data/real-interface.json"))).cases[0].input)};
+const real=buildInteractionDiagramScene(realInput,(t,s)=>({x:0,y:-s,width:t.length*s*.5,height:s}),{instanceId:'installed-real',generation:1});
+assert.ok(real.fragments.every(f=>f.scene===null && f.summary));
+assert.equal(inspectInteractionDiagram(real).pagination.total,16);
+const realSaved=prepareInteractionDiagramSnapshot({schemaVersion:3,kind:'interaction-diagram-snapshot',coordinateSystem:'nonphysical-drawing-units',routingAlgorithm:real.routing.algorithm,document:real.document,pins:real.pins,presentation:real.presentation,filter:real.filter});
+assert.deepEqual(realSaved.document,realInput);
 molecular.dispose(); diagram.dispose();
 assert.equal(molecular.state.accepted, null);
 `,
@@ -185,6 +191,18 @@ diagramScene.presentation.collapsedParents.push(1);
 diagramScene.routeQuality.received.crossings=0;
 // @ts-expect-error Native scientific context is read-only.
 diagramScene.document.page.analysis.generation='changed';
+const parent=diagramScene.document.parents[0];
+if ('summary' in parent) {
+  // @ts-expect-error Source summary atom membership remains readonly.
+  parent.summary.atomIds.pop();
+  // @ts-expect-error Source provenance remains readonly.
+  parent.summary.provenance.changed = null;
+}
+const chemical=diagramScene.fragments[0].scene;
+if (chemical) {
+  // @ts-expect-error Prepared chemical geometry remains readonly when available.
+  chemical.atoms[0].position.x = 1;
+}
 const page = prepareInteractionPage({});
 const topology=buildInteractionTopology(page,{instanceId:'typed-topology',generation:1});
 // @ts-expect-error Native compound constituents are read-only.

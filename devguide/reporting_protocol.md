@@ -74,6 +74,14 @@ The whole-observation filter/figure-context selector is
 receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);
 the additional Qt native drawing profile is explicitly `qt-filter`.
 
+The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
+real-interface geometry/unit receiving uses
+`devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;
+its source-only panels have no chemical drawings. Native input/lifetime receiving
+uses `devtools/receive-real-interface-qt.mjs`. See
+[the declared real-interface profile](REAL_INTERFACE_PROFILE.md) for assumptions
+and the provider-owned chemistry gap.
+
 The shared camera selector is `tests/interaction-navigation.test.mjs`. Actual
 input/lifetime and both-view regression stay in the molecular/interaction browser
 selectors. Current Qt operations are `receive-molecular-example-qt.mjs` and

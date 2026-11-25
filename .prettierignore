@@ -16,3 +16,6 @@ tests/data/interaction-diagrams.json
 # Retained source bytes and native prepared drawing output.
 examples/data/bts-source.json
 examples/data/bts-prepared.json
+
+# Owner-generated real-interface source controls retain their exact serialization.
+tests/data/real-interface.json

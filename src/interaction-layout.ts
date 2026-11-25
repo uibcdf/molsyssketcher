@@ -105,7 +105,11 @@ export function sameDiagramLayoutContext(
     composition: d.composition,
     parents: [...d.parents]
       .sort((x, y) => x.parentIndex - y.parentIndex)
-      .map((p) => ({ parentIndex: p.parentIndex, molecule: p.molecule })),
+      .map((p) =>
+        "molecule" in p
+          ? { parentIndex: p.parentIndex, molecule: p.molecule }
+          : { parentIndex: p.parentIndex, summary: p.summary },
+      ),
   });
   const canonical = (v: unknown): string =>
     JSON.stringify(v, (_, item: unknown) =>

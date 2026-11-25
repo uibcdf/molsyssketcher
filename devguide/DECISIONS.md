@@ -78,3 +78,20 @@ The earlier assessment is retained in
 [history](archive/interaction_diagrams_inclusion_assessment_20261114.md).
 Current scope is [INTERACTION_DIAGRAMS.md](INTERACTION_DIAGRAMS.md) and the
 living ledger. Chemistry/scientific authority stays with the existing owners.
+
+## Source summaries and real-interface receiving — 2026-11-24
+
+[Component #18](https://git.uibcdf.org/MolI/molsyssketcher/issues/18) receives
+source contexts without a chemical graph when prepared detail is unavailable.
+Do not depict cut residues as complete molecules by guessing caps, bond orders,
+charges or stereo. Exact native bindings and explicit missing detail are useful
+independently of later prepared depictions. Diagram schema 2/snapshot schema 3
+make the extension explicit; original schemas retain their prior meaning.
+
+MolSysMT owns every scientific calculation and chemistry preparation. The
+[real-interface profile](REAL_INTERFACE_PROFILE.md) records the separately
+declared, checksum-bound legacy-model control and its limited acceptance.
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) owns the missing
+chemistry-ready reference/fragment route. The control cannot establish an
+experimental state or a general migration algorithm; reassess it by 2026-12-01
+or on provider receiving, retaining the original declaration and evidence.

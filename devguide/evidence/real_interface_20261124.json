@@ -1,0 +1,836 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "state": "passed",
+  "ownerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/18",
+  "providerIssue": "https://git.uibcdf.org/MolI/molsysmt/issues/662",
+  "sourceBaseCommit": "917cd4ab86b4c58edc6d9b8b2d5f47437ba3def5",
+  "sourceIdentity": "The containing commit and closing Forgejo issue identify final delivery; exact source/runtime hashes identify executed scope.",
+  "sourceFilesSha256": {
+    ".prettierignore": "34d0265b0ec7739650f20339be76e8cd9afac2fad4fa1bdf38e45a927bdfaf8f",
+    "README.md": "4587d2057ae22b684d5aff2b9aa1e3548bf1ff9449f1335ecc628949a5061713",
+    "devtools/browser-server.mjs": "4ade087a193868cf2b25eefe77a95cd687558e23a3e3439c0e0d75f4b9fa4db0",
+    "devtools/check-package.mjs": "148640a190ff7ddeb4b6334d5839a5f06729025f49ed2e17966a6fb8d6c32ada",
+    "devtools/molsysmt_adapter/complex_corpus.py": "3af41701de5f4a37a8920d4fd08f3143fd6a01aeace3735528c942c835f52e78",
+    "devtools/molsysmt_adapter/tests/test_real_interface.py": "a3cbc1380f8b085f3feffb68f8ca1e980b7e1367f7423ad87e808032cc49e3bd",
+    "devtools/qt-example.mjs": "a6d4bb5fe02ff10e660d3c75404536606a582a840bc5c3e8af0a2d6152670b94",
+    "devtools/receive-interaction-example-qt.mjs": "525e024fd303e676a72e86e3e36f19f668c46eff65cd4f1c3b96229ca9d7e230",
+    "devtools/receive-real-interface-qt.mjs": "b1b8a797f68278077f48364562f66fc52c11982418a333dbf527db01674f0407",
+    "devtools/stage-interaction-example.mjs": "20440af96698efc567b36513edd09389f42690d95b7b503342cf4e9e93f2e024",
+    "examples/interaction-gallery.html": "e414334d6031154b5a2a0ce009f17c4dc0006c5473199d9830e92b97a80f3664",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "package.json": "5019d299005c38a224bedeb51c1205c8a1c1193ba411b3cac5f196ee5936bb0e",
+    "src/controller.ts": "7622c23435251ba98903fa3f367226589d5dd3f7cf1f1584c412bc30eeee8827",
+    "src/diagnostics.ts": "9f1d1553218f1f847dceb85b1b61d60c04f4fc387619bac2bcbd632c83ffddcf",
+    "src/documents.ts": "1ec79de4111a133d0aa0ed536c8c5c2e344fc3950b454db62e0b51b4f05458b3",
+    "src/geometry.ts": "e677bcc477e98fd9d7bfac6ca83492f9b755d00d6ac25c3f204c84b573d7d870",
+    "src/index.ts": "f627dddd9632f8f7c82b1dc87bbda67b1cd5ffd9c5fc8e7e46485540984231d5",
+    "src/interaction-diagram.ts": "4afd6683fe85151965571f9b6156a655982e73fe35a9b1d63a36b375ec769e70",
+    "src/interaction-filter.ts": "e8769f4433e2000f3a9839aa8a3d4d24d49fae6673be13a5607c2c1dfbf6699c",
+    "src/interaction-inspection.ts": "9a127562a8eb11732c8a4dfc94c2ee5aa8ae0dd08cb4b9dfbf94b2c6d4d3c1fc",
+    "src/interaction-layout.ts": "0667f403df82ba45e1dfe0ed713c6f6427ab48575fad83b20f90681edbe4d829",
+    "src/interaction-page.ts": "40c9524a3a0f8c094b08b9351b6e34b0beeab67e0e4a64035ae30a0e4ce6df74",
+    "src/interaction-presentation.ts": "d7560f7c83390aa7318e257919d766e7b51ed23d9b37579d4e30792e6937b0ff",
+    "src/interaction-routing.ts": "f50e3c5a2f6eb64e0d7fcc5fdf76d5c6dec57f3d028fcaca22b63a5ef5832917",
+    "src/interaction-scene.ts": "ddcef7999912ed5173df40a50b3b71ccf79f87d480d21a5fba21f4f3ce0e61de",
+    "src/interaction-snapshot.ts": "c9875821727ca3842df7d2b9eecf82915d6e0324b90804911e164fa56fb2d1c7",
+    "src/interaction-svg.ts": "c05fe8e384817b6f0ead894ebe9cf126d3bdd05a7d7ed4bef1b82c5397ff96ef",
+    "src/interaction-topology.ts": "aa4cddf4540b7341e1dc73f4a73c033e5389c69cf09ced1c153dc76410344c26",
+    "src/interaction-view.ts": "6f19385faaf8d86497d267f35ad5d5d9d631fdd6cbccb823699cabd7f05ad982",
+    "src/json.ts": "2cc5303eac2ea0a2d2d537ee879d4bb346e07d4b4c9fa86285a4528397bdc187",
+    "src/scene.ts": "032548957c8f513240ebed302c0fbc97e97272ecda614bc1fff58de38f67db7a",
+    "src/svg-navigation.ts": "f088eb10837e1ce7a989a8930b90cefe23f7b845b7c41d458e2928c21112b297",
+    "src/svg.ts": "57ca1fea61d895bf5c535b60e38fe28a3ed5fb484095746b5beabafe0de22586",
+    "src/types.ts": "0868e184fa1b9bcf407ca43f131ced2e1990011eba7b07d3ca63f34bd84a4710",
+    "src/view.ts": "a7b030965ceba27db2e47a189264b8706ce0c0350b69dc323899ae414b2055a2",
+    "src/viewport.ts": "22e00ae90d1fd9ee6f5ba71915eff6b97dac0995da9f47c5903d5487e2a75438",
+    "tests/browser/interactions.browser.mjs": "8561d76a0ad91105fbcef5c86378dc6e30b33a32abdebaeb74908bc6a7051a5b",
+    "tests/data/real-interface.json": "ec87487a8ce173b0acd346017467538ce05efc9b262c4d8dbae7ecd672ef9b4d",
+    "tests/handoff-assets.test.mjs": "1f05b1dbc7882425c2cce61c804ab1efc2c965ea64284af875be9fc5367c7ef9",
+    "tests/interaction-snapshot.test.mjs": "59f5b0eea2a06ad4f9b99713a2cc188903046081096dd1d63e8d4a60700890da",
+    "tests/interaction-source-summary.test.mjs": "df08ce2eb1ff6d86441a5d3e582c5655cd6a7b369ce7b8cbb9f6ba504579c05b"
+  },
+  "scope": "Explicit source summaries without invented chemical graphs/positions; original detailed parents and mixed ligand/source composition; three bounded native pages of a declared prepared real-interface model, selection/filter/camera/atomic refusal, schema-3 reopen and figure context.",
+  "scientificOwnership": "Every interaction is calculated by molsysmt.interactions.hbonds.get_hbonds. MolSysSketcher only receives/presents native data and exact mappings. Python distance/angle arithmetic is an independent test oracle, not a shipped detector or chemical repair tool.",
+  "control": {
+    "profile": "barnase-barstar-legacy-covalent-control@1",
+    "source": {
+      "owner": "MolSysMT bundled data",
+      "file": "barnase_barstar.h5msm",
+      "sha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+      "pdbId": "1BRS",
+      "kind": "prepared protein-complex model; not the original deposited pose"
+    },
+    "assignments": {
+      "operation": "molsysmt.set",
+      "field": "bond_type",
+      "value": "covalent",
+      "scope": "all 3193 existing legacy protein edges on an independent control copy"
+    },
+    "assumptions": {
+      "completeConnectivity": true,
+      "operation": "molsysmt.interactions.hbonds.get_hbonds",
+      "method": "baker_hubbard",
+      "selectionMode": "between",
+      "firstMoleculeIndex": 0,
+      "secondMoleculeIndex": 1,
+      "pbc": false
+    },
+    "unavailable": [
+      "bond orders",
+      "formal charges",
+      "stereochemical declarations",
+      "prepared chemical depictions"
+    ],
+    "preserved": [
+      "original source file",
+      "original in-memory model",
+      "atoms",
+      "indexed hydrogens",
+      "stored edges",
+      "coordinates"
+    ],
+    "qualification": "Declared development control, not a qualified experimental chemical state or researcher-accepted figure"
+  },
+  "controlReview": {
+    "owner": "https://git.uibcdf.org/MolI/molsyssketcher/issues/18",
+    "provider": "https://git.uibcdf.org/MolI/molsysmt/issues/662",
+    "reviewBy": "2026-12-01",
+    "earlierTrigger": "Provider response/reference receiving",
+    "replacement": "Replace the active provisional control when an owner-managed chemistry-ready real reference and exact fragment scope are received; preserve dated evidence.",
+    "limitation": "Not an experimental chemical-state inference, a general legacy migration, a complete fixed-state depiction or researcher/scientific qualification."
+  },
+  "nativeProvider": {
+    "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sourceStatus": "",
+    "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+    "metadataVersion": "0.23.0+1045.gbe9aadc06",
+    "moduleOrigin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+    "nativeBinary": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/_rust.abi3.so",
+    "nativeBinarySha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce",
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "support": {
+      "argdigest": {
+        "version": "0.17.1+10.g39e10ff",
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py"
+      },
+      "depdigest": {
+        "version": "0.15.2+7.g60179c1",
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py"
+      },
+      "smonitor": {
+        "version": "0.23.0+7.g0319f65",
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5+5.g4b68ca4",
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py"
+      },
+      "pytest-receptor": {
+        "version": "1.2.3+6.g4687c72",
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py"
+      },
+      "rdkit": {
+        "version": "2026.9.2",
+        "origin": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/lib/python3.14/site-packages/rdkit/__init__.py"
+      }
+    },
+    "scope": "Separate source/runtime/binary observations; source HEAD alone does not authenticate a pre-existing native build"
+  },
+  "nativeCases": [
+    {
+      "id": "barnase-barstar-interface-page-0",
+      "parents": 3,
+      "declaredSourceAtoms": 48,
+      "observations": 2,
+      "total": 16,
+      "offset": 0,
+      "limit": 2,
+      "partial": true,
+      "chemicalDetail": "unavailable"
+    },
+    {
+      "id": "barnase-barstar-interface-page-2",
+      "parents": 3,
+      "declaredSourceAtoms": 51,
+      "observations": 2,
+      "total": 16,
+      "offset": 2,
+      "limit": 2,
+      "partial": true,
+      "chemicalDetail": "unavailable"
+    },
+    {
+      "id": "barnase-barstar-interface-page-14",
+      "parents": 4,
+      "declaredSourceAtoms": 65,
+      "observations": 2,
+      "total": 16,
+      "offset": 14,
+      "limit": 2,
+      "partial": true,
+      "chemicalDetail": "unavailable"
+    }
+  ],
+  "schemaCompatibility": {
+    "diagram1": "Original detailed parents only.",
+    "diagram2": "Adds explicit source-summary parents; a ligand focus still needs actual prepared chemistry. Fragment.scene is nullable; native membership remains complete.",
+    "snapshots1And2": "Retain original diagram-schema-1 meaning and exact fields.",
+    "snapshot3": "Required for diagram schema 2, with explicit filter (including null). Older readers refuse new schemas. No theme/camera/live identities in snapshots."
+  },
+  "toolchain": {
+    "environment": "MolI_dev@3.14",
+    "nodeActual": "24.22.3",
+    "nodeDeclaredPin": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "playwright": "1.57.0",
+    "ruff": "0.16.5",
+    "dependencies": "npm ci --offline --ignore-scripts using an owned copy of the existing cache; no solve, shared installation or provider rebuild. Actual Node patch differs from the declared pin; no run on the unavailable declared patch is claimed."
+  },
+  "checks": [
+    {
+      "command": "npm ci --offline --ignore-scripts --cache OWNED_CACHE",
+      "exitCode": 0,
+      "packages": 4
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "coreTests": 87,
+      "internalTests": 6,
+      "documents": 49,
+      "microsteps": 69
+    },
+    {
+      "selector": "tests/interaction-source-summary.test.mjs",
+      "tests": 4,
+      "exitCode": 0,
+      "scope": "Public built-module controls: exact real native pages, strict/unavailable source admission, schema compatibility, pin/filter reopen and mixed prepared/source composition. Contracts alone do not qualify chemistry."
+    },
+    {
+      "command": "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_diagrams.py devtools/molsysmt_adapter/tests/test_real_interface.py",
+      "exitCode": 0,
+      "tests": 7,
+      "warnings": 1,
+      "scope": "Five native analytical/quantity/partial-page regressions plus fresh real-interface source/geometry/public-module transfer and unreviewed-source refusal. Expected legacy H5MSM warning is preserved."
+    },
+    {
+      "command": "node --test --test-isolation=none tests/browser/interactions.browser.mjs",
+      "exitCode": 0,
+      "tests": 27,
+      "browser": "Chrome 158.0.8127.36",
+      "scope": "Existing two-mode regression plus real source summaries, native pointer selection, missing detail, refusal, schema-3 Save/Open, theme/filter and mixed chemical/source composition"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/browser-final/drawings.json",
+      "exitCode": 0,
+      "drawings": 130,
+      "scope": "Actual native chemical strokes in the existing analytical five-presentation profile, not source-summary chemistry"
+    },
+    {
+      "operation": "devtools.check_svg_chemistry.reconstruct(OWNED/browser-final/mixed-drawing.json)",
+      "exitCode": 0,
+      "drawings": 1,
+      "received": "c1ccccc1",
+      "scope": "Actual prepared chemical ligand beside a source-only context"
+    },
+    {
+      "command": "node devtools/receive-real-interface-qt.mjs OWNED_SITE ../sabueso NEW_OUTPUT",
+      "exitCode": 0,
+      "checks": 27,
+      "sources": 3,
+      "scope": "Actual role/source-summary/filter mouse input, unavailable detail, selected-role counts, schema-3 reopen/refusal/context, keyboard native observation, viewport and owned disposal"
+    },
+    {
+      "command": "node devtools/receive-interaction-example-qt.mjs OWNED_SITE ../sabueso NEW_OUTPUT",
+      "exitCode": 0,
+      "checks": 84,
+      "sources": 9,
+      "scope": "Current-source analytical interaction camera/picking/filter/snapshot/lifecycle regression"
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/qt-analytical/drawings.json qt-navigation",
+      "exitCode": 0,
+      "drawings": 26
+    },
+    {
+      "command": "python -m devtools.check_interaction_svg OWNED/qt-analytical/filtered-drawings.json qt-filter",
+      "exitCode": 0,
+      "drawings": 26
+    },
+    {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 51,
+      "integrity": "sha512-WStDPgGWFizAdo4GkXKP8Kmv32P463d86Jb9ZMBEoaS8i8O8eu98dktW/zs31BZ09pZpugDYtMejgJLpxDbNmQ==",
+      "scope": "Independent offline ESM/runtime and immutable declaration receiving, including source-summary membership/provenance and nullable chemical scene"
+    },
+    {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 51,
+      "scope": "Draft prefix identity/import/relocation; no actual Conda archive built/installed"
+    },
+    {
+      "command": "ruff check .",
+      "exitCode": 0
+    },
+    {
+      "command": "ruff format --check .",
+      "exitCode": 0,
+      "files": 91
+    }
+  ],
+  "qt": {
+    "realInterface": {
+      "schemaVersion": 1,
+      "scope": "Three bounded pages of a declared prepared 1BRS interface, native source summaries, roles, filtering and schema-3 reopen in the existing Qt development window; chemical depictions, actual complex Card/3D, experimental-state and researcher qualification remain pending",
+      "hostHead": "9ac226ff594ced299ec04120fd9a65e4884db01a",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "83ee46eb1b3f1218836b1888392248261577e0f688ce82b60a4f46ace0de5794",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "barnase-barstar-interface-page-0/native_source_summaries": true,
+        "barnase-barstar-interface-page-0/actual_native_role_pick": true,
+        "barnase-barstar-interface-page-0/actual_source_summary_pick": true,
+        "barnase-barstar-interface-page-0/unavailable_detail_explicit": true,
+        "barnase-barstar-interface-page-0/actual_whole_observation_filter": true,
+        "barnase-barstar-interface-page-0/schema3_refusal_export_and_source_lifetime": true,
+        "barnase-barstar-interface-page-2/native_source_summaries": true,
+        "barnase-barstar-interface-page-2/actual_native_role_pick": true,
+        "barnase-barstar-interface-page-2/actual_source_summary_pick": true,
+        "barnase-barstar-interface-page-2/unavailable_detail_explicit": true,
+        "barnase-barstar-interface-page-2/actual_whole_observation_filter": true,
+        "barnase-barstar-interface-page-2/schema3_refusal_export_and_source_lifetime": true,
+        "barnase-barstar-interface-page-14/native_source_summaries": true,
+        "barnase-barstar-interface-page-14/actual_native_role_pick": true,
+        "barnase-barstar-interface-page-14/actual_source_summary_pick": true,
+        "barnase-barstar-interface-page-14/unavailable_detail_explicit": true,
+        "barnase-barstar-interface-page-14/actual_whole_observation_filter": true,
+        "barnase-barstar-interface-page-14/schema3_refusal_export_and_source_lifetime": true,
+        "source_summary_contexts_remain_unavailable": true,
+        "actual_native_keyboard_focus": true,
+        "disposed_source_summary_resources": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "nativeCases": [
+        {
+          "id": "barnase-barstar-interface-page-0",
+          "visible": 1,
+          "retained": 2,
+          "total": 16
+        },
+        {
+          "id": "barnase-barstar-interface-page-2",
+          "visible": 1,
+          "retained": 2,
+          "total": 16
+        },
+        {
+          "id": "barnase-barstar-interface-page-14",
+          "visible": 1,
+          "retained": 2,
+          "total": 16
+        }
+      ],
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "analyticalRegression": {
+      "schemaVersion": 1,
+      "scope": "Both finite Interaction View modes and shared camera/lifecycle in the existing Sabueso QWebEngine window; no actual complex/interface Card workspace, 3D, public artifact or complete primary-view qualification",
+      "hostHead": "9ac226ff594ced299ec04120fd9a65e4884db01a",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "83ee46eb1b3f1218836b1888392248261577e0f688ce82b60a4f46ace0de5794",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "rings-parallel-ligand-centered/actual_wheel_and_source": true,
+        "rings-parallel-ligand-centered/actual_native_role_pick": true,
+        "rings-parallel-ligand-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-ligand-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-ligand-centered/actual_chemical_pick": true,
+        "rings-parallel-ligand-centered/failure_and_snapshot_lifetime": true,
+        "rings-parallel-ligand-centered/actual_filter_empty_and_retained_source": true,
+        "rings-parallel-ligand-centered/actual_whole_native_observation_checkbox": true,
+        "rings-parallel-ligand-centered/filtered_snapshot_and_figure_context": true,
+        "rings-parallel-interface-centered/actual_wheel_and_source": true,
+        "rings-parallel-interface-centered/actual_native_role_pick": true,
+        "rings-parallel-interface-centered/actual_drag_preserves_selection": true,
+        "rings-parallel-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-parallel-interface-centered/actual_chemical_pick": true,
+        "rings-parallel-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-parallel-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-parallel-interface-centered/actual_whole_native_observation_checkbox": true,
+        "rings-parallel-interface-centered/filtered_snapshot_and_figure_context": true,
+        "rings-edge-interface-centered/actual_wheel_and_source": true,
+        "rings-edge-interface-centered/actual_native_role_pick": true,
+        "rings-edge-interface-centered/actual_drag_preserves_selection": true,
+        "rings-edge-interface-centered/actual_keyboard_role_and_fit": true,
+        "rings-edge-interface-centered/actual_chemical_pick": true,
+        "rings-edge-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-edge-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-edge-interface-centered/actual_whole_native_observation_checkbox": true,
+        "rings-edge-interface-centered/filtered_snapshot_and_figure_context": true,
+        "rings-empty-interface-centered/actual_wheel_and_source": true,
+        "rings-empty-interface-centered/actual_chemical_pick": true,
+        "rings-empty-interface-centered/failure_and_snapshot_lifetime": true,
+        "rings-empty-interface-centered/actual_filter_empty_and_retained_source": true,
+        "rings-empty-interface-centered/filtered_snapshot_and_figure_context": true,
+        "hydrogen-bonds-interface-centered/actual_wheel_and_source": true,
+        "hydrogen-bonds-interface-centered/actual_native_role_pick": true,
+        "hydrogen-bonds-interface-centered/actual_drag_preserves_selection": true,
+        "hydrogen-bonds-interface-centered/actual_keyboard_role_and_fit": true,
+        "hydrogen-bonds-interface-centered/actual_chemical_pick": true,
+        "hydrogen-bonds-interface-centered/failure_and_snapshot_lifetime": true,
+        "hydrogen-bonds-interface-centered/actual_filter_empty_and_retained_source": true,
+        "hydrogen-bonds-interface-centered/actual_whole_native_observation_checkbox": true,
+        "hydrogen-bonds-interface-centered/filtered_snapshot_and_figure_context": true,
+        "one-water-interface-centered/actual_wheel_and_source": true,
+        "one-water-interface-centered/actual_native_role_pick": true,
+        "one-water-interface-centered/actual_drag_preserves_selection": true,
+        "one-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "one-water-interface-centered/actual_chemical_pick": true,
+        "one-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "one-water-interface-centered/actual_filter_empty_and_retained_source": true,
+        "one-water-interface-centered/actual_whole_native_observation_checkbox": true,
+        "one-water-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-interface-centered/actual_wheel_and_source": true,
+        "two-water-interface-centered/actual_native_role_pick": true,
+        "two-water-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-interface-centered/actual_chemical_pick": true,
+        "two-water-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-reverse-interface-centered/actual_wheel_and_source": true,
+        "two-water-reverse-interface-centered/actual_native_role_pick": true,
+        "two-water-reverse-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-reverse-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-reverse-interface-centered/actual_chemical_pick": true,
+        "two-water-reverse-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-reverse-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-reverse-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-reverse-interface-centered/filtered_snapshot_and_figure_context": true,
+        "two-water-periodic-interface-centered/actual_wheel_and_source": true,
+        "two-water-periodic-interface-centered/actual_native_role_pick": true,
+        "two-water-periodic-interface-centered/actual_drag_preserves_selection": true,
+        "two-water-periodic-interface-centered/actual_keyboard_role_and_fit": true,
+        "two-water-periodic-interface-centered/actual_chemical_pick": true,
+        "two-water-periodic-interface-centered/failure_and_snapshot_lifetime": true,
+        "two-water-periodic-interface-centered/actual_filter_empty_and_retained_source": true,
+        "two-water-periodic-interface-centered/actual_whole_native_observation_checkbox": true,
+        "two-water-periodic-interface-centered/filtered_snapshot_and_figure_context": true,
+        "independent_disposal": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "progress": "independent lifecycle and native capture",
+      "nativeCases": [
+        {
+          "id": "rings-parallel-ligand-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-parallel-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-edge-interface-centered",
+          "roles": 2,
+          "fragments": 2
+        },
+        {
+          "id": "rings-empty-interface-centered",
+          "roles": 0,
+          "fragments": 2
+        },
+        {
+          "id": "hydrogen-bonds-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "one-water-interface-centered",
+          "roles": 6,
+          "fragments": 3
+        },
+        {
+          "id": "two-water-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-reverse-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        },
+        {
+          "id": "two-water-periodic-interface-centered",
+          "roles": 9,
+          "fragments": 4
+        }
+      ],
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "stagedManifestSha256": "83ee46eb1b3f1218836b1888392248261577e0f688ce82b60a4f46ace0de5794",
+    "runtimeFiles": [
+      {
+        "path": "dist/controller.d.ts",
+        "sha256": "9680345429594fa6fd548cc2106cbcfce220d3ff41ff5bc0b3d28586095b4757"
+      },
+      {
+        "path": "dist/controller.js",
+        "sha256": "fb590639f6f897772ddb1d84c177a1ffc5b8468d03914921538445c42df99fce"
+      },
+      {
+        "path": "dist/diagnostics.d.ts",
+        "sha256": "333029f60bea3fa69d4082327aa075065658637aa91d6f14f4f2feac2ff4569b"
+      },
+      {
+        "path": "dist/diagnostics.js",
+        "sha256": "86d3e739e11068a2531ba2414ff0426fb9c94baf04b6e7264f3cd48d03e0dae0"
+      },
+      {
+        "path": "dist/documents.d.ts",
+        "sha256": "6762c739df74357fd7e26d80bbfd9f6dd12767ac192b27afea46c76afc4f60cd"
+      },
+      {
+        "path": "dist/documents.js",
+        "sha256": "90c52682c5d0420eb78774cba580582805c3a02266be41b303ec49e23bbccb06"
+      },
+      {
+        "path": "dist/geometry.d.ts",
+        "sha256": "293ac94b702c5aff5a82b5f0ac760fe79c675a0cad402f5566bb1141fe6985c7"
+      },
+      {
+        "path": "dist/geometry.js",
+        "sha256": "a0b066b36024ab81250f05973084698619f12747b9479f0481b7015a6c37d5a6"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "970b693af8f3ae2e4a9f2c6ee304934b40176ee4dc70478136e1ccc1dd9410c3"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "5659696a1691305fee454402de7bad506a4dd4b89640666281c999bca7fc63b2"
+      },
+      {
+        "path": "dist/interaction-diagram.d.ts",
+        "sha256": "d6725e541207635360aeebb3bf44fdc4dbe7087b696b4ad44f46a6ad675601cc"
+      },
+      {
+        "path": "dist/interaction-diagram.js",
+        "sha256": "e04b715e515c9db41e8de9acac16b143b69abbbfb835d2aa8abea028b34110bd"
+      },
+      {
+        "path": "dist/interaction-filter.d.ts",
+        "sha256": "f26b1ee94945c177860c7c892e9927d814a21bef9963e9132830cfcb0966743f"
+      },
+      {
+        "path": "dist/interaction-filter.js",
+        "sha256": "78699e17d7a28aefc452a40b0fcfb0d2cefae5771bc9f2e98256bc0208e5ee13"
+      },
+      {
+        "path": "dist/interaction-inspection.d.ts",
+        "sha256": "b259727c3b2683bcc5d76fac171b6102d077c5b9cc5402635f3bbe3347d5975a"
+      },
+      {
+        "path": "dist/interaction-inspection.js",
+        "sha256": "3235e832ae28561fa8993577d16ffca706c0a80afc499a40fe51903bb575c34a"
+      },
+      {
+        "path": "dist/interaction-layout.d.ts",
+        "sha256": "e221609763f15080a116d6d841e37caf078b174e259f4bcea6e3b3f06b6d6964"
+      },
+      {
+        "path": "dist/interaction-layout.js",
+        "sha256": "4eea103e28ffa7bf1ba1d9570d660900b2394289bd678a0b2617491dc1f8be58"
+      },
+      {
+        "path": "dist/interaction-page.d.ts",
+        "sha256": "4352997817c4df027542480ead39cb2eba0693c8a2bf932b35860b4b57674b44"
+      },
+      {
+        "path": "dist/interaction-page.js",
+        "sha256": "7cd807a2f4778171345aa01b3adc2bf9c662e8e75a28c4873db6c69ff470fd6c"
+      },
+      {
+        "path": "dist/interaction-presentation.d.ts",
+        "sha256": "db605be6649e38949510c1d1682a3d0dbd98457925e376aeef658b89aaefe083"
+      },
+      {
+        "path": "dist/interaction-presentation.js",
+        "sha256": "e12cd40c6d5762921ca15f36befd786115cca09c899451244102b0d3d2364ced"
+      },
+      {
+        "path": "dist/interaction-routing.d.ts",
+        "sha256": "c66490589d9ad2470262c47622f1683a9bb7e0c386ebd8e1bfbc32930939d321"
+      },
+      {
+        "path": "dist/interaction-routing.js",
+        "sha256": "6fed05e19e62df1bab08c61ca45f41ce9d6d69cfb35cc9597ee8b16cb88e0772"
+      },
+      {
+        "path": "dist/interaction-scene.d.ts",
+        "sha256": "ed11e7ac7801620fcf4a8b1823a20e9d2b11d06d9b312f0f5b53f9fe9909c0f0"
+      },
+      {
+        "path": "dist/interaction-scene.js",
+        "sha256": "75c0461b948599eb53a0216ee3ce47279593653ff1112f7482413a02c4008c33"
+      },
+      {
+        "path": "dist/interaction-snapshot.d.ts",
+        "sha256": "73c6a8ffdece24d3d12d05fa0f97d9367b8e9ac2571d6b2ee9a11b7ae49fdd76"
+      },
+      {
+        "path": "dist/interaction-snapshot.js",
+        "sha256": "f4a59858b8d7d68c5a354d62450f9834191167f2d1460953ff0c0c1ed931974b"
+      },
+      {
+        "path": "dist/interaction-svg.d.ts",
+        "sha256": "041f7d4b73b5479441778c6e7ee677427ddbcfea0bdc2f85f61b2c0336808080"
+      },
+      {
+        "path": "dist/interaction-svg.js",
+        "sha256": "c8adf990fd08141433e5b5b8ef6db89f94dbf81888c20607d7358f5b7fc1ebea"
+      },
+      {
+        "path": "dist/interaction-topology.d.ts",
+        "sha256": "79069efd25e9a2c6eb7649aec28d6ee00f938621981731431a487b4d3b2f4fb9"
+      },
+      {
+        "path": "dist/interaction-topology.js",
+        "sha256": "6148353a73953e1ae6789f62f36dda9220957a92c9156212626f985b6a579fa3"
+      },
+      {
+        "path": "dist/interaction-view.d.ts",
+        "sha256": "fefb1e52b52fa4ccae087a9ef6a89eacfdd42740b2610d609939b25b764f3cf5"
+      },
+      {
+        "path": "dist/interaction-view.js",
+        "sha256": "77fa3634fd4aca8b6f735ff71ef44ef8d2e18537b5db73e94fc54b1f63f827f9"
+      },
+      {
+        "path": "dist/json.d.ts",
+        "sha256": "67f40f24a2d351710da1822d797af7fd85149f7424cd5b47404c5fdaf25a099b"
+      },
+      {
+        "path": "dist/json.js",
+        "sha256": "df19caccc830252a9afbca940ed732c77628bd97a394a005c20e604841901ba7"
+      },
+      {
+        "path": "dist/scene.d.ts",
+        "sha256": "ae611666895a96d9660fbba365d096855cdefc71a9b421f42fc8d3d5c4ea5cfb"
+      },
+      {
+        "path": "dist/scene.js",
+        "sha256": "7fc217ef1bdd4915f2a41dffbbc8c19be815606c2b3c70fefdd9d907d5dc1243"
+      },
+      {
+        "path": "dist/svg-navigation.d.ts",
+        "sha256": "320e2e12a67024f515b1a661c9b0f701b494531443e9431b1fecca86b2dd3324"
+      },
+      {
+        "path": "dist/svg-navigation.js",
+        "sha256": "6685717b3c1e866f356e68a5be6ade95583ff0df58f56335e1dea4356b99337e"
+      },
+      {
+        "path": "dist/svg.d.ts",
+        "sha256": "ff35076a8774c853d12df39dcf150d8c21731fc6f0482d2d985014260764e4fa"
+      },
+      {
+        "path": "dist/svg.js",
+        "sha256": "9723753767dada4690a2f58620f966a33562156b31e7929e57e279602fead865"
+      },
+      {
+        "path": "dist/types.d.ts",
+        "sha256": "65461a0dfeb5be291340901fe11cb307080023f3a0e237d4208d62b18a01c56d"
+      },
+      {
+        "path": "dist/types.js",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      {
+        "path": "dist/view.d.ts",
+        "sha256": "f4fcac0f48f3238a507b720d4ff8e5f36fe8b3789c5e29648c7d8540f726458e"
+      },
+      {
+        "path": "dist/view.js",
+        "sha256": "45660c22e0366c0fde86d4eb6169544633202d211648296268745ca0fcd82bf9"
+      },
+      {
+        "path": "dist/viewport.d.ts",
+        "sha256": "80bd14b85904086aa3bb25972f469b32eda2e226b786f7fd21e37f7c295b5917"
+      },
+      {
+        "path": "dist/viewport.js",
+        "sha256": "5c6c227ee36d0860893cd33ad22df57f24838b91406bcf2f48cfaf56b1c939f3"
+      }
+    ],
+    "runtimeCodeAndDeclarationFiles": 48,
+    "currentBuiltModuleBytesMatch": true,
+    "stagedSourceAndReadmeBytesMatch": true,
+    "scope": "Same frozen source-development gallery in the existing committed Sabueso QWebEngine host, not an actual complex Card/Deck, model/3D or installed Conda artifact. Unrelated consumer work is retained in each host receipt."
+  },
+  "evidence": {
+    "path": "devguide/evidence/real_interface_20261124.zip",
+    "bytes": 1018966,
+    "sha256": "62800c22828d3cd79b501a629d6f0017caa225aae3c3c847bb57ca16a94a5952",
+    "members": 106,
+    "payloads": 105,
+    "independentRestore": "All CRCs, member inventory and payload SHA256s verified in a new directory. Original owner data bytes, source metadata/license, staged runtime, selected native/browser/Qt exports/drawings/images and logs remain available after scratch deletion. No private capability/access files or engine logs were archived."
+  },
+  "resources": {
+    "initial": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "memory": {
+        "MemAvailable": "52663688 kB"
+      },
+      "pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16952889\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16637281\n",
+      "scratchFreeBytes": 22939275264,
+      "workload": "Serial bounded native probes on single bundled structure <=4096 atoms, then selected one-CPU native/Node/browser controls; native/UV/V8 pools1, Node heap512MiB, timeout180s/grace5. Estimated <1GiB native/Node or <1.5GiB browser/Qt, <200MiB scratch; stop own jobs on budget/pressure breach.",
+      "missingProtection": "No scheduler/reservation/task cgroup or whole-family RAM enforcement discovered; affinity is not reservation. Existing finite direct-route profiles reused."
+    },
+    "policySha256": {
+      "MOLSYSSUITE_GUIDE.md": "02737e0099e17f94e610334f944fce595c2ab23f0c415c01418726e6d7ee3d82",
+      "../MolSysSuite/devguide/resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939",
+      "../MolI/devguide/policies/resource_aware_execution.md": "6e3b1de7335c4383487c7ff4063235698223a732194918ed7c9b762647a476eb"
+    },
+    "measuredCommands": {
+      "native": {
+        "elapsed": "0:08.21",
+        "maximumResidentSetKiB": 261384,
+        "exitCode": 0
+      },
+      "browser-final": {
+        "elapsed": "0:35.44",
+        "maximumResidentSetKiB": 280488,
+        "exitCode": 0
+      },
+      "qt-real-final": {
+        "elapsed": "0:11.85",
+        "maximumResidentSetKiB": 477916,
+        "exitCode": 0
+      },
+      "qt-analytical": {
+        "elapsed": "0:21.61",
+        "maximumResidentSetKiB": 485488,
+        "exitCode": 0
+      },
+      "check": {
+        "elapsed": "0:37.29",
+        "maximumResidentSetKiB": 320240,
+        "exitCode": 0
+      },
+      "package": {
+        "elapsed": "0:11.50",
+        "maximumResidentSetKiB": 318696,
+        "exitCode": 0
+      },
+      "conda": {
+        "elapsed": "0:06.78",
+        "maximumResidentSetKiB": 317744,
+        "exitCode": 0
+      }
+    },
+    "measurementLimit": "GNU time RSS is a process/child high-water observation, not aggregate simultaneous family RSS. Material jobs are serial and bounded; metadata observations are lightweight. No task cgroup/reservation or aggregate family RAM enforcement was available.",
+    "finalMemoryPressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16957036\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16641428",
+    "cleanup": "Both final Qt receipts confirm owned direct processes terminated, browser/server hooks awaited, package/prefix temporary consumers cleaned by their own tools. Useful evidence retained; shared environments, native binaries, sibling work and unrelated processes preserved."
+  },
+  "resolvedAttempts": [
+    {
+      "scope": "Native source discovery",
+      "state": "resolved",
+      "detail": "The unmodified legacy model correctly refused missing bond chemistry. Early exploratory access to obsolete Topology.bonds/page names was corrected to public get/query.to_page APIs; it did not qualify interactions. The named control uses public owner setters and calculation, with its assumptions retained."
+    },
+    {
+      "scope": "First full npm check",
+      "state": "resolved",
+      "detail": "The new browser selector needed Prettier formatting; full check then passed."
+    },
+    {
+      "scope": "Ruff import ordering",
+      "state": "resolved",
+      "detail": "Organized new native test imports; final Ruff checks pass."
+    },
+    {
+      "scope": "Initial browser/Qt example capture",
+      "state": "superseded by final receiving",
+      "detail": "Gallery now reports selected-participant counts consistently, distinguishes source-only from collapsed prepared fragments, and explains unavailable detail. Final browser/Qt profiles were rerun on the final example bytes."
+    }
+  ],
+  "workspace": "Local bounded suite_status --no-fetch returns expected own dirty-worktree attention (exit 1); five selected native/support siblings are current and clean. No remote inventory or GitHub fetch is implied.",
+  "delivery": {
+    "origin": "ssh://git@192.168.0.100:2222/MolI/molsyssketcher.git",
+    "github": "No GitHub contact, suspended-account probe, mirror or hosted run.",
+    "release": "No public package, tag, release or Conda archive publication.",
+    "crossOwner": "Provider issue only; no sibling source or shared environment edited. Native source/binary identity remains separate from source-build qualification."
+  },
+  "ledger": {
+    "microsteps": 69,
+    "done": 7,
+    "partial": 35,
+    "todo": 27,
+    "change": "I5.2 todo to partial for the declared real-interface journey; both full primary-view gates stay open."
+  },
+  "remaining": [
+    "Owner-managed chemistry-ready source and exact residue/feature fragment/cap scope under MolSysMT #662",
+    "Public ligand-complex controls and broader real interface, scientific/researcher and dense/performance receiving",
+    "Actual complex Card/Deck/current-model 2D/3D, frame/aggregate/comparison and complete accessibility",
+    "Broader snapshot/storage migrations, actual installed/public Conda artifact and release qualification",
+    "Production chemical editing remains P6"
+  ]
+}

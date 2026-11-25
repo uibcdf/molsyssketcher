@@ -14,6 +14,7 @@ for (const [from, to] of [
     'from "./assets/share/molsyssketcher/dist/index.js"',
   ],
   ['"/tests/data/interaction-diagrams.json"', '"./diagrams.json"'],
+  ['"/tests/data/real-interface.json"', '"./real-interface.json"'],
   [
     '<a href="/">Molecular gallery</a>',
     "<span>Standalone interaction gallery</span>",
@@ -37,6 +38,9 @@ stageExample(output, {
   files: {
     "index.html": html,
     "app.mjs": scripts[0][1],
+    "real-interface.json": readFileSync(
+      join(root, "tests/data/real-interface.json"),
+    ),
     "diagrams.json": readFileSync(
       join(root, "tests/data/interaction-diagrams.json"),
     ),

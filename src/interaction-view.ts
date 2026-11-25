@@ -137,7 +137,7 @@ export class InteractionSvgView {
               ? this.#accepted.scene.presentation
               : { collapsedParents: [] },
           saved
-            ? saved.schemaVersion === 2
+            ? saved.schemaVersion !== 1
               ? saved.filter
               : { occurrenceIndices: null }
             : this.#accepted &&
@@ -413,9 +413,11 @@ export class InteractionSvgView {
       );
     const { document, scene } = this.#accepted;
     return prepareInteractionDiagramSnapshot({
-      ...(scene.filter.occurrenceIndices === null
-        ? { schemaVersion: 1 }
-        : { schemaVersion: 2, filter: scene.filter }),
+      ...(document.schemaVersion === 2
+        ? { schemaVersion: 3, filter: scene.filter }
+        : scene.filter.occurrenceIndices === null
+          ? { schemaVersion: 1 }
+          : { schemaVersion: 2, filter: scene.filter }),
       kind: "interaction-diagram-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
       routingAlgorithm: scene.routing.algorithm,

@@ -54,7 +54,7 @@ export interface DiagramText {
 }
 export interface DiagramFragment {
   readonly parentIndex: number;
-  readonly scene: MolecularScene;
+  readonly scene: MolecularScene | null;
   readonly offset: Point;
   readonly box: Rect;
   readonly title: DiagramText;
@@ -216,45 +216,47 @@ export function buildInteractionDiagramScene(
     };
   }
   const originals = document.parents.map((p) => {
-    const scene = buildMolecularScene(p.molecule, measure, {
-      ...settings,
-      instanceId: `${settings.instanceId.slice(0, 220)}:parent:${p.parentIndex}`,
-    });
+    const scene =
+      "molecule" in p
+        ? buildMolecularScene(p.molecule, measure, {
+            ...settings,
+            instanceId: `${settings.instanceId.slice(0, 220)}:parent:${p.parentIndex}`,
+          })
+        : null;
     const title = text(p.label, 0, 0);
     const roles = topology.observations
       .flatMap((o) => o.participants)
       .filter((m) =>
         m.atoms.some((a) => a.parentIndex === p.parentIndex),
       ).length;
-    const summary = presentation.collapsedParents.includes(p.parentIndex)
-      ? text(
-          `${scene.atoms.length} atoms · ${
-            filter.occurrenceIndices === null
-              ? roles
-              : `${
-                  topology.observations
-                    .filter((o) => visible(o.occurrenceIndex))
-                    .flatMap((o) => o.participants)
-                    .filter((m) =>
-                      m.atoms.some((a) => a.parentIndex === p.parentIndex),
-                    ).length
-                }/${roles} shown/retained`
-          } native roles`,
-          0,
-          0,
-          12,
-        )
-      : null;
+    const shownRoles = visibleObservations
+      .flatMap((o) => o.participants)
+      .filter((m) =>
+        m.atoms.some((a) => a.parentIndex === p.parentIndex),
+      ).length;
+    const roleCount =
+      filter.occurrenceIndices === null
+        ? String(roles)
+        : `${shownRoles}/${roles} shown/retained`;
+    const summary =
+      !scene || presentation.collapsedParents.includes(p.parentIndex)
+        ? text(
+            `${scene?.atoms.length ?? ("summary" in p ? p.summary.atomIds.length : 0)} ${scene ? "atoms" : "source atoms"} · ${roleCount} native roles${scene ? "" : " · chemical detail unavailable"}`,
+            0,
+            0,
+            12,
+          )
+        : null;
     return {
       parentIndex: p.parentIndex,
       scene,
       width: Math.max(
         150,
-        (summary?.box.width ?? scene.bounds.width) + 32,
+        (summary?.box.width ?? scene!.bounds.width) + 32,
         title.box.width + 32,
       ),
       height:
-        (summary?.box.height ?? scene.bounds.height) + title.box.height + 48,
+        (summary?.box.height ?? scene!.bounds.height) + title.box.height + 48,
       title,
       summary,
     };
@@ -277,13 +279,16 @@ export function buildInteractionDiagramScene(
       x + (box.width - item.title.box.width) / 2,
       y + 12,
     );
-    const offset = fixed
-      ? { x: 0, y: 0 }
-      : {
-          x:
-            x + (box.width - item.scene.bounds.width) / 2 - item.scene.bounds.x,
-          y: y + item.title.box.height + 32 - item.scene.bounds.y,
-        };
+    const offset =
+      fixed || !item.scene
+        ? { x: 0, y: 0 }
+        : {
+            x:
+              x +
+              (box.width - item.scene.bounds.width) / 2 -
+              item.scene.bounds.x,
+            y: y + item.title.box.height + 32 - item.scene.bounds.y,
+          };
     const fragment = {
       parentIndex: parent,
       scene: item.scene,
@@ -336,8 +341,8 @@ export function buildInteractionDiagramScene(
       (f) => f.parentIndex === composition.focusParentIndex,
     )!;
     const x =
-        focus.scene.bounds.x - (focus.width - focus.scene.bounds.width) / 2,
-      y = focus.scene.bounds.y - focus.title.box.height - 32;
+        focus.scene!.bounds.x - (focus.width - focus.scene!.bounds.width) / 2,
+      y = focus.scene!.bounds.y - focus.title.box.height - 32;
     const fixed = place(composition.focusParentIndex, x, y, true);
     centerY = fixed.box.y + fixed.box.height / 2;
     xs = [x - 100 - widths[0]!, x, x + focus.width + 100];
@@ -411,25 +416,29 @@ export function buildInteractionDiagramScene(
       known: Object.hasOwn(NAMES, observation.interactionType),
     });
     observation.participants.forEach((member, j) => {
-      const atoms = member.atoms.map((binding) => {
-        const f = fragments.find((f) => f.parentIndex === binding.parentIndex)!,
-          a = f.scene.atoms.find((a) => a.semanticId === binding.atomId)!;
-        return { x: a.position.x + f.offset.x, y: a.position.y + f.offset.y };
+      const positions = member.atoms.map((binding) => {
+        const f = fragments.find((f) => f.parentIndex === binding.parentIndex)!;
+        const a = f.scene?.atoms.find((a) => a.semanticId === binding.atomId);
+        return a
+          ? { x: a.position.x + f.offset.x, y: a.position.y + f.offset.y }
+          : null;
       });
-      const visibleAtoms = atoms.filter(
-        (_, i) =>
-          !fragments.find(
-            (f) => f.parentIndex === member.atoms[i]!.parentIndex,
-          )!.summary,
+      const atoms = positions.filter((p): p is Point => p !== null);
+      const visibleAtoms = positions.flatMap((p, i) =>
+        p &&
+        !fragments.find((f) => f.parentIndex === member.atoms[i]!.parentIndex)!
+          .summary
+          ? [p]
+          : [],
       );
       const anchor = centroid(
-          atoms.map((p, i) => {
+          member.atoms.map((binding, i) => {
             const f = fragments.find(
-              (f) => f.parentIndex === member.atoms[i]!.parentIndex,
+              (f) => f.parentIndex === binding.parentIndex,
             )!;
             return f.summary
               ? { x: f.box.x + f.box.width / 2, y: f.box.y + f.box.height / 2 }
-              : p;
+              : positions[i]!;
           }),
         ),
         row = {
@@ -726,7 +735,9 @@ export function hitTestInteractionDiagramScene(
   for (const f of scene.fragments) {
     if (!inside(local, f.box)) continue;
     if (f.summary) return inspectDiagramTarget(scene, f.summary.id);
-    const molecular = hitTestMolecularScene(f.scene, point, {
+    if (!f.scene) continue;
+    const chemical = f.scene;
+    const molecular = hitTestMolecularScene(chemical, point, {
       a: transform.a,
       b: transform.b,
       c: transform.c,
@@ -738,11 +749,11 @@ export function hitTestInteractionDiagramScene(
       const atomIds =
         molecular.kind === "atom"
           ? [molecular.semanticId]
-          : f.scene.bonds
+          : chemical.bonds
               .find((b) => b.semanticId === molecular.semanticId)!
               .atoms.map(
                 (id) =>
-                  f.scene.atoms.find((a) => a.displayId === id)!.semanticId,
+                  chemical.atoms.find((a) => a.displayId === id)!.semanticId,
               );
       const memberships = scene.topology.observations
         .flatMap((o) => o.participants)

@@ -20,6 +20,10 @@ await view.replace(saved);
 view.setFilter({ occurrenceIndices: null }, view.state.accepted.scene.generation);
 ```
 
+The later [source-summary extension](REAL_INTERFACE_PROFILE.md) adds explicit
+unavailable chemical detail under diagram schema 2/snapshot schema 3. This does
+not change original diagram/snapshot 1/2 or the native filtering contract below.
+
 ## Display and retained meaning
 
 `InteractionDiagramFilter.occurrenceIndices` is `null` for all retained

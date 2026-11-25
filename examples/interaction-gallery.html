@@ -155,8 +155,9 @@
     <p id="status" aria-live="polite"></p>
     <p>
       Summaries use the supplied fragment labels and retain every native role.
-      Restore detail at any time; the central ligand stays detailed. Summaries
-      can change crossings, so inspect the reported routing state.
+      Restore available prepared detail at any time; source-only panels explain
+      why chemical detail is unavailable. The central ligand stays detailed.
+      Summaries can change crossings, so inspect the reported routing state.
     </p>
     <div id="views">
       <section>
@@ -164,7 +165,7 @@
         <div id="diagram"></div>
       </section>
       <section id="reference" hidden>
-        <h2>Full chemical detail · automatic positions</h2>
+        <h2>Available chemical detail · automatic positions</h2>
         <div id="comparison"></div>
       </section>
     </div>
@@ -181,9 +182,11 @@ Select a native observation or participant.</pre
       createInteractionSvgView,
       prepareInteractionDiagramSnapshot,
     } from "/dist/index.js";
-    const cases = (
-      await (await fetch("/tests/data/interaction-diagrams.json")).json()
-    ).cases;
+    const cases = [
+      ...(await (await fetch("/tests/data/interaction-diagrams.json")).json())
+        .cases,
+      ...(await (await fetch("/tests/data/real-interface.json")).json()).cases,
+    ];
     const choice = document.querySelector("#case"),
       theme = document.querySelector("#theme"),
       grouping = document.querySelector("#grouping"),
@@ -249,7 +252,7 @@ Select a native observation or participant.</pre
           `Selection: ${pick.kind}`,
           `Frame: ${accepted.page.structureIndex}`,
           `Method: ${method.method} / ${method.profile}`,
-          `Retained roles: ${members.length}; visible roles for this target: ${pick.visibleMemberships.length}`,
+          `Retained roles: ${members.length}; visible roles for this target: ${pick.kind === "participant" ? 1 : pick.visibleMemberships.length}`,
         ];
         for (const member of members) {
           const names = member.atoms.map(
@@ -280,6 +283,7 @@ Select a native observation or participant.</pre
               collapsedParents:
                 detail === "summary"
                   ? input.parents
+                      .filter((p) => "molecule" in p)
                       .map((p) => p.parentIndex)
                       .filter(
                         (i) =>
@@ -289,9 +293,11 @@ Select a native observation or participant.</pre
                   : [],
             };
       const result = await current.replace({
-        ...(retainedFilter.occurrenceIndices === null
-          ? { schemaVersion: 1 }
-          : { schemaVersion: 2, filter: retainedFilter }),
+        ...(input.schemaVersion === 2
+          ? { schemaVersion: 3, filter: retainedFilter }
+          : retainedFilter.occurrenceIndices === null
+            ? { schemaVersion: 1 }
+            : { schemaVersion: 2, filter: retainedFilter }),
         kind: "interaction-diagram-snapshot",
         coordinateSystem: "nonphysical-drawing-units",
         routingAlgorithm: "rectilinear-congestion@2",
@@ -390,7 +396,7 @@ Select a native observation or participant.</pre
     }
     function status() {
       const s = view.state.accepted.scene;
-      return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length}/${s.topology.observations.length} shown/retained native observation(s) · ${s.presentation.collapsedParents.length} summarized fragments · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
+      return `${s.document.composition.mode} · ${s.topology.coverage} · ${s.observations.length}/${s.topology.observations.length} shown/retained native observation(s) · ${s.presentation.collapsedParents.length} summarized prepared fragments${s.fragments.some((f) => f.scene === null) ? ` · ${s.fragments.filter((f) => f.scene === null).length} source summaries (chemical detail unavailable)` : ""} · routes ${s.routeQuality.status} (${s.routeQuality.received.crossings} external crossings)`;
     }
     function applyFilter(filter) {
       try {
@@ -420,6 +426,14 @@ Select a native observation or participant.</pre
     };
     document.querySelector("#toggle-detail").onclick = () => {
       const [kind, raw] = document.querySelector("#panel").value.split(":");
+      const parent = view.state.accepted.document.parents.find(
+        (p) => p.parentIndex === Number(raw),
+      );
+      if (kind === "parent" && parent && "summary" in parent) {
+        document.querySelector("#status").textContent =
+          `Chemical detail unavailable: ${parent.summary.reason}`;
+        return;
+      }
       if (kind !== "parent") {
         document.querySelector("#status").textContent =
           "Choose a fragment panel to change chemical detail.";

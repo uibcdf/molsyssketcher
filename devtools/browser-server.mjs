@@ -19,6 +19,7 @@ export async function startBrowserServer() {
         "/tests/data/rdkit-prepared.json",
         "/tests/data/editor-experiment.json",
         "/tests/data/interaction-diagrams.json",
+        "/tests/data/real-interface.json",
         "/devtools/svg-drawing.mjs",
       ].includes(path);
     if (!allowed) {

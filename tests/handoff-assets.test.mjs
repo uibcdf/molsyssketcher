@@ -190,6 +190,10 @@ test("the interaction gallery stages the same mapped native sources and rejects 
       readFileSync(join(site, "diagrams.json")),
       readFileSync(join(root, "tests/data/interaction-diagrams.json")),
     );
+    assert.deepEqual(
+      readFileSync(join(site, "real-interface.json")),
+      readFileSync(join(root, "tests/data/real-interface.json")),
+    );
     const html = readFileSync(join(site, "index.html"), "utf8");
     const script = readFileSync(join(site, "app.mjs"), "utf8");
     assert.ok(script.includes("./assets/share/molsyssketcher/dist/index.js"));

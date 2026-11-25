@@ -1,14 +1,15 @@
 # Living implementation plan
 
-Updated: 2026-11-24. Last implemented milestone: whole-observation interaction
-filters and immutable figure context/legend, with versioned filtered snapshots.
-Both modes retain complete native inputs and have current browser/native/Qt
-receiving. Product work remains on Forgejo; GitHub access and mirroring remain paused.
-The [checkpoint](CHECKPOINT.md) and [inspection profile](INTERACTION_INSPECTION_PROFILE.md)
-record scope under [Forgejo #17](https://git.uibcdf.org/MolI/molsyssketcher/issues/17).
-The [consumer handoff](SABUESO_HANDOFF.md) retains the separately pinned BTS artifact.
-I3.5 becomes partial; I2.3/I2.5/I2.6/I3.4/P4.2/P4.3 remain partial. No complete
-primary-view or public artifact gate is promoted.
+Updated: 2026-11-24. Last implemented milestone: explicit source summaries and
+three bounded native pages from a declared prepared 1BRS protein-interface model.
+MolSysMT owns all interaction calculation; unavailable chemical detail stays explicit.
+Product work remains on Forgejo; GitHub access and mirroring remain paused.
+The [checkpoint](CHECKPOINT.md), [real-interface profile](REAL_INTERFACE_PROFILE.md)
+and [component #18](https://git.uibcdf.org/MolI/molsyssketcher/issues/18) record scope.
+Full chemistry/reference receiving belongs to
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+I5.2 becomes partial; I2.5/I2.6/I3.4/I3.5/P4.2/P4.3 remain partial. No complete
+primary-view or public artifact gate is promoted; the earlier BTS artifact stays pinned.
 
 The maintainer also requested an operational
 [partial GitHub history recovery study](GITHUB_RECOVERY_PLAN.md), coordinated
@@ -38,7 +39,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 7 done, 34 partial and 28 todo**. Five completed steps
+There are **69 microsteps: 7 done, 35 partial and 27 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -140,7 +141,7 @@ with no new detector or competing interactions codec.
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | partial | Measured generic native type/role labels, unknown/coverage states and source inspection execute; specialist glyphs, quantitative tooltips and full accessibility remain pending |
-| I2.5 | partial | Explicit reversible per-parent chemical summaries, complete role inspection and atomic detail/pin lifecycle execute; richer residue/feature summaries and accepted real dense-interface policy remain pending |
+| I2.5 | partial | Reversible prepared-chemical summaries and source-only context panels retain exact native atom/role membership, unavailable detail and atomic lifecycle; three real-interface pages are received under an explicit control declaration. Full chemical fragment scope, richer features and accepted dense-interface policy remain pending |
 | I2.6 | partial | Native/chemical selection, explicit summaries and bounded shared camera pan/zoom/fit execute in browser and finite Qt controls; whole-observation filtering and source/visible inspection are received; richer detail/navigation, real complexes and full accessibility remain pending |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
@@ -153,7 +154,7 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | I3.1 | todo | Actual host-mediated 2D/3D mapping and highlight/focus, with absent/partial/stale/echo controls |
 | I3.2 | todo | Single-frame and supplied-aggregate navigation with evaluated denominator, weighting and non-simultaneity semantics |
 | I3.3 | todo | Side-by-side/comparative contexts retaining method/state/coverage differences and explicit correspondence for differences |
-| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Schema-2 visual filters and finite Qt receiving are added; broader migrations, actual consumer storage and researcher receiving remain pending |
+| I3.4 | partial | Versioned immutable snapshots retain the exact supplied scientific bundle, native/original declarations, pins and chemical detail; atomic reopen and fresh visual scope execute in the gallery/browser. Snapshot schemas 1/2 retain original diagrams; schema 3 retains source-summary diagrams and filters, with finite Qt receiving. Broader migrations, actual consumer storage and researcher receiving remain pending |
 | I3.5 | partial | SVG metadata and an immutable downloadable context/legend retain exact native criteria, frame, display filter, source pagination/coverage, opaque units/records and visual intent; browser/native/finite Qt and installed assets are received. Researcher publication layout, real complexes and broader reproducibility acceptance remain pending |
 | I3.6 | todo | Parent/frame/edit invalidation, retained historical inspection and independent multi-view lifecycle |
 
@@ -176,12 +177,12 @@ Synthetic layer tests alone do not qualify a scientific provider. Unavailable
 profiles remain pending/partial; no silent substitute closes their work.
 Future ADMET/allostery science is outside these currently defined profiles.
 
-## I5 — Interaction View: scientific and usability acceptance (todo)
+## I5 — Interaction View: scientific and usability acceptance (partial)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I5.1 | todo | Analytical and public ligand-complex controls for directed, compound and mediated roles, duplicates, coverage and exact mappings |
-| I5.2 | todo | Real residue-level peptide/protein or two-sided interface journey, with declared chemistry and grouping scope |
+| I5.2 | partial | Three owner-native two-observation pages from the prepared 1BRS protein interface retain exact group/protein/atom/frame mappings, explicit provisional covalent declaration and unavailable chemical detail; native geometry/unit, browser/Qt summary/filter/reopen receiving executes. Full chemistry/fragment readiness, broader interfaces and scientific/researcher acceptance remain pending under provider #662 |
 | I5.3 | todo | Actual browser/Qt linked-view journey, repeated replacement/disposal and missing/stale correspondence cases |
 | I5.4 | todo | Bounded sparse/dense diagram measurements including layout, query/source residency, projection limits and responsive interaction |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |

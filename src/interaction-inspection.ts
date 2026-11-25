@@ -66,16 +66,27 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     routing: scene.routing,
     routeQuality: scene.routeQuality,
     theme: scene.theme,
-    depictions: scene.document.parents.map((p) => ({
-      parentIndex: p.parentIndex,
-      provider: p.molecule.provider,
-      generation: p.molecule.depiction.generation,
-    })),
+    depictions: scene.document.parents.map((p) =>
+      "molecule" in p
+        ? {
+            parentIndex: p.parentIndex,
+            provider: p.molecule.provider,
+            generation: p.molecule.depiction.generation,
+          }
+        : {
+            parentIndex: p.parentIndex,
+            representation: "source-summary" as const,
+            chemicalDetail: "unavailable" as const,
+            reason: p.summary.reason,
+            atomIds: p.summary.atomIds,
+            provenance: p.summary.provenance,
+          },
+    ),
     legend: [
       `Showing ${visibleIndices.length} of ${scene.topology.observations.length} retained native observations; display filtering does not change source coverage.`,
       `Source: ${scene.topology.coverage}${scene.topology.partial ? "; partial page" : ""}; frame ${page.structureIndex}; method ${native.method}.`,
       "Each observation retains its complete ordered native participants; rows identify roles and constituent atom counts.",
-      "Fragment summaries and participant groups are visual presentations; original atom bindings remain retained.",
+      "Fragment summaries and participant groups are visual presentations; original atom bindings remain retained. Source summaries declare unavailable chemical detail and cannot be expanded without an actual prepared depiction.",
       "Connection lengths are nonphysical; physical records and units are retained without browser interpretation.",
       "No displayed observations does not establish absence of interactions outside the retained/evaluated source page.",
     ],

@@ -73,6 +73,8 @@ export {
 export type {
   InteractionDiagram,
   InteractionDiagramParent,
+  ChemicalDiagramParent,
+  SourceSummaryDiagramParent,
   InteractionComposition,
 } from "./interaction-diagram.js";
 export {

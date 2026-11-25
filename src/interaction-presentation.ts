@@ -29,7 +29,7 @@ export function prepareDiagramPresentation(
   for (const i of indices) {
     if (
       !Number.isSafeInteger(i) ||
-      !document.parents.some((p) => p.parentIndex === i) ||
+      !document.parents.some((p) => p.parentIndex === i && "molecule" in p) ||
       seen.has(i as number) ||
       (document.composition.mode === "ligand-centered" &&
         i === document.composition.focusParentIndex)

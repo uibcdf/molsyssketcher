@@ -183,3 +183,12 @@ The existing interaction browser selector now receives 130 native fragment
 drawings. The Qt operation additionally writes `filtered-drawings.json` (receive
 with `python -m devtools.check_interaction_svg <new-qt-output>/filtered-drawings.json qt-filter`)
 and `inspections.json`. Keep the original `qt-navigation` baseline receiving too.
+
+The current [source-summary/real-interface profile](REAL_INTERFACE_PROFILE.md)
+adds diagram schema 2 and snapshot schema 3; original schemas remain supported.
+Use `tests/interaction-source-summary.test.mjs`, the fresh-native
+`devtools/molsysmt_adapter/tests/test_real_interface.py` selector and
+`devtools/receive-real-interface-qt.mjs` with a newly staged gallery. The generator
+uses MolSysMT's public bundled-system registry, preserves its source and records
+its explicit provisional control declaration. Keep provider #662 and the
+2026-12-01 review trigger visible; do not infer complete residue chemistry.

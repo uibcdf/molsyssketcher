@@ -2197,3 +2197,229 @@ test("gallery checkboxes, figure context download and schema-2 Save/Open retain 
       1,
     );
   }));
+
+test("real interface pages render exact source summaries, native roles and schema-3 exports while refusing invented chemistry", async () =>
+  withPage(async (page) => {
+    const reports = await page.evaluate(async () => {
+      const real = await (
+        await fetch("/tests/data/real-interface.json")
+      ).json();
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "real-interface",
+      });
+      const reports = [];
+      for (const c of real.cases) {
+        if ((await view.replace(c.input)).status !== "accepted")
+          throw Error("Real interface refused");
+        const scene = view.state.accepted.scene;
+        if (
+          document.querySelectorAll('#a [data-molsyssketcher-view="molecular"]')
+            .length ||
+          document.querySelectorAll('#a [data-parent-detail="source-summary"]')
+            .length !== scene.fragments.length
+        )
+          throw Error("Invented/missing chemical detail");
+        const f = scene.fragments[0];
+        const screen = new DOMPoint(
+          f.box.x + f.box.width / 2,
+          f.box.y + f.box.height / 2,
+        ).matrixTransform(document.querySelector("#a > svg").getScreenCTM());
+        window.realSummaryPoint = { x: screen.x, y: screen.y };
+        view.setSelection(f.summary.id, scene.generation);
+        view.zoomBy(1.5);
+        view.panBy(20, -10);
+        const accepted = view.state.accepted,
+          root = document.querySelector("#a > svg"),
+          selection = view.state.selection,
+          camera = JSON.stringify(view.state.viewport);
+        const bad = structuredClone(c.input);
+        bad.parents[0].summary.atomIds.pop();
+        if (
+          (await view.replace(bad)).status !== "failed" ||
+          view.state.accepted !== accepted ||
+          view.state.selection !== selection ||
+          root !== document.querySelector("#a > svg") ||
+          JSON.stringify(view.state.viewport) !== camera
+        )
+          throw Error("Failed source replacement lost data");
+        view.setFilter(
+          {
+            occurrenceIndices: [c.input.page.native.page.occurrence_indices[1]],
+          },
+          scene.generation,
+        );
+        const saved = view.exportSnapshot();
+        if (
+          saved.schemaVersion !== 3 ||
+          (await view.replace(JSON.parse(JSON.stringify(saved)))).status !==
+            "accepted"
+        )
+          throw Error("Source reopen failed");
+        const info = view.inspect(),
+          svg = view.exportSvg(),
+          dom = new DOMParser().parseFromString(svg, "image/svg+xml");
+        if (
+          JSON.stringify(
+            JSON.parse(dom.querySelector("metadata").textContent).inspection,
+          ) !== JSON.stringify(info) ||
+          info.display.visibleCount !== 1 ||
+          info.pagination.total !== 16 ||
+          !info.partial
+        )
+          throw Error("Source figure context lost scope");
+        if (!info.depictions.every((d) => d.chemicalDetail === "unavailable"))
+          throw Error("Missing unavailable status");
+        reports.push({ id: c.id, parents: scene.fragments.length, info, svg });
+      }
+      window.realSummaryView = view;
+      return reports;
+    });
+    assert.equal(reports.length, 3);
+    writeFileSync(
+      join(evidence, "real-interface-exports.json"),
+      JSON.stringify(reports, null, 2),
+    );
+    const target = await page.evaluate(() => {
+      const v = realSummaryView,
+        f = v.state.accepted.scene.fragments[0];
+      v.fit();
+      const p = new DOMPoint(f.box.x + 10, f.box.y + 10).matrixTransform(
+        document.querySelector("#a > svg").getScreenCTM(),
+      );
+      return { x: p.x, y: p.y };
+    });
+    await page.mouse.click(target.x, target.y);
+    assert.equal(
+      await page.evaluate(() => realSummaryView.state.selection?.kind),
+      "parent-summary",
+    );
+    await page.screenshot({ path: join(evidence, "real-interface.png") });
+    await page.evaluate(() => realSummaryView.dispose());
+  }));
+
+test("gallery Save/Open preserves real interface pages and exposes unavailable detail without discarding native membership", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/interaction-gallery.html`);
+    await page.waitForFunction(
+      () => window.interactionExample?.view?.state.accepted,
+    );
+    await page.selectOption("#case", "barnase-barstar-interface-page-14");
+    await page.waitForFunction(
+      () =>
+        interactionExample.view.state.accepted?.document.schemaVersion === 2,
+    );
+    assert.equal(
+      await page
+        .locator('#diagram [data-parent-detail="source-summary"]')
+        .count(),
+      await page.evaluate(
+        () => interactionExample.view.state.accepted.document.parents.length,
+      ),
+    );
+    await page.click("#toggle-detail");
+    assert.ok(
+      (await page.locator("#status").textContent()).includes(
+        "Chemical detail unavailable",
+      ),
+    );
+    const first = await page
+      .locator("#observation-filter input")
+      .first()
+      .getAttribute("data-occurrence-index");
+    await page.locator(`[data-occurrence-index="${first}"]`).uncheck();
+    const pending = page.waitForEvent("download");
+    await page.click("#save-snapshot");
+    const saved = readFileSync(await (await pending).path());
+    assert.equal(JSON.parse(saved).schemaVersion, 3);
+    await page.click("#show-all");
+    await page.locator("#open-snapshot").setInputFiles({
+      name: "real-interface.json",
+      mimeType: "application/json",
+      buffer: saved,
+    });
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.includes("Saved diagram reopened"),
+    );
+    assert.equal(
+      await page.evaluate(
+        () => interactionExample.view.inspect().display.visibleCount,
+      ),
+      1,
+    );
+    await page.selectOption("#theme", "dark");
+    await page.waitForFunction(
+      () => interactionExample.view.state.accepted?.scene.theme === "dark",
+    );
+    assert.equal(
+      await page.evaluate(
+        () => interactionExample.view.exportSnapshot().schemaVersion,
+      ),
+      3,
+    );
+    assert.ok(
+      (await page.locator("#figure-legend").textContent()).includes(
+        "partial page",
+      ),
+    );
+    await page.screenshot({
+      path: join(evidence, "real-interface-gallery.png"),
+    });
+  }));
+
+test("a native chemical ligand stays inspectable beside a source-summary context without synthetic chemical points", async () =>
+  withPage(async (page) => {
+    const drawing = await page.evaluate(async () => {
+      const input = structuredClone(diagrams[0].input),
+        original = input.parents[1].molecule;
+      input.schemaVersion = 2;
+      input.parents[1] = {
+        parentIndex: 1,
+        label: "Declared source context",
+        summary: {
+          kind: "source-summary",
+          atomIds: original.atoms.map((a) => a.id),
+          reason: "No prepared depiction supplied for this context.",
+          provenance: { profile: "mixed-supplied-contract@1" },
+        },
+      };
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "mixed-summary",
+      });
+      await view.replace(input);
+      const scene = view.state.accepted.scene,
+        root = document.querySelector("#a > svg");
+      if (
+        root.querySelectorAll('[data-molsyssketcher-view="molecular"]')
+          .length !== 1 ||
+        scene.incidences[1].visibleAtoms.length !== 0
+      )
+        throw Error("Source summary invented chemistry");
+      view.setSelection(scene.incidences[1].id, scene.generation);
+      if (
+        root.querySelectorAll(
+          '[data-layer="diagram-selection"] [data-summary-parent-index]',
+        ).length !== 1
+      )
+        throw Error("Source membership not highlighted");
+      const { captureMolecularDrawing } = await import(
+        "/devtools/svg-drawing.mjs"
+      );
+      const f = scene.fragments[0],
+        nested = root.querySelector('[data-layer="molecular-fragments"] svg');
+      const drawing = captureMolecularDrawing(
+        f.scene,
+        nested,
+        input.parents[0].molecule,
+        diagrams[0].references[0].referenceSmiles,
+        "mixed-source-summary/parent-0",
+      );
+      view.dispose();
+      return drawing;
+    });
+    writeFileSync(
+      join(evidence, "mixed-drawing.json"),
+      JSON.stringify(drawing, null, 2),
+    );
+  }));

@@ -52,6 +52,7 @@ export function renderInteractionDiagramSvg(
     description.textContent +=
       " Connections may overlap or cross. Use the role rows to inspect each complete connection.";
   const metadata = create("metadata");
+  const inspection = inspectInteractionDiagram(scene);
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
     kind: "molsyssketcher-interaction-figure-context",
@@ -76,7 +77,7 @@ export function renderInteractionDiagramSvg(
     },
     measureUnits: scene.document.page.native.page.measure_units,
     quantities: "opaque",
-    inspection: inspectInteractionDiagram(scene),
+    inspection,
     filter: scene.filter,
     layout: scene.layout,
     pins: scene.pins,
@@ -85,11 +86,7 @@ export function renderInteractionDiagramSvg(
     routeQuality: scene.routeQuality,
     coordinates: "nonphysical-drawing",
     theme: scene.theme,
-    depictions: scene.document.parents.map((p) => ({
-      parentIndex: p.parentIndex,
-      provider: p.molecule.provider,
-      generation: p.molecule.depiction.generation,
-    })),
+    depictions: inspection.depictions,
   });
   root.append(
     title,
@@ -119,7 +116,11 @@ export function renderInteractionDiagramSvg(
     const box = fragment.box;
     const group = create("g", {
       "data-parent-index": String(fragment.parentIndex),
-      "data-parent-detail": fragment.summary ? "summary" : "chemical",
+      "data-parent-detail": fragment.scene
+        ? fragment.summary
+          ? "summary"
+          : "chemical"
+        : "source-summary",
     });
     group.append(
       create("rect", {
@@ -137,7 +138,13 @@ export function renderInteractionDiagramSvg(
     if (fragment.summary) {
       group.setAttribute("data-summary-id", fragment.summary.id);
       const info = create("title");
-      info.textContent = `${fragment.title.text}. ${fragment.summary.title.text}. Chemical detail is summarized; every native role remains available. Expand this exact parent to restore its prepared chemistry.`;
+      const parent = scene.document.parents.find(
+        (p) => p.parentIndex === fragment.parentIndex,
+      )!;
+      info.textContent =
+        "summary" in parent
+          ? `${fragment.title.text}. Chemical detail unavailable: ${parent.summary.reason}. Exact native source membership remains inspectable.`
+          : `${fragment.title.text}. ${fragment.summary.title.text}. Chemical detail is summarized; every native role remains available. Expand this exact parent to restore its prepared chemistry.`;
       group.append(text(fragment.summary.title, muted), info);
     }
     frame.append(group);
@@ -163,7 +170,7 @@ export function renderInteractionDiagramSvg(
     }),
   );
   for (const f of scene.fragments.filter((f) => !f.summary))
-    for (const g of f.scene.glyphs)
+    for (const g of f.scene?.glyphs ?? [])
       mask.append(
         create("rect", {
           x: String(g.mask.x + f.offset.x),
@@ -196,6 +203,7 @@ export function renderInteractionDiagramSvg(
   root.append(edges);
   const molecules = create("g", { "data-layer": "molecular-fragments" });
   for (const fragment of scene.fragments.filter((f) => !f.summary)) {
+    if (!fragment.scene) continue;
     const nested = renderMolecularSvg(fragment.scene, document),
       box = fragment.scene.bounds;
     nested.dataset.parentIndex = String(fragment.parentIndex);
@@ -364,12 +372,14 @@ export function drawDiagramIndicator(
       ? scene.fragments
           .filter((f) => f.parentIndex === pick.parentIndex)
           .flatMap((f) =>
-            f.scene.atoms
+            (f.scene?.atoms ?? [])
               .filter((a) =>
                 pick.molecular.kind === "atom"
                   ? a.semanticId === pick.molecular.semanticId
-                  : f.scene.bonds
-                      .find((b) => b.semanticId === pick.molecular.semanticId)!
+                  : f
+                      .scene!.bonds.find(
+                        (b) => b.semanticId === pick.molecular.semanticId,
+                      )!
                       .atoms.includes(a.displayId),
               )
               .map((a) => ({

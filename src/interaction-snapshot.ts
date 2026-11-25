@@ -23,7 +23,10 @@ interface SnapshotInputs {
 export type InteractionDiagramSnapshot = SnapshotInputs &
   (
     | { readonly schemaVersion: 1 }
-    | { readonly schemaVersion: 2; readonly filter: InteractionDiagramFilter }
+    | {
+        readonly schemaVersion: 2 | 3;
+        readonly filter: InteractionDiagramFilter;
+      }
   );
 
 /** Validate retained inputs without contacting providers or measuring a new scene.
@@ -50,14 +53,15 @@ export function prepareInteractionDiagramSnapshot(
     "pins",
     "presentation",
   ];
-  if (root.schemaVersion === 2) fields.push("filter");
+  if (root.schemaVersion === 2 || root.schemaVersion === 3)
+    fields.push("filter");
   if (
     Object.keys(root).length !== fields.length ||
     fields.some((key) => !Object.hasOwn(root, key))
   )
     return fail();
   if (
-    (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
+    ![1, 2, 3].includes(root.schemaVersion as number) ||
     root.kind !== "interaction-diagram-snapshot" ||
     root.coordinateSystem !== "nonphysical-drawing-units" ||
     root.routingAlgorithm !== DIAGRAM_ROUTING.algorithm
@@ -67,10 +71,15 @@ export function prepareInteractionDiagramSnapshot(
       "The saved diagram schema, drawing coordinates or routing algorithm is not supported.",
     );
   const document = prepareInteractionDiagram(root.document);
+  if ((document.schemaVersion === 2) !== (root.schemaVersion === 3))
+    throw new SketcherError(
+      "unsupported-schema",
+      "Source-summary documents require snapshot schema 3; schemas 1/2 retain document schema 1.",
+    );
   return Object.freeze({
-    ...(root.schemaVersion === 2
+    ...(root.schemaVersion !== 1
       ? {
-          schemaVersion: 2 as const,
+          schemaVersion: root.schemaVersion as 2 | 3,
           filter: prepareDiagramFilter(root.filter, document),
         }
       : { schemaVersion: 1 as const }),

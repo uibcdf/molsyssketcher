@@ -1,0 +1,195 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import {
+  buildInteractionDiagramScene,
+  prepareInteractionDiagram,
+  prepareInteractionDiagramSnapshot,
+  inspectInteractionDiagram,
+  inspectDiagramTarget,
+  hitTestInteractionDiagramScene,
+} from "../dist/index.js";
+const corpus = JSON.parse(
+  readFileSync(new URL("./data/real-interface.json", import.meta.url)),
+);
+const old = JSON.parse(
+  readFileSync(new URL("./data/interaction-diagrams.json", import.meta.url)),
+).cases[0].input;
+const measure = (t, s) => ({
+  x: 0,
+  y: -s,
+  width: t.length * s * 0.5,
+  height: s,
+});
+const build = (input, filter = { occurrenceIndices: null }, pins = []) =>
+  buildInteractionDiagramScene(
+    input,
+    measure,
+    { instanceId: "source-summary", generation: 1 },
+    pins,
+    { collapsedParents: [] },
+    filter,
+  );
+
+test("real interface source summaries retain exact native membership without inventing chemical atoms or drawings", () => {
+  for (const c of corpus.cases) {
+    const scene = build(c.input);
+    assert.deepEqual(scene.document, c.input);
+    assert.equal(scene.document.schemaVersion, 2);
+    assert.equal(scene.observations.length, 2);
+    assert.equal(scene.incidences.length, 6);
+    assert.equal(scene.topology.partial, true);
+    assert.deepEqual(
+      scene.incidences.map((i) => i.member.role),
+      ["donor", "hydrogen", "acceptor", "donor", "hydrogen", "acceptor"],
+    );
+    assert.ok(
+      scene.incidences.every(
+        (i) => i.atoms.length === 0 && i.visibleAtoms.length === 0,
+      ),
+    );
+    for (const f of scene.fragments) {
+      assert.equal(f.scene, null);
+      assert.ok(f.summary.title.text.includes("chemical detail unavailable"));
+      const pick = inspectDiagramTarget(scene, f.summary.id);
+      assert.equal(pick.kind, "parent-summary");
+      assert.ok(pick.memberships.length > 0);
+      assert.deepEqual(
+        hitTestInteractionDiagramScene(
+          scene,
+          { x: f.box.x + 5, y: f.box.y + 5 },
+          { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 },
+        ),
+        pick,
+      );
+    }
+    const info = inspectInteractionDiagram(scene);
+    assert.ok(
+      info.depictions.every(
+        (d) =>
+          d.chemicalDetail === "unavailable" &&
+          d.representation === "source-summary",
+      ),
+    );
+    assert.equal(info.pagination.total, 16);
+    assert.deepEqual(
+      info.quantities.records,
+      c.input.page.native.quantityRecords,
+    );
+    const hidden = build(c.input, { occurrenceIndices: [] });
+    assert.equal(hidden.incidences.length, 0);
+    assert.deepEqual(hidden.topology, scene.topology);
+    assert.ok(hidden.fragments.every((f) => f.summary && f.scene === null));
+    assert.ok(Object.isFrozen(hidden.document.parents[0].summary.provenance));
+  }
+});
+
+test("summary admission refuses ambiguous source membership, unsupported schemas and invented chemical detail", () => {
+  for (const mutate of [
+    (d) => (d.schemaVersion = 1),
+    (d) => d.parents[0].summary.atomIds.pop(),
+    (d) => d.parents[0].summary.atomIds.push(d.parents[0].summary.atomIds[0]),
+    (d) => (d.parents[0].summary.atomIds[0] = "foreign"),
+    (d) => (d.parents[0].summary.reason = ""),
+    (d) => (d.parents[0].summary.kind = "chemical"),
+    (d) => (d.parents[0].summary.provenance = null),
+    (d) => (d.parents[0].molecule = old.parents[0].molecule),
+    (d) => (d.composition = { mode: "ligand-centered", focusParentIndex: 0 }),
+  ]) {
+    const d = structuredClone(corpus.cases[0].input);
+    mutate(d);
+    assert.throws(() => prepareInteractionDiagram(d));
+  }
+  const d = structuredClone(corpus.cases[0].input);
+  let called = 0;
+  Object.defineProperty(d.parents[0].summary, "reason", {
+    enumerable: true,
+    get() {
+      called++;
+      return "unsafe";
+    },
+  });
+  assert.throws(() => prepareInteractionDiagram(d), { code: "invalid-input" });
+  assert.equal(called, 0);
+});
+
+test("schema-3 source-summary snapshots preserve pages, filters, pins and refusal compatibility with older documents", () => {
+  for (const c of corpus.cases) {
+    const original = build(c.input);
+    const f = original.fragments[0];
+    const pin = {
+      kind: "parent",
+      parentIndex: f.parentIndex,
+      position: { x: f.box.x - 900, y: f.box.y - 100 },
+    };
+    const scene = build(
+      c.input,
+      { occurrenceIndices: [c.input.page.native.page.occurrence_indices[1]] },
+      [pin],
+    );
+    const saved = prepareInteractionDiagramSnapshot({
+      schemaVersion: 3,
+      kind: "interaction-diagram-snapshot",
+      coordinateSystem: "nonphysical-drawing-units",
+      routingAlgorithm: scene.routing.algorithm,
+      document: scene.document,
+      pins: scene.pins,
+      presentation: scene.presentation,
+      filter: scene.filter,
+    });
+    const received = prepareInteractionDiagramSnapshot(
+      JSON.parse(JSON.stringify(saved)),
+    );
+    assert.deepEqual(
+      build(received.document, received.filter, received.pins),
+      scene,
+    );
+    assert.equal(received.schemaVersion, 3);
+    for (const version of [1, 2]) {
+      const input = { ...saved, schemaVersion: version };
+      if (version === 1) delete input.filter;
+      assert.throws(() => prepareInteractionDiagramSnapshot(input), {
+        code: "unsupported-schema",
+      });
+    }
+    assert.throws(
+      () => prepareInteractionDiagramSnapshot({ ...saved, document: old }),
+      { code: "unsupported-schema" },
+    );
+  }
+});
+
+test("a prepared ligand and an unavailable source context compose without fake chemical coordinates or reversible expansion", () => {
+  const input = structuredClone(old);
+  input.schemaVersion = 2;
+  const molecule = input.parents[1].molecule;
+  input.parents[1] = {
+    parentIndex: 1,
+    label: "Source ring context",
+    summary: {
+      kind: "source-summary",
+      atomIds: molecule.atoms.map((a) => a.id),
+      reason:
+        "Prepared chemistry intentionally unavailable in this supplied contract control.",
+      provenance: { profile: "mixed-supplied-contract@1" },
+    },
+  };
+  const scene = build(input);
+  assert.deepEqual(scene.fragments[0].offset, { x: 0, y: 0 });
+  assert.ok(scene.fragments[0].scene);
+  assert.equal(scene.fragments[1].scene, null);
+  assert.equal(scene.incidences[0].visibleAtoms.length, 6);
+  assert.equal(scene.incidences[1].visibleAtoms.length, 0);
+  assert.equal(scene.incidences[1].member.atoms.length, 6);
+  assert.throws(
+    () =>
+      buildInteractionDiagramScene(
+        input,
+        measure,
+        { instanceId: "source", generation: 1 },
+        [],
+        { collapsedParents: [1] },
+      ),
+    { code: "invalid-input" },
+  );
+});

@@ -49,6 +49,7 @@ and remote artifact expiry.
 | [Sabueso handoff](SABUESO_HANDOFF.md) | What does the first consumer need, what is already received, and what blocks source-linked BTS integration? |
 | [Interaction layout](INTERACTION_LAYOUT_PROFILE.md) | Which bounded obstacle routes, panel pins and exact-context updates are received? |
 | [Interaction snapshots](INTERACTION_SNAPSHOT_PROFILE.md) | How are original/native diagram inputs and visual intent saved and atomically reopened without scientific recalculation? |
+| [Real-interface source summaries](REAL_INTERFACE_PROFILE.md) | How are real native context/roles received without inventing unavailable residue chemistry? |
 | [Interaction inspection](INTERACTION_INSPECTION_PROFILE.md) | How do whole-observation filters retain native science and share reproducible SVG/JSON figure context? |
 | [Interaction navigation](INTERACTION_NAVIGATION_PROFILE.md) | How are camera input, exact source picking and lifecycle shared across both SVG surfaces and received in browser/Qt? |
 | [Interaction SVG](INTERACTION_SVG_PROFILE.md) | Which first two-mode composition, exact mapped fragments and browser/native drawing controls are received? |

@@ -28,13 +28,17 @@ const result = await view.replace(received);
 
 | Field | Current meaning |
 | --- | --- |
-| `schemaVersion` | `1` for the original seven-field format; `2` adds required `filter` |
+| `schemaVersion` | `1` for the original seven-field format; `2` adds `filter` for original diagrams; `3` adds source-summary document support with required `filter` |
 | `kind` | `interaction-diagram-snapshot` |
 | `coordinateSystem` | `nonphysical-drawing-units` |
 | `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
 | `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
 | `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
 | `presentation` | Complete current chemical-detail declaration; empty `collapsedParents` deliberately restores full detail |
+
+Source-summary diagram schema 2 requires snapshot schema 3; original diagram
+schema 1 keeps snapshot schemas 1/2. Older readers reject the new versions. See
+[the source-summary extension](REAL_INTERFACE_PROFILE.md) for exact receiving.
 
 Schema 1 stays exact and means all retained observations. Schema 2 adds the
 required whole-observation `filter`; older readers cannot read schema 2. Capture

@@ -7,13 +7,27 @@ import type { InteractionPage } from "./interaction-page.js";
 import { buildInteractionTopology } from "./interaction-topology.js";
 import type { InteractionPresentationGroup } from "./interaction-topology.js";
 import { snapshotJson } from "./json.js";
-import type { PreparedMolecule } from "./types.js";
+import type { JsonValue, PreparedMolecule } from "./types.js";
 
-export interface InteractionDiagramParent {
+export interface ChemicalDiagramParent {
   readonly parentIndex: number;
   readonly label: string;
   readonly molecule: PreparedMolecule;
 }
+/** A declared source subset with no prepared chemical interpretation. */
+export interface SourceSummaryDiagramParent {
+  readonly parentIndex: number;
+  readonly label: string;
+  readonly summary: {
+    readonly kind: "source-summary";
+    readonly atomIds: readonly string[];
+    readonly reason: string;
+    readonly provenance: { readonly [key: string]: JsonValue };
+  };
+}
+export type InteractionDiagramParent =
+  | ChemicalDiagramParent
+  | SourceSummaryDiagramParent;
 export type InteractionComposition =
   | { readonly mode: "ligand-centered"; readonly focusParentIndex: number }
   | {
@@ -24,7 +38,7 @@ export type InteractionComposition =
     };
 /** One atomically supplied visual bundle; scientific results remain owner-native. */
 export interface InteractionDiagram {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
   readonly kind: "interaction-diagram";
   readonly id: string;
   readonly page: InteractionPage;
@@ -79,7 +93,10 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     "composition",
     "groups",
   ]);
-  if (root.schemaVersion !== 1 || root.kind !== "interaction-diagram")
+  if (
+    (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
+    root.kind !== "interaction-diagram"
+  )
     throw new SketcherError(
       "unsupported-schema",
       "Unsupported interaction diagram schema.",
@@ -98,7 +115,13 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
   let atoms = 0;
   for (const value of root.parents) {
     const parent = object(value);
-    keys(parent, ["parentIndex", "label", "molecule"]);
+    const detailed = Object.hasOwn(parent, "molecule");
+    if (!detailed && root.schemaVersion !== 2)
+      throw new SketcherError(
+        "unsupported-schema",
+        "Source summaries require interaction diagram schema 2.",
+      );
+    keys(parent, ["parentIndex", "label", detailed ? "molecule" : "summary"]);
     const i = index(parent.parentIndex, count);
     if (
       seen.has(i) ||
@@ -108,25 +131,62 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     )
       fail("Ambiguous or unsupported diagram parent label.");
     seen.add(i);
-    const molecule = prepareSuppliedMolecule(parent.molecule);
-    if (!sameMolecularContext(molecule.context, page.document.parents[i]!))
-      fail("Prepared parent and native analysis contexts differ.");
     const binding = page.correspondence.atoms.filter(
       (a) => a.parentIndex === i,
     );
-    if (
-      binding.length !== molecule.atoms.length ||
-      binding.some((b) => !molecule.atoms.some((a) => a.id === b.atomId))
-    )
-      fail("Every depicted parent atom needs its exact native binding.");
-    atoms += molecule.atoms.length;
+    if (detailed) {
+      const molecule = prepareSuppliedMolecule(parent.molecule);
+      if (!sameMolecularContext(molecule.context, page.document.parents[i]!))
+        fail("Prepared parent and native analysis contexts differ.");
+      if (
+        binding.length !== molecule.atoms.length ||
+        binding.some((b) => !molecule.atoms.some((a) => a.id === b.atomId))
+      )
+        fail("Every depicted parent atom needs its exact native binding.");
+      atoms += molecule.atoms.length;
+    } else {
+      const summary = object(parent.summary);
+      keys(summary, ["kind", "atomIds", "reason", "provenance"]);
+      const ids = summary.atomIds;
+      if (
+        summary.kind !== "source-summary" ||
+        !Array.isArray(ids) ||
+        ids.length === 0 ||
+        ids.length > INTERACTION_DIAGRAM_LIMITS.maxAtoms ||
+        new Set(ids).size !== ids.length ||
+        ids.some(
+          (id) => typeof id !== "string" || !id.trim() || id.length > 256,
+        ) ||
+        typeof summary.reason !== "string" ||
+        !summary.reason.trim() ||
+        summary.reason.length > 1024 ||
+        binding.length !== ids.length ||
+        binding.some((b) => !ids.includes(b.atomId))
+      )
+        fail(
+          "Supply a complete declared source atom subset and an explicit unavailable-detail reason.",
+        );
+      object(summary.provenance);
+      atoms += ids.length;
+    }
   }
   const composition = object(root.composition);
   if (composition.mode !== page.document.mode)
     fail("Diagram mode and reference document differ.");
   if (composition.mode === "ligand-centered") {
     keys(composition, ["mode", "focusParentIndex"]);
-    index(composition.focusParentIndex, count);
+    const focus = index(composition.focusParentIndex, count);
+    if (
+      !Object.hasOwn(
+        root.parents.find(
+          (p) => (p as Record<string, unknown>).parentIndex === focus,
+        )!,
+        "molecule",
+      )
+    )
+      fail(
+        "The central ligand requires an actual prepared chemical depiction.",
+      );
   } else if (composition.mode === "interface-centered") {
     keys(composition, ["mode", "left", "right", "mediators"]);
     const partition: number[] = [];

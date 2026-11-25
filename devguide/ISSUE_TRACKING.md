@@ -191,3 +191,13 @@ their own closed finite profiles. The next bounded
 [filter/figure-context #17](https://git.uibcdf.org/MolI/molsyssketcher/issues/17)
 owns [the inspection profile](INTERACTION_INSPECTION_PROFILE.md). These milestones
 do not close admission #1, the broader primary-view gates or historical recovery.
+
+## Real-interface source receiving — 2026-11-24
+
+[Source summaries #18](https://git.uibcdf.org/MolI/molsyssketcher/issues/18) owns
+the component representation and bounded declared real-interface receiving.
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) owns the separate
+chemistry-ready source/fragment proposal. All native interactions remain provider
+calculations. Missing chemistry and the provisional control's limits are in
+[the profile](REAL_INTERFACE_PROFILE.md); scientific/researcher and actual complex
+consumer acceptance remain pending. Historical recovery states are unchanged.

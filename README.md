@@ -82,8 +82,8 @@ does not complete either primary view or qualify Qt, a public package or all pla
 
 The [source-linked BTS example](examples/SOURCE_LINKED_MOLECULE.md) now supplies
 a retained declaration, exact mapped inspection and relocatable local assets.
-It has finite receiving in Sabueso's existing QWebEngine window; actual Card/Deck
-integration and broader host qualification remain pending. See the
+It has provider-side QWebEngine receiving and separately pinned actual Sabueso
+Card/Deck receiving; broader host qualification remains pending. See the
 [consumer handoff](devguide/SABUESO_HANDOFF.md) for preparation and evidence.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
@@ -117,7 +117,10 @@ the interaction gallery supplies Save/Open controls.
 [Whole-observation filters and figure context](devguide/INTERACTION_INSPECTION_PROFILE.md)
 now retain source coverage, complete roles and opaque native quantities while
 saving the displayed subset and exporting a matching SVG/JSON legend record.
-Real complex/interface and researcher acceptance remain pending.
+[Source-summary panels](devguide/REAL_INTERFACE_PROFILE.md) now receive bounded
+native pages from a declared prepared protein-interface control. MolSysMT computes
+the observations; missing chemical detail remains explicit. Full complex chemistry,
+scientific/researcher and actual consumer acceptance remain pending.
 
 Both SVG surfaces now share bounded camera input; Interaction View supports
 pan/zoom/fit with exact native picking and viewport-aware export. The

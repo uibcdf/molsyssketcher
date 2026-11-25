@@ -2,8 +2,9 @@
 
 Updated: **2026-11-24**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
-Whole-observation interaction filters and reproducible figure context now retain
-exact native source meaning, with browser/native/Qt receiving. Sabueso confirms the pinned BTS artifact in its
+Explicit source summaries now receive three bounded native pages from a real
+prepared protein-interface model; all calculations remain with MolSysMT and
+unavailable chemical detail stays explicit. Sabueso confirms the pinned BTS artifact in its
 actual Card/Deck workspace; broader consumer/scientific acceptance remains pending.
 GitHub access and mirroring remain separately paused.**
 
@@ -161,8 +162,9 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 34 partial and 28 todo**. I3.4 remains
-partial for snapshot/reopen; I3.5 becomes partial for figure context/legend. P4.2 remains partial for the finite SVG/Qt profiles;
+The ledger has **69 microsteps: 7 done, 35 partial and 27 todo**. I3.4 remains
+partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
+becomes partial for the declared real-interface source journey. P4.2 remains partial for the finite SVG/Qt profiles;
 P4.3 becomes partial for actual BTS Card/Deck receiving at the pinned artifact. I2.3/I2.5 and both primary gates keep their remaining acceptance.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8 and the bounded P2.5 experiment.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
@@ -180,6 +182,53 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Source summaries and first real-interface control — 2026-11-24
+
+[Forgejo #18](https://git.uibcdf.org/MolI/molsyssketcher/issues/18), the
+[real-interface profile](REAL_INTERFACE_PROFILE.md) and
+[receipt](evidence/real_interface_20261124.json) receive explicit source-summary
+parents with exact native context/atom membership and an unavailable-detail reason.
+They have no chemical graph or painted atom positions. Prepared parents remain
+unchanged; mixed ligand/source composition is received. Pins, native selection,
+filtering, viewport and atomic failed replacement preserve their existing contracts.
+Diagram schema 1 stays original; schema 2 adds source summaries and writes snapshot
+schema 3. Original snapshot schemas 1/2 keep their document-schema-1 meaning.
+
+**MolSysMT calculates all interactions.** The local prepared 1BRS barnase–barstar
+source is a legacy model with missing bond types/orders. Its unmodified calculation
+correctly refuses missing chemistry. An independent, explicitly declared development
+copy classifies its existing protein edges as covalent through `molsysmt.set` and
+requests complete-connectivity assumption through the native calculation. It adds
+no atom/edge, moves no coordinate, and preserves original object/file. Orders,
+charges, stereo and prepared residue depictions remain unavailable. This is a
+provisional control, not an inferred experimental state or general repair fallback.
+
+MolSysMT reports 16 cross-protein Baker–Hubbard observations. Three limit-2 pages at
+offsets 0/2/14 retain exact native roles, original indices, units and sealed records,
+with 48/51/65 atoms in 3/3/4 source-group panels. Each page remains partial. Fresh
+native tests independently receive participant geometry/units; browser and existing
+Qt-development-host input receive selection, filter, schema-3 Save/Open and context.
+Chemical drawing evidence applies only to actual prepared chemistry, including a
+mixed ligand/source panel, never to source-only panels.
+
+Current receiving passes **87 core + 6 internal Node controls, 27 interaction
+browser controls, seven native Python controls and 27 real-interface + 84
+analytical Qt checks**. Native drawing oracles receive 130 analytical browser
+fragments, one actual prepared ligand beside a source summary and 52 analytical
+Qt fragments. Source-only panels have no painted chemistry. The offline package
+and proposed Conda prefix each receive 51 files; no Conda archive is built.
+The independently restored evidence ZIP has 106 members (1,018,966 bytes), SHA256
+`62800c22828d3cd79b501a629d6f0017caa225aae3c3c847bb57ca16a94a5952`.
+
+Full source/chemical readiness is with
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662). Review the provisional
+control at the provider's response or by **2026-12-01**; replace its active role on
+owner-reference receiving and preserve historical evidence. No private detector,
+residue capping, chemistry/quantity decoder, sibling edit or shared-prefix change
+was introduced. I5.2 is partial; I5.1 ligand-complex and full chemical/scientific/
+researcher, actual complex Card/3D and public Conda acceptance remain pending.
+The BTS handoff keeps its independently pinned artifact/consumer identity.
 
 ## Whole-observation filters and figure context — 2026-11-24
 
@@ -523,9 +572,9 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Next prioritize real complex/interface source receiving and useful scientific
-inspection over exact native inputs. Method/type convenience filtering, frame/
-aggregate and comparison semantics, richer numerical quantities and researcher
-review remain explicit. Keep scientific meaning/units with their owners and
-preserve accepted state on failure. Broader two-view host composition, 2D/3D
-mapping, actual Conda artifact qualification and production editing remain separate.
+Next receive the owner-managed chemistry/reference route under MolSysMT #662
+before expanding the provisional control's chemical claims. Continue source-exact
+complex/interface inspection, ligand-complex controls and useful method/type
+filtering while preserving explicit missing chemistry. Frame/aggregate/comparison,
+current-model 2D/3D, actual complex Card/Deck, broader accessibility, researcher and
+Conda-artifact acceptance remain separate. Production editing remains P6.
