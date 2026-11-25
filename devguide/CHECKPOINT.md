@@ -172,7 +172,8 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 7 done, 41 partial and 21 todo**. P5.1 has
+The ledger has **69 microsteps: 7 done, 43 partial and 19 todo**. P3.2 and P3.3
+have a first atom-anchored reference-mass layer. P5.1 has
 bounded keyboard accessibility receiving for both views. P5.2 and I5.4 have
 captured-frame, Qt dense CPU and finite renderer-lifetime evidence. I3.4 remains
 partial for snapshot/reopen; I3.5 remains partial for figure context/legend. I5.2
@@ -184,7 +185,7 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, chemical label masks, native drawings, exact mapped source inspection, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export, owned disposal and retained BTS Qt example | Crowded chemistry, scientific layers, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
+| Molecular View | Own measured SVG, chemical label masks, native drawings, exact mapped source inspection, pointer/keyboard selection, hover, bounded pan/zoom/fit/resize, contextual SVG export, atom-anchored reference masses and retained BTS Qt example | Crowded chemistry, broader scientific layers, full accessibility, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, more methods/coverage, live parent invalidation and production adapters |
 | Interaction diagrams | Both modes, complete mapped fixed fragments, native role/observation/summary inspection, atomic view lifecycle, export; coordinated routes, distinct ports, bounded fallback, full-path inspection, exact pins and compatible retention | Residual crossings/internal leaders, dense policy, richer grammar, quantitative inspection, full accessibility and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
@@ -194,6 +195,23 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Molecular View reference atomic-mass layer — 2026-11-25
+
+The retained BTS example can show 17 atom-anchored halos for RDKit reference
+atomic mass in dalton. The source command uses standard element masses or an
+explicit isotope mass and verifies the PyUnitWizard quantity record. The
+public view retains the exact result, context and atom/depiction correspondence,
+with owner-supplied categories and explicit missing reasons. Layer toggles
+preserve selection and the camera. SVG export retains the marks, legend and
+record, and successful molecule replacement retires the layer.
+Chromium passed 12 live controls and the Sabueso Qt development window
+passed 29. Native RDKit reconstructed all 18 bonds from the decorated Qt
+drawing. The packed consumer, 95 core and 6 internal Node tests, 2 native
+provider tests and 48 browser regressions passed.
+[Molecular layer profile](MOLECULAR_SVG_PROFILE.md#scientific-atom-layer) ·
+[Exact evidence](evidence/molecular_atom_mass_20261125.json) ·
+[Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
 ## First performance baseline for both views — 2026-11-24
 

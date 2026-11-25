@@ -45,6 +45,24 @@
     p {
       line-height: 1.5;
     }
+    #layer-legend ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding-left: 0;
+      list-style: none;
+    }
+    #layer-legend li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border: 2px solid;
+      border-radius: 50%;
+    }
   </style>
   <h1>Explore a retained molecular declaration</h1>
   <p>
@@ -69,6 +87,13 @@
   </p>
   <section id="reading">
     <div id="drawing"></div>
+    <label id="layer-control" hidden>
+      <input id="show-layer" type="checkbox" checked />
+      <span id="layer-label"></span>
+    </label>
+    <section id="layer-legend" aria-labelledby="layer-label" hidden>
+      <ul></ul>
+    </section>
     <h2>Selection</h2>
     <pre id="selection" aria-live="polite">Choose an atom or bond.</pre>
   </section>

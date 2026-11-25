@@ -14,6 +14,7 @@ export {
 } from "./controller.js";
 export {
   prepareSuppliedMolecule,
+  prepareMolecularAtomLayer,
   prepareSuppliedInteractionDocument,
   sameMolecularContext,
 } from "./documents.js";

@@ -123,8 +123,8 @@ quantity conversion or new Python runtime dependency.
 | Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs | Other labels stay literal text; no chemical text parser, abbreviation expansion or collision solver |
 | Typography | Actual browser SVG `getBBox`, fixed generic sans-serif, regular weight, geometric precision, bounded cache | No bundled/downloaded fonts, custom typography, font embedding or cross-platform font equivalence |
 | Masks/hits | Label masks and painted bond strokes share scene geometry; six CSS-pixel slop stays constant under uniform camera zoom | External shear/stretch uses a conservative stroke bound; dense/crowded chemistry still needs an accepted policy |
-| Themes | Light/dark, monochrome chemical strokes and labels; separate selection/focus overlays | Configurable palettes and quantitative scientific legends remain pending |
-| Exploration | Pointer selection/hover, bounded pan/zoom/fit, keyboard navigation and exact contextual events | Pinch, multiselection, full accessible inspection, scientific layers and human usability receiving remain pending |
+| Themes | Light/dark, monochrome chemical strokes and labels, separate selection/focus overlays and fixed scientific category colors | Full palette accessibility and calibrated continuous scales remain pending |
+| Exploration | Pointer selection/hover, bounded pan/zoom/fit, keyboard navigation, exact contextual events and the first atom-anchored scientific layer | Pinch, multiselection, full accessible inspection, broader scientific marks and human usability receiving remain pending |
 | Export | Own SVG primitives/text with exact context, provider/options, coverage, theme, camera/viewBox and nonphysical-coordinate record | Selection/focus/hover and original input text are excluded; generic fonts are not embedded; chemical export is separate |
 
 The scene admits at most 256 atoms and 512 bonds; labels have at most 128 UTF-16
@@ -158,6 +158,59 @@ and programmatic selection now expose the same eight public fields. The host
 owns its Card/source/reading identity and navigation; no CCD atom-name or 3D map
 is inferred. The [BTS handoff](SABUESO_HANDOFF.md) receives this boundary in a
 retained-source example, including one current Qt profile.
+
+## Scientific atom layer
+
+`prepareMolecularAtomLayer(input, document)` accepts a `MolecularAtomLayer`
+for an already prepared molecule. Its target names the document, full molecular
+context and depiction generation. Each depicted atom has exactly one row
+identified by semantic atom ID, display ID and provider index. A present row
+names a legend category, a preformatted value and its index in the retained
+quantity record. A missing row supplies a reason. An all-missing layer carries
+a null record. Layer input is snapshotted, preserves row order and supports
+up to 256 atoms and eight distinct hexadecimal legend swatches.
+
+`view.setAtomLayer(layer, expectedSceneGeneration)` puts one scientific layer
+on the accepted drawing. A null layer clears it. Marks use nonphysical scene
+positions under chemical bonds and labels, with dashed outlines for missing
+atoms. They leave pointer and keyboard selection with the molecular scene.
+The accepted document, selection and camera survive a layer-only change or a
+failed molecule replacement. A successful replacement retires the layer and
+requires the host to bind any next layer to the new scene generation.
+
+The source-linked example shows the category legend with its declared unit
+and includes the selected atom's row and result reference in the inspection
+panel. Exported SVG contains the halos and the complete layer in its
+`metadata`, including the legend, result, exact mappings and opaque quantity
+record. The TypeScript boundary verifies presentation structure and
+correspondence. The provider or host owns quantity-record verification,
+unit conversion and category assignment.
+
+The first source route uses RDKit's `GetAtomicWeight` and
+`GetMassForIsotope` for reference atomic masses in dalton, with the same
+prepared interpreting route and explicit mapping as the molecular drawing.
+PyUnitWizard verifies the sealed `atomic_mass` record, including an explicit
+field and dalton handshake. The fixed example categories are below 14,
+14 to below 20, and 20 and above. The selected mass describes each depicted
+atom, with implicit hydrogens excluded from that atom's value.
+
+```bash
+layer_work=$(mktemp -d)
+python -m devtools.rdkit_adapter.atom_mass examples/data/bts-request.json \
+  "$layer_work/atom-layer.json"
+node devtools/stage-molecular-example.mjs "$layer_work/site" \
+  examples/data/bts-prepared.json examples/data/bts-source.json \
+  /rcsb_chem_comp_descriptor/SMILES_stereo --atom-layer "$layer_work/atom-layer.json"
+node "$layer_work/site/server.mjs"
+```
+
+The same staged BTS input passed 12 live Chromium checks and 29 Qt checks.
+Both hosts verified layer inspection, export, toggle behavior, explicit missing
+marks and lifetime. Native RDKit independently received the 18 chemical bonds
+from the Qt drawing with the layer active. The provider receiving also checks
+carbon-13 under an alternate PyUnitWizard configuration.
+[Exact evidence](evidence/molecular_atom_mass_20261125.json) ·
+[Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
 ## Executed receiving and reproduction
 

@@ -95,6 +95,46 @@ export interface PreparedMolecule {
   };
 }
 
+export type MolecularAtomLayerRow = {
+  readonly atomId: string;
+  readonly displayId: string;
+  readonly providerIndex: number;
+} & (
+  | {
+      readonly status: "present";
+      readonly recordIndex: number;
+      readonly category: string;
+      readonly formattedValue: string;
+    }
+  | { readonly status: "missing"; readonly reason: string }
+);
+
+/** Owner-prepared presentation of a quantity on one exact molecular depiction. */
+export interface MolecularAtomLayer {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-atom-layer";
+  readonly id: string;
+  readonly label: string;
+  readonly target: {
+    readonly documentId: string;
+    readonly context: MolecularContext;
+    readonly depictionGeneration: string;
+  };
+  readonly result: ResourceReference;
+  readonly quantity: {
+    readonly field: string;
+    readonly unit: string;
+    /** Opaque owner record. Null only when every depicted atom is missing. */
+    readonly record: { readonly [key: string]: JsonValue } | null;
+  };
+  readonly legend: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly color: string;
+  }[];
+  readonly atoms: readonly MolecularAtomLayerRow[];
+}
+
 /** References an owner-native result; no observation/result codec is defined here. */
 export interface AnalysisReference {
   readonly result: ResourceReference;

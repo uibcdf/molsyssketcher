@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { receiveBrowserExample } from "./browser-example.mjs";
+import { receiveMolecularAtomLayer } from "./receive-molecular-atom-layer.mjs";
 
 const [site, output] = process.argv.slice(2);
 const receipt = await receiveBrowserExample({
@@ -72,6 +73,7 @@ const receipt = await receiveBrowserExample({
         );
       }),
     );
+    await receiveMolecularAtomLayer(page, check, output);
     await page.screenshot({ path: join(output, "bts.png") });
     await page.evaluate(() => molecularExample.view.dispose());
     check(

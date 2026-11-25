@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { captureMolecularDrawing } from "./svg-drawing.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
+import { receiveMolecularAtomLayer } from "./receive-molecular-atom-layer.mjs";
 const [site, sabueso, output] = process.argv.slice(2);
 await receiveQtExample({
   site,
@@ -256,6 +257,7 @@ await receiveQtExample({
     await page.waitForFunction(
       () => molecularExample.view.state.accepted !== null,
     );
+    await receiveMolecularAtomLayer(page, check, output);
     await page.screenshot({ path: join(output, "drawing.png") });
     writeFileSync(join(output, "capture-request"), "capture");
     await until(

@@ -3,6 +3,7 @@ import { INPUT_LIMITS, snapshotJson } from "./json.js";
 import type {
   InteractionDocument,
   JsonValue,
+  MolecularAtomLayer,
   MolecularContext,
   PreparedMolecule,
   ResourceReference,
@@ -378,6 +379,136 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "Coverage must identify missing preparation information.",
     );
   return value as unknown as PreparedMolecule;
+}
+
+function layerText(value: JsonValue | undefined, path: string): string {
+  const text = string(value, path);
+  if (text.length > 96)
+    throw new SketcherError("input-limit", "Layer label limit exceeded.", path);
+  return text;
+}
+
+/** Admit presentation and correspondence. Quantity-record reading stays with its owner. */
+export function prepareMolecularAtomLayer(
+  input: unknown,
+  molecule: PreparedMolecule,
+): MolecularAtomLayer {
+  const value = header(input, "molecular-atom-layer");
+  fields(
+    value,
+    [
+      "schemaVersion",
+      "kind",
+      "id",
+      "label",
+      "target",
+      "result",
+      "quantity",
+      "legend",
+      "atoms",
+    ],
+    [],
+    "$",
+  );
+  layerText(value.label, "$.label");
+  const target = record(value.target, "$.target");
+  fields(
+    target,
+    ["documentId", "context", "depictionGeneration"],
+    [],
+    "$.target",
+  );
+  if (
+    target.documentId !== molecule.id ||
+    target.depictionGeneration !== molecule.depiction.generation ||
+    !sameMolecularContext(
+      context(target.context, "$.target.context"),
+      molecule.context,
+    )
+  )
+    fail("$.target", "Layer targets a different molecular depiction.");
+  reference(value.result, "$.result");
+  const quantity = record(value.quantity, "$.quantity");
+  fields(quantity, ["field", "unit", "record"], [], "$.quantity");
+  layerText(quantity.field, "$.quantity.field");
+  layerText(quantity.unit, "$.quantity.unit");
+
+  const categories = new Set<string>();
+  const colors = new Set<string>();
+  array(value.legend, "$.legend", 8).forEach((item, i) => {
+    const path = `$.legend[${i}]`;
+    const category = record(item, path);
+    fields(category, ["id", "label", "color"], [], path);
+    unique(categories, layerText(category.id, `${path}.id`), `${path}.id`);
+    layerText(category.label, `${path}.label`);
+    const color = string(category.color, `${path}.color`);
+    if (!/^#[\da-f]{6}$/iu.test(color))
+      fail(`${path}.color`, "Use a six-digit hexadecimal color.");
+    unique(colors, color.toLowerCase(), `${path}.color`);
+  });
+
+  const semantic = new Map(
+    molecule.atoms.map((atom) => [atom.id, atom.providerIndex]),
+  );
+  const depiction = new Map(
+    molecule.depiction.atoms.map((atom) => [atom.id, atom.atomId]),
+  );
+  const displayIds = new Set<string>();
+  const recordIndices = new Set<number>();
+  array(value.atoms, "$.atoms", 256, depiction.size).forEach((item, i) => {
+    const path = `$.atoms[${i}]`;
+    const row = record(item, path);
+    const status = choice(row.status, ["present", "missing"], `${path}.status`);
+    const mapping = ["atomId", "displayId", "providerIndex", "status"];
+    fields(
+      row,
+      status === "present"
+        ? [...mapping, "recordIndex", "category", "formattedValue"]
+        : [...mapping, "reason"],
+      [],
+      path,
+    );
+    const atomId = string(row.atomId, `${path}.atomId`);
+    const displayId = string(row.displayId, `${path}.displayId`);
+    const providerIndex = integer(
+      row.providerIndex,
+      `${path}.providerIndex`,
+      0,
+    );
+    if (
+      depiction.get(displayId) !== atomId ||
+      semantic.get(atomId) !== providerIndex
+    )
+      fail(path, "Layer row does not match the exact depicted atom.");
+    unique(displayIds, displayId, `${path}.displayId`);
+    if (status === "missing") {
+      layerText(row.reason, `${path}.reason`);
+      return;
+    }
+    if (!categories.has(string(row.category, `${path}.category`)))
+      fail(`${path}.category`, "Layer row has no legend category.");
+    layerText(row.formattedValue, `${path}.formattedValue`);
+    unique(
+      recordIndices,
+      integer(row.recordIndex, `${path}.recordIndex`, 0),
+      `${path}.recordIndex`,
+    );
+  });
+  if ([...recordIndices].some((index) => index >= recordIndices.size))
+    fail(
+      "$.atoms",
+      "Available rows must cover contiguous quantity-record indices.",
+    );
+  if (
+    recordIndices.size
+      ? Object.keys(record(quantity.record, "$.quantity.record")).length === 0
+      : quantity.record !== null
+  )
+    fail(
+      "$.quantity.record",
+      "Supply an owner record for available values, or null for all-missing data.",
+    );
+  return value as unknown as MolecularAtomLayer;
 }
 
 /** Accept exact multi-parent/native-result references without scientific inference. */

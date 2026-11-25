@@ -1,14 +1,21 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
-import { prepareSuppliedMolecule } from "../dist/index.js";
+import { parseArgs } from "node:util";
+import {
+  prepareMolecularAtomLayer,
+  prepareSuppliedMolecule,
+} from "../dist/index.js";
 import { stageExample } from "./staged-example.mjs";
 
-const [output, preparedPath, sourcePath, pointer, consumerPath] =
-  process.argv.slice(2);
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { "atom-layer": { type: "string" } },
+});
+const [output, preparedPath, sourcePath, pointer, consumerPath] = positionals;
 if (!output || !preparedPath || !sourcePath || !pointer)
   throw Error(
-    "Usage: stage-molecular-example.mjs NEW_SITE PREPARED SOURCE JSON_POINTER [CONSUMER_CONTEXT]",
+    "Usage: stage-molecular-example.mjs NEW_SITE PREPARED SOURCE JSON_POINTER [CONSUMER_CONTEXT] [--atom-layer LAYER]",
   );
 const root = resolve(import.meta.dirname, ".."),
   destination = resolve(output);
@@ -45,6 +52,12 @@ for (const part of parts) {
 if (document.original.format !== "smiles" || value !== document.original.data)
   throw Error("The exact retained declaration and prepared original differ.");
 const consumerContext = consumerPath ? JSON.parse(bounded(consumerPath)) : null;
+const atomLayer = values["atom-layer"]
+  ? prepareMolecularAtomLayer(
+      JSON.parse(bounded(values["atom-layer"])),
+      document,
+    )
+  : null;
 stageExample(destination, {
   kind: "molecular-source-example",
   files: {
@@ -57,6 +70,7 @@ stageExample(destination, {
     "reference.json":
       JSON.stringify(prepared.reference ?? null, null, 2) + "\n",
     "source.json": source,
+    ...(atomLayer && { "atom-layer.json": JSON.stringify(atomLayer) + "\n" }),
     "binding.json":
       JSON.stringify(
         {
@@ -65,6 +79,7 @@ stageExample(destination, {
           sourceSha256: hash(source),
           declarationPointer: pointer,
           consumerContext,
+          ...(atomLayer && { atomLayer: true }),
           atomIdentityScope:
             "provider-interpreted retained SMILES; no CCD atom-name or 3D correspondence inferred",
         },

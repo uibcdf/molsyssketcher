@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
+import type { MolecularAtomLayer } from "./types.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let serial = 0;
@@ -290,4 +291,51 @@ export function renderMolecularSvg(
     }),
   );
   return root;
+}
+
+/** Overlay supplied marks beneath chemical geometry without altering hit testing. */
+export function showMolecularAtomLayer(
+  svg: SVGSVGElement,
+  scene: MolecularScene,
+  layer: MolecularAtomLayer | null,
+): void {
+  const previous = svg.querySelector(
+    ':scope > [data-layer="scientific-atoms"]',
+  );
+  if (layer === null) {
+    previous?.remove();
+    return;
+  }
+  const document = svg.ownerDocument;
+  const group = document.createElementNS(SVG_NS, "g");
+  group.setAttribute("data-layer", "scientific-atoms");
+  group.setAttribute("aria-hidden", "true");
+  group.setAttribute("pointer-events", "none");
+  const rows = new Map(layer.atoms.map((row) => [row.displayId, row]));
+  const colors = new Map(layer.legend.map(({ id, color }) => [id, color]));
+  for (const { displayId, position } of scene.atoms) {
+    const row = rows.get(displayId)!;
+    const missing = row.status === "missing";
+    const color = missing
+      ? SVG_COLORS[scene.theme].foreground
+      : colors.get(row.category)!;
+    const mark = document.createElementNS(SVG_NS, "circle");
+    for (const [key, value] of Object.entries({
+      cx: position.x,
+      cy: position.y,
+      r: 10,
+      fill: missing ? "none" : color,
+      "fill-opacity": 0.18,
+      stroke: color,
+      "stroke-width": 2,
+      "stroke-dasharray": missing ? "2 3" : "none",
+      "data-layer-display-id": displayId,
+      "data-status": row.status,
+    }))
+      mark.setAttribute(key, String(value));
+    group.append(mark);
+  }
+  if (previous) previous.replaceWith(group);
+  else
+    svg.querySelector(':scope > [data-layer="chemical-bonds"]')!.before(group);
 }

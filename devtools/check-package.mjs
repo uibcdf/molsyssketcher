@@ -68,8 +68,10 @@ try {
     join(temporary, "consumer.mjs"),
     `
 import assert from 'node:assert/strict';
-import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
+import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
 assert.equal(typeof createMolecularSvgView, 'function');
+assert.equal(typeof prepareMolecularAtomLayer, 'function');
+assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
 const diagram = createInteractionController({ instanceId: 'clean-diagram' });
 const moleculeResult = await molecular.replace(${JSON.stringify(molecule())});
@@ -150,7 +152,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type MolecularAtomLayer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -224,6 +226,12 @@ surface.subscribeSelection((pick: ScenePick | null) => console.log(pick?.context
 surface.subscribeHover((pick: ScenePick | null) => console.log(pick?.context));
 surface.fit(); surface.zoomBy(2); surface.panBy(5, 10);
 surface.setSelection(null, 1);
+const atomLayer: MolecularAtomLayer | null = surface.state.atomLayer;
+surface.setAtomLayer(atomLayer, 1);
+if (atomLayer) {
+  // @ts-expect-error Layer-to-source correspondence is immutable.
+  atomLayer.atoms[0].providerIndex = 0;
+}
 surface.subscribeSelection(selection => {
   if (!selection) return;
   const inspection = surface.inspectSelection(selection);

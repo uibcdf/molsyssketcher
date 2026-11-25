@@ -1,7 +1,11 @@
 import { createMolecularController } from "./controller.js";
 import type { DocumentController, ReplacementResult } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
-import { prepareSuppliedMolecule, sameMolecularContext } from "./documents.js";
+import {
+  prepareMolecularAtomLayer,
+  prepareSuppliedMolecule,
+  sameMolecularContext,
+} from "./documents.js";
 import {
   buildMolecularScene,
   hitTestMolecularScene,
@@ -12,11 +16,13 @@ import {
   createBrowserTextMeasurer,
   renderMolecularSvg,
   setSvgKeyboardTarget,
+  showMolecularAtomLayer,
   SVG_COLORS,
 } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
 import type {
   PreparedMolecule,
+  MolecularAtomLayer,
   SemanticAtom,
   SemanticBond,
   DepictionAtom,
@@ -82,6 +88,7 @@ export class MolecularSvgView {
   } | null = null;
   #accepted: AcceptedMolecularView | null = null;
   #svg: SVGSVGElement | null = null;
+  #atomLayer: MolecularAtomLayer | null = null;
   #selection: ScenePick | null = null;
   #hover: ScenePick | null = null;
   #navigation: SvgNavigation | null = null;
@@ -141,6 +148,7 @@ export class MolecularSvgView {
       accepted: this.#accepted,
       operation: this.#operation,
       selection: this.#selection,
+      atomLayer: this.#atomLayer,
       hover: this.#hover,
       viewport: this.#navigation?.state ?? null,
     });
@@ -255,6 +263,7 @@ export class MolecularSvgView {
         scene: candidate.scene,
       });
       this.#candidate = null;
+      this.#atomLayer = null;
       this.#selection = null;
       this.#focus = -1;
       this.#navigation = navigation;
@@ -407,6 +416,29 @@ export class MolecularSvgView {
     this.#liveNavigation().panBy(dx, dy);
   }
 
+  /** Replace an overlay on the expected accepted scene without changing the molecule. */
+  setAtomLayer(
+    input: MolecularAtomLayer | null,
+    expectedSceneGeneration: number,
+  ): void {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The view has been disposed.");
+    if (
+      !this.#accepted ||
+      !this.#svg ||
+      this.#accepted.scene.generation !== expectedSceneGeneration
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply the current scene generation for an atom layer.",
+      );
+    const { document, scene } = this.#accepted;
+    const layer =
+      input === null ? null : prepareMolecularAtomLayer(input, document);
+    showMolecularAtomLayer(this.#svg, scene, layer);
+    this.#atomLayer = layer;
+  }
+
   exportSvg(): string {
     if (this.#disposed || !this.#accepted || !this.#svg)
       throw new SketcherError(
@@ -417,6 +449,7 @@ export class MolecularSvgView {
       this.#accepted.scene,
       this.#container.ownerDocument,
     );
+    showMolecularAtomLayer(svg, this.#accepted.scene, this.#atomLayer);
     const bounds = this.#svg.getBoundingClientRect();
     svg.setAttribute("width", String(Math.max(1, bounds.width)));
     svg.setAttribute("height", String(Math.max(1, bounds.height)));
@@ -430,6 +463,7 @@ export class MolecularSvgView {
       const metadata = svg.querySelector("metadata")!;
       metadata.textContent = JSON.stringify({
         ...JSON.parse(metadata.textContent!),
+        ...(this.#atomLayer && { atomLayer: this.#atomLayer }),
         viewport: {
           camera,
           viewBox: cameraBounds,
@@ -453,6 +487,7 @@ export class MolecularSvgView {
     if (this.#svg) this.#wire(this.#svg, false);
     this.#svg?.remove();
     this.#svg = null;
+    this.#atomLayer = null;
     this.#accepted = null;
     this.#candidate = null;
     this.#selection = null;
