@@ -155,6 +155,35 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
         binding.some((b) => !molecule.atoms.some((a) => a.id === b.atomId))
       )
         fail("Every depicted parent atom needs its exact native binding.");
+      const continuations = molecule.depiction.covalentContinuations;
+      if (continuations) {
+        const native = page.native.page;
+        const parameters = native.parameters;
+        const byAtom = new Map(
+          binding.map(({ atomId, sourceIndex }) => [atomId, sourceIndex]),
+        );
+        if (
+          native.source_id !== continuations.source.id ||
+          native.structure_source_indices[page.structureIndex] !==
+            continuations.sourceStructureIndex ||
+          !parameters ||
+          typeof parameters !== "object" ||
+          !("source_revision" in parameters) ||
+          !("chemical_state_index" in parameters) ||
+          parameters.source_revision !== continuations.source.generation ||
+          parameters.chemical_state_index !==
+            continuations.sourceChemicalStateIndex ||
+          continuations.cuts.some(
+            ({ external }) => external.sourceIndex >= native.source_n_atoms,
+          ) ||
+          continuations.retainedAtoms.some(
+            ({ atomId, sourceIndex }) => byAtom.get(atomId) !== sourceIndex,
+          )
+        )
+          fail(
+            "Covalent continuations require the exact native source, frame, state and atom map.",
+          );
+      }
       atoms += molecule.atoms.length;
     } else {
       const summary = object(parent.summary);

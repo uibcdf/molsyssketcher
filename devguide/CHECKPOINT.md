@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-25**, America/Mexico_City. **Product implementation has
+Updated: **2026-11-26**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
 The versioned Conda recipe built a private archive that runs both visual
 profiles in Chromium and Qt after independent installation. The earlier
@@ -201,6 +201,49 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Public 1BRS covalent continuations — 2026-11-26
+
+[Forgejo #40](https://git.uibcdf.org/MolI/molsyssketcher/issues/40) receives
+the two deposited glycine fragments in the public module. The bounded
+`depiction.covalentContinuations` declaration, its geometry and both exact
+chemical inventories survive the molecular view, the interaction view and
+both types of saved view. The parent-native 0.35 nm query is evaluated and
+empty. Its atom axes are those of deposited 1BRS revision 1.4, model 1,
+assembly 1. Historical H5MSM observations remain independently scoped.
+
+| Step | Added evidence |
+| --- | --- |
+| P0.6 | Two checksum-bound open fragments add a bounded scientific and visual profile. |
+| P1.1 | Source export returns the original H5MSM bytes encoded as base64. |
+| P1.5 | Python reopens the exact deposited source axes and the sealed distance column. |
+| P1.6 | Each RDKit layout retains four atoms, three covalent bonds, declared H and charge. |
+| P1.7 | A saved interface with a foreign source refuses, preserving the current scene. |
+| P1.8 | Changing the pinned molecule leaves the live interface untouched. |
+| P2.1 | Two native cuts per fragment render with end caps and measured label masks. |
+| P2.2 | Internal glyphs and bond primitives retain their public scene geometry and pick inventory. |
+| P2.4 | Both hosts save, export and reopen the molecular view. |
+| P3.1 | Trusted atom selection exposes external endpoints with exact source bond identities. |
+| P3.2 | The open continuation layer contributes fit bounds and keeps semantic picks on actual atoms and internal bonds. |
+| I1.1 | The interface retains the exact deposited assembly, structure and reference generation. |
+| I1.2 | MolSysMT calculates the fixed two-side query and coordinate arithmetic checks its evaluated-empty outcome. |
+| I1.4 | The intact query reports evaluated-without-contacts in both hosts. |
+| I1.5 | The TypeScript receiver refuses parent source revision, state, frame and atom-map mismatches. |
+| I2.2 | Both prepared source fragments render in their two explicit interface lanes. |
+| I2.5 | The fixed source covalent boundary record stays available with partial chemical coverage. |
+| I3.4 | Interaction Save/Open restores exact scopes and mapped cuts in fresh scenes. |
+| I3.5 | Complete figures paint four cuts for the interface and two for the molecule, with visible labels and retained metadata. |
+| I5.2 | The first deposited fragment profile receives actual chemistry, open boundaries and an independent native query. |
+
+The bounded selectors passed 38 Node checks and six native pytest-receptor
+checks, with eight Chromium and fourteen Sabueso Qt checks. Both audited
+saved JSONs and both complete SVGs passed Python readback per host. The
+[frozen receipt](evidence/covalent_continuations_20261126.json) records exact
+hashes and limits. [Captures and public-module exports](https://git.uibcdf.org/attachments/7d33217d-3b64-4b12-89f5-1941a741cc81)
+
+Broader chemistry-ready interface receiving and independent researcher
+acceptance remain I5.2. Complete candidate/package validation remains queued
+for operator coordination in [Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
 
 ## Routing and dense replacement receiving — 2026-11-25
 

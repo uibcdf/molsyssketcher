@@ -16,6 +16,7 @@ import type {
   DepictionAtom,
   DepictionBond,
   MolecularContext,
+  MolecularCovalentContinuations,
   PreparedMolecule,
   ResourceReference,
   SemanticAtom,
@@ -57,6 +58,14 @@ export interface SceneBond {
   readonly atoms: readonly [string, string];
   readonly primitives: readonly BondPrimitive[];
 }
+export interface SceneCovalentContinuations {
+  readonly declaration: MolecularCovalentContinuations;
+  readonly strokes: readonly {
+    readonly from: Point;
+    readonly to: Point;
+    readonly cap: readonly [Point, Point];
+  }[];
+}
 export interface MolecularScene {
   readonly schemaVersion: 1;
   readonly kind: "molecular-scene";
@@ -84,6 +93,7 @@ export interface MolecularScene {
   readonly bounds: Rect;
   readonly atoms: readonly SceneAtom[];
   readonly bonds: readonly SceneBond[];
+  readonly covalentContinuations?: SceneCovalentContinuations;
   readonly glyphs: readonly SceneGlyph[];
   readonly warnings: readonly string[];
 }
@@ -462,6 +472,27 @@ export function buildMolecularScene(
     atoms: b.atoms,
     primitives: bondPrimitives(b, points),
   }));
+  const declaration = document.depiction.covalentContinuations;
+  const covalentContinuations: SceneCovalentContinuations | undefined =
+    declaration && {
+      declaration,
+      strokes: declaration.cuts.map(({ atomId, direction }) => {
+        const from = atoms.find(
+          ({ semanticId }) => semanticId === atomId,
+        )!.position;
+        const dx = direction.x,
+          dy = direction.y * ySign;
+        const to = { x: from.x + dx * 40, y: from.y + dy * 40 };
+        return {
+          from,
+          to,
+          cap: [
+            { x: to.x - dy * 5, y: to.y + dx * 5 },
+            { x: to.x + dy * 5, y: to.y - dx * 5 },
+          ],
+        };
+      }),
+    };
   const warnings = remainingOverlaps ? ["overlapping-labels"] : [];
   const bounds = expandRect(
     unionRects([
@@ -469,6 +500,9 @@ export function buildMolecularScene(
         expandRect({ ...a.position, width: 0, height: 0 }, 6),
       ),
       ...glyphs.map((g) => g.mask),
+      ...(covalentContinuations?.strokes.flatMap(({ cap }) =>
+        cap.map((point) => expandRect({ ...point, width: 0, height: 0 }, 2)),
+      ) ?? []),
       ...bonds.flatMap((b) =>
         b.primitives.flatMap((p) =>
           p.points.map((point) =>
@@ -509,6 +543,7 @@ export function buildMolecularScene(
     bounds,
     atoms,
     bonds,
+    ...(covalentContinuations && { covalentContinuations }),
     glyphs,
     warnings,
   }) as unknown as MolecularScene;

@@ -149,10 +149,37 @@ def _peptides(directory, inputs):
     )
 
 
+def _open_fragments(directory, inputs):
+    diagram = inputs["document"]
+    documents = [parent["molecule"] for parent in diagram["parents"]]
+    expected = [document["depiction"]["covalentContinuations"] for document in documents]
+    molecule = _read(directory / "1brs-molecule.json")
+    assert molecule["document"] == documents[0]
+    assert _read(directory / "1brs-molecule.svg")["covalentContinuations"] == expected[0]
+    for suffix in ("json", "svg"):
+        path = directory / f"1brs-interface.{suffix}"
+        received = _read(path)
+        _page(received, diagram)
+        if suffix == "json":
+            assert received["document"] == diagram
+        else:
+            assert [
+                item["covalentContinuations"] for item in received["inspection"]["depictions"]
+            ] == expected
+    for kind, indices in (("molecule", [297, 305]), ("interface", [297, 305, 2984, 2990])):
+        figure = ElementTree.parse(directory / f"1brs-{kind}.svg")
+        marks = figure.findall(".//*[@data-source-bond-index]")
+        assert [int(mark.get("data-source-bond-index")) for mark in marks] == indices
+        assert all(len(mark.findall(f"{SVG}line")) == 2 for mark in marks)
+        assert len(figure.findall(".//*[@data-bond-id]")) == len(indices) * 3 // 2
+    print("Exact deposited source maps, cut strokes and native distance record verified.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "profile", choices=["surface", "molecular", "ligand", "classified", "peptide"]
+        "profile",
+        choices=["surface", "molecular", "ligand", "classified", "peptide", "open-fragments"],
     )
     parser.add_argument("inputs", type=Path)
     parser.add_argument("exports", type=Path)
@@ -163,6 +190,7 @@ def main():
         "ligand": _ligand,
         "classified": _classified,
         "peptide": _peptides,
+        "open-fragments": _open_fragments,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

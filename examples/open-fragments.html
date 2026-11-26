@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1BRS open covalent fragments</title>
+  <style>
+    body {
+      max-width: 1150px;
+      margin: 24px auto;
+      padding: 0 18px;
+      background: #f1f6f6;
+      color: #193943;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 16px;
+    }
+    section {
+      border: 1px solid #bdccce;
+      border-radius: 8px;
+      background: white;
+      padding: 12px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+    #diagram,
+    #drawing {
+      height: 320px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 740px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <h1>1BRS open covalent fragments</h1>
+  <p>Deposited revision 1.4 · model 1 · assembly 1</p>
+  <main>
+    <section>
+      <h2>Interaction View</h2>
+      <div id="diagram"></div>
+      <p id="contacts"></p>
+      <p id="interaction-pick" role="status">
+        Select a retained atom to inspect its open links.
+      </p>
+      <div class="controls">
+        <button id="save-interface">Save interface</button>
+        <button id="svg-interface">Download interface SVG</button>
+      </div>
+    </section>
+    <section>
+      <h2>Molecular View</h2>
+      <label
+        >Fragment
+        <select id="fragment">
+          <option value="0">Barnase · Gly A40</option>
+          <option value="1">Barstar · Gly D43</option>
+        </select>
+      </label>
+      <div id="drawing"></div>
+      <p id="molecular-pick" role="status">
+        Select a retained atom to inspect its open links.
+      </p>
+      <div class="controls">
+        <button id="save-molecule">Save molecule</button>
+        <button id="svg-molecule">Download molecule SVG</button>
+      </div>
+    </section>
+  </main>
+  <p>
+    <label
+      >Open saved view
+      <input id="open" type="file" accept=".json,application/json" />
+    </label>
+  </p>
+  <p id="status" role="status"></p>
+  <script type="module" src="./app.mjs"></script>
+</html>

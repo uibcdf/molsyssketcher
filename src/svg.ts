@@ -3,6 +3,7 @@ import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import { validateFontFamily } from "./scene.js";
 import type { MolecularAtomLayer } from "./types.js";
+import { describeCovalentContinuation } from "./covalent-continuations.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let serial = 0;
@@ -200,6 +201,10 @@ export function renderMolecularSvg(
   if (scene.warnings.includes("overlapping-labels"))
     description.textContent +=
       " Some labels overlap. Use the keyboard to inspect exact atoms.";
+  const continuations = scene.covalentContinuations?.declaration;
+  if (continuations)
+    description.textContent +=
+      " Open covalent links end at bars. Select an attached atom to read its source linkage.";
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -212,6 +217,7 @@ export function renderMolecularSvg(
     sceneGeneration: scene.generation,
     coordinates: "nonphysical-drawing",
     coverage: scene.coverage,
+    ...(continuations && { covalentContinuations: continuations }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,
@@ -302,6 +308,38 @@ export function renderMolecularSvg(
     chemical.append(group);
   }
   root.append(chemical);
+  if (scene.covalentContinuations) {
+    const { declaration, strokes } = scene.covalentContinuations;
+    const layer = create("g", {
+      "data-layer": "external-covalent-continuations",
+      "pointer-events": "none",
+      mask: `url(#${prefix}-labels)`,
+      stroke: colors.selection,
+      "stroke-width": String(scene.strokeWidth),
+      "stroke-linecap": "round",
+    });
+    for (const [index, cut] of declaration.cuts.entries()) {
+      const { from, to, cap } = strokes[index]!;
+      const node = create("g", {
+        "data-source-bond-index": String(cut.sourceBondIndex),
+        "data-retained-atom-id": cut.atomId,
+      });
+      const label = create("title");
+      label.textContent = describeCovalentContinuation(cut);
+      node.append(label);
+      for (const [a, b] of [[from, to], cap] as const)
+        node.append(
+          create("line", {
+            x1: String(a.x),
+            y1: String(a.y),
+            x2: String(b.x),
+            y2: String(b.y),
+          }),
+        );
+      layer.append(node);
+    }
+    root.append(layer);
+  }
   const labels = create("g", { "data-layer": "chemical-labels" });
   labels.style.pointerEvents = "none";
   for (const glyph of scene.glyphs) {

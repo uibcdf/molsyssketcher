@@ -98,6 +98,15 @@ exercise route reuse, while the existing browser selectors cover atomic
 replacement, geometry changes and independent lifetime.
 [Route comparison](TESTS_AND_VALIDATION.md#route-planning-and-layout-reuse)
 
+For open covalent fragments use `tests/covalent-continuations.test.mjs` and the
+checksum-bound native selector
+`devtools/molsysmt_adapter/tests/test_open_fragments.py` through pytest-receptor.
+The materialized example uses `devtools/receive-open-fragments.mjs` in Chromium
+and Sabueso Qt. The `open-fragments` export checker reopens exact atom maps,
+cut identities, painted marks and the native distance record. The host
+controls use a new site and evidence directory for each run.
+[Open-fragment profile](REAL_INTERFACE_PROFILE.md#covalent-continuations-in-the-public-module)
+
 For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
 and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
 pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver

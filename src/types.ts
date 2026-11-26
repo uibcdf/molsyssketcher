@@ -61,6 +61,35 @@ export interface DepictionBond {
   readonly from?: string;
 }
 
+/** A single covalent edge cut by extraction, with a supplied 2D direction. */
+export interface CovalentContinuation {
+  readonly sourceBondIndex: number;
+  readonly atomId: string;
+  readonly external: {
+    readonly sourceIndex: number;
+    readonly sourceAtomId: string;
+    readonly label: string;
+  };
+  readonly order: 1;
+  readonly evidence: "explicit" | "inferred";
+  readonly direction: { readonly x: number; readonly y: number };
+}
+
+/** Links one prepared molecular drawing to an exact parent-source atom axis. */
+export interface MolecularCovalentContinuations {
+  readonly schemaVersion: 1;
+  readonly target: MolecularDepictionTarget;
+  readonly source: ResourceReference;
+  readonly sourceStructureIndex: number;
+  readonly sourceChemicalStateIndex: number;
+  readonly retainedAtoms: readonly {
+    readonly atomId: string;
+    readonly sourceIndex: number;
+    readonly sourceAtomId: string;
+  }[];
+  readonly cuts: readonly CovalentContinuation[];
+}
+
 /** Experimental supplied-input profile; not a chemical interchange codec. */
 export interface PreparedMolecule {
   readonly schemaVersion: 1;
@@ -88,6 +117,7 @@ export interface PreparedMolecule {
     readonly axes: "x-right-y-up" | "x-right-y-down";
     readonly atoms: readonly DepictionAtom[];
     readonly bonds: readonly DepictionBond[];
+    readonly covalentContinuations?: MolecularCovalentContinuations;
     readonly coverage: {
       readonly status: "complete" | "partial";
       readonly missing: readonly string[];

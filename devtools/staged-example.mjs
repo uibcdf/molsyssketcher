@@ -93,6 +93,7 @@ export function stageExample(
       "ligand-contact-example",
       "interface-surface-example",
       "peptide-interface-example",
+      "open-fragments-example",
     ].includes(kind)
   )
     throw Error("Unsupported example profile.");

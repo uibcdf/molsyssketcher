@@ -31,6 +31,7 @@ export type {
   SceneOptions,
   SceneAtom,
   SceneBond,
+  SceneCovalentContinuations,
   SceneGlyph,
   ScenePick,
   TextMeasurer,

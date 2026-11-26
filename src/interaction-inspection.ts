@@ -11,6 +11,7 @@ import { snapshotJson } from "./json.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 import { describePeptideAtom } from "./interaction-peptide.js";
+import { describeCovalentContinuation } from "./covalent-continuations.js";
 
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
@@ -29,8 +30,15 @@ export function describeInteractionTarget(
             pick.molecular.semanticId,
           )
         : undefined;
-    const label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+    let label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
     if (pick.molecular.kind !== "atom") return label;
+    const fragment = scene.fragments.find(
+      (f) => f.parentIndex === pick.parentIndex,
+    );
+    for (const cut of fragment?.scene?.covalentContinuations?.declaration
+      .cuts ?? [])
+      if (cut.atomId === pick.molecular.semanticId)
+        label += `. ${describeCovalentContinuation(cut)}`;
     const layer = atomLayers?.layers.find(
       ({ parentIndex }) => parentIndex === pick.parentIndex,
     )?.layer;
@@ -161,6 +169,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
             parentIndex: p.parentIndex,
             provider: p.molecule.provider,
             generation: p.molecule.depiction.generation,
+            ...(p.molecule.depiction.covalentContinuations && {
+              covalentContinuations: p.molecule.depiction.covalentContinuations,
+            }),
           }
         : {
             parentIndex: p.parentIndex,

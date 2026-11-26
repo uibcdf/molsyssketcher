@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/40",
+  "scope": "Public TypeScript molecular and interaction views of two deposited 1BRS open fragments",
+  "sourceArchiveSha256": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+  "depositedSourceSha256": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+  "sourceFrame": 0,
+  "sourceChemicalStateIndex": 0,
+  "nativeCase": {
+    "method": "molsysmt.structure.get_contacts",
+    "software": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06"
+    },
+    "cutoffNm": 0.35,
+    "atomSourceIndices": [
+      294,
+      295,
+      296,
+      297,
+      2918,
+      2919,
+      2920,
+      2921
+    ],
+    "count": 0
+  },
+  "fixtureSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "manifestSha256": "fcd6248ae546fa25aeb5034551314eb67fd92ed5569f1b5b41b01ad9c159987a",
+  "nodeChecks": 38,
+  "nativeChecks": 6,
+  "executableExportsVerified": 8,
+  "hosts": {
+    "chromium": {
+      "receipt": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "fcd6248ae546fa25aeb5034551314eb67fd92ed5569f1b5b41b01ad9c159987a",
+        "checks": {
+          "both_molecules_share_source_axes_and_have_an_evaluated_empty_native_page": true,
+          "chemical_export_retains_the_owner_h5msm_source": true,
+          "trusted_molecular_pick_exposes_exact_boundary_identity": true,
+          "trusted_nested_molecular_pick_describes_link_without_an_observation": true,
+          "complete_figures_keep_native_cuts_and_visible_source_labels": true,
+          "pinned_fragment_changes_independently_and_stale_pick_refuses": true,
+          "file_reopen_restores_exact_marks_in_fresh_scenes": true,
+          "foreign_source_refusal_preserves_the_accepted_interface": true
+        },
+        "errors": []
+      },
+      "artifactSha256": {
+        "1brs-interface.json": "bf6a23bc606f222f6d55988add52cff33d38e37480b37038081be979fd1b0cdd",
+        "1brs-interface.svg": "75266b1ec59b06146ab9a444d6dbb62f6ef1097c8f07a79cba08666ec07a5332",
+        "1brs-molecule.json": "83fb5b8d2a463c5deaf197efd64ea2b28c04a11eedc781b04d6369fa330cba31",
+        "1brs-molecule.svg": "cdf33d9254991aaf5be28da7a61a25af58cd885bc69f9b1c01ae2462ccf7d0e7",
+        "open-fragments.png": "b982f6d4f52e975a343dadd1c818adc2e65327af2faed27c2fbb593c97aa9190"
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 5084,
+        "sampledPeakProcessFamilyRssKiB": 1157396,
+        "sampledPeakAccountedMemoryKiB": 527857,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 19848363
+      }
+    },
+    "qt": {
+      "receipt": {
+        "schemaVersion": 1,
+        "scope": "open-fragments-example",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "preservedConsumerWork": [],
+        "manifestSha256": "fcd6248ae546fa25aeb5034551314eb67fd92ed5569f1b5b41b01ad9c159987a",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "both_molecules_share_source_axes_and_have_an_evaluated_empty_native_page": true,
+          "chemical_export_retains_the_owner_h5msm_source": true,
+          "trusted_molecular_pick_exposes_exact_boundary_identity": true,
+          "trusted_nested_molecular_pick_describes_link_without_an_observation": true,
+          "complete_figures_keep_native_cuts_and_visible_source_labels": true,
+          "pinned_fragment_changes_independently_and_stale_pick_refuses": true,
+          "file_reopen_restores_exact_marks_in_fresh_scenes": true,
+          "foreign_source_refusal_preserves_the_accepted_interface": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "artifactSha256": {
+        "1brs-interface.json": "bf6a23bc606f222f6d55988add52cff33d38e37480b37038081be979fd1b0cdd",
+        "1brs-interface.svg": "5970df654202469d119b5b8e97e27f50cb275f4f697c087f19997b8d09918514",
+        "1brs-molecule.json": "83fb5b8d2a463c5deaf197efd64ea2b28c04a11eedc781b04d6369fa330cba31",
+        "1brs-molecule.svg": "4965e019766f4558d718f7a79c6a0e0261df7c2ad89f0e4a7fa1709d35f8b094",
+        "open-fragments.png": "1f3b916f343f7f96a4b0257088e8f4d30c2b31e2c9c816928d650e1b261b3c99"
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 12333,
+        "sampledPeakProcessFamilyRssKiB": 1004076,
+        "sampledPeakAccountedMemoryKiB": 735182,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 20186724
+      }
+    }
+  },
+  "bundle": {
+    "id": 13,
+    "url": "https://git.uibcdf.org/attachments/7d33217d-3b64-4b12-89f5-1941a741cc81",
+    "sha256": "1606fd6578addd509e06130e911d44f76ed2fd85d75c8df0b2e904109fdd9527"
+  }
+}

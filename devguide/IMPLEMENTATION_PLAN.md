@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-25. The versioned Conda recipe builds the private archive
+Updated: 2026-11-26. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The earlier linked
 Card/Deck prototype has a separate owner-review draft. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
@@ -112,9 +112,9 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
 | P1.4 | partial | A saved view can supersede pending native work while the owner call retains its slot. Both hosts receive one newest queued replacement. Production provider deadlines, recovery and undo remain pending. |
-| P1.5 | partial | Exact source axes preserve sealed physical origin, rotation, angle and transformed positions under two unit policies. Native peptide distances keep the exact PyUnitWizard records in both hosts alongside prior quantities. Broader correspondence and quantity support remain pending. |
+| P1.5 | partial | The deposited 1BRS fragment maps retain the exact source revision, state, frames and atom axes, with the native evaluated-empty distance record. Earlier projection and peptide seals remain received. Broader correspondence and quantity support remain pending. |
 | P1.6 | done | RDKit preparation preserves atom/bond bijections, endpoints and assigned stereochemistry across admitted source formats. The 69-atom classified 1IEP input preserves the exact explicit hydrogen axis and native source graph. |
-| P1.7 | partial | Prepared peptide and source-summary bundles open atomically with the native report. Foreign peptide axes and mismatched source atoms refuse while preserving the accepted scene. Production history and consumer receiving remain pending. |
+| P1.7 | partial | Foreign 1BRS continuation source, state, frame or atom maps refuse before replacement. Saved molecular and interface views open with exact prepared fragments. Production history and consumer receiving remain pending. |
 | P1.8 | partial | Combined view lifetime controls retain independent molecular and interaction documents while replacing a four-observation native interface. Prior peptide pinning and frame-linked controls remain received. Broader provider and host composition remain pending. |
 
 Gate: admitted molecular input can enter the depiction path, and referenced
@@ -125,7 +125,7 @@ molecular/analysis contexts can be composed without implicit identity changes.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P2.1 | done | The measured SVG grammar receives mapped primitives, glyphs, masks and exact accessible picks. The real 1IEP classified journey receives a separate full explicit-hydrogen ligand beside the prior heavy-atom drawing. |
-| P2.2 | partial | RDKit reconstructs capped proline stereochemistry and the cyclic diglycine graph from the painted SVG across both views, both hosts and complete figures. Prior corpus, file and decorated controls remain received. Broader chemical coverage and scientific review remain pending. |
+| P2.2 | partial | Both deposited 1BRS fragments render distinct open continuations alongside the preserved internal graph. Native RDKit proline stereo and cyclic diglycine SVG controls remain received. Broader chemical coverage and scientific review remain pending. |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | done | The declared Molecular View receives pan, zoom, fit, resize, viewport and complete SVG, file replacement and owned disposal in Chromium and Qt. The complete figure and saved file also keep the RDKit mass record readable in Python. |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |
@@ -138,7 +138,7 @@ P2.5 does not deliver the production editor.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P3.1 | done | Read-only focus, selection and inspection expose exact semantic/depiction correspondence, original source, isotope, charge, directed stereo origin and present or missing atom-layer values. Chromium and Qt receive computed accessible descriptions and a host live region |
-| P3.2 | done | Molecular SVG receives atom-anchored halos, measured labels, directed arrows and bounded regions. Independent annotation and scientific layers preserve chemical picking, selection and camera under Chromium and Qt receiving |
+| P3.2 | done | Molecular SVG receives atom-anchored halos, measured labels, directed arrows, bounded regions and mapped open covalent marks. Both development hosts preserve exact chemical picking and source inspection. |
 | P3.3 | done | Typed atom layers bind exact depiction, atom/index and result references to calibrated scales, units, legends and missing reasons. Both primary views receive the shared rendering contract and preserve exact native area or mass JSON for Python rereading. |
 | P3.4 | done | Immutable scene, focus, selection, hover, layer and annotation events carry exact live scope. Reentry, unsubscription, replacement, disposal and independent instances receive focused Chromium and Qt controls alongside the existing selection/hover API |
 
@@ -167,7 +167,7 @@ with no new detector or competing interactions codec.
 | I2.2 | partial | The analytical peptide interface receives detailed and source-summary sides. The native 1BRS profile exercises four observations and twelve ordered roles per window with exact participant maps. Broader chemical readiness and dense acceptance remain pending. |
 | I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve the measured routes, diagnostics and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. Residual crossings, wider solver comparison and accepted dense budgets remain pending. |
 | I2.4 | done | Distinct measured labels and SVG symbols preserve ordered roles, magnitudes and units. The classified 1IEP figure and inspector print native Baker–Hubbard distances, angles and the declared connectivity premise. Spoken and human review remain open. |
-| I2.5 | partial | Peptide summaries retain named source groups, stored cap flags and explicit missing bond orders. The independent prepared partner and the earlier ligand feature/constraint scopes remain available. Broader chemical fragment and dense-interface acceptance remain pending. |
+| I2.5 | partial | Declared open 1BRS fragments depict exact internal chemistry and mapped external covalent continuations. Named peptide groups, caps and source-only fallback remain received. Broader chemical detail and dense acceptance remain pending. |
 | I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
@@ -180,8 +180,8 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | I3.1 | done | The declared 48-atom model supports bidirectional live selection and owner camera focus. User source groups resolve exact complete roles or present distinct candidate choices. Hidden, incomplete, unavailable, stale and translated-image states are explicit. Chromium and Qt receive the path without selection echo |
 | I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
 | I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
-| I3.4 | partial | Peptide snapshots retain both source sides, native windows and exact backbone reports through actual Save/Open. Earlier transform, energy, surface and hypothesis snapshots remain readable. Production consumer storage remains pending. |
-| I3.5 | partial | Complete peptide figures print the chemical and missing-detail findings and retain the report and distances as metadata. Earlier calibrated XY figures remain available. Researcher publication layout and broader complex receiving remain pending. |
+| I3.4 | partial | Deposited fragment and interface snapshots retain exact covalent continuation targets, source maps and native windows through actual Save/Open. Earlier energy, projection, peptide, surface and hypothesis profiles remain received. Production consumer storage remains pending. |
+| I3.5 | partial | Complete deposited 1BRS figures paint the open cuts and retain their source legend and metadata. Earlier peptide and calibrated XY figures remain received. Researcher publication layout and broader complex receiving remain pending. |
 | I3.6 | done | Exact live instance/generation frame, parent and edit notifications retire pending work, DOM and selection while retaining immutable historical science and presentation. Recovery has monotonic generations, foreign events refuse, and independently mounted peers survive retirement and disposal in Chromium and Sabueso Qt |
 
 Gate: a researcher can investigate, compare and reproduce diagrams without
@@ -208,7 +208,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I5.1 | partial | MolSysMT receives five native Baker–Hubbard observations from the exact prepared 1IEP input, with three ligand donors, two ligand acceptors, both native cutoffs and independently checked coordinate geometry. Broader chemical coverage and independent scientific review remain pending. |
-| I5.2 | partial | Native 1BRS source-summary pages and analytic peptide partners are received. Two deposited Gly fragments now show their four mapped covalent boundaries in a two-host proof. The public boundary contract, qualified chemistry across the full interface and researcher review remain pending under #40 and MolSysMT #662. |
+| I5.2 | partial | Two deposited 1BRS fragments receive public mapped covalent continuations in both views and a separate owner-native evaluated-empty page. The historical prepared 1BRS observations keep their original context. Broader interface chemistry and researcher review remain pending under MolSysMT #662. |
 | I5.3 | partial | The linked development journey receives actual 3D source-group picks, exact reverse roles, ambiguity, owner camera focus and retirement after a frame change initiated by the viewer. The Card/Deck prototype retains forward receiving. Owner adoption and chemistry-ready references remain pending |
 | I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS four-observation window and the eight-observation synthetic extent. Fresh and retained layout trials report commit/capture latency with exact routes, roles and captured pixels. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |

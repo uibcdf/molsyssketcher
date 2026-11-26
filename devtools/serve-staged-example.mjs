@@ -29,6 +29,7 @@ if (
     "ligand-contact-example",
     "interface-surface-example",
     "peptide-interface-example",
+    "open-fragments-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256

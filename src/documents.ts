@@ -231,6 +231,11 @@ export function receiveMolecularPreparation(
   if (value.kind !== "molecular-preparation-result")
     fail("$.kind", "Expected a molecular preparation result.");
   const document = prepareSuppliedMolecule(value.document);
+  if (document.depiction.covalentContinuations)
+    fail(
+      "$.document.depiction.covalentContinuations",
+      "Use the retained source and schematic SVG for an open fragment.",
+    );
   if (
     request.documentId !== document.id ||
     !sameJson(request.original, document.original) ||
@@ -443,7 +448,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "bonds",
       "coverage",
     ],
-    [],
+    ["covalentContinuations"],
     "$.depiction",
   );
   string(depiction.generation, "$.depiction.generation");
@@ -538,6 +543,17 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "$.depiction.coverage",
       "Coverage must identify missing preparation information.",
     );
+  if (Object.hasOwn(depiction, "covalentContinuations")) {
+    if (status !== "partial")
+      fail(
+        "$.depiction.coverage",
+        "An open fragment requires partial coverage.",
+      );
+    validateCovalentContinuations(
+      depiction.covalentContinuations,
+      value as unknown as PreparedMolecule,
+    );
+  }
   return value as unknown as PreparedMolecule;
 }
 
@@ -551,23 +567,163 @@ function layerText(value: JsonValue | undefined, path: string): string {
 function requireDepiction(
   value: JsonValue | undefined,
   molecule: PreparedMolecule,
+  path = "$.target",
+  diagnostic = "Layer targets a different molecular depiction.",
 ): void {
-  const target = record(value, "$.target");
-  fields(
-    target,
-    ["documentId", "context", "depictionGeneration"],
-    [],
-    "$.target",
-  );
+  const target = record(value, path);
+  fields(target, ["documentId", "context", "depictionGeneration"], [], path);
   if (
     target.documentId !== molecule.id ||
     target.depictionGeneration !== molecule.depiction.generation ||
     !sameMolecularContext(
-      context(target.context, "$.target.context"),
+      context(target.context, `${path}.context`),
       molecule.context,
     )
   )
-    fail("$.target", "Layer targets a different molecular depiction.");
+    fail(path, diagnostic);
+}
+
+function validateCovalentContinuations(
+  input: JsonValue | undefined,
+  molecule: PreparedMolecule,
+): void {
+  const path = "$.depiction.covalentContinuations";
+  const value = record(input, path);
+  fields(
+    value,
+    [
+      "schemaVersion",
+      "target",
+      "source",
+      "sourceStructureIndex",
+      "sourceChemicalStateIndex",
+      "retainedAtoms",
+      "cuts",
+    ],
+    [],
+    path,
+  );
+  if (value.schemaVersion !== 1)
+    throw new SketcherError(
+      "unsupported-schema",
+      "Unsupported covalent continuation schema.",
+      path,
+    );
+  requireDepiction(
+    value.target,
+    molecule,
+    `${path}.target`,
+    "Continuations target a different molecular depiction.",
+  );
+  reference(value.source, `${path}.source`);
+  integer(value.sourceStructureIndex, `${path}.sourceStructureIndex`, 0);
+  integer(
+    value.sourceChemicalStateIndex,
+    `${path}.sourceChemicalStateIndex`,
+    0,
+  );
+  const atomIds = new Set(molecule.atoms.map(({ id }) => id));
+  const retained = new Map<string, number>();
+  const sourceIndices = new Set<string | number>();
+  const sourceAtomIds = new Set<string | number>();
+  const atoms = array(
+    value.retainedAtoms,
+    `${path}.retainedAtoms`,
+    atomIds.size,
+    atomIds.size,
+  );
+  for (const [i, entry] of atoms.entries()) {
+    const rowPath = `${path}.retainedAtoms[${i}]`;
+    const row = record(entry, rowPath);
+    fields(row, ["atomId", "sourceIndex", "sourceAtomId"], [], rowPath);
+    const id = string(row.atomId, `${rowPath}.atomId`);
+    if (!atomIds.has(id) || retained.has(id))
+      fail(rowPath, "Every retained atom needs one exact source binding.");
+    const index = integer(row.sourceIndex, `${rowPath}.sourceIndex`, 0);
+    unique(sourceIndices, index, rowPath);
+    unique(
+      sourceAtomIds,
+      layerText(row.sourceAtomId, `${rowPath}.sourceAtomId`),
+      rowPath,
+    );
+    retained.set(id, index);
+  }
+  const bonds = new Set<string | number>();
+  const pairs = new Set<string | number>();
+  const outsideIndices = new Map<number, string>();
+  const outsideIds = new Map<string, number>();
+  const cuts = array(value.cuts, `${path}.cuts`, 16, 1);
+  for (const [i, entry] of cuts.entries()) {
+    const rowPath = `${path}.cuts[${i}]`;
+    const row = record(entry, rowPath);
+    fields(
+      row,
+      [
+        "sourceBondIndex",
+        "atomId",
+        "external",
+        "order",
+        "evidence",
+        "direction",
+      ],
+      [],
+      rowPath,
+    );
+    unique(
+      bonds,
+      integer(row.sourceBondIndex, `${rowPath}.sourceBondIndex`, 0),
+      rowPath,
+    );
+    const local = retained.get(string(row.atomId, `${rowPath}.atomId`));
+    if (local === undefined) fail(rowPath, "Unknown retained atom.");
+    const outside = record(row.external, `${rowPath}.external`);
+    fields(
+      outside,
+      ["sourceIndex", "sourceAtomId", "label"],
+      [],
+      `${rowPath}.external`,
+    );
+    const index = integer(
+      outside.sourceIndex,
+      `${rowPath}.external.sourceIndex`,
+      0,
+    );
+    const id = layerText(
+      outside.sourceAtomId,
+      `${rowPath}.external.sourceAtomId`,
+    );
+    const label = layerText(outside.label, `${rowPath}.external.label`);
+    const identity = JSON.stringify([id, label]);
+    if (
+      sourceIndices.has(index) ||
+      sourceAtomIds.has(id) ||
+      (outsideIndices.has(index) && outsideIndices.get(index) !== identity) ||
+      (outsideIds.has(id) && outsideIds.get(id) !== index)
+    )
+      fail(
+        rowPath,
+        "An external atom must have one stable identity outside the retained map.",
+      );
+    outsideIndices.set(index, identity);
+    outsideIds.set(id, index);
+    unique(pairs, `${local}/${index}`, rowPath);
+    if (row.order !== 1)
+      throw new SketcherError(
+        "unsupported-feature",
+        "Only single covalent continuations are admitted.",
+        rowPath,
+      );
+    choice(row.evidence, ["explicit", "inferred"], `${rowPath}.evidence`);
+    const direction = record(row.direction, `${rowPath}.direction`);
+    fields(direction, ["x", "y"], [], `${rowPath}.direction`);
+    const { x, y } = direction;
+    if (
+      typeof x !== "number" ||
+      typeof y !== "number" ||
+      Math.abs(Math.hypot(x, y) - 1) > 1e-6
+    )
+      fail(rowPath, "Supply a unit direction in the depiction axes.");
+  }
 }
 
 /** Admit bounded host annotations against the exact depicted semantic atoms. */

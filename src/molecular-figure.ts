@@ -7,6 +7,7 @@ import {
   textStyle,
 } from "./svg.js";
 import type { MolecularAnnotations, MolecularAtomLayer } from "./types.js";
+import { describeCovalentContinuation } from "./covalent-continuations.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const printText = (value: string) =>
@@ -85,6 +86,10 @@ export function renderMolecularFigure(
   );
   if (scene.warnings.includes("overlapping-labels"))
     line("Some atom labels overlap.", (y += 21));
+  if (scene.covalentContinuations)
+    line(scene.coverage.missing.join(" · "), (y += 21), 24, 13);
+  for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])
+    line(describeCovalentContinuation(cut), (y += 21), 24, 13);
   if (layer) {
     const range = layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
     line(`${layer.label} (${layer.quantity.unit})${range}`, (y += 27));

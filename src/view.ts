@@ -30,12 +30,14 @@ import {
 import type { BrowserTextMeasurer } from "./svg.js";
 import { showMolecularAnnotations } from "./molecular-annotations.js";
 import { renderMolecularFigure } from "./molecular-figure.js";
+import { describeCovalentContinuation } from "./covalent-continuations.js";
 import type {
   PreparedMolecule,
   MolecularAtomLayer,
   MolecularAtomLayerRow,
   MolecularAnnotations,
   MolecularChemicalExports,
+  MolecularCovalentContinuations,
   MolecularPreparationRequest,
   MolecularPreparationResult,
   MolecularViewSnapshot,
@@ -79,6 +81,12 @@ export type MolecularSelectionInspection = {
       readonly semantic: SemanticAtom;
       readonly depiction: DepictionAtom;
       readonly measurement?: MolecularAtomMeasurement;
+      readonly covalentContinuations?: Pick<
+        MolecularCovalentContinuations,
+        "source" | "sourceStructureIndex" | "sourceChemicalStateIndex" | "cuts"
+      > & {
+        readonly atom: MolecularCovalentContinuations["retainedAtoms"][number];
+      };
     }
   | {
       readonly kind: "bond";
@@ -337,12 +345,28 @@ export class MolecularSvgView {
               row,
             })
           : undefined;
+      const continuations = document.depiction.covalentContinuations;
+      const cuts = continuations?.cuts.filter(
+        ({ atomId }) => atomId === semantic.id,
+      );
       return Object.freeze({
         ...base,
         kind: "atom",
         semantic,
         depiction,
         ...(measurement && { measurement }),
+        ...(continuations &&
+          cuts?.length && {
+            covalentContinuations: Object.freeze({
+              source: continuations.source,
+              sourceStructureIndex: continuations.sourceStructureIndex,
+              sourceChemicalStateIndex: continuations.sourceChemicalStateIndex,
+              atom: continuations.retainedAtoms.find(
+                ({ atomId }) => atomId === semantic.id,
+              )!,
+              cuts: Object.freeze(cuts),
+            }),
+          }),
       });
     }
     const semantic = document.bonds.find((b) => b.id === input.semanticId);
@@ -379,6 +403,8 @@ export class MolecularSvgView {
           ? `, ${quantity} ${row.formattedValue} ${unit}`
           : `, ${quantity} unavailable. ${row.reason}`;
     }
+    for (const cut of info.covalentContinuations?.cuts ?? [])
+      label += `. ${describeCovalentContinuation(cut)}`;
     return label;
   }
 

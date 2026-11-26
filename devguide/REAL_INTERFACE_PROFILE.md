@@ -12,7 +12,6 @@ identities. Full chemical readiness is owned by
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662). The maintainer
 reiterated calculation ownership during this work; no sibling source was edited.
 
-
 ## Deposited 1BRS open-fragment receiving
 
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)
@@ -35,15 +34,63 @@ A development overlay paints the boundary continuations outside the semantic
 atom and bond inventories. Chrome and Sabueso Qt verified both drawings,
 original atom selection and all four boundary records.
 
-The declared local and external endpoints, order, source bond ID and inferred
-connectivity evidence suffice for these schematic continuations. The public
-boundary mark, inspection, persistence and figure contract are tracked under
-[Forgejo #40](https://git.uibcdf.org/MolI/molsyssketcher/issues/40).
-[Executed two-host SVGs, captures and reproduction scripts](https://git.uibcdf.org/attachments/b47534a7-b88d-45d1-ba71-4bc43e693da7)
+## Covalent continuations in the public module
 
-The provisional H5MSM control below retains its own 16 observed occurrences and
-axes. The deposited cut fragments carry their own pose and scope. This experiment
-contains no transfer of occurrences between the two carriers.
+[Forgejo #40](https://git.uibcdf.org/MolI/molsyssketcher/issues/40) receives
+these source-declared cuts through the built TypeScript module. A prepared
+molecule may supply `depiction.covalentContinuations` at schema 1. The declaration
+has an exact document, molecular context and depiction generation target.
+Its parent source carries an explicit revision, structure index and chemical
+state index. The retained atom map binds every semantic atom to one source
+position and atom ID. Each cut records its retained atom ID, external source
+position and atom ID, source bond index, declared single order, evidence and
+unit direction in the depiction's axes. At most sixteen cuts per depiction are
+admitted. The optional declaration requires explicit partial coverage.
+
+Cuts use a capped stroke in drawing units. The same glyph mask as internal
+bonds protects measured atom labels. The cap expands fitting and figure bounds.
+A cut stays outside the semantic atom and bond inventories. Pick the retained
+atom to read its external endpoint, source bond identity and connectivity
+evidence. The source declaration survives molecular and interaction
+snapshots, SVG metadata and the visible complete figure legend. The molecular
+source export retains the original H5MSM bytes encoded as base64.
+
+An interaction parent with cuts must align the diagram's native source ID,
+source revision, structure index, chemical state and each retained native
+atom binding with the same declaration. The external positions remain
+outside the displayed fragment and within the native parent source. The
+deposited example evaluates a nonperiodic geometrical query between its exact
+eight heavy atoms at 0.35 nm. MolSysMT returns an evaluated-empty page.
+
+The provisional H5MSM control below retains its own 16 observed occurrences
+and indices. The deposited fragments retain their own pose and scope. Each
+native result remains with its declared source carrier.
+
+[Built module receipt](evidence/covalent_continuations_20261126.json)
+and [both hosts' saved files and complete SVGs](https://git.uibcdf.org/attachments/7d33217d-3b64-4b12-89f5-1941a741cc81)
+record the exact executed scope.
+
+### Reproduction
+
+Use the pinned tools and the development environment, with a task-owned
+scratch directory and the exact owner ZIP from #662. The stored fragment
+chemistry and topology come from MolSysMT. RDKit supplies schematic layout
+directions. The Python dev driver uses a temporary layout copy and retains
+the original H5MSM bytes, atom and bond order, declared hydrogens and charges.
+
+```bash
+npm run build
+MOLSYSSKETCHER_1BRS_ARCHIVE="$owner_zip" python -m pytest --receptor=llm \
+  devtools/molsysmt_adapter/tests/test_open_fragments.py
+node --test --test-isolation=none tests/covalent-continuations.test.mjs
+python -m devtools.molsysmt_adapter.open_fragments "$owner_zip" "$open_work/inputs.json"
+node devtools/stage-open-fragments.mjs "$open_work/site" "$open_work/inputs.json"
+node devtools/receive-open-fragments.mjs chromium "$open_work/site" "$open_work/chromium"
+PYTHONPATH="$sabueso_checkout" node devtools/receive-open-fragments.mjs qt \
+  "$open_work/site" "$open_work/qt" "$sabueso_checkout"
+python -m devtools.check_owner_exports open-fragments "$open_work/inputs.json" "$open_work/chromium"
+python -m devtools.check_owner_exports open-fragments "$open_work/inputs.json" "$open_work/qt"
+```
 
 ## Source-summary contract
 

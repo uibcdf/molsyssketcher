@@ -24,6 +24,7 @@ import {
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
 import { describeInteractionPeptides } from "./interaction-peptide.js";
+import { describeCovalentContinuation } from "./covalent-continuations.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
 import {
   CARTESIAN_PANEL,
@@ -630,6 +631,16 @@ export function renderInteractionFigure(
     ...describeInteractionPeptides(scene.document),
     ...physical,
   ];
+  for (const fragment of scene.fragments)
+    if (!fragment.summary && fragment.scene?.covalentContinuations) {
+      details.push(
+        `${fragment.title.text} · ${fragment.scene.coverage.missing.join(" · ")}`,
+      );
+      for (const cut of fragment.scene.covalentContinuations.declaration.cuts)
+        details.push(
+          `${fragment.title.text} · ${describeCovalentContinuation(cut)}`,
+        );
+    }
   const parameters: unknown = scene.document.page.native.page.parameters;
   const hydrogenBondCriteria = describeBakerHubbardCriteria(
     scene.document.page,
