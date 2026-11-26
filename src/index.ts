@@ -101,6 +101,12 @@ export type {
 } from "./interaction-scene.js";
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
 export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
+export { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
+export type {
+  InteractionPharmacophore,
+  ObservedFeature,
+  ObservedFeatureFamily,
+} from "./interaction-pharmacophore.js";
 export type {
   InteractionAtomLayers,
   InteractionSurfaceEvidence,

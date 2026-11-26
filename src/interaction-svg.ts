@@ -11,6 +11,10 @@ import {
   textStyle,
 } from "./svg.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+import type {
+  InteractionPharmacophore,
+  ObservedFeatureFamily,
+} from "./interaction-pharmacophore.js";
 
 import { inspectInteractionDiagram } from "./interaction-inspection.js";
 import {
@@ -86,6 +90,91 @@ export function showInteractionAtomLayers(
       byParent.get(fragment.parentIndex) ?? null,
     );
   }
+}
+
+const FEATURE_SYMBOLS: Record<ObservedFeatureFamily, string> = {
+  hydrophobicity: "M-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z",
+  "hb donor": "M0-7L7 5H-7Z",
+  "hb acceptor": "M0-6L6 0L0 6L-6 0Z",
+  "aromatic ring": "M-6-3L0-7L6-3V3L0 7L-6 3Z",
+  "positive charge": "M-10 0H10M0-10V10",
+  "negative charge": "M-9 0H9",
+};
+
+function featureMark(
+  document: Document,
+  kind: ObservedFeatureFamily,
+  x: number,
+  y: number,
+  color: string,
+): SVGPathElement {
+  return svgElements(document)("path", {
+    d: FEATURE_SYMBOLS[kind],
+    transform: `translate(${x} ${y})`,
+    stroke: color,
+    "stroke-width": "1.5",
+    "stroke-linejoin": "round",
+    fill: "none",
+  });
+}
+
+export function showInteractionPharmacophore(
+  svg: SVGSVGElement,
+  scene: InteractionDiagramScene,
+  layer: InteractionPharmacophore | null,
+): void {
+  svg.querySelector('[data-layer="observed-features"]')?.remove();
+  if (!layer) return;
+  const index = layer.target.parentIndex;
+  const fragment = scene.fragments.find(
+    ({ parentIndex }) => parentIndex === index,
+  );
+  if (!fragment?.scene || fragment.summary) return;
+  const nested = svg.querySelector<SVGSVGElement>(
+    `:scope > [data-layer="molecular-fragments"] > svg[data-parent-index="${index}"]`,
+  )!;
+  const byAtom = new Map(
+    fragment.scene.atoms.map((atom) => [atom.semanticId, atom.position]),
+  );
+  const bySource = new Map(
+    scene.document.page.correspondence.atoms
+      .filter(({ parentIndex }) => parentIndex === index)
+      .map(({ sourceIndex, atomId }) => [sourceIndex, byAtom.get(atomId)]),
+  );
+  const document = svg.ownerDocument;
+  const group = svgElements(document)("g", {
+    "data-layer": "observed-features",
+    "aria-hidden": "true",
+    "pointer-events": "none",
+  });
+  const color = scene.theme === "dark" ? "#e9a8ff" : "#84269d";
+  layer.native.payload.inventory.features.forEach((feature, ordinal) => {
+    const points = feature.geometry_atom_indices.flatMap((atom) => {
+      const point = bySource.get(atom);
+      return point ? [point] : [];
+    });
+    if (!points.length) return;
+    // The glyph locates visible atom anchors in schematic space. Native physical
+    // centers, directions and normals remain available in the retained inventory.
+    const x = points.reduce((sum, point) => sum + point.x, 0) / points.length;
+    const y = points.reduce((sum, point) => sum + point.y, 0) / points.length;
+    const mark = featureMark(document, feature.kind, x, y, color);
+    mark.setAttribute("data-feature-ordinal", String(ordinal));
+    mark.setAttribute("data-feature-family", feature.kind);
+    mark.setAttribute(
+      "data-anchor-coverage",
+      points.length === feature.geometry_atom_indices.length
+        ? "complete"
+        : "partial",
+    );
+    if (points.length !== feature.geometry_atom_indices.length)
+      mark.setAttribute("stroke-dasharray", "2 2");
+    group.append(mark);
+  });
+  if (group.childElementCount)
+    nested
+      .querySelector(':scope > [data-layer="chemical-bonds"]')!
+      .before(group);
 }
 
 /** Render the accepted scene; all source/user labels remain text nodes. */
@@ -427,6 +516,7 @@ export function renderInteractionFigure(
   document: Document,
   measure: TextMeasurer,
   atomLayers: InteractionAtomLayers | null,
+  pharmacophore: InteractionPharmacophore | null,
 ): SVGSVGElement {
   const create = svgElements(document);
   const { width, height } = scene.bounds;
@@ -455,6 +545,8 @@ export function renderInteractionFigure(
   line(title.textContent, 24, 30, 19);
   const diagram = renderInteractionDiagramSvg(scene, document);
   if (atomLayers) showInteractionAtomLayers(diagram, scene, atomLayers);
+  if (pharmacophore)
+    showInteractionPharmacophore(diagram, scene, pharmacophore);
   for (const [key, value] of Object.entries({
     x: (pageWidth - width) / 2,
     y: 46,
@@ -474,6 +566,7 @@ export function renderInteractionFigure(
   metadata.textContent = JSON.stringify({
     ...JSON.parse(metadata.textContent!),
     ...(atomLayers && { atomLayers }),
+    ...(pharmacophore && { pharmacophore }),
     figure: { scope: "complete-visible-diagram", bounds: scene.bounds },
   });
   let y = height + 77;
@@ -527,6 +620,30 @@ export function renderInteractionFigure(
   for (const text of details) {
     y += 21;
     line(text, 24, y, 13);
+  }
+  if (pharmacophore) {
+    const { evaluated_families, coverage } = pharmacophore.native.payload;
+    const heading =
+      "PharmacophoreMT observed features · schematic atom anchors";
+    y += 27;
+    line(heading, 24, y, 14);
+    details.push(heading);
+    for (const family of evaluated_families) {
+      const count = coverage[family]!.count;
+      const legend = `${family} · ${count || "evaluated empty"}`;
+      y += 21;
+      if (count)
+        print.append(
+          featureMark(document, family, 34, y - 4, colors.foreground),
+        );
+      line(legend, 52, y, 13);
+      details.push(legend);
+    }
+    const note =
+      "Dashed marks have missing drawing anchors. Native 3D geometry is retained in metadata. Tolerance is unavailable for this inventory.";
+    y += 21;
+    line(note, 24, y, 13);
+    details.push(note);
   }
   if (atomLayers?.schemaVersion === 2) {
     const { surface } = atomLayers;

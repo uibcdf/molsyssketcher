@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import { prepareMolecularAtomLayer } from "./documents.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
+import { interactionPageTarget } from "./interaction-page.js";
 import { sameJson, snapshotJson } from "./json.js";
 import type {
   JsonValue,
@@ -166,7 +167,6 @@ export function prepareInteractionAtomLayers(
   const fail = (message: string): never => {
     throw new SketcherError("invalid-input", message);
   };
-  const { page } = diagram;
   if (
     !owned ||
     typeof owned !== "object" ||
@@ -174,13 +174,7 @@ export function prepareInteractionAtomLayers(
     (owned.schemaVersion !== 1 && owned.schemaVersion !== 2) ||
     Object.keys(owned).length !== (owned.schemaVersion === 2 ? 5 : 4) ||
     owned.kind !== "interaction-atom-layers" ||
-    !sameJson(owned.target, {
-      documentId: diagram.id,
-      analysis: page.analysis,
-      structureIndex: page.structureIndex,
-      pageOffset: page.native.page.offset,
-      occurrenceIndices: page.native.page.occurrence_indices,
-    })
+    !sameJson(owned.target, interactionPageTarget(diagram))
   )
     return fail("Atom layers must target the exact current interaction page.");
   if (

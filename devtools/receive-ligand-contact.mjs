@@ -57,7 +57,9 @@ async function receive({ page, output, check }, send) {
   }
   const waitPage = (id) =>
     page.waitForFunction(
-      (id) => ligandContacts.view.state.accepted?.document.id === id,
+      (id) =>
+        ligandContacts.view.state.accepted?.document.id === id &&
+        !document.querySelector("#observed-features").disabled,
       id,
     );
   async function chooseFile(name, bytes) {
@@ -123,6 +125,58 @@ async function receive({ page, output, check }, send) {
     "public_prepared_ligand_and_exact_receptor_summary_only",
     precise === true,
   );
+  if (fixture.pharmacophore) {
+    check(
+      "native_observed_marks_preserve_explicit_hydrogen_and_do_not_intercept_picks",
+      await page.evaluate(
+        ({ native, text }) => {
+          const { view } = ligandContacts;
+          const marks = [
+            ...document.querySelectorAll("#diagram [data-feature-ordinal]"),
+          ];
+          const partial = marks.filter(
+            ({ dataset }) => dataset.anchorCoverage === "partial",
+          );
+          return (
+            view.inspectPharmacophore().nativeText === text &&
+            JSON.stringify(view.inspectPharmacophore().native) ===
+              JSON.stringify(native) &&
+            marks.length === 13 &&
+            partial.length === 3 &&
+            partial.every(
+              (mark) =>
+                mark.dataset.featureFamily === "hb donor" &&
+                mark.getAttribute("stroke-dasharray") === "2 2",
+            ) &&
+            marks[0].parentElement.getAttribute("pointer-events") === "none" &&
+            marks[0].parentElement.closest("svg[data-parent-index]").dataset
+              .parentIndex === "0"
+          );
+        },
+        { native: fixture.pharmacophore, text: fixture.pharmacophoreText },
+      ),
+    );
+    await control("#feature-panel summary");
+    check(
+      "feature_panel_reads_physical_center_direction_and_native_family_coverage",
+      await page.evaluate(() => {
+        const panel = document.querySelector("#feature-panel");
+        const content = document.querySelector("#feature-detail").textContent;
+        return (
+          panel.open &&
+          !panel.hidden &&
+          content.includes("43 (no drawing atom)") &&
+          content.includes("nanometer") &&
+          content.includes("dimensionless") &&
+          document
+            .querySelector("#feature-coverage")
+            .textContent.includes("negative charge · evaluated empty") &&
+          document.querySelector("#feature").options.length === 13
+        );
+      }),
+    );
+    await control("#feature-panel summary");
+  }
   await capture("1iep-page-0");
   const target = await page.evaluate(() => {
     const { view } = ligandContacts;
@@ -204,6 +258,31 @@ async function receive({ page, output, check }, send) {
       }, figure.text)),
   );
   await capture("1iep-complete-figure", "#figure-probe");
+  if (fixture.pharmacophore)
+    check(
+      "figure_prints_feature_legend_and_preserves_full_owner_payload",
+      await page.evaluate(
+        ({ native, text }) => {
+          const figure = document.querySelector("#figure-probe svg");
+          const metadata = JSON.parse(
+            figure.querySelector("metadata").textContent,
+          );
+          const legend = figure.querySelector(
+            '[data-layer="figure-legend"]',
+          ).textContent;
+          return (
+            metadata.pharmacophore.nativeText === text &&
+            JSON.stringify(metadata.pharmacophore.native) ===
+              JSON.stringify(native) &&
+            figure.querySelectorAll("[data-feature-ordinal]").length === 13 &&
+            legend.includes("PharmacophoreMT observed features") &&
+            legend.includes("negative charge · evaluated empty") &&
+            legend.includes("Tolerance is unavailable")
+          );
+        },
+        { native: fixture.pharmacophore, text: fixture.pharmacophoreText },
+      ),
+    );
   await page.evaluate(() => document.querySelector("#figure-probe").remove());
   await control("#save");
   const filtered = await lastDownload();
@@ -211,7 +290,7 @@ async function receive({ page, output, check }, send) {
   check(
     "snapshot_retains_source_pins_filter_and_quantity_records",
     filtered.name === "1iep.interactions.json" &&
-      snapshot.schemaVersion === 3 &&
+      snapshot.schemaVersion === (fixture.pharmacophore ? 5 : 3) &&
       snapshot.filter.occurrenceIndices.join() ===
         String(target.occurrenceIndex) &&
       snapshot.document.page.native.quantityRecords.distance !== undefined,
@@ -311,6 +390,20 @@ async function receive({ page, output, check }, send) {
       );
     }),
   );
+  if (fixture.pharmacophore)
+    check(
+      "evaluated_empty_contacts_preserve_observed_features_with_new_exact_page_binding",
+      await page.evaluate(() => {
+        const { view } = ligandContacts;
+        const layer = view.inspectPharmacophore();
+        return (
+          layer.target.documentId === view.state.accepted.document.id &&
+          layer.target.occurrenceIndices.length === 0 &&
+          document.querySelectorAll("#diagram [data-feature-ordinal]")
+            .length === 13
+        );
+      }),
+    );
   await capture("1iep-evaluated-empty");
   await chooseFile("filtered-1iep.interactions.json", filtered.text);
   await waitPage(pages[0].id);
@@ -375,6 +468,46 @@ async function receive({ page, output, check }, send) {
         ligandContacts.view.inspect().pagination.total === 10,
     ),
   );
+  if (fixture.pharmacophore) {
+    const stale = JSON.parse(filtered.text);
+    stale.pharmacophore.target.pageOffset = 3;
+    await chooseFile(
+      "misbound-observed.interactions.json",
+      JSON.stringify(stale),
+    );
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent ===
+        "This diagram could not be opened.",
+    );
+    check(
+      "misbound_feature_file_keeps_current_inventory_and_marks",
+      await page.evaluate(() => {
+        const { view } = ligandContacts;
+        return (
+          view.inspectPharmacophore().target.pageOffset === 0 &&
+          view.inspect().display.visibleCount === 3 &&
+          document.querySelectorAll("#diagram [data-feature-ordinal]")
+            .length === 13
+        );
+      }),
+    );
+    await control("#observed-features");
+    check(
+      "feature_toggle_clears_inventory_and_marks_without_replacing_the_diagram",
+      await page.evaluate(() => {
+        const { view } = ligandContacts;
+        return (
+          view.inspectPharmacophore() === null &&
+          document.querySelector("#feature-panel").hidden &&
+          !document.querySelector("#diagram [data-feature-ordinal]") &&
+          view.exportSnapshot().schemaVersion === 3 &&
+          view.inspect().display.visibleCount === 3
+        );
+      }),
+    );
+    await control("#observed-features");
+  }
   await page.evaluate(() => document.querySelector("h1").scrollIntoView());
   await page.screenshot({ path: join(output, "ligand-contacts.png") });
   check(
@@ -383,6 +516,7 @@ async function receive({ page, output, check }, send) {
       ligandContacts.view.dispose();
       const independent =
         molecularPeer.molecule.state.accepted === molecularPeer.base &&
+        ligandContacts.view.inspectPharmacophore() === null &&
         !document.querySelector("#diagram > svg");
       molecularPeer.molecule.dispose();
       return independent;

@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/33",
+  "base": "54e1adfe9857c88e1d5ae95d59b2791c4c8557e0",
+  "scope": "Observed classical STI pharmacophore over the prepared 1IEP geometric contacts",
+  "plan": {
+    "advanced": [
+      "P0.6",
+      "P1.5",
+      "P1.8",
+      "I1.1",
+      "I1.6",
+      "I2.5",
+      "I3.4",
+      "I3.5",
+      "I4.4",
+      "P4.2"
+    ],
+    "newPartial": [
+      "I4.4"
+    ],
+    "done": 25,
+    "partial": 32,
+    "todo": 12
+  },
+  "source": {
+    "fixture": {
+      "ligand": {
+        "file": "1iep_ligand.sdf",
+        "sha256": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38"
+      },
+      "receptor": {
+        "file": "1iep_receptorH.pdb",
+        "sha256": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7"
+      }
+    },
+    "ownerCheckout": "04af3dd59193b7e03565008f0f0117610bcdd281",
+    "versions": {
+      "environment": "MolI_dev@3.14",
+      "python": "3.14.10",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "numpy": "2.5.5",
+      "pharmacophoremt": "0.6.0+43.gdbabe6d",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "rdkit": "2026.09.2",
+      "node": "v24.22.1",
+      "npm": "11.19.1"
+    },
+    "sourceSha256": {
+      "src/interaction-pharmacophore.ts": "56d019ee13d2da6b419e681988cea83d0afd9238423ec764569c953bd9fabf82",
+      "src/interaction-snapshot.ts": "564d8fb77c54af3bc34d001e8d903bd7431599a678e285724fc99ea54b9ee8e7",
+      "src/interaction-svg.ts": "da358798cf5faa6c0f7e4e386c8af8f9fe00f02146cef28434551a8cda8c9bdf",
+      "src/interaction-view.ts": "572b70f068fea6730e5969f614ad87d4ae552e34a252c6cc93c8d0fc004e4f83",
+      "examples/ligand-contact.mjs": "35a920703b06f27348f3e003053a080721737ccd0cf50eea3c071cc82a154013",
+      "examples/ligand-contact.html": "ea17fb65a3e1e30f061fee868621da42d031e78c11dc9feffa33ec49afa273fc",
+      "devtools/molsysmt_adapter/ligand_contacts.py": "e6c1e9aadf6b511290f1593f0485a86d41945d4b2d7dbc18694c745aefa245c6",
+      "devtools/molsysmt_adapter/tests/test_ligand_contacts.py": "f75f4d3c5f801c2c012f1f2ddc5b8d4f6ac45858d8eec96019526eee39beaa23",
+      "devtools/receive-ligand-contact.mjs": "fa33c2f5c11c426c70f44a8a9d282683416b88af297e1e7d3f2afa27bcc8eead"
+    }
+  },
+  "capture": {
+    "definition": "classical_atomic_formal@1",
+    "canonicalSha256": "eba76df3cd1f84e4967f55b357abfb8a141ebe1f9f66ce9d97c731cd861440db",
+    "payloadSha256": "f1ef9045c0d325037ec51c6f7fbb4900e4187f583b3c89d71362f79ffa53be60",
+    "captureSha256": "9daddbdfc481659c43552ea0af04eda021e8bd3c0253fd544a81c205a920374c",
+    "frame": 0,
+    "state": "structure",
+    "observed": 13,
+    "sourceAtoms": 69,
+    "drawnAtoms": 37,
+    "coverage": {
+      "aromatic ring": {
+        "count": 4,
+        "status": "completed"
+      },
+      "hb acceptor": {
+        "count": 5,
+        "status": "completed"
+      },
+      "hb donor": {
+        "count": 3,
+        "status": "completed"
+      },
+      "negative charge": {
+        "count": 0,
+        "status": "evaluated_empty"
+      },
+      "positive charge": {
+        "count": 1,
+        "status": "completed"
+      }
+    },
+    "unrequested": [
+      "hydrophobicity"
+    ],
+    "donorGeometrySourceIndices": [
+      [
+        12,
+        43
+      ],
+      [
+        19,
+        47
+      ],
+      [
+        31,
+        58
+      ]
+    ],
+    "snapshotSchemaVersion": 5,
+    "tolerance": "unavailable"
+  },
+  "assets": {
+    "version": "0.0.0",
+    "manifestSha256": "269d75792fad1d9a4f7ab580cda83dd041119e166e6d9accc9f6140b86b1cf78",
+    "publicEntrySha256": "a36390375ea3ad8862bf1a925fba4241732fc2fc0fa16347b8b36a221fa9aa06",
+    "inputsSha256": "6491715a18d40126fa07abc68323f2ab03456f61ba5c5bd46703eaee0da9d6e3"
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "269d75792fad1d9a4f7ab580cda83dd041119e166e6d9accc9f6140b86b1cf78",
+      "checks": {
+        "public_prepared_ligand_and_exact_receptor_summary_only": true,
+        "native_observed_marks_preserve_explicit_hydrogen_and_do_not_intercept_picks": true,
+        "feature_panel_reads_physical_center_direction_and_native_family_coverage": true,
+        "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+        "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+        "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+        "figure_prints_feature_legend_and_preserves_full_owner_payload": true,
+        "snapshot_retains_source_pins_filter_and_quantity_records": true,
+        "rapid_page_buttons_admit_one_adjacent_window": true,
+        "next_page_3_keeps_native_query": true,
+        "next_page_6_keeps_native_query": true,
+        "next_page_9_keeps_native_query": true,
+        "last_page_and_previous_follow_exact_offsets": true,
+        "previous_page_restores_original_native_occurrences": true,
+        "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+        "evaluated_empty_contacts_preserve_observed_features_with_new_exact_page_binding": true,
+        "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+        "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+        "show_all_restores_the_page_without_recalculating_contacts": true,
+        "misbound_feature_file_keeps_current_inventory_and_marks": true,
+        "feature_toggle_clears_inventory_and_marks_without_replacing_the_diagram": true,
+        "diagram_disposal_keeps_the_independent_molecular_view": true
+      },
+      "errors": [],
+      "checkCount": 22,
+      "figureSha256": "d9c5a6d4e17e4807d4fd30e0f8cc878137885d7711f7bbb22490f35507d7a5cf",
+      "reopenedSnapshotSha256": "0e95e1f603560a2f0c3ce81957eb34765484b6f5a50e74867440193db8ec82a2",
+      "rdkitReconstructedDrawings": 7,
+      "nativeOwnerReread": [
+        "saved-diagram",
+        "complete-figure"
+      ],
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 12393,
+        "sampledPeakProcessFamilyRssKiB": 1256364,
+        "sampledPeakAccountedMemoryKiB": 513129,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 16279179
+      }
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "ligand-contact-example",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "269d75792fad1d9a4f7ab580cda83dd041119e166e6d9accc9f6140b86b1cf78",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "public_prepared_ligand_and_exact_receptor_summary_only": true,
+        "native_observed_marks_preserve_explicit_hydrogen_and_do_not_intercept_picks": true,
+        "feature_panel_reads_physical_center_direction_and_native_family_coverage": true,
+        "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+        "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+        "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+        "figure_prints_feature_legend_and_preserves_full_owner_payload": true,
+        "snapshot_retains_source_pins_filter_and_quantity_records": true,
+        "rapid_page_buttons_admit_one_adjacent_window": true,
+        "next_page_3_keeps_native_query": true,
+        "next_page_6_keeps_native_query": true,
+        "next_page_9_keeps_native_query": true,
+        "last_page_and_previous_follow_exact_offsets": true,
+        "previous_page_restores_original_native_occurrences": true,
+        "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+        "evaluated_empty_contacts_preserve_observed_features_with_new_exact_page_binding": true,
+        "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+        "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+        "show_all_restores_the_page_without_recalculating_contacts": true,
+        "misbound_feature_file_keeps_current_inventory_and_marks": true,
+        "feature_toggle_clears_inventory_and_marks_without_replacing_the_diagram": true,
+        "diagram_disposal_keeps_the_independent_molecular_view": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "checkCount": 28,
+      "figureSha256": "72bf93885587b1adb87c4e31908f8269956a27b41271c06451118342792705e2",
+      "reopenedSnapshotSha256": "0e95e1f603560a2f0c3ce81957eb34765484b6f5a50e74867440193db8ec82a2",
+      "rdkitReconstructedDrawings": 7,
+      "nativeOwnerReread": [
+        "saved-diagram",
+        "complete-figure"
+      ],
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 19403,
+        "sampledPeakProcessFamilyRssKiB": 1335488,
+        "sampledPeakAccountedMemoryKiB": 1050487,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 15051339
+      }
+    }
+  },
+  "focusedVerification": {
+    "snapshotFilterAndSourceSummaryTests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "pytestReceptor1iepTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeHostExportsReread": 4,
+    "hostBudget": {
+      "cpuPercent": 100,
+      "memoryHighMiB": 1200,
+      "memoryMaxMiB": 1500,
+      "tasks": 128,
+      "unitSeconds": 75
+    }
+  },
+  "fullSuite": {
+    "status": "pending-operator-confirmation",
+    "request": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-11642",
+    "tracking": "https://git.uibcdf.org/MolI/molsyssketcher/issues/32"
+  }
+}

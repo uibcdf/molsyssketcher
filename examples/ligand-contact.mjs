@@ -4,13 +4,17 @@ import {
   getInteractionPageWindow,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
-const { cases } = await (await fetch("./inputs.json")).json();
+const { cases, pharmacophore, pharmacophoreText, pharmacophoreDisplay } =
+  await (await fetch("./inputs.json")).json();
 const element = (id) => document.getElementById(id);
 const view = createInteractionSvgView(element("diagram"), {
   instanceId: "1iep-contact-diagram",
 });
 const chooser = element("scope");
 const selection = element("selection");
+const observed = element("observed-features");
+const feature = element("feature");
+element("feature-control").hidden = !pharmacophore;
 for (const item of cases) {
   const option = document.createElement("option");
   option.value = String(item.cutoffNm);
@@ -28,6 +32,120 @@ const occurrences = (pick) => [
     pick?.visibleMemberships.map(({ occurrenceIndex }) => occurrenceIndex),
   ),
 ];
+
+function showFeatures(enable) {
+  const { document, scene } = view.state.accepted;
+  const { page, composition } = document;
+  const parentIndex = composition.focusParentIndex;
+  view.setPharmacophore(
+    enable
+      ? {
+          schemaVersion: 1,
+          kind: "interaction-pharmacophore",
+          target: {
+            documentId: document.id,
+            analysis: page.analysis,
+            structureIndex: page.structureIndex,
+            pageOffset: page.native.page.offset,
+            occurrenceIndices: page.native.page.occurrence_indices,
+            parentIndex,
+            context: document.parents[parentIndex].molecule.context,
+          },
+          native: pharmacophore,
+          nativeText: pharmacophoreText,
+        }
+      : null,
+    scene.generation,
+  );
+}
+
+function quantityText(record, display) {
+  if (!record) return "Unavailable";
+  if (!display) return "Native record retained. Verified display unavailable.";
+  const { value, unit } = display;
+  return `${Array.isArray(value) ? value.join(", ") : value} · ${unit}`;
+}
+
+function showFeatureDetails() {
+  const layer = view.inspectPharmacophore();
+  const ordinal = Number(feature.value);
+  const row = layer?.native.payload.inventory.features[ordinal];
+  const detail = element("feature-detail");
+  detail.replaceChildren();
+  if (!row) return;
+  const { scene, document: diagram } = view.state.accepted;
+  const { parentIndex } = layer.target;
+  const fragment = scene.fragments.find(
+    (entry) => entry.parentIndex === parentIndex,
+  );
+  const drawn = new Set(
+    fragment?.scene?.atoms.map(({ semanticId }) => semanticId),
+  );
+  const bindings = diagram.page.correspondence.atoms;
+  const bySource = new Map(
+    bindings
+      .filter(
+        (atom) => atom.parentIndex === parentIndex && drawn.has(atom.atomId),
+      )
+      .map(({ sourceIndex, atomId }) => [sourceIndex, atomId]),
+  );
+  const verified =
+    layer.nativeText === pharmacophoreText
+      ? pharmacophoreDisplay[ordinal]
+      : null;
+  const geometry = row.geometry_atom_indices
+    .map((index) => `${index} (${bySource.get(index) ?? "no drawing atom"})`)
+    .join(", ");
+  for (const [label, value] of [
+    ["Source atom indices", row.atom_indices.join(", ")],
+    ["Geometry atom indices", geometry],
+    ["Native center", quantityText(row.center, verified?.center)],
+    ["Native direction", quantityText(row.direction, verified?.direction)],
+    ["Native ring normal", quantityText(row.normal, verified?.normal)],
+    ["Native charge", quantityText(row.charge, verified?.charge)],
+  ]) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const definition = document.createElement("dd");
+    definition.textContent = value;
+    detail.append(term, definition);
+  }
+}
+
+function updateFeatures() {
+  const layer = view.inspectPharmacophore();
+  const panel = element("feature-panel");
+  panel.hidden = !layer;
+  if (!layer) {
+    feature.replaceChildren();
+    showFeatureDetails();
+    return;
+  }
+  const { coverage, evaluated_families, inventory } = layer.native.payload;
+  element("feature-coverage").textContent = evaluated_families
+    .map(
+      (family) => `${family} · ${coverage[family].count || "evaluated empty"}`,
+    )
+    .join("; ");
+  const previous = feature.value;
+  feature.replaceChildren();
+  inventory.features.forEach(({ kind }, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = `${index + 1}. ${kind}`;
+    feature.append(option);
+  });
+  if (previous && Number(previous) < feature.options.length)
+    feature.value = previous;
+  feature.disabled = !feature.options.length;
+  showFeatureDetails();
+}
+
+feature.onchange = showFeatureDetails;
+observed.onchange = () => {
+  showFeatures(observed.checked);
+  updateFeatures();
+};
 
 function update() {
   const current = view.state.accepted;
@@ -53,6 +171,7 @@ function update() {
       ? "Evaluated without contacts at this cutoff."
       : `${retained} native contacts retained · ${current.scene.observations.length} shown.`;
   element("status").textContent = text;
+  updateFeatures();
 }
 
 view.subscribeSelection((pick) => {
@@ -95,9 +214,13 @@ async function show(input, direction, ticket = ++intent) {
       : view.replace(input);
     element("previous").disabled = true;
     element("next").disabled = true;
+    observed.disabled = true;
     const result = await pending;
     if (ticket !== intent) return;
     if (result.status !== "accepted") throw Error("Unavailable page");
+    if (input.kind === "interaction-diagram-snapshot")
+      observed.checked = !!view.inspectPharmacophore();
+    else if (pharmacophore && observed.checked) showFeatures(true);
     update();
     selection.textContent = "Select an observation or atom.";
   } catch {
@@ -105,6 +228,8 @@ async function show(input, direction, ticket = ++intent) {
       update();
       element("status").textContent = "This diagram could not be opened.";
     }
+  } finally {
+    if (ticket === intent) observed.disabled = false;
   }
 }
 
@@ -160,6 +285,7 @@ element("open").onchange = async (event) => {
   } catch {
     if (ticket === intent) {
       update();
+      observed.disabled = false;
       element("status").textContent = "This saved diagram could not be read.";
     }
   }

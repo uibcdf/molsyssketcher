@@ -6,11 +6,23 @@ import {
   sameMolecularContext,
 } from "./documents.js";
 import { sameJson, snapshotJson } from "./json.js";
+import type { InteractionDiagram } from "./interaction-diagram.js";
 import type {
   InteractionDocument,
   JsonValue,
   ResourceReference,
 } from "./types.js";
+
+/** Exact scope shared by independent overlays on a retained native page. */
+export function interactionPageTarget({ id, page }: InteractionDiagram) {
+  return {
+    documentId: id,
+    analysis: page.analysis,
+    structureIndex: page.structureIndex,
+    pageOffset: page.native.page.offset,
+    occurrenceIndices: page.native.page.occurrence_indices,
+  } as const;
+}
 
 export interface InteractionAtomBinding {
   readonly index: number;

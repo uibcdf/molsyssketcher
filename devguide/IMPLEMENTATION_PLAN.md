@@ -58,7 +58,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 25 done, 31 partial and 13 todo**. Five completed steps
+There are **69 microsteps: 25 done, 32 partial and 12 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -89,7 +89,7 @@ P6 is the final production capability.
 | P0.3 | done | Staged plan, decisions, risks and continuation checkpoint recorded and documentation links checked |
 | P0.4 | partial | Published registration, eight canonical guides and TypeScript engineering adoption are received under component #8; original artifact/profile, installed visual/host and resource receiving remain explicit with suite #199 |
 | P0.5 | done | MIT selected by maintainer; Node/npm, TypeScript/Prettier pins, lockfile, ESM/declarations, executable local checks and clean packed-consumer route committed under component #1 |
-| P0.6 | partial | The analytical corpora and public 1IEP contact reference are joined by three owner-defined BindingMT surface controls with positive area and evaluated zero. Full operation matrices and accepted budgets remain pending. |
+| P0.6 | partial | The analytical corpora now include the native 1IEP contact and observed pharmacophore controls plus three BindingMT surface controls. The feature control distinguishes evaluated-empty charge, unrequested hydrophobicity and partial drawing anchors. Full operation matrices and accepted budgets remain pending. |
 | P0.7 | done | Source-backed conceptual review and prepared-depiction/transaction requirements recorded in CONCEPTUAL_REVIEW.md |
 | P0.8 | done | Maintainer's equal-pillar direction, complete interaction contract, separate readiness and integrated work ledger recorded |
 
@@ -105,10 +105,10 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
 | P1.4 | partial | A saved view can supersede pending native work while the owner call retains its slot. Both hosts receive one newest queued replacement. Production provider deadlines, recovery and undo remain pending. |
-| P1.5 | partial | The 1IEP control verifies nonidentity source axes and sealed distances. The BindingMT control receives the exact frame, associated state, prepared side membership, sealed probe and area records. Broader quantities and external correspondence remain pending. |
+| P1.5 | partial | The 1IEP axis preserves sealed contact distances and PharmacophoreMT centers, donor directions, ring normals and charge, including supplied H indices. BindingMT verifies exact frame, state, side membership, probe and area. Broader correspondence and quantity support remain pending. |
 | P1.6 | done | RDKit preparation preserves atom and bond bijections, endpoint membership and assigned stereochemistry across the admitted source formats. Explicit hydrogen, charge, isotope and disconnected graph controls receive native verification. |
 | P1.7 | partial | Source, measured scene and exact overlays publish together on Open. Both hosts preserve the prior root, camera, selection and layers when file parsing, exact targets or annotation measurement fail. Production history and consumer receiving remain pending. |
-| P1.8 | partial | The BindingMT surface result composes with an exact charged-ion depiction and can be pinned as an independent Molecular View layer. Frame, Open and disposal affect only the targeted view. Broader provider and host workflows remain pending. |
+| P1.8 | partial | Comparable atom layers and an observed pharmacophore inventory have independent diagram state. The latter coexists with native 1IEP geometry and a separate live Molecular View. Broader provider and host composition remain pending. |
 
 Gate: admitted molecular input can enter the depiction path, and referenced
 molecular/analysis contexts can be composed without implicit identity changes.
@@ -142,12 +142,12 @@ without modifying its original declaration.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I1.1 | partial | The 1IEP mixed document and four-ion BindingMT source demonstrate separate geometric contacts and fixed-frame surface scope. Full production host and native-profile receiving remain pending. |
+| I1.1 | partial | The 1IEP diagram distinguishes MolSysMT contact observations from PharmacophoreMT single-frame ligand features. BindingMT qualifies a separate fixed-frame surface scope. Full production host and native-profile receiving remain pending. |
 | I1.2 | partial | MolSysMT supplies native geometric contacts and Shrake–Rupley surfaces through the documented BindingMT profile. The presentation receives the validated distance and atomic area records with exact source axes. Classified real-complex chemistry and production transport remain pending. |
 | I1.3 | partial | Actual compound rings, directed hydrogen bonds, parallel contacts and one/two-water paths retain roles, constituents and images through immutable reversible grouping; positioned diagrams and exact graphical maps/hits now execute under I2; real complex/interface and full host/scientific receiving remain pending |
 | I1.4 | done | Bounded owner-native pages retain exact atom query modes, source tuples, evaluation and page windows. Chromium and Qt distinguish evaluated-empty, unevaluated, unretained-window and display-filtered states. Native missing, unsupported and failed operations stay distinct |
 | I1.5 | partial | Atomic supplied multi-parent depiction/native/scene/DOM replacement and failed/stale candidate retirement execute. The view accepts exact host revision notifications under I3.6. Wider application adoption remains pending |
-| I1.6 | partial | Both hosts receive exact 1IEP endpoints, and the BindingMT control exposes a mapped atom's physical area and distinct per-side totals. Full host/native profile qualification remains pending. |
+| I1.6 | partial | Both hosts receive exact native 1IEP endpoints and feature/geometry atom identities, including unavailable hydrogen drawing anchors. BindingMT also exposes mapped per-atom area and per-side totals. Full host/native profile qualification remains pending. |
 
 Gate: native results project into a coherent multi-participant visual document,
 with no new detector or competing interactions codec.
@@ -160,7 +160,7 @@ with no new detector or competing interactions codec.
 | I2.2 | partial | First measured interface SVG receives explicit composite sides and mediator lanes without a central ligand; real protein/peptide interfaces and accepted dense policy remain pending |
 | I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
 | I2.4 | done | Each received interaction class has a distinct measured label and SVG symbol. Exact owner-supplied row magnitudes and declared units reach observation tips, the reading panel and the computed accessible tree. Unknown types use an explicit generic symbol. Spoken and joint human review remain P5.1/I5.5 |
-| I2.5 | partial | Reversible prepared-chemical summaries and source-only context panels retain exact native atom/role membership, unavailable detail and atomic lifecycle; eight real-interface pages are received under an explicit control declaration. Full chemical fragment scope, richer features and accepted dense-interface policy remain pending |
+| I2.5 | partial | Prepared and source-only panels preserve exact native atom/role membership and unavailable detail. The 1IEP ligand readout identifies native feature geometry and unmapped H alongside endpoint-only receptor summaries. Full chemical fragment scope and dense-interface acceptance remain pending. |
 | I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical
@@ -173,8 +173,8 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | I3.1 | done | The declared 48-atom model supports bidirectional live selection and owner camera focus. User source groups resolve exact complete roles or present distinct candidate choices. Hidden, incomplete, unavailable, stale and translated-image states are explicit. Chromium and Qt receive the path without selection echo |
 | I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
 | I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
-| I3.4 | partial | The layered snapshot retains the nested BindingMT surface record, side axes and zero values as well as the existing comparable layers, filters and pins. Both development hosts receive scope refusal and fresh Open. Production consumer storage and researcher receiving remain pending. |
-| I3.5 | partial | The complete 1IEP figure prints the geometric criterion and counts. The BindingMT figure adds method, probe, sample count, physical units and both side totals with exact owner context. Researcher publication layout and broader complex receiving remain pending. |
+| I3.4 | partial | Snapshot 5 preserves the observed PharmacophoreMT payload, exact parent and page, plus filters, pins and optional atom layers. Both hosts reopen and refuse mismatched scope. Earlier BindingMT surface snapshots remain supported. Production consumer storage remains pending. |
+| I3.5 | partial | The 1IEP figure adds observed feature glyphs, evaluated-family counts and native 3D geometry metadata to contact criteria and counts. The BindingMT legend retains method, probe, units and both side totals. Researcher publication layout and broader complex receiving remain pending. |
 | I3.6 | done | Exact live instance/generation frame, parent and edit notifications retire pending work, DOM and selection while retaining immutable historical science and presentation. Recovery has monotonic generations, foreign events refuse, and independently mounted peers survive retirement and disposal in Chromium and Sabueso Qt |
 
 Gate: a researcher can investigate, compare and reproduce diagrams without
@@ -187,7 +187,7 @@ changing their original scientific inputs. A saved aggregate is not a new pose.
 | I4.1 | done | The shared layer renders comparable RDKit masses across exact prepared participants in both diagram modes. Page/frame, parent, provider, unit and scale mismatches refuse. Native MolSysMT observations, explicit missing marks, visual recomposition and retained SVG records receive headless Chromium and Sabueso Qt checks |
 | I4.2 | todo | Received method-defined energetic/contribution profile with correct labels, decomposition scope and actual provider provenance |
 | I4.3 | done | The declared two-participant schematic burial profile receives native BindingMT/MolSysMT Shrake–Rupley areas on exact source frames and states. Positive values and evaluated zero retain the probe, calibration and original PyUnitWizard records across inspection, Open and complete figures in Chromium and Qt. |
-| I4.4 | todo | Received observed/hypothesized pharmacophore layer preserving roles, geometry, directions and tolerance meaning |
+| I4.4 | partial | Both development hosts receive a single-frame observed PharmacophoreMT inventory with exact roles, membership, native center, donor direction, ring normal, charge and coverage. Hypothesized models, their tolerances and broader scope remain pending. |
 | I4.5 | todo | Declared physical projection/section profile kept distinct from chemical-layout contours, with actual frame/transform/unit controls |
 | I4.6 | todo | Admitted peptide/modified/cyclic chemical-detail profile with source correspondence and explicit unsupported chemistry |
 
@@ -214,7 +214,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P4.1 | partial | Chromium receives the molecular files and complete figures with a fresh public build, alongside the earlier independently installed private molecular and linked interaction profiles. Consumer storage and broader qualification remain pending. |
-| P4.2 | partial | The Sabueso Qt development window now receives the native BindingMT surface controls as well as the 1IEP contact journey, molecular files and complete figures. Broader host/OS and production consumer receiving remain pending. |
+| P4.2 | partial | The Sabueso Qt development window receives the observed 1IEP feature readout and file journey, the BindingMT surface control, molecular files and complete figures. Broader host/OS and production consumer receiving remain pending. |
 | P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
 | P4.4 | partial | The live MolSysViewer development host receives linked navigation in both directions, explicit focus and exact binding retirement. The authenticated Card/Deck prototype retains its verified forward scope. Application adoption of the bidirectional profile remains pending |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |

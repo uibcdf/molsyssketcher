@@ -19,12 +19,15 @@ import {
   renderInteractionFigure,
   drawDiagramIndicator,
   showInteractionAtomLayers,
+  showInteractionPharmacophore,
 } from "./interaction-svg.js";
 import { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 import type {
   InteractionAtomLayers,
   InteractionSurfaceEvidence,
 } from "./interaction-atom-layers.js";
+import { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
+import type { InteractionPharmacophore } from "./interaction-pharmacophore.js";
 import { requireInteractionSiblingFrame } from "./interaction-comparison.js";
 import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
@@ -98,11 +101,13 @@ export class InteractionSvgView {
     scene: InteractionDiagramScene;
     svg: SVGSVGElement;
     atomLayers: InteractionAtomLayers | null;
+    pharmacophore: InteractionPharmacophore | null;
   } | null = null;
   #accepted: AcceptedInteractionView | null = null;
   #historical: HistoricalInteractionView | null = null;
   #svg: SVGSVGElement | null = null;
   #atomLayers: InteractionAtomLayers | null = null;
+  #pharmacophore: InteractionPharmacophore | null = null;
   #selection: InteractionDiagramPick | null = null;
   #navigation: SvgNavigation | null = null;
   #focus: string | null = null;
@@ -187,7 +192,9 @@ export class InteractionSvgView {
           requestId: context.requestId,
           scene,
           svg,
-          atomLayers: saved?.schemaVersion === 4 ? saved.atomLayers : null,
+          atomLayers: saved && "atomLayers" in saved ? saved.atomLayers : null,
+          pharmacophore:
+            saved?.schemaVersion === 5 ? saved.pharmacophore : null,
         };
         return document;
       },
@@ -230,6 +237,7 @@ export class InteractionSvgView {
         result.snapshot.document,
         result.snapshot.generation,
         candidate.atomLayers,
+        candidate.pharmacophore,
       );
       return Object.freeze({
         status: "accepted",
@@ -460,11 +468,29 @@ export class InteractionSvgView {
     input: InteractionAtomLayers | null,
     expectedSceneGeneration: number,
   ): void {
+    const { document, scene } = this.#requireCurrent(expectedSceneGeneration);
+    const layers =
+      input === null ? null : prepareInteractionAtomLayers(input, document);
+    showInteractionAtomLayers(this.#svg!, scene, layers);
+    this.#atomLayers = layers;
+    this.#syncAccessibility();
+  }
+  /** Install or clear the observed feature inventory on the current ligand. */
+  setPharmacophore(
+    input: InteractionPharmacophore | null,
+    expectedSceneGeneration: number,
+  ): void {
+    const { document, scene } = this.#requireCurrent(expectedSceneGeneration);
+    const layer =
+      input === null ? null : prepareInteractionPharmacophore(input, document);
+    showInteractionPharmacophore(this.#svg!, scene, layer);
+    this.#pharmacophore = layer;
+  }
+  #requireCurrent(expectedSceneGeneration: number): AcceptedInteractionView {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
     if (
       !this.#accepted ||
-      !this.#svg ||
       expectedSceneGeneration !== this.#accepted.scene.generation ||
       this.#operation.status === "pending"
     )
@@ -472,12 +498,7 @@ export class InteractionSvgView {
         "invalid-input",
         "Supply the exact current diagram generation after replacement settles.",
       );
-    const { document, scene } = this.#accepted;
-    const layers =
-      input === null ? null : prepareInteractionAtomLayers(input, document);
-    showInteractionAtomLayers(this.#svg, scene, layers);
-    this.#atomLayers = layers;
-    this.#syncAccessibility();
+    return this.#accepted;
   }
   #relayout(
     pins: readonly InteractionDiagramPin[],
@@ -485,18 +506,7 @@ export class InteractionSvgView {
     expectedSceneGeneration: number,
     filter: InteractionDiagramFilter,
   ): AcceptedInteractionView {
-    if (this.#disposed)
-      throw new SketcherError("disposed", "The diagram has been disposed.");
-    if (
-      !this.#accepted ||
-      expectedSceneGeneration !== this.#accepted.scene.generation ||
-      this.#operation.status === "pending"
-    )
-      throw new SketcherError(
-        "invalid-input",
-        "Supply the exact current diagram generation after replacement settles.",
-      );
-    const current = this.#accepted;
+    const current = this.#requireCurrent(expectedSceneGeneration);
     const scene = buildInteractionDiagramScene(
       current.document,
       this.#measurer.measure,
@@ -516,6 +526,7 @@ export class InteractionSvgView {
       current.document,
       current.documentGeneration,
       this.#atomLayers,
+      this.#pharmacophore,
     );
     const accepted = this.#accepted!;
     if (hadSelection) this.#select(null);
@@ -537,6 +548,10 @@ export class InteractionSvgView {
       ? this.#atomLayers.surface
       : null;
   }
+  /** Return the retained native feature inventory when present. */
+  inspectPharmacophore(): InteractionPharmacophore | null {
+    return this.#pharmacophore;
+  }
   exportSvg(): string {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
@@ -555,6 +570,7 @@ export class InteractionSvgView {
     metadata.textContent = JSON.stringify({
       ...JSON.parse(metadata.textContent!),
       ...(this.#atomLayers && { atomLayers: this.#atomLayers }),
+      ...(this.#pharmacophore && { pharmacophore: this.#pharmacophore }),
       viewport: {
         width: viewport.width,
         height: viewport.height,
@@ -585,6 +601,7 @@ export class InteractionSvgView {
       this.#container.ownerDocument,
       this.#measurer.measure,
       this.#atomLayers,
+      this.#pharmacophore,
     );
     return new XMLSerializer().serializeToString(figure);
   }
@@ -600,17 +617,24 @@ export class InteractionSvgView {
       );
     const { document, scene } = this.#accepted;
     return prepareInteractionDiagramSnapshot({
-      ...(this.#atomLayers
+      ...(this.#pharmacophore
         ? {
-            schemaVersion: 4,
+            schemaVersion: 5,
             filter: scene.filter,
             atomLayers: this.#atomLayers,
+            pharmacophore: this.#pharmacophore,
           }
-        : document.schemaVersion === 2
-          ? { schemaVersion: 3, filter: scene.filter }
-          : scene.filter.occurrenceIndices === null
-            ? { schemaVersion: 1 }
-            : { schemaVersion: 2, filter: scene.filter }),
+        : this.#atomLayers
+          ? {
+              schemaVersion: 4,
+              filter: scene.filter,
+              atomLayers: this.#atomLayers,
+            }
+          : document.schemaVersion === 2
+            ? { schemaVersion: 3, filter: scene.filter }
+            : scene.filter.occurrenceIndices === null
+              ? { schemaVersion: 1 }
+              : { schemaVersion: 2, filter: scene.filter }),
       kind: "interaction-diagram-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
       routingAlgorithm: scene.routing.algorithm,
@@ -647,6 +671,7 @@ export class InteractionSvgView {
     this.#accepted = null;
     this.#svg = null;
     this.#atomLayers = null;
+    this.#pharmacophore = null;
     this.#focus = null;
     if (svg) {
       this.#wire(svg, false);
@@ -659,8 +684,10 @@ export class InteractionSvgView {
     document: InteractionDiagram,
     documentGeneration: number,
     atomLayers: InteractionAtomLayers | null = null,
+    pharmacophore: InteractionPharmacophore | null = null,
   ): void {
     if (atomLayers) showInteractionAtomLayers(svg, scene, atomLayers);
+    if (pharmacophore) showInteractionPharmacophore(svg, scene, pharmacophore);
     if (this.#viewport) {
       svg.style.width = `${this.#viewport.width}px`;
       svg.style.height = `${this.#viewport.height}px`;
@@ -674,6 +701,7 @@ export class InteractionSvgView {
     else this.#container.append(svg);
     this.#svg = svg;
     this.#atomLayers = atomLayers;
+    this.#pharmacophore = pharmacophore;
     this.#navigation = navigation;
     this.#selection = null;
     this.#focus = null;

@@ -11,6 +11,8 @@ import { prepareDiagramFilter } from "./interaction-filter.js";
 import type { InteractionDiagramFilter } from "./interaction-filter.js";
 import { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+import { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
+import type { InteractionPharmacophore } from "./interaction-pharmacophore.js";
 
 /** Retained scientific inputs and explicit visual intent, independent of a live view. */
 interface SnapshotInputs {
@@ -33,6 +35,12 @@ export type InteractionDiagramSnapshot = SnapshotInputs &
         readonly schemaVersion: 4;
         readonly filter: InteractionDiagramFilter;
         readonly atomLayers: InteractionAtomLayers;
+      }
+    | {
+        readonly schemaVersion: 5;
+        readonly filter: InteractionDiagramFilter;
+        readonly atomLayers: InteractionAtomLayers | null;
+        readonly pharmacophore: InteractionPharmacophore;
       }
   );
 
@@ -60,15 +68,18 @@ export function prepareInteractionDiagramSnapshot(
     "pins",
     "presentation",
   ];
-  if ([2, 3, 4].includes(root.schemaVersion as number)) fields.push("filter");
-  if (root.schemaVersion === 4) fields.push("atomLayers");
+  if ([2, 3, 4, 5].includes(root.schemaVersion as number))
+    fields.push("filter");
+  if (root.schemaVersion === 4 || root.schemaVersion === 5)
+    fields.push("atomLayers");
+  if (root.schemaVersion === 5) fields.push("pharmacophore");
   if (
     Object.keys(root).length !== fields.length ||
     fields.some((key) => !Object.hasOwn(root, key))
   )
     return fail();
   if (
-    ![1, 2, 3, 4].includes(root.schemaVersion as number) ||
+    ![1, 2, 3, 4, 5].includes(root.schemaVersion as number) ||
     root.kind !== "interaction-diagram-snapshot" ||
     root.coordinateSystem !== "nonphysical-drawing-units" ||
     root.routingAlgorithm !== DIAGRAM_ROUTING.algorithm
@@ -80,6 +91,7 @@ export function prepareInteractionDiagramSnapshot(
   const document = prepareInteractionDiagram(root.document);
   if (
     root.schemaVersion !== 4 &&
+    root.schemaVersion !== 5 &&
     (document.schemaVersion === 2) !== (root.schemaVersion === 3)
   )
     throw new SketcherError(
@@ -97,6 +109,20 @@ export function prepareInteractionDiagramSnapshot(
   if (root.schemaVersion === 1)
     return Object.freeze({ ...base, schemaVersion: 1 });
   const filter = prepareDiagramFilter(root.filter, document);
+  if (root.schemaVersion === 5)
+    return Object.freeze({
+      ...base,
+      schemaVersion: 5 as const,
+      filter,
+      atomLayers:
+        root.atomLayers === null
+          ? null
+          : prepareInteractionAtomLayers(root.atomLayers, document),
+      pharmacophore: prepareInteractionPharmacophore(
+        root.pharmacophore,
+        document,
+      ),
+    });
   if (root.schemaVersion === 4)
     return Object.freeze({
       ...base,

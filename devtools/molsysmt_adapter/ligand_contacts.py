@@ -110,7 +110,7 @@ def _prepare_axes(paths, msm, puw, Chem, np):
         atom.GetSymbol() for atom in heavy.GetAtoms()
     ]
     assert prepared["exports"]["smiles"] == Chem.MolToSmiles(heavy, isomericSmiles=True)
-    return merged, receptor, coordinates, atom_axes, prepared
+    return merged, receptor, coordinates, atom_axes, prepared, ligand
 
 
 def _contacts(merged, source_axis, split, cutoff, reference, msm, puw):
@@ -324,7 +324,54 @@ def _pages(analysis, cutoff, document, receptor, source_axis, coordinates, msm, 
     return pages
 
 
-def generate(directory=SOURCE_DIR):
+def _capture_pharmacophore(ligand, source_bytes, puw):
+    import pharmacophoremt as phmt
+    from pharmacophoremt_features import FeatureInventoryPayload
+
+    families = ["hb donor", "hb acceptor", "aromatic ring", "positive charge", "negative charge"]
+    capture = phmt.modeler.capture_features(
+        ligand, structure_index=0, chemical_state="structure", features=families
+    )
+    parent = {
+        "source_key": "1IEP/STI",
+        "occurrence_key": "1IEP/STI/0",
+        "artifact_sha256": INPUTS["ligand"][1],
+        "artifact_bytes": source_bytes,
+        "n_atoms": 69,
+        "preparation": "Exact reference SD frame with supplied explicit hydrogens",
+        "mapping_policy": "caller-declared-local-atom-axis@1",
+    }
+    saved = FeatureInventoryPayload.from_capture(
+        capture, parent=parent, payload_profile="native-classical-v1"
+    )
+    native_text = saved.to_bytes().decode("utf-8")
+    native = json.loads(native_text)
+    display = []
+    for row in native["payload"]["inventory"]["features"]:
+        geometry = {}
+        for field in ("center", "direction", "normal", "charge"):
+            record = row[field]
+            if record is None:
+                continue
+            manifest = record["manifest"]
+            unit = manifest["unit"]
+            quantity = puw.QuantityRecord.from_dict(record).to_quantity(
+                field=manifest["field"], unit=unit, form="pint"
+            )
+            value = puw.get_value(quantity, to_unit=unit)
+            geometry[field] = {
+                "value": float(value) if field == "charge" else value.tolist(),
+                "unit": unit,
+            }
+        display.append(geometry)
+    return {
+        "pharmacophore": native,
+        "pharmacophoreText": native_text,
+        "pharmacophoreDisplay": display,
+    }
+
+
+def generate(directory=SOURCE_DIR, *, include_pharmacophore=False):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
@@ -339,7 +386,9 @@ def generate(directory=SOURCE_DIR):
         "preparation": "Externally prepared and coordinate-aligned reference pair retained by BindingMT",
         "sourceAxis": "Original SD atom indices followed by original PDB atom indices offset by 69",
     }
-    merged, receptor, coordinates, source_axis, prepared = _prepare_axes(paths, msm, puw, Chem, np)
+    merged, receptor, coordinates, source_axis, prepared, ligand = _prepare_axes(
+        paths, msm, puw, Chem, np
+    )
     document = prepared["document"]
     cases = []
     for cutoff in THRESHOLDS_NM:
@@ -354,12 +403,18 @@ def generate(directory=SOURCE_DIR):
                 ),
             }
         )
+    features = (
+        _capture_pharmacophore(ligand, paths["ligand"].stat().st_size, puw)
+        if include_pharmacophore
+        else {}
+    )
     _load_inputs(directory)
     return {
         "schemaVersion": 1,
         "reference": reference,
         "ligandSmiles": prepared["exports"]["smiles"],
         "cases": cases,
+        **features,
     }
 
 
@@ -367,8 +422,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--source-dir", type=Path, default=SOURCE_DIR)
+    parser.add_argument("--observed-features", action="store_true")
     options = parser.parse_args()
-    data = generate(options.source_dir)
+    data = generate(options.source_dir, include_pharmacophore=options.observed_features)
     with options.output.open("x", encoding="utf-8") as handle:
         json.dump(data, handle, allow_nan=False)
         handle.write("\n")

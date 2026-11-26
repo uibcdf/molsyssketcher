@@ -32,6 +32,13 @@
     #selection {
       min-height: 1.5em;
     }
+    #feature-panel {
+      margin: 16px 0;
+    }
+    #feature-panel dd {
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+    }
     .files {
       display: flex;
       flex-wrap: wrap;
@@ -59,6 +66,23 @@
   <p id="status" role="status"></p>
   <div id="diagram"></div>
   <p id="selection" role="status">Select an observation or atom.</p>
+  <label id="feature-control" hidden>
+    <input id="observed-features" type="checkbox" checked />
+    Show observed ligand features
+  </label>
+  <details id="feature-panel" hidden>
+    <summary>PharmacophoreMT observed features</summary>
+    <p id="feature-coverage"></p>
+    <label>
+      Feature
+      <select id="feature"></select>
+    </label>
+    <dl id="feature-detail"></dl>
+    <p>
+      Dashed marks use partial drawing anchors. Native geometry uses the source
+      frame. Tolerance is unavailable for this inventory.
+    </p>
+  </details>
   <div class="files">
     <button id="keep-contact" disabled>Show selected contact</button>
     <button id="clear-filter">Show all contacts on this page</button>

@@ -132,6 +132,13 @@ in Chromium and Qt. Send the captured ligand fragments through
 `python -m devtools.check_svg_chemistry <drawings.json> --ligand-contact`.
 [Public ligand contact profile](PUBLIC_LIGAND_CONTACT_PROFILE.md)
 
+The optional `--observed-features` input uses the same 1IEP selector and
+receiver. Pytest-receptor exercises the native PharmacophoreMT payload,
+PyUnitWizard geometry, exact source axis and built public snapshot admission.
+The staged browser/Qt route also checks feature markers, visible coverage,
+failed feature-file Open and complete figure metadata.
+[Observed feature profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#observed-ligand-pharmacophore)
+
 The BindingMT surface selector is
 `devtools/molsysmt_adapter/tests/test_interface_surface.py` through
 pytest-receptor. It uses the pinned four-ion input from the sibling BindingMT

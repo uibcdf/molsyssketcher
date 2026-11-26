@@ -152,3 +152,140 @@ def test_unreviewed_reference_cannot_enter_native_preparation(tmp_path, monkeypa
     (tmp_path / INPUTS["ligand"][0]).write_text("unreviewed data")
     with pytest.raises(ValueError, match="differ from the declared 1IEP input"):
         generate(tmp_path)
+
+
+@pytest.fixture(scope="module")
+def observed(native):
+    pytest.importorskip("pharmacophoremt")
+    pytest.importorskip("pharmacophoremt_features")
+    inputs = generate(include_pharmacophore=True)
+    assert inputs["cases"] == native["cases"]
+    return inputs
+
+
+def test_observed_inventory_keeps_native_geometry_coverage_and_hydrogen_atoms(observed):
+    from pharmacophoremt_features import FeatureInventoryPayload
+
+    native = observed["pharmacophore"]
+    payload = native["payload"]
+    profile = "native-classical-v1"
+    raw = observed["pharmacophoreText"].encode("utf-8")
+    reader = FeatureInventoryPayload.from_bytes(raw, payload_profile=profile)
+    assert reader.to_bytes() == raw and json.loads(raw) == native
+    inventory = reader.to_inventory(required_families=payload["evaluated_families"])
+    assert payload["parent"]["artifact_sha256"] == INPUTS["ligand"][1]
+    assert payload["parent"]["artifact_bytes"] == (SOURCE_DIR / INPUTS["ligand"][0]).stat().st_size
+    assert inventory["selected_atom_indices"] == list(range(69))
+    assert inventory["structure_index"] == 0 and inventory["chemical_state"] == "structure"
+    assert reader.describe()["coverage"] == {
+        "aromatic ring": {"count": 4, "status": "completed"},
+        "hb acceptor": {"count": 5, "status": "completed"},
+        "hb donor": {"count": 3, "status": "completed"},
+        "negative charge": {"count": 0, "status": "evaluated_empty"},
+        "positive charge": {"count": 1, "status": "completed"},
+    }
+    assert "hydrophobicity" not in payload["coverage"]
+    diagram = observed["cases"][0]["pages"][0]["input"]
+    drawings = {
+        atom["sourceIndex"]
+        for atom in diagram["page"]["correspondence"]["atoms"]
+        if atom["parentIndex"] == 0
+    }
+    donors = [row for row in inventory["features"] if row["kind"] == "hb donor"]
+    assert [row["geometry_atom_indices"] for row in donors] == [[12, 43], [19, 47], [31, 58]]
+    assert all(
+        first in drawings and second not in drawings
+        for first, second in (row["geometry_atom_indices"] for row in donors)
+    )
+    assert len(observed["pharmacophoreDisplay"]) == len(inventory["features"])
+    for row, visible in zip(inventory["features"], observed["pharmacophoreDisplay"], strict=True):
+        assert puw.get_value(row["center"], to_unit="nm").shape == (3,)
+        assert set(visible) == {
+            field for field in ("center", "direction", "normal", "charge") if row[field] is not None
+        }
+        for field, declaration in visible.items():
+            expected = puw.get_value(row[field], to_unit=declaration["unit"])
+            np.testing.assert_allclose(declaration["value"], expected)
+        for field in ("direction", "normal"):
+            if row[field] is not None:
+                value = puw.get_value(row[field], to_unit="dimensionless")
+                np.testing.assert_allclose(np.linalg.norm(value), 1)
+
+
+def test_built_module_admits_observed_scope_and_refuses_misbound_snapshots(observed, tmp_path):
+    path = tmp_path / "observed.json"
+    path.write_text(json.dumps(observed, allow_nan=False))
+    subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            """
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { buildInteractionDiagramScene, prepareInteractionDiagram,
+  prepareInteractionDiagramSnapshot, prepareInteractionPharmacophore } from './dist/index.js';
+const { cases, pharmacophore: native, pharmacophoreText: nativeText } =
+  JSON.parse(fs.readFileSync(process.argv[1]));
+const document = prepareInteractionDiagram(cases[0].pages[0].input);
+const {page} = document;
+const scene = buildInteractionDiagramScene(document,
+  (text, size) => ({x:0,y:-size,width:text.length*size/2,height:size}),
+  {instanceId:'observed-1iep', generation:1});
+const layer = {
+  schemaVersion: 1, kind: 'interaction-pharmacophore', native, nativeText,
+  target: {
+    documentId: document.id, analysis: page.analysis,
+    structureIndex: page.structureIndex, pageOffset: page.native.page.offset,
+    occurrenceIndices: page.native.page.occurrence_indices, parentIndex: 0,
+    context: document.parents[0].molecule.context,
+  },
+};
+const received = prepareInteractionPharmacophore(layer, document);
+assert.deepEqual(received, layer);
+assert.ok(Object.isFrozen(received.native.payload.inventory.features[0].direction));
+const saved = {
+  schemaVersion: 5, kind: 'interaction-diagram-snapshot', document,
+  coordinateSystem: 'nonphysical-drawing-units', routingAlgorithm: scene.routing.algorithm,
+  pins: [], presentation: {collapsedParents: []}, filter: {occurrenceIndices: null},
+  atomLayers: null, pharmacophore: layer,
+};
+assert.deepEqual(prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved))), saved);
+const invalid = [
+  (x) => x.target.pageOffset++,
+  (x) => x.target.parentIndex++,
+  (x) => x.target.context = {...x.target.context, structure: 'foreign-frame'},
+];
+const invalidRecords = [
+  (x) => x.native.payload.parent.artifact_sha256 = 'a'.repeat(64),
+  (x) => x.native.payload.inventory.structure_index++,
+  (x) => x.native.payload.inventory.features[0].geometry_atom_indices[0] = 69,
+  (x) => x.native.payload.inventory.features[0].direction = null,
+  (x) => x.native.payload.inventory.features[0].center.manifest.field = 'different',
+  (x) => x.native.payload.coverage['hb donor'].count++,
+];
+for (const change of invalid) {
+  const changed = structuredClone(saved);
+  change(changed.pharmacophore);
+  assert.throws(() => prepareInteractionDiagramSnapshot(changed), {code: 'invalid-input'});
+}
+for (const change of invalidRecords) {
+  const changed = structuredClone(saved);
+  change(changed.pharmacophore);
+  changed.pharmacophore.nativeText = JSON.stringify(changed.pharmacophore.native);
+  assert.throws(() => prepareInteractionDiagramSnapshot(changed), {code: 'invalid-input'});
+}
+const changedText = structuredClone(saved);
+changedText.pharmacophore.nativeText = '{}';
+assert.throws(() => prepareInteractionDiagramSnapshot(changedText), {code: 'invalid-input'});
+assert.throws(() => prepareInteractionPharmacophore(layer, cases[0].pages[1].input),
+  {code: 'invalid-input'});
+""",
+            str(path),
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )

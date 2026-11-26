@@ -58,6 +58,44 @@ geometric criterion, unit, visible/retained counts and full query size. It keeps
 measured chemistry in the ligand fragment and schematic routes to the receptor
 panels. These route lengths are nonphysical.
 
+## Observed ligand pharmacophore
+
+The optional `--observed-features` route under
+[Forgejo #33](https://git.uibcdf.org/MolI/molsyssketcher/issues/33) passes the
+same original SD frame, with all 69 atoms and supplied hydrogens, to
+`pharmacophoremt.modeler.capture_features`. `FeatureInventoryPayload` verifies
+and seals this single-frame classical inventory. The captured result has three
+donors, five acceptors, four aromatic rings and one positive charge. Negative
+charge was evaluated and is empty. Hydrophobicity was unrequested. MolSysMT
+continues to own the separate geometric-contact calculations.
+
+`prepareInteractionPharmacophore` binds the observed inventory to an exact
+ligand-centered page, focus context, source digest, frame and declared atom
+axis. `setPharmacophore` takes the current scene generation.
+`inspectPharmacophore` retains the native center, donor direction, ring
+normal, charge, feature and geometry atom memberships, evaluation and
+producer. Quantities are verified in Python by PyUnitWizard. The example
+prints the provider-verified numbers and units for its exact staged payload.
+The public TypeScript API receives the bounded native record structure and
+leaves owner seal verification to PharmacophoreMT and PyUnitWizard. The
+staged layer also preserves the exact canonical owner JSON text for native
+rereading after browser serialization.
+
+Marks use centers of the available RDKit drawing anchors. Dashed marks
+indicate missing anchors. Each donor retains its explicit hydrogen in the
+native record and shows which source atom lacks a drawing anchor. A feature
+without any available anchor remains inspectable. The complete figure prints
+the glyph key and evaluated-family coverage and retains the original 3D
+geometry in SVG metadata. The classical inventory has no tolerance field.
+Hypothesis geometry and tolerances require their own admitted owner profile.
+
+Snapshot schema 5 retains the native feature record alongside the filter,
+presentation, pins and optional atom layers. The example rebinds the same
+author-supplied inventory on adjacent pages and on the evaluated-empty
+contact control. Open restores only the saved feature visibility and record.
+Failed Open preserves the exact accepted drawing. The core retires the
+overlay when its diagram is replaced or disposed.
+
 ## Reproduction
 
 Use the bounded development route from the checkout with the provisioned
@@ -76,6 +114,9 @@ python -m devtools.check_svg_chemistry "$work/qt/drawings.json" --ligand-contact
 
 For an interactive local run, start `node "$work/site/server.mjs"` and open
 the URL in the reported access file locally. Stop the server after use.
+Add `--observed-features` to the generator command for the feature controls in
+both development hosts. The extra route requires the public PharmacophoreMT
+capture and native-classical payload reader available in the active environment.
 
 Native checks independently reconstruct distances from the ordered source
 coordinates, compare the sealed records and exercise a different host unit
@@ -85,3 +126,4 @@ profile complements the analytical directional, compound and water-mediated
 controls. Broader coverage of chemically classified interactions in real
 complexes, receptor preparation and independent scientific review remain open.
 [Executed receipt](evidence/public_ligand_contacts_20261125.json)
+· [Observed feature receipt](evidence/observed_pharmacophore_20261125.json)

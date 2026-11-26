@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 25 done, 31 partial and 13 todo**. I3.1 receives
+The ledger has **69 microsteps: 25 done, 32 partial and 12 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -201,6 +201,22 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Observed ligand pharmacophore receiving — 2026-11-25
+
+[Forgejo #33](https://git.uibcdf.org/MolI/molsyssketcher/issues/33) advances
+P0.6, P1.5, P1.8, I1.1, I1.6, I2.5, I3.4, I3.5, I4.4 and P4.2.
+PharmacophoreMT captures 13 observed features on the exact 69-atom STI source
+frame. The ligand-centered diagram distinguishes complete drawing anchors from
+donors with unmapped explicit hydrogens, and retains the separate MolSysMT
+geometric contacts. Native centers, donor directions, ring normals, charges,
+atom membership and evaluated coverage survive the snapshot and SVG exports.
+
+The feature layer enters I4.4 as partial. The received inventory has no
+tolerances. Hypothesized geometry and tolerance semantics remain open. Both
+development hosts receive the readout, exact-page binding, rejected file
+replacement and complete legend. [Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#observed-ligand-pharmacophore)
+· [Receipt](evidence/observed_pharmacophore_20261125.json)
 
 ## BindingMT interface surface receiving — 2026-11-25
 
