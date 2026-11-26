@@ -166,6 +166,16 @@ pick, explicit choice among the four LYS 27 native roles, focus, hidden matches
 and native viewer frame retirement. The molecular control keeps its independent
 source, inspection and lifecycle checks. [Current evidence](evidence/reverse_link_20261125.json)
 
+The Sabueso refresh can download the
+[hash-pinned archive](https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997)
+from [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21).
+The private ZIP wraps the original `noarch/molsyssketcher-0.0.0-res_0.tar.bz2`
+and its `SHA256SUMS`. Match the archived
+`share/molsyssketcher/asset-manifest.json` and import both views and both
+selection mapping functions from `share/molsyssketcher/dist/index.js`.
+The artifact digest distinguishes this input from the earlier BTS-only package
+with the same development coordinate.
+
 ## Card/Deck owner review
 
 The trial applies a patch to a disposable copy of Sabueso

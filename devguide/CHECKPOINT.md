@@ -252,6 +252,25 @@ The actual 1BRS chemical detail still awaits
 Complete candidate and package checks await operator confirmation in
 [Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
 
+## Private bidirectional Sabueso handoff — 2026-11-25
+
+[Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21) has the
+[original hash-pinned bidirectional development archive](https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997)
+selected by Sabueso for refreshing draft PR #150. The downloaded inner Conda
+archive matches SHA-256
+`9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222`.
+The resource manifest and 59 declared resource digests match the linked
+receipt. The existing installed entry opens BTS and the exact 1BRS control,
+maps source atom 431 to viewer index 29, and rejects a stale frame. Both view
+factories and both mapping functions resolve in the archive and the current
+source build. The current routing changes are source-only; use the archived
+manifest for the private package at this development coordinate.
+
+The application owner is refreshing the actual Card/Deck draft with prepared
+and complete reopen, missing-asset handling, reverse selection and independent
+3D dock lifetime. See [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+and [draft PR #150](https://git.uibcdf.org/MolI/sabueso/pulls/150).
+
 ## Peptide interface receiving — 2026-11-25
 
 [Forgejo #39](https://git.uibcdf.org/MolI/molsyssketcher/issues/39) records
