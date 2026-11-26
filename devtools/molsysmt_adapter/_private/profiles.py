@@ -10,6 +10,12 @@ HBOND_UNITS = {
     "hda_angle": "radians",
 }
 PROFILES = {
+    "bindingmt.calculate_interface_contacts": (
+        "distance_cutoff",
+        "fixed_side_atoms",
+        "bindingmt.cartesian_atomic_contacts@1",
+        {"distance": "nm"},
+    ),
     "molsysmt.structure.get_contacts": (
         "distance_cutoff",
         "paired_heavy_atoms",

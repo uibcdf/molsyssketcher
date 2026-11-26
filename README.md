@@ -116,6 +116,11 @@ The public 1IEP example pages through native MolSysMT geometric contacts around
 the prepared STI ligand. It shows the exact receptor endpoints, distance units,
 and the evaluated-empty result at a stricter cutoff. [1IEP profile](devguide/PUBLIC_LIGAND_CONTACT_PROFILE.md)
 
+The interface surface example displays BindingMT's owner-calculated area loss
+for two exact participants. It preserves the probe and area records on Open and
+keeps the completed zero-area case distinct from the contact window.
+[Interface surface profile](devguide/INTERFACE_SURFACE_PROFILE.md)
+
 The [native participant topology](devguide/INTERACTION_TOPOLOGY_PROFILE.md)
 now preserves compound rings, directed hydrogen bonds and one/two-water paths
 through explicit reversible grouping. Each native observation remains distinct,

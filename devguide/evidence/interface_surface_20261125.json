@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/32",
+  "base": "9a4c70de69074ab1cd0ab46960253dc40a13c643",
+  "scope": "BindingMT four-ion control and validated double-sided surface layer in the source-built Chromium and committed Qt development host",
+  "plan": {
+    "advanced": [
+      "P0.6",
+      "P1.5",
+      "P1.8",
+      "I1.1",
+      "I1.2",
+      "I1.6",
+      "I3.4",
+      "I3.5",
+      "I4.3",
+      "P4.2"
+    ],
+    "completedThisBatch": [
+      "I4.3"
+    ],
+    "done": 25,
+    "partial": 31,
+    "todo": 13
+  },
+  "source": {
+    "bindingmtFixtureCommit": "d333e97fe3461321c76e8119cd4d3bd143d83bc3",
+    "path": "examples/site_interface/source.h5msm",
+    "sha256": "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d",
+    "versions": {
+      "environment": "MolI_dev@3.14",
+      "python": "3.14.10",
+      "bindingmt": "0.1.0+68.gb2bf853",
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "rdkit": "2026.9.2",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pytest-receptor": "1.2.3+6.g4687c72",
+      "node": "v24.22.1",
+      "npm": "11.19.1"
+    }
+  },
+  "nativeEvidence": {
+    "definition": "bindingmt.cartesian_sasa_burial@1",
+    "atomLayerSchemaVersion": 2,
+    "cases": [
+      {
+        "sourceStructureIndex": 0,
+        "chemicalStateIndex": 0,
+        "sides": [
+          {
+            "parentIndex": 0,
+            "sourceAtomIndices": [
+              1
+            ],
+            "areaNm2": 0.4019810742733878
+          },
+          {
+            "parentIndex": 1,
+            "sourceAtomIndices": [
+              0
+            ],
+            "areaNm2": 0.5091500673856637
+          }
+        ],
+        "probeRadiusNm": 0.14,
+        "spherePoints": 240,
+        "ownerRecord": {
+          "owner": "BindingMT",
+          "id": "535da539-2aff-474b-8ccc-2d7c75881056",
+          "generation": "7ff94b7ff7205cb1da83ae9f013cd91c5d8fa8f4cf4169410a8ffb557e4f8768"
+        },
+        "producer": {
+          "bindingmt_version": "0.1.0+68.gb2bf853",
+          "molsysmt_version": "0.23.0+1045.gbe9aadc06"
+        },
+        "nativeContactCount": 1,
+        "evaluatedStructureIndices": [
+          0
+        ],
+        "candidateSourceAtoms": [
+          1
+        ],
+        "observedFootprint": [
+          1
+        ]
+      },
+      {
+        "sourceStructureIndex": 1,
+        "chemicalStateIndex": 1,
+        "sides": [
+          {
+            "parentIndex": 0,
+            "sourceAtomIndices": [
+              2
+            ],
+            "areaNm2": 0.4019810742733878
+          },
+          {
+            "parentIndex": 1,
+            "sourceAtomIndices": [
+              3
+            ],
+            "areaNm2": 0.5091500673856637
+          }
+        ],
+        "probeRadiusNm": 0.14,
+        "spherePoints": 240,
+        "ownerRecord": {
+          "owner": "BindingMT",
+          "id": "139c61e5-e216-49ab-9694-568c4acc531b",
+          "generation": "763d44fa66fee579e87b233615348730e0c7ee1716247585db67a7a120ec4ffc"
+        },
+        "producer": {
+          "bindingmt_version": "0.1.0+68.gb2bf853",
+          "molsysmt_version": "0.23.0+1045.gbe9aadc06"
+        },
+        "nativeContactCount": 1,
+        "evaluatedStructureIndices": [
+          1
+        ],
+        "candidateSourceAtoms": [
+          2
+        ],
+        "observedFootprint": [
+          2
+        ]
+      },
+      {
+        "sourceStructureIndex": 2,
+        "chemicalStateIndex": 1,
+        "sides": [
+          {
+            "parentIndex": 0,
+            "sourceAtomIndices": [
+              2
+            ],
+            "areaNm2": 0.0
+          },
+          {
+            "parentIndex": 1,
+            "sourceAtomIndices": [
+              3
+            ],
+            "areaNm2": 0.0
+          }
+        ],
+        "probeRadiusNm": 0.14,
+        "spherePoints": 240,
+        "ownerRecord": {
+          "owner": "BindingMT",
+          "id": "ce57095a-0e56-4962-8b6f-6e3e1f5b055a",
+          "generation": "41a83d04fb2d0f22e51d04dee9f19fbe7e4cafbab00035e7634dd45f2452a235"
+        },
+        "producer": {
+          "bindingmt_version": "0.1.0+68.gb2bf853",
+          "molsysmt_version": "0.23.0+1045.gbe9aadc06"
+        },
+        "nativeContactCount": 0,
+        "evaluatedStructureIndices": [
+          2
+        ],
+        "candidateSourceAtoms": [
+          2
+        ],
+        "observedFootprint": []
+      }
+    ],
+    "inputDigest": "f2642a9a26898e27ae9c662095be86f0ae251d3bc7398809fc3e944258626711",
+    "generatorSourceDigest": "aa8e55e066e40d8b4646af985db96532516ad137c7d1948dd7b1f6e58018d48f",
+    "note": "Each fresh BindingMT result carries its own record identity and content hash."
+  },
+  "assets": {
+    "version": "0.0.0",
+    "manifestSha256": "4e6f8a8880dc544ccc028a1d09633fffc71cb6b0ff5741bc34e0436419c5dc20",
+    "publicEntrySha256": "d0812fcb91f77887f52a1bbeb56fe85c57b9bfa490b9e62b1f7868c7f39a6027"
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "4e6f8a8880dc544ccc028a1d09633fffc71cb6b0ff5741bc34e0436419c5dc20",
+      "checks": {
+        "observed_contact_and_native_surface_are_distinct_and_exact": true,
+        "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+        "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+        "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+        "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+        "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+        "actual_save_retains_complete_surface_record_in_the_file": true,
+        "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+        "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+        "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+        "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true
+      },
+      "errors": [],
+      "zeroSnapshotSha256": "47c8a963dfd499abcdeb505ff4667447f4f30e29fd4512c69ae5a0cfe4426636",
+      "zeroFigureSha256": "3169969a9cb16d055495d50e7567ecb23ae44264e9cc58453211c5c570c6febe",
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 4949,
+        "sampledPeakProcessFamilyRssKiB": 1197152,
+        "sampledPeakAccountedMemoryKiB": 715026,
+        "maxProcessesUsingRssFallback": 2,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 5190238
+      }
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "interface-surface-example",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "4e6f8a8880dc544ccc028a1d09633fffc71cb6b0ff5741bc34e0436419c5dc20",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "observed_contact_and_native_surface_are_distinct_and_exact": true,
+        "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+        "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+        "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+        "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+        "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+        "actual_save_retains_complete_surface_record_in_the_file": true,
+        "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+        "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+        "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+        "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "zeroSnapshotSha256": "47c8a963dfd499abcdeb505ff4667447f4f30e29fd4512c69ae5a0cfe4426636",
+      "zeroFigureSha256": "4629aad0e7534ec021b47ce6c0b0988e16fde5dfc29db7d701181ebd5af3025b",
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11581,
+        "sampledPeakProcessFamilyRssKiB": 993200,
+        "sampledPeakAccountedMemoryKiB": 720380,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 6462393
+      }
+    }
+  },
+  "focusedRegressions": {
+    "existingAtomLayerAndSnapshotTests": 8,
+    "bindingmtProviderAndBuiltPublicModuleTests": 3,
+    "chromiumExistingScientificLayerControls": 11,
+    "existingScientificLayerManifestSha256": "61b2edcc4b17a86601afbb5edec67d06cfee1cd3f55d9149e779cebfd902f180",
+    "formatAndDocs": "Checked separately against the final source."
+  },
+  "resources": {
+    "nativeGenerator": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 2696,
+      "sampledPeakProcessFamilyRssKiB": 201396,
+      "sampledPeakAccountedMemoryKiB": 162266,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 2054654
+    },
+    "focusedBuildAndContract": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 12122,
+      "sampledPeakProcessFamilyRssKiB": 458352,
+      "sampledPeakAccountedMemoryKiB": 365031,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 3380946
+    },
+    "browserChildCgroup": {
+      "cpuMax": "100000 100000",
+      "memoryMaxBytes": 1572864000,
+      "pidsMax": 128
+    },
+    "browserUnitRuntimeMaxSec": 75
+  },
+  "fullValidation": {
+    "status": "deferred",
+    "reason": "The Ixtlilton operator has yet to confirm the requested shared heavy-work turn.",
+    "turnRequest": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-11642",
+    "scope": [
+      "npm run check",
+      "npm run pack:check",
+      "npm run pack:conda:check",
+      "npm run test:provider",
+      "npm run test:interactions",
+      "npm run test:browser"
+    ]
+  },
+  "remainingAcceptance": [
+    "Full suite and package validation in the confirmed manual turn",
+    "Broader real-complex and physical projection surface profiles",
+    "Production host and independent researcher receiving"
+  ]
+}

@@ -153,6 +153,8 @@ function roleLabel(role: string): string {
   const labels: Record<string, string> = {
     ligand_atom: "Ligand atom",
     receptor_atom: "Receptor atom",
+    region_atom: "Region atom",
+    partner_atom: "Partner atom",
     donor: "Donor",
     hydrogen: "Hydrogen",
     acceptor: "Acceptor",

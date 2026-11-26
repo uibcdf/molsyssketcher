@@ -132,6 +132,13 @@ in Chromium and Qt. Send the captured ligand fragments through
 `python -m devtools.check_svg_chemistry <drawings.json> --ligand-contact`.
 [Public ligand contact profile](PUBLIC_LIGAND_CONTACT_PROFILE.md)
 
+The BindingMT surface selector is
+`devtools/molsysmt_adapter/tests/test_interface_surface.py` through
+pytest-receptor. It uses the pinned four-ion input from the sibling BindingMT
+checkout. `devtools/receive-interface-surface.mjs` receives the calibrated
+views, zero, wrong-frame refusal, file Open and complete figure.
+[Interface surface profile](INTERFACE_SURFACE_PROFILE.md)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

@@ -8,16 +8,30 @@ import {
   getInteractionPageStatus,
 } from "./interaction-page.js";
 import { snapshotJson } from "./json.js";
+import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
   scene: InteractionDiagramScene,
   pick: InteractionDiagramPick,
+  atomLayers?: InteractionAtomLayers | null,
 ): string {
   const parent = (index: number) =>
     scene.document.parents.find((p) => p.parentIndex === index)!.label;
-  if (pick.kind === "molecular")
-    return `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+  if (pick.kind === "molecular") {
+    const label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+    if (pick.molecular.kind !== "atom") return label;
+    const layer = atomLayers?.layers.find(
+      ({ parentIndex }) => parentIndex === pick.parentIndex,
+    )?.layer;
+    const row = layer?.atoms.find(
+      ({ atomId }) => atomId === pick.molecular.semanticId,
+    );
+    if (!layer || !row) return label;
+    return row.status === "present"
+      ? `${label}, ${layer.label} ${row.formattedValue} ${layer.quantity.unit}`
+      : `${label}, ${layer.label} unavailable. ${row.reason}`;
+  }
   if (pick.kind === "parent-summary") {
     const document = scene.document.parents.find(
       (p) => p.parentIndex === pick.parentIndex,

@@ -21,7 +21,10 @@ import {
   showInteractionAtomLayers,
 } from "./interaction-svg.js";
 import { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
-import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+import type {
+  InteractionAtomLayers,
+  InteractionSurfaceEvidence,
+} from "./interaction-atom-layers.js";
 import { requireInteractionSiblingFrame } from "./interaction-comparison.js";
 import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
@@ -474,6 +477,7 @@ export class InteractionSvgView {
       input === null ? null : prepareInteractionAtomLayers(input, document);
     showInteractionAtomLayers(this.#svg, scene, layers);
     this.#atomLayers = layers;
+    this.#syncAccessibility();
   }
   #relayout(
     pins: readonly InteractionDiagramPin[],
@@ -526,6 +530,12 @@ export class InteractionSvgView {
         "Accept a diagram before inspecting it.",
       );
     return inspectInteractionDiagram(this.#accepted.scene);
+  }
+  /** Inspect the exact active BindingMT surface record when present. */
+  inspectSurface(): InteractionSurfaceEvidence | null {
+    return this.#atomLayers?.schemaVersion === 2
+      ? this.#atomLayers.surface
+      : null;
   }
   exportSvg(): string {
     if (this.#disposed)
@@ -692,8 +702,11 @@ export class InteractionSvgView {
     const focused = this.#focus && inspectDiagramTarget(scene, this.#focus);
     setSvgKeyboardTarget(
       this.#svg!,
-      focused ? describeInteractionTarget(scene, focused) : null,
-      this.#selection && describeInteractionTarget(scene, this.#selection),
+      focused
+        ? describeInteractionTarget(scene, focused, this.#atomLayers)
+        : null,
+      this.#selection &&
+        describeInteractionTarget(scene, this.#selection, this.#atomLayers),
     );
   }
   #wire(svg: SVGSVGElement, attach: boolean): void {

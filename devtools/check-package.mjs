@@ -112,6 +112,7 @@ const {prepareInteractionDiagramSnapshot,inspectInteractionDiagram,getInteractio
 assert.equal(typeof InteractionSvgView.prototype.replaceFrame, 'function');
 assert.equal(typeof InteractionSvgView.prototype.invalidate, 'function');
 assert.equal(typeof InteractionSvgView.prototype.exportFigureSvg, 'function');
+assert.equal(typeof InteractionSvgView.prototype.inspectSurface, 'function');
 const {mapViewerSelectionToInteractionRoles}=await import('@uibcdf/molsyssketcher');
 const diagramDocument=prepareInteractionDiagram(${JSON.stringify(diagramInput)});
 const numericalPage=diagramDocument.page;
@@ -191,6 +192,16 @@ savedDiagram.presentation.collapsedParents.push(1);
 diagramView.setFilter({occurrenceIndices:[]},1);
 const participantLayers: InteractionAtomLayers | null = diagramView.state.atomLayers;
 diagramView.setAtomLayers(participantLayers,1);
+const burial = diagramView.inspectSurface();
+if (burial) {
+  const probe: number = burial.probeRadiusNm;
+  void probe;
+  const [side] = burial.sides;
+  if (side) {
+    // @ts-expect-error Each received source side remains immutable.
+    side.sourceAtomIndices.push(0);
+  }
+}
 const cause: InteractionInvalidation = {kind:"edit", parentIndex:0, instanceId:"typed-diagram", sceneGeneration:1};
 const historical: HistoricalInteractionView = diagramView.invalidate(cause);
 void historical.inspection;

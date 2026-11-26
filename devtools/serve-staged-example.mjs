@@ -27,6 +27,7 @@ if (
     "molecular-reading-example",
     "molecular-import-example",
     "ligand-contact-example",
+    "interface-surface-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256

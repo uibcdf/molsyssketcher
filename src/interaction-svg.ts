@@ -528,6 +528,22 @@ export function renderInteractionFigure(
     y += 21;
     line(text, 24, y, 13);
   }
+  if (atomLayers?.schemaVersion === 2) {
+    const { surface } = atomLayers;
+    const lines = [
+      "BindingMT · Shrake–Rupley surface calculation",
+      `Probe ${surface.probeRadiusNm} nm · ${surface.spherePoints} sphere points · supplied atom inventory`,
+      ...surface.sides.map(
+        ({ parentIndex, areaNm2 }) =>
+          `${scene.document.parents[parentIndex]!.label} · ${areaNm2.toPrecision(6)} nm²`,
+      ),
+    ];
+    for (const text of lines) {
+      y += 21;
+      line(text, 24, y, 13);
+    }
+    details.push(...lines);
+  }
   const layer = atomLayers?.layers[0]?.layer;
   if (layer) {
     y += 27;

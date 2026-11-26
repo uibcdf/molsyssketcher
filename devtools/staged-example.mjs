@@ -91,6 +91,7 @@ export function stageExample(
       "molecular-reading-example",
       "molecular-import-example",
       "ligand-contact-example",
+      "interface-surface-example",
     ].includes(kind)
   )
     throw Error("Unsupported example profile.");

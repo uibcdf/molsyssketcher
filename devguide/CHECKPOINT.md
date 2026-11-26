@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 24 done, 31 partial and 14 todo**. I3.1 receives
+The ledger has **69 microsteps: 25 done, 31 partial and 13 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -185,7 +185,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.3.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -201,6 +201,24 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## BindingMT interface surface receiving — 2026-11-25
+
+[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32) advances
+P0.6, P1.5, P1.8, I1.1, I1.2, I1.6, I3.4, I3.5, I4.3 and P4.2.
+BindingMT retains three isolated/joint MolSysMT surface calculations on its
+four-ion reference. The browser binds the owner record and both participating
+atom layers to the exact page, source frame and associated chemical state.
+Structures 0 and 1 have positive area losses on both sides. Structure 2 keeps
+the same ions and state as structure 1 and has native zero loss on both sides.
+
+I4.3 completes the declared schematic burial profile. Inspection, Open and
+the complete figure preserve the original record. The pinned Molecular View
+retains its own prepared ion and quantity when the diagram changes. The
+[profile](INTERFACE_SURFACE_PROFILE.md) defines the scope and
+[receipt](evidence/interface_surface_20261125.json) records targeted receiving
+and the full validation turn status. Broader scientific and consumer
+qualification remain open.
 
 ## Public 1IEP ligand contact reference — 2026-11-25
 

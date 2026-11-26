@@ -101,7 +101,10 @@ export type {
 } from "./interaction-scene.js";
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
 export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
-export type { InteractionAtomLayers } from "./interaction-atom-layers.js";
+export type {
+  InteractionAtomLayers,
+  InteractionSurfaceEvidence,
+} from "./interaction-atom-layers.js";
 export { compareInteractionDiagrams } from "./interaction-comparison.js";
 export type {
   InteractionComparisonCorrespondence,

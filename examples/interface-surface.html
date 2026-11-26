@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buried solvent-accessible area</title>
+  <style>
+    body {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px;
+      color: #19313c;
+      background: #f0f5f6;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+    main {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    article {
+      min-width: 0;
+      border: 1px solid #a9bfc7;
+      border-radius: 8px;
+      background: white;
+      padding: 12px;
+    }
+    #interface,
+    #molecule {
+      height: 355px;
+    }
+    #surface {
+      min-height: 2.5em;
+    }
+    #controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <h1>Buried solvent-accessible area</h1>
+  <p>
+    BindingMT’s four-ion reference compares isolated and joint surfaces for each
+    pair.
+  </p>
+  <label
+    >Structure
+    <select id="frame"></select
+  ></label>
+  <p id="status" role="status"></p>
+  <main>
+    <article>
+      <h2>Interaction View</h2>
+      <div id="interface"></div>
+      <p id="surface"></p>
+    </article>
+    <article>
+      <h2 id="molecule-title">Pinned Molecular View</h2>
+      <div id="molecule"></div>
+      <button id="pin">Pin current region ion</button>
+      <p id="ion" role="status"></p>
+    </article>
+  </main>
+  <p id="controls">
+    <button id="save">Save diagram</button>
+    <button id="figure">Download complete SVG</button>
+    <label
+      >Open saved diagram
+      <input id="open" type="file" accept=".json,application/json"
+    /></label>
+  </p>
+  <script type="module" src="./app.mjs"></script>
+</html>

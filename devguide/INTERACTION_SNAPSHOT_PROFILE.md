@@ -72,6 +72,12 @@ records are retained as data; JSON formatting of the enclosing file is host-owne
 The existing depth/node/text, native-page, diagram, pin and detail limits apply.
 The gallery's file picker additionally caps a file at 8 MiB before reading it.
 
+Version 4 also carries the explicitly versioned BindingMT surface layer.
+New files use atom-layer schema 2 for this profile. The prior nested schema
+remains readable. The surface envelope binds the original owner record and
+both prepared participants to the same source frame and chemical state.
+[Surface profile](INTERFACE_SURFACE_PROFILE.md)
+
 ## Atomic replacement and lifetime
 
 A snapshot reopens through the existing one-running/newest-queued `replace`
