@@ -180,9 +180,18 @@ if __name__ == "__main__":
     profile.add_argument(
         "--figure", action="store_true", help="receive complete scientific SVG figures"
     )
+    profile.add_argument(
+        "--ligand-contact", action="store_true", help="receive the 1IEP contact ligand fragment"
+    )
     args = parser.parse_args()
     if args.figure:
         verify_selection(args.drawings, {"bts-complete-figure", "sdf-complete-figure"})
+    elif args.ligand_contact:
+        verify_selection(
+            args.drawings,
+            {f"1iep-page-{offset}" for offset in (0, 3, 6, 9)}
+            | {"1iep-evaluated-empty", "1iep-reopened", "1iep-complete-figure"},
+        )
     else:
         verifier = (
             verify_import if args.import_controls else verify_reading if args.reading else verify

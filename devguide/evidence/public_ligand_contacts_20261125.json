@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/31",
+  "base": "2288d863878e17b11b90a3f136f62ec63a44dabd",
+  "scope": "Prepared public 1IEP STI/receptor pair, native geometry, independent physical-distance checks, exact paged reference and shared Chromium/Qt presentation",
+  "plan": {
+    "advanced": [
+      "P0.6",
+      "P1.5",
+      "P1.8",
+      "I1.1",
+      "I1.2",
+      "I1.6",
+      "I2.1",
+      "I3.5",
+      "I5.1",
+      "P4.2"
+    ],
+    "completedThisBatch": [
+      "I2.1"
+    ],
+    "newPartial": [
+      "I5.1"
+    ],
+    "done": 24,
+    "partial": 31,
+    "todo": 14
+  },
+  "source": {
+    "id": "1IEP",
+    "ligandId": "STI",
+    "frame": 0,
+    "files": {
+      "ligand": {
+        "file": "1iep_ligand.sdf",
+        "sha256": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38"
+      },
+      "receptor": {
+        "file": "1iep_receptorH.pdb",
+        "sha256": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7"
+      }
+    },
+    "preparation": "Externally prepared and coordinate-aligned reference pair retained by BindingMT",
+    "sourceAxis": "Original SD atom indices followed by original PDB atom indices offset by 69",
+    "bindingmtCommit": "242d5e33f5bbb82f45a28460800f8d26d4b408f0"
+  },
+  "scientific": {
+    "nativeMethod": "molsysmt.structure.get_contacts",
+    "coordinateUnit": "nm",
+    "selectedLigandAtoms": 37,
+    "selectedReceptorAtoms": 2229,
+    "sourceAtoms": 4481,
+    "ligandBonds": 41,
+    "pbc": false,
+    "cases": [
+      {
+        "cutoffNm": 0.32,
+        "evaluatedFrames": [
+          0
+        ],
+        "nativeContactCount": 10,
+        "offsets": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "distancesNm": [
+          0.28992702530119513,
+          0.300861396659658,
+          0.2883188686159826,
+          0.31295913471250547,
+          0.2995905706126277,
+          0.31617379714328,
+          0.26684995784147986,
+          0.31898749191778697,
+          0.302674313412949,
+          0.290070353535138
+        ]
+      },
+      {
+        "cutoffNm": 0.2,
+        "evaluatedFrames": [
+          0
+        ],
+        "nativeContactCount": 0,
+        "offsets": [
+          0
+        ],
+        "distancesNm": []
+      }
+    ],
+    "nativeFocusedPasses": 4,
+    "inputRegenerationByteIdentical": true
+  },
+  "tools": {
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "rdkitBuild": "Linux|7.0.0-1019-azure|UNIX|GNU|64-bit",
+    "molsysmtSourceCommit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytest-receptor": "1.2.3+6.g4687c72"
+  },
+  "assets": {
+    "profile": "ligand-contact-example",
+    "module": "assets/share/molsyssketcher/dist/index.js",
+    "manifestSha256": "5262919268e3edef4b48b9db2f2da656ba117c3dc62e2ed2b888ee8495ffcca2",
+    "publicEntrypointSha256": "d0812fcb91f77887f52a1bbeb56fe85c57b9bfa490b9e62b1f7868c7f39a6027",
+    "nativeFixtureSha256": "5d23f7c5e3be259582a2c79d20ed5a0b266de0fe57eff88a2a231c3f1245b3be",
+    "generatorSha256": "4f55bee775c052e8dbd27cd63f29eba191b9aca0ccfb8482958ac4bd32d77586",
+    "receivingSelectorSha256": "5fd32deb3cfbb1ff410ded91a1e324605795f0de2502a62bebf941db93008d61"
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "5262919268e3edef4b48b9db2f2da656ba117c3dc62e2ed2b888ee8495ffcca2",
+      "checks": {
+        "public_prepared_ligand_and_exact_receptor_summary_only": true,
+        "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+        "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+        "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+        "snapshot_retains_source_pins_filter_and_quantity_records": true,
+        "rapid_page_buttons_admit_one_adjacent_window": true,
+        "next_page_3_keeps_native_query": true,
+        "next_page_6_keeps_native_query": true,
+        "next_page_9_keeps_native_query": true,
+        "last_page_and_previous_follow_exact_offsets": true,
+        "previous_page_restores_original_native_occurrences": true,
+        "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+        "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+        "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+        "show_all_restores_the_page_without_recalculating_contacts": true,
+        "diagram_disposal_keeps_the_independent_molecular_view": true
+      },
+      "errors": [],
+      "savedFilteredDiagramSha256": "2f03ce2210472876f7258819e1c70498634899dcd1893f81389994e017ae9280",
+      "completeFigureSha256": "043574318a83703948538c04d087c32413dfad64aabc6eaed3156e2d2b61e7c1",
+      "drawingsSha256": "06d4269e35099a63b59f1ad0506d4667f7ac44459cdb5caf3bb4bec07e4f3943",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "1iep-page-0",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-complete-figure",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-3",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-6",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-9",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-evaluated-empty",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-reopened",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        }
+      ]
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "ligand-contact-example",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "5262919268e3edef4b48b9db2f2da656ba117c3dc62e2ed2b888ee8495ffcca2",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "public_prepared_ligand_and_exact_receptor_summary_only": true,
+        "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+        "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+        "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+        "snapshot_retains_source_pins_filter_and_quantity_records": true,
+        "rapid_page_buttons_admit_one_adjacent_window": true,
+        "next_page_3_keeps_native_query": true,
+        "next_page_6_keeps_native_query": true,
+        "next_page_9_keeps_native_query": true,
+        "last_page_and_previous_follow_exact_offsets": true,
+        "previous_page_restores_original_native_occurrences": true,
+        "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+        "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+        "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+        "show_all_restores_the_page_without_recalculating_contacts": true,
+        "diagram_disposal_keeps_the_independent_molecular_view": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "savedFilteredDiagramSha256": "2f03ce2210472876f7258819e1c70498634899dcd1893f81389994e017ae9280",
+      "completeFigureSha256": "e7ed90fcc80629e729a28349f2aa4274d0402d382702fda68d2037fde614a8c6",
+      "drawingsSha256": "faf5b28af29cb26bac14b132ae14696973b309ca78fd099c91b5844bd51a4659",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "1iep-page-0",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-complete-figure",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-3",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-6",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-page-9",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-evaluated-empty",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        },
+        {
+          "id": "1iep-reopened",
+          "bonds": 41,
+          "isomericSmiles": "Cc1ccc(NC(=O)c2ccc(CN3CC[NH+](C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1"
+        }
+      ]
+    }
+  },
+  "regressions": {
+    "check": {
+      "command": "npm run check",
+      "exitCode": 0,
+      "passingTestCounts": [
+        107,
+        6
+      ]
+    },
+    "npmPack": {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 61
+    },
+    "condaAssetLayout": {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 61
+    },
+    "rdkitProvider": {
+      "command": "npm run test:provider",
+      "exitCode": 0,
+      "passingTestCounts": [
+        59
+      ]
+    },
+    "rdkitCorpus": {
+      "command": "npm run corpus:check",
+      "exitCode": 0
+    },
+    "molsysmt": {
+      "command": "npm run test:interactions",
+      "exitCode": 0,
+      "passingTestCounts": [
+        49
+      ],
+      "warnings": [
+        "LegacyH5MSMWarning from the separate historical 1BRS fixture"
+      ]
+    },
+    "browser": {
+      "command": "npm run test:browser",
+      "exitCode": 0,
+      "passingTestCounts": [
+        48
+      ]
+    },
+    "ruff": {
+      "command": "Ruff source and format checks",
+      "exitCode": 0
+    }
+  },
+  "resources": {
+    "affinity": "One CPU and single-threaded numerical libraries",
+    "sampledMemoryEnvelopeKiB": 1572864,
+    "ownedScratchEnvelopeBytes": 268435456,
+    "hostMemoryReserveKiB": 16777216,
+    "inputVerification": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 10075,
+      "sampledPeakProcessFamilyRssKiB": 314540,
+      "sampledPeakAccountedMemoryKiB": 267786,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 2,
+      "sampledPeakScratchBytes": 9284021
+    },
+    "hostAndDrawingReceiving": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 20919,
+      "sampledPeakProcessFamilyRssKiB": 1286684,
+      "sampledPeakAccountedMemoryKiB": 1004036,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 13,
+      "sampledPeakScratchBytes": 20642842
+    },
+    "regressions": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 177704,
+      "sampledPeakProcessFamilyRssKiB": 2143068,
+      "sampledPeakAccountedMemoryKiB": 1084495,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 23,
+      "sampledPeakScratchBytes": 17493455
+    },
+    "protectionLimit": "Polling accounts for PSS or RSS fallback. The bounded manual run had no hard cgroup allocation."
+  },
+  "remainingAcceptance": [
+    "Chemically classified observations in broader public complexes",
+    "Owner-prepared receptor fragment chemistry",
+    "Independent scientific and researcher review",
+    "Production host adoption and public artifact qualification"
+  ]
+}

@@ -1,0 +1,417 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { receiveBrowserExample } from "./browser-example.mjs";
+import { receiveQtExample } from "./qt-example.mjs";
+import { captureMolecularDrawing } from "./svg-drawing.mjs";
+
+const [mode, site, output, sabueso] = process.argv.slice(2);
+const kind = "ligand-contact-example";
+if (!["chromium", "qt"].includes(mode) || !site || !output)
+  throw Error(
+    "Supply chromium or qt, the staged site, a new evidence directory and a Qt checkout when applicable.",
+  );
+const fixture = JSON.parse(readFileSync(join(site, "inputs.json")));
+
+async function receive({ page, output, check }, send) {
+  const drawings = [];
+  await page.waitForFunction(() => !!window.ligandContacts);
+  async function capture(id, selector = "#diagram") {
+    const { result, exceptionDetails } = await send("Runtime.evaluate", {
+      expression: `(() => {
+        const {scene, document: diagram} = ligandContacts.view.state.accepted;
+        const fragment = scene.fragments.find(({parentIndex}) => parentIndex === 0);
+        const root = document.querySelector(${JSON.stringify(selector)} + ' svg[data-parent-index="0"]');
+        return (${captureMolecularDrawing.toString()})(fragment.scene, root, diagram.parents[0].molecule, ${JSON.stringify(fixture.ligandSmiles)}, ${JSON.stringify(id)});
+      })()`,
+      returnByValue: true,
+    });
+    if (exceptionDetails)
+      throw Error("Could not receive the native ligand SVG.");
+    drawings.push(result.value);
+  }
+  async function click(point) {
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...point });
+    await send("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      button: "left",
+      buttons: 1,
+      clickCount: 1,
+      ...point,
+    });
+    await send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      ...point,
+    });
+  }
+  async function control(selector) {
+    await click(
+      await page.evaluate((selector) => {
+        const node = document.querySelector(selector);
+        node.scrollIntoView({ block: "center" });
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      }, selector),
+    );
+  }
+  const waitPage = (id) =>
+    page.waitForFunction(
+      (id) => ligandContacts.view.state.accepted?.document.id === id,
+      id,
+    );
+  async function chooseFile(name, bytes) {
+    const path = resolve(output, name);
+    writeFileSync(path, bytes);
+    const { root } = await send("DOM.getDocument");
+    const { nodeId } = await send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "#open",
+    });
+    await send("DOM.setFileInputFiles", { nodeId, files: [path] });
+  }
+  const lastDownload = () =>
+    page.evaluate(async () => {
+      const { name, type, text } = window.ligandDownloads.at(-1);
+      return { name, type, text: await text };
+    });
+  await page.evaluate(() => {
+    window.ligandDownloads = [];
+    const createUrl = URL.createObjectURL;
+    URL.createObjectURL = (blob) => {
+      const url = createUrl.call(URL, blob);
+      window.ligandDownloads.push({ url, text: blob.text(), type: blob.type });
+      return url;
+    };
+    HTMLAnchorElement.prototype.click = function () {
+      window.ligandDownloads.find(({ url }) => url === this.href).name =
+        this.download;
+    };
+  });
+
+  const precise = await page.evaluate(async () => {
+    const { view } = ligandContacts;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const mount = document.createElement("section");
+    mount.style.height = "220px";
+    document.body.append(mount);
+    const molecule = api.createMolecularSvgView(mount, {
+      instanceId: "1iep-molecular-peer",
+    });
+    const base = await molecule.replace(
+      view.state.accepted.document.parents[0].molecule,
+    );
+    if (base.status !== "accepted") return false;
+    const report = view.inspect();
+    window.molecularPeer = { molecule, base: base.accepted };
+    return (
+      report.pagination.total === 10 &&
+      report.observations.length === 3 &&
+      report.quantities.measureUnits.distance === "nm" &&
+      report.producer.molsysmt &&
+      document.querySelectorAll("#diagram svg[data-parent-index]").length ===
+        1 &&
+      document.querySelectorAll(
+        '#diagram [data-parent-detail="source-summary"]',
+      ).length === 2 &&
+      report.parameters.classification === "geometric-proximity" &&
+      report.parameters.reference.id === "1IEP" &&
+      document.querySelector("#previous").disabled
+    );
+  });
+  check(
+    "public_prepared_ligand_and_exact_receptor_summary_only",
+    precise === true,
+  );
+  await capture("1iep-page-0");
+  const target = await page.evaluate(() => {
+    const { view } = ligandContacts;
+    const root = document.querySelector("#diagram > svg");
+    root.scrollIntoView({ block: "center" });
+    const incidence = view.state.accepted.scene.incidences.find(
+      ({ member }) => member.role === "receptor_atom",
+    );
+    const { x, y } = new DOMPoint(
+      incidence.row.x + incidence.row.width / 2,
+      incidence.row.y + incidence.row.height / 2,
+    ).matrixTransform(root.getScreenCTM());
+    const atom = incidence.member.atoms[0];
+    return {
+      x,
+      y,
+      occurrenceIndex: incidence.member.occurrenceIndex,
+      sourceIndex: atom.sourceIndex,
+      atomId: atom.atomId,
+    };
+  });
+  await click({ x: target.x, y: target.y });
+  check(
+    "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance",
+    await page.evaluate((expected) => {
+      const { view } = ligandContacts;
+      const pick = view.state.selection;
+      const text = document.querySelector("#selection").textContent;
+      return (
+        pick?.member?.role === "receptor_atom" &&
+        pick.member.occurrenceIndex === expected.occurrenceIndex &&
+        pick.member.atoms[0].sourceIndex === expected.sourceIndex &&
+        text.includes(expected.atomId) &&
+        text.includes(`source index ${expected.sourceIndex}`) &&
+        text.includes(" nm") &&
+        !document.querySelector("#keep-contact").disabled
+      );
+    }, target),
+  );
+  await control("#keep-contact");
+  check(
+    "selected_contact_filters_whole_occurrence_and_preserves_native_scope",
+    await page.evaluate(() => {
+      const report = ligandContacts.view.inspect();
+      return (
+        report.display.visibleCount === 1 &&
+        report.display.retainedCount === 3 &&
+        report.pagination.total === 10 &&
+        document.querySelector("#status").textContent.includes("1 shown")
+      );
+    }),
+  );
+  await control("#figure");
+  const figure = await lastDownload();
+  writeFileSync(join(output, "1iep-contacts.svg"), figure.text);
+  check(
+    "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count",
+    figure.type === "image/svg+xml" &&
+      (await page.evaluate((text) => {
+        const figure = new DOMParser().parseFromString(
+          text,
+          "image/svg+xml",
+        ).documentElement;
+        const captions = figure.querySelector(
+          "[data-layer=figure-legend]",
+        ).textContent;
+        const mount = document.createElement("section");
+        mount.id = "figure-probe";
+        document.body.append(mount);
+        mount.append(document.importNode(figure, true));
+        return (
+          captions.includes("Cutoff 0.32 nm") &&
+          captions.includes("geometric proximity") &&
+          captions.includes("Geometric contact") &&
+          captions.includes("1 shown of 3 retained") &&
+          captions.includes("10 in native query") &&
+          !figure.querySelector("[tabindex], [data-selection-target]")
+        );
+      }, figure.text)),
+  );
+  await capture("1iep-complete-figure", "#figure-probe");
+  await page.evaluate(() => document.querySelector("#figure-probe").remove());
+  await control("#save");
+  const filtered = await lastDownload();
+  const snapshot = JSON.parse(filtered.text);
+  check(
+    "snapshot_retains_source_pins_filter_and_quantity_records",
+    filtered.name === "1iep.interactions.json" &&
+      snapshot.schemaVersion === 3 &&
+      snapshot.filter.occurrenceIndices.join() ===
+        String(target.occurrenceIndex) &&
+      snapshot.document.page.native.quantityRecords.distance !== undefined,
+  );
+
+  const { pages } = fixture.cases[0];
+  const originalGeneration = await page.evaluate(
+    () => ligandContacts.view.state.accepted.documentGeneration,
+  );
+  check(
+    "rapid_page_buttons_admit_one_adjacent_window",
+    await page.evaluate(() => {
+      const { view } = ligandContacts;
+      const button = document.querySelector("#next");
+      button.click();
+      const locked =
+        button.disabled && view.state.operation.status === "pending";
+      button.click();
+      return locked;
+    }),
+  );
+  await waitPage(pages[1].id);
+  await control("#previous");
+  await waitPage(pages[0].id);
+  for (const [index, next] of pages.slice(1).entries()) {
+    await control("#next");
+    await waitPage(next.id);
+    await capture(`1iep-page-${3 * (index + 1)}`);
+    check(
+      `next_page_${3 * (index + 1)}_keeps_native_query`,
+      await page.evaluate(
+        ({ id, occurrences }) => {
+          const { view } = ligandContacts;
+          const report = view.inspect();
+          return (
+            report.pagination.total === 10 &&
+            report.display.visibleCount === occurrences.length &&
+            report.documentId === id &&
+            report.observations
+              .map(({ occurrenceIndex }) => occurrenceIndex)
+              .join() === occurrences.join() &&
+            molecularPeer.molecule.state.accepted === molecularPeer.base
+          );
+        },
+        {
+          id: next.id,
+          occurrences: next.input.page.native.page.occurrence_indices,
+        },
+      ),
+    );
+  }
+  check(
+    "last_page_and_previous_follow_exact_offsets",
+    await page.evaluate(() => {
+      const { view } = ligandContacts;
+      return (
+        document.querySelector("#next").disabled &&
+        !document.querySelector("#previous").disabled &&
+        view.inspect().pagination.offset === 9 &&
+        view.inspect().partial
+      );
+    }),
+  );
+  await control("#previous");
+  await waitPage(pages[2].id);
+  check(
+    "previous_page_restores_original_native_occurrences",
+    await page.evaluate(
+      () =>
+        ligandContacts.view
+          .inspect()
+          .observations.map(({ occurrenceIndex }) => occurrenceIndex)
+          .join() === "6,7,8",
+    ),
+  );
+
+  await page.evaluate(() => {
+    const selector = document.querySelector("#scope");
+    selector.value = "0.2";
+    selector.dispatchEvent(new Event("change"));
+  });
+  await waitPage(fixture.cases[1].pages[0].id);
+  check(
+    "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff",
+    await page.evaluate(() => {
+      const { view } = ligandContacts;
+      return (
+        view.inspect().pagination.status === "evaluated-empty" &&
+        view.inspect().pagination.total === 0 &&
+        view.state.accepted.scene.fragments.length === 1 &&
+        view.state.accepted.scene.fragments[0].scene.atoms.length === 37 &&
+        document
+          .querySelector("#status")
+          .textContent.includes("Evaluated without contacts") &&
+        document.querySelector("#previous").disabled &&
+        document.querySelector("#next").disabled
+      );
+    }),
+  );
+  await capture("1iep-evaluated-empty");
+  await chooseFile("filtered-1iep.interactions.json", filtered.text);
+  await waitPage(pages[0].id);
+  check(
+    "real_file_picker_reopens_filter_exact_science_and_new_live_generation",
+    await page.evaluate(
+      ({ saved, originalGeneration }) => {
+        const { view } = ligandContacts;
+        window.acceptedInput = {
+          accepted: view.state.accepted,
+          root: document.querySelector("#diagram > svg"),
+        };
+        return (
+          JSON.stringify(view.exportSnapshot()) === saved.trim() &&
+          view.state.accepted.documentGeneration > originalGeneration &&
+          view.state.selection === null &&
+          view.state.viewport.zoom === 1 &&
+          molecularPeer.molecule.state.accepted === molecularPeer.base
+        );
+      },
+      { saved: filtered.text, originalGeneration },
+    ),
+  );
+  await capture("1iep-reopened");
+  const broken = JSON.parse(filtered.text);
+  broken.document.parents[1].summary.atomIds[0] = "foreign-atom";
+  await chooseFile("broken.interactions.json", JSON.stringify(broken));
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent ===
+      "This diagram could not be opened.",
+  );
+  check(
+    "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive",
+    await page.evaluate(async () => {
+      const { view, cases } = ligandContacts;
+      let refused = false;
+      try {
+        await view.replacePage(
+          "next",
+          view.state.accepted.documentGeneration,
+          cases[1].pages[0].input,
+        );
+      } catch (error) {
+        refused = error.code === "invalid-input";
+      }
+      return (
+        refused &&
+        view.state.accepted === window.acceptedInput.accepted &&
+        document.querySelector("#diagram > svg") ===
+          window.acceptedInput.root &&
+        molecularPeer.molecule.state.accepted === molecularPeer.base
+      );
+    }),
+  );
+  await control("#clear-filter");
+  check(
+    "show_all_restores_the_page_without_recalculating_contacts",
+    await page.evaluate(
+      () =>
+        ligandContacts.view.inspect().display.visibleCount === 3 &&
+        ligandContacts.view.inspect().pagination.total === 10,
+    ),
+  );
+  await page.evaluate(() => document.querySelector("h1").scrollIntoView());
+  await page.screenshot({ path: join(output, "ligand-contacts.png") });
+  check(
+    "diagram_disposal_keeps_the_independent_molecular_view",
+    await page.evaluate(() => {
+      ligandContacts.view.dispose();
+      const independent =
+        molecularPeer.molecule.state.accepted === molecularPeer.base &&
+        !document.querySelector("#diagram > svg");
+      molecularPeer.molecule.dispose();
+      return independent;
+    }),
+  );
+  writeFileSync(join(output, "drawings.json"), JSON.stringify(drawings) + "\n");
+}
+
+const receipt =
+  mode === "qt"
+    ? await receiveQtExample({
+        site,
+        output,
+        sabueso,
+        scope: kind,
+        receive: (context) =>
+          receive(context, (method, params) =>
+            context.page.send(method, params),
+          ),
+      })
+    : await receiveBrowserExample({
+        site,
+        output,
+        kind,
+        receive: async (context) => {
+          const cdp = await context.page.context().newCDPSession(context.page);
+          await receive(context, (method, params) => cdp.send(method, params));
+        },
+      });
+console.log(
+  `Received ${Object.keys(receipt.checks).length} public ligand contact checks.`,
+);

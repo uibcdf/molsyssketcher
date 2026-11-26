@@ -10,6 +10,12 @@ HBOND_UNITS = {
     "hda_angle": "radians",
 }
 PROFILES = {
+    "molsysmt.structure.get_contacts": (
+        "distance_cutoff",
+        "paired_heavy_atoms",
+        "molsyssketcher.geometric_contact.paired_heavy_atoms@1",
+        {"distance": "nm"},
+    ),
     "molsysmt.interactions.ionic.get_ionic_interactions": (
         "minimum_distance",
         "native",

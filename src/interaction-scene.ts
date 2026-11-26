@@ -139,6 +139,7 @@ export type InteractionDiagramPick =
     };
 
 const NAMES: Readonly<Record<string, string>> = {
+  geometric_contact: "Geometric contact",
   ionic_contact: "Ionic contact",
   pi_pi: "Pi–pi observation",
   hbond: "Hydrogen bond",
@@ -150,6 +151,8 @@ export function interactionTypeLabel(type: string): string {
 function roleLabel(role: string): string {
   const leg = /^leg_(\d+)_(donor|hydrogen|acceptor)$/.exec(role);
   const labels: Record<string, string> = {
+    ligand_atom: "Ligand atom",
+    receptor_atom: "Receptor atom",
     donor: "Donor",
     hydrogen: "Hydrogen",
     acceptor: "Acceptor",

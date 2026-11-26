@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1IEP ligand contacts</title>
+  <style>
+    body {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 20px;
+      color: #172d36;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0 0 10px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    button,
+    select {
+      font: inherit;
+    }
+    #diagram {
+      min-width: 0;
+      height: 490px;
+      border: 1px solid #aabdc6;
+    }
+    #selection {
+      min-height: 1.5em;
+    }
+    .files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      #diagram {
+        height: 370px;
+      }
+    }
+  </style>
+  <h1>1IEP ligand contacts</h1>
+  <p>
+    Distances between heavy atoms in the prepared STI and receptor reference.
+  </p>
+  <nav aria-label="Native contact pages">
+    <label
+      >Distance cutoff
+      <select id="scope"></select
+    ></label>
+    <button id="previous">Previous</button>
+    <button id="next">Next</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <div id="diagram"></div>
+  <p id="selection" role="status">Select an observation or atom.</p>
+  <div class="files">
+    <button id="keep-contact" disabled>Show selected contact</button>
+    <button id="clear-filter">Show all contacts on this page</button>
+    <button id="save">Save diagram</button>
+    <button id="figure">Download complete SVG</button>
+    <label
+      >Open saved diagram
+      <input id="open" type="file" accept=".json,application/json"
+    /></label>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</html>

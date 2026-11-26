@@ -35,6 +35,7 @@ function svgElements(document: Document) {
 }
 
 const SYMBOLS: Readonly<Record<string, string>> = {
+  geometric_contact: "M-4-3v6m8-6v6m-8-3h8",
   ionic_contact: "M-5 0h4m-2-2v4m4-2h4",
   pi_pi: "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
   hbond: "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
@@ -465,6 +466,9 @@ export function renderInteractionFigure(
       diagram.style.setProperty(key, `${value}px`);
   }
   diagram.removeAttribute("tabindex");
+  diagram.querySelectorAll("[tabindex]").forEach((target) => {
+    target.removeAttribute("tabindex");
+  });
   diagram.setAttribute("aria-hidden", "true");
   const metadata = diagram.querySelector(":scope > metadata")!;
   metadata.textContent = JSON.stringify({
@@ -499,6 +503,21 @@ export function renderInteractionFigure(
     "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
     ...physical,
   ];
+  const parameters: unknown = scene.document.page.native.page.parameters;
+  if (
+    method === "molsysmt.structure.get_contacts" &&
+    parameters &&
+    typeof parameters === "object" &&
+    "profile" in parameters &&
+    parameters.profile === "paired_heavy_atoms" &&
+    "cutoff_nm" in parameters &&
+    typeof parameters.cutoff_nm === "number"
+  )
+    details.splice(
+      2,
+      0,
+      `Cutoff ${parameters.cutoff_nm} nm · paired heavy atoms · geometric proximity`,
+    );
   if (figures.query)
     details.splice(
       2,

@@ -125,6 +125,13 @@ camera and independent native state in Chromium and Qt. The native selector is
 `python -m devtools.check_svg_chemistry <drawings.json> --figure`.
 [Files and figure profile](MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
 
+The 1IEP profile uses `devtools/molsysmt_adapter/tests/test_ligand_contacts.py`
+through pytest-receptor and the fixed local BindingMT reference bytes.
+`devtools/receive-ligand-contact.mjs` receives the native pages and figures
+in Chromium and Qt. Send the captured ligand fragments through
+`python -m devtools.check_svg_chemistry <drawings.json> --ligand-contact`.
+[Public ligand contact profile](PUBLIC_LIGAND_CONTACT_PROFILE.md)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

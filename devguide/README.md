@@ -52,6 +52,7 @@ and remote artifact expiry.
 | [Linked 2D/3D development example](LINKED_VIEW_PROFILE.md) | How does an exact native participant select atoms in a live MolSysViewer model? |
 | [Interaction pagination](INTERACTION_PAGINATION_PROFILE.md) | How do hosts supply neighboring pages and preserve the accepted view on failure? |
 | [Frame investigation](INTERACTION_INVESTIGATION_PROFILE.md) | How do hosts compare native frames, validate source correspondence and preserve history on revision? |
+| [Public ligand contacts](PUBLIC_LIGAND_CONTACT_PROFILE.md) | How are the exact 1IEP source axes, native distances and prepared ligand received? |
 | [Real-interface source summaries](REAL_INTERFACE_PROFILE.md) | How are real native context/roles received without inventing unavailable residue chemistry? |
 | [Interaction inspection](INTERACTION_INSPECTION_PROFILE.md) | How do whole-observation filters retain native science and share reproducible SVG/JSON figure context? |
 | [Interaction navigation](INTERACTION_NAVIGATION_PROFILE.md) | How are camera input, exact source picking and lifecycle shared across both SVG surfaces and received in browser/Qt? |
