@@ -28,6 +28,8 @@ import type {
 } from "./interaction-atom-layers.js";
 import { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
 import type { InteractionPharmacophore } from "./interaction-pharmacophore.js";
+import { inspectNonbondedEnergy } from "./interaction-energy.js";
+import type { InteractionNonbondedEnergy } from "./interaction-energy.js";
 import { requireInteractionSiblingFrame } from "./interaction-comparison.js";
 import { createBrowserTextMeasurer, setSvgKeyboardTarget } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
@@ -546,6 +548,12 @@ export class InteractionSvgView {
   inspectSurface(): InteractionSurfaceEvidence | null {
     return this.#atomLayers?.schemaVersion === 2
       ? this.#atomLayers.surface
+      : null;
+  }
+  /** Inspect the exact retained OpenMM cross-set potential when present. */
+  inspectNonbondedEnergy(): InteractionNonbondedEnergy | null {
+    return this.#accepted
+      ? inspectNonbondedEnergy(this.#accepted.document)
       : null;
   }
   /** Return the retained native feature inventory when present. */

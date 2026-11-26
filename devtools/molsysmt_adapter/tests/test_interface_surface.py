@@ -1,9 +1,11 @@
 """Receive the completed BindingMT quantities and exact built public file contract."""
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 import pyunitwizard as puw
 
@@ -123,3 +125,165 @@ def test_unreviewed_source_is_refused(tmp_path):
     changed.write_bytes(b"unreviewed source")
     with pytest.raises(ValueError, match="frozen BindingMT"):
         generate(changed)
+
+
+@pytest.fixture(scope="module")
+def energetic(received):
+    pytest.importorskip("openmm")
+    selected = generate(include_energy=True)
+    for expected, item in zip(received["cases"], selected["cases"], strict=True):
+        assert item["document"]["parents"] == expected["document"]["parents"]
+        assert item["observedFootprint"] == expected["observedFootprint"]
+    return selected
+
+
+def test_energy_engine_readback_uses_exact_model_axes_and_units(energetic):
+    import molsysmt as msm
+    import openmm as mm
+    from openmm import unit
+
+    standard = []
+    source = msm.h5msm.read(str(SOURCE))
+    for frame, item in enumerate(energetic["cases"]):
+        frame_coordinates = msm.get(source, coordinates=True, structure_indices=[frame])[0]
+        assert item["document"]["page"]["native"]["page"]["total_count"] == int(frame < 2)
+        for name, document in item["energyDocuments"].items():
+            native = document["page"]["native"]
+            page = native["page"]
+            model = page["parameters"]
+            assert page["evaluated_structure_indices"] == [frame]
+            assert page["total_count"] == 1 and page["relation_types"] == ["nonbonded_potential"]
+            assert model["source_structure_index"] == frame
+            assert model["chemical_state_index"] == [0, 1, 1][frame]
+            assert document["parents"] == item["document"]["parents"]
+            left, right = model["source_atom_indices"]
+            assert [left, right] == [[1, 0], [2, 3], [2, 3]][frame]
+            assert native["evaluationScope"]["atom_indices"] == [left]
+            assert native["evaluationScope"]["atom_indices_b"] == [right]
+            assert model["cross_exception"] == name
+            owner_records = json.loads(model["owner_quantity_text"])
+            assert owner_records["coordinates"] == model["coordinate_record"]
+            assert owner_records["energy"] == native["quantityRecords"]["potential_energy"]
+            xml = model["model"]["text"]
+            assert hashlib.sha256(xml.encode()).hexdigest() == model["model"]["sha256"]
+            system = mm.XmlSerializer.deserialize(xml)
+            (force,) = system.getForces()
+            assert force.getName() == "NonbondedForce"
+            assert force.getNonbondedMethod() == mm.NonbondedForce.NoCutoff
+            assert force.getNumExceptions() == int(name == "excluded")
+            if name == "excluded":
+                first, second, charge_product, _, epsilon = force.getExceptionParameters(0)
+                assert {first, second} == {left, right}
+                assert charge_product.value_in_unit(unit.elementary_charge**2) == 0
+                assert epsilon.value_in_unit(unit.kilojoules_per_mole) == 0
+            for index in range(4):
+                charge, _, epsilon = force.getParticleParameters(index)
+                assert charge.value_in_unit(unit.elementary_charge) == int(index == left) - int(
+                    index == right
+                )
+                assert epsilon.value_in_unit(unit.kilojoules_per_mole) == 0
+            coordinates = puw.QuantityRecord.from_dict(owner_records["coordinates"]).to_quantity(
+                field="nonbonded_coordinates", unit="nm", form="pint"
+            )
+            np.testing.assert_array_equal(
+                puw.get_value(coordinates, to_unit="nm"),
+                puw.get_value(frame_coordinates, to_unit="nm"),
+            )
+            context = mm.Context(
+                system, mm.VerletIntegrator(0.001), mm.Platform.getPlatformByName("Reference")
+            )
+            try:
+                context.setPositions(puw.get_value(coordinates, to_unit="nm") * unit.nanometers)
+                total = context.getState(getEnergy=True).getPotentialEnergy()
+            finally:
+                del context
+            record = puw.QuantityRecord.from_dict(owner_records["energy"])
+            saved = record.to_quantity(field="potential_energy", unit="kJ/mol", form="pint")
+            (value,) = puw.get_value(saved, to_unit="kJ/mol")
+            assert value == page["measurements"]["potential_energy"][0]
+            assert value == pytest.approx(total.value_in_unit(unit.kilojoules_per_mole))
+            if name == "excluded":
+                assert value == 0.0
+            else:
+                assert value < 0.0
+                standard.append(value)
+    np.testing.assert_allclose(standard, [-555.7418305775279] * 2 + [-92.623638429588])
+
+
+def test_nonbonded_receives_alternate_energy_policy_and_exact_files(energetic, tmp_path):
+    with puw.context(standard_units=["angstrom", "ps", "kcal/mol", "e", "K", "radians"]):
+        before = puw.configure.report()
+        alternate = generate(include_energy=True)
+        after = puw.configure.report()
+    assert before["standard_units"] == after["standard_units"]
+    assert before["provenance"] == after["provenance"]
+    for first, second in zip(energetic["cases"], alternate["cases"], strict=True):
+        for name, case in first["energyDocuments"].items():
+            new_case = second["energyDocuments"][name]
+            page = case["page"]["native"]["page"]
+            changed = new_case["page"]["native"]["page"]
+            assert (
+                page["measure_units"] == changed["measure_units"] == {"potential_energy": "kJ/mol"}
+            )
+            assert page["participant_atoms"] == changed["participant_atoms"]
+            assert changed["measurements"]["potential_energy"] == pytest.approx(
+                page["measurements"]["potential_energy"]
+            )
+    path = tmp_path / "energy.json"
+    path.write_text(json.dumps([energetic, alternate], allow_nan=False))
+    subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            """
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {
+  buildInteractionDiagramScene, inspectNonbondedEnergy, prepareInteractionDiagramSnapshot,
+} from './dist/index.js';
+const fixtures = JSON.parse(fs.readFileSync(process.argv[1]));
+for (const {cases} of fixtures) for (const row of cases) {
+  assert.equal(inspectNonbondedEnergy(row.document), null);
+  for (const [mode, document] of Object.entries(row.energyDocuments)) {
+    const scene = buildInteractionDiagramScene(document,
+      (text, size) => ({x:0,y:-size,width:text.length*size/2,height:size}),
+      {instanceId:'native-energy', generation:1});
+    const evidence = inspectNonbondedEnergy(scene.document);
+    assert.ok(Object.isFrozen(evidence.sourceAtomIndices));
+    assert.equal(evidence.exclusion, mode);
+    assert.deepEqual(evidence.sourceAtomIndices,
+      document.page.correspondence.atoms.map(({sourceIndex}) => sourceIndex));
+    assert.equal(evidence.unit, 'kJ/mol');
+    assert.equal(scene.topology.observations.length, 1);
+    const file = {schemaVersion: 1, kind:'interaction-diagram-snapshot',
+      coordinateSystem:'nonphysical-drawing-units', routingAlgorithm:scene.routing.algorithm,
+      pins:scene.pins, presentation:scene.presentation, document};
+    assert.deepEqual(prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(file))), file);
+    for (const mutate of [
+      p => p.source_structure_index++,
+      p => p.chemical_state_index++,
+      p => p.source_atom_indices.reverse(),
+      p => p.nonbonded_method = 'PME',
+      p => p.model.sha256 = '',
+      p => p.coordinate_record.manifest.unit = 'angstrom',
+      p => p.owner_quantity_text = '{}',
+    ]) {
+      const broken = structuredClone(file);
+      mutate(broken.document.page.native.page.parameters);
+      assert.throws(() => prepareInteractionDiagramSnapshot(broken), {code:'invalid-input'});
+    }
+    const differentValue = structuredClone(file);
+    differentValue.document.page.native.quantityRecords.potential_energy.values[0] += 1;
+    assert.throws(() => prepareInteractionDiagramSnapshot(differentValue), {code:'invalid-input'});
+  }
+}
+""",
+            str(path),
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )

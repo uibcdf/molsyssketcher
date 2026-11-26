@@ -22,6 +22,7 @@ import {
   getInteractionPageStatus,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
+import { inspectNonbondedEnergy } from "./interaction-energy.js";
 
 const NS = "http://www.w3.org/2000/svg";
 let serial = 0;
@@ -40,6 +41,7 @@ function svgElements(document: Document) {
 
 const SYMBOLS: Readonly<Record<string, string>> = {
   geometric_contact: "M-4-3v6m8-6v6m-8-3h8",
+  nonbonded_potential: "M-5 2h3l2-4 2 4h3",
   ionic_contact: "M-5 0h4m-2-2v4m4-2h4",
   pi_pi: "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
   hbond: "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
@@ -626,6 +628,15 @@ export function renderInteractionFigure(
       2,
       0,
       `Native atom query: ${figures.query.mode.replaceAll("_", " ")} · ${figures.query.atomIndices.length} selected atom indices`,
+    );
+  const energy = inspectNonbondedEnergy(scene.document);
+  if (energy)
+    details.splice(
+      2,
+      0,
+      "MolSysMT · OpenMM Reference · NonbondedForce / NoCutoff",
+      `E(A ∪ B) − E(A) − E(B) · source atoms A ${energy.sourceAtomIndices[0]}, B ${energy.sourceAtomIndices[1]} · state ${energy.chemicalState}`,
+      `Cross-set potential · ${energy.value === 0 ? "0" : energy.value.toPrecision(7)} ${energy.unit} · ${energy.exclusion === "excluded" ? "explicit pair exclusion" : "standard pair terms"}`,
     );
   for (const text of details) {
     y += 21;

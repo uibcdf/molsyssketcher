@@ -8,6 +8,7 @@ import { buildInteractionTopology } from "./interaction-topology.js";
 import type { InteractionPresentationGroup } from "./interaction-topology.js";
 import { snapshotJson } from "./json.js";
 import type { JsonValue, PreparedMolecule } from "./types.js";
+import { inspectNonbondedEnergy } from "./interaction-energy.js";
 
 export interface ChemicalDiagramParent {
   readonly parentIndex: number;
@@ -217,7 +218,9 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       "input-limit",
       "This first diagram exceeds its finite drawing budget; query a smaller native page explicitly.",
     );
-  return owned as unknown as InteractionDiagram;
+  const diagram = owned as unknown as InteractionDiagram;
+  inspectNonbondedEnergy(diagram);
+  return diagram;
 }
 
 export function createInteractionDiagramController(

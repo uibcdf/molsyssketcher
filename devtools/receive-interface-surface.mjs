@@ -265,7 +265,7 @@ async function receive({ page, check, output }, send) {
   await page.waitForFunction(
     () =>
       document.querySelector("#status").textContent ===
-      "This saved surface diagram could not be read.",
+      "This saved interface diagram could not be read.",
   );
   check(
     "mismatched_owner_record_refuses_without_changing_the_reopened_view",
@@ -297,6 +297,207 @@ async function receive({ page, check, output }, send) {
     }),
   );
   await page.screenshot({ path: join(output, "zero-area.png") });
+  if (await page.evaluate(() => !!interfaceSurface.cases[0].energyDocuments)) {
+    const selectProfile = async (value) => {
+      await page.evaluate((value) => {
+        const control = document.querySelector("#analysis");
+        control.value = value;
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      }, value);
+      await page.waitForFunction((value) => {
+        const { view } = interfaceSurface;
+        return value === "surface"
+          ? !!view.inspectSurface()
+          : view.inspectNonbondedEnergy()?.exclusion === value;
+      }, value);
+    };
+    await page.evaluate(() => {
+      window.pinnedEnergyPeer = interfaceSurface.molecule.state;
+    });
+    await selectProfile("standard");
+    check(
+      "finite_owner_potential_on_contact_empty_frame_keeps_the_independent_area_view",
+      await page.evaluate(() => {
+        const { view, molecule, cases } = interfaceSurface;
+        const energy = view.inspectNonbondedEnergy();
+        return (
+          energy.sourceFrame === 2 &&
+          energy.chemicalState === 1 &&
+          energy.sourceAtomIndices.join() === "2,3" &&
+          energy.value < 0 &&
+          energy.unit === "kJ/mol" &&
+          cases[2].document.page.native.page.total_count === 0 &&
+          view.inspect().pagination.status === "observations" &&
+          view.inspectSurface() === null &&
+          molecule.state.accepted === pinnedEnergyPeer.accepted &&
+          molecule.state.atomLayer === pinnedEnergyPeer.atomLayer &&
+          document
+            .querySelector("#energy")
+            .textContent.includes("NonbondedForce / NoCutoff") &&
+          !document.querySelector("#interface [data-layer-display-id]")
+        );
+      }),
+    );
+    const target = await page.evaluate(() => {
+      const root = document.querySelector("#interface > svg");
+      root.scrollIntoView({ block: "center" });
+      const box =
+        interfaceSurface.view.state.accepted.scene.observations[0].box;
+      const { x, y } = new DOMPoint(
+        box.x + box.width / 2,
+        box.y + 8,
+      ).matrixTransform(root.getScreenCTM());
+      return { x, y };
+    });
+    await clickAt(target);
+    check(
+      "trusted_potential_card_pick_retains_both_partition_roles_and_energy",
+      await page.evaluate(() => {
+        const { view } = interfaceSurface;
+        const observation = view.inspect().observations[0];
+        return (
+          view.state.selection?.kind === "observation" &&
+          observation.participants.map(({ role }) => role).join() ===
+            "region_atom,partner_atom" &&
+          observation.measurements[0].unit === "kJ/mol" &&
+          !!document.querySelector(
+            "#interface [data-interaction-symbol='nonbonded_potential']",
+          )
+        );
+      }),
+    );
+    const longRange = await page.evaluate(
+      () => interfaceSurface.view.inspectNonbondedEnergy().value,
+    );
+    await select(0);
+    check(
+      "frame_replacement_changes_native_partition_model_and_keeps_pinned_surface",
+      await page.evaluate((longRange) => {
+        const { view, molecule } = interfaceSurface;
+        const energy = view.inspectNonbondedEnergy();
+        return (
+          energy.sourceAtomIndices.join() === "1,0" &&
+          energy.chemicalState === 0 &&
+          energy.value < longRange &&
+          molecule.state.accepted === pinnedEnergyPeer.accepted
+        );
+      }, longRange),
+    );
+    await select(2);
+    const prior = await page.evaluate(
+      () => interfaceSurface.view.inspectNonbondedEnergy().modelSha256,
+    );
+    await click("#figure");
+    const standardFigure = await lastDownload();
+    writeFileSync(join(output, "nonbonded-standard.svg"), standardFigure.text);
+    check(
+      "standard_potential_figure_preserves_the_signed_pair_total",
+      await page.evaluate((text) => {
+        const svg = new DOMParser().parseFromString(text, "image/svg+xml");
+        const metadata = JSON.parse(svg.querySelector("metadata").textContent);
+        const legend = svg.querySelector(
+          '[data-layer="figure-legend"]',
+        ).textContent;
+        const value = interfaceSurface.view.inspectNonbondedEnergy().value;
+        return (
+          value < 0 &&
+          legend.includes(
+            `Cross-set potential · ${value.toPrecision(7)} kJ/mol · standard pair terms`,
+          ) &&
+          metadata.inspection.observations[0].measurements[0].value === value
+        );
+      }, standardFigure.text),
+    );
+    await selectProfile("excluded");
+    check(
+      "excluded_pair_retains_a_present_zero_with_distinct_engine_model",
+      await page.evaluate((prior) => {
+        const { view } = interfaceSurface;
+        const energy = view.inspectNonbondedEnergy();
+        return (
+          energy.value === 0 &&
+          energy.modelSha256 !== prior &&
+          view.inspect().display.visibleCount === 1 &&
+          document.querySelector("#energy").textContent.includes("0 kJ/mol") &&
+          document
+            .querySelector("#status")
+            .textContent.includes("Explicit pair exclusion")
+        );
+      }, prior),
+    );
+    await click("#figure");
+    const energyFigure = await lastDownload();
+    writeFileSync(join(output, "nonbonded-potential.svg"), energyFigure.text);
+    check(
+      "complete_energy_figure_prints_model_scope_and_sealed_zero",
+      energyFigure.name === "nonbonded-potential.svg" &&
+        (await page.evaluate((text) => {
+          const svg = new DOMParser().parseFromString(text, "image/svg+xml");
+          const metadata = JSON.parse(
+            svg.querySelector("metadata").textContent,
+          );
+          const legend = svg.querySelector(
+            '[data-layer="figure-legend"]',
+          ).textContent;
+          const { view } = interfaceSurface;
+          return (
+            legend.includes("E(A ∪ B) − E(A) − E(B)") &&
+            legend.includes(
+              "Cross-set potential · 0 kJ/mol · explicit pair exclusion",
+            ) &&
+            metadata.parameters.model.sha256 ===
+              view.inspectNonbondedEnergy().modelSha256 &&
+            JSON.stringify(metadata.inspection.quantities.records) ===
+              JSON.stringify(view.inspect().quantities.records)
+          );
+        }, energyFigure.text)),
+    );
+    await click("#save");
+    const energyFile = await lastDownload();
+    await selectProfile("surface");
+    await chooseFile("nonbonded-potential.interactions.json", energyFile.text);
+    await page.waitForFunction(
+      () =>
+        interfaceSurface.view.inspectNonbondedEnergy()?.exclusion ===
+        "excluded",
+    );
+    check(
+      "energy_file_open_restores_pair_and_preserves_the_independent_molecular_view",
+      await page.evaluate((saved) => {
+        const { view, molecule } = interfaceSurface;
+        window.reopenedEnergy = view.state.accepted;
+        return (
+          JSON.stringify(view.exportSnapshot()) === saved.trim() &&
+          view.state.selection === null &&
+          view.state.atomLayers === null &&
+          molecule.state.accepted === pinnedEnergyPeer.accepted &&
+          document.querySelector("#analysis").value === "excluded"
+        );
+      }, energyFile.text),
+    );
+    const stale = JSON.parse(energyFile.text);
+    stale.document.page.native.page.parameters.source_structure_index = 1;
+    await chooseFile(
+      "wrong-energy-frame.interactions.json",
+      JSON.stringify(stale),
+    );
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent ===
+        "This saved interface diagram could not be read.",
+    );
+    check(
+      "stale_energy_source_refusal_preserves_accepted_zero_and_its_peer",
+      await page.evaluate(() => {
+        const { view, molecule } = interfaceSurface;
+        return (
+          view.state.accepted === reopenedEnergy &&
+          molecule.state.accepted === pinnedEnergyPeer.accepted &&
+          view.inspectNonbondedEnergy().value === 0
+        );
+      }),
+    );
+  }
   check(
     "disposing_the_diagram_preserves_the_newly_pinned_molecular_view",
     await page.evaluate(() => {
@@ -335,5 +536,5 @@ const receipt =
         },
       });
 console.log(
-  `Received ${Object.keys(receipt.checks).length} BindingMT surface checks.`,
+  `Received ${Object.keys(receipt.checks).length} four-ion interface checks.`,
 );

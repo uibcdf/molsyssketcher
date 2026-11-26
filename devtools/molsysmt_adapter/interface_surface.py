@@ -239,47 +239,10 @@ def _surface_and_layers(burial, parents, target, frame, state, puw):
     }
 
 
-def _case(system, frame, msm, bmt, puw):
-    region, contacts, burial, footprint = _owner_results(system, frame, msm, bmt)
-    state = int(region["projection"]["axes"]["chemical_state_index"])
-    assert contacts.contact_calculation["context"]["structure_chemical_state_index"] == state
-    elements, charges = msm.get(
-        system,
-        element="atom",
-        structure_indices=[frame],
-        chemical_state="structure",
-        atom_type=True,
-        formal_charge=True,
-    )
-    contexts, parents, bindings = [], [], []
-    for parent_index, side in enumerate(SIDE_NAMES):
-        (index,) = contacts.participants[side]["source_atom_indices"]
-        assert burial.surface_calculation["participants"][side]["source_atom_indices"] == [index]
-        document = _drawing(index, frame, state, elements[index], int(charges[index]))
-        contexts.append(document["context"])
-        parents.append(
-            {
-                "parentIndex": parent_index,
-                "label": f"{side.title()} · source atom {index}",
-                "molecule": document,
-            }
-        )
-        bindings.append(
-            {
-                "index": index,
-                "sourceIndex": index,
-                "parentIndex": parent_index,
-                "atomId": document["atoms"][0]["id"],
-            }
-        )
-    identifier = f"bindingmt-site-frame-{frame}"
-    ref = {
-        "owner": "BindingMT",
-        "id": contacts.record_id,
-        "generation": contacts.to_dict()["content_sha256"],
-    }
+def _pair_document(analysis, ref, identifier, frame, parents, bindings):
+    contexts = [parent["molecule"]["context"] for parent in parents]
     projected = project_interactions(
-        _native_analysis(contacts, frame, state, msm, puw),
+        analysis,
         {
             "analysis": ref,
             "structureIndex": frame,
@@ -308,6 +271,68 @@ def _case(system, frame, msm, bmt, puw):
             },
         },
     )
+    return {
+        "schemaVersion": 1,
+        "kind": "interaction-diagram",
+        "id": identifier,
+        "page": projected,
+        "parents": parents,
+        "composition": {
+            "mode": "interface-centered",
+            "left": [0],
+            "right": [1],
+            "mediators": [],
+        },
+        "groups": [],
+    }
+
+
+def _case(system, frame, msm, bmt, puw, *, include_energy):
+    region, contacts, burial, footprint = _owner_results(system, frame, msm, bmt)
+    state = int(region["projection"]["axes"]["chemical_state_index"])
+    assert contacts.contact_calculation["context"]["structure_chemical_state_index"] == state
+    elements, charges = msm.get(
+        system,
+        element="atom",
+        structure_indices=[frame],
+        chemical_state="structure",
+        atom_type=True,
+        formal_charge=True,
+    )
+    parents, bindings = [], []
+    for parent_index, side in enumerate(SIDE_NAMES):
+        (index,) = contacts.participants[side]["source_atom_indices"]
+        assert burial.surface_calculation["participants"][side]["source_atom_indices"] == [index]
+        drawing = _drawing(index, frame, state, elements[index], int(charges[index]))
+        parents.append(
+            {
+                "parentIndex": parent_index,
+                "label": f"{side.title()} · source atom {index}",
+                "molecule": drawing,
+            }
+        )
+        bindings.append(
+            {
+                "index": index,
+                "sourceIndex": index,
+                "parentIndex": parent_index,
+                "atomId": drawing["atoms"][0]["id"],
+            }
+        )
+    identifier = f"bindingmt-site-frame-{frame}"
+    ref = {
+        "owner": "BindingMT",
+        "id": contacts.record_id,
+        "generation": contacts.to_dict()["content_sha256"],
+    }
+    document = _pair_document(
+        _native_analysis(contacts, frame, state, msm, puw),
+        ref,
+        identifier,
+        frame,
+        parents,
+        bindings,
+    )
     layers = _surface_and_layers(
         burial,
         parents,
@@ -316,36 +341,45 @@ def _case(system, frame, msm, bmt, puw):
             "analysis": ref,
             "structureIndex": frame,
             "pageOffset": 0,
-            "occurrenceIndices": projected["native"]["page"]["occurrence_indices"],
+            "occurrenceIndices": document["page"]["native"]["page"]["occurrence_indices"],
         },
         frame,
         state,
         puw,
     )
-    return {
+    result = {
         "id": identifier,
-        "document": {
-            "schemaVersion": 1,
-            "kind": "interaction-diagram",
-            "id": identifier,
-            "page": projected,
-            "parents": parents,
-            "composition": {
-                "mode": "interface-centered",
-                "left": [0],
-                "right": [1],
-                "mediators": [],
-            },
-            "groups": [],
-        },
+        "document": document,
         "atomLayers": layers,
         "contactRecord": contacts.to_dict(),
         "candidateSourceAtoms": region["projection"]["exported_target_atom_indices"],
         "observedFootprint": footprint.source_atom_indices,
     }
+    if include_energy:
+        from .interface_energy import calculate_pair
+
+        left, right = [binding["sourceIndex"] for binding in bindings]
+        energies = {}
+        for mode, excluded in (("standard", False), ("excluded", True)):
+            analysis, generation = calculate_pair(
+                system,
+                frame,
+                state,
+                elements,
+                charges,
+                (SOURCE_ID, SOURCE_SHA, left, right),
+                excluded=excluded,
+            )
+            name = f"{SOURCE_ID}/nonbonded/{mode}/frame-{frame}/state-{state}"
+            energy_ref = {"owner": "MolSysMT", "id": name, "generation": generation}
+            energies[mode] = _pair_document(
+                analysis, energy_ref, f"{identifier}-{mode}", frame, parents, bindings
+            )
+        result["energyDocuments"] = energies
+    return result
 
 
-def generate(source=SOURCE):
+def generate(source=SOURCE, *, include_energy=False):
     selected = _require_source(source)
     import bindingmt as bmt
     import molsysmt as msm
@@ -353,7 +387,9 @@ def generate(source=SOURCE):
 
     system = msm.h5msm.read(str(selected))
     assert msm.get(system, n_atoms=True, n_structures=True) == [4, 3]
-    cases = [_case(system, frame, msm, bmt, puw) for frame in range(3)]
+    cases = [
+        _case(system, frame, msm, bmt, puw, include_energy=include_energy) for frame in range(3)
+    ]
     _require_source(selected)
     return {"schemaVersion": 1, "sourceSha256": SOURCE_SHA, "cases": cases}
 
@@ -362,8 +398,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--source", type=Path, default=SOURCE)
+    parser.add_argument("--nonbonded-energy", action="store_true")
     args = parser.parse_args()
-    data = generate(args.source)
+    data = generate(args.source, include_energy=args.nonbonded_energy)
     with args.output.open("x", encoding="utf-8") as target:
         json.dump(data, target, allow_nan=False)
         target.write("\n")

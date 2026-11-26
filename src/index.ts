@@ -101,6 +101,8 @@ export type {
 } from "./interaction-scene.js";
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
 export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
+export { inspectNonbondedEnergy } from "./interaction-energy.js";
+export type { InteractionNonbondedEnergy } from "./interaction-energy.js";
 export { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
 export type {
   InteractionPharmacophore,

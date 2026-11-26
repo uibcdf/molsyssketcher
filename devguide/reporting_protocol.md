@@ -153,6 +153,13 @@ checkout. `devtools/receive-interface-surface.mjs` receives the calibrated
 views, zero, wrong-frame refusal, file Open and complete figure.
 [Interface surface profile](INTERFACE_SURFACE_PROFILE.md)
 
+Add `--nonbonded-energy` to the optional four-ion generator for the separate
+MolSysMT/OpenMM energetic profile. The same pytest-receptor selector receives
+direct owner model readback and the alternate kcal/mol policy. The Chromium
+and Qt selector also receives the long-range result, exact excluded zero,
+saved energy page and complete figure.
+[Nonbonded potential profile](INTERFACE_SURFACE_PROFILE.md#cross-set-nonbonded-potential)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

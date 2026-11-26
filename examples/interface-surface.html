@@ -39,7 +39,8 @@
     #molecule {
       height: 355px;
     }
-    #surface {
+    #surface,
+    #energy {
       min-height: 2.5em;
     }
     #controls {
@@ -53,7 +54,7 @@
       }
     }
   </style>
-  <h1>Buried solvent-accessible area</h1>
+  <h1 id="title">Buried solvent-accessible area</h1>
   <p>
     BindingMT’s four-ion reference compares isolated and joint surfaces for each
     pair.
@@ -62,12 +63,21 @@
     >Structure
     <select id="frame"></select
   ></label>
+  <label id="analysis-control" hidden>
+    Analysis
+    <select id="analysis">
+      <option value="surface">Contacts and surface</option>
+      <option value="standard">Nonbonded potential</option>
+      <option value="excluded">Nonbonded potential with pair exclusion</option>
+    </select>
+  </label>
   <p id="status" role="status"></p>
   <main>
     <article>
       <h2>Interaction View</h2>
       <div id="interface"></div>
       <p id="surface"></p>
+      <p id="energy" hidden></p>
     </article>
     <article>
       <h2 id="molecule-title">Pinned Molecular View</h2>

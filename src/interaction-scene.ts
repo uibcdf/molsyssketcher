@@ -140,6 +140,7 @@ export type InteractionDiagramPick =
 
 const NAMES: Readonly<Record<string, string>> = {
   geometric_contact: "Geometric contact",
+  nonbonded_potential: "Nonbonded potential",
   ionic_contact: "Ionic contact",
   pi_pi: "Pi–pi observation",
   hbond: "Hydrogen bond",

@@ -2,6 +2,13 @@
 
 from .smonitor import UnsupportedProfileError
 
+ENERGY_METHOD = "molsysmt.molecular_mechanics.get_non_bonded_potential_energy"
+ENERGY_PROFILE = (
+    "masked_force_difference",
+    "nonperiodic_standard_force",
+    "molsyssketcher.openmm_nonbonded.partition@1",
+)
+
 HBOND_UNITS = {
     "donor_hydrogen_distance": "nm",
     "donor_acceptor_distance": "nm",
@@ -10,6 +17,7 @@ HBOND_UNITS = {
     "hda_angle": "radians",
 }
 PROFILES = {
+    ENERGY_METHOD: (*ENERGY_PROFILE, {"potential_energy": "kJ/mol"}),
     "bindingmt.calculate_interface_contacts": (
         "distance_cutoff",
         "fixed_side_atoms",

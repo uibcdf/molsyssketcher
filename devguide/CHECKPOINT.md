@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 26 done, 31 partial and 12 todo**. I3.1 receives
+The ledger has **69 microsteps: 27 done, 31 partial and 11 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -185,7 +185,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.3/I4.4.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -201,6 +201,29 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Cross-set nonbonded potential receiving — 2026-11-25
+
+[Forgejo #35](https://git.uibcdf.org/MolI/molsyssketcher/issues/35) advances
+P0.6, P1.5, P1.8, I1.1, I1.2, I1.6, I3.4, I3.5, I4.2 and P4.2.
+MolSysMT evaluates the supplied OpenMM charge-only, nonperiodic standard force
+for the exact state and pair in each original BindingMT frame. The third frame
+has a finite cross-set potential after the separate contact cutoff evaluates
+empty. The explicit OpenMM pair exclusion yields a present zero in all three.
+
+I4.2 completes the declared standard-force pair scope. Both development
+hosts receive the native value and roles, profile/frame changes, pinned area
+view independence, and file/figure custody. The supplied geometry and model
+serialize with the exact energy result and scope. Other engines, force terms
+and periodic models require their own receiving.
+[Profile](INTERFACE_SURFACE_PROFILE.md#cross-set-nonbonded-potential)
+· [Receipt](evidence/nonbonded_energy_20261125.json)
+
+The energy profile preserves original quantity JSON text so both seals
+verify after browser export. Native Python rereading of the earlier
+BindingMT area export reproduced an SI-manifest seal failure after browser
+numeric serialization. The earlier view still reopens in the browser.
+[Custody follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/36)
 
 ## Reference-ligand hypothesis receiving — 2026-11-25
 

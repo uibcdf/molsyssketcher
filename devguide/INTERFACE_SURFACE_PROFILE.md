@@ -64,6 +64,48 @@ record, calibration and fresh scene together. The complete figure prints the
 probe, sample count, side totals, unit and original owner identity. The drawing
 uses nonphysical coordinates and the side totals refer to the admitted model.
 
+## Cross-set nonbonded potential
+
+The optional `--nonbonded-energy` route adds a second native analysis of the
+same three source structures and exact prepared participant pairs. MolSysMT
+evaluates `get_non_bonded_potential_energy` on a supplied OpenMM System using
+the Reference platform. The analytical model uses one `NonbondedForce` in
+`NoCutoff` mode, source formal charges and zero Lennard-Jones epsilon. The
+energy applies to the two declared partitions at the supplied coordinates.
+The scope is the masked force difference E(A ∪ B) − E(A) − E(B).
+[Forgejo #35](https://git.uibcdf.org/MolI/molsyssketcher/issues/35)
+
+| Structure | Exact source pair | Standard pair potential (kJ/mol) | Explicitly excluded pair (kJ/mol) |
+| --- | --- | --- | --- |
+| 0 | 1 and 0 | −555.741831 | 0 |
+| 1 | 2 and 3 | −555.741831 | 0 |
+| 2 | 2 and 3 | −92.623638 | 0 |
+
+The third structure still carries a finite energy result when geometric
+contacts at the separate 0.3 nm cutoff are evaluated and empty. The configured
+OpenMM pair exception produces a present numerical zero in the second model.
+The separate Molecular View keeps its pinned ion and area layer during either
+energy calculation's display.
+
+The existing snapshot schema retains the energy page and its parent
+bindings, OpenMM System XML and identity, coordinates, source frame and
+associated chemical state. The signed result remains a single native
+occurrence with ordered participants. The public inspection method
+`inspectNonbondedEnergy()` exposes the pair scope and its unit. The full
+figure prints the force policy, selected sets and value, and keeps the
+physical records in metadata. The exact Python JSON for the two quantity
+records survives browser serialization so the native reader can reopen
+their seals. File Open refuses inconsistent frame, state, unit, axis or
+quantity declarations.
+
+The TypeScript profile receives one singleton pair with a nonperiodic
+standard force and the declared parameter model. The native controls rebuild
+the supplied OpenMM System and compare its direct energy against the value
+forwarded by MolSysMT. PyUnitWizard reads the sealed energy and coordinates.
+An alternate kcal/mol host policy exercises the same explicit kJ/mol
+boundary. Other force terms, periodic models and multi-set partitions
+require their own profiles.
+
 ## Reproduction and scope
 
 Run the native and host selectors in the provisioned development environment,
@@ -78,7 +120,11 @@ node devtools/receive-interface-surface.mjs chromium "$work/site" "$work/chromiu
 PYTHONPATH="$sabueso" node devtools/receive-interface-surface.mjs qt "$work/site" "$work/qt" "$sabueso"
 ```
 
+Add `--nonbonded-energy` to the generator for the three analysis choices.
+The energy route requires OpenMM in the development environment.
+
 Independent production consumer receiving, real binding-site surface accuracy,
 physical projection and researcher review remain separate. Development evidence
 and the status of the Ixtlilton validation turn appear in the
-[receipt](evidence/interface_surface_20261125.json).
+[surface receipt](evidence/interface_surface_20261125.json) and the
+[energy receipt](evidence/nonbonded_energy_20261125.json).
