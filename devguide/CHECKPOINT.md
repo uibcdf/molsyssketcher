@@ -4,7 +4,7 @@ Updated: **2026-11-26**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
 The versioned Conda recipe built a private archive that runs both visual
 profiles in Chromium and Qt after independent installation. The earlier
-linked Card/Deck prototype is available for owner review in Sabueso.
+linked Card/Deck profile is received in Sabueso main.
 GitHub access and mirroring remain separately paused.**
 
 This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
@@ -195,7 +195,7 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, versioned SMILES/MOL/SDF import and exact native export, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, SVG and HTML keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
+| Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, SVG and HTML keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader, human review and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, additional methods and production adapters |
 | Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols and an HTML companion, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
@@ -241,8 +241,8 @@ remain open. [Exact consumer profile](SABUESO_HANDOFF.md#bidirectional-consumer-
 [Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42) receives
 the portable workspace as the public versioned document and reference-host
 journey. The completed steps cover the document, native inspection,
-persistence and reference-host milestones. Card/Deck adoption, researcher
-review, broader provider/platform scope and release checks remain open.
+persistence and reference-host milestones. Researcher review, broader
+provider/platform scope and release checks remain open.
 
 | Step | Receiving |
 | --- | --- |
@@ -332,10 +332,15 @@ shared selection feedback for both SVG pointer picks and HTML controls.
 Chromium and Sabueso Qt passed 26 and 32 inspector checks respectively.
 The 1BRS pointer, Save/Open, export and exact scientific readback controls
 also passed. Chromium exported the exact molecular selection through the
-native AT-SPI status role. Native interaction status and spoken screen-reader
-and independent researcher evaluation remain open under P5.1. See
-[validation and scope](TESTS_AND_VALIDATION.md#html-view-inspectors) and the
-[run receipt](evidence/html_inspectors_20261126.json).
+native AT-SPI status role. A follow-up native Chromium run exported the
+ligand-centered observation and interface-centered water-path participant
+after querying their current computed status node. The earlier sample
+retained stale native data without that query. Qt received the computed
+status role. Spoken screen-reader output and independent researcher
+evaluation remain open under P5.1.
+[Validation and scope](TESTS_AND_VALIDATION.md#html-view-inspectors) ·
+[Initial receipt](evidence/html_inspectors_20261126.json) ·
+[native status follow-up](evidence/inspector_native_status_20261126.json).
 
 ## Public 1BRS covalent continuations — 2026-11-26
 

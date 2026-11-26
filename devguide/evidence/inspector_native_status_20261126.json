@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-26",
+  "scope": "Native Chromium AT-SPI status after requesting the computed accessibility node, with Qt computed-tree and trusted-keyboard controls.",
+  "runtimeSource": "05c1bd5d3d91c5f54b70ec80e2d6ead29b4e328e",
+  "selectorsSha256": {
+    "devtools/receive-inspector-atspi.py": "5f2560d501e4e52c82a9de09564ef57d23c16993dee0e99ed1280a816075d11f",
+    "devtools/receive-inspectors.mjs": "db91d5af1f80c6d1b41e2ddcb3db768159c5e2e4408e0e65f16e1e95ca5ac8a4"
+  },
+  "stagedManifestSha256": "5e1c98023384f14fa906d30a4e4e3212707fd59e74e45addf22f5aa32a2d807b",
+  "inputsSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "node": "24.22.3",
+    "nativeReader": "System Python/GLib with isolated D-Bus and Xvfb"
+  },
+  "workload": {
+    "sitePolicySha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+    "hostsRunSequentially": true,
+    "cpuAffinity": [
+      8,
+      9
+    ],
+    "nativeThreads": 1,
+    "monitoredFamilyMemoryKiB": 1048576,
+    "monitoredTemporaryBytes": 100663296,
+    "minimumAvailableMemoryKiB": 16777216,
+    "chromiumWallLimitSeconds": 35,
+    "qtWallLimitSeconds": 45,
+    "protection": "CPU affinity and task-owned process-family monitoring on the scoped direct route; no job cgroup or heavy-work turn."
+  },
+  "baselineWithoutComputedStatusQuery": {
+    "browser": "158.0.8127.36",
+    "molecularStatusMatched": true,
+    "interactionStatus": {
+      "matched": false,
+      "namedRoles": {
+        "Interaction inspector": [
+          "label",
+          "panel",
+          "static"
+        ],
+        "Inspect target": [
+          "list box",
+          "static"
+        ]
+      },
+      "objectsVisited": 342,
+      "selectionTexts": [
+        "No selection.",
+        "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297"
+      ]
+    },
+    "resources": {
+      "exitCode": 1,
+      "monitorStop": null,
+      "elapsedMs": 9621,
+      "sampledPeakProcessFamilyRssKiB": 960048,
+      "sampledPeakAccountedMemoryKiB": 508121,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 6215193
+    }
+  },
+  "chromium": {
+    "browser": "158.0.8127.36",
+    "checks": {
+      "separate_labeled_html_controls_have_native_ax_roles": true,
+      "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+      "only_existing_deposited_atoms_and_bonds_are_listed": true,
+      "trusted_tab_enters_molecular_list_from_svg": true,
+      "molecular_target_details_can_be_read_before_selection": true,
+      "trusted_selection_announces_deposited_continuation": true,
+      "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+      "native_atspi_exports_molecular_group_list_and_selection": true,
+      "trusted_shift_tab_returns_to_the_same_list": true,
+      "native_list_navigation_reaches_a_bond": true,
+      "bond_selection_exposes_prepared_style_and_endpoints": true,
+      "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+      "trusted_tab_exits_molecular_inspector": true,
+      "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+      "trusted_tab_enters_interaction_list_from_svg": true,
+      "trusted_observation_selection_reads_all_declared_values_and_units": true,
+      "observation_retains_browser_status_role": true,
+      "native_atspi_exports_interaction_group_list_and_observation": true,
+      "trusted_tab_exits_interaction_inspector": true,
+      "interface_centered_scene_lists_every_water_path_role_and_group": true,
+      "role_selection_reports_exact_complete_member": true,
+      "native_atspi_exports_interaction_participant_role": true,
+      "group_selection_retains_explicit_visible_and_retained_roles": true,
+      "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+      "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+      "native_interface_summary_exactly_describes_its_own_parent": true,
+      "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+      "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+      "saved_document_and_figure_exclude_inspection_controls": true,
+      "view_and_inspector_disposal_end_owned_updates_and_controls": true
+    },
+    "nativeStatuses": {
+      "atspi": {
+        "matched": true,
+        "namedRoles": {
+          "Molecular inspector": [
+            "label",
+            "panel",
+            "static"
+          ],
+          "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297": [
+            "static",
+            "statusbar"
+          ],
+          "Inspect target": [
+            "list box",
+            "static"
+          ]
+        },
+        "objectsVisited": 342,
+        "selectionTexts": [
+          "No selection.",
+          "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297"
+        ]
+      },
+      "interactionAtspi": {
+        "matched": true,
+        "namedRoles": {
+          "Interaction inspector": [
+            "label",
+            "panel",
+            "static"
+          ],
+          "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm": [
+            "static",
+            "statusbar"
+          ],
+          "Inspect target": [
+            "list box",
+            "static"
+          ]
+        },
+        "objectsVisited": 328,
+        "selectionTexts": [
+          "No selection.",
+          "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm"
+        ]
+      },
+      "interactionRoleAtspi": {
+        "matched": true,
+        "namedRoles": {
+          "Interaction inspector": [
+            "label",
+            "panel",
+            "static"
+          ],
+          "Selected leg 1 donor, occurrence 0, Ammonia atom:0": [
+            "static",
+            "statusbar"
+          ],
+          "Inspect target": [
+            "list box",
+            "static"
+          ]
+        },
+        "objectsVisited": 397,
+        "selectionTexts": [
+          "No selection.",
+          "Selected leg 1 donor, occurrence 0, Ammonia atom:0"
+        ]
+      }
+    },
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 5094,
+      "sampledPeakProcessFamilyRssKiB": 965152,
+      "sampledPeakAccountedMemoryKiB": 511276,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 6243353
+    }
+  },
+  "qt": {
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "sourceHead": "7942e58d4cab93c8611954b56216fbd799e5c49d",
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "checks": {
+      "unauthenticated_origin_refuses": true,
+      "foreign_origin_refuses": true,
+      "write_methods_refuse": true,
+      "owned_frame_verified": true,
+      "separate_labeled_html_controls_have_native_ax_roles": true,
+      "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+      "only_existing_deposited_atoms_and_bonds_are_listed": true,
+      "trusted_tab_enters_molecular_list_from_svg": true,
+      "molecular_target_details_can_be_read_before_selection": true,
+      "trusted_selection_announces_deposited_continuation": true,
+      "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+      "trusted_shift_tab_returns_to_the_same_list": true,
+      "native_list_navigation_reaches_a_bond": true,
+      "bond_selection_exposes_prepared_style_and_endpoints": true,
+      "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+      "trusted_tab_exits_molecular_inspector": true,
+      "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+      "trusted_tab_enters_interaction_list_from_svg": true,
+      "trusted_observation_selection_reads_all_declared_values_and_units": true,
+      "observation_retains_browser_status_role": true,
+      "trusted_tab_exits_interaction_inspector": true,
+      "interface_centered_scene_lists_every_water_path_role_and_group": true,
+      "role_selection_reports_exact_complete_member": true,
+      "group_selection_retains_explicit_visible_and_retained_roles": true,
+      "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+      "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+      "native_interface_summary_exactly_describes_its_own_parent": true,
+      "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+      "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+      "saved_document_and_figure_exclude_inspection_controls": true,
+      "view_and_inspector_disposal_end_owned_updates_and_controls": true,
+      "example_assets_and_host_module_unchanged": true,
+      "no_page_script_errors": true
+    },
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 10626,
+      "sampledPeakProcessFamilyRssKiB": 1046308,
+      "sampledPeakAccountedMemoryKiB": 753221,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 1136282
+    }
+  },
+  "pending": [
+    "Spontaneous native updates without querying the current computed node",
+    "Spoken screen-reader output and independent researcher receiving",
+    "Native Qt AT-SPI receiving with a build that enables the bridge"
+  ]
+}

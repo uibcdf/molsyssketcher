@@ -78,7 +78,7 @@ def main():
         matched = (
             bool(results.get(group, set()) & {"panel", "grouping", "section", "form"})
             and bool(results.get(picker, set()) & {"list", "list box"})
-            and selection in results
+            and "statusbar" in results.get(selection, set())
         )
         if matched or time.monotonic() >= deadline:
             print(

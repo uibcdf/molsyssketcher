@@ -123,7 +123,9 @@ For joint HTML inspector receiving, stage the open-fragment example and run
 `devtools/receive-inspectors.mjs` in Chromium and Sabueso Qt. The selector
 exercises native HTML controls, trusted keyboard input, owner-declared target
 details, filtered and retired scopes, and independent view lifecycle. It can
-also read the native Chromium AT-SPI tree in an isolated X11 and D-Bus session.
+also read the native Chromium AT-SPI tree in an isolated X11 and D-Bus session
+after requesting the computed status node. Keep the native property read,
+the computed Qt tree and any spoken screen-reader receiving distinct.
 [HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
 
 For directed dative receiving use `tests/documents.test.mjs`,

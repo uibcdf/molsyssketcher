@@ -59,6 +59,25 @@ async function receive({ page, check, receipt }, send) {
       selector,
     );
   }
+  function nativeInspection(title, selection) {
+    return JSON.parse(
+      execFileSync(
+        "/usr/bin/python3",
+        [
+          new URL("./receive-inspector-atspi.py", import.meta.url).pathname,
+          title,
+          "Inspect target",
+          selection,
+        ],
+        {
+          encoding: "utf8",
+          timeout: 12000,
+          maxBuffer: 16_384,
+          env: { ...process.env, LD_LIBRARY_PATH: "" },
+        },
+      ),
+    );
+  }
   async function ax(selector) {
     const { root } = await send("DOM.getDocument");
     const { nodeId } = await send("DOM.querySelector", {
@@ -167,22 +186,9 @@ async function receive({ page, check, receipt }, send) {
     ) && (await active(`${molecular} button:first-of-type`)),
   );
   if (nativeAccessibility) {
-    receipt.atspi = JSON.parse(
-      execFileSync(
-        "/usr/bin/python3",
-        [
-          new URL("./receive-inspector-atspi.py", import.meta.url).pathname,
-          "Molecular inspector",
-          "Inspect target",
-          await status(molecular),
-        ],
-        {
-          encoding: "utf8",
-          timeout: 12000,
-          maxBuffer: 16_384,
-          env: { ...process.env, LD_LIBRARY_PATH: "" },
-        },
-      ),
+    receipt.atspi = nativeInspection(
+      "Molecular inspector",
+      await status(molecular),
     );
     check(
       "native_atspi_exports_molecular_group_list_and_selection",
@@ -270,6 +276,23 @@ async function receive({ page, check, receipt }, send) {
     }, observation),
   );
 
+  // Request the current status node before sampling the platform tree.
+  const observationStatus = await ax(`${interaction} [role=status]`);
+  check(
+    "observation_retains_browser_status_role",
+    observationStatus.role.value === "status",
+  );
+  if (nativeAccessibility) {
+    receipt.interactionAtspi = nativeInspection(
+      "Interaction inspector",
+      observation,
+    );
+    check(
+      "native_atspi_exports_interaction_group_list_and_observation",
+      receipt.interactionAtspi.matched,
+    );
+  }
+
   await key("Tab", "Tab", 9);
   await key("Tab", "Tab", 9);
   check(
@@ -313,6 +336,17 @@ async function receive({ page, check, receipt }, send) {
       );
     }),
   );
+  if (nativeAccessibility) {
+    await ax(`${interaction} [role=status]`);
+    receipt.interactionRoleAtspi = nativeInspection(
+      "Interaction inspector",
+      await status(interaction),
+    );
+    check(
+      "native_atspi_exports_interaction_participant_role",
+      receipt.interactionRoleAtspi.matched,
+    );
+  }
   await chooseGroup(interaction, "Groups");
   check(
     "group_selection_retains_explicit_visible_and_retained_roles",

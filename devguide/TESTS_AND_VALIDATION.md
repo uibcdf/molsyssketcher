@@ -73,14 +73,17 @@ with source summaries. It imports the staged public build and dispatches
 trusted Tab, Shift+Tab, End, arrow and Space input through the host. An
 AT-SPI-enabled Chromium run uses a task-owned X11 display and D-Bus session.
 It exposes the molecular inspector group, list box and exact selected atom
-with its covalent continuation through the native status role. The native
-interaction sample exposes the group and list box. Its selected observation
-was absent from the sampled AT-SPI tree although the browser computed tree
-and HTML controls received it. Qt receives the keyboard journey and computed
-accessibility tree with a 6.11.2 build that declares
-`accessibility_atspi_bridge` disabled. Spoken screen-reader output and
-researcher review remain open.
-[Run receipt](evidence/html_inspectors_20261126.json)
+with its covalent continuation through the native status role. The follow-up
+reads the current computed status node before sampling native AT-SPI. Both
+the ligand-centered observation with all eight values and units and the
+interface-centered water-path participant with its mapped atom appear under
+the native `statusbar` role. Without the computed query the native sample
+retained stale names. The result applies to the explicitly queried Chromium
+profile. Qt receives the keyboard journey and computed accessibility tree
+with a 6.11.2 build that declares `accessibility_atspi_bridge` disabled.
+Spoken screen-reader output and researcher review remain open.
+[Initial receipt](evidence/html_inspectors_20261126.json) ·
+[Native status follow-up](evidence/inspector_native_status_20261126.json)
 
 Run each selector with the resource limits and verified Qt checkout from the
 [reporting protocol](reporting_protocol.md).
