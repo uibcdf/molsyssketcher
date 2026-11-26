@@ -15,6 +15,7 @@ export {
 export {
   prepareSuppliedMolecule,
   prepareMolecularSourceRequest,
+  prepareMolecularViewSnapshot,
   receiveMolecularPreparation,
   prepareMolecularAtomLayer,
   prepareMolecularAnnotations,

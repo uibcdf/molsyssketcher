@@ -177,6 +177,14 @@ if __name__ == "__main__":
         action="store_true",
         help="receive the molecular import corpus",
     )
+    profile.add_argument(
+        "--figure", action="store_true", help="receive complete scientific SVG figures"
+    )
     args = parser.parse_args()
-    verifier = verify_import if args.import_controls else verify_reading if args.reading else verify
-    verifier(args.drawings)
+    if args.figure:
+        verify_selection(args.drawings, {"bts-complete-figure", "sdf-complete-figure"})
+    else:
+        verifier = (
+            verify_import if args.import_controls else verify_reading if args.reading else verify
+        )
+        verifier(args.drawings)

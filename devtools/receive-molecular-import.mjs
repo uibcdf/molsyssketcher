@@ -1,9 +1,9 @@
-import { spawn } from "node:child_process";
-import { once } from "node:events";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createInterface } from "node:readline";
-import { receiveBrowserExample } from "./browser-example.mjs";
+import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { captureMolecularDrawing } from "./svg-drawing.mjs";
 
@@ -421,21 +421,8 @@ if (mode === "qt") {
       receive(context, (method, params) => context.page.send(method, params)),
   });
 } else if (mode === "chromium" && site && output) {
-  const server = spawn(process.execPath, [join(site, "server.mjs")], {
-    stdio: ["ignore", "pipe", "inherit"],
-  });
-  const closed = once(server, "close");
-  const lines = createInterface({ input: server.stdout });
-  try {
-    const [line] = await Promise.race([
-      once(lines, "line", { signal: AbortSignal.timeout(10000) }),
-      closed.then(() => {
-        throw Error("Local preparation server ended before readiness.");
-      }),
-    ]);
-    const { accessFile } = JSON.parse(line);
-    const { url } = JSON.parse(readFileSync(accessFile));
-    receipt = await receiveBrowserExample({
+  receipt = await withLoopbackExample(site, (url) =>
+    receiveBrowserExample({
       site,
       output,
       kind,
@@ -453,12 +440,8 @@ if (mode === "qt") {
         const cdp = await context.page.context().newCDPSession(context.page);
         await receive(context, (method, params) => cdp.send(method, params));
       },
-    });
-  } finally {
-    lines.close();
-    server.kill();
-    await closed;
-  }
+    }),
+  );
 } else {
   throw Error(
     "Supply chromium or qt, staged site, new evidence directory and Qt checkout if applicable.",

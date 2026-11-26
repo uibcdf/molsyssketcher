@@ -58,7 +58,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 22 done, 32 partial and 15 todo**. Five completed steps
+There are **69 microsteps: 23 done, 31 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -101,14 +101,14 @@ are preserved; original artifact/profile and full product receiving remain pendi
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P1.1 | partial | Typed source imports retain exact original text and context, provider/display maps and monotonic replacement generations. Production draft/edit/undo behavior remains pending. |
+| P1.1 | partial | Versioned source imports and saved views retain exact original text, context, provider/display maps and preparation revision. Each open publishes a fresh live generation. Production draft/edit/undo behavior remains pending. |
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
-| P1.4 | partial | Independent molecular destinations retain accepted state during stale, queued, failed and disposed native work. The development server bounds input and runs one native process with a deadline. Production provider capacity, timeout receiving and undo remain pending. |
-| P1.5 | partial | The existing 12 SMILES controls and six cross-format controls receive native round trips, exact parser and preparation metadata, original declarations and nonphysical drawing coordinates. Broader quantities and external correspondence remain pending. |
+| P1.4 | partial | A saved view can supersede pending native work while the owner call retains its slot. Both hosts receive one newest queued replacement. Production provider deadlines, recovery and undo remain pending. |
+| P1.5 | partial | Native source controls and figures retain exact parser/preparation metadata, original declarations and nonphysical drawing coordinates. A saved view round-trips an RDKit/PyUnitWizard quantity record and explicit missing rows. Broader quantities and external correspondence remain pending. |
 | P1.6 | done | RDKit preparation preserves atom and bond bijections, endpoint membership and assigned stereochemistry across the admitted source formats. Explicit hydrogen, charge, isotope and disconnected graph controls receive native verification. |
-| P1.7 | partial | Provider source, native exports, scene and SVG publish together. Both hosts preserve drawing, camera, selection and exports on a failed or superseded import. Production history and consumer receiving remain pending. |
-| P1.8 | partial | An imported RDKit parent composes with the same exact MolSysMT page in both hosts. Failed imports and mismatched preparation generations preserve both independent destinations. Broader provider/host workflows remain pending. |
+| P1.7 | partial | Source, measured scene and exact overlays publish together on Open. Both hosts preserve the prior root, camera, selection and layers when file parsing, exact targets or annotation measurement fail. Production history and consumer receiving remain pending. |
+| P1.8 | partial | A reopened molecular file and a separately layered native MolSysMT page coexist in both hosts. File and provider operations leave the independent interaction destination unchanged. Broader provider/host workflows remain pending. |
 
 Gate: admitted molecular input can enter the depiction path, and referenced
 molecular/analysis contexts can be composed without implicit identity changes.
@@ -118,9 +118,9 @@ molecular/analysis contexts can be composed without implicit identity changes.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P2.1 | done | The initial SVG grammar receives immutable mapped primitives, measured glyphs and masks, exact accessible picking and independent fragment composition. Both host engines receive live imports, including triple bonds, charged isotopes, double-bond geometry and directed wedges. |
-| P2.2 | partial | Twelve native drawings and six cross-format controls receive RDKit reconstruction from DOM strokes and wedges. Chromium and Qt agree on all six imported drawings, including tetrahedral and E/Z pairs. Broader chemical matrix and scientific review remain pending. |
+| P2.2 | partial | Native RDKit reconstructs the twelve initial drawings, six cross-format controls, and two complete figures from each host. The full figures receive measured label/annotation bounds, a decorated aromatic BTS control and a stereospecific SDF control. Broader chemical matrix and scientific review remain pending. |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
-| P2.4 | partial | Molecular bounded pan/zoom/fit/resize, current-viewport contextual SVG export, coherent replacement and owned disposal execute in Chromium; complete two-view/host receiving remains pending |
+| P2.4 | done | The declared Molecular View profile receives pan, zoom, fit, resize, current-viewport/complete SVG export, coherent file replacement and owned disposal in Chromium and Qt. The independent Interaction View retains its camera and acceptance profile. |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |
 
 Gate: usable molecular representation and an exercised future editing path.
@@ -213,8 +213,8 @@ screenshots or a single happy-path diagram do not replace these checks.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P4.1 | partial | Chromium receives the current Molecular View and the linked Interaction View, including two-way selection and focus, from one independently installed private Conda archive. Broader browser/consumer qualification remains pending |
-| P4.2 | partial | Both finite profiles receive the exact current private Conda resources in the Sabueso Qt development window. The linked view receives trusted source-group picks, frame/model retirement and disposal alongside the molecular source journey. Broader host/OS and complete per-view receiving remain pending |
+| P4.1 | partial | Chromium receives the molecular files and complete figures with a fresh public build, alongside the earlier independently installed private molecular and linked interaction profiles. Consumer storage and broader qualification remain pending. |
+| P4.2 | partial | The Sabueso Qt development window receives real local saved-file Open, complete figures and molecular navigation. The earlier installed profiles and linked source-group/frame retirement remain received. Broader host/OS and production consumer receiving remain pending. |
 | P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
 | P4.4 | partial | The live MolSysViewer development host receives linked navigation in both directions, explicit focus and exact binding retirement. The authenticated Card/Deck prototype retains its verified forward scope. Application adoption of the bidirectional profile remains pending |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
@@ -227,7 +227,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | partial | Both SVG roots expose keyboard focus in Chromium's computed accessibility tree. Molecular chemical inspection and a host live region also receive Qt AX controls. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) owns spoken screen-reader and joint human receiving. Full robustness, chemical/observation fidelity and host lifecycle checks remain pending |
+| P5.1 | partial | Both SVG roots expose keyboard focus in Chromium. Qt receives molecular inspection, trusted keyboard fit and status feedback for Open. Complete molecular SVG exposes title and description, including its visible unit and missing legend. Spoken screen-reader and human receiving remain under [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22). |
 | P5.2 | partial | Molecular, interaction and combined controls measure trusted click through the first captured changed compositor frame and sample renderer heap/DOM counters after repeated view disposal. A further Qt control shows between-launch dense replacement variation beyond the proposed p95. A defined load profile, accepted budgets, physical-display and longer native/host memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |

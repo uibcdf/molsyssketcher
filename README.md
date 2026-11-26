@@ -94,6 +94,11 @@ through a host-supplied preparation callback. The local RDKit example exports th
 original text, isomeric SMILES and MOL, and uses the same measured SVG view for
 inspection. [Source import and export](devguide/RDKIT_PROVIDER.md#molecular-source-import-and-export)
 
+The Molecular View can save and reopen the prepared molecule with its exact
+scientific layer and annotations. A separate SVG export fits the complete
+measured drawing and prints its scientific legend.
+[Files and figures](devguide/MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to it. Experimental tooling is

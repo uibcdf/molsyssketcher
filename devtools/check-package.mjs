@@ -68,7 +68,7 @@ try {
     join(temporary, "consumer.mjs"),
     `
 import assert from 'node:assert/strict';
-import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularSourceRequest, receiveMolecularPreparation, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, compareInteractionDiagrams, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
+import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularSourceRequest, prepareMolecularViewSnapshot, receiveMolecularPreparation, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, compareInteractionDiagrams, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
 assert.equal(typeof createMolecularSvgView, 'function');
 assert.equal(typeof prepareMolecularAtomLayer, 'function');
 assert.equal(typeof prepareMolecularAnnotations, 'function');
@@ -78,6 +78,9 @@ assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
 assert.equal(typeof MolecularSvgView.prototype.describeSelection, 'function');
 assert.equal(typeof MolecularSvgView.prototype.subscribeInteraction, 'function');
 assert.equal(typeof MolecularSvgView.prototype.exportChemical, 'function');
+assert.equal(typeof MolecularSvgView.prototype.exportSnapshot, 'function');
+assert.equal(typeof MolecularSvgView.prototype.exportFigureSvg, 'function');
+assert.equal(typeof prepareMolecularViewSnapshot, 'function');
 assert.equal(typeof prepareMolecularSourceRequest, 'function');
 assert.equal(typeof receiveMolecularPreparation, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
@@ -170,7 +173,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareMolecularSourceRequest, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type MolecularInteractionEvent, type MolecularPreparationRequest, type MolecularSourcePreparer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareMolecularSourceRequest, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type MolecularInteractionEvent, type MolecularPreparationRequest, type MolecularSourcePreparer, type MolecularViewSnapshot, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -259,6 +262,14 @@ const molExport: string = importer.exportChemical('mol');
 void molExport;
 // @ts-expect-error SDF is retained through the original export format.
 importer.exportChemical('sdf');
+const savedMolecule: MolecularViewSnapshot = importer.exportSnapshot();
+void importer.replace(savedMolecule);
+const fullFigure: string = importer.exportFigureSvg();
+void fullFigure;
+// @ts-expect-error Saved annotation input is read-only.
+savedMolecule.annotations = null;
+// @ts-expect-error The saved view preserves its original source.
+savedMolecule.document.original.data = 'changed';
 const stop = surface.subscribeInteraction((event: MolecularInteractionEvent) => {
   if (event.kind === 'atom-layer') console.log(event.layer?.quantity.unit);
   if (event.kind === 'focus' && event.pick) console.log(surface.describeSelection(event.pick));

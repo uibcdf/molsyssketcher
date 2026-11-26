@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/30",
+  "base": "ca9a36ee5f7f1aea65db5bad070f80b5a296df5e",
+  "scope": "Saved molecular view files and complete scientific SVG in the fresh public build and the pinned Sabueso Qt window",
+  "plan": {
+    "advanced": [
+      "P1.1",
+      "P1.4",
+      "P1.5",
+      "P1.7",
+      "P1.8",
+      "P2.2",
+      "P2.4",
+      "P4.1",
+      "P4.2",
+      "P5.1"
+    ],
+    "completedThisBatch": [
+      "P2.4"
+    ],
+    "done": 23,
+    "partial": 31,
+    "todo": 15
+  },
+  "references": {
+    "ketcher": {
+      "commit": "cfbc2c84a4d9d3476ec4388eb595e30f9df77a2f",
+      "files": {
+        "packages/ketcher-core/src/application/ketcher.ts": "43744af3bc81c1211b361983c8312f0a0428355b25858a04b72800d258030bb6",
+        "packages/ketcher-core/src/utilities/getSvgFromDrawnStructures.ts": "81a19b772388ce0602187090ac3cf5e159179acc62451dd805f4d150138e6e88"
+      }
+    },
+    "smilesDrawer": {
+      "commit": "2cdf95907fc3534a14124bcf41c5b247eeb72a4d",
+      "files": {
+        "src/SvgWrapper.js": "c0d9c2c238e851cb18f4262f2c2e19987a3a68d7455d81478db6b44724b61f3a"
+      }
+    },
+    "rdkit": {
+      "commit": "79045367d04b6f9d11e29ae73f3e1d6b210d9641",
+      "files": {
+        "Code/GraphMol/MolDraw2D/DrawMol.cpp": "3eaf6ee89688eba54951419cefa1438fc343cb136dce8a265e4793b230e632f9"
+      }
+    }
+  },
+  "tools": {
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "rdkitBuild": "Linux|7.0.0-1019-azure|UNIX|GNU|64-bit",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "pytest-receptor": "1.2.3+6.g4687c72"
+  },
+  "assets": {
+    "profile": "molecular-import-example",
+    "module": "assets/share/molsyssketcher/dist/index.js",
+    "version": "0.0.0",
+    "manifestSha256": "39372747ac73a6370df32e8af9dbfb347d3a2ec97422496615db4685a43a12d7",
+    "publicEntrypointSha256": "d0812fcb91f77887f52a1bbeb56fe85c57b9bfa490b9e62b1f7868c7f39a6027",
+    "nativeControlsSha256": "37378441028ae13b12af4d0b8d6e12a048a6a510660d9895dacfbba1c4d9f330",
+    "scientificFixtureSha256": "82914277b62b27fb76108efcbdcdda3f232f783236b5167db0404d02424c4591",
+    "receivingSelectorSha256": "dff88d04511e1ad7fb533174315223d20e6f4963b79f0acd9156b43915df9992"
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "39372747ac73a6370df32e8af9dbfb347d3a2ec97422496615db4685a43a12d7",
+      "checks": {
+        "actual_save_control_writes_versioned_file_with_exact_crlf": true,
+        "actual_open_control_restores_source_and_fits_fresh_generation": true,
+        "live_native_science_layers_and_interaction_base": true,
+        "native_record_and_annotations_reopen_in_one_scene_event": true,
+        "trusted_wheel_and_drag_pan_the_reopened_view": true,
+        "trusted_keyboard_fit_preserves_layers_after_resize": true,
+        "full_figure_download_keeps_measured_bounds_and_visible_science": true,
+        "failed_json_scope_and_measured_candidate_preserve_both_views": true,
+        "missing_value_is_visible_and_never_becomes_zero": true,
+        "saved_view_supersedes_late_rdkit_and_keeps_independent_diagram": true
+      },
+      "errors": [],
+      "savedSourceFileSha256": "9e437ee5643c4b27672200678d9701c61d73ec4e76d26545fbe6157ebf252283",
+      "savedScientificFileSha256": "3a8ecd298fff1c3c8bd7c3fcde0e73aa6f4ba783468ec4c93cf07bea43effebf",
+      "completeSvgSha256": "9ceb62291cf915e985c597bfb5307119c3f3046abf97dc35d1f521f91346f6e0",
+      "drawingsSha256": "12d92e993d71f3410231bbd2277b3fb2c97088e6e3b403c19b4bbf780f398473",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "sdf-complete-figure",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "bts-complete-figure",
+          "bonds": 18,
+          "isomericSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1"
+        }
+      ]
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "molecular-files-example",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "39372747ac73a6370df32e8af9dbfb347d3a2ec97422496615db4685a43a12d7",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "actual_save_control_writes_versioned_file_with_exact_crlf": true,
+        "actual_open_control_restores_source_and_fits_fresh_generation": true,
+        "live_native_science_layers_and_interaction_base": true,
+        "native_record_and_annotations_reopen_in_one_scene_event": true,
+        "trusted_wheel_and_drag_pan_the_reopened_view": true,
+        "trusted_keyboard_fit_preserves_layers_after_resize": true,
+        "full_figure_download_keeps_measured_bounds_and_visible_science": true,
+        "failed_json_scope_and_measured_candidate_preserve_both_views": true,
+        "missing_value_is_visible_and_never_becomes_zero": true,
+        "saved_view_supersedes_late_rdkit_and_keeps_independent_diagram": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "savedSourceFileSha256": "9e437ee5643c4b27672200678d9701c61d73ec4e76d26545fbe6157ebf252283",
+      "savedScientificFileSha256": "3a8ecd298fff1c3c8bd7c3fcde0e73aa6f4ba783468ec4c93cf07bea43effebf",
+      "completeSvgSha256": "7245ec46d3083210383f222c85169946a5e48f5e6c37d299ec58a306f2fa4615",
+      "drawingsSha256": "f81ba2fb9eb5cacb87ab95d9b9b12953534d3bea06981786373d6b1d4ff685b3",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "sdf-complete-figure",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "bts-complete-figure",
+          "bonds": 18,
+          "isomericSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1"
+        }
+      ]
+    }
+  },
+  "chromiumImportRegression": {
+    "checks": 24,
+    "manifestSha256": "39372747ac73a6370df32e8af9dbfb347d3a2ec97422496615db4685a43a12d7"
+  },
+  "regressions": {
+    "check": {
+      "command": "npm run check",
+      "exitCode": 0,
+      "passingTestCounts": [
+        107,
+        6
+      ]
+    },
+    "npmPack": {
+      "command": "npm run pack:check",
+      "exitCode": 0,
+      "files": 61
+    },
+    "condaAssetLayout": {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0,
+      "files": 61
+    },
+    "rdkitProvider": {
+      "command": "npm run test:provider",
+      "exitCode": 0,
+      "passingTestCounts": [
+        59
+      ]
+    },
+    "rdkitCorpus": {
+      "command": "npm run corpus:check",
+      "exitCode": 0
+    },
+    "molsysmt": {
+      "command": "npm run test:interactions",
+      "exitCode": 0,
+      "passingTestCounts": [
+        45
+      ]
+    },
+    "browser": {
+      "command": "npm run test:browser",
+      "exitCode": 0,
+      "passingTestCounts": [
+        48
+      ]
+    },
+    "ruff": {
+      "command": "Ruff source and format checks",
+      "exitCode": 0
+    }
+  },
+  "resources": {
+    "affinity": "One CPU and single-threaded numerical libraries",
+    "sampledMemoryEnvelopeKiB": 1572864,
+    "ownedScratchEnvelopeBytes": 268435456,
+    "hostMemoryReserveKiB": 16777216,
+    "receiving": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 30096,
+      "sampledPeakProcessFamilyRssKiB": 1354404,
+      "sampledPeakAccountedMemoryKiB": 715067,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 15,
+      "sampledPeakScratchBytes": 8720461
+    },
+    "regressions": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 161590,
+      "sampledPeakProcessFamilyRssKiB": 2135752,
+      "sampledPeakAccountedMemoryKiB": 1023747,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 23,
+      "sampledPeakScratchBytes": 14815666
+    },
+    "protectionLimit": "Polling accounts for PSS or RSS fallback. The bounded manual run had no hard cgroup allocation."
+  },
+  "remainingAcceptance": [
+    "Production storage and workflow in Sabueso",
+    "Broader chemical matrix and independent scientific review",
+    "Spoken screen-reader and researcher receiving",
+    "Installed public candidate and production editor"
+  ]
+}

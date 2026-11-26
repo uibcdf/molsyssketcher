@@ -8,6 +8,7 @@ import type {
   MolecularContext,
   MolecularPreparationRequest,
   MolecularPreparationResult,
+  MolecularViewSnapshot,
   PreparedMolecule,
   ResourceReference,
 } from "./types.js";
@@ -255,6 +256,51 @@ export function receiveMolecularPreparation(
     ...value,
     document,
   }) as unknown as MolecularPreparationResult;
+}
+
+/** Receive a saved molecular view with exact document, layer and annotation scope. */
+export function prepareMolecularViewSnapshot(
+  input: unknown,
+): MolecularViewSnapshot {
+  const value = record(snapshotJson(input), "$");
+  if (
+    value.schemaVersion !== 1 ||
+    value.coordinateSystem !== "nonphysical-drawing-units"
+  )
+    throw new SketcherError(
+      "unsupported-schema",
+      "Unsupported molecular view schema or coordinates.",
+    );
+  fields(
+    value,
+    [
+      "schemaVersion",
+      "kind",
+      "coordinateSystem",
+      "document",
+      "atomLayer",
+      "annotations",
+    ],
+    [],
+    "$",
+  );
+  if (value.kind !== "molecular-view-snapshot")
+    fail("$.kind", "Expected a saved molecular view.");
+  const document = prepareSuppliedMolecule(value.document);
+  return Object.freeze({
+    schemaVersion: 1,
+    kind: "molecular-view-snapshot",
+    coordinateSystem: "nonphysical-drawing-units",
+    document,
+    atomLayer:
+      value.atomLayer === null
+        ? null
+        : prepareMolecularAtomLayer(value.atomLayer, document),
+    annotations:
+      value.annotations === null
+        ? null
+        : prepareMolecularAnnotations(value.annotations, document),
+  });
 }
 
 function header(input: unknown, kind: string): RecordValue {

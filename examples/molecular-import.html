@@ -46,10 +46,16 @@
     <label>Or choose a UTF-8 file <input id="file" type="file" /></label>
     <button>Prepare molecule</button>
   </form>
+  <label>
+    Open saved view
+    <input id="open-view" type="file" accept=".json,application/json" />
+  </label>
   <p id="status" role="status"></p>
   <div id="drawing"></div>
   <p id="selection">Choose an atom or bond.</p>
   <div id="exports" hidden>
+    <button id="save-view">Save view</button>
+    <button id="figure">Download complete SVG</button>
     <button data-export="original">Download source</button>
     <button data-export="smiles">Download SMILES</button>
     <button data-export="mol">Download MOL</button>

@@ -119,6 +119,12 @@ loopback provider in Chromium and Qt. Receive both geometry captures with
 `python -m devtools.check_svg_chemistry <drawings.json> --import`.
 [Source import profile](RDKIT_PROVIDER.md#molecular-source-import-and-export)
 
+The molecular file schema is covered in `tests/atom-layer.test.mjs`.
+`devtools/receive-molecular-files.mjs` receives file Open, downloads, the view
+camera and independent native state in Chromium and Qt. The native selector is
+`python -m devtools.check_svg_chemistry <drawings.json> --figure`.
+[Files and figure profile](MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

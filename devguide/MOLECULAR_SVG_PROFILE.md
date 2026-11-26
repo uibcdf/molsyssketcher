@@ -311,6 +311,68 @@ node "$layer_work/site/server.mjs"
 [Interaction layers](INTERACTION_SVG_PROFILE.md#quantitative-participant-layers) ·
 [Forgejo #24](https://git.uibcdf.org/MolI/molsyssketcher/issues/24)
 
+## Molecular files and complete figures
+
+[Forgejo #30](https://git.uibcdf.org/MolI/molsyssketcher/issues/30) receives
+three separate export operations. `exportSnapshot()` produces a portable
+scientific view. `exportFigureSvg()` produces a complete SVG for sharing.
+`exportSvg()` continues to capture the current viewport. Chemical export is
+a separate owner operation. [Source review](REFERENCES.md#source-review-for-molecular-files-and-figures)
+
+| Snapshot field | Schema 1 |
+| --- | --- |
+| `kind` | `molecular-view-snapshot` |
+| `coordinateSystem` | `nonphysical-drawing-units` |
+| `document` | Prepared molecule with exact original text, provider, context, semantic graph and depiction correspondence |
+| `atomLayer` | Exact mapped scientific layer with its declared units, legend, opaque owner record and explicit missing values, or `null` |
+| `annotations` | Exact mapped label, arrow and region declarations, or `null` |
+
+`prepareMolecularViewSnapshot` validates the closed envelope and exact targets.
+Pass the snapshot to the ordinary `view.replace` operation. The view measures
+the drawing and renders both overlays into a candidate before publication. The
+scene event observes the drawing and both layers together. A valid file opens
+with a fresh live generation and a fitted camera. The saved document retains its
+preparation generation. A failed file read, a stale target or an annotation that
+cannot fit leaves the accepted scene and overlays available. Disposed or
+superseded candidates retire through the existing queue. The independent
+Interaction View keeps its own state.
+
+The schema persists scientific inputs and the two overlays. Camera, transient
+selection, per-mount resources and owner chemical exports are outside the
+schema. The original source remains available on reopen. A host can explicitly
+submit that original source for native chemical exports. The saved opaque
+quantity record retains its original attribution. The TypeScript reader never
+recalculates measurements.
+
+The complete SVG fits the whole measured scene. It includes the atom labels,
+their masks, both overlays, a visible source and preparation line, and the
+scientific unit and legend when a layer is present. Missing rows keep their
+dashed halo and receive a visible legend entry. Its metadata retains exact
+source references, provider options, context and scientific layer provenance.
+A figure uses the host's font declaration and inherits the recipient's
+available fonts when re-rendered. The figure carries no camera or transient
+targets.
+
+The staged import example exposes **Save view**, **Open saved view** and
+**Download complete SVG**. The host receivers choose local files through the
+browser protocol and inspect the bytes passed to the download API. Both hosts
+receive the native reference-mass layer and the independent MolSysMT interaction view. Fresh native reconstruction receives the decorated
+BTS figure and the stereospecific SDF figure from live SVG primitives.
+
+```bash
+npm run build
+python -m devtools.rdkit_adapter.import_controls "$work/controls.json"
+python -m devtools.scientific_layer_example "$work/scientific.json"
+node devtools/stage-molecular-import.mjs "$work/site" "$work/controls.json"
+node devtools/receive-molecular-files.mjs chromium "$work/site" "$work/chromium" "$work/scientific.json"
+PYTHONPATH="$sabueso" node devtools/receive-molecular-files.mjs qt "$work/site" "$work/qt" "$work/scientific.json" "$sabueso"
+python -m devtools.check_svg_chemistry "$work/chromium/drawings.json" --figure
+python -m devtools.check_svg_chemistry "$work/qt/drawings.json" --figure
+```
+
+Production Sabueso storage, independent scientific review and public artifact
+receiving remain open. [Executed receipt](evidence/molecular_files_20261125.json)
+
 ## Executed receiving and reproduction
 
 The [shared camera adapter](INTERACTION_NAVIGATION_PROFILE.md) now serves this

@@ -1,10 +1,36 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
+import { once } from "node:events";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { createInterface } from "node:readline";
 import { chromium } from "playwright";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+export async function withLoopbackExample(site, receive) {
+  const server = spawn(process.execPath, [join(site, "server.mjs")], {
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+  const closed = once(server, "close");
+  const lines = createInterface({ input: server.stdout });
+  try {
+    const [line] = await Promise.race([
+      once(lines, "line", { signal: AbortSignal.timeout(10000) }),
+      closed.then(() => {
+        throw Error("Local example server ended before readiness.");
+      }),
+    ]);
+    const { accessFile } = JSON.parse(line);
+    const { url } = JSON.parse(readFileSync(accessFile));
+    return await receive(url);
+  } finally {
+    lines.close();
+    server.kill();
+    await closed;
+  }
+}
 
 export async function receiveBrowserExample({
   site,

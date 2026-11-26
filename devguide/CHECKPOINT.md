@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 22 done, 32 partial and 15 todo**. I3.1 receives
+The ledger has **69 microsteps: 23 done, 31 partial and 15 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -184,7 +184,7 @@ views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3, the bounded P2.5
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
 experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -201,6 +201,27 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Molecular saved views and complete figures — 2026-11-25
+
+[Forgejo #30](https://git.uibcdf.org/MolI/molsyssketcher/issues/30) advances
+P1.1, P1.4, P1.5, P1.7, P1.8, P2.2, P2.4, P4.1, P4.2 and P5.1. JSON Save/Open
+retains the original source, prepared graph, atom-layer record and annotations
+with exact references. Reopen fits the camera on a new live generation.
+Corrupt or misbound saved data, failed text measurement and late native results
+leave accepted data available. The fixture retains a separate live MolSysMT
+interaction page and its layer across molecular operations.
+
+The complete figure fits measured molecular bounds independently of the
+viewport. Both hosts receive local file admission, native labels and figures
+with a visible unit and legend. RDKit reconstructs the decorated BTS and
+stereospecific SDF figures from each host. P2.4 is complete for the declared
+molecular profile. The source-based decisions, receiving and current limits
+are recorded in [the figure profile](MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures),
+[the reference study](REFERENCES.md#source-review-for-molecular-files-and-figures)
+and [the receipt](evidence/molecular_files_20261125.json).
+Production storage in Sabueso and broader chemical and researcher review remain
+open.
 
 ## Molecular source import and export — 2026-11-25
 

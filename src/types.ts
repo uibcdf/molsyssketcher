@@ -121,6 +121,16 @@ export interface MolecularPreparationResult {
   readonly exports: MolecularChemicalExports;
 }
 
+/** Portable scientific inputs and presentation, independent of a live mount. */
+export interface MolecularViewSnapshot {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-view-snapshot";
+  readonly coordinateSystem: "nonphysical-drawing-units";
+  readonly document: PreparedMolecule;
+  readonly atomLayer: MolecularAtomLayer | null;
+  readonly annotations: MolecularAnnotations | null;
+}
+
 export interface MolecularDepictionTarget {
   readonly documentId: string;
   readonly context: MolecularContext;

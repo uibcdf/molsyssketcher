@@ -54,6 +54,23 @@ in suite #199 and Sabueso's
 [2D component proposal](https://github.com/uibcdf/sabueso/blob/main/devguide/pending_proposals/interactive_2d_component_0160.md).
 That consumer document predates the repository and current staged direction.
 
+## Source review for molecular files and figures
+
+Read the following files in the maintainer-provided local clones on 2026-11-25.
+All three inspected worktrees were clean. The source review informed the
+[save and figure contract](MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
+under [Forgejo #30](https://git.uibcdf.org/MolI/molsyssketcher/issues/30).
+
+| Project and commit | Inspected behavior | MolSysSketcher decision |
+| --- | --- | --- |
+| Ketcher `cfbc2c84a4d9d3476ec4388eb595e30f9df77a2f` | `packages/ketcher-core/src/application/ketcher.ts` exposes independent KET, chemistry and image exports. `packages/ketcher-core/src/utilities/getSvgFromDrawnStructures.ts` removes editing controls and frames the drawing on export. | Give the portable scientific view and the complete SVG separate operations. Assemble the figure from the immutable accepted scene and omit interaction affordances. |
+| SmilesDrawer `2cdf95907fc3534a14124bcf41c5b247eeb72a4d` | `src/SvgWrapper.js` composes layered drawing paths and label masks using user-space geometry. `updateViewbox` builds its output from drawing extents. | Keep glyph masks and the molecular geometry in the same measured coordinate space. Use the scene bounds for the complete figure independently of the camera. |
+| RDKit `79045367d04b6f9d11e29ae73f3e1d6b210d9641` | `Code/GraphMol/MolDraw2D/DrawMol.cpp` separates atom-symbol placement and bond geometry, including directed wedges. | Preserve RDKit's preparation, exact mappings and provenance on reopen. Verify the resulting painted bond geometry using native RDKit in the finite controls. |
+
+Ketcher and SmilesDrawer informed the design through source inspection. RDKit
+also runs as the native provider and figure oracle. The implementation uses the
+existing MolSysSketcher scene and public scientific boundaries.
+
 ## Governing and provider references
 
 - [MolSysSuite component guide](https://github.com/uibcdf/molsyssuite/blob/main/MOLSYSSUITE_GUIDE.md).

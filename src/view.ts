@@ -9,6 +9,7 @@ import {
   prepareMolecularAnnotations,
   prepareMolecularAtomLayer,
   prepareMolecularSourceRequest,
+  prepareMolecularViewSnapshot,
   prepareSuppliedMolecule,
   receiveMolecularPreparation,
   sameMolecularContext,
@@ -28,6 +29,7 @@ import {
 } from "./svg.js";
 import type { BrowserTextMeasurer } from "./svg.js";
 import { showMolecularAnnotations } from "./molecular-annotations.js";
+import { renderMolecularFigure } from "./molecular-figure.js";
 import type {
   PreparedMolecule,
   MolecularAtomLayer,
@@ -36,6 +38,7 @@ import type {
   MolecularChemicalExports,
   MolecularPreparationRequest,
   MolecularPreparationResult,
+  MolecularViewSnapshot,
   SemanticAtom,
   SemanticBond,
   DepictionAtom,
@@ -131,6 +134,8 @@ export class MolecularSvgView {
     scene: MolecularScene;
     svg: SVGSVGElement;
     chemicalExports?: MolecularChemicalExports;
+    atomLayer: MolecularAtomLayer | null;
+    annotations: MolecularAnnotations | null;
   } | null = null;
   #accepted: AcceptedMolecularView | null = null;
   #svg: SVGSVGElement | null = null;
@@ -182,27 +187,34 @@ export class MolecularSvgView {
         await this.ready;
         context.signal.throwIfAborted();
         let preparation: MolecularPreparationResult | undefined;
-        if (
-          input &&
-          typeof input === "object" &&
-          "kind" in input &&
-          input.kind === "molecular-preparation-request"
-        ) {
-          const request = prepareMolecularSourceRequest(input);
-          if (!prepareSource)
-            throw new SketcherError(
-              "unsupported-feature",
-              "The host has not supplied a molecular source preparer.",
-            );
-          const received = await prepareSource(request, context);
-          context.signal.throwIfAborted();
-          preparation = receiveMolecularPreparation(received, request);
+        let snapshot: MolecularViewSnapshot | undefined;
+        if (input && typeof input === "object" && "kind" in input) {
+          if (input.kind === "molecular-preparation-request") {
+            const request = prepareMolecularSourceRequest(input);
+            if (!prepareSource)
+              throw new SketcherError(
+                "unsupported-feature",
+                "The host has not supplied a molecular source preparer.",
+              );
+            const received = await prepareSource(request, context);
+            context.signal.throwIfAborted();
+            preparation = receiveMolecularPreparation(received, request);
+          } else if (input.kind === "molecular-view-snapshot") {
+            snapshot = prepareMolecularViewSnapshot(input);
+          }
         }
         const document =
-          preparation?.document ?? prepareSuppliedMolecule(input);
+          preparation?.document ??
+          snapshot?.document ??
+          prepareSuppliedMolecule(input);
+        const atomLayer = snapshot?.atomLayer ?? null;
+        const annotations = snapshot?.annotations ?? null;
         if (this.#measurer.loadText)
           await this.#measurer.loadText(
-            document.depiction.atoms.map(({ label }) => label).join(""),
+            document.depiction.atoms.map(({ label }) => label).join("") +
+              (annotations?.marks
+                .map((mark) => (mark.kind === "label" ? mark.text : ""))
+                .join("") ?? ""),
           );
         if (context.signal.aborted || this.#disposed)
           throw new SketcherError(
@@ -214,6 +226,13 @@ export class MolecularSvgView {
           generation: context.requestId,
         });
         const svg = renderMolecularSvg(scene, this.#container.ownerDocument);
+        showMolecularAtomLayer(svg, scene, atomLayer);
+        showMolecularAnnotations(
+          svg,
+          scene,
+          annotations,
+          this.#measurer.measure,
+        );
         if (this.#viewport) {
           svg.style.width = `${this.#viewport.width}px`;
           svg.style.height = `${this.#viewport.height}px`;
@@ -222,6 +241,8 @@ export class MolecularSvgView {
           requestId: context.requestId,
           scene,
           svg,
+          atomLayer,
+          annotations,
           ...(preparation && { chemicalExports: preparation.exports }),
         };
         return document;
@@ -405,8 +426,8 @@ export class MolecularSvgView {
         }),
       });
       this.#candidate = null;
-      this.#atomLayer = null;
-      this.#annotations = null;
+      this.#atomLayer = candidate.atomLayer;
+      this.#annotations = candidate.annotations;
       this.#selection = null;
       this.#focus = null;
       this.#navigation = navigation;
@@ -671,6 +692,39 @@ export class MolecularSvgView {
     }
     svg.removeAttribute("tabindex");
     return new XMLSerializer().serializeToString(svg);
+  }
+
+  exportSnapshot(): MolecularViewSnapshot {
+    if (this.#disposed || !this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "An accepted live molecule is required to save a view.",
+      );
+    return prepareMolecularViewSnapshot({
+      schemaVersion: 1,
+      kind: "molecular-view-snapshot",
+      coordinateSystem: "nonphysical-drawing-units",
+      document: this.#accepted.document,
+      atomLayer: this.#atomLayer,
+      annotations: this.#annotations,
+    });
+  }
+
+  /** Export the whole accepted scene and its visible source and science legend. */
+  exportFigureSvg(): string {
+    if (this.#disposed || !this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "An accepted live drawing is required for export.",
+      );
+    const figure = renderMolecularFigure(
+      this.#accepted.scene,
+      this.#container.ownerDocument,
+      this.#measurer.measure,
+      this.#atomLayer,
+      this.#annotations,
+    );
+    return new XMLSerializer().serializeToString(figure);
   }
 
   dispose(): void {

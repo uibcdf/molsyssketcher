@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   prepareMolecularAnnotations,
   prepareMolecularAtomLayer,
+  prepareMolecularViewSnapshot,
   prepareSuppliedMolecule,
 } from "../dist/index.js";
 import { molecule, reference } from "./fixtures.mjs";
@@ -39,6 +40,70 @@ const overlay = () => ({
       formattedValue: "1",
     },
   ],
+});
+
+test("receives a complete immutable molecular view with exact independent layers", () => {
+  const atomLayer = overlay();
+  const annotations = {
+    schemaVersion: 1,
+    kind: "molecular-annotations",
+    id: "snapshot-mark",
+    target: structuredClone(atomLayer.target),
+    marks: [{ id: "label", kind: "label", atomId: "oxygen", text: "<note>" }],
+  };
+  const raw = {
+    schemaVersion: 1,
+    kind: "molecular-view-snapshot",
+    coordinateSystem: "nonphysical-drawing-units",
+    document: molecule(),
+    atomLayer,
+    annotations,
+  };
+  const received = prepareMolecularViewSnapshot(
+    JSON.parse(JSON.stringify(raw)),
+  );
+  assert.deepEqual(received, raw);
+  atomLayer.quantity.record.opaque.push(2);
+  annotations.marks[0].text = "changed";
+  assert.deepEqual(received.atomLayer.quantity.record.opaque, [1]);
+  assert.equal(received.annotations.marks[0].text, "<note>");
+  assert.ok(
+    Object.isFrozen(received) && Object.isFrozen(received.document.original),
+  );
+  assert.deepEqual(
+    prepareMolecularViewSnapshot({ ...raw, atomLayer: null, annotations: null })
+      .atomLayer,
+    null,
+  );
+  for (const [change, code] of [
+    [{ schemaVersion: 2 }, "unsupported-schema"],
+    [{ coordinateSystem: "angstrom" }, "unsupported-schema"],
+    [{ chemicalExports: { mol: "foreign" } }, "unsupported-feature"],
+    [{ camera: {} }, "unsupported-feature"],
+    [{ document: { ...raw.document, id: "other" } }, "invalid-input"],
+    [
+      {
+        annotations: {
+          ...annotations,
+          marks: [{ ...annotations.marks[0], atomId: "stale" }],
+        },
+      },
+      "invalid-input",
+    ],
+    [
+      {
+        atomLayer: {
+          ...atomLayer,
+          target: { ...atomLayer.target, depictionGeneration: "stale" },
+        },
+      },
+      "invalid-input",
+    ],
+  ]) {
+    assert.throws(() => prepareMolecularViewSnapshot({ ...raw, ...change }), {
+      code,
+    });
+  }
 });
 
 test("validates a calibrated layer without reading the opaque quantity values", () => {
