@@ -93,6 +93,35 @@ def _surface(directory, inputs):
         print(f"{name}: MolSysMT nonbonded quantity")
 
 
+def _workspace(directory, inputs):
+    expected = inputs["interface"]
+    saved = _read(directory / "workspace.json")
+    molecular = _read(directory / "molecular.svg")
+    interaction = _read(directory / "interaction.svg")
+    assert saved["kind"] == "sketcher-workspace-snapshot"
+    assert saved["molecular"] == expected["molecular"]
+    assert molecular["source"] == expected["molecular"]["document"]["original"]["source"]
+    assert molecular["annotations"] == expected["molecular"]["annotations"]
+    assert molecular["figure"]["scope"] == "complete-molecule"
+    _layer(molecular["atomLayer"], expected["molecular"]["atomLayer"])
+    received, original = saved["interaction"], expected["interaction"]
+    assert received["document"] == original["document"]
+    assert received["atomLayers"] == original["atomLayers"] == interaction["atomLayers"]
+    assert received["pins"] == interaction["pins"]
+    assert received["presentation"] == interaction["presentation"]
+    inspection = interaction["inspection"]
+    assert interaction["figure"]["scope"] == "complete-visible-diagram"
+    assert inspection["display"]["filter"] == received["filter"]
+    assert inspection["analysis"] == original["document"]["page"]["analysis"]
+    for row, original_row in zip(
+        received["atomLayers"]["layers"], original["atomLayers"]["layers"], strict=True
+    ):
+        _layer(row["layer"], original_row["layer"])
+    for artifact in (received, interaction):
+        _page(artifact, original["document"])
+    print("Workspace and complete figures retain exact owner records, source, and presentation.")
+
+
 def _molecular(directory, inputs):
     original = inputs["molecular"]["atomLayer"]
     for name in ("scientific-view.json", "complete.svg"):
@@ -179,7 +208,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "profile",
-        choices=["surface", "molecular", "ligand", "classified", "peptide", "open-fragments"],
+        choices=[
+            "surface",
+            "molecular",
+            "ligand",
+            "classified",
+            "peptide",
+            "open-fragments",
+            "workspace",
+        ],
     )
     parser.add_argument("inputs", type=Path)
     parser.add_argument("exports", type=Path)
@@ -191,6 +228,7 @@ def main():
         "classified": _classified,
         "peptide": _peptides,
         "open-fragments": _open_fragments,
+        "workspace": _workspace,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

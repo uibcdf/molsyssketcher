@@ -69,6 +69,12 @@ selector. Its current native drawing profile receives 130 fragment drawings,
 including snapshot reopen; previous profiles remain explicitly readable. See
 [the snapshot contract](INTERACTION_SNAPSHOT_PROFILE.md).
 
+For joint workspace files use `tests/workspace.test.mjs` and the
+`devtools/receive-workspace.mjs` selectors in Chromium and Sabueso Qt.
+The paired figure readback uses `python -m devtools.check_owner_exports workspace`
+on the actual host downloads.
+[Workspace receiving](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
+
 The whole-observation filter/figure-context selector is
 `tests/interaction-filter.test.mjs`. Its browser/native/Qt and installed-asset
 receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);

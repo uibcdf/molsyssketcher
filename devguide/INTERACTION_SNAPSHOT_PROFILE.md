@@ -7,6 +7,58 @@ without a scientific calculation. It does not persist a host Card, Deck, file
 location, service session or live view. The [receipt](evidence/interaction_snapshot_20261124.json)
 records exact source/runtime, selectors, artifacts and remaining acceptance.
 
+## Joint workspace files
+
+`createSketcherWorkspace(container, { instanceId })` mounts two public
+views in a connected HTML container. Use `workspace.views.molecular` and
+`workspace.views.interaction` to operate each view independently. The
+workspace file has `kind: "sketcher-workspace-snapshot"`, `schemaVersion: 1`
+and the existing `molecular` and `interaction` view snapshots. Both
+source identities retain their own meaning. The pair can include one
+pinned molecular reference and a diagram from a different analysis.
+
+`workspace.replace(file)` prepares both views in a hidden, inert mount
+and publishes the pair together. Acquire the new `workspace.views`
+references after acceptance. Either preparation can refuse while leaving
+the current views, camera, selection and host controls usable. The queue
+admits one opening and the newest waiting request. Use `cancel()` to
+retire opening work, and `dispose()` to remove the workspace. A successful
+replacement retires the old views and opens fresh cameras and selections.
+
+`exportSnapshot()` captures the current accepted pair.
+`exportFigures()` captures that same snapshot with the two complete SVG
+figures and their native criteria, coverage, visible subset and units.
+Both exports require two live, accepted views. A retired native dependency
+can be inspected in its view's history while the pinned molecule remains
+live. Reopen an explicit file to restore a complete pair. File bounds use
+the shared JSON limits over both view snapshots together.
+The figure receiver compares drawing and metadata with stable replacements
+for each export's generated SVG IDs.
+
+The reference host opens files through its native file control and writes the
+workspace and the two SVGs through the browser download boundary. The
+staged example exercises a native water-mediated interface, a ligand-centered
+ring case and the historical 1BRS source-summary window. The RDKit BTS
+reference and native atom layers remain in the saved pair. Python reopens the
+MolSysMT quantity records and the RDKit mass records from the actual exports.
+[Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
+
+After building with the pinned tools, use fresh paths in task-owned scratch.
+
+```bash
+python -m devtools.scientific_layer_example "$work/science.json"
+node devtools/stage-workspace.mjs "$work/site" "$work/science.json"
+node devtools/receive-workspace.mjs chromium "$work/site" "$work/chromium"
+PYTHONPATH="$sabueso" node devtools/receive-workspace.mjs qt "$work/site" "$work/qt" "$sabueso"
+python -m devtools.check_owner_exports workspace "$work/site/samples.json" "$work/chromium"
+python -m devtools.check_owner_exports workspace "$work/site/samples.json" "$work/qt"
+```
+
+For interactive use, start `node "$work/site/server.mjs"` and open the URL
+from the reported access file. The same reference host runs in Chromium and
+the bounded Sabueso Qt development window. Card/Deck adoption and wider
+installed-package/platform acceptance have separate plan steps.
+
 ## Capture and reopen
 
 ```javascript
@@ -138,7 +190,7 @@ The earlier 26/52/78 drawing profiles retain their original scope and remain
 readable. Fresh native composition receiving crosses the same built snapshot API
 through pytest-receptor; this does not requalify the interaction detectors.
 
-I3.4 is partial. The bounded visual-filter/Qt extension is received separately; broader
+At this earlier receiving I3.4 was partial. The bounded visual-filter/Qt extension is received separately; broader
 historical/renderer migrations, actual consumer storage and researcher reproducibility acceptance
 remain pending. The separate [BTS handoff](SABUESO_HANDOFF.md), both primary-view
 minimums, current-model 2D/3D, actual Conda archive/publication and production

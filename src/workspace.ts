@@ -1,0 +1,315 @@
+import { DocumentController } from "./controller.js";
+import type { ReplacementResult } from "./controller.js";
+import { SketcherError } from "./diagnostics.js";
+import { prepareMolecularViewSnapshot } from "./documents.js";
+import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
+import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
+import { createInteractionSvgView } from "./interaction-view.js";
+import type {
+  InteractionSvgView,
+  InteractionSvgViewOptions,
+} from "./interaction-view.js";
+import { snapshotJson } from "./json.js";
+import type { MolecularViewSnapshot } from "./types.js";
+import { createMolecularSvgView } from "./view.js";
+import type { MolecularSvgView, MolecularSvgViewOptions } from "./view.js";
+
+/** Two supplied snapshots. Their source identities remain independent. */
+export interface SketcherWorkspaceSnapshot {
+  readonly schemaVersion: 1;
+  readonly kind: "sketcher-workspace-snapshot";
+  readonly molecular: MolecularViewSnapshot;
+  readonly interaction: InteractionDiagramSnapshot;
+}
+
+export interface SketcherWorkspaceOptions {
+  readonly instanceId: string;
+  readonly molecular?: Omit<MolecularSvgViewOptions, "instanceId">;
+  readonly interaction?: Omit<InteractionSvgViewOptions, "instanceId">;
+}
+
+export interface SketcherWorkspaceViews {
+  readonly molecular: MolecularSvgView;
+  readonly interaction: InteractionSvgView;
+}
+
+export interface SketcherWorkspaceFigures {
+  readonly snapshot: SketcherWorkspaceSnapshot;
+  readonly molecularSvg: string;
+  readonly interactionSvg: string;
+}
+
+export function prepareSketcherWorkspaceSnapshot(
+  input: unknown,
+): SketcherWorkspaceSnapshot {
+  const value = snapshotJson(input);
+  if (
+    !value ||
+    typeof value !== "object" ||
+    Array.isArray(value) ||
+    !("kind" in value)
+  )
+    throw new SketcherError(
+      "invalid-input",
+      "Supply a saved MolSysSketcher workspace.",
+    );
+  if (value.kind !== "sketcher-workspace-snapshot" || value.schemaVersion !== 1)
+    throw new SketcherError(
+      "unsupported-schema",
+      "The workspace file kind or version is unsupported.",
+    );
+  if (
+    Object.keys(value).length !== 4 ||
+    !Object.hasOwn(value, "molecular") ||
+    !Object.hasOwn(value, "interaction")
+  )
+    throw new SketcherError(
+      "invalid-input",
+      "A workspace file requires exactly two view snapshots.",
+    );
+  return Object.freeze({
+    schemaVersion: 1,
+    kind: "sketcher-workspace-snapshot",
+    molecular: prepareMolecularViewSnapshot(value.molecular),
+    interaction: prepareInteractionDiagramSnapshot(value.interaction),
+  });
+}
+
+interface MountedViews {
+  readonly element: HTMLElement;
+  readonly views: SketcherWorkspaceViews;
+  dispose(): void;
+}
+
+/** Mount two independently operable views and reopen their saved state in one publication. */
+export class SketcherWorkspace {
+  readonly #container: HTMLElement;
+  readonly #options: SketcherWorkspaceOptions;
+  readonly #controller: DocumentController<SketcherWorkspaceSnapshot>;
+  #current: MountedViews;
+  #candidate: MountedViews | null = null;
+  #intent = 0;
+  #disposed = false;
+
+  constructor(container: HTMLElement, options: SketcherWorkspaceOptions) {
+    if (
+      !container?.isConnected ||
+      typeof options?.instanceId !== "string" ||
+      !options.instanceId.trim()
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a connected workspace and live instance identity.",
+      );
+    this.#container = container;
+    this.#options = snapshotJson(
+      options,
+    ) as unknown as SketcherWorkspaceOptions;
+    this.#current = this.#mount(0, false);
+    this.#controller = new DocumentController(
+      {
+        instanceId: options.instanceId,
+        prepare: (input, { requestId, signal }) =>
+          this.#prepare(input, requestId, signal),
+      },
+      prepareSketcherWorkspaceSnapshot,
+    );
+  }
+
+  /** Reference these again after an accepted workspace replacement. */
+  get views(): SketcherWorkspaceViews {
+    return this.#current.views;
+  }
+
+  get work() {
+    return this.#controller.state.work;
+  }
+
+  async replace(
+    input: unknown,
+  ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
+    const intent = ++this.#intent;
+    this.#discardCandidate();
+    const result = await this.#controller.replace(input);
+    if (intent !== this.#intent || this.#disposed)
+      return Object.freeze({
+        status: this.#disposed ? "disposed" : "superseded",
+        requestId: result.requestId,
+      });
+    if (result.status !== "accepted") {
+      this.#discardCandidate();
+      return result;
+    }
+    const candidate = this.#candidate!;
+    this.#candidate = null;
+    const previous = this.#current;
+    if (
+      !this.#container.isConnected ||
+      previous.element.parentNode !== this.#container ||
+      candidate.element.parentNode !== this.#container
+    ) {
+      candidate.dispose();
+      return Object.freeze({
+        status: "failed",
+        requestId: result.requestId,
+        error: new SketcherError(
+          "invalid-input",
+          "The workspace mount changed before publication.",
+        ),
+      });
+    }
+    const transferFocus = previous.element.contains(
+      previous.element.ownerDocument.activeElement,
+    );
+    previous.element.replaceWith(candidate.element);
+    candidate.element.hidden = false;
+    candidate.element.inert = false;
+    candidate.element.style.removeProperty("display");
+    this.#current = candidate;
+    previous.dispose();
+    if (transferFocus) candidate.element.focus({ preventScroll: true });
+    return result;
+  }
+
+  /** Retire current opening work and preserve the mounted views. */
+  cancel(): void {
+    if (this.#disposed) return;
+    ++this.#intent;
+    this.#discardCandidate();
+    this.#controller.retire();
+  }
+
+  exportSnapshot(): SketcherWorkspaceSnapshot {
+    this.#requireLive();
+    return prepareSketcherWorkspaceSnapshot({
+      schemaVersion: 1,
+      kind: "sketcher-workspace-snapshot",
+      molecular: this.views.molecular.exportSnapshot(),
+      interaction: this.views.interaction.exportSnapshot(),
+    });
+  }
+
+  /** Capture equivalent figures and the corresponding reproducible scientific inputs. */
+  exportFigures(): SketcherWorkspaceFigures {
+    const snapshot = this.exportSnapshot();
+    return Object.freeze({
+      snapshot,
+      molecularSvg: this.views.molecular.exportFigureSvg(),
+      interactionSvg: this.views.interaction.exportFigureSvg(),
+    });
+  }
+
+  dispose(): void {
+    if (this.#disposed) return;
+    this.#disposed = true;
+    this.#controller.dispose();
+    this.#discardCandidate();
+    this.#current.dispose();
+  }
+
+  #requireLive(): void {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The workspace has been disposed.");
+  }
+
+  #discardCandidate(): void {
+    this.#candidate?.dispose();
+    this.#candidate = null;
+  }
+
+  #mount(requestId: number, staged: boolean): MountedViews {
+    const doc = this.#container.ownerDocument;
+    const element = doc.createElement("div");
+    element.setAttribute("data-molsyssketcher-workspace", "");
+    element.setAttribute("aria-label", "MolSysSketcher workspace");
+    element.setAttribute("role", "group");
+    element.tabIndex = -1;
+    element.hidden = staged;
+    if (staged) {
+      element.inert = true;
+      element.style.setProperty("display", "none", "important");
+    }
+    const molecularRoot = doc.createElement("div");
+    const interactionRoot = doc.createElement("div");
+    molecularRoot.dataset.workspacePanel = "molecular";
+    interactionRoot.dataset.workspacePanel = "interaction";
+    element.append(molecularRoot, interactionRoot);
+    this.#container.append(element);
+    const id = `${this.#options.instanceId}/${requestId}`;
+    let molecular: MolecularSvgView | undefined;
+    try {
+      molecular = createMolecularSvgView(molecularRoot, {
+        ...this.#options.molecular,
+        instanceId: `${id}/molecular`,
+      });
+      const interaction = createInteractionSvgView(interactionRoot, {
+        ...this.#options.interaction,
+        instanceId: `${id}/interaction`,
+      });
+      const views = Object.freeze({ molecular, interaction });
+      return {
+        element,
+        views,
+        dispose() {
+          try {
+            views.molecular.dispose();
+            views.interaction.dispose();
+          } finally {
+            element.remove();
+          }
+        },
+      };
+    } catch (error) {
+      molecular?.dispose();
+      element.remove();
+      throw error;
+    }
+  }
+
+  async #prepare(
+    input: unknown,
+    requestId: number,
+    signal: AbortSignal,
+  ): Promise<SketcherWorkspaceSnapshot> {
+    const snapshot = prepareSketcherWorkspaceSnapshot(input);
+    const candidate = this.#mount(requestId, true);
+    const cancel = () => candidate.dispose();
+    signal.addEventListener("abort", cancel, { once: true });
+    try {
+      const molecule = await candidate.views.molecular.replace(
+        snapshot.molecular,
+      );
+      signal.throwIfAborted();
+      if (molecule.status !== "accepted")
+        throw molecule.status === "failed"
+          ? molecule.error
+          : new SketcherError(
+              "preparation-failed",
+              "Molecular workspace preparation retired.",
+            );
+      const diagram = await candidate.views.interaction.replace(
+        snapshot.interaction,
+      );
+      signal.throwIfAborted();
+      if (diagram.status !== "accepted")
+        throw diagram.status === "failed"
+          ? diagram.error
+          : new SketcherError(
+              "preparation-failed",
+              "Interaction workspace preparation retired.",
+            );
+      this.#candidate = candidate;
+      return snapshot;
+    } finally {
+      signal.removeEventListener("abort", cancel);
+      if (this.#candidate !== candidate) candidate.dispose();
+    }
+  }
+}
+
+export function createSketcherWorkspace(
+  container: HTMLElement,
+  options: SketcherWorkspaceOptions,
+): SketcherWorkspace {
+  return new SketcherWorkspace(container, options);
+}

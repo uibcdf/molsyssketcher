@@ -1,0 +1,547 @@
+import { writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
+import { receiveQtExample } from "./qt-example.mjs";
+
+const [mode, site, output, sabueso] = process.argv.slice(2);
+if (!["chromium", "qt"].includes(mode) || !site || !output)
+  throw Error(
+    "Supply a host, staged site, evidence directory and Qt checkout when applicable.",
+  );
+const kind = "workspace-example";
+
+async function receive({ page, check, output }, send) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  const status = (value) =>
+    page.waitForFunction(
+      (value) => document.querySelector("#status").textContent === value,
+      value,
+    );
+  async function click(selector) {
+    const point = await page.evaluate((selector) => {
+      const node = document.querySelector(selector);
+      node.scrollIntoView({ block: "center" });
+      const rect = node.getBoundingClientRect();
+      return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+    }, selector);
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {
+        ...point,
+        type,
+        button: "left",
+        buttons: type === "mousePressed" ? 1 : 0,
+        clickCount: 1,
+      });
+  }
+  async function openFile(name, text) {
+    const path = resolve(output, name);
+    writeFileSync(path, text);
+    const { root } = await send("DOM.getDocument");
+    const { nodeId } = await send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "#open-file",
+    });
+    await send("DOM.setFileInputFiles", { nodeId, files: [path] });
+  }
+
+  await status("Workspace opened.");
+  check(
+    "independent_prepared_molecular_and_interface_panels_are_visible",
+    await page.evaluate(() => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      return (
+        molecular.state.accepted.document.id !==
+          interaction.state.accepted.document.id &&
+        molecular.state.atomLayer.quantity.unit === "dalton" &&
+        interaction.state.atomLayers.layers.length > 1 &&
+        interaction.state.accepted.document.composition.mode ===
+          "interface-centered" &&
+        [...document.querySelectorAll("[data-workspace-panel] > svg")].every(
+          (node) => node.getBoundingClientRect().height > 100,
+        ) &&
+        document.querySelectorAll("[data-workspace-panel] select").length === 2
+      );
+    }),
+  );
+  await click("[data-workspace-panel=interaction] button:first-of-type");
+  check(
+    "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference",
+    await page.evaluate(() => {
+      const { workspace, samples } = workspaceExample;
+      const { interaction } = workspace.views;
+      const { analysis, producer, method, observations } =
+        interaction.inspect();
+      const native = samples.interface.interaction.document.page;
+      const row = observations[0];
+      const name = document.querySelector(
+        "[data-workspace-panel=interaction] [role=status]",
+      ).textContent;
+      return (
+        interaction.state.selection?.kind === "observation" &&
+        method === native.native.page.method &&
+        JSON.stringify(analysis) === JSON.stringify(native.analysis) &&
+        JSON.stringify(producer) ===
+          JSON.stringify(native.native.page.software) &&
+        row.measurements.length > 0 &&
+        row.measurements.every(({ value, unit }) =>
+          name.includes(`${value} ${unit}`),
+        )
+      );
+    }),
+  );
+
+  check(
+    "pane_resize_updates_owned_svg_sizes_without_replacing_either_scientific_scene",
+    await page.evaluate(() => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      const molecule = molecular.state.accepted;
+      const diagram = interaction.state.accepted;
+      molecular.resize(420, 315);
+      interaction.resize(565, 315);
+      const sizes = [
+        ...document.querySelectorAll("[data-workspace-panel] > svg"),
+      ].map((node) => node.getBoundingClientRect().height);
+      return (
+        sizes.join() === "315,315" &&
+        molecular.state.accepted === molecule &&
+        interaction.state.accepted === diagram
+      );
+    }),
+  );
+
+  const staged = await page.evaluate(async () => {
+    const { workspace, samples } = workspaceExample;
+    const views = workspace.views;
+    const { molecular, interaction } = views;
+    const molecule = molecular.state.accepted;
+    const diagram = interaction.state.accepted;
+    molecular.panBy(11, 8);
+    molecular.setSelection(
+      { kind: "atom", semanticId: molecule.scene.atoms[0].semanticId },
+      molecule.scene.generation,
+    );
+    interaction.setSelection(
+      diagram.scene.observations[0].id,
+      diagram.scene.generation,
+    );
+    const selections = [molecular.state.selection, interaction.state.selection];
+    const camera = molecular.state.viewport;
+    const svg = [...document.querySelectorAll("[data-workspace-panel] > svg")];
+    const conflict = structuredClone(samples.interface);
+    conflict.interaction.pins = [0, 1].map((parentIndex) => ({
+      kind: "parent",
+      parentIndex,
+      position: { x: 0, y: 0 },
+    }));
+    const opening = workspace.replace(conflict);
+    const candidate = document.querySelector(
+      "[data-molsyssketcher-workspace][hidden]",
+    );
+    const hidden =
+      candidate &&
+      candidate.inert &&
+      getComputedStyle(candidate).display === "none";
+    const rejected = await opening;
+    const visible = [
+      ...document.querySelectorAll("[data-workspace-panel] > svg"),
+    ];
+    return {
+      hidden: hidden === true,
+      rollback:
+        rejected.status === "failed" &&
+        /pin/i.test(rejected.error.message) &&
+        workspace.views === views &&
+        molecular.state.accepted === molecule &&
+        interaction.state.accepted === diagram &&
+        molecular.state.viewport === camera &&
+        molecular.state.selection === selections[0] &&
+        interaction.state.selection === selections[1] &&
+        visible.length === 2 &&
+        svg.every((node, i) => node === visible[i]) &&
+        !candidate.isConnected,
+    };
+  });
+  check(
+    "preparation_mount_is_hidden_and_inert_even_with_host_grid_styles",
+    staged.hidden,
+  );
+  check(
+    "measured_second_pane_failure_preserves_existing_pair_and_resources",
+    staged.rollback,
+  );
+
+  const edited = await page.evaluate(() => {
+    const { workspace } = workspaceExample;
+    const { molecular, interaction } = workspace.views;
+    const selected = molecular.state.selection;
+    const molecule = molecular.state.accepted;
+    const { scene } = interaction.state.accepted;
+    const shown = scene.observations[0].occurrenceIndex;
+    interaction.setFilter({ occurrenceIndices: [shown] }, scene.generation);
+    interaction.setPresentation(
+      { collapsedParents: [0] },
+      interaction.state.accepted.scene.generation,
+    );
+    const current = interaction.state.accepted.scene;
+    const fragment = current.fragments.at(-1);
+    interaction.setLayoutPins(
+      [
+        {
+          kind: "parent",
+          parentIndex: fragment.parentIndex,
+          position: {
+            x: current.bounds.x + current.bounds.width + 100,
+            y: fragment.box.y,
+          },
+        },
+      ],
+      current.generation,
+    );
+    const snapshot = workspace.exportSnapshot();
+    return (
+      molecular.state.accepted === molecule &&
+      molecular.state.selection === selected &&
+      snapshot.interaction.filter.occurrenceIndices.join() === String(shown) &&
+      snapshot.interaction.presentation.collapsedParents.join() === "0" &&
+      snapshot.interaction.pins.length === 1 &&
+      interaction.inspect().display.visibleCount === 1
+    );
+  });
+  check(
+    "filter_collapse_and_pin_preserve_molecular_selection_and_exact_visible_subset",
+    edited,
+  );
+
+  // Observe file bytes at the actual download boundary.
+  await page.evaluate(() => {
+    const old = URL.createObjectURL;
+    window.workspaceDownloads = [];
+    URL.createObjectURL = (blob) => {
+      const url = old.call(URL, blob);
+      workspaceDownloads.push({ url, type: blob.type, text: blob.text() });
+      return url;
+    };
+    HTMLAnchorElement.prototype.click = function () {
+      workspaceDownloads.find(({ url }) => url === this.href).name =
+        this.download;
+    };
+  });
+  for (const control of ["#save", "#molecular-svg", "#interaction-svg"])
+    await click(control);
+  const downloads = await page.evaluate(() =>
+    Promise.all(
+      workspaceDownloads.map(async ({ name, type, text }) => ({
+        name,
+        type,
+        text: await text,
+      })),
+    ),
+  );
+  check(
+    "save_and_both_figures_use_the_host_download_controls",
+    downloads.map(({ name, type }) => `${name}/${type}`).join("|") ===
+      "workspace.json/application/json|molecular.svg/image/svg+xml|interaction.svg/image/svg+xml",
+  );
+  const [saved, molecularSvg, interactionSvg] = downloads.map(
+    ({ text }) => text,
+  );
+  for (const { name, text } of downloads)
+    writeFileSync(join(output, name), text);
+  check(
+    "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend",
+    await page.evaluate(
+      ({ saved, molecularSvg, interactionSvg }) => {
+        const { workspace } = workspaceExample;
+        const pair = workspace.exportFigures();
+        const parse = (text) =>
+          new DOMParser().parseFromString(text, "image/svg+xml");
+        const canonicalSvg = (text) => {
+          const ids = new Map();
+          return text.replace(/mss-(svg|interactions)-\d+/g, (id) => {
+            if (!ids.has(id)) ids.set(id, `generated-${ids.size}`);
+            return ids.get(id);
+          });
+        };
+        const figure = parse(interactionSvg);
+        const { inspection } = JSON.parse(
+          figure.querySelector("metadata").textContent,
+        );
+        const page = pair.snapshot.interaction.document.page;
+        const legend = figure.querySelector(
+          '[data-layer="figure-legend"]',
+        ).textContent;
+        return (
+          JSON.stringify(pair.snapshot) === JSON.stringify(JSON.parse(saved)) &&
+          canonicalSvg(pair.molecularSvg) === canonicalSvg(molecularSvg) &&
+          canonicalSvg(pair.interactionSvg) === canonicalSvg(interactionSvg) &&
+          parse(molecularSvg)
+            .querySelector('[data-layer="figure-legend"]')
+            .textContent.includes("dalton") &&
+          inspection.display.visibleCount === 1 &&
+          inspection.pagination.total === page.native.page.total_count &&
+          JSON.stringify(inspection.parameters) ===
+            JSON.stringify(page.native.page.parameters) &&
+          JSON.stringify(inspection.quantities.measureUnits) ===
+            JSON.stringify(page.native.page.measure_units) &&
+          legend.includes("1 shown of") &&
+          legend.includes("nonphysical")
+        );
+      },
+      { saved, molecularSvg, interactionSvg },
+    ),
+  );
+  await page.screenshot({ path: join(output, "workspace.png") });
+
+  await page.evaluate(() => {
+    window.beforeWorkspaceSwitch = workspaceExample.workspace.views;
+    document.querySelector("#sample").value = "ligand";
+  });
+  await click("#open-example");
+  await status("Workspace opened.");
+  check(
+    "actual_example_switch_retires_both_old_views_and_opens_ligand_pane",
+    await page.evaluate(() => {
+      const { workspace } = workspaceExample;
+      return (
+        workspace.views.interaction.state.accepted.document.composition.mode ===
+          "ligand-centered" &&
+        beforeWorkspaceSwitch.molecular.state.lifecycle === "disposed" &&
+        beforeWorkspaceSwitch.interaction.state.lifecycle === "disposed"
+      );
+    }),
+  );
+  await click("[data-workspace-panel=interaction] button:first-of-type");
+  check(
+    "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles",
+    await page.evaluate(() => {
+      const { workspace, samples } = workspaceExample;
+      const { interaction } = workspace.views;
+      const parsed = interaction.inspect();
+      const native = samples.ligand.interaction.document.page;
+      return (
+        interaction.state.selection?.kind === "observation" &&
+        JSON.stringify(parsed.analysis) === JSON.stringify(native.analysis) &&
+        JSON.stringify(parsed.parents) ===
+          JSON.stringify(native.document.parents) &&
+        parsed.observations[0].participants.every(
+          ({ atoms }) => atoms.length === 6,
+        ) &&
+        parsed.observations[0].participants.length === 2 &&
+        samples.interface.interaction.document.page.analysis.id !==
+          native.analysis.id
+      );
+    }),
+  );
+
+  await openFile("reopen.json", saved);
+  await status("Workspace opened.");
+  check(
+    "actual_file_reopen_restores_exact_sources_layers_and_presentation",
+    await page.evaluate((saved) => {
+      const { workspace } = workspaceExample;
+      return (
+        JSON.stringify(workspace.exportSnapshot()) ===
+          JSON.stringify(JSON.parse(saved)) &&
+        workspace.views.molecular.state.selection === null &&
+        workspace.views.interaction.state.selection === null &&
+        workspace.views.molecular.state.viewport.zoom === 1 &&
+        workspace.views.interaction.state.viewport.zoom === 1
+      );
+    }, saved),
+  );
+  await page.evaluate(() => {
+    window.beforeBadFile = workspaceExample.workspace.views;
+  });
+  await openFile("corrupt.json", '{"schemaVersion":2}');
+  await status("The workspace could not be opened.");
+  check(
+    "bad_file_leaves_the_current_panes_visibly_usable",
+    await page.evaluate(
+      () =>
+        workspaceExample.workspace.views === beforeBadFile &&
+        !document.querySelector("#save").disabled &&
+        document.querySelectorAll("[data-workspace-panel] > svg").length === 2,
+    ),
+  );
+
+  const scheduling = await page.evaluate(async () => {
+    const { workspace, samples } = workspaceExample;
+    const before = workspace.views;
+    const canceled = workspace.replace(samples.historical);
+    workspace.cancel();
+    const cancellation =
+      (await canceled).status === "superseded" && workspace.views === before;
+    const first = workspace.replace(samples.interface);
+    const middle = workspace.replace(samples.historical);
+    const latest = workspace.replace(samples.ligand);
+    const work = workspace.work;
+    const statuses = (await Promise.all([first, middle, latest])).map(
+      ({ status }) => status,
+    );
+    const adopted =
+      workspace.views.interaction.state.accepted.document.id ===
+      samples.ligand.interaction.document.id;
+    const clean =
+      document.querySelectorAll("[data-molsyssketcher-workspace]").length === 1;
+    return {
+      cancellation,
+      bounded: work.running === 1 && work.queued === 1,
+      latest:
+        statuses.join() === "superseded,superseded,accepted" &&
+        adopted &&
+        clean,
+    };
+  });
+  check(
+    "cancel_retires_opening_and_preserves_the_current_pair",
+    scheduling.cancellation,
+  );
+  check("one_running_and_one_newest_queued_workspace_open", scheduling.bounded);
+  check(
+    "superseded_pairs_never_publish_and_all_staged_dom_is_released",
+    scheduling.latest,
+  );
+
+  const ownership = await page.evaluate(async () => {
+    const { workspace, samples } = workspaceExample;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const host = document.querySelector("#workspace");
+    const old = workspace.views;
+    host.querySelector("[data-workspace-panel=molecular] > svg").focus();
+    const before = old.molecular.state.accepted;
+    const foreign = old.interaction.state.accepted.scene;
+    const historical = old.interaction.invalidate({
+      kind: "parent",
+      parentIndex: 0,
+      instanceId: foreign.instanceId,
+      sceneGeneration: foreign.generation,
+    });
+    let refusedArchive = false;
+    try {
+      workspace.exportSnapshot();
+    } catch (error) {
+      refusedArchive = error.code === "invalid-input";
+    }
+    const retired =
+      old.molecular.state.accepted === before &&
+      old.interaction.state.accepted === null &&
+      historical.inspection.analysis.generation ===
+        samples.ligand.interaction.document.page.analysis.generation &&
+      refusedArchive;
+    const recovered = await workspace.replace(samples.historical);
+    const focus = document.activeElement.matches(
+      "[data-molsyssketcher-workspace]",
+    );
+    const selected = workspace.views.interaction.state.accepted;
+    const diagram = workspace.views.interaction;
+    const native = selected.document.page.native.page;
+    const shown = selected.scene.observations[0].occurrenceIndex;
+    diagram.setFilter(
+      { occurrenceIndices: [shown] },
+      selected.scene.generation,
+    );
+    const past = diagram.state.accepted;
+    const figure = new DOMParser().parseFromString(
+      diagram.exportFigureSvg(),
+      "image/svg+xml",
+    );
+    const { inspection } = JSON.parse(
+      figure.querySelector("metadata").textContent,
+    );
+    const legend = figure.querySelector(
+      '[data-layer="figure-legend"]',
+    ).textContent;
+    const partialFigure =
+      inspection.partial &&
+      inspection.pagination.total > inspection.display.retainedCount &&
+      inspection.display.retainedCount > inspection.display.visibleCount &&
+      inspection.pagination.total === native.total_count &&
+      JSON.stringify(inspection.parameters) ===
+        JSON.stringify(native.parameters) &&
+      legend.includes("1 shown of") &&
+      legend.includes(`${native.total_count} in native query`);
+    const source = workspace.views.molecular;
+    const independentlyChanged = await source.replace(
+      samples.ligand.interaction.document.parents[0].molecule,
+    );
+    const independent =
+      independentlyChanged.status === "accepted" &&
+      past === workspace.views.interaction.state.accepted &&
+      selected.scene.fragments.some(
+        ({ summary, scene }) => summary && scene === null,
+      );
+
+    const peerHost = document.createElement("div");
+    document.body.append(peerHost);
+    const peer = api.createSketcherWorkspace(peerHost, { instanceId: "peer" });
+    await peer.replace(samples.interface);
+    const peerViews = peer.views;
+    const sentinel = document.createElement("span");
+    host.append(sentinel);
+    const pending = workspace.replace(samples.ligand);
+    workspace.dispose();
+    const disposed =
+      (await pending).status === "disposed" &&
+      peer.views === peerViews &&
+      peerViews.molecular.state.lifecycle === "ready" &&
+      sentinel.isConnected &&
+      !host.querySelector("[data-molsyssketcher-workspace]") &&
+      !!peerHost.querySelector("[data-workspace-panel=interaction] > svg");
+    peer.dispose();
+    peerHost.remove();
+    return {
+      retired,
+      focus,
+      recovered: recovered.status === "accepted",
+      independent,
+      partialFigure,
+      disposed,
+      released: !document.querySelector("[data-molsyssketcher-measurement]"),
+    };
+  });
+  check(
+    "exact_parent_retirement_keeps_pinned_molecule_and_disables_stale_save",
+    ownership.retired,
+  );
+  check(
+    "joint_reopen_recovers_retired_pane_and_transfers_inner_focus",
+    ownership.recovered && ownership.focus,
+  );
+  check(
+    "standalone_molecule_replacement_preserves_live_historical_1brs_summary",
+    ownership.independent,
+  );
+  check(
+    "1brs_figure_reports_exact_native_query_window_and_display_truncation",
+    ownership.partialFigure,
+  );
+  check(
+    "disposal_during_opening_preserves_peer_and_host_dom_and_releases_measurers",
+    ownership.disposed && ownership.released,
+  );
+}
+
+if (mode === "qt")
+  await receiveQtExample({
+    site,
+    output,
+    sabueso,
+    scope: kind,
+    receive: (args) => receive(args, args.page.send.bind(args.page)),
+  });
+else
+  await withLoopbackExample(resolve(site), (loopbackUrl) =>
+    receiveBrowserExample({
+      site: resolve(site),
+      output: resolve(output),
+      kind,
+      loopbackUrl,
+      receive: async (args) => {
+        const channel = await args.page.context().newCDPSession(args.page);
+        await receive(args, channel.send.bind(channel));
+      },
+    }),
+  );

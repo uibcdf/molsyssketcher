@@ -1,0 +1,110 @@
+import {
+  createInteractionInspector,
+  createMolecularInspector,
+  createSketcherWorkspace,
+} from "./assets/share/molsyssketcher/dist/index.js";
+
+const element = (id) => document.getElementById(id);
+const host = element("workspace");
+const status = element("status");
+const workspace = createSketcherWorkspace(host, {
+  instanceId: "review-workspace",
+  molecular: { labelLayout: "fit" },
+});
+const response = await fetch("./samples.json");
+if (!response.ok) throw Error("The prepared examples are unavailable.");
+const samples = await response.json();
+let inspectors = [];
+let intent = 0;
+
+async function open(input) {
+  const request = ++intent;
+  workspace.cancel();
+  element("cancel").disabled = false;
+  status.textContent = "Opening workspace…";
+  try {
+    const snapshot = await input();
+    if (request !== intent) return;
+    const result = await workspace.replace(snapshot);
+    if (request !== intent) return;
+    if (result.status !== "accepted") throw Error("The workspace was refused.");
+    for (const panel of inspectors) panel.dispose();
+    const { molecular, interaction } = workspace.views;
+    const mount = (kind) =>
+      host.querySelector(`[data-workspace-panel="${kind}"]`);
+    inspectors = [
+      createMolecularInspector(mount("molecular"), molecular),
+      createInteractionInspector(mount("interaction"), interaction),
+    ];
+    for (const id of ["save", "molecular-svg", "interaction-svg"])
+      element(id).disabled = false;
+    status.textContent = "Workspace opened.";
+  } catch {
+    if (request === intent)
+      status.textContent = "The workspace could not be opened.";
+  } finally {
+    if (request === intent) element("cancel").disabled = true;
+  }
+}
+
+element("examples").onsubmit = (event) => {
+  event.preventDefault();
+  void open(() => samples[element("sample").value]);
+};
+element("cancel").onclick = () => {
+  ++intent;
+  workspace.cancel();
+  element("cancel").disabled = true;
+  status.textContent = "Opening canceled.";
+};
+element("open-file").onchange = (event) => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  void open(async () => {
+    if (file.size > 6_500_000) throw Error("Workspace file exceeds the limit.");
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(
+      await file.arrayBuffer(),
+    );
+    return JSON.parse(text);
+  });
+};
+
+function download(text, filename, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+element("save").onclick = () =>
+  download(
+    JSON.stringify(workspace.exportSnapshot()) + "\n",
+    "workspace.json",
+    "application/json",
+  );
+element("molecular-svg").onclick = () =>
+  download(
+    workspace.views.molecular.exportFigureSvg(),
+    "molecular.svg",
+    "image/svg+xml",
+  );
+element("interaction-svg").onclick = () =>
+  download(
+    workspace.views.interaction.exportFigureSvg(),
+    "interaction.svg",
+    "image/svg+xml",
+  );
+await open(() => samples.interface);
+window.workspaceExample = { workspace, samples };
+window.addEventListener(
+  "pagehide",
+  () => {
+    ++intent;
+    for (const panel of inspectors) panel.dispose();
+    workspace.dispose();
+  },
+  { once: true },
+);

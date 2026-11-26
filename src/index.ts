@@ -46,6 +46,17 @@ export {
   createInteractionInspector,
 } from "./inspectors.js";
 export type { ViewInspector } from "./inspectors.js";
+export {
+  SketcherWorkspace,
+  createSketcherWorkspace,
+  prepareSketcherWorkspaceSnapshot,
+} from "./workspace.js";
+export type {
+  SketcherWorkspaceSnapshot,
+  SketcherWorkspaceOptions,
+  SketcherWorkspaceViews,
+  SketcherWorkspaceFigures,
+} from "./workspace.js";
 export type {
   MolecularSvgViewOptions,
   MolecularSourcePreparer,

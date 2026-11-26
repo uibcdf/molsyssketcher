@@ -30,6 +30,7 @@ if (
     "interface-surface-example",
     "peptide-interface-example",
     "open-fragments-example",
+    "workspace-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256

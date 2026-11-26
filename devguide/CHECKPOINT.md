@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 29 done, 31 partial and 9 todo**. I3.1 receives
+The ledger has **69 microsteps: 38 done, 22 partial and 9 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -183,10 +183,13 @@ P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
 views. P5.1 receives the native HTML inspectors and trusted keyboard paths in
 Chromium and Sabueso Qt. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
-I5.2 retains the declared real-interface source journey. P4.2 retains finite
-SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4/I4.5/I4.6.
+I5.2 retains the declared real-interface source journey. P4.1 and P4.2
+receive the complete reference workspace. P4.3 retains the pinned BTS
+Card/Deck receiving.
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6/P1.7/P1.8,
+P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
+I1.1/I1.4/I1.5/I1.6, I2.1/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
+I4.1/I4.2/I4.3/I4.4/I4.5/I4.6 and P4.1/P4.2.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -202,6 +205,31 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Atomic two-view workspace — 2026-11-26
+
+[Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42) receives
+the portable workspace as the public versioned document and reference-host
+journey. The completed steps cover the document, native inspection,
+persistence and reference-host milestones. Card/Deck adoption, researcher
+review, broader provider/platform scope and release checks remain open.
+
+| Step | Receiving |
+| --- | --- |
+| P1.7 | Both scenes publish together. A conflicting interaction layout refuses after staging the molecule and keeps both current SVGs, selections and camera. Cancel and latest intent also preserve the last accepted pair. |
+| P1.8 | A pinned RDKit molecule keeps its own context as the interface is filtered, pinned, collapsed or retired. A reference molecule can be independently replaced after opening the historical 1BRS window. |
+| I1.1 | Trusted inspection of the exact interface and ligand documents exposes distinct analysis references, ordered parent contexts, method and producer in the same portable host. |
+| I1.5 | Exact parent retirement preserves historical inspection and the pinned molecule, refuses saving a retired dependency as live and allows an explicit atomic recovery. |
+| I1.6 | Host inspection exposes the original native measurements and units, complete ring roles and the source-summary interface scope. |
+| I3.4 | Actual Save/Open retains both prepared documents, source bytes, filters, pins, collapsed summaries, annotations and native scientific layers. |
+| I3.5 | The two complete SVGs match their scientific snapshot. The historical 1BRS legend distinguishes the native query total, retained window and filtered subset. Python verifies the exported records. |
+| P4.1 | Chromium receives the public staged assets via the loopback reference host, including actual files, trusted controls and independent resource disposal. |
+| P4.2 | Actual Sabueso PySide6/QWebEngine receives the same host, with visible readiness, resize, file round trip and disposal of a pending opening while a second workspace remains live. |
+
+The receipt records both host runs and the native readback. Current progress
+is 38 of 69 closed microsteps, or 55.1 percent of this unweighted plan.
+[Workspace profile](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files) ·
+[Run receipt](evidence/workspace_20261126.json)
 
 ## Directed dative molecular bonds — 2026-11-26
 

@@ -111,6 +111,13 @@ Both inspectors follow the accepted scene and share the view's selection.
 Call the inspector's `dispose()` when removing its host controls.
 [Keyboard and accessibility receiving](devguide/TESTS_AND_VALIDATION.md#html-view-inspectors)
 
+Use `createSketcherWorkspace(container, options)` to open a Molecular View and
+an Interaction View together from a saved JSON file. Each pane remains
+independently operable. A joint replacement publishes after both drawings
+prepare successfully. The workspace can save both scientific inputs and capture
+their complete figures together.
+[Workspace file and host profile](devguide/INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to it. Experimental tooling is
