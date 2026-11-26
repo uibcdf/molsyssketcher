@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "base": "169a3e5522d319ed1f9eafb31c2ee302c578fe41",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/37",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/38"
+  ],
+  "plan": {
+    "projection": [
+      "P0.6",
+      "P1.5",
+      "P1.7",
+      "P1.8",
+      "I1.5",
+      "I3.4",
+      "I3.5",
+      "I4.5",
+      "P4.1",
+      "P4.2"
+    ],
+    "nativeHydrogenBonds": [
+      "P1.6",
+      "P2.1",
+      "I1.1",
+      "I1.2",
+      "I1.3",
+      "I1.4",
+      "I1.6",
+      "I2.1",
+      "I2.4",
+      "I5.1"
+    ],
+    "completedThisBatch": [
+      "I4.5"
+    ],
+    "done": 28,
+    "partial": 31,
+    "todo": 10
+  },
+  "environment": {
+    "name": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "rdkit": "2026.9.2",
+    "checkouts": {
+      "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "bindingmt": "08a4c719755a95ff85f1b663f65ea6f37a483155",
+      "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f"
+    },
+    "sourceSha256": {
+      "src/interaction-projection.ts": "27d3b9bbb983d13958d686774787b44d583b14840f38d92b88a989f2baad4782",
+      "src/projection-svg.ts": "b53108386a0bd97b5faed86476d41a93b4bcb5f2e647da48c705cab27bdf0730",
+      "src/interaction-page.ts": "a662511126cec9b25ee66885f586547bb75f9f80bf1e1468ee892970efcd3900",
+      "src/interaction-svg.ts": "7aa58e792b7eedf12c74cefb6b0a8732b3998077149a4d47539ab6b58454e033",
+      "src/interaction-diagram.ts": "ae4e5d3aa4d0854f695b5ec04c7aaf8212558d65429573506310458316674584",
+      "devtools/molsysmt_adapter/cartesian_projection.py": "8ce7c48c1255cad0c3a943f53994bca5f2fb5920bb438b7ce886e07153ec35b6",
+      "devtools/molsysmt_adapter/ligand_hbonds.py": "4e5b14cec1e3a035b7119ccf16241ca8793463899c537bd1e9bd034dad18c56b",
+      "devtools/molsysmt_adapter/interface_surface.py": "5eaca69c7c030dc5238c2ebb75b4cf6b9d6b2c9f053f32fd9d1ddbde1b4aba83",
+      "devtools/molsysmt_adapter/ligand_contacts.py": "63ea75c207801c23b24b465a16e08549af41b995f047292fde33b0d7169ce679",
+      "examples/interface-surface.mjs": "d44599e20ba6c988bda6ce70efe87232d2b023502fb7b93eea74092ceae5b5b8",
+      "examples/ligand-contact.mjs": "395c8b5b9a25506461c6b82d6a1d7e612ef863a6c4c864f8533828e26eb32d6b",
+      "devtools/receive-interface-surface.mjs": "c4514c8d826af52fe3c597d5157c77fe3ecde522b8874d628662bca2f1753123",
+      "devtools/receive-ligand-contact.mjs": "a7414b0ee97c5d90713b3f904d6e09bd712085117c47134bbcdabdfea7ab1bce",
+      "devtools/check_owner_exports.py": "b939515f8e4dc730da6cdd12c99141c565c09b9b7e7f1afae9ddbc2bd903dea5",
+      "devtools/check_svg_chemistry.py": "fbfd16d2ff11c100bd7d12c8276dcd4f482e09d16ef43f1a9546d249fa36568b"
+    }
+  },
+  "profiles": {
+    "projection": {
+      "fixtureSha256": "3e19ed1e7a777fbd06ece5d639ca8056375fa446e6e2cb80a3ee9b1689b4b8f9",
+      "manifestSha256": "8cf604b463adf22919075d09e86d223f709ac8112662736fb72a37595b2f864b",
+      "publicEntrySha256": "74f1e54701f599a1aa4d023216a1549f6698f069b3172d644fb6a18e5b3392e0",
+      "hosts": {
+        "chromium": {
+          "checkCount": 22,
+          "browser": "158.0.8127.36",
+          "checks": {
+            "physical_projection_is_separate_from_chemical_drawing_with_an_exact_scale": true,
+            "observed_contact_and_native_surface_are_distinct_and_exact": true,
+            "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+            "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+            "physical_projection_changes_exact_axes_when_the_source_frame_changes": true,
+            "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+            "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+            "complete_figure_and_reopened_file_keep_the_same_independent_physical_projection": true,
+            "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+            "actual_save_retains_complete_surface_record_in_the_file": true,
+            "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+            "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+            "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+            "finite_owner_potential_on_contact_empty_frame_keeps_the_independent_area_view": true,
+            "trusted_potential_card_pick_retains_both_partition_roles_and_energy": true,
+            "frame_replacement_changes_native_partition_model_and_keeps_pinned_surface": true,
+            "standard_potential_figure_preserves_the_signed_pair_total": true,
+            "excluded_pair_retains_a_present_zero_with_distinct_engine_model": true,
+            "complete_energy_figure_prints_model_scope_and_sealed_zero": true,
+            "energy_file_open_restores_pair_and_preserves_the_independent_molecular_view": true,
+            "stale_energy_source_refusal_preserves_accepted_zero_and_its_peer": true,
+            "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true
+          },
+          "verifiedExports": {
+            "binding-surface.interactions.json": "bef3ad4c8df0a83375c4ea22f2358744f53e0eb8c5bfb69274cca4b707843928",
+            "zero-area.svg": "90daab8cf9f4af558c644cde17ea534e21ef7db98f23936ab0a75859e6bf2903",
+            "nonbonded-potential.interactions.json": "eec78bb539bd6544c270b7be6cd0d770f48841f6054501ec41f87506fd7c7fae",
+            "nonbonded-potential.svg": "83f6beafce79b9f0d65bd3dcab00cb98b183661ec52de3c5735aab6d0569608e",
+            "nonbonded-standard.svg": "c3430501d0bff8a2db0ea94e217e91225c5cdf802066c854591b168725a02c1e"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 6686,
+            "sampledPeakProcessFamilyRssKiB": 1219076,
+            "sampledPeakAccountedMemoryKiB": 579674,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 16040491
+          }
+        },
+        "qt": {
+          "checkCount": 28,
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "physical_projection_is_separate_from_chemical_drawing_with_an_exact_scale": true,
+            "observed_contact_and_native_surface_are_distinct_and_exact": true,
+            "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+            "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+            "physical_projection_changes_exact_axes_when_the_source_frame_changes": true,
+            "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+            "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+            "complete_figure_and_reopened_file_keep_the_same_independent_physical_projection": true,
+            "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+            "actual_save_retains_complete_surface_record_in_the_file": true,
+            "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+            "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+            "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+            "finite_owner_potential_on_contact_empty_frame_keeps_the_independent_area_view": true,
+            "trusted_potential_card_pick_retains_both_partition_roles_and_energy": true,
+            "frame_replacement_changes_native_partition_model_and_keeps_pinned_surface": true,
+            "standard_potential_figure_preserves_the_signed_pair_total": true,
+            "excluded_pair_retains_a_present_zero_with_distinct_engine_model": true,
+            "complete_energy_figure_prints_model_scope_and_sealed_zero": true,
+            "energy_file_open_restores_pair_and_preserves_the_independent_molecular_view": true,
+            "stale_energy_source_refusal_preserves_accepted_zero_and_its_peer": true,
+            "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "qtHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+          "verifiedExports": {
+            "binding-surface.interactions.json": "bef3ad4c8df0a83375c4ea22f2358744f53e0eb8c5bfb69274cca4b707843928",
+            "zero-area.svg": "a1691f9b53c946ed30ff79b5ec700bf64b0abba0d0cbb377b8328f4a16b63d1b",
+            "nonbonded-potential.interactions.json": "eec78bb539bd6544c270b7be6cd0d770f48841f6054501ec41f87506fd7c7fae",
+            "nonbonded-potential.svg": "77a88bcbbf2fdb08fcc0ee79fd7e3c6dd4d68ce058aa2395414278fb1135180c",
+            "nonbonded-standard.svg": "e97a70422ce981c08fad97ceee05b1719b3b6800c129885af3d39c8e1edc96dd"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 13818,
+            "sampledPeakProcessFamilyRssKiB": 1029096,
+            "sampledPeakAccountedMemoryKiB": 750031,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 14854104
+          }
+        }
+      },
+      "owner": {
+        "sourceSha256": "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d",
+        "definition": "molsysmt.rigid-cartesian-xy@1",
+        "sourcePairDistancesNm": [
+          0.25,
+          0.25,
+          1.5
+        ],
+        "axes": [
+          [
+            {
+              "parentIndex": 0,
+              "sourceIndex": 1,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                -0.02320508075688778,
+                -0.1,
+                0.3598076211353316
+              ]
+            },
+            {
+              "parentIndex": 1,
+              "sourceIndex": 0,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                0.1933012701892219,
+                -0.1,
+                0.2348076211353316
+              ]
+            }
+          ],
+          [
+            {
+              "parentIndex": 0,
+              "sourceIndex": 2,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                -0.02320508075688778,
+                -0.1,
+                0.3598076211353316
+              ]
+            },
+            {
+              "parentIndex": 1,
+              "sourceIndex": 3,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                0.1933012701892219,
+                -0.1,
+                0.2348076211353316
+              ]
+            }
+          ],
+          [
+            {
+              "parentIndex": 0,
+              "sourceIndex": 2,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                -0.02320508075688778,
+                -0.1,
+                0.3598076211353316
+              ]
+            },
+            {
+              "parentIndex": 1,
+              "sourceIndex": 3,
+              "atomId": "atom:0",
+              "coordinatesNm": [
+                1.2758330249197702,
+                -0.1,
+                -0.3901923788646683
+              ]
+            }
+          ]
+        ],
+        "originNm": [
+          0.2,
+          0.1,
+          -0.3
+        ],
+        "rotation": [
+          [
+            0.8660254037844387,
+            0.0,
+            0.49999999999999994
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.49999999999999994,
+            0.0,
+            0.8660254037844387
+          ]
+        ],
+        "angleDegrees": 30
+      }
+    },
+    "nativeHydrogenBonds": {
+      "fixtureSha256": "ed5338eeb3af66984cb3a0aee5a1cac0760f28913a24e1bfaf874aad9f328fd9",
+      "manifestSha256": "b2e80f6b4f0cc7ce203480f51f7b678876dbf48a2b615c20fcfe419fcc78b739",
+      "publicEntrySha256": "74f1e54701f599a1aa4d023216a1549f6698f069b3172d644fb6a18e5b3392e0",
+      "hosts": {
+        "chromium": {
+          "checkCount": 22,
+          "browser": "158.0.8127.36",
+          "checks": {
+            "public_prepared_ligand_and_exact_receptor_summary_only": true,
+            "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+            "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+            "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+            "snapshot_retains_source_pins_filter_and_quantity_records": true,
+            "rapid_page_buttons_admit_one_adjacent_window": true,
+            "next_page_3_keeps_native_query": true,
+            "next_page_6_keeps_native_query": true,
+            "next_page_9_keeps_native_query": true,
+            "last_page_and_previous_follow_exact_offsets": true,
+            "previous_page_restores_original_native_occurrences": true,
+            "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+            "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+            "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+            "show_all_restores_the_page_without_recalculating_contacts": true,
+            "native_classified_page_retains_ligand_hydrogens_roles_and_the_connectivity_premise": true,
+            "trusted_hydrogen_role_pick_exposes_source_index_distance_and_angle": true,
+            "second_hydrogen_bond_page_retains_ligand_as_acceptor_and_exact_receptor_hydrogen": true,
+            "classified_figure_prints_native_cutoffs_and_keeps_original_sealed_columns": true,
+            "stricter_hydrogen_bond_query_is_evaluated_empty_with_the_same_prepared_ligand": true,
+            "classified_file_reopens_exact_scope_without_replacing_the_molecular_peer": true,
+            "diagram_disposal_keeps_the_independent_molecular_view": true
+          },
+          "verifiedExports": {
+            "1iep-hydrogen-bonds.interactions.json": "0af58c37d5a478052eadfc86759a2d63f8fe384cd24fc1a9e48d2218e11a5e99",
+            "1iep-hydrogen-bonds.svg": "f8ac5a794ee107fbce37a8b84a40c786aa09634a81a797d4710074a710d13076"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 10385,
+            "sampledPeakProcessFamilyRssKiB": 1261212,
+            "sampledPeakAccountedMemoryKiB": 623930,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 17677096
+          }
+        },
+        "qt": {
+          "checkCount": 28,
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "public_prepared_ligand_and_exact_receptor_summary_only": true,
+            "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+            "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+            "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+            "snapshot_retains_source_pins_filter_and_quantity_records": true,
+            "rapid_page_buttons_admit_one_adjacent_window": true,
+            "next_page_3_keeps_native_query": true,
+            "next_page_6_keeps_native_query": true,
+            "next_page_9_keeps_native_query": true,
+            "last_page_and_previous_follow_exact_offsets": true,
+            "previous_page_restores_original_native_occurrences": true,
+            "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+            "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+            "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+            "show_all_restores_the_page_without_recalculating_contacts": true,
+            "native_classified_page_retains_ligand_hydrogens_roles_and_the_connectivity_premise": true,
+            "trusted_hydrogen_role_pick_exposes_source_index_distance_and_angle": true,
+            "second_hydrogen_bond_page_retains_ligand_as_acceptor_and_exact_receptor_hydrogen": true,
+            "classified_figure_prints_native_cutoffs_and_keeps_original_sealed_columns": true,
+            "stricter_hydrogen_bond_query_is_evaluated_empty_with_the_same_prepared_ligand": true,
+            "classified_file_reopens_exact_scope_without_replacing_the_molecular_peer": true,
+            "diagram_disposal_keeps_the_independent_molecular_view": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "qtHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+          "verifiedExports": {
+            "1iep-hydrogen-bonds.interactions.json": "0af58c37d5a478052eadfc86759a2d63f8fe384cd24fc1a9e48d2218e11a5e99",
+            "1iep-hydrogen-bonds.svg": "481710547901f16ee7f06b1d5351c0ecc220d07c422eb1bffed1b2357ba2478e"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 16453,
+            "sampledPeakProcessFamilyRssKiB": 1371808,
+            "sampledPeakAccountedMemoryKiB": 1086578,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 16471731
+          }
+        }
+      },
+      "owner": {
+        "fixture": {
+          "ligand": {
+            "file": "1iep_ligand.sdf",
+            "sha256": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38"
+          },
+          "receptor": {
+            "file": "1iep_receptorH.pdb",
+            "sha256": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7"
+          }
+        },
+        "method": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+        "frame": 0,
+        "distanceCutoffsNm": [
+          0.25,
+          0.1
+        ],
+        "angleMinimumDegrees": 120,
+        "sourceAtoms": 4481,
+        "retainedSourceAtoms": 146,
+        "declaredCompleteConnectivity": true,
+        "ligandDonors": 3,
+        "receptorDonors": 2,
+        "counts": [
+          5,
+          0
+        ],
+        "rdkitReconstructedDrawingsPerHost": 8
+      }
+    }
+  },
+  "focusedChecks": {
+    "node": {
+      "passed": 23,
+      "failed": 0
+    },
+    "pytestReceptor": {
+      "passed": 14,
+      "failed": 0
+    },
+    "chromium": 44,
+    "qt": 56,
+    "legacyHypothesisChromium": 30,
+    "nativeVerifiedExports": 14
+  },
+  "fullSuite": {
+    "status": "pending operator-confirmed Ixtlilton turn",
+    "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/32",
+    "request": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-11642"
+  }
+}

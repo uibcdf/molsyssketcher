@@ -1,16 +1,19 @@
 import {
   createInteractionSvgView,
+  describeBakerHubbardCriteria,
   getInteractionPageStatus,
   getInteractionPageWindow,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
 const {
-  cases,
+  cases: geometricCases,
+  classifiedCases = [],
   pharmacophore,
   pharmacophoreText,
   pharmacophoreDisplay,
   pharmacophoreHypothesis,
 } = await (await fetch("./inputs.json")).json();
+const cases = [...geometricCases, ...classifiedCases];
 const element = (id) => document.getElementById(id);
 const view = createInteractionSvgView(element("diagram"), {
   instanceId: "1iep-contact-diagram",
@@ -21,14 +24,29 @@ const observed = element("observed-features");
 const feature = element("feature");
 const mode = element("feature-mode");
 element("feature-control").hidden = !pharmacophore;
+if (classifiedCases.length) element("scope-label").textContent = "Analysis";
+const caseKey = ({ cutoffNm, profile }) =>
+  profile ? `${profile}:${cutoffNm}` : String(cutoffNm);
+const sameAnalysis = (left, right) =>
+  ["owner", "id", "generation"].every(
+    (field) => left?.[field] === right?.[field],
+  );
 for (const item of cases) {
   const option = document.createElement("option");
-  option.value = String(item.cutoffNm);
-  option.textContent = `${item.cutoffNm.toFixed(2)} nm`;
+  option.value = caseKey(item);
+  option.textContent =
+    item.profile === "baker-hubbard"
+      ? `Hydrogen bonds · H–A < ${item.cutoffNm.toFixed(2)} nm`
+      : `${classifiedCases.length ? "Geometric contacts · " : ""}${item.cutoffNm.toFixed(2)} nm`;
   chooser.append(option);
 }
-const readCase = () =>
-  cases.find(({ cutoffNm }) => String(cutoffNm) === chooser.value);
+const readCase = () => cases.find((entry) => caseKey(entry) === chooser.value);
+const acceptedCase = () => {
+  const reference = view.state.accepted?.document.page.analysis;
+  return cases.find(({ pages }) =>
+    sameAnalysis(reference, pages[0].input.page.analysis),
+  );
+};
 const pageByOffset = (offset) =>
   readCase()?.pages.find(
     ({ input }) => input.page.native.page.offset === offset,
@@ -213,7 +231,8 @@ function update() {
   if (!current) return;
   const page = current.document.page;
   const range = getInteractionPageWindow(page);
-  chooser.value = String(page.native.page.parameters.cutoff_nm);
+  const active = acceptedCase();
+  if (active) chooser.value = caseKey(active);
   const known = pageByOffset(range.offset)?.input.page.analysis;
   const browsable =
     known &&
@@ -227,10 +246,14 @@ function update() {
   const retained = range.count
     ? `${range.offset + 1}–${range.offset + range.count} of ${range.total}`
     : "0";
+  const criteria = describeBakerHubbardCriteria(page);
+  element("criterion").hidden = !criteria;
+  element("criterion").textContent = criteria ?? "";
+  const noun = criteria ? "hydrogen bonds" : "contacts";
   const text =
     getInteractionPageStatus(page) === "evaluated-empty"
-      ? "Evaluated without contacts at this cutoff."
-      : `${retained} native contacts retained · ${current.scene.observations.length} shown.`;
+      ? `Evaluated without ${noun} at this cutoff.`
+      : `${retained} native ${noun} retained · ${current.scene.observations.length} shown.`;
   element("status").textContent = text;
   updateFeatures();
 }
@@ -246,7 +269,9 @@ view.subscribeSelection((pick) => {
   const description = pick.member
     ? pick.member.role.replaceAll("_", " ")
     : pick.kind === "observation"
-      ? "Geometric contact"
+      ? acceptedCase()?.profile === "baker-hubbard"
+        ? "Hydrogen bond"
+        : "Geometric contact"
       : pick.kind === "molecular"
         ? `${pick.molecular.kind} ${pick.molecular.semanticId}`
         : view.state.accepted.document.parents[pick.parentIndex]?.label;
@@ -256,7 +281,10 @@ view.subscribeSelection((pick) => {
   const quantities = report.observations
     .filter(({ occurrenceIndex }) => incident.includes(occurrenceIndex))
     .flatMap(({ measurements }) => measurements)
-    .map(({ value, unit }) => `${value} ${unit}`);
+    .map(
+      ({ field, value, unit }) =>
+        `${acceptedCase()?.profile === "baker-hubbard" ? field.replaceAll("_", " ") + " " : ""}${value} ${unit}`,
+    );
   selection.textContent = [description, endpoint, ...quantities]
     .filter(Boolean)
     .join(" · ");
@@ -337,12 +365,9 @@ element("open").onchange = async (event) => {
       throw Error("Expected saved diagram");
     const analysis = saved.document?.page?.analysis;
     if (
-      !cases.some(({ pages }) => {
-        const reference = pages[0].input.page.analysis;
-        return ["owner", "id", "generation"].every(
-          (field) => reference[field] === analysis?.[field],
-        );
-      })
+      !cases.some(({ pages }) =>
+        sameAnalysis(analysis, pages[0].input.page.analysis),
+      )
     )
       throw Error("Expected a saved 1IEP contact diagram");
     await show(saved, undefined, ticket);
@@ -366,11 +391,17 @@ function download(text, filename, type) {
 element("save").onclick = () =>
   download(
     JSON.stringify(view.exportSnapshot()) + "\n",
-    "1iep.interactions.json",
+    acceptedCase()?.profile
+      ? "1iep-hydrogen-bonds.interactions.json"
+      : "1iep.interactions.json",
     "application/json",
   );
 element("figure").onclick = () =>
-  download(view.exportFigureSvg(), "1iep-contacts.svg", "image/svg+xml");
+  download(
+    view.exportFigureSvg(),
+    acceptedCase()?.profile ? "1iep-hydrogen-bonds.svg" : "1iep-contacts.svg",
+    "image/svg+xml",
+  );
 
 await show(cases[0].pages[0].input);
 if (!view.state.accepted) throw Error("The 1IEP diagram did not load.");

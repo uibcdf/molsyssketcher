@@ -387,3 +387,96 @@ for (const change of [
         text=True,
         timeout=20,
     )
+
+
+def test_1iep_native_hydrogen_bonds_keep_original_explicit_roles_and_criterion(native, tmp_path):
+    from devtools.molsysmt_adapter import verify_quantity_records
+
+    admitted = generate(include_hbonds=True)
+    positive, empty = admitted["classifiedCases"]
+    assert admitted["cases"] == native["cases"]
+    assert [item["input"]["page"]["native"]["page"]["offset"] for item in positive["pages"]] == [
+        0,
+        3,
+    ]
+    seen = []
+    for case in (positive, empty):
+        for item in case["pages"]:
+            document = item["input"]
+            page = document["page"]["native"]["page"]
+            records = json.loads(document["page"]["native"]["quantityRecordsText"])
+            verify_quantity_records(page, records)
+            assert page["software"]["molsysmt"]
+            assert page["parameters"]["assume_complete_connectivity"] is True
+            assert page["parameters"]["comparisons"] == "strict"
+            assert page["source_n_atoms"] == 4481
+            assert page["evaluated_structure_indices"] == [0]
+            assert page["total_count"] == (5 if case is positive else 0)
+            assert len(document["parents"][0]["molecule"]["atoms"]) == 69
+            entries = document["page"]["correspondence"]["atoms"]
+            assert len([row for row in entries if row["parentIndex"] == 0]) == 69
+            if not page["occurrence_indices"]:
+                continue
+            assert page["participant_roles"] == ["donor", "hydrogen", "acceptor"] * len(
+                page["occurrence_indices"]
+            )
+            assert set(page["relation_types"]) == {"hbond"}
+            source = page["atom_source_indices"]
+            seen.extend(
+                tuple(source[index] for index in page["participant_atoms"][i : i + 3])
+                for i in range(0, len(page["participant_atoms"]), 3)
+            )
+            value = puw.QuantityRecord.from_dict(item["reference"]["coordinates"]).to_quantity(
+                field="contact_coordinates", unit="nm", form="pint"
+            )
+            points = puw.get_value(value, to_unit="nm").reshape(-1, 3, 3)
+            donor, hydrogen, acceptor = points.transpose(1, 0, 2)
+            hd, ha = donor - hydrogen, acceptor - hydrogen
+            cosine = (hd * ha).sum(axis=1) / (
+                np.linalg.norm(hd, axis=1) * np.linalg.norm(ha, axis=1)
+            )
+            np.testing.assert_allclose(
+                page["measurements"]["hydrogen_acceptor_distance"],
+                np.linalg.norm(ha, axis=1),
+                atol=1e-12,
+            )
+            np.testing.assert_allclose(
+                page["measurements"]["dha_angle"], np.arccos(cosine), atol=1e-12
+            )
+            assert all(
+                distance < 0.25 for distance in page["measurements"]["hydrogen_acceptor_distance"]
+            )
+            assert all(angle > np.deg2rad(120) for angle in page["measurements"]["dha_angle"])
+    assert len(set(seen)) == 5
+    assert sum(donor < 69 for donor, _, _ in seen) == 3
+    assert sum(acceptor < 69 for _, _, acceptor in seen) == 2
+    path = tmp_path / "hbonds.json"
+    path.write_text(json.dumps(admitted["classifiedCases"]))
+    subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            """
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildInteractionDiagramScene, describeBakerHubbardCriteria, getInteractionPageStatus} from './dist/index.js';
+for (const {pages, cutoffNm} of JSON.parse(readFileSync(process.argv[1]))) {
+  for (const {input} of pages) {
+    const scene = buildInteractionDiagramScene(input,
+      (text,size) => ({x:0,y:-size,width:text.length*size/2,height:size}),
+      {instanceId:'hbonds',generation:1});
+    assert.ok(describeBakerHubbardCriteria(input.page).includes('supplied connectivity assumed complete'));
+    assert.ok(scene.observations.every((row)=>row.known && row.title.text.startsWith('Hydrogen bond')));
+    assert.equal(getInteractionPageStatus(input.page), cutoffNm === .25 ? 'observations' : 'evaluated-empty');
+  }
+}
+""",
+            str(path),
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )

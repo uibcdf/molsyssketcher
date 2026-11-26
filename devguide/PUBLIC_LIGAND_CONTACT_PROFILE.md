@@ -127,6 +127,35 @@ snapshot schema 5 supports both pharmacophore layer versions. Save/Open
 retains the selected display and native model, and the complete figure also
 keeps the source inventory and angular criterion in its metadata.
 
+## Native Baker–Hubbard hydrogen bonds
+
+The optional `--native-hydrogen-bonds` route admits a separate MolSysMT
+analysis of the same pinned SD and PDB bytes. The detector evaluates all 69
+prepared ligand atoms and all 4,412 prepared protein atoms in source frame
+0 with supplied explicit hydrogens. It evaluates the connectivity supplied
+by the prepared input under the explicit `assume_complete_connectivity=True`
+premise. The premise is visible in the selector journey and complete figure.
+[Forgejo #38](https://git.uibcdf.org/MolI/molsyssketcher/issues/38)
+
+The nitrogen/oxygen Baker–Hubbard criterion uses H–A < 0.25 nm and
+D–H–A > 120 degrees. It produces five directed observations in two pages.
+Three have a ligand donor, and two have a receptor donor and hydrogen.
+The independent 0.10 nm query is evaluated and empty. MolSysMT remaps both
+results to the complete retained ligand and the relevant receptor groups
+while preserving all observations and original atom indices. The source
+extent, original evaluation declaration and both file digests remain in
+the retained analysis.
+
+RDKit prepares the original ligand with its 69 atoms. The companion
+source-only receptor panels list the exact participant identities. The
+SVG and inspector retain all ordered donor/H/acceptor roles, field names,
+explicit units and the native quantity text. File Open restores the exact
+window, and the figure prints the criterion. Independent verification
+compares the owner quantities against the original coordinate vectors,
+rereads the two exported records and reconstructs the explicit-hydrogen
+ligand from the painted complete figure. Wider chemistry and scientific
+review remain part of I5.1.
+
 ## Reproduction
 
 Use the bounded development route from the checkout with the provisioned
@@ -151,6 +180,9 @@ capture and native-classical payload reader available in the active environment.
 Use `--reference-hypothesis` on the generator to include the reference model.
 For its two extra chemistry captures in each host, pass `--reference-hypothesis`
 to the drawing oracle in place of `--ligand-contact`.
+For the separate classified profile, generate with `--native-hydrogen-bonds`.
+Use the same flag on the drawing oracle for that receiving run and run
+`python -m devtools.check_owner_exports classified <inputs.json> <exports>`.
 
 Native checks independently reconstruct distances from the ordered source
 coordinates, compare the sealed records and exercise a different host unit

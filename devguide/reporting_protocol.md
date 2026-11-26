@@ -168,6 +168,18 @@ mass inputs and Molecular Files receiver. The command verifies the saved
 owner text with BindingMT and PyUnitWizard as applicable.
 [Exact owner JSON contract](INTERACTION_SNAPSHOT_PROFILE.md#exact-owner-quantity-json)
 
+The optional `--cartesian-projection` input adds a declared physical plot
+to the surface selector. The same receive command checks source-frame
+updates and the plotted common scale. Native tests independently verify
+rotation, coordinates and owner seals after a nondefault unit policy.
+[Physical projection](INTERFACE_SURFACE_PROFILE.md#physical-cartesian-projection)
+
+The `--native-hydrogen-bonds` ligand generator adds the separate 1IEP
+Baker–Hubbard queries to the same file and host selectors. The classified
+owner-export selector verifies actual downloaded quantity records. Use
+`--native-hydrogen-bonds` on the drawing oracle for this receiving run.
+[Native hydrogen-bond profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-bakerhubbard-hydrogen-bonds)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

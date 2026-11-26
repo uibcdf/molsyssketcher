@@ -190,7 +190,18 @@ def _contacts(merged, source_axis, split, cutoff, reference, msm, puw):
     )
 
 
-def _pages(analysis, cutoff, document, receptor, source_axis, coordinates, msm, puw):
+def _pages(
+    analysis,
+    cutoff,
+    document,
+    receptor,
+    source_axis,
+    coordinates,
+    msm,
+    puw,
+    *,
+    profile="geometric",
+):
     atom_keys, atom_names, atom_types, atom_groups = msm.get(
         receptor,
         element="atom",
@@ -209,13 +220,14 @@ def _pages(analysis, cutoff, document, receptor, source_axis, coordinates, msm, 
     chain_keys = msm.get(receptor, element="chain", chain_id=True)
     focus = {"parentIndex": 0, "label": "STI · 1IEP reference ligand", "molecule": document}
     base = {"owner": "molsyssketcher-1iep-control", "generation": INPUTS["receptor"][1]}
-    ref = base | {"id": f"1IEP/geometric/{cutoff:.2f}nm"}
+    ref = base | {"id": f"1IEP/{profile}/{cutoff:.2f}nm"}
+    prefix = "1iep" if profile == "geometric" else f"1iep-{profile}"
     query = analysis.query(structure_indices=[0])
     pages = []
     offset = 0
     while offset is not None:
         raw = query.to_page(offset=offset, limit=PAGE_LIMIT)
-        identifier = f"1iep-{cutoff:.2f}nm-page-{offset}"
+        identifier = f"{prefix}-{cutoff:.2f}nm-page-{offset}"
         contexts, parents = [document["context"]], [focus]
         bindings = [
             {"index": i, "sourceIndex": source_axis[i], "parentIndex": 0, "atomId": atom["id"]}
@@ -259,7 +271,7 @@ def _pages(analysis, cutoff, document, receptor, source_axis, coordinates, msm, 
                     "summary": {
                         "kind": "source-summary",
                         "atomIds": [entry["atomId"] for entry in entries],
-                        "reason": "Prepared receptor chemical detail is unavailable. This panel lists only the receptor contact atoms in this page.",
+                        "reason": "Prepared receptor chemical depiction is unavailable. This panel lists the receptor atoms participating in this page.",
                         "provenance": {
                             "profile": "1iep-reference-contact-endpoints@1",
                             "chainId": chain,
@@ -413,7 +425,13 @@ def _capture_pharmacophore(ligand, source_bytes, puw, *, hypothesis=False):
     return result
 
 
-def generate(directory=SOURCE_DIR, *, include_pharmacophore=False, include_hypothesis=False):
+def generate(
+    directory=SOURCE_DIR,
+    *,
+    include_pharmacophore=False,
+    include_hypothesis=False,
+    include_hbonds=False,
+):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
@@ -452,6 +470,10 @@ def generate(directory=SOURCE_DIR, *, include_pharmacophore=False, include_hypot
         if include_pharmacophore or include_hypothesis
         else {}
     )
+    if include_hbonds:
+        from .ligand_hbonds import classified_cases
+
+        features.update(classified_cases(paths, files, ligand, receptor, msm, puw, _pages))
     _load_inputs(directory)
     return {
         "schemaVersion": 1,
@@ -468,11 +490,13 @@ def main():
     parser.add_argument("--source-dir", type=Path, default=SOURCE_DIR)
     parser.add_argument("--observed-features", action="store_true")
     parser.add_argument("--reference-hypothesis", action="store_true")
+    parser.add_argument("--native-hydrogen-bonds", action="store_true")
     options = parser.parse_args()
     data = generate(
         options.source_dir,
         include_pharmacophore=options.observed_features,
         include_hypothesis=options.reference_hypothesis,
+        include_hbonds=options.native_hydrogen_bonds,
     )
     with options.output.open("x", encoding="utf-8") as handle:
         json.dump(data, handle, allow_nan=False)

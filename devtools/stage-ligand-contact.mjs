@@ -6,7 +6,7 @@ if (
   !output ||
   !input ||
   !statSync(input).isFile() ||
-  statSync(input).size > 600_000
+  statSync(input).size > 850_000
 )
   throw Error("Supply a new site and the bounded 1IEP native observations.");
 stageExample(output, {

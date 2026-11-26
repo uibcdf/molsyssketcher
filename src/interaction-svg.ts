@@ -20,9 +20,14 @@ import { inspectInteractionDiagram } from "./interaction-inspection.js";
 import {
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
+  describeBakerHubbardCriteria,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
+import {
+  CARTESIAN_PANEL,
+  renderInteractionProjectionSvg,
+} from "./projection-svg.js";
 
 const NS = "http://www.w3.org/2000/svg";
 let serial = 0;
@@ -264,6 +269,9 @@ export function renderInteractionDiagramSvg(
     coordinates: "nonphysical-drawing",
     theme: scene.theme,
     depictions: inspection.depictions,
+    ...(scene.document.cartesianProjection && {
+      cartesianProjection: scene.document.cartesianProjection,
+    }),
   });
   root.append(
     title,
@@ -581,7 +589,19 @@ export function renderInteractionFigure(
     ...(pharmacophore && { pharmacophore }),
     figure: { scope: "complete-visible-diagram", bounds: scene.bounds },
   });
-  let y = height + 77;
+  const projection = renderInteractionProjectionSvg(
+    scene.document,
+    document,
+    scene.theme,
+  );
+  if (projection) {
+    projection.setAttribute(
+      "x",
+      String((pageWidth - CARTESIAN_PANEL.width) / 2),
+    );
+    projection.setAttribute("y", String(height + 59));
+  }
+  let y = height + 77 + (projection ? CARTESIAN_PANEL.height + 12 : 0);
   line("Legend and source scope", 24, y, 16);
   for (const type of new Set(
     figures.observations.filter((o) => o.visible).map((o) => o.interactionType),
@@ -609,6 +629,10 @@ export function renderInteractionFigure(
     ...physical,
   ];
   const parameters: unknown = scene.document.page.native.page.parameters;
+  const hydrogenBondCriteria = describeBakerHubbardCriteria(
+    scene.document.page,
+  );
+  if (hydrogenBondCriteria) details.splice(2, 0, hydrogenBondCriteria);
   if (
     method === "molsysmt.structure.get_contacts" &&
     parameters &&
@@ -744,6 +768,7 @@ export function renderInteractionFigure(
       fill: colors.background,
     }),
     diagram,
+    ...(projection ? [projection] : []),
     print,
   );
   return figure;

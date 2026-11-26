@@ -110,6 +110,28 @@ An alternate kcal/mol host policy exercises the same explicit kJ/mol
 boundary. Other force terms, periodic models and multi-set partitions
 require their own profiles.
 
+## Physical Cartesian projection
+
+The optional `--cartesian-projection` route adds an independent XY panel on
+the same native frame and ordered source axes. MolSysMT supplies the source
+coordinates, translates the declared origin `[0.2, 0.1, −0.3] nm` to zero,
+and applies the active 30-degree right-handed rotation about +Y. The plot
+uses the resulting X and Y components with one scale in nanometers. Point
+inspection retains the transformed Z as depth. The chemical drawing and
+its independent pinned view continue to use their own scene coordinates.
+[Forgejo #37](https://git.uibcdf.org/MolI/molsyssketcher/issues/37)
+
+The additive `cartesianProjection` declaration binds source revision,
+frame, chemical state, atom IDs and the full diagram page reference.
+`prepareInteractionCartesianProjection()` checks the exact binding and
+the display coordinates against the supplied PyUnitWizard records.
+`renderInteractionProjectionSvg()` draws the independent physical plot.
+The saved diagram and complete SVG keep original source positions, origin,
+rotation, angle and transformed positions. Positive rigidity and source
+distance controls compare 0.25, 0.25 and 1.50 nm across the three frames.
+The declared profile covers the Cartesian source plane and exact prepared
+point mappings. A mesh section requires a separate owner result.
+
 ## Reproduction and scope
 
 Run the native and host selectors in the provisioned development environment,
@@ -126,6 +148,9 @@ PYTHONPATH="$sabueso" node devtools/receive-interface-surface.mjs qt "$work/site
 
 Add `--nonbonded-energy` to the generator for the three analysis choices.
 The energy route requires OpenMM in the development environment.
+For physical plots and native seal receiving, add `--cartesian-projection`
+and run the `surface` selector of `devtools.check_owner_exports` on the
+resulting staged inputs and host outputs.
 
 Independent production consumer receiving, real binding-site surface accuracy,
 physical projection and researcher review remain separate. Development evidence

@@ -15,13 +15,17 @@ const fixture = JSON.parse(readFileSync(join(site, "inputs.json")));
 async function receive({ page, output, check }, send) {
   const drawings = [];
   await page.waitForFunction(() => !!window.ligandContacts);
-  async function capture(id, selector = "#diagram") {
+  async function capture(
+    id,
+    selector = "#diagram",
+    reference = fixture.ligandSmiles,
+  ) {
     const { result, exceptionDetails } = await send("Runtime.evaluate", {
       expression: `(() => {
         const {scene, document: diagram} = ligandContacts.view.state.accepted;
         const fragment = scene.fragments.find(({parentIndex}) => parentIndex === 0);
         const root = document.querySelector(${JSON.stringify(selector)} + ' svg[data-parent-index="0"]');
-        return (${captureMolecularDrawing.toString()})(fragment.scene, root, diagram.parents[0].molecule, ${JSON.stringify(fixture.ligandSmiles)}, ${JSON.stringify(id)});
+        return (${captureMolecularDrawing.toString()})(fragment.scene, root, diagram.parents[0].molecule, ${JSON.stringify(reference)}, ${JSON.stringify(id)});
       })()`,
       returnByValue: true,
     });
@@ -674,6 +678,153 @@ async function receive({ page, output, check }, send) {
             .length === 13
         );
       }),
+    );
+  }
+  if (fixture.classifiedCases?.length) {
+    const [classified, evaluatedEmpty] = fixture.classifiedCases;
+    const chooseCriterion = (value) =>
+      page.evaluate((value) => {
+        const select = document.querySelector("#scope");
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }, value);
+    await chooseCriterion("baker-hubbard:0.25");
+    await waitPage(classified.pages[0].id);
+    check(
+      "native_classified_page_retains_ligand_hydrogens_roles_and_the_connectivity_premise",
+      await page.evaluate(() => {
+        const { view } = ligandContacts;
+        const result = view.inspect();
+        return (
+          result.pagination.total === 5 &&
+          result.observations.length === 3 &&
+          view.state.accepted.document.parents[0].molecule.atoms.length ===
+            69 &&
+          result.observations.every(
+            ({ participants }) =>
+              participants.map(({ role }) => role).join() ===
+              "donor,hydrogen,acceptor",
+          ) &&
+          document
+            .querySelector("#criterion")
+            .textContent.includes("H–A < 0.25 nm") &&
+          document
+            .querySelector("#criterion")
+            .textContent.includes("supplied connectivity assumed complete")
+        );
+      }),
+    );
+    const hydrogen = await page.evaluate(() => {
+      const scene = ligandContacts.view.state.accepted.scene;
+      const row = scene.incidences.find(
+        ({ member }) => member.role === "hydrogen",
+      ).row;
+      const root = document.querySelector("#diagram > svg");
+      root.scrollIntoView({ block: "center" });
+      const point = new DOMPoint(
+        row.x + row.width / 2,
+        row.y + row.height / 2,
+      ).matrixTransform(root.getScreenCTM());
+      return { x: point.x, y: point.y };
+    });
+    await click(hydrogen);
+    check(
+      "trusted_hydrogen_role_pick_exposes_source_index_distance_and_angle",
+      await page.evaluate(() => {
+        const pick = ligandContacts.view.state.selection;
+        const text = document.querySelector("#selection").textContent;
+        return (
+          pick.member?.role === "hydrogen" &&
+          text.includes("source index 43") &&
+          text.includes("hydrogen acceptor distance") &&
+          text.includes("dha angle") &&
+          text.includes("radians")
+        );
+      }),
+    );
+    await control("#next");
+    await waitPage(classified.pages[1].id);
+    check(
+      "second_hydrogen_bond_page_retains_ligand_as_acceptor_and_exact_receptor_hydrogen",
+      await page.evaluate(() => {
+        const result = ligandContacts.view.inspect();
+        return (
+          result.pagination.offset === 3 &&
+          result.observations.length === 2 &&
+          result.observations.every(
+            ({ participants }) =>
+              participants.find(({ role }) => role === "hydrogen").atoms[0]
+                .sourceIndex >= 69 &&
+              participants.find(({ role }) => role === "acceptor").atoms[0]
+                .parentIndex === 0,
+          )
+        );
+      }),
+    );
+    await control("#figure");
+    const figure = await lastDownload();
+    writeFileSync(join(output, "1iep-hydrogen-bonds.svg"), figure.text);
+    await page.evaluate((text) => {
+      const node = new DOMParser().parseFromString(text, "image/svg+xml");
+      const probe = document.createElement("section");
+      probe.id = "classified-figure";
+      probe.append(document.importNode(node.documentElement, true));
+      document.body.append(probe);
+    }, figure.text);
+    await capture(
+      "1iep-complete-classified-figure",
+      "#classified-figure",
+      fixture.classifiedLigandSmiles,
+    );
+    await page.evaluate(() =>
+      document.querySelector("#classified-figure").remove(),
+    );
+    check(
+      "classified_figure_prints_native_cutoffs_and_keeps_original_sealed_columns",
+      await page.evaluate((text) => {
+        const root = new DOMParser().parseFromString(text, "image/svg+xml");
+        const metadata = JSON.parse(root.querySelector("metadata").textContent);
+        const legend = root.querySelector(
+          '[data-layer="figure-legend"]',
+        ).textContent;
+        return (
+          legend.includes("Baker–Hubbard") &&
+          legend.includes("D–H–A >") &&
+          legend.includes("Hydrogen bond") &&
+          metadata.inspection.quantities.recordsText ===
+            ligandContacts.view.state.accepted.document.page.native
+              .quantityRecordsText
+        );
+      }, figure.text),
+    );
+    await control("#save");
+    const file = await lastDownload();
+    await chooseCriterion("baker-hubbard:0.1");
+    await waitPage(evaluatedEmpty.pages[0].id);
+    check(
+      "stricter_hydrogen_bond_query_is_evaluated_empty_with_the_same_prepared_ligand",
+      await page.evaluate(
+        () =>
+          ligandContacts.view.inspect().pagination.status ===
+            "evaluated-empty" &&
+          document
+            .querySelector("#status")
+            .textContent.includes("Evaluated without hydrogen bonds") &&
+          ligandContacts.view.state.accepted.document.parents[0].molecule.atoms
+            .length === 69,
+      ),
+    );
+    await chooseFile("1iep-hydrogen-bonds.interactions.json", file.text);
+    await waitPage(classified.pages[1].id);
+    check(
+      "classified_file_reopens_exact_scope_without_replacing_the_molecular_peer",
+      await page.evaluate(
+        (text) =>
+          JSON.stringify(ligandContacts.view.exportSnapshot()) ===
+            text.trim() &&
+          molecularPeer.molecule.state.accepted === molecularPeer.base,
+        file.text,
+      ),
     );
   }
   await page.evaluate(() => document.querySelector("h1").scrollIntoView());

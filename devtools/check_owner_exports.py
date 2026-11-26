@@ -65,7 +65,25 @@ def _surface(directory, inputs):
         for atom_layer, original_layer in zip(exported["layers"], expected["layers"], strict=True):
             _layer(atom_layer["layer"], original_layer["layer"])
         _page(artifact, original["document"])
-        print(f"{name}: BindingMT interface, both atom areas and MolSysMT page")
+        projection = original["document"].get("cartesianProjection")
+        if projection is not None:
+            exported_projection = (
+                artifact["document"]["cartesianProjection"]
+                if "document" in artifact
+                else artifact["cartesianProjection"]
+            )
+            assert exported_projection == projection
+            records = json.loads(exported_projection["recordsText"])
+            for field, unit in (
+                ("source_coordinates", "nm"),
+                ("origin", "nm"),
+                ("rotation", "dimensionless"),
+                ("angle", "degree"),
+                ("projected_coordinates", "nm"),
+            ):
+                _quantity(records[field], field, unit)
+        suffix = " and Cartesian transform" if projection is not None else ""
+        print(f"{name}: BindingMT interface, both atom areas and MolSysMT page{suffix}")
     for name, mode in [
         ("nonbonded-standard.svg", "standard"),
         ("nonbonded-potential.svg", "excluded"),
@@ -96,13 +114,26 @@ def _ligand(directory, inputs):
         print(f"{name}: MolSysMT distances and PharmacophoreMT angle")
 
 
+def _classified(directory, inputs):
+    original = inputs["classifiedCases"][0]["pages"][1]["input"]
+    for name in ("1iep-hydrogen-bonds.interactions.json", "1iep-hydrogen-bonds.svg"):
+        artifact = _read(directory / name)
+        _page(artifact, original)
+        print(f"{name}: native Baker–Hubbard distances and angles")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=["surface", "molecular", "ligand"])
+    parser.add_argument("profile", choices=["surface", "molecular", "ligand", "classified"])
     parser.add_argument("inputs", type=Path)
     parser.add_argument("exports", type=Path)
     opts = parser.parse_args()
-    handler = {"surface": _surface, "molecular": _molecular, "ligand": _ligand}[opts.profile]
+    handler = {
+        "surface": _surface,
+        "molecular": _molecular,
+        "ligand": _ligand,
+        "classified": _classified,
+    }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 
 

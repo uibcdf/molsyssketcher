@@ -3,6 +3,7 @@ import {
   createMolecularSvgView,
   getInteractionPageStatus,
   inspectNonbondedEnergy,
+  renderInteractionProjectionSvg,
   prepareInteractionDiagramSnapshot,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
@@ -45,6 +46,8 @@ function update() {
   const { pagination } = view.inspect();
   const surface = view.inspectSurface();
   const energy = view.inspectNonbondedEnergy();
+  const projection = renderInteractionProjectionSvg(document, window.document);
+  element("projection").replaceChildren(...(projection ? [projection] : []));
   element("surface").hidden = !!energy;
   element("energy").hidden = !energy;
   if (energy) {

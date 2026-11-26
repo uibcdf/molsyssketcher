@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 27 done, 31 partial and 11 todo**. I3.1 receives
+The ledger has **69 microsteps: 28 done, 31 partial and 10 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -185,7 +185,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4/I4.5.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -201,6 +201,25 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Physical and classified-native receiving — 2026-11-25
+
+[Forgejo #37](https://git.uibcdf.org/MolI/molsyssketcher/issues/37) advances
+P0.6, P1.5, P1.7, P1.8, I1.5, I3.4, I3.5, I4.5, P4.1 and P4.2.
+The four-ion source now has a separate physical XY plot in nanometers.
+An explicit MolSysMT translation and rotation retain the exact frame,
+source axes, depth and PyUnitWizard records. Both development hosts receive
+frame replacement and a separate plot in the complete SVG. I4.5 completes
+the declared Cartesian point-projection profile.
+
+[Forgejo #38](https://git.uibcdf.org/MolI/molsyssketcher/issues/38) advances
+P1.6, P2.1, I1.1, I1.2, I1.3, I1.4, I1.6, I2.1, I2.4 and I5.1.
+MolSysMT evaluates five directed Baker–Hubbard observations and a stricter
+evaluated-empty query in the exact prepared 1IEP source frame. The two
+native pages retain explicit hydrogens and donor/H/acceptor identities.
+Figures print the criterion and the explicit complete-connectivity premise.
+The broader classified chemistry and researcher receiving remain I5.1.
+[Receipt](evidence/native_projection_and_hbonds_20261125.json)
 
 ## Exact owner quantity JSON receiving — 2026-11-25
 

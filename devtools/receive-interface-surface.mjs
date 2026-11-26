@@ -85,6 +85,47 @@ async function receive({ page, check, output }, send) {
       return { name, type, text: await text };
     });
 
+  const projected = await page.evaluate(
+    () => !!interfaceSurface.cases[0].document.cartesianProjection,
+  );
+  if (projected)
+    check(
+      "physical_projection_is_separate_from_chemical_drawing_with_an_exact_scale",
+      await page.evaluate(() => {
+        const subplot = document.querySelector(
+          "#projection [data-layer=physical-projection]",
+        );
+        const chemical = document.querySelector("#interface > svg");
+        const data =
+          interfaceSurface.view.state.accepted.document.cartesianProjection;
+        const points = [...subplot.querySelectorAll("circle")];
+        const physicalDifference =
+          data.points[1].coordinatesNm[0] - data.points[0].coordinatesNm[0];
+        const visualDifference =
+          Number(points[1].getAttribute("cx")) -
+          Number(points[0].getAttribute("cx"));
+        const bar = [...subplot.querySelectorAll("text")].find((node) =>
+          /^[0-9.]+ nm$/.test(node.textContent),
+        );
+        const scaleLine = subplot.querySelectorAll("line")[2];
+        const pixelLength =
+          Number(scaleLine.getAttribute("x2")) -
+          Number(scaleLine.getAttribute("x1"));
+        const ratio = pixelLength / Number.parseFloat(bar?.textContent ?? "");
+        return (
+          subplot.parentElement.id === "projection" &&
+          chemical.getAttribute("data-molsyssketcher-view") ===
+            "interactions" &&
+          subplot.querySelector("metadata").textContent ===
+            JSON.stringify(data) &&
+          points
+            .map((point) => point.getAttribute("data-source-atom"))
+            .join() === "1,0" &&
+          Math.abs(visualDifference / physicalDifference - ratio) < 1e-9
+        );
+      }),
+    );
+
   check(
     "observed_contact_and_native_surface_are_distinct_and_exact",
     await page.evaluate(() => {
@@ -162,6 +203,23 @@ async function receive({ page, check, output }, send) {
     interfaceSurface.view.exportSnapshot(),
   );
   await select(2);
+  if (projected)
+    check(
+      "physical_projection_changes_exact_axes_when_the_source_frame_changes",
+      await page.evaluate(() => {
+        const plot = document.querySelector(
+          "#projection [data-layer=physical-projection]",
+        );
+        const data = JSON.parse(plot.querySelector("metadata").textContent);
+        return (
+          data.sourceFrame === 2 &&
+          data.chemicalStateIndex === 1 &&
+          data.points.map(({ sourceIndex }) => sourceIndex).join() === "2,3" &&
+          data.points[0].coordinatesNm[2] !== data.points[1].coordinatesNm[2] &&
+          interfaceSurface.molecule.state.accepted === window.pinned.accepted
+        );
+      }),
+    );
   check(
     "evaluated_empty_contacts_and_native_zero_area_are_present",
     await page.evaluate(() => {
@@ -205,6 +263,26 @@ async function receive({ page, check, output }, send) {
   await click("#figure");
   const svg = await lastDownload();
   writeFileSync(join(output, "zero-area.svg"), svg.text);
+  if (projected)
+    check(
+      "complete_figure_and_reopened_file_keep_the_same_independent_physical_projection",
+      await page.evaluate((text) => {
+        const root = new DOMParser().parseFromString(text, "image/svg+xml");
+        const chemistry = root.querySelector(
+          '[data-molsyssketcher-view="interactions"]',
+        );
+        const plot = root.querySelector('[data-layer="physical-projection"]');
+        const projection =
+          interfaceSurface.view.exportSnapshot().document.cartesianProjection;
+        return (
+          !!chemistry &&
+          plot.previousElementSibling === chemistry &&
+          plot.querySelector("metadata").textContent ===
+            JSON.stringify(projection) &&
+          plot.querySelector("title")?.textContent.includes("Z is depth")
+        );
+      }, svg.text),
+    );
   check(
     "complete_figure_keeps_zero_area_scope_and_owner_evidence",
     svg.name === "binding-surface.svg" &&

@@ -186,13 +186,20 @@ if __name__ == "__main__":
     profile.add_argument(
         "--reference-hypothesis", action="store_true", help="receive the 1IEP reference hypothesis"
     )
+    profile.add_argument(
+        "--native-hydrogen-bonds",
+        action="store_true",
+        help="receive the explicit-hydrogen 1IEP figure",
+    )
     args = parser.parse_args()
     if args.figure:
         verify_selection(args.drawings, {"bts-complete-figure", "sdf-complete-figure"})
-    elif args.ligand_contact or args.reference_hypothesis:
+    elif args.ligand_contact or args.reference_hypothesis or args.native_hydrogen_bonds:
         chemistry = {"1iep-evaluated-empty", "1iep-reopened", "1iep-complete-figure"}
         if args.reference_hypothesis:
             chemistry.update(("1iep-reopened-hypothesis", "1iep-complete-hypothesis-figure"))
+        if args.native_hydrogen_bonds:
+            chemistry.add("1iep-complete-classified-figure")
         verify_selection(
             args.drawings,
             {f"1iep-page-{offset}" for offset in (0, 3, 6, 9)} | chemistry,

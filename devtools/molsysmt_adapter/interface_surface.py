@@ -291,7 +291,7 @@ def _pair_document(analysis, ref, identifier, frame, parents, bindings):
     }
 
 
-def _case(system, frame, msm, bmt, puw, *, include_energy):
+def _case(system, frame, msm, bmt, puw, *, include_energy, include_projection):
     region, contacts, burial, footprint = _owner_results(system, frame, msm, bmt)
     state = int(region["projection"]["axes"]["chemical_state_index"])
     assert contacts.contact_calculation["context"]["structure_chemical_state_index"] == state
@@ -380,10 +380,15 @@ def _case(system, frame, msm, bmt, puw, *, include_energy):
                 analysis, energy_ref, f"{identifier}-{mode}", frame, parents, bindings
             )
         result["energyDocuments"] = energies
+    if include_projection:
+        from .cartesian_projection import add_projection
+
+        for view in (document, *result.get("energyDocuments", {}).values()):
+            add_projection(system, view, SOURCE_SHA, msm, puw)
     return result
 
 
-def generate(source=SOURCE, *, include_energy=False):
+def generate(source=SOURCE, *, include_energy=False, include_projection=False):
     selected = _require_source(source)
     import bindingmt as bmt
     import molsysmt as msm
@@ -392,7 +397,16 @@ def generate(source=SOURCE, *, include_energy=False):
     system = msm.h5msm.read(str(selected))
     assert msm.get(system, n_atoms=True, n_structures=True) == [4, 3]
     cases = [
-        _case(system, frame, msm, bmt, puw, include_energy=include_energy) for frame in range(3)
+        _case(
+            system,
+            frame,
+            msm,
+            bmt,
+            puw,
+            include_energy=include_energy,
+            include_projection=include_projection,
+        )
+        for frame in range(3)
     ]
     _require_source(selected)
     return {"schemaVersion": 1, "sourceSha256": SOURCE_SHA, "cases": cases}
@@ -403,8 +417,13 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--nonbonded-energy", action="store_true")
+    parser.add_argument("--cartesian-projection", action="store_true")
     args = parser.parse_args()
-    data = generate(args.source, include_energy=args.nonbonded_energy)
+    data = generate(
+        args.source,
+        include_energy=args.nonbonded_energy,
+        include_projection=args.cartesian_projection,
+    )
     with args.output.open("x", encoding="utf-8") as target:
         json.dump(data, target, allow_nan=False)
         target.write("\n")

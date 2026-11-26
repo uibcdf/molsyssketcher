@@ -9,6 +9,8 @@ import type { InteractionPresentationGroup } from "./interaction-topology.js";
 import { snapshotJson } from "./json.js";
 import type { JsonValue, PreparedMolecule } from "./types.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
+import { prepareInteractionCartesianProjection } from "./interaction-projection.js";
+import type { InteractionCartesianProjection } from "./interaction-projection.js";
 
 export interface ChemicalDiagramParent {
   readonly parentIndex: number;
@@ -46,6 +48,7 @@ export interface InteractionDiagram {
   readonly parents: readonly InteractionDiagramParent[];
   readonly composition: InteractionComposition;
   readonly groups: readonly InteractionPresentationGroup[];
+  readonly cartesianProjection?: InteractionCartesianProjection;
 }
 export const INTERACTION_DIAGRAM_LIMITS = Object.freeze({
   maxParents: 8,
@@ -93,6 +96,9 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     "parents",
     "composition",
     "groups",
+    ...(Object.hasOwn(root, "cartesianProjection")
+      ? ["cartesianProjection"]
+      : []),
   ]);
   if (
     (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
@@ -220,6 +226,8 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     );
   const diagram = owned as unknown as InteractionDiagram;
   inspectNonbondedEnergy(diagram);
+  if (Object.hasOwn(root, "cartesianProjection"))
+    prepareInteractionCartesianProjection(root.cartesianProjection, diagram);
   return diagram;
 }
 

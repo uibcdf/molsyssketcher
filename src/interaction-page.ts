@@ -115,6 +115,37 @@ export function getInteractionPageStatus(page: InteractionPage) {
   return "observations" as const;
 }
 
+/** Describe the admitted Baker–Hubbard criterion using its declared field units. */
+export function describeBakerHubbardCriteria(
+  page: InteractionPage,
+): string | null {
+  const native = page.native.page;
+  if (native.method !== "molsysmt.interactions.hbonds.get_hbonds") return null;
+  const parameters = native.parameters as {
+    method?: string;
+    profile?: string;
+    comparisons?: string;
+    distance_threshold?: { value?: number; unit?: string };
+    angle_threshold?: { value?: number; unit?: string };
+    assume_complete_connectivity?: boolean;
+  };
+  const { distance_threshold: distance, angle_threshold: angle } = parameters;
+  if (
+    parameters.method !== "baker_hubbard" ||
+    parameters.profile !== "nitrogen_oxygen" ||
+    parameters.comparisons !== "strict" ||
+    distance?.unit !== "nm" ||
+    angle?.unit !== "radians" ||
+    typeof distance.value !== "number" ||
+    typeof angle.value !== "number"
+  )
+    return null;
+  const premise = parameters.assume_complete_connectivity
+    ? " · supplied connectivity assumed complete"
+    : "";
+  return `Baker–Hubbard · H–A < ${distance.value} nm · D–H–A > ${angle.value.toPrecision(6)} rad${premise}`;
+}
+
 /** Values supplied directly in the native page. Sealed records stay opaque. */
 export function getInteractionObservationMeasurements(
   page: InteractionPage,

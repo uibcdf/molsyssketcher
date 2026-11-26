@@ -288,3 +288,90 @@ for (const {cases} of fixtures) for (const row of cases) {
         text=True,
         timeout=20,
     )
+
+
+def test_cartesian_projection_uses_exact_source_axes_and_retains_native_transform(
+    received, tmp_path
+):
+    import molsysmt as msm
+
+    with puw.context(standard_units=["angstrom", "ps", "radians"]):
+        before = puw.configure.report()
+        result = generate(include_projection=True)
+        assert puw.configure.report()["standard_units"] == before["standard_units"]
+    source = msm.h5msm.read(str(SOURCE))
+    distances = []
+    for frame, item in enumerate(result["cases"]):
+        document = item["document"]
+        projection = document["cartesianProjection"]
+        records = json.loads(projection["recordsText"])
+        for field, unit in [
+            ("source_coordinates", "nm"),
+            ("origin", "nm"),
+            ("rotation", "dimensionless"),
+            ("angle", "degree"),
+            ("projected_coordinates", "nm"),
+        ]:
+            quantity = puw.QuantityRecord.from_dict(records[field]).to_quantity(
+                field=field, unit=unit, form="pint"
+            )
+            records[field] = puw.get_value(quantity, to_unit=unit)
+        indices = [point["sourceIndex"] for point in projection["points"]]
+        coordinates = msm.get(
+            source, coordinates=True, selection=indices, structure_indices=[frame]
+        )
+        np.testing.assert_array_equal(
+            records["source_coordinates"], puw.get_value(coordinates, to_unit="nm")[0]
+        )
+        rotation = records["rotation"]
+        np.testing.assert_allclose(rotation @ rotation.T, np.eye(3), atol=1e-14)
+        assert np.linalg.det(rotation) == pytest.approx(1)
+        assert records["angle"] == 30
+        expected = (records["source_coordinates"] - records["origin"]) @ rotation.T
+        np.testing.assert_allclose(records["projected_coordinates"], expected, atol=1e-14)
+        np.testing.assert_array_equal(
+            records["projected_coordinates"],
+            [point["coordinatesNm"] for point in projection["points"]],
+        )
+        distances.append(np.linalg.norm(expected[0] - expected[1]))
+        assert projection["sourceFrame"] == frame
+        assert item["document"]["parents"] == received["cases"][frame]["document"]["parents"]
+    np.testing.assert_allclose(distances, [0.25, 0.25, 1.5])
+    path = tmp_path / "cartesian.json"
+    path.write_text(json.dumps(result))
+    subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            """
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {prepareInteractionDiagram, prepareInteractionDiagramSnapshot, buildInteractionDiagramScene} from './dist/index.js';
+const {cases} = JSON.parse(readFileSync(process.argv[1]));
+for (const {document, atomLayers} of cases) {
+  const scene = buildInteractionDiagramScene(document,
+    (text, size) => ({x:0,y:-size,width:text.length*size/2,height:size}),
+    {instanceId:'cartesian', generation:1});
+  const saved = {kind:'interaction-diagram-snapshot', schemaVersion:4,
+    coordinateSystem:'nonphysical-drawing-units', routingAlgorithm:scene.routing.algorithm,
+    document, pins:scene.pins,presentation:scene.presentation,filter:scene.filter,atomLayers};
+  assert.deepEqual(prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(saved))), saved);
+  for (const change of [
+    x=>x.sourceFrame++, x=>x.chemicalStateIndex++, x=>x.points.reverse(),
+    x=>x.rotation[0][0] = 42, x=>x.recordsText='{}', x=>x.target.pageOffset++,
+  ]) {
+    const bad = structuredClone(document);
+    change(bad.cartesianProjection);
+    assert.throws(() => prepareInteractionDiagram(bad), {code:'invalid-input'});
+  }
+}
+""",
+            str(path),
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )

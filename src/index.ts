@@ -102,6 +102,9 @@ export type {
 export { renderInteractionDiagramSvg } from "./interaction-svg.js";
 export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 export { inspectNonbondedEnergy } from "./interaction-energy.js";
+export { prepareInteractionCartesianProjection } from "./interaction-projection.js";
+export type { InteractionCartesianProjection } from "./interaction-projection.js";
+export { renderInteractionProjectionSvg } from "./projection-svg.js";
 export type { InteractionNonbondedEnergy } from "./interaction-energy.js";
 export { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
 export type {
@@ -159,6 +162,7 @@ export { inspectInteractionDiagram } from "./interaction-inspection.js";
 export type { InteractionDiagramInspection } from "./interaction-inspection.js";
 export {
   getInteractionPageStatus,
+  describeBakerHubbardCriteria,
   getInteractionPageWindow,
   getInteractionObservationMeasurements,
 } from "./interaction-page.js";
