@@ -115,7 +115,8 @@ Use `createSketcherWorkspace(container, options)` to open a Molecular View and
 an Interaction View together from a saved JSON file. Each pane remains
 independently operable. A joint replacement publishes after both drawings
 prepare successfully. The workspace can save both scientific inputs and capture
-their complete figures together.
+their complete figures together. Enable `rememberPrevious` to undo one
+successful opening and restore the previous scientific inputs and presentation.
 [Workspace file and host profile](devguide/INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)

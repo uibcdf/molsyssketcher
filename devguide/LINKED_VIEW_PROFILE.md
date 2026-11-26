@@ -57,9 +57,9 @@ again when the user chooses a stale button.
 **Focus participant in 3D** sends the same exact mapped constituent indices to
 the owner's `zoom` operation, which computes camera placement in the viewer.
 The 3D scope is validated as for forward selection. The internal app and host
-selectors exercise this on the retained 48-atom source subset. The separate
-Card/Deck prototype receives forward selection. Consumer adoption and broader
-transport remain with [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124).
+selectors exercise this on the retained 48-atom source subset. Sabueso main
+now receives both selection directions for the exact pinned Card/Deck preview.
+[Declared consumer profile](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) ·
 [Forgejo #28](https://git.uibcdf.org/MolI/molsyssketcher/issues/28)
 
 ## Reproduce the development example
@@ -196,8 +196,10 @@ Its actual bond selection is part of the 15 Card/Deck checks. The review
 bundle preserves the exact public Deck bytes, prepared linked input, patch
 and executable receiving instructions. The owner review uses the embedded
 model for this control and leaves the separate molecular dock's existing
-correspondence policy in place. Product adoption, dock integration,
-researcher review and the exact public Conda candidate remain open.
+correspondence policy in place. Sabueso subsequently integrated the bounded
+profile, including independent dock behavior. Researcher review and the exact
+public Conda candidate retain their separate gates.
+[Consumer adoption](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) ·
 [Review bundle on Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21) ·
 [Receiving evidence](evidence/installed_visual_card_deck_20261124.json) ·
 [Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124)

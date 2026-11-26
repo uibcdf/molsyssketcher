@@ -62,6 +62,8 @@ export interface ControllerOptions {
   readonly instanceId: string;
   /** Omit for already supplied data. No engine or transport is loaded implicitly. */
   readonly prepare?: PrepareDocument;
+  /** Time allowed for running preparation. Waiting for the slot is separate. */
+  readonly preparationDeadlineMs?: number;
 }
 
 /** One writer and one replacement destination; one running plus one newest queued request. */
@@ -69,6 +71,7 @@ export class DocumentController<T> {
   readonly #instanceId: string;
   readonly #validate: (input: unknown) => T;
   readonly #prepare: PrepareDocument;
+  readonly #preparationDeadlineMs: number | undefined;
   #generation = 0;
   #intent = 0;
   #disposed = false;
@@ -91,6 +94,18 @@ export class DocumentController<T> {
     this.#instanceId = options.instanceId;
     this.#validate = validate;
     this.#prepare = options.prepare ?? ((input) => input);
+    const deadline = options.preparationDeadlineMs;
+    if (
+      deadline !== undefined &&
+      (!Number.isSafeInteger(deadline) ||
+        deadline < 1 ||
+        deadline > 2_147_483_647)
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a positive preparation deadline in milliseconds.",
+      );
+    this.#preparationDeadlineMs = deadline;
   }
 
   get state(): ControllerState<T> {
@@ -208,6 +223,60 @@ export class DocumentController<T> {
   async #run(request: Request<T>): Promise<void> {
     const abort = new AbortController();
     this.#running = abort;
+    const timeoutMs = this.#preparationDeadlineMs;
+    const deadline =
+      timeoutMs === undefined ? undefined : performance.now() + timeoutMs;
+    let settledEarly = false;
+    const expire = () => {
+      if (settledEarly) return;
+      settledEarly = true;
+      const id = request.id;
+      if (this.#disposed || id !== this.#intent) {
+        request.resolve(
+          Object.freeze({
+            status: this.#disposed ? "disposed" : "superseded",
+            requestId: id,
+          }),
+        );
+        return;
+      }
+      const error = Object.freeze(
+        new SketcherError(
+          "preparation-timeout",
+          "Document preparation exceeded the configured deadline.",
+        ),
+      );
+      this.#operation = Object.freeze({
+        requestId: id,
+        status: "failed",
+        error,
+      });
+      request.resolve(
+        Object.freeze({ status: "failed", requestId: id, error }),
+      );
+      // Ownership of the running slot continues until the preparer settles.
+      abort.abort(error);
+    };
+    const timer =
+      timeoutMs === undefined ? undefined : setTimeout(expire, timeoutMs);
+    const retired = () => {
+      if (settledEarly || (!this.#disposed && request.id === this.#intent))
+        return;
+      settledEarly = true;
+      clearTimeout(timer);
+      request.resolve(
+        Object.freeze({
+          status: this.#disposed ? "disposed" : "superseded",
+          requestId: request.id,
+        }),
+      );
+    };
+    if (timer !== undefined)
+      abort.signal.addEventListener("abort", retired, { once: true });
+    const reachedDeadline = () => {
+      if (deadline !== undefined && performance.now() >= deadline) expire();
+      return settledEarly;
+    };
     try {
       const candidate = await this.#prepare(
         request.input,
@@ -218,6 +287,7 @@ export class DocumentController<T> {
           signal: abort.signal,
         }),
       );
+      if (reachedDeadline()) return;
       if (this.#disposed)
         request.resolve(
           Object.freeze({ status: "disposed", requestId: request.id }),
@@ -259,6 +329,7 @@ export class DocumentController<T> {
         );
       }
     } catch (error) {
+      if (reachedDeadline()) return;
       if (this.#disposed)
         request.resolve(
           Object.freeze({ status: "disposed", requestId: request.id }),
@@ -283,6 +354,10 @@ export class DocumentController<T> {
         );
       }
     } finally {
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        abort.signal.removeEventListener("abort", retired);
+      }
       this.#running = null;
       const next = this.#queued;
       this.#queued = null;

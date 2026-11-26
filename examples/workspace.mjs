@@ -10,6 +10,7 @@ const status = element("status");
 const workspace = createSketcherWorkspace(host, {
   instanceId: "review-workspace",
   molecular: { labelLayout: "fit" },
+  rememberPrevious: true,
 });
 const response = await fetch("./samples.json");
 if (!response.ok) throw Error("The prepared examples are unavailable.");
@@ -21,11 +22,14 @@ async function open(input) {
   const request = ++intent;
   workspace.cancel();
   element("cancel").disabled = false;
+  element("undo").disabled = true;
   status.textContent = "Opening workspace…";
   try {
-    const snapshot = await input();
+    const snapshot = input && (await input());
     if (request !== intent) return;
-    const result = await workspace.replace(snapshot);
+    const result = await (input
+      ? workspace.replace(snapshot)
+      : workspace.undo());
     if (request !== intent) return;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
     for (const panel of inspectors) panel.dispose();
@@ -38,12 +42,17 @@ async function open(input) {
     ];
     for (const id of ["save", "molecular-svg", "interaction-svg"])
       element(id).disabled = false;
-    status.textContent = "Workspace opened.";
+    status.textContent = input
+      ? "Workspace opened."
+      : "Previous workspace restored.";
   } catch {
     if (request === intent)
       status.textContent = "The workspace could not be opened.";
   } finally {
-    if (request === intent) element("cancel").disabled = true;
+    if (request === intent) {
+      element("cancel").disabled = true;
+      element("undo").disabled = !workspace.canUndo;
+    }
   }
 }
 
@@ -55,8 +64,10 @@ element("cancel").onclick = () => {
   ++intent;
   workspace.cancel();
   element("cancel").disabled = true;
+  element("undo").disabled = !workspace.canUndo;
   status.textContent = "Opening canceled.";
 };
+element("undo").onclick = () => void open(null);
 element("open-file").onchange = (event) => {
   const input = event.currentTarget;
   const file = input.files[0];

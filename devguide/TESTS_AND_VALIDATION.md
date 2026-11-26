@@ -592,6 +592,25 @@ python devtools/frame-latency/summarize.py "$frame_work"/qt-[0-9][0-9]/
 [Repeated observations and resource receipt](evidence/interaction_frame_tail_20261125.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Cold-routing variant comparison
+
+The comparison uses `33f1270` as its frozen baseline. It evaluates indexed
+obstacle channels, a compact incoming-axis state and their combinations.
+Complete outputs match over 19 scenes and 166 seeded grids with 922 requests.
+The trusted browser runs match the routed roles, route diagnostics and captured
+SVG pixels within each host and input profile.
+
+The combined variant reduced the synthetic dense Chromium median from
+150.4 to 129.6 ms and the Qt median from 234.7 to 207.5 ms. On the native
+1BRS window in Qt, it increased the two medians from 146.8 and 132.5 ms to
+197.4 and 189.4 ms. The grid variant alone took 157.8 ms on the native 1BRS
+window and 245.7 ms on the Qt dense fixture. The comparison retains both
+successful timings and regressions. The runtime keeps the existing routing
+implementation. Capture latency, wider dense coverage and accepted host
+budgets remain under I2.3, I5.4 and P5.2.
+[Matched runs](evidence/routing_deadline_20261126.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Proposed Interaction View budgets
 
 The proposal covers the p95 from trusted click through the first captured

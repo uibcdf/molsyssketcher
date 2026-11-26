@@ -4,6 +4,7 @@ export type DiagnosticCode =
   | "unsupported-feature"
   | "input-limit"
   | "preparation-failed"
+  | "preparation-timeout"
   | "disposed";
 
 /** Transportable core diagnostics; Python adapters retain their SMonitor context. */

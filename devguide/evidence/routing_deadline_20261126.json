@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 1,
+  "scope": "Cold route experiments and molecular preparation deadline",
+  "routingBaseline": "33f1270c2feea64e218e247d7fad7c185d683853",
+  "routingIssues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "routingParity": {
+    "completeScenes": 19,
+    "seededGrids": 166,
+    "routeRequests": 922
+  },
+  "routingDecision": "Existing routing retained. All alternatives matched geometry and captured pixels. Each tested alternative regressed at least one Qt workload.",
+  "sampleColumns": [
+    "inputToCommitMs",
+    "inputToFrameMs"
+  ],
+  "routingComparisons": {
+    "chromiumDense": {
+      "chrome-base-dense": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "907d62375bda808fb0f59ec52ebe44379b0b543bb8740fa389b2c40eee565b65",
+        "frameReceiptSha256": "190fc3bbee45015da263e9eb3a5e6bce23b44b3ef625fad0550545c24770313f",
+        "samplesCommitAndCaptureMs": [
+          [
+            177.60009765625,
+            208.125244140625
+          ],
+          [
+            189.5,
+            235.373046875
+          ],
+          [
+            101.699951171875,
+            121.259033203125
+          ],
+          [
+            83,
+            101.80517578125
+          ],
+          [
+            122.199951171875,
+            155.986083984375
+          ],
+          [
+            129.2001953125,
+            144.837158203125
+          ],
+          [
+            224.10009765625,
+            240.953125
+          ],
+          [
+            79.099853515625,
+            97.0068359375
+          ],
+          [
+            171.800048828125,
+            319.713134765625
+          ],
+          [
+            80.2001953125,
+            100.46728515625
+          ]
+        ],
+        "medianCommitMs": 125.7,
+        "medianFrameMs": 150.41,
+        "p95FrameMs": 319.71,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a",
+            "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 19111,
+          "sampledPeakProcessFamilyRssKiB": 1282296,
+          "sampledPeakAccountedMemoryKiB": 628645,
+          "maxProcessesUsingRssFallback": 2,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 11122516
+        }
+      },
+      "chrome-new-dense": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "9364c4ee00dfbc662aaa4cab2bb130f6f9e1adbc935968464341b37de8f45c1e",
+        "frameReceiptSha256": "c1870f3868cf8102c67e158762811f9f5bb853b30bb6978e5f52b0b28f4267e9",
+        "samplesCommitAndCaptureMs": [
+          [
+            92.599853515625,
+            103.427001953125
+          ],
+          [
+            199.39990234375,
+            229.041015625
+          ],
+          [
+            93.400146484375,
+            108.89697265625
+          ],
+          [
+            80.699951171875,
+            95.7490234375
+          ],
+          [
+            135.099853515625,
+            157.233154296875
+          ],
+          [
+            224.900146484375,
+            254.447998046875
+          ],
+          [
+            124.800048828125,
+            150.369140625
+          ],
+          [
+            80.099853515625,
+            97.286865234375
+          ],
+          [
+            87,
+            102.534912109375
+          ],
+          [
+            165.400146484375,
+            191.921142578125
+          ]
+        ],
+        "medianCommitMs": 109.1,
+        "medianFrameMs": 129.63,
+        "p95FrameMs": 254.45,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a",
+            "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 17821,
+          "sampledPeakProcessFamilyRssKiB": 1288564,
+          "sampledPeakAccountedMemoryKiB": 631880,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 11128047
+        }
+      },
+      "chromium-compact-dense": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "4bc497127724d43d7435b9a3d7e201a23a9e367d6d16914076753d55fc7cab1d",
+        "frameReceiptSha256": "14b4a5f7e1bc6dd97125e35f3b5749c37354f5d50c59107307ff696d1e9bfa15",
+        "samplesCommitAndCaptureMs": [
+          [
+            109,
+            129.5849609375
+          ],
+          [
+            220.900146484375,
+            251.13916015625
+          ],
+          [
+            164.800048828125,
+            194.06103515625
+          ],
+          [
+            88.199951171875,
+            147.235107421875
+          ],
+          [
+            133.099853515625,
+            150.85302734375
+          ],
+          [
+            136.7998046875,
+            162.9990234375
+          ],
+          [
+            119,
+            138.51318359375
+          ],
+          [
+            101.800048828125,
+            113.863037109375
+          ],
+          [
+            116.800048828125,
+            139.94921875
+          ],
+          [
+            81,
+            99.968994140625
+          ]
+        ],
+        "medianCommitMs": 117.9,
+        "medianFrameMs": 143.59,
+        "p95FrameMs": 251.14,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a",
+            "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 20724,
+          "sampledPeakProcessFamilyRssKiB": 1281556,
+          "sampledPeakAccountedMemoryKiB": 631613,
+          "maxProcessesUsingRssFallback": 3,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 14137771
+        }
+      },
+      "chromium-grid-dense": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "618df2a80acf5298b395818793d7dd23abbcbee46e4fc78f9fe18a32e2e155ea",
+        "frameReceiptSha256": "108a50dfc8b6a389032ed3236065ba647e07521d295651c83e53e94789162cda",
+        "samplesCommitAndCaptureMs": [
+          [
+            103.699951171875,
+            124.0107421875
+          ],
+          [
+            100.60009765625,
+            112.058837890625
+          ],
+          [
+            103,
+            117.97314453125
+          ],
+          [
+            80.400146484375,
+            105.72119140625
+          ],
+          [
+            197,
+            221.503173828125
+          ],
+          [
+            199.2998046875,
+            226.0849609375
+          ],
+          [
+            113.699951171875,
+            142.868896484375
+          ],
+          [
+            74.39990234375,
+            97.5869140625
+          ],
+          [
+            97.400146484375,
+            116.007080078125
+          ],
+          [
+            73.89990234375,
+            89.1650390625
+          ]
+        ],
+        "medianCommitMs": 101.8,
+        "medianFrameMs": 116.99,
+        "p95FrameMs": 226.08,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a",
+            "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 18616,
+          "sampledPeakProcessFamilyRssKiB": 1283828,
+          "sampledPeakAccountedMemoryKiB": 631219,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 15427274
+        }
+      }
+    },
+    "chromium1brs": {
+      "chrome-base-native": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "579f3bdf4892daeed124e4ec80d6172657407eaed776597b6d5fc390e0e0739f",
+        "frameReceiptSha256": "994a8779a616ca5cd586bd7d576f95f99fc27d07d4d0eaabe30d8e530f329112",
+        "samplesCommitAndCaptureMs": [
+          [
+            76.5,
+            97.05908203125
+          ],
+          [
+            90.89990234375,
+            106.126953125
+          ],
+          [
+            84.7998046875,
+            94.262939453125
+          ],
+          [
+            78,
+            89.93310546875
+          ],
+          [
+            55.099853515625,
+            77.671142578125
+          ],
+          [
+            55.800048828125,
+            64.97705078125
+          ]
+        ],
+        "medianCommitMs": 77.25,
+        "medianFrameMs": 92.1,
+        "p95FrameMs": 106.13,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d",
+            "616ae1bacb13e6f0061e9915b46235b7f82e703db06066e480f820ad4c15a658"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 10109,
+          "sampledPeakProcessFamilyRssKiB": 1251732,
+          "sampledPeakAccountedMemoryKiB": 601300,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 13212360
+        }
+      },
+      "chrome-new-native": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "1b872bce312a19142ac9d43bed5ef656808b41c650cf5a299eb10c974497f64a",
+        "frameReceiptSha256": "84132e9667da17eb0ccd412741a1afffc3103c6097613f2e7f27b4fec2e47777",
+        "samplesCommitAndCaptureMs": [
+          [
+            57.10009765625,
+            71.510986328125
+          ],
+          [
+            71.199951171875,
+            88.31494140625
+          ],
+          [
+            69.300048828125,
+            89.087158203125
+          ],
+          [
+            68.7998046875,
+            97.35888671875
+          ],
+          [
+            59.199951171875,
+            75.4990234375
+          ],
+          [
+            50.89990234375,
+            64.638916015625
+          ]
+        ],
+        "medianCommitMs": 64.0,
+        "medianFrameMs": 81.91,
+        "p95FrameMs": 97.36,
+        "pathsAndPixels": [
+          [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d",
+            "616ae1bacb13e6f0061e9915b46235b7f82e703db06066e480f820ad4c15a658"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 9373,
+          "sampledPeakProcessFamilyRssKiB": 1251272,
+          "sampledPeakAccountedMemoryKiB": 600480,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 13200415
+        }
+      }
+    },
+    "qtDense": {
+      "qt-base-dense": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "907d62375bda808fb0f59ec52ebe44379b0b543bb8740fa389b2c40eee565b65",
+        "frameReceiptSha256": "3b4ef2f39bad390ab1b1699b992feb1ceb2f885ad1661a28b685d7d2f2b378f8",
+        "samplesCommitAndCaptureMs": [
+          [
+            219.60009765625,
+            251.35302734375
+          ],
+          [
+            186.10009765625,
+            217.109130859375
+          ],
+          [
+            189.39990234375,
+            220.608154296875
+          ],
+          [
+            288.60009765625,
+            318.711181640625
+          ],
+          [
+            144.699951171875,
+            208.510009765625
+          ],
+          [
+            127.300048828125,
+            158.455078125
+          ],
+          [
+            273.60009765625,
+            317.919189453125
+          ],
+          [
+            117.39990234375,
+            248.811767578125
+          ],
+          [
+            269.60009765625,
+            303.112060546875
+          ],
+          [
+            138.300048828125,
+            170.0830078125
+          ]
+        ],
+        "medianCommitMs": 187.75,
+        "medianFrameMs": 234.71,
+        "p95FrameMs": 318.71,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c",
+            "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 16799,
+          "sampledPeakProcessFamilyRssKiB": 1344872,
+          "sampledPeakAccountedMemoryKiB": 1067839,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 10986008
+        }
+      },
+      "qt-new-dense": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "9364c4ee00dfbc662aaa4cab2bb130f6f9e1adbc935968464341b37de8f45c1e",
+        "frameReceiptSha256": "3869acbbf0359cd990971ea66049524ca5b6aa9d5ac5146c33d37df485ef359f",
+        "samplesCommitAndCaptureMs": [
+          [
+            192,
+            218.89990234375
+          ],
+          [
+            199.60009765625,
+            282.43310546875
+          ],
+          [
+            138.5,
+            166.871826171875
+          ],
+          [
+            262.699951171875,
+            295.732177734375
+          ],
+          [
+            127.900146484375,
+            156.63818359375
+          ],
+          [
+            168.800048828125,
+            196.031005859375
+          ],
+          [
+            212.699951171875,
+            241.572998046875
+          ],
+          [
+            114.800048828125,
+            141.925048828125
+          ],
+          [
+            224.89990234375,
+            251.77880859375
+          ],
+          [
+            111,
+            138.30615234375
+          ]
+        ],
+        "medianCommitMs": 180.4,
+        "medianFrameMs": 207.47,
+        "p95FrameMs": 295.73,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c",
+            "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 15474,
+          "sampledPeakProcessFamilyRssKiB": 1341716,
+          "sampledPeakAccountedMemoryKiB": 1109725,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 10976690
+        }
+      },
+      "qt-compact-dense": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "4bc497127724d43d7435b9a3d7e201a23a9e367d6d16914076753d55fc7cab1d",
+        "frameReceiptSha256": "dcc5da94b3d220539fc8067726ca695566c234def8b8d1860347d70e760f917c",
+        "samplesCommitAndCaptureMs": [
+          [
+            179.5,
+            207.4228515625
+          ],
+          [
+            140.2998046875,
+            200.516845703125
+          ],
+          [
+            143,
+            172.966796875
+          ],
+          [
+            295.5,
+            329.9580078125
+          ],
+          [
+            133.300048828125,
+            162.319091796875
+          ],
+          [
+            148.800048828125,
+            177.05712890625
+          ],
+          [
+            114.699951171875,
+            149.68603515625
+          ],
+          [
+            195.199951171875,
+            243.820068359375
+          ],
+          [
+            208.39990234375,
+            257.5859375
+          ],
+          [
+            194,
+            242.121826171875
+          ]
+        ],
+        "medianCommitMs": 164.15,
+        "medianFrameMs": 203.97,
+        "p95FrameMs": 329.96,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c",
+            "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 16110,
+          "sampledPeakProcessFamilyRssKiB": 1335024,
+          "sampledPeakAccountedMemoryKiB": 1058069,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11852114
+        }
+      },
+      "qt-grid-dense": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "618df2a80acf5298b395818793d7dd23abbcbee46e4fc78f9fe18a32e2e155ea",
+        "frameReceiptSha256": "81c5b62899bf585c5bb6746251bab55e7a96c57e88e8227c553e597ce09445e1",
+        "samplesCommitAndCaptureMs": [
+          [
+            265.199951171875,
+            298.787109375
+          ],
+          [
+            201.10009765625,
+            240.01904296875
+          ],
+          [
+            166.599853515625,
+            200.89794921875
+          ],
+          [
+            217.7998046875,
+            251.295654296875
+          ],
+          [
+            248.89990234375,
+            340.19091796875
+          ],
+          [
+            150.89990234375,
+            181.1376953125
+          ],
+          [
+            194.699951171875,
+            227.533935546875
+          ],
+          [
+            186.39990234375,
+            269.761962890625
+          ],
+          [
+            135.7001953125,
+            166.72900390625
+          ],
+          [
+            251.800048828125,
+            285.828857421875
+          ]
+        ],
+        "medianCommitMs": 197.9,
+        "medianFrameMs": 245.66,
+        "p95FrameMs": 340.19,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c",
+            "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 17267,
+          "sampledPeakProcessFamilyRssKiB": 1350268,
+          "sampledPeakAccountedMemoryKiB": 918284,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 13120656
+        }
+      }
+    },
+    "qt1brs": {
+      "qt-base-native": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "579f3bdf4892daeed124e4ec80d6172657407eaed776597b6d5fc390e0e0739f",
+        "frameReceiptSha256": "431c092098659844e464649cdea0d698f6c628a9575852dea4c456a2568cebd5",
+        "samplesCommitAndCaptureMs": [
+          [
+            109,
+            129.40087890625
+          ],
+          [
+            160.5,
+            184.94384765625
+          ],
+          [
+            112,
+            134.60693359375
+          ],
+          [
+            134,
+            159.031005859375
+          ],
+          [
+            90.10009765625,
+            116.834228515625
+          ],
+          [
+            139.10009765625,
+            163.337158203125
+          ]
+        ],
+        "medianCommitMs": 123.0,
+        "medianFrameMs": 146.82,
+        "p95FrameMs": 184.94,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 13996,
+          "sampledPeakProcessFamilyRssKiB": 1233868,
+          "sampledPeakAccountedMemoryKiB": 964908,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11000842
+        }
+      },
+      "qt-new-native": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "1b872bce312a19142ac9d43bed5ef656808b41c650cf5a299eb10c974497f64a",
+        "frameReceiptSha256": "c2d657c3e6da9dd9f836e6379eabf7917c3b821a75de35c8c9c50016b18bff02",
+        "samplesCommitAndCaptureMs": [
+          [
+            215.400146484375,
+            240.39306640625
+          ],
+          [
+            82.2998046875,
+            102.730712890625
+          ],
+          [
+            133.699951171875,
+            154.482666015625
+          ],
+          [
+            285.300048828125,
+            380.530029296875
+          ],
+          [
+            228.2001953125,
+            252.092041015625
+          ],
+          [
+            81.800048828125,
+            110.93798828125
+          ]
+        ],
+        "medianCommitMs": 174.55,
+        "medianFrameMs": 197.44,
+        "p95FrameMs": 380.53,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 14709,
+          "sampledPeakProcessFamilyRssKiB": 1228148,
+          "sampledPeakAccountedMemoryKiB": 952002,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11008336
+        }
+      },
+      "qt-new-native-repeat": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "1b872bce312a19142ac9d43bed5ef656808b41c650cf5a299eb10c974497f64a",
+        "frameReceiptSha256": "8a696b4529f83160effcdb4ec24ff3054efafa480059cc0ddaeff5b55205831d",
+        "samplesCommitAndCaptureMs": [
+          [
+            242.199951171875,
+            262.802734375
+          ],
+          [
+            227.10009765625,
+            249.3828125
+          ],
+          [
+            85.800048828125,
+            106.77197265625
+          ],
+          [
+            207.800048828125,
+            229.597900390625
+          ],
+          [
+            121.5,
+            144.0439453125
+          ],
+          [
+            153.699951171875,
+            176.829833984375
+          ],
+          [
+            80.10009765625,
+            100.384033203125
+          ],
+          [
+            178.699951171875,
+            201.96484375
+          ]
+        ],
+        "medianCommitMs": 166.2,
+        "medianFrameMs": 189.4,
+        "p95FrameMs": 262.8,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 14786,
+          "sampledPeakProcessFamilyRssKiB": 1300036,
+          "sampledPeakAccountedMemoryKiB": 1062260,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11625906
+        }
+      },
+      "qt-base-native-repeat": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "579f3bdf4892daeed124e4ec80d6172657407eaed776597b6d5fc390e0e0739f",
+        "frameReceiptSha256": "eccbe46ab902f2241f781e6d2a41e100cd99bc2e7f587c88777a7e2f15572e1f",
+        "samplesCommitAndCaptureMs": [
+          [
+            157.099853515625,
+            181.302001953125
+          ],
+          [
+            104.7001953125,
+            129.60009765625
+          ],
+          [
+            115.60009765625,
+            135.4150390625
+          ],
+          [
+            125.5,
+            145.343017578125
+          ],
+          [
+            135.300048828125,
+            160.85009765625
+          ],
+          [
+            97.199951171875,
+            117.658935546875
+          ],
+          [
+            81.2998046875,
+            101.165771484375
+          ],
+          [
+            89.39990234375,
+            110.73095703125
+          ]
+        ],
+        "medianCommitMs": 110.15,
+        "medianFrameMs": 132.51,
+        "p95FrameMs": 181.3,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 14938,
+          "sampledPeakProcessFamilyRssKiB": 1301480,
+          "sampledPeakAccountedMemoryKiB": 1026739,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11634298
+        }
+      },
+      "qt-compact-native": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "78788e8a8502985d2f3cfe4c35bfc8a9cabbf0372a168b21570129c5ee7ca716",
+        "frameReceiptSha256": "27fd755a0477f754aa2249e8bd68f828a3f0aa9c275062d32a3ed32be7f28d98",
+        "samplesCommitAndCaptureMs": [
+          [
+            148.800048828125,
+            172.212890625
+          ],
+          [
+            196.400146484375,
+            216.08203125
+          ],
+          [
+            90,
+            111.086181640625
+          ],
+          [
+            215,
+            238.98388671875
+          ],
+          [
+            81.10009765625,
+            101.38818359375
+          ],
+          [
+            215.89990234375,
+            238.98095703125
+          ],
+          [
+            78.099853515625,
+            98.248046875
+          ],
+          [
+            195.39990234375,
+            216.02587890625
+          ]
+        ],
+        "medianCommitMs": 172.1,
+        "medianFrameMs": 194.12,
+        "p95FrameMs": 238.98,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 14897,
+          "sampledPeakProcessFamilyRssKiB": 1307988,
+          "sampledPeakAccountedMemoryKiB": 1026042,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11842848
+        }
+      },
+      "qt-grid-native": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "b5aa4eeaa9b0b6dadfafae4783e6e75cc831c07d4b21576134fbcf3c8d36b010",
+        "frameReceiptSha256": "1b82518ff46b07d12a4b4136864ac3554693710a53ac52e4ca7047ff0dcf41a4",
+        "samplesCommitAndCaptureMs": [
+          [
+            107.400146484375,
+            129.06591796875
+          ],
+          [
+            167.699951171875,
+            194.12890625
+          ],
+          [
+            189.39990234375,
+            217.7978515625
+          ],
+          [
+            85.7998046875,
+            110.18896484375
+          ],
+          [
+            151.300048828125,
+            216.655029296875
+          ],
+          [
+            143.900146484375,
+            171.157958984375
+          ],
+          [
+            102.300048828125,
+            127.44775390625
+          ],
+          [
+            120.900146484375,
+            144.52392578125
+          ]
+        ],
+        "medianCommitMs": 132.4,
+        "medianFrameMs": 157.84,
+        "p95FrameMs": 217.8,
+        "pathsAndPixels": [
+          [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585",
+            "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6"
+          ]
+        ],
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 14940,
+          "sampledPeakProcessFamilyRssKiB": 1329724,
+          "sampledPeakAccountedMemoryKiB": 972779,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 13111343
+        }
+      }
+    }
+  },
+  "deadlineIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/43",
+  "deadlineTests": {
+    "final-import-chromium": {
+      "receipt": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "4a7d24c11c654155f52b515bd4b1011532ed70c8a98475df78b9ce1085504770",
+        "checks": {
+          "foreign_origin_refuses": true,
+          "form_imports_retained_smiles": true,
+          "native_exact_smiles-triple": true,
+          "native_exact_smiles-isotope": true,
+          "native_exact_mol-v2000-tetra": true,
+          "native_exact_mol-v3000-alkene": true,
+          "native_exact_sdf-crlf-alkene": true,
+          "native_exact_sdf-tetra": true,
+          "native_exact_smiles-dative-copper": true,
+          "charged_coordination_labels_fit_without_moving_atoms": true,
+          "native_exact_smiles-dative-zinc-reversed": true,
+          "native_exact_mol-v3000-dative-zinc": true,
+          "native_exact_sdf-dative-platinum": true,
+          "utf8_file_preserves_crlf_and_sdf_properties": true,
+          "download_controls_offer_exact_source_and_owner_formats": true,
+          "keyboard_atom_inspection_keeps_file_source": true,
+          "native_interaction_page_has_independent_destination": true,
+          "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+          "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+          "wrong_preparation_identity_preserves_both_primary_views": true,
+          "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure": true,
+          "one_owner_operation_and_only_newest_queued": true,
+          "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+          "disposal_retires_pending_native_result": true,
+          "parallel_molecular_destination_keeps_accepted_data": true,
+          "local_route_requires_token_and_post": true,
+          "local_route_bounds_http_input": true,
+          "local_route_failure_reports_metadata_only": true,
+          "local_route_admits_one_native_process": true,
+          "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+          "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor": true,
+          "complete_dative_figure_keeps_arrow_legend_and_declared_direction": true,
+          "dative_file_reopens_exact_source_and_direction_in_fresh_scene": true,
+          "reversed_display_origin_refuses_and_preserves_dative_scene": true,
+          "preparation_deadline_preserves_visible_svg_and_keeps_owner_slot": true,
+          "late_native_result_retires_and_the_waiting_replacement_recovers_independently": true
+        },
+        "errors": []
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 18799,
+        "sampledPeakProcessFamilyRssKiB": 1366864,
+        "sampledPeakAccountedMemoryKiB": 674697,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 14,
+        "sampledPeakScratchBytes": 17946372
+      }
+    },
+    "final-import-qt": {
+      "receipt": {
+        "schemaVersion": 1,
+        "scope": "molecular-import-example",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "preservedConsumerWork": [],
+        "manifestSha256": "4a7d24c11c654155f52b515bd4b1011532ed70c8a98475df78b9ce1085504770",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "form_imports_retained_smiles": true,
+          "native_exact_smiles-triple": true,
+          "native_exact_smiles-isotope": true,
+          "native_exact_mol-v2000-tetra": true,
+          "native_exact_mol-v3000-alkene": true,
+          "native_exact_sdf-crlf-alkene": true,
+          "native_exact_sdf-tetra": true,
+          "native_exact_smiles-dative-copper": true,
+          "charged_coordination_labels_fit_without_moving_atoms": true,
+          "native_exact_smiles-dative-zinc-reversed": true,
+          "native_exact_mol-v3000-dative-zinc": true,
+          "native_exact_sdf-dative-platinum": true,
+          "utf8_file_preserves_crlf_and_sdf_properties": true,
+          "download_controls_offer_exact_source_and_owner_formats": true,
+          "keyboard_atom_inspection_keeps_file_source": true,
+          "native_interaction_page_has_independent_destination": true,
+          "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+          "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+          "wrong_preparation_identity_preserves_both_primary_views": true,
+          "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure": true,
+          "one_owner_operation_and_only_newest_queued": true,
+          "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+          "disposal_retires_pending_native_result": true,
+          "parallel_molecular_destination_keeps_accepted_data": true,
+          "local_route_requires_token_and_post": true,
+          "local_route_bounds_http_input": true,
+          "local_route_failure_reports_metadata_only": true,
+          "local_route_admits_one_native_process": true,
+          "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+          "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor": true,
+          "complete_dative_figure_keeps_arrow_legend_and_declared_direction": true,
+          "dative_file_reopens_exact_source_and_direction_in_fresh_scene": true,
+          "reversed_display_origin_refuses_and_preserves_dative_scene": true,
+          "preparation_deadline_preserves_visible_svg_and_keeps_owner_slot": true,
+          "late_native_result_retires_and_the_waiting_replacement_recovers_independently": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 23519,
+        "sampledPeakProcessFamilyRssKiB": 1056088,
+        "sampledPeakAccountedMemoryKiB": 761171,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 15716776
+      }
+    }
+  },
+  "workspaceUndo": {
+    "final-workspace-chromium": {
+      "receipt": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "efd28cab295e8a135cef5cf2fc3877ae32442e45bc298ef141a39f506f385c23",
+        "checks": {
+          "independent_prepared_molecular_and_interface_panels_are_visible": true,
+          "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference": true,
+          "pane_resize_updates_owned_svg_sizes_without_replacing_either_scientific_scene": true,
+          "preparation_mount_is_hidden_and_inert_even_with_host_grid_styles": true,
+          "measured_second_pane_failure_preserves_existing_pair_and_resources": true,
+          "filter_collapse_and_pin_preserve_molecular_selection_and_exact_visible_subset": true,
+          "save_and_both_figures_use_the_host_download_controls": true,
+          "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend": true,
+          "actual_example_switch_retires_both_old_views_and_opens_ligand_pane": true,
+          "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles": true,
+          "failed_opening_preserves_the_single_undo_entry": true,
+          "trusted_undo_restores_exact_prior_snapshot_with_fresh_views_and_no_redo": true,
+          "actual_file_reopen_restores_exact_sources_layers_and_presentation": true,
+          "bad_file_leaves_the_current_panes_visibly_usable": true,
+          "cancel_retires_opening_and_preserves_the_current_pair": true,
+          "one_running_and_one_newest_queued_workspace_open": true,
+          "superseded_pairs_never_publish_and_all_staged_dom_is_released": true,
+          "exact_parent_retirement_keeps_pinned_molecule_and_disables_stale_save": true,
+          "joint_reopen_recovers_retired_pane_and_transfers_inner_focus": true,
+          "standalone_molecule_replacement_preserves_live_historical_1brs_summary": true,
+          "1brs_figure_reports_exact_native_query_window_and_display_truncation": true,
+          "disposal_during_opening_preserves_peer_and_host_dom_and_releases_measurers": true
+        },
+        "errors": []
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 9721,
+        "sampledPeakProcessFamilyRssKiB": 1278812,
+        "sampledPeakAccountedMemoryKiB": 477933,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 17485177
+      }
+    },
+    "final-workspace-qt": {
+      "receipt": {
+        "schemaVersion": 1,
+        "scope": "workspace-example",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "preservedConsumerWork": [],
+        "manifestSha256": "efd28cab295e8a135cef5cf2fc3877ae32442e45bc298ef141a39f506f385c23",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "independent_prepared_molecular_and_interface_panels_are_visible": true,
+          "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference": true,
+          "pane_resize_updates_owned_svg_sizes_without_replacing_either_scientific_scene": true,
+          "preparation_mount_is_hidden_and_inert_even_with_host_grid_styles": true,
+          "measured_second_pane_failure_preserves_existing_pair_and_resources": true,
+          "filter_collapse_and_pin_preserve_molecular_selection_and_exact_visible_subset": true,
+          "save_and_both_figures_use_the_host_download_controls": true,
+          "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend": true,
+          "actual_example_switch_retires_both_old_views_and_opens_ligand_pane": true,
+          "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles": true,
+          "failed_opening_preserves_the_single_undo_entry": true,
+          "trusted_undo_restores_exact_prior_snapshot_with_fresh_views_and_no_redo": true,
+          "actual_file_reopen_restores_exact_sources_layers_and_presentation": true,
+          "bad_file_leaves_the_current_panes_visibly_usable": true,
+          "cancel_retires_opening_and_preserves_the_current_pair": true,
+          "one_running_and_one_newest_queued_workspace_open": true,
+          "superseded_pairs_never_publish_and_all_staged_dom_is_released": true,
+          "exact_parent_retirement_keeps_pinned_molecule_and_disables_stale_save": true,
+          "joint_reopen_recovers_retired_pane_and_transfers_inner_focus": true,
+          "standalone_molecule_replacement_preserves_live_historical_1brs_summary": true,
+          "1brs_figure_reports_exact_native_query_window_and_display_truncation": true,
+          "disposal_during_opening_preserves_peer_and_host_dom_and_releases_measurers": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 18021,
+        "sampledPeakProcessFamilyRssKiB": 1228760,
+        "sampledPeakAccountedMemoryKiB": 929203,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 15516598
+      }
+    }
+  },
+  "ownerReadbackResources": {
+    "exitCode": 0,
+    "monitorStop": null,
+    "elapsedMs": 3012,
+    "sampledPeakProcessFamilyRssKiB": 70412,
+    "sampledPeakAccountedMemoryKiB": 66780,
+    "maxProcessesUsingRssFallback": 1,
+    "sampledPeakProcesses": 2,
+    "sampledPeakScratchBytes": 15719414
+  },
+  "deadlineAndUndoClose": "P1.4",
+  "nodeChecks": 47,
+  "environment": "MolI_dev@3.14, Node 24.22.1, npm 11.19.1",
+  "hostLimits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1200,
+    "memoryMaxMiB": 1500,
+    "tasksMax": 128
+  },
+  "openValidation": [
+    "physical display and supported performance budgets",
+    "production chemical-edit history",
+    "operator-confirmed full candidate and package checks"
+  ]
+}

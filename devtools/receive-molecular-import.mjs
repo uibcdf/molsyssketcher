@@ -566,6 +566,74 @@ async function receive({ page, check, output }, send) {
       }),
     );
   }
+  const deadline = await page.evaluate(async ({ request }) => {
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const { view, prepareSource } = molecularImport;
+    const prepared = await prepareSource(request);
+    const peer = view.state.accepted;
+    const root = document.createElement("div");
+    root.style.height = "300px";
+    document.body.append(root);
+    let release;
+    let ownerContext;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    const destination = api.createMolecularSvgView(
+      root,
+      {
+        instanceId: "import-deadline",
+        preparationDeadlineMs: 250,
+      },
+      (_input, context) => {
+        ownerContext = context;
+        return gate;
+      },
+    );
+    try {
+      const first = await destination.replace(prepared.document);
+      if (first.status !== "accepted")
+        throw Error("Could not mount the deadline control.");
+      const oldSvg = root.querySelector("svg");
+      const failure = await destination.replace(request);
+      const expired =
+        failure.status === "failed" &&
+        failure.error.code === "preparation-timeout" &&
+        ownerContext.signal.reason.code === "preparation-timeout" &&
+        destination.state.accepted === first.accepted &&
+        root.querySelector("svg") === oldSvg &&
+        destination.state.work.running === 1;
+      const rerun = destination.replace(prepared.document);
+      const queued =
+        destination.state.work.running === 1 &&
+        destination.state.work.queued === 1;
+      release(prepared);
+      const recovered = await rerun;
+      return {
+        expired,
+        recovery:
+          queued &&
+          recovered.status === "accepted" &&
+          recovered.accepted.documentGeneration ===
+            first.accepted.documentGeneration + 1 &&
+          !oldSvg.isConnected &&
+          !destination.state.work.running &&
+          view.state.accepted === peer,
+      };
+    } finally {
+      release(prepared);
+      destination.dispose();
+      root.remove();
+    }
+  }, controls[0]);
+  check(
+    "preparation_deadline_preserves_visible_svg_and_keeps_owner_slot",
+    deadline.expired,
+  );
+  check(
+    "late_native_result_retires_and_the_waiting_replacement_recovers_independently",
+    deadline.recovery,
+  );
 }
 
 const [mode, site, output, sabueso] = process.argv.slice(2);

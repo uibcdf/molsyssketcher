@@ -156,3 +156,30 @@ current provider Qt receiving have separate source/runtime records. Sabueso's
 received ZIP remains unchanged and is not implicitly upgraded. Public Conda
 qualification, general preparation, exact CCD atom-name/3D correspondence and
 production editing retain their own acceptance.
+
+## Bidirectional consumer adoption
+
+Sabueso integrated the optional linked preview into main at
+`0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5`. The consumer receipt records
+55 Qt checks across prepared and complete reading, missing resources and an
+incompatible manifest. A separate offline selection passed 51 tests. An audit
+of the committed receipt matched all 12 listed consumer source digests.
+The receipt SHA-256 is
+`e8dc527aa9ba7de7350a04653740de0729f01b5c8f0bf98572d737013fc501b7`.
+[Sabueso receipt](https://git.uibcdf.org/MolI/sabueso/src/commit/0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5/devguide/evidence/interactive_linked_sketcher_20261125.json)
+
+Both reading routes retain the exact Card, SourceAssertion and Deck occurrence.
+Source/Back preserves the model and selection. The links map the original
+1BRS source atom into the viewer and map the trusted reverse pick into its
+native role. Owner focus preserves selection and changing frame retires the
+current 2D selection. The separate 1TCD dock survives linked-pane closure.
+Fallback keeps the original BTS Card readable from its verified ZIP.
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149#issuecomment-11849)
+
+The executed provider input remains the private archive
+`9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222`
+at MolSysSketcher commit `81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f`.
+This is consumer evidence for that exact profile. Wider chemistry and
+platform qualification, researcher review and public distribution retain
+their respective gates. The native receipt tracks the camera replay notice
+separately. [MolSysViewer #373](https://git.uibcdf.org/MolI/molsysviewer/issues/373)

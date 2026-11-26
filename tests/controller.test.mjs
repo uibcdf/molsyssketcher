@@ -24,6 +24,70 @@ test("commits immutable accepted snapshots and advances generations across equiv
   }, TypeError);
 });
 
+test("a preparation timeout preserves the accepted generation and holds the owner slot until settlement", async () => {
+  const stalled = deferred();
+  const started = [];
+  const controller = createMolecularController({
+    instanceId: "deadline",
+    preparationDeadlineMs: 25,
+    prepare(input, context) {
+      started.push({ id: input.id, context });
+      return input.id === "held" ? stalled.promise : input;
+    },
+  });
+  const first = await controller.replace(molecule("first"));
+  const timed = await controller.replace(molecule("held"));
+  assert.equal(timed.status, "failed");
+  assert.equal(timed.error.code, "preparation-timeout");
+  assert.equal(
+    started.at(-1).context.signal.reason.code,
+    "preparation-timeout",
+  );
+  assert.equal(controller.state.accepted, first.snapshot);
+  assert.deepEqual(controller.state.work, { running: 1, queued: 0 });
+  const replaced = controller.replace(molecule("replaced"));
+  const retry = controller.replace(molecule("retry"));
+  assert.deepEqual(controller.state.work, { running: 1, queued: 1 });
+  assert.equal((await replaced).status, "superseded");
+  assert.equal(started.length, 2);
+  stalled.resolve(molecule("held"));
+  const result = await retry;
+  assert.equal(result.status, "accepted");
+  assert.equal(result.snapshot.generation, 2);
+  assert.equal(result.snapshot.document.id, "retry");
+  assert.equal(started.at(-1).context.acceptedGeneration, 1);
+  assert.deepEqual(controller.state.work, { running: 0, queued: 0 });
+});
+
+test("deadline-enabled work settles retired callers without giving up a noncooperative slot", async () => {
+  const owner = deferred();
+  const controller = createMolecularController({
+    instanceId: "deadline-retirement",
+    preparationDeadlineMs: 10_000,
+    prepare: () => owner.promise,
+  });
+  const old = controller.replace(molecule("old"));
+  const queued = controller.replace(molecule("queued"));
+  assert.equal((await old).status, "superseded");
+  assert.deepEqual(controller.state.work, { running: 1, queued: 1 });
+  controller.dispose();
+  assert.equal((await queued).status, "disposed");
+  assert.deepEqual(controller.state.work, { running: 1, queued: 0 });
+  owner.resolve(molecule("old"));
+  await Promise.resolve();
+  assert.equal(controller.state.accepted, null);
+  assert.deepEqual(controller.state.work, { running: 0, queued: 0 });
+  for (const invalid of [0, -1, 1.5, Infinity, 2_147_483_648])
+    assert.throws(
+      () =>
+        createMolecularController({
+          instanceId: "invalid-deadline",
+          preparationDeadlineMs: invalid,
+        }),
+      { code: "invalid-input" },
+    );
+});
+
 test("preserves the valid accepted document after schema, input and provider failures", async () => {
   const controller = createMolecularController({
     instanceId: "view-1",

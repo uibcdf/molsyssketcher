@@ -51,6 +51,14 @@ SVG figure export continues through the existing method. The callback receives
 an abort signal and exact request identity. A non-cooperative callback occupies
 its slot until it returns. Late results and disposed mounts cannot publish.
 
+Set `preparationDeadlineMs` on `MolecularSvgViewOptions` to bound the active
+preparation interval. The deadline starts when the request occupies the slot.
+A waiting request receives its own interval when it starts. Timeout returns
+`preparation-timeout` and signals the preparer to abort. The accepted scene
+remains available and the slot stays occupied until the host callback settles.
+Only the newest waiting request can run after that settlement. The same option
+is available to a direct document controller. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
+
 | Declared input | Native behavior |
 | --- | --- |
 | SMILES | One token with up to 4,096 UTF-16 code units. RDKit interprets it with the options below. |

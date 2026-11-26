@@ -15,7 +15,12 @@ readback. The linked Card/Deck, operator validation, aggregate and broader
 scientific acceptance keep their existing gates.
 [Workspace profile](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
-I5.3, P4.3, P4.4 and P5.3 retain their partial state. P5.1 receives
+Sabueso main has received the prepared 1BRS link alongside the original BTS
+Card. The actual complete and prepared reading journeys receive P4.3, P4.4
+and I5.3 at the pinned consumer/asset revisions.
+[Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
+
+P5.3 retains its partial state. P5.1 receives
 opt-in native HTML inspectors alongside both SVG views. Chromium and Sabueso
 Qt receive the keyboard path independently. Spoken screen-reader and researcher
 review remain part of P5.1.
@@ -74,7 +79,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 38 done, 22 partial and 9 todo**. Five completed steps
+There are **69 microsteps: 42 done, 18 partial and 9 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -120,7 +125,7 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.1 | partial | Versioned imports and saved views retain exact original text, provider/display maps and preparation revision. Peptide windows retain the prepared MOL, source group report and analysis identity. Production draft/edit/undo behavior remains pending. |
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
-| P1.4 | partial | A saved view can supersede pending native work while the owner call retains its slot. Both hosts receive one newest queued replacement. Production provider deadlines, recovery and undo remain pending. |
+| P1.4 | done | Both hosts receive bounded provider intake, one newest waiting request, an opt-in running preparation deadline, accepted-scene preservation, stale-result retirement and recovery. Trusted Undo opening reopens the previous immutable workspace with fresh view identities and consumes the saved opening history. Chemical-edit history remains in P6. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43) |
 | P1.5 | partial | The deposited 1BRS fragment maps retain the exact source revision, state, frames and atom axes, with the native evaluated-empty distance record. Earlier projection and peptide seals remain received. Broader correspondence and quantity support remain pending. |
 | P1.6 | done | RDKit preparation preserves atom/bond bijections, endpoints and assigned stereochemistry across admitted source formats. The 69-atom classified 1IEP input preserves the exact explicit hydrogen axis and native source graph. |
 | P1.7 | done | The public workspace publishes both prepared scenes together. A measured layout conflict in the second pane preserves both prior documents, SVGs, camera and selection. File failure, cancellation and superseding requests receive both host controls. |
@@ -174,7 +179,7 @@ with no new detector or competing interactions codec.
 | --- | --- | --- |
 | I2.1 | done | The ligand-centered profile receives measured fixed chemistry and mapped receptor summaries. The classified 1IEP journey shows explicit-H ligand geometry, donor/H/acceptor glyph paths, two native pages and the stricter evaluated-empty state in both hosts. |
 | I2.2 | partial | The analytical peptide interface receives detailed and source-summary sides. The native 1BRS profile exercises four observations and twelve ordered roles per window with exact participant maps. Broader chemical readiness and dense acceptance remain pending. |
-| I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve the measured routes, diagnostics and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. Residual crossings, wider solver comparison and accepted dense budgets remain pending. |
+| I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve measured routes and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. A cold-routing comparison rejected alternatives with Qt latency regressions. Wider solver and dense budget acceptance remain pending. |
 | I2.4 | done | Distinct measured labels and SVG symbols preserve ordered roles, magnitudes and units. The classified 1IEP figure and inspector print native Baker–Hubbard distances, angles and the declared connectivity premise. Spoken and human review remain open. |
 | I2.5 | partial | Declared open 1BRS fragments depict exact internal chemistry and mapped external covalent continuations. Named peptide groups, caps and source-only fallback remain received. Broader chemical detail and dense acceptance remain pending. |
 | I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
@@ -218,7 +223,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | --- | --- | --- |
 | I5.1 | partial | MolSysMT receives five native Baker–Hubbard observations from the exact prepared 1IEP input, with three ligand donors, two ligand acceptors, both native cutoffs and independently checked coordinate geometry. Broader chemical coverage and independent scientific review remain pending. |
 | I5.2 | partial | Two deposited 1BRS fragments receive public mapped covalent continuations in both views and a separate owner-native evaluated-empty page. The historical prepared 1BRS observations keep their original context. Broader interface chemistry and researcher review remain pending under MolSysMT #662. |
-| I5.3 | partial | The linked development journey receives actual 3D source-group picks, exact reverse roles, ambiguity, owner camera focus and retirement after a frame change initiated by the viewer. The Card/Deck prototype retains forward receiving. Owner adoption and chemistry-ready references remain pending |
+| I5.3 | done | The declared prepared 1BRS link receives actual bidirectional selection, focus, missing/stale safeguards, fresh reopen and repeated disposal in Sabueso main, with an independent live 3D dock. The standalone browser/Qt profile records ambiguous and incomplete reverse mappings. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
 | I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS four-observation window and the eight-observation synthetic extent. Fresh and retained layout trials report commit/capture latency with exact routes, roles and captured pixels. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
@@ -231,8 +236,8 @@ screenshots or a single happy-path diagram do not replace these checks.
 | --- | --- | --- |
 | P4.1 | done | Chromium runs the portable reference host with staged public assets, both native modes and the independent Molecular View. Actual files and figures, responsive mounts, measured rollback and disposal receive the same application path. |
 | P4.2 | done | The pinned PySide6/QWebEngine host runs the exact reference workspace with both views, readiness, owned resize, actual files and figures, and shutdown during an opening. The exact host module and staged assets are verified. Sabueso Card/Deck adoption and wider installed platforms retain P4.3 and P5.3. |
-| P4.3 | partial | Sabueso confirms the pinned BTS molecular artifact in Card/Deck. A separate application prototype receives the linked prepared interface for an exact Card, source and occurrence, with source/Back and fresh visual lifetime on reopen. Owner adoption, broader interfaces and researcher receiving remain pending |
-| P4.4 | partial | The live MolSysViewer development host receives linked navigation in both directions, explicit focus and exact binding retirement. The authenticated Card/Deck prototype retains its verified forward scope. Application adoption of the bidirectional profile remains pending |
+| P4.3 | done | Sabueso main retains the original BTS asset and receives the prepared 1BRS link for the exact Card, SourceAssertion and Deck occurrence under complete and prepared reopening. Source/Back and repeat occurrence checks retain the scientific/source boundary. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
+| P4.4 | done | Actual Sabueso Qt coordinates current 2D/3D selections in both directions, owner focus and frame retirement through the verified installed linked resource. Missing/incompatible resources preserve the original Card and the linked pane leaves the independent 3D dock live. |
 | P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
 
 Standalone 2D milestones can be received without a 3D runtime. The linked

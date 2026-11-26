@@ -335,6 +335,38 @@ async function receive({ page, check, output }, send) {
       );
     }),
   );
+  await page.evaluate(() => {
+    window.beforeUndo = workspaceExample.workspace.views;
+  });
+  await openFile("corrupt-before-undo.json", '{"schemaVersion":2}');
+  await status("The workspace could not be opened.");
+  check(
+    "failed_opening_preserves_the_single_undo_entry",
+    await page.evaluate(
+      () =>
+        workspaceExample.workspace.views === beforeUndo &&
+        workspaceExample.workspace.canUndo &&
+        !document.querySelector("#undo").disabled,
+    ),
+  );
+  await click("#undo");
+  await status("Previous workspace restored.");
+  check(
+    "trusted_undo_restores_exact_prior_snapshot_with_fresh_views_and_no_redo",
+    await page.evaluate((saved) => {
+      const { workspace } = workspaceExample;
+      return (
+        JSON.stringify(workspace.exportSnapshot()) ===
+          JSON.stringify(JSON.parse(saved)) &&
+        workspace.views !== beforeUndo &&
+        beforeUndo.molecular.state.lifecycle === "disposed" &&
+        beforeUndo.interaction.state.lifecycle === "disposed" &&
+        workspace.views.interaction.state.selection === null &&
+        !workspace.canUndo &&
+        document.querySelector("#undo").disabled
+      );
+    }, saved),
+  );
 
   await openFile("reopen.json", saved);
   await status("Workspace opened.");

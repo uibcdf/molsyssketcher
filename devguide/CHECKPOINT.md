@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 38 done, 22 partial and 9 todo**. I3.1 receives
+The ledger has **69 microsteps: 42 done, 18 partial and 9 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -184,12 +184,12 @@ views. P5.1 receives the native HTML inspectors and trusted keyboard paths in
 Chromium and Sabueso Qt. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
 I5.2 retains the declared real-interface source journey. P4.1 and P4.2
-receive the complete reference workspace. P4.3 retains the pinned BTS
-Card/Deck receiving.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6/P1.7/P1.8,
+receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
+consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
 I1.1/I1.4/I1.5/I1.6, I2.1/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
-I4.1/I4.2/I4.3/I4.4/I4.5/I4.6 and P4.1/P4.2.
+I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -205,6 +205,36 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Bounded preparation and opening history — 2026-11-26
+
+P1.4 receives the opt-in preparation deadline in the public controller and
+Molecular View. Expiration reports `preparation-timeout`, signals the
+preparer and preserves the accepted SVG. A held owner response still owns
+its slot. Its late result retires when it settles, then the newest waiting
+request can recover. The joint workspace retains at most one prior opening
+when requested. Actual **Undo opening** restores both prior scientific views
+and their presentation in new mounts. A failed opening leaves the undo entry
+available. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
+
+The selected Node checks, source import and workspace receivers in Chromium
+and Qt, and the owner readback passed. A matched cold-routing experiment
+keeps the current solver after the variants increased latency on cases in
+Qt. Current progress is 42 of 69 closed microsteps.
+[Run receipt](evidence/routing_deadline_20261126.json) ·
+[Routing comparison](TESTS_AND_VALIDATION.md#cold-routing-variant-comparison)
+
+## Sabueso Card/Deck adoption received — 2026-11-26
+
+The application owner integrated the optional linked profile on main at
+`0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5`. Complete and prepared
+reading, forward and reverse selection, owner focus, frame retirement, two
+fallback cases and the independent dock passed actual Qt. The four Qt
+controls contain 55 checks, and the selected offline run contains 51 cases.
+The consumer receipt and its 12 committed source digests were verified
+locally. P4.3, P4.4 and I5.3 are closed for the declared profile. Broader
+interface chemistry, human review and package/platform qualification
+remain open. [Exact consumer profile](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
 
 ## Atomic two-view workspace — 2026-11-26
 
@@ -226,8 +256,8 @@ review, broader provider/platform scope and release checks remain open.
 | P4.1 | Chromium receives the public staged assets via the loopback reference host, including actual files, trusted controls and independent resource disposal. |
 | P4.2 | Actual Sabueso PySide6/QWebEngine receives the same host, with visible readiness, resize, file round trip and disposal of a pending opening while a second workspace remains live. |
 
-The receipt records both host runs and the native readback. Current progress
-is 38 of 69 closed microsteps, or 55.1 percent of this unweighted plan.
+The receipt records both host runs and the native readback. This increment
+brought the unweighted ledger to 38 of 69 closed microsteps at its checkpoint.
 [Workspace profile](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files) ·
 [Run receipt](evidence/workspace_20261126.json)
 
@@ -1342,9 +1372,9 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Continue qualifying both primary views while Sabueso reviews the source-bound
-Card/Deck adapter, and exercise reference chemistry from MolSysMT #662 when it
-is available. Use the bounded source import route to extend the P2.2 chemical
+Continue qualifying both primary views after the source-bound Card/Deck
+adoption. Exercise the next scoped reference chemistry from MolSysMT #662
+when it is available. Use the bounded source import route to extend the P2.2 chemical
 matrix and to exercise the actual consumer's file and lifecycle flow. Use the
 public 1IEP geometric reference as the ligand-centered baseline while
 receiving more chemically classified complex observations. Apply the versioned

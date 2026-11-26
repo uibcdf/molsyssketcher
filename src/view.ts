@@ -53,7 +53,9 @@ import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
 import { InspectionUpdates } from "./inspection-updates.js";
 
-export type MolecularSvgViewOptions = Omit<SceneOptions, "generation">;
+export type MolecularSvgViewOptions = Omit<SceneOptions, "generation"> & {
+  readonly preparationDeadlineMs?: number;
+};
 export type MolecularSourcePreparer = (
   request: MolecularPreparationRequest,
   context: PreparationContext,
@@ -187,13 +189,11 @@ export class MolecularSvgView {
         "unsupported-feature",
         "This browser lacks viewport resize observation.",
       );
-    this.#measurer = createBrowserTextMeasurer(
-      container.ownerDocument,
-      this.#options.fontFamily,
-    );
-    this.ready = this.#measurer.ready;
     this.#controller = createMolecularController({
       instanceId: options.instanceId,
+      ...(options.preparationDeadlineMs !== undefined && {
+        preparationDeadlineMs: options.preparationDeadlineMs,
+      }),
       prepare: async (input, context) => {
         await this.ready;
         context.signal.throwIfAborted();
@@ -259,6 +259,11 @@ export class MolecularSvgView {
         return document;
       },
     });
+    this.#measurer = createBrowserTextMeasurer(
+      container.ownerDocument,
+      this.#options.fontFamily,
+    );
+    this.ready = this.#measurer.ready;
   }
 
   get state() {

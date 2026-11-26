@@ -26,6 +26,8 @@ export interface SketcherWorkspaceOptions {
   readonly instanceId: string;
   readonly molecular?: Omit<MolecularSvgViewOptions, "instanceId">;
   readonly interaction?: Omit<InteractionSvgViewOptions, "instanceId">;
+  /** Keep one prior accepted workspace for undoing a joint replacement. */
+  readonly rememberPrevious?: boolean;
 }
 
 export interface SketcherWorkspaceViews {
@@ -88,6 +90,7 @@ export class SketcherWorkspace {
   readonly #controller: DocumentController<SketcherWorkspaceSnapshot>;
   #current: MountedViews;
   #candidate: MountedViews | null = null;
+  #previous: SketcherWorkspaceSnapshot | null = null;
   #intent = 0;
   #disposed = false;
 
@@ -95,7 +98,9 @@ export class SketcherWorkspace {
     if (
       !container?.isConnected ||
       typeof options?.instanceId !== "string" ||
-      !options.instanceId.trim()
+      !options.instanceId.trim() ||
+      (options.rememberPrevious !== undefined &&
+        typeof options.rememberPrevious !== "boolean")
     )
       throw new SketcherError(
         "invalid-input",
@@ -125,8 +130,30 @@ export class SketcherWorkspace {
     return this.#controller.state.work;
   }
 
-  async replace(
+  get canUndo(): boolean {
+    return this.#previous !== null;
+  }
+
+  replace(
     input: unknown,
+  ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
+    return this.#replace(input, this.#options.rememberPrevious === true);
+  }
+
+  /** Reopen the prior accepted snapshot with new view identities. */
+  async undo(): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
+    this.#requireLive();
+    if (!this.#previous)
+      throw new SketcherError(
+        "invalid-input",
+        "There is no prior workspace opening to undo.",
+      );
+    return this.#replace(this.#previous, false);
+  }
+
+  async #replace(
+    input: unknown,
+    remember: boolean,
   ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
     const intent = ++this.#intent;
     this.#discardCandidate();
@@ -161,11 +188,28 @@ export class SketcherWorkspace {
     const transferFocus = previous.element.contains(
       previous.element.ownerDocument.activeElement,
     );
+    let history: SketcherWorkspaceSnapshot | null = null;
+    if (
+      remember &&
+      previous.views.molecular.state.accepted &&
+      previous.views.interaction.state.accepted
+    ) {
+      try {
+        history = this.exportSnapshot();
+      } catch (error) {
+        // A current pair may exceed the aggregate file budget after independent changes.
+        if (!(error instanceof SketcherError) || error.code !== "input-limit") {
+          candidate.dispose();
+          throw error;
+        }
+      }
+    }
     previous.element.replaceWith(candidate.element);
     candidate.element.hidden = false;
     candidate.element.inert = false;
     candidate.element.style.removeProperty("display");
     this.#current = candidate;
+    this.#previous = history;
     previous.dispose();
     if (transferFocus) candidate.element.focus({ preventScroll: true });
     return result;
@@ -205,6 +249,7 @@ export class SketcherWorkspace {
     this.#controller.dispose();
     this.#discardCandidate();
     this.#current.dispose();
+    this.#previous = null;
   }
 
   #requireLive(): void {

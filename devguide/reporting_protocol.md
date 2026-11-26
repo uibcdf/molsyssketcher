@@ -63,6 +63,12 @@ npm run build
 node --test --test-isolation=none tests/controller.test.mjs
 ```
 
+The preparation-deadline selector also runs through
+`devtools/receive-molecular-import.mjs` in Chromium and Sabueso Qt. A held
+owner response checks accepted SVG retention, slot ownership, stale-result
+retirement and recovery.
+[RDKit import profile](RDKIT_PROVIDER.md#molecular-source-import-and-export)
+
 The I3.4 snapshot selector is `tests/interaction-snapshot.test.mjs`; actual
 Save/Open and fresh-scene lifetime controls remain in the interaction browser
 selector. Its current native drawing profile receives 130 fragment drawings,

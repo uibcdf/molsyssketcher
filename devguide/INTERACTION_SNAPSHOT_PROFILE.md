@@ -25,6 +25,15 @@ admits one opening and the newest waiting request. Use `cancel()` to
 retire opening work, and `dispose()` to remove the workspace. A successful
 replacement retires the old views and opens fresh cameras and selections.
 
+With `rememberPrevious: true`, a successful replacement retains the prior
+complete accepted workspace in memory. `canUndo` reports whether that
+snapshot is available. `undo()` uses the same atomic publication path and
+consumes the history after a successful restore. Failed or canceled openings
+preserve the saved history. A retired pane or a previous pair above the
+workspace file budget leaves history empty after the next successful opening.
+Restoration opens fresh view identities, camera and selection. The reference
+host exposes the action as **Undo opening**.
+
 `exportSnapshot()` captures the current accepted pair.
 `exportFigures()` captures that same snapshot with the two complete SVG
 figures and their native criteria, coverage, visible subset and units.
