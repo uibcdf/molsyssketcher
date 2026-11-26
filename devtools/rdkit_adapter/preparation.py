@@ -77,6 +77,7 @@ def _admit_molecule(molecule, Chem):
             Chem.BondType.DOUBLE,
             Chem.BondType.TRIPLE,
             Chem.BondType.AROMATIC,
+            Chem.BondType.DATIVE,
         ):
             raise UnsupportedFeatureError(reason="the supplied bond type")
     for stereo in Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True):
@@ -254,6 +255,11 @@ def _prepare(request, original, *, include_svg):
             "id": bond_ids[bond.GetIdx()],
             "providerIndex": bond.GetIdx(),
             "atoms": [atom_ids[bond.GetBeginAtomIdx()], atom_ids[bond.GetEndAtomIdx()]],
+            **(
+                {"dativeFrom": atom_ids[bond.GetBeginAtomIdx()]}
+                if bond.GetBondType() == Chem.BondType.DATIVE
+                else {}
+            ),
         }
         for bond in interpreted.GetBonds()
     ]
@@ -275,6 +281,7 @@ def _prepare(request, original, *, include_svg):
         Chem.BondType.SINGLE: "single",
         Chem.BondType.DOUBLE: "double",
         Chem.BondType.TRIPLE: "triple",
+        Chem.BondType.DATIVE: "dative",
     }
     for semantic, display in bond_map.items():
         bond = prepared.GetBondWithIdx(display)
@@ -287,6 +294,11 @@ def _prepare(request, original, *, include_svg):
         style = styles.get(bond.GetBondType())
         if style is None:
             raise UnsupportedFeatureError(reason="the prepared bond representation")
+        dative = original_bond.GetBondType() == Chem.BondType.DATIVE
+        if (style == "dative") != dative or (
+            dative and inverse_atoms[bond.GetBeginAtomIdx()] != original_bond.GetBeginAtomIdx()
+        ):
+            raise PreparationError(stage="dative bond direction preservation")
         direction = bond.GetBondDir()
         if direction in (Chem.BondDir.EITHERDOUBLE, Chem.BondDir.UNKNOWN):
             raise UnsupportedFeatureError(reason="unknown drawing-bond stereochemistry")
@@ -296,7 +308,11 @@ def _prepare(request, original, *, include_svg):
             "atoms": [display_atoms[bond.GetBeginAtomIdx()], display_atoms[bond.GetEndAtomIdx()]],
             "style": style,
         }
-        if direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
+        if dative:
+            if direction != Chem.BondDir.NONE:
+                raise UnsupportedFeatureError(reason="directional stereo on a dative bond")
+            entry["from"] = display_atoms[bond.GetBeginAtomIdx()]
+        elif direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
             entry.update(
                 style="solid-wedge" if direction == Chem.BondDir.BEGINWEDGE else "hashed-wedge",
                 **{"from": display_atoms[bond.GetBeginAtomIdx()]},

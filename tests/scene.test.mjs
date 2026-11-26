@@ -60,6 +60,72 @@ test("directed solid/hashed wedges retain their originating endpoint after tuple
   }
 });
 
+test("dative arrows point at the declared acceptor and exclude its measured mask", () => {
+  const input = molecule();
+  input.bonds[0].dativeFrom = "carbon";
+  Object.assign(input.depiction.bonds[0], {
+    style: "dative",
+    from: "display-c",
+  });
+  const first = buildMolecularScene(input, measure, options);
+  const { dative, primitives } = first.bonds[0];
+  const [shaft, head] = primitives;
+  assert.deepEqual(dative, { donor: "carbon", acceptor: "oxygen" });
+  assert.equal(shaft.kind, "line");
+  assert.equal(head.kind, "polyline");
+  assert.deepEqual(head.points[1], shaft.points[1]);
+  assert.ok(head.points[1].x > head.points[0].x);
+  assert.ok(
+    head.points[1].x < Math.min(...first.glyphs.map(({ mask }) => mask.x)),
+  );
+  const midpoint = { x: (shaft.points[0].x + shaft.points[1].x) / 2, y: 0 };
+  assert.equal(hitTestMolecularScene(first, midpoint).semanticId, "bond-co");
+  input.depiction.bonds[0].atoms.reverse();
+  assert.deepEqual(
+    buildMolecularScene(input, measure, options).bonds[0].primitives,
+    primitives,
+  );
+});
+
+test("crowded dative endpoints refuse to publish an arrow hidden by label masks", () => {
+  const input = molecule();
+  input.bonds[0].dativeFrom = "carbon";
+  Object.assign(input.depiction.bonds[0], {
+    style: "dative",
+    from: "display-c",
+  });
+  input.depiction.atoms[0].label = "long donor";
+  input.depiction.atoms[1].label = "long acceptor";
+  assert.throws(
+    () => buildMolecularScene(input, measure, options),
+    (error) =>
+      error.code === "unsupported-feature" &&
+      /visible space/.test(error.message),
+  );
+});
+
+test("opt-in label fitting makes room for a dative arrow without moving its atoms", () => {
+  const input = molecule();
+  input.bonds[0].dativeFrom = "carbon";
+  Object.assign(input.depiction.bonds[0], {
+    style: "dative",
+    from: "display-c",
+  });
+  input.depiction.atoms[0].label = "donor";
+  input.depiction.atoms[1].label = "metal";
+  const fitted = buildMolecularScene(input, measure, {
+    ...options,
+    fontSize: 32,
+    labelLayout: "fit",
+  });
+  assert.ok(fitted.font.size < 32);
+  assert.equal(fitted.bonds[0].primitives[1].kind, "polyline");
+  assert.deepEqual(
+    fitted.atoms,
+    buildMolecularScene(molecule(), measure, options).atoms,
+  );
+});
+
 test("declared source axes produce the same screen geometry without a user reflection", () => {
   const up = molecule();
   up.depiction.atoms[1].y = 1;

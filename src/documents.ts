@@ -421,11 +421,14 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
   );
   const bondIds = new Set<string | number>();
   const bondIndices = new Set<string | number>();
-  const bonds = new Map<string, readonly [string, string]>();
+  const bonds = new Map<
+    string,
+    { atoms: readonly [string, string]; dativeFrom?: string }
+  >();
   array(value.bonds, "$.bonds", INPUT_LIMITS.maxBonds).forEach((entry, i) => {
     const path = `$.bonds[${i}]`;
     const bond = record(entry, path);
-    fields(bond, ["id", "providerIndex", "atoms"], [], path);
+    fields(bond, ["id", "providerIndex", "atoms"], ["dativeFrom"], path);
     const id = string(bond.id, `${path}.id`);
     unique(bondIds, id, `${path}.id`);
     unique(
@@ -433,7 +436,17 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       integer(bond.providerIndex, `${path}.providerIndex`, 0),
       `${path}.providerIndex`,
     );
-    bonds.set(id, endpoints(bond.atoms, atomIds, `${path}.atoms`));
+    const atoms = endpoints(bond.atoms, atomIds, `${path}.atoms`);
+    let dativeFrom: string | undefined;
+    if (Object.hasOwn(bond, "dativeFrom")) {
+      dativeFrom = string(bond.dativeFrom, `${path}.dativeFrom`);
+      if (!atoms.includes(dativeFrom))
+        fail(
+          `${path}.dativeFrom`,
+          "The dative donor must be a semantic endpoint.",
+        );
+    }
+    bonds.set(id, { atoms, ...(dativeFrom !== undefined && { dativeFrom }) });
   });
 
   const depiction = record(value.depiction, "$.depiction");
@@ -499,8 +512,8 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       if (!semantic) fail(`${path}.bondId`, "Unknown semantic bond.");
       const pair = endpoints(bond.atoms, displayIds, `${path}.atoms`);
       if (
-        !semantic.includes(displayToAtom.get(pair[0]) ?? "") ||
-        !semantic.includes(displayToAtom.get(pair[1]) ?? "")
+        !semantic.atoms.includes(displayToAtom.get(pair[0]) ?? "") ||
+        !semantic.atoms.includes(displayToAtom.get(pair[1]) ?? "")
       ) {
         fail(
           `${path}.atoms`,
@@ -509,16 +522,40 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       }
       const style = choice(
         bond.style,
-        ["single", "double", "triple", "solid-wedge", "hashed-wedge", "wavy"],
+        [
+          "single",
+          "double",
+          "triple",
+          "solid-wedge",
+          "hashed-wedge",
+          "wavy",
+          "dative",
+        ],
         `${path}.style`,
       );
-      if (style === "solid-wedge" || style === "hashed-wedge") {
+      if (style === "dative") {
+        const from = string(bond.from, `${path}.from`);
+        if (
+          !pair.includes(from) ||
+          !semantic.dativeFrom ||
+          displayToAtom.get(from) !== semantic.dativeFrom
+        )
+          fail(
+            `${path}.from`,
+            "The drawing must originate at the declared dative donor.",
+          );
+      } else if (semantic.dativeFrom)
+        fail(
+          `${path}.style`,
+          "A declared dative bond requires the dative style.",
+        );
+      else if (style === "solid-wedge" || style === "hashed-wedge") {
         if (!pair.includes(string(bond.from, `${path}.from`)))
           fail(`${path}.from`, "Wedge origin must be a depiction endpoint.");
       } else if (Object.hasOwn(bond, "from"))
         fail(
           `${path}.from`,
-          "Only a directed wedge has an origin in this profile.",
+          "A drawing origin requires a directed bond style.",
         );
     },
   );

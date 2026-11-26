@@ -86,6 +86,8 @@ export function renderMolecularFigure(
   );
   if (scene.warnings.includes("overlapping-labels"))
     line("Some atom labels overlap.", (y += 21));
+  if (scene.bonds.some((bond) => bond.dative))
+    line("Dative bond arrows point from donor to acceptor.", (y += 21));
   if (scene.covalentContinuations)
     line(scene.coverage.missing.join(" · "), (y += 21), 24, 13);
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])

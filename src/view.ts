@@ -16,6 +16,7 @@ import {
 } from "./documents.js";
 import {
   buildMolecularScene,
+  describeDativeBond,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -383,6 +384,13 @@ export class MolecularSvgView {
   describeSelection(selection: ScenePick): string {
     const info = this.inspectSelection(selection);
     if (info.kind === "bond") {
+      const donor = info.semantic.dativeFrom;
+      if (donor)
+        return describeDativeBond(
+          info.semantic.id,
+          donor,
+          info.semantic.atoms.find((id) => id !== donor)!,
+        );
       const style = info.depiction.style.replace("-", " ");
       const origin = this.#accepted!.document.depiction.atoms.find(
         ({ id }) => id === info.depiction.from,

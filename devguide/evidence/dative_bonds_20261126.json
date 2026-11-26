@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/41",
+  "profile": "Directed dative bond import, measured rendering and reproducible exploration",
+  "environment": "MolI_dev@3.14",
+  "node": "24.22.1",
+  "npm": "11.19.1",
+  "rdkit": "2026.09.2",
+  "controlsSha256": "091e29c0e369e8a3383a69a933f2eb0edd364071f21792aeac32c7ce1298eca5",
+  "manifestSha256": "6981f7e57fae36d921056b9c775baa44263475c929ab68051c810012d0a9bd9f",
+  "nodeChecks": 45,
+  "nativePytestReceptorChecks": 41,
+  "nativeDativeControls": [
+    {
+      "case": "smiles-dative-copper",
+      "sourceFormat": "smiles",
+      "referenceSmiles": "[NH3]->[Cu+2]<-[NH3]"
+    },
+    {
+      "case": "smiles-dative-zinc-reversed",
+      "sourceFormat": "smiles",
+      "referenceSmiles": "NCC[NH2]->[Zn+2]"
+    },
+    {
+      "case": "mol-v3000-dative-zinc",
+      "sourceFormat": "mol",
+      "referenceSmiles": "C[OH]->[Zn+2]<-[NH3]"
+    },
+    {
+      "case": "sdf-dative-platinum",
+      "sourceFormat": "sdf",
+      "referenceSmiles": "[NH3]->[Pt+2](<-[NH3])<-[OH2]"
+    }
+  ],
+  "hostResourceLimits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1200,
+    "memoryMaxMiB": 1500,
+    "tasksMax": 128,
+    "maximumOwnedRuntimeSeconds": 185
+  },
+  "hosts": {
+    "chromium": {
+      "receipt": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "6981f7e57fae36d921056b9c775baa44263475c929ab68051c810012d0a9bd9f",
+        "checks": {
+          "foreign_origin_refuses": true,
+          "form_imports_retained_smiles": true,
+          "native_exact_smiles-triple": true,
+          "native_exact_smiles-isotope": true,
+          "native_exact_mol-v2000-tetra": true,
+          "native_exact_mol-v3000-alkene": true,
+          "native_exact_sdf-crlf-alkene": true,
+          "native_exact_sdf-tetra": true,
+          "native_exact_smiles-dative-copper": true,
+          "charged_coordination_labels_fit_without_moving_atoms": true,
+          "native_exact_smiles-dative-zinc-reversed": true,
+          "native_exact_mol-v3000-dative-zinc": true,
+          "native_exact_sdf-dative-platinum": true,
+          "utf8_file_preserves_crlf_and_sdf_properties": true,
+          "download_controls_offer_exact_source_and_owner_formats": true,
+          "keyboard_atom_inspection_keeps_file_source": true,
+          "native_interaction_page_has_independent_destination": true,
+          "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+          "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+          "wrong_preparation_identity_preserves_both_primary_views": true,
+          "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure": true,
+          "one_owner_operation_and_only_newest_queued": true,
+          "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+          "disposal_retires_pending_native_result": true,
+          "parallel_molecular_destination_keeps_accepted_data": true,
+          "local_route_requires_token_and_post": true,
+          "local_route_bounds_http_input": true,
+          "local_route_failure_reports_metadata_only": true,
+          "local_route_admits_one_native_process": true,
+          "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+          "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor": true,
+          "complete_dative_figure_keeps_arrow_legend_and_declared_direction": true,
+          "dative_file_reopens_exact_source_and_direction_in_fresh_scene": true,
+          "reversed_display_origin_refuses_and_preserves_dative_scene": true
+        },
+        "errors": []
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 14944,
+        "sampledPeakProcessFamilyRssKiB": 1334652,
+        "sampledPeakAccountedMemoryKiB": 640763,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 14,
+        "sampledPeakScratchBytes": 8397373
+      },
+      "svgGeometrySha256": "5cb91b84bf3da2444017092382c382b2948ef745bff763a831748ef6abcc4fc2",
+      "nativeReconstruction": [
+        {
+          "id": "smiles-triple",
+          "bonds": 3,
+          "isomericSmiles": "N#CCO"
+        },
+        {
+          "id": "smiles-isotope",
+          "bonds": 1,
+          "isomericSmiles": "[13CH3][NH3+]"
+        },
+        {
+          "id": "mol-v2000-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@H](N)C(=O)O"
+        },
+        {
+          "id": "mol-v3000-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C\\F"
+        },
+        {
+          "id": "sdf-crlf-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "sdf-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@@H](N)C(=O)O"
+        },
+        {
+          "id": "smiles-dative-copper",
+          "bonds": 2,
+          "isomericSmiles": "[NH3]->[Cu+2]<-[NH3]"
+        },
+        {
+          "id": "smiles-dative-zinc-reversed",
+          "bonds": 4,
+          "isomericSmiles": "NCC[NH2]->[Zn+2]"
+        },
+        {
+          "id": "mol-v3000-dative-zinc",
+          "bonds": 3,
+          "isomericSmiles": "C[OH]->[Zn+2]<-[NH3]"
+        },
+        {
+          "id": "sdf-dative-platinum",
+          "bonds": 3,
+          "isomericSmiles": "[NH3]->[Pt+2](<-[NH3])<-[OH2]"
+        }
+      ]
+    },
+    "qt": {
+      "receipt": {
+        "schemaVersion": 1,
+        "scope": "molecular-import-example",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "preservedConsumerWork": [],
+        "manifestSha256": "6981f7e57fae36d921056b9c775baa44263475c929ab68051c810012d0a9bd9f",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "form_imports_retained_smiles": true,
+          "native_exact_smiles-triple": true,
+          "native_exact_smiles-isotope": true,
+          "native_exact_mol-v2000-tetra": true,
+          "native_exact_mol-v3000-alkene": true,
+          "native_exact_sdf-crlf-alkene": true,
+          "native_exact_sdf-tetra": true,
+          "native_exact_smiles-dative-copper": true,
+          "charged_coordination_labels_fit_without_moving_atoms": true,
+          "native_exact_smiles-dative-zinc-reversed": true,
+          "native_exact_mol-v3000-dative-zinc": true,
+          "native_exact_sdf-dative-platinum": true,
+          "utf8_file_preserves_crlf_and_sdf_properties": true,
+          "download_controls_offer_exact_source_and_owner_formats": true,
+          "keyboard_atom_inspection_keeps_file_source": true,
+          "native_interaction_page_has_independent_destination": true,
+          "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+          "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+          "wrong_preparation_identity_preserves_both_primary_views": true,
+          "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure": true,
+          "one_owner_operation_and_only_newest_queued": true,
+          "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+          "disposal_retires_pending_native_result": true,
+          "parallel_molecular_destination_keeps_accepted_data": true,
+          "local_route_requires_token_and_post": true,
+          "local_route_bounds_http_input": true,
+          "local_route_failure_reports_metadata_only": true,
+          "local_route_admits_one_native_process": true,
+          "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+          "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor": true,
+          "complete_dative_figure_keeps_arrow_legend_and_declared_direction": true,
+          "dative_file_reopens_exact_source_and_direction_in_fresh_scene": true,
+          "reversed_display_origin_refuses_and_preserves_dative_scene": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 21385,
+        "sampledPeakProcessFamilyRssKiB": 1076656,
+        "sampledPeakAccountedMemoryKiB": 685271,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 8299351
+      },
+      "svgGeometrySha256": "44f1314a5a16fa213bf7eb8cf49cd929fc1d54eb02277c2ef6261c3555788d0c",
+      "nativeReconstruction": [
+        {
+          "id": "smiles-triple",
+          "bonds": 3,
+          "isomericSmiles": "N#CCO"
+        },
+        {
+          "id": "smiles-isotope",
+          "bonds": 1,
+          "isomericSmiles": "[13CH3][NH3+]"
+        },
+        {
+          "id": "mol-v2000-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@H](N)C(=O)O"
+        },
+        {
+          "id": "mol-v3000-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C\\F"
+        },
+        {
+          "id": "sdf-crlf-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "sdf-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@@H](N)C(=O)O"
+        },
+        {
+          "id": "smiles-dative-copper",
+          "bonds": 2,
+          "isomericSmiles": "[NH3]->[Cu+2]<-[NH3]"
+        },
+        {
+          "id": "smiles-dative-zinc-reversed",
+          "bonds": 4,
+          "isomericSmiles": "NCC[NH2]->[Zn+2]"
+        },
+        {
+          "id": "mol-v3000-dative-zinc",
+          "bonds": 3,
+          "isomericSmiles": "C[OH]->[Zn+2]<-[NH3]"
+        },
+        {
+          "id": "sdf-dative-platinum",
+          "bonds": 3,
+          "isomericSmiles": "[NH3]->[Pt+2](<-[NH3])<-[OH2]"
+        }
+      ]
+    }
+  },
+  "nativeOracleResources": {
+    "exitCode": 0,
+    "monitorStop": null,
+    "elapsedMs": 1126,
+    "sampledPeakProcessFamilyRssKiB": 18316,
+    "sampledPeakAccountedMemoryKiB": 8135,
+    "maxProcessesUsingRssFallback": 0,
+    "sampledPeakProcesses": 2,
+    "sampledPeakScratchBytes": 8300713
+  },
+  "interactionEvidence": "Synthetic nested drawing, exact hit and figure path on an independently mounted view",
+  "pending": [
+    "Broader coordination encodings",
+    "Researcher review",
+    "Operator-confirmed full candidate and package checks"
+  ]
+}

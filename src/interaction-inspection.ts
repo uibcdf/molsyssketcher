@@ -12,6 +12,7 @@ import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 import { describePeptideAtom } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
+import { describeDativeBond } from "./scene.js";
 
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
@@ -22,6 +23,9 @@ export function describeInteractionTarget(
   const parent = (index: number) =>
     scene.document.parents.find((p) => p.parentIndex === index)!.label;
   if (pick.kind === "molecular") {
+    const fragment = scene.fragments.find(
+      (f) => f.parentIndex === pick.parentIndex,
+    );
     const detail =
       pick.molecular.kind === "atom"
         ? describePeptideAtom(
@@ -31,10 +35,14 @@ export function describeInteractionTarget(
           )
         : undefined;
     let label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
-    if (pick.molecular.kind !== "atom") return label;
-    const fragment = scene.fragments.find(
-      (f) => f.parentIndex === pick.parentIndex,
-    );
+    if (pick.molecular.kind === "bond") {
+      const dative = fragment?.scene?.bonds.find(
+        (bond) => bond.semanticId === pick.molecular.semanticId,
+      )?.dative;
+      return dative
+        ? `${parent(pick.parentIndex)}, ${describeDativeBond(pick.molecular.semanticId, dative.donor, dative.acceptor)}, ${pick.visibleMemberships.length} visible native roles`
+        : label;
+    }
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])
       if (cut.atomId === pick.molecular.semanticId)

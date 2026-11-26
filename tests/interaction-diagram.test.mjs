@@ -8,6 +8,7 @@ import {
   hitTestInteractionDiagramScene,
   inspectDiagramTarget,
   buildMolecularScene,
+  describeInteractionTarget,
 } from "../dist/index.js";
 const corpus = JSON.parse(
   readFileSync(new URL("./data/interaction-diagrams.json", import.meta.url)),
@@ -78,6 +79,43 @@ test("ligand geometry stays fixed while partner labels and topology grouping cha
   assert.equal(b.groups.length, 1);
   assert.equal(b.incidences.length, 2);
   assert.equal(b.incidences[0].atoms.length, 6);
+});
+
+test("a synthetic dative arrow inside a fragment shares direction with exact nested inspection", () => {
+  const input = fixture();
+  const { molecule } = input.parents[0];
+  const drawing = molecule.depiction.bonds.find(
+    ({ style }) => style === "single",
+  );
+  drawing.style = "dative";
+  drawing.from = drawing.atoms[1];
+  const semantic = molecule.bonds.find(({ id }) => id === drawing.bondId);
+  const donor = molecule.depiction.atoms.find(
+    ({ id }) => id === drawing.from,
+  ).atomId;
+  const acceptor = semantic.atoms.find((id) => id !== donor);
+  semantic.dativeFrom = donor;
+  const scene = buildInteractionDiagramScene(input, measure, options);
+  const fragment = scene.fragments[0];
+  const arrow = fragment.scene.bonds.find(({ dative }) => dative);
+  const [a, b] = arrow.primitives[0].points;
+  const pick = hitTestInteractionDiagramScene(
+    scene,
+    {
+      x: (a.x + b.x) / 2 + fragment.offset.x,
+      y: (a.y + b.y) / 2 + fragment.offset.y,
+    },
+    identity,
+  );
+  assert.equal(pick.kind, "molecular");
+  assert.equal(pick.parentIndex, fragment.parentIndex);
+  assert.equal(pick.molecular.semanticId, semantic.id);
+  assert.deepEqual(arrow.dative, { donor, acceptor });
+  assert.ok(
+    describeInteractionTarget(scene, pick).includes(
+      `donor ${donor} to acceptor ${acceptor}`,
+    ),
+  );
 });
 test("interface composition partitions composite sides and mediators without a central ligand", () => {
   const input = fixture("two-water-interface-centered"),

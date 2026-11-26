@@ -43,7 +43,8 @@ async function receive({ page, check, output }, send) {
       await page.evaluate(async ({ request, referenceSmiles }) => {
         const { view } = molecularImport;
         const result = await view.replace(request);
-        if (result.status !== "accepted") return false;
+        if (result.status !== "accepted")
+          throw Error(result.error?.message ?? result.status);
         const { document: prepared, scene } = result.accepted;
         const root = document.querySelector("#drawing > svg");
         const atoms = new Map(
@@ -86,6 +87,28 @@ async function receive({ page, check, output }, send) {
     if (geometry.exceptionDetails)
       throw Error("Could not read live molecular SVG.");
     drawings.push(geometry.result.value);
+    if (item.id === "smiles-dative-copper")
+      check(
+        "charged_coordination_labels_fit_without_moving_atoms",
+        await page.evaluate(() => {
+          const { scene, document: prepared } =
+            molecularImport.view.state.accepted;
+          const arrows = scene.bonds.filter(({ dative }) => dative);
+          return (
+            scene.font.size < scene.labelLayout.requestedSize &&
+            arrows.length === 2 &&
+            arrows.every(({ primitives }) => primitives.length === 2) &&
+            prepared.depiction.atoms.every((atom) =>
+              scene.atoms.some(
+                ({ displayId, position }) =>
+                  displayId === atom.id &&
+                  Math.abs(position.x - atom.x * 32) < 1e-6 &&
+                  Math.abs(position.y + atom.y * 32) < 1e-6,
+              ),
+            )
+          );
+        }),
+      );
   }
   writeFileSync(join(output, "drawings.json"), JSON.stringify(drawings) + "\n");
 
@@ -241,9 +264,26 @@ async function receive({ page, check, output }, send) {
       rejected.status === "failed" &&
       interactions.state.accepted === next.accepted &&
       view.state.accepted === imported.accepted;
+    const synthetic = structuredClone(next.accepted.document);
+    const parent = synthetic.parents[0].molecule;
+    const directed = parent.depiction.bonds.find(
+      ({ style }) => style === "single",
+    );
+    directed.style = "dative";
+    directed.from = directed.atoms[1];
+    parent.bonds.find(({ id }) => id === directed.bondId).dativeFrom =
+      parent.depiction.atoms.find(({ id }) => id === directed.from).atomId;
+    const syntheticResult = await interactions.replace(synthetic);
+    const sharedDrawing =
+      syntheticResult.status === "accepted" &&
+      !!mount.querySelector('[data-bond-style="dative"] > line + polyline') &&
+      interactions
+        .exportFigureSvg()
+        .includes("Dative bond arrows point from donor to acceptor.") &&
+      view.state.accepted === imported.accepted;
     interactions.dispose();
     mount.remove();
-    return { initial: true, preserved, composed, stale };
+    return { initial: true, preserved, composed, stale, sharedDrawing };
   }, diagram);
   check(
     "native_interaction_page_has_independent_destination",
@@ -260,6 +300,10 @@ async function receive({ page, check, output }, send) {
   check(
     "wrong_preparation_identity_preserves_both_primary_views",
     chemistry.stale,
+  );
+  check(
+    "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure",
+    chemistry.sharedDrawing,
   );
 
   const queue = await page.evaluate(async ({ request }) => {
@@ -407,6 +451,121 @@ async function receive({ page, check, output }, send) {
       return false;
     }),
   );
+
+  const dative = controls.find(
+    ({ id }) => id === "smiles-dative-zinc-reversed",
+  );
+  if (dative) {
+    const point = await page.evaluate(async ({ request }) => {
+      const { view } = molecularImport;
+      if ((await view.replace(request)).status !== "accepted")
+        throw Error("The declared dative sample was refused.");
+      const line = document.querySelector(
+        '#drawing [data-bond-style="dative"] > line',
+      );
+      line.closest("svg").scrollIntoView({ block: "center" });
+      const center = new DOMPoint(
+        (line.x1.baseVal.value + line.x2.baseVal.value) / 2,
+        (line.y1.baseVal.value + line.y2.baseVal.value) / 2,
+      ).matrixTransform(line.getScreenCTM());
+      return { x: center.x, y: center.y };
+    }, dative);
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {
+        ...point,
+        type,
+        button: "left",
+        buttons: type === "mousePressed" ? 1 : 0,
+        clickCount: 1,
+      });
+    check(
+      "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor",
+      await page.evaluate(() => {
+        const { view } = molecularImport;
+        const pick = view.state.selection;
+        if (pick?.kind !== "bond") return false;
+        const bond = view.inspectSelection(pick).semantic;
+        const donor = bond.dativeFrom;
+        const acceptor = bond.atoms.find((atom) => atom !== donor);
+        const description = document.querySelector("#selection").textContent;
+        return (
+          donor === "atom:1" &&
+          acceptor === "atom:0" &&
+          description.includes(`donor ${donor} to acceptor ${acceptor}`)
+        );
+      }),
+    );
+    check(
+      "complete_dative_figure_keeps_arrow_legend_and_declared_direction",
+      await page.evaluate(() => {
+        const { view } = molecularImport;
+        const svg = new DOMParser().parseFromString(
+          view.exportFigureSvg(),
+          "image/svg+xml",
+        );
+        const bond = svg.querySelector('[data-bond-style="dative"]');
+        const { dativeBonds } = JSON.parse(
+          svg.querySelector("metadata").textContent,
+        );
+        return (
+          bond.children.length === 2 &&
+          !!bond.querySelector("line + polyline") &&
+          svg
+            .querySelector('[data-layer="figure-legend"]')
+            .textContent.includes("from donor to acceptor") &&
+          dativeBonds.length === 1 &&
+          dativeBonds[0].donor === "atom:1" &&
+          dativeBonds[0].acceptor === "atom:0"
+        );
+      }),
+    );
+    await page.evaluate(() => {
+      const { view } = molecularImport;
+      window.dativeBeforeOpen = view.state.accepted;
+      const snapshot = JSON.stringify(view.exportSnapshot());
+      const picker = document.querySelector("#open-view");
+      const data = new DataTransfer();
+      data.items.add(
+        new File([snapshot], "coordination.json", { type: "application/json" }),
+      );
+      picker.files = data.files;
+      picker.dispatchEvent(new Event("change"));
+    });
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent === "Saved view opened.",
+    );
+    check(
+      "dative_file_reopens_exact_source_and_direction_in_fresh_scene",
+      await page.evaluate(() => {
+        const { view } = molecularImport;
+        const { document: saved, scene } = view.state.accepted;
+        return (
+          saved.original.data === dativeBeforeOpen.document.original.data &&
+          scene.generation > dativeBeforeOpen.scene.generation &&
+          !view.state.selection &&
+          scene.bonds.some(
+            ({ dative }) =>
+              dative?.donor === "atom:1" && dative.acceptor === "atom:0",
+          )
+        );
+      }),
+    );
+    check(
+      "reversed_display_origin_refuses_and_preserves_dative_scene",
+      await page.evaluate(async () => {
+        const { view } = molecularImport;
+        const current = view.state.accepted;
+        const saved = structuredClone(view.exportSnapshot());
+        const bond = saved.document.depiction.bonds.find(
+          ({ style }) => style === "dative",
+        );
+        bond.from = bond.atoms.find((atom) => atom !== bond.from);
+        const result = await view.replace(saved);
+        return result.status === "failed" && view.state.accepted === current;
+      }),
+    );
+  }
 }
 
 const [mode, site, output, sabueso] = process.argv.slice(2);

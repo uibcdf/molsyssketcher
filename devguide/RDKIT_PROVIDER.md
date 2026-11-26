@@ -89,6 +89,23 @@ Stop the server after use.
 
 [Executed receipt](evidence/molecular_import_20261125.json)
 
+### Directed dative import controls
+
+The admitted RDKit `DATIVE` bond carries its native begin atom as the semantic
+donor. Preparation checks that direction again on the drawing copy and binds
+it to the mapped display ID. The native writer produces V3000 for this
+coordination profile. The reread preserves the direction and isomeric
+structure through the existing owner-export verification.
+
+The four added controls cover two SMILES directions, V3000 MOL and a
+single-record SDF. Copper, zinc and platinum controls include multiple donor
+arrows and mixtures of ordinary and dative bonds. The SVG oracle reconstructs
+direction from the observed shaft and arrowhead, then uses RDKit to compare
+the reconstructed chemistry with the independent source reference. Broader
+coordination encodings and stereo classes remain outside this receiving.
+[Run receipt](evidence/dative_bonds_20261126.json) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/molsyssketcher/issues/41)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |

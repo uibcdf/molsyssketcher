@@ -205,6 +205,12 @@ export function renderMolecularSvg(
   if (continuations)
     description.textContent +=
       " Open covalent links end at bars. Select an attached atom to read its source linkage.";
+  const dativeBonds = scene.bonds.flatMap((bond) =>
+    bond.dative ? [{ bondId: bond.semanticId, ...bond.dative }] : [],
+  );
+  if (dativeBonds.length)
+    description.textContent +=
+      " Dative bond arrows point from donor to acceptor.";
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -218,6 +224,7 @@ export function renderMolecularSvg(
     coordinates: "nonphysical-drawing",
     coverage: scene.coverage,
     ...(continuations && { covalentContinuations: continuations }),
+    ...(dativeBonds.length && { dativeBonds }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,

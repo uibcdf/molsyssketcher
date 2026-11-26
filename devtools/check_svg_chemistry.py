@@ -24,6 +24,34 @@ def midpoint(a, b):
     return {key: (a[key] + b[key]) / 2 for key in ("x", "y")}
 
 
+def directed_arrow(shapes, first, second, positions):
+    """Resolve a dative arrow from shaft and open tip in the painted geometry."""
+    shaft, head = (
+        next(shape for shape in shapes if shape["tag"] == tag) for tag in ("line", "polyline")
+    )
+    base, end = shaft["points"]
+    a, tip, b = head["points"]
+    length = distance(base, end)
+    assert length > 0 and distance(end, tip) < 0.001
+    ux, uy = (end["x"] - base["x"]) / length, (end["y"] - base["y"]) / length
+
+    def coordinates(point):
+        x, y = point["x"] - base["x"], point["y"] - base["y"]
+        return x * ux + y * uy, x * -uy + y * ux
+
+    ax, ay = coordinates(a)
+    bx, by = coordinates(b)
+    assert 0 < ax < length and abs(ax - bx) < 0.001
+    assert ay * by < 0 and abs(ay + by) < 0.001
+    start, finish = coordinates(positions[first]), coordinates(positions[second])
+    if start[0] > finish[0]:
+        first, second = second, first
+        start, finish = finish, start
+    assert start[0] <= 0 < length <= finish[0]
+    assert abs(start[1]) < 0.001 and abs(finish[1]) < 0.001
+    return first, second
+
+
 def reconstruct(item):
     document = item["document"]
     molecule = Chem.RWMol()
@@ -39,6 +67,10 @@ def reconstruct(item):
     for bond in document["bonds"]:
         shapes = drawings[bond["id"]]
         first, second = bond["atoms"]
+        if sorted(shape["tag"] for shape in shapes) == ["line", "polyline"]:
+            donor, acceptor = directed_arrow(shapes, first, second, positions)
+            molecule.AddBond(indices[donor], indices[acceptor], Chem.BondType.DATIVE)
+            continue
         direction = None
         order = 1
         if len(shapes) == 1 and shapes[0]["tag"] == "polygon":

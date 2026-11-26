@@ -119,7 +119,7 @@ quantity conversion or new Python runtime dependency.
 | --- | --- | --- |
 | Mapping | Exact source/context/provider, semantic/display identities, separate immutable scene | Generated/condensed/grouped objects remain refused by the input profile |
 | Coordinates | Normalize median bond length to 48 scene units; convert declared y-up to screen y-down once | Drawing units are nonphysical; no physical projection or reflection control |
-| Bond strokes | Single, symmetric double, triple, solid directed triangle, eight widening hatches, wavy polyline | No ring perception or inner-ring offset policy; triple/wavy have geometric controls only |
+| Bond strokes | Single, symmetric double, triple, solid directed triangle, eight widening hatches, wavy polyline and measured dative arrow | Ring perception and inner-ring offsets remain outside this profile. Wavy bonds have geometric controls |
 | Stereo | Explicit wedge origin is independent of tuple order; native tetrahedral/E/Z controls preserve meaning | No CIP/stereo perception in the web core; broader stereo profiles remain refused by the provider |
 | Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs. Opt-in fitting repositions supported H groups and reduces size in bounded steps | Other labels stay literal text. Broader abbreviation and dense-structure policies remain pending |
 | Typography | Actual browser SVG `getBBox` using generic sans-serif or one loaded host face, regular weight, geometric precision and a bounded measurement cache | Embedding and cross-platform font equivalence remain outside this profile |
@@ -148,6 +148,28 @@ generation, unknown semantic target or unsafe JSON input refuses without changin
 selection. Returned events use that scene's exact display/context IDs. This is
 a read-only exploration seam, not a chemical edit or implicit cross-view mapping.
 See [the internal experiment](EDITOR.md#received-p25-experiment-2026-11-15).
+
+### Directed dative bonds
+
+`SemanticBond.dativeFrom` identifies one supplied semantic endpoint as donor.
+The matching depiction declares `style: "dative"` and its mapped display ID as
+`from`. Tuple order can vary independently. A missing, foreign or reversed
+drawing origin, or a different drawing style for the same dative declaration,
+refuses before the view publishes.
+
+The scene draws a shaft between measured endpoint-label masks and an open tip
+toward the acceptor. Opt-in label fitting can reduce type size to expose the
+arrow within its existing candidate sizes. It preserves the atom positions.
+An arrow with insufficient space after the selected layout receives an explicit
+unsupported-feature result. The painted shaft and head use the normal bond
+pick path. Inspection reports both semantic endpoints and complete figures
+retain the arrow, a visible legend and `dativeBonds` metadata.
+
+The native import matrix receives four declared coordination controls and six
+existing source controls through the Molecular View. The same SVG path and
+nested-drawing inspection also receive a separate synthetic interaction
+contract control. Provider verification and human scientific review retain
+their own scope. [RDKit profile](RDKIT_PROVIDER.md#directed-dative-import-controls)
 
 `inspectSelection(pick)` resolves an exact current `ScenePick` to immutable
 semantic and depiction records, accepted document generation, provider and

@@ -57,6 +57,7 @@ export interface SceneBond {
   readonly style: DepictionBond["style"];
   readonly atoms: readonly [string, string];
   readonly primitives: readonly BondPrimitive[];
+  readonly dative?: { readonly donor: string; readonly acceptor: string };
 }
 export interface SceneCovalentContinuations {
   readonly declaration: MolecularCovalentContinuations;
@@ -282,17 +283,78 @@ function labelRuns(
   return glyphs;
 }
 
+function dativePrimitives(
+  bond: DepictionBond,
+  points: ReadonlyMap<string, Point>,
+  glyphs: readonly SceneGlyph[],
+): BondPrimitive[] | null {
+  const start = bond.from!;
+  const end = bond.atoms[start === bond.atoms[0] ? 1 : 0];
+  const first = points.get(start)!,
+    second = points.get(end)!;
+  const dx = second.x - first.x,
+    dy = second.y - first.y,
+    length = Math.hypot(dx, dy);
+  if (length < 0.01) return null;
+  const offset = (point: Point, amount: number): Point => ({
+    x: point.x - (dy / length) * amount,
+    y: point.y + (dx / length) * amount,
+  });
+  const axis = { x: dx / length, y: dy / length };
+  const clearance = (id: string, point: Point, sign: number) => {
+    let distance = 0;
+    for (const glyph of glyphs) {
+      if (glyph.displayId !== id) continue;
+      const mask = expandRect(glyph.mask, 1);
+      let enter = 0,
+        exit = length;
+      for (const [key, extent] of [
+        ["x", "width"],
+        ["y", "height"],
+      ] as const) {
+        const offset = mask[key] - point[key];
+        const direction = axis[key] * sign;
+        if (Math.abs(direction) < 1e-9) {
+          if (offset > 0 || offset + mask[extent] < 0) exit = -1;
+          continue;
+        }
+        const a = offset / direction,
+          b = (offset + mask[extent]) / direction;
+        enter = Math.max(enter, Math.min(a, b));
+        exit = Math.min(exit, Math.max(a, b));
+      }
+      if (enter <= exit) distance = Math.max(distance, exit);
+    }
+    return distance + 0.5;
+  };
+  const begin = clearance(start, first, 1);
+  const finish = length - clearance(end, second, -1);
+  const headLength = Math.min(8, (finish - begin) * 0.45);
+  if (headLength < 2) return null;
+  const at = (distance: number) => ({
+    x: first.x + distance * axis.x,
+    y: first.y + distance * axis.y,
+  });
+  const tip = at(finish),
+    base = at(finish - headLength),
+    halfWidth = headLength * 0.55;
+  return [
+    { kind: "line", points: [at(begin), tip] },
+    {
+      kind: "polyline",
+      points: [offset(base, halfWidth), tip, offset(base, -halfWidth)],
+    },
+  ];
+}
+
 function bondPrimitives(
   bond: DepictionBond,
   points: ReadonlyMap<string, Point>,
 ): BondPrimitive[] {
-  let first = points.get(bond.atoms[0])!,
-    second = points.get(bond.atoms[1])!;
-  if (
-    (bond.style === "solid-wedge" || bond.style === "hashed-wedge") &&
-    bond.from === bond.atoms[1]
-  )
-    [first, second] = [second, first];
+  const [start, end] =
+    bond.from === bond.atoms[1] ? [bond.atoms[1], bond.atoms[0]] : bond.atoms;
+  const first = points.get(start)!,
+    second = points.get(end)!;
   const dx = second.x - first.x,
     dy = second.y - first.y,
     length = Math.hypot(dx, dy);
@@ -448,7 +510,15 @@ export function buildMolecularScene(
     glyphs = measureLabels(size);
   const initialOverlaps = countLabelOverlaps(glyphs);
   let remainingOverlaps = initialOverlaps;
-  if (options.labelLayout === "fit" && initialOverlaps > 0) {
+  const coordinated = document.depiction.bonds.filter(
+    ({ style }) => style === "dative",
+  );
+  const fitsDativeArrows = (labels: readonly SceneGlyph[]) =>
+    coordinated.every(
+      (bond) => dativePrimitives(bond, points, labels) !== null,
+    );
+  let arrowsFit = fitsDativeArrows(glyphs);
+  if (options.labelLayout === "fit" && (initialOverlaps > 0 || !arrowsFit)) {
     const candidates = new Set([
       requestedSize,
       ...[0.85, 0.7, 0.55].map((ratio) => Math.max(10, requestedSize * ratio)),
@@ -457,21 +527,43 @@ export function buildMolecularScene(
     for (const candidate of candidates) {
       const measured = measureLabels(candidate, true);
       const overlaps = countLabelOverlaps(measured);
-      if (overlaps < remainingOverlaps) {
+      if (
+        (!arrowsFit || overlaps < remainingOverlaps) &&
+        fitsDativeArrows(measured)
+      ) {
+        arrowsFit = true;
         size = candidate;
         glyphs = measured;
         remainingOverlaps = overlaps;
       }
-      if (overlaps === 0) break;
+      if (arrowsFit && remainingOverlaps === 0) break;
     }
   }
-  const bonds = document.depiction.bonds.map((b) => ({
-    semanticId: b.bondId,
-    displayId: b.id,
-    style: b.style,
-    atoms: b.atoms,
-    primitives: bondPrimitives(b, points),
-  }));
+  if (!arrowsFit)
+    throw new SketcherError(
+      "unsupported-feature",
+      "The dative arrow needs visible space between its atom labels.",
+    );
+  const bonds = document.depiction.bonds.map((bond) => {
+    return {
+      semanticId: bond.bondId,
+      displayId: bond.id,
+      style: bond.style,
+      atoms: bond.atoms,
+      primitives:
+        bond.style === "dative"
+          ? dativePrimitives(bond, points, glyphs)!
+          : bondPrimitives(bond, points),
+      ...(bond.style === "dative" && {
+        dative: {
+          donor: sourcePoints.get(bond.from!)!.atomId,
+          acceptor: sourcePoints.get(
+            bond.atoms[bond.from === bond.atoms[0] ? 1 : 0],
+          )!.atomId,
+        },
+      }),
+    };
+  });
   const declaration = document.depiction.covalentContinuations;
   const covalentContinuations: SceneCovalentContinuations | undefined =
     declaration && {
@@ -547,6 +639,14 @@ export function buildMolecularScene(
     glyphs,
     warnings,
   }) as unknown as MolecularScene;
+}
+
+export function describeDativeBond(
+  id: string,
+  donor: string,
+  acceptor: string,
+): string {
+  return `dative bond ${id}, donor ${donor} to acceptor ${acceptor}`;
 }
 
 /** Pick in viewport CSS pixels using the same glyph masks and bond primitives. */

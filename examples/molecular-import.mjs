@@ -30,7 +30,12 @@ async function prepareSource(request) {
 
 const view = createMolecularSvgView(
   element("drawing"),
-  { instanceId: "molecular-import", fontFamily: "sans-serif", fontSize: 24 },
+  {
+    instanceId: "molecular-import",
+    fontFamily: "sans-serif",
+    fontSize: 24,
+    labelLayout: "fit",
+  },
   prepareSource,
 );
 let intent = 0;

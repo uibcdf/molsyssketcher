@@ -94,6 +94,11 @@ through a host-supplied preparation callback. The local RDKit example exports th
 original text, isomeric SMILES and MOL, and uses the same measured SVG view for
 inspection. [Source import and export](devguide/RDKIT_PROVIDER.md#molecular-source-import-and-export)
 
+The bounded RDKit profile preserves directed dative bonds from SMILES, V3000
+MOL and single-record SDF. The Molecular View shows donor-to-acceptor arrows
+and keeps their direction in inspection, saved views and complete SVG figures.
+[Dative bond profile](devguide/MOLECULAR_SVG_PROFILE.md#directed-dative-bonds)
+
 The Molecular View can save and reopen the prepared molecule with its exact
 scientific layer and annotations. A separate SVG export fits the complete
 measured drawing and prints its scientific legend.

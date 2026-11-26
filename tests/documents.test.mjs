@@ -106,6 +106,30 @@ test("preserves explicit wedge origin across endpoint order and rejects missing 
   refuses(input);
 });
 
+test("admits dative direction only when the same donor is an exact semantic and drawing endpoint", () => {
+  const input = molecule();
+  input.bonds[0].dativeFrom = "oxygen";
+  Object.assign(input.depiction.bonds[0], {
+    style: "dative",
+    from: "display-o",
+  });
+  input.bonds[0].atoms.reverse();
+  input.depiction.bonds[0].atoms.reverse();
+  assert.equal(prepareSuppliedMolecule(input).bonds[0].dativeFrom, "oxygen");
+  for (const mutate of [
+    (value) => delete value.bonds[0].dativeFrom,
+    (value) => (value.bonds[0].dativeFrom = "unknown-atom"),
+    (value) => delete value.depiction.bonds[0].from,
+    (value) => (value.depiction.bonds[0].from = "display-c"),
+    (value) => (value.depiction.bonds[0].style = "single"),
+    (value) => (value.depiction.bonds[0].style = "solid-wedge"),
+  ]) {
+    const candidate = structuredClone(input);
+    mutate(candidate);
+    refuses(candidate);
+  }
+});
+
 test("reports unsupported schema, generated mappings and axis conventions explicitly", () => {
   let input = molecule();
   input.schemaVersion = 2;

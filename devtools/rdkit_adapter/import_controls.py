@@ -16,6 +16,10 @@ CASES = (
     ("mol-v3000-alkene", "mol", r"F/C=C\F"),
     ("sdf-crlf-alkene", "sdf", "F/C=C/F"),
     ("sdf-tetra", "sdf", "N[C@H](C)C(=O)O"),
+    ("smiles-dative-copper", "smiles", "N->[Cu+2]<-N"),
+    ("smiles-dative-zinc-reversed", "smiles", "[Zn+2]<-NCCN"),
+    ("mol-v3000-dative-zinc", "mol", "CO->[Zn+2]<-N"),
+    ("sdf-dative-platinum", "sdf", "[NH3]->[Pt+2](<-N)<-O"),
 )
 
 

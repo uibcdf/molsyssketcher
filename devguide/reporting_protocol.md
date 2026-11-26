@@ -114,6 +114,14 @@ details, filtered and retired scopes, and independent view lifecycle. It can
 also read the native Chromium AT-SPI tree in an isolated X11 and D-Bus session.
 [HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
 
+For directed dative receiving use `tests/documents.test.mjs`,
+`tests/scene.test.mjs` and `tests/interaction-diagram.test.mjs`.
+The source boundary uses `devtools/tests/test_molecular_import.py`
+through pytest-receptor. The import example receiver and
+`devtools.check_svg_chemistry --import` receive actual geometry in
+Chromium and Sabueso Qt.
+[Dative receiving profile](RDKIT_PROVIDER.md#directed-dative-import-controls)
+
 For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
 and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
 pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver

@@ -203,6 +203,44 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Directed dative molecular bonds — 2026-11-26
+
+[Forgejo #41](https://git.uibcdf.org/MolI/molsyssketcher/issues/41) extends
+the bounded P2.2 chemical matrix. The native path covers four copper, zinc
+and platinum controls. The shared renderer also receives a separate
+synthetic interaction fragment.
+
+| Step | Added or received behavior |
+| --- | --- |
+| 1 | Admit the RDKit `DATIVE` bond type on the existing source route. |
+| 2 | Retain the native begin atom as an exact semantic donor. |
+| 3 | Verify the drawing copy keeps the same donor after preparation. |
+| 4 | Admit the semantic declaration and bind it to the originating display atom. |
+| 5 | Refuse a missing, foreign or reversed origin. |
+| 6 | Refuse a wedge or ordinary stroke for a declared dative bond. |
+| 7 | Keep direction independent of semantic and depiction tuple order. |
+| 8 | Receive forward and reversed native SMILES. |
+| 9 | Receive a V3000 MOL with ordinary and coordination bonds. |
+| 10 | Receive a single-record SDF with multiple donors. |
+| 11 | Reread the owner V3000 export and compare isomeric chemistry. |
+| 12 | Draw the shaft and open tip toward the declared acceptor. |
+| 13 | Trim the arrow against measured label masks. |
+| 14 | Use the opt-in fitting candidates to preserve arrow space and fixed atom coordinates. |
+| 15 | Refuse layouts that still lack visible space. |
+| 16 | Select the painted shaft and read exact donor and acceptor IDs. |
+| 17 | Reopen exact source and direction from a saved document in a fresh scene. |
+| 18 | Print the figure legend and retain the arrow with structured direction metadata. |
+| 19 | Receive the shared nested drawing, synthetic inspection and interaction figure path. |
+| 20 | Reconstruct actual host SVG primitives and compare native chemistry in both development hosts. |
+
+The selected validation passed 45 Node checks, 41 native pytest-receptor
+checks, 34 Chromium checks and 39 Sabueso Qt checks. RDKit independently
+reconstructed all ten received drawings from each host, including the
+four directed dative controls. P2.2 remains partial for the broader chemical
+matrix and researcher review. [Run receipt](evidence/dative_bonds_20261126.json) ·
+[Visual profile](MOLECULAR_SVG_PROFILE.md#directed-dative-bonds) ·
+[Native profile](RDKIT_PROVIDER.md#directed-dative-import-controls)
+
 ## HTML view inspectors — 2026-11-26
 
 The bounded [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)

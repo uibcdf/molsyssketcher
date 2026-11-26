@@ -34,6 +34,8 @@ export interface SemanticBond {
   readonly id: string;
   readonly providerIndex: number;
   readonly atoms: readonly [string, string];
+  /** Explicit semantic donor of an owner-supplied dative bond. */
+  readonly dativeFrom?: string;
 }
 
 export interface DepictionAtom {
@@ -56,8 +58,9 @@ export interface DepictionBond {
     | "triple"
     | "solid-wedge"
     | "hashed-wedge"
+    | "dative"
     | "wavy";
-  /** Required originating depiction endpoint for a directed wedge. */
+  /** Required originating depiction endpoint for a wedge or a dative bond. */
   readonly from?: string;
 }
 

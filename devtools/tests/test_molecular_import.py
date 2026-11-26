@@ -13,7 +13,7 @@ from devtools.rdkit_adapter._private.smonitor import (
     MalformedInputError,
     UnsupportedFeatureError,
 )
-from devtools.rdkit_adapter.import_controls import generate
+from devtools.rdkit_adapter.import_controls import CASES, generate
 
 
 @pytest.fixture(scope="module")
@@ -23,14 +23,7 @@ def controls():
 
 @pytest.mark.parametrize(
     "case_id",
-    [
-        "smiles-triple",
-        "smiles-isotope",
-        "mol-v2000-tetra",
-        "mol-v3000-alkene",
-        "sdf-crlf-alkene",
-        "sdf-tetra",
-    ],
+    [case_id for case_id, _, _ in CASES],
 )
 def test_native_source_and_owner_exports(controls, case_id):
     item = controls[case_id]
@@ -58,6 +51,30 @@ def test_native_source_and_owner_exports(controls, case_id):
     if case_id == "sdf-crlf-alkene":
         assert "\r\n>  <control_id>\r\n" in document["original"]["data"]
         assert "control_id" not in exports["mol"]
+
+    smiles = next(smiles for name, _, smiles in CASES if name == case_id)
+    native = Chem.MolFromSmiles(smiles)
+    directed = [
+        (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())
+        for bond in native.GetBonds()
+        if bond.GetBondType() == Chem.BondType.DATIVE
+    ]
+    atoms = {atom["id"]: atom["providerIndex"] for atom in document["atoms"]}
+    display = {atom["id"]: atom["atomId"] for atom in document["depiction"]["atoms"]}
+    semantic = {bond["id"]: bond for bond in document["bonds"]}
+    received = []
+    for bond in document["depiction"]["bonds"]:
+        declared = semantic[bond["bondId"]]
+        if bond["style"] == "dative":
+            donor = declared["dativeFrom"]
+            acceptor = next(atom for atom in declared["atoms"] if atom != donor)
+            assert donor == display[bond["from"]]
+            received.append((atoms[donor], atoms[acceptor]))
+        else:
+            assert "dativeFrom" not in declared
+    assert sorted(received) == sorted(directed)
+    if directed:
+        assert "V3000" in exports["mol"]
 
 
 def test_preserves_explicit_hydrogen_and_disconnected_atoms(controls):

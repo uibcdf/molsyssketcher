@@ -631,6 +631,12 @@ export function renderInteractionFigure(
     ...describeInteractionPeptides(scene.document),
     ...physical,
   ];
+  if (
+    scene.fragments.some((fragment) =>
+      fragment.scene?.bonds.some((bond) => bond.dative),
+    )
+  )
+    details.push("Dative bond arrows point from donor to acceptor.");
   for (const fragment of scene.fragments)
     if (!fragment.summary && fragment.scene?.covalentContinuations) {
       details.push(
