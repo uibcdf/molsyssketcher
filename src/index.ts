@@ -14,6 +14,8 @@ export {
 } from "./controller.js";
 export {
   prepareSuppliedMolecule,
+  prepareMolecularSourceRequest,
+  receiveMolecularPreparation,
   prepareMolecularAtomLayer,
   prepareMolecularAnnotations,
   prepareSuppliedInteractionDocument,
@@ -39,6 +41,7 @@ export type { BrowserTextMeasurer } from "./svg.js";
 export { MolecularSvgView, createMolecularSvgView } from "./view.js";
 export type {
   MolecularSvgViewOptions,
+  MolecularSourcePreparer,
   AcceptedMolecularView,
   MolecularSelectionInspection,
   MolecularAtomMeasurement,

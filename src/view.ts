@@ -1,10 +1,16 @@
 import { createMolecularController } from "./controller.js";
-import type { DocumentController, ReplacementResult } from "./controller.js";
+import type {
+  DocumentController,
+  PreparationContext,
+  ReplacementResult,
+} from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
 import {
   prepareMolecularAnnotations,
   prepareMolecularAtomLayer,
+  prepareMolecularSourceRequest,
   prepareSuppliedMolecule,
+  receiveMolecularPreparation,
   sameMolecularContext,
 } from "./documents.js";
 import {
@@ -27,6 +33,9 @@ import type {
   MolecularAtomLayer,
   MolecularAtomLayerRow,
   MolecularAnnotations,
+  MolecularChemicalExports,
+  MolecularPreparationRequest,
+  MolecularPreparationResult,
   SemanticAtom,
   SemanticBond,
   DepictionAtom,
@@ -38,10 +47,15 @@ import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
 
 export type MolecularSvgViewOptions = Omit<SceneOptions, "generation">;
+export type MolecularSourcePreparer = (
+  request: MolecularPreparationRequest,
+  context: PreparationContext,
+) => unknown | Promise<unknown>;
 export interface AcceptedMolecularView {
   readonly document: PreparedMolecule;
   readonly documentGeneration: number;
   readonly scene: MolecularScene;
+  readonly chemicalExports?: MolecularChemicalExports;
 }
 export interface MolecularAtomMeasurement {
   readonly label: string;
@@ -116,6 +130,7 @@ export class MolecularSvgView {
     requestId: number;
     scene: MolecularScene;
     svg: SVGSVGElement;
+    chemicalExports?: MolecularChemicalExports;
   } | null = null;
   #accepted: AcceptedMolecularView | null = null;
   #svg: SVGSVGElement | null = null;
@@ -133,13 +148,22 @@ export class MolecularSvgView {
     readonly error: SketcherError | null;
   } = Object.freeze({ status: "idle", error: null });
 
-  constructor(container: HTMLElement, options: MolecularSvgViewOptions) {
+  constructor(
+    container: HTMLElement,
+    options: MolecularSvgViewOptions,
+    prepareSource?: MolecularSourcePreparer,
+  ) {
     if (!container?.isConnected || !container.ownerDocument)
       throw new SketcherError(
         "invalid-input",
         "Mount the view in a connected HTML container.",
       );
     validateSceneOptions({ ...options, generation: 1 });
+    if (prepareSource !== undefined && typeof prepareSource !== "function")
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a callable molecular source preparer.",
+      );
     this.#container = container;
     this.#options = Object.freeze({ ...options });
     if (!container.ownerDocument.defaultView?.ResizeObserver)
@@ -156,7 +180,26 @@ export class MolecularSvgView {
       instanceId: options.instanceId,
       prepare: async (input, context) => {
         await this.ready;
-        const document = prepareSuppliedMolecule(input);
+        context.signal.throwIfAborted();
+        let preparation: MolecularPreparationResult | undefined;
+        if (
+          input &&
+          typeof input === "object" &&
+          "kind" in input &&
+          input.kind === "molecular-preparation-request"
+        ) {
+          const request = prepareMolecularSourceRequest(input);
+          if (!prepareSource)
+            throw new SketcherError(
+              "unsupported-feature",
+              "The host has not supplied a molecular source preparer.",
+            );
+          const received = await prepareSource(request, context);
+          context.signal.throwIfAborted();
+          preparation = receiveMolecularPreparation(received, request);
+        }
+        const document =
+          preparation?.document ?? prepareSuppliedMolecule(input);
         if (this.#measurer.loadText)
           await this.#measurer.loadText(
             document.depiction.atoms.map(({ label }) => label).join(""),
@@ -175,7 +218,12 @@ export class MolecularSvgView {
           svg.style.width = `${this.#viewport.width}px`;
           svg.style.height = `${this.#viewport.height}px`;
         }
-        this.#candidate = { requestId: context.requestId, scene, svg };
+        this.#candidate = {
+          requestId: context.requestId,
+          scene,
+          svg,
+          ...(preparation && { chemicalExports: preparation.exports }),
+        };
         return document;
       },
     });
@@ -192,6 +240,7 @@ export class MolecularSvgView {
       hover: this.#hover,
       focus: this.#focus,
       viewport: this.#navigation?.state ?? null,
+      work: this.#controller.state.work,
     });
   }
 
@@ -351,6 +400,9 @@ export class MolecularSvgView {
         document: result.snapshot.document,
         documentGeneration: result.snapshot.generation,
         scene: candidate.scene,
+        ...(candidate.chemicalExports && {
+          chemicalExports: candidate.chemicalExports,
+        }),
       });
       this.#candidate = null;
       this.#atomLayer = null;
@@ -554,6 +606,27 @@ export class MolecularSvgView {
       );
     const { document, scene } = this.#accepted;
     return { svg: this.#svg, document, scene };
+  }
+
+  /** Return the retained original text or an owner-supplied chemical serialization. */
+  exportChemical(format: "original" | keyof MolecularChemicalExports): string {
+    if (this.#disposed)
+      throw new SketcherError("disposed", "The view has been disposed.");
+    if (!this.#accepted)
+      throw new SketcherError(
+        "invalid-input",
+        "Accept a molecule before exporting chemistry.",
+      );
+    if (format === "original") return this.#accepted.document.original.data;
+    const data =
+      (format === "smiles" || format === "mol") &&
+      this.#accepted.chemicalExports?.[format];
+    if (!data)
+      throw new SketcherError(
+        "unsupported-feature",
+        "The accepted source has no owner export in this format.",
+      );
+    return data;
   }
 
   exportSvg(): string {
@@ -873,6 +946,7 @@ export class MolecularSvgView {
 export function createMolecularSvgView(
   container: HTMLElement,
   options: MolecularSvgViewOptions,
+  prepareSource?: MolecularSourcePreparer,
 ): MolecularSvgView {
-  return new MolecularSvgView(container, options);
+  return new MolecularSvgView(container, options, prepareSource);
 }

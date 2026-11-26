@@ -68,7 +68,7 @@ try {
     join(temporary, "consumer.mjs"),
     `
 import assert from 'node:assert/strict';
-import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, compareInteractionDiagrams, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
+import { createMolecularController, createInteractionController, createInteractionPageController, inspectInteractionPage, buildInteractionTopology, inspectInteractionTopology, findInteractionParticipantNode, createMolecularSvgView, MolecularSvgView, prepareMolecularSourceRequest, receiveMolecularPreparation, prepareMolecularAtomLayer, prepareMolecularAnnotations, prepareInteractionAtomLayers, compareInteractionDiagrams, buildMolecularScene, hitTestMolecularScene, fitViewport, zoomViewport, prepareInteractionDiagram, buildInteractionDiagramScene, createInteractionSvgView } from '@uibcdf/molsyssketcher';
 assert.equal(typeof createMolecularSvgView, 'function');
 assert.equal(typeof prepareMolecularAtomLayer, 'function');
 assert.equal(typeof prepareMolecularAnnotations, 'function');
@@ -77,6 +77,9 @@ assert.equal(typeof compareInteractionDiagrams, 'function');
 assert.equal(typeof MolecularSvgView.prototype.setAtomLayer, 'function');
 assert.equal(typeof MolecularSvgView.prototype.describeSelection, 'function');
 assert.equal(typeof MolecularSvgView.prototype.subscribeInteraction, 'function');
+assert.equal(typeof MolecularSvgView.prototype.exportChemical, 'function');
+assert.equal(typeof prepareMolecularSourceRequest, 'function');
+assert.equal(typeof receiveMolecularPreparation, 'function');
 const molecular = createMolecularController({ instanceId: 'clean-molecule' });
 const diagram = createInteractionController({ instanceId: 'clean-diagram' });
 const moleculeResult = await molecular.replace(${JSON.stringify(molecule())});
@@ -167,7 +170,7 @@ assert.equal(molecular.state.accepted, null);
   writeFileSync(
     join(temporary, "consumer.ts"),
     `
-import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type MolecularInteractionEvent, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
+import { inspectInteractionDiagram, createMolecularController, createMolecularSvgView, prepareMolecularSourceRequest, prepareInteractionPage, buildInteractionTopology, inspectInteractionTopology, buildInteractionDiagramScene, createInteractionSvgView, type InteractionAtomLayers, type InteractionInvalidation, type HistoricalInteractionView, type MolecularAnnotations, type MolecularAtomLayer, type MolecularInteractionEvent, type MolecularPreparationRequest, type MolecularSourcePreparer, type PreparedMolecule, type ScenePick } from '@uibcdf/molsyssketcher';
 const diagramView=createInteractionSvgView(document.createElement('div'),{instanceId:'typed-diagram'});
 diagramView.fit(); diagramView.zoomBy(1.25,{x:100,y:200}); diagramView.panBy(10,-5);
 if (diagramView.state.viewport) {
@@ -243,6 +246,19 @@ page.native.page.method = 'changed';
 page.correspondence.atoms[0].atomId = 'changed';
 const mount = document.createElement('div');
 const surface = createMolecularSvgView(mount, {instanceId:'typed-surface', fontFamily:'Host Serif', labelLayout:'fit'});
+const callback: MolecularSourcePreparer = async (request, context) => {
+  context.signal.throwIfAborted();
+  // @ts-expect-error The provider receives immutable original text.
+  request.original.data = 'mutated';
+  return {};
+};
+const importer = createMolecularSvgView(mount, {instanceId:'typed-importer'}, callback);
+const request: MolecularPreparationRequest = prepareMolecularSourceRequest({});
+void importer.replace(request);
+const molExport: string = importer.exportChemical('mol');
+void molExport;
+// @ts-expect-error SDF is retained through the original export format.
+importer.exportChemical('sdf');
 const stop = surface.subscribeInteraction((event: MolecularInteractionEvent) => {
   if (event.kind === 'atom-layer') console.log(event.layer?.quantity.unit);
   if (event.kind === 'focus' && event.pick) console.log(surface.describeSelection(event.pick));

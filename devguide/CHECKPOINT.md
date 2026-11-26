@@ -172,24 +172,25 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 19 done, 35 partial and 15 todo**. I3.1 receives
+The ledger has **69 microsteps: 22 done, 32 partial and 15 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
 SVG figures. P2.3, P3.1 and P3.4 receive measured label fitting, exact inspection
 and scoped events.
+P1.3, P1.6 and P2.1 receive native cross-format import, exact preparation and the initial SVG grammar in Chromium and Qt.
 P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
 views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P2.3, the bounded P2.5
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3, the bounded P2.5
 experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
-| Shared foundation | Immutable supplied documents, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
+| Shared foundation | Immutable supplied documents, versioned SMILES/MOL/SDF import and exact native export, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
 | Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, additional methods and production adapters |
 | Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
@@ -200,6 +201,26 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Molecular source import and export — 2026-11-25
+
+[Forgejo #29](https://git.uibcdf.org/MolI/molsyssketcher/issues/29) advances
+P1.1–P1.8 and P2.1–P2.2. A host-supplied callback connects Molecular View to an
+explicit RDKit source route. The accepted view publishes the original source,
+verified owner exports, measured SVG and exact semantic maps together. The local
+example accepts SMILES, V2000/V3000 MOL and one SDF record, including original CRLF
+and data fields. Failures or late results preserve the accepted view.
+
+The same six imported structures are reconstructed from live Chromium and
+Sabueso Qt SVG primitives by RDKit. Both hosts also compose a newly imported
+aromatic parent with its exact native MolSysMT interaction page and retain
+independent accepted states on failed replacement. The source tool, bounded
+loopback service, host identities and native checks are recorded in
+[the import and export profile](RDKIT_PROVIDER.md#molecular-source-import-and-export)
+and [the executed receipt](evidence/molecular_import_20261125.json).
+Production consumer transport, broad scientific review and P6 editing remain
+open. The next molecular increments can advance the broader P2.2 acceptance and
+the cross-host consumer workflow under P4.
 
 ## Bidirectional interaction and structure navigation — 2026-11-25
 
@@ -884,7 +905,9 @@ recovery, GitHub access and mirroring remain paused.
 
 Continue qualifying both primary views while Sabueso reviews the source-bound
 Card/Deck adapter, and exercise reference chemistry from MolSysMT #662 when it
-is available. Apply the versioned recipe and receiving gates to the exact public
+is available. Use the bounded source import route to extend the P2.2 chemical
+matrix and to exercise the actual consumer's file and lifecycle flow. Apply the
+versioned recipe and receiving gates to the exact public
 candidate after the maintainer selects its scope and authorizes publication.
 Reverse, comparison, broader interfaces, researcher acceptance and production
 editing retain their separate milestones.

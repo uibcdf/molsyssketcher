@@ -58,7 +58,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 19 done, 35 partial and 15 todo**. Five completed steps
+There are **69 microsteps: 22 done, 32 partial and 15 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -101,14 +101,14 @@ are preserved; original artifact/profile and full product receiving remain pendi
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P1.1 | partial | Supplied molecular projections retain original text, stable local/provider/display maps and monotonic replacement generations; production draft/edit/undo behavior remains pending |
-| P1.2 | partial | Real bounded RDKit Python source adapter has lazy dependency/argument/catalog controls and a finite capability inventory; production host/transport and distributed adapter receiving remain pending |
-| P1.3 | partial | Native SMILES interpretation, generated 2D preparation, exact maps and retained input feed TypeScript; MOL/SMILES references round-trip for 12 controls. General format/export APIs and broader operation scope remain pending |
-| P1.4 | partial | One replacement destination has request intent, one running/one newest queued call, honest cancellation occupancy and stale/disposal rejection; independent destinations, undo and selected-provider size/time/service receiving remain pending |
-| P1.5 | partial | Twelve real-provider controls receive native round trips, parser/preparation provenance, original declarations and nonphysical drawing coordinates; physical records are received in Python, while broader quantity/external correspondence and full consumer receiving remain pending |
-| P1.6 | partial | Actual RDKit preparation supplies exact bijections, explicit wedges/H/charges/isotopes and native references; generated objects are refused. Broader preparation/scene coverage remains pending |
-| P1.7 | partial | Supplied document and measured molecular scene/SVG publish coherently; failures preserve accepted data and stale candidates retire. Production interpretation/depiction/scene and history receiving remain pending |
-| P1.8 | partial | Shared exact references, independent controllers, molecular scenes and first native SVG composition exist; full host/operation receiving remains pending |
+| P1.1 | partial | Typed source imports retain exact original text and context, provider/display maps and monotonic replacement generations. Production draft/edit/undo behavior remains pending. |
+| P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
+| P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
+| P1.4 | partial | Independent molecular destinations retain accepted state during stale, queued, failed and disposed native work. The development server bounds input and runs one native process with a deadline. Production provider capacity, timeout receiving and undo remain pending. |
+| P1.5 | partial | The existing 12 SMILES controls and six cross-format controls receive native round trips, exact parser and preparation metadata, original declarations and nonphysical drawing coordinates. Broader quantities and external correspondence remain pending. |
+| P1.6 | done | RDKit preparation preserves atom and bond bijections, endpoint membership and assigned stereochemistry across the admitted source formats. Explicit hydrogen, charge, isotope and disconnected graph controls receive native verification. |
+| P1.7 | partial | Provider source, native exports, scene and SVG publish together. Both hosts preserve drawing, camera, selection and exports on a failed or superseded import. Production history and consumer receiving remain pending. |
+| P1.8 | partial | An imported RDKit parent composes with the same exact MolSysMT page in both hosts. Failed imports and mismatched preparation generations preserve both independent destinations. Broader provider/host workflows remain pending. |
 
 Gate: admitted molecular input can enter the depiction path, and referenced
 molecular/analysis contexts can be composed without implicit identity changes.
@@ -117,8 +117,8 @@ molecular/analysis contexts can be composed without implicit identity changes.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P2.1 | partial | Own immutable molecular primitives, measured label masks, positive fit transforms and semantic hits execute in Chromium; first native interaction-fragment composition is received; broader scene/grammar receiving remains pending |
-| P2.2 | partial | Twelve real RDKit drawings, native reconstruction from DOM strokes/wedges, tetrahedral/E/Z pairs and axis/endpoint controls pass; broader chemical matrix/scientific review remains pending |
+| P2.1 | done | The initial SVG grammar receives immutable mapped primitives, measured glyphs and masks, exact accessible picking and independent fragment composition. Both host engines receive live imports, including triple bonds, charged isotopes, double-bond geometry and directed wedges. |
+| P2.2 | partial | Twelve native drawings and six cross-format controls receive RDKit reconstruction from DOM strokes and wedges. Chromium and Qt agree on all six imported drawings, including tetrahedral and E/Z pairs. Broader chemical matrix and scientific review remain pending. |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | partial | Molecular bounded pan/zoom/fit/resize, current-viewport contextual SVG export, coherent replacement and owned disposal execute in Chromium; complete two-view/host receiving remains pending |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |

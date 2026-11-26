@@ -7,6 +7,7 @@ from argdigest import register_pipeline
 from .smonitor import ArgumentError
 
 MAX_SMILES_LENGTH = 4096
+MAX_BLOCK_LENGTH = 131072
 MAX_ATOMS = 256
 
 
@@ -33,9 +34,44 @@ def validate_request(value, ctx):
         or len(smiles.split()) != 1
     ):
         raise ArgumentError(reason="expected one nonempty SMILES token within the size limit")
-    if not _identifier(value["documentId"]) or not _reference(value["source"]):
+    _validate_scope(value["documentId"], value["source"], value["context"])
+    return deepcopy(value)
+
+
+@register_pipeline(kind="molsyssketcher_rdkit", name="source_request")
+def validate_source_request(value, ctx):
+    if (
+        type(value) is not dict
+        or set(value) != {"schemaVersion", "kind", "documentId", "original", "context"}
+        or type(value["schemaVersion"]) is not int
+        or value["schemaVersion"] != 1
+        or value["kind"] != "molecular-preparation-request"
+    ):
+        raise ArgumentError(reason="expected a versioned molecular source request")
+    original = value["original"]
+    if type(original) is not dict or set(original) != {"format", "data", "source"}:
+        raise ArgumentError(reason="expected the original format, text and source reference")
+    format_name, data = original["format"], original["data"]
+    if format_name not in ("smiles", "mol", "sdf"):
+        raise ArgumentError(reason="the declared format is not SMILES, MOL or SDF")
+    limit = MAX_SMILES_LENGTH if format_name == "smiles" else MAX_BLOCK_LENGTH
+    if not isinstance(data, str) or not data.strip() or len(data) > limit or "\x00" in data:
+        raise ArgumentError(reason="expected nonempty text within the declared format's limit")
+    try:
+        units = len(data.encode("utf-16-le")) // 2
+    except UnicodeEncodeError as error:
+        raise ArgumentError(reason="expected Unicode source text") from error
+    if units > limit:
+        raise ArgumentError(reason="expected nonempty text within the declared format's limit")
+    if format_name == "smiles" and len(data.split()) != 1:
+        raise ArgumentError(reason="expected one nonempty SMILES token within the size limit")
+    _validate_scope(value["documentId"], original["source"], value["context"])
+    return deepcopy(value)
+
+
+def _validate_scope(document_id, source, context):
+    if not _identifier(document_id) or not _reference(source):
         raise ArgumentError(reason="invalid document or original-source reference")
-    context = value["context"]
     if (
         type(context) is not dict
         or set(context) != {"molecule", "chemicalState", "structure", "preparation"}
@@ -45,4 +81,3 @@ def validate_request(value, ctx):
         or not _identifier(context["structure"])
     ):
         raise ArgumentError(reason="invalid molecular state/structure/preparation context")
-    return deepcopy(value)

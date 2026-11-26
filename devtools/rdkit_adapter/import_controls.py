@@ -1,0 +1,59 @@
+"""Generate finite, source-owned import inputs and independent native references."""
+
+import json
+import sys
+from pathlib import Path
+
+from rdkit import Chem
+from rdkit.Chem import rdDepictor
+
+from .corpus import request_for
+
+CASES = (
+    ("smiles-triple", "smiles", "N#CCO"),
+    ("smiles-isotope", "smiles", "[13CH3][NH3+]"),
+    ("mol-v2000-tetra", "mol", "N[C@@H](C)C(=O)O"),
+    ("mol-v3000-alkene", "mol", r"F/C=C\F"),
+    ("sdf-crlf-alkene", "sdf", "F/C=C/F"),
+    ("sdf-tetra", "sdf", "N[C@H](C)C(=O)O"),
+)
+
+
+def generate():
+    controls = []
+    for case_id, format_name, smiles in CASES:
+        molecule = Chem.MolFromSmiles(smiles)
+        reference_smiles = Chem.MolToSmiles(molecule, isomericSmiles=True)
+        if format_name == "smiles":
+            data = " " + smiles + "\n"
+        else:
+            rdDepictor.Compute2DCoords(molecule)
+            data = Chem.MolToMolBlock(molecule, forceV3000="v3000" in case_id)
+            if format_name == "sdf":
+                data += ">  <control_id>\n" + case_id + "\n\n$$$$\n"
+        if "crlf" in case_id:
+            data = data.replace("\n", "\r\n")
+        legacy = request_for({"id": case_id, "smiles": smiles})
+        context = legacy["context"]
+        context["chemicalState"] = f"declared-{format_name}"
+        controls.append(
+            {
+                "id": case_id,
+                "referenceSmiles": reference_smiles,
+                "request": {
+                    "schemaVersion": 1,
+                    "kind": "molecular-preparation-request",
+                    "documentId": legacy["documentId"],
+                    "original": {"format": format_name, "data": data, "source": legacy["source"]},
+                    "context": context,
+                },
+            }
+        )
+    return controls
+
+
+if __name__ == "__main__":
+    diagrams = Path(__file__).resolve().parents[2] / "tests/data/interaction-diagrams.json"
+    diagram = json.loads(diagrams.read_text(encoding="utf-8"))["cases"][0]["input"]
+    payload = {"schemaVersion": 1, "controls": generate(), "diagram": diagram}
+    Path(sys.argv[1]).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

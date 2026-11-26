@@ -1,9 +1,9 @@
 # First RDKit preparation route
 
 Implemented under [component #2](https://github.com/uibcdf/molsyssketcher/issues/2).
-This is a source-development Python adapter in `devtools/rdkit_adapter`, not a
-published/installed Python companion or host service. The TypeScript runtime
-and draft Conda resource payload remain independent of Python and RDKit.
+The source-development Python adapter lives in `devtools/rdkit_adapter`. A local
+example stages a bounded loopback service. The TypeScript runtime and Conda
+resource payload remain independent of Python and RDKit.
 
 ## Executable boundary
 
@@ -23,13 +23,71 @@ examples. Caller context is retained; names or canonical strings never create
 cross-component identity. Corpus structure tokens explicitly indicate that no
 physical structure was supplied.
 
-The source route accepts one SMILES token of at most 4,096 characters, a
+The historical file route accepts one SMILES token of at most 4,096 characters, a
 1,000,000-byte request JSON file and at most 256 parsed atoms. It performs no
-networking or automatic engine substitution. It is serial: scoped RDKit log
-suppression, provider capacity, hard timeouts and concurrent host execution need
-their own receiving before a service/production transport is introduced.
+networking or automatic engine substitution. The historical file route is serial. The local source example bounds intake
+and execution in a separately owned process.
 CLI output uses exclusive creation; a failed request leaves an existing output
 artifact unchanged.
+
+## Molecular source import and export
+
+[Forgejo #29](https://git.uibcdf.org/MolI/molsyssketcher/issues/29) adds
+`prepare_source(request)` and the `--stdio` source-development entry. Request
+schema 1 carries `documentId`, exact `context` and `original` with declared
+`format`, original `data` and source reference. The TypeScript
+`prepareMolecularSourceRequest` snapshots the request. The selected owner returns
+a `molecular-preparation-result` with the prepared document and opaque
+`exports.smiles` and `exports.mol`. `receiveMolecularPreparation` validates
+source, identity, context, depiction revision and correspondence before receiving
+the exports. The CLI uses JSON on stdout and returns stable metadata-only failure
+codes in stdio mode.
+
+`createMolecularSvgView(container, options, prepareSource)` takes an optional
+host callback for these requests. The same view still accepts supplied prepared
+documents. `exportChemical("original")` returns the retained text. The
+`"smiles"` and `"mol"` exports require a successfully received owner result.
+SVG figure export continues through the existing method. The callback receives
+an abort signal and exact request identity. A non-cooperative callback occupies
+its slot until it returns. Late results and disposed mounts cannot publish.
+
+| Declared input | Native behavior |
+| --- | --- |
+| SMILES | One token with up to 4,096 UTF-16 code units. RDKit interprets it with the options below. |
+| MOL | One complete V2000 or V3000 block with up to 131,072 UTF-16 code units. Strict RDKit parsing retains explicit H atoms. |
+| SDF | One explicitly terminated record with the same size limit as MOL. Source text retains data fields and line endings. Derived chemical exports contain the molecular graph. |
+
+RDKit regenerates drawing coordinates for all three formats. Input coordinates
+remain in the original source. RDKit verifies the regenerated MOL through its
+native parser and compares isomeric SMILES before returning it. The admitted
+profile requires exact atom and bond bijections and refuses structure groups
+with extra depiction semantics, ambiguous stereochemistry, extra records and
+unsupported features. The atom limit remains 256.
+
+The local example provides text and UTF-8 file input plus three download
+controls. Its staged loopback service uses a session-specific URL, a
+1,000,000-byte JSON intake cap, one child process and a 10-second deadline on
+intake and native execution. Provider output is capped at 2,000,000 bytes.
+This route remains source tooling and needs the provisioned Python environment.
+Production service deployment and companion packaging are tracked independently.
+
+To reproduce in `MolI_dev@3.14`, use new directories in task-owned scratch:
+
+```bash
+npm run build
+python -m devtools.rdkit_adapter.import_controls "$work/controls.json"
+node devtools/stage-molecular-import.mjs "$work/site" "$work/controls.json"
+node devtools/receive-molecular-import.mjs chromium "$work/site" "$work/chromium"
+PYTHONPATH="$sabueso" node devtools/receive-molecular-import.mjs qt "$work/site" "$work/qt" "$sabueso"
+python -m devtools.check_svg_chemistry "$work/chromium/drawings.json" --import
+python -m devtools.check_svg_chemistry "$work/qt/drawings.json" --import
+```
+
+To use the staged form interactively, start `node "$work/site/server.mjs"`
+from the checkout. Open the URL in the server's reported access file locally.
+Stop the server after use.
+
+[Executed receipt](evidence/molecular_import_20261125.json)
 
 ## Selected scientific policies
 

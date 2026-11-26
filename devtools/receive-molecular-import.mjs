@@ -1,0 +1,469 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { createInterface } from "node:readline";
+import { receiveBrowserExample } from "./browser-example.mjs";
+import { receiveQtExample } from "./qt-example.mjs";
+import { captureMolecularDrawing } from "./svg-drawing.mjs";
+
+const kind = "molecular-import-example";
+const section = "#drawing > svg";
+
+async function receive({ page, check, output }, send) {
+  await page.waitForFunction(() => !!window.molecularImport);
+  const inputs = await page.evaluate(() =>
+    fetch("./controls.json").then((response) => response.json()),
+  );
+  const { controls, diagram } = inputs;
+  await page.evaluate((data) => {
+    const form = document.querySelector("#import");
+    document.querySelector("#input").value = data;
+    form.requestSubmit();
+  }, controls[0].request.original.data);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent === "Molecule prepared.",
+  );
+  check(
+    "form_imports_retained_smiles",
+    await page.evaluate(
+      (data) =>
+        molecularImport.view.exportChemical("original") === data &&
+        document.querySelector("#source").textContent === data &&
+        !document.querySelector("#exports").hidden,
+      controls[0].request.original.data,
+    ),
+  );
+
+  const drawings = [];
+  for (const item of controls) {
+    check(
+      `native_exact_${item.id}`,
+      await page.evaluate(async ({ request, referenceSmiles }) => {
+        const { view } = molecularImport;
+        const result = await view.replace(request);
+        if (result.status !== "accepted") return false;
+        const { document: prepared, scene } = result.accepted;
+        const root = document.querySelector("#drawing > svg");
+        const atoms = new Map(
+          prepared.depiction.atoms.map((atom) => [atom.id, atom.atomId]),
+        );
+        const semantic = new Map(
+          prepared.bonds.map((bond) => [bond.id, new Set(bond.atoms)]),
+        );
+        return (
+          prepared.context.preparation.generation ===
+            request.context.preparation.generation &&
+          prepared.provider.name === "RDKit" &&
+          prepared.provider.options.drawingCoordinates === "nonphysical" &&
+          view.exportChemical("original") === request.original.data &&
+          view.exportChemical("smiles") === referenceSmiles &&
+          view.exportChemical("mol").includes("M  END") &&
+          document.querySelector("#source").textContent ===
+            request.original.data &&
+          atoms.size === prepared.atoms.length &&
+          prepared.depiction.bonds.every((bond) =>
+            bond.atoms.every((id) =>
+              semantic.get(bond.bondId).has(atoms.get(id)),
+            ),
+          ) &&
+          scene.glyphs.length > 0 &&
+          Array.from(
+            root.querySelectorAll("[data-layer=chemical-labels] > text"),
+          ).every((node) => node.getBBox().width > 0) &&
+          root.querySelectorAll("mask [data-label-mask]").length > 0
+        );
+      }, item),
+    );
+    const geometry = await send("Runtime.evaluate", {
+      expression: `(() => {
+        const { scene, document: prepared } = molecularImport.view.state.accepted;
+        return (${captureMolecularDrawing.toString()})(scene, document.querySelector(${JSON.stringify(section)}), prepared, ${JSON.stringify(item.referenceSmiles)}, ${JSON.stringify(item.id)});
+      })()`,
+      returnByValue: true,
+    });
+    if (geometry.exceptionDetails)
+      throw Error("Could not read live molecular SVG.");
+    drawings.push(geometry.result.value);
+  }
+  writeFileSync(join(output, "drawings.json"), JSON.stringify(drawings) + "\n");
+
+  const sdf = controls.find((item) => item.id === "sdf-crlf-alkene");
+  await page.evaluate((original) => {
+    const files = new DataTransfer();
+    files.items.add(
+      new File([original.data], "control.sdf", {
+        type: "chemical/x-mdl-sdfile",
+      }),
+    );
+    document.querySelector("#file").files = files.files;
+    document.querySelector("#format").value = "sdf";
+    document.querySelector("#import").requestSubmit();
+  }, sdf.request.original);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent === "Molecule prepared.",
+  );
+  check(
+    "utf8_file_preserves_crlf_and_sdf_properties",
+    await page.evaluate(
+      (original) =>
+        molecularImport.view.exportChemical("original") === original.data &&
+        document.querySelector("#source").textContent === original.data &&
+        molecularImport.view.state.accepted.document.original.source
+          .generation === "2",
+      sdf.request.original,
+    ),
+  );
+  check(
+    "download_controls_offer_exact_source_and_owner_formats",
+    await page.evaluate(async () => {
+      const { view } = molecularImport;
+      const formats = ["original", "smiles", "mol"];
+      const files = [];
+      const createUrl = URL.createObjectURL;
+      const clickLink = HTMLAnchorElement.prototype.click;
+      URL.createObjectURL = (blob) => {
+        files.push({ blob });
+        return createUrl.call(URL, blob);
+      };
+      HTMLAnchorElement.prototype.click = function () {
+        files.at(-1).name = this.download;
+      };
+      try {
+        for (const format of formats)
+          document.querySelector(`[data-export="${format}"]`).click();
+        const data = await Promise.all(files.map(({ blob }) => blob.text()));
+        return (
+          files.map(({ name }) => name).join("|") ===
+            "molecule.sdf|molecule.smi|molecule.mol" &&
+          data.every((text, i) => text === view.exportChemical(formats[i]))
+        );
+      } finally {
+        URL.createObjectURL = createUrl;
+        HTMLAnchorElement.prototype.click = clickLink;
+      }
+    }),
+  );
+  await page.evaluate(() => document.querySelector("#drawing > svg").focus());
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+  for (const [key, code] of [
+    ["ArrowRight", 39],
+    ["Enter", 13],
+  ]) {
+    const value = {
+      key,
+      code: key,
+      windowsVirtualKeyCode: code,
+      nativeVirtualKeyCode: code,
+    };
+    await send("Input.dispatchKeyEvent", { ...value, type: "keyDown" });
+    await send("Input.dispatchKeyEvent", { ...value, type: "keyUp" });
+  }
+  check(
+    "keyboard_atom_inspection_keeps_file_source",
+    await page.evaluate(() => {
+      const { view } = molecularImport;
+      const pick = view.state.selection;
+      if (!pick || pick.kind !== "atom") return false;
+      const inspection = view.inspectSelection(pick);
+      return (
+        inspection.semantic.id === inspection.depiction.atomId &&
+        inspection.original.data.includes("\r\n>  <control_id>\r\n") &&
+        document
+          .querySelector("#selection")
+          .textContent.includes(inspection.semantic.id)
+      );
+    }),
+  );
+
+  const chemistry = await page.evaluate(async (data) => {
+    const { view, makeRequest } = molecularImport;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const mount = document.createElement("div");
+    mount.style.height = "360px";
+    document.body.append(mount);
+    const interactions = api.createInteractionSvgView(mount, {
+      instanceId: "import-composition",
+    });
+    const received = await interactions.replace(data);
+    if (received.status !== "accepted") return { initial: false };
+    const atomSelection = view.state.selection;
+    view.panBy(12, 9);
+    const saved = {
+      camera: JSON.stringify(view.state.viewport),
+      drawing: document.querySelector("#drawing > svg"),
+      generation: view.state.accepted.scene.generation,
+      mol: view.exportChemical("mol"),
+      original: view.exportChemical("original"),
+    };
+    const malformed = await view.replace(
+      makeRequest("smiles", "C(", "malformed"),
+    );
+    const failed = await view.replace(
+      makeRequest("sdf", saved.original + saved.original, "multi"),
+    );
+    const preserved =
+      malformed.status === "failed" &&
+      malformed.error.code === "invalid-input" &&
+      failed.status === "failed" &&
+      failed.error.code === "unsupported-feature" &&
+      document.querySelector("#drawing > svg") === saved.drawing &&
+      view.state.accepted.scene.generation === saved.generation &&
+      view.state.selection === atomSelection &&
+      JSON.stringify(view.state.viewport) === saved.camera &&
+      view.exportChemical("original") === saved.original &&
+      view.exportChemical("mol") === saved.mol &&
+      interactions.state.accepted === received.accepted;
+    const retained = data.parents[0].molecule;
+    const imported = await view.replace({
+      schemaVersion: 1,
+      kind: "molecular-preparation-request",
+      documentId: retained.id,
+      original: retained.original,
+      context: retained.context,
+    });
+    if (imported.status !== "accepted")
+      return { initial: true, preserved, composed: false };
+    data.parents[0].molecule = imported.accepted.document;
+    const next = await interactions.replace(data);
+    const composed =
+      next.status === "accepted" &&
+      JSON.stringify(next.accepted.document.page) ===
+        JSON.stringify(received.accepted.document.page) &&
+      mount.querySelector("svg") !== saved.drawing &&
+      view.state.accepted === imported.accepted;
+    data.parents[0].molecule = structuredClone(imported.accepted.document);
+    data.parents[0].molecule.context.preparation.generation += "-wrong";
+    const rejected = await interactions.replace(data);
+    const stale =
+      rejected.status === "failed" &&
+      interactions.state.accepted === next.accepted &&
+      view.state.accepted === imported.accepted;
+    interactions.dispose();
+    mount.remove();
+    return { initial: true, preserved, composed, stale };
+  }, diagram);
+  check(
+    "native_interaction_page_has_independent_destination",
+    chemistry.initial,
+  );
+  check(
+    "failed_replacement_retains_svg_camera_selection_exports_and_diagram",
+    chemistry.preserved,
+  );
+  check(
+    "imported_rdkit_parent_composes_with_exact_molsysmt_page",
+    chemistry.composed,
+  );
+  check(
+    "wrong_preparation_identity_preserves_both_primary_views",
+    chemistry.stale,
+  );
+
+  const queue = await page.evaluate(async ({ request }) => {
+    const { view, makeRequest, prepareSource } = molecularImport;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const mount = document.createElement("div");
+    document.body.append(mount);
+    mount.style.height = "300px";
+    const published = [];
+    const seen = [];
+    let release;
+    let started;
+    let releaseDisposed;
+    let startedDisposed;
+    const running = new Promise((done) => {
+      started = done;
+    });
+    const gate = new Promise((done) => {
+      release = done;
+    });
+    const disposedRunning = new Promise((done) => {
+      startedDisposed = done;
+    });
+    const disposedGate = new Promise((done) => {
+      releaseDisposed = done;
+    });
+    const destination = api.createMolecularSvgView(
+      mount,
+      { instanceId: "import-queue" },
+      async (input) => {
+        const result = await prepareSource(input);
+        const generation = input.context.preparation.generation;
+        seen.push(generation);
+        if (generation === "first") {
+          started();
+          await gate;
+        }
+        if (generation === "disposal") {
+          startedDisposed();
+          await disposedGate;
+        }
+        return result;
+      },
+    );
+    destination.subscribeInteraction((event) => {
+      if (event.kind === "scene")
+        published.push(event.accepted.document.context.preparation.generation);
+    });
+    const other = view.state.accepted;
+    const first = destination.replace(makeRequest("smiles", "CCO", "first"));
+    await running;
+    const middle = destination.replace(makeRequest("smiles", "CCC", "middle"));
+    const newest = destination.replace(
+      makeRequest(request.original.format, request.original.data, "newest"),
+    );
+    const occupancy =
+      destination.state.work.running === 1 &&
+      destination.state.work.queued === 1;
+    const mid = await middle;
+    release();
+    const [early, last] = await Promise.all([first, newest]);
+    const latest =
+      mid.status === "superseded" &&
+      early.status === "superseded" &&
+      last.status === "accepted" &&
+      seen.join("|") === "first|newest" &&
+      published.join("|") === "newest";
+    const disposal = destination.replace(
+      makeRequest("smiles", "CC", "disposal"),
+    );
+    await disposedRunning;
+    destination.dispose();
+    releaseDisposed();
+    const retired =
+      (await disposal).status === "disposed" &&
+      !mount.querySelector("svg") &&
+      published.join("|") === "newest";
+    mount.remove();
+    return {
+      occupancy,
+      latest,
+      retired,
+      independent: view.state.accepted === other,
+    };
+  }, controls[2]);
+  check("one_owner_operation_and_only_newest_queued", queue.occupancy);
+  check(
+    "late_native_result_cannot_publish_and_middle_call_never_runs",
+    queue.latest,
+  );
+  check("disposal_retires_pending_native_result", queue.retired);
+  check(
+    "parallel_molecular_destination_keeps_accepted_data",
+    queue.independent,
+  );
+
+  const transport = await page.evaluate(async ({ request }) => {
+    const post = (body, type = "application/json", url = "./prepare") =>
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": type },
+        body,
+      });
+    const unauthenticated = await post("{}", "application/json", "/prepare");
+    const wrongMethod = await fetch("./prepare");
+    const type = await post("{}", "text/plain");
+    const size = await post("X".repeat(1_000_001));
+    const bad = await post("{private-input-marker");
+    const text = await bad.text();
+    const valid = JSON.stringify(request);
+    const concurrent = await Promise.all([post(valid), post(valid)]);
+    return {
+      access: unauthenticated.status === 404 && wrongMethod.status === 405,
+      intake: type.status === 415 && size.status === 413,
+      redacted:
+        bad.status === 400 &&
+        JSON.parse(text).code === "MSS-RDKIT-ARGUMENT" &&
+        !text.includes("private-input-marker"),
+      busy:
+        concurrent
+          .map((item) => item.status)
+          .sort()
+          .join("|") === "200|429",
+    };
+  }, controls[0]);
+  check("local_route_requires_token_and_post", transport.access);
+  check("local_route_bounds_http_input", transport.intake);
+  check("local_route_failure_reports_metadata_only", transport.redacted);
+  check("local_route_admits_one_native_process", transport.busy);
+  await page.screenshot({ path: join(output, "prepared.png") });
+  check(
+    "supplied_replacement_keeps_original_and_retires_owner_exports",
+    await page.evaluate(async () => {
+      const { view } = molecularImport;
+      const supplied = view.state.accepted.document;
+      if ((await view.replace(supplied)).status !== "accepted") return false;
+      try {
+        view.exportChemical("mol");
+      } catch (error) {
+        return (
+          error.code === "unsupported-feature" &&
+          view.exportChemical("original") === supplied.original.data
+        );
+      }
+      return false;
+    }),
+  );
+}
+
+const [mode, site, output, sabueso] = process.argv.slice(2);
+let receipt;
+if (mode === "qt") {
+  receipt = await receiveQtExample({
+    site,
+    sabueso,
+    output,
+    scope: kind,
+    receive: (context) =>
+      receive(context, (method, params) => context.page.send(method, params)),
+  });
+} else if (mode === "chromium" && site && output) {
+  const server = spawn(process.execPath, [join(site, "server.mjs")], {
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+  const closed = once(server, "close");
+  const lines = createInterface({ input: server.stdout });
+  try {
+    const [line] = await Promise.race([
+      once(lines, "line", { signal: AbortSignal.timeout(10000) }),
+      closed.then(() => {
+        throw Error("Local preparation server ended before readiness.");
+      }),
+    ]);
+    const { accessFile } = JSON.parse(line);
+    const { url } = JSON.parse(readFileSync(accessFile));
+    receipt = await receiveBrowserExample({
+      site,
+      output,
+      kind,
+      loopbackUrl: url,
+      receive: async (context) => {
+        context.check(
+          "foreign_origin_refuses",
+          (
+            await fetch(new URL("./prepare", url), {
+              method: "POST",
+              headers: { Origin: "https://invalid.example" },
+            })
+          ).status === 403,
+        );
+        const cdp = await context.page.context().newCDPSession(context.page);
+        await receive(context, (method, params) => cdp.send(method, params));
+      },
+    });
+  } finally {
+    lines.close();
+    server.kill();
+    await closed;
+  }
+} else {
+  throw Error(
+    "Supply chromium or qt, staged site, new evidence directory and Qt checkout if applicable.",
+  );
+}
+console.log(
+  `Received ${Object.keys(receipt.checks).length} live source import checks.`,
+);

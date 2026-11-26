@@ -111,6 +111,14 @@ Qt with inputs from `python -m devtools.rdkit_adapter.reading`. The selector
 records computed AX nodes, live-region status, host event delivery, measured
 label bounds and native drawing captures. [Molecular reading profile](MOLECULAR_SVG_PROFILE.md#molecular-inspection-and-host-events)
 
+Molecular import uses `tests/molecular-import.test.mjs` for exact schema and
+correspondence and `devtools/tests/test_molecular_import.py` through
+pytest-receptor for native parsing and export. The shared
+`devtools/receive-molecular-import.mjs` selector uses the actual bounded
+loopback provider in Chromium and Qt. Receive both geometry captures with
+`python -m devtools.check_svg_chemistry <drawings.json> --import`.
+[Source import profile](RDKIT_PROVIDER.md#molecular-source-import-and-export)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

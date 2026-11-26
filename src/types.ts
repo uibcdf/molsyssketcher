@@ -95,6 +95,32 @@ export interface PreparedMolecule {
   };
 }
 
+export type MolecularSourceFormat = "smiles" | "mol" | "sdf";
+
+/** Closed source envelope with caller-owned document and generation identities. */
+export interface MolecularPreparationRequest {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-preparation-request";
+  readonly documentId: string;
+  readonly original: PreparedMolecule["original"] & {
+    readonly format: MolecularSourceFormat;
+  };
+  readonly context: MolecularContext;
+}
+
+/** Serialized owner outputs for the exact prepared source. */
+export interface MolecularChemicalExports {
+  readonly smiles: string;
+  readonly mol: string;
+}
+
+export interface MolecularPreparationResult {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-preparation-result";
+  readonly document: PreparedMolecule;
+  readonly exports: MolecularChemicalExports;
+}
+
 export interface MolecularDepictionTarget {
   readonly documentId: string;
   readonly context: MolecularContext;

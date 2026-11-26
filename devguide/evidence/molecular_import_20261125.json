@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/29",
+  "base": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+  "scope": "Live source-development imports through a bounded loopback service and fresh public TypeScript build in Chromium and the pinned Sabueso Qt window",
+  "plan": {
+    "advanced": [
+      "P1.1",
+      "P1.2",
+      "P1.3",
+      "P1.4",
+      "P1.5",
+      "P1.6",
+      "P1.7",
+      "P1.8",
+      "P2.1",
+      "P2.2"
+    ],
+    "completedThisBatch": [
+      "P1.3",
+      "P1.6",
+      "P2.1"
+    ],
+    "done": 22,
+    "partial": 32,
+    "todo": 15
+  },
+  "tools": {
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "rdkitBuild": "Linux|7.0.0-1019-azure|UNIX|GNU|64-bit",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "depdigest": "0.15.2+7.g60179c1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "pytest-receptor": "1.2.3+6.g4687c72"
+  },
+  "assets": {
+    "profile": "molecular-import-example",
+    "module": "assets/share/molsyssketcher/dist/index.js",
+    "version": "0.0.0",
+    "manifestSha256": "422801095cf8fe1b671e0d20ceae5ff34367f19d4c9c1b7c2155aaa273606f96",
+    "publicEntrypointSha256": "f6321529c365911f035b998f2b57b3cfe09d99842236a4dc6bf8aa8bfee4a71d",
+    "nativeControlsSha256": "37378441028ae13b12af4d0b8d6e12a048a6a510660d9895dacfbba1c4d9f330",
+    "interactionFixtureSha256": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "nativeInteractionCase": "rings-parallel-ligand-centered"
+  },
+  "receivingSelectorSha256": "eea42aa667c8f440803a5b6e31b2f26ae3db0c8ed1d6a07997c3115b00372b5f",
+  "providerSourcesSha256": {
+    "devtools/rdkit_adapter/__init__.py": "f13142737aae4ef5fc34335ba323b98c549c5aa3d96a742d7c6d783e7bdceff8",
+    "devtools/rdkit_adapter/__main__.py": "42145361856e29d45953bc0086151016718522d51f7ffce81d8e25c6be1736fa",
+    "devtools/rdkit_adapter/_argdigest.py": "2a2955b56856159458dd83e047037d41c7851dd067894f6abca92ffc3dff4314",
+    "devtools/rdkit_adapter/_depdigest.py": "ed318b64fd2e4da500b792a7be96b11070252ab39e6ed7f7a93577b9dbf97058",
+    "devtools/rdkit_adapter/_private/arguments.py": "b6831e05197b4c95084da7644e3559b6867c2d1047e41e9d7cf9a1467f08f50f",
+    "devtools/rdkit_adapter/_private/smonitor/__init__.py": "6a482aef2ebb9c4b73e451cadc15f49a350a23d513537b96b52797497af9a86b",
+    "devtools/rdkit_adapter/_private/smonitor/catalog.py": "a90ba76153e779a77d5c76565997e574d86262394d2b177c3c470375e6662d69",
+    "devtools/rdkit_adapter/_smonitor.py": "2d14b63c9687ec7be389c1246dd4f7d1aa544ba9299df468635d89db17fa608c",
+    "devtools/rdkit_adapter/atom_mass.py": "026abffe05df27d26f7525cd4c9a6d049ebaa580a2fcbfdecb23c6e6ee956a91",
+    "devtools/rdkit_adapter/corpus.py": "fed160b070bf25dae11cbd36403d097b7715fddf6aad7a9390b9db7bcc786f20",
+    "devtools/rdkit_adapter/import_controls.py": "59763251fa7e69c01a938daa268bc7927b3899c196e9aa429495b7014eb04dc2",
+    "devtools/rdkit_adapter/preparation.py": "a273d49fc3410cc59a8709e1d1902d3b528e6dec8317190277ce0c824d618fe3",
+    "devtools/rdkit_adapter/reading.py": "f8b98bf90bc84004e76a01863fd30f653bf3e27d2bbacc1275c8d71b0249680c"
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "422801095cf8fe1b671e0d20ceae5ff34367f19d4c9c1b7c2155aaa273606f96",
+      "checks": {
+        "foreign_origin_refuses": true,
+        "form_imports_retained_smiles": true,
+        "native_exact_smiles-triple": true,
+        "native_exact_smiles-isotope": true,
+        "native_exact_mol-v2000-tetra": true,
+        "native_exact_mol-v3000-alkene": true,
+        "native_exact_sdf-crlf-alkene": true,
+        "native_exact_sdf-tetra": true,
+        "utf8_file_preserves_crlf_and_sdf_properties": true,
+        "download_controls_offer_exact_source_and_owner_formats": true,
+        "keyboard_atom_inspection_keeps_file_source": true,
+        "native_interaction_page_has_independent_destination": true,
+        "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+        "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+        "wrong_preparation_identity_preserves_both_primary_views": true,
+        "one_owner_operation_and_only_newest_queued": true,
+        "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+        "disposal_retires_pending_native_result": true,
+        "parallel_molecular_destination_keeps_accepted_data": true,
+        "local_route_requires_token_and_post": true,
+        "local_route_bounds_http_input": true,
+        "local_route_failure_reports_metadata_only": true,
+        "local_route_admits_one_native_process": true,
+        "supplied_replacement_keeps_original_and_retires_owner_exports": true
+      },
+      "errors": [],
+      "drawingsSha256": "566c0f53fa3f24fb5306cd65d689ad20e17034c5a9540b705681b08fb12aaea1",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "smiles-triple",
+          "bonds": 3,
+          "isomericSmiles": "N#CCO"
+        },
+        {
+          "id": "smiles-isotope",
+          "bonds": 1,
+          "isomericSmiles": "[13CH3][NH3+]"
+        },
+        {
+          "id": "mol-v2000-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@H](N)C(=O)O"
+        },
+        {
+          "id": "mol-v3000-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C\\F"
+        },
+        {
+          "id": "sdf-crlf-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "sdf-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@@H](N)C(=O)O"
+        }
+      ]
+    },
+    "qt": {
+      "schemaVersion": 1,
+      "scope": "molecular-import-example",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "422801095cf8fe1b671e0d20ceae5ff34367f19d4c9c1b7c2155aaa273606f96",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "form_imports_retained_smiles": true,
+        "native_exact_smiles-triple": true,
+        "native_exact_smiles-isotope": true,
+        "native_exact_mol-v2000-tetra": true,
+        "native_exact_mol-v3000-alkene": true,
+        "native_exact_sdf-crlf-alkene": true,
+        "native_exact_sdf-tetra": true,
+        "utf8_file_preserves_crlf_and_sdf_properties": true,
+        "download_controls_offer_exact_source_and_owner_formats": true,
+        "keyboard_atom_inspection_keeps_file_source": true,
+        "native_interaction_page_has_independent_destination": true,
+        "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+        "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+        "wrong_preparation_identity_preserves_both_primary_views": true,
+        "one_owner_operation_and_only_newest_queued": true,
+        "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+        "disposal_retires_pending_native_result": true,
+        "parallel_molecular_destination_keeps_accepted_data": true,
+        "local_route_requires_token_and_post": true,
+        "local_route_bounds_http_input": true,
+        "local_route_failure_reports_metadata_only": true,
+        "local_route_admits_one_native_process": true,
+        "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true,
+      "drawingsSha256": "f5acdb8086cbeb45e4e6dc726b9948b9fc1d18223b9fae55e0f7a5ae9dbe5da2",
+      "nativeRdkitReconstruction": [
+        {
+          "id": "smiles-triple",
+          "bonds": 3,
+          "isomericSmiles": "N#CCO"
+        },
+        {
+          "id": "smiles-isotope",
+          "bonds": 1,
+          "isomericSmiles": "[13CH3][NH3+]"
+        },
+        {
+          "id": "mol-v2000-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@H](N)C(=O)O"
+        },
+        {
+          "id": "mol-v3000-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C\\F"
+        },
+        {
+          "id": "sdf-crlf-alkene",
+          "bonds": 3,
+          "isomericSmiles": "F/C=C/F"
+        },
+        {
+          "id": "sdf-tetra",
+          "bonds": 5,
+          "isomericSmiles": "C[C@@H](N)C(=O)O"
+        }
+      ]
+    }
+  },
+  "baselineNativeGeometry": {
+    "receivedCount": 12,
+    "mirrorControlCount": 4,
+    "drawingsSha256": "b1bda80e25129a5d829b83f0b4ddf5e0e8e568b3eaeee3491b7f91cf285b25bc"
+  },
+  "regressions": {
+    "check": {
+      "command": "npm run check",
+      "exitCode": 0,
+      "passingTestCounts": [
+        106,
+        6
+      ]
+    },
+    "npmPack": {
+      "command": "npm run pack:check",
+      "exitCode": 0
+    },
+    "condaAssetLayout": {
+      "command": "npm run pack:conda:check",
+      "exitCode": 0
+    },
+    "rdkitProvider": {
+      "command": "npm run test:provider",
+      "exitCode": 0,
+      "passingTestCounts": [
+        59
+      ]
+    },
+    "rdkitCorpus": {
+      "command": "npm run corpus:check",
+      "exitCode": 0
+    },
+    "molsysmt": {
+      "command": "npm run test:interactions",
+      "exitCode": 0,
+      "warnings": [
+        "LegacyH5MSMWarning for the retained H5MSM 0.4 control"
+      ],
+      "passingTestCounts": [
+        45
+      ]
+    },
+    "browser": {
+      "command": "npm run test:browser",
+      "exitCode": 0,
+      "passingTestCounts": [
+        48
+      ]
+    },
+    "ruff": {
+      "command": "Ruff source and format checks",
+      "exitCode": 0
+    }
+  },
+  "resources": {
+    "affinity": "One CPU and single-threaded numerical libraries",
+    "sampledMemoryEnvelopeKiB": 1572864,
+    "ownedScratchEnvelopeBytes": 268435456,
+    "hostMemoryReserveKiB": 16777216,
+    "loopbackReceiving": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 36235,
+      "sampledPeakProcessFamilyRssKiB": 1326200,
+      "sampledPeakAccountedMemoryKiB": 764375,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 15,
+      "sampledPeakScratchBytes": 16428244
+    },
+    "regressions": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 159939,
+      "sampledPeakProcessFamilyRssKiB": 2159520,
+      "sampledPeakAccountedMemoryKiB": 1000416,
+      "maxProcessesUsingRssFallback": 3,
+      "sampledPeakProcesses": 23,
+      "sampledPeakScratchBytes": 14579322
+    },
+    "protectionLimit": "Polling accounts for PSS or RSS fallback. No hard cgroup allocation was obtained for the bounded manual receiving."
+  },
+  "remainingAcceptance": [
+    "Production companion packaging and host transport, including deadline and process recovery receiving",
+    "Expanded chemical matrix and independent scientific review",
+    "Production Sabueso workflow and selected public Conda release profile",
+    "Production chemical editing and history under P6"
+  ]
+}

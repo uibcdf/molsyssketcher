@@ -25,6 +25,7 @@ if (
     "scientific-layer-example",
     "interaction-investigation-example",
     "molecular-reading-example",
+    "molecular-import-example",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256
@@ -55,6 +56,12 @@ for (const entry of manifest.files) {
     throw Error("Example asset budget or digest mismatch.");
   files.set(entry.path, data);
 }
+let preparation;
+if (manifest.kind === "molecular-import-example") {
+  if (!files.has("provider-route.mjs")) throw Error("Missing local provider.");
+  const { createPreparationEndpoint } = await import("./provider-route.mjs");
+  preparation = createPreparationEndpoint();
+}
 const token = randomBytes(24).toString("hex"),
   prefix = `/${token}/`;
 const runtime = mkdtempSync(join(tmpdir(), "molsyssketcher-example-access-"));
@@ -72,8 +79,12 @@ const server = createServer((request, response) => {
   )
     return reject(403);
   if (!target.pathname.startsWith(prefix)) return reject(404);
-  if (!["GET", "HEAD"].includes(request.method)) return reject(405);
   const path = target.pathname.slice(prefix.length) || "index.html";
+  if (path === "prepare" && preparation)
+    return request.method === "POST"
+      ? void preparation.handle(request, response)
+      : reject(405);
+  if (!["GET", "HEAD"].includes(request.method)) return reject(405);
   const data = files.get(path);
   if (!data) return reject(404);
   response.setHeader(
@@ -122,8 +133,10 @@ let stopping = false;
 const stop = () => {
   if (stopping) return;
   stopping = true;
+  const native = preparation?.stop();
+  const listener = new Promise((done) => server.close(done));
   server.closeAllConnections();
-  server.close(() => {
+  void Promise.all([listener, native]).then(() => {
     rmSync(runtime, { recursive: true, force: true });
     process.exit(0);
   });

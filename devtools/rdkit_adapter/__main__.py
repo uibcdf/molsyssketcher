@@ -1,26 +1,49 @@
-"""Prepare bounded JSON files explicitly; stdout contains no molecular input."""
+"""Prepare bounded requests through an explicit file or structured stdio route."""
 
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from . import prepare_smiles
+from . import prepare_smiles, prepare_source
 from ._private.smonitor import AdapterError, ArgumentError
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("request", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("request", type=Path, nargs="?")
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument(
+        "--stdio", action="store_true", help="receive one source request from stdin"
+    )
     options = parser.parse_args()
+    if (options.stdio and (options.request or options.output)) or (
+        not options.stdio and (not options.request or not options.output)
+    ):
+        parser.error("supply either --stdio or both file paths")
     try:
-        with options.request.open("rb") as stream:
-            raw = stream.read(1_000_001)
+        if options.stdio:
+            raw = sys.stdin.buffer.read(1_000_001)
+        else:
+            with options.request.open("rb") as stream:
+                raw = stream.read(1_000_001)
         if len(raw) > 1_000_000:
             raise ArgumentError(reason="request-file byte limit exceeded")
-        result = prepare_smiles(json.loads(raw))
-    except (AdapterError, json.JSONDecodeError) as error:
+        request = json.loads(raw)
+        if options.stdio or (
+            isinstance(request, dict) and request.get("kind") == "molecular-preparation-request"
+        ):
+            result = prepare_source(request)
+        else:
+            result = prepare_smiles(request)
+    except (AdapterError, json.JSONDecodeError, UnicodeDecodeError, RecursionError) as error:
+        if options.stdio:
+            print(
+                json.dumps(
+                    {"status": "failed", "code": getattr(error, "code", "MSS-RDKIT-ARGUMENT")}
+                )
+            )
+            return 2
         print(
             json.dumps(
                 {
@@ -34,6 +57,9 @@ def main():
             file=sys.stderr,
         )
         return 2
+    if options.stdio:
+        print(json.dumps(result, ensure_ascii=True, allow_nan=False))
+        return 0
     # Exclusive creation preserves an existing artifact on failed/repeated work.
     with options.output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)

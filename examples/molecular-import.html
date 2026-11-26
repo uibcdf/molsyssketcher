@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Import a molecule</title>
+  <style>
+    body {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 20px;
+      color: #182c34;
+      font-family: system-ui, sans-serif;
+    }
+    form {
+      display: grid;
+      gap: 0.65rem;
+      justify-items: start;
+    }
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+    }
+    #drawing {
+      height: 380px;
+      border: 1px solid #9aafb6;
+    }
+    #source {
+      max-height: 14rem;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <h1>Import a molecule</h1>
+  <form id="import">
+    <label
+      >Format
+      <select id="format">
+        <option value="smiles">SMILES</option>
+        <option value="mol">MOL</option>
+        <option value="sdf">SDF (one record)</option>
+      </select>
+    </label>
+    <label for="input">Source text</label>
+    <textarea id="input" rows="3" spellcheck="false"></textarea>
+    <label>Or choose a UTF-8 file <input id="file" type="file" /></label>
+    <button>Prepare molecule</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="drawing"></div>
+  <p id="selection">Choose an atom or bond.</p>
+  <div id="exports" hidden>
+    <button data-export="original">Download source</button>
+    <button data-export="smiles">Download SMILES</button>
+    <button data-export="mol">Download MOL</button>
+  </div>
+  <details>
+    <summary>Retained source</summary>
+    <pre id="source"></pre>
+  </details>
+  <script type="module" src="./app.mjs"></script>
+</html>

@@ -39,10 +39,10 @@ CATALOG = {
 CODES = {
     "MSS-RDKIT-ARGUMENT": {
         "message": "Invalid preparation request: {reason}.",
-        "hint": "Use the documented bounded SMILES request and exact context references.",
+        "hint": "Use a documented bounded source request and exact context references.",
     },
     "MSS-RDKIT-MALFORMED": {
-        "message": "RDKit could not interpret the submitted SMILES.",
+        "message": "RDKit could not interpret the submitted molecular source.",
         "hint": "Correct the original input; the previous accepted document can remain available.",
     },
     "MSS-RDKIT-UNSUPPORTED": {

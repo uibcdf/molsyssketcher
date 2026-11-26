@@ -89,6 +89,11 @@ It has provider-side QWebEngine receiving and separately pinned actual Sabueso
 Card/Deck receiving; broader host qualification remains pending. See the
 [consumer handoff](devguide/SABUESO_HANDOFF.md) for preparation and evidence.
 
+The Molecular View also accepts declared SMILES, MOL and single-record SDF
+through a host-supplied preparation callback. The local RDKit example exports the
+original text, isomeric SMILES and MOL, and uses the same measured SVG view for
+inspection. [Source import and export](devguide/RDKIT_PROVIDER.md#molecular-source-import-and-export)
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to it. Experimental tooling is

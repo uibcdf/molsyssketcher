@@ -1,5 +1,7 @@
 """Delegate parsing, 2D layout, wedging and native references to RDKit."""
 
+from io import BytesIO
+
 from argdigest import arg_digest
 from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
@@ -15,6 +17,7 @@ from ._private.smonitor import (
 ATOM_ORIGIN = "_MolSysSketcherAtomOrigin"
 BOND_ORIGIN = "_MolSysSketcherBondOrigin"
 PARSER_OPTIONS = {"sanitize": True, "removeHs": False, "parseName": False, "allowCXSMILES": False}
+BLOCK_OPTIONS = {"sanitize": True, "removeHs": False, "strictParsing": True}
 LAYOUT_OPTIONS = {
     "canonOrient": True,
     "clearConfs": True,
@@ -55,6 +58,10 @@ def _admit_molecule(molecule, Chem):
         raise UnsupportedFeatureError(reason="the admitted atom-count range")
     if molecule.GetStereoGroups():
         raise UnsupportedFeatureError(reason="enhanced stereochemistry")
+    if Chem.GetMolSubstanceGroups(molecule):
+        raise UnsupportedFeatureError(
+            reason="structure groups requiring additional depiction semantics"
+        )
     for atom in molecule.GetAtoms():
         if atom.HasQuery() or atom.GetAtomicNum() == 0 or atom.GetNumRadicalElectrons():
             raise UnsupportedFeatureError(reason="queries, dummy atoms or radicals")
@@ -133,9 +140,66 @@ def prepare_smiles(request):
     This source-development route is serial and does not implement a host service.
     Drawing coordinates have no physical length unit. No unit policy is configured.
     """
+    original = {"format": "smiles", "data": request["smiles"], "source": request["source"]}
+    return _prepare(request, original, include_svg=True)
+
+
+@signal(tags=["molsyssketcher", "rdkit", "preparation"], capture_policy=METADATA_ONLY)
+@arg_digest(
+    config="devtools.rdkit_adapter._argdigest",
+    capture_policy=METADATA_ONLY,
+    map={"request": {"kind": "molsyssketcher_rdkit", "rules": ["source_request"]}},
+)
+def prepare_source(request):
+    """Prepare one declared SMILES, MOL block or single SDF record using RDKit."""
+    result = _prepare(request, request["original"], include_svg=False)
+    return {
+        "schemaVersion": 1,
+        "kind": "molecular-preparation-result",
+        "document": result["document"],
+        "exports": {
+            "smiles": result["reference"]["isomericSmiles"],
+            "mol": result["reference"]["molBlock"],
+        },
+    }
+
+
+def _read_molecule(format_name, data, Chem):
+    if format_name == "smiles":
+        parameters = Chem.SmilesParserParams()
+        for key, value in PARSER_OPTIONS.items():
+            setattr(parameters, key, value)
+        return Chem.MolFromSmiles(data.strip(), parameters), PARSER_OPTIONS
+
+    lines = data.splitlines()
+    ends = [i for i, line in enumerate(lines) if line.rstrip() == "M  END"]
+    if len(ends) != 1:
+        raise UnsupportedFeatureError(reason="anything other than one complete MDL molecule")
+    if format_name == "mol":
+        if any(line.strip() for line in lines[ends[0] + 1 :]):
+            raise UnsupportedFeatureError(reason="extra records or trailing MOL content")
+        return Chem.MolFromMolBlock(data, **BLOCK_OPTIONS), BLOCK_OPTIONS
+
+    boundaries = [i for i, line in enumerate(lines) if line == "$$$$"]
+    if (
+        len(boundaries) != 1
+        or boundaries[0] <= ends[0]
+        or any(line.strip() for line in lines[boundaries[0] + 1 :])
+    ):
+        raise UnsupportedFeatureError(
+            reason="anything other than one explicitly terminated SDF record"
+        )
+    supplier = Chem.ForwardSDMolSupplier(BytesIO(data.encode("utf-8")), **BLOCK_OPTIONS)
+    supplier.SetProcessPropertyLists(False)
+    return next(supplier, None), {**BLOCK_OPTIONS, "processPropertyLists": False}
+
+
+def _prepare(request, original, *, include_svg):
     check_dependency(
         "rdkit",
-        caller="molsyssketcher.rdkit.prepare_smiles",
+        caller="molsyssketcher.rdkit.prepare_smiles"
+        if include_svg
+        else "molsyssketcher.rdkit.prepare_source",
         conda_name="rdkit",
         conda_channel="conda-forge",
         exception_class=MissingEngineError,
@@ -145,12 +209,9 @@ def prepare_smiles(request):
     from rdkit.Chem import rdDepictor
     from rdkit.Chem.Draw import rdMolDraw2D
 
-    parameters = Chem.SmilesParserParams()
-    for key, value in PARSER_OPTIONS.items():
-        setattr(parameters, key, value)
     # Scoped RDKit logs avoid leaking original text in native parser diagnostics.
     with rdBase.BlockLogs():
-        interpreted = Chem.MolFromSmiles(request["smiles"].strip(), parameters)
+        interpreted, parser = _read_molecule(original["format"], original["data"], Chem)
     if interpreted is None:
         raise MalformedInputError()
     _admit_molecule(interpreted, Chem)
@@ -242,15 +303,26 @@ def prepare_smiles(request):
             )
         depiction_bonds.append(entry)
 
-    drawer = rdMolDraw2D.MolDraw2DSVG(400, 300)
-    drawer.drawOptions().prepareMolsBeforeDrawing = False
-    drawer.DrawMolecule(prepared)
-    drawer.FinishDrawing()
+    references = {
+        "isomericSmiles": canonical,
+        "molBlock": Chem.MolToMolBlock(verification_copy, kekulize=True),
+    }
+    if include_svg:
+        drawer = rdMolDraw2D.MolDraw2DSVG(400, 300)
+        drawer.drawOptions().prepareMolsBeforeDrawing = False
+        drawer.DrawMolecule(prepared)
+        drawer.FinishDrawing()
+        references["svg"] = drawer.GetDrawingText()
+    else:
+        with rdBase.BlockLogs():
+            exported = Chem.MolFromMolBlock(references["molBlock"], **BLOCK_OPTIONS)
+        if exported is None or Chem.MolToSmiles(exported, isomericSmiles=True) != canonical:
+            raise PreparationError(stage="owner MOL export verification")
     document = {
         "schemaVersion": 1,
         "kind": "prepared-molecule",
         "id": request["documentId"],
-        "original": {"format": "smiles", "data": request["smiles"], "source": request["source"]},
+        "original": original,
         "context": request["context"],
         "provider": {
             "name": "RDKit",
@@ -258,7 +330,7 @@ def prepare_smiles(request):
             "build": rdBase.rdkitBuild,
             "route": "python-rdkit-source",
             "options": {
-                "parser": dict(PARSER_OPTIONS),
+                "parser": dict(parser),
                 "layout": dict(LAYOUT_OPTIONS),
                 "preparation": dict(DRAWING_OPTIONS),
                 "drawingCoordinates": "nonphysical",
@@ -283,9 +355,5 @@ def prepare_smiles(request):
         "schemaVersion": 1,
         "kind": "rdkit-preparation",
         "document": document,
-        "reference": {
-            "isomericSmiles": canonical,
-            "molBlock": Chem.MolToMolBlock(verification_copy, kekulize=True),
-            "svg": drawer.GetDrawingText(),
-        },
+        "reference": references,
     }

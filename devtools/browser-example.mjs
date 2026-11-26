@@ -6,7 +6,13 @@ import { chromium } from "playwright";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-export async function receiveBrowserExample({ site, output, kind, receive }) {
+export async function receiveBrowserExample({
+  site,
+  output,
+  kind,
+  receive,
+  loopbackUrl,
+}) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
   const raw = readFileSync(join(site, "handoff-manifest.json"));
@@ -40,23 +46,30 @@ export async function receiveBrowserExample({ site, output, kind, receive }) {
       viewport: { width: 1240, height: 850 },
     });
     page.setDefaultTimeout(20000);
-    page.on("pageerror", (error) => receipt.errors.push(error.message));
+    page.on("pageerror", (error) =>
+      receipt.errors.push(
+        loopbackUrl
+          ? error.message.replaceAll(loopbackUrl, "[owned-origin]/")
+          : error.message,
+      ),
+    );
     const origin = "http://sketcher.example";
-    await page.route("**/*", async (route) => {
-      const url = new URL(route.request().url());
-      const path = url.pathname.slice(1) || "index.html";
-      if (url.origin !== origin || !files.has(path)) return route.abort();
-      await route.fulfill({
-        status: 200,
-        body: files.get(path),
-        contentType: path.endsWith(".html")
-          ? "text/html"
-          : path.endsWith(".json")
-            ? "application/json"
-            : "application/javascript",
+    if (!loopbackUrl)
+      await page.route("**/*", async (route) => {
+        const url = new URL(route.request().url());
+        const path = url.pathname.slice(1) || "index.html";
+        if (url.origin !== origin || !files.has(path)) return route.abort();
+        await route.fulfill({
+          status: 200,
+          body: files.get(path),
+          contentType: path.endsWith(".html")
+            ? "text/html"
+            : path.endsWith(".json")
+              ? "application/json"
+              : "application/javascript",
+        });
       });
-    });
-    await page.goto(origin);
+    await page.goto(loopbackUrl ?? origin);
     const check = (name, value) => {
       receipt.checks[name] = value;
       assert.equal(value, true, name);

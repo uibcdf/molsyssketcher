@@ -143,8 +143,18 @@ def verify(path):
 
 
 def verify_reading(path):
-    drawings = json.loads(Path(path).read_text())
     expected = {"charged-branches", "polyphosphate", "hydroxy-ring", "wedge"}
+    verify_selection(path, expected)
+
+
+def verify_import(path):
+    from devtools.rdkit_adapter.import_controls import CASES
+
+    verify_selection(path, {case_id for case_id, _, _ in CASES})
+
+
+def verify_selection(path, expected):
+    drawings = json.loads(Path(path).read_text())
     assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
     results = []
     for item in drawings:
@@ -157,6 +167,16 @@ def verify_reading(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("drawings", type=Path)
-    parser.add_argument("--reading", action="store_true", help="receive the molecular reading corpus")
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument(
+        "--reading", action="store_true", help="receive the molecular reading corpus"
+    )
+    profile.add_argument(
+        "--import",
+        dest="import_controls",
+        action="store_true",
+        help="receive the molecular import corpus",
+    )
     args = parser.parse_args()
-    (verify_reading if args.reading else verify)(args.drawings)
+    verifier = verify_import if args.import_controls else verify_reading if args.reading else verify
+    verifier(args.drawings)

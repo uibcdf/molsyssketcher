@@ -1,11 +1,13 @@
 import { SketcherError } from "./diagnostics.js";
-import { INPUT_LIMITS, snapshotJson } from "./json.js";
+import { INPUT_LIMITS, sameJson, snapshotJson } from "./json.js";
 import type {
   InteractionDocument,
   JsonValue,
   MolecularAnnotations,
   MolecularAtomLayer,
   MolecularContext,
+  MolecularPreparationRequest,
+  MolecularPreparationResult,
   PreparedMolecule,
   ResourceReference,
 } from "./types.js";
@@ -147,6 +149,112 @@ export function sameMolecularContext(
   right: MolecularContext,
 ): boolean {
   return contextKey(left) === contextKey(right);
+}
+
+/** Admit an exact provider request without interpreting its chemistry. */
+export function prepareMolecularSourceRequest(
+  input: unknown,
+): MolecularPreparationRequest {
+  const value = record(snapshotJson(input), "$");
+  fields(
+    value,
+    ["schemaVersion", "kind", "documentId", "original", "context"],
+    [],
+    "$",
+  );
+  if (value.schemaVersion !== 1)
+    throw new SketcherError(
+      "unsupported-schema",
+      "Only molecular source request schema 1 is supported.",
+      "$.schemaVersion",
+    );
+  if (value.kind !== "molecular-preparation-request")
+    fail("$.kind", "Expected a molecular source request.");
+  const id = string(value.documentId, "$.documentId");
+  const original = record(value.original, "$.original");
+  fields(original, ["format", "data", "source"], [], "$.original");
+  const format = choice(
+    original.format,
+    ["smiles", "mol", "sdf"],
+    "$.original.format",
+  );
+  const data = string(original.data, "$.original.data");
+  const source = reference(original.source, "$.original.source");
+  const scope = context(value.context, "$.context");
+  if (
+    [
+      id,
+      ...referenceKey(source),
+      ...referenceKey(scope.molecule),
+      ...referenceKey(scope.preparation),
+      scope.chemicalState,
+      scope.structure,
+    ].some((value) => value.length > 256)
+  )
+    throw new SketcherError(
+      "input-limit",
+      "Molecular source identities exceed the size limit.",
+    );
+  if (data.length > (format === "smiles" ? 4096 : 131072))
+    throw new SketcherError(
+      "input-limit",
+      "Molecular source text exceeds the declared format size limit.",
+      "$.original.data",
+    );
+  if (data.includes("\0"))
+    fail("$.original.data", "Molecular source text cannot contain NUL.");
+  if (/[\uD800-\uDFFF]/u.test(data))
+    fail("$.original.data", "Expected well-formed Unicode source text.");
+  return value as unknown as MolecularPreparationRequest;
+}
+
+/** Bind the provider response to its request before exposing a new drawing or export. */
+export function receiveMolecularPreparation(
+  input: unknown,
+  requested: MolecularPreparationRequest,
+): MolecularPreparationResult {
+  const request = prepareMolecularSourceRequest(requested);
+  const value = record(snapshotJson(input), "$");
+  fields(value, ["schemaVersion", "kind", "document", "exports"], [], "$");
+  if (value.schemaVersion !== 1)
+    throw new SketcherError(
+      "unsupported-schema",
+      "Only molecular preparation result schema 1 is supported.",
+      "$.schemaVersion",
+    );
+  if (value.kind !== "molecular-preparation-result")
+    fail("$.kind", "Expected a molecular preparation result.");
+  const document = prepareSuppliedMolecule(value.document);
+  if (
+    request.documentId !== document.id ||
+    !sameJson(request.original, document.original) ||
+    !sameMolecularContext(request.context, document.context) ||
+    document.depiction.generation !== request.context.preparation.generation
+  )
+    fail(
+      "$.document",
+      "The preparation result does not match the exact source request.",
+    );
+  const exports = record(value.exports, "$.exports");
+  fields(exports, ["smiles", "mol"], [], "$.exports");
+  for (const [format, limit] of [
+    ["smiles", 65536],
+    ["mol", 131072],
+  ] as const) {
+    const data = string(exports[format], `$.exports.${format}`);
+    if (data.length > limit)
+      throw new SketcherError(
+        "input-limit",
+        "Chemical export text exceeds the size limit.",
+        `$.exports.${format}`,
+      );
+    if (data.includes("\0"))
+      fail(`$.exports.${format}`, "Chemical export text cannot contain NUL.");
+  }
+  return Object.freeze({
+    ...value,
+    document,
+  }) as unknown as MolecularPreparationResult;
 }
 
 function header(input: unknown, kind: string): RecordValue {
