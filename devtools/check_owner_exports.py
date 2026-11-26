@@ -122,9 +122,38 @@ def _classified(directory, inputs):
         print(f"{name}: native Baker–Hubbard distances and angles")
 
 
+def _peptides(directory, inputs):
+    from .check_svg_chemistry import verify_selection
+
+    for case in inputs["cases"]:
+        key = case["id"]
+        original = case["windows"][1 if key == "modeled" else 0]
+        for name in (f"{key}.interactions.json", f"{key}.svg"):
+            artifact = _read(directory / name)
+            _page(artifact, original)
+            retained = artifact.get("document", artifact.get("inspection"))
+            assert retained["peptideDetails"] == original["peptideDetails"]
+            print(f"{name}: exact peptide report and sealed MolSysMT distances")
+
+    verify_selection(
+        directory / "painted-drawings.json",
+        {
+            "modeled-left",
+            "modeled-right",
+            "pinned-left",
+            "figure-left",
+            "figure-right",
+            "legacy-right",
+            "pinned-right",
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=["surface", "molecular", "ligand", "classified"])
+    parser.add_argument(
+        "profile", choices=["surface", "molecular", "ligand", "classified", "peptide"]
+    )
     parser.add_argument("inputs", type=Path)
     parser.add_argument("exports", type=Path)
     opts = parser.parse_args()
@@ -133,6 +162,7 @@ def main():
         "molecular": _molecular,
         "ligand": _ligand,
         "classified": _classified,
+        "peptide": _peptides,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

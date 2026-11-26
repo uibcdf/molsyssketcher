@@ -90,6 +90,14 @@ The source control uses `devtools/molsysmt_adapter/tests/test_investigation.py`
 through pytest-receptor. The shared Chromium and Qt receiver exercises the
 two mounted panes and explicit revision events. [Investigation profile](INTERACTION_INVESTIGATION_PROFILE.md)
 
+For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
+and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
+pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver
+exercises both views, trusted selection, the historical source-only state,
+native pagination, Save/Open and complete SVG. The `peptide` profile in
+`devtools.check_owner_exports` verifies the native seals and painted chemistry.
+[Peptide receiving](PEPTIDE_INTERFACE_PROFILE.md)
+
 The participant correspondence selector is `tests/interaction-link.test.mjs`.
 The linked profile uses `devtools/receive-linked-browser.mjs` and
 `devtools/receive-linked-qt.mjs` to exercise the live MolSysViewer canvas,

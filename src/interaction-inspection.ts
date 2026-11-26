@@ -10,6 +10,8 @@ import {
 import { snapshotJson } from "./json.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
+import { describePeptideAtom } from "./interaction-peptide.js";
+
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
   scene: InteractionDiagramScene,
@@ -19,7 +21,15 @@ export function describeInteractionTarget(
   const parent = (index: number) =>
     scene.document.parents.find((p) => p.parentIndex === index)!.label;
   if (pick.kind === "molecular") {
-    const label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+    const detail =
+      pick.molecular.kind === "atom"
+        ? describePeptideAtom(
+            scene.document,
+            pick.parentIndex,
+            pick.molecular.semanticId,
+          )
+        : undefined;
+    const label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
     if (pick.molecular.kind !== "atom") return label;
     const layer = atomLayers?.layers.find(
       ({ parentIndex }) => parentIndex === pick.parentIndex,
@@ -84,6 +94,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     structureIndex: page.structureIndex,
     composition: scene.document.composition,
     groups: scene.document.groups,
+    ...(scene.document.peptideDetails && {
+      peptideDetails: scene.document.peptideDetails,
+    }),
     method: native.method,
     parameters: native.parameters,
     producer: native.software,

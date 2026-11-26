@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peptide interfaces</title>
+  <style>
+    body {
+      max-width: 1160px;
+      margin: 24px auto;
+      padding: 0 16px;
+      color: #1b323c;
+      background: #f3f6f6;
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+    section {
+      min-width: 0;
+      border: 1px solid #a9bec4;
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    #interface,
+    #molecule {
+      height: 350px;
+    }
+    #peptides {
+      padding-left: 20px;
+    }
+    @media (max-width: 740px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <h1>Peptide interfaces</h1>
+  <p>Analytical geometric contacts between separate peptide sources.</p>
+  <div class="controls">
+    <label
+      >Source
+      <select id="source">
+        <option value="modeled">Modeled peptide pair</option>
+        <option value="legacy">Historical proline source</option>
+      </select>
+    </label>
+    <button id="previous">Previous contacts</button>
+    <button id="next">Next contacts</button>
+    <span id="status" role="status"></span>
+  </div>
+  <main>
+    <section>
+      <h2>Interaction View</h2>
+      <div id="interface"></div>
+      <ul id="peptides"></ul>
+      <p id="interaction-pick" role="status">Select an atom or contact.</p>
+    </section>
+    <section>
+      <h2 id="molecule-title">Molecular View</h2>
+      <div id="molecule"></div>
+      <div class="controls">
+        <button id="pin-left">Pin left peptide</button>
+        <button id="pin-right">Pin right peptide</button>
+      </div>
+      <p id="molecule-pick" role="status">Select an atom or bond.</p>
+    </section>
+  </main>
+  <div class="controls">
+    <button id="save">Save diagram</button>
+    <button id="figure">Download complete SVG</button>
+    <label
+      >Open saved diagram
+      <input id="open" type="file" accept=".json,application/json" />
+    </label>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</html>

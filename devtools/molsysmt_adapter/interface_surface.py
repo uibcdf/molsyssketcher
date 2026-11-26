@@ -7,7 +7,7 @@ from pathlib import Path
 
 from devtools._owner_json import owner_json_text
 
-from . import project_interactions
+from .projection import project_pair_diagram
 
 SOURCE = Path(__file__).resolve().parents[3] / "bindingmt/examples/site_interface/source.h5msm"
 SOURCE_SHA = "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d"
@@ -245,50 +245,9 @@ def _surface_and_layers(burial, parents, target, frame, state, puw):
 
 def _pair_document(analysis, ref, identifier, frame, parents, bindings):
     contexts = [parent["molecule"]["context"] for parent in parents]
-    projected = project_interactions(
-        analysis,
-        {
-            "analysis": ref,
-            "structureIndex": frame,
-            "limit": 2,
-            "offset": 0,
-            "document": {
-                "schemaVersion": 1,
-                "kind": "interaction-document",
-                "id": identifier,
-                "mode": "interface-centered",
-                "parents": contexts,
-                "analyses": [{"result": ref, "parents": contexts}],
-            },
-            "correspondence": {
-                "authority": "caller-declared@1",
-                "atoms": bindings,
-                "frames": [
-                    {
-                        "parentIndex": i,
-                        "index": frame,
-                        "sourceIndex": frame,
-                        "structure": context["structure"],
-                    }
-                    for i, context in enumerate(contexts)
-                ],
-            },
-        },
+    return project_pair_diagram(
+        analysis, ref, identifier, frame, parents, contexts, bindings, limit=2
     )
-    return {
-        "schemaVersion": 1,
-        "kind": "interaction-diagram",
-        "id": identifier,
-        "page": projected,
-        "parents": parents,
-        "composition": {
-            "mode": "interface-centered",
-            "left": [0],
-            "right": [1],
-            "mediators": [],
-        },
-        "groups": [],
-    }
 
 
 def _case(system, frame, msm, bmt, puw, *, include_energy, include_projection):

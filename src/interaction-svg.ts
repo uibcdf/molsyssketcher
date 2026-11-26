@@ -23,6 +23,7 @@ import {
   describeBakerHubbardCriteria,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
+import { describeInteractionPeptides } from "./interaction-peptide.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
 import {
   CARTESIAN_PANEL,
@@ -626,6 +627,7 @@ export function renderInteractionFigure(
     `${display.visibleCount} shown of ${display.retainedCount} retained · ${pagination.total} in native query · frame ${structureIndex} · ${coverage}`,
     `Method: ${method}`,
     "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
+    ...describeInteractionPeptides(scene.document),
     ...physical,
   ];
   const parameters: unknown = scene.document.page.native.page.parameters;

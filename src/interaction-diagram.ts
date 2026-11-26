@@ -12,6 +12,9 @@ import { inspectNonbondedEnergy } from "./interaction-energy.js";
 import { prepareInteractionCartesianProjection } from "./interaction-projection.js";
 import type { InteractionCartesianProjection } from "./interaction-projection.js";
 
+import { validateInteractionPeptideDetails } from "./interaction-peptide.js";
+import type { InteractionPeptideDetails } from "./interaction-peptide.js";
+
 export interface ChemicalDiagramParent {
   readonly parentIndex: number;
   readonly label: string;
@@ -49,6 +52,7 @@ export interface InteractionDiagram {
   readonly composition: InteractionComposition;
   readonly groups: readonly InteractionPresentationGroup[];
   readonly cartesianProjection?: InteractionCartesianProjection;
+  readonly peptideDetails?: InteractionPeptideDetails;
 }
 export const INTERACTION_DIAGRAM_LIMITS = Object.freeze({
   maxParents: 8,
@@ -99,6 +103,7 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     ...(Object.hasOwn(root, "cartesianProjection")
       ? ["cartesianProjection"]
       : []),
+    ...(Object.hasOwn(root, "peptideDetails") ? ["peptideDetails"] : []),
   ]);
   if (
     (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
@@ -228,6 +233,8 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
   inspectNonbondedEnergy(diagram);
   if (Object.hasOwn(root, "cartesianProjection"))
     prepareInteractionCartesianProjection(root.cartesianProjection, diagram);
+  if (Object.hasOwn(root, "peptideDetails"))
+    validateInteractionPeptideDetails(root.peptideDetails, diagram);
   return diagram;
 }
 

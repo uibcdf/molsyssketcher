@@ -158,7 +158,15 @@ export { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 export type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 export type { InteractionDiagramFilter } from "./interaction-filter.js";
-export { inspectInteractionDiagram } from "./interaction-inspection.js";
+export { describeInteractionPeptides } from "./interaction-peptide.js";
+export type {
+  InteractionPeptideDetail,
+  InteractionPeptideDetails,
+} from "./interaction-peptide.js";
+export {
+  inspectInteractionDiagram,
+  describeInteractionTarget,
+} from "./interaction-inspection.js";
 export type { InteractionDiagramInspection } from "./interaction-inspection.js";
 export {
   getInteractionPageStatus,

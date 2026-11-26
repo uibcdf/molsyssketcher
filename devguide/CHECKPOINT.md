@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 28 done, 31 partial and 10 todo**. I3.1 receives
+The ledger has **69 microsteps: 29 done, 31 partial and 9 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -185,7 +185,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4/I4.5.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.2/I4.3/I4.4/I4.5/I4.6.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -201,6 +201,57 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Peptide interface receiving — 2026-11-25
+
+[Forgejo #39](https://git.uibcdf.org/MolI/molsyssketcher/issues/39) records
+twenty plan steps with distinct added evidence across the chemical and
+interface journeys:
+
+| Step | Evidence received |
+| --- | --- |
+| P0.6 | The finite native matrix covers capped, backbone-cyclic, historical missing-order and unassessed peptide controls. |
+| P1.1 | Prepared MOL text, preparation generation and the owner source revision stay bound to each declared parent and page. |
+| P1.3 | Both declared peptide MOL graphs enter the Molecular View through the existing RDKit adapter and built ESM entry. |
+| P1.5 | Python reopens the exact PyUnitWizard distance seals in both downloaded formats from each host. |
+| P1.6 | The modeled sources retain ordered atom indices and bond endpoints/order, with an isomeric proline round trip. |
+| P1.7 | An unmapped atom in a saved file refuses while the accepted diagram and current source selection remain live. |
+| P1.8 | The independently pinned Molecular View persists across native pages and source switches. Explicit pinning is accepted independently. |
+| P2.1 | Each prepared partner appears in the measured interface, and each can be displayed in the independent Molecular View. |
+| P2.2 | RDKit reconstructs seven painted drawings per host, covering the two modes of viewing, both peptide graphs and both complete-figure fragments. |
+| I1.2 | All MolSysMT cross-set geometric pairs and distances agree with a separate computation from the exact analytical coordinates. |
+| I1.4 | Native contact windows retain consecutive occurrence IDs for 4, 4 and 2 observations, plus a one-observation historical source. |
+| I1.6 | Exact ordered roles and nm measurements are inspected. A trusted chemical pick exposes the source group, atom name and source index. |
+| I2.2 | The interface composes both prepared peptide sides independently, with a historical source-summary alternate on the left. |
+| I2.5 | The historical parent retains 26 original source atom bindings, with 12 heavy atoms in the evaluation scope and an explicit missing-order reason. |
+| I3.4 | Actual Save/Open restores both source cases with exact peptide reports and native windows. |
+| I3.5 | Complete figures print cap, cycle and unavailable-detail findings and retain exact report and scope metadata. |
+| I4.6 | The finite peptide profile passes native recognition, both hosts, chemistry reconstruction and explicit unsupported-source receiving. |
+| P4.1 | Chromium 158.0.8127.36 executes ten profile checks with zero page errors. |
+| P4.2 | Sabueso Qt WebEngine 6.11.2 executes sixteen profile and isolated-host checks with zero page errors. |
+| I5.2 | The analytical peptide interface adds a two-sided chemical example alongside the received 1BRS source-only path. |
+
+The native source is MolSysMT `0.23.0+1045.gbe9aadc06`. The Qt host is
+`e620c281011546bd6dd0b5e21a7bfdb32387a5bd`. The generated input SHA-256 is
+`463a4f7432e7f483623d298fc7f377732650c6904bae37aa8a761063c72cd98a`;
+the staged manifest SHA-256 is
+`756f8765921bcb0ffdf18200bd9c1c2365703fdc97e2a0b9604ec5f12cd1b7d3`.
+The reviewed producer regenerates the staged input byte for byte. The
+explicit suite passed 21 built-module JavaScript checks and ten native
+pytest-receptor checks, including the existing interface-surface cases.
+Python checked four exports per host and reconstructed all 14 painted
+drawings with native RDKit. Single-host runs used serial user units capped
+at one CPU and 1,500 MiB. The Qt receiver confirmed owned process termination.
+See the [source and validation profile](PEPTIDE_INTERFACE_PROFILE.md).
+
+The analytical receiving closes the finite I4.6 scope. I2.2 and I5.2 remain
+partial for broader chemical interfaces, dense policy and the actual 1BRS
+source under [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+I3.2 still awaits the owner aggregate under
+[MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665), and human
+review remains P4.5/I5.5. Complete candidate checks still await the
+site-operator turn coordinated under
+[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
 
 ## Physical and classified-native receiving — 2026-11-25
 

@@ -174,3 +174,53 @@ def project_interactions(analysis, request):
     if len(encoded) > 1_000_000:
         raise UnsupportedProfileError(reason="serialized inspection payload extent")
     return result
+
+
+def project_pair_diagram(
+    analysis, ref, identifier, frame, parents, contexts, bindings, *, limit, offset=0
+):
+    """Compose one bounded interface window from an existing owner-native analysis."""
+    projected = project_interactions(
+        analysis,
+        {
+            "analysis": ref,
+            "structureIndex": frame,
+            "limit": limit,
+            "offset": offset,
+            "document": {
+                "schemaVersion": 1,
+                "kind": "interaction-document",
+                "id": identifier,
+                "mode": "interface-centered",
+                "parents": contexts,
+                "analyses": [{"result": ref, "parents": contexts}],
+            },
+            "correspondence": {
+                "authority": "caller-declared@1",
+                "atoms": bindings,
+                "frames": [
+                    {
+                        "parentIndex": i,
+                        "index": frame,
+                        "sourceIndex": frame,
+                        "structure": context["structure"],
+                    }
+                    for i, context in enumerate(contexts)
+                ],
+            },
+        },
+    )
+    return {
+        "schemaVersion": 2 if any("summary" in parent for parent in parents) else 1,
+        "kind": "interaction-diagram",
+        "id": identifier,
+        "page": projected,
+        "parents": parents,
+        "composition": {
+            "mode": "interface-centered",
+            "left": [0],
+            "right": [1],
+            "mediators": [],
+        },
+        "groups": [],
+    }
