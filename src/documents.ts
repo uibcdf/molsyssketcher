@@ -1,5 +1,10 @@
 import { SketcherError } from "./diagnostics.js";
-import { INPUT_LIMITS, sameJson, snapshotJson } from "./json.js";
+import {
+  INPUT_LIMITS,
+  matchesOwnerJsonText,
+  sameJson,
+  snapshotJson,
+} from "./json.js";
 import type {
   InteractionDocument,
   JsonValue,
@@ -636,7 +641,7 @@ export function prepareMolecularAtomLayer(
   requireDepiction(value.target, molecule);
   reference(value.result, "$.result");
   const quantity = record(value.quantity, "$.quantity");
-  fields(quantity, ["field", "unit", "record"], [], "$.quantity");
+  fields(quantity, ["field", "unit", "record"], ["recordText"], "$.quantity");
   layerText(quantity.field, "$.quantity.field");
   layerText(quantity.unit, "$.quantity.unit");
   const linear = Object.hasOwn(value, "scale");
@@ -748,6 +753,15 @@ export function prepareMolecularAtomLayer(
     fail(
       "$.quantity.record",
       "Supply an owner record for available values, or null for all-missing data.",
+    );
+  if (
+    Object.hasOwn(quantity, "recordText") &&
+    (!recordIndices.size ||
+      !matchesOwnerJsonText(quantity.recordText, quantity.record))
+  )
+    fail(
+      "$.quantity.recordText",
+      "The original JSON must match the retained quantity record.",
     );
   return value as unknown as MolecularAtomLayer;
 }

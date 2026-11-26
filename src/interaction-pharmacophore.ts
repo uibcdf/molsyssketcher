@@ -1,7 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
 import { interactionPageTarget } from "./interaction-page.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
 import type { JsonValue, MolecularContext } from "./types.js";
 import { requireReferenceHypothesis } from "./interaction-hypothesis.js";
 import type { InteractionPharmacophoreHypothesis } from "./interaction-hypothesis.js";
@@ -161,13 +161,7 @@ export function prepareInteractionPharmacophore(
 
   if (typeof layer.nativeText !== "string" || layer.nativeText.length > 256_000)
     return fail();
-  let stored: unknown;
-  try {
-    stored = snapshotJson(JSON.parse(layer.nativeText));
-  } catch {
-    return fail();
-  }
-  if (!sameJson(layer.native, stored)) return fail();
+  if (!matchesOwnerJsonText(layer.nativeText, layer.native)) return fail();
 
   const native = layer.native;
   const payload = native?.payload;

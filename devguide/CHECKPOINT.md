@@ -202,6 +202,23 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Exact owner quantity JSON receiving — 2026-11-25
+
+[Forgejo #36](https://git.uibcdf.org/MolI/molsyssketcher/issues/36) advances
+P1.5, P1.7, P1.8, P2.4, P3.3, I3.4, I3.5, I4.3, I4.4 and P4.2.
+Fresh browser files and SVG figures retain the original Python JSON for
+MolSysMT pages, BindingMT surface and atom-area records, RDKit mass layers
+and the PharmacophoreMT angle. The previous interface export could reopen
+visually while Python refused its area record after JavaScript normalized
+numeric tokens. The new text-bearing artifacts keep the seals verifiable.
+
+Chromium and Qt receive the three source-built example paths. An independent
+Python reader verifies the downloaded native data and unit contracts.
+Earlier object-only inputs retain their visual compatibility. Recovering
+the exact seal from an earlier export still requires the original owner data.
+[Contract](INTERACTION_SNAPSHOT_PROFILE.md#exact-owner-quantity-json)
+· [Receipt](evidence/owner_quantity_json_20261125.json)
+
 ## Cross-set nonbonded potential receiving — 2026-11-25
 
 [Forgejo #35](https://git.uibcdf.org/MolI/molsyssketcher/issues/35) advances
@@ -223,7 +240,7 @@ The energy profile preserves original quantity JSON text so both seals
 verify after browser export. Native Python rereading of the earlier
 BindingMT area export reproduced an SI-manifest seal failure after browser
 numeric serialization. The earlier view still reopens in the browser.
-[Custody follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/36)
+[Subsequent fix](https://git.uibcdf.org/MolI/molsyssketcher/issues/36)
 
 ## Reference-ligand hypothesis receiving — 2026-11-25
 

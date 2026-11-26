@@ -160,6 +160,14 @@ and Qt selector also receives the long-range result, exact excluded zero,
 saved energy page and complete figure.
 [Nonbonded potential profile](INTERFACE_SURFACE_PROFILE.md#cross-set-nonbonded-potential)
 
+Run `python -m devtools.check_owner_exports <profile> <staged-inputs.json> <exports>`
+after receiving the browser downloads. The `surface` selector expects both
+the contact/surface and optional energy controls. The `ligand` selector
+expects the reference hypothesis. The `molecular` selector uses the scientific
+mass inputs and Molecular Files receiver. The command verifies the saved
+owner text with BindingMT and PyUnitWizard as applicable.
+[Exact owner JSON contract](INTERACTION_SNAPSHOT_PROFILE.md#exact-owner-quantity-json)
+
 The source-summary selector is `tests/interaction-source-summary.test.mjs`. Fresh
 real-interface geometry/unit receiving uses
 `devtools/molsysmt_adapter/tests/test_real_interface.py` through pytest-receptor;

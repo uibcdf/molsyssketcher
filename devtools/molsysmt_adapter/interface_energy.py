@@ -6,6 +6,8 @@ import json
 from depdigest import dep_digest
 from smonitor import METADATA_ONLY, signal
 
+from devtools._owner_json import owner_json_text
+
 from ._private.profiles import ENERGY_METHOD, ENERGY_PROFILE
 
 
@@ -66,10 +68,8 @@ def calculate_pair(system, frame, state, elements, charges, scope, *, excluded):
         "model_parameters": "supplied-formal-charges-zero-epsilon",
         "cross_exception": "excluded" if excluded else "standard",
         "coordinate_record": coordinate_record,
-        "owner_quantity_text": json.dumps(
-            {"coordinates": coordinate_record, "energy": energy_record},
-            allow_nan=False,
-            separators=(",", ":"),
+        "owner_quantity_text": owner_json_text(
+            {"coordinates": coordinate_record, "energy": energy_record}
         ),
         "model": {
             "format": "openmm.System XML",

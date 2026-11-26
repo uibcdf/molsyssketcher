@@ -1,6 +1,6 @@
 import { SketcherError } from "./diagnostics.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, sameJson } from "./json.js";
 import type { JsonValue } from "./types.js";
 
 const METHOD = "molsysmt.molecular_mechanics.get_non_bonded_potential_energy";
@@ -118,13 +118,13 @@ export function inspectNonbondedEnergy(
   )
     return fail();
   // Preserve the exact JSON representation used by the Python quantity seals.
-  let records: JsonValue;
-  try {
-    records = snapshotJson(JSON.parse(parameters.owner_quantity_text));
-  } catch {
+  if (
+    !matchesOwnerJsonText(parameters.owner_quantity_text, {
+      coordinates,
+      energy,
+    })
+  )
     return fail();
-  }
-  if (!sameJson(records, { coordinates, energy })) return fail();
 
   const partition = [composition.left[0]!, composition.right[0]!];
   const [left, right] = partition.map((parentIndex) => {

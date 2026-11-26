@@ -231,7 +231,9 @@ def test_hypothesis_owner_round_trip_preserves_geometry_and_criteria_under_host_
         ).to_inventory(required_families=observed_payload["payload"]["evaluated_families"])
         restored = phmt.io.from_json(hypothesis["nativeText"])
         orientation = hypothesis["directionTolerance"]
-        tolerance = puw.QuantityRecord.from_dict(orientation["record"]).to_quantity(
+        record = json.loads(orientation["recordText"])
+        assert record == orientation["record"]
+        tolerance = puw.QuantityRecord.from_dict(record).to_quantity(
             field="direction_tolerance", unit="degree", form="pint"
         )
         assert puw.get_value(tolerance, to_unit="degree") == orientation["value"] == 25
@@ -353,6 +355,7 @@ for (const change of [
   (layer) => layer.hypothesis.sourcePayloadSha256 = 'a'.repeat(64),
   (layer) => layer.hypothesis.directionTolerance.unit = 'radian',
   (layer) => layer.hypothesis.directionTolerance.value = 26,
+  (layer) => layer.hypothesis.directionTolerance.recordText = '{}',
   (layer) => layer.hypothesis.sites[0].radiusNm = 0.24,
   (layer) => layer.hypothesis.sites[0].shape = 'disk',
   (layer) => layer.hypothesis.sites[0].orientation[0] = 1,

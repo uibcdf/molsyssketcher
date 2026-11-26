@@ -2,7 +2,7 @@ import { SketcherError } from "./diagnostics.js";
 import { prepareMolecularAtomLayer } from "./documents.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
 import { interactionPageTarget } from "./interaction-page.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
 import type {
   JsonValue,
   MolecularAtomLayer,
@@ -39,6 +39,7 @@ export interface InteractionSurfaceEvidence {
     readonly areaNm2: number;
   }[];
   readonly record: Readonly<Record<string, JsonValue>>;
+  readonly recordText?: string;
 }
 
 export type InteractionAtomLayers = InteractionAtomLayerBundle &
@@ -79,7 +80,8 @@ function requireSurfaceEvidence(
     !surface ||
     typeof surface !== "object" ||
     Array.isArray(surface) ||
-    Object.keys(surface).length !== 9 ||
+    Object.keys(surface).length !==
+      (Object.hasOwn(surface, "recordText") ? 10 : 9) ||
     surface.definition !== "bindingmt.cartesian_sasa_burial@1" ||
     typeof surface.sourceId !== "string" ||
     !surface.sourceId.trim() ||
@@ -119,6 +121,11 @@ function requireSurfaceEvidence(
     layers.length !== 2 ||
     !Array.isArray(surface.sides) ||
     surface.sides.length !== 2
+  )
+    return fail();
+  if (
+    Object.hasOwn(surface, "recordText") &&
+    !matchesOwnerJsonText(surface.recordText, surface.record)
   )
     return fail();
   const byParent = new Map(

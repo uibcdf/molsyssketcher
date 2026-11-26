@@ -9,6 +9,8 @@ from argdigest import arg_digest
 from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
 
+from devtools._owner_json import owner_json_text
+
 from .preparation import prepare_smiles
 
 FIELD = "atomic_mass"
@@ -74,7 +76,7 @@ def prepare_atom_mass_layer(request, *, linear: bool = False):
         received = puw.QuantityRecord.from_dict(record).to_quantity(
             field=FIELD, unit=UNIT, form="pint"
         )
-        if list(puw.get_value(received)) != masses:
+        if list(puw.get_value(received, to_unit=UNIT)) != masses:
             raise RuntimeError("The atomic-mass record failed the field, unit and value handshake.")
     layer = {
         "schemaVersion": 1,
@@ -86,7 +88,11 @@ def prepare_atom_mass_layer(request, *, linear: bool = False):
             "context": document["context"],
             "depictionGeneration": document["depiction"]["generation"],
         },
-        "quantity": {"field": FIELD, "unit": UNIT, "record": record},
+        "quantity": {
+            "field": FIELD,
+            "unit": UNIT,
+            "record": record,
+        },
         "legend": [
             {"id": category, "label": label, "color": color}
             for category, label, color in (LINEAR_LEGEND if linear else LEGEND)
@@ -102,6 +108,8 @@ def prepare_atom_mass_layer(request, *, linear: bool = False):
             json.dumps(layer, sort_keys=True, allow_nan=False).encode()
         ).hexdigest(),
     }
+    if record is not None:
+        layer["quantity"]["recordText"] = owner_json_text(record)
     return layer
 
 

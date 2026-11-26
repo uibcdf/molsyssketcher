@@ -1,5 +1,5 @@
 import { SketcherError } from "./diagnostics.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
 import type { JsonValue } from "./types.js";
 import type { ObservedInteractionPharmacophore } from "./interaction-pharmacophore.js";
 
@@ -23,6 +23,7 @@ export interface InteractionPharmacophoreHypothesis {
     readonly value: number;
     readonly unit: "degree";
     readonly record: RecordValue;
+    readonly recordText?: string;
   };
 }
 
@@ -102,7 +103,8 @@ export function requireReferenceHypothesis(
   const manifest = record(angle?.record?.manifest);
   if (
     !record(angle) ||
-    Object.keys(angle).length !== 3 ||
+    Object.keys(angle).length !==
+      (Object.hasOwn(angle, "recordText") ? 4 : 3) ||
     angle.unit !== "degree" ||
     !Number.isFinite(angle.value) ||
     angle.value < 0 ||
@@ -112,6 +114,11 @@ export function requireReferenceHypothesis(
     manifest.field !== "direction_tolerance" ||
     manifest.unit !== angle.unit ||
     !sameJson(manifest.shape, [])
+  )
+    return fail();
+  if (
+    Object.hasOwn(angle, "recordText") &&
+    !matchesOwnerJsonText(angle.recordText, angle.record)
   )
     return fail();
 

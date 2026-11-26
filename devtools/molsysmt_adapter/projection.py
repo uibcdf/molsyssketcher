@@ -6,6 +6,8 @@ from argdigest import arg_digest
 from depdigest import check_dependency
 from smonitor import METADATA_ONLY, signal
 
+from devtools._owner_json import owner_json_text
+
 from ._private import arguments  # noqa: F401  # registers bounded request digestion
 from ._private.profiles import physical_fields
 from ._private.smonitor import (
@@ -158,6 +160,7 @@ def project_interactions(analysis, request):
                 "page": page,
                 "evaluationScope": analysis.evaluation_scope,
                 "quantityRecords": records,
+                "quantityRecordsText": owner_json_text(records),
             },
             "reader": {
                 "name": "MolSysMT",

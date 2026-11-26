@@ -169,6 +169,18 @@ test("rejects stale internal context, ambiguous atoms, missing bindings and nati
   }
 });
 
+test("preserves the original quantity map text and refuses an inconsistent map", () => {
+  const input = fixture();
+  const text = JSON.stringify(input.native.quantityRecords, null, 2);
+  input.native.quantityRecordsText = text;
+  const restored = prepareInteractionPage(JSON.parse(JSON.stringify(input)));
+  assert.equal(restored.native.quantityRecordsText, text);
+  input.native.quantityRecordsText = "{}";
+  assert.throws(() => prepareInteractionPage(input), { code: "invalid-input" });
+  input.native.quantityRecordsText = "[";
+  assert.throws(() => prepareInteractionPage(input), { code: "invalid-input" });
+});
+
 test("rejects corrupted CSR/page/coverage/unit shapes before exposing an inspection", () => {
   const mutations = [
     (x) => (x.native.page.relation_participant_offsets[1] = 0),

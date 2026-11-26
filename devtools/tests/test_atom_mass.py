@@ -25,7 +25,9 @@ def test_retained_bts_mass_layer_has_exact_provider_mapping_and_units():
         context=document["context"],
         depictionGeneration=document["depiction"]["generation"],
     )
-    masses = puw.QuantityRecord.from_dict(layer["quantity"]["record"]).to_quantity(
+    owner_record = json.loads(layer["quantity"]["recordText"])
+    assert owner_record == layer["quantity"]["record"]
+    masses = puw.QuantityRecord.from_dict(owner_record).to_quantity(
         field=FIELD, unit=UNIT, form="pint"
     )
     native = Chem.MolFromSmiles(request["smiles"].strip())
@@ -47,9 +49,9 @@ def test_explicit_carbon_isotope_uses_its_mass():
         layer = prepare_atom_mass_layer(request)
         assert puw.configure.report()["standard_units"] == before["standard_units"]
     isotope = next(row for row in layer["atoms"] if row["providerIndex"] == 0)
-    quantity = puw.QuantityRecord.from_dict(layer["quantity"]["record"]).to_quantity(
-        field="atomic_mass", unit="dalton", form="pint"
-    )
+    quantity = puw.QuantityRecord.from_dict(
+        json.loads(layer["quantity"]["recordText"])
+    ).to_quantity(field="atomic_mass", unit="dalton", form="pint")
     mass = puw.get_value(quantity)[isotope["recordIndex"]]
     assert 13.0 < mass < 13.01
     assert mass == Chem.MolFromSmiles(request["smiles"]).GetAtomWithIdx(0).GetMass()

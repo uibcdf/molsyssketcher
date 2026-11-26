@@ -130,6 +130,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
       interpretation: "opaque" as const,
       measureUnits: native.measure_units,
       records: page.native.quantityRecords,
+      ...(page.native.quantityRecordsText !== undefined && {
+        recordsText: page.native.quantityRecordsText,
+      }),
       fields: Object.keys(page.native.quantityRecords),
     },
     coordinates: "nonphysical-drawing" as const,

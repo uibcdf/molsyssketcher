@@ -26,6 +26,20 @@ export function sameJson(left: unknown, right: unknown): boolean {
   return canonical(left) === canonical(right);
 }
 
+/** Match an opaque provider JSON string to an admitted object without re-encoding it. */
+export function matchesOwnerJsonText(
+  text: unknown,
+  expected: unknown,
+): boolean {
+  if (typeof text !== "string" || text.length > INPUT_LIMITS.maxTextLength)
+    return false;
+  try {
+    return sameJson(snapshotJson(JSON.parse(text)), expected);
+  } catch {
+    return false;
+  }
+}
+
 /** Take an owned immutable JSON snapshot with bounded traversal and text. */
 export function snapshotJson(input: unknown): JsonValue {
   let nodes = 0;

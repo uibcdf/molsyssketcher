@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from devtools._owner_json import owner_json_text
+
 from . import project_interactions
 
 SOURCE = Path(__file__).resolve().parents[3] / "bindingmt/examples/site_interface/source.h5msm"
@@ -201,6 +203,7 @@ def _surface_and_layers(burial, parents, target, frame, state, puw):
                         "field": AREA_FIELD,
                         "unit": AREA_UNIT,
                         "record": native["atomic_loss"],
+                        "recordText": owner_json_text(native["atomic_loss"]),
                     },
                     "scale": {"kind": "linear", "domain": [0, 1]},
                     "legend": LEGEND,
@@ -235,6 +238,7 @@ def _surface_and_layers(burial, parents, target, frame, state, puw):
             "spherePoints": calculation["n_sphere_points"],
             "sides": sides,
             "record": records,
+            "recordText": owner_json_text(records),
         },
     }
 

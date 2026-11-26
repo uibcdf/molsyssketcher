@@ -28,7 +28,7 @@ def test_owner_quantities_and_contact_footprint_remain_distinct(received):
     for frame, item in enumerate(received["cases"]):
         bundle = item["atomLayers"]
         surface = bundle["surface"]
-        reloaded = bmt.BindingInterface(surface["record"], experimental=True)
+        reloaded = bmt.BindingInterface(json.loads(surface["recordText"]), experimental=True)
         assert reloaded.to_dict() == surface["record"]
         probe = reloaded.surface_calculation["probe_radius"]
         quantity = puw.QuantityRecord.from_dict(probe).to_quantity(
@@ -55,7 +55,7 @@ def test_owner_quantities_and_contact_footprint_remain_distinct(received):
             (row,) = layer["layer"]["atoms"]
             assert row["status"] == "present"
             quantity = puw.QuantityRecord.from_dict(
-                layer["layer"]["quantity"]["record"]
+                json.loads(layer["layer"]["quantity"]["recordText"])
             ).to_quantity(field=AREA_FIELD, unit="nm**2", form="pint")
             (value,) = puw.get_value(quantity, to_unit="nm**2")
             assert value == side["areaNm2"] == row["fraction"]
@@ -102,6 +102,7 @@ for (const {document, atomLayers} of cases) {
     s=>s.record.analyses.surface.calculation.numerical.clamped=true,
     s=>s.record.analyses.surface.calculation.participants.region.atomic_loss.digest='different',
     s=>s.result.id='other-native-id',
+    s=>s.recordText='{}',
   ]) {
     const view=structuredClone(snapshot);
     mutate(view.atomLayers.surface);

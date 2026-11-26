@@ -1,0 +1,110 @@
+"""Verify native record seals in actual JSON and SVG downloads from the example receivers."""
+
+import argparse
+import json
+from pathlib import Path
+from xml.etree import ElementTree
+
+import pyunitwizard as puw
+
+from .molsysmt_adapter import verify_quantity_records
+
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def _read(path):
+    if path.suffix == ".svg":
+        return json.loads(ElementTree.parse(path).find(f".//{SVG}metadata").text)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _record(candidate, original, key):
+    assert candidate[key] == original[key]
+    return json.loads(candidate[key])
+
+
+def _quantity(record, field, unit):
+    return puw.QuantityRecord.from_dict(record).to_quantity(field=field, unit=unit, form="pint")
+
+
+def _layer(candidate, original):
+    actual, expected = candidate["quantity"], original["quantity"]
+    record = _record(actual, expected, "recordText")
+    assert record == actual["record"] == expected["record"]
+    unit = {"nm²": "nm**2", "dalton": "dalton"}[expected["unit"]]
+    value = _quantity(record, expected["field"], unit)
+    assert list(puw.get_value(value, to_unit=unit)) == expected["record"]["values"]
+
+
+def _page(artifact, original):
+    original_native = original["page"]["native"]
+    if "document" in artifact:
+        native = artifact["document"]["page"]["native"]
+        records = _record(native, original_native, "quantityRecordsText")
+        assert native["page"] == original_native["page"]
+        assert records == native["quantityRecords"]
+    else:
+        quantities = artifact["inspection"]["quantities"]
+        assert quantities["recordsText"] == original_native["quantityRecordsText"]
+        records = json.loads(quantities["recordsText"])
+        assert records == quantities["records"]
+    verify_quantity_records(original_native["page"], records)
+
+
+def _surface(directory, inputs):
+    from bindingmt import BindingInterface
+
+    original = inputs["cases"][2]
+    for name in ("binding-surface.interactions.json", "zero-area.svg"):
+        artifact = _read(directory / name)
+        exported, expected = artifact["atomLayers"], original["atomLayers"]
+        record = _record(exported["surface"], expected["surface"], "recordText")
+        restored = BindingInterface(record, experimental=True)
+        assert restored.to_dict() == expected["surface"]["record"]
+        assert record == exported["surface"]["record"]
+        for atom_layer, original_layer in zip(exported["layers"], expected["layers"], strict=True):
+            _layer(atom_layer["layer"], original_layer["layer"])
+        _page(artifact, original["document"])
+        print(f"{name}: BindingMT interface, both atom areas and MolSysMT page")
+    for name, mode in [
+        ("nonbonded-standard.svg", "standard"),
+        ("nonbonded-potential.svg", "excluded"),
+        ("nonbonded-potential.interactions.json", "excluded"),
+    ]:
+        _page(_read(directory / name), original["energyDocuments"][mode])
+        print(f"{name}: MolSysMT nonbonded quantity")
+
+
+def _molecular(directory, inputs):
+    original = inputs["molecular"]["atomLayer"]
+    for name in ("scientific-view.json", "complete.svg"):
+        _layer(_read(directory / name)["atomLayer"], original)
+        print(f"{name}: RDKit atomic masses")
+
+
+def _ligand(directory, inputs):
+    original = inputs["cases"][0]["pages"][0]["input"]
+    original_angle = inputs["pharmacophoreHypothesis"]["directionTolerance"]
+    for name in ("1iep-hypothesis.interactions.json", "1iep-hypothesis.svg"):
+        artifact = _read(directory / name)
+        _page(artifact, original)
+        angle = artifact["pharmacophore"]["hypothesis"]["directionTolerance"]
+        record = _record(angle, original_angle, "recordText")
+        assert record == angle["record"] == original_angle["record"]
+        quantity = _quantity(record, "direction_tolerance", "degree")
+        assert puw.get_value(quantity, to_unit="degree") == angle["value"] == 25
+        print(f"{name}: MolSysMT distances and PharmacophoreMT angle")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", choices=["surface", "molecular", "ligand"])
+    parser.add_argument("inputs", type=Path)
+    parser.add_argument("exports", type=Path)
+    opts = parser.parse_args()
+    handler = {"surface": _surface, "molecular": _molecular, "ligand": _ligand}[opts.profile]
+    handler(opts.exports, _read(opts.inputs))
+
+
+if __name__ == "__main__":
+    main()

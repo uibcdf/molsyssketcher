@@ -441,6 +441,7 @@ async function receive({ page, check, output }, send) {
         generation: "1",
       };
       layer.quantity.record = null;
+      delete layer.quantity.recordText;
       layer.atoms = layer.atoms.map(({ atomId, displayId, providerIndex }) => ({
         atomId,
         displayId,

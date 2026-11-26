@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from devtools._owner_json import owner_json_text
+
 from . import project_interactions
 
 SOURCE_DIR = Path(__file__).resolve().parents[3] / "bindingmt/tests/data/vina_torsions"
@@ -336,7 +338,7 @@ def _reference_hypothesis(saved, families, source_digest, phmt, puw):
     native_shapes = [site["shape"] for site in json.loads(text)["interaction_sites"]]
     degrees = PoseEvaluator(restored, direction_tolerance="25 degrees").direction_tolerance
     angle = puw.quantity(degrees, "degree", form="pint")
-    record = puw.QuantityRecord.from_quantity(angle, field="direction_tolerance")
+    record = puw.QuantityRecord.from_quantity(angle, field="direction_tolerance").to_dict()
     return {
         "nativeText": text,
         "sourcePayloadSha256": source_digest,
@@ -350,7 +352,12 @@ def _reference_hypothesis(saved, families, source_digest, phmt, puw):
             }
             for site, native in zip(restored.interaction_sites, native_shapes, strict=True)
         ],
-        "directionTolerance": {"value": degrees, "unit": "degree", "record": record.to_dict()},
+        "directionTolerance": {
+            "value": degrees,
+            "unit": "degree",
+            "record": record,
+            "recordText": owner_json_text(record),
+        },
     }
 
 

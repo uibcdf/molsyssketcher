@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from devtools._owner_json import owner_json_text
 from devtools.molsysmt_adapter import verify_quantity_records
 from devtools.rdkit_adapter import prepare_smiles
 from devtools.rdkit_adapter.atom_mass import prepare_atom_mass_layer
@@ -49,6 +50,7 @@ def inputs():
         page = diagram["page"]
         native = page["native"]
         verify_quantity_records(native["page"], native["quantityRecords"])
+        native["quantityRecordsText"] = owner_json_text(native["quantityRecords"])
         layers = {
             "schemaVersion": 1,
             "kind": "interaction-atom-layers",

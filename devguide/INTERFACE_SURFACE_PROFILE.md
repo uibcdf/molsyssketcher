@@ -63,6 +63,10 @@ only the earlier nested schema rejects a surface file. Open restores the owner
 record, calibration and fresh scene together. The complete figure prints the
 probe, sample count, side totals, unit and original owner identity. The drawing
 uses nonphysical coordinates and the side totals refer to the admitted model.
+Fresh surface files and figures preserve the original JSON texts of the full
+BindingMT record, both atom areas and the contact page. The native reader
+can verify those exact records after export.
+[Snapshot contract](INTERACTION_SNAPSHOT_PROFILE.md#exact-owner-quantity-json)
 
 ## Cross-set nonbonded potential
 

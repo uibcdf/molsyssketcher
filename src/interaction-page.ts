@@ -5,7 +5,7 @@ import {
   prepareSuppliedInteractionDocument,
   sameMolecularContext,
 } from "./documents.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
 import type {
   InteractionDocument,
@@ -93,6 +93,8 @@ export interface InteractionPage {
     readonly page: NativeInteractionPage;
     readonly evaluationScope: JsonValue;
     readonly quantityRecords: Readonly<Record<string, JsonValue>>;
+    /** Exact provider-side JSON of the complete quantity-record map. */
+    readonly quantityRecordsText?: string;
   };
   readonly reader: {
     readonly name: "MolSysMT";
@@ -322,7 +324,13 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
   if (document.parents.length > 8)
     fail("The first interaction page admits at most eight parents.");
   const native = object(root.native);
-  keys(native, ["page", "evaluationScope", "quantityRecords"]);
+  const hasOriginalQuantities = Object.hasOwn(native, "quantityRecordsText");
+  keys(native, [
+    "page",
+    "evaluationScope",
+    "quantityRecords",
+    ...(hasOriginalQuantities ? ["quantityRecordsText"] : []),
+  ]);
   const page = object(native.page);
   keys(page, [
     "schema",
@@ -531,6 +539,11 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
     // Opaque retention only: the Python adapter owns seal/unit handshakes. No
     // browser decoder, unit conversion or independent seal verification is claimed.
   }
+  if (
+    hasOriginalQuantities &&
+    !matchesOwnerJsonText(native.quantityRecordsText, records)
+  )
+    fail("The original JSON must match every retained native quantity column.");
   const binding = object(root.correspondence);
   keys(binding, ["authority", "atoms", "frames"]);
   if (binding.authority !== "caller-declared@1")

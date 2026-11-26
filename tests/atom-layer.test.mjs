@@ -183,6 +183,28 @@ test("prepares an exact owned atom layer with ordered opaque records and explici
   assert.deepEqual(prepareMolecularAtomLayer(missing, document), missing);
 });
 
+test("keeps the original quantity JSON through save and refuses a different record", () => {
+  const atomLayer = overlay();
+  const text = '{ "opaque": [1.0] }';
+  atomLayer.quantity.recordText = text;
+  const raw = {
+    schemaVersion: 1,
+    kind: "molecular-view-snapshot",
+    coordinateSystem: "nonphysical-drawing-units",
+    document,
+    atomLayer,
+    annotations: null,
+  };
+  const restored = prepareMolecularViewSnapshot(
+    JSON.parse(JSON.stringify(raw)),
+  );
+  assert.equal(restored.atomLayer.quantity.recordText, text);
+  atomLayer.quantity.record.opaque[0] = 2;
+  assert.throws(() => prepareMolecularViewSnapshot(raw), {
+    code: "invalid-input",
+  });
+});
+
 test("refuses stale contexts, misbound rows, incomplete coverage and invalid legends or quantity declarations", () => {
   const variants = [
     (input) => {

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "receivedDate": "2026-11-25",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/36",
+  "scope": "Native seal reread after actual browser JSON and complete SVG export for the surface/energy, molecular and ligand/hypothesis source-built profiles",
+  "base": "37b744802b8bd1a15244ce6107faf1e28eb47e8e",
+  "plan": {
+    "advanced": [
+      "P1.5",
+      "P1.7",
+      "P1.8",
+      "P2.4",
+      "P3.3",
+      "I3.4",
+      "I3.5",
+      "I4.3",
+      "I4.4",
+      "P4.2"
+    ],
+    "done": 27,
+    "partial": 31,
+    "todo": 11
+  },
+  "source": {
+    "environment": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "rdkit": "2026.9.2",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "ownerCheckouts": {
+      "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "bindingmt": "3fe543e46477582ad40ba8942e6875485beb1f11",
+      "pharmacophoremt": "1874e5e8620c444ec00a792a40b87a69b50e0971",
+      "pyunitwizard": "d9f7b23e834a8aa07a8443502126753ee3882c1f"
+    },
+    "sourceSha256": {
+      "src/json.ts": "fb1e54564f16ee728e16f354c3080bc56675027531b76a053ffed6fbfabefc47",
+      "src/interaction-page.ts": "56083499bbf450ca5528016d1a67853558ba3e48e63f25fbece1d7cba2bb15ba",
+      "src/interaction-inspection.ts": "101a0387cd3e45e223ed59f8b5cc59aa3f0b1dcfe3037f561f78813239f465d8",
+      "src/documents.ts": "5539af29f38623c4600bcdf3d23da376d4936644e6ab52c3ba5f05686e440090",
+      "src/interaction-atom-layers.ts": "cf07f060fa7f7f2e8d6ef70507287f389ba5d8c614dc088b72dc825b13dab4a6",
+      "src/interaction-hypothesis.ts": "d530d5faead8eec41a85de150ce754a1ef0ddc4db0a39434f30e7deba95d2800",
+      "devtools/_owner_json.py": "7de754e3b08a0bfc55307563119adcd1596882aa7e65f04fa9df5453ebaba438",
+      "devtools/check_owner_exports.py": "6e4f42818066cff5e3083d697b5f74393d9214b63282e85288f449ab06b1401b",
+      "devtools/molsysmt_adapter/projection.py": "07ab36f1d54443226740136d990a0a695c0c405ef9e5fd6951b996ad5a3e0631",
+      "devtools/molsysmt_adapter/interface_surface.py": "95e28709343ffe162cf5e188245a09d72b203dd429c5f0d3ac936832160a46f4",
+      "devtools/rdkit_adapter/atom_mass.py": "3a07581217bf31c0b759d0e4f800c29d1a84645c37b4cb3b0692344a0b1a8cc5",
+      "devtools/molsysmt_adapter/ligand_contacts.py": "0712a6a4895e9a6e6c33b04dfeb7d8ee0a3cb68600227237b4486ad7a2773327"
+    }
+  },
+  "transportFields": {
+    "page": "native.quantityRecordsText",
+    "figurePage": "inspection.quantities.recordsText",
+    "atomLayer": "quantity.recordText",
+    "surface": "surface.recordText",
+    "hypothesisAngle": "directionTolerance.recordText"
+  },
+  "profiles": {
+    "surface": {
+      "inputsSha256": "00e3f74723950ca02dc91423a6be367dce841718a8b09de307f471c65b18502e",
+      "manifestSha256": "9efeeda424ae05b4e9fbb5151eedc991c74631e47d9c2e98792b74a40dfc865d",
+      "publicEntrySha256": "8ea438fb946e5ca037cfc3dd432feb6a56909507ea0a49b1db3c474072c656f4",
+      "hosts": {
+        "chromium": {
+          "checkCount": 19,
+          "checks": {
+            "observed_contact_and_native_surface_are_distinct_and_exact": true,
+            "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+            "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+            "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+            "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+            "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+            "actual_save_retains_complete_surface_record_in_the_file": true,
+            "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+            "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+            "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+            "finite_owner_potential_on_contact_empty_frame_keeps_the_independent_area_view": true,
+            "trusted_potential_card_pick_retains_both_partition_roles_and_energy": true,
+            "frame_replacement_changes_native_partition_model_and_keeps_pinned_surface": true,
+            "standard_potential_figure_preserves_the_signed_pair_total": true,
+            "excluded_pair_retains_a_present_zero_with_distinct_engine_model": true,
+            "complete_energy_figure_prints_model_scope_and_sealed_zero": true,
+            "energy_file_open_restores_pair_and_preserves_the_independent_molecular_view": true,
+            "stale_energy_source_refusal_preserves_accepted_zero_and_its_peer": true,
+            "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true
+          },
+          "host": "158.0.8127.36",
+          "nativeVerifiedExports": {
+            "binding-surface.interactions.json": "682804960b2c356dadd5804339bc6dd0673a2edc56e33185070c8dea023f71d3",
+            "zero-area.svg": "7f812683ca65faf0dd54f0373df607da87679b6c168c0dfa5f3c84d8c3dce58c",
+            "nonbonded-standard.svg": "1c9edf54959d1beaaf2d1f763e51661b7dc9b53adfacb9cc0a3ef58eba5b46cd",
+            "nonbonded-potential.svg": "7a0cd5eb84f92ae89172c652ebe01f88ed47cecafc0af82ee3a79e2897bc132d",
+            "nonbonded-potential.interactions.json": "61d0425b4a5a32cd7e75e649f17da3455dca8f5580cfa02140880cec3d6a0792"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 6425,
+            "sampledPeakProcessFamilyRssKiB": 1206080,
+            "sampledPeakAccountedMemoryKiB": 628698,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 9962503
+          }
+        },
+        "qt": {
+          "checkCount": 25,
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "observed_contact_and_native_surface_are_distinct_and_exact": true,
+            "trusted_atom_pick_exposes_the_exact_area_and_unit_to_accessibility": true,
+            "changing_chemical_state_changes_both_sources_and_preserves_pinned_peer": true,
+            "evaluated_empty_contacts_and_native_zero_area_are_present": true,
+            "stale_positive_surface_is_refused_on_same_atom_and_state_axis": true,
+            "complete_figure_keeps_zero_area_scope_and_owner_evidence": true,
+            "actual_save_retains_complete_surface_record_in_the_file": true,
+            "actual_file_picker_reopens_the_exact_native_zero_and_keeps_peer": true,
+            "mismatched_owner_record_refuses_without_changing_the_reopened_view": true,
+            "explicit_pin_receives_same_prepared_ion_and_zero_atom_layer": true,
+            "finite_owner_potential_on_contact_empty_frame_keeps_the_independent_area_view": true,
+            "trusted_potential_card_pick_retains_both_partition_roles_and_energy": true,
+            "frame_replacement_changes_native_partition_model_and_keeps_pinned_surface": true,
+            "standard_potential_figure_preserves_the_signed_pair_total": true,
+            "excluded_pair_retains_a_present_zero_with_distinct_engine_model": true,
+            "complete_energy_figure_prints_model_scope_and_sealed_zero": true,
+            "energy_file_open_restores_pair_and_preserves_the_independent_molecular_view": true,
+            "stale_energy_source_refusal_preserves_accepted_zero_and_its_peer": true,
+            "disposing_the_diagram_preserves_the_newly_pinned_molecular_view": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "host": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "qtHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+          "nativeVerifiedExports": {
+            "binding-surface.interactions.json": "682804960b2c356dadd5804339bc6dd0673a2edc56e33185070c8dea023f71d3",
+            "zero-area.svg": "743d281d8fc68d1cc77b58b55777239393986b0fdbd421cff84afd0685329714",
+            "nonbonded-standard.svg": "d325ad07f9a15b1f8e9e49b8d6a2c2a881fc7fc3e6ac9030a62b2d7edb1b7a77",
+            "nonbonded-potential.svg": "28d906780975e64f317ba54e9e4792132ec3e5302ced00eecc79aa77ea01754c",
+            "nonbonded-potential.interactions.json": "61d0425b4a5a32cd7e75e649f17da3455dca8f5580cfa02140880cec3d6a0792"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 14262,
+            "sampledPeakProcessFamilyRssKiB": 1029696,
+            "sampledPeakAccountedMemoryKiB": 754036,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 10298280
+          }
+        }
+      }
+    },
+    "molecular": {
+      "inputsSha256": "255eedc27b60e6a09eb260b462f39ff4539ff0a573e482d5b79b803ad9dc9325",
+      "manifestSha256": "06eb6639e28d24614de6eb1c27e4b568333231daf21ef9c7981a39bac53fe7ff",
+      "publicEntrySha256": "8ea438fb946e5ca037cfc3dd432feb6a56909507ea0a49b1db3c474072c656f4",
+      "hosts": {
+        "chromium": {
+          "checkCount": 10,
+          "checks": {
+            "actual_save_control_writes_versioned_file_with_exact_crlf": true,
+            "actual_open_control_restores_source_and_fits_fresh_generation": true,
+            "live_native_science_layers_and_interaction_base": true,
+            "native_record_and_annotations_reopen_in_one_scene_event": true,
+            "trusted_wheel_and_drag_pan_the_reopened_view": true,
+            "trusted_keyboard_fit_preserves_layers_after_resize": true,
+            "full_figure_download_keeps_measured_bounds_and_visible_science": true,
+            "failed_json_scope_and_measured_candidate_preserve_both_views": true,
+            "missing_value_is_visible_and_never_becomes_zero": true,
+            "saved_view_supersedes_late_rdkit_and_keeps_independent_diagram": true
+          },
+          "host": "158.0.8127.36",
+          "nativeVerifiedExports": {
+            "scientific-view.json": "67e75a33da17b1690e905c75f492e55c7e25520aee4c81b6f4964fc69b179540",
+            "complete.svg": "0f9561ad78dbe21ab3d26256853b9e1d9a2ee2171c31e37fa0ea644b805e4aa0"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 7362,
+            "sampledPeakProcessFamilyRssKiB": 1309204,
+            "sampledPeakAccountedMemoryKiB": 630245,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 14,
+            "sampledPeakScratchBytes": 11984238
+          }
+        },
+        "qt": {
+          "checkCount": 16,
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "actual_save_control_writes_versioned_file_with_exact_crlf": true,
+            "actual_open_control_restores_source_and_fits_fresh_generation": true,
+            "live_native_science_layers_and_interaction_base": true,
+            "native_record_and_annotations_reopen_in_one_scene_event": true,
+            "trusted_wheel_and_drag_pan_the_reopened_view": true,
+            "trusted_keyboard_fit_preserves_layers_after_resize": true,
+            "full_figure_download_keeps_measured_bounds_and_visible_science": true,
+            "failed_json_scope_and_measured_candidate_preserve_both_views": true,
+            "missing_value_is_visible_and_never_becomes_zero": true,
+            "saved_view_supersedes_late_rdkit_and_keeps_independent_diagram": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "host": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "qtHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+          "nativeVerifiedExports": {
+            "scientific-view.json": "67e75a33da17b1690e905c75f492e55c7e25520aee4c81b6f4964fc69b179540",
+            "complete.svg": "59026ae51953e893e34fe74ffb2e74b8c53b599a51513d125bd97d26bae069c3"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 14247,
+            "sampledPeakProcessFamilyRssKiB": 1004812,
+            "sampledPeakAccountedMemoryKiB": 727326,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 8,
+            "sampledPeakScratchBytes": 10698880
+          }
+        }
+      }
+    },
+    "ligand": {
+      "inputsSha256": "027e133a1416af31eef543565cdace486ddf63cfa5599e3dbd2001662c9b8b9c",
+      "manifestSha256": "1bd4d07b52b7afe44b435db43c076fc64def290895084c433b6219d78e5acc9b",
+      "publicEntrySha256": "8ea438fb946e5ca037cfc3dd432feb6a56909507ea0a49b1db3c474072c656f4",
+      "hosts": {
+        "chromium": {
+          "checkCount": 30,
+          "checks": {
+            "public_prepared_ligand_and_exact_receptor_summary_only": true,
+            "native_observed_marks_preserve_explicit_hydrogen_and_do_not_intercept_picks": true,
+            "feature_panel_reads_physical_center_direction_and_native_family_coverage": true,
+            "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+            "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+            "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+            "figure_prints_feature_legend_and_preserves_full_owner_payload": true,
+            "snapshot_retains_source_pins_filter_and_quantity_records": true,
+            "rapid_page_buttons_admit_one_adjacent_window": true,
+            "next_page_3_keeps_native_query": true,
+            "next_page_6_keeps_native_query": true,
+            "next_page_9_keeps_native_query": true,
+            "last_page_and_previous_follow_exact_offsets": true,
+            "previous_page_restores_original_native_occurrences": true,
+            "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+            "evaluated_empty_contacts_preserve_observed_features_with_new_exact_page_binding": true,
+            "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+            "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+            "show_all_restores_the_page_without_recalculating_contacts": true,
+            "misbound_feature_file_keeps_current_inventory_and_marks": true,
+            "feature_toggle_clears_inventory_and_marks_without_replacing_the_diagram": true,
+            "reference_hypothesis_display_keeps_the_diagram_and_switches_the_glyph_grammar": true,
+            "hypothesis_donor_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_ring_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_acceptor_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_survives_evaluated_empty_contacts_with_exact_new_page_target": true,
+            "hypothesis_figure_prints_distinct_constraints_and_keeps_original_owner_model": true,
+            "hypothesis_save_and_open_preserve_mode_raw_model_and_separate_molecular_view": true,
+            "hypothesis_source_mismatch_refuses_without_retiring_the_accepted_figure": true,
+            "diagram_disposal_keeps_the_independent_molecular_view": true
+          },
+          "host": "158.0.8127.36",
+          "nativeVerifiedExports": {
+            "1iep-hypothesis.interactions.json": "0e08fbdc3e39ce1855522178d48c6c9a1e20706402ec4ebb7eebe3509cd6eaa8",
+            "1iep-hypothesis.svg": "454606eb95887d4e20fae1aa6c3cf97fc00ee1383d286bb2e6fae04cd915b348"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 11307,
+            "sampledPeakProcessFamilyRssKiB": 1293824,
+            "sampledPeakAccountedMemoryKiB": 656499,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 15052506
+          }
+        },
+        "qt": {
+          "checkCount": 36,
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "public_prepared_ligand_and_exact_receptor_summary_only": true,
+            "native_observed_marks_preserve_explicit_hydrogen_and_do_not_intercept_picks": true,
+            "feature_panel_reads_physical_center_direction_and_native_family_coverage": true,
+            "trusted_pick_reads_exact_receptor_endpoint_and_physical_distance": true,
+            "selected_contact_filters_whole_occurrence_and_preserves_native_scope": true,
+            "complete_svg_prints_cutoff_units_geometric_scope_and_retained_count": true,
+            "figure_prints_feature_legend_and_preserves_full_owner_payload": true,
+            "snapshot_retains_source_pins_filter_and_quantity_records": true,
+            "rapid_page_buttons_admit_one_adjacent_window": true,
+            "next_page_3_keeps_native_query": true,
+            "next_page_6_keeps_native_query": true,
+            "next_page_9_keeps_native_query": true,
+            "last_page_and_previous_follow_exact_offsets": true,
+            "previous_page_restores_original_native_occurrences": true,
+            "evaluated_empty_keeps_the_ligand_and_exposes_its_distinct_cutoff": true,
+            "evaluated_empty_contacts_preserve_observed_features_with_new_exact_page_binding": true,
+            "real_file_picker_reopens_filter_exact_science_and_new_live_generation": true,
+            "misbound_saved_panel_and_wrong_query_leave_accepted_science_alive": true,
+            "show_all_restores_the_page_without_recalculating_contacts": true,
+            "misbound_feature_file_keeps_current_inventory_and_marks": true,
+            "feature_toggle_clears_inventory_and_marks_without_replacing_the_diagram": true,
+            "reference_hypothesis_display_keeps_the_diagram_and_switches_the_glyph_grammar": true,
+            "hypothesis_donor_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_ring_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_acceptor_exposes_the_applicable_positional_and_angular_criteria": true,
+            "hypothesis_survives_evaluated_empty_contacts_with_exact_new_page_target": true,
+            "hypothesis_figure_prints_distinct_constraints_and_keeps_original_owner_model": true,
+            "hypothesis_save_and_open_preserve_mode_raw_model_and_separate_molecular_view": true,
+            "hypothesis_source_mismatch_refuses_without_retiring_the_accepted_figure": true,
+            "diagram_disposal_keeps_the_independent_molecular_view": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "host": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "qtHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+          "nativeVerifiedExports": {
+            "1iep-hypothesis.interactions.json": "0e08fbdc3e39ce1855522178d48c6c9a1e20706402ec4ebb7eebe3509cd6eaa8",
+            "1iep-hypothesis.svg": "22cedc5284960bf61f3e19f850717cc8ee710413684ffe0b287ed8e81b0ea5cb"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 24510,
+            "sampledPeakProcessFamilyRssKiB": 1485720,
+            "sampledPeakAccountedMemoryKiB": 1205181,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 16372498
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "node": {
+      "passed": 29,
+      "failed": 0
+    },
+    "pytestReceptor": {
+      "passed": 34,
+      "failed": 0
+    },
+    "browser": {
+      "chromium": 59,
+      "qt": 77
+    },
+    "nativeVerifiedDownloads": 18,
+    "rdkitDrawingsFromEachHost": {
+      "molecular": 2,
+      "ligand": 9
+    },
+    "priorFilesOpened": [
+      "BindingMT area",
+      "BTS molecular",
+      "1IEP hypothesis"
+    ]
+  },
+  "fullSuite": {
+    "status": "pending operator-confirmed turn",
+    "tracking": "https://git.uibcdf.org/MolI/molsyssketcher/issues/32",
+    "request": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-11642"
+  }
+}

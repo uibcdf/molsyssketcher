@@ -78,6 +78,26 @@ remains readable. The surface envelope binds the original owner record and
 both prepared participants to the same source frame and chemical state.
 [Surface profile](INTERFACE_SURFACE_PROFILE.md)
 
+## Exact owner quantity JSON
+
+New prepared inputs retain the producer-side JSON text beside each displayed
+record. A native page uses `native.quantityRecordsText` for the whole field
+map. An atom layer uses `quantity.recordText`. BindingMT's full surface
+object uses `surface.recordText`, and the hypothesis uses
+`directionTolerance.recordText` for its angular criterion. SVG inspection
+metadata exposes the page text at `inspection.quantities.recordsText`.
+
+These additive fields survive Save, Open and SVG export without numeric
+reserialization. TypeScript checks that the parsed text agrees with the
+supplied object and retains the original string. The Python owner reader
+verifies the seals and units. The surface file and figure retain the full
+BindingMT record and both independent per-atom area records.
+
+Older inputs with object-only records remain readable for display. A prior
+export with altered numeric tokens needs its original provider output for
+native seal verification. All-missing atom layers omit the text.
+[Forgejo #36](https://git.uibcdf.org/MolI/molsyssketcher/issues/36)
+
 ## Atomic replacement and lifetime
 
 A snapshot reopens through the existing one-running/newest-queued `replace`

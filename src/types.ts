@@ -172,6 +172,8 @@ export interface MolecularAtomLayer {
     readonly unit: string;
     /** Opaque owner record. Null only when every depicted atom is missing. */
     readonly record: { readonly [key: string]: JsonValue } | null;
+    /** Exact provider JSON for native reopening, when supplied by the producer. */
+    readonly recordText?: string;
   };
   readonly legend: readonly {
     readonly id: string;
