@@ -271,6 +271,25 @@ and complete reopen, missing-asset handling, reverse selection and independent
 3D dock lifetime. See [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 and [draft PR #150](https://git.uibcdf.org/MolI/sabueso/pulls/150).
 
+## Deposited 1BRS open-fragment receiving — 2026-11-25
+
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)
+supplies exact deposited fragments for Gly A40 and Gly D43. The owner files,
+coordinates and four source covalent boundaries were verified. The exact strict
+MolSysMT conversion refuses the inferred radical representation. The developer
+preview paints four open continuations in Chromium and the Sabueso Qt host,
+retaining each four-atom, three-bond fragment and its declared H counts with
+unassigned stereo. The current public module paints the internal atoms and
+bonds. The preview overlay carries the cut marks separately.
+The owner manifest is sufficient for this bounded schematic rendering.
+[Received SVGs and verification](https://git.uibcdf.org/attachments/b47534a7-b88d-45d1-ba71-4bc43e693da7)
+
+[Forgejo #40](https://git.uibcdf.org/MolI/molsyssketcher/issues/40) tracks the
+public boundary contract and file/figure integration. I5.2 remains partial.
+The deposited fragments have a separate source and index space from the
+historical prepared 1BRS observation control. See the
+[real interface profile](REAL_INTERFACE_PROFILE.md#deposited-1brs-open-fragment-receiving).
+
 ## Peptide interface receiving — 2026-11-25
 
 [Forgejo #39](https://git.uibcdf.org/MolI/molsyssketcher/issues/39) records

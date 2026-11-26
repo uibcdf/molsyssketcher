@@ -12,6 +12,39 @@ identities. Full chemical readiness is owned by
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662). The maintainer
 reiterated calculation ownership during this work; no sibling source was edited.
 
+
+## Deposited 1BRS open-fragment receiving
+
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)
+supplies two independently mapped H5MSM 1.0 fragments from deposited 1BRS
+revision 1.4 and model 1. They are barnase Gly A40 and barstar Gly D43.
+The [owner ZIP](https://git.uibcdf.org/attachments/09973fea-2b1c-489a-91ef-6dc8b5870184)
+matches SHA-256
+`d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7`.
+Every manifest checksum was verified. The native receiver independently
+compared both sets of coordinates to the exact bundled deposited BCIF and
+resolved all four cut bond IDs against its source endpoints.
+
+Each accepted internal drawing retains four heavy atoms, three internal bonds,
+zero formal charges and hydrogen counts 1, 2, 0 and 0. Stereo remains unassigned.
+The exact MolSysMT converter at `befb6695f1841fd083c6d34a2f0999783ec3a409`
+refuses standalone conversion of both open graphs because RDKit perceives
+radicals at the cut endpoints. The drawing experiment uses RDKit for layout
+directions and renders the real internal graph through the public Molecular View.
+A development overlay paints the boundary continuations outside the semantic
+atom and bond inventories. Chrome and Sabueso Qt verified both drawings,
+original atom selection and all four boundary records.
+
+The declared local and external endpoints, order, source bond ID and inferred
+connectivity evidence suffice for these schematic continuations. The public
+boundary mark, inspection, persistence and figure contract are tracked under
+[Forgejo #40](https://git.uibcdf.org/MolI/molsyssketcher/issues/40).
+[Executed two-host SVGs, captures and reproduction scripts](https://git.uibcdf.org/attachments/b47534a7-b88d-45d1-ba71-4bc43e693da7)
+
+The provisional H5MSM control below retains its own 16 observed occurrences and
+axes. The deposited cut fragments carry their own pose and scope. This experiment
+contains no transfer of occurrences between the two carriers.
+
 ## Source-summary contract
 
 `InteractionDiagram` schema **1** keeps its original detailed parent shape.
