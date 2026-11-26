@@ -127,43 +127,56 @@ const interior = (p: Point, r: Rect) =>
   p.x > r.x && p.x < r.x + r.width && p.y > r.y && p.y < r.y + r.height;
 
 /** Private stable priority queue reused by both visual routing searches. */
-export function createRouteQueue() {
-  // Shared by baseline and coordinated searches; stable ties use state identity.
-  const heap: { id: number; cost: number }[] = [];
-  const less = (
-    a: { id: number; cost: number },
-    b: { id: number; cost: number },
-  ) => a.cost < b.cost || (a.cost === b.cost && a.id < b.id);
+export function createRouteQueue(capacity: number) {
+  const heap = new Int32Array(capacity),
+    positions = new Int32Array(capacity).fill(-1),
+    priorities = new Float64Array(capacity);
+  let length = 0;
+  const less = (a: number, b: number) =>
+    priorities[a]! < priorities[b]! ||
+    (priorities[a] === priorities[b] && a < b);
+  const place = (index: number, id: number) => {
+    heap[index] = id;
+    positions[id] = index;
+  };
+  // Each state appears once. A better distance lowers its priority for the
+  // same target; equal priorities are still ordered by state identity.
   const push = (id: number, cost: number) => {
-    const entry = { id, cost };
-    let i = heap.length;
-    heap.push(entry);
-    while (i) {
-      const parent = (i - 1) >> 1;
-      if (!less(entry, heap[parent]!)) break;
-      heap[i] = heap[parent]!;
-      i = parent;
+    let index = positions[id]!;
+    if (index === -1) index = length++;
+    priorities[id] = cost;
+    while (index) {
+      const parent = (index - 1) >> 1;
+      const parentId = heap[parent]!;
+      if (!less(id, parentId)) break;
+      place(index, parentId);
+      index = parent;
     }
-    heap[i] = entry;
+    place(index, id);
   };
   const pop = () => {
     const first = heap[0]!,
-      last = heap.pop()!;
-    if (heap.length) {
-      let i = 0;
-      while (2 * i + 1 < heap.length) {
-        let child = 2 * i + 1;
-        if (child + 1 < heap.length && less(heap[child + 1]!, heap[child]!))
-          child++;
-        if (!less(heap[child]!, last)) break;
-        heap[i] = heap[child]!;
-        i = child;
+      last = heap[--length]!;
+    positions[first] = -1;
+    if (length) {
+      let index = 0;
+      while (2 * index + 1 < length) {
+        let child = 2 * index + 1;
+        if (child + 1 < length && less(heap[child + 1]!, heap[child]!)) child++;
+        const childId = heap[child]!;
+        if (!less(childId, last)) break;
+        place(index, childId);
+        index = child;
       }
-      heap[i] = last;
+      place(index, last);
     }
-    return first.id;
+    return first;
   };
-  return { push, pop, size: () => heap.length };
+  const clear = () => {
+    for (let index = 0; index < length; index++) positions[heap[index]!] = -1;
+    length = 0;
+  };
+  return { push, pop, clear, size: () => length };
 }
 
 /** Shortest rectilinear path on the obstacle-edge grid. Deterministic Manhattan
@@ -204,7 +217,7 @@ export function routeDiagramConnection(
   const distances = new Float64Array(size).fill(Infinity),
     previous = new Int32Array(size).fill(-1),
     closed = new Uint8Array(size);
-  const { push, pop, size: queued } = createRouteQueue();
+  const { push, pop, size: queued } = createRouteQueue(size);
   const clear = (a: Point, b: Point) =>
     !obstacles.some((r) =>
       a.y === b.y
@@ -221,7 +234,6 @@ export function routeDiagramConnection(
   push(source, Math.abs(start.x - end.x) + Math.abs(start.y - end.y));
   while (queued()) {
     const id = pop();
-    if (closed[id]) continue;
     closed[id] = 1;
     if (id === target) break;
     const a = point(id),

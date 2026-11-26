@@ -186,6 +186,27 @@ export function buildInteractionDiagramScene(
   detail: InteractionDiagramPresentation = { collapsedParents: [] },
   display: InteractionDiagramFilter = { occurrenceIndices: null },
 ): InteractionDiagramScene {
+  return buildInteractionSceneWithRouting(
+    input,
+    measure,
+    options,
+    layoutPins,
+    detail,
+    display,
+    routeDiagramConnections,
+  );
+}
+
+/** Internal entry point used with the mounted view's geometry-only cache. */
+export function buildInteractionSceneWithRouting(
+  input: unknown,
+  measure: TextMeasurer,
+  options: SceneOptions,
+  layoutPins: readonly InteractionDiagramPin[],
+  detail: InteractionDiagramPresentation,
+  display: InteractionDiagramFilter,
+  route: typeof routeDiagramConnections,
+): InteractionDiagramScene {
   const settings = snapshotJson(options) as unknown as SceneOptions;
   validateSceneOptions(settings);
   const document = prepareInteractionDiagram(input),
@@ -562,10 +583,7 @@ export function buildInteractionDiagramScene(
     const entry = port ? { x: port.x, y: port.y + 14 } : incidence.anchor;
     return { start: exit, end: entry };
   });
-  const { routes, quality: routeQuality } = routeDiagramConnections(
-    connections,
-    obstacles,
-  );
+  const { routes, quality: routeQuality } = route(connections, obstacles);
   incidences.forEach((incidence, i) => {
     const port = ports.get(i);
     incidences[i] = {

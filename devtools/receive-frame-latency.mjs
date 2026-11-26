@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
@@ -25,18 +25,42 @@ const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
 const samplingIntervalUs = 1000;
 
-function stage(site) {
+function stage(site, interfaceFile) {
   const bts = readJson("examples/data/bts-prepared.json");
   const molecular = readJson("tests/data/rdkit-prepared.json").cases[0];
   const real = readJson("tests/data/real-interface.json").cases[0];
   const dense = readJson("tests/data/interaction-diagrams.json").cases.find(
     ({ id }) => id === "one-water-interface-centered",
   );
+  let next = createSyntheticInteractionExtent(dense.input);
+  if (interfaceFile) {
+    const stats = statSync(interfaceFile);
+    assert.ok(
+      stats.isFile() && stats.size <= 2_000_000,
+      "Use a bounded native interface corpus",
+    );
+    const corpus = JSON.parse(readFileSync(interfaceFile));
+    assert.equal(
+      corpus.declaration?.profile,
+      "barnase-barstar-legacy-covalent-control@1",
+    );
+    assert.equal(
+      corpus.declaration.source.sha256,
+      real.input.page.analysis.generation,
+    );
+    assert.equal(corpus.cases?.length, 4);
+    next = corpus.cases[1].input;
+    const { native, analysis } = next.page;
+    assert.deepEqual(analysis, real.input.page.analysis);
+    assert.equal(native.page.total_count, 16);
+    assert.deepEqual(native.page.occurrence_indices, [4, 5, 6, 7]);
+  }
   const inputs = {
     molecular: { initial: bts.document, next: molecular.document },
     interaction: {
       initial: real.input,
-      next: createSyntheticInteractionExtent(dense.input),
+      next,
+      profile: interfaceFile ? "native-1brs" : "synthetic",
     },
   };
   stageExample(site, {
@@ -108,8 +132,17 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   }
 
   const workloads = [];
-  const { selectedScenarios, selectedOperations, measured, denseProfile } =
-    plan;
+  const {
+    selectedScenarios,
+    selectedOperations,
+    measured,
+    denseProfile,
+    freshLayout,
+  } = plan;
+  const interactionProfile = await page.evaluate(
+    () => frameLatency.interactionProfile ?? "synthetic",
+  );
+  assert.ok(["synthetic", "native-1brs"].includes(interactionProfile));
   const profileClicks = denseProfile === "cpu";
   let profilerEnabled = false;
   let sequence = 0;
@@ -137,6 +170,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           const arm = await page.evaluate((trial) => frameLatency.arm(trial), {
             scenario,
             operation,
+            freshLayout,
             sequence: sequence++,
           });
           const { x, y, readyMs, colors } = arm;
@@ -190,7 +224,10 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
               baselinePixels: ready.hashes,
               updatedPixels: complete.hashes,
               ...(denseProfile && {
-                receivedPathsSha256: await receiveDensePaths(page),
+                receivedPathsSha256: await receiveReplacementPaths(
+                  page,
+                  interactionProfile,
+                ),
               }),
               ...(profiling && {
                 cpuProfile: attributeReplacementSamples(profile),
@@ -215,6 +252,10 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           scope,
           warmups,
           measured,
+          interactionProfile,
+          layoutLifetime: freshLayout
+            ? "fresh-view-per-trial"
+            : "retained-view",
           ...(denseProfile && { denseProfile }),
           ...(profileClicks && { samplingIntervalUs }),
           workloads,
@@ -241,12 +282,17 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   }
 }
 
-async function receiveDensePaths(page) {
+async function receiveReplacementPaths(page, profile) {
   const result = await page.evaluate(() =>
     frameLatency.inspectDenseReplacement(),
   );
-  assert.equal(new Set(result.occurrences).size, 8);
-  assert.equal(result.incidences.length, 48);
+  if (profile === "native-1brs") {
+    assert.deepEqual(result.occurrences, [4, 5, 6, 7]);
+    assert.equal(result.incidences.length, 12);
+  } else {
+    assert.equal(new Set(result.occurrences).size, 8);
+    assert.equal(result.incidences.length, 48);
+  }
   assert.deepEqual(
     result.paths,
     result.incidences.map(({ route }) =>
@@ -263,10 +309,16 @@ const { positionals, values } = parseArgs({
     operations: { type: "string" },
     samples: { type: "string" },
     "dense-profile": { type: "string" },
+    "fresh-layout": { type: "boolean" },
+    "native-interface": { type: "string" },
     lifecycle: { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
+assert.ok(
+  !values["native-interface"] || mode === "stage",
+  "Stage the native input first",
+);
 const only = values.scenario ?? nativeScenario;
 assert.ok(!only || scenarios.includes(only), "Unknown scenario");
 assert.ok(!nativeScenario || !values.scenario, "Supply the scenario once");
@@ -301,13 +353,20 @@ assert.ok(
   !values.lifecycle || (only && !values.operations && !values.samples),
   "Lifecycle receiving requires exactly one scenario and uses fixed cycles",
 );
-const plan = { selectedScenarios, selectedOperations, measured, denseProfile };
+const freshLayout = values["fresh-layout"] || denseProfile === "cpu";
+const plan = {
+  selectedScenarios,
+  selectedOperations,
+  measured,
+  denseProfile,
+  freshLayout,
+};
 const receive = (transport) =>
   values.lifecycle
     ? receiveLifecycle({ ...transport, scenario: only })
     : receiveFrames({ ...transport, plan });
 if (mode === "stage" && site) {
-  stage(site);
+  stage(site, values["native-interface"]);
 } else if (mode === "chromium") {
   await receiveBrowserExample({
     site,
@@ -359,6 +418,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile or --lifecycle",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
   );
 }

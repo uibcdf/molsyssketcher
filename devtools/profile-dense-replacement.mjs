@@ -15,11 +15,10 @@ assert.ok(
 const fixture = readFileSync(
   new URL("../tests/data/interaction-diagrams.json", import.meta.url),
 );
-const input = createSyntheticInteractionExtent(
-  JSON.parse(fixture).cases.find(
-    (entry) => entry.id === "one-water-interface-centered",
-  ).input,
-);
+const initial = JSON.parse(fixture).cases.find(
+  (entry) => entry.id === "one-water-interface-centered",
+).input;
+const input = createSyntheticInteractionExtent(initial);
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const warmupCount = 3;
 const measurementCount = 12;
@@ -27,26 +26,37 @@ const samplingIntervalUs = 1000;
 
 async function receiveBatch(page, cdp) {
   await page.evaluate(
-    async ({ input, warmupCount }) => {
+    async ({ input, initial, warmupCount }) => {
       const mount = document.querySelector("#a");
-      const view = api.createInteractionSvgView(mount, {
-        instanceId: "dense-profile",
-      });
-      window.denseProfile = { input, mount, view };
+      window.denseProfile = {
+        input,
+        mount,
+        async openInitial() {
+          this.view?.dispose();
+          this.view = api.createInteractionSvgView(mount, {
+            instanceId: "dense-profile",
+          });
+          if ((await this.view.replace(initial)).status !== "accepted")
+            throw new Error("Initial interface refused");
+          return this.view;
+        },
+      };
       for (let i = 0; i < warmupCount; i++) {
+        const view = await denseProfile.openInitial();
         if ((await view.replace(input)).status !== "accepted")
           throw new Error("Dense warm-up refused");
         mount.querySelector(":scope > svg").getBoundingClientRect();
       }
     },
-    { input, warmupCount },
+    { input, initial, warmupCount },
   );
   try {
     if (cdp) await cdp.send("Profiler.start");
     const samples = await page.evaluate(async (count) => {
-      const { input, mount, view } = denseProfile;
+      const { input, mount } = denseProfile;
       const samples = [];
       for (let i = 0; i < count; i++) {
+        const view = await denseProfile.openInitial();
         const generation = view.state.accepted.scene.generation;
         const previous = mount.querySelector(":scope > svg");
         const start = performance.now();
@@ -161,6 +171,7 @@ try {
     warmupCount,
     measurementCount,
     samplingIntervalUs,
+    layoutLifetime: "fresh-view-per-trial",
     unprofiledMs: control.samples,
     profiledMs: measured.samples,
     attribution: attributeReplacementSamples(measured.profile),

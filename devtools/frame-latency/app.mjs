@@ -75,10 +75,11 @@ const actions = {
 
 window.frameLatency = {
   completion: null,
-  async arm({ scenario, operation, sequence }) {
+  interactionProfile: inputs.interaction.profile,
+  async arm({ scenario, operation, sequence, freshLayout }) {
     armed = undefined;
     this.completion = null;
-    if (scenario !== currentScenario) {
+    if (freshLayout || scenario !== currentScenario) {
       for (const { view } of active) view.dispose();
       active = mountScenario(scenario);
       currentScenario = scenario;

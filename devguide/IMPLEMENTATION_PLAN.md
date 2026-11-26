@@ -18,6 +18,9 @@ P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
 I3.3 and I3.6 receive native frame comparison and revision-bound history.
 I3.2 receives exact single-frame navigation and awaits the aggregate owner contract.
+Under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23),
+I2.3, I5.4 and P5.2 advance through measured route reuse, matched cold routes
+and a larger owner-native interface window.
 I4.6 is received for declared capped and cyclic peptide partners and historical
 missing-order fallback. The [peptide profile](PEPTIDE_INTERFACE_PROFILE.md)
 and [Forgejo #39](https://git.uibcdf.org/MolI/molsyssketcher/issues/39) record
@@ -93,7 +96,7 @@ P6 is the final production capability.
 | P0.3 | done | Staged plan, decisions, risks and continuation checkpoint recorded and documentation links checked |
 | P0.4 | partial | Published registration, eight canonical guides and TypeScript engineering adoption are received under component #8; original artifact/profile, installed visual/host and resource receiving remain explicit with suite #199 |
 | P0.5 | done | MIT selected by maintainer; Node/npm, TypeScript/Prettier pins, lockfile, ESM/declarations, executable local checks and clean packed-consumer route committed under component #1 |
-| P0.6 | partial | The native peptide matrix adds a capped model, a backbone cycle, historical missing orders and an unassessed chain. Four-ion calibrated XY, other analytical controls and native 1IEP remain received. Full operation matrices and accepted budgets remain pending. |
+| P0.6 | partial | The declared performance matrix receives a real 1BRS four-observation window and the synthetic 48-role extent with retained and fresh layouts. The finite native peptide and earlier analytical controls remain received. Wider matrices and accepted budgets remain pending. |
 | P0.7 | done | Source-backed conceptual review and prepared-depiction/transaction requirements recorded in CONCEPTUAL_REVIEW.md |
 | P0.8 | done | Maintainer's equal-pillar direction, complete interaction contract, separate readiness and integrated work ledger recorded |
 
@@ -112,7 +115,7 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.5 | partial | Exact source axes preserve sealed physical origin, rotation, angle and transformed positions under two unit policies. Native peptide distances keep the exact PyUnitWizard records in both hosts alongside prior quantities. Broader correspondence and quantity support remain pending. |
 | P1.6 | done | RDKit preparation preserves atom/bond bijections, endpoints and assigned stereochemistry across admitted source formats. The 69-atom classified 1IEP input preserves the exact explicit hydrogen axis and native source graph. |
 | P1.7 | partial | Prepared peptide and source-summary bundles open atomically with the native report. Foreign peptide axes and mismatched source atoms refuse while preserving the accepted scene. Production history and consumer receiving remain pending. |
-| P1.8 | partial | Pinned Molecular View remains independent when the peptide interface changes native windows, switches source or reopens a snapshot. Prior frame-linked controls remain received. Broader provider and host composition remain pending. |
+| P1.8 | partial | Combined view lifetime controls retain independent molecular and interaction documents while replacing a four-observation native interface. Prior peptide pinning and frame-linked controls remain received. Broader provider and host composition remain pending. |
 
 Gate: admitted molecular input can enter the depiction path, and referenced
 molecular/analysis contexts can be composed without implicit identity changes.
@@ -161,8 +164,8 @@ with no new detector or competing interactions codec.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I2.1 | done | The ligand-centered profile receives measured fixed chemistry and mapped receptor summaries. The classified 1IEP journey shows explicit-H ligand geometry, donor/H/acceptor glyph paths, two native pages and the stricter evaluated-empty state in both hosts. |
-| I2.2 | partial | The analytical peptide interface receives two fully prepared sides, a historical source-summary side, separate native roles and finite pagination without a central ligand. Broader real protein/peptide interfaces and accepted dense policy remain pending. |
-| I2.3 | partial | Deterministic fixed-fragment lanes, coordinated congestion routes/separate ports, bounded fallback, complete inspection traces, atomic pins and exact-context retention execute; residual crossings, broader stable updates, solver comparison and accepted dense/performance budgets remain pending |
+| I2.2 | partial | The analytical peptide interface receives detailed and source-summary sides. The native 1BRS profile exercises four observations and twelve ordered roles per window with exact participant maps. Broader chemical readiness and dense acceptance remain pending. |
+| I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve the measured routes, diagnostics and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. Residual crossings, wider solver comparison and accepted dense budgets remain pending. |
 | I2.4 | done | Distinct measured labels and SVG symbols preserve ordered roles, magnitudes and units. The classified 1IEP figure and inspector print native Baker–Hubbard distances, angles and the declared connectivity premise. Spoken and human review remain open. |
 | I2.5 | partial | Peptide summaries retain named source groups, stored cap flags and explicit missing bond orders. The independent prepared partner and the earlier ligand feature/constraint scopes remain available. Broader chemical fragment and dense-interface acceptance remain pending. |
 | I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
@@ -207,7 +210,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | partial | MolSysMT receives five native Baker–Hubbard observations from the exact prepared 1IEP input, with three ligand donors, two ligand acceptors, both native cutoffs and independently checked coordinate geometry. Broader chemical coverage and independent scientific review remain pending. |
 | I5.2 | partial | Eight owner-native 1BRS pages retain the provisional source-only declaration. The separate analytical peptide example exercises two chemically prepared sides and a historical unprepared side. Chemical readiness for 1BRS, broader interfaces and scientific/researcher acceptance remain pending under provider #662. |
 | I5.3 | partial | The linked development journey receives actual 3D source-group picks, exact reverse roles, ambiguity, owner camera focus and retirement after a frame change initiated by the viewer. The Card/Deck prototype retains forward receiving. Owner adoption and chemistry-ready references remain pending |
-| I5.4 | partial | Chromium measures the real source-summary page and synthetic eight-observation/48-role layout. Shared refinement scoring and direct neighbor traversal preserve exact legacy paths and diagnostics in the finite controls. Separate MolSysMT calculation timing receives the native fixture. Qt CPU sampling attributes most identified dense replacement work to routing with matched paths and captures. Native query/source residency, dense scientific coverage and accepted budgets remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS four-observation window and the eight-observation synthetic extent. Fresh and retained layout trials report commit/capture latency with exact routes, roles and captured pixels. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
 | I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,
@@ -232,7 +235,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose keyboard focus in Chromium. Qt receives molecular inspection, trusted keyboard fit and status feedback for Open. Complete molecular SVG exposes title and description, including its visible unit and missing legend. Spoken screen-reader and human receiving remain under [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22). |
-| P5.2 | partial | Molecular, interaction and combined controls measure trusted click through the first captured changed compositor frame and sample renderer heap/DOM counters after repeated view disposal. A further Qt control shows between-launch dense replacement variation beyond the proposed p95. A defined load profile, accepted budgets, physical-display and longer native/host memory receiving remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| P5.2 | partial | Retained and cold layout controls quantify the dense replacement cost in Chromium and Qt, and combined native-plus-molecular controls exercise repeated lifecycle. Wider load and lifetime profiles, budget acceptance and physical-display measurements remain pending under Forgejo #23. |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 

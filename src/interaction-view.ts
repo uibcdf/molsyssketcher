@@ -6,7 +6,7 @@ import type { InteractionDiagram } from "./interaction-diagram.js";
 import type { DocumentController, ReplacementResult } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
 import {
-  buildInteractionDiagramScene,
+  buildInteractionSceneWithRouting,
   hitTestInteractionDiagramScene,
   inspectDiagramTarget,
 } from "./interaction-scene.js";
@@ -38,6 +38,7 @@ import type { Theme } from "./scene.js";
 import { snapshotJson } from "./json.js";
 import { sameDiagramLayoutContext } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
+import { createDiagramRouteCache } from "./interaction-routing.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramFilter } from "./interaction-filter.js";
@@ -95,6 +96,7 @@ export class InteractionSvgView {
   readonly #options: InteractionSvgViewOptions;
   readonly #measurer: BrowserTextMeasurer;
   readonly #controller: DocumentController<InteractionDiagram>;
+  readonly #routes = createDiagramRouteCache();
   readonly #listeners = new Set<
     (pick: InteractionDiagramPick | null) => void
   >();
@@ -157,7 +159,7 @@ export class InteractionSvgView {
             ? prepareInteractionDiagramSnapshot(input)
             : null;
         const document = saved?.document ?? prepareInteractionDiagram(input);
-        const scene = buildInteractionDiagramScene(
+        const scene = buildInteractionSceneWithRouting(
           document,
           this.#measurer.measure,
           { ...this.#options, generation: ++this.#sceneGeneration },
@@ -181,6 +183,7 @@ export class InteractionSvgView {
                 sameDiagramLayoutContext(this.#accepted.document, document)
               ? this.#accepted.scene.filter
               : { occurrenceIndices: null },
+          this.#routes.route,
         );
         const svg = renderInteractionDiagramSvg(
           scene,
@@ -509,13 +512,14 @@ export class InteractionSvgView {
     filter: InteractionDiagramFilter,
   ): AcceptedInteractionView {
     const current = this.#requireCurrent(expectedSceneGeneration);
-    const scene = buildInteractionDiagramScene(
+    const scene = buildInteractionSceneWithRouting(
       current.document,
       this.#measurer.measure,
       { ...this.#options, generation: ++this.#sceneGeneration },
       pins,
       presentation,
       filter,
+      this.#routes.route,
     );
     const svg = renderInteractionDiagramSvg(
       scene,
@@ -671,6 +675,7 @@ export class InteractionSvgView {
     });
   }
   #releaseDrawing(): void {
+    this.#routes.clear();
     const svg = this.#svg;
     this.#navigation?.dispose();
     this.#navigation = null;

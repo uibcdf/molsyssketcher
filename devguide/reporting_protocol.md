@@ -90,6 +90,14 @@ The source control uses `devtools/molsysmt_adapter/tests/test_investigation.py`
 through pytest-receptor. The shared Chromium and Qt receiver exercises the
 two mounted panes and explicit revision events. [Investigation profile](INTERACTION_INVESTIGATION_PROFILE.md)
 
+The routing latency selector stages a synthetic extent by default and accepts
+the exact native 1BRS four-observation fixture through `--native-interface`.
+Invoke `devtools/receive-frame-latency.mjs` with `--fresh-layout` to measure
+cold routing. CPU attribution also uses fresh layouts. Retained-view controls
+exercise route reuse, while the existing browser selectors cover atomic
+replacement, geometry changes and independent lifetime.
+[Route comparison](TESTS_AND_VALIDATION.md#route-planning-and-layout-reuse)
+
 For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
 and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
 pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver

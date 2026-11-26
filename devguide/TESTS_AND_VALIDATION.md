@@ -344,6 +344,81 @@ remain separate acceptance work.
 [Comparison receipt](evidence/route_search_allocations_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Route planning and layout reuse
+
+The coordinated solver indexes every open state once in a stable priority
+queue. Lowering the priority does not add an obsolete queue entry.
+Consecutive searches share private workspace arrays and precompute the
+horizontal and vertical Manhattan terms for each target. Grid occupancy
+visits just the segment's overlapping steps and neighboring tracks.
+Pair scoring receives the same ordered terms using measured segment ranges.
+Equal priorities keep state-ID ordering and the original arithmetic order.
+The existing route version and work limits apply.
+
+A mounted Interaction View retains two most recently used routing geometries.
+A geometry key contains ordered endpoints and obstacle rectangles after text
+measurement. Revisiting one key reuses only paths and quality metrics.
+Documents, selection, native roles, scene generations and SVG roots are
+constructed for each view update. Invalidation and disposal release both
+entries. The standalone scene builder computes routes from scratch.
+
+The comparison exercises repeated replacement in the same view and cold
+replacement into a freshly mounted view showing the same initial document.
+The click-through-captured-frame harness measures a trusted input event, its
+DOM commit and the first changed SVG capture. It validates the semantic route
+and diagnostic digest and the actual captured pixels for each trial position.
+Both builds run the same staged harness and inputs under one-CPU and
+1,500 MiB process scopes. The fresh-view control exercises the solver for each
+measured click. CPU profiling enables this control automatically.
+
+In the native profile, MolSysMT regenerates the 16 Baker–Hubbard observations
+from the checksum-bound 1BRS provisional covalent control. Native page size
+four exercises a larger valid window with 12 donor/hydrogen/acceptor roles.
+It uses declared source summaries and retains the original unavailable
+chemical detail. The 48-role synthetic case still measures the finite
+presentation boundary. The package and public acceptance gates remain open.
+
+| Host and layout | Samples per build | Baseline median | Candidate median | Baseline p95 | Candidate p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qt retained synthetic | 16 | 249.2 ms | 114.8 ms | 366.3 ms | 223.4 ms |
+| Chromium retained synthetic | 16 | 188.0 ms | 43.4 ms | 313.4 ms | 97.7 ms |
+| Qt fresh synthetic | 8 | 282.1 ms | 215.7 ms | 358.5 ms | 309.2 ms |
+| Chromium fresh synthetic | 16 | 177.2 ms | 166.6 ms | 276.5 ms | 303.1 ms |
+| Qt retained 1BRS | 8 | 159.2 ms | 124.6 ms | 276.2 ms | 207.6 ms |
+| Chromium retained 1BRS | 8 | 96.7 ms | 67.8 ms | 159.7 ms | 157.0 ms |
+
+These intervals include capture and scheduling. In the small Qt CPU pair
+(five replacements per build), median attributed total routing fell from
+194.5 to 148.0 ms and scoring from 46.4 to 24.3 ms. The search median rose
+from 89.9 to 102.4 ms. The Chromium cold tail also increased. The earlier
+numerical ceilings remain provisional. Qt and Chromium each received 24
+combined view lifetimes with stable post-collection document, DOM and listener
+counts. Used JavaScript heap rose by 237 KiB in Qt and 202 KiB in Chromium
+over these finite runs.
+
+Use the pinned tools, the active development environment and a task-owned
+scratch directory. The receiver uses the same arguments against both builds
+for a given input profile.
+
+```bash
+npm run build
+node devtools/receive-frame-latency.mjs stage "$route_work/site"
+python -m devtools.molsysmt_adapter.complex_corpus --page-size 4 \
+  --output "$route_work/1brs.json" --timings-output "$route_work/1brs-times.json"
+node devtools/receive-frame-latency.mjs stage "$route_work/native-site" \
+  --native-interface "$route_work/1brs.json"
+node devtools/receive-frame-latency.mjs chromium "$route_work/site" \
+  "$route_work/chromium-fresh" --scenario interaction --operations replace \
+  --samples 8 --dense-profile control --fresh-layout
+PYTHONPATH="$sabueso_checkout" node devtools/receive-frame-latency.mjs qt \
+  "$route_work/native-site" "$route_work/qt-native" "$sabueso_checkout" \
+  --scenario interaction --operations replace --samples 8 --dense-profile control
+```
+
+The [comparison receipt](evidence/routing_reuse_20261125.json) records timings,
+captured pixel and route digests, the 1BRS run, and combined-view lifetime
+controls. [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Captured-frame latency in Chromium and Qt
 
 The [frame receiver](../devtools/receive-frame-latency.mjs) stages the same

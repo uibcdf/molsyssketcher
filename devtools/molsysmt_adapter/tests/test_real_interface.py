@@ -12,13 +12,15 @@ from devtools.molsysmt_adapter.diagram_corpus import OUTPUT as DIAGRAMS
 from devtools.molsysmt_adapter.projection import verify_quantity_records
 
 
+@pytest.mark.parametrize("page_size", (2, 4))
 def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_matches_native_geometry(
     tmp_path,
+    page_size,
 ):
-    fresh = generate()
+    fresh = generate(page_size=page_size)
     stored = json.loads(OUTPUT.read_text())
     assert fresh["declaration"] == stored["declaration"]
-    assert len(fresh["cases"]) == 8
+    assert len(fresh["cases"]) == 16 // page_size
     received = []
     for c in fresh["cases"]:
         page = c["input"]["page"]["native"]
@@ -26,7 +28,9 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
         native = page["page"]
         assert native["total_count"] == 16
         assert native["offset"] == len(received)
-        assert native["occurrence_indices"] == list(range(native["offset"], native["offset"] + 2))
+        assert native["occurrence_indices"] == list(
+            range(native["offset"], native["offset"] + page_size)
+        )
         received.extend(native["occurrence_indices"])
         assert native["next_offset"] == (len(received) if len(received) < 16 else None)
         record = puw.QuantityRecord.from_dict(c["reference"]["participantCoordinates"])
@@ -34,7 +38,7 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
             record.to_quantity(field="participant_coordinates", unit="nm", form="pint"),
             to_unit="nm",
         )[0]
-        coords = xyz.reshape(2, 3, 3)
+        coords = xyz.reshape(page_size, 3, 3)
         donor, hydrogen, acceptor = coords[:, 0, :], coords[:, 1, :], coords[:, 2, :]
 
         def angle(a, b):
@@ -75,7 +79,7 @@ import fs from 'node:fs';import assert from 'node:assert/strict';
 import {buildInteractionDiagramScene,inspectInteractionDiagram,prepareInteractionDiagramSnapshot} from './dist/index.js';
 for(const c of JSON.parse(fs.readFileSync(process.argv[1])).cases){
  const s=buildInteractionDiagramScene(c.input,(t,z)=>({x:0,y:-z,width:t.length*z*.5,height:z}),{instanceId:'fresh-real-interface',generation:1});
- assert.deepEqual(s.document,c.input);assert.equal(s.incidences.length,6);assert.ok(s.fragments.every(f=>f.scene===null));
+ assert.deepEqual(s.document,c.input);assert.equal(s.incidences.length,3*c.input.page.native.page.limit);assert.ok(s.fragments.every(f=>f.scene===null));
  const info=inspectInteractionDiagram(s);assert.equal(info.partial,true);assert.equal(info.pagination.total,16);
  assert.deepEqual(info.quantities.records,c.input.page.native.quantityRecords);
  const saved=prepareInteractionDiagramSnapshot({schemaVersion:3,kind:'interaction-diagram-snapshot',coordinateSystem:'nonphysical-drawing-units',routingAlgorithm:s.routing.algorithm,document:s.document,pins:s.pins,presentation:s.presentation,filter:s.filter});

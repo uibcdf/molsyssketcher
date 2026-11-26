@@ -20,11 +20,13 @@ EXPECTED_SOURCE_SHA256 = "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/real-interface.json"
 
 
-def generate(source=None, *, timings=None):
+def generate(source=None, *, timings=None, page_size=2):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
 
+    if page_size not in (2, 4):
+        raise ValueError("Use the admitted two- or four-observation interface windows.")
     source = (
         Path(source)
         if source is not None
@@ -128,7 +130,7 @@ def generate(source=None, *, timings=None):
     offset = 0
     while offset is not None:
         previous_offset = offset
-        raw = query.to_page(offset=offset, limit=2)
+        raw = query.to_page(offset=offset, limit=page_size)
         offset = raw["next_offset"]
         assert offset is None or previous_offset < offset < query.n_interactions
         participating = sorted({int(atom_groups[int(i)]) for i in raw["participant_atoms"]})
@@ -200,7 +202,7 @@ def generate(source=None, *, timings=None):
             "analysis": result_ref,
             "structureIndex": 0,
             "offset": previous_offset,
-            "limit": 2,
+            "limit": page_size,
             "correspondence": {
                 "authority": "caller-declared@1",
                 "atoms": bindings,
@@ -263,12 +265,13 @@ def main():
     parser.add_argument("--source", type=Path)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--timings-output", type=Path)
+    parser.add_argument("--page-size", type=int, choices=(2, 4), default=2)
     args = parser.parse_args()
     if args.timings_output and args.timings_output.resolve() == args.output.resolve():
         parser.error("The fixture and timings require distinct outputs.")
     timings = {} if args.timings_output else None
     started = perf_counter_ns()
-    data = generate(args.source, timings=timings)
+    data = generate(args.source, timings=timings, page_size=args.page_size)
     generation_ms = (perf_counter_ns() - started) / 1e6
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n")

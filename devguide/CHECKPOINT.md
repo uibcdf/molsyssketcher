@@ -202,6 +202,56 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Routing and dense replacement receiving — 2026-11-25
+
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) records a
+new batch of evidence for twenty plan steps. The view reuses routing geometry
+for a revisited layout and builds fresh source, scene and selection state.
+The cold solver keeps the existing path and diagnostics contract.
+See the [route profile](TESTS_AND_VALIDATION.md#route-planning-and-layout-reuse)
+and [timing and lifecycle receipt](evidence/routing_reuse_20261125.json).
+
+| Step | Evidence received |
+| --- | --- |
+| P0.6 | The rendering matrix covers retained and cold views, the synthetic 48-role extent, and a native 1BRS page with 12 ordered roles. |
+| P1.4 | Burst and superseded replacement still commit the newest accepted intent. |
+| P1.5 | Python verifies all five sealed distance and angle columns on both native page sizes. |
+| P1.7 | Pins and filtering retire their old geometry when inputs change. Failed or conflicting replacements keep the accepted scene. |
+| P1.8 | Both host receivers repeatedly replace and dispose independent molecular and interaction views together. |
+| P2.4 | The companion Molecular View exercises prepared BTS, molecular replacement and disposal in both combined hosts. |
+| I1.1 | The wider native page keeps the exact 1BRS input hash, paired proteins and provisional stored-connectivity declaration. |
+| I1.2 | MolSysMT regenerates all 16 observations. An independent geometry check receives every donor, H and acceptor tuple and measurement. |
+| I1.4 | The same 16 occurrence indices traverse either eight two-observation pages or four four-observation pages. |
+| I1.5 | Reusing geometry for a different document still publishes a fresh document and scene generation. |
+| I1.6 | Both hosts retain exact ordered native identities and roles in the measured route digests. |
+| I2.2 | The expanded 1BRS page fits seven exact source-summary panels, 109 mapped atoms and 12 roles. |
+| I2.3 | The indexed heap, bounded occupancy and ordered scoring reproduce the routes, quality and fallback of the exact baseline. |
+| I2.6 | Keyboard focus, selection retirement, filtering and the eight-window native navigation path receive targeted browser controls. |
+| I3.4 | Reopening a snapshot restores its exact composition and original routes after a changed pin layout. |
+| I3.5 | Complete SVG retains native scope, all routed roles and the accepted geometry diagnostics. |
+| I5.4 | Native and synthetic frame timings retain host and input identities, painted paths and role digests. |
+| P4.1 | Chromium receives the matched retained/cold/native captures and combined lifecycle. |
+| P4.2 | Sabueso Qt receives the same profiles, including a cold CPU attribution pair. |
+| P5.2 | Per-launch timing samples retain input-to-commit and input-to-capture intervals plus renderer lifetime counters. |
+
+The matched baseline is `34cf234dbcf40b63b73c4f304380f46dd384dd3e`.
+There were 154 trusted captures across the comparisons, with exact per-position
+route, diagnostic and pixel digests within each host/profile. Median repeated
+synthetic replacement fell from 249.2 to 114.8 ms in Qt and from 188.0 to
+43.4 ms in Chromium. The fresh-layout Chromium p95 rose from 276.5 to 303.1 ms.
+The same comparison verifies 19 complete scenes and 166 seeded grids across
+922 route requests. Selected guards passed 27 Node tests, seven native
+pytest-receptor tests and eight Chromium regressions. A separate Chromium CDP
+profile received 12 cold dense replacements with verified SVG and native roles.
+Two combined lifecycle receivers pass 24 cycles each.
+
+I2.3, I5.4 and P5.2 remain partial. Numerical budget acceptance,
+physical-display timing and wider load and interface coverage remain pending.
+The actual 1BRS chemical detail still awaits
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+Complete candidate and package checks await operator confirmation in
+[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
+
 ## Peptide interface receiving — 2026-11-25
 
 [Forgejo #39](https://git.uibcdf.org/MolI/molsyssketcher/issues/39) records

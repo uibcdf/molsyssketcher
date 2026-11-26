@@ -1,0 +1,3049 @@
+{
+  "schemaVersion": 1,
+  "scope": "Matched repeated and fresh interaction replacement, owner-native 1BRS windows, and bounded companion lifetime",
+  "baselineCommit": "34cf234dbcf40b63b73c4f304380f46dd384dd3e",
+  "candidateSources": {
+    "src/interaction-layout.ts": "f6771882d8fb5a835a3c1341fbd7c553d6ec0c2e52efde34f35a451fbaf62015",
+    "src/interaction-routing.ts": "9bccc32f90fcca6b1b07702064f0c787ea842b4d38e0e37d7971a95ba9b5ba87",
+    "src/interaction-scene.ts": "ea42bb128c63fe593a6e605acc96652f55717dfbcd1b2cca4d79efaa6c35cb0d",
+    "src/interaction-view.ts": "3debcadfc4c58e819bdaa8e4baefe32d87edbc6b7ff677a0bf4c163abb6441b1",
+    "devtools/frame-latency/app.mjs": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655",
+    "devtools/receive-frame-latency.mjs": "e45510a2300466f3f4f4df6355a0cb0971b4fb7f95956ffce387e8504e888968",
+    "devtools/profile-dense-replacement.mjs": "9974fb06caa10b6e33500b263397e5207d46698fc572f51453ad4ec7f96e250c",
+    "devtools/molsysmt_adapter/complex_corpus.py": "821a88a1e78a523ca5ac7ca3bec06596dd602006e80b55a35b2629f3b15b8927"
+  },
+  "runtime": {
+    "node": "24.22.1",
+    "chromium": "158.0.8127.36",
+    "qt": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "sabuesoCommit": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+    "userUnit": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1200,
+      "memoryMaxMiB": 1500,
+      "maxTasks": 128,
+      "runtimeMaxSeconds": 75
+    }
+  },
+  "stagedSites": {
+    "reference": {
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "harness": [
+        {
+          "path": "app.mjs",
+          "sha256": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655"
+        },
+        {
+          "path": "index.html",
+          "sha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861"
+        },
+        {
+          "path": "inputs.json",
+          "sha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee"
+        },
+        {
+          "path": "server.mjs",
+          "sha256": "bc303c5fe54a98505eead7fd8d22e6c1794151d95488323ff18fced21bd7dd22"
+        }
+      ]
+    },
+    "final": {
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "harness": [
+        {
+          "path": "app.mjs",
+          "sha256": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655"
+        },
+        {
+          "path": "index.html",
+          "sha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861"
+        },
+        {
+          "path": "inputs.json",
+          "sha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee"
+        },
+        {
+          "path": "server.mjs",
+          "sha256": "bc303c5fe54a98505eead7fd8d22e6c1794151d95488323ff18fced21bd7dd22"
+        }
+      ]
+    },
+    "reference-native": {
+      "manifestSha256": "d1ed2625f208287d1660f4b400a685a831907373173fad33e0453764f8e67f3a",
+      "harness": [
+        {
+          "path": "app.mjs",
+          "sha256": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655"
+        },
+        {
+          "path": "index.html",
+          "sha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861"
+        },
+        {
+          "path": "inputs.json",
+          "sha256": "6efb03ab8a5c34955ab5f9af5ebde41d0cf8186562b220fe766718e391f15369"
+        },
+        {
+          "path": "server.mjs",
+          "sha256": "bc303c5fe54a98505eead7fd8d22e6c1794151d95488323ff18fced21bd7dd22"
+        }
+      ]
+    },
+    "native": {
+      "manifestSha256": "b21b2a7e297f5a5bef0c69f37c85e916c6a33aa5541a63ed1d6c26940074607e",
+      "harness": [
+        {
+          "path": "app.mjs",
+          "sha256": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655"
+        },
+        {
+          "path": "index.html",
+          "sha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861"
+        },
+        {
+          "path": "inputs.json",
+          "sha256": "6efb03ab8a5c34955ab5f9af5ebde41d0cf8186562b220fe766718e391f15369"
+        },
+        {
+          "path": "server.mjs",
+          "sha256": "bc303c5fe54a98505eead7fd8d22e6c1794151d95488323ff18fced21bd7dd22"
+        }
+      ]
+    }
+  },
+  "nativeProjection": {
+    "nativeCalculationMs": 134.874396,
+    "generationMs": 2083.159561,
+    "producer": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06"
+    },
+    "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "observations": 16,
+    "pages": 4,
+    "corpusSha256": "d319f4b32514a0d72eff3c19c3a84a1757cb83ceee8f503f78c0c3f9746ae949"
+  },
+  "launches": [
+    {
+      "label": "qt-repeat-base-a",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 312.39990234375,
+          "inputToFrameMs": 366.307861328125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a"
+        },
+        {
+          "inputToCommitMs": 141.39990234375,
+          "inputToFrameMs": 170.31396484375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55"
+        },
+        {
+          "inputToCommitMs": 232.900146484375,
+          "inputToFrameMs": 265.295166015625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6"
+        },
+        {
+          "inputToCommitMs": 198.5,
+          "inputToFrameMs": 228.2958984375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850"
+        },
+        {
+          "inputToCommitMs": 133.10009765625,
+          "inputToFrameMs": 207.8359375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188"
+        },
+        {
+          "inputToCommitMs": 201.300048828125,
+          "inputToFrameMs": 232.908935546875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e"
+        },
+        {
+          "inputToCommitMs": 217.300048828125,
+          "inputToFrameMs": 252.68408203125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f"
+        },
+        {
+          "inputToCommitMs": 279,
+          "inputToFrameMs": 310.06787109375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 15559,
+        "sampledPeakProcessFamilyRssKiB": 1363400,
+        "sampledPeakAccountedMemoryKiB": 1084775,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11753471
+      }
+    },
+    {
+      "label": "qt-repeat-new-a",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 67.89990234375,
+          "inputToFrameMs": 108.755859375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a"
+        },
+        {
+          "inputToCommitMs": 64,
+          "inputToFrameMs": 109.48193359375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55"
+        },
+        {
+          "inputToCommitMs": 90.89990234375,
+          "inputToFrameMs": 118.94287109375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6"
+        },
+        {
+          "inputToCommitMs": 70.10009765625,
+          "inputToFrameMs": 114.955078125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850"
+        },
+        {
+          "inputToCommitMs": 125.699951171875,
+          "inputToFrameMs": 223.355712890625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188"
+        },
+        {
+          "inputToCommitMs": 35.10009765625,
+          "inputToFrameMs": 63.805908203125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e"
+        },
+        {
+          "inputToCommitMs": 162.7001953125,
+          "inputToFrameMs": 202.02197265625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f"
+        },
+        {
+          "inputToCommitMs": 74.60009765625,
+          "inputToFrameMs": 110.656982421875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 14204,
+        "sampledPeakProcessFamilyRssKiB": 1196488,
+        "sampledPeakAccountedMemoryKiB": 919483,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11761841
+      }
+    },
+    {
+      "label": "qt-repeat-new-b",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 33.400146484375,
+          "inputToFrameMs": 62.6982421875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a"
+        },
+        {
+          "inputToCommitMs": 91.699951171875,
+          "inputToFrameMs": 121.763916015625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55"
+        },
+        {
+          "inputToCommitMs": 33.800048828125,
+          "inputToFrameMs": 62.748046875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6"
+        },
+        {
+          "inputToCommitMs": 123.89990234375,
+          "inputToFrameMs": 222.971923828125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850"
+        },
+        {
+          "inputToCommitMs": 70.2001953125,
+          "inputToFrameMs": 114.7041015625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188"
+        },
+        {
+          "inputToCommitMs": 37.5,
+          "inputToFrameMs": 114.925048828125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e"
+        },
+        {
+          "inputToCommitMs": 67.199951171875,
+          "inputToFrameMs": 100.923828125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f"
+        },
+        {
+          "inputToCommitMs": 66.800048828125,
+          "inputToFrameMs": 167.7060546875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 14288,
+        "sampledPeakProcessFamilyRssKiB": 1233300,
+        "sampledPeakAccountedMemoryKiB": 953541,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11772381
+      }
+    },
+    {
+      "label": "qt-repeat-base-b",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 148.099853515625,
+          "inputToFrameMs": 181.298583984375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "3e332679c2749f0ae9ec52d497ffed874223dd17d16797ff903415e68726e31a"
+        },
+        {
+          "inputToCommitMs": 208.800048828125,
+          "inputToFrameMs": 245.6328125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "86082de36ad26f01a32a4f1d605a3ef7c40ed88a725a3653f815ca99f3068e55"
+        },
+        {
+          "inputToCommitMs": 281.10009765625,
+          "inputToFrameMs": 315.66796875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "81e70cc3dada74f8c8d7ee61e7e46dc1caa349a62e5839a66d05cbad822e02d6"
+        },
+        {
+          "inputToCommitMs": 198.89990234375,
+          "inputToFrameMs": 278.60498046875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "799cfaca5a4e4b5760a9a77276c32f4f522a672e23d4a1e7b11b13d635a51850"
+        },
+        {
+          "inputToCommitMs": 139.199951171875,
+          "inputToFrameMs": 170.78076171875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "0a154a249b8ca63eaaa9a231b209a9851a542c42c2d67621e0348a85841b7188"
+        },
+        {
+          "inputToCommitMs": 286.60009765625,
+          "inputToFrameMs": 320.451904296875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "bea028d44cf2344447acc822b11baef5856442d5ffa52c9a068986aec5b6c45e"
+        },
+        {
+          "inputToCommitMs": 266.199951171875,
+          "inputToFrameMs": 296.255859375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "315596bb400ebe017acbf6c5978c023292efe6e577e70f4250e2dce07c56a66f"
+        },
+        {
+          "inputToCommitMs": 174.10009765625,
+          "inputToFrameMs": 206.2109375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "f986bd10ee2f78f28ed31a21301e58e9e15a20672aec0342cbcf811940616a83"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 15990,
+        "sampledPeakProcessFamilyRssKiB": 1379884,
+        "sampledPeakAccountedMemoryKiB": 1098057,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11780763
+      }
+    },
+    {
+      "label": "chromium-repeat-new-a",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 23.5,
+          "inputToFrameMs": 38.945068359375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "71b1b30f05cd1f5269c9c27a3c237969589d2042dba7ecb460e6e8572859cd11"
+        },
+        {
+          "inputToCommitMs": 28,
+          "inputToFrameMs": 74.9931640625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "751ab872cef21ee94deea018375b8e737e44723d52b621147d0c52979d6c2dc3"
+        },
+        {
+          "inputToCommitMs": 25.199951171875,
+          "inputToFrameMs": 47.61328125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "56c50af22266509966c562c4e4075533ff3fc50812a4c2de3a9a426bb1efc2c8"
+        },
+        {
+          "inputToCommitMs": 21.5,
+          "inputToFrameMs": 39.79296875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "baed66b086611eeba7a834e5c2a46e42221a7e978dd2cdd852baf0270dbc7b07"
+        },
+        {
+          "inputToCommitMs": 28.89990234375,
+          "inputToFrameMs": 52.70703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "f28c3c7f4dd5b355246e6e85691e22110f371fe1c68b1997768dceee673e23cd"
+        },
+        {
+          "inputToCommitMs": 30.199951171875,
+          "inputToFrameMs": 43.589111328125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "18f7d9cd7f3976d087f26c4d3fe04f2a436f0226dfdca1df1957b6a469d1e31a"
+        },
+        {
+          "inputToCommitMs": 21.89990234375,
+          "inputToFrameMs": 44.13720703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "02b739900987a4f6c6177651c8c4dcafc227c7726281e5002ad245289ee55f3e"
+        },
+        {
+          "inputToCommitMs": 21.60009765625,
+          "inputToFrameMs": 47.687255859375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "e149aaa91d5551eef9767056c004c84647f6000b0dbc7e70ad9215002a6c324a"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 16429,
+        "sampledPeakProcessFamilyRssKiB": 1265156,
+        "sampledPeakAccountedMemoryKiB": 619407,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14084028
+      }
+    },
+    {
+      "label": "chromium-repeat-base-a",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 165.300048828125,
+          "inputToFrameMs": 189.594970703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "71b1b30f05cd1f5269c9c27a3c237969589d2042dba7ecb460e6e8572859cd11"
+        },
+        {
+          "inputToCommitMs": 222.39990234375,
+          "inputToFrameMs": 242.1748046875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "751ab872cef21ee94deea018375b8e737e44723d52b621147d0c52979d6c2dc3"
+        },
+        {
+          "inputToCommitMs": 182.800048828125,
+          "inputToFrameMs": 201.206787109375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "56c50af22266509966c562c4e4075533ff3fc50812a4c2de3a9a426bb1efc2c8"
+        },
+        {
+          "inputToCommitMs": 162.7001953125,
+          "inputToFrameMs": 186.39892578125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "baed66b086611eeba7a834e5c2a46e42221a7e978dd2cdd852baf0270dbc7b07"
+        },
+        {
+          "inputToCommitMs": 280.60009765625,
+          "inputToFrameMs": 313.35888671875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "f28c3c7f4dd5b355246e6e85691e22110f371fe1c68b1997768dceee673e23cd"
+        },
+        {
+          "inputToCommitMs": 163.5,
+          "inputToFrameMs": 242.388671875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "18f7d9cd7f3976d087f26c4d3fe04f2a436f0226dfdca1df1957b6a469d1e31a"
+        },
+        {
+          "inputToCommitMs": 158.39990234375,
+          "inputToFrameMs": 186.291015625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "02b739900987a4f6c6177651c8c4dcafc227c7726281e5002ad245289ee55f3e"
+        },
+        {
+          "inputToCommitMs": 183.599853515625,
+          "inputToFrameMs": 212.71875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "e149aaa91d5551eef9767056c004c84647f6000b0dbc7e70ad9215002a6c324a"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 19898,
+        "sampledPeakProcessFamilyRssKiB": 1267484,
+        "sampledPeakAccountedMemoryKiB": 629466,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14105058
+      }
+    },
+    {
+      "label": "chromium-repeat-base-b",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 138.89990234375,
+          "inputToFrameMs": 210.598876953125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "71b1b30f05cd1f5269c9c27a3c237969589d2042dba7ecb460e6e8572859cd11"
+        },
+        {
+          "inputToCommitMs": 127.199951171875,
+          "inputToFrameMs": 152.783203125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "751ab872cef21ee94deea018375b8e737e44723d52b621147d0c52979d6c2dc3"
+        },
+        {
+          "inputToCommitMs": 100.5,
+          "inputToFrameMs": 124.901123046875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "56c50af22266509966c562c4e4075533ff3fc50812a4c2de3a9a426bb1efc2c8"
+        },
+        {
+          "inputToCommitMs": 115,
+          "inputToFrameMs": 131.085205078125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "baed66b086611eeba7a834e5c2a46e42221a7e978dd2cdd852baf0270dbc7b07"
+        },
+        {
+          "inputToCommitMs": 234.60009765625,
+          "inputToFrameMs": 260.60107421875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "f28c3c7f4dd5b355246e6e85691e22110f371fe1c68b1997768dceee673e23cd"
+        },
+        {
+          "inputToCommitMs": 120.5,
+          "inputToFrameMs": 151.85302734375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "18f7d9cd7f3976d087f26c4d3fe04f2a436f0226dfdca1df1957b6a469d1e31a"
+        },
+        {
+          "inputToCommitMs": 96.099853515625,
+          "inputToFrameMs": 112.802978515625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "02b739900987a4f6c6177651c8c4dcafc227c7726281e5002ad245289ee55f3e"
+        },
+        {
+          "inputToCommitMs": 96.39990234375,
+          "inputToFrameMs": 110.052978515625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "e149aaa91d5551eef9767056c004c84647f6000b0dbc7e70ad9215002a6c324a"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 16870,
+        "sampledPeakProcessFamilyRssKiB": 1263192,
+        "sampledPeakAccountedMemoryKiB": 618198,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14080814
+      }
+    },
+    {
+      "label": "chromium-repeat-new-b",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 21.900146484375,
+          "inputToFrameMs": 35.89306640625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "71b1b30f05cd1f5269c9c27a3c237969589d2042dba7ecb460e6e8572859cd11"
+        },
+        {
+          "inputToCommitMs": 77,
+          "inputToFrameMs": 97.7109375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "751ab872cef21ee94deea018375b8e737e44723d52b621147d0c52979d6c2dc3"
+        },
+        {
+          "inputToCommitMs": 23.39990234375,
+          "inputToFrameMs": 47.9990234375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "56c50af22266509966c562c4e4075533ff3fc50812a4c2de3a9a426bb1efc2c8"
+        },
+        {
+          "inputToCommitMs": 22.099853515625,
+          "inputToFrameMs": 36.653076171875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "baed66b086611eeba7a834e5c2a46e42221a7e978dd2cdd852baf0270dbc7b07"
+        },
+        {
+          "inputToCommitMs": 23.5,
+          "inputToFrameMs": 43.240966796875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "f28c3c7f4dd5b355246e6e85691e22110f371fe1c68b1997768dceee673e23cd"
+        },
+        {
+          "inputToCommitMs": 26.400146484375,
+          "inputToFrameMs": 34.9951171875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "18f7d9cd7f3976d087f26c4d3fe04f2a436f0226dfdca1df1957b6a469d1e31a"
+        },
+        {
+          "inputToCommitMs": 19.89990234375,
+          "inputToFrameMs": 40.680908203125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "02b739900987a4f6c6177651c8c4dcafc227c7726281e5002ad245289ee55f3e"
+        },
+        {
+          "inputToCommitMs": 21.10009765625,
+          "inputToFrameMs": 42.43896484375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "e149aaa91d5551eef9767056c004c84647f6000b0dbc7e70ad9215002a6c324a"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 15130,
+        "sampledPeakProcessFamilyRssKiB": 1264972,
+        "sampledPeakAccountedMemoryKiB": 617035,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14095852
+      }
+    },
+    {
+      "label": "qt-cold-new",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 159,
+          "inputToFrameMs": 188.76416015625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 210.300048828125,
+          "inputToFrameMs": 243.229248046875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 240.5,
+          "inputToFrameMs": 299.578125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 144.199951171875,
+          "inputToFrameMs": 173.744140625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 161.400146484375,
+          "inputToFrameMs": 189.71435546875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 234.5,
+          "inputToFrameMs": 309.189208984375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 166.300048828125,
+          "inputToFrameMs": 198.492919921875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 199.2998046875,
+          "inputToFrameMs": 232.8369140625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 15529,
+        "sampledPeakProcessFamilyRssKiB": 1286116,
+        "sampledPeakAccountedMemoryKiB": 1006324,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11814961
+      }
+    },
+    {
+      "label": "qt-cold-base",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 195.400146484375,
+          "inputToFrameMs": 276.64501953125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 144.60009765625,
+          "inputToFrameMs": 171.479248046875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 314.2998046875,
+          "inputToFrameMs": 345.388671875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 274.60009765625,
+          "inputToFrameMs": 305.35888671875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 178.60009765625,
+          "inputToFrameMs": 210.0458984375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 252.699951171875,
+          "inputToFrameMs": 287.4697265625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 324.2998046875,
+          "inputToFrameMs": 358.455078125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        },
+        {
+          "inputToCommitMs": 133.2998046875,
+          "inputToFrameMs": 163.28271484375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 15509,
+        "sampledPeakProcessFamilyRssKiB": 1367880,
+        "sampledPeakAccountedMemoryKiB": 1095116,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11825266
+      }
+    },
+    {
+      "label": "chromium-cold-base",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 155.400146484375,
+          "inputToFrameMs": 178.153076171875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 129.800048828125,
+          "inputToFrameMs": 146.72509765625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 162.2998046875,
+          "inputToFrameMs": 177.618896484375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 194.89990234375,
+          "inputToFrameMs": 276.483154296875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 205.5,
+          "inputToFrameMs": 224.821044921875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 164.599853515625,
+          "inputToFrameMs": 190.925048828125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 147,
+          "inputToFrameMs": 176.68701171875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 217.300048828125,
+          "inputToFrameMs": 237.01513671875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 21053,
+        "sampledPeakProcessFamilyRssKiB": 1268108,
+        "sampledPeakAccountedMemoryKiB": 516235,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14110867
+      }
+    },
+    {
+      "label": "chromium-cold-new",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 140.60009765625,
+          "inputToFrameMs": 209.97119140625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 227.199951171875,
+          "inputToFrameMs": 302.760986328125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 159,
+          "inputToFrameMs": 169.989990234375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 134.2998046875,
+          "inputToFrameMs": 160.5546875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 255.60009765625,
+          "inputToFrameMs": 301.21484375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 228.099853515625,
+          "inputToFrameMs": 250.572998046875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 237,
+          "inputToFrameMs": 303.06103515625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 115.900146484375,
+          "inputToFrameMs": 137.294921875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 22556,
+        "sampledPeakProcessFamilyRssKiB": 1263924,
+        "sampledPeakAccountedMemoryKiB": 508291,
+        "maxProcessesUsingRssFallback": 2,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14127861
+      }
+    },
+    {
+      "label": "qt-cpu-base",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 310.2998046875,
+          "inputToFrameMs": 418.7138671875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 196,
+            "stagesUs": {
+              "validation": 18434,
+              "snapshots": 3989,
+              "construction": 30444,
+              "routing": 202916,
+              "renderSvg": 24341,
+              "publishSvg": 1826,
+              "garbageCollection": 2573,
+              "idle": 6641,
+              "other": 480795
+            },
+            "routingUs": {
+              "pairScoring": 46371,
+              "search": 124759,
+              "baselinePaths": 7117,
+              "grid": 6271,
+              "occupancy": 11115,
+              "other": 7283
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 34166,
+              "interaction-routing.js:routeDiagramConnections:283": 12205
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 266,
+          "inputToFrameMs": 314.552001953125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 165,
+            "stagesUs": {
+              "validation": 13004,
+              "snapshots": 2904,
+              "construction": 20718,
+              "routing": 194546,
+              "renderSvg": 15849,
+              "publishSvg": 1025,
+              "garbageCollection": 7475,
+              "idle": 7396,
+              "other": 686621
+            },
+            "routingUs": {
+              "pairScoring": 84793,
+              "search": 89890,
+              "baselinePaths": 9307,
+              "grid": 4714,
+              "occupancy": 4776,
+              "other": 1066
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 74749,
+              "interaction-routing.js:routeDiagramConnections:283": 10044
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 376.800048828125,
+          "inputToFrameMs": 444.816162109375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 190,
+            "stagesUs": {
+              "validation": 24933,
+              "snapshots": 2141,
+              "construction": 37102,
+              "routing": 248333,
+              "renderSvg": 16294,
+              "publishSvg": 0,
+              "garbageCollection": 26440,
+              "idle": 4471,
+              "other": 720465
+            },
+            "routingUs": {
+              "pairScoring": 92928,
+              "search": 126845,
+              "baselinePaths": 3981,
+              "grid": 7486,
+              "occupancy": 10075,
+              "other": 7018
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 85161,
+              "interaction-routing.js:routeDiagramConnections:283": 7767
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 181,
+          "inputToFrameMs": 219.557861328125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 163,
+            "stagesUs": {
+              "validation": 15879,
+              "snapshots": 1092,
+              "construction": 17256,
+              "routing": 123139,
+              "renderSvg": 11183,
+              "publishSvg": 1221,
+              "garbageCollection": 2161,
+              "idle": 5831,
+              "other": 973562
+            },
+            "routingUs": {
+              "pairScoring": 34110,
+              "search": 70051,
+              "baselinePaths": 8273,
+              "grid": 2156,
+              "occupancy": 6409,
+              "other": 2140
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 25515,
+              "interaction-routing.js:routeDiagramConnections:283": 8595
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 196.300048828125,
+          "inputToFrameMs": 244.155029296875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 155,
+            "stagesUs": {
+              "validation": 9789,
+              "snapshots": 3255,
+              "construction": 12652,
+              "routing": 142548,
+              "renderSvg": 15449,
+              "publishSvg": 0,
+              "garbageCollection": 3630,
+              "idle": 1687,
+              "other": 1080430
+            },
+            "routingUs": {
+              "pairScoring": 42965,
+              "search": 84808,
+              "baselinePaths": 3772,
+              "grid": 2132,
+              "occupancy": 8871,
+              "other": 0
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:96": 28356,
+              "interaction-routing.js:routeDiagramConnections:283": 14609
+            }
+          }
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 21078,
+        "sampledPeakProcessFamilyRssKiB": 1328644,
+        "sampledPeakAccountedMemoryKiB": 1055606,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11845725
+      }
+    },
+    {
+      "label": "qt-cpu-new",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 312.39990234375,
+          "inputToFrameMs": 372.02783203125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 169,
+            "stagesUs": {
+              "validation": 27090,
+              "snapshots": 12710,
+              "construction": 0,
+              "routing": 208820,
+              "renderSvg": 15826,
+              "publishSvg": 1527,
+              "garbageCollection": 0,
+              "idle": 9427,
+              "other": 377558
+            },
+            "routingUs": {
+              "pairScoring": 43600,
+              "search": 135840,
+              "baselinePaths": 15022,
+              "grid": 8824,
+              "occupancy": 4468,
+              "other": 1066
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:103": 28443,
+              "interaction-routing.js:routeDiagramConnections:315": 15157
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 349.800048828125,
+          "inputToFrameMs": 408.31494140625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 170,
+            "stagesUs": {
+              "validation": 64476,
+              "snapshots": 9132,
+              "construction": 0,
+              "routing": 169043,
+              "renderSvg": 13839,
+              "publishSvg": 0,
+              "garbageCollection": 4250,
+              "idle": 9534,
+              "other": 518904
+            },
+            "routingUs": {
+              "pairScoring": 24332,
+              "search": 102434,
+              "baselinePaths": 16117,
+              "grid": 8008,
+              "occupancy": 1036,
+              "other": 17116
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:103": 19010,
+              "interaction-routing.js:routeDiagramConnections:315": 5322
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 217,
+          "inputToFrameMs": 255.84619140625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 156,
+            "stagesUs": {
+              "validation": 16002,
+              "snapshots": 9628,
+              "construction": 0,
+              "routing": 145728,
+              "renderSvg": 8543,
+              "publishSvg": 0,
+              "garbageCollection": 0,
+              "idle": 3323,
+              "other": 450669
+            },
+            "routingUs": {
+              "pairScoring": 29553,
+              "search": 92043,
+              "baselinePaths": 6401,
+              "grid": 4270,
+              "occupancy": 2758,
+              "other": 10703
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:103": 22127,
+              "interaction-routing.js:routeDiagramConnections:315": 7426
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 252.10009765625,
+          "inputToFrameMs": 290.600830078125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 139,
+            "stagesUs": {
+              "validation": 42483,
+              "snapshots": 6508,
+              "construction": 0,
+              "routing": 147952,
+              "renderSvg": 36801,
+              "publishSvg": 0,
+              "garbageCollection": 3198,
+              "idle": 2013,
+              "other": 408255
+            },
+            "routingUs": {
+              "pairScoring": 19438,
+              "search": 114533,
+              "baselinePaths": 6435,
+              "grid": 3282,
+              "occupancy": 0,
+              "other": 4264
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:103": 15191,
+              "interaction-routing.js:routeDiagramConnections:315": 4247
+            }
+          }
+        },
+        {
+          "inputToCommitMs": 205.599853515625,
+          "inputToFrameMs": 246.787841796875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+          ],
+          "receivedPathsSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+          "cpuProfile": {
+            "sampleCount": 153,
+            "stagesUs": {
+              "validation": 14864,
+              "snapshots": 12982,
+              "construction": 0,
+              "routing": 124753,
+              "renderSvg": 16997,
+              "publishSvg": 0,
+              "garbageCollection": 5204,
+              "idle": 7186,
+              "other": 618324
+            },
+            "routingUs": {
+              "pairScoring": 16385,
+              "search": 95472,
+              "baselinePaths": 7490,
+              "grid": 3317,
+              "occupancy": 0,
+              "other": 2089
+            },
+            "scoringCallersUs": {
+              "interaction-routing.js:measureDiagramRoutes:103": 12167,
+              "interaction-routing.js:routeDiagramConnections:315": 4218
+            }
+          }
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 19283,
+        "sampledPeakProcessFamilyRssKiB": 1185948,
+        "sampledPeakAccountedMemoryKiB": 936265,
+        "maxProcessesUsingRssFallback": 1,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11856965
+      }
+    },
+    {
+      "label": "qt-1brs-base",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "native-1brs",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "d1ed2625f208287d1660f4b400a685a831907373173fad33e0453764f8e67f3a",
+      "samples": [
+        {
+          "inputToCommitMs": 112.5,
+          "inputToFrameMs": 133.343994140625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "b83b3e525f597ee7cb83efaa6aa7ab7d268eea4e14ac46638151c2df59f2ec93"
+        },
+        {
+          "inputToCommitMs": 174.099853515625,
+          "inputToFrameMs": 200.720947265625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "1f2a1a46987761729ab2e426ee9969ca2a1ed9b43c1eb632992a606ca77d0a76"
+        },
+        {
+          "inputToCommitMs": 105.89990234375,
+          "inputToFrameMs": 126.466796875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "99e1042acae612722e5f705ca6b337036d0f118f0b5176f90aca40bad6532f88"
+        },
+        {
+          "inputToCommitMs": 84.599853515625,
+          "inputToFrameMs": 107.618896484375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "01afe7610b2a200fb2a2125ac2cfa714c66c0cfbaa280759ddd3948f57467767"
+        },
+        {
+          "inputToCommitMs": 202.199951171875,
+          "inputToFrameMs": 276.23388671875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "a7f958bc2fa7c6f0bb73a02198d7fa3ad762ce552ae0909313cda9ae17717cdb"
+        },
+        {
+          "inputToCommitMs": 100.300048828125,
+          "inputToFrameMs": 122.27783203125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "11caa0ace9eb1c3278c0accf22906fae3ee74b219af98c4bbd05cdb57822d7de"
+        },
+        {
+          "inputToCommitMs": 199.800048828125,
+          "inputToFrameMs": 221.69580078125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "d0d8264940fd24d0980637bab688b80cd57a0567c2d90e5b4970235aa27e9fe9"
+        },
+        {
+          "inputToCommitMs": 159.800048828125,
+          "inputToFrameMs": 185.1357421875,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "41ffc4029e0a8866a3fb918bbfc2db66290aea3c549fdfa73d0c9b4f6f343fb2"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 14906,
+        "sampledPeakProcessFamilyRssKiB": 1339188,
+        "sampledPeakAccountedMemoryKiB": 1071009,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11865351
+      }
+    },
+    {
+      "label": "qt-1brs-new",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "native-1brs",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "manifestSha256": "b21b2a7e297f5a5bef0c69f37c85e916c6a33aa5541a63ed1d6c26940074607e",
+      "samples": [
+        {
+          "inputToCommitMs": 72.800048828125,
+          "inputToFrameMs": 95.787109375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "b83b3e525f597ee7cb83efaa6aa7ab7d268eea4e14ac46638151c2df59f2ec93"
+        },
+        {
+          "inputToCommitMs": 73.5,
+          "inputToFrameMs": 95.10302734375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "1f2a1a46987761729ab2e426ee9969ca2a1ed9b43c1eb632992a606ca77d0a76"
+        },
+        {
+          "inputToCommitMs": 118.89990234375,
+          "inputToFrameMs": 186.10205078125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "99e1042acae612722e5f705ca6b337036d0f118f0b5176f90aca40bad6532f88"
+        },
+        {
+          "inputToCommitMs": 71.10009765625,
+          "inputToFrameMs": 92.167236328125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "01afe7610b2a200fb2a2125ac2cfa714c66c0cfbaa280759ddd3948f57467767"
+        },
+        {
+          "inputToCommitMs": 166.300048828125,
+          "inputToFrameMs": 193.3681640625,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "a7f958bc2fa7c6f0bb73a02198d7fa3ad762ce552ae0909313cda9ae17717cdb"
+        },
+        {
+          "inputToCommitMs": 123.900146484375,
+          "inputToFrameMs": 150.265380859375,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "11caa0ace9eb1c3278c0accf22906fae3ee74b219af98c4bbd05cdb57822d7de"
+        },
+        {
+          "inputToCommitMs": 184.39990234375,
+          "inputToFrameMs": 207.550048828125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "d0d8264940fd24d0980637bab688b80cd57a0567c2d90e5b4970235aa27e9fe9"
+        },
+        {
+          "inputToCommitMs": 75.89990234375,
+          "inputToFrameMs": 98.973876953125,
+          "baselinePixels": [
+            "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72"
+          ],
+          "updatedPixels": [
+            "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+          ],
+          "receivedPathsSha256": "41ffc4029e0a8866a3fb918bbfc2db66290aea3c549fdfa73d0c9b4f6f343fb2"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 14673,
+        "sampledPeakProcessFamilyRssKiB": 1264632,
+        "sampledPeakAccountedMemoryKiB": 986483,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 11873729
+      }
+    },
+    {
+      "label": "chromium-1brs-new",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "native-1brs",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "b21b2a7e297f5a5bef0c69f37c85e916c6a33aa5541a63ed1d6c26940074607e",
+      "samples": [
+        {
+          "inputToCommitMs": 51.10009765625,
+          "inputToFrameMs": 58.703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "3adcf4841788f9f246daecf7261bc3982cceb58e931bfd8907167b241081aeeb"
+        },
+        {
+          "inputToCommitMs": 87.7998046875,
+          "inputToFrameMs": 156.968994140625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "288d3ac5af0157b443188df7f8e68d4040c0c1bcc239fe8dd2bd13dd835f17c1"
+        },
+        {
+          "inputToCommitMs": 117,
+          "inputToFrameMs": 140.704833984375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "bbe7fc5f4d8429f4f2522c634b1a656a70b7ce1931ef59bd96862b3c2535c84e"
+        },
+        {
+          "inputToCommitMs": 46,
+          "inputToFrameMs": 58.876953125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "0ea19f855fbe93f308051686f2acc47d69e0a98a94fb95be2ffea7dc18d8aed2"
+        },
+        {
+          "inputToCommitMs": 47.400146484375,
+          "inputToFrameMs": 57.7490234375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "e7bdea37ea343154355e1fba8299d96e2bc5013bc3230afe84be9cfabf3b476f"
+        },
+        {
+          "inputToCommitMs": 68,
+          "inputToFrameMs": 76.55322265625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "a1b5d7dfb877f100727dc2bc642308d2f0335bde319ec64762745a69e843a99e"
+        },
+        {
+          "inputToCommitMs": 70.5,
+          "inputToFrameMs": 85.523193359375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "ef70197903da008be3ca3b68863c6640669a8831771f5ec4226822b0e0369641"
+        },
+        {
+          "inputToCommitMs": 49.60009765625,
+          "inputToFrameMs": 59.027099609375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "74e123ba1d72ae22f58b8078f89a5290f1283ce371bcbd1b675d882f905a04a4"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 11553,
+        "sampledPeakProcessFamilyRssKiB": 1241568,
+        "sampledPeakAccountedMemoryKiB": 750922,
+        "maxProcessesUsingRssFallback": 2,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14100463
+      }
+    },
+    {
+      "label": "chromium-1brs-base",
+      "layoutLifetime": "retained-view",
+      "interactionProfile": "native-1brs",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "d1ed2625f208287d1660f4b400a685a831907373173fad33e0453764f8e67f3a",
+      "samples": [
+        {
+          "inputToCommitMs": 99.39990234375,
+          "inputToFrameMs": 109.10888671875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "3adcf4841788f9f246daecf7261bc3982cceb58e931bfd8907167b241081aeeb"
+        },
+        {
+          "inputToCommitMs": 138.900146484375,
+          "inputToFrameMs": 151.839111328125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "288d3ac5af0157b443188df7f8e68d4040c0c1bcc239fe8dd2bd13dd835f17c1"
+        },
+        {
+          "inputToCommitMs": 71,
+          "inputToFrameMs": 90.873046875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "bbe7fc5f4d8429f4f2522c634b1a656a70b7ce1931ef59bd96862b3c2535c84e"
+        },
+        {
+          "inputToCommitMs": 85.39990234375,
+          "inputToFrameMs": 102.47509765625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "0ea19f855fbe93f308051686f2acc47d69e0a98a94fb95be2ffea7dc18d8aed2"
+        },
+        {
+          "inputToCommitMs": 60.2001953125,
+          "inputToFrameMs": 69.545166015625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "e7bdea37ea343154355e1fba8299d96e2bc5013bc3230afe84be9cfabf3b476f"
+        },
+        {
+          "inputToCommitMs": 59.699951171875,
+          "inputToFrameMs": 72.48095703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "a1b5d7dfb877f100727dc2bc642308d2f0335bde319ec64762745a69e843a99e"
+        },
+        {
+          "inputToCommitMs": 67.300048828125,
+          "inputToFrameMs": 85.383056640625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "ef70197903da008be3ca3b68863c6640669a8831771f5ec4226822b0e0369641"
+        },
+        {
+          "inputToCommitMs": 99.89990234375,
+          "inputToFrameMs": 159.748779296875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+          ],
+          "receivedPathsSha256": "74e123ba1d72ae22f58b8078f89a5290f1283ce371bcbd1b675d882f905a04a4"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 12172,
+        "sampledPeakProcessFamilyRssKiB": 1240132,
+        "sampledPeakAccountedMemoryKiB": 590801,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 14097917
+      }
+    },
+    {
+      "label": "chromium-cold-new-b",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "7a961f4367682225de3c9a0bd30bd5e93c3bef14eed764e3d7fe716bb69b6e8f",
+      "samples": [
+        {
+          "inputToCommitMs": 89.89990234375,
+          "inputToFrameMs": 146.40673828125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 132.300048828125,
+          "inputToFrameMs": 151.255126953125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 103,
+          "inputToFrameMs": 128.5029296875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 92.5,
+          "inputToFrameMs": 117.31884765625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 154.800048828125,
+          "inputToFrameMs": 189.09716796875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 142,
+          "inputToFrameMs": 163.2431640625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 209.60009765625,
+          "inputToFrameMs": 247.89111328125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 117.800048828125,
+          "inputToFrameMs": 141.175048828125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 16470,
+        "sampledPeakProcessFamilyRssKiB": 1267888,
+        "sampledPeakAccountedMemoryKiB": 621487,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 16754642
+      }
+    },
+    {
+      "label": "chromium-cold-base-b",
+      "layoutLifetime": "fresh-view-per-trial",
+      "interactionProfile": "synthetic",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "46c3a2b6872647d60c34e9142291dba0000f5f2c260b9b5aa83107c4ff8507bc",
+      "samples": [
+        {
+          "inputToCommitMs": 104.10009765625,
+          "inputToFrameMs": 119.527099609375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 115.60009765625,
+          "inputToFrameMs": 147.673095703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 105.5,
+          "inputToFrameMs": 128.423095703125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 167.39990234375,
+          "inputToFrameMs": 188.97314453125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 182.099853515625,
+          "inputToFrameMs": 197.591064453125,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 140.599853515625,
+          "inputToFrameMs": 158.541015625,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 100.2998046875,
+          "inputToFrameMs": 125.35693359375,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        },
+        {
+          "inputToCommitMs": 102,
+          "inputToFrameMs": 114.237060546875,
+          "baselinePixels": [
+            "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3"
+          ],
+          "updatedPixels": [
+            "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+          ],
+          "receivedPathsSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5"
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 16317,
+        "sampledPeakProcessFamilyRssKiB": 1267284,
+        "sampledPeakAccountedMemoryKiB": 621433,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 13,
+        "sampledPeakScratchBytes": 16742738
+      }
+    }
+  ],
+  "comparisons": {
+    "qtRetained": {
+      "baselineLaunches": [
+        "qt-repeat-base-a",
+        "qt-repeat-base-b"
+      ],
+      "candidateLaunches": [
+        "qt-repeat-new-a",
+        "qt-repeat-new-b"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 249.158447265625,
+          "p95Ms": 366.307861328125,
+          "maxMs": 366.307861328125
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 205.050048828125,
+          "p95Ms": 312.39990234375,
+          "maxMs": 312.39990234375
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 114.8145751953125,
+          "p95Ms": 223.355712890625,
+          "maxMs": 223.355712890625
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 69.0,
+          "p95Ms": 162.7001953125,
+          "maxMs": 162.7001953125
+        }
+      }
+    },
+    "chromiumRetained": {
+      "baselineLaunches": [
+        "chromium-repeat-base-a",
+        "chromium-repeat-base-b"
+      ],
+      "candidateLaunches": [
+        "chromium-repeat-new-a",
+        "chromium-repeat-new-b"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 187.9969482421875,
+          "p95Ms": 313.35888671875,
+          "maxMs": 313.35888671875
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 160.550048828125,
+          "p95Ms": 280.60009765625,
+          "maxMs": 280.60009765625
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 43.4150390625,
+          "p95Ms": 97.7109375,
+          "maxMs": 97.7109375
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 23.449951171875,
+          "p95Ms": 77,
+          "maxMs": 77
+        }
+      }
+    },
+    "qtFresh": {
+      "baselineLaunches": [
+        "qt-cold-base"
+      ],
+      "candidateLaunches": [
+        "qt-cold-new"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 282.057373046875,
+          "p95Ms": 358.455078125,
+          "maxMs": 358.455078125
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 224.050048828125,
+          "p95Ms": 324.2998046875,
+          "maxMs": 324.2998046875
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 215.6649169921875,
+          "p95Ms": 309.189208984375,
+          "maxMs": 309.189208984375
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 182.7999267578125,
+          "p95Ms": 240.5,
+          "maxMs": 240.5
+        }
+      }
+    },
+    "chromiumFresh": {
+      "baselineLaunches": [
+        "chromium-cold-base",
+        "chromium-cold-base-b"
+      ],
+      "candidateLaunches": [
+        "chromium-cold-new",
+        "chromium-cold-new-b"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 177.1529541015625,
+          "p95Ms": 276.483154296875,
+          "maxMs": 276.483154296875
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 151.2000732421875,
+          "p95Ms": 217.300048828125,
+          "maxMs": 217.300048828125
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 16,
+          "medianMs": 166.6165771484375,
+          "p95Ms": 303.06103515625,
+          "maxMs": 303.06103515625
+        },
+        "inputToCommit": {
+          "n": 16,
+          "medianMs": 141.300048828125,
+          "p95Ms": 255.60009765625,
+          "maxMs": 255.60009765625
+        }
+      }
+    },
+    "qtCPU": {
+      "baselineLaunches": [
+        "qt-cpu-base"
+      ],
+      "candidateLaunches": [
+        "qt-cpu-new"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 5,
+          "medianMs": 314.552001953125,
+          "p95Ms": 444.816162109375,
+          "maxMs": 444.816162109375
+        },
+        "inputToCommit": {
+          "n": 5,
+          "medianMs": 266,
+          "p95Ms": 376.800048828125,
+          "maxMs": 376.800048828125
+        },
+        "medianAttributedRoutingMs": 194.546,
+        "medianAttributedSearchMs": 89.89,
+        "medianAttributedScoringMs": 46.371
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 5,
+          "medianMs": 290.600830078125,
+          "p95Ms": 408.31494140625,
+          "maxMs": 408.31494140625
+        },
+        "inputToCommit": {
+          "n": 5,
+          "medianMs": 252.10009765625,
+          "p95Ms": 349.800048828125,
+          "maxMs": 349.800048828125
+        },
+        "medianAttributedRoutingMs": 147.952,
+        "medianAttributedSearchMs": 102.434,
+        "medianAttributedScoringMs": 24.332
+      }
+    },
+    "qtNative": {
+      "baselineLaunches": [
+        "qt-1brs-base"
+      ],
+      "candidateLaunches": [
+        "qt-1brs-new"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 159.2398681640625,
+          "p95Ms": 276.23388671875,
+          "maxMs": 276.23388671875
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 136.1500244140625,
+          "p95Ms": 202.199951171875,
+          "maxMs": 202.199951171875
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 124.61962890625,
+          "p95Ms": 207.550048828125,
+          "maxMs": 207.550048828125
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 97.39990234375,
+          "p95Ms": 184.39990234375,
+          "maxMs": 184.39990234375
+        }
+      }
+    },
+    "chromiumNative": {
+      "baselineLaunches": [
+        "chromium-1brs-base"
+      ],
+      "candidateLaunches": [
+        "chromium-1brs-new"
+      ],
+      "baseline": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 96.674072265625,
+          "p95Ms": 159.748779296875,
+          "maxMs": 159.748779296875
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 78.199951171875,
+          "p95Ms": 138.900146484375,
+          "maxMs": 138.900146484375
+        }
+      },
+      "candidate": {
+        "inputToFrame": {
+          "n": 8,
+          "medianMs": 67.7901611328125,
+          "p95Ms": 156.968994140625,
+          "maxMs": 156.968994140625
+        },
+        "inputToCommit": {
+          "n": 8,
+          "medianMs": 59.550048828125,
+          "p95Ms": 117,
+          "maxMs": 117
+        }
+      }
+    }
+  },
+  "combinedLifecycle": {
+    "qt": {
+      "schemaVersion": 1,
+      "scenario": "combined",
+      "warmupCycles": 2,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "beforeCollection": {
+            "usedSize": 83560604,
+            "totalSize": 84410368,
+            "embedderHeapUsedSize": 3513816,
+            "backingStorageSize": 1674374,
+            "documents": 2,
+            "nodes": 963,
+            "jsEventListeners": 163
+          },
+          "afterCollection": {
+            "usedSize": 1845492,
+            "totalSize": 2097152,
+            "embedderHeapUsedSize": 563480,
+            "backingStorageSize": 424851,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        },
+        {
+          "completedCycles": 6,
+          "beforeCollection": {
+            "usedSize": 8480444,
+            "totalSize": 14680064,
+            "embedderHeapUsedSize": 1399608,
+            "backingStorageSize": 830556,
+            "documents": 1,
+            "nodes": 467,
+            "jsEventListeners": 83
+          },
+          "afterCollection": {
+            "usedSize": 1981900,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 505616,
+            "backingStorageSize": 424851,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        },
+        {
+          "completedCycles": 12,
+          "beforeCollection": {
+            "usedSize": 3156972,
+            "totalSize": 14417920,
+            "embedderHeapUsedSize": 1285560,
+            "backingStorageSize": 431475,
+            "documents": 1,
+            "nodes": 467,
+            "jsEventListeners": 83
+          },
+          "afterCollection": {
+            "usedSize": 2060632,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 500480,
+            "backingStorageSize": 424851,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        },
+        {
+          "completedCycles": 18,
+          "beforeCollection": {
+            "usedSize": 4834532,
+            "totalSize": 13893632,
+            "embedderHeapUsedSize": 1270360,
+            "backingStorageSize": 627699,
+            "documents": 1,
+            "nodes": 467,
+            "jsEventListeners": 83
+          },
+          "afterCollection": {
+            "usedSize": 2078320,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 492200,
+            "backingStorageSize": 424851,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        },
+        {
+          "completedCycles": 24,
+          "beforeCollection": {
+            "usedSize": 4556308,
+            "totalSize": 14155776,
+            "embedderHeapUsedSize": 1315584,
+            "backingStorageSize": 627624,
+            "documents": 1,
+            "nodes": 467,
+            "jsEventListeners": 83
+          },
+          "afterCollection": {
+            "usedSize": 2088084,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 494208,
+            "backingStorageSize": 424851,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 19744,
+        "sampledPeakProcessFamilyRssKiB": 941980,
+        "sampledPeakAccountedMemoryKiB": 676830,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 11889929
+      }
+    },
+    "chromium": {
+      "schemaVersion": 1,
+      "scenario": "combined",
+      "warmupCycles": 2,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "beforeCollection": {
+            "usedSize": 4773416,
+            "totalSize": 13672448,
+            "embedderHeapUsedSize": 3026904,
+            "backingStorageSize": 664500,
+            "documents": 3,
+            "nodes": 967,
+            "jsEventListeners": 176
+          },
+          "afterCollection": {
+            "usedSize": 2562760,
+            "totalSize": 2924544,
+            "embedderHeapUsedSize": 556624,
+            "backingStorageSize": 341849,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        },
+        {
+          "completedCycles": 6,
+          "beforeCollection": {
+            "usedSize": 6752964,
+            "totalSize": 23633920,
+            "embedderHeapUsedSize": 6249112,
+            "backingStorageSize": 552358,
+            "documents": 1,
+            "nodes": 2802,
+            "jsEventListeners": 496
+          },
+          "afterCollection": {
+            "usedSize": 2733876,
+            "totalSize": 3186688,
+            "embedderHeapUsedSize": 565112,
+            "backingStorageSize": 341849,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        },
+        {
+          "completedCycles": 12,
+          "beforeCollection": {
+            "usedSize": 2846428,
+            "totalSize": 23633920,
+            "embedderHeapUsedSize": 946960,
+            "backingStorageSize": 343937,
+            "documents": 1,
+            "nodes": 235,
+            "jsEventListeners": 16
+          },
+          "afterCollection": {
+            "usedSize": 2753556,
+            "totalSize": 3186688,
+            "embedderHeapUsedSize": 566448,
+            "backingStorageSize": 341849,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        },
+        {
+          "completedCycles": 18,
+          "beforeCollection": {
+            "usedSize": 2867812,
+            "totalSize": 23633920,
+            "embedderHeapUsedSize": 1366096,
+            "backingStorageSize": 343937,
+            "documents": 1,
+            "nodes": 464,
+            "jsEventListeners": 16
+          },
+          "afterCollection": {
+            "usedSize": 2771272,
+            "totalSize": 3186688,
+            "embedderHeapUsedSize": 570616,
+            "backingStorageSize": 341849,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        },
+        {
+          "completedCycles": 24,
+          "beforeCollection": {
+            "usedSize": 2862512,
+            "totalSize": 23896064,
+            "embedderHeapUsedSize": 1069160,
+            "backingStorageSize": 343937,
+            "documents": 1,
+            "nodes": 2802,
+            "jsEventListeners": 496
+          },
+          "afterCollection": {
+            "usedSize": 2769612,
+            "totalSize": 3186688,
+            "embedderHeapUsedSize": 574072,
+            "backingStorageSize": 341849,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        }
+      ],
+      "resourceReceipt": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 7423,
+        "sampledPeakProcessFamilyRssKiB": 1147624,
+        "sampledPeakAccountedMemoryKiB": 516364,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 13581403
+      }
+    }
+  },
+  "additionalChecks": {
+    "publicSceneParity": 19,
+    "seededRoutingGrids": 166,
+    "seededRoutingRequests": 922,
+    "queueDecreaseAndResetTrials": 64,
+    "nodeChecks": 27,
+    "pytestReceptorChecks": 7,
+    "targetedChromiumChecks": 8,
+    "directChromiumProfileChecks": 12
+  }
+}

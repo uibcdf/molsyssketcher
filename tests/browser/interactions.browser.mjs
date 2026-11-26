@@ -105,6 +105,101 @@ async function withPage(work, options = {}) {
   }
 }
 
+test("revisited route geometry keeps fresh native scope, pins, focus and figure metadata", async () =>
+  withPage(async (page) => {
+    const fixture = JSON.parse(
+      readFileSync(
+        new URL("../data/interaction-diagrams.json", import.meta.url),
+      ),
+    );
+    const input = createSyntheticInteractionExtent(
+      fixture.cases.find(({ id }) => id === "one-water-interface-centered")
+        .input,
+    );
+    const received = await page.evaluate(async (input) => {
+      const mount = document.querySelector("#a");
+      const view = api.createInteractionSvgView(mount, {
+        instanceId: "revisit",
+      });
+      const root = () => mount.querySelector(":scope > svg");
+      const paths = () =>
+        [
+          ...root().querySelectorAll(
+            '[data-layer="native-connections"] polyline',
+          ),
+        ].map((line) => line.getAttribute("points"));
+      try {
+        await view.replace(input);
+        const first = view.state.accepted.scene;
+        const firstRoot = root();
+        const firstPaths = paths();
+        firstRoot.focus();
+        view.setSelection(first.incidences[0].id, first.generation);
+        const other = structuredClone(input);
+        other.id = "same-geometry-second-document";
+        other.page.document.id = "same-geometry-second-document";
+        await view.replace(other);
+        const second = view.state.accepted.scene;
+        const secondPaths = paths();
+        const snapshot = view.exportSnapshot();
+        const ownsScope =
+          second.document.id === other.id &&
+          second.generation === first.generation + 1 &&
+          !firstRoot.isConnected &&
+          document.activeElement === root() &&
+          view.state.selection === null;
+        const observation = second.observations[0];
+        view.setLayoutPins(
+          [
+            {
+              kind: "observation",
+              occurrenceIndex: observation.occurrenceIndex,
+              position: { x: 3800, y: -1300 },
+            },
+          ],
+          second.generation,
+        );
+        const changedPaths = paths();
+        await view.replace(snapshot);
+        const restored = view.state.accepted.scene;
+        const svg = new DOMParser().parseFromString(
+          view.exportFigureSvg(),
+          "image/svg+xml",
+        );
+        const metadata = JSON.parse(svg.querySelector("metadata").textContent);
+        return {
+          ownsScope,
+          originalLayout:
+            JSON.stringify(secondPaths) === JSON.stringify(firstPaths),
+          pinChangesLayout:
+            JSON.stringify(changedPaths) !== JSON.stringify(firstPaths),
+          restoredLayout:
+            JSON.stringify(paths()) === JSON.stringify(firstPaths),
+          qualityPreserved:
+            JSON.stringify(restored.routeQuality) ===
+            JSON.stringify(first.routeQuality),
+          figurePreserved:
+            metadata.documentId === other.id &&
+            metadata.inspection.display.retainedCount === 8 &&
+            JSON.stringify(metadata.routeQuality) ===
+              JSON.stringify(first.routeQuality),
+          paths: paths().length,
+        };
+      } finally {
+        view.dispose();
+      }
+    }, input);
+    assert.deepEqual(received, {
+      ownsScope: true,
+      originalLayout: true,
+      pinChangesLayout: true,
+      restoredLayout: true,
+      qualityPreserved: true,
+      figurePreserved: true,
+      paths: 48,
+    });
+  }));
+
 test("crowded native connections expose masked complete selection/focus traces and clean exports", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {
