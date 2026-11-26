@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Joint native HTML inspectors, trusted keyboard journey and view lifecycle",
+  "sourceProfile": "MolI_dev@3.14 with Node 24.22.1 and npm 11.19.1",
+  "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+  "inputs": {
+    "1brsOpenFragmentsSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+    "interactionDiagramsSha256": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "realInterfaceSha256": "1c7780989f20d9e705c205a0f2d8d0017ea3824fdf0cef6c91af7b11e933af6d"
+  },
+  "nodeChecks": 34,
+  "hostResourceLimits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 1200,
+    "memoryMaxMiB": 1500,
+    "tasksMax": 128,
+    "maximumOwnedRuntimeSeconds": 210
+  },
+  "chromium": {
+    "receipt": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+      "checks": {
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "trusted_tab_exits_interaction_inspector": true,
+        "interface_centered_scene_lists_every_water_path_role_and_group": true,
+        "role_selection_reports_exact_complete_member": true,
+        "group_selection_retains_explicit_visible_and_retained_roles": true,
+        "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+        "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+        "native_interface_summary_exactly_describes_its_own_parent": true,
+        "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+        "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+        "saved_document_and_figure_exclude_inspection_controls": true,
+        "view_and_inspector_disposal_end_owned_updates_and_controls": true
+      },
+      "errors": []
+    },
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3852,
+      "sampledPeakProcessFamilyRssKiB": 1158528,
+      "sampledPeakAccountedMemoryKiB": 521131,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 20454196
+    }
+  },
+  "qt": {
+    "receipt": {
+      "schemaVersion": 1,
+      "scope": "joint HTML inspectors",
+      "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "preservedConsumerWork": [],
+      "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "trusted_tab_exits_interaction_inspector": true,
+        "interface_centered_scene_lists_every_water_path_role_and_group": true,
+        "role_selection_reports_exact_complete_member": true,
+        "group_selection_retains_explicit_visible_and_retained_roles": true,
+        "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+        "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+        "native_interface_summary_exactly_describes_its_own_parent": true,
+        "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+        "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+        "saved_document_and_figure_exclude_inspection_controls": true,
+        "view_and_inspector_disposal_end_owned_updates_and_controls": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 13512,
+      "sampledPeakProcessFamilyRssKiB": 1071576,
+      "sampledPeakAccountedMemoryKiB": 826055,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 19525524
+    }
+  },
+  "nativeChromium": {
+    "receipt": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+      "checks": {
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "native_atspi_exports_molecular_group_list_and_selection": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "trusted_tab_exits_interaction_inspector": true,
+        "interface_centered_scene_lists_every_water_path_role_and_group": true,
+        "role_selection_reports_exact_complete_member": true,
+        "group_selection_retains_explicit_visible_and_retained_roles": true,
+        "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+        "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+        "native_interface_summary_exactly_describes_its_own_parent": true,
+        "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+        "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+        "saved_document_and_figure_exclude_inspection_controls": true,
+        "view_and_inspector_disposal_end_owned_updates_and_controls": true
+      },
+      "errors": [],
+      "atspi": {
+        "matched": true,
+        "namedRoles": {
+          "Molecular inspector": [
+            "label",
+            "panel",
+            "static"
+          ],
+          "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297": [
+            "static",
+            "statusbar"
+          ],
+          "Inspect target": [
+            "list box",
+            "static"
+          ]
+        },
+        "objectsVisited": 342,
+        "selectionTexts": [
+          "No selection.",
+          "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297"
+        ]
+      }
+    },
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 4715,
+      "sampledPeakProcessFamilyRssKiB": 963472,
+      "sampledPeakAccountedMemoryKiB": 642048,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 27934135
+    }
+  },
+  "nativeInteractionSample": {
+    "receipt": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+      "checks": {
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "native_atspi_exports_group_list_and_selection": false
+      },
+      "errors": [],
+      "atspi": {
+        "matched": false,
+        "namedRoles": {
+          "Interaction inspector": [
+            "label",
+            "panel",
+            "static"
+          ],
+          "Inspect target": [
+            "list box",
+            "static"
+          ]
+        },
+        "objectsVisited": 342,
+        "selectionTexts": [
+          "No selection.",
+          "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297"
+        ]
+      }
+    },
+    "resources": {
+      "exitCode": 1,
+      "monitorStop": null,
+      "elapsedMs": 10344,
+      "sampledPeakProcessFamilyRssKiB": 976216,
+      "sampledPeakAccountedMemoryKiB": 572426,
+      "maxProcessesUsingRssFallback": 2,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 27933989
+    }
+  },
+  "qtNativeBridge": {
+    "version": "6.11.2",
+    "buildFeature": "accessibility_atspi_bridge",
+    "enabled": false,
+    "registryObjectsObserved": 1
+  },
+  "retainedFragmentRegression": {
+    "chromium": {
+      "receipt": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+        "checks": {
+          "both_molecules_share_source_axes_and_have_an_evaluated_empty_native_page": true,
+          "chemical_export_retains_the_owner_h5msm_source": true,
+          "trusted_molecular_pick_exposes_exact_boundary_identity": true,
+          "trusted_nested_molecular_pick_describes_link_without_an_observation": true,
+          "complete_figures_keep_native_cuts_and_visible_source_labels": true,
+          "pinned_fragment_changes_independently_and_stale_pick_refuses": true,
+          "file_reopen_restores_exact_marks_in_fresh_scenes": true,
+          "foreign_source_refusal_preserves_the_accepted_interface": true
+        },
+        "errors": []
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 5777,
+        "sampledPeakProcessFamilyRssKiB": 1190348,
+        "sampledPeakAccountedMemoryKiB": 638359,
+        "maxProcessesUsingRssFallback": 3,
+        "sampledPeakProcesses": 12,
+        "sampledPeakScratchBytes": 22797816
+      }
+    },
+    "qt": {
+      "receipt": {
+        "schemaVersion": 1,
+        "scope": "open-fragments-example",
+        "hostHead": "e620c281011546bd6dd0b5e21a7bfdb32387a5bd",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "preservedConsumerWork": [],
+        "manifestSha256": "edd3d804b016ca59e3103bde21ccfe2aecbdaea0ad5686f4d647edf0c0a6199a",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "both_molecules_share_source_axes_and_have_an_evaluated_empty_native_page": true,
+          "chemical_export_retains_the_owner_h5msm_source": true,
+          "trusted_molecular_pick_exposes_exact_boundary_identity": true,
+          "trusted_nested_molecular_pick_describes_link_without_an_observation": true,
+          "complete_figures_keep_native_cuts_and_visible_source_labels": true,
+          "pinned_fragment_changes_independently_and_stale_pick_refuses": true,
+          "file_reopen_restores_exact_marks_in_fresh_scenes": true,
+          "foreign_source_refusal_preserves_the_accepted_interface": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "resources": {
+        "exitCode": 0,
+        "monitorStop": null,
+        "elapsedMs": 12164,
+        "sampledPeakProcessFamilyRssKiB": 1022564,
+        "sampledPeakAccountedMemoryKiB": 738666,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 7,
+        "sampledPeakScratchBytes": 22807033
+      }
+    },
+    "savedDocumentsAndCompleteFiguresReadBack": 8
+  },
+  "pending": [
+    "Spoken screen reader",
+    "Independent researcher receiving",
+    "Full candidate and package checks in the operator turn"
+  ]
+}

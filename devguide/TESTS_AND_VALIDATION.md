@@ -50,6 +50,51 @@ process RSS was 227096 KiB for Molecular View and 283380 KiB for Interaction
 View. Aggregate process-family memory enforcement and reserved host capacity
 were unavailable for these local runs.
 
+## HTML view inspectors
+
+Mount the public `createMolecularInspector` and
+`createInteractionInspector` factories in connected HTML containers beside
+their respective SVG views. The native list reads target details before
+applying selection. Tab moves among the list, selection and clearing buttons
+and adjacent host controls. The selection status uses a polite, atomic live
+region. The list retains its DOM identity through selection or layer changes
+and rebuilds against the next accepted scene generation. Call `dispose()`
+to remove the owned fieldset and end its subscription.
+
+Molecular targets use the accepted semantic and depiction correspondence.
+Interaction targets use the visible observation cards, complete role
+incidences, groups and parent summaries. Nested SVG molecular picks also update
+the selection status. The page scope distinguishes an evaluated-empty frame,
+an unevaluated frame, an empty retained window and a visible subset.
+
+The receiving selector uses the deposited 1BRS open-fragment input, the fixed
+ligand and water-path controls, and the recorded MolSysMT 1BRS interface page
+with source summaries. It imports the staged public build and dispatches
+trusted Tab, Shift+Tab, End, arrow and Space input through the host. An
+AT-SPI-enabled Chromium run uses a task-owned X11 display and D-Bus session.
+It exposes the molecular inspector group, list box and exact selected atom
+with its covalent continuation through the native status role. The native
+interaction sample exposes the group and list box. Its selected observation
+was absent from the sampled AT-SPI tree although the browser computed tree
+and HTML controls received it. Qt receives the keyboard journey and computed
+accessibility tree with a 6.11.2 build that declares
+`accessibility_atspi_bridge` disabled. Spoken screen-reader output and
+researcher review remain open.
+[Run receipt](evidence/html_inspectors_20261126.json)
+
+Run each selector with the resource limits and verified Qt checkout from the
+[reporting protocol](reporting_protocol.md).
+
+```bash
+node devtools/stage-open-fragments.mjs "$site" "$fragment_input"
+node devtools/receive-inspectors.mjs chromium "$site" "$chromium_evidence"
+node devtools/receive-inspectors.mjs qt "$site" "$qt_evidence" "$sabueso_checkout"
+```
+
+For native Chromium receiving, set `MOLSYSSKETCHER_ATSPI_CHECK=1` inside the
+owned desktop session with `org.a11y.Status.IsEnabled` enabled.
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser

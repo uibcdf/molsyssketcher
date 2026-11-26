@@ -106,7 +106,7 @@ async function receive({ page, output, check }, send) {
         info.covalentContinuations.atom.sourceIndex === 294 &&
         info.covalentContinuations.cuts[0].external.sourceIndex === 287 &&
         document
-          .querySelector("#molecular-pick")
+          .querySelector("#molecular-inspector [role=status]")
           .textContent.includes("LYS A39 C")
       );
     }),
@@ -118,7 +118,7 @@ async function receive({ page, output, check }, send) {
       () =>
         openFragments.interaction.state.selection?.kind === "molecular" &&
         document
-          .querySelector("#interaction-pick")
+          .querySelector("#interaction-inspector [role=status]")
           .textContent.includes("ASN A41 N") &&
         document
           .querySelector("#contacts")

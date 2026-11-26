@@ -8,8 +8,10 @@ publication are deferred under D33 in [Decisions](DECISIONS.md).
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
-I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 moves
-to partial with finite keyboard accessibility receiving on both SVG roots.
+I5.3, P4.2, P4.3, P4.4 and P5.3 retain their partial state. P5.1 receives
+opt-in native HTML inspectors alongside both SVG views. Chromium and Sabueso
+Qt receive the keyboard path independently. Spoken screen-reader and researcher
+review remain part of P5.1.
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
@@ -234,7 +236,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | partial | Both SVG roots expose keyboard focus in Chromium. Qt receives molecular inspection, trusted keyboard fit and status feedback for Open. Complete molecular SVG exposes title and description, including its visible unit and missing legend. Spoken screen-reader and human receiving remain under [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22). |
+| P5.1 | partial | Both SVG roots expose keyboard focus, and opt-in HTML list inspectors receive trusted keyboard entry, selection, clearing and exit in Chromium and Sabueso Qt. The live status preserves exact current target details. Complete molecular SVG exposes title and description, including its visible unit and missing legend. [HTML inspector receiving](TESTS_AND_VALIDATION.md#html-view-inspectors). Spoken screen-reader and researcher review remain under [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22). |
 | P5.2 | partial | Retained and cold layout controls quantify the dense replacement cost in Chromium and Qt, and combined native-plus-molecular controls exercise repeated lifecycle. Wider load and lifetime profiles, budget acceptance and physical-display measurements remain pending under Forgejo #23. |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |

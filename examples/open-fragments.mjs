@@ -1,7 +1,8 @@
 import {
+  createInteractionInspector,
   createInteractionSvgView,
+  createMolecularInspector,
   createMolecularSvgView,
-  describeInteractionTarget,
   prepareInteractionDiagramSnapshot,
   prepareMolecularViewSnapshot,
 } from "./assets/share/molsyssketcher/dist/index.js";
@@ -16,9 +17,16 @@ const interaction = createInteractionSvgView(element("diagram"), {
 const molecular = createMolecularSvgView(element("drawing"), {
   instanceId: "deposited-molecule",
 });
+const interactionInspector = createInteractionInspector(
+  element("interaction-inspector"),
+  interaction,
+);
+const molecularInspector = createMolecularInspector(
+  element("molecular-inspector"),
+  molecular,
+);
 const sourcePicker = element("fragment");
 const status = element("status");
-const prompt = "Select a retained atom to inspect its open links.";
 let intent = 0;
 
 function updateContacts() {
@@ -33,21 +41,9 @@ async function pin(index, ticket = ++intent) {
   const received = await molecular.replace(diagram.parents[index].molecule);
   if (received.status === "accepted" && ticket === intent) {
     sourcePicker.value = String(index);
-    element("molecular-pick").textContent = prompt;
     status.textContent = `Opened ${diagram.parents[index].label}.`;
   }
 }
-
-interaction.subscribeSelection((pick) => {
-  element("interaction-pick").textContent = pick
-    ? describeInteractionTarget(interaction.state.accepted.scene, pick)
-    : prompt;
-});
-molecular.subscribeSelection((pick) => {
-  element("molecular-pick").textContent = pick
-    ? molecular.describeSelection(pick)
-    : prompt;
-});
 
 function download(data, name, type) {
   const link = document.createElement("a");
@@ -98,7 +94,6 @@ element("open").onchange = async (event) => {
       if (result.status !== "accepted")
         throw Error("The saved molecule was refused.");
       sourcePicker.value = String(found.parentIndex);
-      element("molecular-pick").textContent = prompt;
     } else {
       const snap = prepareInteractionDiagramSnapshot(input);
       if (
@@ -112,7 +107,6 @@ element("open").onchange = async (event) => {
       if (result.status !== "accepted")
         throw Error("The saved interface was refused.");
       updateContacts();
-      element("interaction-pick").textContent = prompt;
     }
     status.textContent = "Saved view opened.";
   } catch {
@@ -127,10 +121,18 @@ updateContacts();
 await pin(0);
 if (!molecular.state.accepted)
   throw Error("The deposited 1BRS fragment did not open.");
-window.openFragments = { interaction, molecular, diagram };
+window.openFragments = {
+  interaction,
+  molecular,
+  diagram,
+  interactionInspector,
+  molecularInspector,
+};
 window.addEventListener(
   "pagehide",
   () => {
+    interactionInspector.dispose();
+    molecularInspector.dispose();
     interaction.dispose();
     molecular.dispose();
   },

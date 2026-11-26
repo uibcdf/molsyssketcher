@@ -36,6 +36,14 @@
     select {
       font: inherit;
     }
+    fieldset {
+      margin: 12px 0;
+      min-inline-size: 0;
+    }
+    fieldset select {
+      display: block;
+      max-inline-size: 100%;
+    }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -55,9 +63,8 @@
       <h2>Interaction View</h2>
       <div id="diagram"></div>
       <p id="contacts"></p>
-      <p id="interaction-pick" role="status">
-        Select a retained atom to inspect its open links.
-      </p>
+      <p>Select a retained atom in the diagram to inspect its open links.</p>
+      <div id="interaction-inspector"></div>
       <div class="controls">
         <button id="save-interface">Save interface</button>
         <button id="svg-interface">Download interface SVG</button>
@@ -73,9 +80,7 @@
         </select>
       </label>
       <div id="drawing"></div>
-      <p id="molecular-pick" role="status">
-        Select a retained atom to inspect its open links.
-      </p>
+      <div id="molecular-inspector"></div>
       <div class="controls">
         <button id="save-molecule">Save molecule</button>
         <button id="svg-molecule">Download molecule SVG</button>

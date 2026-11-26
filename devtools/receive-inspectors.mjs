@@ -1,0 +1,475 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { receiveBrowserExample } from "./browser-example.mjs";
+import { receiveQtExample } from "./qt-example.mjs";
+
+const [mode, site, output, sabueso] = process.argv.slice(2);
+const kind = "open-fragments-example";
+if (!["chromium", "qt"].includes(mode) || !site || !output)
+  throw Error(
+    "Supply a host, staged site, evidence directory and Qt checkout when applicable.",
+  );
+
+const cases = (filename) =>
+  JSON.parse(
+    readFileSync(new URL(`../tests/data/${filename}.json`, import.meta.url)),
+  ).cases;
+const diagrams = cases("interaction-diagrams");
+const ligand = diagrams[0].input;
+const mediator = diagrams.find(
+  ({ id }) => id === "two-water-interface-centered",
+).input;
+const nativeInterface = cases("real-interface")[0].input;
+const nativeAccessibility =
+  mode === "chromium" && process.env.MOLSYSSKETCHER_ATSPI_CHECK === "1";
+
+async function receive({ page, check, receipt }, send) {
+  await page.waitForFunction(() => !!window.openFragments);
+  await send("Accessibility.enable");
+  const molecular = "#molecular-inspector";
+  const interaction = "#interaction-inspector";
+  async function key(key, code, vk, modifiers = 0) {
+    for (const type of ["keyDown", "keyUp"])
+      await send("Input.dispatchKeyEvent", {
+        type,
+        key,
+        code,
+        modifiers,
+        windowsVirtualKeyCode: vk,
+        nativeVirtualKeyCode: vk,
+      });
+  }
+  const tab = (shift = false) => key("Tab", "Tab", 9, shift ? 8 : 0);
+  const space = () => key(" ", "Space", 32);
+  const active = (selector) =>
+    page.evaluate(
+      (selector) => document.activeElement.matches(selector),
+      selector,
+    );
+  const text = (selector) =>
+    page.evaluate(
+      (selector) => document.querySelector(selector).textContent,
+      selector,
+    );
+  const status = (panel) => text(`${panel} [role=status]`);
+  function focus(selector) {
+    return page.evaluate(
+      (selector) => document.querySelector(selector).focus(),
+      selector,
+    );
+  }
+  async function ax(selector) {
+    const { root } = await send("DOM.getDocument");
+    const { nodeId } = await send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector,
+    });
+    return (
+      await send("Accessibility.getPartialAXTree", {
+        nodeId,
+        fetchRelatives: false,
+      })
+    ).nodes[0];
+  }
+  async function replace(input) {
+    return page.evaluate(
+      async (input) => (await openFragments.interaction.replace(input)).status,
+      input,
+    );
+  }
+  async function chooseGroup(panel, group) {
+    const index = await page.evaluate(
+      ({ panel, group }) => {
+        const picker = document.querySelector(`${panel} select`);
+        picker.focus();
+        return [...picker.options].findIndex(
+          ({ parentElement }) => parentElement.label === group,
+        );
+      },
+      { panel, group },
+    );
+    if (index < 0 || index > 24)
+      throw Error("Unexpected inspection fixture size.");
+    await key("Home", "Home", 36);
+    for (let i = 0; i < index; i++) await key("ArrowDown", "ArrowDown", 40);
+    await tab();
+    await space();
+  }
+
+  check(
+    "separate_labeled_html_controls_have_native_ax_roles",
+    (await ax(`${molecular} fieldset`)).name.value === "Molecular inspector" &&
+      (await ax(`${interaction} fieldset`)).name.value ===
+        "Interaction inspector" &&
+      (await ax(`${molecular} select`)).role.value === "listbox" &&
+      (await ax(`${molecular} select`)).name.value === "Inspect target" &&
+      (await ax(`${molecular} button`)).role.value === "button" &&
+      (await ax(`${molecular} [role=status]`)).role.value === "status",
+  );
+  check(
+    "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations",
+    (await text(`${interaction} fieldset > p`)) ===
+      "This frame was evaluated without observations." &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#interaction-inspector select").disabled &&
+          !document.querySelector("#interaction-inspector option"),
+      )),
+  );
+  check(
+    "only_existing_deposited_atoms_and_bonds_are_listed",
+    await page.evaluate(() => {
+      const groups = [
+        ...document.querySelectorAll("#molecular-inspector optgroup"),
+      ];
+      return (
+        groups.map((group) => group.label).join() === "Atoms,Bonds" &&
+        groups.map((group) => group.children.length).join() === "4,3"
+      );
+    }),
+  );
+
+  await page.evaluate(() => {
+    window.inspectorTrustedKeys = [];
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.isTrusted) inspectorTrustedKeys.push(event.key);
+      },
+      { capture: true },
+    );
+  });
+  await focus("#drawing > svg");
+  await tab();
+  check(
+    "trusted_tab_enters_molecular_list_from_svg",
+    await active(`${molecular} select`),
+  );
+  check(
+    "molecular_target_details_can_be_read_before_selection",
+    (await text(`${molecular} label + p`)).includes("LYS A39 C") &&
+      (await status(molecular)) === "No selection.",
+  );
+  await tab();
+  await space();
+  check(
+    "trusted_selection_announces_deposited_continuation",
+    (await status(molecular)).includes("LYS A39 C") &&
+      (await page.evaluate(
+        () => openFragments.molecular.state.selection?.semanticId === "295",
+      )),
+  );
+  check(
+    "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus",
+    (await ax("#drawing > svg")).description.value.includes(
+      "Selected atom 295",
+    ) && (await active(`${molecular} button:first-of-type`)),
+  );
+  if (nativeAccessibility) {
+    receipt.atspi = JSON.parse(
+      execFileSync(
+        "/usr/bin/python3",
+        [
+          new URL("./receive-inspector-atspi.py", import.meta.url).pathname,
+          "Molecular inspector",
+          "Inspect target",
+          await status(molecular),
+        ],
+        {
+          encoding: "utf8",
+          timeout: 12000,
+          maxBuffer: 16_384,
+          env: { ...process.env, LD_LIBRARY_PATH: "" },
+        },
+      ),
+    );
+    check(
+      "native_atspi_exports_molecular_group_list_and_selection",
+      receipt.atspi.matched,
+    );
+  }
+  await tab(true);
+  check(
+    "trusted_shift_tab_returns_to_the_same_list",
+    await active(`${molecular} select`),
+  );
+  await key("End", "End", 35);
+  check(
+    "native_list_navigation_reaches_a_bond",
+    await page.evaluate(() =>
+      document
+        .querySelector("#molecular-inspector select")
+        .value.startsWith("bond:"),
+    ),
+  );
+  await tab();
+  await space();
+  check(
+    "bond_selection_exposes_prepared_style_and_endpoints",
+    (await status(molecular)).startsWith("Selected bond ") &&
+      (await status(molecular)).includes(" between ") &&
+      (await page.evaluate(
+        () => openFragments.molecular.state.selection.kind === "bond",
+      )),
+  );
+  await tab();
+  await space();
+  check(
+    "clear_selection_keeps_keyboard_position_and_clears_svg_indicator",
+    (await active(`${molecular} button:last-of-type`)) &&
+      (await status(molecular)) === "No selection." &&
+      (await page.evaluate(() => !openFragments.molecular.state.selection)),
+  );
+  await tab();
+  check(
+    "trusted_tab_exits_molecular_inspector",
+    await active("#save-molecule"),
+  );
+
+  check(
+    "ligand_centered_scene_receives_existing_observation_and_whole_roles",
+    (await replace(ligand)) === "accepted" &&
+      (await page.evaluate(() => {
+        const { scene } = openFragments.interaction.state.accepted;
+        const options = [
+          ...document.querySelectorAll("#interaction-inspector option"),
+        ].map(({ value }) => value);
+        return (
+          scene.document.composition.mode === "ligand-centered" &&
+          options.join() ===
+            [...scene.observations, ...scene.incidences]
+              .map(({ id }) => id)
+              .join()
+        );
+      })),
+  );
+  await focus("#diagram > svg");
+  await tab();
+  check(
+    "trusted_tab_enters_interaction_list_from_svg",
+    await active(`${interaction} select`),
+  );
+  await tab();
+  await space();
+  const observation = await status(interaction);
+  check(
+    "trusted_observation_selection_reads_all_declared_values_and_units",
+    await page.evaluate((description) => {
+      const { interaction } = openFragments;
+      const { measurements } = interaction.inspect().observations[0];
+      return (
+        interaction.state.selection.kind === "observation" &&
+        measurements.length > 0 &&
+        measurements.every(({ field, value, unit }) =>
+          description.includes(
+            `${field.replaceAll("_", " ")} ${value} ${unit}`,
+          ),
+        )
+      );
+    }, observation),
+  );
+
+  await key("Tab", "Tab", 9);
+  await key("Tab", "Tab", 9);
+  check(
+    "trusted_tab_exits_interaction_inspector",
+    await active("#save-interface"),
+  );
+  check(
+    "interface_centered_scene_lists_every_water_path_role_and_group",
+    (await replace(mediator)) === "accepted" &&
+      (await page.evaluate(() => {
+        const picker = document.querySelector("#interaction-inspector select");
+        const { scene } = openFragments.interaction.state.accepted;
+        const roles = [
+          ...picker.querySelectorAll(
+            'optgroup[label="Participant roles"] option',
+          ),
+        ];
+        return (
+          roles.length === scene.incidences.length &&
+          new Set(roles.map(({ label }) => label)).size === roles.length &&
+          scene.incidences.length === 9 &&
+          picker.querySelectorAll('optgroup[label="Groups"] option').length ===
+            2
+        );
+      })),
+  );
+  await chooseGroup(interaction, "Participant roles");
+  check(
+    "role_selection_reports_exact_complete_member",
+    await page.evaluate(() => {
+      const { selection } = openFragments.interaction.state;
+      const text = document.querySelector(
+        "#interaction-inspector [role=status]",
+      ).textContent;
+      return (
+        selection.kind === "participant" &&
+        text.includes(selection.member.role.replaceAll("_", " ")) &&
+        selection.member.atoms.every(({ atomId }) =>
+          text.includes(` ${atomId}`),
+        )
+      );
+    }),
+  );
+  await chooseGroup(interaction, "Groups");
+  check(
+    "group_selection_retains_explicit_visible_and_retained_roles",
+    (await status(interaction)).includes("visible of") &&
+      (await page.evaluate(
+        () => openFragments.interaction.state.selection?.kind === "group",
+      )),
+  );
+  check(
+    "filter_discards_observation_and_role_options_and_ignores_stale_action",
+    await page.evaluate(() => {
+      const { interaction } = openFragments;
+      interaction.setFilter(
+        { occurrenceIndices: [] },
+        interaction.state.accepted.scene.generation,
+      );
+      document.querySelector("#interaction-inspector button").click();
+      const fieldset = document.querySelector(
+        "#interaction-inspector fieldset",
+      );
+      return (
+        !interaction.state.selection &&
+        fieldset.querySelector("p").textContent.includes("0 visible of") &&
+        !fieldset.querySelector(
+          'optgroup[label="Observations"], optgroup[label="Participant roles"]',
+        )
+      );
+    }),
+  );
+
+  check(
+    "real_source_summary_remains_selectable_with_its_missing_chemistry_reason",
+    (await replace(nativeInterface)) === "accepted",
+  );
+  await chooseGroup(interaction, "Parent summaries");
+  check(
+    "native_interface_summary_exactly_describes_its_own_parent",
+    await page.evaluate(() => {
+      const { interaction } = openFragments;
+      const { selection, accepted } = interaction.state;
+      const parent = accepted.document.parents.find(
+        ({ parentIndex }) => parentIndex === selection.parentIndex,
+      );
+      const text = document.querySelector(
+        "#interaction-inspector [role=status]",
+      ).textContent;
+      return (
+        selection.kind === "parent-summary" &&
+        text.includes(parent.label) &&
+        text.includes(parent.summary.reason)
+      );
+    }),
+  );
+  check(
+    "failed_replacement_preserves_accepted_selection_focus_and_option_nodes",
+    await page.evaluate(async () => {
+      const { interaction } = openFragments;
+      const select = document.querySelector("#interaction-inspector select");
+      const options = [...select.options];
+      const { accepted, selection } = interaction.state;
+      const focused = document.activeElement;
+      const result = await interaction.replace({});
+      return (
+        result.status === "failed" &&
+        interaction.state.accepted === accepted &&
+        interaction.state.selection === selection &&
+        document.activeElement === focused &&
+        options.every((node, i) => node === select.options[i])
+      );
+    }),
+  );
+  check(
+    "retirement_clears_controls_and_leaves_the_other_view_untouched",
+    await page.evaluate(async () => {
+      const { interaction, molecular } = openFragments;
+      const oldMolecule = molecular.state.accepted;
+      const { instanceId, generation } = interaction.state.accepted.scene;
+      const history = interaction.invalidate({
+        kind: "frame",
+        instanceId,
+        sceneGeneration: generation,
+      });
+      await Promise.resolve();
+      const fieldset = document.querySelector(
+        "#interaction-inspector fieldset",
+      );
+      return (
+        history.inspection.documentId &&
+        !interaction.state.accepted &&
+        fieldset.querySelector("select").disabled &&
+        !fieldset.querySelector("option") &&
+        fieldset.textContent.includes("retired") &&
+        molecular.state.accepted === oldMolecule
+      );
+    }),
+  );
+  check(
+    "saved_document_and_figure_exclude_inspection_controls",
+    await page.evaluate(() => {
+      const { molecular } = openFragments;
+      return (
+        !JSON.stringify(molecular.exportSnapshot()).includes(
+          "Molecular inspector",
+        ) && !molecular.exportFigureSvg().includes("Inspect target")
+      );
+    }),
+  );
+  check(
+    "view_and_inspector_disposal_end_owned_updates_and_controls",
+    await page.evaluate(async () => {
+      const {
+        interaction,
+        molecular,
+        molecularInspector,
+        interactionInspector,
+      } = openFragments;
+      const fieldset = document.querySelector("#molecular-inspector fieldset");
+      molecular.dispose();
+      await Promise.resolve();
+      const closed =
+        fieldset.textContent.includes("Molecular View closed.") &&
+        !fieldset.querySelector("option");
+      molecularInspector.dispose();
+      interactionInspector.dispose();
+      const detached =
+        !fieldset.isConnected &&
+        !!document.querySelector("#save-molecule") &&
+        !!document.querySelector("#save-interface");
+      interaction.dispose();
+      return (
+        closed &&
+        detached &&
+        inspectorTrustedKeys.includes("Tab") &&
+        inspectorTrustedKeys.includes("End") &&
+        inspectorTrustedKeys.includes(" ")
+      );
+    }),
+  );
+}
+
+if (mode === "chromium") {
+  await receiveBrowserExample({
+    site: resolve(site),
+    output: resolve(output),
+    kind,
+    nativeAccessibility,
+    receive: async (args) => {
+      const channel = await args.page.context().newCDPSession(args.page);
+      await receive(args, channel.send.bind(channel));
+    },
+  });
+} else {
+  await receiveQtExample({
+    site,
+    output,
+    sabueso,
+    scope: "joint HTML inspectors",
+    receive: (args) => receive(args, args.page.send.bind(args.page)),
+  });
+}

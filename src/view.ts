@@ -50,6 +50,7 @@ import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
+import { InspectionUpdates } from "./inspection-updates.js";
 
 export type MolecularSvgViewOptions = Omit<SceneOptions, "generation">;
 export type MolecularSourcePreparer = (
@@ -125,6 +126,7 @@ export type ViewReplacementResult =
 /** Experimental independently mounted read-only surface for supplied depictions. */
 export class MolecularSvgView {
   readonly ready: Promise<void>;
+  readonly #inspectionUpdates = new InspectionUpdates();
   readonly #container: HTMLElement;
   readonly #options: MolecularSvgViewOptions;
   readonly #measurer: BrowserTextMeasurer;
@@ -516,6 +518,11 @@ export class MolecularSvgView {
     return this.#subscribe(this.#interactionListeners, listener);
   }
 
+  /** Observe settled scene, selection, measurement and lifecycle changes. */
+  subscribeInspection(listener: () => void): () => void {
+    return this.#inspectionUpdates.subscribe(listener);
+  }
+
   #subscribe<T>(
     listeners: Set<(event: T) => void>,
     listener: (event: T) => void,
@@ -775,6 +782,7 @@ export class MolecularSvgView {
     this.#hoverListeners.clear();
     this.#interactionListeners.clear();
     this.#operation = Object.freeze({ status: "disposed", error: null });
+    this.#inspectionUpdates.close();
   }
 
   #select(pick: ScenePick | null): void {
@@ -806,6 +814,8 @@ export class MolecularSvgView {
     if (!accepted || this.#disposed) return;
     const { kind } = change,
       intent = this.#intent;
+    if (kind === "scene" || kind === "selection" || kind === "atom-layer")
+      this.#inspectionUpdates.notify();
     const version = (this.#eventVersions[kind] ?? 0) + 1;
     this.#eventVersions[kind] = version;
     const observers = [...this.#interactionListeners];

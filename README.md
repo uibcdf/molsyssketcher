@@ -99,6 +99,13 @@ scientific layer and annotations. A separate SVG export fits the complete
 measured drawing and prints its scientific legend.
 [Files and figures](devguide/MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
 
+The built module exports `createMolecularInspector(container, view)` and
+`createInteractionInspector(container, view)`. Mount either beside its view
+to inspect and select drawing targets with a native HTML list and buttons.
+Both inspectors follow the accepted scene and share the view's selection.
+Call the inspector's `dispose()` when removing its host controls.
+[Keyboard and accessibility receiving](devguide/TESTS_AND_VALIDATION.md#html-view-inspectors)
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to it. Experimental tooling is

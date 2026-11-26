@@ -180,7 +180,8 @@ SVG figures. P2.3, P3.1 and P3.4 receive measured label fitting, exact inspectio
 and scoped events.
 P1.3, P1.6 and P2.1 receive native cross-format import, exact preparation and the initial SVG grammar in Chromium and Qt.
 P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
-views. P5.1 has bounded keyboard accessibility receiving for both views. P5.2
+views. P5.1 receives the native HTML inspectors and trusted keyboard paths in
+Chromium and Sabueso Qt. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
@@ -191,9 +192,9 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Area | Implemented finite scope | Remaining acceptance |
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, versioned SMILES/MOL/SDF import and exact native export, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
-| Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, pointer/keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
+| Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, SVG and HTML keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader and human review, actual consumer workspace and broader scientific/Qt receiving |
 | Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, additional methods and production adapters |
-| Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
+| Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols and an HTML companion, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
@@ -201,6 +202,44 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## HTML view inspectors — 2026-11-26
+
+The bounded [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+increment mounts native HTML controls through the public module. Each
+inspector follows its own accepted view. The 1BRS fragment example uses the
+shared selection feedback for both SVG pointer picks and HTML controls.
+
+| Step | Added or received behavior |
+| --- | --- |
+| 1 | Export opt-in factories for the two independently mounted views. |
+| 2 | Expose accessible group, list, button and status roles through native HTML. |
+| 3 | Populate labeled atom and bond inventory from the current depiction. |
+| 4 | Read the exact deposited continuation in the target details before selection. |
+| 5 | Reach the molecular list from the SVG with trusted Tab. |
+| 6 | Select the mapped atom with Space and update the SVG description. |
+| 7 | Return to the same list with trusted Shift+Tab and reach bonds with End. |
+| 8 | Report prepared bond style and exact endpoints. |
+| 9 | Clear the selection and leave through the following control with stable focus. |
+| 10 | Keep the evaluated-empty result visible for the deposited interface. |
+| 11 | Expose the ligand-centered observation via the same HTML selection path. |
+| 12 | Report all owner-declared observation values and units. |
+| 13 | List every role incidence in the interface-centered water path with a distinct label. |
+| 14 | Select a complete role and read every declared member atom. |
+| 15 | Select a group and report visible and retained role counts. |
+| 16 | Select a real 1BRS source summary and report its declared missing-chemistry reason. |
+| 17 | Refresh whole-observation options on filtering and reject stale control input. |
+| 18 | Preserve the accepted target, option nodes and focus after failed replacement. |
+| 19 | Retire scene targets and dispose owned controls while preserving the other view and host elements. |
+| 20 | Keep transient controls outside saved scientific documents and complete SVG figures. |
+
+Chromium and Sabueso Qt passed 26 and 32 inspector checks respectively.
+The 1BRS pointer, Save/Open, export and exact scientific readback controls
+also passed. Chromium exported the exact molecular selection through the
+native AT-SPI status role. Native interaction status and spoken screen-reader
+and independent researcher evaluation remain open under P5.1. See
+[validation and scope](TESTS_AND_VALIDATION.md#html-view-inspectors) and the
+[run receipt](evidence/html_inspectors_20261126.json).
 
 ## Public 1BRS covalent continuations — 2026-11-26
 

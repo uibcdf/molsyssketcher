@@ -50,6 +50,7 @@ import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 import { SvgNavigation } from "./svg-navigation.js";
+import { InspectionUpdates } from "./inspection-updates.js";
 import type { Point } from "./geometry.js";
 import { requireAdjacentInteractionPage } from "./interaction-page.js";
 import type { InteractionPageDirection } from "./interaction-page.js";
@@ -92,6 +93,7 @@ export type InteractionViewReplacementResult =
 /** First bounded supplied two-mode surface; no engine, physical decoder or host transport. */
 export class InteractionSvgView {
   readonly ready: Promise<void>;
+  readonly #inspectionUpdates = new InspectionUpdates();
   readonly #container: HTMLElement;
   readonly #options: InteractionSvgViewOptions;
   readonly #measurer: BrowserTextMeasurer;
@@ -350,8 +352,14 @@ export class InteractionSvgView {
     this.#operation = Object.freeze({ status: "idle", error: null });
     this.#controller.retire();
     this.#releaseDrawing();
+    this.#inspectionUpdates.notify();
     return historical;
   }
+  /** Observe settled scene, selection, measurement and lifecycle changes. */
+  subscribeInspection(listener: () => void): () => void {
+    return this.#inspectionUpdates.subscribe(listener);
+  }
+
   subscribeSelection(
     listener: (pick: InteractionDiagramPick | null) => void,
   ): () => void {
@@ -479,6 +487,7 @@ export class InteractionSvgView {
     showInteractionAtomLayers(this.#svg!, scene, layers);
     this.#atomLayers = layers;
     this.#syncAccessibility();
+    this.#inspectionUpdates.notify();
   }
   /** Install or clear the observed feature inventory on the current ligand. */
   setPharmacophore(
@@ -665,6 +674,7 @@ export class InteractionSvgView {
     this.#historical = null;
     this.#measurer.dispose();
     this.#operation = Object.freeze({ status: "disposed", error: null });
+    this.#inspectionUpdates.close();
   }
   #captureHistory(cause: InteractionInvalidation): HistoricalInteractionView {
     return Object.freeze({
@@ -721,6 +731,7 @@ export class InteractionSvgView {
     this.#accepted = Object.freeze({ document, documentGeneration, scene });
     this.#wire(svg, true);
     this.#operation = Object.freeze({ status: "accepted", error: null });
+    this.#inspectionUpdates.notify();
     if (hadFocus) svg.focus({ preventScroll: true });
   }
   #select(pick: InteractionDiagramPick | null): void {
@@ -728,6 +739,7 @@ export class InteractionSvgView {
     this.#selection = pick;
     drawDiagramIndicator(this.#svg!, this.#accepted!.scene, pick, "selection");
     this.#syncAccessibility();
+    this.#inspectionUpdates.notify();
     for (const listener of [...this.#listeners]) {
       if (
         this.#disposed ||

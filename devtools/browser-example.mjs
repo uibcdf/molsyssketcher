@@ -38,6 +38,7 @@ export async function receiveBrowserExample({
   kind,
   receive,
   loopbackUrl,
+  nativeAccessibility = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -53,12 +54,24 @@ export async function receiveBrowserExample({
   );
   mkdirSync(output, { mode: 0o700 });
   const browser = await chromium.launch({
-    headless: true,
+    headless: !nativeAccessibility,
+    env: nativeAccessibility
+      ? { ...process.env, LD_LIBRARY_PATH: "", LP_NUM_THREADS: "1" }
+      : undefined,
     executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
     args: [
       "--use-angle=swiftshader",
       "--enable-unsafe-swiftshader",
       "--num-raster-threads=1",
+      ...(nativeAccessibility
+        ? [
+            "--force-renderer-accessibility",
+            "--disable-gpu",
+            "--disable-software-rasterizer",
+            "--disable-threaded-compositing",
+            "--single-process",
+          ]
+        : []),
     ],
   });
   const receipt = {
@@ -100,7 +113,7 @@ export async function receiveBrowserExample({
       receipt.checks[name] = value;
       assert.equal(value, true, name);
     };
-    await receive({ page, check, files, output });
+    await receive({ page, check, files, output, receipt });
     assert.deepEqual(receipt.errors, []);
   } finally {
     await browser.close();

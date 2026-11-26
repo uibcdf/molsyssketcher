@@ -107,6 +107,13 @@ cut identities, painted marks and the native distance record. The host
 controls use a new site and evidence directory for each run.
 [Open-fragment profile](REAL_INTERFACE_PROFILE.md#covalent-continuations-in-the-public-module)
 
+For joint HTML inspector receiving, stage the open-fragment example and run
+`devtools/receive-inspectors.mjs` in Chromium and Sabueso Qt. The selector
+exercises native HTML controls, trusted keyboard input, owner-declared target
+details, filtered and retired scopes, and independent view lifecycle. It can
+also read the native Chromium AT-SPI tree in an isolated X11 and D-Bus session.
+[HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
+
 For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
 and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
 pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver
