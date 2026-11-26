@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 25 done, 32 partial and 12 todo**. I3.1 receives
+The ledger has **69 microsteps: 26 done, 31 partial and 12 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -185,7 +185,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.2 retains finite
 SVG/Qt receiving and P4.3 retains the pinned BTS Card/Deck receiving.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.6, P2.1/P2.3/P2.4, the bounded P2.5
-experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.3.
+experiment, P3.1/P3.2/P3.3/P3.4, I1.4, I2.1/I2.4/I2.6, I3.1/I3.3/I3.6 and I4.1/I4.3/I4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
@@ -202,6 +202,24 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Reference-ligand hypothesis receiving — 2026-11-25
+
+[Forgejo #34](https://git.uibcdf.org/MolI/molsyssketcher/issues/34) advances
+P0.6, P1.5, P1.8, I1.1, I1.6, I2.5, I3.4, I3.5, I4.4 and P4.2.
+PharmacophoreMT constructs six spheres, three directed spheres and four disks
+from the exact previously captured STI inventory. The owner model preserves
+source membership and geometric constraints. The example declares 0.12 nm
+positional radii and a separately sealed 25-degree angular criterion.
+Donor vectors are directed and aromatic normals describe unoriented planes.
+
+I4.4 completes the declared observed and reference-ligand hypothesis scope.
+Chromium and the Sabueso Qt development window receive mode switching, source
+refusal, exact native JSON Open and complete figure legends. The reader
+receives the literal owner model from both exported formats. Other hypothesis
+shapes, researcher design review and full delivery remain separate.
+[Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#reference-ligand-hypothesis-and-tolerances)
+· [Receipt](evidence/reference_hypothesis_20261125.json)
+
 ## Observed ligand pharmacophore receiving — 2026-11-25
 
 [Forgejo #33](https://git.uibcdf.org/MolI/molsyssketcher/issues/33) advances
@@ -212,8 +230,9 @@ donors with unmapped explicit hydrogens, and retains the separate MolSysMT
 geometric contacts. Native centers, donor directions, ring normals, charges,
 atom membership and evaluated coverage survive the snapshot and SVG exports.
 
-The feature layer enters I4.4 as partial. The received inventory has no
-tolerances. Hypothesized geometry and tolerance semantics remain open. Both
+The feature layer entered I4.4 as partial. The observed inventory has no
+tolerances. Hypothesized geometry and tolerance semantics followed under
+Forgejo #34. Both
 development hosts receive the readout, exact-page binding, rejected file
 replacement and complete legend. [Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#observed-ligand-pharmacophore)
 · [Receipt](evidence/observed_pharmacophore_20261125.json)

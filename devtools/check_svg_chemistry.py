@@ -183,14 +183,19 @@ if __name__ == "__main__":
     profile.add_argument(
         "--ligand-contact", action="store_true", help="receive the 1IEP contact ligand fragment"
     )
+    profile.add_argument(
+        "--reference-hypothesis", action="store_true", help="receive the 1IEP reference hypothesis"
+    )
     args = parser.parse_args()
     if args.figure:
         verify_selection(args.drawings, {"bts-complete-figure", "sdf-complete-figure"})
-    elif args.ligand_contact:
+    elif args.ligand_contact or args.reference_hypothesis:
+        chemistry = {"1iep-evaluated-empty", "1iep-reopened", "1iep-complete-figure"}
+        if args.reference_hypothesis:
+            chemistry.update(("1iep-reopened-hypothesis", "1iep-complete-hypothesis-figure"))
         verify_selection(
             args.drawings,
-            {f"1iep-page-{offset}" for offset in (0, 3, 6, 9)}
-            | {"1iep-evaluated-empty", "1iep-reopened", "1iep-complete-figure"},
+            {f"1iep-page-{offset}" for offset in (0, 3, 6, 9)} | chemistry,
         )
     else:
         verifier = (

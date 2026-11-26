@@ -324,7 +324,37 @@ def _pages(analysis, cutoff, document, receptor, source_axis, coordinates, msm, 
     return pages
 
 
-def _capture_pharmacophore(ligand, source_bytes, puw):
+def _reference_hypothesis(saved, families, source_digest, phmt, puw):
+    from pharmacophoremt.screening import PoseEvaluator
+
+    inventory = saved.to_inventory(required_families=families)
+    model = phmt.modeler.from_feature_inventory(
+        inventory, name="STI reference hypothesis", radius="0.12 nm"
+    )
+    text = phmt.io.as_json(model)
+    restored = phmt.io.from_json(text)
+    native_shapes = [site["shape"] for site in json.loads(text)["interaction_sites"]]
+    degrees = PoseEvaluator(restored, direction_tolerance="25 degrees").direction_tolerance
+    angle = puw.quantity(degrees, "degree", form="pint")
+    record = puw.QuantityRecord.from_quantity(angle, field="direction_tolerance")
+    return {
+        "nativeText": text,
+        "sourcePayloadSha256": source_digest,
+        "sites": [
+            {
+                "shape": site.shape.shape_name,
+                "radiusNm": float(puw.get_value(site.radius, to_unit="nm")),
+                "orientation": native.get("direction", native.get("normal")),
+                "essential": site.essential,
+                "weight": site.weight,
+            }
+            for site, native in zip(restored.interaction_sites, native_shapes, strict=True)
+        ],
+        "directionTolerance": {"value": degrees, "unit": "degree", "record": record.to_dict()},
+    }
+
+
+def _capture_pharmacophore(ligand, source_bytes, puw, *, hypothesis=False):
     import pharmacophoremt as phmt
     from pharmacophoremt_features import FeatureInventoryPayload
 
@@ -364,14 +394,19 @@ def _capture_pharmacophore(ligand, source_bytes, puw):
                 "unit": unit,
             }
         display.append(geometry)
-    return {
+    result = {
         "pharmacophore": native,
         "pharmacophoreText": native_text,
         "pharmacophoreDisplay": display,
     }
+    if hypothesis:
+        result["pharmacophoreHypothesis"] = _reference_hypothesis(
+            saved, families, native["payload_sha256"], phmt, puw
+        )
+    return result
 
 
-def generate(directory=SOURCE_DIR, *, include_pharmacophore=False):
+def generate(directory=SOURCE_DIR, *, include_pharmacophore=False, include_hypothesis=False):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
@@ -404,8 +439,10 @@ def generate(directory=SOURCE_DIR, *, include_pharmacophore=False):
             }
         )
     features = (
-        _capture_pharmacophore(ligand, paths["ligand"].stat().st_size, puw)
-        if include_pharmacophore
+        _capture_pharmacophore(
+            ligand, paths["ligand"].stat().st_size, puw, hypothesis=include_hypothesis
+        )
+        if include_pharmacophore or include_hypothesis
         else {}
     )
     _load_inputs(directory)
@@ -423,8 +460,13 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--source-dir", type=Path, default=SOURCE_DIR)
     parser.add_argument("--observed-features", action="store_true")
+    parser.add_argument("--reference-hypothesis", action="store_true")
     options = parser.parse_args()
-    data = generate(options.source_dir, include_pharmacophore=options.observed_features)
+    data = generate(
+        options.source_dir,
+        include_pharmacophore=options.observed_features,
+        include_hypothesis=options.reference_hypothesis,
+    )
     with options.output.open("x", encoding="utf-8") as handle:
         json.dump(data, handle, allow_nan=False)
         handle.write("\n")

@@ -139,6 +139,13 @@ The staged browser/Qt route also checks feature markers, visible coverage,
 failed feature-file Open and complete figure metadata.
 [Observed feature profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#observed-ligand-pharmacophore)
 
+The `--reference-hypothesis` generator option adds native model and angular
+criteria receiving under the same 1IEP selectors. The pytest-receptor route
+repeats owner geometry and units under a picometer/femtosecond/radian host
+policy. Use `python -m devtools.check_svg_chemistry <drawings.json> --reference-hypothesis`
+for the complete hypothesis SVG and reopened ligand chemistry.
+[Reference hypothesis profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#reference-ligand-hypothesis-and-tolerances)
+
 The BindingMT surface selector is
 `devtools/molsysmt_adapter/tests/test_interface_surface.py` through
 pytest-receptor. It uses the pinned four-ion input from the sibling BindingMT

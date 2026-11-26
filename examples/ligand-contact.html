@@ -68,20 +68,24 @@
   <p id="selection" role="status">Select an observation or atom.</p>
   <label id="feature-control" hidden>
     <input id="observed-features" type="checkbox" checked />
-    Show observed ligand features
+    Show ligand pharmacophore
+  </label>
+  <label id="feature-mode-control" hidden>
+    Display
+    <select id="feature-mode">
+      <option value="observed">Observed features</option>
+      <option value="hypothesis">Reference hypothesis</option>
+    </select>
   </label>
   <details id="feature-panel" hidden>
-    <summary>PharmacophoreMT observed features</summary>
+    <summary id="feature-title">PharmacophoreMT observed features</summary>
     <p id="feature-coverage"></p>
     <label>
       Feature
       <select id="feature"></select>
     </label>
     <dl id="feature-detail"></dl>
-    <p>
-      Dashed marks use partial drawing anchors. Native geometry uses the source
-      frame. Tolerance is unavailable for this inventory.
-    </p>
+    <p id="feature-note"></p>
   </details>
   <div class="files">
     <button id="keep-contact" disabled>Show selected contact</button>

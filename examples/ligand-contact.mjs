@@ -4,8 +4,13 @@ import {
   getInteractionPageWindow,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
-const { cases, pharmacophore, pharmacophoreText, pharmacophoreDisplay } =
-  await (await fetch("./inputs.json")).json();
+const {
+  cases,
+  pharmacophore,
+  pharmacophoreText,
+  pharmacophoreDisplay,
+  pharmacophoreHypothesis,
+} = await (await fetch("./inputs.json")).json();
 const element = (id) => document.getElementById(id);
 const view = createInteractionSvgView(element("diagram"), {
   instanceId: "1iep-contact-diagram",
@@ -14,6 +19,7 @@ const chooser = element("scope");
 const selection = element("selection");
 const observed = element("observed-features");
 const feature = element("feature");
+const mode = element("feature-mode");
 element("feature-control").hidden = !pharmacophore;
 for (const item of cases) {
   const option = document.createElement("option");
@@ -40,7 +46,13 @@ function showFeatures(enable) {
   view.setPharmacophore(
     enable
       ? {
-          schemaVersion: 1,
+          ...(pharmacophoreHypothesis
+            ? {
+                schemaVersion: 2,
+                display: mode.value,
+                hypothesis: pharmacophoreHypothesis,
+              }
+            : { schemaVersion: 1 }),
           kind: "interaction-pharmacophore",
           target: {
             documentId: document.id,
@@ -57,6 +69,12 @@ function showFeatures(enable) {
       : null,
     scene.generation,
   );
+}
+
+function displayedHypothesis(layer) {
+  return layer?.schemaVersion === 2 && layer.display === "hypothesis"
+    ? layer.hypothesis
+    : null;
 }
 
 function quantityText(record, display) {
@@ -96,14 +114,38 @@ function showFeatureDetails() {
   const geometry = row.geometry_atom_indices
     .map((index) => `${index} (${bySource.get(index) ?? "no drawing atom"})`)
     .join(", ");
-  for (const [label, value] of [
+  const fields = [
     ["Source atom indices", row.atom_indices.join(", ")],
     ["Geometry atom indices", geometry],
     ["Native center", quantityText(row.center, verified?.center)],
     ["Native direction", quantityText(row.direction, verified?.direction)],
     ["Native ring normal", quantityText(row.normal, verified?.normal)],
     ["Native charge", quantityText(row.charge, verified?.charge)],
-  ]) {
+  ];
+  const hypothesis = displayedHypothesis(layer);
+  if (hypothesis) {
+    const site = hypothesis.sites[ordinal];
+    const angle = `${hypothesis.directionTolerance.value}°`;
+    const orientation =
+      site.shape === "sphere and vector"
+        ? `${angle} · directed donor vector`
+        : site.shape === "disk"
+          ? `${angle} · unoriented ring normal`
+          : "No orientation constraint";
+    fields.push(
+      ["Constraint shape", site.shape],
+      ["Positional tolerance", `${site.radiusNm} nm`],
+      ["Angular tolerance", orientation],
+      ["Essential", site.essential ? "Yes" : "No"],
+      ["Weight", String(site.weight)],
+    );
+    if (site.orientation)
+      fields.push([
+        "Model orientation",
+        `${site.orientation.join(", ")} · dimensionless`,
+      ]);
+  }
+  for (const [label, value] of fields) {
     const term = document.createElement("dt");
     term.textContent = label;
     const definition = document.createElement("dd");
@@ -116,12 +158,22 @@ function updateFeatures() {
   const layer = view.inspectPharmacophore();
   const panel = element("feature-panel");
   panel.hidden = !layer;
+  element("feature-mode-control").hidden =
+    !pharmacophoreHypothesis && layer?.schemaVersion !== 2;
+  mode.disabled = layer?.schemaVersion !== 2;
   if (!layer) {
     feature.replaceChildren();
     showFeatureDetails();
     return;
   }
   const { coverage, evaluated_families, inventory } = layer.native.payload;
+  const hypothesis = displayedHypothesis(layer);
+  element("feature-title").textContent = hypothesis
+    ? "PharmacophoreMT reference hypothesis"
+    : "PharmacophoreMT observed features";
+  element("feature-note").textContent = hypothesis
+    ? "Corner marks identify constraints. Drawing anchors are schematic. Physical criteria refer to the source frame."
+    : "Dashed marks use partial drawing anchors. Native geometry uses the source frame. Tolerance is unavailable for this inventory.";
   element("feature-coverage").textContent = evaluated_families
     .map(
       (family) => `${family} · ${coverage[family].count || "evaluated empty"}`,
@@ -142,9 +194,18 @@ function updateFeatures() {
 }
 
 feature.onchange = showFeatureDetails;
+mode.onchange = () => {
+  const layer = view.inspectPharmacophore();
+  if (layer?.schemaVersion !== 2) return;
+  view.setPharmacophore(
+    { ...layer, display: mode.value },
+    view.state.accepted.scene.generation,
+  );
+  update();
+};
 observed.onchange = () => {
   showFeatures(observed.checked);
-  updateFeatures();
+  update();
 };
 
 function update() {
@@ -215,12 +276,15 @@ async function show(input, direction, ticket = ++intent) {
     element("previous").disabled = true;
     element("next").disabled = true;
     observed.disabled = true;
+    mode.disabled = true;
     const result = await pending;
     if (ticket !== intent) return;
     if (result.status !== "accepted") throw Error("Unavailable page");
-    if (input.kind === "interaction-diagram-snapshot")
-      observed.checked = !!view.inspectPharmacophore();
-    else if (pharmacophore && observed.checked) showFeatures(true);
+    if (input.kind === "interaction-diagram-snapshot") {
+      const layer = view.inspectPharmacophore();
+      observed.checked = !!layer;
+      mode.value = layer?.schemaVersion === 2 ? layer.display : "observed";
+    } else if (pharmacophore && observed.checked) showFeatures(true);
     update();
     selection.textContent = "Select an observation or atom.";
   } catch {

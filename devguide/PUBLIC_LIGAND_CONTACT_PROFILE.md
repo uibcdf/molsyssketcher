@@ -96,6 +96,37 @@ contact control. Open restores only the saved feature visibility and record.
 Failed Open preserves the exact accepted drawing. The core retires the
 overlay when its diagram is replaced or disposed.
 
+## Reference-ligand hypothesis and tolerances
+
+The optional `--reference-hypothesis` route uses the same cached inventory.
+PharmacophoreMT constructs and rereads a native JSON model with six spheres,
+three directed spheres and four disks. Its public constructor keeps the
+observed centers and source atom membership. Each shape in this control has
+a positional tolerance of 0.12 nm. The model keeps the native essential flag
+and weight for each site. [Forgejo #34](https://git.uibcdf.org/MolI/molsyssketcher/issues/34)
+
+The angle policy is a separate, sealed PyUnitWizard record. PharmacophoreMT
+validates the declared 25-degree threshold through the owner evaluator
+configuration. Donor sites constrain the directed donor vector. Disks
+constrain the unoriented normal of the ring plane. Ordinary spheres carry
+only a positional criterion in this model. The example reads the cached model
+and its criteria, with no pose evaluation or matching results in the diagram.
+
+A version 2 pharmacophore layer binds the native hypothesis to the exact
+observed payload and the ordered feature identities. Each native model site
+maps to the same source atoms and frame as its observation. The layer retains
+the native model JSON verbatim. The supported model profile receives spheres,
+directed spheres and disks generated from the prepared reference inventory.
+Other model shapes and independent site mappings require a separate profile.
+
+The **Display** control switches between observations and hypothesis sites
+without replacing the diagram. Corner marks identify the hypothesis even
+in monochrome. Drawing anchors remain schematic. The hypothesis legend prints
+the positional radii and identifies the two orientation semantics. The existing
+snapshot schema 5 supports both pharmacophore layer versions. Save/Open
+retains the selected display and native model, and the complete figure also
+keeps the source inventory and angular criterion in its metadata.
+
 ## Reproduction
 
 Use the bounded development route from the checkout with the provisioned
@@ -117,6 +148,9 @@ the URL in the reported access file locally. Stop the server after use.
 Add `--observed-features` to the generator command for the feature controls in
 both development hosts. The extra route requires the public PharmacophoreMT
 capture and native-classical payload reader available in the active environment.
+Use `--reference-hypothesis` on the generator to include the reference model.
+For its two extra chemistry captures in each host, pass `--reference-hypothesis`
+to the drawing oracle in place of `--ligand-contact`.
 
 Native checks independently reconstruct distances from the ordered source
 coordinates, compare the sealed records and exercise a different host unit
@@ -127,3 +161,4 @@ controls. Broader coverage of chemically classified interactions in real
 complexes, receptor preparation and independent scientific review remain open.
 [Executed receipt](evidence/public_ligand_contacts_20261125.json)
 · [Observed feature receipt](evidence/observed_pharmacophore_20261125.json)
+· [Reference hypothesis receipt](evidence/reference_hypothesis_20261125.json)

@@ -107,9 +107,10 @@ function featureMark(
   x: number,
   y: number,
   color: string,
+  hypothesis = false,
 ): SVGPathElement {
   return svgElements(document)("path", {
-    d: FEATURE_SYMBOLS[kind],
+    d: `${FEATURE_SYMBOLS[kind]}${hypothesis ? " M-12-8v-4h4m16 0h4v4m0 16v4h-4m-16 0h-4v-4" : ""}`,
     transform: `translate(${x} ${y})`,
     stroke: color,
     "stroke-width": "1.5",
@@ -123,7 +124,7 @@ export function showInteractionPharmacophore(
   scene: InteractionDiagramScene,
   layer: InteractionPharmacophore | null,
 ): void {
-  svg.querySelector('[data-layer="observed-features"]')?.remove();
+  svg.querySelector("[data-pharmacophore-display]")?.remove();
   if (!layer) return;
   const index = layer.target.parentIndex;
   const fragment = scene.fragments.find(
@@ -142,12 +143,21 @@ export function showInteractionPharmacophore(
       .map(({ sourceIndex, atomId }) => [sourceIndex, byAtom.get(atomId)]),
   );
   const document = svg.ownerDocument;
+  const hypothesis =
+    layer.schemaVersion === 2 && layer.display === "hypothesis";
   const group = svgElements(document)("g", {
-    "data-layer": "observed-features",
+    "data-layer": hypothesis ? "hypothesis-sites" : "observed-features",
+    "data-pharmacophore-display": hypothesis ? "hypothesis" : "observed",
     "aria-hidden": "true",
     "pointer-events": "none",
   });
-  const color = scene.theme === "dark" ? "#e9a8ff" : "#84269d";
+  const color = hypothesis
+    ? scene.theme === "dark"
+      ? "#ffe492"
+      : "#8a5300"
+    : scene.theme === "dark"
+      ? "#e9a8ff"
+      : "#84269d";
   layer.native.payload.inventory.features.forEach((feature, ordinal) => {
     const points = feature.geometry_atom_indices.flatMap((atom) => {
       const point = bySource.get(atom);
@@ -158,7 +168,7 @@ export function showInteractionPharmacophore(
     // centers, directions and normals remain available in the retained inventory.
     const x = points.reduce((sum, point) => sum + point.x, 0) / points.length;
     const y = points.reduce((sum, point) => sum + point.y, 0) / points.length;
-    const mark = featureMark(document, feature.kind, x, y, color);
+    const mark = featureMark(document, feature.kind, x, y, color, hypothesis);
     mark.setAttribute("data-feature-ordinal", String(ordinal));
     mark.setAttribute("data-feature-family", feature.kind);
     mark.setAttribute(
@@ -623,8 +633,14 @@ export function renderInteractionFigure(
   }
   if (pharmacophore) {
     const { evaluated_families, coverage } = pharmacophore.native.payload;
-    const heading =
-      "PharmacophoreMT observed features · schematic atom anchors";
+    const model =
+      pharmacophore.schemaVersion === 2 &&
+      pharmacophore.display === "hypothesis"
+        ? pharmacophore.hypothesis
+        : null;
+    const heading = model
+      ? "PharmacophoreMT reference hypothesis · schematic site anchors"
+      : "PharmacophoreMT observed features · schematic atom anchors";
     y += 27;
     line(heading, 24, y, 14);
     details.push(heading);
@@ -634,16 +650,32 @@ export function renderInteractionFigure(
       y += 21;
       if (count)
         print.append(
-          featureMark(document, family, 34, y - 4, colors.foreground),
+          featureMark(
+            document,
+            family,
+            34,
+            y - 4,
+            colors.foreground,
+            model !== null,
+          ),
         );
       line(legend, 52, y, 13);
       details.push(legend);
     }
-    const note =
-      "Dashed marks have missing drawing anchors. Native 3D geometry is retained in metadata. Tolerance is unavailable for this inventory.";
-    y += 21;
-    line(note, 24, y, 13);
-    details.push(note);
+    const notes = model
+      ? [
+          `Positional radii · ${[...new Set(model.sites.map(({ radiusNm }) => radiusNm))].sort((a, b) => a - b).join(", ")} nm`,
+          `Orientation threshold · ${model.directionTolerance.value}° for directed donor vectors and unoriented ring normals`,
+          "Corner marks identify constraints. Dashed marks have missing drawing anchors. Physical geometry and criteria are retained in metadata.",
+        ]
+      : [
+          "Dashed marks have missing drawing anchors. Native 3D geometry is retained in metadata. Tolerance is unavailable for this inventory.",
+        ];
+    for (const note of notes) {
+      y += 21;
+      line(note, 24, y, 13);
+      details.push(note);
+    }
   }
   if (atomLayers?.schemaVersion === 2) {
     const { surface } = atomLayers;

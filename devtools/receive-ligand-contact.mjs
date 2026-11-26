@@ -508,6 +508,174 @@ async function receive({ page, output, check }, send) {
     );
     await control("#observed-features");
   }
+  if (fixture.pharmacophoreHypothesis) {
+    async function option(selector, value) {
+      await page.evaluate(
+        ({ selector, value }) => {
+          const input = document.querySelector(selector);
+          if (input.disabled)
+            throw Error("Expected an enabled select control.");
+          input.value = value;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+        { selector, value },
+      );
+    }
+    await page.evaluate(() => {
+      window.beforeHypothesis = ligandContacts.view.state.accepted;
+    });
+    await option("#feature-mode", "hypothesis");
+    check(
+      "reference_hypothesis_display_keeps_the_diagram_and_switches_the_glyph_grammar",
+      await page.evaluate((text) => {
+        const { view } = ligandContacts;
+        const group = document.querySelector(
+          '[data-pharmacophore-display="hypothesis"]',
+        );
+        return (
+          view.state.accepted === window.beforeHypothesis &&
+          view.inspectPharmacophore().hypothesis.nativeText === text &&
+          group.querySelectorAll("[data-feature-ordinal]").length === 13 &&
+          group.querySelectorAll('[data-anchor-coverage="partial"]').length ===
+            3 &&
+          !document.querySelector('[data-pharmacophore-display="observed"]') &&
+          document
+            .querySelector("#feature-title")
+            .textContent.includes("reference hypothesis")
+        );
+      }, fixture.pharmacophoreHypothesis.nativeText),
+    );
+    await control("#feature-panel summary");
+    for (const [ordinal, name, expected] of [
+      ["0", "donor", "25° · directed donor vector"],
+      ["8", "ring", "25° · unoriented ring normal"],
+      ["3", "acceptor", "No orientation constraint"],
+    ]) {
+      await option("#feature", ordinal);
+      check(
+        `hypothesis_${name}_exposes_the_applicable_positional_and_angular_criteria`,
+        await page.evaluate((expected) => {
+          const detail = document.querySelector("#feature-detail").textContent;
+          return (
+            detail.includes("0.12 nm") &&
+            detail.includes(expected) &&
+            detail.includes("Model orientation") ===
+              (expected !== "No orientation constraint") &&
+            detail.includes("EssentialYes") &&
+            detail.includes("Weight1")
+          );
+        }, expected),
+      );
+    }
+    await control("#feature-panel summary");
+    await option("#scope", "0.2");
+    await waitPage(fixture.cases[1].pages[0].id);
+    check(
+      "hypothesis_survives_evaluated_empty_contacts_with_exact_new_page_target",
+      await page.evaluate((payload) => {
+        const { view } = ligandContacts;
+        const layer = view.inspectPharmacophore();
+        return (
+          layer.display === "hypothesis" &&
+          layer.hypothesis.sourcePayloadSha256 === payload &&
+          layer.target.occurrenceIndices.length === 0 &&
+          view.inspect().pagination.status === "evaluated-empty"
+        );
+      }, fixture.pharmacophoreHypothesis.sourcePayloadSha256),
+    );
+    await option("#scope", "0.32");
+    await waitPage(pages[0].id);
+    await control("#figure");
+    const hypothesizedFigure = await lastDownload();
+    writeFileSync(join(output, "1iep-hypothesis.svg"), hypothesizedFigure.text);
+    check(
+      "hypothesis_figure_prints_distinct_constraints_and_keeps_original_owner_model",
+      await page.evaluate(
+        ({ figure, hypothesis }) => {
+          const svg = new DOMParser().parseFromString(figure, "image/svg+xml");
+          const metadata = JSON.parse(
+            svg.querySelector("metadata").textContent,
+          );
+          const legend = svg.querySelector(
+            '[data-layer="figure-legend"]',
+          ).textContent;
+          const mount = document.createElement("section");
+          mount.id = "hypothesis-figure-probe";
+          mount.append(document.importNode(svg.documentElement, true));
+          document.body.append(mount);
+          return (
+            metadata.pharmacophore.display === "hypothesis" &&
+            metadata.pharmacophore.hypothesis.nativeText ===
+              hypothesis.nativeText &&
+            metadata.pharmacophore.hypothesis.directionTolerance.record
+              .digest === hypothesis.directionTolerance.record.digest &&
+            svg.querySelectorAll('[data-layer="hypothesis-sites"] path')
+              .length === 13 &&
+            legend.includes("Positional radii · 0.12 nm") &&
+            legend.includes(
+              "25° for directed donor vectors and unoriented ring normals",
+            )
+          );
+        },
+        {
+          figure: hypothesizedFigure.text,
+          hypothesis: fixture.pharmacophoreHypothesis,
+        },
+      ),
+    );
+    await capture(
+      "1iep-complete-hypothesis-figure",
+      "#hypothesis-figure-probe",
+    );
+    await page.evaluate(() =>
+      document.querySelector("#hypothesis-figure-probe").remove(),
+    );
+    await control("#save");
+    const savedHypothesis = await lastDownload();
+    await option("#feature-mode", "observed");
+    await chooseFile("1iep-hypothesis.interactions.json", savedHypothesis.text);
+    await page.waitForFunction(
+      () =>
+        ligandContacts.view.inspectPharmacophore()?.display === "hypothesis",
+    );
+    check(
+      "hypothesis_save_and_open_preserve_mode_raw_model_and_separate_molecular_view",
+      await page.evaluate((saved) => {
+        const { view } = ligandContacts;
+        window.reopenedHypothesis = document.querySelector("#diagram > svg");
+        return (
+          JSON.stringify(view.exportSnapshot()) === saved.trim() &&
+          document.querySelector("#feature-mode").value === "hypothesis" &&
+          molecularPeer.molecule.state.accepted === molecularPeer.base
+        );
+      }, savedHypothesis.text),
+    );
+    await capture("1iep-reopened-hypothesis");
+    const mismatch = JSON.parse(savedHypothesis.text);
+    mismatch.pharmacophore.hypothesis.sourcePayloadSha256 = "a".repeat(64);
+    await chooseFile(
+      "misbound-hypothesis.interactions.json",
+      JSON.stringify(mismatch),
+    );
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent ===
+        "This diagram could not be opened.",
+    );
+    check(
+      "hypothesis_source_mismatch_refuses_without_retiring_the_accepted_figure",
+      await page.evaluate(() => {
+        const { view } = ligandContacts;
+        return (
+          document.querySelector("#diagram > svg") ===
+            window.reopenedHypothesis &&
+          view.inspectPharmacophore().display === "hypothesis" &&
+          document.querySelectorAll('[data-layer="hypothesis-sites"] path')
+            .length === 13
+        );
+      }),
+    );
+  }
   await page.evaluate(() => document.querySelector("h1").scrollIntoView());
   await page.screenshot({ path: join(output, "ligand-contacts.png") });
   check(

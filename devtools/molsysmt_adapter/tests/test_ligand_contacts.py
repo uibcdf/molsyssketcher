@@ -158,7 +158,7 @@ def test_unreviewed_reference_cannot_enter_native_preparation(tmp_path, monkeypa
 def observed(native):
     pytest.importorskip("pharmacophoremt")
     pytest.importorskip("pharmacophoremt_features")
-    inputs = generate(include_pharmacophore=True)
+    inputs = generate(include_hypothesis=True)
     assert inputs["cases"] == native["cases"]
     return inputs
 
@@ -212,7 +212,69 @@ def test_observed_inventory_keeps_native_geometry_coverage_and_hydrogen_atoms(ob
                 np.testing.assert_allclose(np.linalg.norm(value), 1)
 
 
-def test_built_module_admits_observed_scope_and_refuses_misbound_snapshots(observed, tmp_path):
+def test_hypothesis_owner_round_trip_preserves_geometry_and_criteria_under_host_units(observed):
+    import pharmacophoremt as phmt
+    from pharmacophoremt_features import FeatureInventoryPayload
+
+    with puw.context(standard_units=["picometer", "femtosecond", "radians"]):
+        before = puw.configure.report()
+        alternative = generate(include_hypothesis=True)
+        assert puw.configure.report()["standard_units"] == before["standard_units"]
+        assert puw.configure.report()["provenance"] == before["provenance"]
+
+    for control in (observed, alternative):
+        hypothesis = control["pharmacophoreHypothesis"]
+        observed_payload = control["pharmacophore"]
+        assert hypothesis["sourcePayloadSha256"] == observed_payload["payload_sha256"]
+        original = FeatureInventoryPayload.from_bytes(
+            control["pharmacophoreText"].encode("utf-8"), payload_profile="native-classical-v1"
+        ).to_inventory(required_families=observed_payload["payload"]["evaluated_families"])
+        restored = phmt.io.from_json(hypothesis["nativeText"])
+        orientation = hypothesis["directionTolerance"]
+        tolerance = puw.QuantityRecord.from_dict(orientation["record"]).to_quantity(
+            field="direction_tolerance", unit="degree", form="pint"
+        )
+        assert puw.get_value(tolerance, to_unit="degree") == orientation["value"] == 25
+        np.testing.assert_allclose(puw.get_value(tolerance, to_unit="radians"), np.deg2rad(25))
+        shapes = [site.shape.shape_name for site in restored.interaction_sites]
+        assert {shape: shapes.count(shape) for shape in set(shapes)} == {
+            "sphere and vector": 3,
+            "disk": 4,
+            "sphere": 6,
+        }
+        assert restored.ref_struct == original["structure_index"] == 0
+        for site, feature, declaration in zip(
+            restored.interaction_sites,
+            original["features"],
+            hypothesis["sites"],
+            strict=True,
+        ):
+            assert site.features == [feature["kind"]]
+            assert site.metadata["atom_indices"] == feature["atom_indices"]
+            assert site.metadata["geometry_atom_indices"] == feature["geometry_atom_indices"]
+            assert declaration["shape"] == site.shape.shape_name
+            assert declaration["radiusNm"] == 0.12
+            assert declaration["essential"] is True and declaration["weight"] == 1
+            np.testing.assert_allclose(puw.get_value(site.radius, to_unit="nm"), 0.12, atol=1e-13)
+            np.testing.assert_allclose(
+                puw.get_value(site.center, to_unit="nm"),
+                puw.get_value(feature["center"], to_unit="nm"),
+                atol=1e-13,
+            )
+            for field in ("direction", "normal"):
+                if feature[field] is not None:
+                    result = puw.get_value(getattr(site.shape, field), to_unit="dimensionless")
+                    np.testing.assert_allclose(
+                        result,
+                        puw.get_value(feature[field], to_unit="dimensionless"),
+                        atol=1e-13,
+                    )
+                    np.testing.assert_allclose(declaration["orientation"], result, atol=1e-13)
+            if site.shape.shape_name == "sphere":
+                assert declaration["orientation"] is None
+
+
+def test_built_module_admits_pharmacophore_scope_and_refuses_misbound_snapshots(observed, tmp_path):
     path = tmp_path / "observed.json"
     path.write_text(json.dumps(observed, allow_nan=False))
     subprocess.run(
@@ -225,7 +287,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { buildInteractionDiagramScene, prepareInteractionDiagram,
   prepareInteractionDiagramSnapshot, prepareInteractionPharmacophore } from './dist/index.js';
-const { cases, pharmacophore: native, pharmacophoreText: nativeText } =
+const { cases, pharmacophore: native, pharmacophoreText: nativeText, pharmacophoreHypothesis } =
   JSON.parse(fs.readFileSync(process.argv[1]));
 const document = prepareInteractionDiagram(cases[0].pages[0].input);
 const {page} = document;
@@ -280,6 +342,39 @@ changedText.pharmacophore.nativeText = '{}';
 assert.throws(() => prepareInteractionDiagramSnapshot(changedText), {code: 'invalid-input'});
 assert.throws(() => prepareInteractionPharmacophore(layer, cases[0].pages[1].input),
   {code: 'invalid-input'});
+const model = {...layer, schemaVersion: 2, display: 'hypothesis', hypothesis: pharmacophoreHypothesis};
+const snapshot = {...saved, pharmacophore: model};
+for (const display of ['observed', 'hypothesis']) {
+  const retained = {...snapshot, pharmacophore: {...model, display}};
+  assert.deepEqual(prepareInteractionDiagramSnapshot(JSON.parse(JSON.stringify(retained))), retained);
+}
+for (const change of [
+  (layer) => layer.display = 'unsupplied',
+  (layer) => layer.hypothesis.sourcePayloadSha256 = 'a'.repeat(64),
+  (layer) => layer.hypothesis.directionTolerance.unit = 'radian',
+  (layer) => layer.hypothesis.directionTolerance.value = 26,
+  (layer) => layer.hypothesis.sites[0].radiusNm = 0.24,
+  (layer) => layer.hypothesis.sites[0].shape = 'disk',
+  (layer) => layer.hypothesis.sites[0].orientation[0] = 1,
+]) {
+  const changed = structuredClone(snapshot);
+  change(changed.pharmacophore);
+  assert.throws(() => prepareInteractionDiagramSnapshot(changed), {code: 'invalid-input'});
+}
+for (const change of [
+  (native) => native.ref_struct = 1,
+  (native) => native.metadata.chemical_state = 'reference',
+  (native) => native.interaction_sites[0].metadata.geometry_atom_indices[1] = 41,
+  (native) => native.interaction_sites[0].shape.center[0] = 99,
+  (native) => native.interaction_sites[0].shape.direction = [0, 0, 0],
+  (native) => native.metadata.source_inventory.features[0].direction.values[0] = 0.1,
+]) {
+  const changed = structuredClone(snapshot);
+  const owner = JSON.parse(changed.pharmacophore.hypothesis.nativeText);
+  change(owner);
+  changed.pharmacophore.hypothesis.nativeText = JSON.stringify(owner);
+  assert.throws(() => prepareInteractionDiagramSnapshot(changed), {code: 'invalid-input'});
+}
 """,
             str(path),
         ],

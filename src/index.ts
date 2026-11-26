@@ -104,9 +104,14 @@ export { prepareInteractionAtomLayers } from "./interaction-atom-layers.js";
 export { prepareInteractionPharmacophore } from "./interaction-pharmacophore.js";
 export type {
   InteractionPharmacophore,
+  ObservedInteractionPharmacophore,
   ObservedFeature,
   ObservedFeatureFamily,
 } from "./interaction-pharmacophore.js";
+export type {
+  InteractionHypothesisSite,
+  InteractionPharmacophoreHypothesis,
+} from "./interaction-hypothesis.js";
 export type {
   InteractionAtomLayers,
   InteractionSurfaceEvidence,

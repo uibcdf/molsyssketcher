@@ -3,6 +3,8 @@ import type { InteractionDiagram } from "./interaction-diagram.js";
 import { interactionPageTarget } from "./interaction-page.js";
 import { sameJson, snapshotJson } from "./json.js";
 import type { JsonValue, MolecularContext } from "./types.js";
+import { requireReferenceHypothesis } from "./interaction-hypothesis.js";
+import type { InteractionPharmacophoreHypothesis } from "./interaction-hypothesis.js";
 
 const FAMILIES = [
   "hydrophobicity",
@@ -27,8 +29,7 @@ export interface ObservedFeature {
 }
 
 /** One observed classical inventory on the exact prepared ligand and page. */
-export interface InteractionPharmacophore {
-  readonly schemaVersion: 1;
+export interface ObservedInteractionPharmacophore {
   readonly kind: "interaction-pharmacophore";
   /** Original canonical PharmacophoreMT UTF-8 JSON, retained for its native reader. */
   readonly nativeText: string;
@@ -67,6 +68,16 @@ export interface InteractionPharmacophore {
     };
   };
 }
+
+export type InteractionPharmacophore = ObservedInteractionPharmacophore &
+  (
+    | { readonly schemaVersion: 1 }
+    | {
+        readonly schemaVersion: 2;
+        readonly display: "observed" | "hypothesis";
+        readonly hypothesis: InteractionPharmacophoreHypothesis;
+      }
+  );
 
 function object(value: unknown): value is OwnerRecord {
   return !!value && typeof value === "object" && !Array.isArray(value);
@@ -125,7 +136,7 @@ export function prepareInteractionPharmacophore(
   const fail = (): never => {
     throw new SketcherError(
       "invalid-input",
-      "Supply an observed PharmacophoreMT classical inventory for the exact current prepared ligand and page.",
+      "Supply a PharmacophoreMT classical inventory for the exact current prepared ligand and page.",
     );
   };
   const index = layer?.target?.parentIndex;
@@ -133,8 +144,8 @@ export function prepareInteractionPharmacophore(
   const page = diagram.page;
   if (
     !object(layer) ||
-    Object.keys(layer).length !== 5 ||
-    layer.schemaVersion !== 1 ||
+    (layer.schemaVersion !== 1 && layer.schemaVersion !== 2) ||
+    Object.keys(layer).length !== (layer.schemaVersion === 2 ? 7 : 5) ||
     layer.kind !== "interaction-pharmacophore" ||
     diagram.composition.mode !== "ligand-centered" ||
     index !== diagram.composition.focusParentIndex ||
@@ -269,5 +280,10 @@ export function prepareInteractionPharmacophore(
     )
   )
     return fail();
+  if (layer.schemaVersion === 2) {
+    if (layer.display !== "observed" && layer.display !== "hypothesis")
+      return fail();
+    requireReferenceHypothesis(layer.hypothesis, layer);
+  }
   return layer;
 }
