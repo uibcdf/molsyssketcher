@@ -42,6 +42,24 @@ test("receives all seven real MolSysMT pages with exact parents and original nat
   assert.deepEqual(inspection.observations[0].analysis, fixture().analysis);
 });
 
+test("reuses owned pages while receiving changed copies and counting their full nested extent", () => {
+  const input = fixture();
+  input.native.page.parameters.padding = "x".repeat(550_000);
+  const accepted = prepareInteractionPage(input);
+  assert.equal(prepareInteractionPage(accepted), accepted);
+  assert.equal(inspectInteractionPage(accepted).projection, accepted);
+
+  const parameters = accepted.native.page.parameters;
+  input.native.page.parameters = { left: parameters, right: parameters };
+  assert.throws(() => prepareInteractionPage(input), { code: "input-limit" });
+  assert.equal(accepted.native.page.parameters, parameters);
+
+  const changed = structuredClone(accepted);
+  changed.native.page.atom_source_indices.pop();
+  Object.freeze(changed);
+  assert.throws(() => prepareInteractionPage(changed), /source-map dimensions/);
+});
+
 test("distinguishes evaluated empty, unevaluated and partial pages including the last and zero-limit pages", () => {
   assert.equal(
     inspectInteractionPage(fixture("evaluated-empty")).coverage,

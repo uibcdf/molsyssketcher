@@ -79,7 +79,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 43 done, 19 partial and 7 todo**. Five completed steps
+There are **69 microsteps: 44 done, 18 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -178,7 +178,7 @@ with no new detector or competing interactions codec.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I2.1 | done | The ligand-centered profile receives measured fixed chemistry and mapped receptor summaries. The classified 1IEP journey shows explicit-H ligand geometry, donor/H/acceptor glyph paths, two native pages and the stricter evaluated-empty state in both hosts. |
-| I2.2 | partial | The analytical peptide interface receives detailed and source-summary sides. The native 1BRS profile exercises four observations and twelve ordered roles per window with exact participant maps. Broader chemical readiness and dense acceptance remain pending. |
+| I2.2 | done | The prepared peptide controls and the native 1BRS interface receive two explicit sides without a central ligand. Both hosts navigate two eight-observation windows, inspect all 24 roles per window and preserve their exact source summaries, quantities and figure context. [Forgejo #49](https://git.uibcdf.org/MolI/molsyssketcher/issues/49) |
 | I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve measured routes and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. Compact search and scoring reuse trials receive scene and render parity. Their native host regressions leave the existing router in place. Wider solver and dense budget acceptance remain pending. |
 | I2.4 | done | Distinct measured labels and SVG symbols preserve ordered roles, magnitudes and units. The classified 1IEP figures print the respective Baker–Hubbard and least-squares aromatic criteria and connectivity premises. Spoken and human review remain open. |
 | I2.5 | partial | Declared open 1BRS fragments depict exact internal chemistry and mapped external covalent continuations. Named peptide groups, caps and source-only fallback remain received. Broader chemical detail and dense acceptance remain pending. |
@@ -224,7 +224,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | partial | MolSysMT supplies five native Baker–Hubbard observations and a separate aromatic contact for the pinned 1IEP pair. Both hosts receive exact numerical/chemical evidence. Compound cation–π has analytical receiving, and its real-complex execution awaits owner-declared formal charges. Broader scientific review remains pending. |
 | I5.2 | partial | Two deposited 1BRS fragments receive public mapped covalent continuations in both views and a separate owner-native evaluated-empty page. The historical prepared 1BRS observations keep their original context. Broader interface chemistry and researcher review remain pending under MolSysMT #662. |
 | I5.3 | done | The declared prepared 1BRS link receives actual bidirectional selection, focus, missing/stale safeguards, fresh reopen and repeated disposal in Sabueso main, with an independent live 3D dock. The standalone browser/Qt profile records ambiguous and incomplete reverse mappings. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
-| I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS window, both classified 1IEP transitions and the eight-observation synthetic extent. The aromatic profile replaces the complete native analysis and source atom map. Trials report commit/capture latency with exact ordered roles and painted paths. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
+| I5.4 | partial | Chromium and Qt receive four- and eight-observation native 1BRS windows, the two classified 1IEP transitions and the synthetic 48-role extent. Matched runs verify exact routes and capture pixels when reusing immutable validated inputs. Accepted budgets and physical display remain pending under Forgejo #23. |
 | I5.5 | partial | Both hosts receive the complete 1IEP and deposited 1BRS figures with measured, multi-line legends and retained physical quantities. The review packet provides both interaction journeys and reopened source summaries. Independent reviewer feedback remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,
@@ -249,7 +249,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and typed search by mapped identity in both hosts. Search preserves scientific visibility and accepted selection. Chromium AT-SPI receives mapped chemistry, an observation and a role after querying computed status. Spoken screen-reader and researcher review remain open. [Inspector receiving](TESTS_AND_VALIDATION.md#html-view-inspectors) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
-| P5.2 | partial | Retained and cold layout controls quantify the dense replacement cost in Chromium and Qt, and combined native-plus-molecular controls exercise repeated lifecycle. Wider load and lifetime profiles, budget acceptance and physical-display measurements remain pending under Forgejo #23. |
+| P5.2 | partial | Retained and cold controls measure the dense replacement cost in Chromium and Qt. Owned snapshot reuse reduces the measured 1IEP replacement interval, and the combined large-axis profile receives repeated disposal. Wider lifetime/load, accepted budgets and physical-display measurements remain pending under Forgejo #23. |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
 | P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
 

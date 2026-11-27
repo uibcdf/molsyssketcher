@@ -2,10 +2,19 @@ import { readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { stageExample } from "./staged-example.mjs";
 const root = resolve(import.meta.dirname, "..");
-const [output, corpus = join(root, "tests/data/interaction-diagrams.json")] =
-  process.argv.slice(2);
-if (!output || !statSync(corpus).isFile() || statSync(corpus).size > 3_000_000)
-  throw Error("Supply a new site and an optional bounded diagram corpus.");
+const [
+  output,
+  corpus = join(root, "tests/data/interaction-diagrams.json"),
+  realCorpus = join(root, "tests/data/real-interface.json"),
+] = process.argv.slice(2);
+if (
+  !output ||
+  [corpus, realCorpus].some((path) => {
+    const stats = statSync(path);
+    return !stats.isFile() || stats.size > 3_000_000;
+  })
+)
+  throw Error("Supply a new site and optional bounded diagram corpora.");
 let html = readFileSync(
   join(root, "examples/interaction-gallery.html"),
   "utf8",
@@ -40,9 +49,7 @@ stageExample(output, {
   files: {
     "index.html": html,
     "app.mjs": scripts[0][1],
-    "real-interface.json": readFileSync(
-      join(root, "tests/data/real-interface.json"),
-    ),
+    "real-interface.json": readFileSync(realCorpus),
     "diagrams.json": readFileSync(corpus),
   },
 });

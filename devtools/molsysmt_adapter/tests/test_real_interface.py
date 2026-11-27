@@ -12,7 +12,7 @@ from devtools.molsysmt_adapter.diagram_corpus import OUTPUT as DIAGRAMS
 from devtools.molsysmt_adapter.projection import verify_quantity_records
 
 
-@pytest.mark.parametrize("page_size", (2, 4))
+@pytest.mark.parametrize("page_size", (2, 4, 8))
 def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_matches_native_geometry(
     tmp_path,
     page_size,
@@ -26,6 +26,23 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
         page = c["input"]["page"]["native"]
         verify_quantity_records(page["page"], page["quantityRecords"])
         native = page["page"]
+        if page_size == 8:
+            parents = c["input"]["parents"]
+            assert len(parents) == 2 and c["input"]["composition"]["left"] == [0]
+            provenance = [parent["summary"]["provenance"] for parent in parents]
+            assert [value["moleculeIndex"] for value in provenance] == [0, 1]
+            bindings = c["input"]["page"]["correspondence"]["atoms"]
+            assert {binding["index"] for binding in bindings} == set(native["participant_atoms"])
+            assert [
+                (v["index"], v["atomId"], v["sourceIndex"], index)
+                for index, side in enumerate(provenance)
+                for v in side["atoms"]
+            ] == [(v["index"], v["atomId"], v["sourceIndex"], v["parentIndex"]) for v in bindings]
+            assert all(
+                atom["groupId"] and atom["groupName"]
+                for side in provenance
+                for atom in side["atoms"]
+            )
         assert native["total_count"] == 16
         assert native["offset"] == len(received)
         assert native["occurrence_indices"] == list(

@@ -647,6 +647,39 @@ between the independent launches. The native 1BRS Chromium p95 increases
 from 127.3 to 149.0 ms. The existing router is retained.
 [Matched scores and timings](evidence/route_score_reuse_20261126.json)
 
+### Reuse of immutable native inputs
+
+The JSON receiver recognizes its own deeply frozen snapshots and the native
+page and diagram validators recognize their own validated inputs. A new
+container still counts every nested occurrence against the existing limits.
+Selected guards exercise an externally frozen changed copy, exact source
+verification, repeated subtrees exceeding the aggregate text budget, and fresh
+scene identities for the same scientific input.
+
+The first comparison interleaves the baseline and a variant that tracks every
+snapshot object. The follow-up tracks roots and nested document envelopes and
+alternates host and fixture order against the same baseline sites. Each host
+and build receives 24 fresh replacements of the 4,481-atom aromatic 1IEP
+page and 12 of the 48-role synthetic case. Twenty-six scene builds and their
+scientific inspection outputs equal the baseline. The captured runs also agree
+on exact roles, routes and pixels.
+
+| Profile | Chromium median before → after | Sabueso Qt median before → after |
+| --- | ---: | ---: |
+| 1IEP aromatic | 115.9 → 70.2 ms | 123.5 → 64.9 ms |
+| Synthetic dense | 150.4 → 144.1 ms | 197.6 → 153.7 ms |
+
+The same two development hosts receive 24 combined Molecular and Interaction
+View lifetimes on the aromatic profile for each of the three builds.
+Post-collection DOM and listener counts remain stable. Narrowing the receiver
+limits the Chromium heap change over 24 cycles to about 364 KiB. The first
+variant adds about 1,117 KiB and the baseline adds about 323 KiB in that run.
+The receipt keeps the full heap samples. The eight-observation 1BRS profile
+receives 12 further fresh replacement samples per host, with all 24 ordered
+roles and painted routes verified.
+[Run receipt](evidence/owned_snapshots_and_dense_interface_20261127.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Proposed Interaction View budgets
 
 The proposal covers the p95 from trusted click through the first captured

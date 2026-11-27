@@ -368,9 +368,11 @@ function offsets(value: unknown, size: number, end: number): readonly number[] {
 const referenceKey = (value: ResourceReference) =>
   JSON.stringify([value.owner, value.id, value.generation]);
 
+const preparedPages = new WeakSet<object>();
+
 export function prepareInteractionPage(input: unknown): InteractionPage {
-  const owned = snapshotJson(input),
-    root = object(owned);
+  const root = object(snapshotJson(input));
+  if (preparedPages.has(root)) return root as unknown as InteractionPage;
   keys(root, [
     "schemaVersion",
     "kind",
@@ -681,7 +683,8 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
   )
     fail("Unsupported native reader verification profile.");
   text(reader.version);
-  return owned as unknown as InteractionPage;
+  preparedPages.add(root);
+  return root as unknown as InteractionPage;
 }
 
 export function inspectInteractionPage(input: unknown) {

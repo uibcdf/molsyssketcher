@@ -53,6 +53,29 @@ test("all nine native mapped bundles produce immutable two-mode schematic scenes
       );
   }
 });
+
+test("reuse of an owned diagram preserves fresh scene identities and validates modified drafts", () => {
+  const source = fixture();
+  const accepted = prepareInteractionDiagram(source);
+  assert.equal(prepareInteractionDiagram(accepted), accepted);
+  const first = buildInteractionDiagramScene(accepted, measure, options);
+  const second = buildInteractionDiagramScene(accepted, measure, {
+    ...options,
+    generation: 2,
+  });
+  assert.notEqual(
+    first.topology.observations[0].id,
+    second.topology.observations[0].id,
+  );
+  assert.deepEqual(first.document, second.document);
+  assert.deepEqual(
+    first.incidences.map(({ route }) => route),
+    second.incidences.map(({ route }) => route),
+  );
+  source.parents[0].molecule.context.chemicalState = "different";
+  assert.throws(() => prepareInteractionDiagram(source), /contexts differ/);
+  assert.equal(prepareInteractionDiagram(accepted), accepted);
+});
 test("ligand geometry stays fixed while partner labels and topology grouping change", () => {
   const first = fixture(),
     second = fixture();

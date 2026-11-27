@@ -371,6 +371,39 @@ def _topology(directory, inputs):
     )
 
 
+def _real_interface(directory, inputs):
+    saved = _read(directory / "exports.json")
+    count = 0
+    for captured, case in zip(saved, inputs["cases"], strict=True):
+        original = case["input"]
+        page = original["page"]
+        snapshot = captured["snapshot"]
+        assert snapshot["document"] == original
+        _page(snapshot, original)
+        figure = ElementTree.fromstring(captured["figure"])
+        context = json.loads(figure.find(f".//{SVG}metadata").text)
+        _page(context, original)
+        inspection = context["inspection"]
+        assert inspection["analysis"] == page["analysis"]
+        assert inspection["evaluationScope"] == page["native"]["evaluationScope"]
+        assert inspection["composition"] == original["composition"]
+        assert (
+            inspection["display"]["visibleOccurrenceIndices"]
+            == snapshot["filter"]["occurrenceIndices"]
+        )
+        assert len(figure.findall(".//*[@data-constituents]")) == 3
+        native = page["native"]["page"]
+        roles = [member for row in inspection["observations"] for member in row["participants"]]
+        assert [member["role"] for member in roles] == native["participant_roles"]
+        assert [atom["sourceIndex"] for member in roles for atom in member["atoms"]] == case[
+            "reference"
+        ]["sourceAtomIndices"]
+        count += len(roles)
+    print(
+        f"Verified {len(saved)} native windows, {count} retained roles and exact figure/snapshot records."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -386,6 +419,7 @@ def main():
             "workspace",
             "stereo-interface",
             "topology",
+            "real-interface",
         ],
     )
     parser.add_argument("inputs", type=Path)
@@ -402,6 +436,7 @@ def main():
         "workspace": _workspace,
         "stereo-interface": _stereo_interface,
         "topology": _topology,
+        "real-interface": _real_interface,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

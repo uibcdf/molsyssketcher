@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 43 done, 19 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 44 done, 18 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -188,7 +188,7 @@ receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
-I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
+I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
 I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -205,6 +205,25 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Two-sided 1BRS receiving and immutable snapshot reuse — 2026-11-27
+
+I2.2 receives the exact two-sided 1BRS composition through both eight-observation
+windows in Chromium and Sabueso Qt. The 24 roles per window remain bound to
+source atoms and residue provenance. Native figure and saved-file readback,
+adjacent paging in both directions and failed replacement controls pass.
+Broader chemistry and human acceptance remain I5.2 work.
+[Forgejo #49](https://git.uibcdf.org/MolI/molsyssketcher/issues/49) ·
+[Interface profile](REAL_INTERFACE_PROFILE.md#two-sided-pages-of-eight-native-observations)
+
+The controller and diagram path reuse only internally frozen JSON snapshots
+and exactly validated native pages and diagrams. External input and new
+containers keep strict acquisition, validation and aggregate limits. On the
+4,481-atom 1IEP profile the median to the first changed capture decreases from
+115.9 to 70.2 ms in Chromium and from 123.5 to 64.9 ms in Qt. Exact routed roles,
+pixels and scientific declarations agree. Performance budget acceptance remains
+in [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23).
+[Run receipt](evidence/owned_snapshots_and_dense_interface_20261127.json)
 
 ## Native compound cation–π profile — 2026-11-27
 

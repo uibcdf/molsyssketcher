@@ -11,6 +11,10 @@ export const INPUT_LIMITS = Object.freeze({
   maxAnalyses: 64,
 });
 
+// Track roots and nested documents that can be admitted again on their own.
+// New outer values still count every nested occurrence.
+const ownedJson = new WeakSet<object>();
+
 /** Compare already admitted JSON with ordered arrays and unordered object keys. */
 export function sameJson(left: unknown, right: unknown): boolean {
   const canonical = (value: unknown) =>
@@ -42,6 +46,8 @@ export function matchesOwnerJsonText(
 
 /** Take an owned immutable JSON snapshot with bounded traversal and text. */
 export function snapshotJson(input: unknown): JsonValue {
+  if (input && typeof input === "object" && ownedJson.has(input))
+    return input as JsonValue;
   let nodes = 0;
   let textLength = 0;
   const ancestors = new Set<object>();
@@ -103,9 +109,13 @@ export function snapshotJson(input: unknown): JsonValue {
           "Expected a dense JSON array.",
         );
       }
-      return Object.freeze(entries.map(([, item]) => item));
+      const snapshot = Object.freeze(entries.map(([, item]) => item));
+      if (depth === 0) ownedJson.add(snapshot);
+      return snapshot;
     }
-    return Object.freeze(Object.fromEntries(entries));
+    const snapshot = Object.freeze(Object.fromEntries(entries));
+    if (depth === 0 || Object.hasOwn(snapshot, "kind")) ownedJson.add(snapshot);
+    return snapshot;
   };
   return visit(input, 0);
 }

@@ -25,8 +25,8 @@ def generate(source=None, *, timings=None, page_size=2):
     import numpy as np
     import pyunitwizard as puw
 
-    if page_size not in (2, 4):
-        raise ValueError("Use the admitted two- or four-observation interface windows.")
+    if page_size not in (2, 4, 8):
+        raise ValueError("Use an admitted two-, four- or eight-observation interface window.")
     source = (
         Path(source)
         if source is not None
@@ -133,11 +133,38 @@ def generate(source=None, *, timings=None, page_size=2):
         raw = query.to_page(offset=offset, limit=page_size)
         offset = raw["next_offset"]
         assert offset is None or previous_offset < offset < query.n_interactions
-        participating = sorted({int(atom_groups[int(i)]) for i in raw["participant_atoms"]})
+        observed_atoms = sorted(set(map(int, raw["participant_atoms"])))
+        side_summaries = page_size == 8
+        if side_summaries:
+            selections = [
+                (
+                    molecule,
+                    None,
+                    [
+                        i
+                        for i in observed_atoms
+                        if int(group_molecules[int(atom_groups[i])]) == molecule
+                    ],
+                )
+                for molecule in (0, 1)
+            ]
+        else:
+            participating = sorted({int(atom_groups[i]) for i in observed_atoms})
+            selections = [
+                (
+                    int(group_molecules[group]),
+                    group,
+                    [i for i, value in enumerate(atom_groups) if int(value) == group],
+                )
+                for group in participating
+            ]
         contexts, parents, bindings, sources = [], [], [], []
-        for parent, group in enumerate(participating):
-            indices = [i for i, value in enumerate(atom_groups) if int(value) == group]
-            identity = f"1BRS-prepared/group-{group}"
+        for parent, (molecule_index, group, indices) in enumerate(selections):
+            identity = (
+                f"1BRS-prepared/molecule-{molecule_index}"
+                if group is None
+                else f"1BRS-prepared/group-{group}"
+            )
             context = {
                 "molecule": ref(identity),
                 "chemicalState": declaration["profile"],
@@ -153,24 +180,43 @@ def generate(source=None, *, timings=None, page_size=2):
                     "name": atom_names[i],
                     "element": atom_types[i],
                     "atomId": f"source-atom:{i}",
+                    **(
+                        {
+                            "groupIndex": int(atom_groups[i]),
+                            "groupId": str(group_ids[int(atom_groups[i])]),
+                            "groupName": group_names[int(atom_groups[i])],
+                        }
+                        if group is None
+                        else {}
+                    ),
                 }
                 for i in indices
             ]
             parents.append(
                 {
                     "parentIndex": parent,
-                    "label": f"{molecule_names[int(group_molecules[group])]} · {group_names[group]} {group_ids[group]} · group {group}",
+                    "label": (
+                        f"{molecule_names[molecule_index]} · observed source atoms"
+                        if group is None
+                        else f"{molecule_names[molecule_index]} · {group_names[group]} {group_ids[group]} · group {group}"
+                    ),
                     "summary": {
                         "kind": "source-summary",
                         "atomIds": [a["atomId"] for a in source_atoms],
                         "reason": "Chemical bond orders, charges and stereochemical declarations are unavailable in this legacy model; no prepared residue depiction is supplied.",
                         "provenance": {
                             "control": declaration,
-                            "moleculeIndex": int(group_molecules[group]),
-                            "moleculeName": molecule_names[int(group_molecules[group])],
-                            "groupIndex": group,
-                            "groupId": str(group_ids[group]),
-                            "groupName": group_names[group],
+                            "moleculeIndex": molecule_index,
+                            "moleculeName": molecule_names[molecule_index],
+                            **(
+                                {"retention": "observed-participant-atoms"}
+                                if group is None
+                                else {
+                                    "groupIndex": group,
+                                    "groupId": str(group_ids[group]),
+                                    "groupName": group_names[group],
+                                }
+                            ),
                             "atoms": source_atoms,
                         },
                     },
@@ -183,13 +229,17 @@ def generate(source=None, *, timings=None, page_size=2):
             sources.append(
                 {
                     "parentIndex": parent,
-                    "moleculeIndex": int(group_molecules[group]),
+                    "moleculeIndex": molecule_index,
                     "groupIndex": group,
                 }
             )
         assert len(parents) <= 8 and len(bindings) <= 128
         result_ref = ref("1BRS-prepared/between-proteins/baker-hubbard")
-        identifier = f"barnase-barstar-interface-page-{previous_offset}"
+        identifier = (
+            f"barnase-barstar-source-sides-page-{previous_offset}"
+            if side_summaries
+            else f"barnase-barstar-interface-page-{previous_offset}"
+        )
         request = {
             "document": {
                 "schemaVersion": 1,
@@ -265,7 +315,7 @@ def main():
     parser.add_argument("--source", type=Path)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--timings-output", type=Path)
-    parser.add_argument("--page-size", type=int, choices=(2, 4), default=2)
+    parser.add_argument("--page-size", type=int, choices=(2, 4, 8), default=2)
     args = parser.parse_args()
     if args.timings_output and args.timings_output.resolve() == args.output.resolve():
         parser.error("The fixture and timings require distinct outputs.")

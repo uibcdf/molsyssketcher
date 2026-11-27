@@ -207,6 +207,26 @@ reference and exact fragment scope are received; preserve this dated declaration
 and evidence. Interim impact is limited to this named example. No production
 repair/classification API or chemical fallback is added to MolSysSketcher.
 
+## Two-sided pages of eight native observations
+
+`complex_corpus --page-size 8` receives the same analysis in two adjacent
+windows. Each window has two declared protein sides and 24 ordered native
+roles. Each side retains the exact atoms participating in that window, with
+their source indices, atom names and residue identities. The complete original
+native axis and all 16 cross-protein observations remain available through the
+two pages. The source summaries make the unavailable chemical depiction
+explicit. Two- and four-observation windows still have residue-level panels.
+
+Chromium and Sabueso Qt receive Next and Previous, trusted role and side
+selection, whole-observation filtering and snapshot reopen. Invalid changed
+bindings preserve the last accepted view and camera. Python rereads the saved
+documents and full figures, including all five native quantity columns and
+the untouched native window behind the visible filter. The two-mode diagram
+context also receives the [prepared peptide journey](PEPTIDE_INTERFACE_PROFILE.md).
+These controls complete I2.2 for the declared two-sided composition. Researcher
+review and broader protein chemistry remain I5.2 work.
+[Forgejo #49](https://git.uibcdf.org/MolI/molsyssketcher/issues/49)
+
 ## Checks and reproduction
 
 ```bash
@@ -218,6 +238,15 @@ node --test --test-isolation=none tests/browser/interactions.browser.mjs
 node devtools/stage-interaction-example.mjs /tmp/new-interface-site
 node devtools/receive-real-interface-qt.mjs /tmp/new-interface-site ../sabueso /tmp/new-interface-qt
 ```
+
+For the eight-observation profile, generate with `--page-size 8` and pass the
+output as the third argument to `stage-interaction-example.mjs` after the
+site and `tests/data/interaction-diagrams.json`. The same interface receiver
+accepts `chromium SITE EVIDENCE` and the previous Qt argument order. Run
+`python -m devtools.check_owner_exports real-interface CORPUS EVIDENCE` on both
+outputs. To measure changed compositor frames, stage the same corpus through
+`receive-frame-latency.mjs stage SITE --native-interface CORPUS` and use the
+interaction-only fresh replacement profile.
 
 Use the provisioned environment and existing serial bounded resource wrapper;
 never overlap builds with built-module readers. Native Node exit status and

@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-27",
+  "comparedBase": "cd6046ab4e3778ecc21c9dd2a49ff26b2267bbf7",
+  "scope": "Internally owned immutable JSON snapshots, exact validated interaction page/diagram reuse, and native two-side 1BRS views.",
+  "selectedNode": {
+    "passed": 82,
+    "failed": 0
+  },
+  "structuralParity": {
+    "scenes": 26,
+    "admissionMillisecondsPerCall": {
+      "baseRaw": 11.303637240000002,
+      "newRaw": 5.414323100000002,
+      "baseOwned": 11.684997479999993,
+      "newOwned": 0.00034786000000167403
+    }
+  },
+  "timings": [
+    {
+      "host": "chromium",
+      "profile": "aromatic-1iep",
+      "base": {
+        "runs": [
+          {
+            "commitMs": [
+              98.7002,
+              88.7,
+              101.1001,
+              91.1001,
+              97.9001,
+              99.6001,
+              92.1001,
+              89.9001,
+              94.3999,
+              97.3,
+              89.8,
+              96
+            ],
+            "captureMs": [
+              130.1631,
+              105.939,
+              124.481,
+              113.1558,
+              123.2329,
+              114.9089,
+              116.885,
+              103.3291,
+              107.9368,
+              122.2771,
+              102.0198,
+              121.1958
+            ],
+            "sourceRunSha256": "13db591eb709ae0a52963b0026e9b8ee73f7ee259f1dd7e4a67791261f432c0b",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 11673,
+              "sampledPeakProcessFamilyRssKiB": 1295732,
+              "sampledPeakAccountedMemoryKiB": 793037,
+              "maxProcessesUsingRssFallback": 3,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 5391850
+            }
+          },
+          {
+            "commitMs": [
+              82.7,
+              106.3,
+              107.3999,
+              84.2,
+              120,
+              74.9001,
+              88.2,
+              92.1001,
+              96.2002,
+              102.4001,
+              91,
+              83.7998
+            ],
+            "captureMs": [
+              95.7351,
+              120.8728,
+              124.5808,
+              110.511,
+              135.147,
+              86.7051,
+              230.6318,
+              106.8699,
+              110.939,
+              264.1011,
+              111.759,
+              315.4409
+            ],
+            "sourceRunSha256": "34ff84d06a51382dac2ad6fa4bcbdad7d8428f98da7e51b775a116327675ff36",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 15420,
+              "sampledPeakProcessFamilyRssKiB": 1295176,
+              "sampledPeakAccountedMemoryKiB": 506566,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 5438812
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 93.25,
+          "p95": 107.4
+        },
+        "captureMs": {
+          "median": 115.897,
+          "p95": 264.101
+        }
+      },
+      "tuned": {
+        "runs": [
+          {
+            "commitMs": [
+              53.8999,
+              40.6001,
+              54.1001,
+              42.6001,
+              52.7998,
+              39.8,
+              48.2002,
+              45.8999,
+              48.7,
+              40.6001,
+              47,
+              48.5
+            ],
+            "captureMs": [
+              69.4031,
+              57.3792,
+              61.689,
+              56.499,
+              67.208,
+              55.4189,
+              160.1912,
+              70.9009,
+              62.2109,
+              52.155,
+              73.031,
+              73.2068
+            ],
+            "sourceRunSha256": "878bd2e0e33dc508b20de67c9748c8c8a80d95795ecf573c1405d20c8431d3e7",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 11722,
+              "sampledPeakProcessFamilyRssKiB": 1271428,
+              "sampledPeakAccountedMemoryKiB": 614310,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 6852369
+            }
+          },
+          {
+            "commitMs": [
+              59.7,
+              46.6001,
+              54.8999,
+              48,
+              54.2,
+              55.3,
+              54.5,
+              54.0999,
+              56,
+              50.3,
+              38.2,
+              52.8999
+            ],
+            "captureMs": [
+              73.0068,
+              61.0479,
+              77.1248,
+              70.2349,
+              76.7109,
+              76.8191,
+              70.425,
+              67.467,
+              77.509,
+              70.2188,
+              53.063,
+              71.2388
+            ],
+            "sourceRunSha256": "d75015fd60bbf60c3940fbe943377a82084e8652071f2be9b52339633a70ec58",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 11868,
+              "sampledPeakProcessFamilyRssKiB": 1272136,
+              "sampledPeakAccountedMemoryKiB": 613901,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 6896038
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 49.5,
+          "p95": 56
+        },
+        "captureMs": {
+          "median": 70.227,
+          "p95": 77.509
+        }
+      },
+      "routeAndRolesSha256": "754a253ae56cbb480a1e5435238cbd4f244996548f2c37b08987dd3a0a7434ae",
+      "initialPixelsSha256": "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499",
+      "updatedPixelsSha256": "c248012bd8c92de4d41d6279bfd7568c35101e37a348957e22efaf2dcbcf4da5"
+    },
+    {
+      "host": "chromium",
+      "profile": "synthetic",
+      "base": {
+        "runs": [
+          {
+            "commitMs": [
+              135.8999,
+              116.2998,
+              165.2,
+              128.2998,
+              149,
+              147.3,
+              138.1001,
+              125.3999,
+              131.0999,
+              113.8999,
+              128.0999,
+              131.9001
+            ],
+            "captureMs": [
+              158.7458,
+              144.9109,
+              186.5007,
+              140.3289,
+              168.022,
+              164.281,
+              156.573,
+              135.8347,
+              142.2668,
+              139.533,
+              147.1948,
+              153.5601
+            ],
+            "sourceRunSha256": "9c71435a4460b05bb479ef9cee610f6c5ee2739ca637ab1408c3844aa2d9b37a",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 15941,
+              "sampledPeakProcessFamilyRssKiB": 1301336,
+              "sampledPeakAccountedMemoryKiB": 511852,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 5366571
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 131.5,
+          "p95": 165.2
+        },
+        "captureMs": {
+          "median": 150.377,
+          "p95": 186.501
+        }
+      },
+      "tuned": {
+        "runs": [
+          {
+            "commitMs": [
+              136.5,
+              163.1001,
+              115.2998,
+              127.4001,
+              133.5999,
+              134.6001,
+              116.9001,
+              119.0999,
+              116.3,
+              100.7998,
+              123.7,
+              126.2
+            ],
+            "captureMs": [
+              159.1521,
+              181.0791,
+              133.1748,
+              138.5371,
+              155.397,
+              148.9241,
+              137.2192,
+              147.113,
+              141.575,
+              129.0681,
+              134.03,
+              146.5581
+            ],
+            "sourceRunSha256": "d8f023f2ebbade600370f8f10073be4d3dc94ad8d1b2677954c25d010da2fb29",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 15855,
+              "sampledPeakProcessFamilyRssKiB": 1286160,
+              "sampledPeakAccountedMemoryKiB": 627357,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 6879203
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 124.95,
+          "p95": 163.1
+        },
+        "captureMs": {
+          "median": 144.067,
+          "p95": 181.079
+        }
+      },
+      "routeAndRolesSha256": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5",
+      "initialPixelsSha256": "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+      "updatedPixelsSha256": "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+    },
+    {
+      "host": "qt",
+      "profile": "aromatic-1iep",
+      "base": {
+        "runs": [
+          {
+            "commitMs": [
+              93,
+              88,
+              88.6001,
+              102.8,
+              90,
+              87.5,
+              88.2,
+              87.2998,
+              110.7002,
+              83.2998,
+              98.4001,
+              85.2
+            ],
+            "captureMs": [
+              125.8066,
+              116.1619,
+              120.2209,
+              124.0049,
+              122.5798,
+              108.9329,
+              111.9109,
+              118.6147,
+              136.4021,
+              108.4258,
+              124.804,
+              107.0327
+            ],
+            "sourceRunSha256": "ae3c3d15e06ce33c613b02fd23cd0cb8f8fa8a3e973111abcfb9a5d7e680a60e",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 13406,
+              "sampledPeakProcessFamilyRssKiB": 1469116,
+              "sampledPeakAccountedMemoryKiB": 1219693,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 5301792
+            }
+          },
+          {
+            "commitMs": [
+              89.9001,
+              91.5999,
+              93.8,
+              90.8,
+              102.5,
+              96.0999,
+              117.3,
+              93.8999,
+              118,
+              92.3,
+              130.2,
+              100.8999
+            ],
+            "captureMs": [
+              121.885,
+              125.313,
+              121.949,
+              114.2322,
+              136.5818,
+              129.4348,
+              144.55,
+              123.304,
+              143.272,
+              123.689,
+              159.0928,
+              134.7158
+            ],
+            "sourceRunSha256": "669cfdb70bd469c51778cb7ca03c13a0a9578cc66781fa51d5fb24ad10a29bae",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 14143,
+              "sampledPeakProcessFamilyRssKiB": 1485544,
+              "sampledPeakAccountedMemoryKiB": 1201272,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 5432597
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 92.65,
+          "p95": 118
+        },
+        "captureMs": {
+          "median": 123.496,
+          "p95": 144.55
+        }
+      },
+      "tuned": {
+        "runs": [
+          {
+            "commitMs": [
+              56.7,
+              38.5999,
+              38.5,
+              39.6001,
+              37.5,
+              38.3,
+              38.5999,
+              37.7,
+              36.5,
+              48.7,
+              37.4001,
+              35.8
+            ],
+            "captureMs": [
+              77.2749,
+              58.8997,
+              61.5649,
+              70.9141,
+              61.9387,
+              61.6738,
+              64.6628,
+              63.0698,
+              66.106,
+              76.304,
+              58.147,
+              56.0239
+            ],
+            "sourceRunSha256": "c5a3e278dd3e1cd2f6319869ee3276f5676cc434b622ef3f824e7b3892415860",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 11955,
+              "sampledPeakProcessFamilyRssKiB": 1185248,
+              "sampledPeakAccountedMemoryKiB": 915631,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 6862748
+            }
+          },
+          {
+            "commitMs": [
+              46.7002,
+              48.6001,
+              41.9001,
+              38.8,
+              45.9001,
+              38.1001,
+              39.8,
+              56.2,
+              39.3999,
+              40,
+              39.2998,
+              39.5999
+            ],
+            "captureMs": [
+              67.3281,
+              69.8152,
+              65.2102,
+              62.7029,
+              67.1572,
+              61.0461,
+              62.5991,
+              78.4509,
+              65.3511,
+              72.7151,
+              69.1438,
+              61.5161
+            ],
+            "sourceRunSha256": "a6a9b3cf68bfe6afea9d9a3c66b105982f5a844e0a4242215da4776f7a18bc8e",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12399,
+              "sampledPeakProcessFamilyRssKiB": 1181328,
+              "sampledPeakAccountedMemoryKiB": 902137,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 6895781
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 39.35,
+          "p95": 56.2
+        },
+        "captureMs": {
+          "median": 64.936,
+          "p95": 77.275
+        }
+      },
+      "routeAndRolesSha256": "8c9f2fe57346a6a142bc2ea7c51ed83845b182be3bf250e99847841ede1e0709",
+      "initialPixelsSha256": "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a",
+      "updatedPixelsSha256": "05017486fdbe660094dadb05ec8dbc3a4d6e263d4fc3530bbddabb5ab4ad43f4"
+    },
+    {
+      "host": "qt",
+      "profile": "synthetic",
+      "base": {
+        "runs": [
+          {
+            "commitMs": [
+              158,
+              142.6001,
+              163.8,
+              136.5,
+              134.3,
+              164.2998,
+              150.3999,
+              161.1001,
+              166.5,
+              164,
+              133.2998,
+              134.5
+            ],
+            "captureMs": [
+              196.97,
+              178.408,
+              205.085,
+              185.249,
+              174.8188,
+              198.3066,
+              199.981,
+              206.895,
+              208.687,
+              209.3281,
+              183.3928,
+              171.054
+            ],
+            "sourceRunSha256": "13a0fa7343fbbb5b209175de17130faa07fc83f3a00042e744e279c9a44e82e4",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 14700,
+              "sampledPeakProcessFamilyRssKiB": 1425712,
+              "sampledPeakAccountedMemoryKiB": 1147868,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 5412343
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 154.2,
+          "p95": 166.5
+        },
+        "captureMs": {
+          "median": 197.638,
+          "p95": 209.328
+        }
+      },
+      "tuned": {
+        "runs": [
+          {
+            "commitMs": [
+              132.2,
+              136.8999,
+              121.2002,
+              119.2,
+              123.7,
+              120.8,
+              114.7,
+              119,
+              115.2,
+              112.6001,
+              112.8999,
+              114.3
+            ],
+            "captureMs": [
+              168.7939,
+              168.3267,
+              149.7532,
+              145.9099,
+              163.5598,
+              154.6389,
+              152.7029,
+              146.9019,
+              162.3091,
+              150.6838,
+              159.2178,
+              150.8457
+            ],
+            "sourceRunSha256": "3b011a38c981d2bfd1c41c109f2fbff4720f383ba0541ff0ff3603e899f9c8dd",
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 13084,
+              "sampledPeakProcessFamilyRssKiB": 1264064,
+              "sampledPeakAccountedMemoryKiB": 985691,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 6878946
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 119.1,
+          "p95": 136.9
+        },
+        "captureMs": {
+          "median": 153.671,
+          "p95": 168.794
+        }
+      },
+      "routeAndRolesSha256": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+      "initialPixelsSha256": "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+      "updatedPixelsSha256": "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+    }
+  ],
+  "native1brs": {
+    "chromium": {
+      "host": "158.0.8127.36",
+      "checks": 18,
+      "hostModuleSha256": null,
+      "hostRevision": null,
+      "manifestSha256": "6ab184cd18f3b913d4b9d82f2687054c81f059af823275e5a0a7a6f9b16a66c8",
+      "exportsSha256": "7295f066ddc646b085b0f1a354aa7bf99316b29f58debc9876897f007798662c",
+      "frameTimings": {
+        "routeAndRolesSha256": "b445d5728e57b75bb2374cff91eefa409cfb4b7f77fd670585bb29ad8da332cd",
+        "initialPixelsSha256": "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b",
+        "updatedPixelsSha256": "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9",
+        "commitMs": [
+          65.2,
+          62.8999,
+          44.4001,
+          60.8,
+          63.4001,
+          58.3,
+          44.5,
+          63.6001,
+          57.8,
+          59.7002,
+          53.1001,
+          44.8999
+        ],
+        "captureMs": [
+          84.021,
+          199.187,
+          60.8591,
+          87.2629,
+          74.5012,
+          73.9392,
+          56.2771,
+          80.3811,
+          78.5852,
+          71.6572,
+          62.5293,
+          71.832
+        ],
+        "sourceRunSha256": "01435db3d933585a14d96f6d0c5a7d77fbce99164d735021616ba6e456a55181",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 12937,
+          "sampledPeakProcessFamilyRssKiB": 1262908,
+          "sampledPeakAccountedMemoryKiB": 603303,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 13877570
+        },
+        "commitSummaryMs": {
+          "median": 59.0,
+          "p95": 65.2
+        },
+        "captureSummaryMs": {
+          "median": 74.22,
+          "p95": 199.187
+        }
+      }
+    },
+    "qt": {
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": 24,
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "hostRevision": "c5fffca73317cd75490ace2cc67714e1ba5eda20",
+      "manifestSha256": "6ab184cd18f3b913d4b9d82f2687054c81f059af823275e5a0a7a6f9b16a66c8",
+      "exportsSha256": "592775a69a4c60a47deda60cd9c9ff98fd3d0d9ad46eff099249ff75ed902bbd",
+      "frameTimings": {
+        "routeAndRolesSha256": "4227e1aafe56d83b12dadc501ae798a2ac1e394b9622d5d4fffb75a538f544d2",
+        "initialPixelsSha256": "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc",
+        "updatedPixelsSha256": "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba",
+        "commitMs": [
+          49.3999,
+          49,
+          55.9001,
+          40.9001,
+          42.9001,
+          40.3,
+          42.1001,
+          50.2,
+          39.6001,
+          39.3999,
+          38.8,
+          40.1001
+        ],
+        "captureMs": [
+          76.5,
+          71.2019,
+          76.248,
+          59.7002,
+          71.7122,
+          58.571,
+          61.0942,
+          70.6282,
+          60.0361,
+          65.842,
+          68.0271,
+          61.5281
+        ],
+        "sourceRunSha256": "50c6f6650bf412cc88cc2a33823a1fe6bb588bc5c16bc1c5f63dac79615a3cfa",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11908,
+          "sampledPeakProcessFamilyRssKiB": 1199140,
+          "sampledPeakAccountedMemoryKiB": 924115,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 15036289
+        },
+        "commitSummaryMs": {
+          "median": 41.5,
+          "p95": 55.9
+        },
+        "captureSummaryMs": {
+          "median": 66.935,
+          "p95": 76.5
+        }
+      }
+    },
+    "inputsSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+    "source": {
+      "owner": "MolSysMT bundled data",
+      "file": "barnase_barstar.h5msm",
+      "sha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+      "pdbId": "1BRS",
+      "kind": "prepared protein-complex model; not the original deposited pose"
+    },
+    "windows": [
+      {
+        "id": "barnase-barstar-source-sides-page-0",
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "roles": 24,
+        "mappedAtomsBySide": [
+          14,
+          6
+        ]
+      },
+      {
+        "id": "barnase-barstar-source-sides-page-8",
+        "observations": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "roles": 24,
+        "mappedAtomsBySide": [
+          12,
+          8
+        ]
+      }
+    ],
+    "historicalQt": {
+      "checks": 65,
+      "cases": 8,
+      "inputSha256": "1c7780989f20d9e705c205a0f2d8d0017ea3824fdf0cef6c91af7b11e933af6d"
+    },
+    "selectedPytestReceptor": {
+      "pass": 4,
+      "warnings": "Three warnings from deliberate legacy H5MSM 0.4 read."
+    }
+  },
+  "lifecycle": {
+    "chromium": {
+      "base": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 2562988,
+            "totalSize": 3186688,
+            "embedderHeapUsedSize": 578912,
+            "backingStorageSize": 401422,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 2857020,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 587328,
+            "backingStorageSize": 401422,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 2872192,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 591144,
+            "backingStorageSize": 401422,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 2878172,
+            "totalSize": 3448832,
+            "embedderHeapUsedSize": 590944,
+            "backingStorageSize": 401422,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 2893224,
+            "totalSize": 3973120,
+            "embedderHeapUsedSize": 596464,
+            "backingStorageSize": 401422,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        ],
+        "heapDeltaKiB": 322.5,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 5917,
+          "sampledPeakProcessFamilyRssKiB": 1174280,
+          "sampledPeakAccountedMemoryKiB": 399300,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 5487620
+        }
+      },
+      "allObjects": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 2792824,
+            "totalSize": 3190784,
+            "embedderHeapUsedSize": 578848,
+            "backingStorageSize": 402057,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 3904120,
+            "totalSize": 4501504,
+            "embedderHeapUsedSize": 587400,
+            "backingStorageSize": 402057,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 3920076,
+            "totalSize": 4501504,
+            "embedderHeapUsedSize": 591224,
+            "backingStorageSize": 402057,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 3922536,
+            "totalSize": 4501504,
+            "embedderHeapUsedSize": 595032,
+            "backingStorageSize": 402057,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 3936708,
+            "totalSize": 4763648,
+            "embedderHeapUsedSize": 598848,
+            "backingStorageSize": 402057,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        ],
+        "heapDeltaKiB": 1117.1,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 4700,
+          "sampledPeakProcessFamilyRssKiB": 1166544,
+          "sampledPeakAccountedMemoryKiB": 520042,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 5448522
+        }
+      },
+      "tuned": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 2548344,
+            "totalSize": 2924544,
+            "embedderHeapUsedSize": 578912,
+            "backingStorageSize": 402137,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 2888912,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 587328,
+            "backingStorageSize": 402137,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 2905032,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 591144,
+            "backingStorageSize": 402137,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 2907848,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 594976,
+            "backingStorageSize": 402137,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 2921256,
+            "totalSize": 3710976,
+            "embedderHeapUsedSize": 598768,
+            "backingStorageSize": 402137,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 16
+          }
+        ],
+        "heapDeltaKiB": 364.2,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 4077,
+          "sampledPeakProcessFamilyRssKiB": 1159580,
+          "sampledPeakAccountedMemoryKiB": 517811,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 6902426
+        }
+      }
+    },
+    "qt": {
+      "base": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 1902236,
+            "totalSize": 2359296,
+            "embedderHeapUsedSize": 523352,
+            "backingStorageSize": 505324,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 2108400,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 477904,
+            "backingStorageSize": 505324,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 2123788,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 477152,
+            "backingStorageSize": 505324,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 2126464,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 485176,
+            "backingStorageSize": 505324,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 2156100,
+            "totalSize": 3145728,
+            "embedderHeapUsedSize": 488864,
+            "backingStorageSize": 505324,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        ],
+        "heapDeltaKiB": 247.9,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 15985,
+          "sampledPeakProcessFamilyRssKiB": 1005364,
+          "sampledPeakAccountedMemoryKiB": 745697,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5498041
+        }
+      },
+      "allObjects": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 2114532,
+            "totalSize": 2625536,
+            "embedderHeapUsedSize": 523352,
+            "backingStorageSize": 506063,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 2360440,
+            "totalSize": 3149824,
+            "embedderHeapUsedSize": 552704,
+            "backingStorageSize": 506063,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 2389636,
+            "totalSize": 3411968,
+            "embedderHeapUsedSize": 553392,
+            "backingStorageSize": 506063,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 2382652,
+            "totalSize": 3149824,
+            "embedderHeapUsedSize": 666552,
+            "backingStorageSize": 506063,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 2396492,
+            "totalSize": 3149824,
+            "embedderHeapUsedSize": 576384,
+            "backingStorageSize": 506063,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        ],
+        "heapDeltaKiB": 275.4,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 13431,
+          "sampledPeakProcessFamilyRssKiB": 953444,
+          "sampledPeakAccountedMemoryKiB": 540750,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 5455911
+        }
+      },
+      "tuned": {
+        "samplesAfterCollection": [
+          {
+            "completedCycles": 0,
+            "usedSize": 1868884,
+            "totalSize": 2621440,
+            "embedderHeapUsedSize": 523352,
+            "backingStorageSize": 506143,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 6,
+            "usedSize": 2116740,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 482800,
+            "backingStorageSize": 506143,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 12,
+            "usedSize": 2145936,
+            "totalSize": 3145728,
+            "embedderHeapUsedSize": 502120,
+            "backingStorageSize": 506143,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 18,
+            "usedSize": 2138868,
+            "totalSize": 3145728,
+            "embedderHeapUsedSize": 561408,
+            "backingStorageSize": 506143,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          },
+          {
+            "completedCycles": 24,
+            "usedSize": 2152824,
+            "totalSize": 2883584,
+            "embedderHeapUsedSize": 542584,
+            "backingStorageSize": 506143,
+            "documents": 1,
+            "nodes": 36,
+            "jsEventListeners": 3
+          }
+        ],
+        "heapDeltaKiB": 277.3,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 12460,
+          "sampledPeakProcessFamilyRssKiB": 944392,
+          "sampledPeakAccountedMemoryKiB": 677133,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 6912757
+        }
+      }
+    }
+  },
+  "limits": [
+    "Development-host captured frames and six finite 24-cycle lifetime receives.",
+    "The legacy 1BRS model uses a provisional covalent-edge assumption. Wider scientific review, timing budgets and physical displays have separate acceptance."
+  ]
+}

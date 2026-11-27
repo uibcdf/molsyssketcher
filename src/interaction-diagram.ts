@@ -89,9 +89,11 @@ function index(value: unknown, n: number): number {
   return value as number;
 }
 
+const preparedDiagrams = new WeakSet<object>();
+
 export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
-  const owned = snapshotJson(input),
-    root = object(owned);
+  const root = object(snapshotJson(input));
+  if (preparedDiagrams.has(root)) return root as unknown as InteractionDiagram;
   keys(root, [
     "schemaVersion",
     "kind",
@@ -258,12 +260,13 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       "input-limit",
       "This first diagram exceeds its finite drawing budget; query a smaller native page explicitly.",
     );
-  const diagram = owned as unknown as InteractionDiagram;
+  const diagram = root as unknown as InteractionDiagram;
   inspectNonbondedEnergy(diagram);
   if (Object.hasOwn(root, "cartesianProjection"))
     prepareInteractionCartesianProjection(root.cartesianProjection, diagram);
   if (Object.hasOwn(root, "peptideDetails"))
     validateInteractionPeptideDetails(root.peptideDetails, diagram);
+  preparedDiagrams.add(root);
   return diagram;
 }
 

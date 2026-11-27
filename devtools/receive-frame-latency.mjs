@@ -51,13 +51,29 @@ function stage(site, interfaceFile, ligandFile, aromaticFile) {
       corpus.declaration.source.sha256,
       real.input.page.analysis.generation,
     );
-    assert.equal(corpus.cases?.length, 4);
+    assert.ok([2, 4].includes(corpus.cases?.length));
     next = corpus.cases[1].input;
     const { native, analysis } = next.page;
     assert.deepEqual(analysis, real.input.page.analysis);
     assert.equal(native.page.total_count, 16);
-    assert.deepEqual(native.page.occurrence_indices, [4, 5, 6, 7]);
-    profile = "native-1brs";
+    if (corpus.cases.length === 2) {
+      interactionInitial = corpus.cases[0].input;
+      assert.equal(next.parents.length, 2);
+      assert.ok(
+        next.parents.every(
+          ({ summary }) =>
+            summary?.provenance.retention === "observed-participant-atoms",
+        ),
+      );
+      assert.deepEqual(
+        native.page.occurrence_indices,
+        [8, 9, 10, 11, 12, 13, 14, 15],
+      );
+      profile = "native-1brs-dense";
+    } else {
+      assert.deepEqual(native.page.occurrence_indices, [4, 5, 6, 7]);
+      profile = "native-1brs";
+    }
   }
   const preparedLigand = ligandFile ?? aromaticFile;
   if (preparedLigand) {
@@ -192,9 +208,13 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     () => frameLatency.interactionProfile ?? "synthetic",
   );
   assert.ok(
-    ["synthetic", "native-1brs", "classified-1iep", "aromatic-1iep"].includes(
-      interactionProfile,
-    ),
+    [
+      "synthetic",
+      "native-1brs",
+      "native-1brs-dense",
+      "classified-1iep",
+      "aromatic-1iep",
+    ].includes(interactionProfile),
   );
   const profileClicks = denseProfile === "cpu";
   let profilerEnabled = false;
@@ -342,6 +362,12 @@ async function receiveReplacementPaths(page, profile) {
   if (profile === "native-1brs") {
     assert.deepEqual(result.occurrences, [4, 5, 6, 7]);
     assert.equal(result.incidences.length, 12);
+  } else if (profile === "native-1brs-dense") {
+    assert.deepEqual(result.occurrences, [8, 9, 10, 11, 12, 13, 14, 15]);
+    assert.deepEqual(
+      result.incidences.map(({ member }) => member.role),
+      result.occurrences.flatMap(() => ["donor", "hydrogen", "acceptor"]),
+    );
   } else if (profile === "classified-1iep") {
     assert.deepEqual(result.occurrences, [3, 4]);
     assert.equal(result.incidences.length, 6);
