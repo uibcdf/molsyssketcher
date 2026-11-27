@@ -79,7 +79,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 43 done, 17 partial and 9 todo**. Five completed steps
+There are **69 microsteps: 43 done, 19 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -110,7 +110,7 @@ P6 is the final production capability.
 | P0.3 | done | Staged plan, decisions, risks and continuation checkpoint recorded and documentation links checked |
 | P0.4 | partial | Published registration, eight canonical guides and TypeScript engineering adoption are received under component #8; original artifact/profile, installed visual/host and resource receiving remain explicit with suite #199 |
 | P0.5 | done | MIT selected by maintainer; Node/npm, TypeScript/Prettier pins, lockfile, ESM/declarations, executable local checks and clean packed-consumer route committed under component #1 |
-| P0.6 | partial | The declared performance matrix receives a real 1BRS four-observation window and the synthetic 48-role extent with retained and fresh layouts. The finite native peptide and earlier analytical controls remain received. Wider matrices and accepted budgets remain pending. |
+| P0.6 | partial | The finite performance matrix includes captured cold replacements of a 69-atom prepared ligand, two native 1IEP windows, the 1BRS four-observation window and the synthetic 48-role extent. The molecular, interaction and simultaneous 1IEP replacements have distinct samples. Wider matrices and accepted budgets remain pending. |
 | P0.7 | done | Source-backed conceptual review and prepared-depiction/transaction requirements recorded in CONCEPTUAL_REVIEW.md |
 | P0.8 | done | Maintainer's equal-pillar direction, complete interaction contract, separate readiness and integrated work ledger recorded |
 
@@ -224,8 +224,8 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | partial | MolSysMT receives five native Baker–Hubbard observations from the exact prepared 1IEP input, with three ligand donors, two ligand acceptors, both native cutoffs and independently checked coordinate geometry. Broader chemical coverage and independent scientific review remain pending. |
 | I5.2 | partial | Two deposited 1BRS fragments receive public mapped covalent continuations in both views and a separate owner-native evaluated-empty page. The historical prepared 1BRS observations keep their original context. Broader interface chemistry and researcher review remain pending under MolSysMT #662. |
 | I5.3 | done | The declared prepared 1BRS link receives actual bidirectional selection, focus, missing/stale safeguards, fresh reopen and repeated disposal in Sabueso main, with an independent live 3D dock. The standalone browser/Qt profile records ambiguous and incomplete reverse mappings. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
-| I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS four-observation window and the eight-observation synthetic extent. Fresh and retained layout trials report commit/capture latency with exact routes, roles and captured pixels. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
-| I5.5 | todo | Maintainer/researcher review of glyph meaning, navigation, quantitative interpretation and reproducible figures |
+| I5.4 | partial | Matched Chromium and Qt controls receive a native 1BRS window, the 1IEP classified ligand transition and the eight-observation synthetic extent. Trials report commit/capture latency, with exact ordered roles and painted paths checked separately. Wider dense coverage and accepted budgets remain pending under Forgejo #23. |
+| I5.5 | partial | Both hosts receive the complete 1IEP and deposited 1BRS figures with measured, multi-line legends and retained physical quantities. The review packet provides both interaction journeys and reopened source summaries. Independent reviewer feedback remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,
 screenshots or a single happy-path diagram do not replace these checks.
@@ -238,7 +238,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 | P4.2 | done | The pinned PySide6/QWebEngine host runs the exact reference workspace with both views, readiness, owned resize, actual files and figures, and shutdown during an opening. The exact host module and staged assets are verified. Sabueso Card/Deck adoption and wider installed platforms retain P4.3 and P5.3. |
 | P4.3 | done | Sabueso main retains the original BTS asset and receives the prepared 1BRS link for the exact Card, SourceAssertion and Deck occurrence under complete and prepared reopening. Source/Back and repeat occurrence checks retain the scientific/source boundary. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
 | P4.4 | done | Actual Sabueso Qt coordinates current 2D/3D selections in both directions, owner focus and frame retirement through the verified installed linked resource. Missing/incompatible resources preserve the original Card and the linked pane leaves the independent 3D dock live. |
-| P4.5 | todo | Human review receives both minimum journeys and explicit scientific/platform limits |
+| P4.5 | partial | The review packet supplies the received Molecular and Interaction View journeys, their original workspace and figure outputs, and specific review checks. An independent human result with host and display scope remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |
 
 Standalone 2D milestones can be received without a 3D runtime. The linked
 profile needs an actual mapped journey; an unavailable-state guard alone no

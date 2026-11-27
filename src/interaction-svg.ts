@@ -5,6 +5,8 @@ import type {
 } from "./interaction-scene.js";
 import { interactionTypeLabel } from "./interaction-scene.js";
 import {
+  appendFigureCaption,
+  figureCaption,
   renderMolecularSvg,
   showMolecularAtomLayer,
   SVG_COLORS,
@@ -554,31 +556,29 @@ export function renderInteractionFigure(
   const colors = SVG_COLORS[scene.theme];
   const title = create("title");
   const description = create("desc");
-  title.textContent = `Interaction diagram · ${scene.document.id}`;
+  title.textContent = figureCaption(
+    `Interaction diagram · ${scene.document.id}`,
+  );
   const print = create("g", { "data-layer": "figure-legend" });
-  function line(label: string, x: number, y: number, size: number) {
-    const node = create("text", {
-      x: String(x),
-      y: String(y),
-      fill: colors.foreground,
+  let y = 30;
+  function line(label: string, x: number, size: number) {
+    y = appendFigureCaption(print, figureCaption(label), measure, {
+      x,
+      y,
+      size,
+      maxWidth: pageWidth - x - 24,
+      color: colors.foreground,
     });
-    textStyle(node, size);
-    node.textContent = label;
-    const maxWidth = pageWidth - x - 24;
-    if (measure(label, size).width > maxWidth) {
-      node.setAttribute("textLength", String(maxWidth));
-      node.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    }
-    print.append(node);
   }
-  line(title.textContent, 24, 30, 19);
+  line(title.textContent, 24, 19);
+  const drawingTop = y + 16;
   const diagram = renderInteractionDiagramSvg(scene, document);
   if (atomLayers) showInteractionAtomLayers(diagram, scene, atomLayers);
   if (pharmacophore)
     showInteractionPharmacophore(diagram, scene, pharmacophore);
   for (const [key, value] of Object.entries({
     x: (pageWidth - width) / 2,
-    y: 46,
+    y: drawingTop,
     width,
     height,
   })) {
@@ -608,10 +608,10 @@ export function renderInteractionFigure(
       "x",
       String((pageWidth - CARTESIAN_PANEL.width) / 2),
     );
-    projection.setAttribute("y", String(height + 59));
+    projection.setAttribute("y", String(height + drawingTop + 13));
   }
-  let y = height + 77 + (projection ? CARTESIAN_PANEL.height + 12 : 0);
-  line("Legend and source scope", 24, y, 16);
+  y = height + drawingTop + 31 + (projection ? CARTESIAN_PANEL.height + 12 : 0);
+  line("Legend and source scope", 24, 16);
   for (const type of new Set(
     figures.observations.filter((o) => o.visible).map((o) => o.interactionType),
   )) {
@@ -620,12 +620,7 @@ export function renderInteractionFigure(
       interactionGlyph(document, type, 30, y - 4, colors.foreground),
     );
     const name = interactionTypeLabel(type);
-    line(
-      name === "Unknown interaction" ? `${name} (${type})` : name,
-      45,
-      y,
-      14,
-    );
+    line(name === "Unknown interaction" ? `${name} (${type})` : name, 45, 14);
   }
   const { pagination, coverage, structureIndex, display, method } = figures;
   const physical = Object.entries(figures.quantities.measureUnits).map(
@@ -660,6 +655,9 @@ export function renderInteractionFigure(
           `${fragment.title.text} · ${describeCovalentContinuation(cut)}`,
         );
     }
+  for (const parent of scene.document.parents)
+    if ("summary" in parent)
+      details.push(`${parent.label} · ${parent.summary.reason}`);
   const parameters: unknown = scene.document.page.native.page.parameters;
   const hydrogenBondCriteria = describeBakerHubbardCriteria(
     scene.document.page,
@@ -696,7 +694,7 @@ export function renderInteractionFigure(
     );
   for (const text of details) {
     y += 21;
-    line(text, 24, y, 13);
+    line(text, 24, 13);
   }
   if (pharmacophore) {
     const { evaluated_families, coverage } = pharmacophore.native.payload;
@@ -709,7 +707,7 @@ export function renderInteractionFigure(
       ? "PharmacophoreMT reference hypothesis · schematic site anchors"
       : "PharmacophoreMT observed features · schematic atom anchors";
     y += 27;
-    line(heading, 24, y, 14);
+    line(heading, 24, 14);
     details.push(heading);
     for (const family of evaluated_families) {
       const count = coverage[family]!.count;
@@ -726,7 +724,7 @@ export function renderInteractionFigure(
             model !== null,
           ),
         );
-      line(legend, 52, y, 13);
+      line(legend, 52, 13);
       details.push(legend);
     }
     const notes = model
@@ -740,7 +738,7 @@ export function renderInteractionFigure(
         ];
     for (const note of notes) {
       y += 21;
-      line(note, 24, y, 13);
+      line(note, 24, 13);
       details.push(note);
     }
   }
@@ -756,7 +754,7 @@ export function renderInteractionFigure(
     ];
     for (const text of lines) {
       y += 21;
-      line(text, 24, y, 13);
+      line(text, 24, 13);
     }
     details.push(...lines);
   }
@@ -766,7 +764,7 @@ export function renderInteractionFigure(
     const domain = layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
     const label = `${layer.label} (${layer.quantity.unit})${domain}`;
     details.push(label);
-    line(label, 24, y, 14);
+    line(label, 24, 14);
     for (const entry of layer.legend) {
       y += 21;
       print.append(
@@ -778,10 +776,10 @@ export function renderInteractionFigure(
           fill: entry.color,
         }),
       );
-      line(entry.label, 45, y, 13);
+      line(entry.label, 45, 13);
     }
   }
-  description.textContent = details.join(". ");
+  description.textContent = details.map(figureCaption).join(". ");
   const pageHeight = y + 24;
   const figure = create("svg", {
     viewBox: `0 0 ${pageWidth} ${pageHeight}`,

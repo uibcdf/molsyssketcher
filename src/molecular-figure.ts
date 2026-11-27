@@ -2,17 +2,16 @@ import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
 import {
+  appendFigureCaption,
+  figureCaption,
   renderMolecularSvg,
   showMolecularAtomLayer,
   SVG_COLORS,
-  textStyle,
 } from "./svg.js";
 import type { MolecularAnnotations, MolecularAtomLayer } from "./types.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const printText = (value: string) =>
-  value.length <= 120 ? value : value.slice(0, 119) + "…";
 
 /** Print the complete measured drawing with a visible source and science legend. */
 export function renderMolecularFigure(
@@ -36,29 +35,30 @@ export function renderMolecularFigure(
   const colors = SVG_COLORS[scene.theme];
   const legend = create("g", { "data-layer": "figure-legend" });
   const description: string[] = [];
-  const line = (value: string, y: number, x = 24, size = 14) => {
-    const label = printText(value);
-    const node = create("text", { x, y, fill: colors.foreground });
-    const maxWidth = pageWidth - x - 24;
-    textStyle(node, size, scene.font.family);
-    node.textContent = label;
-    if (measure(label, size).width > maxWidth) {
-      node.setAttribute("textLength", String(maxWidth));
-      node.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    }
-    legend.append(node);
+  let y = 30;
+  const line = (value: string, x = 24, size = 14) => {
+    const label = figureCaption(value);
+    y = appendFigureCaption(legend, label, measure, {
+      x,
+      y,
+      size,
+      maxWidth: pageWidth - x - 24,
+      color: colors.foreground,
+      family: scene.font.family,
+    });
     description.push(label);
   };
 
   const title = create("title");
-  title.textContent = printText(`Molecule · ${scene.documentId}`);
-  line(title.textContent, 30, 24, 19);
+  title.textContent = figureCaption(`Molecule · ${scene.documentId}`);
+  line(title.textContent, 24, 19);
+  const drawingTop = y + 16;
   const drawing = renderMolecularSvg(scene, document);
   showMolecularAtomLayer(drawing, scene, layer);
   showMolecularAnnotations(drawing, scene, annotations, measure);
   for (const [key, value] of Object.entries({
     x: (pageWidth - width) / 2,
-    y: 46,
+    y: drawingTop,
     width,
     height,
   }))
@@ -76,34 +76,37 @@ export function renderMolecularFigure(
     figure: { scope: "complete-molecule", bounds: scene.bounds },
   });
 
-  let y = height + 74;
+  y = height + drawingTop + 28;
   line(
     `Source ${scene.source.id} · ${scene.provider.name} ${scene.provider.version}`,
-    y,
   );
-  line(
+  const detail = (label: string, size = 14) => {
+    y += 21;
+    line(label, 24, size);
+  };
+  detail(
     `Preparation ${scene.coverage.status} · nonphysical drawing coordinates`,
-    (y += 21),
   );
   if (scene.warnings.includes("overlapping-labels"))
-    line("Some atom labels overlap.", (y += 21));
+    detail("Some atom labels overlap.");
   if (scene.bonds.some((bond) => bond.dative))
-    line("Dative bond arrows point from donor to acceptor.", (y += 21));
+    detail("Dative bond arrows point from donor to acceptor.");
   if (scene.bonds.some(({ style }) => style === "crossed-double"))
-    line(UNKNOWN_DOUBLE_STEREO_LEGEND, (y += 21));
+    detail(UNKNOWN_DOUBLE_STEREO_LEGEND);
   if (scene.covalentContinuations)
-    line(scene.coverage.missing.join(" · "), (y += 21), 24, 13);
+    detail(scene.coverage.missing.join(" · "), 13);
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])
-    line(describeCovalentContinuation(cut), (y += 21), 24, 13);
+    detail(describeCovalentContinuation(cut), 13);
   if (layer) {
     const range = layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
-    line(`${layer.label} (${layer.quantity.unit})${range}`, (y += 27));
+    y += 27;
+    line(`${layer.label} (${layer.quantity.unit})${range}`);
     for (const entry of layer.legend) {
       y += 21;
       legend.append(
         create("circle", { cx: 30, cy: y - 4, r: 5, fill: entry.color }),
       );
-      line(entry.label, y, 43, 13);
+      line(entry.label, 43, 13);
     }
     if (layer.atoms.some((row) => row.status === "missing")) {
       y += 21;
@@ -117,7 +120,7 @@ export function renderMolecularFigure(
           "stroke-dasharray": "2 3",
         }),
       );
-      line("Value unavailable", y, 43, 13);
+      line("Value unavailable", 43, 13);
     }
   }
   const pageHeight = y + 24;

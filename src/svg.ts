@@ -45,6 +45,78 @@ export function textStyle(
     text.style.setProperty(name, value, "important");
 }
 
+/** Bound visible captions. Exact source values remain in figure metadata. */
+export function figureCaption(value: string): string {
+  const visible =
+    value.length <= 512
+      ? value
+      : value.slice(0, 511).replace(/[\uD800-\uDBFF]$/, "") + "…";
+  return visible.replace(/\s+/gu, " ").trim();
+}
+
+/** Print measured legend text and return the last occupied baseline. */
+export function appendFigureCaption(
+  legend: SVGGElement,
+  label: string,
+  measure: TextMeasurer,
+  style: {
+    x: number;
+    y: number;
+    size: number;
+    maxWidth: number;
+    color: string;
+    family?: string;
+  },
+): number {
+  const { x, size, maxWidth, color, family } = style;
+  let { y } = style;
+  const doc = legend.ownerDocument;
+  const node = doc.createElementNS(SVG_NS, "text");
+  node.setAttribute("x", String(x));
+  node.setAttribute("y", String(y));
+  node.setAttribute("fill", color);
+  textStyle(node, size, family);
+  const fits = (text: string) => {
+    const bounds = measure(text.trimEnd(), size);
+    return bounds.width + Math.max(0, bounds.x) <= maxWidth;
+  };
+  if (fits(label)) node.textContent = label;
+  else {
+    const units =
+      typeof Intl.Segmenter === "function"
+        ? Array.from(
+            new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(
+              label,
+            ),
+            ({ segment }) => segment,
+          )
+        : Array.from(label);
+    const spacing = Math.ceil(size * 1.35);
+    for (let start = 0; start < units.length; ) {
+      let end = start + 1;
+      let upper = units.length;
+      while (end < upper) {
+        const middle = Math.ceil((end + upper) / 2);
+        if (fits(units.slice(start, middle).join(""))) end = middle;
+        else upper = middle - 1;
+      }
+      if (end < units.length) {
+        const space = units.lastIndexOf(" ", end - 1);
+        if (space > start) end = space + 1;
+      }
+      const row = doc.createElementNS(SVG_NS, "tspan");
+      row.setAttribute("x", String(x));
+      row.setAttribute("y", String(y));
+      row.textContent = units.slice(start, end).join("");
+      node.append(row);
+      start = end;
+      if (start < units.length) y += spacing;
+    }
+  }
+  legend.append(node);
+  return y;
+}
+
 /** Expose the live keyboard target alongside the static drawing description. */
 export function setSvgKeyboardTarget(
   svg: SVGSVGElement,

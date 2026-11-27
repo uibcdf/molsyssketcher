@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 43 done, 17 partial and 9 todo**. I3.1 receives
+The ledger has **69 microsteps: 43 done, 19 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -205,6 +205,25 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Legible figures and review packet — 2026-11-26
+
+Complete figures in both views wrap long legend entries using measured SVG text.
+The test reproduces caption compression and loss on the old workspace and
+checks real title, artwork, legend bounds and retained records on Chromium and
+Sabueso Qt. The classified 1IEP and deposited 1BRS files retain their native
+units, criteria and source axes under independent readback. The verified packet
+in [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) includes
+actual molecular and interaction figures plus reopenable files. P4.5 and I5.5
+are partial pending the independent human review.
+
+The captured-frame matrix now receives a separate classified 1IEP workload.
+It measures the 69-atom molecular replacement, a native Baker–Hubbard page
+transition and the two views mounted together. The exact visible occurrences,
+ordered roles and SVG routes pass separate matched host controls. These are
+reference measurements for the development hosts. Accepted budgets, physical
+display and the wider matrix remain open under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23).
+[Run receipt](evidence/figures_and_1iep_frames_20261126.json)
 
 ## Searchable inspectors — 2026-11-26
 

@@ -106,8 +106,9 @@ MOL export and reports that ordinary SMILES would lose the declaration.
 [Unknown stereochemistry profile](devguide/RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
 
 The Molecular View can save and reopen the prepared molecule with its exact
-scientific layer and annotations. A separate SVG export fits the complete
-measured drawing and prints its scientific legend.
+scientific layer and annotations. Complete SVGs in both views fit the drawing,
+wrap the scientific legend at measured line breaks and retain the original
+records in metadata.
 [Files and figures](devguide/MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
 
 The built module exports `createMolecularInspector(container, view)` and

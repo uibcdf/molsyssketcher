@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-26",
+  "baseCommit": "ab1541618d51ccebed3c6bdba460af2cc94e1cdd",
+  "sourceSha256": {
+    "devtools/receive-frame-latency.mjs": "acca16e6d180b8597ef2791081c020e856a62986406f4b2d7ac892e069936a6a",
+    "devtools/receive-workspace.mjs": "40c3be59d5d86a16c62b340c5a6ed1a3ae30e876e859f988b4685dc296578b48",
+    "src/interaction-svg.ts": "3394f8e31e2a3494401d5432d51cd5f929278ea166aea405b8cf63e2319477a9",
+    "src/molecular-figure.ts": "87178b6fd5ca9ad8f5d1686cd4834aad819e908437fa56128c5a71413f27a172",
+    "src/svg.ts": "71091154618e8f638e45fa97b6e75916bd0615cdeed9fa4b55bf1e76cbc5d94e"
+  },
+  "scope": "Complete figures measured in Chromium and Sabueso Qt, independent readback, human-review packet, and classified 1IEP first-frame replacement timing.",
+  "inputsSha256": {
+    "workspace": "3e996342347cfb8490ac1197d7e982acca8b060ecae294bef5a589e60304b844",
+    "classified": "ed5338eeb3af66984cb3a0aee5a1cac0760f28913a24e1bfaf874aad9f328fd9",
+    "openFragments": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+    "timing": "42cc67d96c8695b9da743c7f964af424d2c3764aa862b350c4eed278b3e3def2"
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "packageLockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "checks": {
+    "nodeSelected": 37,
+    "browserAndQt": {
+      "workspace": [
+        {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "b54a691dcba2c2c3ba06705c03ac0e628c4a29dc380bcb7e17a3423250130678",
+          "checksPassed": 28,
+          "artifactSha256": {
+            "workspace.json": "eadf99a0b35b1770e9926553ef1d403147a5ac40dc41ce7bc45c8635972821bc",
+            "molecular.svg": "3a89ec7eec66e0c05bd71b56a571b132c70c3c089a76e688190506103f7be032",
+            "interaction.svg": "ae2da5a3dd998191bf9fce625d594219bc05bfbf2b75461ab2ea4f9c90ad2799",
+            "molecular-captions.svg": "25e130a6c4fb3a7387a93a28fb4fbe891ed9fe061d221d3dcdf1fdcd4a018384",
+            "interaction-captions.svg": "7a8a2d6d75f6c5a9190ab3e5698a17b9622014d825ecf602293cda6dd11edb08"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 5939,
+            "sampledPeakProcessFamilyRssKiB": 1337320,
+            "sampledPeakAccountedMemoryKiB": 613687,
+            "maxProcessesUsingRssFallback": 3,
+            "sampledPeakProcesses": 13,
+            "sampledPeakScratchBytes": 7665516
+          }
+        },
+        {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "ee0f22477c81efca6f3e5b7789d3c687ea9455ae",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "b54a691dcba2c2c3ba06705c03ac0e628c4a29dc380bcb7e17a3423250130678",
+          "checksPassed": 34,
+          "artifactSha256": {
+            "workspace.json": "1a5653f7a2843eb407f5fa9fa9f0085e67805e1f6cc4f2ca2f42946e04287d2f",
+            "molecular.svg": "f223676763605eca5a49841f4c8afe70abf5cb41c284a275d6444a5d0f9bbbee",
+            "interaction.svg": "44c58f3ab5fb52ba7292cd0af2f6bb9e3764488679632ac1e33e54f08a4b9b21",
+            "molecular-captions.svg": "20508a4f6088734b273d08a94b4659760ecb5cd827a0fcc84262a332c7eecb8a",
+            "interaction-captions.svg": "fd8083ae8c95f7cc2af8493f35041dc9fabaf5e0eb1ee635f9c122ce9337c6f0"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 11231,
+            "sampledPeakProcessFamilyRssKiB": 1326388,
+            "sampledPeakAccountedMemoryKiB": 1028322,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 5936473
+          }
+        }
+      ],
+      "classified": [
+        {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "cb5d08df46ecc07d07f0824aabf9eb1c740a8ba1f9a073eb7ab948425855ccd2",
+          "checksPassed": 22,
+          "artifactSha256": {
+            "1iep-hydrogen-bonds.svg": "37463ec62fc27073fe5f45c6cdbbc0cc3b5fa0166c98c2e4d45e0247f9a594ec",
+            "1iep-hydrogen-bonds.interactions.json": "0af58c37d5a478052eadfc86759a2d63f8fe384cd24fc1a9e48d2218e11a5e99"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 5827,
+            "sampledPeakProcessFamilyRssKiB": 1255440,
+            "sampledPeakAccountedMemoryKiB": 690432,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 9108129
+          }
+        },
+        {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "ee0f22477c81efca6f3e5b7789d3c687ea9455ae",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "cb5d08df46ecc07d07f0824aabf9eb1c740a8ba1f9a073eb7ab948425855ccd2",
+          "checksPassed": 28,
+          "artifactSha256": {
+            "1iep-hydrogen-bonds.svg": "bd421b3e4800eaee80cc75f603b0f7ef998e096cca23487a853aad9f873e6f90",
+            "1iep-hydrogen-bonds.interactions.json": "0af58c37d5a478052eadfc86759a2d63f8fe384cd24fc1a9e48d2218e11a5e99"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 12322,
+            "sampledPeakProcessFamilyRssKiB": 1368924,
+            "sampledPeakAccountedMemoryKiB": 1103010,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 7559737
+          }
+        }
+      ],
+      "openFragments": [
+        {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "b743d4f593ddd63e6977eaac860fc265cc34a3e652db2a50e51c140e211ed91f",
+          "checksPassed": 8,
+          "artifactSha256": {
+            "1brs-interface.svg": "75266b1ec59b06146ab9a444d6dbb62f6ef1097c8f07a79cba08666ec07a5332",
+            "1brs-molecule.svg": "7762dfd7641be63ffbffb68471eaaa087760ac08fcf93fddd0aae5a8236c4cec",
+            "1brs-interface.json": "bf6a23bc606f222f6d55988add52cff33d38e37480b37038081be979fd1b0cdd"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 4079,
+            "sampledPeakProcessFamilyRssKiB": 1185444,
+            "sampledPeakAccountedMemoryKiB": 544571,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 9185459
+          }
+        },
+        {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "ee0f22477c81efca6f3e5b7789d3c687ea9455ae",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "b743d4f593ddd63e6977eaac860fc265cc34a3e652db2a50e51c140e211ed91f",
+          "checksPassed": 14,
+          "artifactSha256": {
+            "1brs-interface.svg": "5970df654202469d119b5b8e97e27f50cb275f4f697c087f19997b8d09918514",
+            "1brs-molecule.svg": "c80a3f2d8fa0d1d37ab20557ee6bd257b575475422ca91af02f0ab84ae0907fd",
+            "1brs-interface.json": "bf6a23bc606f222f6d55988add52cff33d38e37480b37038081be979fd1b0cdd"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 10064,
+            "sampledPeakProcessFamilyRssKiB": 1030512,
+            "sampledPeakAccountedMemoryKiB": 751850,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 10842201
+          }
+        }
+      ]
+    },
+    "independentOwnerReadback": "passed",
+    "isolatedOfflineNpmCi": "passed",
+    "versionTypesAndTouchedFormatting": "passed",
+    "oldCaptionControl": {
+      "manifestSha256": "7935149e82e74d1e5a0cd77e235925c8cad25288e7a6eeff273530b20d8fd66f",
+      "expectedFailure": "measured_multiline_figure_legends_fit_the_page_without_squeezing_or_touching_artwork",
+      "exitCode": 1
+    }
+  },
+  "review": {
+    "name": "molsyssketcher-review-20261126.zip",
+    "size": 137109,
+    "sha256": "9bd8020c8d0520158571604127fea914b4345b69d3d3b247800fae5a0fee29cc",
+    "url": "https://git.uibcdf.org/attachments/558a708a-b3ae-45cf-8a73-7cb05758e23d",
+    "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+    "entriesIncludingManifest": 11,
+    "independentOutcome": "pending"
+  },
+  "replacementTimings": {
+    "chromium": {
+      "measurements": {
+        "runtime": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "86ce1d719fc6e0c201f9d1111fe543f41c7cebbe5393f1012c02d45598938850"
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "combined",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 92.2019,
+              "p95": 130.7427,
+              "min": 74.095,
+              "max": 130.7427
+            },
+            "inputToCommitMs": {
+              "median": 73.0,
+              "p95": 104.3999,
+              "min": 62,
+              "max": 104.3999
+            },
+            "commitToCaptureMs": {
+              "median": 18.3245,
+              "p95": 58.2427,
+              "min": 12.095,
+              "max": 58.2427
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 5,
+            "sessionsWithSpikes": 1,
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "sessions": [
+              {
+                "name": "1iep-chrome-matrix-result",
+                "frameReceiptSha256": "61a47672cc07ed97a3e5076a72e43ec9a590e17b49c3056535784e1f8ef7b052",
+                "warmups": 1,
+                "medianFrameMs": 92.2019,
+                "maxFrameMs": 130.7427,
+                "overSpikeCount": 5,
+                "samplesMs": [
+                  [
+                    130.74267578125,
+                    72.5
+                  ],
+                  [
+                    104.552978515625,
+                    75.39990234375
+                  ],
+                  [
+                    92.23095703125,
+                    73.5
+                  ],
+                  [
+                    107.040771484375,
+                    81.5
+                  ],
+                  [
+                    90.31884765625,
+                    77.89990234375
+                  ],
+                  [
+                    89.596923828125,
+                    72.10009765625
+                  ],
+                  [
+                    112.10693359375,
+                    83.39990234375
+                  ],
+                  [
+                    86.117919921875,
+                    68.199951171875
+                  ],
+                  [
+                    116.794921875,
+                    104.39990234375
+                  ],
+                  [
+                    92.1728515625,
+                    68.10009765625
+                  ],
+                  [
+                    84.015869140625,
+                    68.10009765625
+                  ],
+                  [
+                    74.094970703125,
+                    62
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 84.7098,
+              "p95": 180.9651,
+              "min": 71.051,
+              "max": 180.9651
+            },
+            "inputToCommitMs": {
+              "median": 65.5001,
+              "p95": 71.0999,
+              "min": 51.5,
+              "max": 71.0999
+            },
+            "commitToCaptureMs": {
+              "median": 17.755,
+              "p95": 115.0649,
+              "min": 12.7048,
+              "max": 115.0649
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 2,
+            "sessionsWithSpikes": 1,
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "sessions": [
+              {
+                "name": "1iep-chrome-matrix-result",
+                "frameReceiptSha256": "61a47672cc07ed97a3e5076a72e43ec9a590e17b49c3056535784e1f8ef7b052",
+                "warmups": 1,
+                "medianFrameMs": 84.7098,
+                "maxFrameMs": 180.9651,
+                "overSpikeCount": 2,
+                "samplesMs": [
+                  [
+                    86.4189453125,
+                    71.099853515625
+                  ],
+                  [
+                    83.36279296875,
+                    68.5
+                  ],
+                  [
+                    73.806884765625,
+                    58.400146484375
+                  ],
+                  [
+                    71.051025390625,
+                    53.599853515625
+                  ],
+                  [
+                    85.160888671875,
+                    67.099853515625
+                  ],
+                  [
+                    76.204833984375,
+                    63.5
+                  ],
+                  [
+                    87.9150390625,
+                    64.89990234375
+                  ],
+                  [
+                    84.2587890625,
+                    66.199951171875
+                  ],
+                  [
+                    180.965087890625,
+                    65.900146484375
+                  ],
+                  [
+                    82.843017578125,
+                    66.89990234375
+                  ],
+                  [
+                    88.65283203125,
+                    65.10009765625
+                  ],
+                  [
+                    130.89501953125,
+                    51.5
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "scenario": "molecular",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 40.0769,
+              "p95": 63.4529,
+              "min": 26.4348,
+              "max": 63.4529
+            },
+            "inputToCommitMs": {
+              "median": 22.0499,
+              "p95": 30.2998,
+              "min": 13.6001,
+              "max": 30.2998
+            },
+            "commitToCaptureMs": {
+              "median": 16.351,
+              "p95": 41.7529,
+              "min": 7.7961,
+              "max": 41.7529
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 0,
+            "sessionsWithSpikes": 0,
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "sessions": [
+              {
+                "name": "1iep-chrome-matrix-result",
+                "frameReceiptSha256": "61a47672cc07ed97a3e5076a72e43ec9a590e17b49c3056535784e1f8ef7b052",
+                "warmups": 1,
+                "medianFrameMs": 40.0769,
+                "maxFrameMs": 63.4529,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    44.938720703125,
+                    20.39990234375
+                  ],
+                  [
+                    38.6630859375,
+                    24.60009765625
+                  ],
+                  [
+                    42.286865234375,
+                    30.2998046875
+                  ],
+                  [
+                    40.376953125,
+                    22.39990234375
+                  ],
+                  [
+                    33.40087890625,
+                    23.099853515625
+                  ],
+                  [
+                    35.4248046875,
+                    20.699951171875
+                  ],
+                  [
+                    45.414794921875,
+                    24.5
+                  ],
+                  [
+                    42.73876953125,
+                    23.2998046875
+                  ],
+                  [
+                    28.09619140625,
+                    20.300048828125
+                  ],
+                  [
+                    63.452880859375,
+                    21.699951171875
+                  ],
+                  [
+                    39.77685546875,
+                    20.199951171875
+                  ],
+                  [
+                    26.434814453125,
+                    13.60009765625
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "resources": {
+        "1iep-chrome-matrix": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 22229,
+          "sampledPeakProcessFamilyRssKiB": 1325028,
+          "sampledPeakAccountedMemoryKiB": 663723,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 13326334
+        }
+      }
+    },
+    "qt": {
+      "measurements": {
+        "runtime": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "manifestSha256": "86ce1d719fc6e0c201f9d1111fe543f41c7cebbe5393f1012c02d45598938850",
+          "hostHead": "ee0f22477c81efca6f3e5b7789d3c687ea9455ae",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "combined",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 105.8895,
+              "p95": 132.3389,
+              "min": 96.927,
+              "max": 132.3389
+            },
+            "inputToCommitMs": {
+              "median": 63.7499,
+              "p95": 93.3,
+              "min": 61.3999,
+              "max": 93.3
+            },
+            "commitToCaptureMs": {
+              "median": 39.215,
+              "p95": 51.0371,
+              "min": 33.2771,
+              "max": 51.0371
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 11,
+            "sessionsWithSpikes": 1,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "sessions": [
+              {
+                "name": "1iep-qt-combined-result",
+                "frameReceiptSha256": "12a652e4c1d4dd76bb5f02c31fd357459f5f900b47cb40ba0ccff42fa4874775",
+                "warmups": 1,
+                "medianFrameMs": 105.8895,
+                "maxFrameMs": 132.3389,
+                "overSpikeCount": 11,
+                "samplesMs": [
+                  [
+                    132.3388671875,
+                    93.300048828125
+                  ],
+                  [
+                    105.277099609375,
+                    72
+                  ],
+                  [
+                    101.428955078125,
+                    63.89990234375
+                  ],
+                  [
+                    106.501953125,
+                    69
+                  ],
+                  [
+                    108.2998046875,
+                    63.599853515625
+                  ],
+                  [
+                    114.037109375,
+                    63
+                  ],
+                  [
+                    103.26513671875,
+                    63.300048828125
+                  ],
+                  [
+                    100.791015625,
+                    61.39990234375
+                  ],
+                  [
+                    113.080810546875,
+                    67.599853515625
+                  ],
+                  [
+                    111.85302734375,
+                    65.199951171875
+                  ],
+                  [
+                    96.927001953125,
+                    63.5
+                  ],
+                  [
+                    100.927001953125,
+                    61.89990234375
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 78.4196,
+              "p95": 112.2329,
+              "min": 70.6421,
+              "max": 112.2329
+            },
+            "inputToCommitMs": {
+              "median": 50.6,
+              "p95": 84.8999,
+              "min": 46.5,
+              "max": 84.8999
+            },
+            "commitToCaptureMs": {
+              "median": 27.9031,
+              "p95": 31.4722,
+              "min": 20.4421,
+              "max": 31.4722
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 1,
+            "sessionsWithSpikes": 1,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "sessions": [
+              {
+                "name": "1iep-qt-interaction-result",
+                "frameReceiptSha256": "2a0655933081c52371c508e7bf8d86c242ff1ec075287448b0cb8a15b56d6187",
+                "warmups": 1,
+                "medianFrameMs": 78.4196,
+                "maxFrameMs": 112.2329,
+                "overSpikeCount": 1,
+                "samplesMs": [
+                  [
+                    74.782958984375,
+                    53.7001953125
+                  ],
+                  [
+                    70.64208984375,
+                    50.199951171875
+                  ],
+                  [
+                    71.77587890625,
+                    50.800048828125
+                  ],
+                  [
+                    79.927978515625,
+                    51
+                  ],
+                  [
+                    112.23291015625,
+                    84.89990234375
+                  ],
+                  [
+                    74.818115234375,
+                    49.5
+                  ],
+                  [
+                    78.873046875,
+                    50.39990234375
+                  ],
+                  [
+                    84.245849609375,
+                    62.7998046875
+                  ],
+                  [
+                    77.7978515625,
+                    47.800048828125
+                  ],
+                  [
+                    77.966064453125,
+                    46.5
+                  ],
+                  [
+                    79.872314453125,
+                    48.400146484375
+                  ],
+                  [
+                    88.733154296875,
+                    60
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "scenario": "molecular",
+            "operation": "replace",
+            "sampleCount": 12,
+            "inputToFrameMs": {
+              "median": 35.9392,
+              "p95": 50.2249,
+              "min": 31.5549,
+              "max": 50.2249
+            },
+            "inputToCommitMs": {
+              "median": 16.8,
+              "p95": 20.2998,
+              "min": 13.8999,
+              "max": 20.2998
+            },
+            "commitToCaptureMs": {
+              "median": 18.4766,
+              "p95": 29.925,
+              "min": 17.655,
+              "max": 29.925
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 0,
+            "sessionsWithSpikes": 0,
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "sessions": [
+              {
+                "name": "1iep-qt-molecular-result",
+                "frameReceiptSha256": "053f35c780c1bf8370997f2ddb03ad24344b3512dee272f295c466ae9ac99b24",
+                "warmups": 1,
+                "medianFrameMs": 35.9392,
+                "maxFrameMs": 50.2249,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    41.315185546875,
+                    19.900146484375
+                  ],
+                  [
+                    37.35107421875,
+                    17.599853515625
+                  ],
+                  [
+                    36.50830078125,
+                    17.60009765625
+                  ],
+                  [
+                    35.3701171875,
+                    17.5
+                  ],
+                  [
+                    36.71630859375,
+                    18.800048828125
+                  ],
+                  [
+                    34.008056640625,
+                    15.39990234375
+                  ],
+                  [
+                    50.224853515625,
+                    20.2998046875
+                  ],
+                  [
+                    31.554931640625,
+                    13.89990234375
+                  ],
+                  [
+                    32.60595703125,
+                    14.60009765625
+                  ],
+                  [
+                    32.491943359375,
+                    14.199951171875
+                  ],
+                  [
+                    42.30908203125,
+                    16.10009765625
+                  ],
+                  [
+                    32.7451171875,
+                    14.400146484375
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "resources": {
+        "1iep-qt-molecular": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 10621,
+          "sampledPeakProcessFamilyRssKiB": 1054588,
+          "sampledPeakAccountedMemoryKiB": 779271,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11013419
+        },
+        "1iep-qt-interaction": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 12412,
+          "sampledPeakProcessFamilyRssKiB": 1323164,
+          "sampledPeakAccountedMemoryKiB": 1089221,
+          "maxProcessesUsingRssFallback": 2,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11022336
+        },
+        "1iep-qt-combined": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 12997,
+          "sampledPeakProcessFamilyRssKiB": 1423176,
+          "sampledPeakAccountedMemoryKiB": 1157910,
+          "maxProcessesUsingRssFallback": 1,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11033172
+        }
+      }
+    },
+    "separatePathChecks": {
+      "chromium": {
+        "samples": [
+          {
+            "inputToCommitMs": 71.400146484375,
+            "inputToFrameMs": 148.607177734375,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 69.699951171875,
+            "inputToFrameMs": 93.516845703125,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 69.800048828125,
+            "inputToFrameMs": 80.561279296875,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 69.39990234375,
+            "inputToFrameMs": 90.5048828125,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 51.10009765625,
+            "inputToFrameMs": 149.34521484375,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 68,
+            "inputToFrameMs": 92.288818359375,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 69.199951171875,
+            "inputToFrameMs": 85.432861328125,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          },
+          {
+            "inputToCommitMs": 67.099853515625,
+            "inputToFrameMs": 91.24267578125,
+            "baselinePixels": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "updatedPixels": [
+              "a97361fe007c56281a697e41f2b903bbce555bbe6eeed643b353373aa559e2d4"
+            ],
+            "receivedPathsSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9"
+          }
+        ],
+        "roles": 6,
+        "nativeOccurrences": [
+          3,
+          4
+        ],
+        "pathSha256": "3abe1866a807181e9d312ff4a942ac79fe58478cd66eabfd2a73ce982bd6bea9",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 8778,
+          "sampledPeakProcessFamilyRssKiB": 1261860,
+          "sampledPeakAccountedMemoryKiB": 872569,
+          "maxProcessesUsingRssFallback": 4,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 13393892
+        }
+      },
+      "qt": {
+        "samples": [
+          {
+            "inputToCommitMs": 59,
+            "inputToFrameMs": 81.89794921875,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 52.099853515625,
+            "inputToFrameMs": 83.122802734375,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 51.400146484375,
+            "inputToFrameMs": 78.076904296875,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 57,
+            "inputToFrameMs": 89.064208984375,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 49.900146484375,
+            "inputToFrameMs": 82.0380859375,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 49.10009765625,
+            "inputToFrameMs": 76.793212890625,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 55.5,
+            "inputToFrameMs": 82.1318359375,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          },
+          {
+            "inputToCommitMs": 48.800048828125,
+            "inputToFrameMs": 77.11328125,
+            "baselinePixels": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "updatedPixels": [
+              "8ea817eeeb358aaed8394c4fbb27c4560d1496f868584e0d8afa94a773899d5c"
+            ],
+            "receivedPathsSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d"
+          }
+        ],
+        "roles": 6,
+        "nativeOccurrences": [
+          3,
+          4
+        ],
+        "pathSha256": "007b321e13976f9dfb59e91bddd55a5a5bbb6668394df923e47ee385d5b6a43d",
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11166,
+          "sampledPeakProcessFamilyRssKiB": 1211344,
+          "sampledPeakAccountedMemoryKiB": 948631,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 8,
+          "sampledPeakScratchBytes": 11041523
+        }
+      }
+    },
+    "stoppedCombinedQtLaunch": {
+      "disposition": "Stopped after crossing the first sampled memory limit. No workload from this launch contributes to results.",
+      "memoryLimitKiB": 1258291,
+      "resources": {
+        "exitCode": -15,
+        "monitorStop": "Task memory, scratch, site headroom or wall-time stop condition",
+        "elapsedMs": 10536,
+        "sampledPeakProcessFamilyRssKiB": 1559064,
+        "sampledPeakAccountedMemoryKiB": 1282273,
+        "maxProcessesUsingRssFallback": 0,
+        "sampledPeakProcesses": 8,
+        "sampledPeakScratchBytes": 10863205
+      }
+    }
+  },
+  "resources": {
+    "sitePolicySha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+    "cpuAffinity": [
+      8,
+      9
+    ],
+    "numericThreads": 1,
+    "hostsRunSerially": true,
+    "monitoredMemoryKiB": 1258291,
+    "monitorRecoveryLimitKiB": 1572864,
+    "monitoredHostScratchBytes": 134217728,
+    "monitoredCloseoutScratchBytes": 157286400,
+    "protection": "Task-owned CPU affinity and sampled process family on the scoped direct route.",
+    "buildAndStage": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8805,
+      "sampledPeakProcessFamilyRssKiB": 494404,
+      "sampledPeakAccountedMemoryKiB": 401237,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 1576049
+    },
+    "closeout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 11525,
+      "sampledPeakProcessFamilyRssKiB": 415276,
+      "sampledPeakAccountedMemoryKiB": 360982,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 120103982
+    }
+  },
+  "pending": [
+    "Independent human and spoken accessibility review",
+    "Accepted physical display and performance budgets",
+    "Full candidate and package qualification in an operator-confirmed window"
+  ],
+  "ledger": {
+    "done": 43,
+    "partial": 19,
+    "todo": 7
+  }
+}

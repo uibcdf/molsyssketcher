@@ -25,14 +25,17 @@ const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
 const samplingIntervalUs = 1000;
 
-function stage(site, interfaceFile) {
+function stage(site, interfaceFile, ligandFile) {
   const bts = readJson("examples/data/bts-prepared.json");
   const molecular = readJson("tests/data/rdkit-prepared.json").cases[0];
   const real = readJson("tests/data/real-interface.json").cases[0];
   const dense = readJson("tests/data/interaction-diagrams.json").cases.find(
     ({ id }) => id === "one-water-interface-centered",
   );
+  let molecularNext = molecular.document;
+  let interactionInitial = real.input;
   let next = createSyntheticInteractionExtent(dense.input);
+  let profile = "synthetic";
   if (interfaceFile) {
     const stats = statSync(interfaceFile);
     assert.ok(
@@ -54,13 +57,43 @@ function stage(site, interfaceFile) {
     assert.deepEqual(analysis, real.input.page.analysis);
     assert.equal(native.page.total_count, 16);
     assert.deepEqual(native.page.occurrence_indices, [4, 5, 6, 7]);
+    profile = "native-1brs";
+  }
+  if (ligandFile) {
+    const stats = statSync(ligandFile);
+    assert.ok(
+      stats.isFile() && stats.size <= 850_000,
+      "Use the bounded 1IEP corpus",
+    );
+    const corpus = JSON.parse(readFileSync(ligandFile));
+    const classified = corpus.classifiedCases?.find(
+      ({ cutoffNm }) => cutoffNm === 0.25,
+    );
+    assert.equal(classified?.profile, "baker-hubbard");
+    assert.equal(classified.pages.length, 2);
+    [interactionInitial, next] = classified.pages.map(({ input }) => input);
+    assert.equal(next.composition.mode, "ligand-centered");
+    assert.equal(
+      next.page.native.page.method,
+      "molsysmt.interactions.hbonds.get_hbonds",
+    );
+    assert.deepEqual(next.page.native.page.occurrence_indices, [3, 4]);
+    assert.equal(next.page.native.page.total_count, 5);
+    assert.deepEqual(interactionInitial.page.analysis, next.page.analysis);
+    molecularNext = next.parents[next.composition.focusParentIndex].molecule;
+    assert.equal(molecularNext.atoms.length, 69);
+    assert.equal(
+      molecularNext.original.source.generation,
+      "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38",
+    );
+    profile = "classified-1iep";
   }
   const inputs = {
-    molecular: { initial: bts.document, next: molecular.document },
+    molecular: { initial: bts.document, next: molecularNext },
     interaction: {
-      initial: real.input,
+      initial: interactionInitial,
       next,
-      profile: interfaceFile ? "native-1brs" : "synthetic",
+      profile,
     },
   };
   stageExample(site, {
@@ -142,7 +175,11 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   const interactionProfile = await page.evaluate(
     () => frameLatency.interactionProfile ?? "synthetic",
   );
-  assert.ok(["synthetic", "native-1brs"].includes(interactionProfile));
+  assert.ok(
+    ["synthetic", "native-1brs", "classified-1iep"].includes(
+      interactionProfile,
+    ),
+  );
   const profileClicks = denseProfile === "cpu";
   let profilerEnabled = false;
   let sequence = 0;
@@ -289,6 +326,9 @@ async function receiveReplacementPaths(page, profile) {
   if (profile === "native-1brs") {
     assert.deepEqual(result.occurrences, [4, 5, 6, 7]);
     assert.equal(result.incidences.length, 12);
+  } else if (profile === "classified-1iep") {
+    assert.deepEqual(result.occurrences, [3, 4]);
+    assert.equal(result.incidences.length, 6);
   } else {
     assert.equal(new Set(result.occurrences).size, 8);
     assert.equal(result.incidences.length, 48);
@@ -311,13 +351,19 @@ const { positionals, values } = parseArgs({
     "dense-profile": { type: "string" },
     "fresh-layout": { type: "boolean" },
     "native-interface": { type: "string" },
+    "classified-ligand": { type: "string" },
     lifecycle: { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
 assert.ok(
-  !values["native-interface"] || mode === "stage",
+  !(values["native-interface"] || values["classified-ligand"]) ||
+    mode === "stage",
   "Stage the native input first",
+);
+assert.ok(
+  !(values["native-interface"] && values["classified-ligand"]),
+  "Choose one native profile",
 );
 const only = values.scenario ?? nativeScenario;
 assert.ok(!only || scenarios.includes(only), "Unknown scenario");
@@ -366,7 +412,7 @@ const receive = (transport) =>
     ? receiveLifecycle({ ...transport, scenario: only })
     : receiveFrames({ ...transport, plan });
 if (mode === "stage" && site) {
-  stage(site, values["native-interface"]);
+  stage(site, values["native-interface"], values["classified-ligand"]);
 } else if (mode === "chromium") {
   await receiveBrowserExample({
     site,
@@ -418,6 +464,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
   );
 }

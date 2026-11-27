@@ -785,6 +785,38 @@ proportional set size with RSS fallback when unavailable.
 
 ## Selecting checks and reporting
 
+### Measured complete figure legends
+
+The joint workspace selector draws exported SVGs in the actual host to read
+their text bounding boxes. Long titles, a long source identity and a retained
+source-summary reason exercise measured line breaking in both views. Lines use
+the existing font size and natural glyph width. The artwork starts below the
+last title line and the export grows to fit the legend. Captions display up to
+512 UTF-16 code units with a visible ellipsis for longer entries. Exact native
+records and source boundaries remain in metadata and the saved files.
+
+The classified 1IEP and open-fragment 1BRS selectors exercise the normal figure
+paths and native readback. The review packet combines actual files from these
+paths with the reproducible two-view workspace. Independent reader feedback
+remains open. [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
+### Captured replacement frames for classified 1IEP
+
+Generate the checksum-bound 1IEP source control with `--native-hydrogen-bonds`.
+Stage it using `devtools/receive-frame-latency.mjs stage SITE --classified-ligand FILE`.
+The Molecular View replaces its BTS control with the 69-atom explicit-H STI
+ligand. The Interaction View advances between the two populated 0.25 nm
+Baker–Hubbard windows. The combined run replaces both under one trusted click.
+Use `--operations replace --samples 12 --fresh-layout` for each declared host
+and scenario. Use `--scenario interaction --operations replace --samples 8
+--dense-profile control --fresh-layout` to check the two target occurrences,
+all six role paths and their installed SVG geometry. The receipt records
+input-to-commit and input-to-first-changed-capture separately.
+[Run receipt](evidence/figures_and_1iep_frames_20261126.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### General checks
+
 Documentation-only changes need applicable link/status/whitespace checks.
 Code changes need tests for the changed behavior and relevant integration.
 Run selected gates independently and inspect their actual exit status/output.

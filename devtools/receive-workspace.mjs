@@ -13,6 +13,128 @@ if (!["chromium", "qt"].includes(mode) || !site || !output)
   );
 const kind = "workspace-example";
 
+async function receiveFigureCaptions(page, check, output) {
+  const result = await page.evaluate(async () => {
+    const { createSketcherWorkspace } = await import(
+      "./assets/share/molsyssketcher/dist/index.js"
+    );
+    const input = structuredClone(workspaceExample.samples.historical);
+    input.molecular.atomLayer = null;
+    input.molecular.annotations = null;
+    const title = `Review caption ${"Wide source identity ".repeat(10).trim()}`;
+    const source = `declared-${"W".repeat(190)}-terminal`;
+    const reason = `Prepared receptor chemistry is unavailable in this independent caption control. ${"The supplied source mapping remains exact. ".repeat(5)}Final retained qualifier.`;
+    input.molecular.document.id = title;
+    input.molecular.document.original.source.id = source;
+    const diagram = input.interaction.document;
+    diagram.id = title;
+    const parent = diagram.parents.find(({ summary }) => summary);
+    parent.summary.reason = reason;
+    const holder = document.createElement("div");
+    holder.style.cssText =
+      "position:fixed;left:-3000px;top:0;width:1100px;visibility:hidden";
+    document.body.append(holder);
+    const workspace = createSketcherWorkspace(holder, {
+      instanceId: "legend-test-workspace",
+    });
+    try {
+      const opened = await workspace.replace(input);
+      if (opened.status !== "accepted")
+        throw Error(opened.error?.message ?? opened.status);
+      const figures = workspace.exportFigures();
+      function measure(svg) {
+        const figure = document.importNode(
+          new DOMParser().parseFromString(svg, "image/svg+xml").documentElement,
+          true,
+        );
+        holder.append(figure);
+        const width = figure.width.baseVal.value;
+        const height = figure.height.baseVal.value;
+        const artwork = figure.querySelector(":scope > svg");
+        const rows = [
+          ...figure.querySelectorAll('[data-layer="figure-legend"] > text'),
+        ];
+        const bounded = rows.every((block) => {
+          const box = block.getBBox();
+          return (
+            box.width > 0 &&
+            box.x >= 0 &&
+            box.x + box.width <= width - 16 &&
+            box.y >= 0 &&
+            box.y + box.height <= height - 12
+          );
+        });
+        const boxes = rows.map((block) => block.getBBox());
+        const ordered = boxes.every(
+          (box, index) =>
+            !index || boxes[index - 1].y + boxes[index - 1].height < box.y,
+        );
+        const titleBox = boxes[0];
+        const artworkY = artwork.y.baseVal.value;
+        const artworkBottom = artworkY + artwork.height.baseVal.value;
+        return {
+          bounded,
+          ordered,
+          clearArtwork:
+            titleBox.y + titleBox.height < artworkY &&
+            artworkBottom < boxes[1].y,
+          naturalWidth: !figure.querySelector(
+            '[data-layer="figure-legend"] [textLength]',
+          ),
+          titleWrapped:
+            rows[0].querySelectorAll("tspan").length > 1 &&
+            rows[0].textContent.includes(title),
+          legend: rows.map((block) => block.textContent),
+          metadata: JSON.parse(
+            figure.querySelector(":scope > metadata").textContent,
+          ),
+        };
+      }
+      const molecular = measure(figures.molecularSvg);
+      const interaction = measure(figures.interactionSvg);
+      const science = diagram.page.native;
+      return {
+        figures,
+        measuredLegends: [molecular, interaction].every(
+          (figure) =>
+            figure.bounded &&
+            figure.ordered &&
+            figure.clearArtwork &&
+            figure.naturalWidth &&
+            figure.titleWrapped,
+        ),
+        exactLabelsAndScience:
+          molecular.legend.some((line) => line.includes(source)) &&
+          molecular.metadata.source.id === source &&
+          interaction.legend.some((line) => line.includes(reason)) &&
+          interaction.metadata.inspection.quantities.recordsText ===
+            science.quantityRecordsText &&
+          interaction.metadata.inspection.pagination.total ===
+            science.page.total_count,
+      };
+    } finally {
+      workspace.dispose();
+      holder.remove();
+    }
+  });
+  check(
+    "measured_multiline_figure_legends_fit_the_page_without_squeezing_or_touching_artwork",
+    result.measuredLegends,
+  );
+  check(
+    "long_source_identity_summary_reason_and_native_quantities_are_retained",
+    result.exactLabelsAndScience,
+  );
+  writeFileSync(
+    join(output, "molecular-captions.svg"),
+    result.figures.molecularSvg,
+  );
+  writeFileSync(
+    join(output, "interaction-captions.svg"),
+    result.figures.interactionSvg,
+  );
+}
+
 async function receive({ page, check, output }, send) {
   await page.waitForFunction(() => !!window.workspaceExample);
   const status = (value) =>
@@ -70,6 +192,7 @@ async function receive({ page, check, output }, send) {
   }
 
   await status("Workspace opened.");
+  await receiveFigureCaptions(page, check, output);
   check(
     "independent_prepared_molecular_and_interface_panels_are_visible",
     await page.evaluate(() => {
