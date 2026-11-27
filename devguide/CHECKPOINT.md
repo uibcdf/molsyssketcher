@@ -219,6 +219,15 @@ chemistry, production transport and independent scientific review remain open.
 [Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
 [Run receipt](evidence/1iep_aromatic_contact_20261126.json)
 
+The captured-frame profile receives the transition from the Baker–Hubbard
+window to the independent 4,481-atom aromatic analysis. It measures the
+Interaction View alone and the two views replacing together. Owner membership,
+painted paths and exact changed frames pass in both hosts. A separate routing
+variant preserves the measured outputs but increases the native Chromium p95.
+The previous router is retained. Performance budget acceptance remains open.
+[Aromatic frame receipt](evidence/aromatic_1iep_frames_20261126.json) ·
+[Routing comparison](evidence/route_score_reuse_20261126.json)
+
 ## Legible figures and review packet — 2026-11-26
 
 Complete figures in both views wrap long legend entries using measured SVG text.

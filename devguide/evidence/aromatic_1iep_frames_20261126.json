@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-26",
+  "baseRuntime": "469383cbd332ba1e181cd134aaa577d49d19f337",
+  "scope": "Trusted clicks through first changed PNG compositor frame, fresh view for each timed trial.",
+  "inputsSha256": "2b1427e1b54bd1c8ba4ad4d0a36d55b8f4c7f7a59750ea3d856355117cd3f5ed",
+  "nativeTransition": {
+    "initial": {
+      "id": "1iep-baker-hubbard-0.25nm-page-0",
+      "analysis": {
+        "owner": "molsyssketcher-1iep-control",
+        "generation": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7",
+        "id": "1IEP/baker-hubbard/0.25nm"
+      },
+      "axisCount": 146
+    },
+    "next": {
+      "id": "1iep-aromatic-ring-contact",
+      "analysis": {
+        "owner": "molsysmt",
+        "id": "1IEP_aromatic_ring_contact_control",
+        "generation": "23f9d2c9c0cf04463bc00f21fe2eaafaebe39a23495b6d57c9ac17c88c4e51d6"
+      },
+      "axisCount": 4481
+    }
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "stageManifestSha256": "8f08a6713f193b85119dd8c1d64a9632e5dc6e75612d4a4dadc3a8506cdd5262",
+      "workloads": {
+        "interaction": {
+          "viewport": {
+            "width": 1240,
+            "height": 850
+          },
+          "commitMs": {
+            "median": 95.05,
+            "p95": 122.5
+          },
+          "captureMs": {
+            "median": 117.395,
+            "p95": 165.861
+          },
+          "samples": {
+            "commitMs": [
+              113.0999,
+              82.6001,
+              79.5,
+              80.3999,
+              102.1001,
+              122.5,
+              93.8,
+              101.1001,
+              93.3999,
+              102.7,
+              96.3,
+              91.3999
+            ],
+            "captureMs": [
+              165.8611,
+              103.571,
+              86.2812,
+              94.925,
+              130.0352,
+              148.7112,
+              117.5212,
+              121.2971,
+              149.5388,
+              113.4832,
+              113.0591,
+              117.269
+            ]
+          },
+          "pixels": {
+            "before": [
+              "1281462986cee5e6ca67593e544b0762a03298fc9fcfe6ef178bfff992969499"
+            ],
+            "after": [
+              "c248012bd8c92de4d41d6279bfd7568c35101e37a348957e22efaf2dcbcf4da5"
+            ]
+          },
+          "checks": 1,
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 11433,
+            "sampledPeakProcessFamilyRssKiB": 1299524,
+            "sampledPeakAccountedMemoryKiB": 639972,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 13,
+            "sampledPeakScratchBytes": 110888990
+          },
+          "receivedPathsSha256": "754a253ae56cbb480a1e5435238cbd4f244996548f2c37b08987dd3a0a7434ae"
+        },
+        "combined": {
+          "viewport": {
+            "width": 1240,
+            "height": 850
+          },
+          "commitMs": {
+            "median": 103.6,
+            "p95": 117.8
+          },
+          "captureMs": {
+            "median": 126.618,
+            "p95": 140.305
+          },
+          "samples": {
+            "commitMs": [
+              103.8,
+              117.8,
+              101.6001,
+              101.2,
+              103.3999,
+              85.7002,
+              77.6001,
+              110.0999,
+              105.2002,
+              99.6001,
+              107.4001,
+              115.6001
+            ],
+            "captureMs": [
+              118.395,
+              140.3052,
+              125.449,
+              130.9932,
+              118.1709,
+              101.0173,
+              105.8972,
+              129.7749,
+              127.7874,
+              121.1311,
+              134.0752,
+              133.9192
+            ]
+          },
+          "pixels": {
+            "before": [
+              "6185ae4441c62390a84459e07b95ad21a069d6ba0e1609429a5be3ab822c88d9",
+              "22847be458389bffdeafa60440f4a9022fc2f4edc55f793b05b2ecfdaefca314"
+            ],
+            "after": [
+              "3bb8dbf298e6fe043d9a6df7ec1ca33782ef43fb14393a506b6bc8579e829ec4",
+              "60a696a08e89ad11057b23757fd875a100576bbcb2a6141e5fade61024f997ed"
+            ]
+          },
+          "checks": 1,
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 10771,
+            "sampledPeakProcessFamilyRssKiB": 1306676,
+            "sampledPeakAccountedMemoryKiB": 649619,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 13,
+            "sampledPeakScratchBytes": 110905831
+          }
+        }
+      }
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "stageManifestSha256": "8f08a6713f193b85119dd8c1d64a9632e5dc6e75612d4a4dadc3a8506cdd5262",
+      "workloads": {
+        "interaction": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "commitMs": {
+            "median": 84.2,
+            "p95": 106.5
+          },
+          "captureMs": {
+            "median": 113.536,
+            "p95": 136.495
+          },
+          "samples": {
+            "commitMs": [
+              83.7,
+              89.7,
+              106.5,
+              84.9001,
+              102.5,
+              81.8999,
+              92.5,
+              81.8,
+              83.2002,
+              84.7,
+              80.8999,
+              81.9001
+            ],
+            "captureMs": [
+              105.4568,
+              121.042,
+              136.4949,
+              104.874,
+              125.3992,
+              107.5537,
+              113.834,
+              113.2371,
+              122.6169,
+              118.1069,
+              105.5569,
+              113.053
+            ]
+          },
+          "pixels": {
+            "before": [
+              "44496fcdac8fdc8e4b02da944357dc7fa85897b98b7432c1ced96565eb3f5c9a"
+            ],
+            "after": [
+              "05017486fdbe660094dadb05ec8dbc3a4d6e263d4fc3530bbddabb5ab4ad43f4"
+            ]
+          },
+          "checks": 7,
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 12905,
+            "sampledPeakProcessFamilyRssKiB": 1453216,
+            "sampledPeakAccountedMemoryKiB": 1173860,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 8,
+            "sampledPeakScratchBytes": 110905399
+          },
+          "receivedPathsSha256": "8c9f2fe57346a6a142bc2ea7c51ed83845b182be3bf250e99847841ede1e0709"
+        },
+        "combined": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "commitMs": {
+            "median": 100.2,
+            "p95": 138.6
+          },
+          "captureMs": {
+            "median": 140.232,
+            "p95": 176.727
+          },
+          "samples": {
+            "commitMs": [
+              100.0999,
+              93.5999,
+              95,
+              92.1001,
+              92.2002,
+              102.3,
+              100.3,
+              138.5999,
+              103.7,
+              103,
+              91.7,
+              115.3999
+            ],
+            "captureMs": [
+              138.5938,
+              141.8699,
+              125.6958,
+              137.0718,
+              131.3511,
+              146.353,
+              150.8008,
+              176.7268,
+              149.7559,
+              132.001,
+              136.4048,
+              166.709
+            ]
+          },
+          "pixels": {
+            "before": [
+              "3f70b999cff501dcfbbea482336a5834d2b2d1b398b6f7b56825988d3948a5ff",
+              "5c072e803730af838c245bf8c88421684e7bfe8277b2f4c308c9267eca51184c"
+            ],
+            "after": [
+              "62583555fea79ae7a92ecf70a114b9078ffd9065f6799791c742576934394e32",
+              "9fdb6773c2a9e6e7af35224ea9c92f0ffa66941d1e7af0e05975cacfbac324b4"
+            ]
+          },
+          "checks": 7,
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 13982,
+            "sampledPeakProcessFamilyRssKiB": 1531304,
+            "sampledPeakAccountedMemoryKiB": 1247312,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 8,
+            "sampledPeakScratchBytes": 110923613
+          }
+        }
+      },
+      "hostHead": "d1cd11f5741674b15fa278f67b2b8dc4ff0e3016",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  },
+  "limits": [
+    "Single-session measurements with twelve samples per scenario and host.",
+    "Development environments and captured frames."
+  ]
+}

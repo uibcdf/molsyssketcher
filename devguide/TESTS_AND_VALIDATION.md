@@ -637,6 +637,16 @@ budgets remain under I2.3, I5.4 and P5.2.
 [Matched runs](evidence/routing_deadline_20261126.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+The follow-up at `469383c` measures reuse of per-path scoring geometry,
+omission of separated pairs and omission of an identical refinement.
+Complete scenes, seeded geometry, native roles, painted paths and pixels
+agree. Two interleaved runs per build and cell give 20 trusted replacements
+per build in Chromium and Sabueso Qt. The dense medians move from 141.9 to
+139.2 ms in Chromium and from 188.0 to 179.4 ms in Qt. The direction differs
+between the independent launches. The native 1BRS Chromium p95 increases
+from 127.3 to 149.0 ms. The existing router is retained.
+[Matched scores and timings](evidence/route_score_reuse_20261126.json)
+
 ### Proposed Interaction View budgets
 
 The proposal covers the p95 from trusted click through the first captured
@@ -799,6 +809,23 @@ the complete SVG. The source preparation independently checks all eight
 distances, angles, offsets and plane deviations against the owner coordinates.
 [Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
 [Receipt](evidence/1iep_aromatic_contact_20261126.json)
+
+The captured-frame route also admits a small observation set on this larger
+source axis. Generate both `--native-hydrogen-bonds` and `--native-aromaticity`
+in one file, then stage it with
+`node devtools/receive-frame-latency.mjs stage SITE --aromatic-ligand FILE`.
+The fresh interaction replacement starts with the classified Baker–Hubbard
+page and changes the source analysis and atom axis. Role and painted-path
+checks receive both complete six-atom rings in each development host. The
+combined scenario exercises the same transition beside the independent
+69-atom Molecular View. The native path check uses
+`--scenario interaction --operations replace --dense-profile control --fresh-layout`.
+The combined control uses `--scenario combined --operations replace --fresh-layout`.
+Both scenarios received 12 samples per host. The median through capture was
+117.4 ms in Chromium and 113.5 ms in Qt for the Interaction View, and 126.6 ms
+and 140.2 ms respectively for the simultaneous replacements. These observations
+qualify the measured development profile for comparison.
+[Captured frame receipt](evidence/aromatic_1iep_frames_20261126.json)
 
 ### Measured complete figure legends
 

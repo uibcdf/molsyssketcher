@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-26",
+  "base": "469383cbd332ba1e181cd134aaa577d49d19f337",
+  "candidateDescription": "Reuse measured path geometry within one routing pass, skip separated pairs, skip rescoring an identical refinement.",
+  "candidateSourceSha256": "4856803b2fe4ced13a6bc00790dadd42b4a122cfa5666415c5554f999ea94518",
+  "scope": "Fresh view, 10 trusted replacement samples per launch, two independent launches per variant and per host/profile.",
+  "sessionOrder": [
+    "chromium-dense-base-1",
+    "chromium-dense-new-1",
+    "qt-native-base-1",
+    "qt-native-new-1",
+    "chromium-native-base-1",
+    "chromium-native-new-1",
+    "qt-dense-base-1",
+    "qt-dense-new-1",
+    "qt-dense-new-2",
+    "qt-dense-base-2",
+    "chromium-native-new-2",
+    "chromium-native-base-2",
+    "qt-native-new-2",
+    "qt-native-base-2",
+    "chromium-dense-new-2",
+    "chromium-dense-base-2"
+  ],
+  "parity": {
+    "diagrams": 21,
+    "scoredTrials": 192,
+    "routingTrials": 192,
+    "connections": 1056
+  },
+  "samples": [
+    {
+      "profile": "synthetic-48-roles",
+      "host": "chromium",
+      "exactRender": {
+        "paths": "aa7ecfba80ccc061de132512ccd327915f9978d1cb2980754869137110abf4c5",
+        "baselinePixels": "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+        "updatedPixels": "0258ee91545b965d54333dbc61857eb3e1f5c94bdcc1e4025fa2a42131d08a2a"
+      },
+      "baseline": {
+        "runs": [
+          {
+            "commitMs": [
+              98.3,
+              165.1001,
+              125,
+              138.3,
+              128.7002,
+              133.8,
+              151,
+              125.2,
+              114.5999,
+              103.3
+            ],
+            "captureMs": [
+              120.635,
+              190.5671,
+              141.0349,
+              166.8669,
+              145.635,
+              152.0369,
+              170.137,
+              147.6709,
+              139.1069,
+              113.0769
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12157,
+              "sampledPeakProcessFamilyRssKiB": 1290904,
+              "sampledPeakAccountedMemoryKiB": 641331,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3060792
+            }
+          },
+          {
+            "commitMs": [
+              124.3,
+              118.5999,
+              139.0999,
+              119.8,
+              150.7,
+              192.7,
+              116.1001,
+              130.8999,
+              118.8,
+              113
+            ],
+            "captureMs": [
+              132.6228,
+              142.5229,
+              167.3228,
+              139.6228,
+              177.0889,
+              220.3518,
+              129.989,
+              141.2888,
+              131.5549,
+              139.657
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12299,
+              "sampledPeakProcessFamilyRssKiB": 1289284,
+              "sampledPeakAccountedMemoryKiB": 629176,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3171805
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 125.1,
+          "p95": 165.1
+        },
+        "captureMs": {
+          "median": 141.906,
+          "p95": 190.567
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "commitMs": [
+              96.5,
+              173.7002,
+              132.7998,
+              116.8999,
+              120.1001,
+              117.5,
+              114.1001,
+              123.0999,
+              117.4001,
+              105.5
+            ],
+            "captureMs": [
+              119.8792,
+              184.9773,
+              159.0769,
+              139.345,
+              138.8794,
+              130.6812,
+              139.8152,
+              135.8831,
+              139.0833,
+              126.5852
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12209,
+              "sampledPeakProcessFamilyRssKiB": 1288688,
+              "sampledPeakAccountedMemoryKiB": 630054,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3066302
+            }
+          },
+          {
+            "commitMs": [
+              112.7,
+              107.1001,
+              113.8999,
+              137,
+              123.2,
+              130.8,
+              109.3999,
+              120.4001,
+              106.3,
+              125.6001
+            ],
+            "captureMs": [
+              139.4829,
+              117.217,
+              127.3188,
+              162.2507,
+              145.251,
+              148.5171,
+              125.2852,
+              149.385,
+              128.2188,
+              151.519
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12208,
+              "sampledPeakProcessFamilyRssKiB": 1290456,
+              "sampledPeakAccountedMemoryKiB": 631592,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3166286
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 117.45,
+          "p95": 137
+        },
+        "captureMs": {
+          "median": 139.214,
+          "p95": 162.251
+        }
+      }
+    },
+    {
+      "profile": "synthetic-48-roles",
+      "host": "qt",
+      "exactRender": {
+        "paths": "ed6271fac07a217d0fe40361d7e4cf8660f1173ddc7dca960eeab809b8d3fa1f",
+        "baselinePixels": "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+        "updatedPixels": "af8298b321b10ef92a213a2d04708971ec95f745e21bdde39266e28bb8f5380c"
+      },
+      "baseline": {
+        "runs": [
+          {
+            "commitMs": [
+              155.2,
+              128.3,
+              140,
+              125.3,
+              119,
+              118.0999,
+              120.3,
+              119.5999,
+              124.5,
+              128.3999
+            ],
+            "captureMs": [
+              191.5708,
+              169.9568,
+              170.8328,
+              171.0239,
+              155.3989,
+              155.9048,
+              156.0171,
+              156.8669,
+              167.4058,
+              165.05
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 13400,
+              "sampledPeakProcessFamilyRssKiB": 1352888,
+              "sampledPeakAccountedMemoryKiB": 1077551,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3105226
+            }
+          },
+          {
+            "commitMs": [
+              146,
+              141.7002,
+              189.3999,
+              147.1001,
+              155.3,
+              154.8,
+              153.2,
+              149.2998,
+              150.8,
+              146.9001
+            ],
+            "captureMs": [
+              193.865,
+              184.3372,
+              238.7319,
+              194.3689,
+              201.8582,
+              196.207,
+              201.865,
+              196.8608,
+              200.6279,
+              194.3071
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 14137,
+              "sampledPeakProcessFamilyRssKiB": 1355052,
+              "sampledPeakAccountedMemoryKiB": 1095120,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3136506
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 143.85,
+          "p95": 155.3
+        },
+        "captureMs": {
+          "median": 187.954,
+          "p95": 201.865
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "commitMs": [
+              126.5,
+              170.8,
+              127.7,
+              128.8,
+              143,
+              147,
+              144.9001,
+              145.5,
+              156.5,
+              142.4001
+            ],
+            "captureMs": [
+              168.1218,
+              198.936,
+              167.4021,
+              177.1228,
+              174.8098,
+              189.5259,
+              181.8359,
+              186.512,
+              203.189,
+              190.8091
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 13394,
+              "sampledPeakProcessFamilyRssKiB": 1339872,
+              "sampledPeakAccountedMemoryKiB": 1086884,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3114451
+            }
+          },
+          {
+            "commitMs": [
+              143,
+              129.1001,
+              164.5999,
+              154.8,
+              125.5,
+              142,
+              138.1001,
+              141.6001,
+              122.5,
+              114.1001
+            ],
+            "captureMs": [
+              173.4001,
+              167.2742,
+              201.3188,
+              195.8992,
+              165.509,
+              180.6489,
+              178.1421,
+              191.6069,
+              170.4958,
+              161.27
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 13492,
+              "sampledPeakProcessFamilyRssKiB": 1335164,
+              "sampledPeakAccountedMemoryKiB": 1041687,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3123687
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 142.2,
+          "p95": 164.6
+        },
+        "captureMs": {
+          "median": 179.395,
+          "p95": 201.319
+        }
+      }
+    },
+    {
+      "profile": "native-1brs-four-observations",
+      "host": "chromium",
+      "exactRender": {
+        "paths": "616ae1bacb13e6f0061e9915b46235b7f82e703db06066e480f820ad4c15a658",
+        "baselinePixels": "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+        "updatedPixels": "7f48603eb6a8c251bd90f2e80259d26b5bb5ef55ca1248e4fda418a967842e7d"
+      },
+      "baseline": {
+        "runs": [
+          {
+            "commitMs": [
+              80.1001,
+              125.5,
+              106.7,
+              98,
+              98.5,
+              99.8,
+              91.3999,
+              89.7,
+              92.2,
+              97.3
+            ],
+            "captureMs": [
+              92.425,
+              139.5352,
+              122.0132,
+              123.5571,
+              124.2012,
+              120.645,
+              110.5229,
+              113.2671,
+              108.145,
+              110.6572
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 9354,
+              "sampledPeakProcessFamilyRssKiB": 1261496,
+              "sampledPeakAccountedMemoryKiB": 872418,
+              "maxProcessesUsingRssFallback": 4,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3090270
+            }
+          },
+          {
+            "commitMs": [
+              100.2002,
+              98.3,
+              105.3999,
+              95.3,
+              108.2,
+              92.1001,
+              81.2,
+              95.2002,
+              84,
+              81.7
+            ],
+            "captureMs": [
+              121.873,
+              118.0833,
+              127.2612,
+              111.5391,
+              123.248,
+              110.4929,
+              99.4709,
+              110.3853,
+              95.231,
+              100.1431
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 9288,
+              "sampledPeakProcessFamilyRssKiB": 1257568,
+              "sampledPeakAccountedMemoryKiB": 468096,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3147527
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 96.3,
+          "p95": 108.2
+        },
+        "captureMs": {
+          "median": 112.403,
+          "p95": 127.261
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "commitMs": [
+              107.7,
+              112.6001,
+              129.8,
+              131.8,
+              101.5,
+              73.3999,
+              91,
+              91.8999,
+              94.2,
+              88
+            ],
+            "captureMs": [
+              122.9421,
+              129.053,
+              145.696,
+              152.3071,
+              124.8191,
+              96.0649,
+              101.2432,
+              102.355,
+              106.6331,
+              109.845
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 9326,
+              "sampledPeakProcessFamilyRssKiB": 1257512,
+              "sampledPeakAccountedMemoryKiB": 607680,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3095773
+            }
+          },
+          {
+            "commitMs": [
+              80.1001,
+              96,
+              99.8,
+              127.5,
+              93.0999,
+              95.7002,
+              93.8999,
+              96.8999,
+              95.9001,
+              89.6001
+            ],
+            "captureMs": [
+              89.3091,
+              129.8191,
+              127.2971,
+              148.9731,
+              114.585,
+              112.9631,
+              104.075,
+              118.8191,
+              110.4312,
+              108.5413
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 9314,
+              "sampledPeakProcessFamilyRssKiB": 1259204,
+              "sampledPeakAccountedMemoryKiB": 469976,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 13,
+              "sampledPeakScratchBytes": 3136764
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 95.8,
+          "p95": 129.8
+        },
+        "captureMs": {
+          "median": 113.774,
+          "p95": 148.973
+        }
+      }
+    },
+    {
+      "profile": "native-1brs-four-observations",
+      "host": "qt",
+      "exactRender": {
+        "paths": "8fb3b73c3ac0b8e8c3452465ea394d575102ba7d8a907919cb4cbea3451cb7d6",
+        "baselinePixels": "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+        "updatedPixels": "d53144727fa41b3014c64d379411586638343bebcdf3390b8146ef78e9d54585"
+      },
+      "baseline": {
+        "runs": [
+          {
+            "commitMs": [
+              92,
+              98,
+              94.5,
+              101,
+              88.2,
+              82.8,
+              79.8,
+              82.6001,
+              82.2998,
+              83.3
+            ],
+            "captureMs": [
+              112.095,
+              117.0859,
+              120.6079,
+              119.877,
+              118.2168,
+              103.7361,
+              113.167,
+              112.041,
+              101.8838,
+              112.137
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12831,
+              "sampledPeakProcessFamilyRssKiB": 1409352,
+              "sampledPeakAccountedMemoryKiB": 1131963,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3075721
+            }
+          },
+          {
+            "commitMs": [
+              95.7002,
+              89.3999,
+              87.7,
+              83.7,
+              95.3,
+              81.3999,
+              95.6001,
+              79.2998,
+              101.4001,
+              100.2
+            ],
+            "captureMs": [
+              117.5833,
+              124.614,
+              107.585,
+              102.041,
+              127.4841,
+              110.04,
+              114.373,
+              109.1631,
+              133.1721,
+              120.3843
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12378,
+              "sampledPeakProcessFamilyRssKiB": 1383052,
+              "sampledPeakAccountedMemoryKiB": 1116033,
+              "maxProcessesUsingRssFallback": 0,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3166028
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 88.8,
+          "p95": 101
+        },
+        "captureMs": {
+          "median": 113.77,
+          "p95": 127.484
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "commitMs": [
+              85.7002,
+              82.8,
+              88.2,
+              86,
+              120.2998,
+              79.2,
+              98.8999,
+              98.6001,
+              77.5999,
+              97.8
+            ],
+            "captureMs": [
+              110.8149,
+              110.665,
+              110.99,
+              118.4871,
+              140.3748,
+              97.5417,
+              126.1177,
+              128.7549,
+              101.1208,
+              118.281
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12299,
+              "sampledPeakProcessFamilyRssKiB": 1376252,
+              "sampledPeakAccountedMemoryKiB": 1098498,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3084981
+            }
+          },
+          {
+            "commitMs": [
+              98.4001,
+              87,
+              89.8,
+              87.7,
+              89.8,
+              80.3,
+              83.3,
+              99.8999,
+              82.5,
+              101.5
+            ],
+            "captureMs": [
+              121.8459,
+              121.9658,
+              108.636,
+              117.168,
+              108.8801,
+              113.3623,
+              113.3721,
+              130.302,
+              111.584,
+              126.165
+            ],
+            "resources": {
+              "exitCode": 0,
+              "monitorStop": null,
+              "elapsedMs": 12351,
+              "sampledPeakProcessFamilyRssKiB": 1411596,
+              "sampledPeakAccountedMemoryKiB": 1127784,
+              "maxProcessesUsingRssFallback": 1,
+              "sampledPeakProcesses": 8,
+              "sampledPeakScratchBytes": 3156761
+            }
+          }
+        ],
+        "commitMs": {
+          "median": 87.95,
+          "p95": 101.5
+        },
+        "captureMs": {
+          "median": 115.27,
+          "p95": 130.302
+        }
+      }
+    }
+  ],
+  "decision": "Retain baseline routing. Complete paths and pixels agree, but the dense changes did not reproduce across both launches and Chromium native p95 increased.",
+  "buildIdentity": {
+    "base": {
+      "routeModuleSha256": "f89a933f6c1eaa36b6ad639c2c8a39b328da5cbbc592ca4e07f0c234ae6bf8bc",
+      "manifestSha256": {
+        "dense": "095a1e527726244b00a5eb1d1a077a034636cdcdfdb100c8b1f0ccc2479c56bc",
+        "native": "2d268fd5cbcc7df2c1c38b4b4e37e91ea468b10759fdf02ec9c63a4ae6181903"
+      }
+    },
+    "new": {
+      "routeModuleSha256": "b89e90736fc5e35e45e1be7f348e5c12ba085f942b2f81e93a18e0dc74fdc2b6",
+      "manifestSha256": {
+        "dense": "35c4fe0e04bf2bd7de1c69b18e927cce5dd934ebf44e0c7ea9ead5bb4b59b298",
+        "native": "5ab015a6fd291afe8b2ce773d650a445c54a7b8b1c83d73f208af9dd7480d9f8"
+      }
+    }
+  },
+  "launchers": {
+    "chromium": "158.0.8127.36",
+    "qt": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    }
+  }
+}

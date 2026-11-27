@@ -165,9 +165,10 @@ Use the `1iep-aromatic.h5msm` member of the
 The generator checks its digest, the preparation history, the two original
 file digests, the ordered atoms and the source frame coordinates. It reads the
 stored `1IEP_aromatic_ring_contact_control` analysis through the public
-MolSysMT reader and retains the complete receptor-first 4,481-atom source and
-evaluation axes. The geometric and Baker–Hubbard profiles have independent
-analysis identities and ligand-first axes.
+MolSysMT reader and retains the complete receptor-first 4,481-atom source map.
+The `between` evaluation scope retains the owner's eligible subsets of 255
+receptor atoms and 24 ligand atoms. The geometric and Baker–Hubbard profiles
+have independent analysis identities and ligand-first axes.
 
 The native result has one edge-to-face observation between TYR A253 and STI.
 It retains two six-atom roles, a 0.5001547677136216 nm centroid distance and
