@@ -156,6 +156,38 @@ rereads the two exported records and reconstructs the explicit-hydrogen
 ligand from the painted complete figure. Wider chemistry and scientific
 review remain part of I5.1.
 
+## Native aromatic contact
+
+The optional `--native-aromaticity` route receives the exact H5MSM supplied in
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12089).
+Use the `1iep-aromatic.h5msm` member of the
+[owner attachment](https://git.uibcdf.org/attachments/fbf79f4c-6a92-4edd-8dc2-5eed01e1c45a).
+The generator checks its digest, the preparation history, the two original
+file digests, the ordered atoms and the source frame coordinates. It reads the
+stored `1IEP_aromatic_ring_contact_control` analysis through the public
+MolSysMT reader and retains the complete receptor-first 4,481-atom source and
+evaluation axes. The geometric and Baker–Hubbard profiles have independent
+analysis identities and ligand-first axes.
+
+The native result has one edge-to-face observation between TYR A253 and STI.
+It retains two six-atom roles, a 0.5001547677136216 nm centroid distance and
+seven other measurements with explicit units. The receiver independently
+checks the eight values against positions and least-squares planes of the two
+ordered rings. MolSysMT owns the stored membership, aromaticity assumptions
+and classification. The ligand uses the prepared 69-atom drawing. Its receptor
+partner retains a summary of six exact named atoms. The supplied receptor
+aromaticity covers this profile; a prepared receptor drawing remains unavailable.
+
+The public native page and Python projection admit up to 8,192 local source
+indices. Native query size, explicit binding count, occurrence count and
+drawable atom limits keep their separate budgets. The diagram and full figure
+print the native ring criteria and connectivity premise. The saved file retains
+the complete source map, evaluation scope and quantity seals. The SVG retains
+the observed memberships, analysis and eight sealed records. Chromium and Qt
+receive both role picks, Figure and Save/Open with a live independent Molecular
+View. The receiver verifies the exported chemistry and quantities in Python.
+[Executed receipt](evidence/1iep_aromatic_contact_20261126.json)
+
 ## Reproduction
 
 Use the bounded development route from the checkout with the provisioned
@@ -183,6 +215,9 @@ to the drawing oracle in place of `--ligand-contact`.
 For the separate classified profile, generate with `--native-hydrogen-bonds`.
 Use the same flag on the drawing oracle for that receiving run and run
 `python -m devtools.check_owner_exports classified <inputs.json> <exports>`.
+Use `--native-aromaticity "$work/1iep-aromatic.h5msm"` on the generator for the
+aromatic profile and run `python -m devtools.check_owner_exports aromatic-contact
+<inputs.json> <exports>` for each host. The two native options can be used together.
 
 Native checks independently reconstruct distances from the ordered source
 coordinates, compare the sealed records and exercise a different host unit

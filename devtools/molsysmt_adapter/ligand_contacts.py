@@ -431,6 +431,7 @@ def generate(
     include_pharmacophore=False,
     include_hypothesis=False,
     include_hbonds=False,
+    aromatic_artifact=None,
 ):
     import molsysmt as msm
     import numpy as np
@@ -474,6 +475,12 @@ def generate(
         from .ligand_hbonds import classified_cases
 
         features.update(classified_cases(paths, files, ligand, receptor, msm, puw, _pages))
+    if aromatic_artifact is not None:
+        from .ligand_aromaticity import aromatic_case
+
+        features["aromaticCase"] = aromatic_case(
+            aromatic_artifact, paths, files, ligand, receptor, msm, puw, np
+        )
     _load_inputs(directory)
     return {
         "schemaVersion": 1,
@@ -491,12 +498,14 @@ def main():
     parser.add_argument("--observed-features", action="store_true")
     parser.add_argument("--reference-hypothesis", action="store_true")
     parser.add_argument("--native-hydrogen-bonds", action="store_true")
+    parser.add_argument("--native-aromaticity", type=Path)
     options = parser.parse_args()
     data = generate(
         options.source_dir,
         include_pharmacophore=options.observed_features,
         include_hypothesis=options.reference_hypothesis,
         include_hbonds=options.native_hydrogen_bonds,
+        aromatic_artifact=options.native_aromaticity,
     )
     with options.output.open("x", encoding="utf-8") as handle:
         json.dump(data, handle, allow_nan=False)

@@ -4,6 +4,8 @@ from argdigest import register_pipeline
 
 from .smonitor import ArgumentError
 
+NATIVE_ATOM_LIMIT = 8192
+
 
 def identifier(value):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= 256
@@ -60,7 +62,7 @@ def validate_request(value, ctx):
         if (
             type(atoms) is not list
             or len(atoms) > 4096
-            or not all(integer(i, 4095) for i in atoms)
+            or not all(integer(i, NATIVE_ATOM_LIMIT - 1) for i in atoms)
             or len(set(atoms)) != len(atoms)
         ):
             invalid()
@@ -124,7 +126,7 @@ def validate_request(value, ctx):
         if (
             type(atom) is not dict
             or set(atom) != {"index", "sourceIndex", "parentIndex", "atomId"}
-            or not integer(atom["index"], 4095)
+            or not integer(atom["index"], NATIVE_ATOM_LIMIT - 1)
             or not integer(atom["sourceIndex"])
             or not integer(atom["parentIndex"], len(parents) - 1)
             or not identifier(atom["atomId"])

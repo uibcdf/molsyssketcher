@@ -206,6 +206,19 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Owner-native 1IEP aromatic contact — 2026-11-26
+
+The separate aromaticity H5MSM from [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12089)
+is received in Chromium and Sabueso Qt. The native page retains the original
+receptor-first 4,481-atom axis, full evaluation scope and distinct analysis
+identity. It shows the two ordered six-atom roles with an RDKit-prepared
+69-atom ligand and an exact TYR A253 source summary. The Figure and Save/Open
+journeys preserve the eight owner quantities. Independent coordinate and
+export checks verify the geometry and seals. Broader prepared interface
+chemistry, production transport and independent scientific review remain open.
+[Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
+[Run receipt](evidence/1iep_aromatic_contact_20261126.json)
+
 ## Legible figures and review packet — 2026-11-26
 
 Complete figures in both views wrap long legend entries using measured SVG text.
@@ -237,11 +250,10 @@ receiving keep P5.1 partial.
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) ·
 [Run receipt](evidence/inspector_search_20261126.json)
 
-The same exact prepared 1IEP pair was also tried with MolSysMT's native
+Before the owner artifact above, the exact prepared 1IEP pair was tried with MolSysMT's native
 least-squares pi-pi profile. MolSysMT refused because the supplied source
 lacks explicit atom aromaticity flags. The refusal leaves the qualified
-Baker–Hubbard journey and its separate source premise intact. The broader
-classified complex profile still awaits owner-declared chemistry.
+Baker–Hubbard journey and its separate source premise intact.
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
 
 ## Native participant inventory and explicit unknown stereo — 2026-11-26

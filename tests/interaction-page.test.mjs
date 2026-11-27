@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   createInteractionPageController,
+  describeAromaticContactCriteria,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
   getInteractionPageWindow,
@@ -65,6 +66,50 @@ test("distinguishes evaluated empty, unevaluated and partial pages including the
     [0, 0, 0],
     [-1, 0, 0],
   ]);
+});
+
+test("admits a sparse native page on a large exact source axis within its separate budget", () => {
+  const input = fixture();
+  const { page, evaluationScope } = input.native;
+  page.n_atoms = 8192;
+  page.source_n_atoms = 8192;
+  page.atom_source_indices = Array.from(
+    { length: page.n_atoms },
+    (_, i) => page.atom_source_indices[i] ?? i,
+  );
+  evaluationScope.universe_indices = Array.from(
+    { length: page.n_atoms },
+    (_, i) => i,
+  );
+  assert.deepEqual(prepareInteractionPage(input), input);
+  const tooLarge = structuredClone(input);
+  tooLarge.native.page.n_atoms++;
+  tooLarge.native.page.source_n_atoms++;
+  tooLarge.native.page.atom_source_indices.push(8192);
+  assert.throws(() => prepareInteractionPage(tooLarge), /extent/);
+  page.atom_source_indices.pop();
+  assert.throws(() => prepareInteractionPage(input), /source-map dimensions/);
+});
+
+test("prints only the declared least-squares aromatic criteria with their native units", () => {
+  const { cases } = JSON.parse(
+    readFileSync(new URL("./data/molsysmt-participants.json", import.meta.url)),
+  );
+  const { projection } = cases.find(({ id }) => id === "rings-edge");
+  const description = (input) =>
+    describeAromaticContactCriteria(prepareInteractionPage(input));
+  assert.match(
+    description(projection),
+    /parallel or edge-to-face.*centroid distance ≤ 0.6 nm/,
+  );
+  const { parameters } = projection.native.page;
+  parameters.geometry = ["parallel"];
+  assert.equal(description(projection), null);
+  parameters.geometry = "parallel";
+  assert.match(description(projection), /π–π · parallel · /);
+  parameters.distance_threshold.unit = "angstrom";
+  assert.equal(description(projection), null);
+  assert.equal(description(fixture()), null);
 });
 
 test("native navigation uses query offsets and exposes no adjacent offset for a zero-limit page", () => {

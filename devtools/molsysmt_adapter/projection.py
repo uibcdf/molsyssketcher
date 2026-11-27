@@ -8,7 +8,7 @@ from smonitor import METADATA_ONLY, signal
 
 from devtools._owner_json import owner_json_text
 
-from ._private import arguments  # noqa: F401  # registers bounded request digestion
+from ._private.arguments import NATIVE_ATOM_LIMIT
 from ._private.profiles import physical_fields
 from ._private.smonitor import (
     CorrespondenceError,
@@ -98,7 +98,7 @@ def project_interactions(analysis, request):
     ):
         raise UnsupportedProfileError(reason="the selected native result/page API")
     if (
-        not 0 < analysis.n_atoms <= 4096
+        not 0 < analysis.n_atoms <= NATIVE_ATOM_LIMIT
         or not 0 < analysis.n_structures <= 4096
         or request["structureIndex"] >= analysis.n_structures
     ):

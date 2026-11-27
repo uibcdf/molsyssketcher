@@ -152,6 +152,32 @@ def _classified(directory, inputs):
         print(f"{name}: native Baker–Hubbard distances and angles")
 
 
+def _aromatic_contact(directory, inputs):
+    from rdkit import Chem
+
+    from .check_svg_chemistry import reconstruct_molecule
+
+    original = inputs["aromaticCase"]["pages"][0]["input"]
+    for name in ("1iep-aromatic-ring-contact.interactions.json", "1iep-aromatic-ring-contact.svg"):
+        artifact = _read(directory / name)
+        _page(artifact, original)
+        if "document" in artifact:
+            assert artifact["document"]["page"]["analysis"] == original["page"]["analysis"]
+            assert artifact["document"]["page"]["correspondence"] == original["page"]["correspondence"]
+            assert artifact["document"]["page"]["native"]["evaluationScope"] == original["page"]["native"]["evaluationScope"]
+        else:
+            assert artifact["inspection"]["analysis"] == original["page"]["analysis"]
+        print(f"{name}: exact aromatic analysis, native distance, plane angle, offsets and deviations")
+    matches = [
+        item for item in _read(directory / "drawings.json")
+        if item["id"] == "1iep-aromatic-ring-contact-figure"
+    ]
+    drawing, = matches
+    assert Chem.MolToSmiles(reconstruct_molecule(drawing), isomericSmiles=True) == (
+        inputs["aromaticCase"]["ligandSmiles"]
+    )
+
+
 def _peptides(directory, inputs):
     from .check_svg_chemistry import verify_selection
 
@@ -324,6 +350,7 @@ def main():
             "molecular",
             "ligand",
             "classified",
+            "aromatic-contact",
             "peptide",
             "open-fragments",
             "workspace",
@@ -339,6 +366,7 @@ def main():
         "molecular": _molecular,
         "ligand": _ligand,
         "classified": _classified,
+        "aromatic-contact": _aromatic_contact,
         "peptide": _peptides,
         "open-fragments": _open_fragments,
         "workspace": _workspace,

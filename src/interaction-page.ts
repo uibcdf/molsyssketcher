@@ -146,6 +146,58 @@ export function describeBakerHubbardCriteria(
   return `Baker–Hubbard · H–A < ${distance.value} nm · D–H–A > ${angle.value.toPrecision(6)} rad${premise}`;
 }
 
+/** Describe the native least-squares ring profile and its declared premise. */
+export function describeAromaticContactCriteria(
+  page: InteractionPage,
+): string | null {
+  const native = page.native.page;
+  if (native.method !== "molsysmt.interactions.pi_pi.get_pi_pi_interactions")
+    return null;
+  const parameters = native.parameters as {
+    method_definition?: string;
+    distance_comparison?: string;
+    geometry?: string;
+    distance_threshold?: { value?: number; unit?: string };
+    angle_threshold?: { value?: number; unit?: string };
+    offset_threshold?: { value?: number; unit?: string };
+    planarity_threshold?: { value?: number; unit?: string };
+    aromatic_evidence?: { assume_complete_connectivity?: boolean };
+  };
+  const {
+    geometry,
+    distance_threshold: distance,
+    angle_threshold: angle,
+    offset_threshold: offset,
+    planarity_threshold: planarity,
+  } = parameters;
+  if (
+    parameters.method_definition !==
+      "molsysmt.pi_pi.centroid_angle_offset.least_squares@1" ||
+    parameters.distance_comparison !== "positive_and_less_than_or_equal" ||
+    distance?.unit !== "nm" ||
+    angle?.unit !== "radians" ||
+    offset?.unit !== "nm" ||
+    planarity?.unit !== "nm" ||
+    typeof distance.value !== "number" ||
+    typeof angle.value !== "number" ||
+    typeof offset.value !== "number" ||
+    typeof planarity.value !== "number"
+  )
+    return null;
+  const modes = {
+    both: "parallel or edge-to-face",
+    parallel: "parallel",
+    edge_to_face: "edge-to-face",
+  };
+  if (typeof geometry !== "string" || !Object.hasOwn(modes, geometry))
+    return null;
+  const premise =
+    parameters.aromatic_evidence?.assume_complete_connectivity === true
+      ? " · supplied connectivity assumed complete"
+      : "";
+  return `π–π · ${modes[geometry as keyof typeof modes]} · centroid distance ≤ ${distance.value} nm · angle tolerance ${angle.value.toPrecision(6)} rad · offset limit ${offset.value} nm · planarity limit ${planarity.value} nm${premise}`;
+}
+
 /** Values supplied directly in the native page. Sealed records stay opaque. */
 export function getInteractionObservationMeasurements(
   page: InteractionPage,
@@ -294,8 +346,9 @@ function indices(
   value: unknown,
   min = 0,
   max = Number.MAX_SAFE_INTEGER,
+  extent?: number,
 ): readonly number[] {
-  return array(value).map((v) => number(v, min, max));
+  return array(value, extent).map((v) => number(v, min, max));
 }
 function unique(values: readonly unknown[]): void {
   if (new Set(values).size !== values.length)
@@ -401,12 +454,19 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
       "unsupported-schema",
       "Unsupported native interaction page schema.",
     );
-  const nAtoms = number(page.n_atoms, 1, 4096),
+  // The native source axis includes undrawn atoms. Geometry, queries and
+  // explicit bindings retain their separate bounded budgets.
+  const nAtoms = number(page.n_atoms, 1, 8192),
     nFrames = number(page.n_structures, 1, 4096);
   const sourceAtoms = number(page.source_n_atoms, 1),
     sourceFrames = number(page.source_n_structures, 1);
   const frame = number(root.structureIndex, 0, nFrames - 1);
-  const atomMap = indices(page.atom_source_indices, -1, sourceAtoms - 1),
+  const atomMap = indices(
+      page.atom_source_indices,
+      -1,
+      sourceAtoms - 1,
+      nAtoms,
+    ),
     frameMap = indices(page.structure_source_indices, -1, sourceFrames - 1);
   let queryAtoms: Set<number> | undefined;
   let queryMode: unknown;
@@ -439,7 +499,7 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
     fail("Unknown native evaluation scope.");
   for (const name of ["atom_indices", "atom_indices_b", "universe_indices"]) {
     if (scope[name] !== null) {
-      const rows = indices(scope[name], 0, nAtoms - 1);
+      const rows = indices(scope[name], 0, nAtoms - 1, nAtoms);
       unique(rows);
     }
   }

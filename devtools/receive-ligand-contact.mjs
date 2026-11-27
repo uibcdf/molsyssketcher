@@ -66,6 +66,12 @@ async function receive({ page, output, check }, send) {
         !document.querySelector("#observed-features").disabled,
       id,
     );
+  const chooseCriterion = (value) =>
+    page.evaluate((value) => {
+      const select = document.querySelector("#scope");
+      select.value = value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }, value);
   async function chooseFile(name, bytes) {
     const path = resolve(output, name);
     writeFileSync(path, bytes);
@@ -682,12 +688,6 @@ async function receive({ page, output, check }, send) {
   }
   if (fixture.classifiedCases?.length) {
     const [classified, evaluatedEmpty] = fixture.classifiedCases;
-    const chooseCriterion = (value) =>
-      page.evaluate((value) => {
-        const select = document.querySelector("#scope");
-        select.value = value;
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-      }, value);
     await chooseCriterion("baker-hubbard:0.25");
     await waitPage(classified.pages[0].id);
     check(
@@ -825,6 +825,157 @@ async function receive({ page, output, check }, send) {
           molecularPeer.molecule.state.accepted === molecularPeer.base,
         file.text,
       ),
+    );
+  }
+  if (fixture.aromaticCase) {
+    const [{ id, input }] = fixture.aromaticCase.pages;
+    const fileStem = "1iep-aromatic-ring-contact";
+    if (fixture.pharmacophore) {
+      await chooseCriterion("0.32");
+      await waitPage(fixture.cases[0].pages[0].id);
+      await page.evaluate(() => {
+        const input = document.querySelector("#observed-features");
+        if (!input.checked) input.click();
+      });
+      check(
+        "observed_features_are_live_on_the_original_ligand_before_aromatic_replacement",
+        await page.evaluate(() => !!ligandContacts.view.inspectPharmacophore()),
+      );
+    }
+    await chooseCriterion("aromatic-contact");
+    await waitPage(id);
+    check(
+      "aromatic_profile_retains_the_full_native_source_axis_and_distinct_ring_roles",
+      await page.evaluate(
+        ({ native, reference }) => {
+          const { view } = ligandContacts;
+          const current = view.state.accepted;
+          const { observations, pagination, analysis } = view.inspect();
+          const [ringContact] = observations;
+          const paths = document.querySelectorAll("#diagram [data-role]");
+          const summary = document.querySelector(
+            '#diagram [data-parent-detail="source-summary"]',
+          );
+          const criterion = document.querySelector("#criterion").textContent;
+          return (
+            JSON.stringify(current.document.page.native) ===
+              JSON.stringify(native) &&
+            JSON.stringify(analysis) === JSON.stringify(reference) &&
+            current.document.parents[0].molecule.atoms.length === 69 &&
+            native.page.atom_source_indices.length === 4481 &&
+            pagination.total === 1 &&
+            observations.length === 1 &&
+            ringContact.evidence ===
+              "declared_aromatic_edge_to_face_geometry" &&
+            ringContact.participants.map(({ role }) => role).join() ===
+              "ring_a,ring_b" &&
+            ringContact.participants
+              .flatMap(({ atoms }) =>
+                atoms.map(({ sourceIndex }) => sourceIndex),
+              )
+              .join() === native.page.participant_atoms.join() &&
+            paths.length === 2 &&
+            [...paths].every(({ dataset }) => dataset.constituents === "6") &&
+            summary?.textContent.includes("TYR 253") &&
+            criterion.includes("centroid distance ≤ 0.55 nm") &&
+            criterion.includes("parallel or edge-to-face") &&
+            criterion.includes("supplied connectivity assumed complete") &&
+            !view.inspectPharmacophore() &&
+            document.querySelector("#feature-control").hidden &&
+            molecularPeer.molecule.state.accepted === molecularPeer.base
+          );
+        },
+        { native: input.page.native, reference: input.page.analysis },
+      ),
+    );
+    for (const role of ["ring_a", "ring_b"]) {
+      const point = await page.evaluate((role) => {
+        const { scene } = ligandContacts.view.state.accepted;
+        const { row } = scene.incidences.find(
+          ({ member }) => member.role === role,
+        );
+        const root = document.querySelector("#diagram > svg");
+        root.scrollIntoView({ block: "center" });
+        const point = new DOMPoint(
+          row.x + row.width / 2,
+          row.y + row.height / 2,
+        ).matrixTransform(root.getScreenCTM());
+        return { x: point.x, y: point.y };
+      }, role);
+      await click(point);
+      check(
+        `trusted_${role}_selection_preserves_each_constituent_and_native_units`,
+        await page.evaluate((role) => {
+          const { member } = ligandContacts.view.state.selection;
+          const selection = document.querySelector("#selection").textContent;
+          return (
+            member?.role === role &&
+            member.atoms.length === 6 &&
+            member.atoms.every(({ sourceIndex }) =>
+              selection.includes(`source index ${sourceIndex}`),
+            ) &&
+            selection.includes("distance 0.5001547677136216 nm") &&
+            selection.includes("plane angle") &&
+            selection.includes("radians")
+          );
+        }, role),
+      );
+    }
+    await control("#figure");
+    const figure = await lastDownload();
+    writeFileSync(join(output, figure.name), figure.text);
+    check(
+      "aromatic_figure_prints_the_native_criterion_and_retains_all_eight_columns",
+      await page.evaluate(
+        ({ text, native }) => {
+          const root = new DOMParser().parseFromString(text, "image/svg+xml");
+          const { inspection } = JSON.parse(
+            root.querySelector("metadata").textContent,
+          );
+          const legend = root.querySelector(
+            '[data-layer="figure-legend"]',
+          ).textContent;
+          const drawing = document.createElement("section");
+          drawing.id = "aromatic-figure";
+          drawing.append(document.importNode(root.documentElement, true));
+          document.body.append(drawing);
+          return (
+            legend.includes("centroid distance ≤ 0.55 nm") &&
+            legend.includes("offset limit 0.2 nm") &&
+            legend.includes("planarity limit 0.02 nm") &&
+            inspection.observations[0].measurements.length === 8 &&
+            inspection.quantities.recordsText === native.quantityRecordsText
+          );
+        },
+        { text: figure.text, native: input.page.native },
+      ),
+    );
+    await capture(
+      `${fileStem}-figure`,
+      "#aromatic-figure",
+      fixture.aromaticCase.ligandSmiles,
+    );
+    await page.evaluate(() =>
+      document.querySelector("#aromatic-figure").remove(),
+    );
+    await control("#save");
+    const file = await lastDownload();
+    await chooseCriterion("0.2");
+    await waitPage(fixture.cases[1].pages[0].id);
+    await chooseFile(file.name, file.text);
+    await waitPage(id);
+    check(
+      "aromatic_file_reopens_the_exact_analysis_after_independent_source_replacement",
+      file.name === `${fileStem}.interactions.json` &&
+        figure.name === `${fileStem}.svg` &&
+        (await page.evaluate(
+          (text) =>
+            JSON.stringify(ligandContacts.view.exportSnapshot()) ===
+              text.trim() &&
+            document.querySelector("#scope").value === "aromatic-contact" &&
+            molecularPeer.molecule.state.accepted === molecularPeer.base,
+          file.text,
+        )),
     );
   }
   await page.evaluate(() => document.querySelector("h1").scrollIntoView());

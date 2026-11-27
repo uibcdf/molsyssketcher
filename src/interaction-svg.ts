@@ -23,6 +23,7 @@ import {
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
   describeBakerHubbardCriteria,
+  describeAromaticContactCriteria,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
 import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
@@ -659,10 +660,10 @@ export function renderInteractionFigure(
     if ("summary" in parent)
       details.push(`${parent.label} · ${parent.summary.reason}`);
   const parameters: unknown = scene.document.page.native.page.parameters;
-  const hydrogenBondCriteria = describeBakerHubbardCriteria(
-    scene.document.page,
-  );
-  if (hydrogenBondCriteria) details.splice(2, 0, hydrogenBondCriteria);
+  const nativeCriteria =
+    describeBakerHubbardCriteria(scene.document.page) ??
+    describeAromaticContactCriteria(scene.document.page);
+  if (nativeCriteria) details.splice(2, 0, nativeCriteria);
   if (
     method === "molsysmt.structure.get_contacts" &&
     parameters &&

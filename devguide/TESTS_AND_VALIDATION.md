@@ -785,6 +785,21 @@ proportional set size with RSS fallback when unavailable.
 
 ## Selecting checks and reporting
 
+### Native 1IEP aromatic contact
+
+Generate the ligand example with `--native-aromaticity` and the exact H5MSM in
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12089).
+The public projection receives the full 4,481-atom source axis alongside the
+12 native role constituents. The same staged run can include geometric,
+Baker–Hubbard and pharmacophore controls. Both hosts verify role picks,
+criteria, figure exports, Save/Open, and retirement of a prior source's
+feature overlay. The `aromatic-contact` selector in `devtools.check_owner_exports`
+verifies the exact native values and the prepared ligand reconstructed from
+the complete SVG. The source preparation independently checks all eight
+distances, angles, offsets and plane deviations against the owner coordinates.
+[Profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
+[Receipt](evidence/1iep_aromatic_contact_20261126.json)
+
 ### Measured complete figure legends
 
 The joint workspace selector draws exported SVGs in the actual host to read
