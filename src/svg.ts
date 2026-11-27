@@ -1,7 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
-import { validateFontFamily } from "./scene.js";
+import { UNKNOWN_DOUBLE_STEREO_LEGEND, validateFontFamily } from "./scene.js";
 import type { MolecularAtomLayer } from "./types.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 
@@ -211,6 +211,11 @@ export function renderMolecularSvg(
   if (dativeBonds.length)
     description.textContent +=
       " Dative bond arrows point from donor to acceptor.";
+  const unknownDoubleStereoBonds = scene.bonds
+    .filter(({ style }) => style === "crossed-double")
+    .map(({ semanticId }) => semanticId);
+  if (unknownDoubleStereoBonds.length)
+    description.textContent += ` ${UNKNOWN_DOUBLE_STEREO_LEGEND}`;
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -225,6 +230,7 @@ export function renderMolecularSvg(
     coverage: scene.coverage,
     ...(continuations && { covalentContinuations: continuations }),
     ...(dativeBonds.length && { dativeBonds }),
+    ...(unknownDoubleStereoBonds.length && { unknownDoubleStereoBonds }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,

@@ -45,9 +45,16 @@ def test_native_source_and_owner_exports(controls, case_id):
         b["bondId"]: {display_atoms[endpoint] for endpoint in b["atoms"]}
         for b in document["depiction"]["bonds"]
     }
-    assert exports["smiles"] == item["referenceSmiles"]
+    unknown_endpoints = item["unknownDoubleEndpoints"]
+    assert exports["smiles"] == (None if unknown_endpoints else item["referenceSmiles"])
     exported = Chem.MolFromMolBlock(exports["mol"], removeHs=False, strictParsing=True)
     assert Chem.MolToSmiles(exported, isomericSmiles=True) == item["referenceSmiles"]
+    unknown = [
+        {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()}
+        for bond in exported.GetBonds()
+        if bond.GetStereo() == Chem.BondStereo.STEREOANY
+    ]
+    assert unknown == ([set(unknown_endpoints)] if unknown_endpoints else [])
     if case_id == "sdf-crlf-alkene":
         assert "\r\n>  <control_id>\r\n" in document["original"]["data"]
         assert "control_id" not in exports["mol"]
@@ -62,6 +69,12 @@ def test_native_source_and_owner_exports(controls, case_id):
     atoms = {atom["id"]: atom["providerIndex"] for atom in document["atoms"]}
     display = {atom["id"]: atom["atomId"] for atom in document["depiction"]["atoms"]}
     semantic = {bond["id"]: bond for bond in document["bonds"]}
+    declared_unknown = [
+        {atoms[atom] for atom in bond["atoms"]}
+        for bond in semantic.values()
+        if bond.get("unknownDoubleStereo")
+    ]
+    assert declared_unknown == unknown
     received = []
     for bond in document["depiction"]["bonds"]:
         declared = semantic[bond["bondId"]]
@@ -72,6 +85,7 @@ def test_native_source_and_owner_exports(controls, case_id):
             received.append((atoms[donor], atoms[acceptor]))
         else:
             assert "dativeFrom" not in declared
+        assert (bond["style"] == "crossed-double") == (declared.get("unknownDoubleStereo") is True)
     assert sorted(received) == sorted(directed)
     if directed:
         assert "V3000" in exports["mol"]
@@ -98,6 +112,7 @@ def test_rejects_bad_input_without_format_fallback(controls):
         ("sdf", original["data"].replace("V2000", "BADVERSION"), MalformedInputError),
         ("smiles", "C(", MalformedInputError),
         ("smiles", "FC(Cl)Br", UnsupportedFeatureError),
+        ("smiles", "FC=CCl", UnsupportedFeatureError),
         ("sdf", "X" * 131073, ArgumentError),
         ("sdf", "😀" * 65537, ArgumentError),
         ("mol", "\ud800", ArgumentError),

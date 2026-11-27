@@ -147,7 +147,7 @@ measuring native click coordinates, retaining gesture-cancellation guards.
 No shared environment,
 sibling source, release or public distribution artifact is changed.
 
-I1.3 is partial. A [first SVG composition](INTERACTION_SVG_PROFILE.md) now receives
+At the initial checkpoint I1.3 remained partial. A [first SVG composition](INTERACTION_SVG_PROFILE.md) received
 both modes; complete positioned diagram grammar,
 specialist graphical grammar, broad visual membership/hits, complex/interface
 corpora and browser/Qt host receiving remain pending. No primary-view delivery
@@ -158,3 +158,22 @@ increment are documented in [INTERACTION_SVG_PROFILE.md](INTERACTION_SVG_PROFILE
 and [INTERACTION_LAYOUT_PROFILE.md](INTERACTION_LAYOUT_PROFILE.md). Earlier counts
 and pending statements above retain their original receiving scope. The
 [current checkpoint](CHECKPOINT.md) owns restart state and the GitHub-only access pause.
+
+## Native participant inventory in both hosts
+
+The gallery receives eleven freshly generated diagrams mapped to actual RDKit
+preparations. The set covers both composition modes, parallel and edge-to-face
+ring geometry, an evaluated-empty ring frame, directed hydrogen bonds,
+one- and two-water paths with reverse and periodic controls, and two ionic
+controls including a translated image. The exact 1IEP donor directions retain
+their separate classified-complex receipt.
+
+In Chromium and Sabueso Qt, trusted keyboard input selects native observations
+and their first role. The final readback compares every ordered participant,
+atom binding, quantitative value, unit and image with the owner page. It also
+compares every visible role count and reconstructs the live fragment drawings
+in RDKit. The figures and saved diagrams retain the original PyUnitWizard
+quantity records. These checks close I1.3 for the declared native inventory.
+Actual wider complexes and independent scientific review retain I1.2 and I5.
+[Forgejo #45](https://git.uibcdf.org/MolI/molsyssketcher/issues/45) ·
+[Run receipt](evidence/participant_stereo_20261126.json)

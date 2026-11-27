@@ -79,7 +79,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 42 done, 18 partial and 9 todo**. Five completed steps
+There are **69 microsteps: 43 done, 17 partial and 9 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 Counts are unweighted, not effort percentages. Initial implementation evidence
 and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
@@ -139,7 +139,7 @@ molecular/analysis contexts can be composed without implicit identity changes.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P2.1 | done | The measured SVG grammar receives mapped primitives, glyphs, masks and exact accessible picks. The real 1IEP classified journey receives a separate full explicit-hydrogen ligand beside the prior heavy-atom drawing. |
-| P2.2 | partial | The directed dative profile receives native donor–acceptor correspondence through SMILES, V3000 MOL, single-record SDF, measured SVG and saved views. The deposited 1BRS continuation, native proline stereo and cyclic diglycine controls remain received. Broader chemical coverage and scientific review remain pending. [Forgejo #41](https://git.uibcdf.org/MolI/molsyssketcher/issues/41) |
+| P2.2 | partial | Native V2000/V3000 MOL and single-record SDF retain explicitly unknown E/Z declarations, crossed bonds, verified MOL export and scoped SMILES refusal. Both views receive exact SVG, file and selection controls. The dative, open 1BRS and peptide chemistry controls remain received. Broader chemical coverage and scientific review remain pending. [Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44) |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | done | The declared Molecular View receives pan, zoom, fit, resize, viewport and complete SVG, file replacement and owned disposal in Chromium and Qt. The complete figure and saved file also keep the RDKit mass record readable in Python. |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |
@@ -165,7 +165,7 @@ without modifying its original declaration.
 | --- | --- | --- |
 | I1.1 | done | Both diagram modes receive the complete versioned native multi-parent documents in the public workspace. File reopen and trusted inspection retain the distinct analysis, producer and exact parent references. The 1IEP geometric and classified references remain available as independent source profiles. |
 | I1.2 | partial | MolSysMT executes native Baker–Hubbard classification on 1IEP and the separate analytical peptide cross-set geometry. The peptide pairs and distances agree with an independent coordinate comparison. Broader real-complex chemistry and production transport remain pending. |
-| I1.3 | partial | The native 1IEP directed profile preserves roles and explicit hydrogens for both ligand-donor and receptor-donor directions. Existing ring and water-mediated controls remain. Full host/scientific receiving remains pending. |
+| I1.3 | done | Fresh MolSysMT ionic, ring, directed hydrogen-bond and one/two-water diagrams receive the complete declared participant repertoire in both hosts. Ordered source bindings, periodic images, original measurements and sealed records survive the gallery controls and complete figures. The exact 1IEP donor directions remain received. Broader real-complex chemistry and researcher acceptance retain I1.2/I5. [Forgejo #45](https://git.uibcdf.org/MolI/molsyssketcher/issues/45) |
 | I1.4 | done | Bounded native pages preserve exact query modes, source tuples, evaluation and pagination. The stricter 1IEP hydrogen-bond criterion receives its own evaluated-empty result in Chromium and Qt. |
 | I1.5 | done | Both host workspaces accept and refuse atomic multi-parent replacements at the exact dependency scope. Parent retirement removes the affected drawing, preserves historical analysis and the pinned molecule, and blocks an incomplete workspace export. Exact recovery and earlier live frame and source-linked invalidation remain received. |
 | I1.6 | done | The public read-only native inspection path receives exact producer/method, role membership and owner values with units through trusted controls in both hosts. The workspace verifies an independently referenced ligand analysis, a water-mediated path and the historical 1BRS query scope. |

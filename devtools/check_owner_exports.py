@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -204,6 +205,116 @@ def _open_fragments(directory, inputs):
     print("Exact deposited source maps, cut strokes and native distance record verified.")
 
 
+def _stereo_interface(directory, inputs):
+    from rdkit import Chem
+
+    from .check_svg_chemistry import reconstruct_molecule
+
+    original = inputs["stereoInterface"]
+    expected_molecule = original["parents"][0]["molecule"]
+    received = _read(directory / "unknown-stereo.json")
+    assert received["snapshot"]["document"] == expected_molecule
+    assert received["interfaceSnapshot"]["document"] == original
+    _page(received["interfaceSnapshot"], original)
+    for key in ("molecularSvg", "interfaceSvg"):
+        root = ElementTree.fromstring(received[key])
+        metadata = [json.loads(item.text) for item in root.iter(f"{SVG}metadata")]
+        crossed = [item for item in metadata if "unknownDoubleStereoBonds" in item]
+        assert len(crossed) == 1 and crossed[0]["unknownDoubleStereoBonds"] == ["bond:1"]
+        assert crossed[0]["source"] == expected_molecule["original"]["source"]
+        if key == "interfaceSvg":
+            _page(next(item for item in metadata if "inspection" in item), original)
+    for molecule in (
+        Chem.MolFromMolBlock(received["mol"], removeHs=False, strictParsing=True),
+        reconstruct_molecule(received["nested"]),
+    ):
+        assert Chem.MolToSmiles(molecule, isomericSmiles=True) == "FC=CCl"
+        (bond,) = [
+            bond for bond in molecule.GetBonds() if bond.GetStereo() == Chem.BondStereo.STEREOANY
+        ]
+        assert {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()} == {1, 2}
+    print("Exact crossed-bond chemistry, saved scopes and sealed MolSysMT distance verified.")
+
+
+def _topology(directory, inputs):
+    from .check_svg_chemistry import reconstruct
+
+    cases = inputs["cases"]
+    received = _read(directory / "topology.json")
+    assert [item["id"] for item in received] == [case["id"] for case in cases]
+    fragments = observations = roles = translated = 0
+    for item, case in zip(received, cases, strict=True):
+        original = case["input"]
+        assert item["snapshot"]["document"] == original
+        figure = ElementTree.fromstring(item["figure"])
+        metadata = json.loads(figure.find(f"./{SVG}metadata").text)
+        assert metadata["composition"] == original["composition"]
+        _page(item["snapshot"], original)
+        _page(metadata, original)
+        inspection = metadata["inspection"]
+        raw = original["page"]["native"]["page"]
+        bindings = {atom["index"]: atom for atom in original["page"]["correspondence"]["atoms"]}
+        assert [entry["occurrenceIndex"] for entry in inspection["observations"]] == raw[
+            "occurrence_indices"
+        ]
+        assert item["observationCards"] == len(raw["occurrence_indices"])
+        painted = Counter()
+        for row, entry in enumerate(inspection["observations"]):
+            relation = raw["relation_indices"][row]
+            index = raw["relation_catalog_indices"].index(relation)
+            assert (
+                entry["relationIndex"] == relation
+                and entry["interactionType"] == raw["relation_types"][index]
+            )
+            assert {
+                value["field"]: (value["value"], value["unit"]) for value in entry["measurements"]
+            } == {
+                field: (column[row], raw["measure_units"][field])
+                for field, column in raw["measurements"].items()
+            }
+            start, end = raw["relation_participant_offsets"][index : index + 2]
+            for local, (position, member) in enumerate(
+                zip(range(start, end), entry["participants"], strict=True)
+            ):
+                a, b = raw["participant_atom_offsets"][position : position + 2]
+                image = (
+                    None
+                    if raw["image_vectors"] is None
+                    else raw["image_vectors"][raw["image_offsets"][row] + local]
+                )
+                assert member == {
+                    "occurrenceIndex": entry["occurrenceIndex"],
+                    "relationIndex": relation,
+                    "participantIndex": local,
+                    "role": raw["participant_roles"][position],
+                    "atoms": [bindings[i] for i in raw["participant_atoms"][a:b]],
+                    "image": image,
+                }
+                painted[(member["role"], len(member["atoms"]))] += 1
+                translated += int(image is not None and any(image))
+        assert Counter(tuple(role) for role in item["paintedRoles"]) == painted
+        for drawing, reference in zip(item["drawings"], case["references"], strict=True):
+            parent_index = reference["parentIndex"]
+            assert drawing["id"] == f"{case['id']}/parent-{parent_index}"
+            assert drawing["document"] == original["parents"][parent_index]["molecule"]
+            assert reconstruct(drawing) == reference["referenceSmiles"]
+            fragments += 1
+        roles += sum(painted.values())
+        observations += item["observationCards"]
+    assert translated > 0
+    print(
+        json.dumps(
+            {
+                "cases": len(cases),
+                "observations": observations,
+                "roles": roles,
+                "translatedRoles": translated,
+                "nativeChemicalDrawings": fragments,
+            }
+        )
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -216,6 +327,8 @@ def main():
             "peptide",
             "open-fragments",
             "workspace",
+            "stereo-interface",
+            "topology",
         ],
     )
     parser.add_argument("inputs", type=Path)
@@ -229,6 +342,8 @@ def main():
         "peptide": _peptides,
         "open-fragments": _open_fragments,
         "workspace": _workspace,
+        "stereo-interface": _stereo_interface,
+        "topology": _topology,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

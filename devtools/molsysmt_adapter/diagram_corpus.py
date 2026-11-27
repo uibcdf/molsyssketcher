@@ -104,7 +104,67 @@ def _depictions(name, analysis, request):
     return parents, references, smiles
 
 
-def generate():
+def _ionic_diagram(periodic):
+    from .corpus import native_analysis, request_for
+
+    request = request_for(periodic=periodic)
+    parents, references = [], []
+    original = ["[Na+]" if periodic else "[Na+].[K+]", "[Cl-]"]
+    for parent_index, (context, smiles) in enumerate(
+        zip(request["document"]["parents"], original, strict=True)
+    ):
+        prepared = prepare_smiles(
+            {
+                "smiles": smiles,
+                "documentId": context["molecule"]["id"],
+                "source": context["molecule"],
+                "context": context,
+            }
+        )
+        molecule, reference = prepared["document"], prepared["reference"]
+        bindings = [
+            row for row in request["correspondence"]["atoms"] if row["parentIndex"] == parent_index
+        ]
+        for atom, binding in zip(molecule["atoms"], bindings, strict=True):
+            assert binding["atomId"] == atom["element"]
+            binding["atomId"] = atom["id"]
+        parents.append(
+            {
+                "parentIndex": parent_index,
+                "label": ("Cations", "Anion")[parent_index],
+                "molecule": molecule,
+            }
+        )
+        references.append(
+            {
+                "parentIndex": parent_index,
+                "referenceSmiles": reference["isomericSmiles"],
+                "sourceAtoms": [row["sourceIndex"] for row in bindings],
+            }
+        )
+    identifier = "periodic-ionic-interface-centered" if periodic else "ionic-interface-centered"
+    return {
+        "id": identifier,
+        "sourceSmiles": ".".join(original),
+        "references": references,
+        "input": {
+            "schemaVersion": 1,
+            "kind": "interaction-diagram",
+            "id": identifier,
+            "page": project_interactions(native_analysis(periodic=periodic), request),
+            "parents": parents,
+            "composition": {
+                "mode": "interface-centered",
+                "left": [0],
+                "right": [1],
+                "mediators": [],
+            },
+            "groups": [],
+        },
+    }
+
+
+def generate(*, include_ionic=False):
     cases = []
     for name, analysis, request in native_cases():
         request = copy.deepcopy(request)
@@ -176,6 +236,8 @@ def generate():
                     "references": references,
                 }
             )
+    if include_ionic:
+        cases.extend(_ionic_diagram(periodic) for periodic in (False, True))
     return {
         "schemaVersion": 1,
         "scope": "Analytical native observations and mapped actual RDKit 2D fragment depictions; not a real complex/Qt/production transport qualification",
@@ -187,10 +249,14 @@ def generate():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--include-ionic", action="store_true")
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)
-    options.output.write_text(json.dumps(generate(), allow_nan=False, indent=2) + "\n")
-    print("Prepared nine native two-mode diagram controls with exact RDKit fragment maps.")
+    corpus = generate(include_ionic=options.include_ionic)
+    options.output.write_text(json.dumps(corpus, allow_nan=False, indent=2) + "\n")
+    print(
+        f"Prepared {len(corpus['cases'])} native diagram controls with exact RDKit fragment maps."
+    )
 
 
 if __name__ == "__main__":

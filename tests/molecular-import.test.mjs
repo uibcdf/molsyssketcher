@@ -97,3 +97,51 @@ test("receive owner exports only for the exact source, context and correspondenc
     });
   }
 });
+
+test("explicit unknown double stereo binds the crossed style and refuses lossy SMILES", () => {
+  const mixed = structuredClone(response);
+  const bond = mixed.document.bonds[0];
+  const drawing = mixed.document.depiction.bonds.find(
+    ({ bondId }) => bondId === bond.id,
+  );
+  bond.unknownDoubleStereo = true;
+  drawing.style = "crossed-double";
+  mixed.exports.smiles = null;
+  assert.equal(
+    receiveMolecularPreparation(mixed, request).exports.smiles,
+    null,
+  );
+  for (const mutate of [
+    (value) => {
+      value.exports.smiles = "claims-lost-stereo";
+    },
+    (value) => {
+      delete value.document.bonds[0].unknownDoubleStereo;
+    },
+    (value) => {
+      value.document.bonds[0].dativeFrom = bond.atoms[0];
+    },
+    (value) => {
+      value.document.depiction.bonds.find(
+        ({ bondId }) => bondId === bond.id,
+      ).style = "double";
+    },
+    (value) => {
+      value.document.depiction.bonds.find(
+        ({ bondId }) => bondId === bond.id,
+      ).from = drawing.atoms[0];
+    },
+    (value) => {
+      delete value.document.bonds[0].unknownDoubleStereo;
+      value.document.depiction.bonds.find(
+        ({ bondId }) => bondId === bond.id,
+      ).style = "double";
+    },
+  ]) {
+    const wrong = structuredClone(mixed);
+    mutate(wrong);
+    assert.throws(() => receiveMolecularPreparation(wrong, request), {
+      code: "invalid-input",
+    });
+  }
+});

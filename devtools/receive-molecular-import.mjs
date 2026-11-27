@@ -15,7 +15,7 @@ async function receive({ page, check, output }, send) {
   const inputs = await page.evaluate(() =>
     fetch("./controls.json").then((response) => response.json()),
   );
-  const { controls, diagram } = inputs;
+  const { controls, diagram, stereoInterface } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
     document.querySelector("#input").value = data;
@@ -40,42 +40,60 @@ async function receive({ page, check, output }, send) {
   for (const item of controls) {
     check(
       `native_exact_${item.id}`,
-      await page.evaluate(async ({ request, referenceSmiles }) => {
-        const { view } = molecularImport;
-        const result = await view.replace(request);
-        if (result.status !== "accepted")
-          throw Error(result.error?.message ?? result.status);
-        const { document: prepared, scene } = result.accepted;
-        const root = document.querySelector("#drawing > svg");
-        const atoms = new Map(
-          prepared.depiction.atoms.map((atom) => [atom.id, atom.atomId]),
-        );
-        const semantic = new Map(
-          prepared.bonds.map((bond) => [bond.id, new Set(bond.atoms)]),
-        );
-        return (
-          prepared.context.preparation.generation ===
-            request.context.preparation.generation &&
-          prepared.provider.name === "RDKit" &&
-          prepared.provider.options.drawingCoordinates === "nonphysical" &&
-          view.exportChemical("original") === request.original.data &&
-          view.exportChemical("smiles") === referenceSmiles &&
-          view.exportChemical("mol").includes("M  END") &&
-          document.querySelector("#source").textContent ===
-            request.original.data &&
-          atoms.size === prepared.atoms.length &&
-          prepared.depiction.bonds.every((bond) =>
-            bond.atoms.every((id) =>
-              semantic.get(bond.bondId).has(atoms.get(id)),
-            ),
-          ) &&
-          scene.glyphs.length > 0 &&
-          Array.from(
-            root.querySelectorAll("[data-layer=chemical-labels] > text"),
-          ).every((node) => node.getBBox().width > 0) &&
-          root.querySelectorAll("mask [data-label-mask]").length > 0
-        );
-      }, item),
+      await page.evaluate(
+        async ({ request, referenceSmiles, unknownDoubleEndpoints }) => {
+          const { view } = molecularImport;
+          const result = await view.replace(request);
+          if (result.status !== "accepted")
+            throw Error(result.error?.message ?? result.status);
+          const { document: prepared, scene } = result.accepted;
+          const root = document.querySelector("#drawing > svg");
+          const atoms = new Map(
+            prepared.depiction.atoms.map((atom) => [atom.id, atom.atomId]),
+          );
+          const semantic = new Map(
+            prepared.bonds.map((bond) => [bond.id, new Set(bond.atoms)]),
+          );
+          let smilesReceived;
+          try {
+            const smiles = view.exportChemical("smiles");
+            smilesReceived =
+              !unknownDoubleEndpoints && smiles === referenceSmiles;
+          } catch (error) {
+            smilesReceived =
+              !!unknownDoubleEndpoints &&
+              error.code === "unsupported-feature" &&
+              result.accepted.chemicalExports.smiles === null;
+          }
+          return (
+            prepared.context.preparation.generation ===
+              request.context.preparation.generation &&
+            prepared.provider.name === "RDKit" &&
+            prepared.provider.options.drawingCoordinates === "nonphysical" &&
+            view.exportChemical("original") === request.original.data &&
+            smilesReceived &&
+            document.querySelector('[data-export="smiles"]').hidden ===
+              !!unknownDoubleEndpoints &&
+            document.querySelector("#smiles-unavailable").hidden !==
+              !!unknownDoubleEndpoints &&
+            view.exportChemical("mol").includes("M  END") &&
+            document.querySelector("#source").textContent ===
+              request.original.data &&
+            atoms.size === prepared.atoms.length &&
+            prepared.depiction.bonds.every((bond) =>
+              bond.atoms.every((id) =>
+                semantic.get(bond.bondId).has(atoms.get(id)),
+              ),
+            ) &&
+            scene.glyphs.length > 0 &&
+            Array.from(
+              root.querySelectorAll("[data-layer=chemical-labels] > text"),
+            ).every((node) => node.getBBox().width > 0) &&
+            root.querySelectorAll("mask [data-label-mask]").length > 0
+          );
+        },
+        item,
+      ),
     );
     const geometry = await send("Runtime.evaluate", {
       expression: `(() => {
@@ -634,6 +652,190 @@ async function receive({ page, check, output }, send) {
     "late_native_result_retires_and_the_waiting_replacement_recovers_independently",
     deadline.recovery,
   );
+  if (stereoInterface)
+    await receiveStereoInterface(page, send, check, output, stereoInterface);
+}
+
+async function receiveStereoInterface(
+  page,
+  send,
+  check,
+  output,
+  interfaceInput,
+) {
+  await page.evaluate(async (input) => {
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const { view } = molecularImport;
+    const { molecule } = input.parents[0];
+    const loaded = await view.replace({
+      schemaVersion: 1,
+      kind: "molecular-preparation-request",
+      documentId: molecule.id,
+      context: molecule.context,
+      original: molecule.original,
+    });
+    const mount = document.createElement("div");
+    mount.id = "stereo-interface";
+    mount.style.height = "360px";
+    document.body.append(mount);
+    const diagram = api.createInteractionSvgView(mount, {
+      instanceId: "stereo-interface",
+    });
+    if (
+      loaded.status !== "accepted" ||
+      (await diagram.replace(input)).status !== "accepted"
+    )
+      throw Error("The exact unknown stereo controls were refused.");
+    window.stereoReceiving = { diagram, mount, loaded };
+  }, interfaceInput);
+  async function pickCrossing(selector) {
+    const point = await page.evaluate((selector) => {
+      const root = document.querySelector(selector);
+      root.scrollIntoView({ block: "center" });
+      const line = root.querySelector(
+        '[data-bond-style="crossed-double"] > line',
+      );
+      const center = new DOMPoint(
+        (line.x1.baseVal.value + line.x2.baseVal.value) / 2,
+        (line.y1.baseVal.value + line.y2.baseVal.value) / 2,
+      ).matrixTransform(line.getScreenCTM());
+      return { x: center.x, y: center.y };
+    }, selector);
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {
+        ...point,
+        type,
+        button: "left",
+        buttons: type === "mousePressed" ? 1 : 0,
+        clickCount: 1,
+      });
+  }
+  await pickCrossing("#drawing > svg");
+  check(
+    "trusted_crossed_bond_pick_reports_explicit_unknown_stereo",
+    await page.evaluate(() => {
+      const { view } = molecularImport;
+      const pick = view.state.selection;
+      return (
+        pick?.kind === "bond" &&
+        view.inspectSelection(pick).semantic.unknownDoubleStereo === true &&
+        document
+          .querySelector("#selection")
+          .textContent.includes("explicitly unknown E/Z stereochemistry")
+      );
+    }),
+  );
+  await pickCrossing("#stereo-interface > svg");
+  check(
+    "trusted_nested_bond_reports_the_same_unknown_declaration",
+    await page.evaluate(() => {
+      const { diagram, mount } = stereoReceiving;
+      const pick = diagram.state.selection;
+      return (
+        pick?.kind === "molecular" &&
+        pick.parentIndex === 0 &&
+        pick.molecular.kind === "bond" &&
+        pick.molecular.semanticId === "bond:1" &&
+        mount
+          .querySelector("svg > desc[data-selection-target]")
+          ?.textContent.includes("explicitly unknown E/Z stereochemistry")
+      );
+    }),
+  );
+  const data = await page.evaluate(async () => {
+    const { view } = molecularImport;
+    const { diagram, loaded, mount } = stereoReceiving;
+    const snapshot = view.exportSnapshot();
+    const interfaceSnapshot = diagram.exportSnapshot();
+    const molecularSvg = view.exportFigureSvg();
+    const interfaceSvg = diagram.exportFigureSvg();
+    const mol = view.exportChemical("mol");
+    const exported = new DOMParser().parseFromString(
+      molecularSvg,
+      "image/svg+xml",
+    );
+    const interfaced = new DOMParser().parseFromString(
+      interfaceSvg,
+      "image/svg+xml",
+    );
+    const unknownLine = '[data-bond-style="crossed-double"] > line + line';
+    const retainsLegend = (svg) =>
+      svg.querySelector(unknownLine) &&
+      svg
+        .querySelector('[data-layer="figure-legend"]')
+        .textContent.includes("explicitly unknown E/Z stereochemistry");
+    const file = new DataTransfer();
+    file.items.add(
+      new File([JSON.stringify(snapshot)], "unknown-stereo.json", {
+        type: "application/json",
+      }),
+    );
+    const picker = document.querySelector("#open-view");
+    picker.files = file.files;
+    picker.dispatchEvent(new Event("change"));
+    const reopened = await diagram.replace(interfaceSnapshot);
+    return {
+      snapshot,
+      interfaceSnapshot,
+      molecularSvg,
+      interfaceSvg,
+      mol,
+      figureLegend: !!retainsLegend(exported) && !!retainsLegend(interfaced),
+      reopenedDiagram:
+        reopened.status === "accepted" &&
+        JSON.stringify(diagram.exportSnapshot()) ===
+          JSON.stringify(interfaceSnapshot) &&
+        !!mount.querySelector(unknownLine),
+      previousGeneration: loaded.accepted.scene.generation,
+    };
+  });
+  check(
+    "figures_keep_visible_crossing_and_explain_unknown_stereo",
+    data.figureLegend,
+  );
+  check(
+    "native_interface_reopens_exact_contact_and_crossed_fragment",
+    data.reopenedDiagram,
+  );
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent === "Saved view opened.",
+  );
+  check(
+    "saved_unknown_stereo_opens_without_reusing_selection_or_owner_exports",
+    await page.evaluate(({ snapshot, previousGeneration }) => {
+      const { view } = molecularImport;
+      const { accepted, selection } = view.state;
+      return (
+        accepted.scene.generation > previousGeneration &&
+        !selection &&
+        !accepted.chemicalExports &&
+        JSON.stringify(view.exportSnapshot()) === JSON.stringify(snapshot)
+      );
+    }, data),
+  );
+  const nested = await send("Runtime.evaluate", {
+    expression: `(() => {
+      const { diagram, mount } = stereoReceiving;
+      const { scene, document: prepared } = diagram.state.accepted;
+      return (${captureMolecularDrawing.toString()})(scene.fragments[0].scene, mount.querySelector('svg[data-parent-index="0"]'), prepared.parents[0].molecule, 'FC=CCl', 'unknown-stereo-interface');
+    })()`,
+    returnByValue: true,
+  });
+  check(
+    "nested_crossed_geometry_can_be_received_from_the_live_dom",
+    !nested.exceptionDetails && !!nested.result.value,
+  );
+  writeFileSync(
+    join(output, "unknown-stereo.json"),
+    JSON.stringify({ ...data, nested: nested.result.value }) + "\n",
+  );
+  await page.evaluate(() => {
+    const { diagram, mount } = stereoReceiving;
+    diagram.dispose();
+    mount.remove();
+    delete window.stereoReceiving;
+  });
 }
 
 const [mode, site, output, sabueso] = process.argv.slice(2);

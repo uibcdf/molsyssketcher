@@ -36,6 +36,8 @@ export interface SemanticBond {
   readonly atoms: readonly [string, string];
   /** Explicit semantic donor of an owner-supplied dative bond. */
   readonly dativeFrom?: string;
+  /** The owner explicitly declares an unknown double-bond stereochemistry. */
+  readonly unknownDoubleStereo?: true;
 }
 
 export interface DepictionAtom {
@@ -55,6 +57,7 @@ export interface DepictionBond {
   readonly style:
     | "single"
     | "double"
+    | "crossed-double"
     | "triple"
     | "solid-wedge"
     | "hashed-wedge"
@@ -147,11 +150,16 @@ export interface MolecularChemicalExports {
   readonly mol: string;
 }
 
+/** Null marks a SMILES export that would lose an explicit stereo declaration. */
+export type MolecularOwnerExports =
+  | MolecularChemicalExports
+  | { readonly smiles: null; readonly mol: string };
+
 export interface MolecularPreparationResult {
   readonly schemaVersion: 1;
   readonly kind: "molecular-preparation-result";
   readonly document: PreparedMolecule;
-  readonly exports: MolecularChemicalExports;
+  readonly exports: MolecularOwnerExports;
 }
 
 /** Portable scientific inputs and presentation, independent of a live mount. */

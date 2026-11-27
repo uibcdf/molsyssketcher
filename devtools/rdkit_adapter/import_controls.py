@@ -1,7 +1,7 @@
 """Generate finite, source-owned import inputs and independent native references."""
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
 from rdkit import Chem
@@ -20,13 +20,25 @@ CASES = (
     ("smiles-dative-zinc-reversed", "smiles", "[Zn+2]<-NCCN"),
     ("mol-v3000-dative-zinc", "mol", "CO->[Zn+2]<-N"),
     ("sdf-dative-platinum", "sdf", "[NH3]->[Pt+2](<-N)<-O"),
+    ("mol-v2000-unknown-alkene", "mol", "FC=CCl"),
+    ("mol-v3000-unknown-alkene", "mol", "OC(C)=C(Cl)F"),
+    ("sdf-mixed-alkene-stereo", "sdf", "F/C=C/F.FC=CCl"),
 )
+
+UNKNOWN_ALKENES = {
+    "mol-v2000-unknown-alkene": (1, 2),
+    "mol-v3000-unknown-alkene": (1, 3),
+    "sdf-mixed-alkene-stereo": (5, 6),
+}
 
 
 def generate():
     controls = []
     for case_id, format_name, smiles in CASES:
         molecule = Chem.MolFromSmiles(smiles)
+        unknown_endpoints = UNKNOWN_ALKENES.get(case_id)
+        if unknown_endpoints:
+            molecule.GetBondBetweenAtoms(*unknown_endpoints).SetStereo(Chem.BondStereo.STEREOANY)
         reference_smiles = Chem.MolToSmiles(molecule, isomericSmiles=True)
         if format_name == "smiles":
             data = " " + smiles + "\n"
@@ -44,6 +56,7 @@ def generate():
             {
                 "id": case_id,
                 "referenceSmiles": reference_smiles,
+                "unknownDoubleEndpoints": unknown_endpoints,
                 "request": {
                     "schemaVersion": 1,
                     "kind": "molecular-preparation-request",
@@ -57,7 +70,15 @@ def generate():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--stereo-interface", action="store_true")
+    arguments = parser.parse_args()
     diagrams = Path(__file__).resolve().parents[2] / "tests/data/interaction-diagrams.json"
     diagram = json.loads(diagrams.read_text(encoding="utf-8"))["cases"][0]["input"]
     payload = {"schemaVersion": 1, "controls": generate(), "diagram": diagram}
-    Path(sys.argv[1]).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if arguments.stereo_interface:
+        from devtools.molsysmt_adapter.stereo_interface import make_stereo_interface
+
+        payload["stereoInterface"] = make_stereo_interface(payload["controls"])
+    arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

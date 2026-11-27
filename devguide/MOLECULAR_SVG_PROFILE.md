@@ -119,8 +119,8 @@ quantity conversion or new Python runtime dependency.
 | --- | --- | --- |
 | Mapping | Exact source/context/provider, semantic/display identities, separate immutable scene | Generated/condensed/grouped objects remain refused by the input profile |
 | Coordinates | Normalize median bond length to 48 scene units; convert declared y-up to screen y-down once | Drawing units are nonphysical; no physical projection or reflection control |
-| Bond strokes | Single, symmetric double, triple, solid directed triangle, eight widening hatches, wavy polyline and measured dative arrow | Ring perception and inner-ring offsets remain outside this profile. Wavy bonds have geometric controls |
-| Stereo | Explicit wedge origin is independent of tuple order; native tetrahedral/E/Z controls preserve meaning | No CIP/stereo perception in the web core; broader stereo profiles remain refused by the provider |
+| Bond strokes | Single, symmetric and crossed double, triple, solid directed triangle, eight widening hatches, wavy polyline and measured dative arrow | Ring perception and inner-ring offsets remain outside this profile. Wavy bonds have geometric controls |
+| Stereo | Exact wedge origin, assigned tetrahedral/E/Z and explicitly unknown double-bond declarations | CIP/stereo perception belongs to the provider. Broader stereo profiles remain outside this receiving |
 | Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs. Opt-in fitting repositions supported H groups and reduces size in bounded steps | Other labels stay literal text. Broader abbreviation and dense-structure policies remain pending |
 | Typography | Actual browser SVG `getBBox` using generic sans-serif or one loaded host face, regular weight, geometric precision and a bounded measurement cache | Embedding and cross-platform font equivalence remain outside this profile |
 | Masks/hits | Label masks and painted bond strokes share measured scene geometry; six CSS-pixel slop stays constant under uniform camera zoom | External shear/stretch uses a conservative stroke bound. Remaining overlaps are reported |
@@ -170,6 +170,18 @@ existing source controls through the Molecular View. The same SVG path and
 nested-drawing inspection also receive a separate synthetic interaction
 contract control. Provider verification and human scientific review retain
 their own scope. [RDKit profile](RDKIT_PROVIDER.md#directed-dative-import-controls)
+
+### Crossed double bonds
+
+`unknownDoubleStereo: true` belongs to the semantic bond. Its mapped
+`crossed-double` depiction has two intersecting lines and no directed origin.
+A declaration with mismatched style or dative direction refuses. The scene
+tests the intersection against measured label masks, uses the existing bounded
+fit candidates when requested, and refuses if the crossing would be obscured.
+Selection identifies the bond and its explicit unknown E/Z state. Complete
+figures show the crossing and a visible legend. The nested SVG metadata retains
+the relevant semantic bond IDs in `unknownDoubleStereoBonds`.
+[RDKit import and verified export](RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
 
 `inspectSelection(pick)` resolves an exact current `ScenePick` to immutable
 semantic and depiction records, accepted document generation, provider and

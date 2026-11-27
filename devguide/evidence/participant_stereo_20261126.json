@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "recorded": "2026-11-26",
+  "baseCommit": "385c635d9ac0502abfb94864090ce4e9da4f7a07",
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "19ce4481133d58645076597e4db4d34557dab521f8625c9a6a5fe20b0fa3d66e",
+    "devtools/check_svg_chemistry.py": "a1489ca65eba07b4a9749bc9de7edf56d42b2132ea693d669f398572a6daf4ec",
+    "devtools/molsysmt_adapter/diagram_corpus.py": "3038715bc3b3eed8916a02ae918b82df636c1b9b6d24c6e9de60af089a5ace1a",
+    "devtools/molsysmt_adapter/stereo_interface.py": "b8052f931d1ff31bb0e9c4b230599e9a6494f288637daf156b1ecc734b1b0b80",
+    "devtools/rdkit_adapter/import_controls.py": "75120c224c407552915b4e253c415940bd0232487089eee6cddbfa163cb83c86",
+    "devtools/rdkit_adapter/preparation.py": "91b072282396b5e7cf683ae27c979b0e90e9964bff8fa07389a7ca3df23d7449",
+    "devtools/receive-interaction-topology.mjs": "db602ce76ad8fa067021e5f25b9c9c42ca0028455eca110ad8ba32bb36c5b4a9",
+    "devtools/receive-molecular-import.mjs": "85f011eda95bc6b686f5f95c29882a832840c5e4f1e010ab4654a773ce5c02f4",
+    "devtools/stage-interaction-example.mjs": "e0a98e9516bf07a36864ad5c06485058fd17632a79b48bf632952d5a139e8a9f",
+    "devtools/tests/test_molecular_import.py": "051401a2e9ac01c86a9c6eb9ba7ba5858eb1f72d0b15189eefe06a1a59795dd7",
+    "examples/molecular-import.html": "0fdd563b82e218b9573e20592a8030e979e4752b7129dba62a4f5b1a9358846d",
+    "examples/molecular-import.mjs": "27265205ce577007e05d1eced5b0cf754694d715aa2f07ac1a3cb4228dd68801",
+    "src/documents.ts": "c47f05a66f9c9701b5bddf91164563387bf16799b7a0af8be402ea07393b6263",
+    "src/interaction-inspection.ts": "4af7e503ab7859b8a95c377bd3f96368f2f19da20f13843fff777176476b0352",
+    "src/interaction-svg.ts": "992d1b54ab8d852b6d87aa6a8593f55cf8d99d9ab7123198222a220341c4aa1c",
+    "src/molecular-figure.ts": "2df1d9a830cfe557f8d91deb3a18e141b074f3ea9fd5fa5e076d9cb6e1059ac5",
+    "src/scene.ts": "201518b40f2a5dfff84982571d7b89955a54c1e634811ae4b5a0618353b73463",
+    "src/svg.ts": "20c41f0bad1e8d14bdae13998a47171c6efa2d15d75cd1ea10f8b75bb434101b",
+    "src/types.ts": "290f66a267083b7c451d52fbecff327b1412997099af0c905be32cf220bb9e6c",
+    "src/view.ts": "7df7c0218107f80275300fd63a83ddc081e099a936fcca04dfd88c0a3abd4ad4",
+    "tests/molecular-import.test.mjs": "f142832d3905aeb2e7d68aa38dadeb55edca1b683c34d76826d1d973969cf342",
+    "tests/scene.test.mjs": "27e06d72e46fb1560f6446080d74fdc2ac9860b944733d9494f838c1aeaec325"
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "pythonDistributions": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "pytest-receptor": "1.2.3+6.g4687c72",
+      "rdkit": "2026.9.2"
+    },
+    "molsysmtProfile": {
+      "name": "MolSysMT",
+      "version": "0.23.0+1045.gbe9aadc06",
+      "quantityVerification": "python-only"
+    },
+    "packageLockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "scope": {
+    "P2.2": "Explicit unknown double-bond stereo from V2000/V3000 MOL and single-record SDF, with both views and independent analytical contact receiving.",
+    "I1.3": "Declared first native participant inventory: fresh ionic, ring, directed hydrogen-bond and one/two-water controls."
+  },
+  "inputsSha256": {
+    "controls-final.json": "e966803cd3fd2be1fd439903bcf7353a78688950d1645a3b0e390c306db8db34",
+    "topology.json": "7bec853216b2586779b16b3e18bf79a38be11bbfe83ad2ba324a39ac2f428165"
+  },
+  "controls": {
+    "javascriptSelected": 51,
+    "pythonSelectedThroughPytestReceptor": 67,
+    "nativeOwnerReadback": {
+      "chemicalImportDrawingsPerHost": 13,
+      "nestedStereoAndSealedContactPerHost": true,
+      "nativeParticipantsPerHost": {
+        "cases": 11,
+        "observations": 12,
+        "roles": 51,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 30
+      }
+    },
+    "offlineNpmCi": "passed in an isolated prefix using a copied cache",
+    "versionTypesAndTouchedFormatting": "passed",
+    "hosts": {
+      "import": [
+        {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "b47d492e3e6c0fd0f126570e536f06b866b96c0f80c2acbe16206027fc645ce6",
+          "checksPassed": 45,
+          "artifactsSha256": {
+            "drawings.json": "706cef34dd41db1813bd3f24a4d216d60d37013b1ec48b9586f9f1d9dcf6de35",
+            "unknown-stereo.json": "3558555202b3c6c4906aba50e57305c85cc20eee0446a4c5bf4c777edc13f240"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 11651,
+            "sampledPeakProcessFamilyRssKiB": 1386120,
+            "sampledPeakAccountedMemoryKiB": 687218,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 14,
+            "sampledPeakScratchBytes": 10404242
+          }
+        },
+        {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "manifestSha256": "b47d492e3e6c0fd0f126570e536f06b866b96c0f80c2acbe16206027fc645ce6",
+          "hostHead": "7942e58d4cab93c8611954b56216fbd799e5c49d",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "checksPassed": 50,
+          "artifactsSha256": {
+            "drawings.json": "4b1addf9fcf0b793dc4721ec4e54fcb5523cee0496880e94f6c1dda1b7260d1e",
+            "unknown-stereo.json": "6996eb54919e545a5931d0396d4cbf8782bf8a4d57ae29895ac0f28b5757fc39"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 19380,
+            "sampledPeakProcessFamilyRssKiB": 1069540,
+            "sampledPeakAccountedMemoryKiB": 785432,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 8,
+            "sampledPeakScratchBytes": 8311229
+          }
+        }
+      ],
+      "participants": [
+        {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "7dcbe03b600a717c8621127dcce5e8dde2fabcb4588b8139bbce18b9104aaee9",
+          "checksPassed": 32,
+          "artifactsSha256": {
+            "topology.json": "9ef9b1d09639761ade401591919bab5736b2609ca18efcfa7131e7737f66ebc9"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 3536,
+            "sampledPeakProcessFamilyRssKiB": 1146152,
+            "sampledPeakAccountedMemoryKiB": 507391,
+            "maxProcessesUsingRssFallback": 0,
+            "sampledPeakProcesses": 12,
+            "sampledPeakScratchBytes": 7578540
+          }
+        },
+        {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "manifestSha256": "7dcbe03b600a717c8621127dcce5e8dde2fabcb4588b8139bbce18b9104aaee9",
+          "hostHead": "7942e58d4cab93c8611954b56216fbd799e5c49d",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "checksPassed": 38,
+          "artifactsSha256": {
+            "topology.json": "9101835ad0c6bc990857a1ea61e0a549049264b82a85e5981443ebb258d618c2"
+          },
+          "resources": {
+            "exitCode": 0,
+            "monitorStop": null,
+            "elapsedMs": 11770,
+            "sampledPeakProcessFamilyRssKiB": 1097580,
+            "sampledPeakAccountedMemoryKiB": 813752,
+            "maxProcessesUsingRssFallback": 1,
+            "sampledPeakProcesses": 7,
+            "sampledPeakScratchBytes": 7938774
+          }
+        }
+      ]
+    }
+  },
+  "resources": {
+    "sitePolicySha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+    "cpuAffinity": [
+      8,
+      9
+    ],
+    "numericThreads": 1,
+    "hostRunsSerially": true,
+    "monitoredFamilyMemoryKiB": 1258291,
+    "monitoredHostScratchBytes": 134217728,
+    "monitoredCloseoutScratchBytes": 157286400,
+    "hostWallLimitsSeconds": {
+      "importChromium": 65,
+      "importQt": 70,
+      "topologyChromium": 55,
+      "topologyQt": 65
+    },
+    "nativeReadback": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 15078,
+      "sampledPeakProcessFamilyRssKiB": 303368,
+      "sampledPeakAccountedMemoryKiB": 277361,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 2,
+      "sampledPeakScratchBytes": 8797854
+    },
+    "closeout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 10248,
+      "sampledPeakProcessFamilyRssKiB": 410492,
+      "sampledPeakAccountedMemoryKiB": 356208,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 119010787
+    },
+    "protection": "direct scoped validation, CPU affinity and monitored process family; no heavy-work cgroup"
+  },
+  "ledger": {
+    "done": 43,
+    "partial": 17,
+    "todo": 9
+  },
+  "pending": [
+    "Wider chemical and real-complex acceptance",
+    "Independent researcher and spoken accessibility review",
+    "Full check and package qualification in the operator-confirmed window"
+  ]
+}

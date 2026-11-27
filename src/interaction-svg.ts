@@ -23,6 +23,7 @@ import {
   describeBakerHubbardCriteria,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
+import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
 import { describeInteractionPeptides } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
@@ -235,6 +236,12 @@ export function renderInteractionDiagramSvg(
   if (scene.topology.observations.length && !scene.observations.length)
     description.textContent +=
       " The display filter hides all retained observations.";
+  if (
+    scene.fragments.some((fragment) =>
+      fragment.scene?.bonds.some(({ style }) => style === "crossed-double"),
+    )
+  )
+    description.textContent += ` ${UNKNOWN_DOUBLE_STEREO_LEGEND}`;
   const metadata = create("metadata");
   const inspection = inspectInteractionDiagram(scene);
   metadata.textContent = JSON.stringify({
@@ -637,6 +644,12 @@ export function renderInteractionFigure(
     )
   )
     details.push("Dative bond arrows point from donor to acceptor.");
+  if (
+    scene.fragments.some((fragment) =>
+      fragment.scene?.bonds.some(({ style }) => style === "crossed-double"),
+    )
+  )
+    details.push(UNKNOWN_DOUBLE_STEREO_LEGEND);
   for (const fragment of scene.fragments)
     if (!fragment.summary && fragment.scene?.covalentContinuations) {
       details.push(

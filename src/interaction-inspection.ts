@@ -12,7 +12,7 @@ import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 
 import { describePeptideAtom } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
-import { describeDativeBond } from "./scene.js";
+import { describeDativeBond, describeUnknownDoubleStereo } from "./scene.js";
 
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
@@ -36,12 +36,14 @@ export function describeInteractionTarget(
         : undefined;
     let label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
     if (pick.molecular.kind === "bond") {
-      const dative = fragment?.scene?.bonds.find(
+      const bond = fragment?.scene?.bonds.find(
         (bond) => bond.semanticId === pick.molecular.semanticId,
-      )?.dative;
-      return dative
-        ? `${parent(pick.parentIndex)}, ${describeDativeBond(pick.molecular.semanticId, dative.donor, dative.acceptor)}, ${pick.visibleMemberships.length} visible native roles`
-        : label;
+      );
+      if (bond?.dative)
+        return `${parent(pick.parentIndex)}, ${describeDativeBond(bond.semanticId, bond.dative.donor, bond.dative.acceptor)}, ${pick.visibleMemberships.length} visible native roles`;
+      if (bond?.style === "crossed-double")
+        return `${parent(pick.parentIndex)}, ${describeUnknownDoubleStereo(bond.semanticId)}, ${pick.visibleMemberships.length} visible native roles`;
+      return label;
     }
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])

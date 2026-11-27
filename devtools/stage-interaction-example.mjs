@@ -1,9 +1,11 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { stageExample } from "./staged-example.mjs";
-const [output] = process.argv.slice(2);
-if (!output) throw Error("Usage: stage-interaction-example.mjs NEW_SITE");
 const root = resolve(import.meta.dirname, "..");
+const [output, corpus = join(root, "tests/data/interaction-diagrams.json")] =
+  process.argv.slice(2);
+if (!output || !statSync(corpus).isFile() || statSync(corpus).size > 3_000_000)
+  throw Error("Supply a new site and an optional bounded diagram corpus.");
 let html = readFileSync(
   join(root, "examples/interaction-gallery.html"),
   "utf8",
@@ -41,9 +43,7 @@ stageExample(output, {
     "real-interface.json": readFileSync(
       join(root, "tests/data/real-interface.json"),
     ),
-    "diagrams.json": readFileSync(
-      join(root, "tests/data/interaction-diagrams.json"),
-    ),
+    "diagrams.json": readFileSync(corpus),
   },
 });
 console.log(

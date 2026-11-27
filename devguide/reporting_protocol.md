@@ -136,6 +136,18 @@ through pytest-receptor. The import example receiver and
 Chromium and Sabueso Qt.
 [Dative receiving profile](RDKIT_PROVIDER.md#directed-dative-import-controls)
 
+For explicit unknown double stereochemistry, the same provider selector,
+`tests/molecular-import.test.mjs` and `tests/scene.test.mjs` cover the
+semantic and output contracts. Generate the host inputs with `--stereo-interface`
+and use the `stereo-interface` owner-export readback for nested chemistry and the
+sealed MolSysMT distance. [Profile](RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
+
+For the finite I1.3 vocabulary, generate `devtools.molsysmt_adapter.diagram_corpus`
+with `--include-ionic`, stage it through `devtools/stage-interaction-example.mjs`
+and run `devtools/receive-interaction-topology.mjs` in both hosts. Follow with
+`devtools.check_owner_exports topology` on the actual corpus and each evidence
+directory. [Participant inventory](INTERACTION_TOPOLOGY_PROFILE.md#native-participant-inventory-in-both-hosts)
+
 For peptide chemistry and two-sided contacts use `tests/interaction-peptide.test.mjs`
 and `devtools/molsysmt_adapter/tests/test_peptide_interface.py` through
 pytest-receptor. The shared `devtools/receive-peptide-interface.mjs` receiver

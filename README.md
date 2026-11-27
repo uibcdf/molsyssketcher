@@ -99,6 +99,12 @@ MOL and single-record SDF. The Molecular View shows donor-to-acceptor arrows
 and keeps their direction in inspection, saved views and complete SVG figures.
 [Dative bond profile](devguide/MOLECULAR_SVG_PROFILE.md#directed-dative-bonds)
 
+RDKit-read MOL and single-record SDF can carry explicitly unknown E/Z
+stereochemistry. Both views draw the crossed bond and retain the declaration
+in saved views and complete figures. The import route supplies a verified
+MOL export and reports that ordinary SMILES would lose the declaration.
+[Unknown stereochemistry profile](devguide/RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
+
 The Molecular View can save and reopen the prepared molecule with its exact
 scientific layer and annotations. A separate SVG export fits the complete
 measured drawing and prints its scientific legend.

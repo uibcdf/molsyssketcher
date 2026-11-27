@@ -1,5 +1,6 @@
 import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
+import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
 import {
   renderMolecularSvg,
   showMolecularAtomLayer,
@@ -88,6 +89,8 @@ export function renderMolecularFigure(
     line("Some atom labels overlap.", (y += 21));
   if (scene.bonds.some((bond) => bond.dative))
     line("Dative bond arrows point from donor to acceptor.", (y += 21));
+  if (scene.bonds.some(({ style }) => style === "crossed-double"))
+    line(UNKNOWN_DOUBLE_STEREO_LEGEND, (y += 21));
   if (scene.covalentContinuations)
     line(scene.coverage.missing.join(" · "), (y += 21), 24, 13);
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])

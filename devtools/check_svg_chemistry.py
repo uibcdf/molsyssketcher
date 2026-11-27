@@ -52,7 +52,7 @@ def directed_arrow(shapes, first, second, positions):
     return first, second
 
 
-def reconstruct(item):
+def reconstruct_molecule(item):
     document = item["document"]
     molecule = Chem.RWMol()
     indices = {}
@@ -112,6 +112,24 @@ def reconstruct(item):
                 {k: sum(shape["points"][i][k] for shape in shapes) / order for k in ("x", "y")}
                 for i in (0, 1)
             ]
+            if order == 2:
+                # Offset a stroke from the common bond axis at each end.
+                dx, dy = wide["x"] - narrow["x"], wide["y"] - narrow["y"]
+                length = math.hypot(dx, dy)
+                assert length > 0
+
+                def side(point, center):
+                    return (
+                        dx * (point["y"] - center["y"]) - dy * (point["x"] - center["x"])
+                    ) / length
+
+                a, b = [
+                    side(point, center)
+                    for point, center in zip(shapes[0]["points"], (narrow, wide), strict=True)
+                ]
+                assert abs(a) > 0.1 and abs(b) > 0.1
+                if a * b < 0:
+                    direction = Chem.BondDir.EITHERDOUBLE
         if distance(narrow, positions[second]) < distance(narrow, positions[first]):
             first, second = second, first
         assert distance(narrow, positions[first]) < 0.001
@@ -124,7 +142,10 @@ def reconstruct(item):
             (None, Chem.BondType.SINGLE, Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)[order],
         )
         if direction is not None:
-            molecule.GetBondBetweenAtoms(indices[first], indices[second]).SetBondDir(direction)
+            native_bond = molecule.GetBondBetweenAtoms(indices[first], indices[second])
+            native_bond.SetBondDir(direction)
+            if direction == Chem.BondDir.EITHERDOUBLE:
+                native_bond.SetStereo(Chem.BondStereo.STEREOANY)
     native = molecule.GetMol()
     Chem.SanitizeMol(native)
     conformer = Chem.Conformer(native.GetNumAtoms())
@@ -141,7 +162,11 @@ def reconstruct(item):
     block = Chem.MolToMolBlock(native)
     received = Chem.MolFromMolBlock(block, removeHs=False)
     assert received is not None
-    return Chem.MolToSmiles(received, isomericSmiles=True)
+    return received
+
+
+def reconstruct(item):
+    return Chem.MolToSmiles(reconstruct_molecule(item), isomericSmiles=True)
 
 
 def verify(path):
@@ -180,19 +205,31 @@ def verify_reading(path):
 
 
 def verify_import(path):
-    from devtools.rdkit_adapter.import_controls import CASES
+    from devtools.rdkit_adapter.import_controls import CASES, UNKNOWN_ALKENES
 
-    verify_selection(path, {case_id for case_id, _, _ in CASES})
+    verify_selection(path, {case_id for case_id, _, _ in CASES}, UNKNOWN_ALKENES)
 
 
-def verify_selection(path, expected):
+def verify_selection(path, expected, unknown_alkenes=None):
     drawings = json.loads(Path(path).read_text())
     assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
     results = []
     for item in drawings:
-        result = reconstruct(item)
+        molecule = reconstruct_molecule(item)
+        result = Chem.MolToSmiles(molecule, isomericSmiles=True)
         assert result == item["referenceSmiles"], (item["id"], result, item["referenceSmiles"])
-        results.append({"id": item["id"], "bonds": len(item["bonds"]), "isomericSmiles": result})
+        chemistry = {"id": item["id"], "bonds": len(item["bonds"]), "isomericSmiles": result}
+        if unknown_alkenes is not None:
+            unknown = [
+                sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
+                for bond in molecule.GetBonds()
+                if bond.GetStereo() == Chem.BondStereo.STEREOANY
+            ]
+            expected_unknown = unknown_alkenes.get(item["id"])
+            assert unknown == ([sorted(expected_unknown)] if expected_unknown else []), item["id"]
+            if unknown:
+                chemistry["unknownDoubleEndpoints"] = unknown
+        results.append(chemistry)
     print(json.dumps({"rdkit": rdBase.rdkitVersion, "received": results}, indent=2))
 
 

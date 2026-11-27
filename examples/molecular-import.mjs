@@ -66,7 +66,9 @@ view.subscribeInteraction((event) => {
     element("exports").hidden = false;
     for (const format of ["smiles", "mol"])
       document.querySelector(`[data-export="${format}"]`).hidden =
-        !event.accepted.chemicalExports;
+        !event.accepted.chemicalExports?.[format];
+    element("smiles-unavailable").hidden =
+      event.accepted.chemicalExports?.smiles !== null;
     element("selection").textContent = "Choose an atom or bond.";
   }
 });

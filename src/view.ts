@@ -17,6 +17,7 @@ import {
 import {
   buildMolecularScene,
   describeDativeBond,
+  describeUnknownDoubleStereo,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -38,6 +39,7 @@ import type {
   MolecularAtomLayerRow,
   MolecularAnnotations,
   MolecularChemicalExports,
+  MolecularOwnerExports,
   MolecularCovalentContinuations,
   MolecularPreparationRequest,
   MolecularPreparationResult,
@@ -64,7 +66,7 @@ export interface AcceptedMolecularView {
   readonly document: PreparedMolecule;
   readonly documentGeneration: number;
   readonly scene: MolecularScene;
-  readonly chemicalExports?: MolecularChemicalExports;
+  readonly chemicalExports?: MolecularOwnerExports;
 }
 export interface MolecularAtomMeasurement {
   readonly label: string;
@@ -146,7 +148,7 @@ export class MolecularSvgView {
     requestId: number;
     scene: MolecularScene;
     svg: SVGSVGElement;
-    chemicalExports?: MolecularChemicalExports;
+    chemicalExports?: MolecularOwnerExports;
     atomLayer: MolecularAtomLayer | null;
     annotations: MolecularAnnotations | null;
   } | null = null;
@@ -389,6 +391,8 @@ export class MolecularSvgView {
   describeSelection(selection: ScenePick): string {
     const info = this.inspectSelection(selection);
     if (info.kind === "bond") {
+      if (info.semantic.unknownDoubleStereo)
+        return `${describeUnknownDoubleStereo(info.semantic.id)}, between ${info.semantic.atoms.join(" and ")}`;
       const donor = info.semantic.dativeFrom;
       if (donor)
         return describeDativeBond(
@@ -691,7 +695,9 @@ export class MolecularSvgView {
     if (!data)
       throw new SketcherError(
         "unsupported-feature",
-        "The accepted source has no owner export in this format.",
+        data === null
+          ? "SMILES would lose the explicit unknown double-bond stereochemistry."
+          : "The accepted source has no owner export in this format.",
       );
     return data;
   }

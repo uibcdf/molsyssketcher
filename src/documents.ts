@@ -248,10 +248,19 @@ export function receiveMolecularPreparation(
     );
   const exports = record(value.exports, "$.exports");
   fields(exports, ["smiles", "mol"], [], "$.exports");
+  const hasUnknownDoubleStereo = document.bonds.some(
+    (bond) => bond.unknownDoubleStereo,
+  );
+  if ((exports.smiles === null) !== hasUnknownDoubleStereo)
+    fail(
+      "$.exports.smiles",
+      "Explicit unknown double-bond stereochemistry requires a null SMILES export.",
+    );
   for (const [format, limit] of [
     ["smiles", 65536],
     ["mol", 131072],
   ] as const) {
+    if (format === "smiles" && hasUnknownDoubleStereo) continue;
     const data = string(exports[format], `$.exports.${format}`);
     if (data.length > limit)
       throw new SketcherError(
@@ -423,12 +432,21 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
   const bondIndices = new Set<string | number>();
   const bonds = new Map<
     string,
-    { atoms: readonly [string, string]; dativeFrom?: string }
+    {
+      atoms: readonly [string, string];
+      dativeFrom?: string;
+      unknownDoubleStereo: boolean;
+    }
   >();
   array(value.bonds, "$.bonds", INPUT_LIMITS.maxBonds).forEach((entry, i) => {
     const path = `$.bonds[${i}]`;
     const bond = record(entry, path);
-    fields(bond, ["id", "providerIndex", "atoms"], ["dativeFrom"], path);
+    fields(
+      bond,
+      ["id", "providerIndex", "atoms"],
+      ["dativeFrom", "unknownDoubleStereo"],
+      path,
+    );
     const id = string(bond.id, `${path}.id`);
     unique(bondIds, id, `${path}.id`);
     unique(
@@ -446,7 +464,19 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
           "The dative donor must be a semantic endpoint.",
         );
     }
-    bonds.set(id, { atoms, ...(dativeFrom !== undefined && { dativeFrom }) });
+    if (
+      Object.hasOwn(bond, "unknownDoubleStereo") &&
+      (bond.unknownDoubleStereo !== true || dativeFrom !== undefined)
+    )
+      fail(
+        `${path}.unknownDoubleStereo`,
+        "An explicit unknown stereo declaration requires a non-dative double bond.",
+      );
+    bonds.set(id, {
+      atoms,
+      ...(dativeFrom !== undefined && { dativeFrom }),
+      unknownDoubleStereo: bond.unknownDoubleStereo === true,
+    });
   });
 
   const depiction = record(value.depiction, "$.depiction");
@@ -525,6 +555,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         [
           "single",
           "double",
+          "crossed-double",
           "triple",
           "solid-wedge",
           "hashed-wedge",
@@ -533,6 +564,11 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         ],
         `${path}.style`,
       );
+      if ((style === "crossed-double") !== semantic.unknownDoubleStereo)
+        fail(
+          `${path}.style`,
+          "A crossed double bond requires matching explicit unknown stereochemistry.",
+        );
       if (style === "dative") {
         const from = string(bond.from, `${path}.from`);
         if (

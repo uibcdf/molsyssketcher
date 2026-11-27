@@ -172,7 +172,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 42 done, 18 partial and 9 todo**. I3.1 receives
+The ledger has **69 microsteps: 43 done, 17 partial and 9 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -188,7 +188,7 @@ receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
 Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
-I1.1/I1.4/I1.5/I1.6, I2.1/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
+I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
 I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -206,6 +206,25 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Native participant inventory and explicit unknown stereo — 2026-11-26
+
+I1.3 receives eleven regenerated analytical diagrams in Chromium and Sabueso
+Qt, including both composition modes, evaluated-empty rings, directed hydrogen
+bonds, first/second-order water paths, a reversed leg and periodic images.
+Both hosts exercise trusted observation and role selection and retain exact
+MolSysMT measurements in saved diagrams and complete SVGs. RDKit independently
+reconstructs the prepared fragments from live SVG geometry.
+[Forgejo #45](https://git.uibcdf.org/MolI/molsyssketcher/issues/45)
+
+P2.2 also receives V2000, V3000 and SDF explicit unknown double-bond stereo.
+Both views show and identify the crossing. RDKit verifies the owner MOL and
+the two hosts confirm that the example suppresses lossy SMILES output. A
+separate analytical interface keeps its native MolSysMT contact and sealed
+distance while the chemical declaration remains exactly mapped. Broader
+chemistry profiles and human scientific review remain open.
+[Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44) ·
+[Run receipt](evidence/participant_stereo_20261126.json)
+
 ## Bounded preparation and opening history — 2026-11-26
 
 P1.4 receives the opt-in preparation deadline in the public controller and
@@ -220,7 +239,7 @@ available. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
 The selected Node checks, source import and workspace receivers in Chromium
 and Qt, and the owner readback passed. A matched cold-routing experiment
 keeps the current solver after the variants increased latency on cases in
-Qt. Current progress is 42 of 69 closed microsteps.
+Qt. That increment brought the ledger to 42 of 69 closed microsteps.
 [Run receipt](evidence/routing_deadline_20261126.json) ·
 [Routing comparison](TESTS_AND_VALIDATION.md#cold-routing-variant-comparison)
 

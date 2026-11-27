@@ -6,6 +6,7 @@ import {
   distanceToSegment,
   expandRect,
   IDENTITY_TRANSFORM,
+  insidePolygon,
   rectPoints,
   transformPoint,
   unionRects,
@@ -23,6 +24,8 @@ import type {
 } from "./types.js";
 
 export type TextMeasurer = (text: string, fontSize: number) => Rect;
+export const UNKNOWN_DOUBLE_STEREO_LEGEND =
+  "Crossed double bonds have explicitly unknown E/Z stereochemistry.";
 export type Theme = "light" | "dark";
 export interface SceneOptions {
   readonly instanceId: string;
@@ -373,6 +376,11 @@ function bondPrimitives(
     points: [offset(first, amount), offset(second, amount)],
   });
   if (bond.style === "double") return [line(-2.5), line(2.5)];
+  if (bond.style === "crossed-double")
+    return [-2.5, 2.5].map((amount) => ({
+      kind: "line",
+      points: [offset(first, amount), offset(second, -amount)],
+    }));
   if (bond.style === "triple") return [line(-4), line(0), line(4)];
   if (bond.style === "solid-wedge")
     return [
@@ -517,8 +525,22 @@ export function buildMolecularScene(
     coordinated.every(
       (bond) => dativePrimitives(bond, points, labels) !== null,
     );
-  let arrowsFit = fitsDativeArrows(glyphs);
-  if (options.labelLayout === "fit" && (initialOverlaps > 0 || !arrowsFit)) {
+  const crossings = document.depiction.bonds.flatMap(({ style, atoms }) => {
+    if (style !== "crossed-double") return [];
+    const first = points.get(atoms[0])!,
+      second = points.get(atoms[1])!;
+    return [{ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }];
+  });
+  const showsCrossings = (labels: readonly SceneGlyph[]) =>
+    crossings.every((center) =>
+      labels.every(
+        ({ mask }) => !insidePolygon(center, rectPoints(expandRect(mask, 2))),
+      ),
+    );
+  const showsBondMarks = (labels: readonly SceneGlyph[]) =>
+    fitsDativeArrows(labels) && showsCrossings(labels);
+  let marksVisible = showsBondMarks(glyphs);
+  if (options.labelLayout === "fit" && (initialOverlaps > 0 || !marksVisible)) {
     const candidates = new Set([
       requestedSize,
       ...[0.85, 0.7, 0.55].map((ratio) => Math.max(10, requestedSize * ratio)),
@@ -528,21 +550,23 @@ export function buildMolecularScene(
       const measured = measureLabels(candidate, true);
       const overlaps = countLabelOverlaps(measured);
       if (
-        (!arrowsFit || overlaps < remainingOverlaps) &&
-        fitsDativeArrows(measured)
+        (!marksVisible || overlaps < remainingOverlaps) &&
+        showsBondMarks(measured)
       ) {
-        arrowsFit = true;
+        marksVisible = true;
         size = candidate;
         glyphs = measured;
         remainingOverlaps = overlaps;
       }
-      if (arrowsFit && remainingOverlaps === 0) break;
+      if (marksVisible && remainingOverlaps === 0) break;
     }
   }
-  if (!arrowsFit)
+  if (!marksVisible)
     throw new SketcherError(
       "unsupported-feature",
-      "The dative arrow needs visible space between its atom labels.",
+      !showsCrossings(glyphs)
+        ? "The crossed double bond needs visible space between its atom labels."
+        : "The dative arrow needs visible space between its atom labels.",
     );
   const bonds = document.depiction.bonds.map((bond) => {
     return {
@@ -647,6 +671,10 @@ export function describeDativeBond(
   acceptor: string,
 ): string {
   return `dative bond ${id}, donor ${donor} to acceptor ${acceptor}`;
+}
+
+export function describeUnknownDoubleStereo(id: string): string {
+  return `double bond ${id}, explicitly unknown E/Z stereochemistry`;
 }
 
 /** Pick in viewport CSS pixels using the same glyph masks and bond primitives. */

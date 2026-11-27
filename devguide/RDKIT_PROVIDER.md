@@ -69,7 +69,7 @@ RDKit regenerates drawing coordinates for all three formats. Input coordinates
 remain in the original source. RDKit verifies the regenerated MOL through its
 native parser and compares isomeric SMILES before returning it. The admitted
 profile requires exact atom and bond bijections and refuses structure groups
-with extra depiction semantics, ambiguous stereochemistry, extra records and
+with extra depiction semantics, unsupported stereo declarations, extra records and
 unsupported features. The atom limit remains 256.
 
 The local example provides text and UTF-8 file input plus three download
@@ -114,6 +114,32 @@ coordination encodings and stereo classes remain outside this receiving.
 [Run receipt](evidence/dative_bonds_20261126.json) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/molsyssketcher/issues/41)
 
+### Explicitly unknown double-bond stereochemistry
+
+The strict RDKit route admits a MOL or single-record SDF double bond when RDKit
+reports potential double-bond stereochemistry with an explicit unknown
+declaration. The semantic bond retains `unknownDoubleStereo: true` at its exact
+mapped endpoints. The prepared drawing uses `crossed-double`. Unmarked stereo
+potential, unsupported atom stereo, structure groups and query chemistry receive
+an explicit refusal. The writer and native reread verify the same unknown bond
+endpoints independently of the ordinary isomeric SMILES comparison.
+
+An owner result for this profile sets `exports.smiles` to `null` and supplies a
+verified MOL. The view reports `unsupported-feature` for SMILES. The example
+offers MOL with an explanation, and the unchanged original is always available.
+A saved view retains the native declaration and its drawing. It carries no
+live owner-export payload. Existing complete owner results with SMILES and MOL
+keep their existing behavior.
+
+Controls cover V2000, V3000 and an SDF containing both an assigned and an unknown
+double bond. Regenerate the staged host matrix with `--stereo-interface` on
+`devtools.rdkit_adapter.import_controls` to include a native MolSysMT contact
+control. The positions are analytical and independent of the 2D drawing.
+`python -m devtools.check_owner_exports stereo-interface "$work/controls.json" "$work/chromium"`
+reads the complete figures, both saved views, owner MOL and nested geometry.
+Repeat the same readback for Qt.
+[Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |
@@ -149,7 +175,7 @@ native reference figures are in `tests/data/rdkit-prepared.json`.
 No private input or third-party implementation was incorporated.
 
 The initial route refuses dummy/query atoms, radicals, non-admitted bond types,
-non-tetrahedral atom stereo, unknown/unassigned potential stereo, generated or
+non-tetrahedral atom stereo, unsupported or unmarked potential stereo, generated or
 non-bijective drawing objects, names/CXSMILES and over-limit inputs. This is an
 explicit first-profile limitation, not a claim that RDKit cannot handle them.
 There is no silent chemical simplification to make an input drawable.

@@ -53,6 +53,18 @@ def _label(atom):
     return label
 
 
+def _unknown_double_bonds(molecule, Chem):
+    return {
+        bond.GetIdx()
+        for bond in molecule.GetBonds()
+        if bond.GetBondType() == Chem.BondType.DOUBLE
+        and (
+            bond.GetStereo() == Chem.BondStereo.STEREOANY
+            or bond.GetBondDir() == Chem.BondDir.EITHERDOUBLE
+        )
+    }
+
+
 def _admit_molecule(molecule, Chem):
     if not 0 < molecule.GetNumAtoms() <= MAX_ATOMS:
         raise UnsupportedFeatureError(reason="the admitted atom-count range")
@@ -80,11 +92,26 @@ def _admit_molecule(molecule, Chem):
             Chem.BondType.DATIVE,
         ):
             raise UnsupportedFeatureError(reason="the supplied bond type")
+    declared_unknown = _unknown_double_bonds(molecule, Chem)
+    potential_unknown = set()
     for stereo in Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True):
-        if stereo.specified != Chem.StereoSpecified.Specified:
-            raise UnsupportedFeatureError(reason="unassigned or unknown potential stereochemistry")
         if stereo.type not in (Chem.StereoType.Atom_Tetrahedral, Chem.StereoType.Bond_Double):
             raise UnsupportedFeatureError(reason="the supplied stereochemical class")
+        if stereo.specified == Chem.StereoSpecified.Specified:
+            continue
+        if (
+            stereo.type == Chem.StereoType.Bond_Double
+            and stereo.specified == Chem.StereoSpecified.Unknown
+            and stereo.centeredOn in declared_unknown
+        ):
+            potential_unknown.add(stereo.centeredOn)
+        else:
+            raise UnsupportedFeatureError(reason="stereochemistry without a supported declaration")
+    if declared_unknown != potential_unknown:
+        raise UnsupportedFeatureError(
+            reason="an unknown declaration outside potential double stereo"
+        )
+    return declared_unknown
 
 
 def _mapped_objects(interpreted, prepared):
@@ -215,7 +242,7 @@ def _prepare(request, original, *, include_svg):
         interpreted, parser = _read_molecule(original["format"], original["data"], Chem)
     if interpreted is None:
         raise MalformedInputError()
-    _admit_molecule(interpreted, Chem)
+    unknown_stereo = _admit_molecule(interpreted, Chem)
     canonical = Chem.MolToSmiles(interpreted, isomericSmiles=True)
     for atom in interpreted.GetAtoms():
         atom.SetIntProp(ATOM_ORIGIN, atom.GetIdx())
@@ -234,6 +261,9 @@ def _prepare(request, original, *, include_svg):
     Chem.SanitizeMol(verification_copy)
     if Chem.MolToSmiles(verification_copy, isomericSmiles=True) != canonical:
         raise PreparationError(stage="chemical interpretation preservation")
+    mapped_unknown = {bond_map[index] for index in unknown_stereo}
+    if _unknown_double_bonds(verification_copy, Chem) != mapped_unknown:
+        raise PreparationError(stage="unknown double-bond stereochemistry preservation")
     atom_ids = {i: f"atom:{i}" for i in atom_map}
     bond_ids = {i: f"bond:{i}" for i in bond_map}
     inverse_atoms = {display: semantic for semantic, display in atom_map.items()}
@@ -260,6 +290,7 @@ def _prepare(request, original, *, include_svg):
                 if bond.GetBondType() == Chem.BondType.DATIVE
                 else {}
             ),
+            **({"unknownDoubleStereo": True} if bond.GetIdx() in unknown_stereo else {}),
         }
         for bond in interpreted.GetBonds()
     ]
@@ -300,7 +331,9 @@ def _prepare(request, original, *, include_svg):
         ):
             raise PreparationError(stage="dative bond direction preservation")
         direction = bond.GetBondDir()
-        if direction in (Chem.BondDir.EITHERDOUBLE, Chem.BondDir.UNKNOWN):
+        if direction == Chem.BondDir.UNKNOWN or (
+            direction == Chem.BondDir.EITHERDOUBLE and semantic not in unknown_stereo
+        ):
             raise UnsupportedFeatureError(reason="unknown drawing-bond stereochemistry")
         entry = {
             "id": f"display-bond:{display}",
@@ -312,6 +345,10 @@ def _prepare(request, original, *, include_svg):
             if direction != Chem.BondDir.NONE:
                 raise UnsupportedFeatureError(reason="directional stereo on a dative bond")
             entry["from"] = display_atoms[bond.GetBeginAtomIdx()]
+        elif semantic in unknown_stereo:
+            if style != "double" or direction not in (Chem.BondDir.NONE, Chem.BondDir.EITHERDOUBLE):
+                raise PreparationError(stage="crossed double-bond drawing preservation")
+            entry["style"] = "crossed-double"
         elif direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
             entry.update(
                 style="solid-wedge" if direction == Chem.BondDir.BEGINWEDGE else "hashed-wedge",
@@ -320,7 +357,7 @@ def _prepare(request, original, *, include_svg):
         depiction_bonds.append(entry)
 
     references = {
-        "isomericSmiles": canonical,
+        "isomericSmiles": None if unknown_stereo else canonical,
         "molBlock": Chem.MolToMolBlock(verification_copy, kekulize=True),
     }
     if include_svg:
@@ -334,6 +371,18 @@ def _prepare(request, original, *, include_svg):
             exported = Chem.MolFromMolBlock(references["molBlock"], **BLOCK_OPTIONS)
         if exported is None or Chem.MolToSmiles(exported, isomericSmiles=True) != canonical:
             raise PreparationError(stage="owner MOL export verification")
+
+        # The writer can change bond traversal. The atom axis binds each unknown declaration.
+        def endpoints(molecule, indices):
+            return {
+                frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
+                for bond in (molecule.GetBondWithIdx(index) for index in indices)
+            }
+
+        if endpoints(exported, _unknown_double_bonds(exported, Chem)) != endpoints(
+            verification_copy, mapped_unknown
+        ):
+            raise PreparationError(stage="owner MOL export of unknown double-bond stereochemistry")
     document = {
         "schemaVersion": 1,
         "kind": "prepared-molecule",

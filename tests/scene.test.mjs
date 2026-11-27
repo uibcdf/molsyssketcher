@@ -104,6 +104,29 @@ test("crowded dative endpoints refuse to publish an arrow hidden by label masks"
   );
 });
 
+test("crossed double stereo uses two intersecting strokes and refuses a masked crossing", () => {
+  const input = molecule();
+  input.bonds[0].unknownDoubleStereo = true;
+  input.depiction.bonds[0].style = "crossed-double";
+  const first = buildMolecularScene(input, measure, options);
+  const [a, b] = first.bonds[0].primitives;
+  assert.equal(a.kind, b.kind);
+  assert.notEqual(a.points[0].y, b.points[0].y);
+  assert.equal(a.points[0].y, b.points[1].y);
+  const center = { x: (a.points[0].x + a.points[1].x) / 2, y: 0 };
+  assert.equal(hitTestMolecularScene(first, center).semanticId, "bond-co");
+  input.depiction.bonds[0].atoms.reverse();
+  const reversed = buildMolecularScene(input, measure, options);
+  assert.deepEqual(
+    reversed.bonds[0].primitives.map(({ points }) => [...points].reverse()),
+    [a, b].map(({ points }) => points),
+  );
+  input.depiction.atoms[1].label = "long label masking the crossing";
+  assert.throws(() => buildMolecularScene(input, measure, options), {
+    code: "unsupported-feature",
+  });
+});
+
 test("opt-in label fitting makes room for a dative arrow without moving its atoms", () => {
   const input = molecule();
   input.bonds[0].dativeFrom = "carbon";
