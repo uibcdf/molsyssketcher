@@ -37,8 +37,10 @@ async function open(input) {
     const mount = (kind) =>
       host.querySelector(`[data-workspace-panel="${kind}"]`);
     inspectors = [
-      createMolecularInspector(mount("molecular"), molecular),
-      createInteractionInspector(mount("interaction"), interaction),
+      createMolecularInspector(mount("molecular"), molecular, { search: true }),
+      createInteractionInspector(mount("interaction"), interaction, {
+        search: true,
+      }),
     ];
     for (const id of ["save", "molecular-svg", "interaction-svg"])
       element(id).disabled = false;

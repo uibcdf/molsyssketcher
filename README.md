@@ -114,6 +114,8 @@ The built module exports `createMolecularInspector(container, view)` and
 `createInteractionInspector(container, view)`. Mount either beside its view
 to inspect and select drawing targets with a native HTML list and buttons.
 Both inspectors follow the accepted scene and share the view's selection.
+Pass `{ search: true }` to filter the inspector list by target labels and
+source identities. The workspace example enables search in both panels.
 Call the inspector's `dispose()` when removing its host controls.
 [Keyboard and accessibility receiving](devguide/TESTS_AND_VALIDATION.md#html-view-inspectors)
 

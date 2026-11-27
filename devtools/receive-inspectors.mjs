@@ -419,6 +419,51 @@ async function receive({ page, check, receipt }, send) {
     }),
   );
   check(
+    "search_follows_native_visibility_and_never_revives_a_retired_role",
+    await page.evaluate(async () => {
+      const { createInteractionInspector } = await import(
+        "./assets/share/molsyssketcher/dist/index.js"
+      );
+      const { interaction } = openFragments;
+      const mount = document.createElement("div");
+      document.body.append(mount);
+      const inspector = createInteractionInspector(mount, interaction, {
+        search: true,
+      });
+      try {
+        const query = mount.querySelector('input[type="search"]');
+        const list = mount.querySelector("select");
+        const first = interaction.state.accepted.scene;
+        const original = first.incidences[0];
+        query.value = `occurrence ${original.member.occurrenceIndex} participant ${original.member.participantIndex}`;
+        query.dispatchEvent(new Event("input"));
+        const before = [...list.options].some(
+          (option) => option.value === original.id,
+        );
+        interaction.setFilter({ occurrenceIndices: [] }, first.generation);
+        await Promise.resolve();
+        const filtered = interaction.state.accepted.scene;
+        const absent =
+          list.disabled &&
+          ![...list.options].some((option) => option.value === original.id);
+        interaction.setFilter({ occurrenceIndices: null }, filtered.generation);
+        await Promise.resolve();
+        const current = interaction.state.accepted.scene.incidences[0];
+        return (
+          before &&
+          absent &&
+          current.id !== original.id &&
+          current.member.occurrenceIndex === original.member.occurrenceIndex &&
+          [...list.options].some((option) => option.value === current.id) &&
+          ![...list.options].some((option) => option.value === original.id)
+        );
+      } finally {
+        inspector.dispose();
+        mount.remove();
+      }
+    }),
+  );
+  check(
     "retirement_clears_controls_and_leaves_the_other_view_untouched",
     await page.evaluate(async () => {
       const { interaction, molecular } = openFragments;
@@ -440,6 +485,72 @@ async function receive({ page, check, receipt }, send) {
         !fieldset.querySelector("option") &&
         fieldset.textContent.includes("retired") &&
         molecular.state.accepted === oldMolecule
+      );
+    }),
+  );
+  await page.evaluate(async () => {
+    const { createMolecularInspector } = await import(
+      "./assets/share/molsyssketcher/dist/index.js"
+    );
+    const mount = document.createElement("div");
+    mount.id = "search-inspector-control";
+    document.body.append(mount);
+    const inspector = createMolecularInspector(mount, openFragments.molecular, {
+      search: true,
+    });
+    const input = mount.querySelector('input[type="search"]');
+    input.focus();
+    window.searchInspectorControl = { mount, inspector, input };
+  });
+  await send("Input.insertText", { text: "lYs A39 C" });
+  check(
+    "native_covalent_source_label_finds_the_exact_retained_atom",
+    await page.evaluate(() => {
+      const { mount } = searchInspectorControl;
+      const picker = mount.querySelector("select");
+      return (
+        picker.options.length === 1 &&
+        picker.value === "atom:295" &&
+        mount.querySelector("label + p").getAttribute("aria-live") ===
+          "polite" &&
+        !document.querySelector("#molecular-inspector input")
+      );
+    }),
+  );
+  await tab();
+  await tab();
+  await space();
+  check(
+    "trusted_tab_and_space_select_the_search_result_through_the_existing_view",
+    await page.evaluate(() => {
+      const { mount } = searchInspectorControl;
+      return (
+        openFragments.molecular.state.selection?.semanticId === "295" &&
+        mount
+          .querySelector("[role=status]")
+          .textContent.includes("LYS A39 C") &&
+        document.activeElement === mount.querySelector("button")
+      );
+    }),
+  );
+  check(
+    "disposing_an_opt_in_search_detaches_its_handlers_and_preserves_other_controls",
+    await page.evaluate(() => {
+      const { input, inspector, mount } = searchInspectorControl;
+      const before = openFragments.molecular.state.selection;
+      const picker = mount.querySelector("select");
+      const option = picker.options[0];
+      inspector.dispose();
+      input.value = "no match after disposal";
+      input.dispatchEvent(new CompositionEvent("compositionend"));
+      delete window.searchInspectorControl;
+      mount.remove();
+      return (
+        !input.isConnected &&
+        !input.oninput &&
+        picker.options[0] === option &&
+        openFragments.molecular.state.selection === before &&
+        !!document.querySelector("#molecular-inspector select")
       );
     }),
   );

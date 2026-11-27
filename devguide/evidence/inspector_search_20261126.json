@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-26",
+  "scope": "Optional search in native HTML inspectors for the two exploration views.",
+  "baseCommit": "7a98ab3f47994bfaa1db57fed9f1d08b0f10bfd3",
+  "sourceSha256": {
+    "devtools/receive-inspectors.mjs": "fc68482c7ada4f183d3b76f0f69063c2a7a9d556f2a7774a0b246284ecde9458",
+    "devtools/receive-workspace.mjs": "01f0223aa9c65f98f8f3b1bbb0668fc79be672af3c879ae86f43814a46f53cce",
+    "examples/workspace.html": "e4a85a7717b5ba5dc0f12f28a1080161a71d04e469ba5b7b730cf035aba84d4b",
+    "examples/workspace.mjs": "fc02f4251d1f8b85b75cf0df9957e13704f4eb6e504bbb9e5f7860d06f7c2516",
+    "src/index.ts": "07fbf4f739163e00e7a989e4ddb93c12f6b4619d168b6be640bdfe77a0322716",
+    "src/inspectors.ts": "32314c60d7e615de6ff4ba11753627440490ef7fc0e31092867494438a100dce"
+  },
+  "inputsSha256": {
+    "workspace/samples.json": "3e996342347cfb8490ac1197d7e982acca8b060ecae294bef5a589e60304b844",
+    "open-fragments/inputs.json": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca"
+  },
+  "environment": {
+    "conda": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "packageLockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+  },
+  "controls": {
+    "selectedPublicModuleNodeChecks": 30,
+    "workspace": [
+      {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "7935149e82e74d1e5a0cd77e235925c8cad25288e7a6eeff273530b20d8fd66f",
+        "passed": 26,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 4645,
+          "sampledPeakProcessFamilyRssKiB": 1310020,
+          "sampledPeakAccountedMemoryKiB": 610405,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 13,
+          "sampledPeakScratchBytes": 3137718
+        }
+      },
+      {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "8f08f3e58617ad3e7468d156da00ff28f6c5fe24",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "7935149e82e74d1e5a0cd77e235925c8cad25288e7a6eeff273530b20d8fd66f",
+        "passed": 32,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11684,
+          "sampledPeakProcessFamilyRssKiB": 1226616,
+          "sampledPeakAccountedMemoryKiB": 931151,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 2649842
+        }
+      }
+    ],
+    "inspectors": [
+      {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "493812705590fa3bcb893e5475d778a76349e7d346bc63af214172bd6c8c352b",
+        "passed": 31,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 2953,
+          "sampledPeakProcessFamilyRssKiB": 1158380,
+          "sampledPeakAccountedMemoryKiB": 518756,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 12,
+          "sampledPeakScratchBytes": 3122547
+        }
+      },
+      {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "8f08f3e58617ad3e7468d156da00ff28f6c5fe24",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "493812705590fa3bcb893e5475d778a76349e7d346bc63af214172bd6c8c352b",
+        "passed": 37,
+        "resources": {
+          "exitCode": 0,
+          "monitorStop": null,
+          "elapsedMs": 11153,
+          "sampledPeakProcessFamilyRssKiB": 1090616,
+          "sampledPeakAccountedMemoryKiB": 791678,
+          "maxProcessesUsingRssFallback": 0,
+          "sampledPeakProcesses": 7,
+          "sampledPeakScratchBytes": 2656239
+        }
+      }
+    ],
+    "exactWorkspaceAndFigureReadback": 2,
+    "offlineIsolatedNpmCi": "passed",
+    "buildTypesVersionAndTouchedFormatting": "passed"
+  },
+  "resources": {
+    "sitePolicySha256": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+    "hostCpuAffinity": [
+      8,
+      9
+    ],
+    "nativeThreads": 1,
+    "hostRunMode": "serial",
+    "monitoredMemoryKiB": 1258291,
+    "hostScratchBytes": 134217728,
+    "closeoutScratchBytes": 157286400,
+    "buildAndStage": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 7763,
+      "sampledPeakProcessFamilyRssKiB": 490348,
+      "sampledPeakAccountedMemoryKiB": 397259,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 688957
+    },
+    "closeout": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8936,
+      "sampledPeakProcessFamilyRssKiB": 430424,
+      "sampledPeakAccountedMemoryKiB": 365442,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 4,
+      "sampledPeakScratchBytes": 113326817
+    },
+    "hostWallSeconds": {
+      "chromium": 55,
+      "qt": 65
+    },
+    "protection": "CPU affinity and monitored process family on the scoped direct route"
+  },
+  "independentComplexProbe": {
+    "control": "Checksum-bound prepared BindingMT 1IEP STI and receptor, native source axes, frame 0",
+    "molsysmtVersion": "0.23.0+1045.gbe9aadc06",
+    "operation": "get_pi_pi_interactions using centroid_angle_offset/least_squares",
+    "disposition": "StructuralInconsistencyError because every atom requires an explicit is_aromatic flag",
+    "ownerReport": "https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12069",
+    "resources": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3147,
+      "sampledPeakProcessFamilyRssKiB": 269448,
+      "sampledPeakAccountedMemoryKiB": 258080,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 1792678
+    }
+  },
+  "pending": [
+    "Spoken screen-reader and researcher receiving",
+    "Owner-declared chemistry for wider complex profiles",
+    "Full validation in an operator-confirmed Ixtlilton window"
+  ],
+  "ledger": {
+    "done": 43,
+    "partial": 17,
+    "todo": 9
+  }
+}

@@ -45,7 +45,7 @@ export {
   createMolecularInspector,
   createInteractionInspector,
 } from "./inspectors.js";
-export type { ViewInspector } from "./inspectors.js";
+export type { ViewInspector, ViewInspectorOptions } from "./inspectors.js";
 export {
   SketcherWorkspace,
   createSketcherWorkspace,

@@ -36,6 +36,28 @@ async function receive({ page, check, output }, send) {
         clickCount: 1,
       });
   }
+  async function search(panel, text) {
+    await click(`[data-workspace-panel=${panel}] input[type=search]`);
+    for (const type of ["keyDown", "keyUp"])
+      await send("Input.dispatchKeyEvent", {
+        type,
+        key: "a",
+        code: "KeyA",
+        modifiers: 2,
+        windowsVirtualKeyCode: 65,
+        nativeVirtualKeyCode: 65,
+      });
+    if (text) await send("Input.insertText", { text });
+    else
+      for (const type of ["keyDown", "keyUp"])
+        await send("Input.dispatchKeyEvent", {
+          type,
+          key: "Backspace",
+          code: "Backspace",
+          windowsVirtualKeyCode: 8,
+          nativeVirtualKeyCode: 8,
+        });
+  }
   async function openFile(name, text) {
     const path = resolve(output, name);
     writeFileSync(path, text);
@@ -89,6 +111,112 @@ async function receive({ page, check, output }, send) {
         row.measurements.every(({ value, unit }) =>
           name.includes(`${value} ${unit}`),
         )
+      );
+    }),
+  );
+  const searchSamples = await page.evaluate(() => {
+    const { workspace } = workspaceExample;
+    const { molecular, interaction } = workspace.views;
+    const { incidences } = interaction.state.accepted.scene;
+    const { id, member } = incidences[0];
+    const atom = member.atoms[0];
+    const molecularScene = molecular.state.accepted.scene;
+    const display = molecularScene.atoms[0].displayId;
+    const panel = (kind) =>
+      document.querySelector(`[data-workspace-panel=${kind}]`);
+    const sizes = ["molecular", "interaction"].map(
+      (name) => panel(name).querySelector("select").options.length,
+    );
+    window.workspaceSearchControl = {
+      interaction: interaction.state.accepted,
+      molecular: molecular.state.accepted,
+      selected: interaction.state.selection,
+      snapshot: JSON.stringify(workspace.exportSnapshot()),
+      sizes,
+    };
+    return {
+      interaction:
+        `${member.role.replaceAll("_", " ")} SOURCE ${atom.sourceIndex}`.toUpperCase(),
+      molecular: display.toUpperCase(),
+      interactionKey: id,
+      molecularKey: `atom:${molecularScene.atoms[0].semanticId}`,
+    };
+  });
+  await search("interaction", searchSamples.interaction);
+  check(
+    "trusted_search_matches_exact_native_role_and_source_axis",
+    await page.evaluate((key) => {
+      const panel = document.querySelector(
+        "[data-workspace-panel=interaction]",
+      );
+      const picker = panel.querySelector("select");
+      const count = picker.options.length;
+      return (
+        count > 0 &&
+        count < workspaceSearchControl.sizes[1] &&
+        [...picker.options].some((option) => option.value === key) &&
+        panel.querySelector("[data-inspector-matches]").textContent ===
+          `${count} of ${workspaceSearchControl.sizes[1]} targets shown.` &&
+        workspaceExample.workspace.views.interaction.state.selection ===
+          workspaceSearchControl.selected
+      );
+    }, searchSamples.interactionKey),
+  );
+  await search("molecular", searchSamples.molecular);
+  check(
+    "molecular_display_identity_search_is_independent_of_native_role_search",
+    await page.evaluate(({ molecularKey, interaction }) => {
+      const diagram = document.querySelector(
+        "[data-workspace-panel=interaction]",
+      );
+      const molecule = document.querySelector(
+        "[data-workspace-panel=molecular]",
+      );
+      const picker = molecule.querySelector("select");
+      return (
+        picker.options.length < workspaceSearchControl.sizes[0] &&
+        [...picker.options].some((option) => option.value === molecularKey) &&
+        diagram.querySelector('input[type="search"]').value === interaction &&
+        !workspaceExample.workspace.views.molecular.state.selection
+      );
+    }, searchSamples),
+  );
+  await search("interaction", "no-such-native-participant");
+  check(
+    "no_match_disables_new_selection_and_preserves_accepted_native_observation",
+    await page.evaluate(() => {
+      const panel = document.querySelector(
+        "[data-workspace-panel=interaction]",
+      );
+      const { selected, interaction, molecular, snapshot } =
+        workspaceSearchControl;
+      const { workspace } = workspaceExample;
+      return (
+        panel.querySelector("select").disabled &&
+        panel.querySelector("button").disabled &&
+        panel.textContent.includes("No targets match this search.") &&
+        workspace.views.interaction.state.selection === selected &&
+        workspace.views.interaction.state.accepted === interaction &&
+        workspace.views.molecular.state.accepted === molecular &&
+        JSON.stringify(workspace.exportSnapshot()) === snapshot
+      );
+    }),
+  );
+  await search("interaction", "");
+  await search("molecular", "");
+  check(
+    "clearing_search_restores_the_full_lists_and_the_previous_selected_target",
+    await page.evaluate(() => {
+      const { sizes, selected } = workspaceSearchControl;
+      const lists = [
+        ...document.querySelectorAll("[data-workspace-panel] select"),
+      ];
+      delete window.workspaceSearchControl;
+      return (
+        lists.every((list, index) => list.options.length === sizes[index]) &&
+        lists[1].value === selected.visualId &&
+        !lists[0].disabled &&
+        !lists[1].disabled
       );
     }),
   );

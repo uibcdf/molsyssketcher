@@ -206,6 +206,25 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Searchable inspectors — 2026-11-26
+
+The workspace enables the optional search field in both HTML inspectors.
+Queries narrow the available targets and preserve the accepted selections and
+the native filter. Host checks receive typed molecular and native role queries,
+including a source-mapped covalent continuation. Search follows the current
+scene and cannot revive a retired role. The workspace and figure readback
+retain the same scientific records. Spoken accessibility and researcher
+receiving keep P5.1 partial.
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) ·
+[Run receipt](evidence/inspector_search_20261126.json)
+
+The same exact prepared 1IEP pair was also tried with MolSysMT's native
+least-squares pi-pi profile. MolSysMT refused because the supplied source
+lacks explicit atom aromaticity flags. The refusal leaves the qualified
+Baker–Hubbard journey and its separate source premise intact. The broader
+classified complex profile still awaits owner-declared chemistry.
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+
 ## Native participant inventory and explicit unknown stereo — 2026-11-26
 
 I1.3 receives eleven regenerated analytical diagrams in Chromium and Sabueso

@@ -47,9 +47,14 @@
     fieldset {
       min-inline-size: 0;
     }
-    fieldset select {
+    fieldset select,
+    fieldset input[type="search"] {
       display: block;
       max-inline-size: 100%;
+    }
+    [data-inspector-matches] {
+      margin-block: 4px 8px;
+      font-size: 0.875em;
     }
     @media (max-width: 740px) {
       [data-molsyssketcher-workspace] {

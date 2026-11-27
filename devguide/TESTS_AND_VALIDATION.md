@@ -61,6 +61,29 @@ region. The list retains its DOM identity through selection or layer changes
 and rebuilds against the next accepted scene generation. Call `dispose()`
 to remove the owned fieldset and end its subscription.
 
+### Searching the inspector list
+
+Pass `{ search: true }` as the third argument to either factory. The optional
+native search field matches all entered terms, ignoring case and repeated
+whitespace. It searches target labels, mapped molecular display IDs and bond
+endpoints, declared covalent continuation labels and source IDs, and visible
+native role names, atom IDs and source indices. The result count uses a polite
+live region. A zero-match query disables the list and Select target action.
+Clearing the query restores the full list and the current selection when it is
+an inspectable target. Search remains local to its inspector. It preserves the
+accepted diagram, scientific filter, native record and current selection. The
+default factory path retains its established keyboard order.
+
+The workspace example enables search in both panels. The receiver types actual
+queries through Chromium and Sabueso Qt. The open-fragment selector also
+finds the retained atom by its declared `LYS A39 C` continuation, applies
+selection with Tab and Space, and verifies that a real diagram filter retires
+old roles even with a matching search. The saved workspace and complete figures
+remain reproducible with their original scientific records. Spoken screen-reader
+review remains open. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+### Native accessibility receiving
+
 Molecular targets use the accepted semantic and depiction correspondence.
 Interaction targets use the visible observation cards, complete role
 incidences, groups and parent summaries. Nested SVG molecular picks also update

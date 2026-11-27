@@ -10,9 +10,15 @@ export interface ViewInspector {
   dispose(): void;
 }
 
+export interface ViewInspectorOptions {
+  /** Add a search field that filters the inspector's native list. */
+  readonly search?: boolean;
+}
+
 interface Target {
   readonly key: string;
   readonly label: string;
+  readonly searchText?: string;
   describe(): string;
   select(generation: number): void;
 }
@@ -41,6 +47,7 @@ interface InspectorSource {
 function mountInspector(
   container: HTMLElement,
   title: string,
+  searchable: boolean,
   source: InspectorSource,
 ): ViewInspector {
   if (!container?.isConnected || !container.ownerDocument)
@@ -68,11 +75,29 @@ function mountInspector(
   const status = doc.createElement("p");
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
-  fieldset.append(legend, scope, label, detail, select, " ", clear, status);
+  fieldset.append(legend, scope);
+  const search = searchable ? doc.createElement("input") : null;
+  const matches = search ? doc.createElement("p") : null;
+  if (search && matches) {
+    search.type = "search";
+    search.maxLength = 128;
+    search.autocomplete = "off";
+    const searchLabel = doc.createElement("label");
+    searchLabel.append("Search targets ", search);
+    matches.setAttribute("aria-live", "polite");
+    matches.setAttribute("aria-atomic", "true");
+    matches.setAttribute("data-inspector-matches", "");
+    fieldset.append(searchLabel, matches);
+  }
+  fieldset.append(label, detail, select, " ", clear, status);
 
   let generation: number | null | undefined;
   let selectionKey: string | null | undefined;
-  const targets = new Map<string, Target>();
+  let query = "";
+  let groups: readonly TargetGroup[] = [];
+  const indexedText = new Map<string, string>();
+  const visibleTargets = new Map<string, Target>();
+  const normalize = (value: string) => value.normalize("NFKC").toLowerCase();
   function showText(element: HTMLElement, text: string): void {
     if (element.textContent !== text) element.textContent = text;
   }
@@ -80,36 +105,68 @@ function mountInspector(
   function refresh(): void {
     const current = source.read();
     const changed = generation !== current.generation;
+    const key = current.selection?.key;
+    const nextQuery = (search ? normalize(search.value.slice(0, 128)) : "")
+      .trim()
+      .replace(/\s+/g, " ");
     if (changed) {
       generation = current.generation;
-      targets.clear();
-      const groups = [];
-      for (const group of source.groups()) {
-        if (!group.targets.length) continue;
+      groups = source.groups();
+      indexedText.clear();
+      if (search)
+        for (const { label, targets } of groups)
+          for (const target of targets)
+            indexedText.set(
+              target.key,
+              normalize(`${label} ${target.label} ${target.searchText ?? ""}`),
+            );
+    }
+    if (changed || query !== nextQuery) {
+      const previous = changed ? "" : picker.value;
+      query = nextQuery;
+      const terms = query ? query.split(" ") : [];
+      visibleTargets.clear();
+      const rendered = [];
+      for (const group of groups) {
         const options = doc.createElement("optgroup");
         options.label = group.label;
         for (const target of group.targets) {
-          targets.set(target.key, target);
+          if (
+            !terms.every((term) => indexedText.get(target.key)!.includes(term))
+          )
+            continue;
+          visibleTargets.set(target.key, target);
           const option = doc.createElement("option");
           option.value = target.key;
           option.textContent = target.label;
           options.append(option);
         }
-        groups.push(options);
+        if (options.childElementCount) rendered.push(options);
       }
-      picker.replaceChildren(...groups);
-      picker.selectedIndex = targets.size ? 0 : -1;
+      picker.replaceChildren(...rendered);
+      if (key && visibleTargets.has(key)) picker.value = key;
+      else if (visibleTargets.has(previous)) picker.value = previous;
+      else picker.selectedIndex = visibleTargets.size ? 0 : -1;
     }
-    const key = current.selection?.key;
-    if (key && (changed || key !== selectionKey) && targets.has(key))
+    if (key && key !== selectionKey && visibleTargets.has(key))
       picker.value = key;
     selectionKey = key;
-    picker.disabled = select.disabled = !targets.size;
+    picker.disabled = select.disabled = !visibleTargets.size;
     clear.disabled = current.generation === null;
+    if (search && matches) {
+      search.disabled = !indexedText.size;
+      showText(
+        matches,
+        `${visibleTargets.size} of ${indexedText.size} targets shown.`,
+      );
+    }
     showText(scope, current.scope);
     showText(
       detail,
-      targets.get(picker.value)?.describe() ?? "No inspectable targets.",
+      visibleTargets.get(picker.value)?.describe() ??
+        (query && indexedText.size
+          ? "No targets match this search."
+          : "No inspectable targets."),
     );
     showText(
       status,
@@ -128,9 +185,15 @@ function mountInspector(
 
   let unsubscribe: (() => void) | null = source.subscribe(refresh);
   picker.onchange = refresh;
+  if (search) {
+    search.oninput = (event) => {
+      if (!(event as InputEvent).isComposing) refresh();
+    };
+    search.addEventListener("compositionend", refresh);
+  }
   select.onclick = () => {
     const current = currentGeneration();
-    if (current !== null) targets.get(picker.value)?.select(current);
+    if (current !== null) visibleTargets.get(picker.value)?.select(current);
   };
   clear.onclick = () => {
     const current = currentGeneration();
@@ -143,7 +206,13 @@ function mountInspector(
       unsubscribe?.();
       unsubscribe = null;
       picker.onchange = select.onclick = clear.onclick = null;
-      targets.clear();
+      if (search) {
+        search.oninput = null;
+        search.removeEventListener("compositionend", refresh);
+      }
+      groups = [];
+      indexedText.clear();
+      visibleTargets.clear();
       fieldset.remove();
     },
   };
@@ -158,8 +227,10 @@ const moleculeKey = ({
 export function createMolecularInspector(
   container: HTMLElement,
   view: MolecularSvgView,
+  options: ViewInspectorOptions = {},
 ): ViewInspector {
-  return mountInspector(container, "Molecular inspector", {
+  const searchable = options.search === true;
+  return mountInspector(container, "Molecular inspector", searchable, {
     read() {
       const { lifecycle, accepted, selection } = view.state;
       return {
@@ -182,10 +253,14 @@ export function createMolecularInspector(
       const elements = new Map(
         document.atoms.map(({ id, element }) => [id, element]),
       );
+      const continuation = searchable
+        ? document.depiction.covalentContinuations
+        : undefined;
       function target(
         kind: ScenePick["kind"],
         object: { semanticId: string; displayId: string },
         label: string,
+        searchText?: string,
       ): Target {
         const pick: ScenePick = {
           kind,
@@ -200,6 +275,7 @@ export function createMolecularInspector(
         return {
           key: moleculeKey(pick),
           label,
+          ...(searchText && { searchText }),
           describe: () => view.describeSelection(pick),
           select: (generation) =>
             view.setSelection(
@@ -211,13 +287,27 @@ export function createMolecularInspector(
       return [
         {
           label: "Atoms",
-          targets: scene.atoms.map((atom) =>
-            target(
+          targets: scene.atoms.map((atom) => {
+            const retained = continuation?.retainedAtoms.find(
+              ({ atomId }) => atomId === atom.semanticId,
+            );
+            const cuts = continuation?.cuts.filter(
+              ({ atomId }) => atomId === atom.semanticId,
+            );
+            return target(
               "atom",
               atom,
               `Atom ${atom.semanticId}, ${elements.get(atom.semanticId)}`,
-            ),
-          ),
+              searchable
+                ? [
+                    atom.displayId,
+                    retained?.sourceAtomId,
+                    retained?.sourceIndex,
+                    ...(cuts?.map(({ external }) => external.label) ?? []),
+                  ].join(" ")
+                : undefined,
+            );
+          }),
         },
         {
           label: "Bonds",
@@ -226,6 +316,11 @@ export function createMolecularInspector(
               "bond",
               bond,
               `Bond ${bond.semanticId}, ${bond.style.replace("-", " ")}`,
+              searchable
+                ? document.bonds
+                    .find(({ id }) => id === bond.semanticId)
+                    ?.atoms.join(" ")
+                : undefined,
             ),
           ),
         },
@@ -240,8 +335,10 @@ export function createMolecularInspector(
 export function createInteractionInspector(
   container: HTMLElement,
   view: InteractionSvgView,
+  options: ViewInspectorOptions = {},
 ): ViewInspector {
-  return mountInspector(container, "Interaction inspector", {
+  const searchable = options.search === true;
+  return mountInspector(container, "Interaction inspector", searchable, {
     read() {
       const { lifecycle, accepted, selection, atomLayers, historical } =
         view.state;
@@ -276,9 +373,14 @@ export function createInteractionInspector(
       const { accepted } = view.state;
       if (!accepted) return [];
       const { scene } = accepted;
-      const target = (id: string, label: string): Target => ({
+      const target = (
+        id: string,
+        label: string,
+        searchText?: string,
+      ): Target => ({
         key: id,
         label,
+        ...(searchText && { searchText }),
         describe: () =>
           describeInteractionTarget(
             scene,
@@ -300,6 +402,14 @@ export function createInteractionInspector(
             target(
               id,
               `${member.role.replaceAll("_", " ")}, occurrence ${member.occurrenceIndex}, participant ${member.participantIndex}`,
+              searchable
+                ? member.atoms
+                    .map(
+                      ({ parentIndex, atomId, sourceIndex }) =>
+                        `${scene.document.parents.find((parent) => parent.parentIndex === parentIndex)!.label} ${atomId} source ${sourceIndex}`,
+                    )
+                    .join(" ")
+                : undefined,
             ),
           ),
         },
@@ -309,9 +419,20 @@ export function createInteractionInspector(
         },
         {
           label: "Parent summaries",
-          targets: scene.fragments.flatMap(({ summary, title }) =>
+          targets: scene.fragments.flatMap(({ parentIndex, summary, title }) =>
             summary
-              ? [target(summary.id, `${title.text}, ${summary.title.text}`)]
+              ? [
+                  target(
+                    summary.id,
+                    `${title.text}, ${summary.title.text}`,
+                    searchable
+                      ? scene.document.page.correspondence.atoms
+                          .filter((atom) => atom.parentIndex === parentIndex)
+                          .map(({ atomId }) => atomId)
+                          .join(" ")
+                      : undefined,
+                  ),
+                ]
               : [],
           ),
         },
