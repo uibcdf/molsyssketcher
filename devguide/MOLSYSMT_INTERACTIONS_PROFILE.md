@@ -20,7 +20,7 @@ route is MolSysMT commit
 [`6deb0200`](https://github.com/uibcdf/molsysmt/commit/6deb0200cd7e384128eded46caaf751a57e65bc6),
 using its public `query(structure_indices=[...]).to_page(...)` API with schema
 `molsysmt.interactions.page@1`. The original ionic `minimum_distance`/`native`
-profile is now joined by exact pi-pi, Baker-Hubbard and one/two-water contracts
+profile is now joined by exact pi-pi, cation–π, Baker-Hubbard and one/two-water contracts
 listed in the [extended inventory](INTERACTION_TOPOLOGY_PROFILE.md#extended-native-source-inventory).
 Other method/profile/definition combinations refuse explicitly. No full
 occurrence-dictionary serialization or fallback calculation is used.
@@ -62,7 +62,8 @@ and `unevaluated`. A page remains partial when its offset is nonzero or its
 row count is below `total_count`, even if `next_offset` is null. A zero-limit
 page with observations elsewhere is not reported as an evaluated negative.
 
-This first route bounds local atom/structure axes to 4096 each, document parents
+The current route bounds the local atom axis to 8,192 and the structure axis
+to 4,096. It bounds document parents
 to eight, rows to 256, copied constituent memberships to 2048 per page and the
 serialized Python envelope to one million characters. TypeScript additionally
 uses the shared strict JSON snapshot bounds. Metadata/source axes are retained;

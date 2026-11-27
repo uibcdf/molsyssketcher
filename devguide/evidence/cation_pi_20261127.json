@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-27",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/48",
+  "scope": "Analytical compound cation and aromatic ring geometry with explicit formal charge",
+  "sourceProvider": "MolSysMT 0.23.0+1045.gbe9aadc06",
+  "corpusSha256": "6f4868e29f3dc98fa5524d5d1329aaa3617f4480eccf6ceefaa91fc2d4e00a50",
+  "cases": [
+    {
+      "id": "cation-pi-contact-ligand-centered",
+      "method": "molsysmt.interactions.cation_pi.get_cation_pi_interactions",
+      "definition": "molsysmt.cation_pi.centroid_angle_offset.least_squares@1",
+      "frame": [
+        0
+      ],
+      "total": 1,
+      "roles": [
+        "cation",
+        "ring"
+      ],
+      "roleBoundaries": [
+        0,
+        4,
+        10
+      ],
+      "sourceAtoms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "values": {
+        "distance": [
+          0.36400549446402586
+        ],
+        "normal_angle": [
+          0.2782996590051114
+        ],
+        "offset": [
+          0.1
+        ],
+        "height": [
+          0.35
+        ],
+        "ring_rms_deviation": [
+          0.0
+        ],
+        "ring_max_deviation": [
+          0.0
+        ],
+        "cation_charge": [
+          1.0
+        ]
+      },
+      "units": {
+        "distance": "nm",
+        "normal_angle": "radians",
+        "offset": "nm",
+        "height": "nm",
+        "ring_rms_deviation": "nm",
+        "ring_max_deviation": "nm",
+        "cation_charge": "e"
+      }
+    },
+    {
+      "id": "cation-pi-contact-interface-centered",
+      "method": "molsysmt.interactions.cation_pi.get_cation_pi_interactions",
+      "definition": "molsysmt.cation_pi.centroid_angle_offset.least_squares@1",
+      "frame": [
+        0
+      ],
+      "total": 1,
+      "roles": [
+        "cation",
+        "ring"
+      ],
+      "roleBoundaries": [
+        0,
+        4,
+        10
+      ],
+      "sourceAtoms": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "values": {
+        "distance": [
+          0.36400549446402586
+        ],
+        "normal_angle": [
+          0.2782996590051114
+        ],
+        "offset": [
+          0.1
+        ],
+        "height": [
+          0.35
+        ],
+        "ring_rms_deviation": [
+          0.0
+        ],
+        "ring_max_deviation": [
+          0.0
+        ],
+        "cation_charge": [
+          1.0
+        ]
+      },
+      "units": {
+        "distance": "nm",
+        "normal_angle": "radians",
+        "offset": "nm",
+        "height": "nm",
+        "ring_rms_deviation": "nm",
+        "ring_max_deviation": "nm",
+        "cation_charge": "e"
+      }
+    },
+    {
+      "id": "cation-pi-empty-interface-centered",
+      "method": "molsysmt.interactions.cation_pi.get_cation_pi_interactions",
+      "definition": "molsysmt.cation_pi.centroid_angle_offset.least_squares@1",
+      "frame": [
+        1
+      ],
+      "total": 0,
+      "roles": [],
+      "roleBoundaries": [
+        0
+      ],
+      "sourceAtoms": [],
+      "values": {
+        "distance": [],
+        "normal_angle": [],
+        "offset": [],
+        "height": [],
+        "ring_rms_deviation": [],
+        "ring_max_deviation": [],
+        "cation_charge": []
+      },
+      "units": {
+        "distance": "nm",
+        "normal_angle": "radians",
+        "offset": "nm",
+        "height": "nm",
+        "ring_rms_deviation": "nm",
+        "ring_max_deviation": "nm",
+        "cation_charge": "e"
+      }
+    }
+  ],
+  "selectedChecks": {
+    "nativeTypescript": 22,
+    "nativePytestReceptor": 21,
+    "geometryTolerance": 1e-12,
+    "hosts": {
+      "chromium": {
+        "runtime": "158.0.8127.36",
+        "checks": 42,
+        "manifestSha256": "65e581b155421591415f39b1bbb7a160ee71cdb3e8e2832f9713811cf4101c15",
+        "galleryReadback": {
+          "cases": 14,
+          "observations": 14,
+          "roles": 55,
+          "translatedRoles": 8,
+          "nativeChemicalDrawings": 36
+        },
+        "exportsSha256": "0ecf9a37d29d86477e67ea0cd512c10e64927ddfa24906785ae68771f7882c76"
+      },
+      "qt": {
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "checks": 48,
+        "manifestSha256": "65e581b155421591415f39b1bbb7a160ee71cdb3e8e2832f9713811cf4101c15",
+        "galleryReadback": {
+          "cases": 14,
+          "observations": 14,
+          "roles": 55,
+          "translatedRoles": 8,
+          "nativeChemicalDrawings": 36
+        },
+        "exportsSha256": "d0b66a184703d4d654e10c33f71ee6550906e980ec279a800ed517ad254e4a39",
+        "hostRevision": "7d83df5d3b59b1d0648d69f845c27592202b3101",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "processesTerminated": true
+      }
+    }
+  },
+  "realReferenceProbe": {
+    "inputSha256": "23f9d2c9c0cf04463bc00f21fe2eaafaebe39a23495b6d57c9ac17c88c4e51d6",
+    "issue": "https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12114",
+    "result": "StructuralInconsistencyError: Every atom requires an explicit formal charge.",
+    "resources": {
+      "exitCode": 3,
+      "monitorStop": null,
+      "elapsedMs": 2563,
+      "sampledPeakProcessFamilyRssKiB": 155176,
+      "sampledPeakAccountedMemoryKiB": 128674,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 3561452
+    }
+  },
+  "resources": {
+    "stage": {
+      "exitCode": 1,
+      "monitorStop": null,
+      "elapsedMs": 11392,
+      "sampledPeakProcessFamilyRssKiB": 476008,
+      "sampledPeakAccountedMemoryKiB": 381610,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 5,
+      "sampledPeakScratchBytes": 217769
+    },
+    "final-native": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 8716,
+      "sampledPeakProcessFamilyRssKiB": 275816,
+      "sampledPeakAccountedMemoryKiB": 244292,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 3,
+      "sampledPeakScratchBytes": 1186043
+    },
+    "chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3539,
+      "sampledPeakProcessFamilyRssKiB": 1240456,
+      "sampledPeakAccountedMemoryKiB": 756602,
+      "maxProcessesUsingRssFallback": 2,
+      "sampledPeakProcesses": 12,
+      "sampledPeakScratchBytes": 5477307
+    },
+    "native-chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1064,
+      "sampledPeakProcessFamilyRssKiB": 77312,
+      "sampledPeakAccountedMemoryKiB": 59308,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 5480490
+    },
+    "qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 12333,
+      "sampledPeakProcessFamilyRssKiB": 1148540,
+      "sampledPeakAccountedMemoryKiB": 859604,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 7,
+      "sampledPeakScratchBytes": 9166587
+    },
+    "native-qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1070,
+      "sampledPeakProcessFamilyRssKiB": 77156,
+      "sampledPeakAccountedMemoryKiB": 59089,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 9166844
+    }
+  }
+}

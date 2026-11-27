@@ -28,12 +28,17 @@ NAMES = [
     "two-water",
     "two-water-reverse",
     "two-water-periodic",
+    "cation-pi-contact",
+    "cation-pi-empty",
 ]
 
 
 @pytest.fixture(scope="module")
 def cases():
-    return {name: (analysis, request) for name, analysis, request in native_cases()}
+    return {
+        name: (analysis, request)
+        for name, analysis, request in native_cases(include_cation_pi=True)
+    }
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -52,6 +57,33 @@ def test_actual_native_profiles_cross_projection_with_original_method_units_and_
     assert page["participant_roles"] == list(expected["participant_roles"])
     assert page["participant_atoms"] == expected["participant_atoms"].tolist()
     assert page["measure_units"] == analysis.measure_units
+
+
+def test_compound_cation_pi_preserves_owner_geometry_charge_and_evaluated_empty(cases):
+    analysis, request = cases["cation-pi-contact"]
+    native = project_interactions(analysis, request)["native"]
+    page = native["page"]
+    assert page["total_count"] == 1 and page["participant_roles"] == ["cation", "ring"]
+    assert page["participant_atom_offsets"] == [0, 4, 10]
+    assert page["participant_atoms"] == list(range(10))
+    expected = {
+        "distance": np.hypot(0.10, 0.35),
+        "normal_angle": np.arctan2(0.10, 0.35),
+        "offset": 0.10,
+        "height": 0.35,
+        "ring_rms_deviation": 0,
+        "ring_max_deviation": 0,
+        "cation_charge": 1,
+    }
+    for field, value in expected.items():
+        np.testing.assert_allclose(page["measurements"][field], [value], rtol=0, atol=1e-12)
+    verify_quantity_records(page, native["quantityRecords"])
+    analysis, request = cases["cation-pi-empty"]
+    empty = project_interactions(analysis, request)["native"]
+    assert empty["page"]["evaluated_structure_indices"] == [1]
+    assert empty["page"]["total_count"] == 0
+    assert empty["evaluationScope"] == native["evaluationScope"]
+    verify_quantity_records(empty["page"], empty["quantityRecords"])
     verify_quantity_records(page, native["quantityRecords"])
 
 
@@ -111,13 +143,16 @@ def test_native_water_paths_have_exact_order_simultaneous_directed_legs_and_reta
 
 
 def test_new_profiles_use_public_sealed_quantity_contract_and_nondefault_host_units(cases):
+    unit_names = {"radians": "radian", "nm": "nanometer", "e": "elementary_charge"}
     with puw.context(standard_units=["angstrom", "degrees", "ps", "e"]):
         before = puw.configure.report()
         for analysis, request in cases.values():
             native = project_interactions(analysis, request)["native"]
             verify_quantity_records(native["page"], native["quantityRecords"])
             for name, record in native["quantityRecords"].items():
-                assert record["manifest"]["unit"] == ("radian" if "angle" in name else "nanometer")
+                assert (
+                    record["manifest"]["unit"] == unit_names[native["page"]["measure_units"][name]]
+                )
         after = puw.configure.report()
         assert before["standard_units"] == after["standard_units"]
         assert before["provenance"] == after["provenance"]

@@ -8,7 +8,7 @@ from pathlib import Path
 from devtools.rdkit_adapter import prepare_smiles
 
 from . import project_interactions
-from .participant_corpus import native_cases
+from .participant_corpus import CATION_PI_SMILES, native_cases
 
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/interaction-diagrams.json"
 
@@ -16,9 +16,12 @@ OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/interaction-diagrams.
 def _depictions(name, analysis, request):
     from rdkit import Chem
 
+    cation_pi = name.startswith("cation-pi-")
     smiles = (
         "c1ccccc1.c1ccccc1"
         if name.startswith("rings")
+        else CATION_PI_SMILES
+        if cation_pi
         else "N.N.O"
         if name == "hydrogen-bonds"
         else "N.O.C=O"
@@ -26,7 +29,7 @@ def _depictions(name, analysis, request):
         else "N.O.O.C=O"
     )
     original = Chem.MolFromSmiles(smiles)
-    if not name.startswith("rings"):
+    if not (name.startswith("rings") or cation_pi):
         original = Chem.AddHs(original)
     assert original.GetNumAtoms() == analysis.n_atoms
     for atom in original.GetAtoms():
@@ -39,6 +42,8 @@ def _depictions(name, analysis, request):
     labels = (
         ["Benzene A", "Benzene B"]
         if name.startswith("rings")
+        else ["Guanidinium", "Benzene"]
+        if cation_pi
         else ["Ammonia A", "Ammonia B", "Water"]
         if name == "hydrogen-bonds"
         else ["Ammonia", *[f"Water {i + 1}" for i in range(len(fragments) - 2)], "Formaldehyde"]
@@ -164,14 +169,14 @@ def _ionic_diagram(periodic):
     }
 
 
-def generate(*, include_ionic=False):
+def generate(*, include_ionic=False, include_cation_pi=False):
     cases = []
-    for name, analysis, request in native_cases():
+    for name, analysis, request in native_cases(include_cation_pi=include_cation_pi):
         request = copy.deepcopy(request)
         parents, references, smiles = _depictions(name, analysis, request)
         modes = (
             ["ligand-centered", "interface-centered"]
-            if name == "rings-parallel"
+            if name in ("rings-parallel", "cation-pi-contact")
             else ["interface-centered"]
         )
         for mode in modes:
@@ -250,9 +255,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--include-ionic", action="store_true")
+    parser.add_argument("--include-cation-pi", action="store_true")
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)
-    corpus = generate(include_ionic=options.include_ionic)
+    corpus = generate(
+        include_ionic=options.include_ionic, include_cation_pi=options.include_cation_pi
+    )
     options.output.write_text(json.dumps(corpus, allow_nan=False, indent=2) + "\n")
     print(
         f"Prepared {len(corpus['cases'])} native diagram controls with exact RDKit fragment maps."

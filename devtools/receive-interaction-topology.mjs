@@ -86,6 +86,36 @@ async function receive({ page, check }, send) {
         }),
       );
     }
+    if (id.startsWith("cation-pi-contact-")) {
+      await press("ArrowRight", "ArrowRight", 39);
+      await press("Enter", "Enter", 13);
+      check(
+        `trusted_aromatic_ring_and_cation_pi_symbol_${id}`,
+        await page.evaluate(() => {
+          const { view } = interactionExample;
+          const selected = view.state.selection;
+          const [observation] = view.inspect().observations;
+          const charge = observation.measurements.find(
+            ({ field }) => field === "cation_charge",
+          );
+          return (
+            selected?.member?.role === "ring" &&
+            selected.member.atoms
+              .map(({ sourceIndex }) => sourceIndex)
+              .join() === "4,5,6,7,8,9" &&
+            observation.participants[0].atoms
+              .map(({ sourceIndex }) => sourceIndex)
+              .join() === "0,1,2,3" &&
+            charge?.value === 1 &&
+            charge.unit === "e" &&
+            !!document.querySelector(
+              '#diagram [data-interaction-symbol="cation_pi"]',
+            ) &&
+            view.exportFigureSvg().includes("Cation–π contact")
+          );
+        }),
+      );
+    }
     const result = await send("Runtime.evaluate", {
       expression: `(() => {
         const { view } = interactionExample;

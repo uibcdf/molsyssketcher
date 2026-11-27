@@ -7,6 +7,7 @@ from pathlib import Path
 from . import project_interactions
 
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/molsysmt-participants.json"
+CATION_PI_SMILES = "[NH2+]=C(N)N.c1ccccc1"
 
 
 def _prepare(smiles, *, explicit_hydrogens=True):
@@ -133,6 +134,35 @@ def hydrogen_bonds():
     return analysis, _request("two-donors", molecule, fragments)
 
 
+def cation_pi():
+    import molsysmt as msm
+    import numpy as np
+    import pyunitwizard as puw
+
+    molecule, source, fragments = _prepare(CATION_PI_SMILES, explicit_hydrogens=False)
+    angle = np.arange(6) * np.pi / 3
+    ring = np.column_stack([0.14 * np.cos(angle), 0.14 * np.sin(angle), np.zeros(6)])
+    offsets = np.array([[-0.03, 0, 0], [0, 0, 0], [0.015, -0.02, 0], [0.015, 0.02, 0]])
+    coordinates = np.array(
+        [np.concatenate([offsets + [lateral, 0, 0.35], ring]) for lateral in (0.10, 0.30)]
+    )
+    source.structures.append(coordinates=puw.quantity(coordinates, "nm"))
+    analysis = msm.interactions.cation_pi.get_cation_pi_interactions(
+        source,
+        method="centroid_angle_offset",
+        profile="least_squares",
+        selection=list(fragments[0]),
+        selection_2=list(fragments[1]),
+        selection_mode="between",
+        distance_threshold="0.55 nm",
+        angle_threshold="30 degrees",
+        offset_threshold="0.20 nm",
+        planarity_threshold="0.02 nm",
+        pbc=False,
+    )
+    return analysis, [_request("cation-pi", molecule, fragments, frame) for frame in range(2)]
+
+
 def water_path(order=1, *, reverse_middle=False, periodic=False):
     import molsysmt as msm
     import numpy as np
@@ -181,7 +211,7 @@ def water_path(order=1, *, reverse_middle=False, periodic=False):
     return analysis, _request(name, molecule, fragments)
 
 
-def native_cases():
+def native_cases(*, include_cation_pi=False):
     analysis, requests = rings()
     cases = [
         (name, analysis, request)
@@ -197,6 +227,14 @@ def native_cases():
             ("two-water-periodic", 2, {"periodic": True}),
         ]
     )
+    if include_cation_pi:
+        analysis, requests = cation_pi()
+        cases.extend(
+            (name, analysis, request)
+            for name, request in zip(
+                ("cation-pi-contact", "cation-pi-empty"), requests, strict=True
+            )
+        )
     return cases
 
 

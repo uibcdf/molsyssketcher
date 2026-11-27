@@ -51,6 +51,20 @@ PROFILES = {
             "max_deviation_b": "nm",
         },
     ),
+    "molsysmt.interactions.cation_pi.get_cation_pi_interactions": (
+        "centroid_angle_offset",
+        "least_squares",
+        "molsysmt.cation_pi.centroid_angle_offset.least_squares@1",
+        {
+            "distance": "nm",
+            "normal_angle": "radians",
+            "offset": "nm",
+            "height": "nm",
+            "ring_rms_deviation": "nm",
+            "ring_max_deviation": "nm",
+            "cation_charge": "e",
+        },
+    ),
     "molsysmt.interactions.hbonds.get_hbonds": (
         "baker_hubbard",
         "nitrogen_oxygen",

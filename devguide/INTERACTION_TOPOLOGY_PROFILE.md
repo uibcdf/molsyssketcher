@@ -77,13 +77,15 @@ remain separate receiving work.
 
 ## Extended native source inventory
 
-The Python adapter now receives four exact native method/profile/definition
-contracts from MolSysMT source `6deb0200cd7e384128eded46caaf751a57e65bc6`:
+The Python adapter receives these exact native method/profile/definition
+contracts. The original four were received at MolSysMT `6deb0200`; the
+cation–π profile receives MolSysMT `be9aadc06`.
 
 | Producer family | Selected method/profile | Physical columns |
 | --- | --- | --- |
 | Ionic | `minimum_distance` / `native` | distance in nm, two charges in e |
 | Pi-pi | `centroid_angle_offset` / `least_squares` | distance, two offsets, four deviations in nm; plane angle in radians |
+| Cation–π | `centroid_angle_offset` / `least_squares` | distance, lateral offset, height, RMS and maximum ring deviations in nm; normal angle in radians; cation charge in e |
 | Hydrogen bonds | `baker_hubbard` / `nitrogen_oxygen` | three distances in nm and two angles in radians |
 | Water bridges | `hbond_water_path` / `indexed_water`, exact order 1 or 2 | the five hydrogen-bond columns per directed leg; exact Baker-Hubbard leg definition retained |
 
@@ -120,6 +122,26 @@ ligand complexes, protein interfaces or an independent detector benchmark.
 They receive the adapter/membership contract and informative scalar controls;
 scientific validation of the detector family remains with MolSysMT. The original
 seven ionic controls and their historical receipt remain unchanged.
+
+### Compound cation and aromatic ring
+
+`devtools.molsysmt_adapter.diagram_corpus --include-cation-pi` adds three
+gallery entries. MolSysMT evaluates a declared guanidinium and benzene pair
+with four cation atoms and six aromatic ring atoms. The first frame has one
+observation with a 0.10 nm lateral offset, a 0.35 nm plane height and +1 e
+cation charge. Both diagram modes receive that observation. The second frame
+has a larger lateral offset and is evaluated without observations. The saved
+page and complete figure retain the original method, limits, ordered roles,
+coverage and quantity records. Python checks the seven values against the
+analytical geometry and verifies both host exports. RDKit checks the complete
+painted fragment chemistry.
+
+The scoped 1IEP aromaticity derivative was probed separately. MolSysMT requires
+explicit formal charges for all atoms in the selected state for this profile.
+A charge-ready real complex remains an owner delivery.
+[Forgejo #48](https://git.uibcdf.org/MolI/molsyssketcher/issues/48) ·
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12114) ·
+[Run receipt](evidence/cation_pi_20261127.json)
 
 ```bash
 npm run test:interactions

@@ -206,6 +206,19 @@ in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
 
+## Native compound cation–π profile — 2026-11-27
+
+Chromium and Sabueso Qt receive an owner-calculated least-squares cation–π
+observation in both diagram modes. The native roles retain four guanidinium
+and six benzene atoms. A second frame is evaluated without observations.
+The gallery verifies both picks, the labeled symbol and complete figures.
+The independent readbacks verify all seven native physical columns, exact
+role bindings, saved snapshots and RDKit fragment geometry. The separate
+1IEP probe requires owner-declared formal charges for the full state.
+[Forgejo #48](https://git.uibcdf.org/MolI/molsyssketcher/issues/48) ·
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12114) ·
+[Run receipt](evidence/cation_pi_20261127.json)
+
 ## Explicit unknown tetrahedral stereo — 2026-11-27
 
 RDKit V2000, V3000 and single-record SDF import now retains explicit unknown

@@ -58,6 +58,7 @@ const SYMBOLS: Readonly<Record<string, string>> = {
   nonbonded_potential: "M-5 2h3l2-4 2 4h3",
   ionic_contact: "M-5 0h4m-2-2v4m4-2h4",
   pi_pi: "M-5 0l2-3h3l2 3-2 3h-3z M2 0l2-3h2l2 3-2 3h-2z",
+  cation_pi: "M-6 0h4m-2-2v4 M0 0l2-3h3l2 3-2 3h-3z",
   hbond: "M-5 0h2m2 0h2m2 0h2m-2-2 2 2-2 2",
   water_bridge: "M-5 0h2l3-4 3 4-3 4-3-4m6 0h2",
 };

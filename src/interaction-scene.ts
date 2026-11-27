@@ -143,6 +143,7 @@ const NAMES: Readonly<Record<string, string>> = {
   nonbonded_potential: "Nonbonded potential",
   ionic_contact: "Ionic contact",
   pi_pi: "Pi–pi observation",
+  cation_pi: "Cation–π contact",
   hbond: "Hydrogen bond",
   water_bridge: "Water-mediated path",
 };
@@ -161,6 +162,8 @@ function roleLabel(role: string): string {
     acceptor: "Acceptor",
     ring_a: "Ring A",
     ring_b: "Ring B",
+    cation: "Cation",
+    ring: "Aromatic ring",
     positive: "Positive participant",
     negative: "Negative participant",
   };
