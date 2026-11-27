@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-26**, America/Mexico_City. **Product implementation has
+Updated: **2026-11-27**, America/Mexico_City. **Product implementation has
 resumed after the verified Forgejo integration and legacy-clone retirement.
 The versioned Conda recipe built a private archive that runs both visual
 profiles in Chromium and Qt after independent installation. The earlier
@@ -205,6 +205,19 @@ Physical records are verified with PyUnitWizard in Python and retained opaquely
 in TypeScript. A supported browser field/unit/seal reader is still tracked in
 PyUnitWizard #159. Do not implement a private quantity decoder or interpret
 schematic connection lengths as physical distances.
+
+## Explicit unknown tetrahedral stereo — 2026-11-27
+
+RDKit V2000, V3000 and single-record SDF import now retains explicit unknown
+tetrahedral markers on the exact single bond and associated endpoint centers.
+Both development hosts receive the wavy geometry, trusted exact bond selection,
+owner MOL, complete figures and saved-view reopen. Independent SVG geometry
+reconstruction receives the same native markers and assigned neighbors.
+The analytical crossed and wavy interface controls preserve their separate
+MolSysMT distances. Broader chemical coverage and independent review remain
+P2.2 acceptance work.
+[Forgejo #47](https://git.uibcdf.org/MolI/molsyssketcher/issues/47) ·
+[Run receipt](evidence/tetrahedral_stereo_20261127.json)
 
 ## Owner-native 1IEP aromatic contact — 2026-11-26
 

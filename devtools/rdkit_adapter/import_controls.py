@@ -23,12 +23,25 @@ CASES = (
     ("mol-v2000-unknown-alkene", "mol", "FC=CCl"),
     ("mol-v3000-unknown-alkene", "mol", "OC(C)=C(Cl)F"),
     ("sdf-mixed-alkene-stereo", "sdf", "F/C=C/F.FC=CCl"),
+    ("mol-v2000-wavy-tetra", "mol", "NC(C)C(=O)O"),
+    ("mol-v3000-wavy-tetra", "mol", "FC(Cl)(Br)I"),
+    ("sdf-mixed-tetra-stereo", "sdf", "FC(Cl)[C@H](Br)I"),
+    ("mol-v3000-shared-wavy-centers", "mol", "FC(Cl)C(Br)I"),
+    ("sdf-mixed-unknown-markers", "sdf", "NC(C)C(=O)O.FC=CCl"),
 )
 
 UNKNOWN_ALKENES = {
     "mol-v2000-unknown-alkene": (1, 2),
     "mol-v3000-unknown-alkene": (1, 3),
     "sdf-mixed-alkene-stereo": (5, 6),
+    "sdf-mixed-unknown-markers": (7, 8),
+}
+UNKNOWN_TETRAHEDRAL = {
+    "mol-v2000-wavy-tetra": {"endpoints": (1, 2), "centers": (1,)},
+    "mol-v3000-wavy-tetra": {"endpoints": (1, 2), "centers": (1,)},
+    "sdf-mixed-tetra-stereo": {"endpoints": (0, 1), "centers": (1,)},
+    "mol-v3000-shared-wavy-centers": {"endpoints": (1, 3), "centers": (1, 3)},
+    "sdf-mixed-unknown-markers": {"endpoints": (1, 2), "centers": (1,)},
 }
 
 
@@ -39,6 +52,11 @@ def generate():
         unknown_endpoints = UNKNOWN_ALKENES.get(case_id)
         if unknown_endpoints:
             molecule.GetBondBetweenAtoms(*unknown_endpoints).SetStereo(Chem.BondStereo.STEREOANY)
+        unknown_tetrahedral = UNKNOWN_TETRAHEDRAL.get(case_id)
+        if unknown_tetrahedral:
+            molecule.GetBondBetweenAtoms(*unknown_tetrahedral["endpoints"]).SetBondDir(
+                Chem.BondDir.UNKNOWN
+            )
         reference_smiles = Chem.MolToSmiles(molecule, isomericSmiles=True)
         if format_name == "smiles":
             data = " " + smiles + "\n"
@@ -57,6 +75,7 @@ def generate():
                 "id": case_id,
                 "referenceSmiles": reference_smiles,
                 "unknownDoubleEndpoints": unknown_endpoints,
+                **({"unknownTetrahedral": unknown_tetrahedral} if unknown_tetrahedral else {}),
                 "request": {
                     "schemaVersion": 1,
                     "kind": "molecular-preparation-request",
@@ -81,4 +100,7 @@ if __name__ == "__main__":
         from devtools.molsysmt_adapter.stereo_interface import make_stereo_interface
 
         payload["stereoInterface"] = make_stereo_interface(payload["controls"])
+        payload["tetrahedralInterface"] = make_stereo_interface(
+            payload["controls"], "mol-v3000-shared-wavy-centers"
+        )
     arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

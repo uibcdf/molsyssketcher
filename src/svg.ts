@@ -1,7 +1,11 @@
 import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
-import { UNKNOWN_DOUBLE_STEREO_LEGEND, validateFontFamily } from "./scene.js";
+import {
+  UNKNOWN_DOUBLE_STEREO_LEGEND,
+  UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
+  validateFontFamily,
+} from "./scene.js";
 import type { MolecularAtomLayer } from "./types.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 
@@ -288,6 +292,14 @@ export function renderMolecularSvg(
     .map(({ semanticId }) => semanticId);
   if (unknownDoubleStereoBonds.length)
     description.textContent += ` ${UNKNOWN_DOUBLE_STEREO_LEGEND}`;
+  const unknownTetrahedralStereoBonds = scene.bonds.flatMap(
+    ({ semanticId, unknownTetrahedralAtoms }) =>
+      unknownTetrahedralAtoms
+        ? [{ bondId: semanticId, atomIds: unknownTetrahedralAtoms }]
+        : [],
+  );
+  if (unknownTetrahedralStereoBonds.length)
+    description.textContent += ` ${UNKNOWN_TETRAHEDRAL_STEREO_LEGEND}`;
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -303,6 +315,9 @@ export function renderMolecularSvg(
     ...(continuations && { covalentContinuations: continuations }),
     ...(dativeBonds.length && { dativeBonds }),
     ...(unknownDoubleStereoBonds.length && { unknownDoubleStereoBonds }),
+    ...(unknownTetrahedralStereoBonds.length && {
+      unknownTetrahedralStereoBonds,
+    }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,

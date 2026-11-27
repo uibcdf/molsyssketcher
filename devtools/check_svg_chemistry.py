@@ -104,6 +104,17 @@ def reconstruct_molecule(item):
             narrow = {k: a[k] - (b[k] - a[k]) * small / (large - small) for k in ("x", "y")}
             wide = b
             direction = Chem.BondDir.BEGINDASH
+        elif len(shapes) == 1 and shapes[0]["tag"] == "polyline":
+            points = shapes[0]["points"]
+            narrow, wide = points[0], points[-1]
+            dx, dy = wide["x"] - narrow["x"], wide["y"] - narrow["y"]
+            length = math.hypot(dx, dy)
+            assert length > 0
+            deviations = [
+                (dx * (p["y"] - narrow["y"]) - dy * (p["x"] - narrow["x"])) / length for p in points
+            ]
+            assert min(deviations) < -0.1 and max(deviations) > 0.1
+            direction = Chem.BondDir.UNKNOWN
         else:
             assert len(shapes) in (1, 2, 3)
             assert all(shape["tag"] == "line" for shape in shapes)
@@ -205,12 +216,14 @@ def verify_reading(path):
 
 
 def verify_import(path):
-    from devtools.rdkit_adapter.import_controls import CASES, UNKNOWN_ALKENES
+    from devtools.rdkit_adapter.import_controls import CASES, UNKNOWN_ALKENES, UNKNOWN_TETRAHEDRAL
 
-    verify_selection(path, {case_id for case_id, _, _ in CASES}, UNKNOWN_ALKENES)
+    verify_selection(
+        path, {case_id for case_id, _, _ in CASES}, UNKNOWN_ALKENES, UNKNOWN_TETRAHEDRAL
+    )
 
 
-def verify_selection(path, expected, unknown_alkenes=None):
+def verify_selection(path, expected, unknown_alkenes=None, unknown_tetrahedral=None):
     drawings = json.loads(Path(path).read_text())
     assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
     results = []
@@ -229,8 +242,31 @@ def verify_selection(path, expected, unknown_alkenes=None):
             assert unknown == ([sorted(expected_unknown)] if expected_unknown else []), item["id"]
             if unknown:
                 chemistry["unknownDoubleEndpoints"] = unknown
+        if unknown_tetrahedral is not None:
+            marker = unknown_tetrahedral.get(item["id"])
+            received = verify_tetrahedral_marker(molecule, marker)
+            if received:
+                chemistry["unknownTetrahedral"] = received
         results.append(chemistry)
     print(json.dumps({"rdkit": rdBase.rdkitVersion, "received": results}, indent=2))
+
+
+def verify_tetrahedral_marker(molecule, marker):
+    centers = sorted(
+        center.centeredOn
+        for center in Chem.FindPotentialStereo(molecule)
+        if center.type == Chem.StereoType.Atom_Tetrahedral
+        and center.specified == Chem.StereoSpecified.Unknown
+    )
+    Chem.ReapplyMolBlockWedging(molecule)
+    endpoints = [
+        sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
+        for bond in molecule.GetBonds()
+        if bond.GetBondDir() == Chem.BondDir.UNKNOWN
+    ]
+    assert centers == (sorted(marker["centers"]) if marker else [])
+    assert endpoints == ([sorted(marker["endpoints"])] if marker else [])
+    return {"centers": centers, "endpoints": endpoints[0]} if centers else None
 
 
 if __name__ == "__main__":

@@ -65,6 +65,59 @@ def _unknown_double_bonds(molecule, Chem):
     }
 
 
+def _unknown_stereo(molecule, Chem):
+    declared_double = _unknown_double_bonds(molecule, Chem)
+    potential_double, potential_tetrahedral = set(), set()
+    for stereo in Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True):
+        if stereo.type not in (Chem.StereoType.Atom_Tetrahedral, Chem.StereoType.Bond_Double):
+            raise UnsupportedFeatureError(reason="the supplied stereochemical class")
+        if stereo.specified == Chem.StereoSpecified.Specified:
+            continue
+        if stereo.specified != Chem.StereoSpecified.Unknown:
+            raise UnsupportedFeatureError(reason="stereochemistry without a supported declaration")
+        if stereo.type == Chem.StereoType.Bond_Double:
+            potential_double.add(stereo.centeredOn)
+        else:
+            potential_tetrahedral.add(stereo.centeredOn)
+    if declared_double != potential_double:
+        raise UnsupportedFeatureError(
+            reason="an unknown declaration outside explicit double stereo"
+        )
+
+    # The MOL reader clears drawing directions after assigning stereo. Restore
+    # its explicit markers on an owned copy using RDKit's public reader API.
+    declared = Chem.Mol(molecule)
+    Chem.ReapplyMolBlockWedging(declared)
+    single = {}
+    for bond in declared.GetBonds():
+        if bond.GetBondDir() != Chem.BondDir.UNKNOWN:
+            continue
+        endpoints = {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()}
+        centers = endpoints & potential_tetrahedral
+        if bond.GetBondType() != Chem.BondType.SINGLE or not centers:
+            raise UnsupportedFeatureError(
+                reason="an unknown single bond without an explicit tetrahedral center"
+            )
+        single[bond.GetIdx()] = tuple(sorted(centers))
+    if {center for centers in single.values() for center in centers} != potential_tetrahedral:
+        raise UnsupportedFeatureError(
+            reason="unknown tetrahedral stereo without a mapped single-bond marker"
+        )
+    return declared_double, single
+
+
+def _received_unknown_stereo(molecule, Chem, stage):
+    try:
+        return _unknown_stereo(molecule, Chem)
+    except UnsupportedFeatureError as error:
+        raise PreparationError(stage=stage) from error
+
+
+def _bond_endpoints(molecule, index):
+    bond = molecule.GetBondWithIdx(index)
+    return frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
+
+
 def _admit_molecule(molecule, Chem):
     if not 0 < molecule.GetNumAtoms() <= MAX_ATOMS:
         raise UnsupportedFeatureError(reason="the admitted atom-count range")
@@ -92,26 +145,7 @@ def _admit_molecule(molecule, Chem):
             Chem.BondType.DATIVE,
         ):
             raise UnsupportedFeatureError(reason="the supplied bond type")
-    declared_unknown = _unknown_double_bonds(molecule, Chem)
-    potential_unknown = set()
-    for stereo in Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True):
-        if stereo.type not in (Chem.StereoType.Atom_Tetrahedral, Chem.StereoType.Bond_Double):
-            raise UnsupportedFeatureError(reason="the supplied stereochemical class")
-        if stereo.specified == Chem.StereoSpecified.Specified:
-            continue
-        if (
-            stereo.type == Chem.StereoType.Bond_Double
-            and stereo.specified == Chem.StereoSpecified.Unknown
-            and stereo.centeredOn in declared_unknown
-        ):
-            potential_unknown.add(stereo.centeredOn)
-        else:
-            raise UnsupportedFeatureError(reason="stereochemistry without a supported declaration")
-    if declared_unknown != potential_unknown:
-        raise UnsupportedFeatureError(
-            reason="an unknown declaration outside potential double stereo"
-        )
-    return declared_unknown
+    return _unknown_stereo(molecule, Chem)
 
 
 def _mapped_objects(interpreted, prepared):
@@ -242,7 +276,7 @@ def _prepare(request, original, *, include_svg):
         interpreted, parser = _read_molecule(original["format"], original["data"], Chem)
     if interpreted is None:
         raise MalformedInputError()
-    unknown_stereo = _admit_molecule(interpreted, Chem)
+    unknown_double, unknown_single = _admit_molecule(interpreted, Chem)
     canonical = Chem.MolToSmiles(interpreted, isomericSmiles=True)
     for atom in interpreted.GetAtoms():
         atom.SetIntProp(ATOM_ORIGIN, atom.GetIdx())
@@ -255,15 +289,29 @@ def _prepare(request, original, *, include_svg):
     except Exception as error:
         raise PreparationError(stage="2D layout/drawing preparation") from error
     atom_map, bond_map = _mapped_objects(interpreted, prepared)
+    for semantic in unknown_single:
+        bond = prepared.GetBondWithIdx(bond_map[semantic])
+        if bond.GetBondType() != Chem.BondType.SINGLE or bond.GetBondDir() not in (
+            Chem.BondDir.NONE,
+            Chem.BondDir.UNKNOWN,
+        ):
+            raise PreparationError(stage="unknown tetrahedral drawing preservation")
+        bond.SetBondDir(Chem.BondDir.UNKNOWN)
     # A kekulized drawing copy can have different canonical traversal/ranking.
     # Re-perceive only an owned verification copy before comparing chemistry.
     verification_copy = Chem.Mol(prepared)
     Chem.SanitizeMol(verification_copy)
     if Chem.MolToSmiles(verification_copy, isomericSmiles=True) != canonical:
         raise PreparationError(stage="chemical interpretation preservation")
-    mapped_unknown = {bond_map[index] for index in unknown_stereo}
-    if _unknown_double_bonds(verification_copy, Chem) != mapped_unknown:
-        raise PreparationError(stage="unknown double-bond stereochemistry preservation")
+    mapped_double = {bond_map[index] for index in unknown_double}
+    mapped_single = {
+        bond_map[index]: tuple(sorted(atom_map[center] for center in centers))
+        for index, centers in unknown_single.items()
+    }
+    if _received_unknown_stereo(
+        verification_copy, Chem, "unknown stereochemistry preservation"
+    ) != (mapped_double, mapped_single):
+        raise PreparationError(stage="unknown stereochemistry preservation")
     atom_ids = {i: f"atom:{i}" for i in atom_map}
     bond_ids = {i: f"bond:{i}" for i in bond_map}
     inverse_atoms = {display: semantic for semantic, display in atom_map.items()}
@@ -290,7 +338,12 @@ def _prepare(request, original, *, include_svg):
                 if bond.GetBondType() == Chem.BondType.DATIVE
                 else {}
             ),
-            **({"unknownDoubleStereo": True} if bond.GetIdx() in unknown_stereo else {}),
+            **({"unknownDoubleStereo": True} if bond.GetIdx() in unknown_double else {}),
+            **(
+                {"unknownTetrahedralAtoms": [atom_ids[i] for i in unknown_single[bond.GetIdx()]]}
+                if bond.GetIdx() in unknown_single
+                else {}
+            ),
         }
         for bond in interpreted.GetBonds()
     ]
@@ -331,8 +384,8 @@ def _prepare(request, original, *, include_svg):
         ):
             raise PreparationError(stage="dative bond direction preservation")
         direction = bond.GetBondDir()
-        if direction == Chem.BondDir.UNKNOWN or (
-            direction == Chem.BondDir.EITHERDOUBLE and semantic not in unknown_stereo
+        if (direction == Chem.BondDir.UNKNOWN and semantic not in unknown_single) or (
+            direction == Chem.BondDir.EITHERDOUBLE and semantic not in unknown_double
         ):
             raise UnsupportedFeatureError(reason="unknown drawing-bond stereochemistry")
         entry = {
@@ -345,10 +398,12 @@ def _prepare(request, original, *, include_svg):
             if direction != Chem.BondDir.NONE:
                 raise UnsupportedFeatureError(reason="directional stereo on a dative bond")
             entry["from"] = display_atoms[bond.GetBeginAtomIdx()]
-        elif semantic in unknown_stereo:
+        elif semantic in unknown_double:
             if style != "double" or direction not in (Chem.BondDir.NONE, Chem.BondDir.EITHERDOUBLE):
                 raise PreparationError(stage="crossed double-bond drawing preservation")
             entry["style"] = "crossed-double"
+        elif semantic in unknown_single:
+            entry["style"] = "wavy"
         elif direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
             entry.update(
                 style="solid-wedge" if direction == Chem.BondDir.BEGINWEDGE else "hashed-wedge",
@@ -357,7 +412,7 @@ def _prepare(request, original, *, include_svg):
         depiction_bonds.append(entry)
 
     references = {
-        "isomericSmiles": None if unknown_stereo else canonical,
+        "isomericSmiles": None if unknown_double or unknown_single else canonical,
         "molBlock": Chem.MolToMolBlock(verification_copy, kekulize=True),
     }
     if include_svg:
@@ -373,16 +428,21 @@ def _prepare(request, original, *, include_svg):
             raise PreparationError(stage="owner MOL export verification")
 
         # The writer can change bond traversal. The atom axis binds each unknown declaration.
-        def endpoints(molecule, indices):
+        exported_double, exported_single = _received_unknown_stereo(
+            exported, Chem, "owner MOL export of unknown stereochemistry"
+        )
+        if {_bond_endpoints(exported, index) for index in exported_double} != {
+            _bond_endpoints(verification_copy, index) for index in mapped_double
+        }:
+            raise PreparationError(stage="owner MOL export of unknown double-bond stereochemistry")
+
+        def bindings(molecule, markers):
             return {
-                frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
-                for bond in (molecule.GetBondWithIdx(index) for index in indices)
+                (_bond_endpoints(molecule, index), centers) for index, centers in markers.items()
             }
 
-        if endpoints(exported, _unknown_double_bonds(exported, Chem)) != endpoints(
-            verification_copy, mapped_unknown
-        ):
-            raise PreparationError(stage="owner MOL export of unknown double-bond stereochemistry")
+        if bindings(exported, exported_single) != bindings(verification_copy, mapped_single):
+            raise PreparationError(stage="owner MOL export of unknown tetrahedral stereochemistry")
     document = {
         "schemaVersion": 1,
         "kind": "prepared-molecule",

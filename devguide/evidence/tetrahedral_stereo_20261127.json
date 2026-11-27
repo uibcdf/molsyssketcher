@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-27",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/47",
+  "scope": "RDKit MOL and SDF explicit unknown tetrahedral markers, exact selection, owner MOL, SVG and analytical interfaces",
+  "controlInputSha256": "021328552af7d9de4035fb2233473b5da6da5a96216318f01bd6565965d22603",
+  "rdkit": "2026.09.2",
+  "declaredTetrahedralMarkers": [
+    {
+      "id": "mol-v2000-wavy-tetra",
+      "unknownTetrahedral": {
+        "endpoints": [
+          1,
+          2
+        ],
+        "centers": [
+          1
+        ]
+      },
+      "referenceSmiles": "CC(N)C(=O)O"
+    },
+    {
+      "id": "mol-v3000-wavy-tetra",
+      "unknownTetrahedral": {
+        "endpoints": [
+          1,
+          2
+        ],
+        "centers": [
+          1
+        ]
+      },
+      "referenceSmiles": "FC(Cl)(Br)I"
+    },
+    {
+      "id": "sdf-mixed-tetra-stereo",
+      "unknownTetrahedral": {
+        "endpoints": [
+          0,
+          1
+        ],
+        "centers": [
+          1
+        ]
+      },
+      "referenceSmiles": "FC(Cl)[C@H](Br)I"
+    },
+    {
+      "id": "mol-v3000-shared-wavy-centers",
+      "unknownTetrahedral": {
+        "endpoints": [
+          1,
+          3
+        ],
+        "centers": [
+          1,
+          3
+        ]
+      },
+      "referenceSmiles": "FC(Cl)C(Br)I"
+    },
+    {
+      "id": "sdf-mixed-unknown-markers",
+      "unknownTetrahedral": {
+        "endpoints": [
+          1,
+          2
+        ],
+        "centers": [
+          1
+        ]
+      },
+      "referenceSmiles": "CC(N)C(=O)O.FC=CCl"
+    }
+  ],
+  "nativeGeometry": "RDKit reconstructs exact wavy endpoints and unknown tetrahedral centers from CSS pixel geometry. Scientific interface positions are independently declared.",
+  "verification": {
+    "nodePass": 37,
+    "selectedPytestReceptorPass": 50,
+    "condaLayout": "Staged and relocated resource check. Development source version 0.0.0.",
+    "hosts": {
+      "chromium": {
+        "runtime": "158.0.8127.36",
+        "checks": 56,
+        "manifestSha256": "12fc954fd33db2bd40e325704685e986f11ef0d04821749567f15c610206dc97",
+        "ownerVerifiedDrawings": 18,
+        "artifacts": {
+          "unknown-stereo.json": "b8a1d67f9dd916c373aa981639727e020393eb17bb5dfd3eca6fcfd9afb81b5e",
+          "unknown-tetrahedral-stereo.json": "65cf52bb6d235bb00ae98b4f76309d663a808ff13ec6ae8ccf0498ca1eb25f9f",
+          "drawings.json": "64b3f358b5252b8c865dcb5da92e38fab332de6b849f7d41945817be6d949db5"
+        }
+      },
+      "qt": {
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "checks": 61,
+        "manifestSha256": "12fc954fd33db2bd40e325704685e986f11ef0d04821749567f15c610206dc97",
+        "ownerVerifiedDrawings": 18,
+        "artifacts": {
+          "unknown-stereo.json": "f88480488c7eb0cce7d70a2300ccb77232c0b3a6d0591c879f3d7684f5489837",
+          "unknown-tetrahedral-stereo.json": "24d0cc0e782d2786f74648bcbbbd6829508fe2fd9baf89c05201602216d2e901",
+          "drawings.json": "88a876a4b9f48b311aebd9d24893a91de4aec7d566cdf5dc573b00f1ca0584d2"
+        },
+        "hostRevision": "7d83df5d3b59b1d0648d69f845c27592202b3101",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "processesTerminated": true
+      }
+    }
+  },
+  "resources": {
+    "scoped-final": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 13133,
+      "sampledPeakProcessFamilyRssKiB": 551816,
+      "sampledPeakAccountedMemoryKiB": 403972,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 6,
+      "sampledPeakScratchBytes": 3679766
+    },
+    "stage": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 3064,
+      "sampledPeakProcessFamilyRssKiB": 186772,
+      "sampledPeakAccountedMemoryKiB": 146709,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 2,
+      "sampledPeakScratchBytes": 127289
+    },
+    "chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 14246,
+      "sampledPeakProcessFamilyRssKiB": 1369264,
+      "sampledPeakAccountedMemoryKiB": 673304,
+      "maxProcessesUsingRssFallback": 4,
+      "sampledPeakProcesses": 14,
+      "sampledPeakScratchBytes": 1109354
+    },
+    "qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 21773,
+      "sampledPeakProcessFamilyRssKiB": 1111160,
+      "sampledPeakAccountedMemoryKiB": 834640,
+      "maxProcessesUsingRssFallback": 1,
+      "sampledPeakProcesses": 8,
+      "sampledPeakScratchBytes": 3555043
+    },
+    "native-chromium": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1068,
+      "sampledPeakProcessFamilyRssKiB": 65080,
+      "sampledPeakAccountedMemoryKiB": 55082,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 1116364
+    },
+    "native-qt": {
+      "exitCode": 0,
+      "monitorStop": null,
+      "elapsedMs": 1601,
+      "sampledPeakProcessFamilyRssKiB": 76812,
+      "sampledPeakAccountedMemoryKiB": 50801,
+      "maxProcessesUsingRssFallback": 0,
+      "sampledPeakProcesses": 1,
+      "sampledPeakScratchBytes": 3558564
+    }
+  }
+}

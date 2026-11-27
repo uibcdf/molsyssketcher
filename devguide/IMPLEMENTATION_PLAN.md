@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-26. The versioned Conda recipe builds the private archive
+Updated: 2026-11-27. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The earlier linked
 Card/Deck prototype has a separate owner-review draft. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
@@ -139,7 +139,7 @@ molecular/analysis contexts can be composed without implicit identity changes.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P2.1 | done | The measured SVG grammar receives mapped primitives, glyphs, masks and exact accessible picks. The real 1IEP classified journey receives a separate full explicit-hydrogen ligand beside the prior heavy-atom drawing. |
-| P2.2 | partial | Native V2000/V3000 MOL and single-record SDF retain explicitly unknown E/Z declarations, crossed bonds, verified MOL export and scoped SMILES refusal. Both views receive exact SVG, file and selection controls. The dative, open 1BRS and peptide chemistry controls remain received. Broader chemical coverage and scientific review remain pending. [Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44) |
+| P2.2 | partial | Native V2000/V3000 MOL and single-record SDF retain explicitly unknown double and tetrahedral stereo. Crossed and wavy geometry, exact centers, verified MOL, scoped SMILES refusal and saved views receive both hosts. The dative, open 1BRS and peptide controls remain received. Broader chemical coverage and scientific review remain pending. [Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44) · [Forgejo #47](https://git.uibcdf.org/MolI/molsyssketcher/issues/47) |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | done | The declared Molecular View receives pan, zoom, fit, resize, viewport and complete SVG, file replacement and owned disposal in Chromium and Qt. The complete figure and saved file also keep the RDKit mass record readable in Python. |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |

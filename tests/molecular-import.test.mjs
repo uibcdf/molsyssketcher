@@ -145,3 +145,47 @@ test("explicit unknown double stereo binds the crossed style and refuses lossy S
     });
   }
 });
+
+test("a wavy stereo declaration binds exact distinct endpoints and requires a null SMILES export", () => {
+  const input = structuredClone(response);
+  const [bond] = input.document.bonds;
+  const display = input.document.depiction.bonds.find(
+    ({ bondId }) => bondId === bond.id,
+  );
+  bond.unknownTetrahedralAtoms = [...bond.atoms];
+  display.style = "wavy";
+  input.exports.smiles = null;
+  assert.deepEqual(
+    receiveMolecularPreparation(input, request).document.bonds[0],
+    bond,
+  );
+  const mutations = [
+    (b, d) => (d.style = "single"),
+    (b, d) => (d.from = d.atoms[0]),
+    (b) => (b.unknownTetrahedralAtoms = []),
+    (b) => (b.unknownTetrahedralAtoms = ["foreign-atom"]),
+    (b) => (b.unknownTetrahedralAtoms = [b.atoms[0], b.atoms[0]]),
+    (b) => (b.unknownDoubleStereo = true),
+    (b) => (b.dativeFrom = b.atoms[0]),
+    (_b, _d, value) => (value.exports.smiles = "C"),
+  ];
+  for (const mutate of mutations) {
+    const wrong = structuredClone(input);
+    mutate(
+      wrong.document.bonds[0],
+      wrong.document.depiction.bonds.find(({ bondId }) => bondId === bond.id),
+      wrong,
+    );
+    assert.throws(() => receiveMolecularPreparation(wrong, request), {
+      code: "invalid-input",
+    });
+  }
+  delete bond.unknownTetrahedralAtoms;
+  input.exports.smiles = response.exports.smiles;
+  assert.equal(
+    receiveMolecularPreparation(input, request).document.depiction.bonds.find(
+      ({ bondId }) => bondId === bond.id,
+    ).style,
+    "wavy",
+  );
+});

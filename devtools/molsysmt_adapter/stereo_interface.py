@@ -1,4 +1,4 @@
-"""Prepare an analytical contact between an explicit unknown alkene and water."""
+"""Prepare an analytical contact between a stereo-marked fragment and water."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -10,15 +10,15 @@ from devtools.rdkit_adapter.corpus import request_for
 from .projection import project_pair_diagram
 
 
-def make_stereo_interface(controls):
+def make_stereo_interface(controls, case_id="mol-v2000-unknown-alkene"):
     """Bind real RDKit preparations to one exact MolSysMT geometric control."""
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
     from molsysmt.native import MolSys
 
-    control = next(item for item in controls if item["id"] == "mol-v2000-unknown-alkene")
-    alkene = deepcopy(control["request"])
+    control = next(item for item in controls if item["id"] == case_id)
+    fragment = deepcopy(control["request"])
     water = request_for({"id": "stereo-interface-water", "smiles": "O"})
     water = {
         "schemaVersion": 1,
@@ -27,16 +27,24 @@ def make_stereo_interface(controls):
         "original": {"format": "smiles", "data": "O", "source": water["source"]},
         "context": water["context"],
     }
-    identifier = "analytical-unknown-stereo-contact"
+    tetrahedral = "unknownTetrahedral" in control
+    identifier = (
+        "analytical-unknown-tetrahedral-contact"
+        if tetrahedral
+        else "analytical-unknown-stereo-contact"
+    )
+    label = "Unknown tetrahedral stereo" if tetrahedral else "Unknown alkene"
     # Analytical test positions in nm. RDKit 2D drawing positions never enter the calculation.
-    coordinates = [[[0, 0, 0], [0.3, 0, 0], [0.6, 0, 0], [0.9, 0, 0], [0, 0, 0.22]]]
+    fragment_elements = ["F", "C", "Cl", "C", "Br", "I"] if tetrahedral else ["F", "C", "C", "Cl"]
+    atom_count = len(fragment_elements)
+    coordinates = [[*[[3 * i / 10, 0, 0] for i in range(atom_count)], [0, 0, 0.22]]]
     revision = sha256(
-        owner_json_text([alkene["original"], water["original"], coordinates]).encode("utf-8")
+        owner_json_text([fragment["original"], water["original"], coordinates]).encode("utf-8")
     ).hexdigest()
     ref = {"owner": "MolSysSketcher analytical control", "id": identifier, "generation": revision}
     contexts, parents, bindings = [], [], []
     elements = []
-    for index, (request, label) in enumerate(((alkene, "Unknown alkene"), (water, "Water"))):
+    for index, (request, label) in enumerate(((fragment, label), (water, "Water"))):
         context = request["context"]
         context["structure"] = f"{identifier}/{revision}/frame-0"
         document = prepare_source(request)["document"]
@@ -48,12 +56,12 @@ def make_stereo_interface(controls):
                 {"index": offset, "sourceIndex": offset, "parentIndex": index, "atomId": atom["id"]}
             )
             elements.append(atom["element"])
-    assert elements == ["F", "C", "C", "Cl", "O"]
+    assert elements == [*fragment_elements, "O"]
     system = MolSys(n_atoms=len(elements))
     system.topology.atoms["atom_type"] = elements
     system.structures.append(coordinates=puw.quantity(np.asarray(coordinates), "nm", form="pint"))
     cutoff = 0.25
-    left, right = [0, 1, 2, 3], [4]
+    left, right = list(range(atom_count)), [atom_count]
     options = dict(structure_indices=[0], pbc=False, use_gpu=False, parallel=False, num_threads=1)
     (pairs,) = msm.structure.get_contacts(
         system,
@@ -64,7 +72,7 @@ def make_stereo_interface(controls):
         output_indices="atom",
         **options,
     )
-    np.testing.assert_array_equal(pairs, [[0, 4]])
+    np.testing.assert_array_equal(pairs, [[0, atom_count]])
     (distances,) = msm.structure.get_distances(
         system, selection=[0], selection_2=right, pairs=True, **options
     )
@@ -77,7 +85,7 @@ def make_stereo_interface(controls):
                 "interaction_type": "geometric_contact",
                 "participants": [
                     {"role": "left_atom", "atom_indices": [0]},
-                    {"role": "right_atom", "atom_indices": [4]},
+                    {"role": "right_atom", "atom_indices": right},
                 ],
                 "measurements": {"distance": float(distance)},
             }

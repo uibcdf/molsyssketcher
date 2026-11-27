@@ -38,6 +38,8 @@ export interface SemanticBond {
   readonly dativeFrom?: string;
   /** The owner explicitly declares an unknown double-bond stereochemistry. */
   readonly unknownDoubleStereo?: true;
+  /** Exact endpoint atoms associated with an explicit unknown tetrahedral marker. */
+  readonly unknownTetrahedralAtoms?: readonly string[];
 }
 
 export interface DepictionAtom {

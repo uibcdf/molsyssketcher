@@ -26,6 +26,8 @@ import type {
 export type TextMeasurer = (text: string, fontSize: number) => Rect;
 export const UNKNOWN_DOUBLE_STEREO_LEGEND =
   "Crossed double bonds have explicitly unknown E/Z stereochemistry.";
+export const UNKNOWN_TETRAHEDRAL_STEREO_LEGEND =
+  "Wavy bonds mark explicitly unknown tetrahedral stereochemistry.";
 export type Theme = "light" | "dark";
 export interface SceneOptions {
   readonly instanceId: string;
@@ -61,6 +63,7 @@ export interface SceneBond {
   readonly atoms: readonly [string, string];
   readonly primitives: readonly BondPrimitive[];
   readonly dative?: { readonly donor: string; readonly acceptor: string };
+  readonly unknownTetrahedralAtoms?: readonly string[];
 }
 export interface SceneCovalentContinuations {
   readonly declaration: MolecularCovalentContinuations;
@@ -531,14 +534,31 @@ export function buildMolecularScene(
       second = points.get(atoms[1])!;
     return [{ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }];
   });
+  const tetrahedralMarkers = new Map(
+    document.bonds.flatMap(({ id, unknownTetrahedralAtoms }) =>
+      unknownTetrahedralAtoms ? [[id, unknownTetrahedralAtoms] as const] : [],
+    ),
+  );
+  const waves = document.depiction.bonds.flatMap((bond) =>
+    tetrahedralMarkers.has(bond.bondId)
+      ? [bondPrimitives(bond, points)[0]!.points.filter((_, i) => i % 2)]
+      : [],
+  );
+  const visible = (point: Point, labels: readonly SceneGlyph[]) =>
+    labels.every(
+      ({ mask }) => !insidePolygon(point, rectPoints(expandRect(mask, 2))),
+    );
   const showsCrossings = (labels: readonly SceneGlyph[]) =>
-    crossings.every((center) =>
-      labels.every(
-        ({ mask }) => !insidePolygon(center, rectPoints(expandRect(mask, 2))),
+    crossings.every((center) => visible(center, labels));
+  const showsWaves = (labels: readonly SceneGlyph[]) =>
+    waves.every((peaks) =>
+      peaks.some(
+        (point, i) =>
+          i > 0 && visible(peaks[i - 1]!, labels) && visible(point, labels),
       ),
     );
   const showsBondMarks = (labels: readonly SceneGlyph[]) =>
-    fitsDativeArrows(labels) && showsCrossings(labels);
+    fitsDativeArrows(labels) && showsCrossings(labels) && showsWaves(labels);
   let marksVisible = showsBondMarks(glyphs);
   if (options.labelLayout === "fit" && (initialOverlaps > 0 || !marksVisible)) {
     const candidates = new Set([
@@ -566,14 +586,18 @@ export function buildMolecularScene(
       "unsupported-feature",
       !showsCrossings(glyphs)
         ? "The crossed double bond needs visible space between its atom labels."
-        : "The dative arrow needs visible space between its atom labels.",
+        : !showsWaves(glyphs)
+          ? "The wavy bond needs visible space between its atom labels."
+          : "The dative arrow needs visible space between its atom labels.",
     );
   const bonds = document.depiction.bonds.map((bond) => {
+    const unknownTetrahedralAtoms = tetrahedralMarkers.get(bond.bondId);
     return {
       semanticId: bond.bondId,
       displayId: bond.id,
       style: bond.style,
       atoms: bond.atoms,
+      ...(unknownTetrahedralAtoms && { unknownTetrahedralAtoms }),
       primitives:
         bond.style === "dative"
           ? dativePrimitives(bond, points, glyphs)!
@@ -675,6 +699,13 @@ export function describeDativeBond(
 
 export function describeUnknownDoubleStereo(id: string): string {
   return `double bond ${id}, explicitly unknown E/Z stereochemistry`;
+}
+
+export function describeUnknownTetrahedralStereo(
+  id: string,
+  centers: readonly string[],
+): string {
+  return `single bond ${id}, explicitly unknown tetrahedral stereochemistry at ${centers.join(" and ")}`;
 }
 
 /** Pick in viewport CSS pixels using the same glyph masks and bond primitives. */

@@ -46,7 +46,10 @@ def test_native_source_and_owner_exports(controls, case_id):
         for b in document["depiction"]["bonds"]
     }
     unknown_endpoints = item["unknownDoubleEndpoints"]
-    assert exports["smiles"] == (None if unknown_endpoints else item["referenceSmiles"])
+    unknown_tetrahedral = item.get("unknownTetrahedral")
+    assert exports["smiles"] == (
+        None if unknown_endpoints or unknown_tetrahedral else item["referenceSmiles"]
+    )
     exported = Chem.MolFromMolBlock(exports["mol"], removeHs=False, strictParsing=True)
     assert Chem.MolToSmiles(exported, isomericSmiles=True) == item["referenceSmiles"]
     unknown = [
@@ -55,6 +58,19 @@ def test_native_source_and_owner_exports(controls, case_id):
         if bond.GetStereo() == Chem.BondStereo.STEREOANY
     ]
     assert unknown == ([set(unknown_endpoints)] if unknown_endpoints else [])
+    expected_centers = set(unknown_tetrahedral["centers"]) if unknown_tetrahedral else set()
+    assert {
+        center.centeredOn
+        for center in Chem.FindPotentialStereo(exported)
+        if center.type == Chem.StereoType.Atom_Tetrahedral
+        and center.specified == Chem.StereoSpecified.Unknown
+    } == expected_centers
+    Chem.ReapplyMolBlockWedging(exported)
+    assert [
+        {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()}
+        for bond in exported.GetBonds()
+        if bond.GetBondDir() == Chem.BondDir.UNKNOWN
+    ] == ([set(unknown_tetrahedral["endpoints"])] if unknown_tetrahedral else [])
     if case_id == "sdf-crlf-alkene":
         assert "\r\n>  <control_id>\r\n" in document["original"]["data"]
         assert "control_id" not in exports["mol"]
@@ -75,6 +91,16 @@ def test_native_source_and_owner_exports(controls, case_id):
         if bond.get("unknownDoubleStereo")
     ]
     assert declared_unknown == unknown
+    assert [
+        (
+            {atoms[atom] for atom in bond["atoms"]},
+            {atoms[atom] for atom in bond["unknownTetrahedralAtoms"]},
+        )
+        for bond in semantic.values()
+        if "unknownTetrahedralAtoms" in bond
+    ] == (
+        [(set(unknown_tetrahedral["endpoints"]), expected_centers)] if unknown_tetrahedral else []
+    )
     received = []
     for bond in document["depiction"]["bonds"]:
         declared = semantic[bond["bondId"]]
@@ -86,6 +112,7 @@ def test_native_source_and_owner_exports(controls, case_id):
         else:
             assert "dativeFrom" not in declared
         assert (bond["style"] == "crossed-double") == (declared.get("unknownDoubleStereo") is True)
+        assert (bond["style"] == "wavy") == ("unknownTetrahedralAtoms" in declared)
     assert sorted(received) == sorted(directed)
     if directed:
         assert "V3000" in exports["mol"]
@@ -99,6 +126,18 @@ def test_preserves_explicit_hydrogen_and_disconnected_atoms(controls):
         assert len(result["document"]["bonds"]) == bond_count
         parsed = Chem.MolFromMolBlock(result["exports"]["mol"], removeHs=False)
         assert sum(atom.GetAtomicNum() == 1 for atom in parsed.GetAtoms()) == hydrogen_count
+
+
+def test_refuses_wavy_bond_unrelated_to_a_tetrahedral_center(controls):
+    from rdkit.Chem import rdDepictor
+
+    molecule = Chem.MolFromSmiles("CCO")
+    molecule.GetBondWithIdx(0).SetBondDir(Chem.BondDir.UNKNOWN)
+    rdDepictor.Compute2DCoords(molecule)
+    data = Chem.MolToMolBlock(molecule)
+    request = controls["mol-v2000-wavy-tetra"]["request"]
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_source({**request, "original": {**request["original"], "data": data}})
 
 
 def test_rejects_bad_input_without_format_fallback(controls):

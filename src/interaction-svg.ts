@@ -26,7 +26,10 @@ import {
   describeAromaticContactCriteria,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
-import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
+import {
+  UNKNOWN_DOUBLE_STEREO_LEGEND,
+  UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
+} from "./scene.js";
 import { describeInteractionPeptides } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
@@ -245,6 +248,14 @@ export function renderInteractionDiagramSvg(
     )
   )
     description.textContent += ` ${UNKNOWN_DOUBLE_STEREO_LEGEND}`;
+  if (
+    scene.fragments.some((fragment) =>
+      fragment.scene?.bonds.some(
+        ({ unknownTetrahedralAtoms }) => unknownTetrahedralAtoms,
+      ),
+    )
+  )
+    description.textContent += ` ${UNKNOWN_TETRAHEDRAL_STEREO_LEGEND}`;
   const metadata = create("metadata");
   const inspection = inspectInteractionDiagram(scene);
   metadata.textContent = JSON.stringify({
@@ -646,6 +657,14 @@ export function renderInteractionFigure(
     )
   )
     details.push(UNKNOWN_DOUBLE_STEREO_LEGEND);
+  if (
+    scene.fragments.some((fragment) =>
+      fragment.scene?.bonds.some(
+        ({ unknownTetrahedralAtoms }) => unknownTetrahedralAtoms,
+      ),
+    )
+  )
+    details.push(UNKNOWN_TETRAHEDRAL_STEREO_LEGEND);
   for (const fragment of scene.fragments)
     if (!fragment.summary && fragment.scene?.covalentContinuations) {
       details.push(

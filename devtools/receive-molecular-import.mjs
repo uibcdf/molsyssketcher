@@ -15,7 +15,7 @@ async function receive({ page, check, output }, send) {
   const inputs = await page.evaluate(() =>
     fetch("./controls.json").then((response) => response.json()),
   );
-  const { controls, diagram, stereoInterface } = inputs;
+  const { controls, diagram, stereoInterface, tetrahedralInterface } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
     document.querySelector("#input").value = data;
@@ -41,7 +41,12 @@ async function receive({ page, check, output }, send) {
     check(
       `native_exact_${item.id}`,
       await page.evaluate(
-        async ({ request, referenceSmiles, unknownDoubleEndpoints }) => {
+        async ({
+          request,
+          referenceSmiles,
+          unknownDoubleEndpoints,
+          unknownTetrahedral,
+        }) => {
           const { view } = molecularImport;
           const result = await view.replace(request);
           if (result.status !== "accepted")
@@ -54,14 +59,16 @@ async function receive({ page, check, output }, send) {
           const semantic = new Map(
             prepared.bonds.map((bond) => [bond.id, new Set(bond.atoms)]),
           );
+          const explicitUnknown = !!(
+            unknownDoubleEndpoints || unknownTetrahedral
+          );
           let smilesReceived;
           try {
             const smiles = view.exportChemical("smiles");
-            smilesReceived =
-              !unknownDoubleEndpoints && smiles === referenceSmiles;
+            smilesReceived = !explicitUnknown && smiles === referenceSmiles;
           } catch (error) {
             smilesReceived =
-              !!unknownDoubleEndpoints &&
+              explicitUnknown &&
               error.code === "unsupported-feature" &&
               result.accepted.chemicalExports.smiles === null;
           }
@@ -73,9 +80,9 @@ async function receive({ page, check, output }, send) {
             view.exportChemical("original") === request.original.data &&
             smilesReceived &&
             document.querySelector('[data-export="smiles"]').hidden ===
-              !!unknownDoubleEndpoints &&
+              explicitUnknown &&
             document.querySelector("#smiles-unavailable").hidden !==
-              !!unknownDoubleEndpoints &&
+              explicitUnknown &&
             view.exportChemical("mol").includes("M  END") &&
             document.querySelector("#source").textContent ===
               request.original.data &&
@@ -653,7 +660,32 @@ async function receive({ page, check, output }, send) {
     deadline.recovery,
   );
   if (stereoInterface)
-    await receiveStereoInterface(page, send, check, output, stereoInterface);
+    await receiveStereoInterface(page, send, check, output, stereoInterface, {
+      name: "unknown-stereo",
+      style: "crossed-double",
+      bondId: "bond:1",
+      centers: null,
+      description: "explicitly unknown E/Z stereochemistry",
+      referenceSmiles: "FC=CCl",
+    });
+  if (tetrahedralInterface)
+    await receiveStereoInterface(
+      page,
+      send,
+      check,
+      output,
+      tetrahedralInterface,
+      {
+        name: "unknown-tetrahedral-stereo",
+        style: "wavy",
+        bondId: "bond:2",
+        centers: ["atom:1", "atom:3"],
+        description: "explicitly unknown tetrahedral stereochemistry",
+        referenceSmiles: controls.find(
+          ({ id }) => id === "mol-v3000-shared-wavy-centers",
+        ).referenceSmiles,
+      },
+    );
 }
 
 async function receiveStereoInterface(
@@ -662,6 +694,7 @@ async function receiveStereoInterface(
   check,
   output,
   interfaceInput,
+  marker,
 ) {
   await page.evaluate(async (input) => {
     const api = await import("./assets/share/molsyssketcher/dist/index.js");
@@ -688,19 +721,28 @@ async function receiveStereoInterface(
       throw Error("The exact unknown stereo controls were refused.");
     window.stereoReceiving = { diagram, mount, loaded };
   }, interfaceInput);
-  async function pickCrossing(selector) {
-    const point = await page.evaluate((selector) => {
-      const root = document.querySelector(selector);
-      root.scrollIntoView({ block: "center" });
-      const line = root.querySelector(
-        '[data-bond-style="crossed-double"] > line',
-      );
-      const center = new DOMPoint(
-        (line.x1.baseVal.value + line.x2.baseVal.value) / 2,
-        (line.y1.baseVal.value + line.y2.baseVal.value) / 2,
-      ).matrixTransform(line.getScreenCTM());
-      return { x: center.x, y: center.y };
-    }, selector);
+  async function pickMarker(selector) {
+    const point = await page.evaluate(
+      ({ selector, style }) => {
+        const root = document.querySelector(selector);
+        root.scrollIntoView({ block: "center" });
+        const shape = root.querySelector(
+          `[data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line"}`,
+        );
+        const local =
+          style === "wavy"
+            ? shape.points.getItem(Math.floor(shape.points.length / 2))
+            : {
+                x: (shape.x1.baseVal.value + shape.x2.baseVal.value) / 2,
+                y: (shape.y1.baseVal.value + shape.y2.baseVal.value) / 2,
+              };
+        const center = new DOMPoint(local.x, local.y).matrixTransform(
+          shape.getScreenCTM(),
+        );
+        return { x: center.x, y: center.y };
+      },
+      { selector, style: marker.style },
+    );
     for (const type of ["mousePressed", "mouseReleased"])
       await send("Input.dispatchMouseEvent", {
         ...point,
@@ -710,39 +752,45 @@ async function receiveStereoInterface(
         clickCount: 1,
       });
   }
-  await pickCrossing("#drawing > svg");
+  await pickMarker("#drawing > svg");
   check(
-    "trusted_crossed_bond_pick_reports_explicit_unknown_stereo",
-    await page.evaluate(() => {
+    `${marker.name}_trusted_bond_pick_reports_exact_declaration`,
+    await page.evaluate(({ bondId, centers, description }) => {
       const { view } = molecularImport;
       const pick = view.state.selection;
+      if (pick?.kind !== "bond" || pick.semanticId !== bondId) return false;
+      const { semantic } = view.inspectSelection(pick);
+      const text = document.querySelector("#selection").textContent;
       return (
-        pick?.kind === "bond" &&
-        view.inspectSelection(pick).semantic.unknownDoubleStereo === true &&
-        document
-          .querySelector("#selection")
-          .textContent.includes("explicitly unknown E/Z stereochemistry")
+        text.includes(description) &&
+        (centers
+          ? JSON.stringify(semantic.unknownTetrahedralAtoms) ===
+              JSON.stringify(centers) &&
+            centers.every((id) => text.includes(id))
+          : semantic.unknownDoubleStereo === true)
       );
-    }),
+    }, marker),
   );
-  await pickCrossing("#stereo-interface > svg");
+  await pickMarker("#stereo-interface > svg");
   check(
-    "trusted_nested_bond_reports_the_same_unknown_declaration",
-    await page.evaluate(() => {
+    `${marker.name}_trusted_nested_bond_reports_the_same_declaration`,
+    await page.evaluate(({ bondId, centers, description }) => {
       const { diagram, mount } = stereoReceiving;
       const pick = diagram.state.selection;
+      const text = mount.querySelector(
+        "svg > desc[data-selection-target]",
+      )?.textContent;
       return (
         pick?.kind === "molecular" &&
         pick.parentIndex === 0 &&
         pick.molecular.kind === "bond" &&
-        pick.molecular.semanticId === "bond:1" &&
-        mount
-          .querySelector("svg > desc[data-selection-target]")
-          ?.textContent.includes("explicitly unknown E/Z stereochemistry")
+        pick.molecular.semanticId === bondId &&
+        text?.includes(description) &&
+        (!centers || centers.every((id) => text.includes(id)))
       );
-    }),
+    }, marker),
   );
-  const data = await page.evaluate(async () => {
+  const data = await page.evaluate(async ({ name, style, description }) => {
     const { view } = molecularImport;
     const { diagram, loaded, mount } = stereoReceiving;
     const snapshot = view.exportSnapshot();
@@ -758,15 +806,15 @@ async function receiveStereoInterface(
       interfaceSvg,
       "image/svg+xml",
     );
-    const unknownLine = '[data-bond-style="crossed-double"] > line + line';
+    const unknownLine = `[data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line + line"}`;
     const retainsLegend = (svg) =>
       svg.querySelector(unknownLine) &&
       svg
         .querySelector('[data-layer="figure-legend"]')
-        .textContent.includes("explicitly unknown E/Z stereochemistry");
+        .textContent.includes(description);
     const file = new DataTransfer();
     file.items.add(
-      new File([JSON.stringify(snapshot)], "unknown-stereo.json", {
+      new File([JSON.stringify(snapshot)], `${name}.json`, {
         type: "application/json",
       }),
     );
@@ -788,13 +836,13 @@ async function receiveStereoInterface(
         !!mount.querySelector(unknownLine),
       previousGeneration: loaded.accepted.scene.generation,
     };
-  });
+  }, marker);
   check(
-    "figures_keep_visible_crossing_and_explain_unknown_stereo",
+    `${marker.name}_figures_keep_visible_mark_and_explain_stereo`,
     data.figureLegend,
   );
   check(
-    "native_interface_reopens_exact_contact_and_crossed_fragment",
+    `${marker.name}_native_interface_reopens_exact_contact_and_fragment`,
     data.reopenedDiagram,
   );
   await page.waitForFunction(
@@ -802,7 +850,7 @@ async function receiveStereoInterface(
       document.querySelector("#status").textContent === "Saved view opened.",
   );
   check(
-    "saved_unknown_stereo_opens_without_reusing_selection_or_owner_exports",
+    `${marker.name}_saved_view_opens_without_reusing_selection_or_owner_exports`,
     await page.evaluate(({ snapshot, previousGeneration }) => {
       const { view } = molecularImport;
       const { accepted, selection } = view.state;
@@ -818,16 +866,16 @@ async function receiveStereoInterface(
     expression: `(() => {
       const { diagram, mount } = stereoReceiving;
       const { scene, document: prepared } = diagram.state.accepted;
-      return (${captureMolecularDrawing.toString()})(scene.fragments[0].scene, mount.querySelector('svg[data-parent-index="0"]'), prepared.parents[0].molecule, 'FC=CCl', 'unknown-stereo-interface');
+      return (${captureMolecularDrawing.toString()})(scene.fragments[0].scene, mount.querySelector('svg[data-parent-index="0"]'), prepared.parents[0].molecule, ${JSON.stringify(marker.referenceSmiles)}, ${JSON.stringify(marker.name)});
     })()`,
     returnByValue: true,
   });
   check(
-    "nested_crossed_geometry_can_be_received_from_the_live_dom",
+    `${marker.name}_nested_geometry_is_received_from_live_dom`,
     !nested.exceptionDetails && !!nested.result.value,
   );
   writeFileSync(
-    join(output, "unknown-stereo.json"),
+    join(output, `${marker.name}.json`),
     JSON.stringify({ ...data, nested: nested.result.value }) + "\n",
   );
   await page.evaluate(() => {

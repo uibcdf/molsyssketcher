@@ -140,6 +140,27 @@ reads the complete figures, both saved views, owner MOL and nested geometry.
 Repeat the same readback for Qt.
 [Forgejo #44](https://git.uibcdf.org/MolI/molsyssketcher/issues/44)
 
+### Explicitly unknown tetrahedral stereochemistry
+
+The RDKit adapter restores the MOL reader's bond directions on an owned copy
+using `ReapplyMolBlockWedging`. It receives a wavy single bond when RDKit
+identifies at least one endpoint as an explicitly unknown tetrahedral center.
+`unknownTetrahedralAtoms` binds one or both exact semantic endpoint IDs to
+that bond, independently of the depiction order. A wavy bond with no received
+tetrahedral endpoint is refused by this chemical provider. Earlier supplied
+documents can retain a wavy drawing without an explicit stereo declaration.
+
+Separate native checks verify the original declarations, prepared maps and
+owner MOL round trip. The standard SMILES operation reports unavailable when
+an explicit unknown tetrahedral or E/Z declaration would be lost. Assigned
+neighbors retain their stereochemistry. The controls cover V2000, V3000 and
+single-record SDF, including shared endpoints and a record with both kinds of
+unknown stereo. The same `--stereo-interface` selector receives the crossed
+and wavy cases with separate MolSysMT contact records and exact distance seals.
+The native drawing oracle reconstructs the marker from the wavy SVG geometry.
+[Forgejo #47](https://git.uibcdf.org/MolI/molsyssketcher/issues/47) ·
+[Run receipt](evidence/tetrahedral_stereo_20261127.json)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |

@@ -1,6 +1,9 @@
 import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
-import { UNKNOWN_DOUBLE_STEREO_LEGEND } from "./scene.js";
+import {
+  UNKNOWN_DOUBLE_STEREO_LEGEND,
+  UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
+} from "./scene.js";
 import {
   appendFigureCaption,
   figureCaption,
@@ -93,6 +96,10 @@ export function renderMolecularFigure(
     detail("Dative bond arrows point from donor to acceptor.");
   if (scene.bonds.some(({ style }) => style === "crossed-double"))
     detail(UNKNOWN_DOUBLE_STEREO_LEGEND);
+  if (
+    scene.bonds.some(({ unknownTetrahedralAtoms }) => unknownTetrahedralAtoms)
+  )
+    detail(UNKNOWN_TETRAHEDRAL_STEREO_LEGEND);
   if (scene.covalentContinuations)
     detail(scene.coverage.missing.join(" · "), 13);
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])

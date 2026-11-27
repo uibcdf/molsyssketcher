@@ -127,6 +127,27 @@ test("crossed double stereo uses two intersecting strokes and refuses a masked c
   });
 });
 
+test("wavy stereo retains exact centers through a reversed display axis and refuses an obscured wave", () => {
+  const input = molecule();
+  input.bonds[0].unknownTetrahedralAtoms = ["carbon"];
+  input.depiction.bonds[0].style = "wavy";
+  input.depiction.bonds[0].atoms.reverse();
+  const { bonds } = buildMolecularScene(input, measure, options);
+  const [bond] = bonds;
+  assert.deepEqual(bond.unknownTetrahedralAtoms, ["carbon"]);
+  const [wave] = bond.primitives;
+  assert.equal(wave.kind, "polyline");
+  assert.ok(
+    wave.points.some(({ y }) => y > 0) && wave.points.some(({ y }) => y < 0),
+  );
+  input.depiction.atoms[1].label =
+    "very wide label covering every lobe of the wavy bond";
+  assert.throws(
+    () => buildMolecularScene(input, measure, options),
+    /wavy bond needs visible space/,
+  );
+});
+
 test("opt-in label fitting makes room for a dative arrow without moving its atoms", () => {
   const input = molecule();
   input.bonds[0].dativeFrom = "carbon";

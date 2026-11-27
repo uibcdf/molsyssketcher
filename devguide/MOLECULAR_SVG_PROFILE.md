@@ -183,6 +183,15 @@ figures show the crossing and a visible legend. The nested SVG metadata retains
 the relevant semantic bond IDs in `unknownDoubleStereoBonds`.
 [RDKit import and verified export](RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
 
+An explicit tetrahedral marker carries `unknownTetrahedralAtoms` on the
+semantic bond. The bound wavy depiction requires room for consecutive
+opposite lobes to remain visible between label masks. Either endpoint order
+can be used for the drawing. The scene, accessible selection and complete
+figure retain the exact set of centers. Figure metadata records the bond and
+semantic atom IDs in `unknownTetrahedralStereoBonds`. Nested Interaction View
+fragments use the same geometry and label mask rules.
+[RDKit tetrahedral profile](RDKIT_PROVIDER.md#explicitly-unknown-tetrahedral-stereochemistry)
+
 `inspectSelection(pick)` resolves an exact current `ScenePick` to immutable
 semantic and depiction records, accepted document generation, provider and
 original declaration (`MolecularSelectionInspection`). It checks instance,

@@ -18,6 +18,7 @@ import {
   buildMolecularScene,
   describeDativeBond,
   describeUnknownDoubleStereo,
+  describeUnknownTetrahedralStereo,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -393,6 +394,11 @@ export class MolecularSvgView {
     if (info.kind === "bond") {
       if (info.semantic.unknownDoubleStereo)
         return `${describeUnknownDoubleStereo(info.semantic.id)}, between ${info.semantic.atoms.join(" and ")}`;
+      if (info.semantic.unknownTetrahedralAtoms)
+        return describeUnknownTetrahedralStereo(
+          info.semantic.id,
+          info.semantic.unknownTetrahedralAtoms,
+        );
       const donor = info.semantic.dativeFrom;
       if (donor)
         return describeDativeBond(
@@ -696,7 +702,7 @@ export class MolecularSvgView {
       throw new SketcherError(
         "unsupported-feature",
         data === null
-          ? "SMILES would lose the explicit unknown double-bond stereochemistry."
+          ? "SMILES would lose the explicit unknown stereochemistry."
           : "The accepted source has no owner export in this format.",
       );
     return data;

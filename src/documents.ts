@@ -248,19 +248,19 @@ export function receiveMolecularPreparation(
     );
   const exports = record(value.exports, "$.exports");
   fields(exports, ["smiles", "mol"], [], "$.exports");
-  const hasUnknownDoubleStereo = document.bonds.some(
-    (bond) => bond.unknownDoubleStereo,
+  const hasExplicitUnknownStereo = document.bonds.some(
+    (bond) => bond.unknownDoubleStereo || bond.unknownTetrahedralAtoms,
   );
-  if ((exports.smiles === null) !== hasUnknownDoubleStereo)
+  if ((exports.smiles === null) !== hasExplicitUnknownStereo)
     fail(
       "$.exports.smiles",
-      "Explicit unknown double-bond stereochemistry requires a null SMILES export.",
+      "Explicit unknown stereochemistry requires a null SMILES export.",
     );
   for (const [format, limit] of [
     ["smiles", 65536],
     ["mol", 131072],
   ] as const) {
-    if (format === "smiles" && hasUnknownDoubleStereo) continue;
+    if (format === "smiles" && hasExplicitUnknownStereo) continue;
     const data = string(exports[format], `$.exports.${format}`);
     if (data.length > limit)
       throw new SketcherError(
@@ -436,6 +436,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       atoms: readonly [string, string];
       dativeFrom?: string;
       unknownDoubleStereo: boolean;
+      unknownTetrahedralAtoms?: readonly string[];
     }
   >();
   array(value.bonds, "$.bonds", INPUT_LIMITS.maxBonds).forEach((entry, i) => {
@@ -444,7 +445,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     fields(
       bond,
       ["id", "providerIndex", "atoms"],
-      ["dativeFrom", "unknownDoubleStereo"],
+      ["dativeFrom", "unknownDoubleStereo", "unknownTetrahedralAtoms"],
       path,
     );
     const id = string(bond.id, `${path}.id`);
@@ -472,10 +473,29 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         `${path}.unknownDoubleStereo`,
         "An explicit unknown stereo declaration requires a non-dative double bond.",
       );
+    let unknownTetrahedralAtoms: readonly string[] | undefined;
+    if (Object.hasOwn(bond, "unknownTetrahedralAtoms")) {
+      const field = `${path}.unknownTetrahedralAtoms`;
+      const centers = array(bond.unknownTetrahedralAtoms, field, 2, 1).map(
+        (value, i) => string(value, `${field}[${i}]`),
+      );
+      if (
+        dativeFrom !== undefined ||
+        bond.unknownDoubleStereo === true ||
+        new Set(centers).size !== centers.length ||
+        centers.some((center) => !atoms.includes(center))
+      )
+        fail(
+          field,
+          "Unknown tetrahedral centers must be distinct endpoints of a single bond.",
+        );
+      unknownTetrahedralAtoms = centers;
+    }
     bonds.set(id, {
       atoms,
       ...(dativeFrom !== undefined && { dativeFrom }),
       unknownDoubleStereo: bond.unknownDoubleStereo === true,
+      ...(unknownTetrahedralAtoms && { unknownTetrahedralAtoms }),
     });
   });
 
@@ -568,6 +588,11 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         fail(
           `${path}.style`,
           "A crossed double bond requires matching explicit unknown stereochemistry.",
+        );
+      if (semantic.unknownTetrahedralAtoms && style !== "wavy")
+        fail(
+          `${path}.style`,
+          "An explicit unknown tetrahedral marker requires a wavy bond.",
         );
       if (style === "dative") {
         const from = string(bond.from, `${path}.from`);
