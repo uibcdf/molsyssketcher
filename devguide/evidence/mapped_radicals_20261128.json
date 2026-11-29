@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "base": "734f9f7f25a972f9b5be1e27d65d935f196252f9",
+  "tools": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.9.2",
+    "molsysmt": {
+      "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "scope": "One or two owner-declared unpaired electrons per mapped atom, four source cases and one analytical interface.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/50",
+  "checks": {
+    "publicModuleNode": 62,
+    "rdkitPytestReceptor": 54
+  },
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "74917be59d4a512b474df74a4a867a899268edd38a60ae62fb90e3006cfebf83",
+    "devtools/check_svg_chemistry.py": "2a34dd166dfbcc7b917f44ffdbda29b20a1037015a8e3468d880e8618452d201",
+    "devtools/molsysmt_adapter/stereo_interface.py": "7a0e27103a7c866a6a38aa50fdec017e674bdef6bf5d05a784bc97026b8eceeb",
+    "devtools/rdkit_adapter/import_controls.py": "5a2d0a4afe16b08ebbdb13551f5af74d4b3bedbf812e2757046fb1c8b1ca5444",
+    "devtools/rdkit_adapter/preparation.py": "5f15fec0a2851f617535a170472ef92b1c71456a25fa28a2ba2f86637c4c1fd2",
+    "devtools/receive-molecular-import.mjs": "88c14c00368bbecd17c19c74d48850af610dbd71feb5692b8265b0ae009bf11c",
+    "devtools/svg-drawing.mjs": "741cb64bb877fb44cf8e2f206094de34ce4fa14612c9d67d7bba9371bb753ab8",
+    "devtools/tests/test_molecular_import.py": "74e898a91e67378ae80fd3b7b20560703ff4f31b3f42459ee5746706037e3884",
+    "devtools/tests/test_rdkit_adapter.py": "274d2a2f2cfa93e1588674532daa40796e7a93bf07f5396343613c033ceb8319",
+    "src/documents.ts": "a494cb918a972453f16b108b14d02f433b5febeaee952f7cfc12908f184247be",
+    "src/interaction-inspection.ts": "b1a7cdc00303a3d81e742412d38c4e36080530af709344bf82f170736a0da637",
+    "src/interaction-svg.ts": "df6997f263dd4ef64699e3a56f81db64b399d55e6c0596e2299676df873bf6fb",
+    "src/molecular-figure.ts": "0ac8815916088c4a11b3680e3c72348997f11990264c7f2233b9e9e1be5d9e72",
+    "src/scene.ts": "22c6de632047ba818ee5f8f9160a5528c8bcb799d09161ef7e5ca35b0d0cb5e3",
+    "src/svg.ts": "277ad24d48237265cf0787d5c4fbfa49cbec160b8b7ab590317303bbd0ba9566",
+    "src/types.ts": "c0035cca362d94c83a3eba1466a88cd1b78963cbc94e2564d8f919f291b6af79",
+    "src/view.ts": "41bf530f6eb739cd1dc99a2a04d908f9a88df33ca0ca83eff1dcd642a51605be",
+    "tests/interaction-diagram.test.mjs": "c42b60e789a6d96c36374facd4a16cebf1aeab39e1ab645b2412d92a71100c1c",
+    "tests/molecular-import.test.mjs": "5c4625571d877b9f12d713320e83ccd909ac50a5d5a051c8fc36e25323677ac1"
+  },
+  "fixtureSha256": "d63ad4d535c4b40512fc30450faf0bc87dc8d09add57010533db087ac7fcb4cc",
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "03f6768f8f211418835f1d2232c5d4ae2987dc63a4ae76c6aec84a53cd5d4921",
+      "passedChecks": 70,
+      "receiptSha256": "e1f57ef49684af06ba62b172ad625965157bf4e1870d7379be68c0442a9760b1",
+      "nativeSvgReconstructions": 22,
+      "nativeSvgReceiptSha256": "53f0e587c56da76883f24749f379ec360a2554782cc53f47ae06f01a40ba19c8",
+      "radicalInterfaceExportSha256": "38e1bbb83253918239cffabe670be568a68468c59af1400f99fdec38d3b4a354",
+      "sealedNativeInterfaceReadback": true
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "manifestSha256": "03f6768f8f211418835f1d2232c5d4ae2987dc63a4ae76c6aec84a53cd5d4921",
+      "passedChecks": 75,
+      "receiptSha256": "5550dcc6a27f3948191a986056dd55f84a965b6954c40bd24d8d0c94014132dd",
+      "nativeSvgReconstructions": 22,
+      "nativeSvgReceiptSha256": "53f0e587c56da76883f24749f379ec360a2554782cc53f47ae06f01a40ba19c8",
+      "radicalInterfaceExportSha256": "644ba4ec93e457dcc76c5f060c1bd08327c81c61784df076e4435f4013bed063",
+      "sealedNativeInterfaceReadback": true
+    }
+  },
+  "boundedRun": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "siteScope": "Sequential, selected development probes",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 80,
+    "durationSeconds": 39.783,
+    "reportedPeakMiB": 446.1,
+    "exitStatus": 0
+  },
+  "reproduction": [
+    "npm run build",
+    "node --test --test-isolation=none tests/{molecular-import,scene,documents,interaction-layout,interaction-diagram,interaction-source-summary,interaction-snapshot,workspace}.test.mjs",
+    "python -m pytest --receptor=llm devtools/tests/test_molecular_import.py devtools/tests/test_rdkit_adapter.py",
+    "python -m devtools.rdkit_adapter.import_controls CONTROLS --stereo-interface",
+    "node devtools/stage-molecular-import.mjs SITE CONTROLS",
+    "node devtools/receive-molecular-import.mjs chromium SITE CHROMIUM_EVIDENCE",
+    "node devtools/receive-molecular-import.mjs qt SITE QT_EVIDENCE SABUESO_SRC",
+    "python -m devtools.check_svg_chemistry EVIDENCE/drawings.json --import",
+    "python -m devtools.check_owner_exports stereo-interface CONTROLS EVIDENCE"
+  ]
+}

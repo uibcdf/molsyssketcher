@@ -55,11 +55,24 @@ def directed_arrow(shapes, first, second, positions):
 def reconstruct_molecule(item):
     document = item["document"]
     molecule = Chem.RWMol()
+    radicals = {}
+    for mark in item.get("radicalMarks", []):
+        assert mark["width"] > 0 and mark["atomId"] not in radicals
+        radicals[mark["atomId"]] = mark["count"]
+    assert radicals == {
+        atom["id"]: atom["radicalElectrons"]
+        for atom in document["atoms"]
+        if "radicalElectrons" in atom
+    }
     indices = {}
     for atom in document["atoms"]:
         native = Chem.Atom(atom["element"])
         native.SetFormalCharge(atom["formalCharge"])
         native.SetIsotope(atom["isotope"] or 0)
+        if atom["id"] in radicals:
+            native.SetNoImplicit(True)
+            native.SetNumExplicitHs(atom["hydrogenCount"])
+            native.SetNumRadicalElectrons(radicals[atom["id"]])
         indices[atom["id"]] = molecule.AddAtom(native)
     positions = {atom["semanticId"]: atom["position"] for atom in item["sceneAtoms"]}
     drawings = {bond["semanticId"]: bond["shapes"] for bond in item["bonds"]}
@@ -173,6 +186,10 @@ def reconstruct_molecule(item):
     block = Chem.MolToMolBlock(native)
     received = Chem.MolFromMolBlock(block, removeHs=False)
     assert received is not None
+    assert all(
+        received.GetAtomWithIdx(indices[atom_id]).GetNumRadicalElectrons() == count
+        for atom_id, count in radicals.items()
+    )
     return received
 
 

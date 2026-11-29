@@ -12,11 +12,21 @@ export function captureMolecularDrawing(
     const point = new DOMPoint(x, y).matrixTransform(element.getScreenCTM());
     return { x: point.x, y: point.y };
   };
+  const radicalMarks = [
+    ...root.querySelectorAll('[data-layer="chemical-labels"] > text'),
+  ]
+    .filter((node) => node.textContent.includes("•"))
+    .map((node) => ({
+      atomId: node.getAttribute("data-atom-id"),
+      count: node.textContent.split("•").length - 1,
+      width: node.getBBox().width,
+    }));
   return {
     id,
     document,
     referenceSmiles,
     drawingCoordinates: "client-css-pixels",
+    ...(radicalMarks.length && { radicalMarks }),
     sceneAtoms: scene.atoms.map((atom) => ({
       ...atom,
       position: project(atom.position.x, atom.position.y),

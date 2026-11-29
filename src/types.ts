@@ -28,6 +28,8 @@ export interface SemanticAtom {
   readonly isotope: number | null;
   readonly formalCharge: number;
   readonly hydrogenCount: number | null;
+  /** Explicit owner-supplied count of unpaired electrons for a radical atom. */
+  readonly radicalElectrons?: 1 | 2;
 }
 
 export interface SemanticBond {

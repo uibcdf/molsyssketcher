@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "base": "734f9f7f25a972f9b5be1e27d65d935f196252f9",
+  "tools": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.9.2",
+    "molsysmt": {
+      "sourceHead": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "scope": "A third coordinated routing order by destination port after existing refinement on two dense source-summary windows.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "decision": "Retain the current router. The trial offers a small Chromium gain in one window and costs additional Qt time without improving its routes.",
+  "corpusSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+  "trialPatch": {
+    "sha256": "4975c453a5c400e636698936bb208226bdd63a4bb67420ea8d3cb361701fbf9a",
+    "text": "diff --git a/src/interaction-routing.ts b/src/interaction-routing.ts\nindex 5cf1c97..953085e 100644\n--- a/src/interaction-routing.ts\n+++ b/src/interaction-routing.ts\n@@ -419,8 +419,13 @@ function createCoordinatedSearch(grid: Grid) {\n  * path quality only. Scientific data and scene generations stay with the view. */\n export function createDiagramRouteCache() {\n   const entries = new Map<string, ReturnType<typeof routeDiagramConnections>>();\n-  const route: typeof routeDiagramConnections = (requests, obstacles) => {\n+  const route: typeof routeDiagramConnections = (\n+    requests,\n+    obstacles,\n+    denseSourceSummaries,\n+  ) => {\n     const key = JSON.stringify([\n+      denseSourceSummaries === true,\n       requests.map(({ start, end }) => [start.x, start.y, end.x, end.y]),\n       obstacles.map(({ x, y, width, height }) => [x, y, width, height]),\n     ]);\n@@ -430,7 +435,11 @@ export function createDiagramRouteCache() {\n       entries.set(key, saved);\n       return saved;\n     }\n-    const result = routeDiagramConnections(requests, obstacles);\n+    const result = routeDiagramConnections(\n+      requests,\n+      obstacles,\n+      denseSourceSummaries,\n+    );\n     if (entries.size === 2) entries.delete(entries.keys().next().value!);\n     entries.set(key, result);\n     return result;\n@@ -443,6 +452,7 @@ export function createDiagramRouteCache() {\n export function routeDiagramConnections(\n   requests: readonly DiagramConnectionRequest[],\n   obstacles: readonly Rect[],\n+  denseSourceSummaries = false,\n ): { routes: readonly (readonly Point[])[]; quality: DiagramRoutingQuality } {\n   const baseline = requests.map((r) =>\n       routeDiagramConnection(r.start, r.end, obstacles),\n@@ -460,20 +470,23 @@ export function routeDiagramConnections(\n     if (!grid) limited = requests.length;\n     else {\n       const search = createCoordinatedSearch(grid);\n-      for (const reverse of [false, true]) {\n+      const routeInOrder = (order: readonly number[]) => {\n         grid.costH.fill(0);\n         grid.costV.fill(0);\n-        const candidate = baseline.slice(),\n-          order = requests.map((_, i) => i);\n-        if (reverse) order.reverse();\n+        const candidate = baseline.slice();\n         for (const i of order) {\n           const path = search(requests[i]!);\n           if (!path) limited++;\n           candidate[i] = path ?? baseline[i]!;\n           occupy(grid, candidate[i]!);\n         }\n-        const metrics = measureDiagramRoutes(candidate);\n         candidates++;\n+        return candidate;\n+      };\n+      const forward = requests.map((_, i) => i);\n+      for (const order of [forward, forward.slice().reverse()]) {\n+        const candidate = routeInOrder(order);\n+        const metrics = measureDiagramRoutes(candidate);\n         if (metrics.score < received.score - 1e-8) {\n           routes = candidate;\n           received = metrics;\n@@ -515,6 +528,28 @@ export function routeDiagramConnections(\n           refinementsAccepted++;\n         }\n       }\n+      if (denseSourceSummaries) {\n+        // Group competing external trunks by their destination port. Source\n+        // summaries have no internal chemical leaders to optimize in this pass.\n+        const byPort = requests\n+          .map((_, i) => i)\n+          .sort((a, b) => requests[a]!.end.x - requests[b]!.end.x || a - b);\n+        if (\n+          byPort.some((i, j) => i !== j) &&\n+          byPort.some((i, j) => i !== byPort.length - j - 1)\n+        ) {\n+          const candidate = routeInOrder(byPort);\n+          const metrics = measureDiagramRoutes(candidate);\n+          if (\n+            metrics.score < received.score - 1e-8 &&\n+            metrics.crossings <= received.crossings &&\n+            metrics.sharedLength <= received.sharedLength + 1e-8\n+          ) {\n+            routes = candidate;\n+            received = metrics;\n+          }\n+        }\n+      }\n     }\n   }\n   const crowded =\ndiff --git a/src/interaction-scene.ts b/src/interaction-scene.ts\nindex 11a19d8..f4dad01 100644\n--- a/src/interaction-scene.ts\n+++ b/src/interaction-scene.ts\n@@ -586,7 +586,15 @@ export function buildInteractionSceneWithRouting(\n     const entry = port ? { x: port.x, y: port.y + 14 } : incidence.anchor;\n     return { start: exit, end: entry };\n   });\n-  const { routes, quality: routeQuality } = route(connections, obstacles);\n+  const denseSourceSummaries =\n+    document.composition.mode === \"interface-centered\" &&\n+    connections.length >= 24 &&\n+    document.parents.every((parent) => \"summary\" in parent);\n+  const { routes, quality: routeQuality } = route(\n+    connections,\n+    obstacles,\n+    denseSourceSummaries,\n+  );\n   incidences.forEach((incidence, i) => {\n     const port = ports.get(i);\n     incidences[i] = {\ndiff --git a/tests/interaction-layout.test.mjs b/tests/interaction-layout.test.mjs\nindex 21de7da..aad87dd 100644\n--- a/tests/interaction-layout.test.mjs\n+++ b/tests/interaction-layout.test.mjs\n@@ -318,6 +318,27 @@ test(\"the finite eight-occurrence/48-role synthetic extent routes without droppi\n   receiveRoutes(scene);\n });\n \n+test(\"dense source summaries consider destination port order and retain all native roles\", () => {\n+  const input = extentInput();\n+  input.schemaVersion = 2;\n+  input.parents = input.parents.map(({ parentIndex, label, molecule }) => ({\n+    parentIndex,\n+    label,\n+    summary: {\n+      kind: \"source-summary\",\n+      atomIds: molecule.atoms.map(({ id }) => id),\n+      reason: \"No chemical detail in this synthetic layout control.\",\n+      provenance: {},\n+    },\n+  }));\n+  const scene = build(input);\n+  assert.equal(scene.routeQuality.candidates, 4);\n+  assert.equal(scene.incidences.length, 48);\n+  assert.deepEqual(scene.document.page, input.page);\n+  assert.deepEqual(build(input).incidences, scene.incidences);\n+  receiveRoutes(scene);\n+});\n+\n test(\"a bounded search keeps complete valid routes and exposes limited receiving for scattered synthetic cards\", () => {\n   const input = extentInput(),\n     scene = build(input, scatteredExtentPins);\n"
+  },
+  "boundedTimingRun": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "siteScope": "Sequential, selected development probes",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 145,
+    "durationSeconds": 37.245,
+    "reportedPeakMiB": 527.7,
+    "exitStatus": 0
+  },
+  "runs": {
+    "chromium": {
+      "before": {
+        "route": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "4f1d7ae362244d6777bc7e301e8224a4d23c0860513d3c8879ca6e310077d186",
+          "passedChecks": 18,
+          "receiptSha256": "a9559e6003982b8d86622eef4473593960808d87dd6058def4774a8f21ce8034",
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 45252.67814287174,
+                  "nearbyLength": 0,
+                  "crossings": 135,
+                  "length": 15049.36412377451,
+                  "bends": 24,
+                  "score": 461509.2750699551
+                },
+                "coordinated": {
+                  "sharedLength": 1371.541845383987,
+                  "nearbyLength": 1044.6144939746735,
+                  "crossings": 101,
+                  "length": 16937.650811887255,
+                  "bends": 97,
+                  "score": 23214.02394990809
+                },
+                "received": {
+                  "sharedLength": 1257.541845383987,
+                  "nearbyLength": 1213.6144939746732,
+                  "crossings": 97,
+                  "length": 16733.650811887255,
+                  "bends": 98,
+                  "score": 22161.983949908088
+                },
+                "searchesLimited": 0,
+                "candidates": 3,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 3
+              }
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 32488.265772964034,
+                  "nearbyLength": 0,
+                  "crossings": 117,
+                  "length": 13464.164382102274,
+                  "bends": 24,
+                  "score": 332697.2993734614
+                },
+                "coordinated": {
+                  "sharedLength": 357.85365767045454,
+                  "nearbyLength": 970.7681640624997,
+                  "crossings": 82,
+                  "length": 15406.14485085227,
+                  "bends": 89,
+                  "score": 11634.134353338068
+                },
+                "received": {
+                  "sharedLength": 324.19467329545455,
+                  "nearbyLength": 834.7984286221589,
+                  "crossings": 80,
+                  "length": 15430.14485085227,
+                  "bends": 93,
+                  "score": 10929.845038707386
+                },
+                "searchesLimited": 0,
+                "candidates": 3,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 3
+              }
+            }
+          ]
+        },
+        "nativeWindowReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "emittedRoutingSha256": {
+          "interaction-routing": "f89a933f6c1eaa36b6ad639c2c8a39b328da5cbbc592ca4e07f0c234ae6bf8bc",
+          "interaction-scene": "419164c13792a35755446f57040d02bc9b56b94e657fa505e64a68e08a0d1bfc"
+        },
+        "timing": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "3a53ac1fe017a9aae631d19912a96fa2fd3095890f5cef24fd938b09cae299b4",
+          "passedChecks": 1,
+          "receiptSha256": "56b2e5faf2915b82a84a10e9a15ade360e179b8159fecae4603494ee7bbcc0d6",
+          "frameReceiptSha256": "5f4a1b2c4aeb5408b586d0fba29a04e5bed9d7684f254a1d503c36ec4f7c8077",
+          "medianCaptureMs": 48.1190185546875,
+          "medianCommitMs": 32.7999267578125,
+          "measurements": {
+            "schemaVersion": 1,
+            "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+            "warmups": 1,
+            "measured": 8,
+            "interactionProfile": "native-1brs-dense",
+            "layoutLifetime": "fresh-view-per-trial",
+            "workloads": [
+              {
+                "scenario": "interaction",
+                "operation": "replace",
+                "viewport": {
+                  "width": 1240,
+                  "height": 850
+                },
+                "samples": [
+                  {
+                    "inputToCommitMs": 34.199951171875,
+                    "inputToFrameMs": 56.77490234375,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 44.400146484375,
+                    "inputToFrameMs": 176.84912109375,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 31.39990234375,
+                    "inputToFrameMs": 48.428955078125,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 29.400146484375,
+                    "inputToFrameMs": 47.80908203125,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 34.2998046875,
+                    "inputToFrameMs": 42.888916015625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 29.60009765625,
+                    "inputToFrameMs": 44.968994140625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 29.5,
+                    "inputToFrameMs": 47.215087890625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 34.5,
+                    "inputToFrameMs": 51.394775390625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "route": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "139c0d03e75f1ca48c1fbc7fbbe7fcf3dd46a2d7a4888251dfa6d7847c5b3bb2",
+          "passedChecks": 18,
+          "receiptSha256": "74ce636c4f11a8cca485e4e3232841a12079d90679d4cebc9d9fd4f430409ede",
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 45252.67814287174,
+                  "nearbyLength": 0,
+                  "crossings": 135,
+                  "length": 15049.36412377451,
+                  "bends": 24,
+                  "score": 461509.2750699551
+                },
+                "coordinated": {
+                  "sharedLength": 1371.541845383987,
+                  "nearbyLength": 1044.6144939746735,
+                  "crossings": 101,
+                  "length": 16937.650811887255,
+                  "bends": 97,
+                  "score": 23214.02394990809
+                },
+                "received": {
+                  "sharedLength": 1257.541845383987,
+                  "nearbyLength": 1213.6144939746732,
+                  "crossings": 97,
+                  "length": 16733.650811887255,
+                  "bends": 98,
+                  "score": 22161.983949908088
+                },
+                "searchesLimited": 0,
+                "candidates": 4,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 3
+              }
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 32488.265772964034,
+                  "nearbyLength": 0,
+                  "crossings": 117,
+                  "length": 13464.164382102274,
+                  "bends": 24,
+                  "score": 332697.2993734614
+                },
+                "coordinated": {
+                  "sharedLength": 357.85365767045454,
+                  "nearbyLength": 970.7681640624997,
+                  "crossings": 82,
+                  "length": 15406.14485085227,
+                  "bends": 89,
+                  "score": 11634.134353338068
+                },
+                "received": {
+                  "sharedLength": 260.1161103219697,
+                  "nearbyLength": 894.912745620265,
+                  "crossings": 78,
+                  "length": 15489.71551846591,
+                  "bends": 93,
+                  "score": 10281.883749644887
+                },
+                "searchesLimited": 0,
+                "candidates": 4,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 3
+              }
+            }
+          ]
+        },
+        "nativeWindowReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "emittedRoutingSha256": {
+          "interaction-routing": "67082430e121b00ecee789429a8558ba621120c474b5cf5c587f2a9c4f89ad4d",
+          "interaction-scene": "f5f16bd99b3d4ffaf5c42b6c4a953aeec1a033f72170c311e7148b389bba5c06"
+        },
+        "timing": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "38cf1713ab2b90739e8ba3d5b1b90d463e3231fee12bdd2f0be8d51833d01ab8",
+          "passedChecks": 1,
+          "receiptSha256": "547e6d8849f80f739189272d6ba0bfc11e1f7b1ae0d04e1e65e565167c0c7b7c",
+          "frameReceiptSha256": "aa3fcf830989b4ac9e3aa709ea1bc8bd716cd2cddae439e31cb3fb2b14e58477",
+          "medianCaptureMs": 46.43701171875,
+          "medianCommitMs": 33.199951171875,
+          "measurements": {
+            "schemaVersion": 1,
+            "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+            "warmups": 1,
+            "measured": 8,
+            "interactionProfile": "native-1brs-dense",
+            "layoutLifetime": "fresh-view-per-trial",
+            "workloads": [
+              {
+                "scenario": "interaction",
+                "operation": "replace",
+                "viewport": {
+                  "width": 1240,
+                  "height": 850
+                },
+                "samples": [
+                  {
+                    "inputToCommitMs": 36.5,
+                    "inputToFrameMs": 56.718994140625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 34.39990234375,
+                    "inputToFrameMs": 44.799072265625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 30.900146484375,
+                    "inputToFrameMs": 47.879150390625,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 31.300048828125,
+                    "inputToFrameMs": 47.79296875,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 32.699951171875,
+                    "inputToFrameMs": 43.906982421875,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 39.599853515625,
+                    "inputToFrameMs": 57.7529296875,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 31.699951171875,
+                    "inputToFrameMs": 44.766845703125,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 33.699951171875,
+                    "inputToFrameMs": 45.0810546875,
+                    "baselinePixels": [
+                      "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b"
+                    ],
+                    "updatedPixels": [
+                      "c7bc2433458d99cfc6521752c240c88624684878887873b5bf84a5d0752ba16d"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "qt": {
+      "before": {
+        "route": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "4f1d7ae362244d6777bc7e301e8224a4d23c0860513d3c8879ca6e310077d186",
+          "passedChecks": 24,
+          "receiptSha256": "df0b157f119cc6a7780817407f65aa2444d654b951d7c4df74311f52aabfcc35",
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 45588.34630310456,
+                  "nearbyLength": 0,
+                  "crossings": 126,
+                  "length": 15009.143995098042,
+                  "bends": 24,
+                  "score": 464289.5544709966
+                },
+                "coordinated": {
+                  "sharedLength": 1472.2642463235293,
+                  "nearbyLength": 1592.850924223856,
+                  "crossings": 99,
+                  "length": 16855.755106209144,
+                  "bends": 101,
+                  "score": 25220.901862745097
+                },
+                "received": {
+                  "sharedLength": 1472.2642463235293,
+                  "nearbyLength": 1504.1245915032678,
+                  "crossings": 96,
+                  "length": 16855.755106209148,
+                  "bends": 102,
+                  "score": 24859.44919730392
+                },
+                "searchesLimited": 0,
+                "candidates": 3,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 2
+              }
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 32153.171354166643,
+                  "nearbyLength": 0,
+                  "crossings": 111,
+                  "length": 13312.66278409091,
+                  "bends": 24,
+                  "score": 328960.84016950737
+                },
+                "coordinated": {
+                  "sharedLength": 454.3385416666667,
+                  "nearbyLength": 1084.4495265151515,
+                  "crossings": 67,
+                  "length": 14880.051988636365,
+                  "bends": 80,
+                  "score": 11789.084989583333
+                },
+                "received": {
+                  "sharedLength": 454.3385416666667,
+                  "nearbyLength": 1084.4495265151515,
+                  "crossings": 67,
+                  "length": 14880.051988636365,
+                  "bends": 80,
+                  "score": 11789.084989583333
+                },
+                "searchesLimited": 0,
+                "candidates": 3,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 0
+              }
+            }
+          ]
+        },
+        "nativeWindowReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "emittedRoutingSha256": {
+          "interaction-routing": "f89a933f6c1eaa36b6ad639c2c8a39b328da5cbbc592ca4e07f0c234ae6bf8bc",
+          "interaction-scene": "419164c13792a35755446f57040d02bc9b56b94e657fa505e64a68e08a0d1bfc"
+        },
+        "timing": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "3a53ac1fe017a9aae631d19912a96fa2fd3095890f5cef24fd938b09cae299b4",
+          "passedChecks": 7,
+          "receiptSha256": "f50d5b75d5ed9f37f056e7185696677be69b4a34c02bf332970625b77f2d268d",
+          "frameReceiptSha256": "a49eadf7746e5f7b29cd5274da3a68157dae873177846859c4220af6a5a3b2b0",
+          "medianCaptureMs": 65.3900146484375,
+          "medianCommitMs": 43.1500244140625,
+          "measurements": {
+            "schemaVersion": 1,
+            "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+            "warmups": 1,
+            "measured": 8,
+            "interactionProfile": "native-1brs-dense",
+            "layoutLifetime": "fresh-view-per-trial",
+            "workloads": [
+              {
+                "scenario": "interaction",
+                "operation": "replace",
+                "viewport": {
+                  "width": 1280,
+                  "height": 900
+                },
+                "samples": [
+                  {
+                    "inputToCommitMs": 51.89990234375,
+                    "inputToFrameMs": 74.123046875,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 52.10009765625,
+                    "inputToFrameMs": 73.612060546875,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 40,
+                    "inputToFrameMs": 68.01806640625,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 41.800048828125,
+                    "inputToFrameMs": 61.057861328125,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 43.800048828125,
+                    "inputToFrameMs": 62.761962890625,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 41.60009765625,
+                    "inputToFrameMs": 59.822021484375,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 42.5,
+                    "inputToFrameMs": 62.52099609375,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 52.7998046875,
+                    "inputToFrameMs": 74.02783203125,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "route": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "139c0d03e75f1ca48c1fbc7fbbe7fcf3dd46a2d7a4888251dfa6d7847c5b3bb2",
+          "passedChecks": 24,
+          "receiptSha256": "c2c081655844fe4c91bd438ef97f5cdfee6a96a9d5543c22039e75ddbc9c00cc",
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 45588.34630310456,
+                  "nearbyLength": 0,
+                  "crossings": 126,
+                  "length": 15009.143995098042,
+                  "bends": 24,
+                  "score": 464289.5544709966
+                },
+                "coordinated": {
+                  "sharedLength": 1472.2642463235293,
+                  "nearbyLength": 1592.850924223856,
+                  "crossings": 99,
+                  "length": 16855.755106209144,
+                  "bends": 101,
+                  "score": 25220.901862745097
+                },
+                "received": {
+                  "sharedLength": 1472.2642463235293,
+                  "nearbyLength": 1504.1245915032678,
+                  "crossings": 96,
+                  "length": 16855.755106209148,
+                  "bends": 102,
+                  "score": 24859.44919730392
+                },
+                "searchesLimited": 0,
+                "candidates": 4,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 2
+              }
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "quality": {
+                "scope": "external-incidence-paths",
+                "status": "crowded",
+                "baseline": {
+                  "sharedLength": 32153.171354166643,
+                  "nearbyLength": 0,
+                  "crossings": 111,
+                  "length": 13312.66278409091,
+                  "bends": 24,
+                  "score": 328960.84016950737
+                },
+                "coordinated": {
+                  "sharedLength": 454.3385416666667,
+                  "nearbyLength": 1084.4495265151515,
+                  "crossings": 67,
+                  "length": 14880.051988636365,
+                  "bends": 80,
+                  "score": 11789.084989583333
+                },
+                "received": {
+                  "sharedLength": 454.3385416666667,
+                  "nearbyLength": 1084.4495265151515,
+                  "crossings": 67,
+                  "length": 14880.051988636365,
+                  "bends": 80,
+                  "score": 11789.084989583333
+                },
+                "searchesLimited": 0,
+                "candidates": 4,
+                "refinementAttempts": 4,
+                "refinementsAccepted": 0
+              }
+            }
+          ]
+        },
+        "nativeWindowReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "emittedRoutingSha256": {
+          "interaction-routing": "67082430e121b00ecee789429a8558ba621120c474b5cf5c587f2a9c4f89ad4d",
+          "interaction-scene": "f5f16bd99b3d4ffaf5c42b6c4a953aeec1a033f72170c311e7148b389bba5c06"
+        },
+        "timing": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "38cf1713ab2b90739e8ba3d5b1b90d463e3231fee12bdd2f0be8d51833d01ab8",
+          "passedChecks": 7,
+          "receiptSha256": "878004254ca34f07e977a3d7209c38ef6c34f873ab315517bb254442dca7cf6b",
+          "frameReceiptSha256": "f7db03b66faa432e90f6aeec75a09709dbab6d0409c9e88c171a230c2c4420c7",
+          "medianCaptureMs": 76.699462890625,
+          "medianCommitMs": 51.3499755859375,
+          "measurements": {
+            "schemaVersion": 1,
+            "scope": "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels",
+            "warmups": 1,
+            "measured": 8,
+            "interactionProfile": "native-1brs-dense",
+            "layoutLifetime": "fresh-view-per-trial",
+            "workloads": [
+              {
+                "scenario": "interaction",
+                "operation": "replace",
+                "viewport": {
+                  "width": 1280,
+                  "height": 900
+                },
+                "samples": [
+                  {
+                    "inputToCommitMs": 54.5,
+                    "inputToFrameMs": 75.761962890625,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 48.199951171875,
+                    "inputToFrameMs": 70.947998046875,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 45.199951171875,
+                    "inputToFrameMs": 64.264892578125,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 47.599853515625,
+                    "inputToFrameMs": 67.999755859375,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 47.60009765625,
+                    "inputToFrameMs": 77.636962890625,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 56.400146484375,
+                    "inputToFrameMs": 78.429931640625,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 66.89990234375,
+                    "inputToFrameMs": 94.64599609375,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  },
+                  {
+                    "inputToCommitMs": 59.2001953125,
+                    "inputToFrameMs": 88.55419921875,
+                    "baselinePixels": [
+                      "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc"
+                    ],
+                    "updatedPixels": [
+                      "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

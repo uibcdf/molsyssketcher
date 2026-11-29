@@ -2,6 +2,7 @@ import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import {
+  RADICAL_ELECTRONS_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
   validateFontFamily,
@@ -300,6 +301,12 @@ export function renderMolecularSvg(
   );
   if (unknownTetrahedralStereoBonds.length)
     description.textContent += ` ${UNKNOWN_TETRAHEDRAL_STEREO_LEGEND}`;
+  const radicalAtoms = scene.atoms.flatMap(
+    ({ semanticId, radicalElectrons }) =>
+      radicalElectrons ? [{ atomId: semanticId, radicalElectrons }] : [],
+  );
+  if (radicalAtoms.length)
+    description.textContent += ` ${RADICAL_ELECTRONS_LEGEND}`;
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -318,6 +325,7 @@ export function renderMolecularSvg(
     ...(unknownTetrahedralStereoBonds.length && {
       unknownTetrahedralStereoBonds,
     }),
+    ...(radicalAtoms.length && { radicalAtoms }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,

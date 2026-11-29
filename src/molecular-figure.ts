@@ -1,6 +1,7 @@
 import { showMolecularAnnotations } from "./molecular-annotations.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import {
+  RADICAL_ELECTRONS_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
 } from "./scene.js";
@@ -100,6 +101,8 @@ export function renderMolecularFigure(
     scene.bonds.some(({ unknownTetrahedralAtoms }) => unknownTetrahedralAtoms)
   )
     detail(UNKNOWN_TETRAHEDRAL_STEREO_LEGEND);
+  if (scene.atoms.some(({ radicalElectrons }) => radicalElectrons))
+    detail(RADICAL_ELECTRONS_LEGEND);
   if (scene.covalentContinuations)
     detail(scene.coverage.missing.join(" · "), 13);
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])

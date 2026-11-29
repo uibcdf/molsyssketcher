@@ -140,6 +140,39 @@ test("a synthetic dative arrow inside a fragment shares direction with exact nes
     ),
   );
 });
+test("a supplied radical keeps its mapped atom, marks and description in a fragment", () => {
+  const input = fixture();
+  const { molecule } = input.parents[0];
+  const atom = molecule.atoms[0];
+  atom.radicalElectrons = 1;
+  const drawing = molecule.depiction.atoms.find(
+    ({ atomId }) => atomId === atom.id,
+  );
+  drawing.label = `${drawing.label || atom.element}•`;
+  const scene = buildInteractionDiagramScene(input, measure, options);
+  const fragment = scene.fragments[0];
+  const position = fragment.scene.atoms.find(
+    ({ semanticId }) => semanticId === atom.id,
+  ).position;
+  const pick = hitTestInteractionDiagramScene(
+    scene,
+    {
+      x: position.x + fragment.offset.x,
+      y: position.y + fragment.offset.y,
+    },
+    identity,
+  );
+  assert.equal(pick.kind, "molecular");
+  assert.equal(pick.molecular.semanticId, atom.id);
+  assert.match(describeInteractionTarget(scene, pick), /1 unpaired electron/);
+  assert.ok(
+    fragment.scene.glyphs.some(
+      ({ semanticId, text }) => semanticId === atom.id && text.includes("•"),
+    ),
+  );
+  assert.deepEqual(scene.document.page, input.page);
+});
+
 test("interface composition partitions composite sides and mediators without a central ligand", () => {
   const input = fixture("two-water-interface-centered"),
     scene = buildInteractionDiagramScene(input, measure, options);

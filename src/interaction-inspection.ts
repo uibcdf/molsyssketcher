@@ -14,6 +14,7 @@ import { describePeptideAtom } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import {
   describeDativeBond,
+  describeRadicalElectrons,
   describeUnknownDoubleStereo,
   describeUnknownTetrahedralStereo,
 } from "./scene.js";
@@ -51,6 +52,10 @@ export function describeInteractionTarget(
         return `${parent(pick.parentIndex)}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
       return label;
     }
+    const radical = fragment?.scene?.atoms.find(
+      (atom) => atom.semanticId === pick.molecular.semanticId,
+    )?.radicalElectrons;
+    if (radical) label += `, ${describeRadicalElectrons(radical)}`;
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])
       if (cut.atomId === pick.molecular.semanticId)

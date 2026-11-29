@@ -52,6 +52,17 @@ def test_native_source_and_owner_exports(controls, case_id):
     )
     exported = Chem.MolFromMolBlock(exports["mol"], removeHs=False, strictParsing=True)
     assert Chem.MolToSmiles(exported, isomericSmiles=True) == item["referenceSmiles"]
+    radicals = item.get("radicals", {})
+    assert {
+        atom["providerIndex"]: atom["radicalElectrons"]
+        for atom in document["atoms"]
+        if "radicalElectrons" in atom
+    } == radicals
+    assert {
+        atom.GetIdx(): atom.GetNumRadicalElectrons()
+        for atom in exported.GetAtoms()
+        if atom.GetNumRadicalElectrons()
+    } == radicals
     unknown = [
         {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()}
         for bond in exported.GetBonds()

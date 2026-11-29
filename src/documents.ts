@@ -398,6 +398,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
 
   const atomIds = new Set<string | number>();
   const atomIndices = new Set<string | number>();
+  const radicalAtoms = new Map<string, number>();
   array(value.atoms, "$.atoms", INPUT_LIMITS.maxAtoms, 1).forEach(
     (entry, i) => {
       const path = `$.atoms[${i}]`;
@@ -412,10 +413,11 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
           "formalCharge",
           "hydrogenCount",
         ],
-        [],
+        ["radicalElectrons"],
         path,
       );
-      unique(atomIds, string(atom.id, `${path}.id`), `${path}.id`);
+      const id = string(atom.id, `${path}.id`);
+      unique(atomIds, id, `${path}.id`);
       unique(
         atomIndices,
         integer(atom.providerIndex, `${path}.providerIndex`, 0),
@@ -426,6 +428,14 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       if (atom.isotope !== null) integer(atom.isotope, `${path}.isotope`, 1);
       if (atom.hydrogenCount !== null)
         integer(atom.hydrogenCount, `${path}.hydrogenCount`, 0);
+      if (Object.hasOwn(atom, "radicalElectrons")) {
+        if (atom.radicalElectrons !== 1 && atom.radicalElectrons !== 2)
+          fail(
+            `${path}.radicalElectrons`,
+            "Expected one or two radical electrons.",
+          );
+        radicalAtoms.set(id, atom.radicalElectrons);
+      }
     },
   );
   const bondIds = new Set<string | number>();
@@ -539,7 +549,18 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       choice(atom.origin, ["mapped"], `${path}.origin`);
       if (typeof atom.x !== "number" || typeof atom.y !== "number")
         fail(path, "Expected finite drawing coordinates.");
-      string(atom.label, `${path}.label`, true);
+      const label = string(atom.label, `${path}.label`, true);
+      const electrons = radicalAtoms.get(atomId);
+      if (
+        electrons !== undefined &&
+        (!label.endsWith("•".repeat(electrons)) ||
+          label.split("•").length !== electrons + 1 ||
+          !label.slice(0, -electrons).trim())
+      )
+        fail(
+          `${path}.label`,
+          "A radical label must include its atom and exact electron marks.",
+        );
       displayToAtom.set(id, atomId);
     },
   );

@@ -29,6 +29,7 @@ import type { TextMeasurer } from "./scene.js";
 import {
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
+  RADICAL_ELECTRONS_LEGEND,
 } from "./scene.js";
 import { describeInteractionPeptides } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
@@ -666,6 +667,14 @@ export function renderInteractionFigure(
     )
   )
     details.push(UNKNOWN_TETRAHEDRAL_STEREO_LEGEND);
+  if (
+    scene.fragments.some(
+      (fragment) =>
+        !fragment.summary &&
+        fragment.scene?.atoms.some(({ radicalElectrons }) => radicalElectrons),
+    )
+  )
+    details.push(RADICAL_ELECTRONS_LEGEND);
   for (const fragment of scene.fragments)
     if (!fragment.summary && fragment.scene?.covalentContinuations) {
       details.push(

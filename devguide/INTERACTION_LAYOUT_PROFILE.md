@@ -253,3 +253,28 @@ accepted performance budgets remain pending. The next bounded priority is the
 [Sabueso molecular handoff](SABUESO_HANDOFF.md), independently of those remaining
 Interaction View requirements. Neither primary view, Qt/current-model 2D/3D or
 public Conda publication is qualified by this increment.
+
+## Destination-port order on dense source summaries
+
+The matched trial used the two prepared barnase–barstar windows with 24 ordered
+roles each. After the existing passes and refinement, the candidate tried one
+additional order by destination x coordinate. It could replace the received
+route only when the score decreased and crossings and shared length stayed at
+or below the current counts.
+
+| Host | Window offset | Crossings before → trial | Shared drawing length before → trial |
+| --- | ---: | ---: | ---: |
+| Chromium | 0 | 97 → 97 | 1257.54 → 1257.54 |
+| Chromium | 8 | 80 → 78 | 324.19 → 260.12 |
+| Sabueso Qt | 0 | 96 → 96 | 1472 → 1472 |
+| Sabueso Qt | 8 | 67 → 67 | 454 → 454 |
+
+Eight fresh-layout replacements per build and host reached a changed PNG
+compositor frame. Chromium's median was 48.1 ms before and 46.4 ms in the
+trial. Qt's median rose from 65.4 to 76.7 ms, and median DOM commit rose from
+43.2 to 51.3 ms. The router retains the existing orders. Both builds passed
+the trusted page, role, filter, export and reopen checks. Native readback
+retained the exact page and quantities. The timings cover the bounded
+development-host capture and leave physical-display budgets open.
+[Measurements and trial patch](evidence/dense_destination_order_20261128.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)

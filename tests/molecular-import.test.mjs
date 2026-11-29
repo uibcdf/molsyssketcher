@@ -63,6 +63,34 @@ test("admit a frozen declared source without guessing a format", () => {
   }
 });
 
+test("a radical declaration requires the exact count of visible marks on the mapped atom", () => {
+  const result = structuredClone(response);
+  const atom = result.document.atoms[0];
+  const drawing = result.document.depiction.atoms.find(
+    ({ atomId }) => atomId === atom.id,
+  );
+  atom.radicalElectrons = 2;
+  drawing.label = "CH2••";
+  const received = receiveMolecularPreparation(result, request);
+  assert.equal(received.document.atoms[0].radicalElectrons, 2);
+  assert.equal(received.document.depiction.atoms[0].label, "CH2••");
+  for (const label of ["", "CH2", "CH2•", "CH2•••", "••", "•CH2•"]) {
+    drawing.label = label;
+    assert.throws(
+      () => receiveMolecularPreparation(result, request),
+      /radical label/,
+    );
+  }
+  drawing.label = "CH2••";
+  for (const count of [0, -1, 1.5, 3, null]) {
+    atom.radicalElectrons = count;
+    assert.throws(
+      () => receiveMolecularPreparation(result, request),
+      /radical electrons/,
+    );
+  }
+});
+
 test("receive owner exports only for the exact source, context and correspondence", () => {
   const accepted = receiveMolecularPreparation(response, request);
   assert.deepEqual(accepted.exports, response.exports);

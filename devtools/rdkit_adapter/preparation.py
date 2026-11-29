@@ -42,7 +42,8 @@ DRAWING_OPTIONS = {
 def _label(atom):
     symbol = atom.GetSymbol()
     isotope, charge = atom.GetIsotope(), atom.GetFormalCharge()
-    if symbol == "C" and not isotope and not charge:
+    radical = atom.GetNumRadicalElectrons()
+    if symbol == "C" and not isotope and not charge and not radical:
         return ""
     hydrogens = atom.GetTotalNumHs(includeNeighbors=False)
     label = (str(isotope) if isotope else "") + symbol
@@ -50,7 +51,7 @@ def _label(atom):
         label += "H" + (str(hydrogens) if hydrogens != 1 else "")
     if charge:
         label += (str(abs(charge)) if abs(charge) != 1 else "") + ("+" if charge > 0 else "-")
-    return label
+    return label + "•" * radical
 
 
 def _unknown_double_bonds(molecule, Chem):
@@ -128,8 +129,10 @@ def _admit_molecule(molecule, Chem):
             reason="structure groups requiring additional depiction semantics"
         )
     for atom in molecule.GetAtoms():
-        if atom.HasQuery() or atom.GetAtomicNum() == 0 or atom.GetNumRadicalElectrons():
-            raise UnsupportedFeatureError(reason="queries, dummy atoms or radicals")
+        if atom.HasQuery() or atom.GetAtomicNum() == 0:
+            raise UnsupportedFeatureError(reason="queries or dummy atoms")
+        if atom.GetNumRadicalElectrons() > 2:
+            raise UnsupportedFeatureError(reason="more than two unpaired electrons on an atom")
         if atom.GetChiralTag() not in (
             Chem.ChiralType.CHI_UNSPECIFIED,
             Chem.ChiralType.CHI_TETRAHEDRAL_CW,
@@ -303,6 +306,12 @@ def _prepare(request, original, *, include_svg):
     Chem.SanitizeMol(verification_copy)
     if Chem.MolToSmiles(verification_copy, isomericSmiles=True) != canonical:
         raise PreparationError(stage="chemical interpretation preservation")
+    radicals = [atom.GetNumRadicalElectrons() for atom in verification_copy.GetAtoms()]
+    if any(
+        radicals[display] != interpreted.GetAtomWithIdx(semantic).GetNumRadicalElectrons()
+        for semantic, display in atom_map.items()
+    ):
+        raise PreparationError(stage="radical electron correspondence")
     mapped_double = {bond_map[index] for index in unknown_double}
     mapped_single = {
         bond_map[index]: tuple(sorted(atom_map[center] for center in centers))
@@ -325,6 +334,11 @@ def _prepare(request, original, *, include_svg):
             "isotope": atom.GetIsotope() or None,
             "formalCharge": atom.GetFormalCharge(),
             "hydrogenCount": atom.GetTotalNumHs(includeNeighbors=False),
+            **(
+                {"radicalElectrons": atom.GetNumRadicalElectrons()}
+                if atom.GetNumRadicalElectrons()
+                else {}
+            ),
         }
         for atom in interpreted.GetAtoms()
     ]
@@ -426,6 +440,8 @@ def _prepare(request, original, *, include_svg):
             exported = Chem.MolFromMolBlock(references["molBlock"], **BLOCK_OPTIONS)
         if exported is None or Chem.MolToSmiles(exported, isomericSmiles=True) != canonical:
             raise PreparationError(stage="owner MOL export verification")
+        if [atom.GetNumRadicalElectrons() for atom in exported.GetAtoms()] != radicals:
+            raise PreparationError(stage="owner MOL export of radical electron counts")
 
         # The writer can change bond traversal. The atom axis binds each unknown declaration.
         exported_double, exported_single = _received_unknown_stereo(

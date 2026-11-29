@@ -7,6 +7,7 @@ import { receiveQtExample } from "./qt-example.mjs";
 async function receive({ page, receipt, check, site, output, until }, send) {
   const corpus = JSON.parse(readFileSync(join(site, "real-interface.json")));
   const results = [];
+  receipt.routes = [];
   await page.waitForFunction(
     () => window.interactionExample?.view?.state.accepted,
   );
@@ -74,6 +75,12 @@ async function receive({ page, receipt, check, site, output, until }, send) {
         },
       ),
     );
+    receipt.routes.push({
+      caseId: c.id,
+      quality: await page.evaluate(
+        () => interactionExample.view.state.accepted.scene.routeQuality,
+      ),
+    });
     await page
       .locator(
         '#diagram [data-layer="native-observations"] [data-incidence-id]',

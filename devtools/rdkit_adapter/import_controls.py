@@ -28,6 +28,10 @@ CASES = (
     ("sdf-mixed-tetra-stereo", "sdf", "FC(Cl)[C@H](Br)I"),
     ("mol-v3000-shared-wavy-centers", "mol", "FC(Cl)C(Br)I"),
     ("sdf-mixed-unknown-markers", "sdf", "NC(C)C(=O)O.FC=CCl"),
+    ("smiles-isotope-radical", "smiles", "[13CH2]C"),
+    ("mol-v2000-two-electrons", "mol", "[CH2]"),
+    ("mol-v3000-oxygen-radical", "mol", "CC[O]"),
+    ("sdf-charged-radical", "sdf", "[Na+].[O-]"),
 )
 
 UNKNOWN_ALKENES = {
@@ -58,6 +62,11 @@ def generate():
                 Chem.BondDir.UNKNOWN
             )
         reference_smiles = Chem.MolToSmiles(molecule, isomericSmiles=True)
+        radicals = {
+            atom.GetIdx(): atom.GetNumRadicalElectrons()
+            for atom in molecule.GetAtoms()
+            if atom.GetNumRadicalElectrons()
+        }
         if format_name == "smiles":
             data = " " + smiles + "\n"
         else:
@@ -76,6 +85,7 @@ def generate():
                 "referenceSmiles": reference_smiles,
                 "unknownDoubleEndpoints": unknown_endpoints,
                 **({"unknownTetrahedral": unknown_tetrahedral} if unknown_tetrahedral else {}),
+                **({"radicals": radicals} if radicals else {}),
                 "request": {
                     "schemaVersion": 1,
                     "kind": "molecular-preparation-request",
@@ -102,5 +112,8 @@ if __name__ == "__main__":
         payload["stereoInterface"] = make_stereo_interface(payload["controls"])
         payload["tetrahedralInterface"] = make_stereo_interface(
             payload["controls"], "mol-v3000-shared-wavy-centers"
+        )
+        payload["radicalInterface"] = make_stereo_interface(
+            payload["controls"], "smiles-isotope-radical"
         )
     arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

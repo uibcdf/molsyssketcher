@@ -17,6 +17,7 @@ import {
 import {
   buildMolecularScene,
   describeDativeBond,
+  describeRadicalElectrons,
   describeUnknownDoubleStereo,
   describeUnknownTetrahedralStereo,
   hitTestMolecularScene,
@@ -419,6 +420,8 @@ export class MolecularSvgView {
     let label = `atom ${atom.id}, ${atom.element}`;
     if (atom.isotope !== null) label += `, isotope ${atom.isotope}`;
     if (atom.formalCharge) label += `, formal charge ${atom.formalCharge}`;
+    if (atom.radicalElectrons)
+      label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom.hydrogenCount !== null)
       label += `, ${atom.hydrogenCount} attached hydrogens`;
     if (info.measurement) {

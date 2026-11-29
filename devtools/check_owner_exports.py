@@ -290,6 +290,23 @@ def _stereo_interface(directory, inputs):
         print(
             f"{filename}: exact stereo declaration, saved scopes and sealed MolSysMT distance verified."
         )
+    if "radicalInterface" in inputs:
+        original = inputs["radicalInterface"]
+        received = _read(directory / "radical-interface.json")
+        assert received["snapshot"]["document"] == original
+        _page(received["snapshot"], original)
+        figure = ElementTree.fromstring(received["figure"])
+        metadata = [json.loads(item.text) for item in figure.iter(f"{SVG}metadata")]
+        _page(next(item for item in metadata if "inspection" in item), original)
+        (marker,) = [item for item in metadata if "radicalAtoms" in item]
+        assert marker["radicalAtoms"] == [{"atomId": "atom:0", "radicalElectrons": 1}]
+        assert marker["source"] == original["parents"][0]["molecule"]["original"]["source"]
+        labels = figure.findall(f'.//{SVG}text[@data-atom-id="atom:0"]')
+        assert sum((node.text or "").count("•") for node in labels) == 1
+        assert "unpaired electrons" in " ".join(figure.itertext())
+        print(
+            "radical-interface.json: exact atom mark, source and sealed geometrical distance verified."
+        )
 
 
 def _topology(directory, inputs):

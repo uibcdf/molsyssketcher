@@ -11,7 +11,7 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **44 of 69 steps complete
 more completed steps. Both primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
-The latest implementation baseline is
+The preceding dense-interface baseline is
 [`6cba09b`](https://git.uibcdf.org/MolI/molsyssketcher/commit/6cba09b2967720dde10f0f691e19f24dcf9539e3).
 Both Chromium and Sabueso Qt received the two eight-observation 1BRS windows
 and immutable snapshot reuse. They also received explicitly unknown
@@ -21,6 +21,13 @@ profiles. The inherited prepared 1BRS interaction windows retain their
 original source. The separately deposited fragments support mapped open
 covalent continuations and their own evaluated-empty distance analysis.
 See the dated evidence below for each scope.
+
+The current increment adds mapped radical atom marks and inspection in both
+development hosts. The matched dense routing trial leaves the existing router
+in use after a longer Qt replacement time. These results advance P2.2 and
+I2.3 within their partial scope.
+[Radical profile](RDKIT_PROVIDER.md#mapped-radical-atoms) ·
+[Routing trial](INTERACTION_LAYOUT_PROFILE.md#destination-port-order-on-dense-source-summaries)
 
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
@@ -239,6 +246,28 @@ in TypeScript. A supported browser field/unit/seal reader or host-verification
 contract is tracked in [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82),
 the Forgejo recovery of historical #159. Do not implement a private quantity
 decoder or interpret schematic connection lengths as physical distances.
+
+## Mapped radical atoms and dense routing trial — 2026-11-28
+
+RDKit preparation preserves one or two unpaired electrons on the exact atom
+through SMILES, V2000 MOL, V3000 MOL and single-record SDF. Chromium and
+Sabueso Qt receive measured marks, inspection, saved views and complete
+figures. A trusted nested atom pick receives the same isotope-labelled atom
+in the analytical interface. Independent readback checks the exact marks
+from 22 live drawings per host and the retained MolSysMT distance and source
+records from the interface. The selected checks pass with 62 public-module
+Node tests, 54 RDKit pytest-receptor tests, 70 Chromium checks and 75 Qt checks.
+Broader chemistry and independent review remain P2.2 work.
+[Forgejo #50](https://git.uibcdf.org/MolI/molsyssketcher/issues/50) ·
+[Run receipt](evidence/mapped_radicals_20261128.json)
+
+The additional destination order reduces one Chromium window from 80 to 78
+crossings. The two Qt windows keep their routes. Qt median cold replacement
+rises from 65.4 to 76.7 ms in the matched capture, so the current router is
+retained. The exact 24 roles per window, native quantities and saved scopes
+pass in both builds. I2.3 and the wider performance gates remain partial.
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
+[Matched trial receipt](evidence/dense_destination_order_20261128.json)
 
 ## Two-sided 1BRS receiving and immutable snapshot reuse — 2026-11-27
 

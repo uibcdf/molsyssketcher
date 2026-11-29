@@ -90,7 +90,7 @@ def test_actual_origin_maps_survive_provider_atom_reordering_and_reject_generate
         _mapped_objects(original, Chem.AddHs(original))
 
 
-@pytest.mark.parametrize("smiles", ["*CC", "[CH3]", "CC(O)F", "CC=CC", "C$C", "F[Pt@SP1](Cl)(Br)I"])
+@pytest.mark.parametrize("smiles", ["*CC", "[C]", "CC(O)F", "CC=CC", "C$C", "F[Pt@SP1](Cl)(Br)I"])
 def test_unsupported_chemistry_is_not_simplified(smiles):
     with pytest.raises(UnsupportedFeatureError) as captured:
         prepare_smiles(request_for({"id": "unsupported", "smiles": smiles}))

@@ -28,6 +28,8 @@ export const UNKNOWN_DOUBLE_STEREO_LEGEND =
   "Crossed double bonds have explicitly unknown E/Z stereochemistry.";
 export const UNKNOWN_TETRAHEDRAL_STEREO_LEGEND =
   "Wavy bonds mark explicitly unknown tetrahedral stereochemistry.";
+export const RADICAL_ELECTRONS_LEGEND =
+  "Radical dots show the declared unpaired electrons on an atom.";
 export type Theme = "light" | "dark";
 export interface SceneOptions {
   readonly instanceId: string;
@@ -41,6 +43,7 @@ export interface SceneAtom {
   readonly semanticId: string;
   readonly displayId: string;
   readonly position: Point;
+  readonly radicalElectrons?: 1 | 2;
 }
 export interface SceneGlyph {
   readonly semanticId: string;
@@ -178,7 +181,8 @@ function chemicalLabel(atom: SemanticAtom): string | null {
     (atom.formalCharge
       ? (Math.abs(atom.formalCharge) === 1 ? "" : Math.abs(atom.formalCharge)) +
         (atom.formalCharge > 0 ? "+" : "-")
-      : "")
+      : "") +
+    "•".repeat(atom.radicalElectrons ?? 0)
   );
 }
 
@@ -285,6 +289,12 @@ function labelRuns(
       (atom.formalCharge > 0 ? "+" : "-");
     const box = measured(charge, script);
     add(charge, right - box.x + 1, baseline - size * 0.4, script);
+    right += box.width + 1;
+  }
+  if (atom.radicalElectrons) {
+    const dots = "•".repeat(atom.radicalElectrons);
+    const box = measured(dots, script);
+    add(dots, right - box.x + 1, baseline - size * 0.4, script);
   }
   return glyphs;
 }
@@ -466,11 +476,15 @@ export function buildMolecularScene(
     ]),
   );
   const semanticAtoms = new Map(document.atoms.map((a) => [a.id, a]));
-  const atoms = display.map((a) => ({
-    semanticId: a.atomId,
-    displayId: a.id,
-    position: points.get(a.id)!,
-  }));
+  const atoms = display.map((a) => {
+    const radicalElectrons = semanticAtoms.get(a.atomId)!.radicalElectrons;
+    return {
+      semanticId: a.atomId,
+      displayId: a.id,
+      position: points.get(a.id)!,
+      ...(radicalElectrons && { radicalElectrons }),
+    };
+  });
   const labelDirections = new Map(
     display.map((a) => {
       const neighbors = document.depiction.bonds
@@ -699,6 +713,10 @@ export function describeDativeBond(
 
 export function describeUnknownDoubleStereo(id: string): string {
   return `double bond ${id}, explicitly unknown E/Z stereochemistry`;
+}
+
+export function describeRadicalElectrons(count: 1 | 2): string {
+  return `${count} unpaired ${count === 1 ? "electron" : "electrons"}`;
 }
 
 export function describeUnknownTetrahedralStereo(

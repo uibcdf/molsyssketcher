@@ -161,6 +161,24 @@ The native drawing oracle reconstructs the marker from the wavy SVG geometry.
 [Forgejo #47](https://git.uibcdf.org/MolI/molsyssketcher/issues/47) ·
 [Run receipt](evidence/tetrahedral_stereo_20261127.json)
 
+### Mapped radical atoms
+
+The adapter receives the atom-level count from RDKit after parsing and checks
+it against the exact atom map after drawing preparation and MOL readback.
+The bounded profile admits one or two unpaired electrons per atom. Older
+documents can omit `radicalElectrons`. A supplied declaration requires the
+matching suffix of one or two dots on the mapped atom label. Both views draw
+the measured dots with the other atom-label glyphs, include the count in atom
+inspection, and preserve it in saved documents and complete figures.
+
+The four controls cover isotope-labelled carbon in SMILES, a two-electron
+carbon atom in V2000 MOL, an oxygen radical in V3000 MOL and a charged oxygen
+radical in single-record SDF. The analytical interface control uses the same
+isotope-labelled atom and a separately calculated MolSysMT geometrical distance.
+The treatment of open covalent continuations remains detailed in the
+[1BRS profile](REAL_INTERFACE_PROFILE.md#covalent-continuations-in-the-public-module).
+[Forgejo #50](https://git.uibcdf.org/MolI/molsyssketcher/issues/50)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |
@@ -195,7 +213,8 @@ atom/bond counts are in `tests/data/rdkit-corpus.json`; generated documents and
 native reference figures are in `tests/data/rdkit-prepared.json`.
 No private input or third-party implementation was incorporated.
 
-The initial route refuses dummy/query atoms, radicals, non-admitted bond types,
+The route refuses dummy/query atoms, atoms with more than two unpaired
+electrons, non-admitted bond types,
 non-tetrahedral atom stereo, unsupported or unmarked potential stereo, generated or
 non-bijective drawing objects, names/CXSMILES and over-limit inputs. This is an
 explicit first-profile limitation, not a claim that RDKit cannot handle them.

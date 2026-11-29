@@ -105,6 +105,10 @@ in saved views and complete figures. The import route supplies a verified
 MOL export and reports that ordinary SMILES would lose the declaration.
 [Unknown stereochemistry profile](devguide/RDKIT_PROVIDER.md#explicitly-unknown-double-bond-stereochemistry)
 
+The bounded RDKit profile also draws one or two unpaired electrons on the
+exact mapped atom. Both views retain the declaration in inspection, saved
+views and complete SVG figures. [Radical atom profile](devguide/RDKIT_PROVIDER.md#mapped-radical-atoms)
+
 The Molecular View can save and reopen the prepared molecule with its exact
 scientific layer and annotations. Complete SVGs in both views fit the drawing,
 wrap the scientific legend at measured line breaks and retain the original

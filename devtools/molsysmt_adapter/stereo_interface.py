@@ -1,4 +1,4 @@
-"""Prepare an analytical contact between a stereo-marked fragment and water."""
+"""Prepare analytical contacts between prepared chemical fragments and water."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -27,15 +27,25 @@ def make_stereo_interface(controls, case_id="mol-v2000-unknown-alkene"):
         "original": {"format": "smiles", "data": "O", "source": water["source"]},
         "context": water["context"],
     }
-    tetrahedral = "unknownTetrahedral" in control
-    identifier = (
-        "analytical-unknown-tetrahedral-contact"
-        if tetrahedral
-        else "analytical-unknown-stereo-contact"
-    )
-    label = "Unknown tetrahedral stereo" if tetrahedral else "Unknown alkene"
+    if "radicals" in control:
+        identifier, label, fragment_elements = (
+            "analytical-isotope-radical-contact",
+            "Isotope-labelled radical",
+            ["C", "C"],
+        )
+    elif "unknownTetrahedral" in control:
+        identifier, label, fragment_elements = (
+            "analytical-unknown-tetrahedral-contact",
+            "Unknown tetrahedral stereo",
+            ["F", "C", "Cl", "C", "Br", "I"],
+        )
+    else:
+        identifier, label, fragment_elements = (
+            "analytical-unknown-stereo-contact",
+            "Unknown alkene",
+            ["F", "C", "C", "Cl"],
+        )
     # Analytical test positions in nm. RDKit 2D drawing positions never enter the calculation.
-    fragment_elements = ["F", "C", "Cl", "C", "Br", "I"] if tetrahedral else ["F", "C", "C", "Cl"]
     atom_count = len(fragment_elements)
     coordinates = [[*[[3 * i / 10, 0, 0] for i in range(atom_count)], [0, 0, 0.22]]]
     revision = sha256(
