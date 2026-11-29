@@ -116,6 +116,90 @@ async function receive({ page, check }, send) {
         }),
       );
     }
+    if (id.startsWith("one-water-deuterated-")) {
+      const reopened = await page.evaluate(() => {
+        const { view } = interactionExample;
+        const before = view.exportSnapshot();
+        const file = new DataTransfer();
+        file.items.add(
+          new File([JSON.stringify(before)], "water-isotope.json"),
+        );
+        const picker = document.querySelector("#open-snapshot");
+        picker.files = file.files;
+        picker.dispatchEvent(new Event("change"));
+        return before;
+      });
+      await page.waitForFunction(() =>
+        document
+          .querySelector("#status")
+          .textContent.startsWith("Saved diagram reopened"),
+      );
+      check(
+        `exact_file_reopen_${id}`,
+        await page.evaluate(
+          (before) =>
+            JSON.stringify(interactionExample.view.exportSnapshot()) ===
+            JSON.stringify(before),
+          reopened,
+        ),
+      );
+      const target = await page.evaluate(() => {
+        const { view } = interactionExample;
+        const { participants } = view.inspect().observations[0];
+        const { parentIndex, atomId, sourceIndex } = participants.find(
+          ({ role }) => role === "leg_2_hydrogen",
+        ).atoms[0];
+        const root = document.querySelector("#diagram > svg");
+        root.scrollIntoView({ block: "center" });
+        const fragment = root.querySelector(
+          `svg[data-parent-index="${parentIndex}"]`,
+        );
+        const glyphs = [
+          ...fragment.querySelectorAll(`text[data-atom-id="${atomId}"]`),
+        ];
+        const box = glyphs[0].getBoundingClientRect();
+        return {
+          atomId,
+          parentIndex,
+          sourceIndex,
+          paintedMass: glyphs.some(
+            (glyph) => glyph.textContent === "2" && glyph.getBBox().width > 0,
+          ),
+          x: box.x + box.width / 2,
+          y: box.y + box.height / 2,
+        };
+      });
+      for (const type of ["mousePressed", "mouseReleased"])
+        await send("Input.dispatchMouseEvent", {
+          type,
+          x: target.x,
+          y: target.y,
+          button: "left",
+          buttons: type === "mousePressed" ? 1 : 0,
+          clickCount: 1,
+        });
+      check(
+        `trusted_deuterium_pick_${id}`,
+        await page.evaluate(
+          ({ atomId, parentIndex, sourceIndex, paintedMass }) => {
+            const pick = interactionExample.view.state.selection;
+            const desc = document.querySelector(
+              "#diagram > svg > desc[data-selection-target]",
+            );
+            return (
+              sourceIndex === 2 &&
+              paintedMass &&
+              pick?.kind === "molecular" &&
+              pick.parentIndex === parentIndex &&
+              pick.molecular.kind === "atom" &&
+              pick.molecular.semanticId === atomId &&
+              desc?.textContent.includes("isotope 2")
+            );
+          },
+          target,
+        ),
+      );
+    }
     const result = await send("Runtime.evaluate", {
       expression: `(() => {
         const { view } = interactionExample;

@@ -58,6 +58,7 @@ export function describeInteractionTarget(
     const atom = fragment?.scene?.atoms.find(
       (atom) => atom.semanticId === pick.molecular.semanticId,
     );
+    if (atom?.isotope !== undefined) label += `, isotope ${atom.isotope}`;
     if (atom?.radicalElectrons)
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom?.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;

@@ -448,7 +448,9 @@ def _atom_map_exports(directory, inputs, Chem):
 
 
 def _topology(directory, inputs):
-    from .check_svg_chemistry import reconstruct
+    from rdkit import Chem
+
+    from .check_svg_chemistry import reconstruct_molecule
 
     cases = inputs["cases"]
     received = _read(directory / "topology.json")
@@ -508,7 +510,17 @@ def _topology(directory, inputs):
             parent_index = reference["parentIndex"]
             assert drawing["id"] == f"{case['id']}/parent-{parent_index}"
             assert drawing["document"] == original["parents"][parent_index]["molecule"]
-            assert reconstruct(drawing) == reference["referenceSmiles"]
+            molecule = reconstruct_molecule(drawing)
+            for atom, declared, source_index in zip(
+                molecule.GetAtoms(),
+                drawing["document"]["atoms"],
+                reference["sourceAtoms"],
+                strict=True,
+            ):
+                expected_map = source_index + 1 if "atomMapNumber" in declared else 0
+                assert atom.GetAtomMapNum() == expected_map
+                atom.SetAtomMapNum(0)
+            assert Chem.MolToSmiles(molecule, isomericSmiles=True) == reference["referenceSmiles"]
             fragments += 1
         roles += sum(painted.values())
         observations += item["observationCards"]

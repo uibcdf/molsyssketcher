@@ -8,6 +8,7 @@ from . import project_interactions
 
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/molsysmt-participants.json"
 CATION_PI_SMILES = "[NH2+]=C(N)N.c1ccccc1"
+DEUTERATED_WATER_SMILES = "N.O([2H])[2H].C=O"
 
 
 def _prepare(smiles, *, explicit_hydrogens=True):
@@ -163,17 +164,24 @@ def cation_pi():
     return analysis, [_request("cation-pi", molecule, fragments, frame) for frame in range(2)]
 
 
-def water_path(order=1, *, reverse_middle=False, periodic=False):
+def water_path(order=1, *, reverse_middle=False, periodic=False, deuterated=False):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
 
-    molecule, source, fragments = _prepare("N." + "O." * order + "C=O")
+    if deuterated and order != 1:
+        raise ValueError("The deuterated control covers exactly one water.")
+    smiles = DEUTERATED_WATER_SMILES if deuterated else "N." + "O." * order + "C=O"
+    molecule, source, fragments = _prepare(smiles)
     xyz = np.zeros((molecule.GetNumAtoms(), 3))
-    carbon, acceptor = order + 1, order + 2
+    carbon, acceptor = fragments[-1][:2]
+    water_oxygens = [fragment[0] for fragment in fragments[1:-1]]
+    if deuterated:
+        isotope_atoms = fragments[1][1:]
+        assert source.topology.atoms.loc[list(isotope_atoms), "isotope"].tolist() == [2, 2]
     xyz[0] = [-0.3, 0, 0]
-    for i in range(1, order + 1):
-        xyz[i] = [0.3 * (i - 1), 0, 0]
+    for position, oxygen in enumerate(water_oxygens):
+        xyz[oxygen] = [0.3 * position, 0, 0]
     xyz[carbon] = [0.3 * order, 0.13, 0]
     xyz[acceptor] = [0.3 * order, 0, 0]
     hs_by_heavy = {}
@@ -185,8 +193,8 @@ def water_path(order=1, *, reverse_middle=False, periodic=False):
         for j, h in enumerate(hs):
             xyz[h] = xyz[atom.GetIdx()] + [0, 0.1 * (j + 1), 0]
     xyz[hs_by_heavy[0][0]] = [-0.2, 0, 0]
-    for i in range(1, order + 1):
-        xyz[hs_by_heavy[i][0]] = xyz[i] + [0.1, 0, 0]
+    for oxygen in water_oxygens:
+        xyz[hs_by_heavy[oxygen][0]] = xyz[oxygen] + [0.1, 0, 0]
     if reverse_middle:
         assert order == 2
         xyz[hs_by_heavy[1][0]] = xyz[1] + [0, -0.1, 0]
@@ -208,10 +216,12 @@ def water_path(order=1, *, reverse_middle=False, periodic=False):
         pbc=periodic,
     )
     name = f"water-{order}" + ("-reverse" if reverse_middle else "") + ("-pbc" if periodic else "")
+    if deuterated:
+        name = "water-1-deuterated"
     return analysis, _request(name, molecule, fragments)
 
 
-def native_cases(*, include_cation_pi=False):
+def native_cases(*, include_cation_pi=False, include_deuterated=False):
     analysis, requests = rings()
     cases = [
         (name, analysis, request)
@@ -227,6 +237,8 @@ def native_cases(*, include_cation_pi=False):
             ("two-water-periodic", 2, {"periodic": True}),
         ]
     )
+    if include_deuterated:
+        cases.append(("one-water-deuterated", *water_path(deuterated=True)))
     if include_cation_pi:
         analysis, requests = cation_pi()
         cases.extend(

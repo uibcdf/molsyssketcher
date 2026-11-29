@@ -25,6 +25,7 @@ NAMES = [
     "rings-empty",
     "hydrogen-bonds",
     "one-water",
+    "one-water-deuterated",
     "two-water",
     "two-water-reverse",
     "two-water-periodic",
@@ -37,7 +38,7 @@ NAMES = [
 def cases():
     return {
         name: (analysis, request)
-        for name, analysis, request in native_cases(include_cation_pi=True)
+        for name, analysis, request in native_cases(include_cation_pi=True, include_deuterated=True)
     }
 
 
@@ -116,7 +117,13 @@ def test_two_actual_directed_contacts_keep_distinct_donors_and_shared_acceptor(c
 
 @pytest.mark.parametrize(
     "name,order",
-    [("one-water", 1), ("two-water", 2), ("two-water-reverse", 2), ("two-water-periodic", 2)],
+    [
+        ("one-water", 1),
+        ("one-water-deuterated", 1),
+        ("two-water", 2),
+        ("two-water-reverse", 2),
+        ("two-water-periodic", 2),
+    ],
 )
 def test_native_water_paths_have_exact_order_simultaneous_directed_legs_and_retained_images(
     cases, name, order
@@ -140,6 +147,9 @@ def test_native_water_paths_have_exact_order_simultaneous_directed_legs_and_reta
             assert matches[0] == matches[1]
     if name == "two-water-reverse":
         assert atoms[3] == 2 and atoms[5] == 1
+    if name == "one-water-deuterated":
+        assert page["participant_roles"][4] == "leg_2_hydrogen"
+        assert atoms == [0, 6, 1, 1, 2, 5]
 
 
 def test_new_profiles_use_public_sealed_quantity_contract_and_nondefault_host_units(cases):

@@ -24,6 +24,13 @@ The closed finite deliveries include [installed and linked profiles #21](https:/
 and [three owner reference analyses #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51).
 The [checkpoint](CHECKPOINT.md#restart-from-here) identifies the next local work.
 
+On 2026-11-29, the 4G0C source probe measured a candidate involving two
+deuteriums and one shared water oxygen. Both CIF reader modes returned partial
+connectivity for native water-bridge detection. The separate analytical D₂O
+bridge passed both development hosts. The prepared real-complex result remains
+with [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+[4G0C source and evidence](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c)
+
 ## GitHub to Forgejo
 
 The 2026-11-19 export yielded **1 internal issue** (1

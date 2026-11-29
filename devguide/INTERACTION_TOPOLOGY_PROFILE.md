@@ -199,3 +199,20 @@ quantity records. These checks close I1.3 for the declared native inventory.
 Actual wider complexes and independent scientific review retain I1.2 and I5.
 [Forgejo #45](https://git.uibcdf.org/MolI/molsyssketcher/issues/45) ·
 [Run receipt](evidence/participant_stereo_20261126.json)
+
+### Deuterated water in both diagram modes
+
+`diagram_corpus --include-deuterated` adds ligand-centered and interface-centered
+presentations of one analytical ammonia–D₂O–formaldehyde path. RDKit supplies
+the two indexed isotope-2 hydrogen atoms, and MolSysMT detects the two ordered
+donor–hydrogen–acceptor legs on the supplied positions. The second leg retains
+the exact deuterium at source index 2 and the two legs share oxygen index 1.
+
+Chromium and Sabueso Qt open the saved snapshot through the gallery's file
+input and select the second-leg deuterium with a trusted pointer action.
+The nested molecular description reports isotope 2. Independent native
+readback compares exact source map numbers, reconstructs the fragment SVGs
+as isotope-preserving RDKit graphs and verifies the original sealed quantities
+in both snapshots and complete figures.
+[Receiving evidence](evidence/deuterated_water_20261129.json) ·
+[4G0C deposit probe](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c)

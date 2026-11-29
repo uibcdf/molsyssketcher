@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "sourceBase": "5a9769a751eb9bf11fa76db2ed23279c7003ffae",
+  "issue": "https://git.uibcdf.org/MolI/molsysmt/issues/662",
+  "scope": "The neutron deposit supplies geometric candidates and a native graph-admission refusal. Separate analytical D2O coverage exercises native detection and drawing in both diagram modes.",
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "b026e2a411e7505da5cf3bd9c381be034682469af7628bb34bc0e2c42628a42a",
+    "devtools/molsysmt_adapter/diagram_corpus.py": "8d58e2d17ca7236218d3394634f5b1ca791329aae90e8dabd8f61cf59383620a",
+    "devtools/molsysmt_adapter/ligand_water_probe.py": "84e191306a79d7a42a77d9b57b6a76bb28b198f6f21a9e0d09554c51881622ca",
+    "devtools/molsysmt_adapter/participant_corpus.py": "15673c942599a91ea03f60ae3592385001380712e4a7294a3c968eae56077c5e",
+    "devtools/molsysmt_adapter/tests/test_participants.py": "a094fb61e3b8fa3f8bb3a29d97689078769222dbd59926396b4708b1629e8967",
+    "devtools/receive-interaction-topology.mjs": "5396c7f463ed4c906846e271b983ee3646485061e4decc95bef2ffd978ca2d48",
+    "src/interaction-inspection.ts": "024e3af6f8362591af33432d81ba891cb68dceda62afe9d1750a2e9831b6d104",
+    "src/scene.ts": "7ca73f509758d5d530591428c78d2ef8596da3004da342401ced98c2fd3fbc36"
+  },
+  "depositedProbe": {
+    "entry": "https://www.rcsb.org/structure/4G0C",
+    "sourceFile": "https://files.rcsb.org/download/4G0C.cif",
+    "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524527/",
+    "waterLabelInPaper": "W1120",
+    "schemaVersion": 1,
+    "source": "4G0C",
+    "sourceSha256": "23e36ed2d63c8b1155a3ee77751a01812ae2c5a45caf821ae46544a25ea8d4b7",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "structureIndex": 0,
+    "pbc": false,
+    "atomCount": 4509,
+    "sites": [
+      {
+        "index": 4066,
+        "atomSiteId": "4067",
+        "group": "AZM",
+        "authorGroupId": "302",
+        "name": "N4",
+        "nativeElement": "N",
+        "nativeIsotope": null
+      },
+      {
+        "index": 4076,
+        "atomSiteId": "4077",
+        "group": "AZM",
+        "authorGroupId": "302",
+        "name": "DN4",
+        "nativeElement": "D",
+        "nativeIsotope": null
+      },
+      {
+        "index": 4392,
+        "atomSiteId": "4393",
+        "group": "DOD",
+        "authorGroupId": "1106",
+        "name": "O",
+        "nativeElement": "O",
+        "nativeIsotope": null
+      },
+      {
+        "index": 4393,
+        "atomSiteId": "4394",
+        "group": "DOD",
+        "authorGroupId": "1106",
+        "name": "D1",
+        "nativeElement": "D",
+        "nativeIsotope": null
+      },
+      {
+        "index": 4394,
+        "atomSiteId": "4395",
+        "group": "DOD",
+        "authorGroupId": "1106",
+        "name": "D2",
+        "nativeElement": "D",
+        "nativeIsotope": null
+      },
+      {
+        "index": 3050,
+        "atomSiteId": "3051",
+        "group": "PRO",
+        "authorGroupId": "201",
+        "name": "O",
+        "nativeElement": "O",
+        "nativeIsotope": null
+      }
+    ],
+    "geometricCandidates": [
+      {
+        "donorHydrogenAcceptor": [
+          4066,
+          4076,
+          4392
+        ],
+        "donorAcceptorNm": 0.3450967110825602,
+        "hydrogenAcceptorNm": 0.24994569410173886,
+        "angleRadians": 2.605288168047515,
+        "angleDegrees": 149.27201644449258
+      },
+      {
+        "donorHydrogenAcceptor": [
+          4392,
+          4393,
+          3050
+        ],
+        "donorAcceptorNm": 0.26831641768628317,
+        "hydrogenAcceptorNm": 0.30093567418968464,
+        "angleRadians": 1.0684713734703548,
+        "angleDegrees": 61.218900230397686
+      },
+      {
+        "donorHydrogenAcceptor": [
+          4392,
+          4394,
+          3050
+        ],
+        "donorAcceptorNm": 0.26831641768628317,
+        "hydrogenAcceptorNm": 0.17433398980118595,
+        "angleRadians": 2.910529684388728,
+        "angleDegrees": 166.76106706301763
+      }
+    ],
+    "nativeWaterDetection": [
+      {
+        "getMissingBonds": false,
+        "error": "StructuralInconsistencyError",
+        "message": "Structural inconsistency detected: Chemical graph analysis requires connectivity declared complete.. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+      },
+      {
+        "getMissingBonds": true,
+        "error": "StructuralInconsistencyError",
+        "message": "Structural inconsistency detected: Chemical graph analysis requires connectivity declared complete.. Check the reported reason for incompatible geometry, dimensions or index correspondence. When comparing or merging systems, also verify the selected atoms, groups and structures. Docs: https://www.uibcdf.org/MolSysMT"
+      }
+    ]
+  },
+  "analyticalBridge": {
+    "one-water-deuterated-ligand-centered": {
+      "roles": [
+        "leg_1_donor",
+        "leg_1_hydrogen",
+        "leg_1_acceptor",
+        "leg_2_donor",
+        "leg_2_hydrogen",
+        "leg_2_acceptor"
+      ],
+      "sourceAtomIndices": [
+        0,
+        6,
+        1,
+        1,
+        2,
+        5
+      ],
+      "quantityDigests": {
+        "leg_1_donor_hydrogen_distance": "blake2b-128:8bbc86d43e1f542f79f8459036188887",
+        "leg_1_donor_acceptor_distance": "blake2b-128:839fe4242d9c18005e1ef62119408a57",
+        "leg_1_hydrogen_acceptor_distance": "blake2b-128:0bed13f71f3ad8a1cd10f7b3b099945f",
+        "leg_1_dha_angle": "blake2b-128:671891adfcf8e45cfc77f446e5fdaba5",
+        "leg_1_hda_angle": "blake2b-128:b057896944940752e229dc0602d7e1b5",
+        "leg_2_donor_hydrogen_distance": "blake2b-128:2df19db1d5f56bc40a980ec744e1ac46",
+        "leg_2_donor_acceptor_distance": "blake2b-128:091e8a6ae230e5045fbe221437b61025",
+        "leg_2_hydrogen_acceptor_distance": "blake2b-128:d7df30eaa0d434ab8a737b1f630ab4d7",
+        "leg_2_dha_angle": "blake2b-128:5be486bfd2a78bb88e497d1223e46aef",
+        "leg_2_hda_angle": "blake2b-128:dbc65194d3d7e3483801d274ab7bcd5f"
+      }
+    },
+    "one-water-deuterated-interface-centered": {
+      "roles": [
+        "leg_1_donor",
+        "leg_1_hydrogen",
+        "leg_1_acceptor",
+        "leg_2_donor",
+        "leg_2_hydrogen",
+        "leg_2_acceptor"
+      ],
+      "sourceAtomIndices": [
+        0,
+        6,
+        1,
+        1,
+        2,
+        5
+      ],
+      "quantityDigests": {
+        "leg_1_donor_hydrogen_distance": "blake2b-128:8bbc86d43e1f542f79f8459036188887",
+        "leg_1_donor_acceptor_distance": "blake2b-128:839fe4242d9c18005e1ef62119408a57",
+        "leg_1_hydrogen_acceptor_distance": "blake2b-128:0bed13f71f3ad8a1cd10f7b3b099945f",
+        "leg_1_dha_angle": "blake2b-128:671891adfcf8e45cfc77f446e5fdaba5",
+        "leg_1_hda_angle": "blake2b-128:b057896944940752e229dc0602d7e1b5",
+        "leg_2_donor_hydrogen_distance": "blake2b-128:2df19db1d5f56bc40a980ec744e1ac46",
+        "leg_2_donor_acceptor_distance": "blake2b-128:091e8a6ae230e5045fbe221437b61025",
+        "leg_2_hydrogen_acceptor_distance": "blake2b-128:d7df30eaa0d434ab8a737b1f630ab4d7",
+        "leg_2_dha_angle": "blake2b-128:5be486bfd2a78bb88e497d1223e46aef",
+        "leg_2_hda_angle": "blake2b-128:dbc65194d3d7e3483801d274ab7bcd5f"
+      }
+    }
+  },
+  "inputSha256": "87f2fa96210d301f4bece62ea8f8944252084628f8759c1d79e2d4eff4969f3f",
+  "manifestSha256": "2abfac45f27247ab7d3922c734c9056a9127a39d9a328db407994727963fc573",
+  "checks": {
+    "nodePublicModule": 55,
+    "pytestReceptor": 23
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "passedChecks": 52,
+      "nativeReadback": {
+        "cases": 16,
+        "observations": 16,
+        "roles": 67,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 42
+      },
+      "hostReceiptSha256": "760b504882a27e4f1c1f4ecd5a4fc553a84a5298c453b2a69fe3e1cbcf1def1e",
+      "capturedTopologySha256": "1f8e8975ee7c3527bad4b20e21ff9c027034fe9eb21cf8f06f112282d681d337"
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "passedChecks": 58,
+      "nativeReadback": {
+        "cases": 16,
+        "observations": 16,
+        "roles": 67,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 42
+      },
+      "hostReceiptSha256": "b623bfd0955afc296bd9d512aacba0f6fcef59ed8d8242189b88ec5129a9c712",
+      "capturedTopologySha256": "f68695333c579bc53307a5b57828f38cc8d746e56417c75d73f3266041b1b4c9"
+    }
+  },
+  "resources": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 2048,
+    "tasksMax": 128,
+    "buildAndStage": {
+      "maxWallSeconds": 75,
+      "wallSeconds": 21.208,
+      "peakMemoryMiB": 239.5
+    },
+    "depositAndSequentialHosts": {
+      "maxWallSeconds": 80,
+      "wallSeconds": 21.105,
+      "peakMemoryMiB": 499.2
+    }
+  }
+}

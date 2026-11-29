@@ -48,6 +48,7 @@ export interface SceneAtom {
   readonly semanticId: string;
   readonly displayId: string;
   readonly position: Point;
+  readonly isotope?: number;
   readonly radicalElectrons?: 1 | 2;
   readonly atomMapNumber?: number;
 }
@@ -521,11 +522,14 @@ export function buildMolecularScene(
     ),
   );
   const atoms = display.map((a) => {
-    const { radicalElectrons, atomMapNumber } = semanticAtoms.get(a.atomId)!;
+    const { isotope, radicalElectrons, atomMapNumber } = semanticAtoms.get(
+      a.atomId,
+    )!;
     return {
       semanticId: a.atomId,
       displayId: a.id,
       position: points.get(a.id)!,
+      ...(isotope !== null && { isotope }),
       ...(radicalElectrons && { radicalElectrons }),
       ...(atomMapNumber && { atomMapNumber }),
     };

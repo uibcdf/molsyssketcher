@@ -189,6 +189,43 @@ receive both role picks, Figure and Save/Open with a live independent Molecular
 View. The receiver verifies the exported chemistry and quantities in Python.
 [Executed receipt](evidence/1iep_aromatic_contact_20261126.json)
 
+## Deposited one-water candidate in 4G0C
+
+4G0C is a public neutron structure of human carbonic anhydrase II with
+acetazolamide (AZM). The paper describes a water-mediated connection from the
+acetoamido group to the Pro201 backbone carbonyl and labels its water W1120.
+The measured candidate in the current mmCIF uses the deposited author group
+DOD A1106. The paper label is retained separately from the measured atom IDs.
+[RCSB PDB](https://www.rcsb.org/structure/4G0C) ·
+[Fisher et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3524527/)
+
+MolSysMT measures frame 0 without periodic images on the checksum-pinned
+4,509-atom deposit. AZM A302 N4–DN4 to DOD A1106 O gives 0.2499456941 nm
+from deuterium to acceptor and an angle of 149.2720 degrees. DOD A1106
+O–D2 to PRO A201 O gives 0.1743339898 nm and 166.7611 degrees. Both geometric
+legs satisfy the numerical Baker–Hubbard defaults. The alternative D1 leg
+falls outside them. The repeated oxygen has native index 4392 and deposited
+`atom_site.id` 4393.
+
+The native bridge detector refuses the deposit in both CIF bond-reading modes
+because the graph is not declared complete. The reader returns DN4, D1 and D2
+with atom type `D` and a missing isotope field. I5.1 still awaits a prepared
+reference with isotope-preserving indexed hydrogen, exact coordinates and the
+owner's native bridge page and quantity seals.
+[Provider discussion](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+
+The separate [deuterated-water controls](INTERACTION_TOPOLOGY_PROFILE.md#deuterated-water-in-both-diagram-modes)
+exercise exact inspection and reopening with a positive native analytical
+path. To reproduce the deposit probe, use the original public mmCIF and a new
+output path.
+
+```bash
+python -m devtools.molsysmt_adapter.ligand_water_probe "$work/4G0C.cif" "$work/4g0c-probe.json"
+```
+
+[Original mmCIF](https://files.rcsb.org/download/4G0C.cif) ·
+[Receiving evidence](evidence/deuterated_water_20261129.json)
+
 ## Reproduction
 
 Use the bounded development route from the checkout with the provisioned

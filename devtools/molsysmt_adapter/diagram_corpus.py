@@ -8,7 +8,7 @@ from pathlib import Path
 from devtools.rdkit_adapter import prepare_smiles
 
 from . import project_interactions
-from .participant_corpus import CATION_PI_SMILES, native_cases
+from .participant_corpus import CATION_PI_SMILES, DEUTERATED_WATER_SMILES, native_cases
 
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/interaction-diagrams.json"
 
@@ -26,6 +26,8 @@ def _depictions(name, analysis, request):
         if name == "hydrogen-bonds"
         else "N.O.C=O"
         if name == "one-water"
+        else DEUTERATED_WATER_SMILES
+        if name == "one-water-deuterated"
         else "N.O.O.C=O"
     )
     original = Chem.MolFromSmiles(smiles)
@@ -46,6 +48,8 @@ def _depictions(name, analysis, request):
         if cation_pi
         else ["Ammonia A", "Ammonia B", "Water"]
         if name == "hydrogen-bonds"
+        else ["Ammonia", "Deuterated water", "Formaldehyde"]
+        if name == "one-water-deuterated"
         else ["Ammonia", *[f"Water {i + 1}" for i in range(len(fragments) - 2)], "Formaldehyde"]
     )
     for i, fragment in enumerate(fragments):
@@ -169,14 +173,16 @@ def _ionic_diagram(periodic):
     }
 
 
-def generate(*, include_ionic=False, include_cation_pi=False):
+def generate(*, include_ionic=False, include_cation_pi=False, include_deuterated=False):
     cases = []
-    for name, analysis, request in native_cases(include_cation_pi=include_cation_pi):
+    for name, analysis, request in native_cases(
+        include_cation_pi=include_cation_pi, include_deuterated=include_deuterated
+    ):
         request = copy.deepcopy(request)
         parents, references, smiles = _depictions(name, analysis, request)
         modes = (
             ["ligand-centered", "interface-centered"]
-            if name in ("rings-parallel", "cation-pi-contact")
+            if name in ("rings-parallel", "cation-pi-contact", "one-water-deuterated")
             else ["interface-centered"]
         )
         for mode in modes:
@@ -256,10 +262,13 @@ def main():
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--include-ionic", action="store_true")
     parser.add_argument("--include-cation-pi", action="store_true")
+    parser.add_argument("--include-deuterated", action="store_true")
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)
     corpus = generate(
-        include_ionic=options.include_ionic, include_cation_pi=options.include_cation_pi
+        include_ionic=options.include_ionic,
+        include_cation_pi=options.include_cation_pi,
+        include_deuterated=options.include_deuterated,
     )
     options.output.write_text(json.dumps(corpus, allow_nan=False, indent=2) + "\n")
     print(
