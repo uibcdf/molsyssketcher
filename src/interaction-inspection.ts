@@ -51,6 +51,8 @@ export function describeInteractionTarget(
         return `${parent(pick.parentIndex)}, ${describeUnknownDoubleStereo(bond.semanticId)}, ${pick.visibleMemberships.length} visible native roles`;
       if (bond?.unknownTetrahedralAtoms)
         return `${parent(pick.parentIndex)}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
+      if (bond?.assignedDoubleStereo)
+        label += `, assigned ${bond.assignedDoubleStereo} stereochemistry`;
       return label;
     }
     const atom = fragment?.scene?.atoms.find(

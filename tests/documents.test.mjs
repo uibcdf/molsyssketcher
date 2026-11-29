@@ -108,6 +108,41 @@ test("preserves repeated owner atom-map numbers on distinct atoms", () => {
   }
 });
 
+test("preserves owner E/Z on its exact double bond and refuses incompatible declarations", () => {
+  const input = molecule();
+  input.bonds[0].assignedDoubleStereo = "Z";
+  input.depiction.bonds[0].style = "double";
+  input.depiction.bonds[0].atoms.reverse();
+  assert.equal(
+    prepareSuppliedMolecule(input).bonds[0].assignedDoubleStereo,
+    "Z",
+  );
+  for (const mutate of [
+    (candidate) => {
+      candidate.bonds[0].assignedDoubleStereo = "cis";
+    },
+    (candidate) => {
+      candidate.bonds[0].assignedDoubleStereo = undefined;
+    },
+    (candidate) => {
+      candidate.depiction.bonds[0].style = "single";
+    },
+    (candidate) => {
+      candidate.bonds[0].dativeFrom = "carbon";
+    },
+    (candidate) => {
+      candidate.bonds[0].unknownDoubleStereo = true;
+    },
+    (candidate) => {
+      candidate.bonds[0].unknownTetrahedralAtoms = ["carbon"];
+    },
+  ]) {
+    const candidate = structuredClone(input);
+    mutate(candidate);
+    refuses(candidate);
+  }
+});
+
 test("enhanced stereo groups retain their identities and require explicit distinct wedge origins", () => {
   const input = molecule();
   const atom = input.depiction.atoms[0];

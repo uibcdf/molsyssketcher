@@ -23,6 +23,7 @@ async function receive({ page, check, output }, send) {
     radicalInterface,
     atomMapInterface,
     enhancedStereoInterface,
+    assignedStereoInterface,
   } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
@@ -55,6 +56,7 @@ async function receive({ page, check, output }, send) {
           unknownDoubleEndpoints,
           unknownTetrahedral,
           stereoGroups,
+          assignedDoubleStereo,
         }) => {
           const { view } = molecularImport;
           const result = await view.replace(request);
@@ -84,6 +86,16 @@ async function receive({ page, check, output }, send) {
               result.accepted.chemicalExports.smiles === null;
           }
           return (
+            JSON.stringify(
+              Object.fromEntries(
+                prepared.bonds
+                  .filter((bond) => bond.assignedDoubleStereo)
+                  .map((bond) => [
+                    bond.providerIndex,
+                    bond.assignedDoubleStereo,
+                  ]),
+              ),
+            ) === JSON.stringify(assignedDoubleStereo ?? {}) &&
             prepared.context.preparation.generation ===
               request.context.preparation.generation &&
             prepared.provider.name === "RDKit" &&
@@ -902,6 +914,25 @@ async function receive({ page, check, output }, send) {
       description: "explicitly unknown E/Z stereochemistry",
       referenceSmiles: "FC=CCl",
     });
+  if (assignedStereoInterface)
+    await receiveStereoInterface(
+      page,
+      send,
+      check,
+      output,
+      assignedStereoInterface,
+      {
+        name: "assigned-double-stereo",
+        style: "double",
+        bondId: "bond:3",
+        assignment: "E",
+        description: "assigned E stereochemistry",
+        legend: "chemical provider's bond assignments",
+        referenceSmiles: controls.find(
+          ({ id }) => id === "mol-v3000-fumaric-acid",
+        ).referenceSmiles,
+      },
+    );
   if (tetrahedralInterface)
     await receiveStereoInterface(
       page,
@@ -1109,16 +1140,16 @@ async function receiveStereoInterface(
       loaded.status !== "accepted" ||
       (await diagram.replace(input)).status !== "accepted"
     )
-      throw Error("The exact unknown stereo controls were refused.");
+      throw Error("The exact stereo controls were refused.");
     window.stereoReceiving = { diagram, mount, loaded };
   }, interfaceInput);
   async function pickMarker(selector) {
     const point = await page.evaluate(
-      ({ selector, style }) => {
+      ({ selector, style, bondId }) => {
         const root = document.querySelector(selector);
         root.scrollIntoView({ block: "center" });
         const shape = root.querySelector(
-          `[data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line"}`,
+          `[data-bond-id="${bondId}"][data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line"}`,
         );
         const local =
           style === "wavy"
@@ -1132,7 +1163,7 @@ async function receiveStereoInterface(
         );
         return { x: center.x, y: center.y };
       },
-      { selector, style: marker.style },
+      { selector, style: marker.style, bondId: marker.bondId },
     );
     for (const type of ["mousePressed", "mouseReleased"])
       await send("Input.dispatchMouseEvent", {
@@ -1146,7 +1177,7 @@ async function receiveStereoInterface(
   await pickMarker("#drawing > svg");
   check(
     `${marker.name}_trusted_bond_pick_reports_exact_declaration`,
-    await page.evaluate(({ bondId, centers, description }) => {
+    await page.evaluate(({ bondId, centers, description, assignment }) => {
       const { view } = molecularImport;
       const pick = view.state.selection;
       if (pick?.kind !== "bond" || pick.semanticId !== bondId) return false;
@@ -1154,11 +1185,13 @@ async function receiveStereoInterface(
       const text = document.querySelector("#selection").textContent;
       return (
         text.includes(description) &&
-        (centers
-          ? JSON.stringify(semantic.unknownTetrahedralAtoms) ===
-              JSON.stringify(centers) &&
-            centers.every((id) => text.includes(id))
-          : semantic.unknownDoubleStereo === true)
+        (assignment
+          ? semantic.assignedDoubleStereo === assignment
+          : centers
+            ? JSON.stringify(semantic.unknownTetrahedralAtoms) ===
+                JSON.stringify(centers) &&
+              centers.every((id) => text.includes(id))
+            : semantic.unknownDoubleStereo === true)
       );
     }, marker),
   );
@@ -1181,53 +1214,56 @@ async function receiveStereoInterface(
       );
     }, marker),
   );
-  const data = await page.evaluate(async ({ name, style, description }) => {
-    const { view } = molecularImport;
-    const { diagram, loaded, mount } = stereoReceiving;
-    const snapshot = view.exportSnapshot();
-    const interfaceSnapshot = diagram.exportSnapshot();
-    const molecularSvg = view.exportFigureSvg();
-    const interfaceSvg = diagram.exportFigureSvg();
-    const mol = view.exportChemical("mol");
-    const exported = new DOMParser().parseFromString(
-      molecularSvg,
-      "image/svg+xml",
-    );
-    const interfaced = new DOMParser().parseFromString(
-      interfaceSvg,
-      "image/svg+xml",
-    );
-    const unknownLine = `[data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line + line"}`;
-    const retainsLegend = (svg) =>
-      svg.querySelector(unknownLine) &&
-      svg
-        .querySelector('[data-layer="figure-legend"]')
-        .textContent.includes(description);
-    const file = new DataTransfer();
-    file.items.add(
-      new File([JSON.stringify(snapshot)], `${name}.json`, {
-        type: "application/json",
-      }),
-    );
-    const picker = document.querySelector("#open-view");
-    picker.files = file.files;
-    picker.dispatchEvent(new Event("change"));
-    const reopened = await diagram.replace(interfaceSnapshot);
-    return {
-      snapshot,
-      interfaceSnapshot,
-      molecularSvg,
-      interfaceSvg,
-      mol,
-      figureLegend: !!retainsLegend(exported) && !!retainsLegend(interfaced),
-      reopenedDiagram:
-        reopened.status === "accepted" &&
-        JSON.stringify(diagram.exportSnapshot()) ===
-          JSON.stringify(interfaceSnapshot) &&
-        !!mount.querySelector(unknownLine),
-      previousGeneration: loaded.accepted.scene.generation,
-    };
-  }, marker);
+  const data = await page.evaluate(
+    async ({ name, style, bondId, description, legend = description }) => {
+      const { view } = molecularImport;
+      const { diagram, loaded, mount } = stereoReceiving;
+      const snapshot = view.exportSnapshot();
+      const interfaceSnapshot = diagram.exportSnapshot();
+      const molecularSvg = view.exportFigureSvg();
+      const interfaceSvg = diagram.exportFigureSvg();
+      const mol = view.exportChemical("mol");
+      const exported = new DOMParser().parseFromString(
+        molecularSvg,
+        "image/svg+xml",
+      );
+      const interfaced = new DOMParser().parseFromString(
+        interfaceSvg,
+        "image/svg+xml",
+      );
+      const bondGeometry = `[data-bond-id="${bondId}"][data-bond-style="${style}"] > ${style === "wavy" ? "polyline" : "line + line"}`;
+      const retainsLegend = (svg) =>
+        svg.querySelector(bondGeometry) &&
+        svg
+          .querySelector('[data-layer="figure-legend"]')
+          .textContent.includes(legend);
+      const file = new DataTransfer();
+      file.items.add(
+        new File([JSON.stringify(snapshot)], `${name}.json`, {
+          type: "application/json",
+        }),
+      );
+      const picker = document.querySelector("#open-view");
+      picker.files = file.files;
+      picker.dispatchEvent(new Event("change"));
+      const reopened = await diagram.replace(interfaceSnapshot);
+      return {
+        snapshot,
+        interfaceSnapshot,
+        molecularSvg,
+        interfaceSvg,
+        mol,
+        figureLegend: !!retainsLegend(exported) && !!retainsLegend(interfaced),
+        reopenedDiagram:
+          reopened.status === "accepted" &&
+          JSON.stringify(diagram.exportSnapshot()) ===
+            JSON.stringify(interfaceSnapshot) &&
+          !!mount.querySelector(bondGeometry),
+        previousGeneration: loaded.accepted.scene.generation,
+      };
+    },
+    marker,
+  );
   check(
     `${marker.name}_figures_keep_visible_mark_and_explain_stereo`,
     data.figureLegend,
@@ -1253,6 +1289,32 @@ async function receiveStereoInterface(
       );
     }, data),
   );
+  if (marker.assignment) {
+    await pickMarker("#drawing > svg");
+    await pickMarker("#stereo-interface > svg");
+    check(
+      `${marker.name}_reopened_views_expose_the_same_assigned_bond`,
+      await page.evaluate(({ bondId, assignment, description }) => {
+        const { view } = molecularImport;
+        const { diagram, mount } = stereoReceiving;
+        const molecular = view.state.selection;
+        const interaction = diagram.state.selection;
+        return (
+          molecular?.kind === "bond" &&
+          molecular.semanticId === bondId &&
+          view.inspectSelection(molecular).semantic.assignedDoubleStereo ===
+            assignment &&
+          interaction?.kind === "molecular" &&
+          interaction.parentIndex === 0 &&
+          interaction.molecular.kind === "bond" &&
+          interaction.molecular.semanticId === bondId &&
+          !!mount
+            .querySelector("svg > desc[data-selection-target]")
+            ?.textContent.includes(description)
+        );
+      }, marker),
+    );
+  }
   const nested = await send("Runtime.evaluate", {
     expression: `(() => {
       const { diagram, mount } = stereoReceiving;

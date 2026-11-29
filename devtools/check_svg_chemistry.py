@@ -237,14 +237,25 @@ def verify_reading(path):
 
 
 def verify_import(path):
-    from devtools.rdkit_adapter.import_controls import CASES, UNKNOWN_ALKENES, UNKNOWN_TETRAHEDRAL
+    from devtools.rdkit_adapter.import_controls import (
+        ASSIGNED_ALKENES,
+        CASES,
+        UNKNOWN_ALKENES,
+        UNKNOWN_TETRAHEDRAL,
+    )
 
     verify_selection(
-        path, {case_id for case_id, _, _ in CASES}, UNKNOWN_ALKENES, UNKNOWN_TETRAHEDRAL
+        path,
+        {case_id for case_id, _, _ in CASES},
+        UNKNOWN_ALKENES,
+        UNKNOWN_TETRAHEDRAL,
+        ASSIGNED_ALKENES,
     )
 
 
-def verify_selection(path, expected, unknown_alkenes=None, unknown_tetrahedral=None):
+def verify_selection(
+    path, expected, unknown_alkenes=None, unknown_tetrahedral=None, assigned_alkenes=None
+):
     drawings = json.loads(Path(path).read_text())
     assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
     results = []
@@ -253,6 +264,11 @@ def verify_selection(path, expected, unknown_alkenes=None, unknown_tetrahedral=N
         result = Chem.MolToSmiles(molecule, isomericSmiles=True)
         assert result == item["referenceSmiles"], (item["id"], result, item["referenceSmiles"])
         chemistry = {"id": item["id"], "bonds": len(item["bonds"]), "isomericSmiles": result}
+        if assigned_alkenes is not None:
+            assigned = assigned_alkenes.get(item["id"], {})
+            verify_assigned_double_stereo(molecule, item["document"], assigned)
+            if assigned:
+                chemistry["assignedDoubleStereo"] = assigned
         if unknown_alkenes is not None:
             unknown = [
                 sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
@@ -270,6 +286,36 @@ def verify_selection(path, expected, unknown_alkenes=None, unknown_tetrahedral=N
                 chemistry["unknownTetrahedral"] = received
         results.append(chemistry)
     print(json.dumps({"rdkit": rdBase.rdkitVersion, "received": results}, indent=2))
+
+
+def verify_assigned_double_stereo(molecule, document, expected):
+    from rdkit.Chem import rdCIPLabeler
+
+    assert {
+        bond["providerIndex"]: bond["assignedDoubleStereo"]
+        for bond in document["bonds"]
+        if "assignedDoubleStereo" in bond
+    } == expected
+    candidates = [
+        bond.GetIdx() for bond in molecule.GetBonds() if bond.GetBondType() == Chem.BondType.DOUBLE
+    ]
+    for index in candidates:
+        molecule.GetBondWithIdx(index).ClearProp("_CIPCode")
+    if candidates:
+        rdCIPLabeler.AssignCIPLabels(molecule, atomsToLabel=[], bondsToLabel=candidates)
+    indices = {atom["id"]: atom["providerIndex"] for atom in document["atoms"]}
+    expected_endpoints = {
+        frozenset(indices[atom] for atom in bond["atoms"]): expected[bond["providerIndex"]]
+        for bond in document["bonds"]
+        if bond["providerIndex"] in expected
+    }
+    assert {
+        frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())): bond.GetProp("_CIPCode")
+        for bond in molecule.GetBonds()
+        if bond.GetIdx() in candidates
+        and bond.HasProp("_CIPCode")
+        and bond.GetProp("_CIPCode") in ("E", "Z")
+    } == expected_endpoints
 
 
 def verify_tetrahedral_marker(molecule, marker):

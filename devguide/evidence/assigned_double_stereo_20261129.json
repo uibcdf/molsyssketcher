@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "sourceBase": "0c6b248710980c5c516586170f9637de16e16125",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/57",
+  "scope": "Exact RDKit assignments for double bonds with specified E/Z stereo. Both development hosts receive native source intake, a mapped bond in both views, file reopen and complete figures. The interaction contact uses analytical positions.",
+  "tools": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "molsysmt": {
+      "pythonCheckout": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "38a1aff0978ba176eb70bd24c0b87c12b6538a37ee4036496753b8693fcec8dc",
+    "devtools/check_svg_chemistry.py": "a68d1870b5f98bc5380640956ed45e4a9a4da44131078aa1764967162a6ffbb4",
+    "devtools/molsysmt_adapter/stereo_interface.py": "d4604e6b166ce023ecc12bc7d8e002faacdb0b061862365357924773a957d86e",
+    "devtools/rdkit_adapter/import_controls.py": "93c6c4d5e210f33289b81fda82c89014d35ae280b09a61dde113d176391d58f7",
+    "devtools/rdkit_adapter/preparation.py": "d91b871eef57ad16e3aa209bf50f52f9a72c985b0fc197825855e4a37d218c72",
+    "devtools/receive-molecular-import.mjs": "d872401f87e9742598c80be1e350bf556ef8fed2d4b7dfb3c32b34266a5efaa2",
+    "devtools/tests/test_molecular_import.py": "17da18d69108c927808420e25e15f6a1e9e26f4d00972da47d724e5ddbeeff8a",
+    "src/documents.ts": "1d903da4c06fcbaa086bbba218eeaa49fd7b5504ce4ae14b2fba6d31a52cfaca",
+    "src/interaction-inspection.ts": "34ee647282474d4a3bd9e6a347f79b29f62aaba0428ec11c649eb1addbbfe514",
+    "src/interaction-svg.ts": "bf878a13d23150cf9d33acb5b80b58ade0917ebbdce0d1c689233733b47e3083",
+    "src/molecular-figure.ts": "680dba2ee6b8ba7f838ac7ea4aab0fee8ed7837d7305f0f170ec563869407f27",
+    "src/scene.ts": "76b835f79fd7ad72af80333b6e8a001db5793b10d4e21cf7f8e60dca2c3d816d",
+    "src/svg.ts": "f2046c91a863bc91761b18cc98da2def0b2b4eeb10c1443ea0daa675562956fa",
+    "src/types.ts": "062d3d381d41b4c1a885ee6bc905ecb1449013721a196c250221464807ba53ca",
+    "src/view.ts": "7c50351d6eb56523f22e4e045f58731ad42e0a935568cec6810696c3e41d2ddb",
+    "tests/data/rdkit-prepared.json": "d38df3b798c7ce27c47a5ee256747230712b5501b836d9d8bc3219b739724fcb",
+    "tests/documents.test.mjs": "ef3412bb02358dcfc2bb27b6508cc9d89beced6232c6bfba8f8837c35b34bf43"
+  },
+  "inputSha256": "4a2f0460aa0241dfc7fc29cccf930484947a8abfc44958b132bb01690697027a",
+  "stagedManifestSha256": "1d26b9d8e5393975622b62cf69d45554fd224d293865ffe71b4f38de7fad8c4b",
+  "assignedCasesByProviderBondIndex": {
+    "mol-v3000-alkene": {
+      "1": "Z"
+    },
+    "sdf-crlf-alkene": {
+      "1": "E"
+    },
+    "sdf-mixed-alkene-stereo": {
+      "1": "E"
+    },
+    "smiles-maleic-acid": {
+      "3": "Z"
+    },
+    "mol-v3000-fumaric-acid": {
+      "3": "E"
+    },
+    "sdf-assigned-isotope": {
+      "2": "E"
+    }
+  },
+  "analyticalContact": {
+    "distanceNm": 0.22,
+    "sealedRecordDigest": "blake2b-128:b9a8e763caa06d87ad3ca536e329f44f"
+  },
+  "checks": {
+    "nodePublicModule": 49,
+    "pytestReceptor": 64,
+    "originalCorpus": 12
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "passedChecks": 107,
+      "nativeSvgReconstructions": 32,
+      "sha256": {
+        "receipt.json": "2eb6f12c580060b4e6094c05d9253f85ced563b0ea674cb7cdec21ddad29f5c0",
+        "native-svg.json": "dfe8d91ea3f09704ed63f082db065ba54178fb02b820f6e2cf3cbff691560773",
+        "owner-readback.txt": "0a5e1ed9d8a9d1f12f616b572714c5febdd8dce40c4ed1c42c9185533a1c78a4",
+        "assigned-double-stereo.json": "037a2aead9c84d44822f2a95e0156fda3833f05810e7b3a7448b831fc2de2478"
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "passedChecks": 112,
+      "nativeSvgReconstructions": 32,
+      "sha256": {
+        "receipt.json": "9184f17e3e3d5c7b1fb9c22c3c3ad93520fbd6ef97b265bc6e2b53e66d7d3972",
+        "native-svg.json": "dfe8d91ea3f09704ed63f082db065ba54178fb02b820f6e2cf3cbff691560773",
+        "owner-readback.txt": "0a5e1ed9d8a9d1f12f616b572714c5febdd8dce40c4ed1c42c9185533a1c78a4",
+        "assigned-double-stereo.json": "3336d6011dd053d432119c5df79d4cb4eb041eb083c76150c2c15411aa5c0b0e"
+      }
+    }
+  },
+  "resources": {
+    "cpuQuotaPercent": 200,
+    "tasksMax": 128,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 2048,
+    "buildAndFixtureStage": {
+      "wallSeconds": 12.32,
+      "peakMemoryMiB": 274.7,
+      "runtimeLimitSeconds": 110
+    },
+    "sequentialHostsAndNativeReadback": {
+      "wallSeconds": 56.981,
+      "peakMemoryMiB": 470.4,
+      "runtimeLimitSeconds": 100
+    }
+  }
+}

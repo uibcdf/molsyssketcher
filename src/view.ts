@@ -422,6 +422,9 @@ export class MolecularSvgView {
       )?.atomId;
       return (
         `bond ${info.semantic.id}, ${style}, between ${info.semantic.atoms.join(" and ")}` +
+        (info.semantic.assignedDoubleStereo
+          ? `, assigned ${info.semantic.assignedDoubleStereo} stereochemistry`
+          : "") +
         (origin ? `, directed from ${origin}` : "")
       );
     }

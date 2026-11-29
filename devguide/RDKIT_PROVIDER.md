@@ -114,6 +114,27 @@ coordination encodings and stereo classes remain outside this receiving.
 [Run receipt](evidence/dative_bonds_20261126.json) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/molsyssketcher/issues/41)
 
+### Assigned double-bond stereochemistry
+
+RDKit `AssignCIPLabels` assigns E or Z on an owned molecule copy for double
+bonds with specified stereochemistry. The adapter labels only those bonds
+and bounds the native operation at 100,000 recursive iterations. It retains the
+assignment and method and verifies the same label and mapped endpoints on the
+prepared graph and the native MOL reread. Carbonyl and explicitly unknown
+double bonds carry no E/Z assignment. The supplied-document profile accepts
+older documents without the optional `assignedDoubleStereo` field.
+[RDKit CIP labeler](https://www.rdkit.org/docs/source/rdkit.Chem.rdCIPLabeler.html)
+
+The six assigned controls include maleic acid (Z), fumaric acid (E), an
+explicit isotope-bearing SDF, and a single record containing an assigned and
+an explicitly unknown double bond. Native RDKit reconstructs the assignments
+from actual SVG geometry and checks the original owner MOL output. The nested
+fumaric-acid diagram also retains a separately calculated and sealed MolSysMT
+distance from analytical positions. Both views inspect the same assigned bond,
+reopen it and retain its assignment with their complete SVG figures.
+[Receiving evidence](evidence/assigned_double_stereo_20261129.json) ·
+[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
+
 ### Explicitly unknown double-bond stereochemistry
 
 The strict RDKit route admits a MOL or single-record SDF double bond when RDKit

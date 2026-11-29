@@ -16,6 +16,7 @@ from ._private.smonitor import (
 
 ATOM_ORIGIN = "_MolSysSketcherAtomOrigin"
 BOND_ORIGIN = "_MolSysSketcherBondOrigin"
+MAX_CIP_ITERATIONS = 100_000
 PARSER_OPTIONS = {"sanitize": True, "removeHs": False, "parseName": False, "allowCXSMILES": False}
 BLOCK_OPTIONS = {"sanitize": True, "removeHs": False, "strictParsing": True}
 LAYOUT_OPTIONS = {
@@ -64,6 +65,38 @@ def _unknown_double_bonds(molecule, Chem):
             or bond.GetBondDir() == Chem.BondDir.EITHERDOUBLE
         )
     }
+
+
+def _assigned_double_stereo(molecule, Chem, labeler):
+    candidates = [
+        bond.GetIdx()
+        for bond in molecule.GetBonds()
+        if bond.GetBondType() == Chem.BondType.DOUBLE
+        and bond.GetStereo() > Chem.BondStereo.STEREOANY
+        and bond.GetBondDir() != Chem.BondDir.EITHERDOUBLE
+    ]
+    if not candidates:
+        return {}
+    owned = Chem.Mol(molecule)
+    for index in candidates:
+        owned.GetBondWithIdx(index).ClearProp("_CIPCode")
+    try:
+        labeler.AssignCIPLabels(
+            owned,
+            atomsToLabel=[],
+            bondsToLabel=candidates,
+            maxRecursiveIterations=MAX_CIP_ITERATIONS,
+        )
+    except RuntimeError as error:
+        raise PreparationError(stage="double-bond CIP assignment") from error
+    assignments = {}
+    for index in candidates:
+        bond = owned.GetBondWithIdx(index)
+        if bond.HasProp("_CIPCode"):
+            label = bond.GetProp("_CIPCode")
+            if label in ("E", "Z"):
+                assignments[index] = label
+    return assignments
 
 
 def _unknown_stereo(molecule, Chem):
@@ -312,7 +345,7 @@ def _prepare(request, original, *, include_svg):
     )
     # The selected engine is loaded only for this operation. Broken imports propagate.
     from rdkit import Chem, rdBase
-    from rdkit.Chem import rdDepictor
+    from rdkit.Chem import rdCIPLabeler, rdDepictor
     from rdkit.Chem.Draw import rdMolDraw2D
 
     # Scoped RDKit logs avoid leaking original text in native parser diagnostics.
@@ -321,6 +354,7 @@ def _prepare(request, original, *, include_svg):
     if interpreted is None:
         raise MalformedInputError()
     unknown_double, unknown_single = _admit_molecule(interpreted, Chem)
+    assigned_double = _assigned_double_stereo(interpreted, Chem, rdCIPLabeler)
     stereo_groups = _stereo_groups(interpreted, Chem)
     canonical = Chem.MolToSmiles(interpreted, isomericSmiles=True)
     for atom in interpreted.GetAtoms():
@@ -354,6 +388,9 @@ def _prepare(request, original, *, include_svg):
     )
     if _stereo_groups(verification_copy, Chem) != mapped_groups:
         raise PreparationError(stage="enhanced stereochemistry correspondence")
+    mapped_assigned = {bond_map[index]: label for index, label in assigned_double.items()}
+    if _assigned_double_stereo(verification_copy, Chem, rdCIPLabeler) != mapped_assigned:
+        raise PreparationError(stage="assigned double-bond stereochemistry correspondence")
     radicals = [atom.GetNumRadicalElectrons() for atom in verification_copy.GetAtoms()]
     if any(
         radicals[display] != interpreted.GetAtomWithIdx(semantic).GetNumRadicalElectrons()
@@ -408,6 +445,11 @@ def _prepare(request, original, *, include_svg):
                 else {}
             ),
             **({"unknownDoubleStereo": True} if bond.GetIdx() in unknown_double else {}),
+            **(
+                {"assignedDoubleStereo": assigned_double[bond.GetIdx()]}
+                if bond.GetIdx() in assigned_double
+                else {}
+            ),
             **(
                 {"unknownTetrahedralAtoms": [atom_ids[i] for i in unknown_single[bond.GetIdx()]]}
                 if bond.GetIdx() in unknown_single
@@ -512,7 +554,15 @@ def _prepare(request, original, *, include_svg):
         if _stereo_groups(exported, Chem) != mapped_groups:
             raise PreparationError(stage="owner MOL export of enhanced stereochemistry")
 
-        # The writer can change bond traversal. The atom axis binds each unknown declaration.
+        # The writer can change bond traversal. Compare the assigned and unknown endpoints.
+        exported_assigned = _assigned_double_stereo(exported, Chem, rdCIPLabeler)
+        if {
+            _bond_endpoints(exported, index): label for index, label in exported_assigned.items()
+        } != {
+            _bond_endpoints(verification_copy, index): label
+            for index, label in mapped_assigned.items()
+        }:
+            raise PreparationError(stage="owner MOL export of assigned double-bond stereochemistry")
         exported_double, exported_single = _received_unknown_stereo(
             exported, Chem, "owner MOL export of unknown stereochemistry"
         )
@@ -546,6 +596,16 @@ def _prepare(request, original, *, include_svg):
                 "drawingCoordinates": "nonphysical",
                 "verification": "sanitized-owned-drawing-copy",
                 "molBlockExport": {"basis": "sanitized-owned-drawing-copy", **mol_options},
+                **(
+                    {
+                        "assignedDoubleStereo": {
+                            "method": "AssignCIPLabels",
+                            "maxRecursiveIterations": MAX_CIP_ITERATIONS,
+                        }
+                    }
+                    if assigned_double
+                    else {}
+                ),
                 "maxAtoms": MAX_ATOMS,
             },
         },

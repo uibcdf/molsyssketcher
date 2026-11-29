@@ -40,6 +40,8 @@ export interface SemanticBond {
   readonly atoms: readonly [string, string];
   /** Explicit semantic donor of an owner-supplied dative bond. */
   readonly dativeFrom?: string;
+  /** E or Z assignment reported by the chemical preparation owner. */
+  readonly assignedDoubleStereo?: "E" | "Z";
   /** The owner explicitly declares an unknown double-bond stereochemistry. */
   readonly unknownDoubleStereo?: true;
   /** Exact endpoint atoms associated with an explicit unknown tetrahedral marker. */

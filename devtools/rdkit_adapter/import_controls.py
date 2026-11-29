@@ -39,7 +39,19 @@ CASES = (
     ("mol-v3000-relative-stereo", "mol", "[C@H](F)(CC)[C@H](C)O |o7:0,4|"),
     ("mol-v3000-separate-or-groups", "mol", "C[C@H](F)C[C@H](O)Cl |o3:1,o9:4|"),
     ("sdf-v3000-mixed-stereo-groups", "sdf", "C[C@H](F)C[C@H](O)[C@H](Br)Cl |a:1,o5:4,&8:6|"),
+    ("smiles-maleic-acid", "smiles", r"O=C(O)/C=C\C(=O)O"),
+    ("mol-v3000-fumaric-acid", "mol", "O=C(O)/C=C/C(=O)O"),
+    ("sdf-assigned-isotope", "sdf", r"[2H]/C(F)=C(/Cl)Br"),
 )
+
+ASSIGNED_ALKENES = {
+    "mol-v3000-alkene": {1: "Z"},
+    "sdf-crlf-alkene": {1: "E"},
+    "sdf-mixed-alkene-stereo": {1: "E"},
+    "smiles-maleic-acid": {3: "Z"},
+    "mol-v3000-fumaric-acid": {3: "E"},
+    "sdf-assigned-isotope": {2: "E"},
+}
 
 UNKNOWN_ALKENES = {
     "mol-v2000-unknown-alkene": (1, 2),
@@ -109,6 +121,11 @@ def generate():
                 "id": case_id,
                 "referenceSmiles": reference_smiles,
                 "unknownDoubleEndpoints": unknown_endpoints,
+                **(
+                    {"assignedDoubleStereo": ASSIGNED_ALKENES[case_id]}
+                    if case_id in ASSIGNED_ALKENES
+                    else {}
+                ),
                 **({"unknownTetrahedral": unknown_tetrahedral} if unknown_tetrahedral else {}),
                 **({"radicals": radicals} if radicals else {}),
                 **({"atomMapNumbers": atom_map_numbers} if atom_map_numbers else {}),
@@ -146,5 +163,8 @@ if __name__ == "__main__":
         payload["atomMapInterface"] = make_stereo_interface(payload["controls"], "smiles-atom-maps")
         payload["enhancedStereoInterface"] = make_stereo_interface(
             payload["controls"], "mol-v3000-relative-stereo"
+        )
+        payload["assignedStereoInterface"] = make_stereo_interface(
+            payload["controls"], "mol-v3000-fumaric-acid"
         )
     arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

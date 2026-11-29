@@ -244,15 +244,33 @@ def _open_fragments(directory, inputs):
 def _stereo_interface(directory, inputs):
     from rdkit import Chem
 
-    from .check_svg_chemistry import reconstruct_molecule, verify_tetrahedral_marker
+    from .check_svg_chemistry import (
+        reconstruct_molecule,
+        verify_assigned_double_stereo,
+        verify_tetrahedral_marker,
+    )
 
-    for case, filename, key, value in (
-        ("stereoInterface", "unknown-stereo.json", "unknownDoubleStereoBonds", ["bond:1"]),
+    for case, filename, control_id, key, value in (
+        (
+            "stereoInterface",
+            "unknown-stereo.json",
+            "mol-v2000-unknown-alkene",
+            "unknownDoubleStereoBonds",
+            ["bond:1"],
+        ),
         (
             "tetrahedralInterface",
             "unknown-tetrahedral-stereo.json",
+            "mol-v3000-shared-wavy-centers",
             "unknownTetrahedralStereoBonds",
             [{"bondId": "bond:2", "atomIds": ["atom:1", "atom:3"]}],
+        ),
+        (
+            "assignedStereoInterface",
+            "assigned-double-stereo.json",
+            "mol-v3000-fumaric-acid",
+            "assignedDoubleStereoBonds",
+            [{"bondId": "bond:3", "assignment": "E"}],
         ),
     ):
         if case not in inputs:
@@ -271,15 +289,19 @@ def _stereo_interface(directory, inputs):
             assert marker["source"] == expected_molecule["original"]["source"]
             if figure == "interfaceSvg":
                 _page(next(item for item in metadata if "inspection" in item), original)
-        tetrahedral = case == "tetrahedralInterface"
-        control_id = "mol-v3000-shared-wavy-centers" if tetrahedral else "mol-v2000-unknown-alkene"
         control = next(item for item in inputs["controls"] if item["id"] == control_id)
         for molecule in (
             Chem.MolFromMolBlock(received["mol"], removeHs=False, strictParsing=True),
             reconstruct_molecule(received["nested"]),
         ):
             assert Chem.MolToSmiles(molecule, isomericSmiles=True) == control["referenceSmiles"]
-            if tetrahedral:
+            if case == "assignedStereoInterface":
+                verify_assigned_double_stereo(
+                    molecule,
+                    expected_molecule,
+                    {int(index): label for index, label in control["assignedDoubleStereo"].items()},
+                )
+            elif case == "tetrahedralInterface":
                 verify_tetrahedral_marker(molecule, control["unknownTetrahedral"])
             else:
                 (bond,) = [

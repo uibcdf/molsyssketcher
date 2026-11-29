@@ -1515,6 +1515,10 @@
               "basis": "sanitized-owned-drawing-copy",
               "kekulize": true
             },
+            "assignedDoubleStereo": {
+              "method": "AssignCIPLabels",
+              "maxRecursiveIterations": 100000
+            },
             "maxAtoms": 256
           }
         },
@@ -1567,7 +1571,8 @@
             "atoms": [
               "atom:1",
               "atom:2"
-            ]
+            ],
+            "assignedDoubleStereo": "E"
           },
           {
             "id": "bond:2",
@@ -1726,6 +1731,10 @@
               "basis": "sanitized-owned-drawing-copy",
               "kekulize": true
             },
+            "assignedDoubleStereo": {
+              "method": "AssignCIPLabels",
+              "maxRecursiveIterations": 100000
+            },
             "maxAtoms": 256
           }
         },
@@ -1778,7 +1787,8 @@
             "atoms": [
               "atom:1",
               "atom:2"
-            ]
+            ],
+            "assignedDoubleStereo": "Z"
           },
           {
             "id": "bond:2",

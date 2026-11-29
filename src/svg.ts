@@ -289,6 +289,15 @@ export function renderMolecularSvg(
   if (dativeBonds.length)
     description.textContent +=
       " Dative bond arrows point from donor to acceptor.";
+  const assignedDoubleStereoBonds = scene.bonds.flatMap(
+    ({ semanticId, assignedDoubleStereo }) =>
+      assignedDoubleStereo
+        ? [{ bondId: semanticId, assignment: assignedDoubleStereo }]
+        : [],
+  );
+  if (assignedDoubleStereoBonds.length)
+    description.textContent +=
+      " Select a double bond to read its assigned E/Z stereochemistry.";
   const unknownDoubleStereoBonds = scene.bonds
     .filter(({ style }) => style === "crossed-double")
     .map(({ semanticId }) => semanticId);
@@ -327,6 +336,7 @@ export function renderMolecularSvg(
     coverage: scene.coverage,
     ...(continuations && { covalentContinuations: continuations }),
     ...(dativeBonds.length && { dativeBonds }),
+    ...(assignedDoubleStereoBonds.length && { assignedDoubleStereoBonds }),
     ...(unknownDoubleStereoBonds.length && { unknownDoubleStereoBonds }),
     ...(unknownTetrahedralStereoBonds.length && {
       unknownTetrahedralStereoBonds,

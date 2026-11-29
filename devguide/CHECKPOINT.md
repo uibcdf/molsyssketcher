@@ -37,7 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Continue local chemical receiving | Broaden P2.2 with another traced chemistry case while preserving exact native maps and measured marks in both hosts. The I2 layout and reversible-detail scope is received, including the dense layout for the two historical source-summary windows. [RDKit atom maps](RDKIT_PROVIDER.md#owner-atom-map-numbers) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md#observation-column-between-source-summaries) |
+| Continue local chemical receiving | P2.2 now retains RDKit E/Z assignments at exact double-bond indices and through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned stereochemistry](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Chromium delivers exact selection announcements to AT-SPI. Continue spoken selection on a desktop with room for Orca and Chromium together, and native Qt receiving on a build with the bridge enabled. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | The two dense 1BRS layouts have matched captures and repeated disposal. Use a connected display to investigate the Chromium capture tail and agree workload-specific budgets for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
@@ -246,6 +246,17 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Assigned double-bond stereochemistry — 2026-11-29
+
+RDKit assigns E or Z at the exact semantic bond. The bounded controls include
+maleic and fumaric acid, an isotope-bearing SDF and a record with simultaneous
+assigned and explicitly unknown stereo. Both development hosts receive the
+assignment in complete figures and reopened drawings. The analytical
+fumaric-acid contact retains its native MolSysMT measurement and exact maps.
+P2.2 remains partial pending broader chemistry and independent scientific review.
+[RDKit receiving](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) ·
+[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
 
 ## Native selection announcements — 2026-11-29
 

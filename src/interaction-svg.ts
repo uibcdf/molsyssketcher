@@ -28,6 +28,7 @@ import {
 import type { TextMeasurer } from "./scene.js";
 import {
   ENHANCED_STEREO_LEGEND,
+  ASSIGNED_DOUBLE_STEREO_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
@@ -660,6 +661,16 @@ export function renderInteractionFigure(
     )
   )
     details.push("Dative bond arrows point from donor to acceptor.");
+  if (
+    scene.fragments.some(
+      ({ summary, scene: fragment }) =>
+        !summary &&
+        fragment?.bonds.some(
+          ({ assignedDoubleStereo }) => assignedDoubleStereo,
+        ),
+    )
+  )
+    details.push(ASSIGNED_DOUBLE_STEREO_LEGEND);
   if (
     scene.fragments.some((fragment) =>
       fragment.scene?.bonds.some(({ style }) => style === "crossed-double"),

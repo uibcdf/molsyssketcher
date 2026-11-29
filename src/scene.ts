@@ -25,6 +25,8 @@ import type {
 } from "./types.js";
 
 export type TextMeasurer = (text: string, fontSize: number) => Rect;
+export const ASSIGNED_DOUBLE_STEREO_LEGEND =
+  "E/Z stereochemistry uses the chemical provider's bond assignments.";
 export const UNKNOWN_DOUBLE_STEREO_LEGEND =
   "Crossed double bonds have explicitly unknown E/Z stereochemistry.";
 export const UNKNOWN_TETRAHEDRAL_STEREO_LEGEND =
@@ -71,6 +73,7 @@ export interface SceneBond {
   readonly atoms: readonly [string, string];
   readonly primitives: readonly BondPrimitive[];
   readonly dative?: { readonly donor: string; readonly acceptor: string };
+  readonly assignedDoubleStereo?: "E" | "Z";
   readonly unknownTetrahedralAtoms?: readonly string[];
 }
 export interface SceneCovalentContinuations {
@@ -591,13 +594,9 @@ export function buildMolecularScene(
       second = points.get(atoms[1])!;
     return [{ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }];
   });
-  const tetrahedralMarkers = new Map(
-    document.bonds.flatMap(({ id, unknownTetrahedralAtoms }) =>
-      unknownTetrahedralAtoms ? [[id, unknownTetrahedralAtoms] as const] : [],
-    ),
-  );
+  const semanticBonds = new Map(document.bonds.map((bond) => [bond.id, bond]));
   const waves = document.depiction.bonds.flatMap((bond) =>
-    tetrahedralMarkers.has(bond.bondId)
+    semanticBonds.get(bond.bondId)?.unknownTetrahedralAtoms
       ? [bondPrimitives(bond, points)[0]!.points.filter((_, i) => i % 2)]
       : [],
   );
@@ -648,12 +647,15 @@ export function buildMolecularScene(
           : "The dative arrow needs visible space between its atom labels.",
     );
   const bonds = document.depiction.bonds.map((bond) => {
-    const unknownTetrahedralAtoms = tetrahedralMarkers.get(bond.bondId);
+    const { assignedDoubleStereo, unknownTetrahedralAtoms } = semanticBonds.get(
+      bond.bondId,
+    )!;
     return {
       semanticId: bond.bondId,
       displayId: bond.id,
       style: bond.style,
       atoms: bond.atoms,
+      ...(assignedDoubleStereo && { assignedDoubleStereo }),
       ...(unknownTetrahedralAtoms && { unknownTetrahedralAtoms }),
       primitives:
         bond.style === "dative"

@@ -449,6 +449,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     {
       atoms: readonly [string, string];
       dativeFrom?: string;
+      assignedDoubleStereo?: "E" | "Z";
       unknownDoubleStereo: boolean;
       unknownTetrahedralAtoms?: readonly string[];
     }
@@ -459,7 +460,12 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     fields(
       bond,
       ["id", "providerIndex", "atoms"],
-      ["dativeFrom", "unknownDoubleStereo", "unknownTetrahedralAtoms"],
+      [
+        "dativeFrom",
+        "assignedDoubleStereo",
+        "unknownDoubleStereo",
+        "unknownTetrahedralAtoms",
+      ],
       path,
     );
     const id = string(bond.id, `${path}.id`);
@@ -487,6 +493,23 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         `${path}.unknownDoubleStereo`,
         "An explicit unknown stereo declaration requires a non-dative double bond.",
       );
+    let assignedDoubleStereo: "E" | "Z" | undefined;
+    if (Object.hasOwn(bond, "assignedDoubleStereo")) {
+      const field = `${path}.assignedDoubleStereo`;
+      const assignment = bond.assignedDoubleStereo;
+      if (assignment !== "E" && assignment !== "Z")
+        fail(field, "Expected E or Z stereochemistry.");
+      if (
+        dativeFrom ||
+        bond.unknownDoubleStereo ||
+        Object.hasOwn(bond, "unknownTetrahedralAtoms")
+      )
+        fail(
+          field,
+          "Assigned double-bond stereo conflicts with another declaration on this bond.",
+        );
+      assignedDoubleStereo = assignment;
+    }
     let unknownTetrahedralAtoms: readonly string[] | undefined;
     if (Object.hasOwn(bond, "unknownTetrahedralAtoms")) {
       const field = `${path}.unknownTetrahedralAtoms`;
@@ -508,6 +531,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     bonds.set(id, {
       atoms,
       ...(dativeFrom !== undefined && { dativeFrom }),
+      ...(assignedDoubleStereo && { assignedDoubleStereo }),
       unknownDoubleStereo: bond.unknownDoubleStereo === true,
       ...(unknownTetrahedralAtoms && { unknownTetrahedralAtoms }),
     });
@@ -614,6 +638,11 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         fail(
           `${path}.style`,
           "A crossed double bond requires matching explicit unknown stereochemistry.",
+        );
+      if (semantic.assignedDoubleStereo && style !== "double")
+        fail(
+          `${path}.style`,
+          "Assigned E/Z stereochemistry requires a double bond.",
         );
       if (semantic.unknownTetrahedralAtoms && style !== "wavy")
         fail(
