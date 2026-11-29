@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "scope": "Exact 1BRS ionic open residues in both development hosts and PyUnitWizard source verification rerun.",
+  "sourceBase": "75428faef6c92d37a0bf50db78588c6999c0cbe8",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/52",
+  "sourcesSha256": {
+    "src/interaction-diagram.ts": "a05ee43552f0f7e770ec5456e371fc82a6cfad3f04c9a8d78215c7b642f7b9a2",
+    "src/interaction-inspection.ts": "ab1a5ae315c69f0779c0fa169aea1e096d943deecff7f7116c5174b3904831fc",
+    "src/interaction-layout.ts": "623093d72093d51c58116a2cf6fbd927e9af120d19c08493fa2902b036aefc27",
+    "devtools/molsysmt_adapter/bindingmt_references.py": "94f15928eafb3abf5eb5a8c76e421a7c389578311b9deed671eed1c2332102de",
+    "devtools/molsysmt_adapter/ionic_fragments.py": "8b9b26a183cc54926f0c72ceedbac67d4633a428550385c29d51134598508003",
+    "devtools/molsysmt_adapter/open_fragments.py": "d7b14765886e53c0070ab0912b4e8d87b600cdb81fd691cd1497908f80134fe7",
+    "devtools/receive-owner-interactions.mjs": "387a9feee1dcfed1f75374e6601a400f1a88f1e1494c4b8bead4de7296dd6108",
+    "devtools/check_owner_exports.py": "afa9743eecb6c9f19a6d7f87fd37a94a0b94cdeca58666642af7e2afcd6bdfba",
+    "examples/interaction-owner-references.mjs": "96b0bd254db282103d6b9f396cf7a9b64054eea76a9ea049f4a066ab7db87b3e"
+  },
+  "provider": {
+    "archiveSha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "ionicCarrierSha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "depositedSourceSha256": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "originalReportSha256": "f0a85f558d87840c3e929d2566d93fda1ca2917dd810c9276bfffbec634e49cb",
+    "molsysmtRuntime": "0.23.0+1045.gbe9aadc06",
+    "rdkitRuntime": "2026.09.2",
+    "pyunitwizardSourceRevision": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+    "pyunitwizardRecordSourceSha256": "d9206185f08f0897ca377c6ba69bdd4dbdca8d62d686637009a1a1a6372cfc61",
+    "pyunitwizardInstalledMetadata": "0.29.5+5.g4b68ca4"
+  },
+  "ionicFragments": {
+    "inputSha256": "1c4298544aa5cbbb8d8643e6492f9f30dc50983113cd7c009d193113c3009d28",
+    "stagedManifestSha256": "34b19a0e7788527949ad791c9a2eba7f0c22d417435e01b42d2e99fc90a02f65",
+    "nativePageAndCarrierCorrespondenceEqualToBaseline": true,
+    "depositedAtomCount": 5151,
+    "paintedAtomsBySide": [
+      11,
+      8
+    ],
+    "internalBondCount": 17,
+    "boundaryBondIndices": [
+      621,
+      633,
+      2947,
+      2963
+    ],
+    "orderedRoleAtomCounts": [
+      4,
+      3
+    ],
+    "distanceNm": 0.24972514891376116,
+    "hosts": {
+      "chromium": {
+        "browser": "158.0.8127.36",
+        "checks": {
+          "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+          "temporal-0/actual_native_scope_and_verified_reopen": true,
+          "temporal-1/actual_native_scope_and_verified_reopen": true,
+          "temporal-2/actual_native_scope_and_verified_reopen": true,
+          "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+          "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+          "1brs_both_chemical_parents_and_four_boundaries_are_visible": true,
+          "trusted_ionic_fragment_atom_pick_resolves_its_deposited_boundary": true,
+          "foreign_deposited_identity_frame_and_state_preserve_the_accepted_view": true,
+          "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true
+        },
+        "receiptSha256": "b96ba89baba3c1ecfed54530b5fd3f37e18cdedc62ffa89beef3af2a4c50d2c4",
+        "exportSha256": "aeb859cc5498fa400315a7195ed033ed82b4f83904a7b9fbf7f56a5a96466648"
+      },
+      "qt": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+          "temporal-0/actual_native_scope_and_verified_reopen": true,
+          "temporal-1/actual_native_scope_and_verified_reopen": true,
+          "temporal-2/actual_native_scope_and_verified_reopen": true,
+          "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+          "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+          "1brs_both_chemical_parents_and_four_boundaries_are_visible": true,
+          "trusted_ionic_fragment_atom_pick_resolves_its_deposited_boundary": true,
+          "foreign_deposited_identity_frame_and_state_preserve_the_accepted_view": true,
+          "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "receiptSha256": "9d60f222afb9cf81b575702ebc259196ebd2c8dd7b0e797d7c40598f28457675",
+        "exportSha256": "2fdbc870320fe73affccf06a96128a0c0c055733e70a4335980e617a21adcd6c"
+      }
+    },
+    "independentReadbackPerHost": {
+      "nativeSnapshots": 5,
+      "figures": 5,
+      "sealedQuantityText": true,
+      "exactDepositedMap": true,
+      "paintedInternalBondOrders": 17,
+      "paintedContinuationMarks": 4
+    }
+  },
+  "quantityVerificationRerun": {
+    "issueComment": "https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-12214",
+    "inputSha256": "c9bd0e146ff447f1232c3e368c04a83bdb9b8152243c7194d2eb6477ab8f8581",
+    "stagedManifestSha256": "261d7f5fb8f5715e291b3f898b4c67b74a12b623d39248a40ac6989aac4cecbf",
+    "hosts": {
+      "chromium": {
+        "browser": "158.0.8127.36",
+        "checks": {
+          "native_observations_and_evaluated_empty_are_host_verified": true,
+          "live_verification_marker_is_not_persisted": true,
+          "badSeal_preserves_previous_scene_selection_and_camera": true,
+          "incompatible_preserves_previous_scene_selection_and_camera": true,
+          "differentColumn_preserves_previous_scene_selection_and_camera": true,
+          "missingText_preserves_previous_scene_selection_and_camera": true,
+          "reopen_verifies_same_original_text_before_fresh_scene": true,
+          "workspace_refusal_preserves_both_panes": true,
+          "standalone_reopen_has_no_live_host_verification": true
+        },
+        "receiptSha256": "299fee754c574fa45a781e0ae44dd2f7c78393042a380b63011f4ec18640278c",
+        "exportSha256": "7f4c00b1d9ecfccb724ba067feadf0fe2e41275a0fdce251606688c1c57776bc"
+      },
+      "qt": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "native_observations_and_evaluated_empty_are_host_verified": true,
+          "live_verification_marker_is_not_persisted": true,
+          "badSeal_preserves_previous_scene_selection_and_camera": true,
+          "incompatible_preserves_previous_scene_selection_and_camera": true,
+          "differentColumn_preserves_previous_scene_selection_and_camera": true,
+          "missingText_preserves_previous_scene_selection_and_camera": true,
+          "reopen_verifies_same_original_text_before_fresh_scene": true,
+          "workspace_refusal_preserves_both_panes": true,
+          "standalone_reopen_has_no_live_host_verification": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "receiptSha256": "64038f72d894ff211038601e08f599b994a641e98fc02cf2554c0be33141e2e6",
+        "exportSha256": "0bcbf3d9817955cd9fc572de718620069c6be37b67bc82d13cf2712c93b0538b"
+      }
+    },
+    "independentReadback": "Exact retained row quantities and original JSON text in saved JSON and SVG under Pint pm/fs."
+  },
+  "regressions": {
+    "nodeTestsPassed": 57,
+    "pytestReceptorPassed": 27,
+    "glycineArchiveSha256": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "historicalH5MSM04Sha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "baselineOwnerReferenceReadback": true
+  },
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "scope": "Separate serial development-host units and focused native and Node selectors.",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 90,
+    "ionicHostRunSeconds": 37.766,
+    "ionicHostPeakMiB": 430.9,
+    "quantityHostRunSeconds": 22.265,
+    "quantityHostPeakMiB": 385.5,
+    "exitStatus": 0
+  }
+}

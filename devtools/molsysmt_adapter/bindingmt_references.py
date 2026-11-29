@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from devtools.rdkit_adapter import prepare_source
 
 from .investigation import generate
+from .ionic_fragments import prepare_ionic_fragments
 from .ligand_contacts import SOURCE_DIR, _load_inputs
 from .projection import project_interactions, project_pair_diagram
 
@@ -240,23 +241,26 @@ def _ligand(report, model, native, ref, paths, declarations):
     }
 
 
-def _interface(report, model, native, ref, puw, np):
+def _interface(report, report_bytes, model, native, ref, msm, puw, np):
     observation = report["observation"]
     assert native.n_interactions == 1 and native.evaluated_structure_indices.tolist() == [0]
     assert native.method == observation["method"] and native.parameters == observation["parameters"]
     assert native.measure_units == observation["measurement_units"]
     relation = native.relation(observation["relation_index"])
     assert relation["interaction_type"] == "ionic_contact"
-    parents, contexts, bindings, source_atoms = [], [], [], {}
-    frame = "1BRS/ionic-fragments/structure-0"
-    for p, data in enumerate(report["fragments"]):
-        label = ("Barnase · ARG A83", "Barstar · ASP D39")[p]
-        contexts.append(_context(ref, label, frame, "owner-prepared-state-0"))
-        atoms = []
+    molecules, source_map = prepare_ionic_fragments(model, report, report_bytes, ref, msm, puw, np)
+    parents, bindings, source_atoms = [], [], {}
+    for p, (data, molecule, label) in enumerate(
+        zip(
+            report["fragments"],
+            molecules,
+            ("Barnase · ARG A:83", "Barstar · ASP D:39"),
+            strict=True,
+        )
+    ):
         for i, origin in zip(data["output_atom_indices"], data["source_atoms"], strict=True):
-            assert str(model.topology.atoms.loc[i, "atom_id"]) == origin["atom_id"]
             source_atoms[i] = origin
-            atoms.append(
+            bindings.append(
                 {
                     "index": i,
                     "sourceIndex": int(native.atom_source_indices[i]),
@@ -264,24 +268,7 @@ def _interface(report, model, native, ref, puw, np):
                     "atomId": origin["atom_name"],
                 }
             )
-        bindings.extend(atoms)
-        assert len(data["cut_bonds"]) == 2
-        for cut in data["cut_bonds"]:
-            assert cut["relationship"] == "covalent" and cut["order"] == 1
-            assert sum(endpoint in data["source_atoms"] for endpoint in cut["source_atoms"]) == 1
-        parents.append(
-            _summary(
-                p,
-                label,
-                atoms,
-                "Exact source identities and peptide boundaries. A mapped chemical drawing is pending.",
-                data
-                | {
-                    "sourceSha256": report["source_sha256"],
-                    "chemicalStateIndex": report["output_chemical_state_index"],
-                },
-            )
-        )
+        parents.append({"parentIndex": p, "label": label, "molecule": molecule})
     for declared, part in zip(observation["participants"], relation["participants"], strict=True):
         assert {
             "role": part["role"],
@@ -301,9 +288,11 @@ def _interface(report, model, native, ref, puw, np):
         rtol=0,
         atol=1e-12,
     )
-    return project_pair_diagram(
+    contexts = [molecule["context"] for molecule in molecules]
+    diagram = project_pair_diagram(
         native, ref, "1brs-owner-ionic-interface", 0, parents, contexts, bindings, limit=1
     )
+    return diagram | {"schemaVersion": 2, "covalentSourceMap": source_map}
 
 
 def receive_references(archive, source_directory):
@@ -321,7 +310,8 @@ def receive_references(archive, source_directory):
             digest = sha256(data).hexdigest()
             path = Path(temporary) / filename
             path.write_bytes(data)
-            report = json.loads(files[f"{name}.json"])
+            report_bytes = files[f"{name}.json"]
+            report = json.loads(report_bytes)
             model = msm.h5msm.read(path)
             native = model.interactions[analysis]
             ref = {"owner": "MolSysMT", "id": analysis, "generation": digest}
@@ -338,7 +328,7 @@ def receive_references(archive, source_directory):
             references[name] = (
                 _ligand(report, model, native, ref, paths, declarations)
                 if name == "1iep-cation-pi"
-                else _interface(report, model, native, ref, puw, np)
+                else _interface(report, report_bytes, model, native, ref, msm, puw, np)
             )
     return references
 

@@ -6,8 +6,12 @@ import { prepareInteractionPage } from "./interaction-page.js";
 import type { InteractionPage } from "./interaction-page.js";
 import { buildInteractionTopology } from "./interaction-topology.js";
 import type { InteractionPresentationGroup } from "./interaction-topology.js";
-import { snapshotJson } from "./json.js";
-import type { JsonValue, PreparedMolecule } from "./types.js";
+import { sameJson, snapshotJson } from "./json.js";
+import type {
+  JsonValue,
+  PreparedMolecule,
+  ResourceReference,
+} from "./types.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
 import { prepareInteractionCartesianProjection } from "./interaction-projection.js";
 import type { InteractionCartesianProjection } from "./interaction-projection.js";
@@ -42,6 +46,21 @@ export type InteractionComposition =
       readonly right: readonly number[];
       readonly mediators: readonly number[];
     };
+/** Correspondence from the analysis-local carrier to the deposited covalent source. */
+export interface InteractionCovalentSourceMap {
+  readonly analysis: ResourceReference;
+  readonly nativeStructureIndex: number;
+  readonly nativeChemicalStateIndex: number;
+  readonly source: ResourceReference;
+  readonly sourceStructureIndex: number;
+  readonly sourceChemicalStateIndex: number;
+  readonly sourceAtomCount: number;
+  readonly atoms: readonly {
+    readonly nativeIndex: number;
+    readonly sourceIndex: number;
+    readonly sourceAtomId: string;
+  }[];
+}
 /** One atomically supplied visual bundle; scientific results remain owner-native. */
 export interface InteractionDiagram {
   readonly schemaVersion: 1 | 2;
@@ -53,6 +72,7 @@ export interface InteractionDiagram {
   readonly groups: readonly InteractionPresentationGroup[];
   readonly cartesianProjection?: InteractionCartesianProjection;
   readonly peptideDetails?: InteractionPeptideDetails;
+  readonly covalentSourceMap?: InteractionCovalentSourceMap;
 }
 export const INTERACTION_DIAGRAM_LIMITS = Object.freeze({
   maxParents: 8,
@@ -89,6 +109,92 @@ function index(value: unknown, n: number): number {
   return value as number;
 }
 
+function prepareCovalentSourceMap(input: unknown, page: InteractionPage) {
+  const map = object(input);
+  keys(map, [
+    "analysis",
+    "nativeStructureIndex",
+    "nativeChemicalStateIndex",
+    "source",
+    "sourceStructureIndex",
+    "sourceChemicalStateIndex",
+    "sourceAtomCount",
+    "atoms",
+  ]);
+  const source = object(map.source);
+  keys(source, ["owner", "id", "generation"]);
+  if (
+    Object.values(source).some(
+      (value) =>
+        typeof value !== "string" || !value.trim() || value.length > 256,
+    )
+  )
+    fail("Supply the exact deposited covalent source revision.");
+  const validIndex = (value: unknown): value is number =>
+    typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+  const native = page.native.page;
+  const parameters = native.parameters as Readonly<Record<string, JsonValue>>;
+  if (
+    !sameJson(map.analysis, page.analysis) ||
+    !validIndex(map.nativeStructureIndex) ||
+    map.nativeStructureIndex !== page.structureIndex ||
+    !validIndex(map.nativeChemicalStateIndex) ||
+    map.nativeChemicalStateIndex !== parameters.chemical_state_index ||
+    !validIndex(map.sourceStructureIndex) ||
+    !validIndex(map.sourceChemicalStateIndex) ||
+    !validIndex(map.sourceAtomCount) ||
+    map.sourceAtomCount === 0
+  )
+    fail(
+      "Covalent source mapping requires exact analysis, structure and chemical state references.",
+    );
+  if (
+    !Array.isArray(map.atoms) ||
+    !map.atoms.length ||
+    map.atoms.length > INTERACTION_DIAGRAM_LIMITS.maxAtoms
+  )
+    fail("Supply a bounded covalent source atom map.");
+  const atoms = new Map<
+    number,
+    { sourceIndex: number; sourceAtomId: string }
+  >();
+  const indices = new Set<number>();
+  const ids = new Set<string>();
+  const nativeAtoms = new Set(
+    page.correspondence.atoms.map(({ index }) => index),
+  );
+  for (const inputRow of map.atoms) {
+    const row = object(inputRow);
+    keys(row, ["nativeIndex", "sourceIndex", "sourceAtomId"]);
+    const { nativeIndex, sourceIndex, sourceAtomId } = row;
+    if (
+      !validIndex(nativeIndex) ||
+      !nativeAtoms.has(nativeIndex) ||
+      atoms.has(nativeIndex) ||
+      !validIndex(sourceIndex) ||
+      sourceIndex >= map.sourceAtomCount ||
+      indices.has(sourceIndex) ||
+      typeof sourceAtomId !== "string" ||
+      !sourceAtomId.trim() ||
+      sourceAtomId.length > 256 ||
+      ids.has(sourceAtomId)
+    )
+      fail(
+        "The covalent source map must pair distinct current native atoms with deposited identities.",
+      );
+    atoms.set(nativeIndex, { sourceIndex, sourceAtomId });
+    indices.add(sourceIndex);
+    ids.add(sourceAtomId);
+  }
+  return {
+    source,
+    sourceStructureIndex: map.sourceStructureIndex,
+    sourceChemicalStateIndex: map.sourceChemicalStateIndex,
+    sourceAtomCount: map.sourceAtomCount,
+    atoms,
+  };
+}
+
 const preparedDiagrams = new WeakSet<object>();
 
 export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
@@ -106,6 +212,7 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       ? ["cartesianProjection"]
       : []),
     ...(Object.hasOwn(root, "peptideDetails") ? ["peptideDetails"] : []),
+    ...(Object.hasOwn(root, "covalentSourceMap") ? ["covalentSourceMap"] : []),
   ]);
   if (
     (root.schemaVersion !== 1 && root.schemaVersion !== 2) ||
@@ -119,6 +226,12 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     fail("Invalid diagram identity.");
   const page = prepareInteractionPage(root.page),
     count = page.document.parents.length;
+  const covalentSourceMap = Object.hasOwn(root, "covalentSourceMap")
+    ? prepareCovalentSourceMap(root.covalentSourceMap, page)
+    : null;
+  if (covalentSourceMap && root.schemaVersion !== 2)
+    fail("Covalent source maps require interaction diagram schema 2.");
+  const mappedContinuations = new Set<number>();
   if (
     count > INTERACTION_DIAGRAM_LIMITS.maxParents ||
     !Array.isArray(root.parents) ||
@@ -161,25 +274,45 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       if (continuations) {
         const native = page.native.page;
         const parameters = native.parameters;
-        const byAtom = new Map(
-          binding.map(({ atomId, sourceIndex }) => [atomId, sourceIndex]),
-        );
+        const byAtom = new Map(binding.map((atom) => [atom.atomId, atom]));
+        const mapping = covalentSourceMap;
+        const sameSource = mapping
+          ? sameJson(mapping.source, continuations.source) &&
+            mapping.sourceStructureIndex ===
+              continuations.sourceStructureIndex &&
+            mapping.sourceChemicalStateIndex ===
+              continuations.sourceChemicalStateIndex
+          : native.source_id === continuations.source.id &&
+            native.structure_source_indices[page.structureIndex] ===
+              continuations.sourceStructureIndex &&
+            !!parameters &&
+            typeof parameters === "object" &&
+            "source_revision" in parameters &&
+            "chemical_state_index" in parameters &&
+            parameters.source_revision === continuations.source.generation &&
+            parameters.chemical_state_index ===
+              continuations.sourceChemicalStateIndex;
         if (
-          native.source_id !== continuations.source.id ||
-          native.structure_source_indices[page.structureIndex] !==
-            continuations.sourceStructureIndex ||
-          !parameters ||
-          typeof parameters !== "object" ||
-          !("source_revision" in parameters) ||
-          !("chemical_state_index" in parameters) ||
-          parameters.source_revision !== continuations.source.generation ||
-          parameters.chemical_state_index !==
-            continuations.sourceChemicalStateIndex ||
+          !sameSource ||
           continuations.cuts.some(
-            ({ external }) => external.sourceIndex >= native.source_n_atoms,
+            ({ external }) =>
+              external.sourceIndex >=
+              (mapping?.sourceAtomCount ?? native.source_n_atoms),
           ) ||
           continuations.retainedAtoms.some(
-            ({ atomId, sourceIndex }) => byAtom.get(atomId) !== sourceIndex,
+            ({ atomId, sourceIndex, sourceAtomId }) => {
+              const atom = byAtom.get(atomId)!;
+              if (!mapping) return atom.sourceIndex !== sourceIndex;
+              const mapped = mapping.atoms.get(atom.index);
+              if (
+                !mapped ||
+                mapped.sourceIndex !== sourceIndex ||
+                mapped.sourceAtomId !== sourceAtomId
+              )
+                return true;
+              mappedContinuations.add(atom.index);
+              return false;
+            },
           )
         )
           fail(
@@ -213,6 +346,13 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       atoms += ids.length;
     }
   }
+  if (
+    covalentSourceMap &&
+    mappedContinuations.size !== covalentSourceMap.atoms.size
+  )
+    fail(
+      "Every covalent source map entry must belong to an exact continued fragment.",
+    );
   const composition = object(root.composition);
   if (composition.mode !== page.document.mode)
     fail("Diagram mode and reference document differ.");

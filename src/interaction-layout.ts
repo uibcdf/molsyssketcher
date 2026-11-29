@@ -103,6 +103,7 @@ export function sameDiagramLayoutContext(
     id: d.id,
     page: d.page,
     composition: d.composition,
+    covalentSourceMap: d.covalentSourceMap ?? null,
     parents: [...d.parents]
       .sort((x, y) => x.parentIndex - y.parentIndex)
       .map((p) =>

@@ -44,6 +44,46 @@ def _receive_archive(path):
     return json.loads(files["reference.json"]), files
 
 
+def _layout_open_graph(graph, atoms, cuts, label_atom, Chem, rdDepictor, np):
+    """Lay out owner-declared chemistry with transient endpoints for the cuts."""
+    index = {atom["id"]: i for i, atom in enumerate(atoms)}
+    tips = []
+    for cut in cuts:
+        start = index[cut["atomId"]]
+        # Layout-only endpoints keep open valences explicit during preparation.
+        placeholder = Chem.Atom(0)
+        placeholder.SetNoImplicit(True)
+        endpoint = graph.AddAtom(placeholder)
+        graph.AddBond(start, endpoint, Chem.BondType.SINGLE)
+        tips.append((start, endpoint))
+
+    layout = graph.GetMol()
+    Chem.SanitizeMol(layout)
+    rdDepictor.Compute2DCoords(layout, forceRDKit=True, canonOrient=True)
+    xyz = layout.GetConformer().GetPositions()
+    displayed = []
+    for i, atom in enumerate(atoms):
+        native = layout.GetAtomWithIdx(i)
+        assert native.GetNumRadicalElectrons() == 0
+        assert native.GetTotalNumHs() == atom["hydrogenCount"]
+        assert native.GetFormalCharge() == atom["formalCharge"]
+        displayed.append(
+            {
+                "id": f"drawing:{atom['id']}",
+                "atomId": atom["id"],
+                "origin": "mapped",
+                "x": xyz[i, 0],
+                "y": xyz[i, 1],
+                "label": label_atom(native),
+            }
+        )
+    for cut, (first, last) in zip(cuts, tips, strict=True):
+        delta = xyz[last, :2] - xyz[first, :2]
+        x, y = (delta / np.linalg.norm(delta)).tolist()
+        cut["direction"] = {"x": x, "y": y}
+    return displayed
+
+
 def _fragment(key, info, files, source, directory, msm, puw, np, Chem, rdDepictor):
     entry = info["fragments"][key]
     path = directory / entry["fragment"]["file"]
@@ -129,7 +169,7 @@ def _fragment(key, info, files, source, directory, msm, puw, np, Chem, rdDepicto
             }
         )
 
-    cuts, tips = [], []
+    cuts = []
     owner_bonds = source.chemical_states.get_bonds(chemical_state=0)
     for cut in entry["covalent_boundary_bonds"]:
         index, local_index, outside = (
@@ -144,13 +184,6 @@ def _fragment(key, info, files, source, directory, msm, puw, np, Chem, rdDepicto
         }
         assert selection[local_index] == cut["source_inside_atom_index"]
         assert outside["atom_index"] not in selection and cut["bond_order"] == 1
-        # A layout-only endpoint preserves the intended direction and valence
-        # while RDKit lays out the drawing copy. It is absent from every output graph.
-        placeholder = Chem.Atom(0)
-        placeholder.SetNoImplicit(True)
-        endpoint = graph.AddAtom(placeholder)
-        graph.AddBond(local_index, endpoint, Chem.BondType.SINGLE)
-        tips.append((local_index, endpoint))
         cuts.append(
             {
                 "sourceBondIndex": index,
@@ -165,38 +198,15 @@ def _fragment(key, info, files, source, directory, msm, puw, np, Chem, rdDepicto
             }
         )
 
-    layout = graph.GetMol()
-    Chem.SanitizeMol(layout)
-    rdDepictor.Compute2DCoords(layout, forceRDKit=True, canonOrient=True)
-    xyz = layout.GetConformer().GetPositions()
-    displayed = []
-    for i, atom in enumerate(atoms):
-        native = layout.GetAtomWithIdx(i)
-        assert native.GetNumRadicalElectrons() == 0
-        assert (
-            native.GetTotalNumHs() == atom["hydrogenCount"]
-            and native.GetFormalCharge() == atom["formalCharge"]
-        )
-        label = {
+    def label_atom(native):
+        return {
             ("N", 1): "NH",
             ("O", 0): "O",
             ("C", 2): "CH2",
             ("C", 0): "",
-        }[atom["element"], atom["hydrogenCount"]]
-        displayed.append(
-            {
-                "id": f"drawing:{atom['id']}",
-                "atomId": atom["id"],
-                "origin": "mapped",
-                "x": xyz[i, 0],
-                "y": xyz[i, 1],
-                "label": label,
-            }
-        )
-    for cut, (first, last) in zip(cuts, tips, strict=True):
-        delta = xyz[last, :2] - xyz[first, :2]
-        x, y = (delta / np.linalg.norm(delta)).tolist()
-        cut["direction"] = {"x": x, "y": y}
+        }[native.GetSymbol(), native.GetTotalNumHs()]
+
+    displayed = _layout_open_graph(graph, atoms, cuts, label_atom, Chem, rdDepictor, np)
 
     source_ref = {"owner": "MolSysMT", "id": SOURCE_ID, "generation": info["source"]["sha256"]}
     revision = _sha(raw)

@@ -101,6 +101,7 @@ export type {
   ChemicalDiagramParent,
   SourceSummaryDiagramParent,
   InteractionComposition,
+  InteractionCovalentSourceMap,
 } from "./interaction-diagram.js";
 export {
   buildInteractionDiagramScene,

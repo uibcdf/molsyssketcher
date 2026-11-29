@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -440,9 +441,40 @@ def _owner_references(directory, inputs):
         assert metadata["analysis"] == original["page"]["analysis"]
         _page(metadata, original)
         if key == "1brs-ionic":
-            sides = [parent["summary"]["provenance"] for parent in original["parents"]]
-            assert [depiction["provenance"] for depiction in metadata["depictions"]] == sides
-            assert [len(side["cut_bonds"]) for side in sides] == [2, 2]
+            if "covalentSourceMap" not in original:
+                sides = [parent["summary"]["provenance"] for parent in original["parents"]]
+                assert [depiction["provenance"] for depiction in metadata["depictions"]] == sides
+                assert [len(side["cut_bonds"]) for side in sides] == [2, 2]
+                continue
+            molecules = [parent["molecule"] for parent in original["parents"]]
+            sides = [molecule["depiction"]["covalentContinuations"] for molecule in molecules]
+            assert metadata["inspection"]["covalentSourceMap"] == original["covalentSourceMap"]
+            for molecule in molecules:
+                report = molecule["original"]
+                assert sha256(report["data"].encode()).hexdigest() == report["source"]["generation"]
+                assert (
+                    json.loads(report["data"])["source_sha256"]
+                    == original["covalentSourceMap"]["source"]["generation"]
+                )
+            assert [
+                depiction["covalentContinuations"] for depiction in metadata["depictions"]
+            ] == sides
+            assert [len(side["cuts"]) for side in sides] == [2, 2]
+            marks = svg.findall(".//*[@data-source-bond-index]")
+            assert [int(mark.get("data-source-bond-index")) for mark in marks] == [
+                cut["sourceBondIndex"] for side in sides for cut in side["cuts"]
+            ]
+            assert all(len(mark.findall(f"{SVG}line")) == 2 for mark in marks)
+            fragments = svg.findall(f'.//*[@data-layer="molecular-fragments"]/{SVG}svg')
+            for fragment, molecule in zip(fragments, molecules, strict=True):
+                bonds = {
+                    bond.get("data-bond-id"): len(bond.findall(f"{SVG}line"))
+                    for bond in fragment.findall(".//*[@data-bond-id]")
+                }
+                assert bonds == {
+                    bond["bondId"]: {"single": 1, "double": 2}[bond["style"]]
+                    for bond in molecule["depiction"]["bonds"]
+                }
     print(
         "Verified the exact aggregate, five native snapshots and figures, sealed quantities and four 1BRS boundaries."
     )

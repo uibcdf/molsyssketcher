@@ -12,6 +12,38 @@ identities. Full chemical readiness is owned by
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662). The maintainer
 reiterated calculation ownership during this work; no sibling source was edited.
 
+## Mapped 1BRS ionic residues
+
+The exact 1BRS H5MSM 1.0 reference from [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+contains the prepared ARG A83 and ASP D39 residues, 19 heavy atoms, 17 internal
+bonds and one native ionic observation. The source adapter checks retained atom
+IDs, names, elements and coordinates against the pinned deposited BCIF. The
+owner report supplies the four cut orders and inferred connectivity evidence.
+The adapter resolves the source bond indices (621, 633, 2947 and 2963) on that
+deposited bond table. RDKit arranges the stored graph with temporary layout
+endpoints for the declared cuts and preserves the stored charges and hydrogen
+counts. The rendered continuation marks represent the four source links and
+the prepared molecule contains only its retained atoms and internal bonds.
+
+The diagram's optional `covalentSourceMap` in schema 2 applies to the exact
+native analysis, carrier structure and chemical state. It links each retained
+carrier index to a unique deposited index and atom ID, with the deposited
+revision, frame, state and atom count. The native page keeps its carrier-local
+axis and opaque quantity records. Each prepared parent retains the original
+owner report verbatim. The identity checks refuse a mismatched source or
+carrier relationship during admission and workspace reopen.
+
+Chromium and Sabueso Qt rendered both chemical parents, picked a retained atom
+at a cut and inspected the complete four-atom positive and three-atom negative
+roles at 0.24972514891376116 nm. Both hosts preserved the displayed scene and
+selection after altered mappings and reopened the original. Independent Python
+readback verified the saved page, the map in the figure, the four cut marks,
+the painted internal bond orders and the native quantity text. The earlier Gly
+and Baker–Hubbard profiles retain their distinct preparations. Wider protein
+chemistry and independent researcher review remain under I5.2.
+[Forgejo #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52) ·
+[Execution receipt](evidence/ionic_open_fragments_20261128.json)
+
 ## Deposited 1BRS open-fragment receiving
 
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)

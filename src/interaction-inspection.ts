@@ -203,6 +203,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
             provenance: p.summary.provenance,
           },
     ),
+    ...(scene.document.covalentSourceMap && {
+      covalentSourceMap: scene.document.covalentSourceMap,
+    }),
     legend: [
       `Showing ${visibleIndices.length} of ${scene.topology.observations.length} retained native observations; display filtering does not change source coverage.`,
       `Source: ${scene.topology.coverage}${scene.topology.partial ? "; partial page" : ""}; frame ${page.structureIndex}; method ${native.method}.`,

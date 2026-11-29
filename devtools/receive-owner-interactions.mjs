@@ -85,17 +85,102 @@ async function receive({ page, check, output }, send) {
     pages[key] = { snapshot: result.snapshot, svg: result.svg };
   }
   check(
-    "1brs_four_mapped_boundary_records_are_visible",
+    "1brs_both_chemical_parents_and_four_boundaries_are_visible",
     await page.evaluate(() => {
       const list = document.querySelector("#owner-boundaries");
       const rows = [...list.children].map((element) => element.textContent);
+      const drawing = document.querySelector("#owner-drawing");
+      const { view } = investigationExample.ownerReferences;
+      const fragments = view.state.accepted.scene.fragments;
       return (
         !list.hidden &&
         rows.length === 4 &&
         rows.every((line) => line.includes("order 1")) &&
         rows.filter((line) => line.includes("ARG A:83")).length === 2 &&
-        rows.filter((line) => line.includes("ASP D:39")).length === 2
+        rows.filter((line) => line.includes("ASP D:39")).length === 2 &&
+        fragments.length === 2 &&
+        fragments.every(({ scene }) => scene?.covalentContinuations) &&
+        fragments.map(({ scene }) => scene.atoms.length).join() === "11,8" &&
+        drawing.querySelectorAll("[data-bond-id]").length === 17 &&
+        drawing.querySelectorAll("[data-source-bond-index]").length === 4
       );
+    }),
+  );
+  async function click(point) {
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {
+        ...point,
+        type,
+        button: "left",
+        buttons: type === "mousePressed" ? 1 : 0,
+        clickCount: 1,
+      });
+  }
+  await click(
+    await page.evaluate(() => {
+      const { view } = investigationExample.ownerReferences;
+      const { scene } = view.state.accepted.scene.fragments[0];
+      const { position } = scene.atoms.find(
+        ({ semanticId }) => semanticId === "N",
+      );
+      const svg = document.querySelector(
+        '#owner-drawing svg[data-parent-index="0"]',
+      );
+      svg.scrollIntoView({ block: "nearest" });
+      const point = new DOMPoint(position.x, position.y).matrixTransform(
+        svg.getScreenCTM(),
+      );
+      return { x: point.x, y: point.y };
+    }),
+  );
+  check(
+    "trusted_ionic_fragment_atom_pick_resolves_its_deposited_boundary",
+    await page.evaluate(async () => {
+      const { describeInteractionTarget } = await import(
+        "./assets/share/molsyssketcher/dist/index.js"
+      );
+      const { view } = investigationExample.ownerReferences;
+      const accepted = view.state.accepted;
+      const pick = view.state.selection;
+      return (
+        pick?.kind === "molecular" &&
+        pick.molecular.kind === "atom" &&
+        pick.molecular.semanticId === "N" &&
+        pick.parentIndex === 0 &&
+        describeInteractionTarget(accepted.scene, pick).includes("PHE A:82 C")
+      );
+    }),
+  );
+  check(
+    "foreign_deposited_identity_frame_and_state_preserve_the_accepted_view",
+    await page.evaluate(async () => {
+      const { view } = investigationExample.ownerReferences;
+      const accepted = view.state.accepted;
+      const selected = view.state.selection;
+      const element = document.querySelector("#owner-drawing > svg");
+      for (const change of [
+        (map) => {
+          map.atoms[0].sourceAtomId = "changed";
+        },
+        (map) => {
+          map.nativeStructureIndex += 1;
+        },
+        (map) => {
+          map.sourceChemicalStateIndex += 1;
+        },
+      ]) {
+        const candidate = structuredClone(view.exportSnapshot());
+        change(candidate.document.covalentSourceMap);
+        const result = await view.replace(candidate);
+        if (
+          result.status !== "failed" ||
+          view.state.accepted !== accepted ||
+          view.state.selection !== selected ||
+          document.querySelector("#owner-drawing > svg") !== element
+        )
+          return false;
+      }
+      return true;
     }),
   );
   const point = await page.evaluate(() => {
@@ -109,14 +194,7 @@ async function receive({ page, check, output }, send) {
     ).matrixTransform(root.getScreenCTM());
     return { x: position.x, y: position.y };
   });
-  for (const type of ["mousePressed", "mouseReleased"])
-    await send("Input.dispatchMouseEvent", {
-      ...point,
-      type,
-      button: "left",
-      buttons: type === "mousePressed" ? 1 : 0,
-      clickCount: 1,
-    });
+  await click(point);
   const exactRole = await page.evaluate(() => {
     const { view } = investigationExample.ownerReferences;
     const pick = view.state.selection;

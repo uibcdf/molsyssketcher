@@ -103,7 +103,7 @@ have separate scope. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues
 | --- | --- | --- |
 | Temporal presence | The separate aggregate exposes uniform 1/2 and weighted 2/3, the weights 2, 1 and 50, and both parallel occurrences of structure 0. Structure 1 is evaluated and empty. Structure 2 stays unevaluated. The three original pages expose source structures 4, 9 and 18 and roles on source atoms 7, 8 and 12. | I3.2 is complete for this supplied-reference profile. MolSysMT retains the general aggregation API and policies for additional schemes. |
 | 1IEP cation–π | Structure 0 is evaluated empty under the explicit RDKit receptor charge model. The native page keeps the 4,481-atom axis, evaluation selection, criteria and original charges' provenance. The ligand is the retained RDKit-prepared 69-atom STI depiction. | I5.1 retains broader chemistry and independent scientific review. The evaluated-empty result applies to this charge model. |
-| 1BRS ionic | The native panel exposes one observation at 0.24972514891376116 nm. The positive role contains four atoms and the negative role three. The two source-summary panels retain the mapped ARG A83 and ASP D39 atoms, stored state and four deposited covalent boundary records. The adjacent list displays each exact boundary. | I5.2 retains mapped drawings of those open groups and independent researcher review. The earlier two Gly fragments and 16 historical hydrogen bonds retain their separate source identities and preparations. |
+| 1BRS ionic | The native panel exposes one observation at 0.24972514891376116 nm. The positive role contains four atoms and the negative role three. The ARG A83 and ASP D39 drawings retain all 19 atoms and carry four mapped open covalent marks, also listed alongside the view. [Mapped profile](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) | I5.2 retains broader chemistry and independent researcher review. The two Gly fragments and 16 historical hydrogen bonds retain their separate source identities and preparations. |
 
 The TypeScript package exports `prepareInteractionTemporalSummary` and
 `renderInteractionTemporalSummary` for independent presentation of the
@@ -125,9 +125,13 @@ column before accepting the replacement.
 
 A refused verification preserves the accepted diagram, selection and camera.
 The workspace also preserves the other pane. `pageVerifiedByHost` describes the
-current in-memory acceptance. A standalone view opens the same file in the
-opaque-record profile. Standalone verification remains with PyUnitWizard.
-[PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82)
+current in-memory acceptance. Current standalone Open supports opaque retention
+of the original record text and native values. Independent seal verification
+is outside the current standalone acceptance scope. A possible first verified
+browser profile would cover the native ionic columns `distance` in nm and
+`positive_charge` and `negative_charge` in e, with finite one-dimensional
+float64 including evaluated-empty columns.
+[PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-12214)
 
 ```bash
 npm run build
@@ -142,6 +146,9 @@ The separate trust controls use
 `python -m devtools.molsysmt_adapter.investigation INPUTS --verification-controls`,
 the same staging flag, and `devtools/receive-quantity-verification.mjs` in both
 hosts. They exercise an altered seal, a sealed distance with time dimensions,
-a changed column and missing original record text.
+a changed column and missing original record text. The rerun imported the
+source archive of PyUnitWizard `3be57cecd12592884bca88b6ce54d5e1cbbaa744`
+in both hosts and independently checked each native measurement in the saved
+JSON and SVG under Pint pm/fs.
 [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
 [Executed receipt](evidence/owner_references_20261128.json)

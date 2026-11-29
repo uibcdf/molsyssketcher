@@ -22,10 +22,11 @@ original source. The separately deposited fragments support mapped open
 covalent continuations and their own evaluated-empty distance analysis.
 See the dated evidence below for each scope.
 
-The current increment receives the three checksum-bound MolSysMT references
-in Chromium and Sabueso Qt. P1.5 and I3.2 are complete for the admitted host
-verification and temporal profiles. The 1IEP charge-defined evaluated-empty
-case and the 1BRS ionic observation advance I5.1 and I5.2.
+Both development hosts now draw the open 1BRS ARG A83 and ASP D39 fragments,
+with an exact map to the deposited model and the four peptide boundaries.
+The 1IEP charge-defined evaluated-empty case advances I5.1. P1.5 and I3.2
+are complete for the admitted host verification and temporal profiles.
+[Mapped 1BRS profile](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) ·
 [Reference receiving](INTERACTION_INVESTIGATION_PROFILE.md#three-owner-reference-analyses)
 
 The versioned Conda recipe already produced a private archive with independently
@@ -39,7 +40,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Start with local P2.2 and I2.3/I2.5 | Pick an uncovered case from the native chemical corpus, or a residual crossing or leader conflict in the dense 1BRS windows. Reproduce it with a focused public-module selector, then check the affected view in each development host with exact native maps and retained output. Keep fixed chemical geometry and explicitly report unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Record the screen reader, host and actual announcements for P5.1. Retain the existing keyboard and AT-SPI evidence. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
-| Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic groups have exact source summaries and four boundary records. Their mapped chemical drawings remain pending. Standalone browser seal verification remains with PyUnitWizard. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
+| Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
@@ -245,6 +246,25 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Mapped 1BRS ionic residues and verification rerun — 2026-11-28
+
+Both hosts draw the 11-atom ARG A83 and 8-atom ASP D39 open fragments
+and display four covalent continuations to the deposited 1BRS model. The
+native interaction page and carrier correspondence match the previously
+received ionic reference exactly. Each host receives a trusted cut-atom pick,
+both ionic roles, figure export, a fresh reopen and refusal of altered mappings.
+Independent readback checks the painted bond orders and the four cuts.
+I5.2 remains partial for wider chemistry and independent researcher review.
+[Mapped profile](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) ·
+[Forgejo #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52)
+
+The exact PyUnitWizard `3be57ce` source verifies Open in both development
+hosts. The saved ionic control retains both rows at 0.3 nm, +1 e and −1 e.
+Altered seals and incompatible time units preserve the current scene,
+selection and viewport. Independent browser verification is outside the
+current standalone Open acceptance scope.
+[PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-12214)
 
 ## Three native reference analyses and host verification — 2026-11-28
 

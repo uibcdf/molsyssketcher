@@ -40,19 +40,18 @@ export async function mountOwnerReferences(container, references, verifyPage) {
           : "";
       status.textContent = `${candidate.page.native.page.method} · ${details.coverage} · ${details.pagination.total} observations${scope}`;
       boundaries.replaceChildren();
-      if (key === "1brs-ionic") {
-        for (const parent of details.depictions) {
-          for (const cut of parent.provenance.cut_bonds) {
-            const row = document.createElement("li");
-            row.textContent =
-              cut.source_atoms
-                .map(
-                  (atom) =>
-                    `${atom.group_name} ${atom.chain_id}:${atom.group_id} ${atom.atom_name} [${atom.atom_index}]`,
-                )
-                .join(" – ") + ` · order ${cut.order} · ${cut.evidence}`;
-            boundaries.append(row);
-          }
+      for (const { parentIndex, covalentContinuations } of details.depictions) {
+        if (!covalentContinuations) continue;
+        const { label } = candidate.parents.find(
+          (parent) => parent.parentIndex === parentIndex,
+        );
+        for (const cut of covalentContinuations.cuts) {
+          const retained = covalentContinuations.retainedAtoms.find(
+            (atom) => atom.atomId === cut.atomId,
+          );
+          const row = document.createElement("li");
+          row.textContent = `${label} ${cut.atomId} [${retained.sourceIndex}] – ${cut.external.label} [${cut.external.sourceIndex}] · order ${cut.order} · ${cut.evidence}`;
+          boundaries.append(row);
         }
       }
       boundaries.hidden = boundaries.childElementCount === 0;
