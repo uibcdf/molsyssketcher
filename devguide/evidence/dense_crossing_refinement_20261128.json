@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "base": "a916b87a29e1998c68d4ca8e58c7428ea0e84bc6",
+  "scope": "Two historical eight-observation 1BRS source-summary windows with the same four refinement attempts. The scratch variant prioritized descending marginal crossing contribution before the existing score and incidence order.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "decision": "Retain the current refinement order. The variant increases external crossing counts in one Chromium window and improves neither Qt window.",
+  "candidateChange": {
+    "module": "dist/interaction-routing.js",
+    "baseline": ".sort((a, b) => remainder[a].score - remainder[b].score || a - b)",
+    "candidate": ".sort((a, b) => remainder[a].crossings - remainder[b].crossings || remainder[a].score - remainder[b].score || a - b)"
+  },
+  "corpusSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+  "stagedRouterSha256": {
+    "baseline": "f89a933f6c1eaa36b6ad639c2c8a39b328da5cbbc592ca4e07f0c234ae6bf8bc",
+    "crossing": "808fcead211713f14d2f8ad53f218a81e4b574c448ce7278c0e95c979a5af2f4"
+  },
+  "boundedRun": {
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 110,
+    "baselineDurationSeconds": 20.220,
+    "trialDurationSeconds": 20.694,
+    "baselinePeakMiB": 518.8,
+    "trialPeakMiB": 522.5,
+    "exitStatus": 0
+  },
+  "hosts": {
+    "chromium": {
+      "baseline": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "c454b3c1748b5dd0f3862b3b1e9e7e70ffed1899eef990a05e2e3518db905ea4",
+        "passedChecks": 18,
+        "receiptSha256": "1fef2b9e88f3d4c4a8a611975aa96ce5b975ab0277c340f7487bcb3c98bbce1e",
+        "exportSha256": "7295f066ddc646b085b0f1a354aa7bf99316b29f58debc9876897f007798662c",
+        "nativeReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "windows": [
+          {
+            "caseId": "barnase-barstar-source-sides-page-0",
+            "received": {
+              "sharedLength": 1257.541845383987,
+              "nearbyLength": 1213.6144939746732,
+              "crossings": 97,
+              "length": 16733.650811887255,
+              "bends": 98,
+              "score": 22161.983949908088
+            },
+            "attempts": 4,
+            "accepted": 3
+          },
+          {
+            "caseId": "barnase-barstar-source-sides-page-8",
+            "received": {
+              "sharedLength": 324.19467329545455,
+              "nearbyLength": 834.7984286221589,
+              "crossings": 80,
+              "length": 15430.14485085227,
+              "bends": 93,
+              "score": 10929.845038707386
+            },
+            "attempts": 4,
+            "accepted": 3
+          }
+        ]
+      },
+      "crossing": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "4c7cf2b410313cefb1c1d8de57ae8f1978c58195d2ff8dc6b00a2de77c46cd0c",
+        "passedChecks": 18,
+        "receiptSha256": "73d7b09beac52336619983ac0d7b705d907868401c2e3dc04afe4faf24f9de06",
+        "exportSha256": "7295f066ddc646b085b0f1a354aa7bf99316b29f58debc9876897f007798662c",
+        "nativeReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "windows": [
+          {
+            "caseId": "barnase-barstar-source-sides-page-0",
+            "received": {
+              "sharedLength": 1273.541845383987,
+              "nearbyLength": 1217.6144939746732,
+              "crossings": 99,
+              "length": 16733.650811887255,
+              "bends": 98,
+              "score": 22457.983949908088
+            },
+            "attempts": 4,
+            "accepted": 2
+          },
+          {
+            "caseId": "barnase-barstar-source-sides-page-8",
+            "received": {
+              "sharedLength": 324.19467329545455,
+              "nearbyLength": 834.7984286221589,
+              "crossings": 80,
+              "length": 15430.14485085227,
+              "bends": 93,
+              "score": 10929.845038707386
+            },
+            "attempts": 4,
+            "accepted": 3
+          }
+        ]
+      }
+    },
+    "qt": {
+      "baseline": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "c454b3c1748b5dd0f3862b3b1e9e7e70ffed1899eef990a05e2e3518db905ea4",
+        "passedChecks": 24,
+        "receiptSha256": "7545ea787044c5880356686afc6c28e02018cb61a75d04cadfc69033e60b15a1",
+        "exportSha256": "592775a69a4c60a47deda60cd9c9ff98fd3d0d9ad46eff099249ff75ed902bbd",
+        "nativeReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "windows": [
+          {
+            "caseId": "barnase-barstar-source-sides-page-0",
+            "received": {
+              "sharedLength": 1472.2642463235293,
+              "nearbyLength": 1504.1245915032678,
+              "crossings": 96,
+              "length": 16855.755106209148,
+              "bends": 102,
+              "score": 24859.44919730392
+            },
+            "attempts": 4,
+            "accepted": 2
+          },
+          {
+            "caseId": "barnase-barstar-source-sides-page-8",
+            "received": {
+              "sharedLength": 454.3385416666667,
+              "nearbyLength": 1084.4495265151515,
+              "crossings": 67,
+              "length": 14880.051988636365,
+              "bends": 80,
+              "score": 11789.084989583333
+            },
+            "attempts": 4,
+            "accepted": 0
+          }
+        ]
+      },
+      "crossing": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "4c7cf2b410313cefb1c1d8de57ae8f1978c58195d2ff8dc6b00a2de77c46cd0c",
+        "passedChecks": 24,
+        "receiptSha256": "676e0137091680e107281fa87bbfd77ca9da665b90f57d33240a9feba70d2dfd",
+        "exportSha256": "592775a69a4c60a47deda60cd9c9ff98fd3d0d9ad46eff099249ff75ed902bbd",
+        "nativeReadback": {
+          "windows": 2,
+          "retainedRoles": 48
+        },
+        "windows": [
+          {
+            "caseId": "barnase-barstar-source-sides-page-0",
+            "received": {
+              "sharedLength": 1472.2642463235293,
+              "nearbyLength": 1573.1245915032678,
+              "crossings": 96,
+              "length": 16855.755106209148,
+              "bends": 102,
+              "score": 24997.44919730392
+            },
+            "attempts": 4,
+            "accepted": 1
+          },
+          {
+            "caseId": "barnase-barstar-source-sides-page-8",
+            "received": {
+              "sharedLength": 454.3385416666667,
+              "nearbyLength": 1084.4495265151515,
+              "crossings": 67,
+              "length": 14880.051988636365,
+              "bends": 80,
+              "score": 11789.084989583333
+            },
+            "attempts": 4,
+            "accepted": 0
+          }
+        ]
+      }
+    }
+  }
+}

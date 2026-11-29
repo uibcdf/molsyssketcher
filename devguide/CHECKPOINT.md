@@ -331,6 +331,14 @@ scientific review remain P2.2 work.
 [Forgejo #54](https://git.uibcdf.org/MolI/molsyssketcher/issues/54) ·
 [Run receipt](evidence/owner_atom_maps_20261128.json)
 
+## Dense 1BRS crossing-priority trial — 2026-11-28
+
+The two dense historical 1BRS windows received a matched crossing-first
+refinement trial. Chromium's first window gained two crossings. Both Qt
+windows kept their counts. Both hosts reopened the 48 exact native roles across
+the two windows. The existing routing order remains active and I2.3 stays partial.
+[Comparison](evidence/dense_crossing_refinement_20261128.json)
+
 ## Mapped radical atoms and dense routing trial — 2026-11-28
 
 RDKit preparation preserves one or two unpaired electrons on the exact atom

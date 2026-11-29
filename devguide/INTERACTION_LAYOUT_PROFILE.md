@@ -279,6 +279,15 @@ development-host capture and leave physical-display budgets open.
 [Measurements and trial patch](evidence/dense_destination_order_20261128.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+The two windows also received a trial that ranked the existing four refinements
+by marginal crossing contribution, then by the current score and incidence
+order. Chromium's first window rose from 97 to 99 crossings and from 1257.54
+to 1273.54 units of shared path. Chromium's second window and both Qt windows
+kept their crossing counts. The first Qt score rose even with the same crossing
+count. Both builds passed the host controls and independently reopened all 48
+native roles across the two windows. The existing refinement order stays in use.
+[Crossing-priority comparison](evidence/dense_crossing_refinement_20261128.json)
+
 ## Terminal connections inside chemical parents
 
 The exact mapped 1BRS ionic figure exposes two contacts between the line linking a
