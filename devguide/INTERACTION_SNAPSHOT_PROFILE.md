@@ -95,7 +95,7 @@ const result = await view.replace(received);
 | `routingAlgorithm` | Exact current `rectilinear-congestion@2`; unsupported algorithms refuse |
 | `document` | Complete supplied `InteractionDiagram`: original prepared declarations, semantic/display and source bindings, native page/provenance/quantity records, composition and explicit groups |
 | `pins` | Complete explicit parent/observation panel positions; empty deliberately restores automatic placement |
-| `presentation` | Complete current chemical-detail declaration; empty `collapsedParents` deliberately restores full detail |
+| `presentation` | Complete current chemical-detail declaration and optional `observationLayout`; empty `collapsedParents` deliberately restores full detail |
 | `filter` | Required for schemas 2–4. `occurrenceIndices: null` shows all retained native observations |
 | `atomLayers` | Required for schema 4. Exact comparable prepared-participant layers, including native results, units, scale, atom bindings and missing values |
 
@@ -104,6 +104,12 @@ and original diagram schema 1 uses schemas 1/2. Schema 4 admits both diagram
 schemas with a valid layer on at least one prepared parent. Older readers reject
 newer versions. See
 [the source-summary extension](REAL_INTERFACE_PROFILE.md) for exact receiving.
+
+For eligible two-sided source summaries, the optional value
+`"between-source-summaries"` restores the selected observation column. The field
+is absent in earlier files, which reopen with the original presentation.
+The [layout profile](INTERACTION_LAYOUT_PROFILE.md#observation-column-between-source-summaries)
+defines the exact receiving scope and manual pin behavior.
 
 Schema 1 stays exact and means all retained observations. Schema 2 adds the
 required whole-observation `filter`; older readers cannot read schema 2. Capture

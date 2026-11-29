@@ -162,6 +162,51 @@ export function measureDiagramRoutes(
   return measureRouteSets(routes, [null])[0]!;
 }
 
+/** Each side occupies its own horizontal corridor. Starts and ends share a
+ * vertical order. Routes going up turn nearest the parent first. Routes going
+ * down use the reverse order, so vertical spans never cut neighboring paths. */
+export function routeSummaryLanes(
+  requests: readonly DiagramConnectionRequest[],
+): ReturnType<typeof routeDiagramConnections> {
+  const routes = new Array<readonly Point[]>(requests.length);
+  for (const side of [-1, 1]) {
+    const indices = requests
+      .map((_, index) => index)
+      .filter(
+        (index) =>
+          Math.sign(requests[index]!.start.x - requests[index]!.end.x) === side,
+      )
+      .sort((a, b) => requests[a]!.start.y - requests[b]!.start.y);
+    indices.forEach((index, rank) => {
+      const { start, end } = requests[index]!;
+      const track = start.y < end.y ? rank + 1 : indices.length - rank;
+      const x = end.x + side * DIAGRAM_ROUTING.trackSpacing * track;
+      routes[index] =
+        start.y === end.y
+          ? [start, end]
+          : [start, { x, y: start.y }, { x, y: end.y }, end];
+    });
+  }
+  const metrics = measureDiagramRoutes(routes);
+  return {
+    routes,
+    quality: {
+      scope: "external-incidence-paths",
+      status:
+        metrics.sharedLength || metrics.nearbyLength || metrics.crossings
+          ? "crowded"
+          : "clear",
+      baseline: metrics,
+      coordinated: metrics,
+      received: metrics,
+      searchesLimited: 0,
+      candidates: 1,
+      refinementAttempts: 0,
+      refinementsAccepted: 0,
+    },
+  };
+}
+
 function prepareGridAxis(values: readonly number[]): GridAxis {
   const nearFrom = new Int32Array(values.length),
     nearTo = new Int32Array(values.length);

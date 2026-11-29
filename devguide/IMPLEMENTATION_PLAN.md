@@ -85,10 +85,10 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 46 done, 16 partial and 7 todo**. Five completed steps
+There are **69 microsteps: 48 done, 14 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **66.7%**. The working target
-of 54 requires eight additional completions. Reaching 80% requires 56 done.
+These unweighted counts put step completion at **69.6%**. The working target
+of 55 requires seven additional completions. Reaching 80% requires 56 done.
 The remaining scope
 and required evidence for each step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
@@ -181,15 +181,15 @@ without modifying its original declaration.
 Gate: native results project into a coherent multi-participant visual document,
 with no new detector or competing interactions codec.
 
-## I2 — Interaction View: diagram and visual grammar (partial)
+## I2 — Interaction View: diagram and visual grammar (done)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I2.1 | done | The ligand-centered profile receives measured fixed chemistry and mapped receptor summaries. The classified 1IEP journey shows explicit-H ligand geometry, donor/H/acceptor glyph paths, two native pages and the stricter evaluated-empty state in both hosts. |
 | I2.2 | done | The prepared peptide controls and the native 1BRS interface receive two explicit sides without a central ligand. Both hosts navigate two eight-observation windows, inspect all 24 roles per window and preserve their exact source summaries, quantities and figure context. [Forgejo #49](https://git.uibcdf.org/MolI/molsyssketcher/issues/49) |
-| I2.3 | partial | Indexed search, bounded occupancy and ordered scoring preserve measured routes and bounded fallback. The view reuses two ordered routing geometries with fresh native scope. A bounded terminal detour clears two contacts with painted 1BRS ionic bonds in both hosts. A separate crossing-first refinement increased crossings in one dense window, so the existing external routing order remains active. Broader congestion and budget work remain open. [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) · [Dense trial](evidence/dense_crossing_refinement_20261128.json) |
+| I2.3 | done | Reproducible placement, bounded obstacle routing, candidate comparison, atomic pins and exact context retention receive both hosts. An explicit observation column separates all 24 external role paths on each dense 1BRS page without crossings or shared path. Prepared-fragment terminals also clear the two traced chemical contacts. Supported-host performance budgets remain under P0.6, P5.2 and I5.4. [Dense layout](INTERACTION_LAYOUT_PROFILE.md#observation-column-between-source-summaries) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
 | I2.4 | done | Distinct measured labels and SVG symbols preserve ordered roles, magnitudes and units. The classified 1IEP figures print the respective Baker–Hubbard and least-squares aromatic criteria and connectivity premises. Spoken and human review remain open. |
-| I2.5 | partial | Declared open 1BRS fragments depict exact internal chemistry and mapped external covalent continuations, including the stored ARG A83 and ASP D39 state with its separate carrier axis. Named peptide groups, caps and source-only fallback remain received. Broader chemical detail and dense acceptance remain pending. |
+| I2.5 | done | Both hosts receive explicit source and prepared summaries, reversible chemical detail and native group membership. The dense source-only policy offers a separate observation column that retains every exact role through filtering, paging and file reopen. The prepared controls restore chemistry and mapped layers after summarizing. Named peptide groups and the deposited ionic continuations retain their independent evidence. Broader real-complex chemistry and researcher acceptance remain under I5.1/I5.2/I5.5. [Forgejo #55](https://git.uibcdf.org/MolI/molsyssketcher/issues/55) |
 | I2.6 | done | The supported two-mode profile receives exact native/chemical selection, summary detail, whole-observation filtering, adjacent-page navigation and shared camera. Exact focus and selection descriptions with keyboard and pointer input, and atomic query/filter updates, receive Chromium and Qt controls. Public ligand-complex and joint human receiving remain I5.1/I5.2/I5.5/P5.1 |
 
 Gate: both diagram modes are usable and scientifically interpretable. Chemical

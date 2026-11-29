@@ -137,6 +137,9 @@
       <button data-move="40,0" aria-label="Move panel right">→</button>
       <button id="reset-layout">Restore automatic positions</button>
       <button id="toggle-detail">Toggle selected fragment detail</button>
+      <button id="summary-lanes" hidden>
+        Place observations between sources
+      </button>
     </nav>
     <p>
       Move a panel in steps of 40 drawing units. A move fixes its position;
@@ -191,6 +194,7 @@ Select a native observation or participant.</pre
       getInteractionPageStatus,
       getInteractionPageWindow,
       prepareInteractionDiagramSnapshot,
+      supportsSummaryLaneLayout,
     } from "/dist/index.js";
     const analytical = await (
       await fetch("/tests/data/interaction-diagrams.json")
@@ -441,6 +445,12 @@ Select a native observation or participant.</pre
       document.querySelector("#export").disabled = !accepted;
       document.querySelector("#export-figure").disabled = !accepted;
       document.querySelector("#save-snapshot").disabled = !accepted;
+      const lanes = document.querySelector("#summary-lanes");
+      lanes.hidden = !accepted || !supportsSummaryLaneLayout(accepted.document);
+      lanes.setAttribute(
+        "aria-pressed",
+        String(!!accepted?.scene.presentation.observationLayout),
+      );
     }
     function status() {
       const s = view.state.accepted.scene;
@@ -561,6 +571,25 @@ Select a native observation or participant.</pre
       try {
         view.setPresentation(
           { collapsedParents: [...collapsed] },
+          scene.generation,
+        );
+        document.querySelector("#status").textContent = status();
+        updateControls();
+      } catch (error) {
+        document.querySelector("#status").textContent = error.message;
+      }
+    };
+    document.querySelector("#summary-lanes").onclick = () => {
+      const { scene } = view.state.accepted;
+      const { collapsedParents, observationLayout } = scene.presentation;
+      try {
+        view.setPresentation(
+          {
+            collapsedParents,
+            ...(!observationLayout && {
+              observationLayout: "between-source-summaries",
+            }),
+          },
           scene.generation,
         );
         document.querySelector("#status").textContent = status();

@@ -472,6 +472,15 @@ def _real_interface(directory, inputs):
     print(
         f"Verified {len(saved)} native windows, {count} retained roles and exact figure/snapshot records."
     )
+    saved_lanes = directory / "saved-lanes.json"
+    if saved_lanes.is_file():
+        original = inputs["cases"][0]["input"]
+        snapshot = _read(saved_lanes)
+        assert snapshot["document"] == original
+        assert snapshot["presentation"]["observationLayout"] == "between-source-summaries"
+        assert snapshot["filter"]["occurrenceIndices"] is None
+        _page(snapshot, original)
+        print("Verified the opened source-summary column file and its exact native quantities.")
 
 
 def _owner_references(directory, inputs):

@@ -6,8 +6,8 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **46 of 69 steps complete
-(66.7%)**, with 16 partial and 7 todo. The working target of 54 takes eight
+The [living plan](IMPLEMENTATION_PLAN.md) records **48 of 69 steps complete
+(69.6%)**, with 14 partial and 7 todo. The working target of 55 takes seven
 more completed steps. Both primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
@@ -37,7 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Continue local P2.2 and I2.3/I2.5 | Owner atom-map numbers now have a bounded import and export profile. The mapped ionic 1BRS terminal lines clear their two observed bond contacts. Continue with another traced conflict or the two historical summary windows for external congestion. Preserve exact native maps and fixed chemical geometry. Include both hosts and report any unresolved layouts. [RDKit atom maps](RDKIT_PROVIDER.md#owner-atom-map-numbers) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
+| Continue local chemical receiving | Broaden P2.2 with another traced chemistry case while preserving exact native maps and measured marks in both hosts. The I2 layout and reversible-detail scope is received, including the dense layout for the two historical source-summary windows. [RDKit atom maps](RDKIT_PROVIDER.md#owner-atom-map-numbers) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md#observation-column-between-source-summaries) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). The virtual X11 Orca trial received document audio and left spoken selection status unverified. Continue on a host where Chromium and the reader can run together with a stable compositor. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
@@ -212,7 +212,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 46 done, 16 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 48 done, 14 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -330,6 +330,25 @@ exact source and sealed MolSysMT distance. Broader chemistry and independent
 scientific review remain P2.2 work.
 [Forgejo #54](https://git.uibcdf.org/MolI/molsyssketcher/issues/54) ·
 [Run receipt](evidence/owner_atom_maps_20261128.json)
+
+## Two-sided 1BRS observation column — 2026-11-28
+
+The optional column places the two historical 1BRS pages between their source
+summaries. Both development hosts receive zero external crossings and zero
+shared route length in each 24-role window. The chosen presentation survives
+trusted paging, a native role pick, whole-observation filtering, pin refusal,
+Save/Open and complete figure export. Fresh native calculations and independent
+file readback retain the original quantity records and source atoms.
+
+The prepared scientific-layer controls also restore the exact chemical detail
+and atom layers when a parent summary is expanded. Their retained files may
+predate `atomMapNumber`; regeneration compares all other preparation fields
+exactly and still checks any atom-map numbers those files declare.
+I2.3 and I2.5 are complete for constrained layout and reversible presentation.
+Broader chemical, performance and independent scientific review remain in
+their separate acceptance steps.
+[Forgejo #55](https://git.uibcdf.org/MolI/molsyssketcher/issues/55) ·
+[Run receipt](evidence/summary_lanes_20261128.json)
 
 ## Dense 1BRS crossing-priority trial — 2026-11-28
 

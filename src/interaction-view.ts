@@ -43,6 +43,7 @@ import { snapshotJson } from "./json.js";
 import { sameDiagramLayoutContext } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
 import { createDiagramRouteCache } from "./interaction-routing.js";
+import { supportsSummaryLaneLayout } from "./interaction-presentation.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramFilter } from "./interaction-filter.js";
@@ -325,6 +326,20 @@ export class InteractionSvgView {
     );
     if (this.#intent !== intent)
       throw new SketcherError("invalid-input", "The page request has retired.");
+    if (
+      current.scene.presentation.observationLayout &&
+      supportsSummaryLaneLayout(candidate)
+    )
+      return this.replace({
+        schemaVersion: 3,
+        kind: "interaction-diagram-snapshot",
+        coordinateSystem: "nonphysical-drawing-units",
+        routingAlgorithm: current.scene.routing.algorithm,
+        document: candidate,
+        pins: [],
+        presentation: current.scene.presentation,
+        filter: { occurrenceIndices: null },
+      });
     return this.replace(candidate);
   }
 

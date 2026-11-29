@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "base": "c4b90845a469e4f43d5f83757f0013510942a85d",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/55",
+  "scope": "Optional unpinned observation column for two source summaries with one parent per native role; original layout, manual pin fallback, file receiving and prepared-fragment expansion controls.",
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "1d7e69eb217b1b381b118d2a4c46f5b519cf19d5c7bb9215a765486b6892d3fd",
+    "devtools/receive-real-interface-qt.mjs": "7179c7a569411bfe870d654f161f5d9571e64a731e6b2502c86cc7fdcfac61e8",
+    "devtools/scientific_layer_example.py": "79779015704bc034d75c5b7c9835ae2a1db2fa8ce3ff6bf36bd97ff69c75ca0b",
+    "examples/interaction-gallery.html": "508ef5b988ffb526fe6c0e24f6210e1b744ec073908e3b2276119e26f90426d0",
+    "src/index.ts": "cd556b114bdb46704ec6b04cd2b63fa5749139472c547bf5c31f66fe49ae1b66",
+    "src/interaction-presentation.ts": "775532ebd5d8818c18ba7d2b13b27b56dbe1e4f8ac26d64bf8186cf1a2c35830",
+    "src/interaction-routing.ts": "b58b137d2d0e3175a2c63263c991cd9a8e324b2638d62bfb59caed13f0e01436",
+    "src/interaction-scene.ts": "da611ee11fa0cb6b31abfa6b55b943e83da42476b4e89a811e2cc4c25a0e0262",
+    "src/interaction-view.ts": "3e838fc8b28e15eb5c658b8ec64f9469ff594b7ab2a438d24a0a848ef3cd9fba",
+    "tests/interaction-layout.test.mjs": "43c026d3c403239efc1f3c69d461f9b250322367fdbe0d7cc969b4181eef929a"
+  },
+  "input": {
+    "nativeWindowsSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+    "historicalH5msmSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "preparedScientificLayersSha256": "255eedc27b60e6a09eb260b462f39ff4539ff0a573e482d5b79b803ad9dc9325",
+    "orderedRolesPerWindow": 24
+  },
+  "tools": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "molsysmt": {
+      "pythonCheckout": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "checks": {
+    "publicNode": 38,
+    "historicalInterfacePytestReceptor": 4,
+    "preparedDiagramsAndMassPytestReceptor": 8
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "runs": {
+        "default": {
+          "manifestSha256": "89fa430be1fca50539d85d9f8e8a4eb96f1c9a8cfb385220fc6c6c4f02131fa0",
+          "passedChecks": 18,
+          "receiptSha256": "f8c2c3c8c75a13739d12cb5eb3e6066c31df8c5c47819748452fc2c96f797a3a",
+          "sourceReadback": {
+            "windows": 2,
+            "roles": 48,
+            "figureSnapshotExportSha256": "7295f066ddc646b085b0f1a354aa7bf99316b29f58debc9876897f007798662c"
+          },
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "sharedLength": 1257.541845383987,
+              "nearbyLength": 1213.6144939746732,
+              "crossings": 97,
+              "length": 16733.650811887255,
+              "bends": 98,
+              "score": 22161.983949908088
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "sharedLength": 324.19467329545455,
+              "nearbyLength": 834.7984286221589,
+              "crossings": 80,
+              "length": 15430.14485085227,
+              "bends": 93,
+              "score": 10929.845038707386
+            }
+          ]
+        },
+        "column": {
+          "manifestSha256": "89fa430be1fca50539d85d9f8e8a4eb96f1c9a8cfb385220fc6c6c4f02131fa0",
+          "passedChecks": 24,
+          "receiptSha256": "132f59c323643d132742765ff4b75b1234d16e5936712fb1ca33a0ccb84fc951",
+          "sourceReadback": {
+            "windows": 2,
+            "roles": 48,
+            "figureSnapshotExportSha256": "b47d0f926fce8742692603e5ba57378901e39f0b98daf6a3e12a42690b725173",
+            "savedLayoutSha256": "07dfee16cbf77a0180f2b56670388d4fcf0ac653e03c7d60974eb00b6cf96f82"
+          },
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "sharedLength": 0,
+              "nearbyLength": 0,
+              "crossings": 0,
+              "length": 9920,
+              "bends": 48,
+              "score": 483.2
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "sharedLength": 0,
+              "nearbyLength": 0,
+              "crossings": 0,
+              "length": 9600,
+              "bends": 48,
+              "score": 480
+            }
+          ]
+        },
+        "restoredPreparedDetail": {
+          "manifestSha256": "86bd9d083474444193b0179bf01348f19d450a96bfcb3a7f2d6e9234ae1054ec",
+          "passedChecks": 11,
+          "receiptSha256": "1ccefad51c58863601a4c9104846133d1aa0b87eba3e42e5a41b04cadd1d1c05"
+        }
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runs": {
+        "default": {
+          "manifestSha256": "89fa430be1fca50539d85d9f8e8a4eb96f1c9a8cfb385220fc6c6c4f02131fa0",
+          "passedChecks": 24,
+          "receiptSha256": "8f9570e2c725fddacb277c26de745cece1971fc7b8f975a8e1c22bd07ef6937a",
+          "sourceReadback": {
+            "windows": 2,
+            "roles": 48,
+            "figureSnapshotExportSha256": "592775a69a4c60a47deda60cd9c9ff98fd3d0d9ad46eff099249ff75ed902bbd"
+          },
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "sharedLength": 1472.2642463235293,
+              "nearbyLength": 1504.1245915032678,
+              "crossings": 96,
+              "length": 16855.755106209148,
+              "bends": 102,
+              "score": 24859.44919730392
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "sharedLength": 454.3385416666667,
+              "nearbyLength": 1084.4495265151515,
+              "crossings": 67,
+              "length": 14880.051988636365,
+              "bends": 80,
+              "score": 11789.084989583333
+            }
+          ]
+        },
+        "column": {
+          "manifestSha256": "89fa430be1fca50539d85d9f8e8a4eb96f1c9a8cfb385220fc6c6c4f02131fa0",
+          "passedChecks": 30,
+          "receiptSha256": "242e9fd8856ad94cf10868ac23917bf96dcda07c864112181a585dfd2e850d38",
+          "sourceReadback": {
+            "windows": 2,
+            "roles": 48,
+            "figureSnapshotExportSha256": "59c6b61d9990887492c45605b8b225c836497c6960b713ff71a322f76d67a737",
+            "savedLayoutSha256": "07dfee16cbf77a0180f2b56670388d4fcf0ac653e03c7d60974eb00b6cf96f82"
+          },
+          "windows": [
+            {
+              "caseId": "barnase-barstar-source-sides-page-0",
+              "sharedLength": 0,
+              "nearbyLength": 0,
+              "crossings": 0,
+              "length": 9920,
+              "bends": 48,
+              "score": 483.2
+            },
+            {
+              "caseId": "barnase-barstar-source-sides-page-8",
+              "sharedLength": 0,
+              "nearbyLength": 0,
+              "crossings": 0,
+              "length": 9600,
+              "bends": 48,
+              "score": 480
+            }
+          ]
+        },
+        "restoredPreparedDetail": {
+          "manifestSha256": "86bd9d083474444193b0179bf01348f19d450a96bfcb3a7f2d6e9234ae1054ec",
+          "passedChecks": 17,
+          "receiptSha256": "84e761051ec28668dba675766e5ae31c7da357292e136a6bdea9fa41f938c030"
+        }
+      }
+    }
+  },
+  "containment": {
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "comparisonRuntimeMaxSeconds": 110,
+    "comparisonDurationSeconds": 46.343,
+    "comparisonPeakMiB": 521.8,
+    "comparisonExitStatus": 0,
+    "layerRegressionRuntimeMaxSeconds": 85,
+    "layerRegressionDurationSeconds": 21.754,
+    "layerRegressionPeakMiB": 383.6,
+    "layerRegressionExitStatus": 0
+  },
+  "reproduction": [
+    "npm run build",
+    "node --test --test-isolation=none tests/interaction-layout.test.mjs tests/interaction-snapshot.test.mjs tests/interaction-diagram.test.mjs tests/interaction-filter.test.mjs tests/workspace.test.mjs",
+    "python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_real_interface.py devtools/molsysmt_adapter/tests/test_diagrams.py devtools/tests/test_atom_mass.py",
+    "python -m devtools.molsysmt_adapter.complex_corpus --source HISTORICAL_H5MSM --page-size 8 --output CORPUS",
+    "node devtools/stage-interaction-example.mjs SITE tests/data/interaction-diagrams.json CORPUS",
+    "node devtools/receive-real-interface-qt.mjs chromium SITE EVIDENCE [--summary-lanes]",
+    "node devtools/receive-real-interface-qt.mjs SITE SABUESO_SRC EVIDENCE [--summary-lanes]",
+    "python -m devtools.check_owner_exports real-interface CORPUS EVIDENCE",
+    "python -m devtools.scientific_layer_example LAYER_INPUTS",
+    "node devtools/stage-scientific-layers.mjs LAYER_SITE LAYER_INPUTS",
+    "node devtools/receive-scientific-layers.mjs HOST LAYER_SITE LAYER_EVIDENCE [SABUESO_SRC]"
+  ]
+}

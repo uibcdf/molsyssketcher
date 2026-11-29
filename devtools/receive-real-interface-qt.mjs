@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
-async function receive({ page, receipt, check, site, output, until }, send) {
+async function receive(
+  { page, receipt, check, site, output, until },
+  send,
+  summaryLanes,
+) {
   const corpus = JSON.parse(readFileSync(join(site, "real-interface.json")));
   const results = [];
   receipt.routes = [];
@@ -16,6 +20,13 @@ async function receive({ page, receipt, check, site, output, until }, send) {
     node.value = id;
     node.dispatchEvent(new Event("change"));
   }, corpus.cases[0].id);
+  if (summaryLanes) {
+    await page.waitForFunction(
+      (id) => interactionExample.view.state.accepted?.document.id === id,
+      corpus.cases[0].id,
+    );
+    await page.locator("#summary-lanes").click();
+  }
   for (const [index, c] of corpus.cases.entries()) {
     if (index > 0) await page.locator("#next-page").click();
     await page.waitForFunction(
@@ -81,6 +92,48 @@ async function receive({ page, receipt, check, site, output, until }, send) {
         () => interactionExample.view.state.accepted.scene.routeQuality,
       ),
     });
+    if (summaryLanes)
+      check(
+        `${c.id}/separate_lanes_keep_exact_role_paths`,
+        await page.evaluate(() => {
+          const { scene } = interactionExample.view.state.accepted;
+          const root = document.querySelector("#diagram > svg");
+          const drawing = new Map(
+            [
+              ...root.querySelectorAll(
+                '[data-layer="native-connections"] polyline',
+              ),
+            ].map((node) => [
+              node.dataset.incidenceId,
+              node.getAttribute("points"),
+            ]),
+          );
+          return (
+            document
+              .querySelector("#summary-lanes")
+              .getAttribute("aria-pressed") === "true" &&
+            scene.layout === "between-source-summaries@1" &&
+            scene.routeQuality.received.crossings === 0 &&
+            scene.routeQuality.received.sharedLength === 0 &&
+            drawing.size === scene.incidences.length &&
+            scene.incidences.every(({ id, member, route, anchor }) => {
+              const index = member.atoms[0].parentIndex;
+              const { box } = scene.fragments.find(
+                ({ parentIndex }) => parentIndex === index,
+              );
+              const left = scene.document.composition.left.includes(index);
+              return (
+                anchor.x === box.x + (left ? box.width : 0) &&
+                member.atoms.every(
+                  ({ parentIndex }) => parentIndex === index,
+                ) &&
+                drawing.get(id) ===
+                  route.map(({ x, y }) => `${x},${y}`).join(" ")
+              );
+            })
+          );
+        }),
+      );
     await page
       .locator(
         '#diagram [data-layer="native-observations"] [data-incidence-id]',
@@ -195,7 +248,59 @@ async function receive({ page, receipt, check, site, output, until }, send) {
       `${c.id}/schema3_refusal_export_and_source_lifetime`,
       result.originalDocument && result.partial,
     );
+    if (summaryLanes)
+      check(
+        `${c.id}/saved_layout_and_figure_metadata`,
+        result.snapshot.presentation.observationLayout ===
+          "between-source-summaries" &&
+          result.context.layout === "between-source-summaries@1",
+      );
     results.push({ id: c.id, ...result });
+  }
+  if (summaryLanes) {
+    check(
+      "moving_one_panel_reuses_the_observation_column_and_conflicts_are_atomic",
+      await page.evaluate(() => {
+        const { view } = interactionExample;
+        const { scene } = view.state.accepted;
+        const parent = scene.fragments[0];
+        const position = { x: parent.box.x, y: parent.box.y + 40 };
+        const moved = view.setLayoutPins(
+          [{ kind: "parent", parentIndex: parent.parentIndex, position }],
+          scene.generation,
+        );
+        const svg = document.querySelector("#diagram > svg");
+        try {
+          const { x, y } = moved.scene.observations[0].box;
+          view.setLayoutPins(
+            [
+              {
+                kind: "parent",
+                parentIndex: parent.parentIndex,
+                position: { x, y },
+              },
+            ],
+            moved.scene.generation,
+          );
+          return false;
+        } catch (error) {
+          const same =
+            view.state.accepted === moved &&
+            document.querySelector("#diagram > svg") === svg;
+          const restored = view.setLayoutPins([], moved.scene.generation);
+          return (
+            error.code === "invalid-input" &&
+            same &&
+            moved.scene.layout === scene.layout &&
+            moved.scene.routeQuality.candidates > 1 &&
+            JSON.stringify(moved.scene.observations.map(({ box }) => box)) ===
+              JSON.stringify(scene.observations.map(({ box }) => box)) &&
+            restored.scene.routeQuality.received.crossings === 0 &&
+            restored.scene.incidences.length === scene.incidences.length
+          );
+        }
+      }),
+    );
   }
   writeFileSync(
     join(output, "exports.json"),
@@ -251,6 +356,56 @@ async function receive({ page, receipt, check, site, output, until }, send) {
       () => interactionExample.view.state.selection?.kind === "observation",
     ),
   );
+  if (summaryLanes) {
+    const saved = await page.evaluate(async () => {
+      const originalUrl = URL.createObjectURL;
+      const originalClick = HTMLAnchorElement.prototype.click;
+      let blob;
+      try {
+        URL.createObjectURL = (value) => {
+          blob = value;
+          return "blob:summary-lanes-control";
+        };
+        HTMLAnchorElement.prototype.click = () => {};
+        document.querySelector("#save-snapshot").click();
+      } finally {
+        URL.createObjectURL = originalUrl;
+        HTMLAnchorElement.prototype.click = originalClick;
+      }
+      const text = await blob.text();
+      const picker = document.querySelector("#open-snapshot");
+      const transfer = new DataTransfer();
+      transfer.items.add(
+        new File([text], "1brs-lanes.json", { type: "application/json" }),
+      );
+      picker.files = transfer.files;
+      picker.dispatchEvent(new Event("change"));
+      return text;
+    });
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#status")
+        .textContent.startsWith("Saved diagram reopened"),
+    );
+    check(
+      "file_open_keeps_the_column_and_native_roles",
+      await page.evaluate((data) => {
+        const { view } = interactionExample;
+        const { scene } = view.state.accepted;
+        return (
+          scene.presentation.observationLayout === "between-source-summaries" &&
+          scene.routeQuality.received.crossings === 0 &&
+          scene.incidences.length === 24 &&
+          JSON.stringify(view.exportSnapshot()) ===
+            JSON.stringify(JSON.parse(data)) &&
+          document
+            .querySelector("#summary-lanes")
+            .getAttribute("aria-pressed") === "true"
+        );
+      }, saved),
+    );
+    writeFileSync(join(output, "saved-lanes.json"), saved);
+  }
   await page.evaluate(() => interactionExample.view.fit());
   await page.screenshot({ path: join(output, "real-interface.png") });
   if (until) {
@@ -271,7 +426,8 @@ async function receive({ page, receipt, check, site, output, until }, send) {
   );
 }
 
-const [first, second, third] = process.argv.slice(2);
+const [first, second, third, profile] = process.argv.slice(2);
+const summaryLanes = profile === "--summary-lanes";
 if (first === "chromium") {
   await receiveBrowserExample({
     site: second,
@@ -280,7 +436,11 @@ if (first === "chromium") {
     receive: async (context) => {
       const cdp = await context.page.context().newCDPSession(context.page);
       try {
-        await receive({ ...context, site: second }, cdp.send.bind(cdp));
+        await receive(
+          { ...context, site: second },
+          cdp.send.bind(cdp),
+          summaryLanes,
+        );
       } finally {
         await cdp.detach();
       }
@@ -294,6 +454,6 @@ if (first === "chromium") {
     scope:
       "Native 1BRS interface pagination, source summaries, role selection, filtering and schema-3 reopen",
     receive: (context) =>
-      receive(context, context.page.send.bind(context.page)),
+      receive(context, context.page.send.bind(context.page), summaryLanes),
   });
 }

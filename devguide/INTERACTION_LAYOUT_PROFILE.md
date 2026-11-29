@@ -288,6 +288,38 @@ count. Both builds passed the host controls and independently reopened all 48
 native roles across the two windows. The existing refinement order stays in use.
 [Crossing-priority comparison](evidence/dense_crossing_refinement_20261128.json)
 
+## Observation column between source summaries
+
+**Place observations between sources** is available for an interface with one
+source summary on each side, no mediator or presentation group, and roles
+whose constituents all belong to one parent. The host may check this with
+`supportsSummaryLaneLayout` on the accepted diagram. The view accepts the
+choice through `setPresentation` and its `observationLayout` field with value
+`"between-source-summaries"`.
+
+An unpinned scene places equal-width observation cards in a column and assigns
+each role a port on the facing side of its exact parent. Port order follows the
+native row positions. Separate rectilinear tracks carry each side's routes in
+that order. The scene and the exported inspection report
+`between-source-summaries@1` as the layout. Its route diagnostics measure the
+single deterministic candidate, with zero refinement searches. An explicit
+panel pin keeps the column and uses the bounded obstacle router from the actual
+panel positions. Rejected collisions retain the last scene. Removing the pins
+restores the ordered routes. Files and compatible adjacent pages retain the
+layout choice. A saved presentation with only `collapsedParents` reads with
+the original horizontal arrangement.
+
+The two historical 1BRS windows receive zero external crossings and zero shared
+external path with the column. The original layout has 97 and 80 crossings in
+Chromium and 96 and 67 in Qt. Both hosts keep the 24 ordered roles per page,
+trusted role and summary selection, the visual filter, the pin boundary and
+the exact five native quantity columns through Save/Open and figure export.
+The narrow corridor makes the drawing taller when all eight cards are shown.
+The SVG zoom and role inspection remain available. Prepared fragments use the
+established reversible chemical-detail controls.
+[Forgejo #55](https://git.uibcdf.org/MolI/molsyssketcher/issues/55) ·
+[Executed receipt](evidence/summary_lanes_20261128.json)
+
 ## Terminal connections inside chemical parents
 
 The exact mapped 1BRS ionic figure exposes two contacts between the line linking a

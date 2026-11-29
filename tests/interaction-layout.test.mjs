@@ -6,6 +6,8 @@ import { createSyntheticInteractionExtent } from "./helpers/interaction-extent.m
 import {
   buildInteractionDiagramScene,
   hitTestInteractionDiagramScene,
+  prepareInteractionDiagramSnapshot,
+  supportsSummaryLaneLayout,
 } from "../dist/index.js";
 
 const cases = JSON.parse(
@@ -91,6 +93,90 @@ function receiveRoutes(scene) {
     }
   }
 }
+
+test("separates both source-summary lanes and saves the chosen observation layout", () => {
+  const native = JSON.parse(
+    readFileSync(new URL("./data/real-interface.json", import.meta.url)),
+  ).cases;
+  const presentation = {
+    collapsedParents: [],
+    observationLayout: "between-source-summaries",
+  };
+  const eligible = native.filter(({ input }) =>
+    supportsSummaryLaneLayout(input),
+  );
+  assert.equal(eligible.length, 2);
+  for (const { input } of eligible) {
+    const scene = buildInteractionDiagramScene(
+      input,
+      measure,
+      options,
+      [],
+      presentation,
+    );
+    assert.deepEqual(scene.document, input);
+    assert.equal(scene.layout, "between-source-summaries@1");
+    assert.equal(scene.incidences.length, 6);
+    assert.equal(scene.routeQuality.received.crossings, 0);
+    assert.equal(scene.routeQuality.received.sharedLength, 0);
+    for (const incidence of scene.incidences) {
+      const parent = scene.fragments.find(
+        (fragment) =>
+          fragment.parentIndex === incidence.member.atoms[0].parentIndex,
+      );
+      const side = scene.document.composition.left.includes(parent.parentIndex);
+      assert.equal(
+        incidence.anchor.x,
+        parent.box.x + (side ? parent.box.width : 0),
+      );
+      assert.deepEqual(incidence.route.at(-1), incidence.anchor);
+      for (let i = 2; i < incidence.route.length; i++) {
+        const panels = [...scene.fragments, ...scene.observations];
+        assert.ok(
+          panels.every(
+            ({ box }) =>
+              !enters(incidence.route[i - 1], incidence.route[i], box),
+          ),
+        );
+      }
+    }
+    const file = prepareInteractionDiagramSnapshot({
+      schemaVersion: 3,
+      kind: "interaction-diagram-snapshot",
+      coordinateSystem: "nonphysical-drawing-units",
+      routingAlgorithm: scene.routing.algorithm,
+      document: scene.document,
+      pins: scene.pins,
+      filter: scene.filter,
+      presentation,
+    });
+    assert.deepEqual(file.presentation, presentation);
+    assert.deepEqual(
+      buildInteractionDiagramScene(
+        file.document,
+        measure,
+        options,
+        file.pins,
+        file.presentation,
+        file.filter,
+      ),
+      scene,
+    );
+  }
+  assert.throws(
+    () =>
+      buildInteractionDiagramScene(
+        native[0].input,
+        measure,
+        options,
+        [],
+        presentation,
+      ),
+    {
+      code: "unsupported-feature",
+    },
+  );
+});
 
 test("all nine native diagrams route around foreign chemical/card panels deterministically", () => {
   for (const c of cases) {

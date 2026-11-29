@@ -23,7 +23,12 @@ def _mass_layer(document):
         "documentId": document["id"],
         "context": document["context"],
     }
-    if prepare_smiles(request)["document"] != document:
+    fresh = prepare_smiles(request)["document"]
+    # Retained examples can predate the optional atom-map annotation.
+    for retained, prepared in zip(document["atoms"], fresh["atoms"], strict=True):
+        if "atomMapNumber" not in retained:
+            prepared.pop("atomMapNumber", None)
+    if fresh != document:
         raise RuntimeError("The fresh provider preparation differs from the retained depiction.")
     return prepare_atom_mass_layer(request, linear=True)
 

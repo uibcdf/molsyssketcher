@@ -38,7 +38,10 @@ import {
   prepareDiagramPins,
 } from "./interaction-layout.js";
 import type { InteractionDiagramPin } from "./interaction-layout.js";
-import { routeDiagramConnections } from "./interaction-routing.js";
+import {
+  routeDiagramConnections,
+  routeSummaryLanes,
+} from "./interaction-routing.js";
 import type { DiagramRoutingQuality } from "./interaction-routing.js";
 import { routeFragmentTerminal } from "./interaction-terminal-route.js";
 import { prepareDiagramPresentation } from "./interaction-presentation.js";
@@ -100,7 +103,7 @@ export interface InteractionDiagramScene {
   readonly groups: readonly DiagramGroup[];
   readonly header: readonly DiagramText[];
   readonly bounds: Rect;
-  readonly layout: "fixed-fragments-lanes@1";
+  readonly layout: "fixed-fragments-lanes@1" | "between-source-summaries@1";
   readonly pins: readonly InteractionDiagramPin[];
   readonly presentation: InteractionDiagramPresentation;
   readonly filter: InteractionDiagramFilter;
@@ -217,6 +220,8 @@ export function buildInteractionSceneWithRouting(
     theme = settings.theme ?? "light";
   const pins = prepareDiagramPins(layoutPins, document);
   const presentation = prepareDiagramPresentation(detail, document);
+  const column = presentation.observationLayout === "between-source-summaries";
+  const useLanes = column && pins.length === 0;
   const filter = prepareDiagramFilter(display, document);
   const topology = buildInteractionTopology(document.page, {
     instanceId: settings.instanceId,
@@ -250,6 +255,31 @@ export function buildInteractionSceneWithRouting(
       box: { x, y, width: m.width, height: m.height },
     };
   }
+  const sizes = visibleObservations.map((o) => {
+    const title = text(
+      `${interactionTypeLabel(o.interactionType)} · ${o.occurrenceIndex}`,
+      0,
+      0,
+    );
+    const labels = o.participants.map((m) =>
+      text(
+        `${roleLabel(m.role)} · ${m.atoms.length} ${m.atoms.length === 1 ? "atom" : "atoms"}`,
+        0,
+        0,
+        12,
+      ),
+    );
+    return {
+      title,
+      labels,
+      width: Math.max(
+        190,
+        title.box.width + 32,
+        ...labels.map((l) => l.box.width + 40),
+      ),
+      height: 44 + o.participants.length * 24,
+    };
+  });
   const originals = document.parents.map((p) => {
     const scene =
       "molecule" in p
@@ -285,13 +315,16 @@ export function buildInteractionSceneWithRouting(
     return {
       parentIndex: p.parentIndex,
       scene,
+      roles,
       width: Math.max(
         150,
         (summary?.box.width ?? scene!.bounds.width) + 32,
         title.box.width + 32,
       ),
-      height:
+      height: Math.max(
         (summary?.box.height ?? scene!.bounds.height) + title.box.height + 48,
+        column ? (roles + 1) * DIAGRAM_ROUTING.trackSpacing + 28 : 0,
+      ),
       title,
       summary,
     };
@@ -351,6 +384,10 @@ export function buildInteractionSceneWithRouting(
     return fragment;
   }
   const composition = document.composition;
+  const rightParent =
+    column && composition.mode === "interface-centered"
+      ? composition.right[0]
+      : undefined;
   const lanes: number[][] =
     composition.mode === "interface-centered"
       ? [
@@ -370,6 +407,14 @@ export function buildInteractionSceneWithRouting(
     ),
   );
   let xs = [-widths[0]! - 100, 0, widths[1]! + 100];
+  const cardWidth = Math.max(190, ...sizes.map(({ width }) => width));
+  if (column) {
+    const gap =
+      28 +
+      (Math.max(...originals.map(({ roles }) => roles)) + 1) *
+        DIAGRAM_ROUTING.trackSpacing;
+    xs = [-cardWidth / 2 - gap - widths[0]!, 0, cardWidth / 2 + gap];
+  }
   let centerY = 0;
   if (composition.mode === "ligand-centered") {
     const focus = originals.find(
@@ -399,32 +444,12 @@ export function buildInteractionSceneWithRouting(
   });
   fragments.sort((a, b) => a.parentIndex - b.parentIndex);
   const parentBounds = unionRects(fragments.map((f) => f.box));
-  const railY = parentBounds.y + parentBounds.height + 100;
-  const sizes = visibleObservations.map((o) => {
-    const title = text(
-      `${interactionTypeLabel(o.interactionType)} · ${o.occurrenceIndex}`,
-      0,
-      0,
-    );
-    const labels = o.participants.map((m) =>
-      text(
-        `${roleLabel(m.role)} · ${m.atoms.length} ${m.atoms.length === 1 ? "atom" : "atoms"}`,
-        0,
-        0,
-        12,
-      ),
-    );
-    return {
-      title,
-      labels,
-      width: Math.max(
-        190,
-        title.box.width + 32,
-        ...labels.map((l) => l.box.width + 40),
-      ),
-      height: 44 + o.participants.length * 24,
-    };
-  });
+  const columnHeight =
+    sizes.reduce((sum, size) => sum + size.height, 0) +
+    Math.max(0, sizes.length - 1) * 36;
+  let railY = column
+    ? -columnHeight / 2
+    : parentBounds.y + parentBounds.height + 100;
   const totalWidth =
     sizes.reduce((s, v) => s + v.width, 0) + Math.max(0, sizes.length - 1) * 48;
   let railX = parentBounds.x + (parentBounds.width - totalWidth) / 2;
@@ -438,9 +463,9 @@ export function buildInteractionSceneWithRouting(
           p.occurrenceIndex === observation.occurrenceIndex,
       ),
       box = {
-        x: pin?.position.x ?? railX,
+        x: pin?.position.x ?? (column ? -cardWidth / 2 : railX),
         y: pin?.position.y ?? railY,
-        width: s.width,
+        width: column ? cardWidth : s.width,
         height: s.height,
       };
     observations.push({
@@ -482,7 +507,8 @@ export function buildInteractionSceneWithRouting(
           width: box.width - 8,
           height: 24,
         };
-      const start = { x: box.x + 12, y: row.y + 12 };
+      const right = member.atoms[0]!.parentIndex === rightParent;
+      const start = { x: box.x + (right ? box.width - 12 : 12), y: row.y + 12 };
       incidences.push({
         id: `${observation.id}:participant:${member.participantIndex}`,
         observationId: observation.id,
@@ -492,11 +518,17 @@ export function buildInteractionSceneWithRouting(
         visibleAtoms,
         anchor,
         row,
-        label: text(s.labels[j]!.text, box.x + 25, row.y + 5, 12),
+        label: text(
+          s.labels[j]!.text,
+          box.x + (right ? 16 : 25),
+          row.y + 5,
+          12,
+        ),
         route: [start, anchor],
       });
     });
     railX += s.width + 48;
+    if (column) railY += s.height + 36;
   });
   const groups: DiagramGroup[] = [];
   const groupY =
@@ -552,23 +584,36 @@ export function buildInteractionSceneWithRouting(
   });
   const ports = new Map<number, Point>();
   for (const parent of fragments) {
+    const right = parent.parentIndex === rightParent;
     const members = incidences
       .map((incidence, i) => ({ incidence, i }))
       .filter(({ i }) => destinations[i] === parent)
-      .sort(
-        (a, b) =>
-          a.incidence.anchor.x - b.incidence.anchor.x ||
-          a.incidence.anchor.y - b.incidence.anchor.y ||
-          a.i - b.i,
+      .sort((a, b) =>
+        useLanes
+          ? a.incidence.route[0]!.y - b.incidence.route[0]!.y
+          : a.incidence.anchor.x - b.incidence.anchor.x ||
+            a.incidence.anchor.y - b.incidence.anchor.y ||
+            a.i - b.i,
       );
     members.forEach(({ i }, rank) =>
-      ports.set(i, {
-        x:
-          parent.box.x +
-          14 +
-          ((rank + 1) * (parent.box.width - 28)) / (members.length + 1),
-        y: parent.box.y + parent.box.height,
-      }),
+      ports.set(
+        i,
+        useLanes
+          ? {
+              x: parent.box.x + (right ? 0 : parent.box.width),
+              y:
+                parent.box.y +
+                14 +
+                ((rank + 1) * (parent.box.height - 28)) / (members.length + 1),
+            }
+          : {
+              x:
+                parent.box.x +
+                14 +
+                ((rank + 1) * (parent.box.width - 28)) / (members.length + 1),
+              y: parent.box.y + parent.box.height,
+            },
+      ),
     );
   }
   // Summary ports terminate at the frame, never through the summary's text.
@@ -582,12 +627,22 @@ export function buildInteractionSceneWithRouting(
         (o) => o.id === incidence.observationId,
       )!,
       start = incidence.route[0]!,
-      exit = { x: observation.box.x - 14, y: start.y },
+      right = incidence.member.atoms[0]!.parentIndex === rightParent,
+      exit = {
+        x: observation.box.x + (right ? observation.box.width + 14 : -14),
+        y: start.y,
+      },
       port = ports.get(i);
-    const entry = port ? { x: port.x, y: port.y + 14 } : incidence.anchor;
+    const entry = port
+      ? useLanes
+        ? { x: port.x + (right ? -14 : 14), y: port.y }
+        : { x: port.x, y: port.y + 14 }
+      : incidence.anchor;
     return { start: exit, end: entry };
   });
-  const { routes, quality: routeQuality } = route(connections, obstacles);
+  const { routes, quality: routeQuality } = useLanes
+    ? routeSummaryLanes(connections)
+    : route(connections, obstacles);
   incidences.forEach((incidence, i) => {
     const port = ports.get(i);
     const parent = destinations[i];
@@ -686,7 +741,7 @@ export function buildInteractionSceneWithRouting(
     groups,
     header,
     bounds,
-    layout: "fixed-fragments-lanes@1",
+    layout: column ? "between-source-summaries@1" : "fixed-fragments-lanes@1",
     pins,
     presentation,
     filter,
