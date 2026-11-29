@@ -203,6 +203,15 @@ owns its Card/source/reading identity and navigation; no CCD atom-name or 3D map
 is inferred. The [BTS handoff](SABUESO_HANDOFF.md) receives this boundary in a
 retained-source example, including one current Qt profile.
 
+### Atom-map numbers
+
+An optional owner `atomMapNumber` follows the semantic atom into inspection.
+SVG metadata records the numbers by semantic atom ID, including in the
+molecular fragments of an interaction figure. The chemical label glyphs retain
+their supplied text. Selecting an atom with a repeated number still resolves
+its own semantic and display IDs.
+[RDKit import and verified export](RDKIT_PROVIDER.md#owner-atom-map-numbers)
+
 ## Molecular inspection and host events
 
 `view.describeSelection(pick)` applies the exact `inspectSelection` checks and

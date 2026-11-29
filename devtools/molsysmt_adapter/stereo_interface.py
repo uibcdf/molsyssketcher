@@ -27,7 +27,13 @@ def make_stereo_interface(controls, case_id="mol-v2000-unknown-alkene"):
         "original": {"format": "smiles", "data": "O", "source": water["source"]},
         "context": water["context"],
     }
-    if "radicals" in control:
+    if "atomMapNumbers" in control:
+        identifier, label, fragment_elements = (
+            "analytical-atom-mapped-contact",
+            "Atom-mapped amide precursor",
+            ["O", "C", "O", "C", "N"],
+        )
+    elif "radicals" in control:
         identifier, label, fragment_elements = (
             "analytical-isotope-radical-contact",
             "Isotope-labelled radical",

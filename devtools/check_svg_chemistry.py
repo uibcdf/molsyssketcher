@@ -69,6 +69,8 @@ def reconstruct_molecule(item):
         native = Chem.Atom(atom["element"])
         native.SetFormalCharge(atom["formalCharge"])
         native.SetIsotope(atom["isotope"] or 0)
+        if "atomMapNumber" in atom:
+            native.SetAtomMapNum(atom["atomMapNumber"], strict=False)
         if atom["id"] in radicals:
             native.SetNoImplicit(True)
             native.SetNumExplicitHs(atom["hydrogenCount"])
@@ -183,7 +185,9 @@ def reconstruct_molecule(item):
     # Python binding labels this function deprecated but still exposes it.
     Chem.DetectBondStereochemistry(native)
     Chem.AssignStereochemistry(native, cleanIt=True, force=True)
-    block = Chem.MolToMolBlock(native)
+    block = Chem.MolToMolBlock(
+        native, forceV3000=any(atom.GetAtomMapNum() > 999 for atom in native.GetAtoms())
+    )
     received = Chem.MolFromMolBlock(block, removeHs=False)
     assert received is not None
     assert all(

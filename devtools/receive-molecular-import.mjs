@@ -21,6 +21,7 @@ async function receive({ page, check, output }, send) {
     stereoInterface,
     tetrahedralInterface,
     radicalInterface,
+    atomMapInterface,
   } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
@@ -118,6 +119,88 @@ async function receive({ page, check, output }, send) {
     if (geometry.exceptionDetails)
       throw Error("Could not read live molecular SVG.");
     drawings.push(geometry.result.value);
+    if (item.atomMapNumbers) {
+      const expected = Object.entries(item.atomMapNumbers).map(
+        ([index, atomMapNumber]) => ({
+          atomId: `atom:${index}`,
+          atomMapNumber,
+        }),
+      );
+      const result = await page.evaluate((numbers) => {
+        const { view } = molecularImport;
+        const { scene } = view.state.accepted;
+        const inspected = numbers.every(({ atomId, atomMapNumber }) => {
+          view.setSelection(
+            { kind: "atom", semanticId: atomId },
+            scene.generation,
+          );
+          return (
+            view.state.selection?.semanticId === atomId &&
+            view.inspectSelection(view.state.selection)?.semantic
+              .atomMapNumber === atomMapNumber &&
+            view
+              .describeSelection(view.state.selection)
+              .includes(`atom map ${atomMapNumber}`)
+          );
+        });
+        const exports = Object.fromEntries(
+          ["original", "smiles", "mol"].map((format) => [
+            format,
+            view.exportChemical(format),
+          ]),
+        );
+        const snapshot = view.exportSnapshot();
+        const picker = document.querySelector("#open-view");
+        const data = new DataTransfer();
+        data.items.add(
+          new File([JSON.stringify(snapshot)], "mapped-molecule.json", {
+            type: "application/json",
+          }),
+        );
+        picker.files = data.files;
+        picker.dispatchEvent(new Event("change"));
+        return { inspected, exports, snapshot, generation: scene.generation };
+      }, expected);
+      check(`${item.id}/inspects_exact_semantic_atoms`, result.inspected);
+      await page.waitForFunction(
+        () =>
+          document.querySelector("#status").textContent ===
+          "Saved view opened.",
+      );
+      const reopened = await page.evaluate(() => {
+        const { view } = molecularImport;
+        const figure = view.exportFigureSvg();
+        const document = new DOMParser().parseFromString(
+          figure,
+          "image/svg+xml",
+        );
+        const metadata = [...document.querySelectorAll("metadata")].map(
+          (node) => JSON.parse(node.textContent),
+        );
+        return {
+          figure,
+          snapshot: view.exportSnapshot(),
+          generation: view.state.accepted.scene.generation,
+          figureNumbers: metadata.find((entry) => entry.atomMapNumbers)
+            ?.atomMapNumbers,
+        };
+      });
+      check(
+        `${item.id}/snapshot_and_figure`,
+        result.generation !== reopened.generation &&
+          JSON.stringify(result.snapshot) ===
+            JSON.stringify(reopened.snapshot) &&
+          JSON.stringify(reopened.figureNumbers) === JSON.stringify(expected),
+      );
+      writeFileSync(
+        join(output, `${item.id}.json`),
+        JSON.stringify({
+          exports: result.exports,
+          snapshot: result.snapshot,
+          figure: reopened.figure,
+        }) + "\n",
+      );
+    }
     if (item.radicals) {
       const expected = Object.entries(item.radicals).map(([index, count]) => ({
         atomId: `atom:${index}`,
@@ -221,12 +304,17 @@ async function receive({ page, check, output }, send) {
   check(
     "utf8_file_preserves_crlf_and_sdf_properties",
     await page.evaluate(
-      (original) =>
+      ({ original, generation }) =>
         molecularImport.view.exportChemical("original") === original.data &&
         document.querySelector("#source").textContent === original.data &&
         molecularImport.view.state.accepted.document.original.source
-          .generation === "2",
-      sdf.request.original,
+          .generation === generation,
+      {
+        original: sdf.request.original,
+        generation: String(
+          2 + controls.filter(({ atomMapNumbers }) => atomMapNumbers).length,
+        ),
+      },
     ),
   );
   check(
@@ -752,30 +840,74 @@ async function receive({ page, check, output }, send) {
       },
     );
   if (radicalInterface)
-    await receiveRadicalInterface(page, send, check, output, radicalInterface);
+    await receiveAnnotatedInterface(
+      page,
+      send,
+      check,
+      output,
+      radicalInterface,
+      {
+        name: "radical-interface",
+        glyph: "•",
+        description: "1 unpaired electron",
+      },
+    );
+  if (atomMapInterface) {
+    const control = controls.find(({ id }) => id === "smiles-atom-maps");
+    await receiveAnnotatedInterface(
+      page,
+      send,
+      check,
+      output,
+      atomMapInterface,
+      {
+        name: "atom-map-interface",
+        glyph: "O",
+        description: `atom map ${control.atomMapNumbers[0]}`,
+        atomMapNumbers: Object.entries(control.atomMapNumbers).map(
+          ([index, atomMapNumber]) => ({
+            atomId: `atom:${index}`,
+            atomMapNumber,
+          }),
+        ),
+      },
+    );
+  }
 }
 
-async function receiveRadicalInterface(page, send, check, output, input) {
-  const point = await page.evaluate(async (data) => {
-    const { createInteractionSvgView } = await import(
-      "./assets/share/molsyssketcher/dist/index.js"
-    );
-    const mount = document.createElement("div");
-    mount.style.height = "360px";
-    document.body.append(mount);
-    const view = createInteractionSvgView(mount, {
-      instanceId: "radical-interface",
-    });
-    window.radicalReceiving = { view, mount };
-    if ((await view.replace(data)).status !== "accepted")
-      throw Error("Radical interface preparation failed.");
-    mount.scrollIntoView({ block: "center" });
-    const radical = [...mount.querySelectorAll('[data-atom-id="atom:0"]')].find(
-      (node) => node.textContent === "•",
-    );
-    const { x, y, width, height } = radical.getBoundingClientRect();
-    return { x: x + width / 2, y: y + height / 2 };
-  }, input);
+async function receiveAnnotatedInterface(
+  page,
+  send,
+  check,
+  output,
+  input,
+  profile,
+) {
+  const point = await page.evaluate(
+    async ({ data, name, glyph }) => {
+      const { createInteractionSvgView } = await import(
+        "./assets/share/molsyssketcher/dist/index.js"
+      );
+      const mount = document.createElement("div");
+      mount.style.height = "360px";
+      document.body.append(mount);
+      const view = createInteractionSvgView(mount, {
+        instanceId: name,
+      });
+      window.annotatedReceiving = { view, mount };
+      if ((await view.replace(data)).status !== "accepted")
+        throw Error(`${name} preparation failed.`);
+      mount.scrollIntoView({ block: "center" });
+      const label = [
+        ...mount.querySelectorAll(
+          'svg[data-parent-index="0"] [data-atom-id="atom:0"]',
+        ),
+      ].find((node) => node.textContent === glyph);
+      const { x, y, width, height } = label.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    },
+    { data: input, name: profile.name, glyph: profile.glyph },
+  );
   for (const type of ["mousePressed", "mouseReleased"])
     await send("Input.dispatchMouseEvent", {
       ...point,
@@ -784,8 +916,8 @@ async function receiveRadicalInterface(page, send, check, output, input) {
       buttons: type === "mousePressed" ? 1 : 0,
       clickCount: 1,
     });
-  const result = await page.evaluate(async () => {
-    const { view, mount } = radicalReceiving;
+  const result = await page.evaluate(async (expected) => {
+    const { view, mount } = annotatedReceiving;
     const pick = view.state.selection;
     const description = mount.querySelector(
       "desc[data-selection-target]",
@@ -799,24 +931,45 @@ async function receiveRadicalInterface(page, send, check, output, input) {
         pick.parentIndex === 0 &&
         pick.molecular.kind === "atom" &&
         pick.molecular.semanticId === "atom:0" &&
-        description?.includes("1 unpaired electron"),
+        description?.includes(expected),
       reopened:
         accepted.status === "accepted" &&
         JSON.stringify(snapshot) === JSON.stringify(view.exportSnapshot()),
       snapshot,
       figure,
     };
-  });
-  check("radical_interface_trusted_pick_reports_exact_atom", result.selected);
-  check("radical_interface_restores_source_and_routes", result.reopened);
+  }, profile.description);
+  const name = profile.name.replaceAll("-", "_");
+  check(`${name}_trusted_pick_reports_exact_atom`, result.selected);
+  check(`${name}_restores_source_and_routes`, result.reopened);
+  if (profile.atomMapNumbers)
+    check(
+      `${name}_figure_preserves_exact_atom_maps`,
+      await page.evaluate(
+        ({ figure, expected }) => {
+          const document = new DOMParser().parseFromString(
+            figure,
+            "image/svg+xml",
+          );
+          const fragment = document.querySelector(
+            'svg[data-parent-index="0"] > metadata',
+          );
+          return (
+            JSON.stringify(JSON.parse(fragment.textContent).atomMapNumbers) ===
+            JSON.stringify(expected)
+          );
+        },
+        { figure: result.figure, expected: profile.atomMapNumbers },
+      ),
+    );
   writeFileSync(
-    join(output, "radical-interface.json"),
+    join(output, `${profile.name}.json`),
     JSON.stringify({ snapshot: result.snapshot, figure: result.figure }) + "\n",
   );
   await page.evaluate(() => {
-    radicalReceiving.view.dispose();
-    radicalReceiving.mount.remove();
-    delete window.radicalReceiving;
+    annotatedReceiving.view.dispose();
+    annotatedReceiving.mount.remove();
+    delete window.annotatedReceiving;
   });
 }
 

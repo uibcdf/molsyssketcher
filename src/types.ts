@@ -28,6 +28,8 @@ export interface SemanticAtom {
   readonly isotope: number | null;
   readonly formalCharge: number;
   readonly hydrogenCount: number | null;
+  /** Positive atom-map number declared by the preparation owner. It can repeat. */
+  readonly atomMapNumber?: number;
   /** Explicit owner-supplied count of unpaired electrons for a radical atom. */
   readonly radicalElectrons?: 1 | 2;
 }

@@ -37,7 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Continue local P2.2 and I2.3/I2.5 | The mapped ionic 1BRS terminal lines now clear their two observed bond contacts. Use the wider chemical corpus for another traced conflict or the two historical summary windows for external congestion. Preserve exact native maps and fixed chemical geometry. Include both hosts and report any unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
+| Continue local P2.2 and I2.3/I2.5 | Owner atom-map numbers now have a bounded import and export profile. The mapped ionic 1BRS terminal lines clear their two observed bond contacts. Continue with another traced conflict or the two historical summary windows for external congestion. Preserve exact native maps and fixed chemical geometry. Include both hosts and report any unresolved layouts. [RDKit atom maps](RDKIT_PROVIDER.md#owner-atom-map-numbers) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). The virtual X11 Orca trial received document audio and left spoken selection status unverified. Continue on a host where Chromium and the reader can run together with a stable compositor. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
@@ -316,6 +316,20 @@ joint workspace opening preserves both panes. Standalone Open retains the
 owner records opaquely. P1.5 is complete for these admitted boundaries.
 [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
 [Run receipt](evidence/owner_references_20261128.json)
+
+## Owner atom-map numbers — 2026-11-28
+
+An RDKit source with atom-map number 1234 previously lost its last digit
+in V2000 export and failed preparation. The adapter uses V3000 when a map
+exceeds 999, checks exact atom correspondence and verifies native export
+readback. Chromium and Sabueso Qt receive four source controls covering the
+999 boundary, repeated numbers and unmapped atoms. Both hosts inspect the
+declared numbers, reopen the saved molecular files and retain the numbers in
+standalone and nested SVG metadata. The analytical interaction retains its
+exact source and sealed MolSysMT distance. Broader chemistry and independent
+scientific review remain P2.2 work.
+[Forgejo #54](https://git.uibcdf.org/MolI/molsyssketcher/issues/54) ·
+[Run receipt](evidence/owner_atom_maps_20261128.json)
 
 ## Mapped radical atoms and dense routing trial — 2026-11-28
 

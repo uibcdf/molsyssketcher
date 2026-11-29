@@ -308,6 +308,58 @@ def _stereo_interface(directory, inputs):
         print(
             "radical-interface.json: exact atom mark, source and sealed geometrical distance verified."
         )
+    if "atomMapInterface" in inputs:
+        _atom_map_exports(directory, inputs, Chem)
+
+
+def _atom_map_exports(directory, inputs, Chem):
+    def figure_maps(svg):
+        metadata = [
+            json.loads(node.text) for node in ElementTree.fromstring(svg).iter(f"{SVG}metadata")
+        ]
+        (mapped,) = [item for item in metadata if "atomMapNumbers" in item]
+        return mapped, metadata
+
+    for control in inputs["controls"]:
+        if "atomMapNumbers" not in control:
+            continue
+        received = _read(directory / f"{control['id']}.json")
+        original = control["request"]["original"]
+        assert received["exports"]["original"] == original["data"]
+        assert received["snapshot"]["document"]["original"] == original
+        expected = {int(index): value for index, value in control["atomMapNumbers"].items()}
+        mol = Chem.MolFromMolBlock(received["exports"]["mol"], removeHs=False, strictParsing=True)
+        assert {
+            a.GetIdx(): a.GetAtomMapNum() for a in mol.GetAtoms() if a.GetAtomMapNum()
+        } == expected
+        smiles = Chem.MolFromSmiles(received["exports"]["smiles"])
+        for molecule in (mol, smiles):
+            assert Chem.MolToSmiles(molecule, isomericSmiles=True) == control["referenceSmiles"]
+        expected_metadata = [
+            {"atomId": f"atom:{index}", "atomMapNumber": number}
+            for index, number in expected.items()
+        ]
+        figure, _ = figure_maps(received["figure"])
+        assert figure["atomMapNumbers"] == expected_metadata
+        assert figure["source"] == original["source"]
+        print(
+            f"{control['id']}: exact source, owner exports and atom-map figure metadata verified."
+        )
+
+    original = inputs["atomMapInterface"]
+    received = _read(directory / "atom-map-interface.json")
+    assert received["snapshot"]["document"] == original
+    _page(received["snapshot"], original)
+    marker, metadata = figure_maps(received["figure"])
+    molecule = original["parents"][0]["molecule"]
+    assert marker["atomMapNumbers"] == [
+        {"atomId": atom["id"], "atomMapNumber": atom["atomMapNumber"]}
+        for atom in molecule["atoms"]
+        if "atomMapNumber" in atom
+    ]
+    assert marker["source"] == molecule["original"]["source"]
+    _page(next(item for item in metadata if "inspection" in item), original)
+    print("atom-map-interface.json: exact nested atom maps, source and sealed distance verified.")
 
 
 def _topology(directory, inputs):

@@ -133,6 +133,8 @@ def _admit_molecule(molecule, Chem):
             raise UnsupportedFeatureError(reason="queries or dummy atoms")
         if atom.GetNumRadicalElectrons() > 2:
             raise UnsupportedFeatureError(reason="more than two unpaired electrons on an atom")
+        if atom.GetAtomMapNum() < 0:
+            raise UnsupportedFeatureError(reason="a negative atom-map number")
         if atom.GetChiralTag() not in (
             Chem.ChiralType.CHI_UNSPECIFIED,
             Chem.ChiralType.CHI_TETRAHEDRAL_CW,
@@ -312,6 +314,12 @@ def _prepare(request, original, *, include_svg):
         for semantic, display in atom_map.items()
     ):
         raise PreparationError(stage="radical electron correspondence")
+    atom_map_numbers = [atom.GetAtomMapNum() for atom in verification_copy.GetAtoms()]
+    if any(
+        atom_map_numbers[display] != interpreted.GetAtomWithIdx(semantic).GetAtomMapNum()
+        for semantic, display in atom_map.items()
+    ):
+        raise PreparationError(stage="atom-map number correspondence")
     mapped_double = {bond_map[index] for index in unknown_double}
     mapped_single = {
         bond_map[index]: tuple(sorted(atom_map[center] for center in centers))
@@ -334,6 +342,7 @@ def _prepare(request, original, *, include_svg):
             "isotope": atom.GetIsotope() or None,
             "formalCharge": atom.GetFormalCharge(),
             "hydrogenCount": atom.GetTotalNumHs(includeNeighbors=False),
+            **({"atomMapNumber": atom.GetAtomMapNum()} if atom.GetAtomMapNum() else {}),
             **(
                 {"radicalElectrons": atom.GetNumRadicalElectrons()}
                 if atom.GetNumRadicalElectrons()
@@ -425,9 +434,13 @@ def _prepare(request, original, *, include_svg):
             )
         depiction_bonds.append(entry)
 
+    # V2000 reserves three columns for an atom-map number.
+    mol_options = {"kekulize": True}
+    if any(number > 999 for number in atom_map_numbers):
+        mol_options["forceV3000"] = True
     references = {
         "isomericSmiles": None if unknown_double or unknown_single else canonical,
-        "molBlock": Chem.MolToMolBlock(verification_copy, kekulize=True),
+        "molBlock": Chem.MolToMolBlock(verification_copy, **mol_options),
     }
     if include_svg:
         drawer = rdMolDraw2D.MolDraw2DSVG(400, 300)
@@ -438,10 +451,16 @@ def _prepare(request, original, *, include_svg):
     else:
         with rdBase.BlockLogs():
             exported = Chem.MolFromMolBlock(references["molBlock"], **BLOCK_OPTIONS)
+            if any(atom_map_numbers) and references["isomericSmiles"] is not None:
+                reread, _ = _read_molecule("smiles", canonical, Chem)
+                if reread is None or Chem.MolToSmiles(reread, isomericSmiles=True) != canonical:
+                    raise PreparationError(stage="owner SMILES export of atom-map numbers")
         if exported is None or Chem.MolToSmiles(exported, isomericSmiles=True) != canonical:
             raise PreparationError(stage="owner MOL export verification")
         if [atom.GetNumRadicalElectrons() for atom in exported.GetAtoms()] != radicals:
             raise PreparationError(stage="owner MOL export of radical electron counts")
+        if [atom.GetAtomMapNum() for atom in exported.GetAtoms()] != atom_map_numbers:
+            raise PreparationError(stage="owner MOL export of atom-map numbers")
 
         # The writer can change bond traversal. The atom axis binds each unknown declaration.
         exported_double, exported_single = _received_unknown_stereo(
@@ -476,7 +495,7 @@ def _prepare(request, original, *, include_svg):
                 "preparation": dict(DRAWING_OPTIONS),
                 "drawingCoordinates": "nonphysical",
                 "verification": "sanitized-owned-drawing-copy",
-                "molBlockExport": {"basis": "sanitized-owned-drawing-copy", "kekulize": True},
+                "molBlockExport": {"basis": "sanitized-owned-drawing-copy", **mol_options},
                 "maxAtoms": MAX_ATOMS,
             },
         },

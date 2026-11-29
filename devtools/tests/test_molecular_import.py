@@ -58,6 +58,20 @@ def test_native_source_and_owner_exports(controls, case_id):
         for atom in document["atoms"]
         if "radicalElectrons" in atom
     } == radicals
+    atom_map_numbers = item.get("atomMapNumbers", {})
+    assert {
+        atom["providerIndex"]: atom["atomMapNumber"]
+        for atom in document["atoms"]
+        if "atomMapNumber" in atom
+    } == atom_map_numbers
+    assert {
+        atom.GetIdx(): atom.GetAtomMapNum() for atom in exported.GetAtoms() if atom.GetAtomMapNum()
+    } == atom_map_numbers
+    if atom_map_numbers:
+        reread_smiles = Chem.MolFromSmiles(exports["smiles"])
+        assert Chem.MolToSmiles(reread_smiles, isomericSmiles=True) == item["referenceSmiles"]
+        expected_version = "V3000" if max(atom_map_numbers.values()) > 999 else "V2000"
+        assert exports["mol"].splitlines()[3].endswith(expected_version)
     assert {
         atom.GetIdx(): atom.GetNumRadicalElectrons()
         for atom in exported.GetAtoms()

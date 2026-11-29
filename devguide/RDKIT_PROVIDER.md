@@ -179,6 +179,30 @@ The treatment of open covalent continuations remains detailed in the
 [1BRS profile](REAL_INTERFACE_PROFILE.md#covalent-continuations-in-the-public-module).
 [Forgejo #50](https://git.uibcdf.org/MolI/molsyssketcher/issues/50)
 
+### Owner atom-map numbers
+
+`SemanticAtom.atomMapNumber` carries the positive number read by the owner.
+Unmapped atoms omit it. Each number follows its semantic atom through the
+verified drawing correspondence, and multiple atoms may carry the same
+number. Semantic IDs and provider indices still identify selection targets.
+Both views include the exact number in atom inspection. Molecular SVG metadata
+records `atomMapNumbers` as `{atomId, atomMapNumber}` rows, including inside
+complete interaction figures.
+
+V2000 has three columns for the number. A map above 999 selects the native
+V3000 writer option, recorded in `provider.options.molBlockExport`. The adapter
+compares the ordered map values after native MOL readback and checks that any
+available mapped SMILES export reopens with the same isomeric graph.
+
+The bounded controls cover an unmapped atom, repeated numbers on distinct
+atoms, the 999 boundary and maps from 1000 to 2048 in SMILES, V2000 and V3000
+MOL, and single-record SDF. The `--stereo-interface` selector also stages an
+analytical MolSysMT contact with the mapped atom. Run the import receiver in
+each host and use `python -m devtools.check_owner_exports stereo-interface
+CONTROLS EVIDENCE` to read back each host's chemical exports, figure metadata
+and sealed interaction quantity.
+[Forgejo #54](https://git.uibcdf.org/MolI/molsyssketcher/issues/54)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |

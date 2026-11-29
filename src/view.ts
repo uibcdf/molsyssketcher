@@ -422,6 +422,7 @@ export class MolecularSvgView {
     if (atom.formalCharge) label += `, formal charge ${atom.formalCharge}`;
     if (atom.radicalElectrons)
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
+    if (atom.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
     if (atom.hydrogenCount !== null)
       label += `, ${atom.hydrogenCount} attached hydrogens`;
     if (info.measurement) {

@@ -90,6 +90,24 @@ test("rejects broken identities, mappings and bond correspondence", () => {
   refuses(input);
 });
 
+test("preserves repeated owner atom-map numbers on distinct atoms", () => {
+  const input = molecule();
+  input.atoms[0].atomMapNumber = 1234;
+  input.atoms[1].atomMapNumber = 1234;
+  const accepted = prepareSuppliedMolecule(input);
+  assert.deepEqual(
+    accepted.atoms.map(({ id, atomMapNumber }) => [id, atomMapNumber]),
+    [
+      ["oxygen", 1234],
+      ["carbon", 1234],
+    ],
+  );
+  for (const invalid of [0, -1, 1.5, "1234", Number.MAX_SAFE_INTEGER + 1]) {
+    input.atoms[0].atomMapNumber = invalid;
+    refuses(input);
+  }
+});
+
 test("preserves explicit wedge origin across endpoint order and rejects missing direction", () => {
   const input = molecule();
   input.depiction.bonds[0].style = "solid-wedge";

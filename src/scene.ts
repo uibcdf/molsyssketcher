@@ -44,6 +44,7 @@ export interface SceneAtom {
   readonly displayId: string;
   readonly position: Point;
   readonly radicalElectrons?: 1 | 2;
+  readonly atomMapNumber?: number;
 }
 export interface SceneGlyph {
   readonly semanticId: string;
@@ -477,12 +478,13 @@ export function buildMolecularScene(
   );
   const semanticAtoms = new Map(document.atoms.map((a) => [a.id, a]));
   const atoms = display.map((a) => {
-    const radicalElectrons = semanticAtoms.get(a.atomId)!.radicalElectrons;
+    const { radicalElectrons, atomMapNumber } = semanticAtoms.get(a.atomId)!;
     return {
       semanticId: a.atomId,
       displayId: a.id,
       position: points.get(a.id)!,
       ...(radicalElectrons && { radicalElectrons }),
+      ...(atomMapNumber && { atomMapNumber }),
     };
   });
   const labelDirections = new Map(

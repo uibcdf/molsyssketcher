@@ -413,7 +413,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
           "formalCharge",
           "hydrogenCount",
         ],
-        ["radicalElectrons"],
+        ["radicalElectrons", "atomMapNumber"],
         path,
       );
       const id = string(atom.id, `${path}.id`);
@@ -428,6 +428,8 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       if (atom.isotope !== null) integer(atom.isotope, `${path}.isotope`, 1);
       if (atom.hydrogenCount !== null)
         integer(atom.hydrogenCount, `${path}.hydrogenCount`, 0);
+      if (Object.hasOwn(atom, "atomMapNumber"))
+        integer(atom.atomMapNumber, `${path}.atomMapNumber`, 1);
       if (Object.hasOwn(atom, "radicalElectrons")) {
         if (atom.radicalElectrons !== 1 && atom.radicalElectrons !== 2)
           fail(

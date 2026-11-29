@@ -307,6 +307,9 @@ export function renderMolecularSvg(
   );
   if (radicalAtoms.length)
     description.textContent += ` ${RADICAL_ELECTRONS_LEGEND}`;
+  const atomMapNumbers = scene.atoms.flatMap(({ semanticId, atomMapNumber }) =>
+    atomMapNumber ? [{ atomId: semanticId, atomMapNumber }] : [],
+  );
   const metadata = create("metadata");
   metadata.textContent = JSON.stringify({
     schemaVersion: 1,
@@ -326,6 +329,7 @@ export function renderMolecularSvg(
       unknownTetrahedralStereoBonds,
     }),
     ...(radicalAtoms.length && { radicalAtoms }),
+    ...(atomMapNumbers.length && { atomMapNumbers }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
     theme: scene.theme,

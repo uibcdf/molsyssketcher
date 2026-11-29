@@ -52,10 +52,12 @@ export function describeInteractionTarget(
         return `${parent(pick.parentIndex)}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
       return label;
     }
-    const radical = fragment?.scene?.atoms.find(
+    const atom = fragment?.scene?.atoms.find(
       (atom) => atom.semanticId === pick.molecular.semanticId,
-    )?.radicalElectrons;
-    if (radical) label += `, ${describeRadicalElectrons(radical)}`;
+    );
+    if (atom?.radicalElectrons)
+      label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
+    if (atom?.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])
       if (cut.atomId === pick.molecular.semanticId)
