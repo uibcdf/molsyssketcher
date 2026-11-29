@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "scope": "Native-window Orca comparison through Xvfb, Matchbox and trusted XTest input, without Playwright or computed accessibility queries.",
+  "sourceBase": "0b81d8aae61a125ca5cb7606cebf574ae9a096c8",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "stagedManifestSha256": "27acac2adc462cfcd970cd61ade40bfb8fa521c653df0a5ca27af8d33930c7fc",
+  "ownerAndAnalyticalFixtureSha256": "6873a061903ac73779732a4d8abe39d2544b5001608e7e2c0a9d26a5c7b0a5ff",
+  "platform": {
+    "os": "Ubuntu 26.04.1 LTS amd64",
+    "windowManager": "Matchbox 1.2.3-1",
+    "windowManagerPackageChecksumsSha256": "42ab056c25631e84789608ed51f33177aaea3a252c120ca440406cde970482b6",
+    "chromium": "158.0.8127.36",
+    "orca": "50.3-0ubuntu0.1",
+    "speechDispatcher": "0.12.1-2ubuntu1",
+    "espeakNg": "1.52.0+dfsg-5build1",
+    "firefoxEsr": "153.7.0esr",
+    "firefoxArchiveSha512": "742a3dbc5488ab50040efe6b0798aa5fbc3d22c1d0d1c142718f05dcc602aed7649d87e2159c65f44db4d26795ba3fac60c1dc22f97a5b593ab72c55583f30c3",
+    "firefoxArchiveVerified": true
+  },
+  "runs": {
+    "chromiumNativePaint": {
+      "eventSha256": "3c91ddb838322c6b298520c009aa2910e441bda3329d3874d026c816e411e13f",
+      "firstFrame": [
+        1280,
+        900
+      ],
+      "status": {},
+      "speechPcmBytes": 63322,
+      "speechPcmSha256": "50efefec3d0b11c8d549087f628f98480b1064687aaeda39796d21bbdba11933",
+      "tasksBeforeOrca": 128,
+      "tasksPeak": 128,
+      "pidsMaxEvents": 8,
+      "exitStatus": 1,
+      "result": "The actual document painted and the reader process could not be started at the task ceiling."
+    },
+    "chromiumNativeInput": {
+      "eventSha256": "674d0a8c039fc73f2a7ff91faf4c85a03bab593556eeed519e0a2491a2a1ddb8",
+      "firstFrame": [
+        1280,
+        900
+      ],
+      "status": {
+        "plain": "Native live region confirmed.",
+        "molecular": "Selected atom 297, C, 0 attached hydrogens. Open covalent link from atom 297 to ASN A41 N \u00b7 single \u00b7 inferred \u00b7 source bond 305"
+      },
+      "speechPcmBytes": 926596,
+      "speechPcmSha256": "02593cd22cbd7f99a00630c87786df433e083750defaae3ee3f907780ad5785d",
+      "utteranceSha256": "b8c1609d9737937c001992fc81996d13887f0b55a38a160b737da61258208f7c",
+      "tasksBeforeOrca": 113,
+      "tasksPeak": 128,
+      "pidsMaxEvents": 7,
+      "loopbackAssetsReceived": 43,
+      "trustedClickRecorded": true,
+      "speechSamples": [
+        "MolSysSketcher spoken inspector controls",
+        "Finished loading MolSysSketcher spoken inspector controls."
+      ],
+      "spokenScientificUpdateReceived": false,
+      "spokenPlainAriaUpdateReceived": false,
+      "exitStatus": 1,
+      "result": "Both native status updates arrived. The attempt stopped while seeking the different atom 295 target."
+    },
+    "chromiumSingleProcess": {
+      "eventSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "firstFrame": null,
+      "status": {},
+      "speechPcmBytes": 63322,
+      "speechPcmSha256": "50efefec3d0b11c8d549087f628f98480b1064687aaeda39796d21bbdba11933",
+      "utteranceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "tasksPeak": 96,
+      "pidsMaxEvents": 0,
+      "loopbackAssetsReceived": 1,
+      "exitStatus": 1,
+      "result": "The reduced profile received the initial HTML and failed to mount the document."
+    },
+    "chromiumCompactUtilities": {
+      "eventSha256": "d5a5c6b021e4964185faf47434e1b2a6aa91b103b1e38869c409f7d91ab440b0",
+      "firstFrame": [
+        1280,
+        844
+      ],
+      "status": {},
+      "speechPcmBytes": 114414,
+      "speechPcmSha256": "97532d95f8f3c7227f37466606ceab8cf108321068c910ef8871b89e28cd2a49",
+      "utteranceSha256": "4f8d6495071a18866791c22e85971b25229f3a64edca5f23bb7299c6bc1f1635",
+      "tasksBeforeOrca": 115,
+      "tasksPeak": 128,
+      "pidsMaxEvents": 9,
+      "loopbackAssetsReceived": 43,
+      "exitStatus": 1,
+      "result": "The page painted. Orca did not reach the announced web document before admission ended."
+    },
+    "firefoxEsrControl": {
+      "eventSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "firstFrame": null,
+      "status": {},
+      "speechPcmBytes": 63322,
+      "speechPcmSha256": "50efefec3d0b11c8d549087f628f98480b1064687aaeda39796d21bbdba11933",
+      "utteranceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "tasksPeak": 128,
+      "pidsMaxEvents": 23,
+      "loopbackAssetsReceived": 0,
+      "exitStatus": 1,
+      "result": "The browser could not spawn the accessibility daemon or load the control at the task ceiling."
+    }
+  },
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "tasksMax": 128,
+    "runtimeMaxSecondsPerDesktop": 100,
+    "chromiumCpuQuotaPercent": 100,
+    "firefoxCpuQuotaPercent": 200,
+    "scope": "One short native desktop at a time. Local browser profiles, sound sockets and D-Bus configuration were isolated."
+  }
+}

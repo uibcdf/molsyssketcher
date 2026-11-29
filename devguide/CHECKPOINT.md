@@ -258,6 +258,11 @@ native Chromium and Qt selectors finished in separate sessions. P5.1 remains
 partial.
 [Accessibility evidence](TESTS_AND_VALIDATION.md#orca-receiving-on-the-development-host)
 
+A native-window comparison under Matchbox painted both views and received a
+trusted atom selection without Playwright. Chromium and the Firefox ESR
+control reached the same task ceiling. Spoken selection receiving remains
+open. [Native desktop comparison](TESTS_AND_VALIDATION.md#native-desktop-comparison-without-playwright)
+
 ## Parent-terminal routes on the mapped 1BRS ionic figure — 2026-11-28
 
 Chromium and Sabueso Qt receive one short detour per ionic role. Independent

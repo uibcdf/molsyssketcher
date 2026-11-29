@@ -147,6 +147,19 @@ receiving. [Orca modes](https://help.gnome.org/orca/commands_reading.html) ·
 [Trial and regression receipt](evidence/orca_inspectors_20261128.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+#### Native desktop comparison without Playwright
+
+A separate Xvfb and Matchbox desktop served the same public build through
+loopback and used XTest pointer input. A native Chromium window painted both
+views and accepted trusted clicks on the plain ARIA control and the molecular
+inspector. The latter published the selected atom 297 and its exact source
+continuation to ASN A41 N. Orca spoke the window and document. The live-region
+announcements remained unverified. The browser hit the thread limit during
+the same trial. The reduced single-process Chromium profiles stayed below
+that limit and ended before mounting the view. Firefox ESR 153.7.0 reached
+the limit before loading the control. The results support another desktop
+configuration for spoken receiving. [Native desktop receipt](evidence/orca_native_desktop_20261128.json)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser
