@@ -929,6 +929,43 @@ input-to-commit and input-to-first-changed-capture separately.
 [Run receipt](evidence/figures_and_1iep_frames_20261126.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Captured replacement frames for the 1BRS observation column
+
+Stage the same two eight-observation 1BRS windows separately with
+`--native-interface CORPUS --interface-layout rail` and
+`--native-interface CORPUS --interface-layout column`. Both variants reopen
+schema-3 snapshots and use identical built assets. Their staged input files
+differ only in the selected presentation. Each frame receiver uses
+`--scenario interaction --operations replace --samples 12 --dense-profile
+control --fresh-layout`. Per host the launch order is rail, column, column,
+rail. All 96 timed captures receive the complete 24-role target, the exact
+native page and the actual painted paths.
+
+| Development host and layout | Median to DOM commit | Median to changed capture | p95 to changed capture |
+| --- | ---: | ---: | ---: |
+| Chromium, horizontal rail | 24.05 ms | 43.70 ms | 72.85 ms |
+| Chromium, observation column | 16.30 ms | 30.95 ms | 253.44 ms |
+| Sabueso Qt, horizontal rail | 44.50 ms | 71.37 ms | 85.19 ms |
+| Sabueso Qt, observation column | 26.05 ms | 56.35 ms | 83.40 ms |
+
+Chromium's two column captures above 250 ms occur in separate launches. The
+first reaches DOM commit in 44.50 ms and the second in 54.60 ms. The slowest
+rail capture takes 312.61 ms. The captured-frame interval includes compositor
+and scheduling time. These samples establish neither a tail improvement in
+Chromium nor an accepted performance budget.
+
+The exact page envelopes retain all 3,159 source atom indices, eight displayed
+observations and 24 native roles per layout. Compact serialized page sizes are
+41,664 and 41,714 bytes, including the original sealed quantity text. The
+`--scenario combined --lifecycle` receiver completes 24 replacement and disposal
+cycles per layout and host, with 96 cycles in total. Document, DOM node and
+listener counts return to their initial post-collection values in each session.
+The post-collection JavaScript heap ends 274 to 297 KiB above the first sample.
+The host reports no connected DRM outputs. Physical-display qualification
+remains open.
+[Matched frames and lifecycle receipts](evidence/summary_column_frames_20261128.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### General checks
 
 Documentation-only changes need applicable link/status/whitespace checks.

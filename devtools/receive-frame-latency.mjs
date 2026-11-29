@@ -25,7 +25,14 @@ const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
 const samplingIntervalUs = 1000;
 
-function stage(site, interfaceFile, ligandFile, aromaticFile, ionicFile) {
+function stage(
+  site,
+  interfaceFile,
+  ligandFile,
+  aromaticFile,
+  ionicFile,
+  layout,
+) {
   const bts = readJson("examples/data/bts-prepared.json");
   const molecular = readJson("tests/data/rdkit-prepared.json").cases[0];
   const real = readJson("tests/data/real-interface.json").cases[0];
@@ -140,8 +147,13 @@ function stage(site, interfaceFile, ligandFile, aromaticFile, ionicFile) {
       initial: interactionInitial,
       next,
       profile,
+      ...(layout && { layout }),
     },
   };
+  assert.ok(
+    !layout || profile === "native-1brs-dense",
+    "The matched layouts use the two native 1BRS windows",
+  );
   stageExample(site, {
     kind,
     files: {
@@ -220,6 +232,9 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   } = plan;
   const interactionProfile = await page.evaluate(
     () => frameLatency.interactionProfile ?? "synthetic",
+  );
+  const interactionLayout = await page.evaluate(
+    () => frameLatency.interactionLayout,
   );
   assert.ok(
     [
@@ -315,6 +330,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
                 receivedPathsSha256: await receiveReplacementPaths(
                   page,
                   interactionProfile,
+                  interactionLayout,
                 ),
               }),
               ...(profiling && {
@@ -341,6 +357,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           warmups,
           measured,
           interactionProfile,
+          ...(interactionLayout && { interactionLayout }),
           layoutLifetime: freshLayout
             ? "fresh-view-per-trial"
             : "retained-view",
@@ -370,10 +387,22 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   }
 }
 
-async function receiveReplacementPaths(page, profile) {
+async function receiveReplacementPaths(page, profile, layout) {
   const result = await page.evaluate(() =>
     frameLatency.inspectDenseReplacement(),
   );
+  if (layout) {
+    assert.equal(
+      result.layout,
+      layout === "column"
+        ? "between-source-summaries@1"
+        : "fixed-fragments-lanes@1",
+    );
+    if (layout === "column") {
+      assert.equal(result.routeQuality.received.crossings, 0);
+      assert.equal(result.routeQuality.received.sharedLength, 0);
+    }
+  }
   if (profile === "native-1brs") {
     assert.deepEqual(result.occurrences, [4, 5, 6, 7]);
     assert.equal(result.incidences.length, 12);
@@ -432,6 +461,7 @@ const { positionals, values } = parseArgs({
     "classified-ligand": { type: "string" },
     "aromatic-ligand": { type: "string" },
     "ionic-reference": { type: "string" },
+    "interface-layout": { type: "string" },
     lifecycle: { type: "boolean" },
   },
 });
@@ -442,6 +472,12 @@ const nativeInputs = [
   values["aromatic-ligand"],
   values["ionic-reference"],
 ];
+const interfaceLayout = values["interface-layout"];
+assert.ok(
+  interfaceLayout === undefined ||
+    (mode === "stage" && ["rail", "column"].includes(interfaceLayout)),
+  "Stage the matched layout with --interface-layout rail or column",
+);
 assert.ok(
   !nativeInputs.some(Boolean) || mode === "stage",
   "Stage the native input first",
@@ -497,7 +533,7 @@ const receive = (transport) =>
     ? receiveLifecycle({ ...transport, scenario: only })
     : receiveFrames({ ...transport, plan });
 if (mode === "stage" && site) {
-  stage(site, ...nativeInputs);
+  stage(site, ...nativeInputs, interfaceLayout);
 } else if (mode === "chromium") {
   await receiveBrowserExample({
     site,
@@ -549,6 +585,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
   );
 }

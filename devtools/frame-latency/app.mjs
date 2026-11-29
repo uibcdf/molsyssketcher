@@ -39,9 +39,39 @@ function mountScenario(scenario) {
 }
 
 async function replace(entry, phase) {
-  const result = await entry.view.replace(inputs[entry.kind][phase]);
+  const document = inputs[entry.kind][phase];
+  const layout = entry.kind === "interaction" && inputs.interaction.layout;
+  const result = await entry.view.replace(
+    layout
+      ? {
+          schemaVersion: 3,
+          kind: "interaction-diagram-snapshot",
+          coordinateSystem: "nonphysical-drawing-units",
+          routingAlgorithm: "rectilinear-congestion@2",
+          document,
+          pins: [],
+          presentation: {
+            collapsedParents: [],
+            ...(layout === "column" && {
+              observationLayout: "between-source-summaries",
+            }),
+          },
+          filter: { occurrenceIndices: null },
+        }
+      : document,
+  );
   if (result.status !== "accepted")
     throw Error(`${entry.kind} refused ${phase}`);
+  if (
+    layout &&
+    result.accepted.scene.layout !==
+      (layout === "column"
+        ? "between-source-summaries@1"
+        : "fixed-fragments-lanes@1")
+  )
+    throw Error(
+      "The accepted interaction layout differs from the staged profile",
+    );
   return result.accepted.scene.generation;
 }
 
@@ -76,6 +106,7 @@ const actions = {
 window.frameLatency = {
   completion: null,
   interactionProfile: inputs.interaction.profile,
+  interactionLayout: inputs.interaction.layout ?? null,
   async arm({ scenario, operation, sequence, freshLayout }) {
     armed = undefined;
     this.completion = null;
@@ -110,6 +141,12 @@ window.frameLatency = {
     )
       throw Error("Expected the dense interaction extent");
     const { scene } = active[0].view.state.accepted;
+    if (
+      inputs.interaction.layout &&
+      JSON.stringify(scene.document.page) !==
+        JSON.stringify(inputs.interaction.next.page)
+    )
+      throw Error("The measured layout changed the native page");
     return {
       occurrences: scene.observations.map(
         ({ occurrenceIndex }) => occurrenceIndex,
@@ -119,6 +156,7 @@ window.frameLatency = {
         route,
       })),
       routeQuality: scene.routeQuality,
+      ...(inputs.interaction.layout && { layout: scene.layout }),
       paths: Array.from(
         mounts.interaction.querySelectorAll(
           '[data-layer="native-connections"] polyline',

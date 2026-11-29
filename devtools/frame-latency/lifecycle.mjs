@@ -14,6 +14,9 @@ export async function receiveLifecycle({
   scenario,
 }) {
   await page.waitForFunction(() => !!window.frameLatency);
+  const interactionLayout = await page.evaluate(
+    () => frameLatency.interactionLayout,
+  );
   const counters = async () => {
     const usage = await send("Runtime.getHeapUsage");
     const dom = await send("Memory.getDOMCounters");
@@ -59,7 +62,13 @@ export async function receiveLifecycle({
   writeFileSync(
     join(output, "lifecycle-memory.json"),
     JSON.stringify(
-      { schemaVersion: 1, scenario, warmupCycles, samples },
+      {
+        schemaVersion: 1,
+        scenario,
+        warmupCycles,
+        ...(interactionLayout && { interactionLayout }),
+        samples,
+      },
       null,
       2,
     ) + "\n",
