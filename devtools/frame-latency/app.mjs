@@ -107,7 +107,7 @@ window.frameLatency = {
   completion: null,
   interactionProfile: inputs.interaction.profile,
   interactionLayout: inputs.interaction.layout ?? null,
-  async arm({ scenario, operation, sequence, freshLayout }) {
+  async arm({ scenario, operation, sequence, freshLayout, timingBreakdown }) {
     armed = undefined;
     this.completion = null;
     if (freshLayout || scenario !== currentScenario) {
@@ -122,7 +122,7 @@ window.frameLatency = {
       30 + Math.floor(sequence / 7) * 26,
     ];
     mark(ready);
-    armed = operation;
+    armed = { operation, timingBreakdown };
     const button = bounds(document.querySelector(`#${operation}`));
     return {
       x: button.x + button.width / 2,
@@ -213,12 +213,18 @@ for (const [name, action] of Object.entries(actions)) {
   document
     .querySelector(`#${name}`)
     .addEventListener("click", async (event) => {
-      if (!event.isTrusted || armed !== name)
+      if (!event.isTrusted || armed?.operation !== name)
         throw Error("Expected the armed trusted click");
+      const { timingBreakdown } = armed;
       armed = undefined;
       const inputMs = performance.timeOrigin + event.timeStamp;
       await Promise.all(active.map(action));
       mark(complete);
-      window.frameLatency.completion = { inputMs, commitMs: epoch() };
+      const completion = { inputMs, commitMs: epoch() };
+      window.frameLatency.completion = completion;
+      if (timingBreakdown)
+        requestAnimationFrame(() => {
+          completion.animationFrameMs = epoch();
+        });
     });
 }

@@ -946,8 +946,24 @@ records and source boundaries remain in metadata and the saved files.
 
 The classified 1IEP and open-fragment 1BRS selectors exercise the normal figure
 paths and native readback. The review packet combines actual files from these
-paths with the reproducible two-view workspace. Independent reader feedback
-remains open. [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+paths with the reproducible two-view workspace. [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
+#### BindingMT review and follow-up
+
+BindingMT verified the review ZIP and its ten members. The team ran both
+journeys in Chromium 158 on Ixtlilton with a 1440 × 900 virtual display.
+It received BTS atom 0 at 12.011 dalton, the three saved annotations, original
+source and mass legend. It also followed all three roles in 1IEP occurrence 3,
+read the native units and checked the four deposited 1BRS continuations.
+
+In the molecular review, the dashed circle marks an atom whose supplied layer
+row declares a missing value. Selecting it exposes the provider's reason.
+All 17 BTS atoms have a mass value, so this case shows filled marks. In the
+Interaction inspector, the historical 1BRS window now reads 2 visible of 2
+retained observations and 16 in the original query. Filtering changes only
+the visible count. The validation includes 2/2/16 before and after a filter
+and 1/2/16 while the filter is active. The independent physical-display review
+remains open. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 ### Captured replacement frames for classified 1IEP
 
@@ -1000,6 +1016,95 @@ The host reports no connected DRM outputs. Physical-display qualification
 remains open.
 [Matched frames and lifecycle receipts](evidence/summary_column_frames_20261128.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+#### Receiving on Nauta or Spika
+
+Use a terminal in the workstation's graphical session. Record the screen
+resolution, scale and refresh rate, desktop protocol, browser and Qt versions,
+and graphics configuration. Run hosts sequentially within the limits approved
+for that workstation. Use the same viewport and launch order for both layouts.
+
+The [desktop inputs](evidence/desktop_inputs_20261129.zip) preserve the same
+two 1BRS windows and the earlier open-fragment inputs. Verify both member
+hashes before staging with the pinned tools and local Sabueso checkout.
+
+```bash
+desktop_work=$(mktemp -d)
+desktop_inputs=devguide/evidence/desktop_inputs_20261129.zip
+printf '%s  %s\n' 143b0da1e431d2274b8c3ac411cf6c86462fc86e70317fa913e8fa714bcfbdb0 \
+  "$desktop_inputs" | sha256sum -c
+unzip -q "$desktop_inputs" -d "$desktop_work"
+(cd "$desktop_work" && sha256sum -c SHA256SUMS)
+npm run build
+sabueso_checkout=$(realpath ../sabueso)
+for layout in rail column; do
+  node devtools/receive-frame-latency.mjs stage "$desktop_work/site-$layout" \
+    --native-interface "$desktop_work/native-eight.json" --interface-layout "$layout"
+done
+node devtools/stage-open-fragments.mjs "$desktop_work/inspectors" \
+  "$desktop_work/open-fragments.json"
+```
+
+Use 12 samples per launch, with rail, column, column and rail in that order
+for each host. The `--desktop` option uses the existing display and leaves
+the host's rendering configuration in place. Keep the measured window in the
+foreground.
+
+```bash
+frame_flags=(--desktop --timing-breakdown --scenario interaction \
+  --operations replace --samples 12 --dense-profile control --fresh-layout)
+for launch in rail-1 column-1 column-2 rail-2; do
+  layout=${launch%-*}
+  node devtools/receive-frame-latency.mjs chromium "$desktop_work/site-$layout" \
+    "$desktop_work/chromium-$launch" "${frame_flags[@]}"
+done
+for launch in rail-1 column-1 column-2 rail-2; do
+  layout=${launch%-*}
+  PYTHONPATH="$sabueso_checkout" node devtools/receive-frame-latency.mjs qt \
+    "$desktop_work/site-$layout" "$desktop_work/qt-$launch" "$sabueso_checkout" "${frame_flags[@]}"
+done
+for host in chromium qt; do
+  for layout in rail column; do
+    python devtools/frame-latency/summarize.py "$desktop_work"/"$host-$layout-"[12] \
+      > "$desktop_work/$host-$layout.json"
+  done
+done
+```
+
+Diagnostic timings separate the next animation callback after DOM commit,
+delivery from the compositor timestamp to the receiver and delivery to PNG
+decoding. The animation callback precedes rendering. The automated endpoint
+is a DevTools captured frame on the connected workstation. Measuring time
+to visible pixels on the panel takes a separate optical measurement.
+[Chromium capture timestamp](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/browser/devtools/protocol/page_handler.cc)
+
+The virtual rehearsal measured 16 samples per layout and host. Chromium's
+slowest rail sample reached DOM commit in 36.80 ms, the next animation
+callback 4.50 ms later and the first changed capture at 158.34 ms.
+The column's maximum was 35.57 ms in this run. Both receivers also passed
+three samples each on an existing private Xvfb display. That rehearsal
+used reduced Chromium worker settings after the standard headful launch
+reached the process ceiling. [Executed receipt](evidence/desktop_and_bts_20261129.json)
+
+Use the same existing desktop for keyboard and computed-accessibility controls.
+Run Orca separately from frame timing. Open the inspector example from its
+loopback access file in Chromium. Select an atom, clear the selection, select
+an interaction observation and select a role. Record the actual utterance for
+each action. Run the equivalent spoken control in Qt when the installed
+Qt/PySide build provides AT-SPI accessibility.
+[Native announcement observer](#native-selection-announcements) ·
+[Qt accessibility requirements](https://doc.qt.io/qtwebengine/qtwebengine-platform-notes.html#accessibility-and-performance)
+
+```bash
+node devtools/receive-inspectors.mjs chromium "$desktop_work/inspectors" \
+  "$desktop_work/chromium-inspectors" --desktop
+PYTHONPATH="$sabueso_checkout" node devtools/receive-inspectors.mjs qt \
+  "$desktop_work/inspectors" "$desktop_work/qt-inspectors" "$sabueso_checkout" --desktop
+node "$desktop_work/inspectors/server.mjs"
+```
+
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
+[Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ### General checks
 

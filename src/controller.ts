@@ -82,6 +82,7 @@ export class DocumentController<T> {
     error: null,
   });
   #running: AbortController | null = null;
+  #settleRetired: (() => void) | null = null;
   #queued: Request<T> | null = null;
 
   constructor(options: ControllerOptions, validate: (input: unknown) => T) {
@@ -175,6 +176,25 @@ export class DocumentController<T> {
         this.#running.abort();
       } else void this.#run(request);
     });
+  }
+
+  /** Cancel pending replacement while retaining the accepted snapshot and the owner's slot. */
+  cancelPending(): boolean {
+    if (this.#operation.status !== "pending") return false;
+    const requestId = ++this.#intent;
+    const queued = this.#queued;
+    this.#queued = null;
+    this.#operation = Object.freeze({
+      requestId,
+      status: this.#accepted ? "accepted" : "idle",
+      error: null,
+    });
+    queued?.resolve(
+      Object.freeze({ status: "superseded", requestId: queued.id }),
+    );
+    this.#settleRetired?.();
+    this.#running?.abort();
+    return true;
   }
 
   /** Drop the accepted snapshot and retire pending work while keeping this destination usable. */
@@ -271,6 +291,7 @@ export class DocumentController<T> {
         }),
       );
     };
+    this.#settleRetired = retired;
     if (timer !== undefined)
       abort.signal.addEventListener("abort", retired, { once: true });
     const reachedDeadline = () => {
@@ -359,6 +380,7 @@ export class DocumentController<T> {
         abort.signal.removeEventListener("abort", retired);
       }
       this.#running = null;
+      this.#settleRetired = null;
       const next = this.#queued;
       this.#queued = null;
       if (next && !this.#disposed) void this.#run(next);

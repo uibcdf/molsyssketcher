@@ -24,6 +24,7 @@ const warmups = 1;
 const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
 const samplingIntervalUs = 1000;
+const epoch = () => performance.timeOrigin + performance.now();
 
 function stage(
   site,
@@ -176,6 +177,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
   const frames = [];
   let failure;
   const unsubscribe = listen((frame) => {
+    const observedMs = plan.timingBreakdown ? epoch() : null;
     void send("Page.screencastFrameAck", { sessionId: frame.sessionId }).catch(
       (error) => {
         failure ??= error;
@@ -185,18 +187,19 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
       failure ??= Error("Screencast frame buffer overflow");
       return;
     }
-    frames.push(frame);
+    frames.push({ frame, observedMs });
   });
   let started = false;
   async function next({ marker, views, viewport }, color, threshold) {
     const expires = Date.now() + 4500;
     while (Date.now() < expires) {
       if (failure) throw failure;
-      const frame = frames.shift();
-      if (!frame) {
+      const observed = frames.shift();
+      if (!observed) {
         await delay(5);
         continue;
       }
+      const { frame, observedMs } = observed;
       const frameMs = frame.metadata.timestamp * 1000;
       assert.ok(
         Number.isFinite(frameMs),
@@ -216,7 +219,12 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           pixels.views.every(({ drawn }) => drawn),
           "Each measured SVG must contain rendered detail",
         );
-        return { frameMs, hashes: pixels.views.map(({ sha256 }) => sha256) };
+        return {
+          frameMs,
+          observedMs,
+          decodedMs: plan.timingBreakdown ? epoch() : null,
+          hashes: pixels.views.map(({ sha256 }) => sha256),
+        };
       }
     }
     throw Error("Timed out waiting for the expected compositor frame");
@@ -229,6 +237,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     measured,
     denseProfile,
     freshLayout,
+    timingBreakdown,
   } = plan;
   const interactionProfile = await page.evaluate(
     () => frameLatency.interactionProfile ?? "synthetic",
@@ -274,6 +283,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             scenario,
             operation,
             freshLayout,
+            timingBreakdown,
             sequence: sequence++,
           });
           const { x, y, readyMs, colors } = arm;
@@ -315,6 +325,25 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           }
           assert.ok(inputMs >= readyMs && commitMs >= inputMs);
           const complete = await next(arm, colors.complete, inputMs);
+          let timing;
+          if (timed && timingBreakdown) {
+            await page.waitForFunction(
+              () => !!frameLatency.completion?.animationFrameMs,
+            );
+            const animationMs = await page.evaluate(
+              () => frameLatency.completion.animationFrameMs,
+            );
+            assert.ok(
+              animationMs >= commitMs &&
+                complete.decodedMs >= complete.observedMs,
+            );
+            timing = {
+              commitToAnimationCallbackMs: animationMs - commitMs,
+              frameTimestampToListenerMs:
+                complete.observedMs - complete.frameMs,
+              listenerToDecodedMs: complete.decodedMs - complete.observedMs,
+            };
+          }
           assert.equal(complete.hashes.length, ready.hashes.length);
           assert.ok(
             complete.hashes.every((hash, i) => hash !== ready.hashes[i]),
@@ -326,6 +355,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
               inputToFrameMs: complete.frameMs - inputMs,
               baselinePixels: ready.hashes,
               updatedPixels: complete.hashes,
+              ...(timing && { timingBreakdown: timing }),
               ...(denseProfile && {
                 receivedPathsSha256: await receiveReplacementPaths(
                   page,
@@ -363,6 +393,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             : "retained-view",
           ...(denseProfile && { denseProfile }),
           ...(profileClicks && { samplingIntervalUs }),
+          ...(timingBreakdown && { timingBreakdown: true }),
           workloads,
         },
         null,
@@ -463,9 +494,22 @@ const { positionals, values } = parseArgs({
     "ionic-reference": { type: "string" },
     "interface-layout": { type: "string" },
     lifecycle: { type: "boolean" },
+    desktop: { type: "boolean" },
+    "timing-breakdown": { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
+assert.ok(
+  !values.desktop ||
+    (["chromium", "qt"].includes(mode) &&
+      Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY)),
+  "Desktop receiving requires an existing graphical session",
+);
+assert.ok(
+  !values["timing-breakdown"] ||
+    (["chromium", "qt"].includes(mode) && !values.lifecycle),
+  "Timing breakdown is available for frame receiving",
+);
 const nativeInputs = [
   values["native-interface"],
   values["classified-ligand"],
@@ -527,6 +571,7 @@ const plan = {
   measured,
   denseProfile,
   freshLayout,
+  timingBreakdown: values["timing-breakdown"],
 };
 const receive = (transport) =>
   values.lifecycle
@@ -539,6 +584,7 @@ if (mode === "stage" && site) {
     site,
     output,
     kind,
+    desktop: values.desktop,
     receive: async ({ page, check }) => {
       const session = await page.context().newCDPSession(page);
       try {
@@ -562,6 +608,7 @@ if (mode === "stage" && site) {
     site,
     output,
     sabueso,
+    desktop: values.desktop,
     scope: values.lifecycle
       ? "Repeated SVG view lifetime and renderer counters"
       : scope,
@@ -585,6 +632,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --lifecycle, --desktop or --timing-breakdown",
   );
 }

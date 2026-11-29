@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median
 
 FIELDS = ("inputToFrameMs", "inputToCommitMs")
+TIMING_FIELDS = ("commitToAnimationCallbackMs", "frameTimestampToListenerMs", "listenerToDecodedMs")
 
 
 def statistics(values):
@@ -34,9 +35,11 @@ def receive(directory):
         raise ValueError(f"Incomplete or failed receiver in {directory}")
     identity = {
         field: receipt[field]
-        for field in ("browser", "manifestSha256", "hostHead", "hostModuleSha256")
+        for field in ("browser", "manifestSha256", "hostHead", "hostModuleSha256", "displayProfile")
         if field in receipt
     }
+    if measurement.get("timingBreakdown"):
+        identity["timingBreakdown"] = True
     return identity, measurement, sha256(raw).hexdigest()
 
 
@@ -62,6 +65,7 @@ def summarize(directories, spike_ms):
             if group["viewport"] != cell["viewport"]:
                 raise ValueError(f"Viewport changed for {key} in {directory}")
             samples = []
+            timing_samples = []
             for sample in cell["samples"]:
                 frame, commit = (sample[field] for field in FIELDS)
                 hashes = list(zip(sample["baselinePixels"], sample["updatedPixels"], strict=True))
@@ -77,6 +81,14 @@ def summarize(directories, spike_ms):
                         f"Invalid timing or pixel observation for {key} in {directory}"
                     )
                 samples.append([frame, commit])
+                if current.get("timingBreakdown"):
+                    timing = sample.get("timingBreakdown", {})
+                    if any(
+                        field not in timing or not isfinite(timing[field])
+                        for field in TIMING_FIELDS
+                    ):
+                        raise ValueError(f"Incomplete diagnostic timing for {key} in {directory}")
+                    timing_samples.append([timing[field] for field in TIMING_FIELDS])
             frames = [frame for frame, _ in samples]
             group["sessions"].append(
                 {
@@ -87,6 +99,7 @@ def summarize(directories, spike_ms):
                     "maxFrameMs": round(max(frames), 4),
                     "overSpikeCount": sum(frame > spike_ms for frame in frames),
                     "samplesMs": samples,
+                    **({"timingSamplesMs": timing_samples} if timing_samples else {}),
                 }
             )
 
@@ -95,6 +108,9 @@ def summarize(directories, spike_ms):
         samples = [row for session in group["sessions"] for row in session["samplesMs"]]
         frame, commit = zip(*samples, strict=True)
         after_commit = [visual - dom for visual, dom in samples]
+        timing_samples = [
+            row for session in group["sessions"] for row in session.get("timingSamplesMs", [])
+        ]
         workloads.append(
             {
                 "scenario": scenario,
@@ -108,6 +124,18 @@ def summarize(directories, spike_ms):
                 "sessionsWithSpikes": sum(
                     session["overSpikeCount"] > 0 for session in group["sessions"]
                 ),
+                **(
+                    {
+                        "timingBreakdownMs": {
+                            field: statistics(column)
+                            for field, column in zip(
+                                TIMING_FIELDS, zip(*timing_samples, strict=True), strict=True
+                            )
+                        }
+                    }
+                    if timing_samples
+                    else {}
+                ),
                 **group,
             }
         )
@@ -116,6 +144,7 @@ def summarize(directories, spike_ms):
         "percentileMethod": "Nearest rank for p95, middle value or average for the median",
         "spikeThresholdMs": spike_ms,
         "sampleFields": list(FIELDS),
+        **({"timingSampleFields": list(TIMING_FIELDS)} if identity.get("timingBreakdown") else {}),
         "workloads": workloads,
     }
 

@@ -2,14 +2,24 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { parseArgs } from "node:util";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
-const [mode, site, output, sabueso] = process.argv.slice(2);
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { desktop: { type: "boolean" } },
+});
+const [mode, site, output, sabueso] = positionals;
 const kind = "open-fragments-example";
-if (!["chromium", "qt"].includes(mode) || !site || !output)
+if (
+  !["chromium", "qt"].includes(mode) ||
+  !site ||
+  !output ||
+  (values.desktop && !(process.env.DISPLAY || process.env.WAYLAND_DISPLAY))
+)
   throw Error(
-    "Supply a host, staged site, evidence directory and Qt checkout when applicable.",
+    "Supply a host, staged site, evidence directory and Qt checkout when applicable. Desktop receiving needs a graphical session.",
   );
 
 const cases = (filename) =>
@@ -479,6 +489,38 @@ async function receive({ page, check, receipt }, send) {
     "real_source_summary_remains_selectable_with_its_missing_chemistry_reason",
     (await replace(nativeInterface)) === "accepted",
   );
+  check(
+    "historical_inspector_reports_visible_retained_and_original_query_counts",
+    await page.evaluate(async () => {
+      const { interaction } = openFragments;
+      const scope = document.querySelector(
+        "#interaction-inspector fieldset > p",
+      );
+      const initial =
+        scope.textContent ===
+        "2 visible of 2 retained observations · 16 in the original query.";
+      const scene = interaction.state.accepted.scene;
+      interaction.setFilter(
+        { occurrenceIndices: [scene.observations[0].occurrenceIndex] },
+        scene.generation,
+      );
+      await Promise.resolve();
+      const filtered =
+        scope.textContent ===
+        "1 visible of 2 retained observations · 16 in the original query.";
+      interaction.setFilter(
+        { occurrenceIndices: null },
+        interaction.state.accepted.scene.generation,
+      );
+      await Promise.resolve();
+      return (
+        initial &&
+        filtered &&
+        scope.textContent ===
+          "2 visible of 2 retained observations · 16 in the original query."
+      );
+    }),
+  );
   await chooseGroup(interaction, "Parent summaries");
   check(
     "native_interface_summary_exactly_describes_its_own_parent",
@@ -703,6 +745,7 @@ if (mode === "chromium") {
     kind,
     nativeAccessibility,
     nativeWindow: !!announcementLog,
+    desktop: values.desktop,
     receive: async (args) => {
       const channel = await args.page.context().newCDPSession(args.page);
       await receive(args, channel.send.bind(channel));
@@ -713,6 +756,7 @@ if (mode === "chromium") {
     site,
     output,
     sabueso,
+    desktop: values.desktop,
     scope: "joint HTML inspectors",
     receive: (args) => receive(args, args.page.send.bind(args.page)),
   });

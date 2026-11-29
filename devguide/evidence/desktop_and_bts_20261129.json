@@ -1,0 +1,1157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "sourceBase": "519027e36e79e051cc0e15268466dcb45385683f",
+  "issues": [
+    "https://git.uibcdf.org/MolI/sabueso/issues/149",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "sourceSha256": {
+    "devtools/browser-example.mjs": "96325dbde81daab58f66aec196288404e6011c1cd667b6f56a977ac4166882e1",
+    "devtools/frame-latency/app.mjs": "2853a328115c719ef18c9cadb563d1424b09213c5041482829b184f56acf562c",
+    "devtools/frame-latency/summarize.py": "550b2fda5caadb0c50793f198c9e4ecbf0b7aa8131a3f5f66b0cd3d043b36f26",
+    "devtools/qt-example.mjs": "4a2c486041c9be2e7253df567b04fe24acbd8dfd579b6f4c576c6abdb22a4566",
+    "devtools/receive-frame-latency.mjs": "a9b82771a3219eb126020f170a98024350a22be693d2d78cb76ec0d0c519e0cb",
+    "devtools/receive-inspectors.mjs": "c5c0d041a23ceb2273a72919a0886e051ae8192e0d6a553dcf200817d385508c",
+    "devtools/receive-molecular-import.mjs": "21df9c90ea8aafca1b7146d3946bc32c42f9e5340eb15ea43ea1755790dad255",
+    "src/controller.ts": "3666899215c8d632d9ae09f85fbe4f785f4d41431aea79f0edd07dd0f35608a7",
+    "src/inspectors.ts": "9601e36472b1ad1f03b1a8e5bc1bbf0f7f3ee76d02dbe8811b54f5a55294d0ba",
+    "src/view.ts": "f95a47057eeaa6a00965e4fa0e83ebbfcdb4ebdb06de763b599fee24adfc9b79",
+    "tests/controller.test.mjs": "cf07c8d6f0d6dfe31878cfb74f87d56ef06052a2beb298deee8517d1a07ca695"
+  },
+  "desktopInputs": {
+    "archive": "desktop_inputs_20261129.zip",
+    "sha256": "143b0da1e431d2274b8c3ac411cf6c86462fc86e70317fa913e8fa714bcfbdb0",
+    "members": {
+      "native-eight.json": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+      "open-fragments.json": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca"
+    }
+  },
+  "validation": {
+    "nodePublicModule": 34,
+    "pytestReceptor": 36,
+    "rdkitStdio": {
+      "inputSchema": 1,
+      "validExit": 0,
+      "invalidExit": 2,
+      "provider": "2026.09.2",
+      "atoms": 17,
+      "bonds": 18,
+      "typedFailure": "MSS-RDKIT-MALFORMED"
+    }
+  },
+  "bindingMTReportedScope": {
+    "host": "Ixtlilton",
+    "browser": "Chromium 158",
+    "display": "virtual 1440 × 900",
+    "archiveMembersVerified": 10,
+    "observed": [
+      "BTS atom 0 at 12.011 dalton and reopened annotations",
+      "Three 1IEP occurrence-3 roles and 1BRS covalent continuations"
+    ],
+    "displayReviewPending": true
+  },
+  "developmentHostReceipts": {
+    "chromium": {
+      "sourceImport": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "26b9e828e69457ceae08f8a1326693079b14e87296c734ebd7e948bd8704206b",
+        "passedChecks": 84,
+        "receiptSha256": "1e4bf107a64d97f6aaa86e017fa3a8cbf6026f90115301ef5a26ea5542c9feaa"
+      },
+      "inspector": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "c7de00bd946c98efc1f9a54bfa13949b309f917fa074b2ada6e8644c9516d5ee",
+        "passedChecks": 33,
+        "receiptSha256": "2d57ef598c7947d0c8557276336105ca970040b0d4f654beb003917eb328a117"
+      }
+    },
+    "qt": {
+      "sourceImport": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "26b9e828e69457ceae08f8a1326693079b14e87296c734ebd7e948bd8704206b",
+        "passedChecks": 89,
+        "receiptSha256": "727fa5b34e063ba58d1903265842ecd0f6448ec60564c5daf0b09ea457622e7c"
+      },
+      "inspector": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "c7de00bd946c98efc1f9a54bfa13949b309f917fa074b2ada6e8644c9516d5ee",
+        "passedChecks": 38,
+        "receiptSha256": "f2075b7d4c57197ac243ad3c4c75c44ad2128f3873ef7bf06136b895daa40279"
+      }
+    }
+  },
+  "virtualCaptureBreakdown": {
+    "chromium": {
+      "rail": {
+        "runtime": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "e5145478f0050066ef9fa37940fe2b770fef846c1f7389820ac442eb5a985a8c",
+          "timingBreakdown": true
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "timingSampleFields": [
+          "commitToAnimationCallbackMs",
+          "frameTimestampToListenerMs",
+          "listenerToDecodedMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 16,
+            "inputToFrameMs": {
+              "median": 41.613,
+              "p95": 158.3433,
+              "min": 31.355,
+              "max": 158.3433
+            },
+            "inputToCommitMs": {
+              "median": 25.1001,
+              "p95": 36.8,
+              "min": 22.2,
+              "max": 36.8
+            },
+            "commitToCaptureMs": {
+              "median": 14.7902,
+              "p95": 121.5432,
+              "min": 7.5549,
+              "max": 121.5432
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 1,
+            "sessionsWithSpikes": 1,
+            "timingBreakdownMs": {
+              "commitToAnimationCallbackMs": {
+                "median": 2.35,
+                "p95": 4.5,
+                "min": 2,
+                "max": 4.5
+              },
+              "frameTimestampToListenerMs": {
+                "median": 194.928,
+                "p95": 208.6084,
+                "min": 179.4666,
+                "max": 208.6084
+              },
+              "listenerToDecodedMs": {
+                "median": 8.0132,
+                "p95": 10.7859,
+                "min": 5.1089,
+                "max": 10.7859
+              }
+            },
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "sessions": [
+              {
+                "name": "chromium-rail-1",
+                "frameReceiptSha256": "d8607aad4a52c05715e014fed33657c56c1a16c451358e54fcc72c15321aef0f",
+                "warmups": 1,
+                "medianFrameMs": 41.613,
+                "maxFrameMs": 48.3789,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    44.3671875,
+                    31
+                  ],
+                  [
+                    48.37890625,
+                    26.39990234375
+                  ],
+                  [
+                    44.091064453125,
+                    22.400146484375
+                  ],
+                  [
+                    38.870849609375,
+                    22.199951171875
+                  ],
+                  [
+                    41.917236328125,
+                    27
+                  ],
+                  [
+                    39.463134765625,
+                    24.800048828125
+                  ],
+                  [
+                    41.308837890625,
+                    22.2998046875
+                  ],
+                  [
+                    36.989013671875,
+                    25.7001953125
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    2.5,
+                    191.072998046875,
+                    5.10888671875
+                  ],
+                  [
+                    2.300048828125,
+                    207.477783203125,
+                    8.87744140625
+                  ],
+                  [
+                    2,
+                    184.4541015625,
+                    7.431396484375
+                  ],
+                  [
+                    2.300048828125,
+                    187.66796875,
+                    10.785888671875
+                  ],
+                  [
+                    2.5,
+                    196.5107421875,
+                    9.82080078125
+                  ],
+                  [
+                    2.2998046875,
+                    196.08642578125,
+                    9.4912109375
+                  ],
+                  [
+                    2.10009765625,
+                    179.466552734375,
+                    10.17431640625
+                  ],
+                  [
+                    2.599853515625,
+                    190.189697265625,
+                    6.639892578125
+                  ]
+                ]
+              },
+              {
+                "name": "chromium-rail-2",
+                "frameReceiptSha256": "3568a6f06fa509bcd2bb41a3bb6a8cd64c56bf29d601ca6380b548f82ce7634b",
+                "warmups": 1,
+                "medianFrameMs": 41.8691,
+                "maxFrameMs": 158.3433,
+                "overSpikeCount": 1,
+                "samplesMs": [
+                  [
+                    48.171142578125,
+                    34
+                  ],
+                  [
+                    158.34326171875,
+                    36.800048828125
+                  ],
+                  [
+                    31.35498046875,
+                    23.800048828125
+                  ],
+                  [
+                    48.032958984375,
+                    25.5
+                  ],
+                  [
+                    46.879150390625,
+                    25.400146484375
+                  ],
+                  [
+                    36.859130859375,
+                    24.7001953125
+                  ],
+                  [
+                    34.205078125,
+                    23.10009765625
+                  ],
+                  [
+                    36.35107421875,
+                    24.300048828125
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    2.5,
+                    203.338623046875,
+                    7.747314453125
+                  ],
+                  [
+                    4.5,
+                    208.6083984375,
+                    6.9404296875
+                  ],
+                  [
+                    2.2998046875,
+                    206.711181640625,
+                    8.279052734375
+                  ],
+                  [
+                    2.5,
+                    188.51806640625,
+                    7.570556640625
+                  ],
+                  [
+                    2.39990234375,
+                    185.915283203125,
+                    9.787841796875
+                  ],
+                  [
+                    2.39990234375,
+                    198.797607421875,
+                    9.544677734375
+                  ],
+                  [
+                    2.099853515625,
+                    200.895263671875,
+                    5.3046875
+                  ],
+                  [
+                    2.199951171875,
+                    193.76953125,
+                    5.2568359375
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "column": {
+        "runtime": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "1f4cc13e6e203f18789dc65e9ae90609ae266bec2fae690a764bba251c3624aa",
+          "timingBreakdown": true
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "timingSampleFields": [
+          "commitToAnimationCallbackMs",
+          "frameTimestampToListenerMs",
+          "listenerToDecodedMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 16,
+            "inputToFrameMs": {
+              "median": 27.4475,
+              "p95": 35.5691,
+              "min": 19.2048,
+              "max": 35.5691
+            },
+            "inputToCommitMs": {
+              "median": 13.95,
+              "p95": 15.5,
+              "min": 12.7,
+              "max": 15.5
+            },
+            "commitToCaptureMs": {
+              "median": 13.231,
+              "p95": 22.7009,
+              "min": 4.8049,
+              "max": 22.7009
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 0,
+            "sessionsWithSpikes": 0,
+            "timingBreakdownMs": {
+              "commitToAnimationCallbackMs": {
+                "median": 2.1501,
+                "p95": 2.5,
+                "min": 2,
+                "max": 2.5
+              },
+              "frameTimestampToListenerMs": {
+                "median": 171.911,
+                "p95": 185.498,
+                "min": 160.4702,
+                "max": 185.498
+              },
+              "listenerToDecodedMs": {
+                "median": 7.6819,
+                "p95": 10.4841,
+                "min": 4.7773,
+                "max": 10.4841
+              }
+            },
+            "viewport": {
+              "width": 1240,
+              "height": 850
+            },
+            "sessions": [
+              {
+                "name": "chromium-column-1",
+                "frameReceiptSha256": "0f1bd52bfd9ee0b537cfe4c1e1e87b29a5d9828ac116c01d08056afb5d54de51",
+                "warmups": 1,
+                "medianFrameMs": 27.381,
+                "maxFrameMs": 35.5691,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    25.574951171875,
+                    15.5
+                  ],
+                  [
+                    27.056884765625,
+                    13.800048828125
+                  ],
+                  [
+                    27.705078125,
+                    14.5
+                  ],
+                  [
+                    24.68701171875,
+                    13.300048828125
+                  ],
+                  [
+                    35.569091796875,
+                    14.599853515625
+                  ],
+                  [
+                    31.485107421875,
+                    13
+                  ],
+                  [
+                    35.40087890625,
+                    12.699951171875
+                  ],
+                  [
+                    20.15087890625,
+                    12.89990234375
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    2.300048828125,
+                    171.8271484375,
+                    6.525634765625
+                  ],
+                  [
+                    2,
+                    185.498046875,
+                    5.17626953125
+                  ],
+                  [
+                    2.300048828125,
+                    175.470458984375,
+                    8.7099609375
+                  ],
+                  [
+                    2.10009765625,
+                    174.4130859375,
+                    6.914794921875
+                  ],
+                  [
+                    2.400146484375,
+                    164.68408203125,
+                    9.736083984375
+                  ],
+                  [
+                    2.300048828125,
+                    162.1767578125,
+                    6.39208984375
+                  ],
+                  [
+                    2,
+                    160.47021484375,
+                    10.484130859375
+                  ],
+                  [
+                    2,
+                    175.85693359375,
+                    6.444091796875
+                  ]
+                ]
+              },
+              {
+                "name": "chromium-column-2",
+                "frameReceiptSha256": "f62bb000c9e610ed0f8ef59f9fe6986b69e79b2ee74ba517b228ddae0c8941c1",
+                "warmups": 1,
+                "medianFrameMs": 27.855,
+                "maxFrameMs": 31.637,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    28.708984375,
+                    14.300048828125
+                  ],
+                  [
+                    27.18994140625,
+                    14.400146484375
+                  ],
+                  [
+                    27.173095703125,
+                    14.699951171875
+                  ],
+                  [
+                    31.554931640625,
+                    14.099853515625
+                  ],
+                  [
+                    19.204833984375,
+                    14.39990234375
+                  ],
+                  [
+                    28.52001953125,
+                    13
+                  ],
+                  [
+                    31.636962890625,
+                    13.39990234375
+                  ],
+                  [
+                    22.587158203125,
+                    12.699951171875
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    2.10009765625,
+                    170.960205078125,
+                    8.673828125
+                  ],
+                  [
+                    2.2998046875,
+                    172.921142578125,
+                    8.57666015625
+                  ],
+                  [
+                    2.10009765625,
+                    171.994873046875,
+                    7.670166015625
+                  ],
+                  [
+                    2.10009765625,
+                    164.057373046875,
+                    7.693603515625
+                  ],
+                  [
+                    2.5,
+                    175.8154296875,
+                    8.36572265625
+                  ],
+                  [
+                    2.300048828125,
+                    166.44482421875,
+                    9.838623046875
+                  ],
+                  [
+                    2.2001953125,
+                    163.022705078125,
+                    5.16015625
+                  ],
+                  [
+                    2,
+                    172.62841796875,
+                    4.77734375
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "qt": {
+      "rail": {
+        "runtime": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "manifestSha256": "e5145478f0050066ef9fa37940fe2b770fef846c1f7389820ac442eb5a985a8c",
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "timingBreakdown": true
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "timingSampleFields": [
+          "commitToAnimationCallbackMs",
+          "frameTimestampToListenerMs",
+          "listenerToDecodedMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 16,
+            "inputToFrameMs": {
+              "median": 69.7776,
+              "p95": 86.8679,
+              "min": 60.616,
+              "max": 86.8679
+            },
+            "inputToCommitMs": {
+              "median": 44.4,
+              "p95": 62.2,
+              "min": 36.5,
+              "max": 62.2
+            },
+            "commitToCaptureMs": {
+              "median": 24.2604,
+              "p95": 33.2581,
+              "min": 22.0488,
+              "max": 33.2581
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 0,
+            "sessionsWithSpikes": 0,
+            "timingBreakdownMs": {
+              "commitToAnimationCallbackMs": {
+                "median": 5.45,
+                "p95": 6.3,
+                "min": 5.1001,
+                "max": 6.3
+              },
+              "frameTimestampToListenerMs": {
+                "median": 11.7922,
+                "p95": 50.2212,
+                "min": 7.4587,
+                "max": 50.2212
+              },
+              "listenerToDecodedMs": {
+                "median": 8.2264,
+                "p95": 38.9424,
+                "min": 5.2546,
+                "max": 38.9424
+              }
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "sessions": [
+              {
+                "name": "qt-rail-1",
+                "frameReceiptSha256": "53186a76fef3fd9ade45fa9c487a61374a18ef5ec206df24f68e9966a623eb86",
+                "warmups": 1,
+                "medianFrameMs": 70.2325,
+                "maxFrameMs": 85.8079,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    69.906982421875,
+                    46.5
+                  ],
+                  [
+                    73.015869140625,
+                    49.400146484375
+                  ],
+                  [
+                    65.348876953125,
+                    43.300048828125
+                  ],
+                  [
+                    61.405029296875,
+                    36.5
+                  ],
+                  [
+                    85.807861328125,
+                    62.199951171875
+                  ],
+                  [
+                    62.221923828125,
+                    39.7998046875
+                  ],
+                  [
+                    78.54296875,
+                    51.800048828125
+                  ],
+                  [
+                    70.55810546875,
+                    37.300048828125
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    5.300048828125,
+                    10.613525390625,
+                    7.659912109375
+                  ],
+                  [
+                    6,
+                    11.4404296875,
+                    38.9423828125
+                  ],
+                  [
+                    5.10009765625,
+                    10.75634765625,
+                    11.924072265625
+                  ],
+                  [
+                    5.10009765625,
+                    10.69970703125,
+                    5.254638671875
+                  ],
+                  [
+                    6.300048828125,
+                    12.14404296875,
+                    7.709228515625
+                  ],
+                  [
+                    5.300048828125,
+                    7.458740234375,
+                    5.94189453125
+                  ],
+                  [
+                    5.39990234375,
+                    46.068115234375,
+                    10.451171875
+                  ],
+                  [
+                    5.60009765625,
+                    46.708251953125,
+                    8.460693359375
+                  ]
+                ]
+              },
+              {
+                "name": "qt-rail-2",
+                "frameReceiptSha256": "70532d981056011e2ac1bd762ceb8b1654cbc5c5cdb56d9169154a0e554df2ed",
+                "warmups": 1,
+                "medianFrameMs": 66.7161,
+                "maxFrameMs": 86.8679,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    79.206298828125,
+                    47.5
+                  ],
+                  [
+                    62.5791015625,
+                    37.60009765625
+                  ],
+                  [
+                    69.648193359375,
+                    46.800048828125
+                  ],
+                  [
+                    62.39208984375,
+                    37.10009765625
+                  ],
+                  [
+                    86.867919921875,
+                    54
+                  ],
+                  [
+                    60.615966796875,
+                    37.199951171875
+                  ],
+                  [
+                    72.279052734375,
+                    45.5
+                  ],
+                  [
+                    63.783935546875,
+                    40.199951171875
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    5.60009765625,
+                    48.514404296875,
+                    10.630615234375
+                  ],
+                  [
+                    5.39990234375,
+                    10.447021484375,
+                    5.34765625
+                  ],
+                  [
+                    5.5,
+                    13.154296875,
+                    7.380859375
+                  ],
+                  [
+                    5.2998046875,
+                    46.944580078125,
+                    6.532958984375
+                  ],
+                  [
+                    5.39990234375,
+                    50.22119140625,
+                    8.302978515625
+                  ],
+                  [
+                    5.5,
+                    15.01806640625,
+                    13.1650390625
+                  ],
+                  [
+                    5.800048828125,
+                    9.450439453125,
+                    8.14990234375
+                  ],
+                  [
+                    6.199951171875,
+                    9.826904296875,
+                    10.2373046875
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "column": {
+        "runtime": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "manifestSha256": "1f4cc13e6e203f18789dc65e9ae90609ae266bec2fae690a764bba251c3624aa",
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "timingBreakdown": true
+        },
+        "percentileMethod": "Nearest rank for p95, middle value or average for the median",
+        "spikeThresholdMs": 100,
+        "sampleFields": [
+          "inputToFrameMs",
+          "inputToCommitMs"
+        ],
+        "timingSampleFields": [
+          "commitToAnimationCallbackMs",
+          "frameTimestampToListenerMs",
+          "listenerToDecodedMs"
+        ],
+        "workloads": [
+          {
+            "scenario": "interaction",
+            "operation": "replace",
+            "sampleCount": 16,
+            "inputToFrameMs": {
+              "median": 55.4089,
+              "p95": 74.2039,
+              "min": 47.72,
+              "max": 74.2039
+            },
+            "inputToCommitMs": {
+              "median": 28.0,
+              "p95": 39.2,
+              "min": 22.8999,
+              "max": 39.2
+            },
+            "commitToCaptureMs": {
+              "median": 29.2264,
+              "p95": 35.301,
+              "min": 21.918,
+              "max": 35.301
+            },
+            "captureTimestampPrecedesCommitCount": 0,
+            "overSpikeCount": 0,
+            "sessionsWithSpikes": 0,
+            "timingBreakdownMs": {
+              "commitToAnimationCallbackMs": {
+                "median": 5.6,
+                "p95": 6.8,
+                "min": 4.5,
+                "max": 6.8
+              },
+              "frameTimestampToListenerMs": {
+                "median": 49.7021,
+                "p95": 57.8606,
+                "min": 9.7363,
+                "max": 57.8606
+              },
+              "listenerToDecodedMs": {
+                "median": 9.1439,
+                "p95": 40.1812,
+                "min": 4.3145,
+                "max": 40.1812
+              }
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "sessions": [
+              {
+                "name": "qt-column-1",
+                "frameReceiptSha256": "3092442f1b4bfe72468d9638ffe6c617ed994e13a6518d074516415e6f3b3a4e",
+                "warmups": 1,
+                "medianFrameMs": 54.8245,
+                "maxFrameMs": 69.501,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    69.5009765625,
+                    34.199951171875
+                  ],
+                  [
+                    47.719970703125,
+                    22.89990234375
+                  ],
+                  [
+                    54.10595703125,
+                    29
+                  ],
+                  [
+                    58.163818359375,
+                    31.39990234375
+                  ],
+                  [
+                    53.0791015625,
+                    25.400146484375
+                  ],
+                  [
+                    55.54296875,
+                    23.39990234375
+                  ],
+                  [
+                    48.869873046875,
+                    24.300048828125
+                  ],
+                  [
+                    64.166015625,
+                    32.39990234375
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    5.5,
+                    12.412109375,
+                    40.18115234375
+                  ],
+                  [
+                    4.60009765625,
+                    44.59814453125,
+                    11.15625
+                  ],
+                  [
+                    5.599853515625,
+                    10.3623046875,
+                    9.0712890625
+                  ],
+                  [
+                    6.10009765625,
+                    50.13037109375,
+                    10.598388671875
+                  ],
+                  [
+                    5.599853515625,
+                    49.27392578125,
+                    9.864990234375
+                  ],
+                  [
+                    5.60009765625,
+                    51.029541015625,
+                    9.1796875
+                  ],
+                  [
+                    5.39990234375,
+                    9.736328125,
+                    6.79296875
+                  ],
+                  [
+                    5.699951171875,
+                    52.947509765625,
+                    8.66845703125
+                  ]
+                ]
+              },
+              {
+                "name": "qt-column-2",
+                "frameReceiptSha256": "0a49f295f2fdfc33a8aabaf21db9d3480a881d48c7741ddaaa281fc6252f82a8",
+                "warmups": 1,
+                "medianFrameMs": 61.3704,
+                "maxFrameMs": 74.2039,
+                "overSpikeCount": 0,
+                "samplesMs": [
+                  [
+                    48.91796875,
+                    27
+                  ],
+                  [
+                    48.557861328125,
+                    23.199951171875
+                  ],
+                  [
+                    67.4658203125,
+                    35.199951171875
+                  ],
+                  [
+                    49.55078125,
+                    25.099853515625
+                  ],
+                  [
+                    74.203857421875,
+                    39.199951171875
+                  ],
+                  [
+                    71.412841796875,
+                    38.2998046875
+                  ],
+                  [
+                    55.27490234375,
+                    23.800048828125
+                  ],
+                  [
+                    68.27392578125,
+                    37.5
+                  ]
+                ],
+                "timingSamplesMs": [
+                  [
+                    4.5,
+                    12.705078125,
+                    4.314453125
+                  ],
+                  [
+                    4.699951171875,
+                    47.458740234375,
+                    7.33935546875
+                  ],
+                  [
+                    6.300048828125,
+                    51.913330078125,
+                    9.914794921875
+                  ],
+                  [
+                    5.60009765625,
+                    10.49267578125,
+                    6.5
+                  ],
+                  [
+                    6.800048828125,
+                    56.41943359375,
+                    11.795166015625
+                  ],
+                  [
+                    6.400146484375,
+                    57.860595703125,
+                    9.108154296875
+                  ],
+                  [
+                    5,
+                    51.010986328125,
+                    9.755126953125
+                  ],
+                  [
+                    6.199951171875,
+                    54.86328125,
+                    8.599853515625
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "existingDesktopSmoke": {
+    "display": "Private 1440 × 960 Xvfb",
+    "chromiumConfiguration": "X11 software renderer, one renderer, GPU in process, single-threaded V8 and affinity-aware processor count",
+    "firstAttempt": "The unmodified headful Chromium profile exhausted the task limit and the owned unit was stopped.",
+    "chromium": {
+      "frame": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "1f4cc13e6e203f18789dc65e9ae90609ae266bec2fae690a764bba251c3624aa",
+        "displayProfile": "existing-desktop",
+        "passedChecks": 1,
+        "receiptSha256": "a808fab0d8ebe3d4639e934d95bcef14977b8ef6b3de62ac951cc68a804f54f9"
+      },
+      "inspector": {
+        "browser": "158.0.8127.36",
+        "manifestSha256": "c7de00bd946c98efc1f9a54bfa13949b309f917fa074b2ada6e8644c9516d5ee",
+        "displayProfile": "existing-desktop",
+        "passedChecks": 33,
+        "receiptSha256": "3c7fee851815161867b9b343792f68ea30327435b5159b195d1cb276d2851b4e"
+      }
+    },
+    "qt": {
+      "frame": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "1f4cc13e6e203f18789dc65e9ae90609ae266bec2fae690a764bba251c3624aa",
+        "displayProfile": "existing-desktop",
+        "passedChecks": 7,
+        "receiptSha256": "01e2287480001049d8cdf87172f1c150398dbcb0dac6298d83af419c3d92d06f"
+      },
+      "inspector": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "manifestSha256": "c7de00bd946c98efc1f9a54bfa13949b309f917fa074b2ada6e8644c9516d5ee",
+        "displayProfile": "existing-desktop",
+        "passedChecks": 38,
+        "receiptSha256": "ee09fe50b84ef30732c81710e0e42d6ad7a030c957751bce831235cd635485fd"
+      }
+    }
+  },
+  "resources": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 2048,
+    "tasksMax": 128,
+    "buildAndStage": {
+      "wallSeconds": 8.389,
+      "peakMemoryMiB": 253.8,
+      "wallLimitSeconds": 55
+    },
+    "virtualCapturesAndInspectorRegressions": {
+      "wallSeconds": 89.693,
+      "peakMemoryMiB": 514.1,
+      "wallLimitSeconds": 110
+    },
+    "existingDesktopSmoke": {
+      "wallSeconds": 27.373,
+      "peakMemoryMiB": 439.6,
+      "wallLimitSeconds": 80
+    }
+  }
+}

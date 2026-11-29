@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   receiveBrowserExample,
@@ -904,6 +904,126 @@ async function receive({ page, check, output }, send) {
   check(
     "late_native_result_retires_and_the_waiting_replacement_recovers_independently",
     deadline.recovery,
+  );
+  const { smiles, source, documentId, context } = JSON.parse(
+    readFileSync(new URL("../examples/data/bts-request.json", import.meta.url)),
+  );
+  const cancellation = await page.evaluate(
+    async (request) => {
+      const api = await import("./assets/share/molsyssketcher/dist/index.js");
+      const { view, prepareSource } = molecularImport;
+      const mount = document.createElement("div");
+      mount.style.height = "300px";
+      document.body.append(mount);
+      const peer = view.state.accepted;
+      let release, enter, signal;
+      let hold = false;
+      const gate = new Promise((done) => {
+        release = done;
+      });
+      const entered = new Promise((done) => {
+        enter = done;
+      });
+      const destination = api.createMolecularSvgView(
+        mount,
+        { instanceId: "bts-host-cancel" },
+        (input, owner) => {
+          if (!hold) return prepareSource(input);
+          signal = owner.signal;
+          enter();
+          return gate;
+        },
+      );
+      try {
+        const first = await destination.replace(request);
+        if (first.status !== "accepted")
+          throw Error("Could not prepare the retained BTS source.");
+        const { scene, document: prepared } = first.accepted;
+        destination.setSelection(
+          { kind: "atom", semanticId: scene.atoms[0].semanticId },
+          scene.generation,
+        );
+        destination.zoomBy(1.25);
+        const selection = destination.state.selection;
+        const camera = JSON.stringify(destination.state.viewport);
+        const svg = mount.querySelector("svg");
+        const retained = () =>
+          destination.state.accepted === first.accepted &&
+          destination.state.selection === selection &&
+          JSON.stringify(destination.state.viewport) === camera &&
+          mount.querySelector("svg") === svg;
+        const invalid = await destination.replace({
+          ...request,
+          original: { ...request.original, data: "C(" },
+        });
+        const malformed =
+          invalid.status === "failed" &&
+          invalid.error.code === "invalid-input" &&
+          retained();
+        hold = true;
+        const pending = destination.replace(request);
+        await entered;
+        const cancelled =
+          destination.cancelPending() &&
+          !destination.cancelPending() &&
+          (await pending).status === "superseded" &&
+          signal.aborted &&
+          retained() &&
+          destination.state.operation.status === "accepted" &&
+          destination.state.work.running === 1;
+        const retry = destination.replace(prepared);
+        const queued = destination.state.work.queued === 1;
+        release({
+          schemaVersion: 1,
+          kind: "molecular-preparation-result",
+          document: prepared,
+          exports: first.accepted.chemicalExports,
+        });
+        const recovered = await retry;
+        return {
+          source:
+            prepared.original.data === request.original.data &&
+            prepared.atoms.length === 17 &&
+            prepared.bonds.length === 18,
+          malformed,
+          cancelled,
+          recovered:
+            queued &&
+            recovered.status === "accepted" &&
+            recovered.accepted.documentGeneration ===
+              first.accepted.documentGeneration + 1 &&
+            destination.state.work.running === 0 &&
+            view.state.accepted === peer,
+        };
+      } finally {
+        release(null);
+        destination.dispose();
+        mount.remove();
+      }
+    },
+    {
+      schemaVersion: 1,
+      kind: "molecular-preparation-request",
+      documentId,
+      context,
+      original: { format: "smiles", data: smiles, source },
+    },
+  );
+  check(
+    "retained_bts_crosses_actual_http_and_rdkit_stdio",
+    cancellation.source,
+  );
+  check(
+    "malformed_bts_request_preserves_selection_and_camera",
+    cancellation.malformed,
+  );
+  check(
+    "explicit_bts_cancellation_retires_the_request_and_preserves_the_accepted_view",
+    cancellation.cancelled,
+  );
+  check(
+    "cancelled_bts_response_cannot_publish_and_the_waiting_replacement_recovers",
+    cancellation.recovered,
   );
   if (stereoInterface)
     await receiveStereoInterface(page, send, check, output, stereoInterface, {

@@ -38,10 +38,10 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Next work | What would move it forward |
 | --- | --- |
 | Continue local chemical receiving | P2.2 now retains RDKit E/Z assignments at exact double-bond indices and through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned stereochemistry](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) |
-| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Chromium delivers exact selection announcements to AT-SPI. Continue spoken selection on a desktop with room for Orca and Chromium together, and native Qt receiving on a build with the bridge enabled. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
-| Performance and budgets | The two dense 1BRS layouts have matched captures and repeated disposal. Use a connected display to investigate the Chromium capture tail and agree workload-specific budgets for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| Performance and budgets | The verified input archive and existing-desktop receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | The 4G0C neutron deposit supplies an exact geometric one-water candidate. It awaits a prepared, isotope-preserving source and native bridge result for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C probe](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
-| Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
+| Receive production preparation in Sabueso | Sabueso proposes jobs on its existing HTTP origin and a supervised stdio worker. Both development hosts receive native BTS preparation and explicit cancellation. The actual BTS Card job, Deck occurrence ownership and installed companion remain P1.2 work. [Sabueso handoff](SABUESO_HANDOFF.md#proposed-production-preparation) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
@@ -246,6 +246,21 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Host preparation, BindingMT review and desktop trial — 2026-11-29
+
+The development transport receives the retained BTS source through RDKit
+stdio in both hosts. Explicit cancellation preserves the accepted drawing,
+selection and camera while the callback retains its slot. BindingMT reviewed
+both views in Chromium at 1440 × 900 on a virtual display. The inspector now
+puts visible, retained and original query counts together for the historical
+1BRS page. The review guide explains the missing-mass mark.
+
+Both desktop receivers accept the existing graphical session. The diagnostic
+profile records the first animation callback after commit, capture delivery
+and PNG decode separately. Nauta or Spika still needs the connected-display
+trial and independent receiving. [Desktop instructions](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) ·
+[Development receiving](evidence/desktop_and_bts_20261129.json)
 
 ## Deposited one-water candidate and isotope inspection — 2026-11-29
 

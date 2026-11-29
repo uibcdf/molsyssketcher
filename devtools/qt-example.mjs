@@ -14,6 +14,7 @@ export async function receiveQtExample({
   output: outputArg,
   scope,
   receive,
+  desktop = false,
 }) {
   if (!siteArg || !sabuesoArg || !outputArg)
     throw Error("Supply site, Sabueso checkout and a new evidence directory.");
@@ -41,6 +42,7 @@ export async function receiveQtExample({
   const receipt = {
     schemaVersion: 1,
     scope,
+    ...(desktop && { displayProfile: "existing-desktop" }),
     hostHead: execFileSync("git", ["rev-parse", "HEAD"], {
       cwd: sabueso,
       encoding: "utf8",
@@ -112,26 +114,28 @@ export async function receiveQtExample({
       "write_methods_refuse",
       (await fetch(url, { method: "POST" })).status === 405,
     );
-    const env = {
-      ...process.env,
-      LIBGL_ALWAYS_SOFTWARE: "1",
-      LIBGL_DRIVERS_PATH: "/usr/lib/x86_64-linux-gnu/dri",
-      QT_QPA_PLATFORM: "xcb",
-      QTWEBENGINE_CHROMIUM_FLAGS:
-        "--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-gpu-compositing --num-raster-threads=1",
-    };
-    const xvfb = launch(
-      "Xvfb",
-      ["-displayfd", "3", "-screen", "0", "1280x900x24", "-nolisten", "tcp"],
-      "xvfb",
-      env,
-    );
-    let display = "";
-    xvfb.stdio[3].on("data", (raw) => {
-      display += raw;
-    });
-    await until(() => /^\d+\n$/.test(display), "owned X display");
-    env.DISPLAY = ":" + display.trim();
+    const env = { ...process.env };
+    if (!desktop) {
+      Object.assign(env, {
+        LIBGL_ALWAYS_SOFTWARE: "1",
+        LIBGL_DRIVERS_PATH: "/usr/lib/x86_64-linux-gnu/dri",
+        QT_QPA_PLATFORM: "xcb",
+        QTWEBENGINE_CHROMIUM_FLAGS:
+          "--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-gpu-compositing --num-raster-threads=1",
+      });
+      const xvfb = launch(
+        "Xvfb",
+        ["-displayfd", "3", "-screen", "0", "1280x900x24", "-nolisten", "tcp"],
+        "xvfb",
+        env,
+      );
+      let display = "";
+      xvfb.stdio[3].on("data", (raw) => {
+        display += raw;
+      });
+      await until(() => /^\d+\n$/.test(display), "owned X display");
+      env.DISPLAY = ":" + display.trim();
+    }
     const portReservation = createServer();
     await new Promise((done) => portReservation.listen(0, "127.0.0.1", done));
     const port = portReservation.address().port;

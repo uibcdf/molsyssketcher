@@ -40,6 +40,7 @@ export async function receiveBrowserExample({
   loopbackUrl,
   nativeAccessibility = false,
   nativeWindow = false,
+  desktop = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -55,16 +56,17 @@ export async function receiveBrowserExample({
   );
   mkdirSync(output, { mode: 0o700 });
   const browser = await chromium.launch({
-    headless: !nativeAccessibility,
+    headless: !nativeAccessibility && !desktop,
     env: nativeAccessibility
       ? { ...process.env, LD_LIBRARY_PATH: "", LP_NUM_THREADS: "1" }
       : undefined,
     executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
     args: [
-      ...(nativeWindow
+      ...(nativeWindow || desktop
         ? []
         : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
       "--num-raster-threads=1",
+      ...(desktop && !nativeAccessibility ? ["--window-size=1280,900"] : []),
       ...(nativeAccessibility
         ? [
             nativeWindow
@@ -90,6 +92,7 @@ export async function receiveBrowserExample({
   const receipt = {
     browser: browser.version(),
     manifestSha256: hash(raw),
+    ...(desktop && { displayProfile: "existing-desktop" }),
     checks: {},
     errors: [],
   };
@@ -122,7 +125,7 @@ export async function receiveBrowserExample({
         });
       });
     await page.goto(loopbackUrl ?? origin);
-    if (nativeWindow) await page.bringToFront();
+    if (nativeWindow || desktop) await page.bringToFront();
     const check = (name, value) => {
       receipt.checks[name] = value;
       assert.equal(value, true, name);

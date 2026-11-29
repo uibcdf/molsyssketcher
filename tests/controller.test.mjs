@@ -88,6 +88,40 @@ test("deadline-enabled work settles retired callers without giving up a noncoope
     );
 });
 
+test("explicit cancellation retires running and queued requests without changing accepted data", async () => {
+  for (const queueRequest of [false, true]) {
+    const owner = deferred();
+    let signal;
+    const controller = createMolecularController({
+      instanceId: "cancel-pending",
+      prepare(input, context) {
+        if (input.id !== "held") return input;
+        signal = context.signal;
+        return owner.promise;
+      },
+    });
+    assert.equal(controller.cancelPending(), false);
+    const first = await controller.replace(molecule("first"));
+    const held = controller.replace(molecule("held"));
+    const queued = queueRequest ? controller.replace(molecule("queued")) : null;
+    assert.equal(controller.cancelPending(), true);
+    assert.equal(controller.cancelPending(), false);
+    assert.equal(controller.state.accepted, first.snapshot);
+    assert.equal(controller.state.operation.status, "accepted");
+    assert.equal(signal.aborted, true);
+    assert.equal((await held).status, "superseded");
+    if (queued) assert.equal((await queued).status, "superseded");
+    assert.deepEqual(controller.state.work, { running: 1, queued: 0 });
+    const next = controller.replace(molecule("next"));
+    assert.deepEqual(controller.state.work, { running: 1, queued: 1 });
+    owner.resolve(molecule("held"));
+    const result = await next;
+    assert.equal(result.status, "accepted");
+    assert.equal(result.snapshot.generation, first.snapshot.generation + 1);
+    assert.equal(result.snapshot.document.id, "next");
+  }
+});
+
 test("preserves the valid accepted document after schema, input and provider failures", async () => {
   const controller = createMolecularController({
     instanceId: "view-1",

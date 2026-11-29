@@ -530,6 +530,18 @@ export class MolecularSvgView {
     return result;
   }
 
+  /** Cancel an unpublished replacement and keep the accepted drawing, selection and camera. */
+  cancelPending(): boolean {
+    if (this.#controller.state.operation.status !== "pending") return false;
+    ++this.#intent;
+    this.#candidate = null;
+    this.#operation = Object.freeze({
+      status: this.#accepted ? "accepted" : "idle",
+      error: null,
+    });
+    return this.#controller.cancelPending();
+  }
+
   subscribeSelection(listener: (pick: ScenePick | null) => void): () => void {
     return this.#subscribe(this.#listeners, listener);
   }

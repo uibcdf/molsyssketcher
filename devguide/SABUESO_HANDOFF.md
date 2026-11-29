@@ -52,6 +52,36 @@ on a private capability-bearing loopback URL; it refuses foreign origins and
 write methods and cleans only its own access file. Application transport remains
 Sabueso-owned.
 
+## Proposed production preparation
+
+Sabueso proposes using the HTTP origin that already serves its interface.
+Sabueso resolves the exact retained source and Deck occurrence, assigns the
+job identity, supervises the Python worker and owns cancellation. The worker
+receives one UTF-8 `molecular-preparation-request` schema 1 through standard
+input and returns one `molecular-preparation-result` schema 1 through standard
+output with exit status 0. An admitted failure returns a stable
+`MSS-RDKIT-*` code on stdout with exit status 2. Other exits or incomplete JSON
+belong to host process-failure handling. The existing development entry is
+`python -m devtools.rdkit_adapter --stdio` and the input cap is 1,000,000
+bytes. Pin the eventual installed companion and its Python/provider revision.
+
+The web adapter binds its request and abort signal to the exact Sabueso job.
+`MolecularSvgView.cancelPending()` retires pending replacements and restores
+the accepted operation status. It preserves the SVG, selection and camera.
+The pending promise resolves as superseded. The preparation callback keeps
+its slot until the owner settles, and the host keeps its process slot until
+the child has been reaped. A result is eligible for display after exact
+request, occurrence and document validation.
+
+The development host control loads the exact retained BTS source over
+loopback into actual RDKit stdio. It verifies the 17 atoms and 18 bonds,
+checks that a malformed request preserves the accepted view and selection,
+and deliberately holds a response to verify explicit cancellation, late-result
+retirement and subsequent recovery. The separate deadline control exercises
+timeout preservation. The first Sabueso Card/Deck receiving run still needs
+the actual job transport, occurrence change, missing companion and independent
+dock lifetime. [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

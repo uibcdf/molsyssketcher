@@ -59,6 +59,12 @@ remains available and the slot stays occupied until the host callback settles.
 Only the newest waiting request can run after that settlement. The same option
 is available to a direct document controller. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
 
+Call `view.cancelPending()` when the user cancels unpublished preparation.
+A successful cancellation signals the host callback, preserves the accepted
+drawing and selection, and resolves the pending request as superseded. The
+host callback settles its owned work before another replacement can run.
+[Sabueso preparation proposal](SABUESO_HANDOFF.md#proposed-production-preparation)
+
 | Declared input | Native behavior |
 | --- | --- |
 | SMILES | One token with up to 4,096 UTF-16 code units. RDKit interprets it with the options below. |

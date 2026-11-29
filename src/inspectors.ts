@@ -372,11 +372,12 @@ export function createInteractionInspector(
           selection: null,
         };
       const { scene } = accepted;
+      const counts = `${scene.observations.length} visible of ${scene.topology.observations.length} retained observations · ${scene.document.page.native.page.total_count} in the original query.`;
       const scope = {
         unevaluated: "This frame was not evaluated.",
         "evaluated-empty": "This frame was evaluated without observations.",
-        "window-empty": "This evaluated page window retains no observations.",
-        observations: `${scene.observations.length} visible of ${scene.topology.observations.length} retained observations.`,
+        "window-empty": `This evaluated page window retains no observations. ${counts}`,
+        observations: counts,
       }[getInteractionPageStatus(scene.document.page)];
       return {
         generation: scene.generation,
