@@ -38,7 +38,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Next work | What would move it forward |
 | --- | --- |
 | Continue local P2.2 and I2.3/I2.5 | The mapped ionic 1BRS terminal lines now clear their two observed bond contacts. Use the wider chemical corpus for another traced conflict or the two historical summary windows for external congestion. Preserve exact native maps and fixed chemical geometry. Include both hosts and report any unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
-| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Record the screen reader, host and actual announcements for P5.1. Retain the existing keyboard and AT-SPI evidence. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). The virtual X11 Orca trial received document audio and left spoken selection status unverified. Continue on a host where Chromium and the reader can run together with a stable compositor. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
@@ -246,6 +246,17 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Orca receiving and accessibility regressions — 2026-11-28
+
+The current build passed 34 Chromium checks with AT-SPI and 37 Sabueso Qt
+keyboard and computed-tree checks. The isolated Orca 50.3 trial generated audio
+and spoke the Chromium document, both inspector names and a bond option.
+Scientific selection status and the plain live-region control remain unverified
+in speech. The combined test reached the site thread limit. The maintained
+native Chromium and Qt selectors finished in separate sessions. P5.1 remains
+partial.
+[Accessibility evidence](TESTS_AND_VALIDATION.md#orca-receiving-on-the-development-host)
 
 ## Parent-terminal routes on the mapped 1BRS ionic figure — 2026-11-28
 

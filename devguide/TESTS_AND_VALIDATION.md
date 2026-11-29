@@ -121,6 +121,32 @@ For native Chromium receiving, set `MOLSYSSKETCHER_ATSPI_CHECK=1` inside the
 owned desktop session with `org.a11y.Status.IsEnabled` enabled.
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+### Orca receiving on the development host
+
+The development rerun passed 34 Chromium checks, including the three exact
+AT-SPI status readbacks, and 37 Sabueso Qt keyboard and computed-tree checks.
+The staged inputs and controls match the kept public-module inspection profile.
+Qt WebEngine 6.11.2 remains the build with the native bridge disabled.
+
+An additional virtual X11 trial used Orca 50.3, AT-SPI 2.60.4, Speech Dispatcher
+0.12.1 and eSpeak NG 1.52.0. Temporary Ubuntu packages supplied the reader and
+its synthesizer. Their separate Speech Dispatcher socket captured synthesized
+PCM. Orca spoke the browser window title and the web document. With Chromium
+started first and the computed accessibility tree queried, Orca spoke the
+Molecular and Interaction inspector names, list controls and a double-bond
+option. Five selection actions and the clear action updated the exact DOM
+statuses. The trace omitted those status announcements and the update in an
+independent plain ARIA live-region control. The combined trial reached the
+site thread limit. Spoken selection receiving remains incomplete on this host.
+
+Set the disposable XDG profile and settings backend before starting the
+session bus. Pass the owned X11 display to its activation environment before
+activating AT-SPI. Record the reader's actual utterances alongside observed DOM
+and AT-SPI status. This keeps a successful platform query distinct from spoken
+receiving. [Orca modes](https://help.gnome.org/orca/commands_reading.html) ·
+[Trial and regression receipt](evidence/orca_inspectors_20261128.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser

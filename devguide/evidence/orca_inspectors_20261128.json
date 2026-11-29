@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "scope": "Real Chrome and Orca with synthesized audio in an isolated X11 session, plus the maintained browser and Qt accessibility regressions.",
+  "sourceBase": "645a826b63904f744a2ce741b005e02408c019a8",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "inputSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "ownerGlyArchiveSha256": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+  "sourceSha256": {
+    "src/inspectors.ts": "32314c60d7e615de6ff4ba11753627440490ef7fc0e31092867494438a100dce",
+    "devtools/receive-inspectors.mjs": "fc68482c7ada4f183d3b76f0f69063c2a7a9d556f2a7774a0b246284ecde9458",
+    "devtools/browser-example.mjs": "ba56858e5a4421515ca341dd8652d25c677652771dfc4f89b66a2f4489920829",
+    "devtools/receive-inspector-atspi.py": "5f2560d501e4e52c82a9de09564ef57d23c16993dee0e99ed1280a816075d11f"
+  },
+  "platform": {
+    "os": "Ubuntu 26.04.1 LTS amd64",
+    "session": "task-owned Xvfb and D-Bus",
+    "orca": "50.3-0ubuntu0.1",
+    "atspi": "2.60.4",
+    "speechDispatcher": "0.12.1-2ubuntu1",
+    "espeakNg": "1.52.0+dfsg-5build1",
+    "packagesExtracted": 44,
+    "packageManifestSha256": "e49cabea0759a870b00b2fa00a6c3fdd94298ab91c1f7c9297c2e3c325aed144",
+    "audioRecipient": "private Speech Dispatcher socket with eSpeak NG and nonzero raw PCM output"
+  },
+  "maintainedRegressions": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "checks": {
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "native_atspi_exports_molecular_group_list_and_selection": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "observation_retains_browser_status_role": true,
+        "native_atspi_exports_interaction_group_list_and_observation": true,
+        "trusted_tab_exits_interaction_inspector": true,
+        "interface_centered_scene_lists_every_water_path_role_and_group": true,
+        "role_selection_reports_exact_complete_member": true,
+        "native_atspi_exports_interaction_participant_role": true,
+        "group_selection_retains_explicit_visible_and_retained_roles": true,
+        "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+        "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+        "native_interface_summary_exactly_describes_its_own_parent": true,
+        "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+        "search_follows_native_visibility_and_never_revives_a_retired_role": true,
+        "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+        "native_covalent_source_label_finds_the_exact_retained_atom": true,
+        "trusted_tab_and_space_select_the_search_result_through_the_existing_view": true,
+        "disposing_an_opt_in_search_detaches_its_handlers_and_preserves_other_controls": true,
+        "saved_document_and_figure_exclude_inspection_controls": true,
+        "view_and_inspector_disposal_end_owned_updates_and_controls": true
+      },
+      "failed": 0,
+      "receiptSha256": "705d5458b120c6891e2b893e37cf0acca2942c97ef298887f05c90ebfdb00c3d",
+      "manifestSha256": "27acac2adc462cfcd970cd61ade40bfb8fa521c653df0a5ca27af8d33930c7fc",
+      "nativeStatusReadbacks": {
+        "atspi": true,
+        "interactionAtspi": true,
+        "interactionRoleAtspi": true
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "separate_labeled_html_controls_have_native_ax_roles": true,
+        "deposited_empty_frame_explains_scope_and_has_no_fabricated_observations": true,
+        "only_existing_deposited_atoms_and_bonds_are_listed": true,
+        "trusted_tab_enters_molecular_list_from_svg": true,
+        "molecular_target_details_can_be_read_before_selection": true,
+        "trusted_selection_announces_deposited_continuation": true,
+        "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus": true,
+        "trusted_shift_tab_returns_to_the_same_list": true,
+        "native_list_navigation_reaches_a_bond": true,
+        "bond_selection_exposes_prepared_style_and_endpoints": true,
+        "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+        "trusted_tab_exits_molecular_inspector": true,
+        "ligand_centered_scene_receives_existing_observation_and_whole_roles": true,
+        "trusted_tab_enters_interaction_list_from_svg": true,
+        "trusted_observation_selection_reads_all_declared_values_and_units": true,
+        "observation_retains_browser_status_role": true,
+        "trusted_tab_exits_interaction_inspector": true,
+        "interface_centered_scene_lists_every_water_path_role_and_group": true,
+        "role_selection_reports_exact_complete_member": true,
+        "group_selection_retains_explicit_visible_and_retained_roles": true,
+        "filter_discards_observation_and_role_options_and_ignores_stale_action": true,
+        "real_source_summary_remains_selectable_with_its_missing_chemistry_reason": true,
+        "native_interface_summary_exactly_describes_its_own_parent": true,
+        "failed_replacement_preserves_accepted_selection_focus_and_option_nodes": true,
+        "search_follows_native_visibility_and_never_revives_a_retired_role": true,
+        "retirement_clears_controls_and_leaves_the_other_view_untouched": true,
+        "native_covalent_source_label_finds_the_exact_retained_atom": true,
+        "trusted_tab_and_space_select_the_search_result_through_the_existing_view": true,
+        "disposing_an_opt_in_search_detaches_its_handlers_and_preserves_other_controls": true,
+        "saved_document_and_figure_exclude_inspection_controls": true,
+        "view_and_inspector_disposal_end_owned_updates_and_controls": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "failed": 0,
+      "receiptSha256": "154d57ddbd015a675f6fb21feafdded43a32fa49da39ca8db0525993092f5bec",
+      "manifestSha256": "27acac2adc462cfcd970cd61ade40bfb8fa521c653df0a5ca27af8d33930c7fc",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "nativeAtspiBridge": false
+    }
+  },
+  "nativeX11Input": {
+    "computedAccessibilityQueried": false,
+    "domStates": {
+      "molecular-atom": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+      "molecular-bond": "Selected bond bond:2, double, between 297 and 298",
+      "molecular-clear": "No selection.",
+      "ligand": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+      "mediated": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+      "summary": "Selected BARNASE \u00b7 LYS 27 \u00b7 group 26, 22 source atoms \u00b7 4 native roles \u00b7 chemical detail unavailable. Chemical bond orders, charges and stereochemical declarations are unavailable in this legacy model; no prepared residue depiction is supplied."
+    },
+    "audibleBrowserTitle": "1BRS open covalent fragments - Google Chrome",
+    "spokenSelectionStatusReceived": false,
+    "traceSha256": "68440b1e663a55333983e06eb06e87e80403e67d0868de198ebb2b74a5b67ca5",
+    "pcm": {
+      "sha256": "249de00bf7275b46d89d239f31bec81fcd97c649a252fbf7bfb72c0e1bdc7800",
+      "bytes": 918016,
+      "nonSilence": true
+    }
+  },
+  "assistedBrowseMode": {
+    "computedAccessibilityQueried": true,
+    "speechSamples": [
+      "1BRS open covalent fragments",
+      "document web",
+      "Browse mode",
+      "Finished loading 1BRS open covalent fragments.",
+      "Page has 1 landmark, 3 headings.",
+      "Browse mode"
+    ],
+    "focusLimitedScientificSelection": true,
+    "traceSha256": "6563b08a0537a214926c3e701bcf9bdef57ba32975976704ac759f54d404d6e3",
+    "pcm": {
+      "sha256": "a942a94e2ca2ef36a05ef5496edb90137606d5c177518cf40436bf1d97a41111",
+      "bytes": 3161030,
+      "nonSilence": true
+    }
+  },
+  "browserFirstTrial": {
+    "keyboardRoute": "trusted browser automation with Chrome computed-tree readback; Orca subscribed to the native bus",
+    "domStates": {
+      "plain-live-region": "Speech control updated",
+      "molecular-atom": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+      "molecular-bond": "Selected bond bond:2, double, between 297 and 298",
+      "molecular-clear": "No selection.",
+      "ligand": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+      "mediated": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+      "summary": "Selected BARNASE \u00b7 LYS 27 \u00b7 group 26, 22 source atoms \u00b7 4 native roles \u00b7 chemical detail unavailable. Chemical bond orders, charges and stereochemical declarations are unavailable in this legacy model; no prepared residue depiction is supplied."
+    },
+    "spokenControlSamples": [
+      "Speech control",
+      "Molecular inspector",
+      "Select target",
+      "Inspect target",
+      "Bond bond:2, double.",
+      "Focus mode",
+      "Clear selection",
+      "Interaction inspector",
+      "Select target",
+      "Inspect target",
+      "Focus mode"
+    ],
+    "spokenSelectionStatusReceived": false,
+    "plainAriaLiveUpdateSpoken": false,
+    "traceSha256": "d1c447215dab6dab1cad3164b9bd3ee71698db78745a18e21ec1f0cfeff3417f",
+    "pcm": {
+      "sha256": "57d1051a012ce8367e9268a9841437affb0cafdc7c3a76a695aeb78e7c8f4f32",
+      "bytes": 2410126,
+      "nonSilence": true
+    }
+  },
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "tasksMax": 128,
+    "browserFirstTrial": {
+      "tasksBeforeOrca": 114,
+      "tasksPeak": 128,
+      "pidsMaxEvents": 1,
+      "elapsedSeconds": 22.773,
+      "reportedPeakMiB": 316.4,
+      "exitStatus": 0
+    },
+    "regressions": {
+      "elapsedSeconds": 14.807,
+      "reportedPeakMiB": 430.1,
+      "exitStatus": 0
+    },
+    "remaining": [
+      "spoken updates with a stable reader and Chromium session",
+      "native Qt accessibility bridge",
+      "independent researcher review"
+    ]
+  }
+}
