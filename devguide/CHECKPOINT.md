@@ -37,7 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Start with local P2.2 and I2.3/I2.5 | Pick an uncovered case from the native chemical corpus, or a residual crossing or leader conflict in the dense 1BRS windows. Reproduce it with a focused public-module selector, then check the affected view in each development host with exact native maps and retained output. Keep fixed chemical geometry and explicitly report unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md) |
+| Continue local P2.2 and I2.3/I2.5 | The mapped ionic 1BRS terminal lines now clear their two observed bond contacts. Use the wider chemical corpus for another traced conflict or the two historical summary windows for external congestion. Preserve exact native maps and fixed chemical geometry. Include both hosts and report any unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Terminal routes](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Record the screen reader, host and actual announcements for P5.1. Retain the existing keyboard and AT-SPI evidence. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
@@ -246,6 +246,17 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Parent-terminal routes on the mapped 1BRS ionic figure — 2026-11-28
+
+Chromium and Sabueso Qt receive one short detour per ionic role. Independent
+SVG readback resolves the ASP D39 crossing and ARG A83 near contact. Both
+roles retain their external route, panel port, anchor, chemical strokes and
+scientific snapshot. The two historical 24-role windows retain identical
+paths and diagnostics in the deterministic comparison. I2.3 retains broader
+congestion and dense-layout acceptance.
+[Route profile](INTERACTION_LAYOUT_PROFILE.md#terminal-connections-inside-chemical-parents) ·
+[Forgejo #53](https://git.uibcdf.org/MolI/molsyssketcher/issues/53)
 
 ## Mapped 1BRS ionic residues and verification rerun — 2026-11-28
 

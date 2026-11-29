@@ -278,3 +278,49 @@ retained the exact page and quantities. The timings cover the bounded
 development-host capture and leave physical-display budgets open.
 [Measurements and trial patch](evidence/dense_destination_order_20261128.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+## Terminal connections inside chemical parents
+
+The exact mapped 1BRS ionic figure exposes two contacts between the line linking a
+native role to its anchor and the parent's painted chemistry. The negative role
+crosses ASP D39's `bond:16`. The positive role passes within three drawing units
+of ARG A83's `bond:7`.
+
+For a terminal that approaches a painted bond or open covalent continuation,
+the layout checks up to twelve single-bend paths between the existing port and
+anchor. The selected path must touch fewer chemical marks, preserve every
+previously clear mark and label mask, and add at most 35% to the direct length.
+Scoring excludes the last seven drawing units around the intended anchor. A
+terminal with no improvement keeps the direct path. The external routes and
+their quality scores retain their existing definition. Source-summary and
+collapsed parents reach their panel border as before.
+
+In both Chromium and Sabueso Qt, independent SVG readback found the negative
+crossing and the positive near contact in the baseline and neither after the
+change. Readback compared the parent port, external polyline, role anchor,
+chemical strokes and reopened scientific snapshot. A separate deterministic
+public-module comparison retained all 24 roles and all routes in each of the
+two historical dense 1BRS summary windows. Those historical windows contain
+no prepared chemical strokes. I2.3 remains partial for wider dense layouts and
+external congestion.
+
+Compare the owner receiving exports with
+`python -m devtools.check_ionic_terminal_routes BASELINE_EXPORT CANDIDATE_EXPORT`.
+For timing, stage with `devtools/receive-frame-latency.mjs stage SITE
+--ionic-reference INPUTS` and use `--scenario interaction --operations replace
+--samples 12 --dense-profile control --fresh-layout` in each host. The profile
+switches from the supplied evaluated-empty 1IEP page to the same mapped 1BRS
+ionic figure in each build.
+
+| Host | Median input to DOM commit, baseline → revised | Median input to changed PNG frame, baseline → revised |
+| --- | --- | --- |
+| Chromium | 18.70 → 19.50 ms | 35.50 → 31.25 ms |
+| Sabueso Qt | 25.55 → 26.10 ms | 44.74 → 44.53 ms |
+
+The twelve cold replacements per build and host retain one route digest within
+each run. The timing distributions overlap. This scope covers captured frames
+in the development hosts. Physical-display timing and accepted budgets remain
+under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23).
+
+[Forgejo #53](https://git.uibcdf.org/MolI/molsyssketcher/issues/53) ·
+[Executed host and geometry comparisons](evidence/ionic_terminal_routes_20261128.json)

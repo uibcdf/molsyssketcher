@@ -53,6 +53,24 @@ export function distanceToSegment(
   return Math.hypot(point.x - first.x - t * dx, point.y - first.y - t * dy);
 }
 
+export function distanceBetweenSegments(
+  a: Point,
+  b: Point,
+  c: Point,
+  d: Point,
+): number {
+  const side = (p: Point, q: Point, r: Point) =>
+    (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0)
+    return 0;
+  return Math.min(
+    distanceToSegment(a, c, d),
+    distanceToSegment(b, c, d),
+    distanceToSegment(c, a, b),
+    distanceToSegment(d, a, b),
+  );
+}
+
 export function rectPoints(box: Rect): readonly Point[] {
   return [
     { x: box.x, y: box.y },

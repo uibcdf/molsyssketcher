@@ -40,6 +40,7 @@ import {
 import type { InteractionDiagramPin } from "./interaction-layout.js";
 import { routeDiagramConnections } from "./interaction-routing.js";
 import type { DiagramRoutingQuality } from "./interaction-routing.js";
+import { routeFragmentTerminal } from "./interaction-terminal-route.js";
 import { prepareDiagramPresentation } from "./interaction-presentation.js";
 import type { InteractionDiagramPresentation } from "./interaction-presentation.js";
 
@@ -589,13 +590,20 @@ export function buildInteractionSceneWithRouting(
   const { routes, quality: routeQuality } = route(connections, obstacles);
   incidences.forEach((incidence, i) => {
     const port = ports.get(i);
+    const parent = destinations[i];
+    const terminal = !port
+      ? []
+      : parent?.scene && !parent.summary
+        ? routeFragmentTerminal(
+            port,
+            incidence.anchor,
+            parent.offset,
+            parent.scene,
+          )
+        : [port, incidence.anchor];
     incidences[i] = {
       ...incidence,
-      route: [
-        incidence.route[0]!,
-        ...routes[i]!,
-        ...(port ? [port, incidence.anchor] : []),
-      ],
+      route: [incidence.route[0]!, ...routes[i]!, ...terminal],
     };
   });
   const contentTop = Math.min(

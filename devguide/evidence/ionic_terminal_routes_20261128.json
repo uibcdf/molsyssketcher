@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "scope": "Host-matched terminal role path and cold compositor comparison on the exact mapped 1BRS ionic reference.",
+  "baselineCommit": "0b7a8e06743b3caf46915826eda9213c56e24ae8",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/53",
+  "sourcesSha256": {
+    "src/geometry.ts": "0ab88593e7954f87fcca0ace239db338c2779bef0da19c74188b22a7dfb6b3c5",
+    "src/interaction-scene.ts": "c78294497cec4834eb90b368394bda2d2dd29c0a85f7bb333e4789a1f6b25a8d",
+    "src/interaction-terminal-route.ts": "9a9cfa34b40653a339142b5aa08b5820282f942041dea2a7b0e48f7cb428be56",
+    "tests/interaction-layout.test.mjs": "ab092b16f9cacc068065f363a1ea33121dd8f44e9499928cdd6c431b2d570e21",
+    "devtools/check_ionic_terminal_routes.py": "b3fce8ff2b4346b3e6b1b3f4071047843a53399c48a7dfb44627f18518b78513",
+    "devtools/receive-frame-latency.mjs": "b928cc25529f20a34a0feb7fe8f825404bb88e7b5cd64c7ba824828055b2aeb4",
+    "devtools/frame-latency/app.mjs": "3de58b54f6f013ec1572be68cf45df6dc8c6e78b6203eb5d5fe5ab959a115655"
+  },
+  "inputs": {
+    "sha256": "1c4298544aa5cbbb8d8643e6492f9f30dc50983113cd7c009d193113c3009d28",
+    "latencyInputSha256": "d2e2724b7114a9136c6040b5d56cfa5a52846e2613cf88907bd14aa50e64558a",
+    "sameLatencyInputs": true,
+    "nativeOwnerArchiveSha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "pyunitwizardSource": "3be57cecd12592884bca88b6ce54d5e1cbbaa744"
+  },
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10"
+  },
+  "terminalPolicy": {
+    "contactThresholdDrawingUnits": 3,
+    "excludedAnchorRadius": 7,
+    "waypointsAtMost": 12,
+    "lengthRatioAtMost": 1.35
+  },
+  "control": {
+    "nodePublicModuleTestsPassed": 47,
+    "historicalDenseCorpusSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+    "historicalDenseOffsets": [
+      0,
+      8
+    ],
+    "rolesPerWindow": [
+      24,
+      24
+    ],
+    "deterministicSummaryRoutesAndDiagnosticsExactlyEqual": true
+  },
+  "hosts": {
+    "chromium": {
+      "ownerCandidate": {
+        "browser": "158.0.8127.36",
+        "checks": {
+          "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+          "temporal-0/actual_native_scope_and_verified_reopen": true,
+          "temporal-1/actual_native_scope_and_verified_reopen": true,
+          "temporal-2/actual_native_scope_and_verified_reopen": true,
+          "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+          "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+          "1brs_both_chemical_parents_and_four_boundaries_are_visible": true,
+          "trusted_ionic_fragment_atom_pick_resolves_its_deposited_boundary": true,
+          "foreign_deposited_identity_frame_and_state_preserve_the_accepted_view": true,
+          "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true
+        },
+        "manifestSha256": "47658dacdb828b75dd05d10cf5025bc9628a4892ff46898fb5de1a4f8c6e901f",
+        "receiptSha256": "052e38d27d678085cf4f54791bd42e809081bcc33fe4a15fc0d770178d24d1e9"
+      },
+      "baselineOwnerExportSha256": "aeb859cc5498fa400315a7195ed033ed82b4f83904a7b9fbf7f56a5a96466648",
+      "candidateOwnerExportSha256": "4c603c88e371d44c3bbd05b69cef17fffa1b878f3a90f8479c408ecd55a3b5c7",
+      "geometry": {
+        "positive": {
+          "before": {
+            "bond:7": 2.448905432744888
+          },
+          "after": {},
+          "terminalLengthBefore": 143.14700919325145,
+          "terminalLengthAfter": 150.4051311087697
+        },
+        "negative": {
+          "before": {
+            "bond:16": 0.0
+          },
+          "after": {},
+          "terminalLengthBefore": 112.70784446204954,
+          "terminalLengthAfter": 134.15523913241242
+        }
+      },
+      "independentReadback": {
+        "snapshotCount": 5,
+        "figureCount": 5,
+        "equalIonicSnapshot": true,
+        "equalExternalPathsAndChemicalStrokes": true
+      },
+      "latency": {
+        "executionOrder": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "browser": "158.0.8127.36",
+          "checks": {
+            "trusted_input_and_changed_svg_pixels": true
+          },
+          "manifestSha256": "84565743fee98c71f6b410f2d55f9fa92715d059d90a65940288358a75738dfa",
+          "receiptSha256": "9374fc79f63df0b24beb399f29273f0b2261b3d5dfd43c13e68f229f379dca91",
+          "inputToCommitMs": {
+            "median": 18.7000732421875,
+            "samples": [
+              23.60009765625,
+              26.599853515625,
+              17.199951171875,
+              22.699951171875,
+              18.800048828125,
+              20.300048828125,
+              21.300048828125,
+              18.60009765625,
+              18.599853515625,
+              18.2998046875,
+              15.800048828125,
+              17.800048828125
+            ]
+          },
+          "inputToFrameMs": {
+            "median": 35.5030517578125,
+            "samples": [
+              42.779052734375,
+              42.130859375,
+              35.5830078125,
+              42.03515625,
+              35.421142578125,
+              37.507080078125,
+              30.39306640625,
+              28.67919921875,
+              29.864990234375,
+              30.051025390625,
+              35.63720703125,
+              35.423095703125
+            ]
+          },
+          "routeSha256": "368c120ffd6d4d194e075338656c20ae608e3653d26acd2468bd057eb3565af6",
+          "measurementsSha256": "6bd8b714c45000d7ab0675017e170d303370f7556652759555dd31976f3be004"
+        },
+        "after": {
+          "browser": "158.0.8127.36",
+          "checks": {
+            "trusted_input_and_changed_svg_pixels": true
+          },
+          "manifestSha256": "897815d827d5caba55b3f2a2643c6a568ef181b5b2e0ca59c2836dab0ceb781b",
+          "receiptSha256": "1930f23cc070da4ea50484117eaa19fed060c96538613be9f4f902d2edc04f9f",
+          "inputToCommitMs": {
+            "median": 19.5001220703125,
+            "samples": [
+              35.699951171875,
+              23.599853515625,
+              18,
+              22.699951171875,
+              19.099853515625,
+              17.5,
+              20.900146484375,
+              19.300048828125,
+              18.800048828125,
+              19.7001953125,
+              16.7001953125,
+              20
+            ]
+          },
+          "inputToFrameMs": {
+            "median": 31.2540283203125,
+            "samples": [
+              52.540771484375,
+              38.0927734375,
+              31.279052734375,
+              37.864990234375,
+              24.684814453125,
+              24.370849609375,
+              30.7568359375,
+              31.142822265625,
+              31.22900390625,
+              31.014892578125,
+              37.1669921875,
+              46.61865234375
+            ]
+          },
+          "routeSha256": "f27595276d6d7032957c3bc49e119a0ff03391d9938cdf7820f4410ed5a855a2",
+          "measurementsSha256": "ad16f096c2c979a270d18279eac9396f63c6737e84f47a5d176fe9a2ea696b72"
+        }
+      }
+    },
+    "qt": {
+      "ownerCandidate": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+          "temporal-0/actual_native_scope_and_verified_reopen": true,
+          "temporal-1/actual_native_scope_and_verified_reopen": true,
+          "temporal-2/actual_native_scope_and_verified_reopen": true,
+          "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+          "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+          "1brs_both_chemical_parents_and_four_boundaries_are_visible": true,
+          "trusted_ionic_fragment_atom_pick_resolves_its_deposited_boundary": true,
+          "foreign_deposited_identity_frame_and_state_preserve_the_accepted_view": true,
+          "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "manifestSha256": "47658dacdb828b75dd05d10cf5025bc9628a4892ff46898fb5de1a4f8c6e901f",
+        "receiptSha256": "c7166bd8e4429c0703b177bba478673e34cb233e3b5d516decc9bbf8b42daebe"
+      },
+      "baselineOwnerExportSha256": "2fdbc870320fe73affccf06a96128a0c0c055733e70a4335980e617a21adcd6c",
+      "candidateOwnerExportSha256": "cff4ce0067dad75494a5acce98c7efc65bc3271889cef143f6bc19f0c3d8f024",
+      "geometry": {
+        "positive": {
+          "before": {
+            "bond:7": 2.4737949751620807
+          },
+          "after": {},
+          "terminalLengthBefore": 142.49057603724862,
+          "terminalLengthAfter": 149.75528201128344
+        },
+        "negative": {
+          "before": {
+            "bond:16": 0.0
+          },
+          "after": {},
+          "terminalLengthBefore": 113.08440411472108,
+          "terminalLengthAfter": 134.5205654673014
+        }
+      },
+      "independentReadback": {
+        "snapshotCount": 5,
+        "figureCount": 5,
+        "equalIonicSnapshot": true,
+        "equalExternalPathsAndChemicalStrokes": true
+      },
+      "latency": {
+        "executionOrder": [
+          "after",
+          "before"
+        ],
+        "before": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "trusted_input_and_changed_svg_pixels": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "manifestSha256": "84565743fee98c71f6b410f2d55f9fa92715d059d90a65940288358a75738dfa",
+          "receiptSha256": "290be3b835cd9b1c523e1e3c906be500bb877dd6e09aff54f68e6d67ca0d69e6",
+          "inputToCommitMs": {
+            "median": 25.550048828125,
+            "samples": [
+              66.699951171875,
+              68.10009765625,
+              23.5,
+              27,
+              28,
+              27.099853515625,
+              25.300048828125,
+              24.5,
+              25.800048828125,
+              22.699951171875,
+              23.400146484375,
+              25.300048828125
+            ]
+          },
+          "inputToFrameMs": {
+            "median": 44.7406005859375,
+            "samples": [
+              98.453125,
+              101.695068359375,
+              42.930908203125,
+              44.97705078125,
+              46.22412109375,
+              46.193115234375,
+              43.873291015625,
+              46.355224609375,
+              44.504150390625,
+              41.091064453125,
+              41.51513671875,
+              44.0361328125
+            ]
+          },
+          "routeSha256": "33a68585b3c0e07db2af43e67473a987c2325379b62571224dcf744c88b77278",
+          "measurementsSha256": "4d7291517284e3dac757d16e487c238a556209ec996e3f07b37de8c7609ae038"
+        },
+        "after": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "trusted_input_and_changed_svg_pixels": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "manifestSha256": "897815d827d5caba55b3f2a2643c6a568ef181b5b2e0ca59c2836dab0ceb781b",
+          "receiptSha256": "d2e73f5e30259c033549840d2c2c1a171157e0c88df6df890c3daa96e90ee0c2",
+          "inputToCommitMs": {
+            "median": 26.0999755859375,
+            "samples": [
+              61.900146484375,
+              35.7998046875,
+              24.10009765625,
+              25.199951171875,
+              28.60009765625,
+              28.5,
+              26.400146484375,
+              25.7998046875,
+              52.400146484375,
+              24.10009765625,
+              23.699951171875,
+              25.2998046875
+            ]
+          },
+          "inputToFrameMs": {
+            "median": 44.5264892578125,
+            "samples": [
+              92.14208984375,
+              54.8779296875,
+              42.966064453125,
+              43.591064453125,
+              47.024169921875,
+              47.365966796875,
+              44.26806640625,
+              44.784912109375,
+              87.89111328125,
+              41.5419921875,
+              41.757080078125,
+              43.6669921875
+            ]
+          },
+          "routeSha256": "88953dee679fb18f5332e67aab7382d62a0082470a75465cff69c753eccb0800",
+          "measurementsSha256": "35e98d858daf660fd7fc03c210f767c0078c00456ef6b63acdd7d0c3ec380545"
+        }
+      }
+    }
+  },
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "ownerRun": {
+      "runtimeMaxSeconds": 90,
+      "durationSeconds": 33.923,
+      "reportedPeakMiB": 433.5,
+      "exitStatus": 0
+    },
+    "latencyRun": {
+      "runtimeMaxSeconds": 110,
+      "durationSeconds": 41.676,
+      "reportedPeakMiB": 556.1,
+      "exitStatus": 0
+    }
+  }
+}

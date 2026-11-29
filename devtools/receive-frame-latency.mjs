@@ -25,7 +25,7 @@ const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
 const samplingIntervalUs = 1000;
 
-function stage(site, interfaceFile, ligandFile, aromaticFile) {
+function stage(site, interfaceFile, ligandFile, aromaticFile, ionicFile) {
   const bts = readJson("examples/data/bts-prepared.json");
   const molecular = readJson("tests/data/rdkit-prepared.json").cases[0];
   const real = readJson("tests/data/real-interface.json").cases[0];
@@ -74,6 +74,20 @@ function stage(site, interfaceFile, ligandFile, aromaticFile) {
       assert.deepEqual(native.page.occurrence_indices, [4, 5, 6, 7]);
       profile = "native-1brs";
     }
+  }
+  if (ionicFile) {
+    const stats = statSync(ionicFile);
+    assert.ok(
+      stats.isFile() && stats.size <= 1_000_000,
+      "Use the bounded owner-reference inputs",
+    );
+    const { references } = JSON.parse(readFileSync(ionicFile));
+    interactionInitial = references["1iep-cation-pi"];
+    next = references["1brs-ionic"];
+    assert.equal(next.id, "1brs-owner-ionic-interface");
+    assert.equal(next.page.native.page.total_count, 1);
+    assert.equal(next.covalentSourceMap.atoms.length, 19);
+    profile = "ionic-1brs";
   }
   const preparedLigand = ligandFile ?? aromaticFile;
   if (preparedLigand) {
@@ -214,6 +228,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
       "native-1brs-dense",
       "classified-1iep",
       "aromatic-1iep",
+      "ionic-1brs",
     ].includes(interactionProfile),
   );
   const profileClicks = denseProfile === "cpu";
@@ -383,6 +398,15 @@ async function receiveReplacementPaths(page, profile) {
         ["ring_b", [4418, 4419, 4420, 4421, 4422, 4423]],
       ],
     );
+  } else if (profile === "ionic-1brs") {
+    assert.deepEqual(result.occurrences, [0]);
+    assert.deepEqual(
+      result.incidences.map(({ member }) => [member.role, member.atoms.length]),
+      [
+        ["positive", 4],
+        ["negative", 3],
+      ],
+    );
   } else {
     assert.equal(new Set(result.occurrences).size, 8);
     assert.equal(result.incidences.length, 48);
@@ -407,6 +431,7 @@ const { positionals, values } = parseArgs({
     "native-interface": { type: "string" },
     "classified-ligand": { type: "string" },
     "aromatic-ligand": { type: "string" },
+    "ionic-reference": { type: "string" },
     lifecycle: { type: "boolean" },
   },
 });
@@ -415,6 +440,7 @@ const nativeInputs = [
   values["native-interface"],
   values["classified-ligand"],
   values["aromatic-ligand"],
+  values["ionic-reference"],
 ];
 assert.ok(
   !nativeInputs.some(Boolean) || mode === "stage",
@@ -523,6 +549,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout or --lifecycle",
   );
 }

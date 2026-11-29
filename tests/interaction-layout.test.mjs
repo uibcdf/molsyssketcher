@@ -41,8 +41,28 @@ function enters(a, b, box) {
   }
   return true;
 }
+
+function parentPortIndex(route, box) {
+  const bottom = box.y + box.height;
+  return route.findIndex(
+    ({ x, y }) => y === bottom && x > box.x && x < box.x + box.width,
+  );
+}
+
+function incidencePortIndex(scene, incidence) {
+  return scene.fragments
+    .map((f) => parentPortIndex(incidence.route, f.box))
+    .find((index) => index !== -1);
+}
+
 function receiveRoutes(scene) {
   for (const incidence of scene.incidences) {
+    const parent = scene.fragments.find(
+      (f) => parentPortIndex(incidence.route, f.box) !== -1,
+    );
+    const portIndex = parent
+      ? parentPortIndex(incidence.route, parent.box)
+      : incidence.route.length - 1;
     const panels = [
       ...scene.fragments.map((f) => ({ box: f.box, parent: f.parentIndex })),
       ...scene.observations.map((o) => ({ box: o.box, observation: o.id })),
@@ -52,14 +72,14 @@ function receiveRoutes(scene) {
     for (let i = 1; i < incidence.route.length; i++) {
       const a = incidence.route[i - 1],
         b = incidence.route[i];
-      if (i !== incidence.route.length - 1)
+      if (i <= portIndex)
         assert.ok(a.x === b.x || a.y === b.y, "rectilinear external segment");
       for (const panel of panels) {
         if (i === 1 && panel.observation === incidence.observationId) continue;
         if (
-          i === incidence.route.length - 1 &&
-          panel.parent !== undefined &&
-          incidence.member.atoms.some((m) => m.parentIndex === panel.parent)
+          i > portIndex &&
+          parent?.parentIndex === panel.parent &&
+          parent !== undefined
         )
           continue;
         assert.equal(
@@ -101,12 +121,17 @@ test("coordinated native routes separate external trunks and allocate distinct p
           i.anchor.y >= parent.box.y &&
           i.anchor.y <= parent.box.y + parent.box.height,
       );
-      const ports = owned.map((i) => i.route.at(-2));
+      const ports = owned.map(
+        (i) => i.route[parentPortIndex(i.route, parent.box)],
+      );
       assert.equal(new Set(ports.map((p) => p.x)).size, ports.length);
       for (const p of ports)
         assert.equal(p.y, parent.box.y + parent.box.height);
       for (const incidence of owned) {
-        const core = incidence.route.slice(1, -2);
+        const core = incidence.route.slice(
+          1,
+          parentPortIndex(incidence.route, parent.box),
+        );
         for (let j = 1; j < core.length; j++)
           external.push({ id: incidence.id, a: core[j - 1], b: core[j] });
       }
@@ -287,7 +312,7 @@ const scatteredExtentPins = Array.from({ length: 8 }, (_, i) => ({
   position: { x: (i % 4) * 1800 - 4000, y: i < 4 ? -1800 : 3000 },
 }));
 
-test("refinement preserves the selected paths and diagnostics of the previous scoring order", () => {
+test("external refinement preserves the selected paths and diagnostics of the previous scoring order", () => {
   const extent = extentInput();
   const inputs = [
     ...cases.map(({ id, input }) => [id, input, []]),
@@ -300,7 +325,13 @@ test("refinement preserves the selected paths and diagnostics of the previous sc
       id,
       {
         quality: scene.routeQuality,
-        routes: scene.incidences.map(({ route }) => route),
+        routes: scene.incidences.map((incidence) => {
+          const { route, anchor } = incidence;
+          const port = incidencePortIndex(scene, incidence);
+          return port === undefined
+            ? route
+            : [...route.slice(0, port + 1), anchor];
+        }),
       },
     ];
   });
@@ -309,6 +340,56 @@ test("refinement preserves the selected paths and diagnostics of the previous sc
     createHash("sha256").update(JSON.stringify(received)).digest("hex"),
     "cbceacc57c90352d061e9dcf0d796a74bcfb4c683de1cf97db932917d3a0a1f8",
   );
+});
+
+test("donor terminals clear a painted bond without moving anchors or chemical strokes", () => {
+  const { input } = cases.find(
+    ({ id }) => id === "hydrogen-bonds-interface-centered",
+  );
+  const scene = build(input);
+  const roles = scene.incidences.filter(
+    ({ member }) => member.role === "donor",
+  );
+  assert.equal(roles.length, 2);
+  for (const incidence of roles) {
+    const parent = scene.fragments.find(
+      (f) => f.parentIndex === incidence.member.atoms[0].parentIndex,
+    );
+    const port = parentPortIndex(incidence.route, parent.box);
+    const terminal = incidence.route.slice(port);
+    assert.equal(terminal.length, 3);
+    const [a, b] = parent.scene.bonds.find(
+      (bond) => bond.semanticId === "bond:2",
+    ).primitives[0].points;
+    // Sample the route outside the endpoint circle against the actual bond stroke.
+    const clearance = (path) => {
+      let closest = Infinity;
+      for (let i = 1; i < path.length; i++) {
+        const first = path[i - 1],
+          last = path[i];
+        const n = Math.ceil(4 * Math.hypot(last.x - first.x, last.y - first.y));
+        for (let j = 0; j <= n; j++) {
+          const x = first.x + ((last.x - first.x) * j) / n;
+          const y = first.y + ((last.y - first.y) * j) / n;
+          if (Math.hypot(x - incidence.anchor.x, y - incidence.anchor.y) < 7)
+            continue;
+          const dx = b.x - a.x,
+            dy = b.y - a.y;
+          const px = x - parent.offset.x - a.x,
+            py = y - parent.offset.y - a.y;
+          const t = Math.max(
+            0,
+            Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy)),
+          );
+          closest = Math.min(closest, Math.hypot(px - dx * t, py - dy * t));
+        }
+      }
+      return closest;
+    };
+    assert.ok(clearance([terminal[0], incidence.anchor]) < 3);
+    assert.ok(clearance(terminal) >= 3);
+    assert.deepEqual(terminal.at(-1), incidence.visibleAtoms[0]);
+  }
 });
 
 test("the finite eight-occurrence/48-role synthetic extent routes without dropping a native role", () => {
@@ -383,8 +464,10 @@ test("bounded refinement reduces native water/hydrogen crossings without hiding 
     const contacts = new Set();
     for (let i = 0; i < scene.incidences.length; i++)
       for (let j = i + 1; j < scene.incidences.length; j++) {
-        const first = scene.incidences[i].route.slice(1, -2),
-          second = scene.incidences[j].route.slice(1, -2);
+        const core = (incidence) =>
+          incidence.route.slice(1, incidencePortIndex(scene, incidence));
+        const first = core(scene.incidences[i]),
+          second = core(scene.incidences[j]);
         for (let a = 1; a < first.length; a++)
           for (let b = 1; b < second.length; b++) {
             let h = [first[a - 1], first[a]],
