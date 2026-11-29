@@ -93,8 +93,9 @@ participant data and quantity field names, with `quantities: "opaque"`; it does
 not expose interpreted numerical measurements. No JavaScript unit/seal codec
 has been copied from private owner code. A supported browser receiving route is
 requested in [PyUnitWizard #159](https://github.com/uibcdf/pyunitwizard/issues/159).
-Until received, graphical quantity inspection and untrusted-browser record
-verification remain pending.
+The [trusted Python host route](INTERACTION_INVESTIGATION_PROFILE.md#trusted-python-verification)
+verifies every configured opening and reopening against the original record text.
+Independent browser seal verification remains open.
 
 ArgDigest validates the explicit Python request before loading the provider;
 DepDigest handles selected soft-provider availability; SMonitor supplies

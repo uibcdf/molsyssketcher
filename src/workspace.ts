@@ -6,6 +6,7 @@ import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import { createInteractionSvgView } from "./interaction-view.js";
 import type {
+  InteractionPageVerifier,
   InteractionSvgView,
   InteractionSvgViewOptions,
 } from "./interaction-view.js";
@@ -87,6 +88,7 @@ interface MountedViews {
 export class SketcherWorkspace {
   readonly #container: HTMLElement;
   readonly #options: SketcherWorkspaceOptions;
+  readonly #verifyPage: InteractionPageVerifier | undefined;
   readonly #controller: DocumentController<SketcherWorkspaceSnapshot>;
   #current: MountedViews;
   #candidate: MountedViews | null = null;
@@ -94,7 +96,11 @@ export class SketcherWorkspace {
   #intent = 0;
   #disposed = false;
 
-  constructor(container: HTMLElement, options: SketcherWorkspaceOptions) {
+  constructor(
+    container: HTMLElement,
+    options: SketcherWorkspaceOptions,
+    verifyPage?: InteractionPageVerifier,
+  ) {
     if (
       !container?.isConnected ||
       typeof options?.instanceId !== "string" ||
@@ -110,6 +116,7 @@ export class SketcherWorkspace {
     this.#options = snapshotJson(
       options,
     ) as unknown as SketcherWorkspaceOptions;
+    this.#verifyPage = verifyPage;
     this.#current = this.#mount(0, false);
     this.#controller = new DocumentController(
       {
@@ -287,10 +294,11 @@ export class SketcherWorkspace {
         ...this.#options.molecular,
         instanceId: `${id}/molecular`,
       });
-      const interaction = createInteractionSvgView(interactionRoot, {
-        ...this.#options.interaction,
-        instanceId: `${id}/interaction`,
-      });
+      const interaction = createInteractionSvgView(
+        interactionRoot,
+        { ...this.#options.interaction, instanceId: `${id}/interaction` },
+        this.#verifyPage,
+      );
       const views = Object.freeze({ molecular, interaction });
       return {
         element,
@@ -355,6 +363,7 @@ export class SketcherWorkspace {
 export function createSketcherWorkspace(
   container: HTMLElement,
   options: SketcherWorkspaceOptions,
+  verifyPage?: InteractionPageVerifier,
 ): SketcherWorkspace {
-  return new SketcherWorkspace(container, options);
+  return new SketcherWorkspace(container, options, verifyPage);
 }

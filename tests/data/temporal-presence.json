@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "interaction-temporal-summary",
+  "source": {
+    "owner": "MolSysMT",
+    "id": "temporal_presence_reference",
+    "generation": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "report": {
+    "analysis": "temporal_presence_reference",
+    "source_id": "temporal_presence_source",
+    "method": "three_structure_synthetic_reference",
+    "parameters": {
+      "pbc": false
+    },
+    "units": {
+      "hydrogen_acceptor_distance": "nm"
+    },
+    "software": {
+      "molsysmt": "0.23.0+1077.g39be7f38c"
+    },
+    "requested_structure_indices": [2, 0, 1, 0],
+    "evaluated_structure_indices": [0, 1],
+    "evaluation_mode": "internal",
+    "evaluated_atom_indices": [0, 1, 2],
+    "structures": [
+      {
+        "structure_index": 2,
+        "source_structure_index": 18,
+        "status": "unevaluated",
+        "weight": 50,
+        "occurrence_indices": []
+      },
+      {
+        "structure_index": 0,
+        "source_structure_index": 4,
+        "status": "with_occurrences",
+        "weight": 2,
+        "occurrence_indices": [0, 1]
+      },
+      {
+        "structure_index": 1,
+        "source_structure_index": 9,
+        "status": "evaluated_empty",
+        "weight": 1,
+        "occurrence_indices": []
+      }
+    ],
+    "relations": [
+      {
+        "relation_index": 0,
+        "interaction_type": "hbond",
+        "participants": [
+          {
+            "role": "donor",
+            "atom_indices": [0],
+            "source_atom_indices": [7]
+          },
+          {
+            "role": "hydrogen",
+            "atom_indices": [1],
+            "source_atom_indices": [8]
+          },
+          {
+            "role": "acceptor",
+            "atom_indices": [2],
+            "source_atom_indices": [12]
+          }
+        ],
+        "presence_structure_indices": [0],
+        "uniform": {
+          "numerator": 1,
+          "denominator": 2,
+          "fraction": 0.5
+        },
+        "weighted": {
+          "numerator": 2,
+          "denominator": 3,
+          "fraction": 0.6666666666666666
+        }
+      }
+    ]
+  }
+}

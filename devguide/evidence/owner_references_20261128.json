@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "scope": "Checksum-bound three-reference import and trusted Python-host native page verification in both development hosts.",
+  "sourceBase": "d6919bc5259e201ef905d12cb0bce1554a2d583c",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/51",
+  "provider": {
+    "archive": "https://git.uibcdf.org/attachments/e4668de2-6c12-48c5-85ca-5ddf44df236e",
+    "archiveSha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "verifiedMemberDigests": 11,
+    "sourceCommit": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+    "reportSoftware": {
+      "molsysmt": "0.23.0+1077.g39be7f38c"
+    },
+    "readerRuntime": "0.23.0+1045.gbe9aadc06",
+    "pyunitwizardHostContract": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+    "pyunitwizardRuntime": "0.29.5+5.g4b68ca4"
+  },
+  "toolchain": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10"
+  },
+  "sourcesSha256": {
+    "devtools/check_owner_exports.py": "191517455ff7bb2e7c64d8b201fd075066cb8ec6821600dbe1fa1f8bdd505e75",
+    "devtools/molsysmt_adapter/_private/profiles.py": "cd1c8967654eeb5701a0dfbf45b6398da225319d907d2b113a4220777cff6eb2",
+    "devtools/molsysmt_adapter/bindingmt_references.py": "55f7c1328d3b60c7d615d7ed2ec8264592124981a8be9faa2b1dd106a62ed97c",
+    "devtools/molsysmt_adapter/investigation.py": "49ccc2d4221ab70a4a334544ec8bb2c4cb8d9e507b18248321bcac4e2920c5c2",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/tests/test_investigation.py": "64c737ae33ef3b4db0982ef192f494d4c3816b46e02e7f7470204be612455326",
+    "devtools/molsysmt_adapter/tests/test_real_interface.py": "33dc75320ac180ddb1ca4aa611dde4c70b02b1053ef313058b3677e67a7c87cc",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/receive-owner-interactions.mjs": "f5ff3700ee9546cf68296eec06a5907a76a7809247df4f67f2389b1741507472",
+    "devtools/receive-quantity-verification.mjs": "45f60ba86284363093d603d8e745cad60cb9e291130eebc07905aaec5f21da33",
+    "devtools/serve-staged-example.mjs": "28f52e308b05c4db6f8e4155b6f41ef65be03da4df4ca81de8ec51e6aed85e76",
+    "devtools/source-preparation-route.mjs": "2471adaf07aa04139a1087b047b1d17985c332f9148a4c2ff3fb3f78ff32d535",
+    "devtools/stage-interaction-investigation.mjs": "8f15def0ab7e1d9ad2f571f6d743fa16109cc4f17547ac58b90f490ea1fe1ff6",
+    "examples/interaction-investigation.html": "28431a746e84572fe70a43b14c4493fe5705df37fa416c2e7d2c94fbb52c56bb",
+    "examples/interaction-investigation.mjs": "72bed56f56b3989f3c584e4ed4a22b822bad8e5790499348ec51c31a327f3a17",
+    "examples/interaction-owner-references.mjs": "d86c30643ac2077a704cadf50d24639160ea1ca2431fa57177d2bf7b1f390418",
+    "src/index.ts": "bf55b71e7e30b2edbf471dd36d926793e2cde2958f1b0552b42f8ae0cf98ac5d",
+    "src/interaction-temporal-summary.ts": "9b1224a573b32b7ae124a06be22eafb7d3017ee284e7604ec6757adf546b0e4b",
+    "src/interaction-view.ts": "36bb6e4fd048c0f7e4cf6bcf2b26a9e4df823e473b96436d0fb23ab7f09974ec",
+    "src/workspace.ts": "e17a8021537a8d75777b81bc1b80de6290efe3a7119c84494721ff40accdf17f",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "tests/interaction-temporal-summary.test.mjs": "8c6f566f1bfb6e73c313b8888cd1b04bf2981ce2ddaa6c85a40e9325afcd869f"
+  },
+  "inputsSha256": {
+    "ownerReferences": "8eb6c203b2d5fe1825b4f33d8a2f9afcb1aeeb0782abf8a570796cfa4d6d7d39",
+    "quantityVerification": "c9bd0e146ff447f1232c3e368c04a83bdb9b8152243c7194d2eb6477ab8f8581"
+  },
+  "results": {
+    "temporal": {
+      "artifactSha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "sourceStructures": [
+        4,
+        9,
+        18
+      ],
+      "occurrencesOnStructureZero": [
+        0,
+        1
+      ],
+      "relations": [
+        {
+          "relation_index": 0,
+          "interaction_type": "hbond",
+          "participants": [
+            {
+              "role": "donor",
+              "atom_indices": [
+                0
+              ],
+              "source_atom_indices": [
+                7
+              ]
+            },
+            {
+              "role": "hydrogen",
+              "atom_indices": [
+                1
+              ],
+              "source_atom_indices": [
+                8
+              ]
+            },
+            {
+              "role": "acceptor",
+              "atom_indices": [
+                2
+              ],
+              "source_atom_indices": [
+                12
+              ]
+            }
+          ],
+          "presence_structure_indices": [
+            0
+          ],
+          "uniform": {
+            "numerator": 1.0,
+            "denominator": 2.0,
+            "fraction": 0.5
+          },
+          "weighted": {
+            "numerator": 2.0,
+            "denominator": 3.0,
+            "fraction": 0.6666666666666666
+          }
+        }
+      ]
+    },
+    "cationPi": {
+      "artifactSha256": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+      "sourceAtoms": 4481,
+      "structure": 0,
+      "coverage": "evaluated-empty",
+      "model": "owner-declared RDKit receptor charges and retained SDF ligand charges"
+    },
+    "ionic": {
+      "artifactSha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+      "distanceNm": 0.24972514891376116,
+      "boundaryRecords": 4,
+      "representation": "source-summary",
+      "orderedRoleAtomCounts": [
+        4,
+        3
+      ]
+    }
+  },
+  "validation": {
+    "publicModuleNode": {
+      "passed": 37
+    },
+    "nativePytestReceptor": {
+      "passed": 25,
+      "hostPolicyControl": "Pint pm/fs",
+      "historicalSource": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+      "historicalSourceRoute": "MolSysMT tests/form/file_h5msm/data/v04/barnase_barstar.h5msm",
+      "originalDefaultRun": "After MolSysMT moved its bundled file to 1.0, three historical selectors refused the changed checksum. The successful run used the exact 0.4 fixture."
+    },
+    "hosts": {
+      "chromium": {
+        "ownerReferences": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "2dbf208996ab9bd8144e22d76c324c35912d2f94d02e4769ce25ea53120446c0",
+          "checks": {
+            "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+            "temporal-0/actual_native_scope_and_verified_reopen": true,
+            "temporal-1/actual_native_scope_and_verified_reopen": true,
+            "temporal-2/actual_native_scope_and_verified_reopen": true,
+            "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+            "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+            "1brs_four_mapped_boundary_records_are_visible": true,
+            "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true
+          },
+          "receiptSha256": "383e07d60a3206e6a69e13488652b4e7fe1b091a9e240fe0ee83cb1d85f685ed",
+          "exportSha256": "616404c78dc0f14f8cafd8949f6504923cb815ae6bc2c80850cc64b400d72c23"
+        },
+        "quantityVerification": {
+          "browser": "158.0.8127.36",
+          "manifestSha256": "261d7f5fb8f5715e291b3f898b4c67b74a12b623d39248a40ac6989aac4cecbf",
+          "checks": {
+            "native_observations_and_evaluated_empty_are_host_verified": true,
+            "live_verification_marker_is_not_persisted": true,
+            "badSeal_preserves_previous_scene_selection_and_camera": true,
+            "incompatible_preserves_previous_scene_selection_and_camera": true,
+            "differentColumn_preserves_previous_scene_selection_and_camera": true,
+            "missingText_preserves_previous_scene_selection_and_camera": true,
+            "reopen_verifies_same_original_text_before_fresh_scene": true,
+            "workspace_refusal_preserves_both_panes": true,
+            "standalone_reopen_has_no_live_host_verification": true
+          },
+          "receiptSha256": "299fee754c574fa45a781e0ae44dd2f7c78393042a380b63011f4ec18640278c",
+          "exportSha256": "7f4c00b1d9ecfccb724ba067feadf0fe2e41275a0fdce251606688c1c57776bc"
+        },
+        "independentReadback": {
+          "nativeSnapshots": 5,
+          "figures": 5,
+          "sealedQuantityRecords": true,
+          "boundaryRecords": 4
+        }
+      },
+      "qt": {
+        "ownerReferences": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "2dbf208996ab9bd8144e22d76c324c35912d2f94d02e4769ce25ea53120446c0",
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "independent_temporal_summary_retains_weights_coverages_and_roles": true,
+            "temporal-0/actual_native_scope_and_verified_reopen": true,
+            "temporal-1/actual_native_scope_and_verified_reopen": true,
+            "temporal-2/actual_native_scope_and_verified_reopen": true,
+            "1iep-cation-pi/actual_native_scope_and_verified_reopen": true,
+            "1brs-ionic/actual_native_scope_and_verified_reopen": true,
+            "1brs_four_mapped_boundary_records_are_visible": true,
+            "trusted_ionic_role_pick_preserves_complete_constituents_and_distance": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "receiptSha256": "f2e4cefde4d77578036c6fb00857a81bbfbdc93ab0e8a0a6e790b1c410b8e54e",
+          "exportSha256": "95cffc74b07a77955bd125f4595afa451610996f425f120845d9ba8ee9a16be5"
+        },
+        "quantityVerification": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "manifestSha256": "261d7f5fb8f5715e291b3f898b4c67b74a12b623d39248a40ac6989aac4cecbf",
+          "checks": {
+            "unauthenticated_origin_refuses": true,
+            "foreign_origin_refuses": true,
+            "write_methods_refuse": true,
+            "owned_frame_verified": true,
+            "native_observations_and_evaluated_empty_are_host_verified": true,
+            "live_verification_marker_is_not_persisted": true,
+            "badSeal_preserves_previous_scene_selection_and_camera": true,
+            "incompatible_preserves_previous_scene_selection_and_camera": true,
+            "differentColumn_preserves_previous_scene_selection_and_camera": true,
+            "missingText_preserves_previous_scene_selection_and_camera": true,
+            "reopen_verifies_same_original_text_before_fresh_scene": true,
+            "workspace_refusal_preserves_both_panes": true,
+            "standalone_reopen_has_no_live_host_verification": true,
+            "example_assets_and_host_module_unchanged": true,
+            "no_page_script_errors": true
+          },
+          "receiptSha256": "64038f72d894ff211038601e08f599b994a641e98fc02cf2554c0be33141e2e6",
+          "exportSha256": "0bcbf3d9817955cd9fc572de718620069c6be37b67bc82d13cf2712c93b0538b"
+        },
+        "independentReadback": {
+          "nativeSnapshots": 5,
+          "figures": 5,
+          "sealedQuantityRecords": true,
+          "boundaryRecords": 4
+        }
+      }
+    },
+    "molecularImportTransportRegression": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "bc7cb5a5c7e9a4113e5458fc31ce94cf9e07a73ad5f6ef40c1572b1ba38e8c0b",
+      "checks": {
+        "foreign_origin_refuses": true,
+        "form_imports_retained_smiles": true,
+        "native_exact_smiles-triple": true,
+        "native_exact_smiles-isotope": true,
+        "native_exact_mol-v2000-tetra": true,
+        "native_exact_mol-v3000-alkene": true,
+        "native_exact_sdf-crlf-alkene": true,
+        "native_exact_sdf-tetra": true,
+        "native_exact_smiles-dative-copper": true,
+        "charged_coordination_labels_fit_without_moving_atoms": true,
+        "native_exact_smiles-dative-zinc-reversed": true,
+        "native_exact_mol-v3000-dative-zinc": true,
+        "native_exact_sdf-dative-platinum": true,
+        "native_exact_mol-v2000-unknown-alkene": true,
+        "native_exact_mol-v3000-unknown-alkene": true,
+        "native_exact_sdf-mixed-alkene-stereo": true,
+        "native_exact_mol-v2000-wavy-tetra": true,
+        "native_exact_mol-v3000-wavy-tetra": true,
+        "native_exact_sdf-mixed-tetra-stereo": true,
+        "native_exact_mol-v3000-shared-wavy-centers": true,
+        "native_exact_sdf-mixed-unknown-markers": true,
+        "native_exact_smiles-isotope-radical": true,
+        "smiles-isotope-radical/rendered_marks": true,
+        "smiles-isotope-radical/figure_and_reopen": true,
+        "native_exact_mol-v2000-two-electrons": true,
+        "mol-v2000-two-electrons/rendered_marks": true,
+        "mol-v2000-two-electrons/figure_and_reopen": true,
+        "native_exact_mol-v3000-oxygen-radical": true,
+        "mol-v3000-oxygen-radical/rendered_marks": true,
+        "mol-v3000-oxygen-radical/figure_and_reopen": true,
+        "native_exact_sdf-charged-radical": true,
+        "sdf-charged-radical/rendered_marks": true,
+        "sdf-charged-radical/figure_and_reopen": true,
+        "utf8_file_preserves_crlf_and_sdf_properties": true,
+        "download_controls_offer_exact_source_and_owner_formats": true,
+        "keyboard_atom_inspection_keeps_file_source": true,
+        "native_interaction_page_has_independent_destination": true,
+        "failed_replacement_retains_svg_camera_selection_exports_and_diagram": true,
+        "imported_rdkit_parent_composes_with_exact_molsysmt_page": true,
+        "wrong_preparation_identity_preserves_both_primary_views": true,
+        "synthetic_dative_fragment_uses_the_shared_nested_svg_and_figure": true,
+        "one_owner_operation_and_only_newest_queued": true,
+        "late_native_result_cannot_publish_and_middle_call_never_runs": true,
+        "disposal_retires_pending_native_result": true,
+        "parallel_molecular_destination_keeps_accepted_data": true,
+        "local_route_requires_token_and_post": true,
+        "local_route_bounds_http_input": true,
+        "local_route_failure_reports_metadata_only": true,
+        "local_route_admits_one_native_process": true,
+        "supplied_replacement_keeps_original_and_retires_owner_exports": true,
+        "trusted_dative_shaft_pick_reports_exact_donor_and_acceptor": true,
+        "complete_dative_figure_keeps_arrow_legend_and_declared_direction": true,
+        "dative_file_reopens_exact_source_and_direction_in_fresh_scene": true,
+        "reversed_display_origin_refuses_and_preserves_dative_scene": true,
+        "preparation_deadline_preserves_visible_svg_and_keeps_owner_slot": true,
+        "late_native_result_retires_and_the_waiting_replacement_recovers_independently": true,
+        "unknown-stereo_trusted_bond_pick_reports_exact_declaration": true,
+        "unknown-stereo_trusted_nested_bond_reports_the_same_declaration": true,
+        "unknown-stereo_figures_keep_visible_mark_and_explain_stereo": true,
+        "unknown-stereo_native_interface_reopens_exact_contact_and_fragment": true,
+        "unknown-stereo_saved_view_opens_without_reusing_selection_or_owner_exports": true,
+        "unknown-stereo_nested_geometry_is_received_from_live_dom": true,
+        "unknown-tetrahedral-stereo_trusted_bond_pick_reports_exact_declaration": true,
+        "unknown-tetrahedral-stereo_trusted_nested_bond_reports_the_same_declaration": true,
+        "unknown-tetrahedral-stereo_figures_keep_visible_mark_and_explain_stereo": true,
+        "unknown-tetrahedral-stereo_native_interface_reopens_exact_contact_and_fragment": true,
+        "unknown-tetrahedral-stereo_saved_view_opens_without_reusing_selection_or_owner_exports": true,
+        "unknown-tetrahedral-stereo_nested_geometry_is_received_from_live_dom": true,
+        "radical_interface_trusted_pick_reports_exact_atom": true,
+        "radical_interface_restores_source_and_routes": true
+      },
+      "receiptSha256": "57e14c69af438c42c9a1044ff9ec451b4063a3ad45e0087a6735a838bb4b04b9",
+      "exportSha256": "faea4dc04d238b9fec856290eb1d12815594a9c6ec202b4ddc9afa0648b18270"
+    }
+  },
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "scope": "One sequential development-host unit plus separate focused native and Node commands",
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 130,
+    "elapsedSeconds": 62.841,
+    "reportedPeakMiB": 427.8,
+    "exitStatus": 0
+  }
+}

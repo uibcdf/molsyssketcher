@@ -1,6 +1,7 @@
 """Receive owner-native real-interface observations, declared limits and source geometry."""
 
 import json
+import os
 import subprocess
 
 import numpy as np
@@ -17,7 +18,7 @@ def test_fresh_real_interface_retains_declared_source_chemistry_limits_and_match
     tmp_path,
     page_size,
 ):
-    fresh = generate(page_size=page_size)
+    fresh = generate(os.environ.get("MOLSYSSKETCHER_HISTORICAL_1BRS"), page_size=page_size)
     stored = json.loads(OUTPUT.read_text())
     assert fresh["declaration"] == stored["declaration"]
     assert len(fresh["cases"]) == 16 // page_size

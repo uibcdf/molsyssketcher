@@ -85,6 +85,13 @@
         </select></label
       >
       <button id="retire-left">Retire left frame</button>
+      <div id="host-open" hidden>
+        <label
+          >Open diagram
+          <input id="open-left" type="file" accept=".json,application/json"
+        /></label>
+        <p id="open-status" role="status"></p>
+      </div>
       <p class="context" id="left-context"></p>
       <div class="mount" id="left-view"></div>
       <details id="left-history" hidden>
@@ -127,5 +134,22 @@
     <output id="comparison-status" aria-live="polite"></output>
     <ul id="presence"></ul>
   </section>
+  <article id="owner-references" hidden>
+    <h2>MolSysMT reference analyses</h2>
+    <div id="temporal-summary"></div>
+    <label
+      >Native page
+      <select id="owner-page">
+        <option value="temporal-0">Temporal structure 0</option>
+        <option value="temporal-1">Temporal structure 1</option>
+        <option value="temporal-2">Temporal structure 2</option>
+        <option value="1iep-cation-pi">1IEP cation–π</option>
+        <option value="1brs-ionic">1BRS ionic contact</option>
+      </select>
+    </label>
+    <p id="owner-status" role="status"></p>
+    <div id="owner-drawing" class="mount"></div>
+    <ul id="owner-boundaries" aria-label="Mapped peptide boundaries"></ul>
+  </article>
   <script type="module" src="./app.mjs"></script>
 </html>

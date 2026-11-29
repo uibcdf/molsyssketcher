@@ -5,15 +5,39 @@ import {
 
 const input = await (await fetch("./inputs.json")).json();
 const element = (id) => document.getElementById(id);
+const verifyPage =
+  input.verifyQuantities === true
+    ? async ({ native }, { signal }) => {
+        const response = await fetch("./verify-quantities", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            page: native.page,
+            quantityRecordsText: native.quantityRecordsText,
+          }),
+          signal,
+        });
+        return (
+          response.ok &&
+          (await response.json()).kind === "interaction-page-verification"
+        );
+      }
+    : undefined;
 const views = {
-  left: createInteractionSvgView(element("left-view"), {
-    instanceId: "investigation-left",
-  }),
-  right: createInteractionSvgView(element("right-view"), {
-    instanceId: "investigation-right",
-  }),
+  left: createInteractionSvgView(
+    element("left-view"),
+    { instanceId: "investigation-left" },
+    verifyPage,
+  ),
+  right: createInteractionSvgView(
+    element("right-view"),
+    { instanceId: "investigation-right" },
+    verifyPage,
+  ),
 };
 let comparison = null;
+let openIntent = 0;
+element("host-open").hidden = verifyPage === undefined;
 
 function update() {
   for (const [side, view] of Object.entries(views)) {
@@ -21,7 +45,7 @@ function update() {
     const historical = view.state.historical;
     const page = current?.document.page;
     element(`${side}-context`).textContent = page
-      ? `${page.native.page.method} · ${view.inspect().coverage} · ${page.native.page.total_count} observations`
+      ? `${page.native.page.method} · ${view.inspect().coverage} · ${page.native.page.total_count} observations${current.pageVerifiedByHost ? " · quantities verified by host" : ""}`
       : "Choose a live frame.";
     const retained = page ?? historical?.snapshot.document.page;
     element(`${side}-details`).textContent = retained
@@ -101,10 +125,43 @@ async function choose(side, index) {
 
 await choose("left", 0);
 await choose("right", 1);
+const ownerReferences = input.references
+  ? await (
+      await import("./owner-references.mjs")
+    ).mountOwnerReferences(
+      element("owner-references"),
+      input.references,
+      verifyPage,
+    )
+  : null;
 for (const side of Object.keys(views))
   element(`${side}-frame`).onchange = (event) =>
     choose(side, Number(event.target.value));
 element("mapped").onchange = update;
+element("open-left").onchange = async (event) => {
+  const picker = event.target;
+  const file = picker.files[0];
+  if (!file) return;
+  picker.value = "";
+  const intent = ++openIntent;
+  const status = element("open-status");
+  status.textContent = "Opening diagram…";
+  try {
+    if (file.size > 1_000_000) throw Error("Diagram file exceeds its limit.");
+    const data = JSON.parse(await file.text());
+    if (intent !== openIntent) return;
+    const result = await views.left.replace(data);
+    if (intent !== openIntent) return;
+    status.textContent =
+      result.status === "accepted" ? "Diagram opened." : "Diagram refused.";
+    if (result.status === "accepted") {
+      element("mapped").checked = false;
+      update();
+    }
+  } catch {
+    if (intent === openIntent) status.textContent = "Diagram refused.";
+  }
+};
 element("retire-left").onclick = () => {
   const { scene } = views.left.state.accepted;
   views.left.invalidate({
@@ -116,6 +173,8 @@ element("retire-left").onclick = () => {
 };
 window.investigationExample = {
   views,
+  verifyPage,
+  ownerReferences,
   input,
   choose,
   update,
@@ -126,6 +185,7 @@ window.investigationExample = {
 window.addEventListener(
   "pagehide",
   () => {
+    ownerReferences?.view.dispose();
     for (const view of Object.values(views)) view.dispose();
   },
   { once: true },

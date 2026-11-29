@@ -25,10 +25,8 @@ unevaluated frame 2. The source-summary panels retain exact source atoms
 and do not claim chemical preparation. The Python boundary verifies physical
 records with PyUnitWizard and the receiver preserves each record.
 
-The aggregate half of I3.2 awaits an owner-defined temporal or ensemble
-projection with evaluated denominators, weights and duplicate-counting
-policy. The gallery presents three single frames with their original
-coverage. [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665)
+The investigation also receives the owner-supplied three-structure aggregate
+and its original pages in a separate panel. [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665)
 
 ## Mapped comparisons
 
@@ -91,3 +89,59 @@ The receivers include a real native-role click, mapped and independent
 comparison, sample coverage changes, exact history, stale and foreign
 refusal, pending replacement retirement and independent disposal.
 [Exact receiving evidence](evidence/interaction_investigation_20261125.json)
+
+## Three owner reference analyses
+
+The checksum-bound [MolSysMT archive](https://git.uibcdf.org/attachments/e4668de2-6c12-48c5-85ca-5ddf44df236e)
+supplies three independent H5MSM 1.0 analyses and their owner reports.
+The development receiver verifies the ZIP SHA-256 and all eleven member
+digests. It reads the named analyses with the public H5MSM and native page APIs.
+BindingMT's independent native receiving and the browser and Qt receiving
+have separate scope. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+
+| Case | Observed in Chromium and Sabueso Qt | Remaining scope |
+| --- | --- | --- |
+| Temporal presence | The separate aggregate exposes uniform 1/2 and weighted 2/3, the weights 2, 1 and 50, and both parallel occurrences of structure 0. Structure 1 is evaluated and empty. Structure 2 stays unevaluated. The three original pages expose source structures 4, 9 and 18 and roles on source atoms 7, 8 and 12. | I3.2 is complete for this supplied-reference profile. MolSysMT retains the general aggregation API and policies for additional schemes. |
+| 1IEP cation–π | Structure 0 is evaluated empty under the explicit RDKit receptor charge model. The native page keeps the 4,481-atom axis, evaluation selection, criteria and original charges' provenance. The ligand is the retained RDKit-prepared 69-atom STI depiction. | I5.1 retains broader chemistry and independent scientific review. The evaluated-empty result applies to this charge model. |
+| 1BRS ionic | The native panel exposes one observation at 0.24972514891376116 nm. The positive role contains four atoms and the negative role three. The two source-summary panels retain the mapped ARG A83 and ASP D39 atoms, stored state and four deposited covalent boundary records. The adjacent list displays each exact boundary. | I5.2 retains mapped drawings of those open groups and independent researcher review. The earlier two Gly fragments and 16 historical hydrogen bonds retain their separate source identities and preparations. |
+
+The TypeScript package exports `prepareInteractionTemporalSummary` and
+`renderInteractionTemporalSummary` for independent presentation of the
+supplied native report. It preserves the immutable report and both axes.
+The scientific aggregate is supplied by MolSysMT. The browser tables present
+the owner values and the original pages preserve the recorded occurrences.
+
+### Trusted Python verification
+
+Pass an `InteractionPageVerifier` as the third argument to
+`createInteractionSvgView` or `createSketcherWorkspace` to require successful
+host verification of the exact immutable candidate page. The verifier receives
+the request scope and cancellation signal. Verification repeats when reopening,
+including after loading a previously saved snapshot. The local example sends
+the native columns and original record text to the trusted Python host.
+PyUnitWizard checks the seal and verifies each expected field and dimension in
+the declared receiver unit. The receiver compares each value with the native
+column before accepting the replacement.
+
+A refused verification preserves the accepted diagram, selection and camera.
+The workspace also preserves the other pane. `pageVerifiedByHost` describes the
+current in-memory acceptance. A standalone view opens the same file in the
+opaque-record profile. Standalone verification remains with PyUnitWizard.
+[PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82)
+
+```bash
+npm run build
+python -m devtools.molsysmt_adapter.bindingmt_references VERIFIED_ZIP INPUTS
+node devtools/stage-interaction-investigation.mjs SITE INPUTS --verify-quantities
+node devtools/receive-owner-interactions.mjs chromium SITE CHROMIUM_EVIDENCE
+node devtools/receive-owner-interactions.mjs qt SITE QT_EVIDENCE SABUESO_SOURCE
+python -m devtools.check_owner_exports owner-references INPUTS EVIDENCE
+```
+
+The separate trust controls use
+`python -m devtools.molsysmt_adapter.investigation INPUTS --verification-controls`,
+the same staging flag, and `devtools/receive-quantity-verification.mjs` in both
+hosts. They exercise an altered seal, a sealed distance with time dimensions,
+a changed column and missing original record text.
+[Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
+[Executed receipt](evidence/owner_references_20261128.json)

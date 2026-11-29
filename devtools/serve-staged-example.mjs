@@ -62,10 +62,20 @@ for (const entry of manifest.files) {
   files.set(entry.path, data);
 }
 let preparation;
+let verification;
 if (manifest.kind === "molecular-import-example") {
   if (!files.has("provider-route.mjs")) throw Error("Missing local provider.");
   const { createPreparationEndpoint } = await import("./provider-route.mjs");
   preparation = createPreparationEndpoint();
+}
+if (
+  manifest.kind === "interaction-investigation-example" &&
+  files.has("provider-route.mjs")
+) {
+  const { createQuantityVerificationEndpoint } = await import(
+    "./provider-route.mjs"
+  );
+  verification = createQuantityVerificationEndpoint();
 }
 const token = randomBytes(24).toString("hex"),
   prefix = `/${token}/`;
@@ -88,6 +98,10 @@ const server = createServer((request, response) => {
   if (path === "prepare" && preparation)
     return request.method === "POST"
       ? void preparation.handle(request, response)
+      : reject(405);
+  if (path === "verify-quantities" && verification)
+    return request.method === "POST"
+      ? void verification.handle(request, response)
       : reject(405);
   if (!["GET", "HEAD"].includes(request.method)) return reject(405);
   const data = files.get(path);
@@ -138,7 +152,7 @@ let stopping = false;
 const stop = () => {
   if (stopping) return;
   stopping = true;
-  const native = preparation?.stop();
+  const native = (preparation ?? verification)?.stop();
   const listener = new Promise((done) => server.close(done));
   server.closeAllConnections();
   void Promise.all([listener, native]).then(() => {

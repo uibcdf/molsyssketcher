@@ -49,8 +49,8 @@ controlled source versions and hosted installed SDK receiving are recorded
 separately. The native MolSysMT source boundary now uses public PyUnitWizard
 records with explicit Python field/unit verification and nondefault host-policy
 controls. Drawing coordinates remain nonphysical and need no quantity conversion.
-TypeScript retains physical records opaquely pending the supported browser route
-under PyUnitWizard #159. No manufactured Python distribution or extra web runtime
+TypeScript retains physical records opaquely. The documented trusted Python host
+route verifies candidate pages on Open under PyUnitWizard #82. No manufactured Python distribution or extra web runtime
 dependency is introduced. Native Node/browser tests retain their selected tools.
 See the [checkpoint](CHECKPOINT.md) for exact source/runtime/native-build identities.
 

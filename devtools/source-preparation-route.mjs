@@ -11,6 +11,7 @@ const errors = new Map([
   ["MSS-RDKIT-UNSUPPORTED", 422],
   ["MSS-RDKIT-MISSING", 503],
   ["MSS-RDKIT-EXECUTION", 500],
+  ["quantity-verification-failed", 422],
 ]);
 
 function reply(response, status, payload) {
@@ -43,9 +44,9 @@ async function readInput(request) {
   }
 }
 
-function prepare(body, response, onChild) {
+function prepare(body, response, onChild, module, resultKind) {
   return new Promise((done) => {
-    const child = spawn("python", ["-m", "devtools.rdkit_adapter", "--stdio"], {
+    const child = spawn("python", module, {
       cwd: process.env.MOLSYSSKETCHER_PROVIDER_ROOT ?? process.cwd(),
       stdio: ["pipe", "pipe", "ignore"],
     });
@@ -79,7 +80,7 @@ function prepare(body, response, onChild) {
       if (size <= OUTPUT_BYTES) {
         try {
           const value = JSON.parse(Buffer.concat(parts));
-          if (code === 0 && value?.kind === "molecular-preparation-result") {
+          if (code === 0 && value?.kind === resultKind) {
             done([200, value]);
             return;
           }
@@ -104,7 +105,7 @@ function prepare(body, response, onChild) {
   });
 }
 
-export function createPreparationEndpoint() {
+function createEndpoint(module, resultKind) {
   let occupied = false;
   let child = null;
   return {
@@ -123,9 +124,15 @@ export function createPreparationEndpoint() {
           return fail(response, 413, "input-limit");
         }
         if (response.destroyed) return;
-        const [status, result] = await prepare(body, response, (active) => {
-          child = active;
-        });
+        const [status, result] = await prepare(
+          body,
+          response,
+          (active) => {
+            child = active;
+          },
+          module,
+          resultKind,
+        );
         reply(response, status, result);
       } catch {
         fail(response, 400, "invalid-request");
@@ -143,4 +150,18 @@ export function createPreparationEndpoint() {
       });
     },
   };
+}
+
+export function createPreparationEndpoint() {
+  return createEndpoint(
+    ["-m", "devtools.rdkit_adapter", "--stdio"],
+    "molecular-preparation-result",
+  );
+}
+
+export function createQuantityVerificationEndpoint() {
+  return createEndpoint(
+    ["-m", "devtools.molsysmt_adapter.verify_page"],
+    "interaction-page-verification",
+  );
 }

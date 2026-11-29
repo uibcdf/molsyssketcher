@@ -229,6 +229,14 @@ review and broader protein chemistry remain I5.2 work.
 
 ## Checks and reproduction
 
+The historical regression requires the reviewed H5MSM 0.4 bytes. MolSysMT's
+bundled demo moved to H5MSM 1.0 under `43c5bb18b`. Its maintained compatibility
+fixture at `tests/form/file_h5msm/data/v04/barnase_barstar.h5msm` retains the
+original checksum. Supply it to the generator with `--source` or to the native
+pytest selector through `MOLSYSSKETCHER_HISTORICAL_1BRS`. The generator checks
+the checksum before scientific work. The newer ionic reference has its own
+[receipt](INTERACTION_INVESTIGATION_PROFILE.md#three-owner-reference-analyses).
+
 ```bash
 npm run build
 node --test --test-isolation=none tests/interaction-source-summary.test.mjs

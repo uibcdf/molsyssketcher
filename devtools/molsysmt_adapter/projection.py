@@ -52,7 +52,10 @@ def verify_quantity_records(page, records):
             raise ValueError("physical column contract")
         for name, unit in units.items():
             record = puw.QuantityRecord.from_dict(records[name])
-            verified = record.to_quantity(field=name, unit=unit, form="pint")
+            dimensionality = puw.get_dimensionality(puw.unit(unit, form="pint", parser="pint"))
+            verified = record.to_quantity(
+                field=name, dimensionality=dimensionality, unit=unit, form="pint"
+            )
             native = puw.quantity(
                 page["measurements"][name], page["measure_units"][name], form="pint"
             )
@@ -202,7 +205,7 @@ def project_pair_diagram(
                     {
                         "parentIndex": i,
                         "index": frame,
-                        "sourceIndex": frame,
+                        "sourceIndex": int(analysis.structure_source_indices[frame]),
                         "structure": context["structure"],
                     }
                     for i, context in enumerate(contexts)

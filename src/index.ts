@@ -139,6 +139,11 @@ export type {
   InteractionSurfaceEvidence,
 } from "./interaction-atom-layers.js";
 export { compareInteractionDiagrams } from "./interaction-comparison.js";
+export {
+  prepareInteractionTemporalSummary,
+  renderInteractionTemporalSummary,
+} from "./interaction-temporal-summary.js";
+export type { InteractionTemporalSummary } from "./interaction-temporal-summary.js";
 export type {
   InteractionComparisonCorrespondence,
   InteractionComparisonTarget,
@@ -153,6 +158,7 @@ export {
 } from "./interaction-view.js";
 export type {
   InteractionSvgViewOptions,
+  InteractionPageVerifier,
   InteractionInvalidation,
   HistoricalInteractionView,
   AcceptedInteractionView,

@@ -3,7 +3,11 @@ import {
   prepareInteractionDiagram,
 } from "./interaction-diagram.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
-import type { DocumentController, ReplacementResult } from "./controller.js";
+import type {
+  DocumentController,
+  PreparationContext,
+  ReplacementResult,
+} from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
 import {
   buildInteractionSceneWithRouting,
@@ -53,17 +57,27 @@ import { SvgNavigation } from "./svg-navigation.js";
 import { InspectionUpdates } from "./inspection-updates.js";
 import type { Point } from "./geometry.js";
 import { requireAdjacentInteractionPage } from "./interaction-page.js";
-import type { InteractionPageDirection } from "./interaction-page.js";
+import type {
+  InteractionPage,
+  InteractionPageDirection,
+} from "./interaction-page.js";
 
 export interface InteractionSvgViewOptions {
   readonly instanceId: string;
   readonly theme?: Theme;
   readonly fontSize?: number;
+  readonly preparationDeadlineMs?: number;
 }
+/** Verify the exact candidate page in a trusted host before its scene is published. */
+export type InteractionPageVerifier = (
+  page: InteractionPage,
+  context: PreparationContext,
+) => boolean | Promise<boolean>;
 export interface AcceptedInteractionView {
   readonly document: InteractionDiagram;
   readonly documentGeneration: number;
   readonly scene: InteractionDiagramScene;
+  readonly pageVerifiedByHost?: true;
 }
 export type InteractionInvalidation = {
   readonly instanceId: string;
@@ -96,6 +110,7 @@ export class InteractionSvgView {
   readonly #inspectionUpdates = new InspectionUpdates();
   readonly #container: HTMLElement;
   readonly #options: InteractionSvgViewOptions;
+  readonly #verifyPage: InteractionPageVerifier | undefined;
   readonly #measurer: BrowserTextMeasurer;
   readonly #controller: DocumentController<InteractionDiagram>;
   readonly #routes = createDiagramRouteCache();
@@ -125,7 +140,11 @@ export class InteractionSvgView {
     readonly status: "idle" | "pending" | "accepted" | "failed" | "disposed";
     readonly error: SketcherError | null;
   } = Object.freeze({ status: "idle", error: null });
-  constructor(container: HTMLElement, options: InteractionSvgViewOptions) {
+  constructor(
+    container: HTMLElement,
+    options: InteractionSvgViewOptions,
+    verifyPage?: InteractionPageVerifier,
+  ) {
     if (!container?.isConnected || !container.ownerDocument)
       throw new SketcherError(
         "invalid-input",
@@ -135,6 +154,12 @@ export class InteractionSvgView {
       options,
     ) as unknown as InteractionSvgViewOptions;
     validateSceneOptions({ ...this.#options, generation: 1 });
+    if (verifyPage !== undefined && typeof verifyPage !== "function")
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a callable interaction page verifier.",
+      );
+    this.#verifyPage = verifyPage;
     this.#container = container;
     if (!container.ownerDocument.defaultView?.ResizeObserver)
       throw new SketcherError(
@@ -145,6 +170,9 @@ export class InteractionSvgView {
     this.ready = this.#measurer.ready;
     this.#controller = createInteractionDiagramController({
       instanceId: this.#options.instanceId,
+      ...(this.#options.preparationDeadlineMs !== undefined && {
+        preparationDeadlineMs: this.#options.preparationDeadlineMs,
+      }),
       prepare: async (input, context) => {
         await this.ready;
         if (this.#disposed || context.signal.aborted)
@@ -161,6 +189,15 @@ export class InteractionSvgView {
             ? prepareInteractionDiagramSnapshot(input)
             : null;
         const document = saved?.document ?? prepareInteractionDiagram(input);
+        if (verifyPage) {
+          const verified = await verifyPage(document.page, context);
+          context.signal.throwIfAborted();
+          if (verified !== true)
+            throw new SketcherError(
+              "invalid-input",
+              "The host refused to verify the native interaction page.",
+            );
+        }
         const scene = buildInteractionSceneWithRouting(
           document,
           this.#measurer.measure,
@@ -728,7 +765,12 @@ export class InteractionSvgView {
     this.#navigation = navigation;
     this.#selection = null;
     this.#focus = null;
-    this.#accepted = Object.freeze({ document, documentGeneration, scene });
+    this.#accepted = Object.freeze({
+      document,
+      documentGeneration,
+      scene,
+      ...(this.#verifyPage && { pageVerifiedByHost: true as const }),
+    });
     this.#wire(svg, true);
     this.#operation = Object.freeze({ status: "accepted", error: null });
     this.#inspectionUpdates.notify();
@@ -848,6 +890,7 @@ export class InteractionSvgView {
 export function createInteractionSvgView(
   container: HTMLElement,
   options: InteractionSvgViewOptions,
+  verifyPage?: InteractionPageVerifier,
 ): InteractionSvgView {
-  return new InteractionSvgView(container, options);
+  return new InteractionSvgView(container, options, verifyPage);
 }

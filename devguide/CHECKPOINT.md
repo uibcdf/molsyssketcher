@@ -6,8 +6,8 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **44 of 69 steps complete
-(63.8%)**, with 18 partial and 7 todo. Reaching 80% by this count takes 12
+The [living plan](IMPLEMENTATION_PLAN.md) records **46 of 69 steps complete
+(66.7%)**, with 16 partial and 7 todo. The working target of 54 takes eight
 more completed steps. Both primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
@@ -22,12 +22,11 @@ original source. The separately deposited fragments support mapped open
 covalent continuations and their own evaluated-empty distance analysis.
 See the dated evidence below for each scope.
 
-The current increment adds mapped radical atom marks and inspection in both
-development hosts. The matched dense routing trial leaves the existing router
-in use after a longer Qt replacement time. These results advance P2.2 and
-I2.3 within their partial scope.
-[Radical profile](RDKIT_PROVIDER.md#mapped-radical-atoms) ·
-[Routing trial](INTERACTION_LAYOUT_PROFILE.md#destination-port-order-on-dense-source-summaries)
+The current increment receives the three checksum-bound MolSysMT references
+in Chromium and Sabueso Qt. P1.5 and I3.2 are complete for the admitted host
+verification and temporal profiles. The 1IEP charge-defined evaluated-empty
+case and the 1BRS ionic observation advance I5.1 and I5.2.
+[Reference receiving](INTERACTION_INVESTIGATION_PROFILE.md#three-owner-reference-analyses)
 
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
@@ -40,7 +39,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Start with local P2.2 and I2.3/I2.5 | Pick an uncovered case from the native chemical corpus, or a residual crossing or leader conflict in the dense 1BRS windows. Reproduce it with a focused public-module selector, then check the affected view in each development host with exact native maps and retained output. Keep fixed chemical geometry and explicitly report unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md) |
 | Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Record the screen reader, host and actual announcements for P5.1. Retain the existing keyboard and AT-SPI evidence. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
-| Receive native provider results as they arrive | I3.2 needs a MolSysMT aggregate with evaluated denominators, per-frame coverage, weighting and exact role identity. I1.2/I5.1/I5.2 need the declared charge-ready 1IEP state and a chemistry-ready 1BRS interface with an observed native result tied to the same maps and state. P1.5 needs PyUnitWizard's supported browser reader or host-verification contract. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
+| Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic groups have exact source summaries and four boundary records. Their mapped chemical drawings remain pending. Standalone browser seal verification remains with PyUnitWizard. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
@@ -212,7 +211,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 44 done, 18 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 46 done, 16 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -226,9 +225,9 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.1 and P4.2
 receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.6/P1.7/P1.8,
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
-I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.3/I3.4/I3.5/I3.6,
+I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
 I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -241,11 +240,35 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
-Physical records are verified with PyUnitWizard in Python and retained opaquely
-in TypeScript. A supported browser field/unit/seal reader or host-verification
-contract is tracked in [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82),
-the Forgejo recovery of historical #159. Do not implement a private quantity
-decoder or interpret schematic connection lengths as physical distances.
+Physical records are retained opaquely in TypeScript. A configured Python host
+verifies native page quantities with PyUnitWizard before every accepted opening.
+Standalone browser verification remains tracked in
+[PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
+Schematic connection lengths are drawing coordinates.
+
+## Three native reference analyses and host verification — 2026-11-28
+
+Both hosts render the supplied temporal report independently of its three
+source pages. The uniform and weighted presence values are 1/2 and 2/3. The
+two observations of structure 0 keep their occurrence indices and complete
+roles. Structure 1 contributes to the denominator after an empty evaluation.
+Structure 2 remains unevaluated. This completes the finite I3.2 profile.
+
+The received 1IEP cation–pi page is evaluated empty under the owner's declared
+RDKit charge model for structure 0. The receptor axis and criteria are retained.
+The 1BRS ionic page exposes one 0.24972514891376116 nm observation, both compound
+roles and the four deposited peptide-boundary records. Its two group panels
+have exact source summaries. Mapped open-group drawings, broader chemical
+scope and independent scientific review remain I5.1/I5.2 work. The historical
+16 Baker–Hubbard observations retain their earlier prepared source.
+
+The trusted host revalidates original qrec text on Open. Altered seals,
+incompatible dimensions, changed native columns and missing original text
+leave the last accepted document, selection and camera available. A failed
+joint workspace opening preserves both panes. Standalone Open retains the
+owner records opaquely. P1.5 is complete for these admitted boundaries.
+[Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
+[Run receipt](evidence/owner_references_20261128.json)
 
 ## Mapped radical atoms and dense routing trial — 2026-11-28
 

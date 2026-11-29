@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from devtools._owner_json import owner_json_text
+
 from . import project_interactions
 from .corpus import native_analysis, request_for
 
@@ -66,9 +68,23 @@ def generate():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--verification-controls", action="store_true")
     args = parser.parse_args()
+    payload = generate()
+    if args.verification_controls:
+        import pyunitwizard as puw
+
+        native = payload["frames"][0]["page"]["native"]
+        values = native["page"]["measurements"]["distance"]
+        invalid = puw.QuantityRecord.from_quantity(
+            puw.quantity(values, "ps", form="pint", parser="pint"), field="distance"
+        ).to_dict()
+        records = json.loads(native["quantityRecordsText"])
+        payload["incompatibleQuantityRecordsText"] = owner_json_text(
+            records | {"distance": invalid}
+        )
     with args.output.open("x", encoding="utf-8") as handle:
-        handle.write(json.dumps(generate(), allow_nan=False) + "\n")
+        handle.write(json.dumps(payload, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

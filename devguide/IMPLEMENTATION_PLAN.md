@@ -31,7 +31,9 @@ application prototype, remaining owner adoption and public artifact gates.
 P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
 I3.3 and I3.6 receive native frame comparison and revision-bound history.
-I3.2 receives exact single-frame navigation and awaits the aggregate owner contract.
+I3.2 receives exact single-frame navigation and the supplied three-structure
+aggregate. P1.5 receives trusted Python host verification at intake and reopen.
+[Reference receiving](INTERACTION_INVESTIGATION_PROFILE.md#three-owner-reference-analyses)
 I2.2 receives the two eight-observation windows of the historical native 1BRS
 interface in both hosts. Exact owned snapshot reuse improves measured
 replacement latency on the separate 1IEP aromaticity profile.
@@ -83,10 +85,11 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 44 done, 18 partial and 7 todo**. Five completed steps
+There are **69 microsteps: 46 done, 16 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **63.8%**. Reaching 80% by this
-measure requires 56 done, or 12 additional completions. The remaining scope
+These unweighted counts put step completion at **66.7%**. The working target
+of 54 requires eight additional completions. Reaching 80% requires 56 done.
+The remaining scope
 and required evidence for each step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
 
@@ -131,7 +134,7 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
 | P1.4 | done | Both hosts receive bounded provider intake, one newest waiting request, an opt-in running preparation deadline, accepted-scene preservation, stale-result retirement and recovery. Trusted Undo opening reopens the previous immutable workspace with fresh view identities and consumes the saved opening history. Chemical-edit history remains in P6. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43) |
-| P1.5 | partial | The deposited 1BRS fragment maps retain the exact source revision, state, frames and atom axes, with the native evaluated-empty distance record. Earlier projection and peptide seals remain received. Broader correspondence and a supported browser reader or host-verification contract remain pending. [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) |
+| P1.5 | done | Exact source, state, frame and atom maps and admitted scientific round trips retain the native records. Chromium and Qt receive the supported Python host verification on intake and reopen, including altered seals, incompatible units, row mismatches and missing producer text. Failed diagram and workspace replacements preserve the accepted scenes. Standalone opaque receiving remains available. [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) · [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) |
 | P1.6 | done | RDKit preparation preserves atom/bond bijections, endpoints and assigned stereochemistry across admitted source formats. The 69-atom classified 1IEP input preserves the exact explicit hydrogen axis and native source graph. |
 | P1.7 | done | The public workspace publishes both prepared scenes together. A measured layout conflict in the second pane preserves both prior documents, SVGs, camera and selection. File failure, cancellation and superseding requests receive both host controls. |
 | P1.8 | done | Both hosts independently replace a pinned RDKit molecule and native diagrams with their own context/state/preparation identities. Water-mediated, ligand-centered and historical 1BRS documents compose and retire while the other pane and peer workspace retain ownership. |
@@ -169,7 +172,7 @@ without modifying its original declaration.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I1.1 | done | Both diagram modes receive the complete versioned native multi-parent documents in the public workspace. File reopen and trusted inspection retain the distinct analysis, producer and exact parent references. The 1IEP geometric and classified references remain available as independent source profiles. |
-| I1.2 | partial | Separate native Baker–Hubbard and aromaticity analyses receive the exact prepared 1IEP sources in both hosts. The aromatic derivative retains all 4,481 source indices and the owner's evaluation scope. The peptide pairs and eight native ring measurements agree with independent coordinate checks. Broader real-complex chemistry and production transport remain pending. |
+| I1.2 | partial | Chromium and Qt receive the separate 1IEP Baker–Hubbard, aromaticity and charge-defined evaluated-empty cation–π analyses and the mapped 1BRS ionic result. The aromatic derivative retains all 4,481 source indices and the owner's evaluation scope. The 1BRS native occurrence retains both roles and exact deposited provenance. Broader real-complex chemistry and production transport remain pending. |
 | I1.3 | done | Fresh native ionic, ring, cation–π, directed hydrogen-bond and one/two-water diagrams receive the declared participant repertoire in both hosts. Ordered bindings, periodic images and sealed quantities survive the gallery and figures. Broader real-complex chemistry and researcher acceptance retain I1.2/I5. [Forgejo #45](https://git.uibcdf.org/MolI/molsyssketcher/issues/45) · [Forgejo #48](https://git.uibcdf.org/MolI/molsyssketcher/issues/48) |
 | I1.4 | done | Bounded native pages preserve exact query modes, source tuples, evaluation and pagination. The stricter 1IEP hydrogen-bond criterion receives its own evaluated-empty result in Chromium and Qt. |
 | I1.5 | done | Both host workspaces accept and refuse atomic multi-parent replacements at the exact dependency scope. Parent retirement removes the affected drawing, preserves historical analysis and the pinned molecule, and blocks an incomplete workspace export. Exact recovery and earlier live frame and source-linked invalidation remain received. |
@@ -197,7 +200,7 @@ atoms stay fixed during context layout; drawing length is not physical distance.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | I3.1 | done | The declared 48-atom model supports bidirectional live selection and owner camera focus. User source groups resolve exact complete roles or present distinct candidate choices. Hidden, incomplete, unavailable, stale and translated-image states are explicit. Chromium and Qt receive the path without selection echo |
-| I3.2 | partial | Same-analysis native frame navigation receives evaluated, evaluated-empty and unevaluated pages, with historical inspection and preserved quantities. The supplied aggregate, evaluated denominator, weighting and non-simultaneity semantics await [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) |
+| I3.2 | done | Same-analysis navigation and the independent owner-supplied temporal report receive Chromium and Qt. The three exact source pages distinguish observed, evaluated-empty and unevaluated structures. The separate summary retains both occurrence indices, role maps and uniform 1/2 and weighted 2/3 denominators. Broader provider aggregation remains with MolSysMT. [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) · [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) |
 | I3.3 | done | Two independent views retain native method, state and coverage. Matched presence uses exact complete source correspondence, native role-bearing constituents and all occurrence IDs. Incompatible or incomplete pages retain independent context and refuse mapped presence claims. Native and both host receivers pass under [Forgejo #25](https://git.uibcdf.org/MolI/molsyssketcher/issues/25) |
 | I3.4 | done | The portable host saves and opens a complete versioned workspace using actual file controls in both hosts. Reopen retains original source, analysis, quantities, filters, pins, collapsed parents and layers from the saved inputs. Earlier standalone schemas and scientific profiles remain readable. |
 | I3.5 | done | Both hosts download complete SVGs and their matching scientific snapshots. The figures retain and print units, criteria and scope, and distinguish the native query total, retained 1BRS window and visible filter. Python reads back the exact native sealed values and annotations. |
@@ -226,8 +229,8 @@ Future ADMET/allostery science is outside these currently defined profiles.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| I5.1 | partial | MolSysMT supplies five native Baker–Hubbard observations and a separate aromatic contact for the pinned 1IEP pair. Both hosts receive exact numerical/chemical evidence. Compound cation–π has analytical receiving, and its real-complex execution awaits owner-declared formal charges. Broader scientific review remains pending. |
-| I5.2 | partial | Two deposited 1BRS fragments receive public mapped covalent continuations in both views and a separate owner-native evaluated-empty page. The historical prepared 1BRS observations keep their original context. Broader interface chemistry and researcher review remain pending under MolSysMT #662. |
+| I5.1 | partial | Both hosts receive the owner-declared RDKit charge model and evaluated-empty native 1IEP cation–π page, its exact 4,481-atom scope and retained STI depiction. Earlier Baker–Hubbard and aromatic analyses keep their separate source states. Broader chemistry and independent scientific review remain pending. |
+| I5.2 | partial | The owner-prepared ARG A83/ASP D39 source summaries receive one 0.24972514891376116 nm ionic observation, complete positive/negative roles and all four deposited peptide boundary records in Chromium and Qt. Mapped chemical drawings of these two open groups and independent researcher review remain pending. The two earlier Gly fragments and the 16 historical hydrogen bonds keep separate source contexts. |
 | I5.3 | done | The declared prepared 1BRS link receives actual bidirectional selection, focus, missing/stale safeguards, fresh reopen and repeated disposal in Sabueso main, with an independent live 3D dock. The standalone browser/Qt profile records ambiguous and incomplete reverse mappings. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
 | I5.4 | partial | Chromium and Qt receive four- and eight-observation native 1BRS windows, the two classified 1IEP transitions and the synthetic 48-role extent. Matched runs verify exact routes and capture pixels when reusing immutable validated inputs. Accepted budgets and physical display remain pending under Forgejo #23. |
 | I5.5 | partial | Both hosts receive the complete 1IEP and deposited 1BRS figures with measured, multi-line legends and retained physical quantities. The review packet provides both interaction journeys and reopened source summaries. Independent reviewer feedback remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |

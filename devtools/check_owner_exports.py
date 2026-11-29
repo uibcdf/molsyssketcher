@@ -421,6 +421,33 @@ def _real_interface(directory, inputs):
     )
 
 
+def _owner_references(directory, inputs):
+    references = inputs["references"]
+    received = _read(directory / "owner-references.json")
+    temporal = references["temporal-presence"]
+    assert received["summary"] == temporal["summary"]
+    pages = {f"temporal-{page['page']['structureIndex']}": page for page in temporal["frames"]}
+    pages["1iep-cation-pi"] = references["1iep-cation-pi"]
+    pages["1brs-ionic"] = references["1brs-ionic"]
+    assert set(received["pages"]) == set(pages)
+    for key, original in pages.items():
+        entry = received["pages"][key]
+        snapshot = entry["snapshot"]
+        assert snapshot["document"] == original and "pageVerifiedByHost" not in snapshot
+        _page(snapshot, original)
+        svg = ElementTree.fromstring(entry["svg"])
+        metadata = json.loads(svg.find(f".//{SVG}metadata").text)
+        assert metadata["analysis"] == original["page"]["analysis"]
+        _page(metadata, original)
+        if key == "1brs-ionic":
+            sides = [parent["summary"]["provenance"] for parent in original["parents"]]
+            assert [depiction["provenance"] for depiction in metadata["depictions"]] == sides
+            assert [len(side["cut_bonds"]) for side in sides] == [2, 2]
+    print(
+        "Verified the exact aggregate, five native snapshots and figures, sealed quantities and four 1BRS boundaries."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -437,6 +464,7 @@ def main():
             "stereo-interface",
             "topology",
             "real-interface",
+            "owner-references",
         ],
     )
     parser.add_argument("inputs", type=Path)
@@ -454,6 +482,7 @@ def main():
         "stereo-interface": _stereo_interface,
         "topology": _topology,
         "real-interface": _real_interface,
+        "owner-references": _owner_references,
     }[opts.profile]
     handler(opts.exports, _read(opts.inputs))
 

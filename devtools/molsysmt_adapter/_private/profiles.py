@@ -75,6 +75,8 @@ PROFILES = {
 
 
 def physical_fields(method, parameters):
+    if method == "three_structure_synthetic_reference" and parameters == {"pbc": False}:
+        return {"hydrogen_acceptor_distance": "nm"}
     expected = PROFILES.get(method)
     if expected is None and method == "molsysmt.interactions.water_bridges.get_water_bridges":
         order = parameters.get("mediator_order")
