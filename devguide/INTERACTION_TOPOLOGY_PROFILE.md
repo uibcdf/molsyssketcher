@@ -215,4 +215,4 @@ readback compares exact source map numbers, reconstructs the fragment SVGs
 as isotope-preserving RDKit graphs and verifies the original sealed quantities
 in both snapshots and complete figures.
 [Receiving evidence](evidence/deuterated_water_20261129.json) ·
-[4G0C deposit probe](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c)
+[Deposited 4G0C bridge](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c)

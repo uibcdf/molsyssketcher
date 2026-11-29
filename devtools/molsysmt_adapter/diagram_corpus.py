@@ -263,6 +263,9 @@ def main():
     parser.add_argument("--include-ionic", action="store_true")
     parser.add_argument("--include-cation-pi", action="store_true")
     parser.add_argument("--include-deuterated", action="store_true")
+    parser.add_argument(
+        "--4g0c", dest="deposited_water", type=Path, nargs=2, metavar=("DELIVERY", "MMCIF")
+    )
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)
     corpus = generate(
@@ -270,6 +273,15 @@ def main():
         include_cation_pi=options.include_cation_pi,
         include_deuterated=options.include_deuterated,
     )
+    if options.deposited_water:
+        from .deposited_water import cases_from_delivery
+
+        cases, receipt = cases_from_delivery(*options.deposited_water)
+        corpus["cases"].extend(cases)
+        corpus["depositedWater"] = receipt
+        corpus["scope"] = (
+            "Analytical controls and the scoped MolSysMT H5MSM bridge from the 4G0C deposit"
+        )
     options.output.write_text(json.dumps(corpus, allow_nan=False, indent=2) + "\n")
     print(
         f"Prepared {len(corpus['cases'])} native diagram controls with exact RDKit fragment maps."

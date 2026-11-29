@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Development receiving of the existing MolSysMT 4G0C positive one-water bridge in both composition modes and standalone Molecular View.",
+  "ownerIssueComment": "https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426",
+  "ownerRecipeCommit": "41703df42d80ad6d6d12ff815cb5e530c1dc66ef",
+  "zipSha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+  "zipManifestSha256": "e35ad37fbdef390c1974f71eec581e9755bdc993a12c6768504701031f4627a2",
+  "ownerReference": {
+    "delivery": "https://git.uibcdf.org/attachments/1abd283d-e5b9-4951-9a4f-cdb7e01175ca",
+    "digests": {
+      "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "4g0c-water-bridge-page.json": "fe1e7c5cd71c361f91f04c3a43b66b10f9d43c2ad786d2456a556ca85ba1f7c9",
+      "4g0c-water-bridge-report.json": "fec80810a6b15522a43db57dcfaaedffbbc6150cd12fb1e000f6939a6a4d5a1a"
+    },
+    "report": {
+      "schema": "molsysmt.4g0c_water_bridge_reference@1",
+      "source_uri": "https://www.rcsb.org/structure/4G0C",
+      "source_sha256": "23e36ed2d63c8b1155a3ee77751a01812ae2c5a45caf821ae46544a25ea8d4b7",
+      "source_revision": "1.4",
+      "source_model_id": "1",
+      "source_structure_index": 0,
+      "chemical_state_index": 0,
+      "atom_source_indices": [
+        3047,
+        3048,
+        3049,
+        3050,
+        3051,
+        3052,
+        3053,
+        3054,
+        3055,
+        3056,
+        3057,
+        3058,
+        3059,
+        3060,
+        4059,
+        4060,
+        4061,
+        4062,
+        4063,
+        4064,
+        4065,
+        4066,
+        4067,
+        4068,
+        4069,
+        4070,
+        4071,
+        4072,
+        4073,
+        4074,
+        4075,
+        4076,
+        4392,
+        4393,
+        4394
+      ],
+      "group_source_indices": [
+        196,
+        258,
+        364
+      ],
+      "chain_source_indices": [
+        0,
+        2,
+        3
+      ],
+      "source_roles_in_native_leg_order": [
+        4392,
+        4394,
+        3050,
+        4066,
+        4076,
+        4392
+      ],
+      "analysis_name": "4G0C_deuterated_water_bridge_control",
+      "chemistry": "Deposited CCD graph for complete retained AZM, DOD and PRO201 atom groups.",
+      "formal_charge_assignment": {
+        "AZM N1": -1,
+        "other_retained_atoms": 0,
+        "source": "https://doi.org/10.1021/ja3068098"
+      },
+      "boundary": {
+        "peptide_continuations": [
+          {
+            "source_atom_indices": [
+              3035,
+              3047
+            ],
+            "groups": [
+              "THR200",
+              "PRO201"
+            ]
+          },
+          {
+            "source_atom_indices": [
+              3049,
+              3061
+            ],
+            "groups": [
+              "PRO201",
+              "PRO202"
+            ]
+          }
+        ],
+        "omitted_coordination": "struct_conn metalc4, ZN A301 to AZM A302 N1",
+        "generated_atoms": [],
+        "scope_of_complete_connectivity_assumption": "Covalent graph of the retained three groups"
+      },
+      "n_atoms": 35,
+      "n_bonds": 34,
+      "h5msm_sha256": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "page_sha256": "fe1e7c5cd71c361f91f04c3a43b66b10f9d43c2ad786d2456a556ca85ba1f7c9"
+    },
+    "nativeRoleOrder": [
+      "leg_1_donor",
+      "leg_1_hydrogen",
+      "leg_1_acceptor",
+      "leg_2_donor",
+      "leg_2_hydrogen",
+      "leg_2_acceptor"
+    ],
+    "nativeSoftware": {
+      "molsysmt": "0.23.0+1077.g39be7f38c",
+      "rdkit": "2025.09.6"
+    },
+    "receiver": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "rdkit": "2026.09.2"
+    },
+    "pintUnitPolicies": [
+      "nm/ps",
+      "pm/fs"
+    ],
+    "measurements": {
+      "leg_1_dha_angle": [
+        2.910529684388727
+      ],
+      "leg_1_donor_acceptor_distance": [
+        0.26831641768628317
+      ],
+      "leg_1_donor_hydrogen_distance": [
+        0.09562865679282542
+      ],
+      "leg_1_hda_angle": [
+        0.14935147697163118
+      ],
+      "leg_1_hydrogen_acceptor_distance": [
+        0.17433398980118595
+      ],
+      "leg_2_dha_angle": [
+        2.605288168047515
+      ],
+      "leg_2_donor_acceptor_distance": [
+        0.3450967110825602
+      ],
+      "leg_2_donor_hydrogen_distance": [
+        0.10574095706016663
+      ],
+      "leg_2_hda_angle": [
+        0.3790937739655328
+      ],
+      "leg_2_hydrogen_acceptor_distance": [
+        0.24994569410173886
+      ]
+    },
+    "units": {
+      "leg_1_donor_hydrogen_distance": "nm",
+      "leg_1_donor_acceptor_distance": "nm",
+      "leg_1_hydrogen_acceptor_distance": "nm",
+      "leg_1_dha_angle": "radians",
+      "leg_1_hda_angle": "radians",
+      "leg_2_donor_hydrogen_distance": "nm",
+      "leg_2_donor_acceptor_distance": "nm",
+      "leg_2_hydrogen_acceptor_distance": "nm",
+      "leg_2_dha_angle": "radians",
+      "leg_2_hda_angle": "radians"
+    }
+  },
+  "sourceAgreement": {
+    "atomSiteRows": 4509,
+    "exactAtomIds": 35,
+    "coordinateToleranceNm": 2e-15,
+    "bridgeHydrogens": [
+      {
+        "sourceIndex": 4394,
+        "element": "H",
+        "isotope": 2
+      },
+      {
+        "sourceIndex": 4076,
+        "element": "H",
+        "isotope": 2
+      }
+    ]
+  },
+  "recordOrigin": "The delivered native JSON stores all numeric rows and units. The Python receiver seals and verifies those ten exact records with PyUnitWizard before browser receiving, and verifies snapshot and figure records again after export.",
+  "stagedManifestSha256": "7ce48d14c7752a4a3429764044b2b892e8c7acafea9159f0b42af5f9b0a0cbad",
+  "diagramCorpusSha256": "419dec06cb4c71b37d83e2934dde38bf1d6dbe4643bdbebbee9b5a1f2e0c91c7",
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "passedChecks": 68,
+      "4g0cChecks": {
+        "trusted_observation_4g0c-water-bridge-ligand-centered": true,
+        "trusted_first_role_4g0c-water-bridge-ligand-centered": true,
+        "exact_file_reopen_4g0c-water-bridge-ligand-centered": true,
+        "native_water_bridge_scope_4g0c-water-bridge-ligand-centered": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-ligand-centered_leg_1_hydrogen": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-ligand-centered_leg_2_hydrogen": true,
+        "standalone_molecular_view_4g0c_4076": true,
+        "standalone_molecular_view_4g0c_4394": true,
+        "complete_topology_4g0c-water-bridge-ligand-centered": true,
+        "trusted_observation_4g0c-water-bridge-interface-centered": true,
+        "trusted_first_role_4g0c-water-bridge-interface-centered": true,
+        "exact_file_reopen_4g0c-water-bridge-interface-centered": true,
+        "native_water_bridge_scope_4g0c-water-bridge-interface-centered": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-interface-centered_leg_1_hydrogen": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-interface-centered_leg_2_hydrogen": true,
+        "complete_topology_4g0c-water-bridge-interface-centered": true
+      },
+      "exportReadback": {
+        "4g0c-water-bridge-ligand-centered": {
+          "snapshotSha256": "69f9d3c16dfe3289e348e64037e49de08dd0c5d8234ce71f417c7733efb9db40",
+          "figureSvgSha256": "0ed38d9e6eef155851207e37afd44055aa33e584471c0713d1a87fd00b871843"
+        },
+        "4g0c-water-bridge-interface-centered": {
+          "snapshotSha256": "962de4eddbe4025501d0e505bbb0d5e4aca587e996c48ea72179fccfd8421ee8",
+          "figureSvgSha256": "2af831b39e30633dcb69f2b148676a11e4ee11853c43250cd19f8822868e7519"
+        }
+      },
+      "wholeCorpusOwnerReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "passedChecks": 74,
+      "4g0cChecks": {
+        "trusted_observation_4g0c-water-bridge-ligand-centered": true,
+        "trusted_first_role_4g0c-water-bridge-ligand-centered": true,
+        "exact_file_reopen_4g0c-water-bridge-ligand-centered": true,
+        "native_water_bridge_scope_4g0c-water-bridge-ligand-centered": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-ligand-centered_leg_1_hydrogen": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-ligand-centered_leg_2_hydrogen": true,
+        "standalone_molecular_view_4g0c_4076": true,
+        "standalone_molecular_view_4g0c_4394": true,
+        "complete_topology_4g0c-water-bridge-ligand-centered": true,
+        "trusted_observation_4g0c-water-bridge-interface-centered": true,
+        "trusted_first_role_4g0c-water-bridge-interface-centered": true,
+        "exact_file_reopen_4g0c-water-bridge-interface-centered": true,
+        "native_water_bridge_scope_4g0c-water-bridge-interface-centered": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-interface-centered_leg_1_hydrogen": true,
+        "trusted_deuterium_pick_4g0c-water-bridge-interface-centered_leg_2_hydrogen": true,
+        "complete_topology_4g0c-water-bridge-interface-centered": true
+      },
+      "exportReadback": {
+        "4g0c-water-bridge-ligand-centered": {
+          "snapshotSha256": "69f9d3c16dfe3289e348e64037e49de08dd0c5d8234ce71f417c7733efb9db40",
+          "figureSvgSha256": "ea64ea4ce21ec277c976bd435b3984149227d2f1e7380ff31f469b6f7bc873ee"
+        },
+        "4g0c-water-bridge-interface-centered": {
+          "snapshotSha256": "962de4eddbe4025501d0e505bbb0d5e4aca587e996c48ea72179fccfd8421ee8",
+          "figureSvgSha256": "8d3c0ea544c5251330337508da6a622e108a8e12971233bbd89ba48ebacac4ee"
+        }
+      },
+      "wholeCorpusOwnerReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      },
+      "sabuesoHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "sabuesoQtModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  },
+  "pending": "Independent scientific review of the accepted profile."
+}

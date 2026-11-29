@@ -40,7 +40,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Continue local chemical receiving | P2.2 now retains RDKit E/Z assignments at exact double-bond indices and through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned stereochemistry](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | The verified input archive and existing-desktop receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
-| Extend the received owner profiles | The 4G0C neutron deposit supplies an exact geometric one-water candidate. It awaits a prepared, isotope-preserving source and native bridge result for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C probe](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
+| Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | Sabueso proposes jobs on its existing HTTP origin and a supervised stdio worker. Both development hosts receive native BTS preparation and explicit cancellation. The actual BTS Card job, Deck occurrence ownership and installed companion remain P1.2 work. [Sabueso handoff](SABUESO_HANDOFF.md#proposed-production-preparation) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
@@ -262,17 +262,19 @@ and PNG decode separately. Nauta or Spika still needs the connected-display
 trial and independent receiving. [Desktop instructions](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) ·
 [Development receiving](evidence/desktop_and_bts_20261129.json)
 
-## Deposited one-water candidate and isotope inspection — 2026-11-29
+## Deposited 4G0C water bridge and isotope inspection — 2026-11-29
 
-The 4G0C coordinates supply two candidate geometric legs via DOD A1106,
-with two explicitly indexed deuteriums in the water. The received CIF reader
-returns deuterium as `D` without a native isotope number. The bridge detector
-stops at partial connectivity. Both hosts receive an independent positive
-analytical D₂O bridge in both diagram modes, including exact isotope selection
-after file reopen and native reconstruction of the drawn fragments. I5.1
-remains partial pending a prepared real-complex bridge and scientific review.
-[Deposit probe](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) ·
-[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+MolSysMT supplied the positive bridge in H5MSM 1.0. Both Pint policies
+reopen the same native page with all six roles, ten measurements and all
+35 atom IDs mapped to their deposited coordinates. Chromium and Sabueso Qt
+reopen the ligand-centered and interface-centered diagrams and select both
+isotope-2 hydrogens at the exact source indices. Standalone Molecular View
+receives both prepared fragments. The exported diagrams retain the two
+Pro201 peptide boundaries and the measured values and PyUnitWizard seals.
+I5.1 remains partial pending independent scientific review.
+[4G0C profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) ·
+[Receiving evidence](evidence/4g0c_owner_20261129.json) ·
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426)
 
 ## Assigned double-bond stereochemistry — 2026-11-29
 

@@ -207,20 +207,43 @@ legs satisfy the numerical Baker–Hubbard defaults. The alternative D1 leg
 falls outside them. The repeated oxygen has native index 4392 and deposited
 `atom_site.id` 4393.
 
-The native bridge detector refuses the deposit in both CIF bond-reading modes
-because the graph is not declared complete. The reader returns DN4, D1 and D2
-with atom type `D` and a missing isotope field. I5.1 still awaits a prepared
-reference with isotope-preserving indexed hydrogen, exact coordinates and the
-owner's native bridge page and quantity seals.
-[Provider discussion](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+The initial CIF probe stopped at partial connectivity in both bond-reading
+modes. MolSysMT subsequently supplied an H5MSM 1.0 derivative of the complete
+retained AZM, DOD and PRO201 covalent groups. The derivative preserves the
+35 deposited atom IDs and coordinates and identifies two open peptide
+continuations and the omitted AZM–zinc coordination. Its saved positive
+bridge page retains six role memberships in source order
+`4392, 4394, 3050, 4066, 4076, 4392`. Both participant deuteriums are
+element H with isotope 2.
+[Owner handoff](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426) ·
+[Owner ZIP](https://git.uibcdf.org/attachments/1abd283d-e5b9-4951-9a4f-cdb7e01175ca)
 
-The separate [deuterated-water controls](INTERACTION_TOPOLOGY_PROFILE.md#deuterated-water-in-both-diagram-modes)
-exercise exact inspection and reopening with a positive native analytical
-path. To reproduce the deposit probe, use the original public mmCIF and a new
-output path.
+The Python receiver reopens the H5MSM under Pint nm/ps and pm/fs, compares
+the complete native page and verifies its ten measured values and units.
+Chromium and Sabueso Qt reopen identical diagram snapshots in both composition
+modes, select both deuteriums and retain all six native roles. The separate
+Molecular View reopens and selects both mapped isotope labels. The complete
+figures and snapshots retain the source report and PyUnitWizard seals made
+by the Python receiver from the delivered measurements. RDKit depicts the
+retained AZM and DOD graphs. Pro201 uses a mapped source summary with the
+recorded peptide boundaries. Independent scientific review remains open
+for I5.1.
+[4G0C receiving evidence](evidence/4g0c_owner_20261129.json)
+
+To reproduce both the initial deposit probe and the received H5MSM profile,
+use the checksum-pinned public mmCIF and unpack the verified owner ZIP into
+a new directory.
 
 ```bash
 python -m devtools.molsysmt_adapter.ligand_water_probe "$work/4G0C.cif" "$work/4g0c-probe.json"
+python -m devtools.molsysmt_adapter.diagram_corpus \
+  --include-ionic --include-cation-pi --include-deuterated \
+  --4g0c "$work/owner-delivery" "$work/4G0C.cif" --output "$work/diagrams.json"
+node devtools/stage-interaction-example.mjs "$work/site" "$work/diagrams.json"
+node devtools/receive-interaction-topology.mjs chromium "$work/site" "$work/chromium"
+node devtools/receive-interaction-topology.mjs qt "$work/site" "$work/qt" ../sabueso
+python -m devtools.check_owner_exports topology "$work/diagrams.json" "$work/chromium"
+python -m devtools.check_owner_exports topology "$work/diagrams.json" "$work/qt"
 ```
 
 [Original mmCIF](https://files.rcsb.org/download/4G0C.cif) ·

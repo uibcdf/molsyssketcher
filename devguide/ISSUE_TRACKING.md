@@ -11,7 +11,7 @@ imported source text retain their GitHub meaning.
 | Owner or scope | Latest verified status | Next evidence |
 | --- | --- | --- |
 | MolSysMT native aggregation | The supplied three-structure report and original pages are received for I3.2 in both hosts. [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) | A general aggregate provider remains separate from this receive-and-display contract. |
-| MolSysMT chemistry-ready sources | Both hosts receive the charge-defined 1IEP cation–π evaluated-empty case and the mapped open-group drawings for the 1BRS ionic observation. MolSysMT reads all 274 groups of the checksum-pinned prepared 1IEP receptor as amino acids, with zero water groups. The maintainer authorized and the consumer posted a request for a separate positive one-water source. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) · [Sketcher #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52) | Broader real-complex chemistry and researcher review. The requested handoff includes indexed water hydrogens, exact native role maps and original sealed quantities. Preserve the historical prepared windows under their original identity. |
+| MolSysMT chemistry-ready sources | Both hosts receive the charge-defined 1IEP cation–π evaluated-empty case, the mapped open-group drawings for the 1BRS ionic observation and the H5MSM positive 4G0C bridge. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426) · [Sketcher #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52) | Broader real-complex chemistry and independent researcher review. The historical 1BRS hydrogen-bond windows retain their original preparation. |
 | PyUnitWizard quantity verification | P1.5 is received on actual Open in Chromium and Qt, with a rerun using PyUnitWizard `3be57ce`. [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82#issuecomment-12214) | Current standalone Open retains the records opaquely. A supported independent reader is a separate follow-up. |
 | Sabueso preparation and host | Sabueso proposes supervised stdio jobs on its existing HTTP origin. Native BTS and explicit cancellation pass the development receivers. [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) · [#124](https://git.uibcdf.org/MolI/sabueso/issues/124) | Receive the actual BTS Card/Deck job and installed companion. |
 | Independent review, accessibility and performance | BindingMT received both review journeys on a virtual display. Its review findings are addressed, and the new timing breakdown and desktop inputs are available. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) | Independent physical-display review, spoken assistive-technology evidence, accepted numerical budgets and connected-display timing. |
@@ -24,11 +24,9 @@ The closed finite deliveries include [installed and linked profiles #21](https:/
 and [three owner reference analyses #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51).
 The [checkpoint](CHECKPOINT.md#restart-from-here) identifies the next local work.
 
-On 2026-11-29, the 4G0C source probe measured a candidate involving two
-deuteriums and one shared water oxygen. Both CIF reader modes returned partial
-connectivity for native water-bridge detection. The separate analytical D₂O
-bridge passed both development hosts. The prepared real-complex result remains
-with [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+On 2026-11-29, MolSysMT delivered the prepared 4G0C real-complex result after
+the source probe encountered partial connectivity. Both development hosts
+reopened and inspected the six native roles and the two mapped deuteriums.
 [4G0C source and evidence](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c)
 
 ## GitHub to Forgejo

@@ -23,6 +23,17 @@ async function receive({ page, check }, send) {
         nativeVirtualKeyCode: vk,
       });
   }
+  async function click({ x, y }) {
+    for (const type of ["mousePressed", "mouseReleased"])
+      await send("Input.dispatchMouseEvent", {
+        type,
+        x,
+        y,
+        button: "left",
+        buttons: type === "mousePressed" ? 1 : 0,
+        clickCount: 1,
+      });
+  }
   await page.waitForFunction(
     () => !!window.interactionExample?.view?.state.accepted,
   );
@@ -116,7 +127,8 @@ async function receive({ page, check }, send) {
         }),
       );
     }
-    if (id.startsWith("one-water-deuterated-")) {
+    const deposited = id.startsWith("4g0c-water-bridge-");
+    if (deposited || id.startsWith("one-water-deuterated-")) {
       const reopened = await page.evaluate(() => {
         const { view } = interactionExample;
         const before = view.exportSnapshot();
@@ -143,62 +155,162 @@ async function receive({ page, check }, send) {
           reopened,
         ),
       );
-      const target = await page.evaluate(() => {
-        const { view } = interactionExample;
-        const { participants } = view.inspect().observations[0];
-        const { parentIndex, atomId, sourceIndex } = participants.find(
-          ({ role }) => role === "leg_2_hydrogen",
-        ).atoms[0];
-        const root = document.querySelector("#diagram > svg");
-        root.scrollIntoView({ block: "center" });
-        const fragment = root.querySelector(
-          `svg[data-parent-index="${parentIndex}"]`,
-        );
-        const glyphs = [
-          ...fragment.querySelectorAll(`text[data-atom-id="${atomId}"]`),
-        ];
-        const box = glyphs[0].getBoundingClientRect();
-        return {
-          atomId,
-          parentIndex,
-          sourceIndex,
-          paintedMass: glyphs.some(
-            (glyph) => glyph.textContent === "2" && glyph.getBBox().width > 0,
-          ),
-          x: box.x + box.width / 2,
-          y: box.y + box.height / 2,
-        };
-      });
-      for (const type of ["mousePressed", "mouseReleased"])
-        await send("Input.dispatchMouseEvent", {
-          type,
-          x: target.x,
-          y: target.y,
-          button: "left",
-          buttons: type === "mousePressed" ? 1 : 0,
-          clickCount: 1,
-        });
-      check(
-        `trusted_deuterium_pick_${id}`,
-        await page.evaluate(
-          ({ atomId, parentIndex, sourceIndex, paintedMass }) => {
-            const pick = interactionExample.view.state.selection;
-            const desc = document.querySelector(
-              "#diagram > svg > desc[data-selection-target]",
-            );
+      if (deposited)
+        check(
+          `native_water_bridge_scope_${id}`,
+          await page.evaluate(() => {
+            const { view } = interactionExample;
+            const scene = view.state.accepted.scene;
+            view.setSelection(scene.groups[0].id, scene.generation);
+            const pick = view.state.selection;
+            const result = view.inspect();
+            const [observation] = result.observations;
+            const boundary =
+              scene.document.parents[2].summary.provenance.boundary;
             return (
-              sourceIndex === 2 &&
-              paintedMass &&
-              pick?.kind === "molecular" &&
-              pick.parentIndex === parentIndex &&
-              pick.molecular.kind === "atom" &&
-              pick.molecular.semanticId === atomId &&
-              desc?.textContent.includes("isotope 2")
+              result.observations.length === 1 &&
+              observation.participants
+                .flatMap(({ atoms }) =>
+                  atoms.map(({ sourceIndex }) => sourceIndex),
+                )
+                .join() === "4392,4394,3050,4066,4076,4392" &&
+              observation.measurements.length === 10 &&
+              result.parameters.pbc === false &&
+              boundary.peptide_continuations.length === 2 &&
+              pick.kind === "group" &&
+              pick.visibleMemberships
+                .map(({ participantIndex }) => participantIndex)
+                .join() === "0,1,5"
             );
+          }),
+        );
+      const isotopes = deposited
+        ? [
+            ["leg_1_hydrogen", 4394],
+            ["leg_2_hydrogen", 4076],
+          ]
+        : [["leg_2_hydrogen", 2]];
+      for (const [role, expectedSource] of isotopes) {
+        const target = await page.evaluate((role) => {
+          const { view } = interactionExample;
+          const { participants } = view.inspect().observations[0];
+          const { parentIndex, atomId, sourceIndex } = participants.find(
+            (participant) => participant.role === role,
+          ).atoms[0];
+          const root = document.querySelector("#diagram > svg");
+          root.scrollIntoView({ block: "center" });
+          const fragment = root.querySelector(
+            `svg[data-parent-index="${parentIndex}"]`,
+          );
+          const glyphs = [
+            ...fragment.querySelectorAll(`text[data-atom-id="${atomId}"]`),
+          ];
+          const box = glyphs[0].getBoundingClientRect();
+          return {
+            atomId,
+            parentIndex,
+            sourceIndex,
+            paintedMass: glyphs.some(
+              (glyph) => glyph.textContent === "2" && glyph.getBBox().width > 0,
+            ),
+            x: box.x + box.width / 2,
+            y: box.y + box.height / 2,
+          };
+        }, role);
+        await click(target);
+        check(
+          `trusted_deuterium_pick_${id}_${role}`,
+          await page.evaluate(
+            ({
+              atomId,
+              parentIndex,
+              sourceIndex,
+              paintedMass,
+              expectedSource,
+            }) => {
+              const pick = interactionExample.view.state.selection;
+              const desc = document.querySelector(
+                "#diagram > svg > desc[data-selection-target]",
+              );
+              return (
+                sourceIndex === expectedSource &&
+                paintedMass &&
+                pick?.kind === "molecular" &&
+                pick.parentIndex === parentIndex &&
+                pick.molecular.kind === "atom" &&
+                pick.molecular.semanticId === atomId &&
+                desc?.textContent.includes("isotope 2")
+              );
+            },
+            { ...target, expectedSource },
+          ),
+        );
+      }
+    }
+    if (id === "4g0c-water-bridge-ligand-centered") {
+      for (const [parentIndex, sourceIndex] of [
+        [0, 4076],
+        [1, 4394],
+      ]) {
+        const target = await page.evaluate(
+          async ({ parentIndex, sourceIndex }) => {
+            const { createMolecularSvgView } = await import(
+              "./assets/share/molsyssketcher/dist/index.js"
+            );
+            const molecule =
+              interactionExample.view.state.accepted.document.parents[
+                parentIndex
+              ].molecule;
+            const atom = molecule.atoms.find(
+              ({ atomMapNumber }) => atomMapNumber === sourceIndex + 1,
+            );
+            const host = document.createElement("div");
+            host.id = "standalone-isotope-test";
+            host.style.height = "360px";
+            document.body.append(host);
+            const view = createMolecularSvgView(host, {
+              instanceId: "standalone-4g0c",
+            });
+            window.standaloneIsotopeView = view;
+            await view.replace(molecule);
+            const saved = JSON.stringify(view.exportSnapshot());
+            const reopened = await view.replace(JSON.parse(saved));
+            host.scrollIntoView({ block: "center" });
+            const glyphs = [
+              ...host.querySelectorAll(`text[data-atom-id="${atom.id}"]`),
+            ];
+            const glyph = glyphs.find(({ textContent }) => textContent === "2");
+            const box = glyphs[0].getBoundingClientRect();
+            return {
+              exact:
+                reopened.status === "accepted" &&
+                JSON.stringify(view.exportSnapshot()) === saved,
+              mass: atom.isotope === 2 && glyph?.getBBox().width > 0,
+              atomId: atom.id,
+              x: box.x + box.width / 2,
+              y: box.y + box.height / 2,
+            };
           },
-          target,
-        ),
-      );
+          { parentIndex, sourceIndex },
+        );
+        await click(target);
+        check(
+          `standalone_molecular_view_4g0c_${sourceIndex}`,
+          await page.evaluate(({ exact, mass, atomId }) => {
+            const view = window.standaloneIsotopeView;
+            const pick = view.state.selection;
+            const received =
+              exact &&
+              mass &&
+              pick?.kind === "atom" &&
+              pick.semanticId === atomId;
+            view.dispose();
+            document.querySelector("#standalone-isotope-test").remove();
+            delete window.standaloneIsotopeView;
+            return received;
+          }, target),
+        );
+      }
     }
     const result = await send("Runtime.evaluate", {
       expression: `(() => {
