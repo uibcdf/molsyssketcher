@@ -1,24 +1,16 @@
 # MolSysSketcher developer guide
 
-[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
-GitHub issue mappings and recovery status.
+Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
+[restart commands](RESUMING.md) and [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
+Forgejo is the working origin and `MolI_dev@3.14` the development environment.
+The full Ixtlilton validation and packaging turn is postponed indefinitely.
+Scoped implementation continues. GitHub access and mirroring remain paused.
 
-This guide records two equally important product pillars: molecular
-representation/exploration and molecular interaction diagrams. It contains
-their shared architecture, independent acceptance, stages and continuation
-checkpoint. An experimental supplied-document and replacement-controller
-foundation, a bounded RDKit source adapter and a first molecular SVG surface
-are implemented; full primary views and production scientific adapters remain pending.
-
-**Product implementation resumed on 2026-11-23 after the verified integration
-and retirement checkpoint.** Forgejo is the working origin and
-`MolI_dev@3.14` the development environment. The verified duplicate legacy clone
-has been removed. GitHub access and mirroring remain separately paused. Start with [CHECKPOINT.md](CHECKPOINT.md),
-[workspace instructions](RESUMING.md), [PROJECT.md](PROJECT.md) and
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The plan is the single task
-ledger; the checkpoint separates current local state from historical milestones.
-The [retained evidence](evidence/pause_20261115/README.md) survives `/tmp` cleanup
-and remote artifact expiry.
+[Project](PROJECT.md) defines two equally important views for molecular
+exploration and interaction diagrams. The [living plan](IMPLEMENTATION_PLAN.md)
+tracks their independent acceptance, common delivery gates and the final
+production editing stage. The [retained evidence](evidence/pause_20261115/README.md)
+preserves the pre-migration controls and source identities.
 
 ## Guide map
 

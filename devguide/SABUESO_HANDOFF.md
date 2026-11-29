@@ -1,12 +1,13 @@
 # Sabueso source-linked molecular handoff
 
-Reviewed: **2026-11-24**. Sabueso has received the pinned development example
-in its actual React Card/Deck workspace under
-[MolSysSketcher #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4).
-[Sabueso #124](https://git.uibcdf.org/MolI/sabueso/issues/124) owns the actual
-Card/Deck journey and researcher receiving. The bounded provider handoff is
-received; broader consumer/scientific acceptance remains pending. The separate [dense-diagram work](INTERACTION_LAYOUT_PROFILE.md)
-does not qualify this molecular handoff.
+Status on **2026-11-28**. Sabueso main received the original BTS Card and the
+optional prepared 1BRS link in its actual React/Qt Card/Deck workspace.
+The link retains exact occurrence identity and bidirectional 2D/3D navigation
+in the accepted development profile. Broader production preparation, additional
+interfaces and independent researcher receiving remain open.
+[Consumer adoption](#bidirectional-consumer-adoption) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
+[Sabueso continuation #124](https://git.uibcdf.org/MolI/sabueso/issues/124)
 
 ## Delivered boundary
 

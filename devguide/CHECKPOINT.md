@@ -1,18 +1,51 @@
 # Current checkpoint
 
-Updated: **2026-11-27**, America/Mexico_City. **Product implementation has
-resumed after the verified Forgejo integration and legacy-clone retirement.
-The versioned Conda recipe built a private archive that runs both visual
-profiles in Chromium and Qt after independent installation. The earlier
-linked Card/Deck profile is received in Sabueso main.
-GitHub access and mirroring remain separately paused.**
+Updated: **2026-11-28**, America/Mexico_City. Product work continues on Forgejo.
+The maintainer postponed the full Ixtlilton validation and packaging turn
+indefinitely. GitHub access and mirroring remain paused.
 
-This is the current workspace summary. The [living plan](IMPLEMENTATION_PLAN.md)
-owns task states; [workspace instructions](RESUMING.md) give the active commands.
-The [2026-11-15 snapshot](archive/checkpoint_before_pause_20261115.md), dated receipts
-and hashed pause artifacts remain historical evidence, not a current prohibition
-on local/Forgejo development. New work belongs in the
-[Forgejo tracker](https://git.uibcdf.org/MolI/molsyssketcher/issues).
+## Restart from here
+
+The [living plan](IMPLEMENTATION_PLAN.md) records **44 of 69 steps complete
+(63.8%)**, with 18 partial and 7 todo. Reaching 80% by this count takes 12
+more completed steps. Both primary views retain independent acceptance.
+Production chemical editing is the final stage, P6.
+
+The latest implementation baseline is
+[`6cba09b`](https://git.uibcdf.org/MolI/molsyssketcher/commit/6cba09b2967720dde10f0f691e19f24dcf9539e3).
+Both Chromium and Sabueso Qt received the two eight-observation 1BRS windows
+and immutable snapshot reuse. They also received explicitly unknown
+tetrahedral stereo, the analytical cation–π profile and native 1IEP
+Baker–Hubbard and aromaticity analyses. These results use distinct source
+profiles. The inherited prepared 1BRS interaction windows retain their
+original source. The separately deposited fragments support mapped open
+covalent continuations and their own evaluated-empty distance analysis.
+See the dated evidence below for each scope.
+
+The versioned Conda recipe already produced a private archive with independently
+installed visual profiles in both hosts. Sabueso main adopted the bounded
+prepared 1BRS Card/Deck link alongside the original BTS asset. Development
+continues from those receipts. The annotated `0.1.0` tag records the agreed
+development checkpoint. Release creation and Conda publication are deferred.
+
+| Next work | What would move it forward |
+| --- | --- |
+| Start with local P2.2 and I2.3/I2.5 | Pick an uncovered case from the native chemical corpus, or a residual crossing or leader conflict in the dense 1BRS windows. Reproduce it with a focused public-module selector, then check the affected view in each development host with exact native maps and retained output. Keep fixed chemical geometry and explicitly report unresolved layouts. [RDKit corpus](RDKIT_PROVIDER.md) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md) |
+| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Record the screen reader, host and actual announcements for P5.1. Retain the existing keyboard and AT-SPI evidence. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| Performance and budgets | Use the matched 1IEP and dense 1BRS samples to agree workload-specific budgets with the receiving hosts. Record physical-display timing and the wider lifetime/load evidence for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Receive native provider results as they arrive | I3.2 needs a MolSysMT aggregate with evaluated denominators, per-frame coverage, weighting and exact role identity. I1.2/I5.1/I5.2 need the declared charge-ready 1IEP state and a chemistry-ready 1BRS interface with an observed native result tied to the same maps and state. P1.5 needs PyUnitWizard's supported browser reader or host-verification contract. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
+| Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
+| Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
+
+The Ixtlilton request and candidate update were withdrawn from the active
+queue on 2026-11-28. That turn never started. Scoped implementation and
+bounded local checks remain available under the active site policy.
+[Site coordination record](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) ·
+[Decisions](DECISIONS.md)
+
+Use the [restart commands](RESUMING.md) and the [Forgejo tracker](ISSUE_TRACKING.md).
+The [2026-11-15 snapshot](archive/checkpoint_before_pause_20261115.md), dated
+receipts and hashed pause artifacts preserve their original receiving scope.
 
 ## Active service and authorization
 
@@ -196,15 +229,16 @@ No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 | --- | --- | --- |
 | Shared foundation | Immutable supplied documents, versioned SMILES/MOL/SDF import and exact native export, exact owner/context/maps, atomic acceptance, bounded one-running/newest-queued replacement, retired/disposed guards | Full operation matrices, production provider/transport, host/artifact qualification and engineering rollout |
 | Molecular View | Own measured SVG, host fonts and bounded label fitting, exact mapped inspection and interaction events, SVG and HTML keyboard selection, bounded camera, contextual export, anchored annotations and molecular masses on categorical or linear scales | Broader crowded chemistry, spoken screen-reader, human review and broader scientific/Qt receiving |
-| Interaction source/topology | Native ionic, pi-pi, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Real complexes/interfaces, additional methods and production adapters |
+| Interaction source/topology | Native ionic, pi-pi, cation–π, Baker-Hubbard H-bond and exact one/two-water pages; compound roles, repeated mediators, grouping, exact native atom queries, numeric columns, coverage, PBC images and explicit native/parent bindings | Broader real complexes/interfaces, additional methods and production adapters |
 | Interaction diagrams | Both modes, fixed fragments, exact role/observation/summary inspection with labeled symbols and an HTML companion, comparable atom layers and snapshot reopen, atomic view lifecycle and complete SVG figure export | Residual crossings/internal leaders, dense policy, broader domain profiles, spoken and researcher review and real complex/host qualification |
 | Editor | Unshipped P2.5 typed edit/undo feasibility with native validation and browser restoration | Production chemical editing remains P6 |
 | Delivery | Offline packed consumer and private Conda build/install from the versioned recipe with both installed visual profiles in Chromium and Qt | Broader host/platform matrix, consumer adoption and exact public candidate |
 
 Physical records are verified with PyUnitWizard in Python and retained opaquely
-in TypeScript. A supported browser field/unit/seal reader is still tracked in
-PyUnitWizard #159. Do not implement a private quantity decoder or interpret
-schematic connection lengths as physical distances.
+in TypeScript. A supported browser field/unit/seal reader or host-verification
+contract is tracked in [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82),
+the Forgejo recovery of historical #159. Do not implement a private quantity
+decoder or interpret schematic connection lengths as physical distances.
 
 ## Two-sided 1BRS receiving and immutable snapshot reuse — 2026-11-27
 
@@ -505,8 +539,9 @@ saved JSONs and both complete SVGs passed Python readback per host. The
 hashes and limits. [Captures and public-module exports](https://git.uibcdf.org/attachments/7d33217d-3b64-4b12-89f5-1941a741cc81)
 
 Broader chemistry-ready interface receiving and independent researcher
-acceptance remain I5.2. Complete candidate/package validation remains queued
-for operator coordination in [Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
+acceptance remain I5.2. The candidate/package follow-up was recorded in
+[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
+See the [current disposition](#restart-from-here).
 
 ## Routing and dense replacement receiving — 2026-11-25
 
@@ -555,8 +590,9 @@ I2.3, I5.4 and P5.2 remain partial. Numerical budget acceptance,
 physical-display timing and wider load and interface coverage remain pending.
 The actual 1BRS chemical detail still awaits
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
-Complete candidate and package checks await operator confirmation in
-[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
+The candidate and package follow-up recorded in
+[Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32)
+is under the [current postponement](#restart-from-here).
 
 ## Private bidirectional Sabueso handoff — 2026-11-25
 
@@ -643,9 +679,9 @@ partial for broader chemical interfaces, dense policy and the actual 1BRS
 source under [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
 I3.2 still awaits the owner aggregate under
 [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665), and human
-review remains P4.5/I5.5. Complete candidate checks still await the
-site-operator turn coordinated under
+review remains P4.5/I5.5. The candidate checks were tracked under
 [Forgejo #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32).
+See the [current disposition](#restart-from-here).
 
 ## Physical and classified-native receiving — 2026-11-25
 
@@ -1500,13 +1536,6 @@ navigation increment has separate current provider browser/Qt evidence; existing
 BTS artifact bytes are preserved. New internal work stays on Forgejo; historical
 recovery, GitHub access and mirroring remain paused.
 
-Continue qualifying both primary views after the source-bound Card/Deck
-adoption. Exercise the next scoped reference chemistry from MolSysMT #662
-when it is available. Use the bounded source import route to extend the P2.2 chemical
-matrix and to exercise the actual consumer's file and lifecycle flow. Use the
-public 1IEP geometric reference as the ligand-centered baseline while
-receiving more chemically classified complex observations. Apply the versioned
-recipe and receiving gates to the exact public
-candidate after the maintainer selects its scope and authorizes publication.
-Reverse, comparison, broader interfaces, researcher acceptance and production
-editing retain their separate milestones.
+Use the [current priorities](#restart-from-here), [restart commands](RESUMING.md)
+and [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28)
+for the next implementation increment.

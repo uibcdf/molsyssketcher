@@ -1,10 +1,27 @@
 # Issue tracking
 
 Use the [private Forgejo tracker](https://git.uibcdf.org/MolI/molsyssketcher/issues) for internal work.
-GitHub continues to receive [public reports](https://github.com/uibcdf/molsyssketcher/issues) and holds
-historical references. Cite internal work as `MolI/molsyssketcher#number` or use the
-full Forgejo URL. Retain `uibcdf/molsyssketcher#number` in existing source records.
-Numbers cited in the imported source text retain their GitHub meaning.
+GitHub access and mirroring are paused. Cite internal work as
+`MolI/molsyssketcher#number` or use the full Forgejo URL. Retain
+`uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
+imported source text retain their GitHub meaning.
+
+## Current dependencies and review — 2026-11-28
+
+| Owner or scope | Latest verified status | Next evidence |
+| --- | --- | --- |
+| MolSysMT native aggregation | Open. Single-frame navigation and independent comparison are received. [MolSysMT #665](https://git.uibcdf.org/MolI/molsysmt/issues/665) | A minimal observed, evaluated-empty and unevaluated frame example with numerator, evaluated denominator, weights, occurrence and role identity. Receive the aggregate as its own analysis in I3.2. |
+| MolSysMT chemistry-ready sources | Open. The 1IEP hydrogen-bond and aromaticity profiles are received. The cation–π probe requires explicit formal charges for the selected state. The deposited 1BRS fragments received open boundaries and a separate evaluated-empty result. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) | A charge-ready 1IEP reference and exact native cation–π output, including an evaluated-empty output if applicable. For 1BRS, a chemistry-ready interface and observed native interactions bound to the same source maps, frame and chemical state. Retain the historical prepared windows under their original identity. |
+| PyUnitWizard quantity verification | Open Forgejo recovery dossier for historical GitHub #159. Python verifies native records and the TypeScript/SVG path preserves them. [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) | An owner-supported browser reader, or a host-verification contract with valid, invalid and incompatible record examples. |
+| Sabueso preparation and host | The bounded optional Card/Deck integration is received. Broader preparation transport and application adoption are joint follow-ups. [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) · [#124](https://git.uibcdf.org/MolI/sabueso/issues/124) | Agree on host preparation, delivery and lifecycle in a supported profile before claiming production support. |
+| Independent review, accessibility and performance | All three remain open. The review ZIP is attached, keyboard and AT-SPI checks are received, and the latest development-host timings are recorded. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) | Independent review of both views, spoken assistive-technology evidence, accepted numerical budgets and physical-display timing. |
+| Component qualification | Admission and exact candidate receiving remain open. The full Ixtlilton run is postponed indefinitely. [Admission #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) · [Candidate follow-up #32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32) · [Withdrawal](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) | Resume an exact candidate through a new confirmed turn when directed by the maintainer. |
+
+The closed finite deliveries include [installed and linked profiles #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21),
+[unknown tetrahedral stereo #47](https://git.uibcdf.org/MolI/molsyssketcher/issues/47),
+[analytical cation–π #48](https://git.uibcdf.org/MolI/molsyssketcher/issues/48)
+and [two-sided native 1BRS windows #49](https://git.uibcdf.org/MolI/molsyssketcher/issues/49).
+The [checkpoint](CHECKPOINT.md#restart-from-here) identifies the next local work.
 
 ## GitHub to Forgejo
 
@@ -183,7 +200,7 @@ current requirements, available provider evidence and next bounded delivery;
 implementation/source navigation. A historical recovery or dense-diagram
 milestone does not close this readiness request.
 
-## Current product continuation — 2026-11-24
+## Product continuation at the 2026-11-24 checkpoint
 
 The dated intake above precedes the actual BTS consumer receiving. The bounded
 [handoff #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) is now closed on

@@ -1,8 +1,9 @@
-# Resuming work after the GitHub pause
+# Resuming development on Forgejo
 
-Status: **implementation resumed, 2026-11-23**. The Forgejo workspace and
-`MolI_dev@3.14` remain active after the verified integration and legacy retirement.
-Continue from the [checkpoint](CHECKPOINT.md) and
+Status on **2026-11-28**. Product implementation continues in the Forgejo
+workspace and `MolI_dev@3.14`. The full Ixtlilton validation and packaging
+turn is postponed indefinitely. Start with the
+[checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
 Do not contact GitHub or mirror there. Dated pause evidence remains historical.
 
@@ -68,61 +69,79 @@ these two source scopes must remain separate.
 Before relying on a changed native environment, record its actual observations:
 
 ```bash
-python devtools/check_molsysmt_origin.py ../molsysmt /tmp/molsyssketcher-resume-origin.json
+sketcher_receipt_dir=$(mktemp -d)
+python devtools/check_molsysmt_origin.py ../molsysmt "$sketcher_receipt_dir/molsysmt-origin.json"
 ```
 
 The pause receipt records source HEAD separately from the older pre-existing
 local native/runtime stamp. A newer checkout alone does not authenticate that
-binary. Python owns quantity field/unit/seal verification; TypeScript still
-retains records opaquely under PyUnitWizard #159. Use the real support SDKs at
-Python boundaries, pytest-receptor for pytest and gh-run-receptor when hosted
-inspection becomes applicable again.
+binary. Python verifies quantity fields, units and seals. TypeScript retains
+the records opaquely under [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82),
+the recovery of historical #159. Use the real support SDKs at Python boundaries,
+pytest-receptor for pytest and gh-run-receptor when hosted inspection becomes
+applicable again.
 
 ## Select checks for the work actually resumed
 
-Documentation-only checkpoint edits need local links/anchors, ledger/format,
-evidence integrity and whitespace checks. Existing successful code runs are
-recorded evidence; the pause did not require re-running the scientific suites.
-For a fresh code/environment receiving, run the relevant commands **sequentially**:
+For documentation-only checkpoint edits, verify locally referenced paths,
+anchors, task counts, report indexes and whitespace. For any changed evidence,
+verify its receipt and file hashes.
+
+```bash
+npm run check:docs
+npm run check:reports
+npm run check:version
+git diff --check
+```
+
+For implementation, choose the smallest relevant public-module, native or host
+checks from [reporting_protocol.md](reporting_protocol.md). Build before checking
+the built public entry point. Run bounded workloads under the active site policy
+with task-owned output locations. The build replaces `dist/`, so run it
+sequentially with any Node, Python or host check that reads that directory.
+P2.5 uses its separate `.experiment/` build output.
+
+### Deferred candidate validation
+
+The maintainer postponed the full turn indefinitely on 2026-11-28. The
+[site coordination record](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153)
+withdraws the old request. When the maintainer resumes this work, submit the
+then-current source SHA and bounded workload to the site operator for a new
+confirmed turn. Use the documented resource limits and run the applicable
+candidate checks sequentially.
 
 ```bash
 npm run check
 npm run pack:check
 npm run pack:conda:check
-npm run example
+npm run test:provider
 npm run test:interactions
-```
-
-The build deletes and regenerates `dist/`. Do not overlap a build/package command
-with Node, Python-to-Node or browser tests reading that directory. The P2.5
-experiment also needs its separately generated `.experiment/` output.
-
-In the previously provisioned local Chrome environment, complete browser/native
-receiving can be reproduced with:
-
-```bash
+sketcher_browser_dir=$(mktemp -d)
 MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
-MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR=/tmp/molsyssketcher-resume-browser/molecular \
-MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR=/tmp/molsyssketcher-resume-browser/interactions \
+MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR="$sketcher_browser_dir/molecular" \
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$sketcher_browser_dir/interactions" \
 npm run test:browser
-python devtools/check_svg_chemistry.py /tmp/molsyssketcher-resume-browser/molecular/drawings.json
-python -m devtools.check_interaction_svg /tmp/molsyssketcher-resume-browser/interactions/drawings.json
+python devtools/check_svg_chemistry.py "$sketcher_browser_dir/molecular/drawings.json"
+python -m devtools.check_interaction_svg "$sketcher_browser_dir/interactions/drawings.json"
 ```
 
 If Chrome is unavailable, use the declared isolated Playwright runtime for the
-actual supported host. Earlier Ubuntu 26.04 fallback probes did not qualify that
-OS; native CI lanes pin Ubuntu 24.04. Do not substitute a browser/Qt support claim
-for a successful engineering test. Provider preparation changes additionally need
-`npm run test:provider`, `npm run corpus:check` and the appropriate native controls.
-Follow [reporting_protocol.md](reporting_protocol.md) for focused selectors.
+actual supported host. Record the observed OS, browser and Qt versions. Native
+CI lanes pin Ubuntu 24.04. Provider preparation changes additionally use
+`npm run corpus:check` and the appropriate native controls. The full suite,
+Conda staging and installation of the exact candidate archive have separate
+receipts. Package publication remains deferred.
 
 ## Deliver only to Forgejo
 
 Use `fj -H git.uibcdf.org` with this repository's origin for new internal issues
 and PRs. Before every push, run `git remote get-url --push origin` and verify
-that it points to the approved Forgejo instance. Do not fetch/push GitHub or
-claim a GitHub Actions result for the merged head. Update the actual Forgejo
-integration issue with the delivered commit, local checks and hosted limitations.
+that it points to the approved Forgejo instance. After delivery, compare local
+`HEAD`, `origin/main` and the remote `refs/heads/main` from `git ls-remote`.
+Check that `git status --porcelain=v1 --untracked-files=all` is empty.
+Do not fetch/push GitHub or claim a GitHub Actions result for the merged head.
+Update the actual Forgejo integration issue with the delivered commit, local
+checks and hosted limitations.
 Do not release a package, mirror or mutate historical issue records as part of
 ordinary internal delivery. [ISSUE_TRACKING.md](ISSUE_TRACKING.md) preserves the
 GitHub-to-Forgejo map and deferred recovery of inaccessible LMMV records.
@@ -132,6 +151,15 @@ receipt retain their original scope. Hosted validation and public delivery of
 the merged source remain separate from successful local receiving.
 
 ## Next implementation slice
+
+Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
+[owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
+Choose a bounded P2.2 chemistry case or a measurable I2.3/I2.5 routing/detail
+case while the provider contracts and independent reviews are pending.
+Use the latest two eight-observation 1BRS windows for the dense control.
+[Source and host evidence](REAL_INTERFACE_PROFILE.md#two-sided-pages-of-eight-native-observations)
+
+## Focused validation examples
 
 The finite I2.3/I2.5 dense-detail increment is received under
 [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14): reversible
@@ -144,10 +172,11 @@ retained BTS declaration, fresh preparation, exact mapped inspection, relocatabl
 private assets and current QWebEngine source/Back example. Verify its development
 ZIP and per-member manifest before restoring to a new owned directory. Follow
 [the example instructions](../examples/SOURCE_LINKED_MOLECULE.md) to reproduce
-with new destinations; keep builds and visual probes sequential. Next receive
-Sabueso's broader receiving on that exact artifact. Consumer commit `94a90c84`
-confirms its bounded real BTS Card/Deck journey; P4.3 is now partial, with
-complex/interface and researcher acceptance remaining. Older Qt controls retain their dates and independent scope.
+with new destinations and keep builds and visual probes sequential. Sabueso
+main at `0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5` completed the finite prepared
+Card/Deck scope of P4.3/P4.4/I5.3. Broader production preparation, researcher
+and complex/interface acceptance remain separate.
+[Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
 
 The first [interaction snapshot/reopen profile](INTERACTION_SNAPSHOT_PROFILE.md)
 is received under [Forgejo #15](https://git.uibcdf.org/MolI/molsyssketcher/issues/15).
@@ -158,12 +187,9 @@ fragments; receive it with the existing native oracle. Keep older 26/52/78
 artifacts at their recorded source and scope. Broader persistence/Qt and filters
 remain pending.
 
-Broader interaction follow-up remains real complex/interface receiving, richer
-scientific/accessible inspection, production transport and
-actual Qt/current-model 2D↔3D. Preserve fixed prepared chemistry, exact native
-roles, pins and atomic failure. Production editing remains P6. GitHub access,
-mirroring and broad historical recovery remain paused pending new evidence or
-restored, authorized source access.
+Broader interaction follow-up includes real complex/interface chemistry,
+scientific and accessible inspection, and production transport. Preserve fixed
+prepared chemistry, exact native roles, pins and atomic failure.
 
 The [shared navigation profile](INTERACTION_NAVIGATION_PROFILE.md) under
 [Forgejo #16](https://git.uibcdf.org/MolI/molsyssketcher/issues/16) receives both
@@ -171,10 +197,8 @@ surface browser regressions and separate current Qt examples. Use
 `tests/interaction-navigation.test.mjs` for the public-module guard. Stage the
 interaction gallery and use `receive-interaction-example-qt.mjs` with new owned
 directories; receive its 26 fragment drawings with the explicit `qt-navigation`
-profile. Preserve the pinned consumer artifact; a new provider source does not
-upgrade it automatically. Next work is richer native inspection/filtering and
-reproducible figure context, with actual complex/interface and human receiving
-still explicit.
+profile. Preserve the pinned consumer artifact when validating a new provider
+source.
 
 The current interaction filter/figure-context increment is recorded in
 [its profile](INTERACTION_INSPECTION_PROFILE.md). Run the public selector

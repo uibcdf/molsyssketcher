@@ -1,18 +1,18 @@
 # Living implementation plan
 
-Updated: 2026-11-27. The versioned Conda recipe builds the private archive
-received by both visual profiles in Chromium and Qt. The earlier linked
-Card/Deck prototype has a separate owner-review draft. The annotated Forgejo
+Updated: 2026-11-28. The versioned Conda recipe builds the private archive
+received by both visual profiles in Chromium and Qt. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
-publication are deferred under D33 in [Decisions](DECISIONS.md).
+publication are deferred under D33. The full Ixtlilton candidate-validation
+and packaging turn is postponed indefinitely under D42.
+[Decisions](DECISIONS.md) · [Current priorities](CHECKPOINT.md#restart-from-here)
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21)
 
 The portable workspace receives nine document, inspection, persistence and
 host steps through actual Save/Open and SVG downloads in Chromium and Sabueso
 Qt. The source reference and atom layers also receive independent Python
-readback. The linked Card/Deck, operator validation, aggregate and broader
-scientific acceptance keep their existing gates.
+readback. Native aggregation and broader scientific acceptance remain open.
 [Workspace profile](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
 Sabueso main has received the prepared 1BRS link alongside the original BTS
@@ -32,6 +32,10 @@ P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
 I3.3 and I3.6 receive native frame comparison and revision-bound history.
 I3.2 receives exact single-frame navigation and awaits the aggregate owner contract.
+I2.2 receives the two eight-observation windows of the historical native 1BRS
+interface in both hosts. Exact owned snapshot reuse improves measured
+replacement latency on the separate 1IEP aromaticity profile.
+[Two-sided receiving](CHECKPOINT.md#two-sided-1brs-receiving-and-immutable-snapshot-reuse--2026-11-27)
 Under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23),
 I2.3, I5.4 and P5.2 advance through measured route reuse, matched cold routes
 and a larger owner-native interface window.
@@ -81,9 +85,10 @@ executed integration evidence.
 
 There are **69 microsteps: 44 done, 18 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-Counts are unweighted, not effort percentages. Initial implementation evidence
-and explicit remaining acceptance are in CHECKPOINT.md, SUPPLIED_INPUT_PROFILE.md
-and MOLECULAR_SVG_PROFILE.md.
+These unweighted counts put step completion at **63.8%**. Reaching 80% by this
+measure requires 56 done, or 12 additional completions. The remaining scope
+and required evidence for each step are in this ledger and the
+[checkpoint](CHECKPOINT.md#restart-from-here).
 
 ## Tracks and dependencies
 
@@ -110,7 +115,7 @@ P6 is the final production capability.
 | P0.3 | done | Staged plan, decisions, risks and continuation checkpoint recorded and documentation links checked |
 | P0.4 | partial | Published registration, eight canonical guides and TypeScript engineering adoption are received under component #8; original artifact/profile, installed visual/host and resource receiving remain explicit with suite #199 |
 | P0.5 | done | MIT selected by maintainer; Node/npm, TypeScript/Prettier pins, lockfile, ESM/declarations, executable local checks and clean packed-consumer route committed under component #1 |
-| P0.6 | partial | The finite performance matrix includes a 69-atom prepared ligand, two native Baker–Hubbard windows, the separate 4,481-atom native aromaticity axis, the 1BRS four-observation window and the synthetic 48-role extent. Interaction-only and simultaneous replacements have distinct captured samples. Wider matrices and accepted budgets remain pending. |
+| P0.6 | partial | The finite performance matrix includes a 69-atom prepared ligand, two native Baker–Hubbard windows, the separate 4,481-atom native aromaticity axis, four- and eight-observation 1BRS windows and the synthetic 48-role extent. Interaction-only and simultaneous replacements have distinct captured samples. Wider matrices and accepted budgets remain pending. |
 | P0.7 | done | Source-backed conceptual review and prepared-depiction/transaction requirements recorded in CONCEPTUAL_REVIEW.md |
 | P0.8 | done | Maintainer's equal-pillar direction, complete interaction contract, separate readiness and integrated work ledger recorded |
 
@@ -126,7 +131,7 @@ are preserved; original artifact/profile and full product receiving remain pendi
 | P1.2 | partial | RDKit's bounded Python adapter receives SMILES, MOL and one SDF record through a loopback development service in Chromium and Qt. Production host transport and companion distribution remain pending. |
 | P1.3 | done | Declared SMILES, V2000/V3000 MOL and one SDF record enter the public Molecular View. Retained source export and RDKit-verified isomeric SMILES/MOL exports receive six native controls in Chromium and Qt. |
 | P1.4 | done | Both hosts receive bounded provider intake, one newest waiting request, an opt-in running preparation deadline, accepted-scene preservation, stale-result retirement and recovery. Trusted Undo opening reopens the previous immutable workspace with fresh view identities and consumes the saved opening history. Chemical-edit history remains in P6. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43) |
-| P1.5 | partial | The deposited 1BRS fragment maps retain the exact source revision, state, frames and atom axes, with the native evaluated-empty distance record. Earlier projection and peptide seals remain received. Broader correspondence and quantity support remain pending. |
+| P1.5 | partial | The deposited 1BRS fragment maps retain the exact source revision, state, frames and atom axes, with the native evaluated-empty distance record. Earlier projection and peptide seals remain received. Broader correspondence and a supported browser reader or host-verification contract remain pending. [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82) |
 | P1.6 | done | RDKit preparation preserves atom/bond bijections, endpoints and assigned stereochemistry across admitted source formats. The 69-atom classified 1IEP input preserves the exact explicit hydrogen axis and native source graph. |
 | P1.7 | done | The public workspace publishes both prepared scenes together. A measured layout conflict in the second pane preserves both prior documents, SVGs, camera and selection. File failure, cancellation and superseding requests receive both host controls. |
 | P1.8 | done | Both hosts independently replace a pinned RDKit molecule and native diagrams with their own context/state/preparation identities. Water-mediated, ligand-centered and historical 1BRS documents compose and retire while the other pane and peer workspace retain ownership. |
@@ -235,7 +240,7 @@ screenshots or a single happy-path diagram do not replace these checks.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P4.1 | done | Chromium runs the portable reference host with staged public assets, both native modes and the independent Molecular View. Actual files and figures, responsive mounts, measured rollback and disposal receive the same application path. |
-| P4.2 | done | The pinned PySide6/QWebEngine host runs the exact reference workspace with both views, readiness, owned resize, actual files and figures, and shutdown during an opening. The exact host module and staged assets are verified. Sabueso Card/Deck adoption and wider installed platforms retain P4.3 and P5.3. |
+| P4.2 | done | The pinned PySide6/QWebEngine host runs the exact reference workspace with both views, readiness, owned resize, actual files and figures, and shutdown during an opening. The exact host module and staged assets are verified. P4.3 records the separate Sabueso Card/Deck receiving and P5.3 retains wider installed platforms. |
 | P4.3 | done | Sabueso main retains the original BTS asset and receives the prepared 1BRS link for the exact Card, SourceAssertion and Deck occurrence under complete and prepared reopening. Source/Back and repeat occurrence checks retain the scientific/source boundary. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
 | P4.4 | done | Actual Sabueso Qt coordinates current 2D/3D selections in both directions, owner focus and frame retirement through the verified installed linked resource. Missing/incompatible resources preserve the original Card and the linked pane leaves the independent 3D dock live. |
 | P4.5 | partial | The review packet supplies the received Molecular and Interaction View journeys, their original workspace and figure outputs, and specific review checks. An independent human result with host and display scope remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |
@@ -250,8 +255,8 @@ longer completes P4.4.
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and typed search by mapped identity in both hosts. Search preserves scientific visibility and accepted selection. Chromium AT-SPI receives mapped chemistry, an observation and a role after querying computed status. Spoken screen-reader and researcher review remain open. [Inspector receiving](TESTS_AND_VALIDATION.md#html-view-inspectors) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | P5.2 | partial | Retained and cold controls measure the dense replacement cost in Chromium and Qt. Owned snapshot reuse reduces the measured 1IEP replacement interval, and the combined large-axis profile receives repeated disposal. Wider lifetime/load, accepted budgets and physical-display measurements remain pending under Forgejo #23. |
-| P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. The earlier temporary-recipe archive received a separate Card/Deck prototype. Broader installed host and exact public-candidate qualification remain pending |
-| P5.4 | todo | Applicable CI/governance/delivery route and exact-candidate checks. The internal development tag records a source checkpoint and publication is deferred |
+| P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. A separate temporary-recipe archive supports the bounded Card/Deck receiving. Broader installed host and exact public-candidate qualification remain pending. |
+| P5.4 | todo | Applicable CI, governance and delivery route and exact-candidate checks. The internal tag records a development checkpoint. Full Ixtlilton validation and package checks are postponed indefinitely. Publication remains deferred. [Resumption conditions](RESUMING.md#deferred-candidate-validation) |
 
 Gate: both primary minimum profiles and the shared host/artifact boundary are
 received. Never declare the joint exploration baseline complete from molecular
