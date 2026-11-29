@@ -11,6 +11,7 @@ const create = (editable = true) =>
     graph: fixture.initialGraph,
   });
 const change = { kind: "set-bond-order", bondId: "bond:0", order: 2 };
+const invalid = { kind: "set-bond-order", bondId: "bond:1", order: 3 };
 const layout = (name, index = 0) => ({
   graph: fixture.cases[name].graph,
   document: fixture.cases[name].layouts[index].document,
@@ -82,6 +83,85 @@ test("validation delivered after edit/undo cannot become current, even when grap
     "accepted",
   );
   assert.equal(session.state.validation.status, "valid");
+});
+
+test("saved invalid draft reopens without a current layout, history or previous receipts", () => {
+  const session = create();
+  session.apply(invalid);
+  session.select({ kind: "bond", id: invalid.bondId });
+  assert.equal(
+    session.receiveValidation(
+      session.request("validation"),
+      fixture.cases["invalid-oxygen"].validation,
+    ),
+    "accepted",
+  );
+  const saved = session.saveDraft();
+  const generation = session.state.generation;
+  const pending = session.request("validation");
+  session.openDraft(saved);
+  assert.equal(session.state.generation, generation + 1);
+  assert.equal(session.state.validation.status, "unvalidated");
+  assert.equal(session.state.layout, null);
+  assert.equal(session.state.attachedObservation.current, false);
+  assert.equal(session.state.outstanding, 1);
+  assert.equal(
+    session.receiveValidation(
+      pending,
+      fixture.cases["invalid-oxygen"].validation,
+    ),
+    "stale",
+  );
+  assert.deepEqual(session.state.graph, fixture.cases["invalid-oxygen"].graph);
+  assert.deepEqual(session.state.selection, {
+    kind: "bond",
+    id: invalid.bondId,
+  });
+  assert.equal(session.undo(), false);
+  assert.equal(session.redo(), false);
+  assert.equal(session.saveDraft(), saved);
+  const reopened = create();
+  reopened.openDraft(saved);
+  assert.equal(reopened.saveDraft(), saved);
+  assert.equal(
+    reopened.receiveValidation(
+      reopened.request("validation"),
+      fixture.cases["invalid-oxygen"].validation,
+    ),
+    "accepted",
+  );
+  assert.equal(reopened.state.validation.status, "invalid");
+});
+
+test("corrupt, mismatched or read-only draft intake keeps the accepted state", () => {
+  const session = create();
+  session.apply(change);
+  session.receiveLayout(session.request("layout"), layout("double"));
+  session.select({ kind: "bond", id: change.bondId });
+  const saved = session.saveDraft();
+  const before = session.state;
+  const mutations = [
+    (record) => (record.schemaVersion = 2),
+    (record) => (record.sourceText = record.sourceText.replace("CCO", "CCN")),
+    (record) => (record.graph.atoms[0].element = "N"),
+    (record) => (record.graph.bonds[0].atoms[1] = "atom:2"),
+    (record) => (record.selection.kind = "unsupported"),
+    (record) => (record.validation = "valid"),
+  ];
+  for (const mutation of mutations) {
+    const record = JSON.parse(saved);
+    mutation(record);
+    assert.throws(() => session.openDraft(JSON.stringify(record)));
+    assert.deepEqual(session.state, before);
+  }
+  assert.throws(() => session.openDraft("{"));
+  assert.throws(() => session.openDraft("é".repeat(160_000)), {
+    code: "input-limit",
+  });
+  assert.throws(() => create(false).openDraft(saved), {
+    code: "unsupported-feature",
+  });
+  assert.deepEqual(session.state, before);
 });
 
 test("same-graph layout destinations receive newest intent in reverse delivery order independently of validation", async () => {

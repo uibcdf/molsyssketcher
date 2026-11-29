@@ -230,6 +230,15 @@ recorded peptide boundaries. Independent scientific review remains open
 for I5.1.
 [4G0C receiving evidence](evidence/4g0c_owner_20261129.json)
 
+The [independent review ZIP](https://git.uibcdf.org/attachments/13a9fb54-7473-44b4-8ad8-593c7a73b33c)
+contains the executed gallery assets, both reopenable diagrams and their SVG
+figures. Its SHA-256 is
+`158d2c14449ed8796d21968458cab0d35757a1fa6a1cdaa15c398a786715b365`.
+Verify the 97 listed members with `sha256sum -c SHA256SUMS`. The guide
+lists the exact deuterium and shared-oxygen indices, native readings and
+source boundaries for the independent review in
+[Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
+
 To reproduce both the initial deposit probe and the received H5MSM profile,
 use the checksum-pinned public mmCIF and unpack the verified owner ZIP into
 a new directory.

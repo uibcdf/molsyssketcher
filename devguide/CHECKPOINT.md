@@ -38,10 +38,12 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Next work | What would move it forward |
 | --- | --- |
 | Continue local chemical receiving | P2.2 now retains RDKit E/Z assignments at exact double-bond indices and through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned stereochemistry](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) |
+| Preserve the source across draft reopening | The internal ethanol experiment receives exact draft files, including a chemically invalid draft, in Chromium and Qt. P1.1 still needs the production draft/edit/undo path at the final editor stage. [Draft file receiving](EDITOR.md#saved-drafts-in-the-internal-experiment) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | The verified input archive and existing-desktop receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | Sabueso proposes jobs on its existing HTTP origin and a supervised stdio worker. Both development hosts receive native BTS preparation and explicit cancellation. The actual BTS Card job, Deck occurrence ownership and installed companion remain P1.2 work. [Sabueso handoff](SABUESO_HANDOFF.md#proposed-production-preparation) |
+| Receive the suite disposition | The original private archive used in Sabueso was reinstalled offline and its 59 resource hashes and prepared consumers verified. P0.4 awaits the suite disposition of the remaining qualification criteria. [Private receipt](evidence/installed_linked_readback_20261129.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
@@ -247,6 +249,19 @@ Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
 
+## Draft file receiving — 2026-11-29
+
+The internal fixed-topology experiment saves the immutable source declaration,
+draft graph and semantic selection even when the stored native report rejects
+oxygen valence. Chromium and Sabueso Qt receive identical file bytes. Both
+hosts preserve the drawing and selection after a mismatched-source Open,
+reopen the invalid graph at a fresh generation and reject the old validation
+ticket before receiving a new native report. Eight selected Node, four native
+RDKit and two existing Chromium experiment checks pass.
+P1.1 remains partial pending the production draft/edit/undo path.
+[Draft file contract](EDITOR.md#saved-drafts-in-the-internal-experiment) ·
+[Executed receipt](evidence/draft_reopen_20261129.json)
+
 ## Host preparation, BindingMT review and desktop trial — 2026-11-29
 
 The development transport receives the retained BTS source through RDKit
@@ -271,9 +286,11 @@ reopen the ligand-centered and interface-centered diagrams and select both
 isotope-2 hydrogens at the exact source indices. Standalone Molecular View
 receives both prepared fragments. The exported diagrams retain the two
 Pro201 peptide boundaries and the measured values and PyUnitWizard seals.
-I5.1 remains partial pending independent scientific review.
+The independent review packet contains the executed gallery, both saved
+diagrams and both SVGs. I5.1 remains partial pending that review.
 [4G0C profile](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) ·
 [Receiving evidence](evidence/4g0c_owner_20261129.json) ·
+[Review packet](https://git.uibcdf.org/attachments/13a9fb54-7473-44b4-8ad8-593c7a73b33c) ·
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426)
 
 ## Assigned double-bond stereochemistry — 2026-11-29

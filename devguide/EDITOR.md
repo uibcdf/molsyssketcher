@@ -121,6 +121,36 @@ native-receipt scope and preserves invalid drafts visibly as data. Its limited
 engineering review does not qualify a production editor, all chemical classes,
 native interactions, Qt, saved histories or a public installation route.
 
+## Saved drafts in the internal experiment
+
+The development page saves and reopens the bounded ethanol draft as UTF-8
+JSON schema 1. The file retains the immutable prepared source as exact JSON
+text, the draft graph with its exact atom and bond identities, and the
+semantic selection. The admitted order changes are the same as the experiment.
+An oxygen-valence-invalid draft therefore retains its triple bond as a
+declaration. The file limit is 256 KiB.
+
+The experiment opens only drafts bound to its exact source. Opening first
+validates the file, graph correspondence and selection, then starts a fresh
+draft revision. Its prior depiction, validation and undo/redo history do
+not accompany the draft. The reopened draft requires a fresh native receipt.
+Old tickets cannot publish, and continue to count as outstanding until
+delivered. Corrupt, incompatible and read-only intake keep the accepted state.
+
+Chromium and Sabueso Qt drove the page's Save control and file input.
+Both hosts produced identical saved bytes, preserved an accepted drawing
+and selection on mismatched-source Open, and replayed the native invalidity
+control after reopening. The new path is part of the unshipped experiment.
+[Executed receipt](evidence/draft_reopen_20261129.json)
+
+```bash
+npm run test:experiment
+draft_work=$(mktemp -d)
+node devtools/receive-editor-draft.mjs stage "$draft_work/site"
+node devtools/receive-editor-draft.mjs chromium "$draft_work/site" "$draft_work/chromium"
+node devtools/receive-editor-draft.mjs qt "$draft_work/site" "$draft_work/qt" ../sabueso
+```
+
 ## Production editing capabilities
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment

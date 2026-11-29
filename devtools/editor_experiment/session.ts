@@ -53,6 +53,8 @@ type Validation =
   | { readonly status: "unvalidated" | "pending" }
   | ValidationReport;
 
+export const DRAFT_FILE_LIMIT = 256 * 1024;
+const HISTORY_LIMIT = 8;
 function owned<T>(input: T): T {
   const clone = structuredClone(input);
   const freeze = (item: unknown): void => {
@@ -66,9 +68,20 @@ function owned<T>(input: T): T {
 }
 const key = (graph: DraftGraph) => JSON.stringify(graph);
 
+function admitsSelection(selection: Selection, graph: DraftGraph): boolean {
+  if (selection === null) return true;
+  if (!selection || Object.keys(selection).length !== 2) return false;
+  if (selection.kind === "atom")
+    return graph.atoms.some(({ id }) => id === selection.id);
+  if (selection.kind === "bond")
+    return graph.bonds.some(({ id }) => id === selection.id);
+  return false;
+}
+
 function checkGraph(graph: DraftGraph, document: PreparedMolecule): void {
   if (
     !graph ||
+    Object.keys(graph).length !== 2 ||
     !Array.isArray(graph.atoms) ||
     !Array.isArray(graph.bonds) ||
     graph.atoms.length !== document.atoms.length ||
@@ -83,6 +96,8 @@ function checkGraph(graph: DraftGraph, document: PreparedMolecule): void {
   for (const [index, atom] of graph.atoms.entries()) {
     const source = document.atoms[index]!;
     if (
+      !atom ||
+      Object.keys(atom).length !== 4 ||
       atom.id !== source.id ||
       atom.element !== source.element ||
       atom.isotope !== source.isotope ||
@@ -96,6 +111,8 @@ function checkGraph(graph: DraftGraph, document: PreparedMolecule): void {
   for (const [index, bond] of graph.bonds.entries()) {
     const source = document.bonds[index]!;
     if (
+      !bond ||
+      Object.keys(bond).length !== 3 ||
       bond.id !== source.id ||
       JSON.stringify(bond.atoms) !== JSON.stringify(source.atoms) ||
       ![1, 2, 3].includes(bond.order)
@@ -239,7 +256,7 @@ export class EditExperiment {
       throw new SketcherError("invalid-input", "Unknown semantic bond.");
     if (bond.order === operation.order) return false;
     this.#undo.push(this.#content);
-    if (this.#undo.length > 8) this.#undo.shift();
+    if (this.#undo.length > HISTORY_LIMIT) this.#undo.shift();
     this.#redo = [];
     const graph = {
       ...this.#content.graph,
@@ -269,16 +286,77 @@ export class EditExperiment {
   }
   select(selection: Selection): void {
     this.#live();
-    if (
-      selection &&
-      !(
-        selection.kind === "atom"
-          ? this.#content.graph.atoms
-          : this.#content.graph.bonds
-      ).some((item) => item.id === selection.id)
-    )
+    if (!admitsSelection(selection, this.#content.graph))
       throw new SketcherError("invalid-input", "Unknown semantic selection.");
     this.#content = owned({ ...this.#content, selection });
+  }
+
+  /** Save only source and draft declarations. Live receipts belong to this session. */
+  saveDraft(): string {
+    this.#live();
+    const text = JSON.stringify({
+      schemaVersion: 1,
+      kind: "ethanol-draft-experiment",
+      sourceText: JSON.stringify(this.#source),
+      graph: this.#content.graph,
+      selection: this.#content.selection,
+    });
+    if (new TextEncoder().encode(text).byteLength > DRAFT_FILE_LIMIT)
+      throw new SketcherError("input-limit", "The draft file is too large.");
+    return text;
+  }
+
+  /** Start from a received draft at a fresh revision against the exact source. */
+  openDraft(text: string): void {
+    this.#write();
+    if (
+      typeof text !== "string" ||
+      text.length > DRAFT_FILE_LIMIT ||
+      new TextEncoder().encode(text).byteLength > DRAFT_FILE_LIMIT
+    )
+      throw new SketcherError("input-limit", "The draft file is too large.");
+    let saved;
+    try {
+      saved = JSON.parse(text);
+    } catch {
+      throw new SketcherError("invalid-input", "Expected a JSON draft file.");
+    }
+    if (!saved || saved.kind !== "ethanol-draft-experiment")
+      throw new SketcherError(
+        "invalid-input",
+        "Expected an ethanol draft file.",
+      );
+    if (saved.schemaVersion !== 1)
+      throw new SketcherError(
+        "unsupported-feature",
+        "Unsupported draft file version.",
+      );
+    if (
+      Object.keys(saved).length !== 5 ||
+      saved.sourceText !== JSON.stringify(this.#source)
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "The draft does not match the exact source.",
+      );
+    const { graph, selection } = saved;
+    checkGraph(graph, this.#source);
+    if (!admitsSelection(selection, graph))
+      throw new SketcherError(
+        "invalid-input",
+        "Unknown saved semantic selection.",
+      );
+
+    const draft = {
+      atoms: this.#content.graph.atoms,
+      bonds: this.#content.graph.bonds.map((bond, index) => ({
+        ...bond,
+        order: graph.bonds[index]!.order,
+      })),
+    };
+    this.#advance({ graph: draft, selection, layout: null });
+    this.#undo = [];
+    this.#redo = [];
   }
 
   request(destination: ReceiptTicket["destination"]): ReceiptTicket {

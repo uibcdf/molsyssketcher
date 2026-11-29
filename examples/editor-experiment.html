@@ -47,6 +47,9 @@
       ><button id="validate">Receive native validation</button
       ><button id="undo">Undo</button><button id="redo">Redo</button
       ><button id="readonly">Attempt read-only edit</button>
+      <button id="save-draft">Save draft</button>
+      <label for="open-draft">Open draft</label>
+      <input id="open-draft" type="file" accept=".json,application/json" />
     </div>
     <output id="status" aria-live="polite"></output>
     <div id="drawing" class="drawing"></div>
@@ -57,7 +60,10 @@
     <pre id="source"></pre>
     <script type="module">
       import { createMolecularSvgView } from "/dist/index.js";
-      import { EditExperiment } from "/.experiment/editor_experiment/session.js";
+      import {
+        DRAFT_FILE_LIMIT,
+        EditExperiment,
+      } from "/.experiment/editor_experiment/session.js";
       const fixture = await (
         await fetch("/tests/data/editor-experiment.json")
       ).json();
@@ -134,6 +140,41 @@
       );
       bind("#undo", () => session.undo());
       bind("#redo", () => session.redo());
+      document.querySelector("#save-draft").addEventListener("click", () => {
+        const url = URL.createObjectURL(
+          new Blob([session.saveDraft()], { type: "application/json" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ethanol-draft.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
+      });
+      let openIntent = 0;
+      document
+        .querySelector("#open-draft")
+        .addEventListener("change", async (event) => {
+          const [file] = event.target.files;
+          event.target.value = "";
+          if (!file) return;
+          const attempt = ++openIntent;
+          const revision = intent;
+          const current = () => attempt === openIntent && revision === intent;
+          try {
+            if (file.size > DRAFT_FILE_LIMIT)
+              throw new Error("The draft file is too large.");
+            const bytes = await file.arrayBuffer();
+            if (!current()) return;
+            session.openDraft(
+              new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+            );
+          } catch (error) {
+            if (current())
+              document.querySelector("#status").textContent = error.message;
+            return;
+          }
+          await render();
+        });
       bind("#validate", () => {
         const state = session.state,
           entry = Object.values(fixture.cases).find(

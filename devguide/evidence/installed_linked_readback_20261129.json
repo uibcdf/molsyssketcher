@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "owningIssue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110",
+  "componentIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "Independent local detection of the original private generic Conda payload and both installed prepared controls. Prior product Qt receiving retains its original scope.",
+  "archive": {
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "source": "https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997",
+    "sha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "esmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "manifestedResources": 59,
+    "originalAndInstalledHashesEqual": true
+  },
+  "installer": "Conda 26.9.4 offline classic, exact file, fresh task-owned cache and prefix",
+  "inspector": {
+    "commit": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+    "schema": "molsyssuite.generic-resources@1"
+  },
+  "nativeSource": {
+    "ownerFixture": "molsysmt/tests/form/file_h5msm/data/v04/barnase_barstar.h5msm",
+    "h5msmSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "preparedLinkedSha256": "e244ec38d1d022ecc8a4930139ba194d355ee41c6f496a90ec6f52002e8360d2"
+  },
+  "installedPreparedConsumer": {
+    "state": "passed",
+    "molecularAtoms": 17,
+    "nativeObservations": 2,
+    "participantRows": 6,
+    "sourceIndices": [
+      431
+    ],
+    "viewerIndices": [
+      29
+    ],
+    "viewerAtoms": 48,
+    "frameGuard": "stale",
+    "nodeVersion": "24.22.3"
+  },
+  "applicationReceiving": {
+    "sabuesoCommit": "0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5",
+    "receipt": "https://git.uibcdf.org/MolI/sabueso/src/commit/0eb48d7e53edd5ab84ff8c647f401bc9069d0fa5/devguide/evidence/interactive_linked_sketcher_20261125.json",
+    "artifactDigestMatches": true
+  },
+  "pending": "Suite disposition of P0.4 and exact public candidate gates under P5.3/P5.4."
+}

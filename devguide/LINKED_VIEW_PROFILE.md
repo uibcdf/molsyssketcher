@@ -68,13 +68,15 @@ In the bounded development environment run these operations serially.
 
 ```bash
 npm run build
-python -m devtools.molsysmt_adapter.linked_view /tmp/linked-model
+python -m devtools.molsysmt_adapter.linked_view /tmp/linked-model \
+  --source ../molsysmt/tests/form/file_h5msm/data/v04/barnase_barstar.h5msm
 node devtools/stage-linked-example.mjs /tmp/linked-model ../molsysviewer /tmp/linked-site
 node devtools/receive-linked-browser.mjs /tmp/linked-site /tmp/linked-browser
 node devtools/receive-linked-qt.mjs /tmp/linked-site ../sabueso /tmp/linked-qt
 ```
 
-The generator uses the checksum-bound original structure, extracts the first
+The generator accepts the checksum-bound original structure explicitly when
+the provider's default example uses another revision. It extracts the first
 page's 48 atoms and reverses the viewer input order using MolSysMT's public
 permutation report. Atom IDs and coordinates are checked against the original
 axis with explicit units. MolSysViewer exports the scene through its public HTML
@@ -175,6 +177,14 @@ and its `SHA256SUMS`. Match the archived
 selection mapping functions from `share/molsyssketcher/dist/index.js`.
 The artifact digest distinguishes this input from the earlier BTS-only package
 with the same development coordinate.
+
+The original archive was independently reinstalled offline in a fresh prefix
+on 2026-11-29. MolSysSuite compared all 59 declared payload files and the
+manifest, and the installed module received both BTS and the linked control
+from outside the source clone. The installed 2D to 3D binding maps source
+atom 431 to viewer atom 29 and refuses the stale frame. This matches the linked
+asset used in the actual Sabueso application receiving.
+[Original archive and installed readback](evidence/installed_linked_readback_20261129.json)
 
 ## Card/Deck owner review
 

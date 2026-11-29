@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/11",
+  "scope": "The fixed ethanol draft experiment preserves exact source and an oxygen-valence-invalid draft over Save/Open and retires pending native receipt tickets.",
+  "base": "0382250d5be03f1fb0846b09ed1cdf1ca3db5b52",
+  "sourceSha256": {
+    "devtools/editor_experiment/session.ts": "9a0c514d06d339c7ceb24013fa29c8502df5c3e486ed48b5886dbf94844dfefc",
+    "devtools/editor_experiment/session.test.mjs": "b3969cfdfbfc1307369ef3467f55ff2efa0f7aaeb28206ac33902fd1a15c7e82",
+    "devtools/receive-editor-draft.mjs": "20fde1ae5b664c179df8bf8de89383a604cf16bfdfb3f46f1d402b9e532fe37d",
+    "devtools/serve-staged-example.mjs": "a7795063be6263e7f7504861c525e33fb7f06a2a65df906b75ca18aa5790fd81",
+    "devtools/staged-example.mjs": "51f186ea624e263b3cd93969a6442ad3d6da82ea8d64e2f45bd9df922a46b10d",
+    "examples/editor-experiment.html": "dccac8589ac8599c1fb8abce9a75f197477364d31082d2ea778a289080d6a4a2",
+    "tests/data/editor-experiment.json": "a5c3caa98e610bcd2d3e1e22bd53f5c7614534e4be961c19f02114a41ee1e6a0"
+  },
+  "stagedManifestSha256": "8df3bdb2b2ed8f185248025a76f9f775970f17576d21d6171e91aa8fbfe083b6",
+  "nodeExperimentChecks": 8,
+  "existingChromiumDraftChecks": 2,
+  "nativePytestReceptorChecks": 4,
+  "execution": {
+    "cpuQuota": "200%",
+    "memoryHigh": "1G",
+    "memoryMax": "2G",
+    "taskLimit": 128,
+    "wallLimitSeconds": 65,
+    "chromiumPeakMiB": 247.1,
+    "qtPeakMiB": 342.9
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "checks": {
+        "save_control_preserves_invalid_graph_selection_and_exact_source": true,
+        "failed_open_leaves_accepted_graph_drawing_and_selection": true,
+        "open_control_retires_old_work_and_restores_invalid_draft": true,
+        "reopened_draft_receives_new_native_invalid_result": true
+      },
+      "downloadSha256": "808c87eacf9de1860e91a8f506f151bf3e10c774571fddbcb3aca44b99ada32f"
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "save_control_preserves_invalid_graph_selection_and_exact_source": true,
+        "failed_open_leaves_accepted_graph_drawing_and_selection": true,
+        "open_control_retires_old_work_and_restores_invalid_draft": true,
+        "reopened_draft_receives_new_native_invalid_result": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "downloadSha256": "808c87eacf9de1860e91a8f506f151bf3e10c774571fddbcb3aca44b99ada32f",
+      "sabuesoHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "sabuesoQtModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  },
+  "limits": "Unshipped developer experiment over stored RDKit results. Production draft/edit/undo and live provider transport remain outside this receiving."
+}

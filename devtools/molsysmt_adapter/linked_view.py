@@ -9,15 +9,16 @@ from .complex_corpus import EXPECTED_SOURCE_SHA256
 from .complex_corpus import OUTPUT as INTERFACE
 
 
-def prepare(output):
+def prepare(output, *, source=None):
     import molsysmt as msm
     import molsysviewer as msv
     import numpy as np
 
-    source = Path(msm.systems["Barnase-Barstar"]["barnase_barstar.h5msm"])
+    if source is None:
+        source = Path(msm.systems["Barnase-Barstar"]["barnase_barstar.h5msm"])
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if digest != EXPECTED_SOURCE_SHA256:
-        raise ValueError("The linked example requires the reviewed prepared source model.")
+        raise ValueError("Pass the checksum-pinned prepared source model with --source.")
     fixture = json.loads(INTERFACE.read_text())
     diagram = fixture["cases"][0]["input"]
     projection = diagram["page"]
@@ -87,4 +88,6 @@ def prepare(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    prepare(parser.parse_args().output)
+    parser.add_argument("--source", type=Path, help="Reviewed Barnase–Barstar H5MSM model")
+    options = parser.parse_args()
+    prepare(options.output, source=options.source)

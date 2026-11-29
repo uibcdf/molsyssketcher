@@ -31,6 +31,7 @@ if (
     "peptide-interface-example",
     "open-fragments-example",
     "workspace-example",
+    "editor-draft-experiment",
   ].includes(manifest.kind) ||
   !Array.isArray(manifest.files) ||
   manifest.files.length > 256
