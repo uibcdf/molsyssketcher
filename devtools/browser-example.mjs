@@ -39,6 +39,7 @@ export async function receiveBrowserExample({
   receive,
   loopbackUrl,
   nativeAccessibility = false,
+  nativeWindow = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -60,16 +61,28 @@ export async function receiveBrowserExample({
       : undefined,
     executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
     args: [
-      "--use-angle=swiftshader",
-      "--enable-unsafe-swiftshader",
+      ...(nativeWindow
+        ? []
+        : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
       "--num-raster-threads=1",
       ...(nativeAccessibility
         ? [
-            "--force-renderer-accessibility",
+            nativeWindow
+              ? "--force-renderer-accessibility=complete"
+              : "--force-renderer-accessibility",
             "--disable-gpu",
-            "--disable-software-rasterizer",
-            "--disable-threaded-compositing",
-            "--single-process",
+            ...(nativeWindow
+              ? [
+                  "--renderer-process-limit=1",
+                  "--in-process-gpu",
+                  "--ozone-platform=x11",
+                  "--js-flags=--single-threaded",
+                ]
+              : [
+                  "--disable-software-rasterizer",
+                  "--disable-threaded-compositing",
+                  "--single-process",
+                ]),
           ]
         : []),
     ],
@@ -109,6 +122,7 @@ export async function receiveBrowserExample({
         });
       });
     await page.goto(loopbackUrl ?? origin);
+    if (nativeWindow) await page.bringToFront();
     const check = (name, value) => {
       receipt.checks[name] = value;
       assert.equal(value, true, name);

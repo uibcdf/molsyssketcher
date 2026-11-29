@@ -1,6 +1,7 @@
 """Read the test window's accessibility objects on an isolated AT-SPI bus."""
 
 import json
+import signal
 import sys
 import time
 from collections import deque
@@ -95,5 +96,43 @@ def main():
         time.sleep(0.15)
 
 
+def announcements():
+    """Record bounded selection announcements during an isolated test session."""
+    import gi
+
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+
+    count = 0
+
+    def receive(event):
+        nonlocal count
+        text = event.any_data
+        if isinstance(text, str) and (text.startswith("Selected ") or text == "No selection."):
+            print(json.dumps({"text": text, "priority": event.detail1}), flush=True)
+            count += 1
+            if count >= 128:
+                loop.quit()
+
+    Atspi.init()
+    loop = GLib.MainLoop()
+    listener = Atspi.EventListener.new(receive)
+    if not listener.register("object:announcement"):
+        raise RuntimeError("Cannot register the native announcement observer.")
+
+    def stop():
+        loop.quit()
+        return GLib.SOURCE_REMOVE
+
+    GLib.timeout_add_seconds(90, stop)
+    GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, stop)
+    print("READY", flush=True)
+    loop.run()
+    listener.deregister("object:announcement")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--announcements"]:
+        announcements()
+    else:
+        main()

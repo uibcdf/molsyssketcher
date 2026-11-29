@@ -75,6 +75,22 @@ function mountInspector(
   const status = doc.createElement("p");
   status.setAttribute("role", "status");
   status.setAttribute("aria-atomic", "true");
+  const statusText = doc.createTextNode("");
+  status.append(statusText);
+  const notify = (
+    status as HTMLParagraphElement & {
+      ariaNotify?: (message: string) => void;
+    }
+  ).ariaNotify;
+  const policy = (
+    doc as Document & {
+      featurePolicy?: { allowsFeature(feature: string): boolean };
+    }
+  ).featurePolicy;
+  const directStatus =
+    typeof notify === "function" &&
+    policy?.allowsFeature("aria-notify") === true;
+  if (directStatus) status.setAttribute("aria-live", "off");
   fieldset.append(legend, scope);
   const search = searchable ? doc.createElement("input") : null;
   const matches = search ? doc.createElement("p") : null;
@@ -168,12 +184,14 @@ function mountInspector(
           ? "No targets match this search."
           : "No inspectable targets."),
     );
-    showText(
-      status,
-      current.selection
-        ? `Selected ${current.selection.detail}`
-        : "No selection.",
-    );
+    const message = current.selection
+      ? `Selected ${current.selection.detail}`
+      : "No selection.";
+    if (message !== statusText.data) {
+      const previous = statusText.data;
+      statusText.data = message;
+      if (directStatus && previous) notify.call(status, message);
+    }
   }
 
   function currentGeneration(): number | null {

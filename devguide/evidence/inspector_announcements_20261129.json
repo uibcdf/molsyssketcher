@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Scoped public-module and inspector receiving with trusted keyboard input, computed accessibility, native Chromium AT-SPI announcements and an isolated Orca audio attempt.",
+  "sourceBase": "f8ce74731d94474c4913df626bb05ff53e1f2040",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceSha256": {
+    "src/inspectors.ts": "eb2ba816d8edff316bae7174a88238130c5d21eae38aa79ed65244bf5bedadc7",
+    "devtools/browser-example.mjs": "81af43bb571ee7a1dd01efcad958606bd8b133882e3c15f8fd9a1281e9875981",
+    "devtools/receive-inspector-atspi.py": "448b120728eb6632622f59f281f2b67b5edfee88ded7b39e97a75aa242860b6a",
+    "devtools/receive-inspectors.mjs": "b288f35c87695e7a1d90212b070ce397f3d092ccf6e81704ff6f786f6781da69"
+  },
+  "stagedManifestSha256": "e96eebc1a3dd5702f4daffe7e7c493364081a0242d2378f3e8b28be289e0fba4",
+  "depositedOpenFragmentsSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "platform": {
+    "chromium": "158.0.8127.36",
+    "qtWebEngine": "6.11.2",
+    "sabuesoCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "sabuesoHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "atSpi": "2.60.4",
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "runs": {
+    "focusedBuildAndPublicModule": {
+      "passed": 44,
+      "wallSeconds": 6.449,
+      "peakMemoryMiB": 257.6
+    },
+    "chromium": {
+      "passed": 32,
+      "selectionStatusMode": "direct-notification",
+      "receiptSha256": "f4429435ae66eccb6d90dcaf6188d3d24080709b1549ce51f342f577ebf321b8",
+      "permissionsDeniedIframeKeepsLiveStatus": true
+    },
+    "chromiumNativeX11": {
+      "passed": 40,
+      "selectionStatusMode": "direct-notification",
+      "receiptSha256": "8ec68924556dbad2d7a43806bd18a4bb0c60091c81fd25976aca876e42283570",
+      "wallSeconds": 6.928,
+      "peakMemoryMiB": 339.7,
+      "event": "object:announcement",
+      "priorityName": "polite",
+      "exactlyOneMatchingEventBeforeEachUpdatedTreeQuery": true,
+      "announcements": [
+        {
+          "name": "molecular_atom",
+          "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+          "priority": 1
+        },
+        {
+          "name": "molecular_bond",
+          "text": "Selected bond bond:2, double, between 297 and 298",
+          "priority": 1
+        },
+        {
+          "name": "clear_selection",
+          "text": "No selection.",
+          "priority": 1
+        },
+        {
+          "name": "interaction_observation",
+          "text": "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "priority": 1
+        },
+        {
+          "name": "interaction_role",
+          "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "priority": 1
+        }
+      ]
+    },
+    "nativeTreeReadbackRetriesAtTaskCeiling": 2,
+    "sabuesoQt": {
+      "passed": 37,
+      "selectionStatusMode": "live-status",
+      "receiptSha256": "9ccc5fcd01972d96cfa366b2fc1513f5f4860728c7f2a1647d2c9d22e5ed0ce9",
+      "nativeAtSpiBridgeEnabled": false
+    },
+    "chromiumAndQtSequential": {
+      "wallSeconds": 14.308,
+      "peakMemoryMiB": 430.2
+    },
+    "orcaAudioAttempt": {
+      "wallSeconds": 18.462,
+      "peakMemoryMiB": 276.1,
+      "orca": "50.3",
+      "speechDispatcher": "0.12.1",
+      "espeakNg": "1.52.0",
+      "peakTasks": 128,
+      "pidsMaxEvents": 4,
+      "documentAndWindowSpoken": true,
+      "spokenSelectionVerified": false,
+      "speechPcmBytes": 528980,
+      "speechPcmSha256": "cff7698b95beba20dd7444c66352feb12c32ce6784a2673b7037d1cd1db94bfa",
+      "exitStatus": 1
+    },
+    "orcaSingleCoreRetry": {
+      "wallSeconds": 19.184,
+      "peakMemoryMiB": 243.6,
+      "peakTasks": 128,
+      "pidsMaxEvents": 10,
+      "documentPainted": true,
+      "spokenSelectionVerified": false,
+      "exitStatus": 1
+    }
+  },
+  "remaining": [
+    "Spoken selection on a host that can run the native browser and reader together.",
+    "Native Qt receiving on a build with its accessibility bridge enabled.",
+    "Independent researcher review."
+  ],
+  "resources": {
+    "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/src/commit/1abd05f015bb1a6be9a2b837041c2fa8d69b84e8/operations/ixtlilton-local-ci.md",
+    "tasksMax": 128,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 2048,
+    "cpuQuotaPercent": 200,
+    "singleCoreRetryCpuQuotaPercent": 100
+  }
+}

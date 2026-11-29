@@ -160,6 +160,41 @@ that limit and ended before mounting the view. Firefox ESR 153.7.0 reached
 the limit before loading the control. The results support another desktop
 configuration for spoken receiving. [Native desktop receipt](evidence/orca_native_desktop_20261128.json)
 
+#### Native selection announcements
+
+Both HTML inspectors keep a persistent `role="status"` for selection text.
+When the browser exposes `ariaNotify()` and the document permits `aria-notify`,
+the inspector sends an announcement and sets `aria-live="off"` to avoid a
+second announcement from the same update. The initial status stays quiet.
+The implicit polite live region remains active when the API is unavailable or
+the document denies permission. [WAI-ARIA `ariaNotify()`](https://www.w3.org/TR/wai-aria-1.3/#dom-arianotifymixin-arianotify) ·
+[Linux platform mapping](https://www.w3.org/TR/2026/CRD-core-aam-1.2-20260604/)
+
+A listener subscribed to `object:announcement` on a private AT-SPI bus. It
+received the exact selection status with polite priority once for each of
+five trusted keyboard actions in Chromium 158. The actions selected a mapped
+1BRS atom and a bond, cleared the molecular selection and selected an
+interaction observation and a participant role in the analytical controls.
+Each event arrived before a new accessibility-tree query for that action.
+The Chromium run passed 40 checks with the native observer and 32 in the
+browser-only profile, including the permissions-denied iframe control.
+Two repetitions reached the thread limit during the separate native tree read.
+Sabueso Qt passed 37 keyboard and computed-tree checks using the live region.
+The received Qt WebEngine build has its native AT-SPI bridge disabled.
+
+Orca spoke the Chromium window and document again in the isolated audio
+trial. The reader and browser together reached the 128-task ceiling before
+trusted selection events could be tested in speech. Native Qt announcements,
+spoken selection status and independent researcher review remain open.
+
+For the native selector, start `receive-inspector-atspi.py --announcements`
+in the private X11 and AT-SPI session and redirect its output to a fresh log.
+After it emits `READY`, run `receive-inspectors.mjs chromium` in that session
+with `MOLSYSSKETCHER_ATSPI_CHECK=1` and
+`MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG` set to the log path.
+[Receiving evidence](evidence/inspector_announcements_20261129.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser

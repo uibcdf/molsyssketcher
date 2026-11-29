@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
@@ -23,12 +24,78 @@ const mediator = diagrams.find(
 const nativeInterface = cases("real-interface")[0].input;
 const nativeAccessibility =
   mode === "chromium" && process.env.MOLSYSSKETCHER_ATSPI_CHECK === "1";
+const announcementLog =
+  nativeAccessibility && process.env.MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG;
+const announcements = () =>
+  announcementLog
+    ? readFileSync(announcementLog, "utf8")
+        .split("\n")
+        .slice(1, -1)
+        .map((line) => JSON.parse(line))
+    : [];
 
 async function receive({ page, check, receipt }, send) {
   await page.waitForFunction(() => !!window.openFragments);
   await send("Accessibility.enable");
   const molecular = "#molecular-inspector";
   const interaction = "#interaction-inspector";
+  receipt.selectionStatusMode = await page.evaluate(() =>
+    document
+      .querySelector("#molecular-inspector [role=status]")
+      .getAttribute("aria-live") === "off"
+      ? "direct-notification"
+      : "live-status",
+  );
+  if (announcementLog)
+    check(
+      "native_observer_uses_direct_notification_mode",
+      receipt.selectionStatusMode === "direct-notification",
+    );
+  if (!announcementLog && receipt.selectionStatusMode === "direct-notification")
+    check(
+      "denied_notification_permission_preserves_live_status",
+      await page.evaluate(async () => {
+        const { createMolecularInspector } = await import(
+          "/assets/share/molsyssketcher/dist/index.js"
+        );
+        const frame = document.createElement("iframe");
+        frame.allow = "aria-notify 'none'";
+        const loaded = new Promise((done) =>
+          frame.addEventListener("load", done, { once: true }),
+        );
+        frame.srcdoc = "<main></main>";
+        document.body.append(frame);
+        try {
+          await loaded;
+          const doc = frame.contentDocument;
+          const view = openFragments.molecular;
+          const inspector = createMolecularInspector(
+            doc.querySelector("main"),
+            view,
+          );
+          try {
+            const status = doc.querySelector("[role=status]");
+            if (
+              typeof status.ariaNotify !== "function" ||
+              doc.featurePolicy.allowsFeature("aria-notify") ||
+              status.hasAttribute("aria-live") ||
+              status.textContent !== "No selection."
+            )
+              return false;
+            doc.querySelector("button").click();
+            await Promise.resolve();
+            const selected = status.textContent.includes("LYS A39 C");
+            doc.querySelector("button:last-of-type").click();
+            await Promise.resolve();
+            return selected && status.textContent === "No selection.";
+          } finally {
+            inspector.dispose();
+          }
+        } finally {
+          frame.remove();
+        }
+      }),
+    );
   async function key(key, code, vk, modifiers = 0) {
     for (const type of ["keyDown", "keyUp"])
       await send("Input.dispatchKeyEvent", {
@@ -53,6 +120,23 @@ async function receive({ page, check, receipt }, send) {
       selector,
     );
   const status = (panel) => text(`${panel} [role=status]`);
+  async function checkAnnouncement(name, from, panel) {
+    if (!announcementLog) return;
+    const message = await status(panel);
+    const matches = () =>
+      announcements()
+        .slice(from)
+        .filter(({ text }) => text === message);
+    const expires = Date.now() + 1600;
+    while (!matches().length && Date.now() < expires) await delay(25);
+    await delay(120);
+    const received = matches();
+    check(
+      `native_announcement_${name}`,
+      received.length === 1 && received[0].priority === 1,
+    );
+    (receipt.atspiAnnouncements ??= []).push({ name, ...received[0] });
+  }
   function focus(selector) {
     return page.evaluate(
       (selector) => document.querySelector(selector).focus(),
@@ -171,6 +255,7 @@ async function receive({ page, check, receipt }, send) {
       (await status(molecular)) === "No selection.",
   );
   await tab();
+  const beforeAtom = announcements().length;
   await space();
   check(
     "trusted_selection_announces_deposited_continuation",
@@ -179,6 +264,7 @@ async function receive({ page, check, receipt }, send) {
         () => openFragments.molecular.state.selection?.semanticId === "295",
       )),
   );
+  await checkAnnouncement("molecular_atom", beforeAtom, molecular);
   check(
     "html_selection_is_reflected_in_svg_accessibility_and_keeps_focus",
     (await ax("#drawing > svg")).description.value.includes(
@@ -210,6 +296,7 @@ async function receive({ page, check, receipt }, send) {
     ),
   );
   await tab();
+  const beforeBond = announcements().length;
   await space();
   check(
     "bond_selection_exposes_prepared_style_and_endpoints",
@@ -219,7 +306,9 @@ async function receive({ page, check, receipt }, send) {
         () => openFragments.molecular.state.selection.kind === "bond",
       )),
   );
+  await checkAnnouncement("molecular_bond", beforeBond, molecular);
   await tab();
+  const beforeClear = announcements().length;
   await space();
   check(
     "clear_selection_keeps_keyboard_position_and_clears_svg_indicator",
@@ -227,6 +316,7 @@ async function receive({ page, check, receipt }, send) {
       (await status(molecular)) === "No selection." &&
       (await page.evaluate(() => !openFragments.molecular.state.selection)),
   );
+  await checkAnnouncement("clear_selection", beforeClear, molecular);
   await tab();
   check(
     "trusted_tab_exits_molecular_inspector",
@@ -257,6 +347,7 @@ async function receive({ page, check, receipt }, send) {
     await active(`${interaction} select`),
   );
   await tab();
+  const beforeObservation = announcements().length;
   await space();
   const observation = await status(interaction);
   check(
@@ -274,6 +365,11 @@ async function receive({ page, check, receipt }, send) {
         )
       );
     }, observation),
+  );
+  await checkAnnouncement(
+    "interaction_observation",
+    beforeObservation,
+    interaction,
   );
 
   // Request the current status node before sampling the platform tree.
@@ -319,6 +415,7 @@ async function receive({ page, check, receipt }, send) {
         );
       })),
   );
+  const beforeRole = announcements().length;
   await chooseGroup(interaction, "Participant roles");
   check(
     "role_selection_reports_exact_complete_member",
@@ -336,6 +433,7 @@ async function receive({ page, check, receipt }, send) {
       );
     }),
   );
+  await checkAnnouncement("interaction_role", beforeRole, interaction);
   if (nativeAccessibility) {
     await ax(`${interaction} [role=status]`);
     receipt.interactionRoleAtspi = nativeInspection(
@@ -604,6 +702,7 @@ if (mode === "chromium") {
     output: resolve(output),
     kind,
     nativeAccessibility,
+    nativeWindow: !!announcementLog,
     receive: async (args) => {
       const channel = await args.page.context().newCDPSession(args.page);
       await receive(args, channel.send.bind(channel));

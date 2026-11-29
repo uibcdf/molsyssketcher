@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-28. The versioned Conda recipe builds the private archive
+Updated: 2026-11-29. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
 publication are deferred under D33. The full Ixtlilton candidate-validation
@@ -20,10 +20,10 @@ Card. The actual complete and prepared reading journeys receive P4.3, P4.4
 and I5.3 at the pinned consumer/asset revisions.
 [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
 
-P5.3 retains its partial state. P5.1 receives
-opt-in native HTML inspectors alongside both SVG views. Chromium and Sabueso
-Qt receive the keyboard path independently. Spoken screen-reader and researcher
-review remain part of P5.1.
+P5.3 retains its partial state. P5.1 receives opt-in native HTML inspectors
+alongside both SVG views. Chromium delivers exact native AT-SPI selection
+announcements. Sabueso Qt receives the keyboard and live-status path.
+Spoken selection, native Qt receiving and researcher review remain part of P5.1.
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
@@ -256,7 +256,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium AT-SPI receives the exact queried status for chemistry, an observation and a role. Orca spoke document and control text. A separate native-window trial received a trusted exact atom status and reached the thread limit. Spoken selection status, a native Qt bridge and independent researcher review remain open. [Orca receiving](TESTS_AND_VALIDATION.md#orca-receiving-on-the-development-host) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium delivers exact native AT-SPI announcements for an atom, bond, clear action, observation and role. Qt receives the live-status path and computed accessibility tree. Spoken selection, native Qt receiving and independent researcher review remain open. [Accessibility evidence](TESTS_AND_VALIDATION.md#native-selection-announcements) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | P5.2 | partial | Retained and cold controls measure dense replacement cost in both hosts. Owned snapshot reuse reduces the measured 1IEP replacement interval. The two 1BRS layouts receive 96 combined-view disposal cycles with post-collection counters. Wider lifetime/load, accepted budgets and physical-display measurements remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23). |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. A separate temporary-recipe archive supports the bounded Card/Deck receiving. Broader installed host and exact public-candidate qualification remain pending. |
 | P5.4 | todo | Applicable CI, governance and delivery route and exact-candidate checks. The internal tag records a development checkpoint. Full Ixtlilton validation and package checks are postponed indefinitely. Publication remains deferred. [Resumption conditions](RESUMING.md#deferred-candidate-validation) |

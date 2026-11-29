@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-28**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-11-29**, America/Mexico_City. Product work continues on Forgejo.
 The maintainer postponed the full Ixtlilton validation and packaging turn
 indefinitely. GitHub access and mirroring remain paused.
 
@@ -38,7 +38,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Next work | What would move it forward |
 | --- | --- |
 | Continue local chemical receiving | Broaden P2.2 with another traced chemistry case while preserving exact native maps and measured marks in both hosts. The I2 layout and reversible-detail scope is received, including the dense layout for the two historical source-summary windows. [RDKit atom maps](RDKIT_PROVIDER.md#owner-atom-map-numbers) · [Dense layout](INTERACTION_LAYOUT_PROFILE.md#observation-column-between-source-summaries) |
-| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). The virtual X11 Orca trial received document audio and left spoken selection status unverified. Continue on a host where Chromium and the reader can run together with a stable compositor. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| Review and accessibility in parallel | Use the existing reopenable review packet for independent Molecular and Interaction View journeys (P4.5/I5.5). Chromium delivers exact selection announcements to AT-SPI. Continue spoken selection on a desktop with room for Orca and Chromium together, and native Qt receiving on a build with the bridge enabled. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | The two dense 1BRS layouts have matched captures and repeated disposal. Use a connected display to investigate the Chromium capture tail and agree workload-specific budgets for P0.6/P5.2/I5.4. [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | I1.2/I5.1/I5.2 can advance through broader real-complex chemistry and researcher review. The open 1BRS ionic drawings and their four deposited boundaries are available for that review. Current standalone Open retains opaque owner records. [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Define the production preparation path | Agree with Sabueso and the provider owners how prepared documents and interactive native preparation reach supported hosts, including errors and lifecycle. The development loopback service and installed Card/Deck profile establish the bounded P1.2 and P4 evidence. [Sabueso handoff](SABUESO_HANDOFF.md) |
@@ -246,6 +246,17 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Native selection announcements — 2026-11-29
+
+Chromium 158 delivered five exact polite AT-SPI announcements for trusted
+keyboard actions across both inspectors. Chromium also received an iframe
+that denies the direct API and keeps the live status. Sabueso Qt received the
+keyboard and computed accessibility tree with the same live-status fallback.
+The focused build passed 44 public-module tests. The combined Orca trial
+reached the site thread limit, leaving spoken selection open. P5.1 remains
+partial.
+[Accessibility evidence](TESTS_AND_VALIDATION.md#native-selection-announcements)
 
 ## Orca receiving and accessibility regressions — 2026-11-28
 

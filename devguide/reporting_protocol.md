@@ -124,8 +124,10 @@ For joint HTML inspector receiving, stage the open-fragment example and run
 exercises native HTML controls, trusted keyboard input, owner-declared target
 details, filtered and retired scopes, and independent view lifecycle. It can
 also read the native Chromium AT-SPI tree in an isolated X11 and D-Bus session
-after requesting the computed status node. Keep the native property read,
-the computed Qt tree and any spoken screen-reader receiving distinct.
+after requesting the computed status node. The native announcement observer
+receives selection events before querying the updated accessibility tree.
+Record the native event, native property read, computed Qt tree and any spoken
+screen-reader receiving at their observed scopes.
 The inspector and workspace receivers both exercise optional list search.
 They cover native typed input, exact selection, empty matches, reactivation
 after clearing, filtering by the real diagram and disposal of the search field.
