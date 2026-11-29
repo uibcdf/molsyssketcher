@@ -47,11 +47,28 @@ def test_native_source_and_owner_exports(controls, case_id):
     }
     unknown_endpoints = item["unknownDoubleEndpoints"]
     unknown_tetrahedral = item.get("unknownTetrahedral")
+    stereo_groups = item.get("stereoGroups", [])
     assert exports["smiles"] == (
-        None if unknown_endpoints or unknown_tetrahedral else item["referenceSmiles"]
+        None
+        if unknown_endpoints or unknown_tetrahedral or stereo_groups
+        else item["referenceSmiles"]
     )
     exported = Chem.MolFromMolBlock(exports["mol"], removeHs=False, strictParsing=True)
     assert Chem.MolToSmiles(exported, isomericSmiles=True) == item["referenceSmiles"]
+    assert document.get("stereoGroups", []) == stereo_groups
+    assert sorted(
+        (str(group.GetGroupType()), group.GetReadId(), sorted(a.GetIdx() for a in group.GetAtoms()))
+        for group in exported.GetStereoGroups()
+    ) == sorted(
+        (
+            f"STEREO_{group['kind'].upper()}",
+            group.get("number", 0),
+            sorted(int(atom.rsplit(":", 1)[1]) for atom in group["atomIds"]),
+        )
+        for group in stereo_groups
+    )
+    if stereo_groups:
+        assert exports["mol"].splitlines()[3].endswith("V3000")
     radicals = item.get("radicals", {})
     assert {
         atom["providerIndex"]: atom["radicalElectrons"]

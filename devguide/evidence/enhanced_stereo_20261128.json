@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "base": "d39e093bfe8d2d38e2b06d6d2840f9755017db65",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/56",
+  "scope": "V3000 atom-centered enhanced stereo collections in three chemistry controls and one analytical native contact. Both development hosts receive actual source intake, group-mark selection, file reopen, and complete figures.",
+  "tools": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "molsysmt": {
+      "pythonCheckout": "b8208fe8dafcef58795870b156d80de8072ebd1b",
+      "runtimeVersion": "0.23.0+1045.gbe9aadc06",
+      "nativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+    },
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "264dd5f69614c815983802cc1a51fac8b4372e481ab4b77dfb7b897e95079cad",
+    "devtools/molsysmt_adapter/stereo_interface.py": "61bcf96cfabceda66323bcd15f177f424489a69220a0f64c36e0471a3443a75d",
+    "devtools/rdkit_adapter/import_controls.py": "359483689bd0981292327270c9682300fe56cb42417ed2806976f21eccd4fdc2",
+    "devtools/rdkit_adapter/preparation.py": "deb5aed6be6cab71aeb06f127a870a83b5e3c02440e59b99d32449fd9339bff9",
+    "devtools/receive-molecular-import.mjs": "d828cdbf9b421de4da14a5d20e0870e4ccbdbd8c9e14c68aca00ea494ac98d15",
+    "devtools/tests/test_molecular_import.py": "92121fd1f76c7a984aa2a557adf624b21910daa4f2b68cfb19789928f95c8f0d",
+    "examples/molecular-import.html": "4c2edc194bc7d887bdcc9b37ecd828d1dc2dd3c428c196928b8c896958c31c03",
+    "src/documents.ts": "8bdae323cc81d1355d045b1bf00ec3ebf6257b405d7f832d242c229150601ad9",
+    "src/interaction-inspection.ts": "7b164fd5ad3c5d2b1369a1e0b24e19e31531acf4b98beae07834eaef1b381775",
+    "src/interaction-svg.ts": "bbb4e186013ce8d82bf30ece8302f922dfed3a9395ddfa4fd74dfd1b72d43284",
+    "src/molecular-figure.ts": "f59634d2524c837331c127d7d2ceae8f875bb9c77ef54af011367f0c5f0b3f1f",
+    "src/scene.ts": "c276e4960822cf429c2a4c08036d1ff0614d6c737c6ec3266255c656343d0534",
+    "src/svg.ts": "818210ee736bd6d9a57b64ed3dfe5c092d9c0f1449862fbe55dce1c995173b91",
+    "src/types.ts": "0cf97012c8a7ec107fe4f779f5c53868fad807e9278ce09e5686a3d2bafc1f4c",
+    "src/view.ts": "2999c524fd7c4466f24edb673832d148d43b1147ddd72677b4f8a444138f840d",
+    "tests/documents.test.mjs": "05c1785573bf925d5b5ffeebd7435e9b9f02a0a546f2c3e6216910b507364caa"
+  },
+  "fixtureSha256": "4f426d60ee720351d338e2ee70a5b1ecdb666517f49276b378c879cbc72f42b9",
+  "cases": {
+    "mol-v3000-relative-stereo": [
+      {
+        "kind": "or",
+        "atomIds": [
+          "atom:0",
+          "atom:4"
+        ],
+        "number": 7
+      }
+    ],
+    "mol-v3000-separate-or-groups": [
+      {
+        "kind": "or",
+        "atomIds": [
+          "atom:1"
+        ],
+        "number": 3
+      },
+      {
+        "kind": "or",
+        "atomIds": [
+          "atom:4"
+        ],
+        "number": 9
+      }
+    ],
+    "sdf-v3000-mixed-stereo-groups": [
+      {
+        "kind": "absolute",
+        "atomIds": [
+          "atom:1"
+        ]
+      },
+      {
+        "kind": "and",
+        "atomIds": [
+          "atom:6"
+        ],
+        "number": 8
+      },
+      {
+        "kind": "or",
+        "atomIds": [
+          "atom:4"
+        ],
+        "number": 5
+      }
+    ]
+  },
+  "sealedInterfaceDistanceNm": 0.22,
+  "checks": {
+    "publicModuleNode": 48,
+    "rdkitPytestReceptor": 61,
+    "originalRdkitCorpusCases": 12
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "manifestSha256": "0fa277b4e4b1a6d656e4d37b23bac11294c98685694d1dd5d39c7b7a0c51c67a",
+      "passedChecks": 97,
+      "receiptSha256": "958c5bd550669b3d12baf8d159f5f4b5e1a0aabdd02b4447a73b1b3e49f567b2",
+      "liveNativeSvgReconstructions": 29,
+      "nativeSvgReceiptSha256": "8daa5bc787e45e363b528be92f438cad660441d3638bcfdbab8662277e51495e",
+      "ownerReadbackSha256": "f333b7ed438617abdbd37f18f300aa5391bee2bf056a63f80808635f2bb4b62e",
+      "groupExportSha256": {
+        "mol-v3000-relative-stereo": "aa8fe6ca79f5402e6adffa4f9bc232c9a672ec12f5fa459707fe998c0060f24e",
+        "mol-v3000-separate-or-groups": "ce8a9315d806985abd08f585e427cb230910ac5ccd5181e0608be74045b77c04",
+        "sdf-v3000-mixed-stereo-groups": "a6651227e0f9b2fb90d6b03222388d091fbb5fd21a1e13831a154d2649f57e73",
+        "enhanced-stereo-interface": "9582aef75cbefb44170dc3afc98bd0401f1cdd63cf1cda699110fe99ab7c5c03"
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "manifestSha256": "0fa277b4e4b1a6d656e4d37b23bac11294c98685694d1dd5d39c7b7a0c51c67a",
+      "passedChecks": 102,
+      "receiptSha256": "aee9befa82dd1a466d0dc4eeaca5b5a75cee7d9e528a80e801c0af6342337979",
+      "liveNativeSvgReconstructions": 29,
+      "nativeSvgReceiptSha256": "8daa5bc787e45e363b528be92f438cad660441d3638bcfdbab8662277e51495e",
+      "ownerReadbackSha256": "f333b7ed438617abdbd37f18f300aa5391bee2bf056a63f80808635f2bb4b62e",
+      "groupExportSha256": {
+        "mol-v3000-relative-stereo": "f4b1d94d600e48ccd2c52fd86e0b1877b4d62fc151d069ffa242fc1898c29421",
+        "mol-v3000-separate-or-groups": "883f6d756721383608c184900e622a18ba5c3162971dbc0475e72eccd194c6c7",
+        "sdf-v3000-mixed-stereo-groups": "9ee6f5e8c735774e10a4531bf825325e1c4af16a174295a12e9f87e002e0c29b",
+        "enhanced-stereo-interface": "518e693651cefacf69c7e988d35952b94a191d3cb9a4d2b34f2e028fb03fcfb6"
+      }
+    }
+  },
+  "boundedRun": {
+    "cpuAffinity": [
+      0,
+      1
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighBytes": 1073741824,
+    "memoryMaxBytes": 2147483648,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 120,
+    "durationSeconds": 56.554,
+    "peakMiB": 462.2,
+    "exitStatus": 0
+  },
+  "reproduction": [
+    "npm run build",
+    "node --test --test-isolation=none tests/documents.test.mjs tests/molecular-import.test.mjs tests/scene.test.mjs tests/interaction-diagram.test.mjs tests/interaction-snapshot.test.mjs tests/workspace.test.mjs",
+    "python -m pytest --receptor=llm devtools/tests/test_molecular_import.py devtools/tests/test_rdkit_adapter.py",
+    "npm run corpus:check",
+    "python -m devtools.rdkit_adapter.import_controls CONTROLS --stereo-interface",
+    "node devtools/stage-molecular-import.mjs SITE CONTROLS",
+    "node devtools/receive-molecular-import.mjs chromium SITE CHROMIUM_EVIDENCE",
+    "node devtools/receive-molecular-import.mjs qt SITE QT_EVIDENCE SABUESO_SRC",
+    "python -m devtools.check_svg_chemistry EVIDENCE/drawings.json --import",
+    "python -m devtools.check_owner_exports stereo-interface CONTROLS EVIDENCE"
+  ]
+}

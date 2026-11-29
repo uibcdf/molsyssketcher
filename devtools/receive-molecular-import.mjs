@@ -22,6 +22,7 @@ async function receive({ page, check, output }, send) {
     tetrahedralInterface,
     radicalInterface,
     atomMapInterface,
+    enhancedStereoInterface,
   } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
@@ -53,6 +54,7 @@ async function receive({ page, check, output }, send) {
           referenceSmiles,
           unknownDoubleEndpoints,
           unknownTetrahedral,
+          stereoGroups,
         }) => {
           const { view } = molecularImport;
           const result = await view.replace(request);
@@ -66,16 +68,18 @@ async function receive({ page, check, output }, send) {
           const semantic = new Map(
             prepared.bonds.map((bond) => [bond.id, new Set(bond.atoms)]),
           );
-          const explicitUnknown = !!(
-            unknownDoubleEndpoints || unknownTetrahedral
+          const needsMol = !!(
+            unknownDoubleEndpoints ||
+            unknownTetrahedral ||
+            stereoGroups
           );
           let smilesReceived;
           try {
             const smiles = view.exportChemical("smiles");
-            smilesReceived = !explicitUnknown && smiles === referenceSmiles;
+            smilesReceived = !needsMol && smiles === referenceSmiles;
           } catch (error) {
             smilesReceived =
-              explicitUnknown &&
+              needsMol &&
               error.code === "unsupported-feature" &&
               result.accepted.chemicalExports.smiles === null;
           }
@@ -87,9 +91,8 @@ async function receive({ page, check, output }, send) {
             view.exportChemical("original") === request.original.data &&
             smilesReceived &&
             document.querySelector('[data-export="smiles"]').hidden ===
-              explicitUnknown &&
-            document.querySelector("#smiles-unavailable").hidden !==
-              explicitUnknown &&
+              needsMol &&
+            document.querySelector("#smiles-unavailable").hidden !== needsMol &&
             view.exportChemical("mol").includes("M  END") &&
             document.querySelector("#source").textContent ===
               request.original.data &&
@@ -119,6 +122,82 @@ async function receive({ page, check, output }, send) {
     if (geometry.exceptionDetails)
       throw Error("Could not read live molecular SVG.");
     drawings.push(geometry.result.value);
+    if (item.stereoGroups) {
+      const result = await page.evaluate((groups) => {
+        const { view } = molecularImport;
+        const { scene } = view.state.accepted;
+        const marks = [
+          ...document.querySelectorAll("#drawing [data-stereo-group]"),
+        ];
+        const marked =
+          groups.every((group) => {
+            const tag =
+              group.kind === "absolute"
+                ? "ABS"
+                : `${group.kind.toUpperCase()}${group.number}`;
+            return group.atomIds.every((atomId) => {
+              view.setSelection(
+                { kind: "atom", semanticId: atomId },
+                scene.generation,
+              );
+              const node = marks.find((mark) => mark.dataset.atomId === atomId);
+              return (
+                node?.dataset.stereoGroup === tag &&
+                node.textContent === tag &&
+                node.getBBox().width > 0 &&
+                view.state.selection?.semanticId === atomId &&
+                view
+                  .describeSelection(view.state.selection)
+                  .includes(`${tag} enhanced stereo`) &&
+                JSON.stringify(
+                  view.inspectSelection(view.state.selection).stereoGroup,
+                ) === JSON.stringify(group)
+              );
+            });
+          }) &&
+          marks.length ===
+            groups.reduce((sum, group) => sum + group.atomIds.length, 0);
+        const saved = view.exportSnapshot();
+        const mol = view.exportChemical("mol");
+        const picker = document.querySelector("#open-view");
+        const files = new DataTransfer();
+        files.items.add(
+          new File([JSON.stringify(saved)], "enhanced-stereo.json", {
+            type: "application/json",
+          }),
+        );
+        picker.files = files.files;
+        picker.dispatchEvent(new Event("change"));
+        return { marked, saved, mol, generation: scene.generation };
+      }, item.stereoGroups);
+      check(`${item.id}/exact_group_marks_and_inspection`, result.marked);
+      await page.waitForFunction(
+        () =>
+          document.querySelector("#status").textContent ===
+          "Saved view opened.",
+      );
+      const reopened = await page.evaluate(() => {
+        const { view } = molecularImport;
+        return {
+          figure: view.exportFigureSvg(),
+          snapshot: view.exportSnapshot(),
+          generation: view.state.accepted.scene.generation,
+        };
+      });
+      check(
+        `${item.id}/round_trips_saved_stereo_groups`,
+        result.generation !== reopened.generation &&
+          JSON.stringify(result.saved) === JSON.stringify(reopened.snapshot),
+      );
+      writeFileSync(
+        join(output, `${item.id}.json`),
+        JSON.stringify({
+          mol: result.mol,
+          snapshot: reopened.snapshot,
+          figure: reopened.figure,
+        }) + "\n",
+      );
+    }
     if (item.atomMapNumbers) {
       const expected = Object.entries(item.atomMapNumbers).map(
         ([index, atomMapNumber]) => ({
@@ -312,7 +391,9 @@ async function receive({ page, check, output }, send) {
       {
         original: sdf.request.original,
         generation: String(
-          2 + controls.filter(({ atomMapNumbers }) => atomMapNumbers).length,
+          2 +
+            controls.filter(({ atomMapNumbers }) => atomMapNumbers).length +
+            controls.filter(({ stereoGroups }) => stereoGroups).length,
         ),
       },
     ),
@@ -864,12 +945,33 @@ async function receive({ page, check, output }, send) {
         name: "atom-map-interface",
         glyph: "O",
         description: `atom map ${control.atomMapNumbers[0]}`,
-        atomMapNumbers: Object.entries(control.atomMapNumbers).map(
-          ([index, atomMapNumber]) => ({
-            atomId: `atom:${index}`,
-            atomMapNumber,
-          }),
-        ),
+        metadata: [
+          "atomMapNumbers",
+          Object.entries(control.atomMapNumbers).map(
+            ([index, atomMapNumber]) => ({
+              atomId: `atom:${index}`,
+              atomMapNumber,
+            }),
+          ),
+        ],
+      },
+    );
+  }
+  if (enhancedStereoInterface) {
+    const control = controls.find(
+      ({ id }) => id === "mol-v3000-relative-stereo",
+    );
+    await receiveAnnotatedInterface(
+      page,
+      send,
+      check,
+      output,
+      enhancedStereoInterface,
+      {
+        name: "enhanced-stereo-interface",
+        glyph: "OR7",
+        description: "OR7 enhanced stereo",
+        metadata: ["stereoGroups", control.stereoGroups],
       },
     );
   }
@@ -942,11 +1044,11 @@ async function receiveAnnotatedInterface(
   const name = profile.name.replaceAll("-", "_");
   check(`${name}_trusted_pick_reports_exact_atom`, result.selected);
   check(`${name}_restores_source_and_routes`, result.reopened);
-  if (profile.atomMapNumbers)
+  if (profile.metadata)
     check(
-      `${name}_figure_preserves_exact_atom_maps`,
+      `${name}_figure_preserves_${profile.metadata[0] === "atomMapNumbers" ? "exact_atom_maps" : "exact_stereo_groups"}`,
       await page.evaluate(
-        ({ figure, expected }) => {
+        ({ figure, field, expected }) => {
           const document = new DOMParser().parseFromString(
             figure,
             "image/svg+xml",
@@ -955,11 +1057,15 @@ async function receiveAnnotatedInterface(
             'svg[data-parent-index="0"] > metadata',
           );
           return (
-            JSON.stringify(JSON.parse(fragment.textContent).atomMapNumbers) ===
+            JSON.stringify(JSON.parse(fragment.textContent)[field]) ===
             JSON.stringify(expected)
           );
         },
-        { figure: result.figure, expected: profile.atomMapNumbers },
+        {
+          figure: result.figure,
+          field: profile.metadata[0],
+          expected: profile.metadata[1],
+        },
       ),
     );
   writeFileSync(

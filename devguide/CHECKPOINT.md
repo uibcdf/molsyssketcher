@@ -317,6 +317,23 @@ owner records opaquely. P1.5 is complete for these admitted boundaries.
 [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
 [Run receipt](evidence/owner_references_20261128.json)
 
+## Enhanced tetrahedral stereo groups — 2026-11-28
+
+V3000 MOL and single-record SDF now receive explicit atom-centered ABS, OR and
+AND collections. Both development hosts preserve the original group numbers,
+exact marked centers and explanations through file reopen and complete figure
+export. The native owner writer preserves the declarations in V3000. Ordinary
+SMILES export is unavailable for these inputs because it would omit the group.
+An analytical interaction also receives a trusted pick on an OR7 center and
+independent readback of the original sealed distance.
+
+P2.2 advances with this bounded group profile. Broader chemistry and independent
+scientific review remain open. The request for an owner-prepared public native
+one-water path for I5.1 is posted in MolSysMT #662 with the exact handoff scope.
+[Forgejo #56](https://git.uibcdf.org/MolI/molsyssketcher/issues/56) ·
+[Run receipt](evidence/enhanced_stereo_20261128.json) ·
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+
 ## Owner atom-map numbers — 2026-11-28
 
 An RDKit source with atom-map number 1234 previously lost its last digit

@@ -27,6 +27,7 @@ import {
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
 import {
+  ENHANCED_STEREO_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
@@ -258,6 +259,12 @@ export function renderInteractionDiagramSvg(
     )
   )
     description.textContent += ` ${UNKNOWN_TETRAHEDRAL_STEREO_LEGEND}`;
+  if (
+    scene.fragments.some(
+      (fragment) => !fragment.summary && fragment.scene?.stereoGroups,
+    )
+  )
+    description.textContent += ` ${ENHANCED_STEREO_LEGEND}`;
   const metadata = create("metadata");
   const inspection = inspectInteractionDiagram(scene);
   metadata.textContent = JSON.stringify({
@@ -675,6 +682,12 @@ export function renderInteractionFigure(
     )
   )
     details.push(RADICAL_ELECTRONS_LEGEND);
+  if (
+    scene.fragments.some(
+      (fragment) => !fragment.summary && fragment.scene?.stereoGroups,
+    )
+  )
+    details.push(ENHANCED_STEREO_LEGEND);
   for (const fragment of scene.fragments)
     if (!fragment.summary && fragment.scene?.covalentContinuations) {
       details.push(

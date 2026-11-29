@@ -310,6 +310,69 @@ def _stereo_interface(directory, inputs):
         )
     if "atomMapInterface" in inputs:
         _atom_map_exports(directory, inputs, Chem)
+    if "enhancedStereoInterface" in inputs:
+        _enhanced_stereo_exports(directory, inputs, Chem)
+
+
+def _enhanced_stereo_exports(directory, inputs, Chem):
+    def figure_groups(svg, expected):
+        figure = ElementTree.fromstring(svg)
+        metadata = [json.loads(node.text) for node in figure.iter(f"{SVG}metadata")]
+        (molecule,) = [
+            entry
+            for entry in metadata
+            if entry.get("kind") == "molsyssketcher-figure-context" and "stereoGroups" in entry
+        ]
+        assert molecule["stereoGroups"] == expected
+        expected_marks = {}
+        for group in expected:
+            label = (
+                "ABS"
+                if group["kind"] == "absolute"
+                else f"{group['kind'].upper()}{group['number']}"
+            )
+            expected_marks.update((atom, label) for atom in group["atomIds"])
+        marks = [node for node in figure.iter(f"{SVG}text") if "data-stereo-group" in node.attrib]
+        assert len(marks) == len(expected_marks)
+        assert {mark.get("data-atom-id"): mark.text for mark in marks} == expected_marks
+        assert "unspecified absolute configuration" in " ".join(figure.itertext())
+        return metadata
+
+    for control in inputs["controls"]:
+        if "stereoGroups" not in control:
+            continue
+        received = _read(directory / f"{control['id']}.json")
+        document = received["snapshot"]["document"]
+        expected = control["stereoGroups"]
+        assert document["original"] == control["request"]["original"]
+        assert document["stereoGroups"] == expected
+        restored = Chem.MolFromMolBlock(received["mol"], removeHs=False, strictParsing=True)
+        assert Chem.MolToSmiles(restored, isomericSmiles=True) == control["referenceSmiles"]
+        assert sorted(
+            (
+                str(group.GetGroupType()),
+                group.GetReadId(),
+                sorted(atom.GetIdx() for atom in group.GetAtoms()),
+            )
+            for group in restored.GetStereoGroups()
+        ) == sorted(
+            (
+                f"STEREO_{group['kind'].upper()}",
+                group.get("number", 0),
+                sorted(int(atom.rsplit(":", 1)[1]) for atom in group["atomIds"]),
+            )
+            for group in expected
+        )
+        figure_groups(received["figure"], expected)
+        print(f"{control['id']}: V3000 group identity, original source and figure marks verified.")
+
+    original = inputs["enhancedStereoInterface"]
+    received = _read(directory / "enhanced-stereo-interface.json")
+    assert received["snapshot"]["document"] == original
+    _page(received["snapshot"], original)
+    metadata = figure_groups(received["figure"], original["parents"][0]["molecule"]["stereoGroups"])
+    _page(next(item for item in metadata if "inspection" in item), original)
+    print("Enhanced stereo interface: exact group marks and native sealed distance verified.")
 
 
 def _atom_map_exports(directory, inputs, Chem):

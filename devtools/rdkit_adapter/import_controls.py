@@ -36,6 +36,9 @@ CASES = (
     ("mol-v2000-atom-maps", "mol", "[CH3:7][CH2:999]O"),
     ("mol-v3000-atom-maps", "mol", "[13CH3:1000][C:12](=[O:35])O"),
     ("sdf-v3000-atom-maps", "sdf", "[CH3:2048][OH:2048]"),
+    ("mol-v3000-relative-stereo", "mol", "[C@H](F)(CC)[C@H](C)O |o7:0,4|"),
+    ("mol-v3000-separate-or-groups", "mol", "C[C@H](F)C[C@H](O)Cl |o3:1,o9:4|"),
+    ("sdf-v3000-mixed-stereo-groups", "sdf", "C[C@H](F)C[C@H](O)[C@H](Br)Cl |a:1,o5:4,&8:6|"),
 )
 
 UNKNOWN_ALKENES = {
@@ -76,6 +79,19 @@ def generate():
             for atom in molecule.GetAtoms()
             if atom.GetAtomMapNum()
         }
+        stereo_groups = []
+        for group in molecule.GetStereoGroups():
+            kind = str(group.GetGroupType()).removeprefix("STEREO_").lower()
+            stereo_groups.append(
+                {
+                    "kind": kind,
+                    "atomIds": [f"atom:{atom.GetIdx()}" for atom in group.GetAtoms()],
+                    **({"number": group.GetReadId()} if kind != "absolute" else {}),
+                }
+            )
+        stereo_groups.sort(key=lambda group: (group["kind"], group.get("number", 0)))
+        if stereo_groups:
+            Chem.ForwardStereoGroupIds(molecule)
         if format_name == "smiles":
             data = " " + smiles + "\n"
         else:
@@ -96,6 +112,7 @@ def generate():
                 **({"unknownTetrahedral": unknown_tetrahedral} if unknown_tetrahedral else {}),
                 **({"radicals": radicals} if radicals else {}),
                 **({"atomMapNumbers": atom_map_numbers} if atom_map_numbers else {}),
+                **({"stereoGroups": stereo_groups} if stereo_groups else {}),
                 "request": {
                     "schemaVersion": 1,
                     "kind": "molecular-preparation-request",
@@ -127,4 +144,7 @@ if __name__ == "__main__":
             payload["controls"], "smiles-isotope-radical"
         )
         payload["atomMapInterface"] = make_stereo_interface(payload["controls"], "smiles-atom-maps")
+        payload["enhancedStereoInterface"] = make_stereo_interface(
+            payload["controls"], "mol-v3000-relative-stereo"
+        )
     arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

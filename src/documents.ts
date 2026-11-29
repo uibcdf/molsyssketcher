@@ -248,19 +248,21 @@ export function receiveMolecularPreparation(
     );
   const exports = record(value.exports, "$.exports");
   fields(exports, ["smiles", "mol"], [], "$.exports");
-  const hasExplicitUnknownStereo = document.bonds.some(
-    (bond) => bond.unknownDoubleStereo || bond.unknownTetrahedralAtoms,
-  );
-  if ((exports.smiles === null) !== hasExplicitUnknownStereo)
+  const needsMol =
+    !!document.stereoGroups ||
+    document.bonds.some(
+      (bond) => bond.unknownDoubleStereo || bond.unknownTetrahedralAtoms,
+    );
+  if ((exports.smiles === null) !== needsMol)
     fail(
       "$.exports.smiles",
-      "Explicit unknown stereochemistry requires a null SMILES export.",
+      "Explicit unknown or enhanced stereochemistry requires a null SMILES export.",
     );
   for (const [format, limit] of [
     ["smiles", 65536],
     ["mol", 131072],
   ] as const) {
-    if (format === "smiles" && hasExplicitUnknownStereo) continue;
+    if (format === "smiles" && needsMol) continue;
     const data = string(exports[format], `$.exports.${format}`);
     if (data.length > limit)
       throw new SketcherError(
@@ -374,7 +376,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "bonds",
       "depiction",
     ],
-    [],
+    ["stereoGroups"],
     "$",
   );
   const original = record(value.original, "$.original");
@@ -573,6 +575,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     );
   const displayBondIds = new Set<string | number>();
   const mappedBonds = new Set<string | number>();
+  const wedgeOrigins = new Set<string>();
   array(depiction.bonds, "$.depiction.bonds", INPUT_LIMITS.maxBonds).forEach(
     (entry, i) => {
       const path = `$.depiction.bonds[${i}]`;
@@ -634,8 +637,10 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
           "A declared dative bond requires the dative style.",
         );
       else if (style === "solid-wedge" || style === "hashed-wedge") {
-        if (!pair.includes(string(bond.from, `${path}.from`)))
+        const from = string(bond.from, `${path}.from`);
+        if (!pair.includes(from))
           fail(`${path}.from`, "Wedge origin must be a depiction endpoint.");
+        wedgeOrigins.add(displayToAtom.get(from)!);
       } else if (Object.hasOwn(bond, "from"))
         fail(
           `${path}.from`,
@@ -648,6 +653,51 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "$.depiction.bonds",
       "This profile requires a complete bond bijection.",
     );
+  if (Object.hasOwn(value, "stereoGroups")) {
+    const centers = new Set<string | number>();
+    const identifiers = new Set<string | number>();
+    const unknownCenters = new Set(
+      [...bonds.values()].flatMap(
+        ({ unknownTetrahedralAtoms }) => unknownTetrahedralAtoms ?? [],
+      ),
+    );
+    array(value.stereoGroups, "$.stereoGroups", atomIds.size, 1).forEach(
+      (entry, i) => {
+        const path = `$.stereoGroups[${i}]`;
+        const group = record(entry, path);
+        const kind = choice(
+          group.kind,
+          ["absolute", "and", "or"],
+          `${path}.kind`,
+        );
+        fields(
+          group,
+          kind === "absolute"
+            ? ["kind", "atomIds"]
+            : ["kind", "number", "atomIds"],
+          [],
+          path,
+        );
+        const identifier =
+          kind === "absolute"
+            ? kind
+            : `${kind}:${integer(group.number, `${path}.number`, 1)}`;
+        unique(identifiers, identifier, path);
+        array(group.atomIds, `${path}.atomIds`, atomIds.size, 1).forEach(
+          (member, j) => {
+            const point = `${path}.atomIds[${j}]`;
+            const atom = string(member, point);
+            if (!wedgeOrigins.has(atom) || unknownCenters.has(atom))
+              fail(
+                point,
+                "An enhanced stereo center requires a mapped wedge at a specified atom.",
+              );
+            unique(centers, atom, point);
+          },
+        );
+      },
+    );
+  }
   const coverage = record(depiction.coverage, "$.depiction.coverage");
   fields(coverage, ["status", "missing"], [], "$.depiction.coverage");
   const status = choice(

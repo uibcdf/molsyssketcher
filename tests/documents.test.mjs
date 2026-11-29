@@ -108,6 +108,44 @@ test("preserves repeated owner atom-map numbers on distinct atoms", () => {
   }
 });
 
+test("enhanced stereo groups retain their identities and require explicit distinct wedge origins", () => {
+  const input = molecule();
+  const atom = input.depiction.atoms[0];
+  const drawing = input.depiction.bonds[0];
+  drawing.style = "solid-wedge";
+  drawing.from = atom.id;
+  input.stereoGroups = [{ kind: "or", number: 7, atomIds: [atom.atomId] }];
+  assert.deepEqual(
+    prepareSuppliedMolecule(input).stereoGroups,
+    input.stereoGroups,
+  );
+  for (const change of [
+    (candidate) => {
+      candidate.stereoGroups[0].number = 0;
+    },
+    (candidate) => {
+      candidate.stereoGroups[0].atomIds = ["missing"];
+    },
+    (candidate) => {
+      candidate.stereoGroups[0].atomIds.push(atom.atomId);
+    },
+    (candidate) => {
+      delete candidate.stereoGroups[0].number;
+    },
+    (candidate) => {
+      candidate.stereoGroups.push({ ...candidate.stereoGroups[0], number: 9 });
+    },
+    (candidate) => {
+      candidate.depiction.bonds[0].style = "single";
+      delete candidate.depiction.bonds[0].from;
+    },
+  ]) {
+    const candidate = structuredClone(input);
+    change(candidate);
+    refuses(candidate);
+  }
+});
+
 test("preserves explicit wedge origin across endpoint order and rejects missing direction", () => {
   const input = molecule();
   input.depiction.bonds[0].style = "solid-wedge";

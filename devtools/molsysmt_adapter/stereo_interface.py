@@ -27,7 +27,13 @@ def make_stereo_interface(controls, case_id="mol-v2000-unknown-alkene"):
         "original": {"format": "smiles", "data": "O", "source": water["source"]},
         "context": water["context"],
     }
-    if "atomMapNumbers" in control:
+    if "stereoGroups" in control:
+        identifier, label, fragment_elements = (
+            "analytical-relative-stereo-contact",
+            "Relative stereochemistry",
+            ["C", "F", "C", "C", "C", "C", "O"],
+        )
+    elif "atomMapNumbers" in control:
         identifier, label, fragment_elements = (
             "analytical-atom-mapped-contact",
             "Atom-mapped amide precursor",

@@ -17,9 +17,11 @@ import {
 import {
   buildMolecularScene,
   describeDativeBond,
+  describeEnhancedStereo,
   describeRadicalElectrons,
   describeUnknownDoubleStereo,
   describeUnknownTetrahedralStereo,
+  enhancedStereoLabel,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -36,6 +38,7 @@ import { showMolecularAnnotations } from "./molecular-annotations.js";
 import { renderMolecularFigure } from "./molecular-figure.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import type {
+  EnhancedStereoGroup,
   PreparedMolecule,
   MolecularAtomLayer,
   MolecularAtomLayerRow,
@@ -88,6 +91,7 @@ export type MolecularSelectionInspection = {
       readonly kind: "atom";
       readonly semantic: SemanticAtom;
       readonly depiction: DepictionAtom;
+      readonly stereoGroup?: EnhancedStereoGroup;
       readonly measurement?: MolecularAtomMeasurement;
       readonly covalentContinuations?: Pick<
         MolecularCovalentContinuations,
@@ -227,6 +231,7 @@ export class MolecularSvgView {
         if (this.#measurer.loadText)
           await this.#measurer.loadText(
             document.depiction.atoms.map(({ label }) => label).join("") +
+              (document.stereoGroups?.map(enhancedStereoLabel).join("") ?? "") +
               (annotations?.marks
                 .map((mark) => (mark.kind === "label" ? mark.text : ""))
                 .join("") ?? ""),
@@ -358,6 +363,9 @@ export class MolecularSvgView {
             })
           : undefined;
       const continuations = document.depiction.covalentContinuations;
+      const stereoGroup = document.stereoGroups?.find(({ atomIds }) =>
+        atomIds.includes(semantic.id),
+      );
       const cuts = continuations?.cuts.filter(
         ({ atomId }) => atomId === semantic.id,
       );
@@ -366,6 +374,7 @@ export class MolecularSvgView {
         kind: "atom",
         semantic,
         depiction,
+        ...(stereoGroup && { stereoGroup }),
         ...(measurement && { measurement }),
         ...(continuations &&
           cuts?.length && {
@@ -423,6 +432,8 @@ export class MolecularSvgView {
     if (atom.radicalElectrons)
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
+    if (info.stereoGroup)
+      label += `, ${describeEnhancedStereo(info.stereoGroup)}`;
     if (atom.hydrogenCount !== null)
       label += `, ${atom.hydrogenCount} attached hydrogens`;
     if (info.measurement) {
@@ -706,7 +717,7 @@ export class MolecularSvgView {
       throw new SketcherError(
         "unsupported-feature",
         data === null
-          ? "SMILES would lose the explicit unknown stereochemistry."
+          ? "SMILES would lose the declared stereochemistry."
           : "The accepted source has no owner export in this format.",
       );
     return data;

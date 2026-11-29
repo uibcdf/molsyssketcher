@@ -14,6 +14,7 @@ import { describePeptideAtom } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import {
   describeDativeBond,
+  describeEnhancedStereo,
   describeRadicalElectrons,
   describeUnknownDoubleStereo,
   describeUnknownTetrahedralStereo,
@@ -58,6 +59,10 @@ export function describeInteractionTarget(
     if (atom?.radicalElectrons)
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom?.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
+    const stereoGroup = fragment?.scene?.stereoGroups?.find(({ atomIds }) =>
+      atomIds.includes(pick.molecular.semanticId),
+    );
+    if (stereoGroup) label += `, ${describeEnhancedStereo(stereoGroup)}`;
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])
       if (cut.atomId === pick.molecular.semanticId)
@@ -192,6 +197,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
             parentIndex: p.parentIndex,
             provider: p.molecule.provider,
             generation: p.molecule.depiction.generation,
+            ...(p.molecule.stereoGroups && {
+              stereoGroups: p.molecule.stereoGroups,
+            }),
             ...(p.molecule.depiction.covalentContinuations && {
               covalentContinuations: p.molecule.depiction.covalentContinuations,
             }),

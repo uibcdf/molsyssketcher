@@ -16,6 +16,7 @@ import type { AffineTransform, Point, Rect } from "./geometry.js";
 import type {
   DepictionAtom,
   DepictionBond,
+  EnhancedStereoGroup,
   MolecularContext,
   MolecularCovalentContinuations,
   PreparedMolecule,
@@ -30,6 +31,8 @@ export const UNKNOWN_TETRAHEDRAL_STEREO_LEGEND =
   "Wavy bonds mark explicitly unknown tetrahedral stereochemistry.";
 export const RADICAL_ELECTRONS_LEGEND =
   "Radical dots show the declared unpaired electrons on an atom.";
+export const ENHANCED_STEREO_LEGEND =
+  "ABS marks absolute configuration. OR marks a single stereoisomer of unspecified absolute configuration. AND marks a mixture. Group tags are local to each molecular drawing.";
 export type Theme = "light" | "dark";
 export interface SceneOptions {
   readonly instanceId: string;
@@ -55,6 +58,7 @@ export interface SceneGlyph {
   readonly fontSize: number;
   readonly box: Rect;
   readonly mask: Rect;
+  readonly stereoGroup?: string;
 }
 export interface BondPrimitive {
   readonly kind: "line" | "polygon" | "polyline";
@@ -104,6 +108,7 @@ export interface MolecularScene {
   readonly bounds: Rect;
   readonly atoms: readonly SceneAtom[];
   readonly bonds: readonly SceneBond[];
+  readonly stereoGroups?: readonly EnhancedStereoGroup[];
   readonly covalentContinuations?: SceneCovalentContinuations;
   readonly glyphs: readonly SceneGlyph[];
   readonly warnings: readonly string[];
@@ -194,8 +199,9 @@ function labelRuns(
   leftHydrogens: boolean,
   size: number,
   measure: TextMeasurer,
+  group?: EnhancedStereoGroup,
 ): SceneGlyph[] {
-  if (!display.label) return [];
+  if (!display.label && !group) return [];
   if (display.label.length > 128)
     throw new SketcherError(
       "input-limit",
@@ -218,7 +224,13 @@ function labelRuns(
     return box;
   };
   const glyphs: SceneGlyph[] = [];
-  const add = (text: string, x: number, y: number, fontSize: number): Rect => {
+  const add = (
+    text: string,
+    x: number,
+    y: number,
+    fontSize: number,
+    stereoGroup?: string,
+  ): Rect => {
     const box = measured(text, fontSize);
     const placed = {
       x: x + box.x,
@@ -235,9 +247,32 @@ function labelRuns(
       fontSize,
       box: placed,
       mask: expandRect(placed, 2),
+      ...(stereoGroup && { stereoGroup }),
     });
     return placed;
   };
+  const finish = () => {
+    if (group) {
+      const label = enhancedStereoLabel(group);
+      const fontSize = size * 0.7;
+      const bounds = glyphs.length
+        ? unionRects(glyphs.map(({ box }) => box))
+        : { x: position.x - 4, y: position.y - 4, width: 8, height: 8 };
+      const mark = measured(label, fontSize);
+      const x = leftHydrogens
+        ? bounds.x - mark.width - 2
+        : bounds.x + bounds.width + 2;
+      add(
+        label,
+        x - mark.x,
+        bounds.y - mark.y - mark.height - 2,
+        fontSize,
+        label,
+      );
+    }
+    return glyphs;
+  };
+  if (!display.label) return finish();
   if (chemicalLabel(atom) !== display.label) {
     const raw = measured(display.label, size);
     add(
@@ -246,7 +281,7 @@ function labelRuns(
       position.y - raw.y - raw.height / 2,
       size,
     );
-    return glyphs;
+    return finish();
   }
   const element = measured(atom.element, size);
   const x = position.x - element.x - element.width / 2;
@@ -297,7 +332,7 @@ function labelRuns(
     const box = measured(dots, script);
     add(dots, right - box.x + 1, baseline - size * 0.4, script);
   }
-  return glyphs;
+  return finish();
 }
 
 function dativePrimitives(
@@ -477,6 +512,11 @@ export function buildMolecularScene(
     ]),
   );
   const semanticAtoms = new Map(document.atoms.map((a) => [a.id, a]));
+  const stereoCenters = new Map(
+    (document.stereoGroups ?? []).flatMap((group) =>
+      group.atomIds.map((id) => [id, group] as const),
+    ),
+  );
   const atoms = display.map((a) => {
     const { radicalElectrons, atomMapNumber } = semanticAtoms.get(a.atomId)!;
     return {
@@ -508,14 +548,15 @@ export function buildMolecularScene(
         leading,
         size,
         measureText,
+        stereoCenters.get(a.atomId),
       );
     const groups = display.map((a) => runs(a, labelDirections.get(a.id)!));
     if (seekDirections) {
       for (const [index, atom] of display.entries()) {
         const current = groups[index]!;
         if (
-          current.length < 2 ||
-          !semanticAtoms.get(atom.atomId)!.hydrogenCount
+          !stereoCenters.has(atom.atomId) &&
+          (current.length < 2 || !semanticAtoms.get(atom.atomId)!.hydrogenCount)
         )
           continue;
         const others = groups.flatMap((group, i) => (i === index ? [] : group));
@@ -699,6 +740,7 @@ export function buildMolecularScene(
     bounds,
     atoms,
     bonds,
+    ...(document.stereoGroups && { stereoGroups: document.stereoGroups }),
     ...(covalentContinuations && { covalentContinuations }),
     glyphs,
     warnings,
@@ -719,6 +761,22 @@ export function describeUnknownDoubleStereo(id: string): string {
 
 export function describeRadicalElectrons(count: 1 | 2): string {
   return `${count} unpaired ${count === 1 ? "electron" : "electrons"}`;
+}
+
+export function enhancedStereoLabel(group: EnhancedStereoGroup): string {
+  return group.kind === "absolute"
+    ? "ABS"
+    : `${group.kind.toUpperCase()}${group.number}`;
+}
+
+export function describeEnhancedStereo(group: EnhancedStereoGroup): string {
+  const meaning =
+    group.kind === "absolute"
+      ? "absolute configuration"
+      : group.kind === "or"
+        ? "single stereoisomer with unspecified absolute configuration"
+        : "mixture of stereoisomers";
+  return `${enhancedStereoLabel(group)} enhanced stereo, ${meaning}, centers ${group.atomIds.join(", ")}`;
 }
 
 export function describeUnknownTetrahedralStereo(

@@ -2,6 +2,7 @@ import { SketcherError } from "./diagnostics.js";
 import type { Rect } from "./geometry.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import {
+  ENHANCED_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
@@ -307,6 +308,8 @@ export function renderMolecularSvg(
   );
   if (radicalAtoms.length)
     description.textContent += ` ${RADICAL_ELECTRONS_LEGEND}`;
+  if (scene.stereoGroups)
+    description.textContent += ` ${ENHANCED_STEREO_LEGEND}`;
   const atomMapNumbers = scene.atoms.flatMap(({ semanticId, atomMapNumber }) =>
     atomMapNumber ? [{ atomId: semanticId, atomMapNumber }] : [],
   );
@@ -329,6 +332,7 @@ export function renderMolecularSvg(
       unknownTetrahedralStereoBonds,
     }),
     ...(radicalAtoms.length && { radicalAtoms }),
+    ...(scene.stereoGroups && { stereoGroups: scene.stereoGroups }),
     ...(atomMapNumbers.length && { atomMapNumbers }),
     font: scene.font,
     ...(scene.labelLayout && { labelLayout: scene.labelLayout }),
@@ -460,6 +464,7 @@ export function renderMolecularSvg(
       y: String(glyph.y),
       fill: colors.foreground,
       "data-atom-id": glyph.semanticId,
+      ...(glyph.stereoGroup && { "data-stereo-group": glyph.stereoGroup }),
       "data-display-id": glyph.displayId,
     });
     textStyle(text, glyph.fontSize, scene.font.family);

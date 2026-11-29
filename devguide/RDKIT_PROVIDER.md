@@ -203,6 +203,31 @@ CONTROLS EVIDENCE` to read back each host's chemical exports, figure metadata
 and sealed interaction quantity.
 [Forgejo #54](https://git.uibcdf.org/MolI/molsyssketcher/issues/54)
 
+### Enhanced tetrahedral stereo groups
+
+V3000 MOL and single-record SDF can carry explicit `ABS`, `OR` and `AND`
+collections. `PreparedMolecule.stereoGroups` records the kind, exact semantic
+atom IDs and original number for `OR` and `AND`. Each member must have a mapped
+tetrahedral wedge. A center belongs to one declared group. The bounded profile
+admits atom-centered groups and keeps the original input text. Bond-centered
+enhanced groups and CXSMILES input are outside this profile.
+[RDKit enhanced stereochemistry](https://www.rdkit.org/docs/RDKit_Book.html#support-for-enhanced-stereochemistry)
+
+RDKit verifies the group on the owned drawing copy. The V3000 writer forwards
+the original numbers and native readback checks the exact member axis and
+group kind again. The ordinary SMILES export is unavailable for these sources
+because it would drop the enhanced declaration. Earlier files can omit the
+optional field.
+
+The two MOL controls cover a shared `OR7` and independent `OR3` and `OR9`
+groups. The SDF control combines `ABS`, `OR5` and `AND8`. Both views expose
+matching measured labels and exact selection descriptions. Complete figures
+retain the labels and group inventory. The `--stereo-interface` input stages a
+MolSysMT analytical contact to an `OR7` center. The `stereo-interface` export
+reader reopens owner MOL and checks the separate native distance seal.
+[Forgejo #56](https://git.uibcdf.org/MolI/molsyssketcher/issues/56) ·
+[Run receipt](evidence/enhanced_stereo_20261128.json)
+
 ## Selected scientific policies
 
 | Operation | Received API/policy |

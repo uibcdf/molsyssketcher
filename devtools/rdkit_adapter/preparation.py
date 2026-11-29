@@ -119,11 +119,50 @@ def _bond_endpoints(molecule, index):
     return frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
 
 
+def _stereo_groups(molecule, Chem):
+    types = {
+        Chem.StereoGroupType.STEREO_ABSOLUTE: "absolute",
+        Chem.StereoGroupType.STEREO_AND: "and",
+        Chem.StereoGroupType.STEREO_OR: "or",
+    }
+    groups = []
+    member_indices = set()
+    identifiers = set()
+    for group in molecule.GetStereoGroups():
+        kind = types.get(group.GetGroupType())
+        number = group.GetReadId()
+        atoms = list(group.GetAtoms())
+        if (
+            kind is None
+            or not atoms
+            or group.GetBonds()
+            or (kind != "absolute" and number < 1)
+            or any(
+                atom.GetChiralTag()
+                not in (Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralType.CHI_TETRAHEDRAL_CCW)
+                for atom in atoms
+            )
+        ):
+            raise UnsupportedFeatureError(
+                reason="stereo groups outside specified tetrahedral atoms"
+            )
+        indices = tuple(sorted(atom.GetIdx() for atom in atoms))
+        identity = (kind, 0 if kind == "absolute" else number)
+        if (
+            member_indices.intersection(indices)
+            or len(indices) != len(set(indices))
+            or identity in identifiers
+        ):
+            raise UnsupportedFeatureError(reason="ambiguous enhanced stereo groups")
+        member_indices.update(indices)
+        identifiers.add(identity)
+        groups.append((*identity, indices))
+    return sorted(groups)
+
+
 def _admit_molecule(molecule, Chem):
     if not 0 < molecule.GetNumAtoms() <= MAX_ATOMS:
         raise UnsupportedFeatureError(reason="the admitted atom-count range")
-    if molecule.GetStereoGroups():
-        raise UnsupportedFeatureError(reason="enhanced stereochemistry")
     if Chem.GetMolSubstanceGroups(molecule):
         raise UnsupportedFeatureError(
             reason="structure groups requiring additional depiction semantics"
@@ -282,6 +321,7 @@ def _prepare(request, original, *, include_svg):
     if interpreted is None:
         raise MalformedInputError()
     unknown_double, unknown_single = _admit_molecule(interpreted, Chem)
+    stereo_groups = _stereo_groups(interpreted, Chem)
     canonical = Chem.MolToSmiles(interpreted, isomericSmiles=True)
     for atom in interpreted.GetAtoms():
         atom.SetIntProp(ATOM_ORIGIN, atom.GetIdx())
@@ -308,6 +348,12 @@ def _prepare(request, original, *, include_svg):
     Chem.SanitizeMol(verification_copy)
     if Chem.MolToSmiles(verification_copy, isomericSmiles=True) != canonical:
         raise PreparationError(stage="chemical interpretation preservation")
+    mapped_groups = sorted(
+        (kind, number, tuple(sorted(atom_map[index] for index in indices)))
+        for kind, number, indices in stereo_groups
+    )
+    if _stereo_groups(verification_copy, Chem) != mapped_groups:
+        raise PreparationError(stage="enhanced stereochemistry correspondence")
     radicals = [atom.GetNumRadicalElectrons() for atom in verification_copy.GetAtoms()]
     if any(
         radicals[display] != interpreted.GetAtomWithIdx(semantic).GetNumRadicalElectrons()
@@ -434,12 +480,14 @@ def _prepare(request, original, *, include_svg):
             )
         depiction_bonds.append(entry)
 
-    # V2000 reserves three columns for an atom-map number.
+    # Only V3000 carries enhanced stereo groups or atom maps above 999.
     mol_options = {"kekulize": True}
-    if any(number > 999 for number in atom_map_numbers):
+    if stereo_groups or any(number > 999 for number in atom_map_numbers):
         mol_options["forceV3000"] = True
+    if stereo_groups:
+        Chem.ForwardStereoGroupIds(verification_copy)
     references = {
-        "isomericSmiles": None if unknown_double or unknown_single else canonical,
+        "isomericSmiles": None if unknown_double or unknown_single or stereo_groups else canonical,
         "molBlock": Chem.MolToMolBlock(verification_copy, **mol_options),
     }
     if include_svg:
@@ -461,6 +509,8 @@ def _prepare(request, original, *, include_svg):
             raise PreparationError(stage="owner MOL export of radical electron counts")
         if [atom.GetAtomMapNum() for atom in exported.GetAtoms()] != atom_map_numbers:
             raise PreparationError(stage="owner MOL export of atom-map numbers")
+        if _stereo_groups(exported, Chem) != mapped_groups:
+            raise PreparationError(stage="owner MOL export of enhanced stereochemistry")
 
         # The writer can change bond traversal. The atom axis binds each unknown declaration.
         exported_double, exported_single = _received_unknown_stereo(
@@ -501,6 +551,20 @@ def _prepare(request, original, *, include_svg):
         },
         "atoms": atoms,
         "bonds": bonds,
+        **(
+            {
+                "stereoGroups": [
+                    {
+                        "kind": kind,
+                        "atomIds": [atom_ids[index] for index in indices],
+                        **({"number": number} if number else {}),
+                    }
+                    for kind, number, indices in stereo_groups
+                ]
+            }
+            if stereo_groups
+            else {}
+        ),
         "depiction": {
             "generation": request["context"]["preparation"]["generation"],
             "profile": "supplied-bijective@1",

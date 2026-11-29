@@ -120,7 +120,7 @@ quantity conversion or new Python runtime dependency.
 | Mapping | Exact source/context/provider, semantic/display identities, separate immutable scene | Generated/condensed/grouped objects remain refused by the input profile |
 | Coordinates | Normalize median bond length to 48 scene units; convert declared y-up to screen y-down once | Drawing units are nonphysical; no physical projection or reflection control |
 | Bond strokes | Single, symmetric and crossed double, triple, solid directed triangle, eight widening hatches, wavy polyline and measured dative arrow | Ring perception and inner-ring offsets remain outside this profile. Wavy bonds have geometric controls |
-| Stereo | Exact wedge origin, assigned tetrahedral/E/Z and explicitly unknown double-bond declarations | CIP/stereo perception belongs to the provider. Broader stereo profiles remain outside this receiving |
+| Stereo | Exact wedge origin, assigned tetrahedral/E/Z, explicit unknown declarations and measured ABS/OR/AND group marks | CIP/stereo perception belongs to the provider. Bond-centered groups and broader stereo profiles remain outside this receiving |
 | Labels | Provider-supplied labels; matching element/isotope/charge/H declarations become measured element, super/subscript runs. Opt-in fitting repositions supported H groups and reduces size in bounded steps | Other labels stay literal text. Broader abbreviation and dense-structure policies remain pending |
 | Typography | Actual browser SVG `getBBox` using generic sans-serif or one loaded host face, regular weight, geometric precision and a bounded measurement cache | Embedding and cross-platform font equivalence remain outside this profile |
 | Masks/hits | Label masks and painted bond strokes share measured scene geometry; six CSS-pixel slop stays constant under uniform camera zoom | External shear/stretch uses a conservative stroke bound. Remaining overlaps are reported |
@@ -211,6 +211,16 @@ molecular fragments of an interaction figure. The chemical label glyphs retain
 their supplied text. Selecting an atom with a repeated number still resolves
 its own semantic and display IDs.
 [RDKit import and verified export](RDKIT_PROVIDER.md#owner-atom-map-numbers)
+
+### Enhanced stereo group marks
+
+Measured `ABS`, `OR` and `AND` marks follow the exact declared member atoms.
+`OR` and `AND` show the original group number. Atom inspection explains the
+group and lists its centers. Complete SVG figures explain the marks and retain
+the original group inventory in metadata. The same marks and inspection
+apply inside visible Interaction View fragments. Tags are scoped to their own
+molecular drawing.
+[RDKit group profile](RDKIT_PROVIDER.md#enhanced-tetrahedral-stereo-groups)
 
 ## Molecular inspection and host events
 

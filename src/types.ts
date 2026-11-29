@@ -46,6 +46,14 @@ export interface SemanticBond {
   readonly unknownTetrahedralAtoms?: readonly string[];
 }
 
+/** Owner-declared enhanced stereochemistry over specified tetrahedral centers. */
+export type EnhancedStereoGroup = {
+  readonly atomIds: readonly string[];
+} & (
+  | { readonly kind: "absolute" }
+  | { readonly kind: "and" | "or"; readonly number: number }
+);
+
 export interface DepictionAtom {
   readonly id: string;
   readonly atomId: string;
@@ -122,6 +130,7 @@ export interface PreparedMolecule {
   };
   readonly atoms: readonly SemanticAtom[];
   readonly bonds: readonly SemanticBond[];
+  readonly stereoGroups?: readonly EnhancedStereoGroup[];
   readonly depiction: {
     readonly generation: string;
     readonly profile: "supplied-bijective@1";
