@@ -39,9 +39,13 @@ CASES = (
     ("mol-v3000-relative-stereo", "mol", "[C@H](F)(CC)[C@H](C)O |o7:0,4|"),
     ("mol-v3000-separate-or-groups", "mol", "C[C@H](F)C[C@H](O)Cl |o3:1,o9:4|"),
     ("sdf-v3000-mixed-stereo-groups", "sdf", "C[C@H](F)C[C@H](O)[C@H](Br)Cl |a:1,o5:4,&8:6|"),
+    ("mol-v3000-independent-stereo-components", "mol", "N[C@@H](C)C(=O)O.C[C@H](F)O |a:1,o3:7|"),
     ("smiles-maleic-acid", "smiles", r"O=C(O)/C=C\C(=O)O"),
     ("mol-v3000-fumaric-acid", "mol", "O=C(O)/C=C/C(=O)O"),
     ("sdf-assigned-isotope", "sdf", r"[2H]/C(F)=C(/Cl)Br"),
+    ("sdf-isotopic-tetrahedral", "sdf", "[2H][13C@](F)(Cl)[H]"),
+    ("smiles-pseudoasymmetric-r", "smiles", "F[C@H]([C@H](Br)Cl)[C@@H](Br)Cl"),
+    ("smiles-pseudoasymmetric-s", "smiles", "F[C@@H]([C@H](Br)Cl)[C@@H](Br)Cl"),
 )
 
 ASSIGNED_ALKENES = {
@@ -51,6 +55,16 @@ ASSIGNED_ALKENES = {
     "smiles-maleic-acid": {3: "Z"},
     "mol-v3000-fumaric-acid": {3: "E"},
     "sdf-assigned-isotope": {2: "E"},
+}
+
+ASSIGNED_TETRAHEDRAL = {
+    "mol-v2000-tetra": {1: "S"},
+    "sdf-tetra": {1: "R"},
+    "sdf-mixed-tetra-stereo": {3: "R"},
+    "mol-v3000-independent-stereo-components": {1: "S"},
+    "sdf-isotopic-tetrahedral": {1: "R"},
+    "smiles-pseudoasymmetric-r": {1: "r", 2: "S", 5: "R"},
+    "smiles-pseudoasymmetric-s": {1: "s", 2: "S", 5: "R"},
 }
 
 UNKNOWN_ALKENES = {
@@ -71,7 +85,9 @@ UNKNOWN_TETRAHEDRAL = {
 def generate():
     controls = []
     for case_id, format_name, smiles in CASES:
-        molecule = Chem.MolFromSmiles(smiles)
+        parser = Chem.SmilesParserParams()
+        parser.removeHs = False
+        molecule = Chem.MolFromSmiles(smiles, parser)
         unknown_endpoints = UNKNOWN_ALKENES.get(case_id)
         if unknown_endpoints:
             molecule.GetBondBetweenAtoms(*unknown_endpoints).SetStereo(Chem.BondStereo.STEREOANY)
@@ -126,6 +142,11 @@ def generate():
                     if case_id in ASSIGNED_ALKENES
                     else {}
                 ),
+                **(
+                    {"assignedTetrahedralStereo": ASSIGNED_TETRAHEDRAL[case_id]}
+                    if case_id in ASSIGNED_TETRAHEDRAL
+                    else {}
+                ),
                 **({"unknownTetrahedral": unknown_tetrahedral} if unknown_tetrahedral else {}),
                 **({"radicals": radicals} if radicals else {}),
                 **({"atomMapNumbers": atom_map_numbers} if atom_map_numbers else {}),
@@ -166,5 +187,8 @@ if __name__ == "__main__":
         )
         payload["assignedStereoInterface"] = make_stereo_interface(
             payload["controls"], "mol-v3000-fumaric-acid"
+        )
+        payload["assignedTetrahedralInterface"] = make_stereo_interface(
+            payload["controls"], "sdf-isotopic-tetrahedral"
         )
     arguments.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

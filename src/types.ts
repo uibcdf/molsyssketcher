@@ -32,6 +32,8 @@ export interface SemanticAtom {
   readonly atomMapNumber?: number;
   /** Explicit owner-supplied count of unpaired electrons for a radical atom. */
   readonly radicalElectrons?: 1 | 2;
+  /** CIP assignment for a tetrahedral atom with specified absolute configuration. */
+  readonly assignedTetrahedralStereo?: "R" | "S" | "r" | "s";
 }
 
 export interface SemanticBond {

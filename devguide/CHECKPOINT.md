@@ -37,7 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Continue local chemical receiving | P2.2 now retains RDKit E/Z assignments at exact double-bond indices and through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned stereochemistry](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) |
+| Continue local chemical receiving | P2.2 retains RDKit E/Z at exact double bonds and tetrahedral CIP descriptors at exact atoms through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned tetrahedral CIP](RDKIT_PROVIDER.md#assigned-tetrahedral-cip-descriptors) |
 | Preserve the source across draft reopening | The internal ethanol experiment receives exact draft files, including a chemically invalid draft, in Chromium and Qt. P1.1 still needs the production draft/edit/undo path at the final editor stage. [Draft file receiving](EDITOR.md#saved-drafts-in-the-internal-experiment) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | The verified input archive and existing-desktop receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
@@ -292,6 +292,19 @@ diagrams and both SVGs. I5.1 remains partial pending that review.
 [Receiving evidence](evidence/4g0c_owner_20261129.json) ·
 [Review packet](https://git.uibcdf.org/attachments/13a9fb54-7473-44b4-8ad8-593c7a73b33c) ·
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-12426)
+
+## Assigned tetrahedral CIP descriptors — 2026-11-29
+
+The RDKit source route retains case-sensitive tetrahedral descriptors
+with exact atom and wedge maps. The native controls cover an isotopic
+stereocenter, both pseudoasymmetric descriptors and the component boundary
+around an enhanced relative group. Chromium and Sabueso Qt reopen and select
+the isotope-dependent center in both primary views. Independent native
+readback verifies the owner MOL and reconstructed SVG chemistry alongside
+the exact saved records and sealed analytical contact. P2.2 retains broader
+chemistry and independent scientific review.
+[RDKit scope](RDKIT_PROVIDER.md#assigned-tetrahedral-cip-descriptors) ·
+[Executed receipt](evidence/assigned_tetrahedral_cip_20261129.json)
 
 ## Assigned double-bond stereochemistry — 2026-11-29
 

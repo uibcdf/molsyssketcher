@@ -27,6 +27,8 @@ import type {
 export type TextMeasurer = (text: string, fontSize: number) => Rect;
 export const ASSIGNED_DOUBLE_STEREO_LEGEND =
   "E/Z stereochemistry uses the chemical provider's bond assignments.";
+export const ASSIGNED_TETRAHEDRAL_STEREO_LEGEND =
+  "Tetrahedral CIP descriptors use the chemical provider's atom assignments.";
 export const UNKNOWN_DOUBLE_STEREO_LEGEND =
   "Crossed double bonds have explicitly unknown E/Z stereochemistry.";
 export const UNKNOWN_TETRAHEDRAL_STEREO_LEGEND =
@@ -51,6 +53,7 @@ export interface SceneAtom {
   readonly isotope?: number;
   readonly radicalElectrons?: 1 | 2;
   readonly atomMapNumber?: number;
+  readonly assignedTetrahedralStereo?: SemanticAtom["assignedTetrahedralStereo"];
 }
 export interface SceneGlyph {
   readonly semanticId: string;
@@ -522,9 +525,12 @@ export function buildMolecularScene(
     ),
   );
   const atoms = display.map((a) => {
-    const { isotope, radicalElectrons, atomMapNumber } = semanticAtoms.get(
-      a.atomId,
-    )!;
+    const {
+      isotope,
+      radicalElectrons,
+      atomMapNumber,
+      assignedTetrahedralStereo,
+    } = semanticAtoms.get(a.atomId)!;
     return {
       semanticId: a.atomId,
       displayId: a.id,
@@ -532,6 +538,7 @@ export function buildMolecularScene(
       ...(isotope !== null && { isotope }),
       ...(radicalElectrons && { radicalElectrons }),
       ...(atomMapNumber && { atomMapNumber }),
+      ...(assignedTetrahedralStereo && { assignedTetrahedralStereo }),
     };
   });
   const labelDirections = new Map(

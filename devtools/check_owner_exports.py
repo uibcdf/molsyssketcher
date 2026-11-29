@@ -247,6 +247,7 @@ def _stereo_interface(directory, inputs):
     from .check_svg_chemistry import (
         reconstruct_molecule,
         verify_assigned_double_stereo,
+        verify_assigned_tetrahedral_stereo,
         verify_tetrahedral_marker,
     )
 
@@ -312,6 +313,31 @@ def _stereo_interface(directory, inputs):
                 assert {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()} == {1, 2}
         print(
             f"{filename}: exact stereo declaration, saved scopes and sealed MolSysMT distance verified."
+        )
+    if "assignedTetrahedralInterface" in inputs:
+        original = inputs["assignedTetrahedralInterface"]
+        molecule = original["parents"][0]["molecule"]
+        molecular = _read(directory / "assigned-tetrahedral-molecule.json")
+        diagram = _read(directory / "assigned-tetrahedral-interface.json")
+        assert molecular["snapshot"]["document"] == molecule
+        assert diagram["snapshot"]["document"] == original
+        _page(diagram["snapshot"], original)
+        for received in (molecular, diagram):
+            figure = ElementTree.fromstring(received["figure"])
+            metadata = [json.loads(item.text) for item in figure.iter(f"{SVG}metadata")]
+            (marker,) = [item for item in metadata if "assignedTetrahedralAtoms" in item]
+            assert marker["source"] == molecule["original"]["source"]
+            assert marker["assignedTetrahedralAtoms"] == [{"atomId": "atom:1", "assignment": "R"}]
+            assert "Tetrahedral CIP descriptors" in " ".join(figure.itertext())
+            if received is diagram:
+                _page(next(item for item in metadata if "inspection" in item), original)
+        for native in (
+            Chem.MolFromMolBlock(molecular["mol"], removeHs=False, strictParsing=True),
+            reconstruct_molecule(diagram["nested"]),
+        ):
+            verify_assigned_tetrahedral_stereo(native, molecule, {1: "R"})
+        print(
+            "Exact isotope-dependent CIP descriptor, saved files and sealed native distance verified."
         )
     if "radicalInterface" in inputs:
         original = inputs["radicalInterface"]

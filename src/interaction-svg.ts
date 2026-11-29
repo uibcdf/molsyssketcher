@@ -29,6 +29,7 @@ import type { TextMeasurer } from "./scene.js";
 import {
   ENHANCED_STEREO_LEGEND,
   ASSIGNED_DOUBLE_STEREO_LEGEND,
+  ASSIGNED_TETRAHEDRAL_STEREO_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
@@ -671,6 +672,16 @@ export function renderInteractionFigure(
     )
   )
     details.push(ASSIGNED_DOUBLE_STEREO_LEGEND);
+  if (
+    scene.fragments.some(
+      ({ summary, scene: fragment }) =>
+        !summary &&
+        fragment?.atoms.some(
+          ({ assignedTetrahedralStereo }) => assignedTetrahedralStereo,
+        ),
+    )
+  )
+    details.push(ASSIGNED_TETRAHEDRAL_STEREO_LEGEND);
   if (
     scene.fragments.some((fragment) =>
       fragment.scene?.bonds.some(({ style }) => style === "crossed-double"),

@@ -435,6 +435,8 @@ export class MolecularSvgView {
     if (atom.radicalElectrons)
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
+    if (atom.assignedTetrahedralStereo)
+      label += `, assigned tetrahedral CIP ${atom.assignedTetrahedralStereo}`;
     if (info.stereoGroup)
       label += `, ${describeEnhancedStereo(info.stereoGroup)}`;
     if (atom.hydrogenCount !== null)

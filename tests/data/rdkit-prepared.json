@@ -959,6 +959,10 @@
               "basis": "sanitized-owned-drawing-copy",
               "kekulize": true
             },
+            "assignedTetrahedralStereo": {
+              "method": "AssignCIPLabels",
+              "maxRecursiveIterations": 100000
+            },
             "maxAtoms": 256
           }
         },
@@ -977,7 +981,8 @@
             "element": "C",
             "isotope": null,
             "formalCharge": 0,
-            "hydrogenCount": 1
+            "hydrogenCount": 1,
+            "assignedTetrahedralStereo": "S"
           },
           {
             "id": "atom:2",
@@ -1237,6 +1242,10 @@
               "basis": "sanitized-owned-drawing-copy",
               "kekulize": true
             },
+            "assignedTetrahedralStereo": {
+              "method": "AssignCIPLabels",
+              "maxRecursiveIterations": 100000
+            },
             "maxAtoms": 256
           }
         },
@@ -1255,7 +1264,8 @@
             "element": "C",
             "isotope": null,
             "formalCharge": 0,
-            "hydrogenCount": 1
+            "hydrogenCount": 1,
+            "assignedTetrahedralStereo": "R"
           },
           {
             "id": "atom:2",

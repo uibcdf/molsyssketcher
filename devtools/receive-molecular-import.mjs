@@ -24,6 +24,7 @@ async function receive({ page, check, output }, send) {
     atomMapInterface,
     enhancedStereoInterface,
     assignedStereoInterface,
+    assignedTetrahedralInterface,
   } = inputs;
   await page.evaluate((data) => {
     const form = document.querySelector("#import");
@@ -57,6 +58,7 @@ async function receive({ page, check, output }, send) {
           unknownTetrahedral,
           stereoGroups,
           assignedDoubleStereo,
+          assignedTetrahedralStereo,
         }) => {
           const { view } = molecularImport;
           const result = await view.replace(request);
@@ -96,6 +98,16 @@ async function receive({ page, check, output }, send) {
                   ]),
               ),
             ) === JSON.stringify(assignedDoubleStereo ?? {}) &&
+            JSON.stringify(
+              Object.fromEntries(
+                prepared.atoms
+                  .filter((atom) => atom.assignedTetrahedralStereo)
+                  .map((atom) => [
+                    atom.providerIndex,
+                    atom.assignedTetrahedralStereo,
+                  ]),
+              ),
+            ) === JSON.stringify(assignedTetrahedralStereo ?? {}) &&
             prepared.context.preparation.generation ===
               request.context.preparation.generation &&
             prepared.provider.name === "RDKit" &&
@@ -1126,6 +1138,121 @@ async function receive({ page, check, output }, send) {
       },
     );
   }
+  if (assignedTetrahedralInterface) {
+    const control = controls.find(
+      ({ id }) => id === "sdf-isotopic-tetrahedral",
+    );
+    const annotation = {
+      name: "assigned-tetrahedral-interface",
+      atomId: "atom:1",
+      glyph: "C",
+      description: "assigned tetrahedral CIP R",
+      referenceSmiles: control.referenceSmiles,
+      metadata: [
+        "assignedTetrahedralAtoms",
+        [{ atomId: "atom:1", assignment: "R" }],
+      ],
+    };
+    await receiveAssignedTetrahedralMolecule(
+      page,
+      send,
+      check,
+      output,
+      {
+        ...control.request,
+        context: assignedTetrahedralInterface.parents[0].molecule.context,
+      },
+      annotation,
+    );
+    await receiveAnnotatedInterface(
+      page,
+      send,
+      check,
+      output,
+      assignedTetrahedralInterface,
+      annotation,
+    );
+  }
+}
+
+async function pickAtomGlyph(page, send, selector, atomId, glyph) {
+  const point = await page.evaluate(
+    ({ selector, atomId, glyph }) => {
+      const container = document.querySelector(selector);
+      container.scrollIntoView({ block: "center" });
+      const label = [
+        ...container.querySelectorAll(`text[data-atom-id="${atomId}"]`),
+      ].find((node) => node.textContent === glyph);
+      const { x, y, width, height } = label.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    },
+    { selector, atomId, glyph },
+  );
+  for (const type of ["mousePressed", "mouseReleased"])
+    await send("Input.dispatchMouseEvent", {
+      ...point,
+      type,
+      button: "left",
+      buttons: type === "mousePressed" ? 1 : 0,
+      clickCount: 1,
+    });
+}
+
+async function receiveAssignedTetrahedralMolecule(
+  page,
+  send,
+  check,
+  output,
+  request,
+  annotation,
+) {
+  const saved = await page.evaluate(async (request) => {
+    const { view } = molecularImport;
+    if ((await view.replace(request)).status !== "accepted")
+      throw Error("Isotopic stereocenter preparation failed.");
+    const snapshot = view.exportSnapshot();
+    const mol = view.exportChemical("mol");
+    const picker = document.querySelector("#open-view");
+    const file = new DataTransfer();
+    file.items.add(new File([JSON.stringify(snapshot)], "cip-view.json"));
+    picker.files = file.files;
+    picker.dispatchEvent(new Event("change"));
+    return { snapshot, mol };
+  }, request);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent === "Saved view opened.",
+  );
+  await pickAtomGlyph(page, send, section, annotation.atomId, annotation.glyph);
+  const received = await page.evaluate(
+    ({ snapshot, atomId, description }) => {
+      const { view } = molecularImport;
+      const pick = view.state.selection;
+      return {
+        exact:
+          JSON.stringify(view.exportSnapshot()) === JSON.stringify(snapshot) &&
+          pick?.kind === "atom" &&
+          pick.semanticId === atomId &&
+          view.inspectSelection(pick).semantic.assignedTetrahedralStereo ===
+            "R" &&
+          view.describeSelection(pick).includes(description),
+        figure: view.exportFigureSvg(),
+      };
+    },
+    {
+      snapshot: saved.snapshot,
+      atomId: annotation.atomId,
+      description: annotation.description,
+    },
+  );
+  check(
+    "reopened_molecule_trusted_pick_reports_exact_tetrahedral_cip",
+    received.exact,
+  );
+  writeFileSync(
+    join(output, "assigned-tetrahedral-molecule.json"),
+    JSON.stringify({ ...saved, figure: received.figure }) + "\n",
+  );
 }
 
 async function receiveAnnotatedInterface(
@@ -1136,12 +1263,14 @@ async function receiveAnnotatedInterface(
   input,
   profile,
 ) {
-  const point = await page.evaluate(
-    async ({ data, name, glyph }) => {
+  const atomId = profile.atomId ?? "atom:0";
+  await page.evaluate(
+    async ({ data, name }) => {
       const { createInteractionSvgView } = await import(
         "./assets/share/molsyssketcher/dist/index.js"
       );
       const mount = document.createElement("div");
+      mount.id = name;
       mount.style.height = "360px";
       document.body.append(mount);
       const view = createInteractionSvgView(mount, {
@@ -1150,54 +1279,71 @@ async function receiveAnnotatedInterface(
       window.annotatedReceiving = { view, mount };
       if ((await view.replace(data)).status !== "accepted")
         throw Error(`${name} preparation failed.`);
-      mount.scrollIntoView({ block: "center" });
-      const label = [
-        ...mount.querySelectorAll(
-          'svg[data-parent-index="0"] [data-atom-id="atom:0"]',
-        ),
-      ].find((node) => node.textContent === glyph);
-      const { x, y, width, height } = label.getBoundingClientRect();
-      return { x: x + width / 2, y: y + height / 2 };
     },
-    { data: input, name: profile.name, glyph: profile.glyph },
+    { data: input, name: profile.name },
   );
-  for (const type of ["mousePressed", "mouseReleased"])
-    await send("Input.dispatchMouseEvent", {
-      ...point,
-      type,
-      button: "left",
-      buttons: type === "mousePressed" ? 1 : 0,
-      clickCount: 1,
-    });
-  const result = await page.evaluate(async (expected) => {
-    const { view, mount } = annotatedReceiving;
-    const pick = view.state.selection;
-    const description = mount.querySelector(
-      "desc[data-selection-target]",
-    )?.textContent;
-    const snapshot = view.exportSnapshot();
-    const accepted = await view.replace(snapshot);
-    const figure = view.exportFigureSvg();
-    return {
-      selected:
-        pick?.kind === "molecular" &&
-        pick.parentIndex === 0 &&
-        pick.molecular.kind === "atom" &&
-        pick.molecular.semanticId === "atom:0" &&
-        description?.includes(expected),
-      reopened:
-        accepted.status === "accepted" &&
-        JSON.stringify(snapshot) === JSON.stringify(view.exportSnapshot()),
-      snapshot,
-      figure,
-    };
-  }, profile.description);
+  const pick = () =>
+    pickAtomGlyph(
+      page,
+      send,
+      `#${profile.name} svg[data-parent-index="0"]`,
+      atomId,
+      profile.glyph,
+    );
+  await pick();
+  const result = await page.evaluate(
+    async ({ expected, atomId }) => {
+      const { view, mount } = annotatedReceiving;
+      const pick = view.state.selection;
+      const description = mount.querySelector(
+        "desc[data-selection-target]",
+      )?.textContent;
+      const snapshot = view.exportSnapshot();
+      const accepted = await view.replace(snapshot);
+      const figure = view.exportFigureSvg();
+      return {
+        selected:
+          pick?.kind === "molecular" &&
+          pick.parentIndex === 0 &&
+          pick.molecular.kind === "atom" &&
+          pick.molecular.semanticId === atomId &&
+          description?.includes(expected),
+        reopened:
+          accepted.status === "accepted" &&
+          JSON.stringify(snapshot) === JSON.stringify(view.exportSnapshot()),
+        snapshot,
+        figure,
+      };
+    },
+    { expected: profile.description, atomId },
+  );
   const name = profile.name.replaceAll("-", "_");
   check(`${name}_trusted_pick_reports_exact_atom`, result.selected);
   check(`${name}_restores_source_and_routes`, result.reopened);
+  if (profile.atomId) {
+    await pick();
+    check(
+      `${name}_reopened_pick_reports_exact_atom`,
+      await page.evaluate(
+        ({ expected, atomId }) => {
+          const { view, mount } = annotatedReceiving;
+          const pick = view.state.selection;
+          return (
+            pick?.kind === "molecular" &&
+            pick.parentIndex === 0 &&
+            pick.molecular.semanticId === atomId &&
+            mount
+              .querySelector("desc[data-selection-target]")
+              ?.textContent.includes(expected)
+          );
+        },
+        { expected: profile.description, atomId },
+      ),
+    );
+  }
   if (profile.metadata)
     check(
-      `${name}_figure_preserves_${profile.metadata[0] === "atomMapNumbers" ? "exact_atom_maps" : "exact_stereo_groups"}`,
+      `${name}_figure_preserves_${profile.metadata[0]}`,
       await page.evaluate(
         ({ figure, field, expected }) => {
           const document = new DOMParser().parseFromString(
@@ -1219,9 +1365,27 @@ async function receiveAnnotatedInterface(
         },
       ),
     );
+  const exported = { snapshot: result.snapshot, figure: result.figure };
+  if (profile.referenceSmiles) {
+    const nested = await send("Runtime.evaluate", {
+      expression: `(() => {
+        const { view, mount } = annotatedReceiving;
+        const { scene, document: prepared } = view.state.accepted;
+        return (${captureMolecularDrawing.toString()})(scene.fragments[0].scene,
+          mount.querySelector('svg[data-parent-index="0"]'), prepared.parents[0].molecule,
+          ${JSON.stringify(profile.referenceSmiles)}, ${JSON.stringify(profile.name)});
+      })()`,
+      returnByValue: true,
+    });
+    check(
+      `${name}_live_svg_is_captured`,
+      !nested.exceptionDetails && !!nested.result?.value,
+    );
+    exported.nested = nested.result.value;
+  }
   writeFileSync(
     join(output, `${profile.name}.json`),
-    JSON.stringify({ snapshot: result.snapshot, figure: result.figure }) + "\n",
+    JSON.stringify(exported) + "\n",
   );
   await page.evaluate(() => {
     annotatedReceiving.view.dispose();

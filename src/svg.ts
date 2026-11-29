@@ -311,6 +311,15 @@ export function renderMolecularSvg(
   );
   if (unknownTetrahedralStereoBonds.length)
     description.textContent += ` ${UNKNOWN_TETRAHEDRAL_STEREO_LEGEND}`;
+  const assignedTetrahedralAtoms = scene.atoms.flatMap(
+    ({ semanticId, assignedTetrahedralStereo }) =>
+      assignedTetrahedralStereo
+        ? [{ atomId: semanticId, assignment: assignedTetrahedralStereo }]
+        : [],
+  );
+  if (assignedTetrahedralAtoms.length)
+    description.textContent +=
+      " Select an atom to read its assigned tetrahedral CIP descriptor.";
   const radicalAtoms = scene.atoms.flatMap(
     ({ semanticId, radicalElectrons }) =>
       radicalElectrons ? [{ atomId: semanticId, radicalElectrons }] : [],
@@ -337,6 +346,7 @@ export function renderMolecularSvg(
     ...(continuations && { covalentContinuations: continuations }),
     ...(dativeBonds.length && { dativeBonds }),
     ...(assignedDoubleStereoBonds.length && { assignedDoubleStereoBonds }),
+    ...(assignedTetrahedralAtoms.length && { assignedTetrahedralAtoms }),
     ...(unknownDoubleStereoBonds.length && { unknownDoubleStereoBonds }),
     ...(unknownTetrahedralStereoBonds.length && {
       unknownTetrahedralStereoBonds,

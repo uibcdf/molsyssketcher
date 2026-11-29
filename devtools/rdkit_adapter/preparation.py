@@ -99,6 +99,51 @@ def _assigned_double_stereo(molecule, Chem, labeler):
     return assignments
 
 
+def _assigned_tetrahedral_stereo(molecule, Chem, labeler):
+    relative_centers = {
+        atom.GetIdx()
+        for group in molecule.GetStereoGroups()
+        if group.GetGroupType() != Chem.StereoGroupType.STEREO_ABSOLUTE
+        for atom in group.GetAtoms()
+    }
+    # CIP priorities can depend on other stereocenters in the same component.
+    relative_components = {
+        index
+        for component in Chem.GetMolFrags(molecule)
+        if relative_centers.intersection(component)
+        for index in component
+    }
+    candidates = [
+        atom.GetIdx()
+        for atom in molecule.GetAtoms()
+        if atom.GetChiralTag()
+        in (Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralType.CHI_TETRAHEDRAL_CCW)
+        and atom.GetIdx() not in relative_components
+    ]
+    if not candidates:
+        return {}
+    owned = Chem.Mol(molecule)
+    for index in candidates:
+        owned.GetAtomWithIdx(index).ClearProp("_CIPCode")
+    try:
+        labeler.AssignCIPLabels(
+            owned,
+            atomsToLabel=candidates,
+            bondsToLabel=[],
+            maxRecursiveIterations=MAX_CIP_ITERATIONS,
+        )
+    except RuntimeError as error:
+        raise PreparationError(stage="tetrahedral CIP assignment") from error
+    assignments = {}
+    for index in candidates:
+        atom = owned.GetAtomWithIdx(index)
+        if atom.HasProp("_CIPCode"):
+            label = atom.GetProp("_CIPCode")
+            if label in ("R", "S", "r", "s"):
+                assignments[index] = label
+    return assignments
+
+
 def _unknown_stereo(molecule, Chem):
     declared_double = _unknown_double_bonds(molecule, Chem)
     potential_double, potential_tetrahedral = set(), set()
@@ -355,6 +400,7 @@ def _prepare(request, original, *, include_svg):
         raise MalformedInputError()
     unknown_double, unknown_single = _admit_molecule(interpreted, Chem)
     assigned_double = _assigned_double_stereo(interpreted, Chem, rdCIPLabeler)
+    assigned_tetrahedral = _assigned_tetrahedral_stereo(interpreted, Chem, rdCIPLabeler)
     stereo_groups = _stereo_groups(interpreted, Chem)
     canonical = Chem.MolToSmiles(interpreted, isomericSmiles=True)
     for atom in interpreted.GetAtoms():
@@ -391,6 +437,9 @@ def _prepare(request, original, *, include_svg):
     mapped_assigned = {bond_map[index]: label for index, label in assigned_double.items()}
     if _assigned_double_stereo(verification_copy, Chem, rdCIPLabeler) != mapped_assigned:
         raise PreparationError(stage="assigned double-bond stereochemistry correspondence")
+    mapped_tetrahedral = {atom_map[index]: label for index, label in assigned_tetrahedral.items()}
+    if _assigned_tetrahedral_stereo(verification_copy, Chem, rdCIPLabeler) != mapped_tetrahedral:
+        raise PreparationError(stage="assigned tetrahedral stereochemistry correspondence")
     radicals = [atom.GetNumRadicalElectrons() for atom in verification_copy.GetAtoms()]
     if any(
         radicals[display] != interpreted.GetAtomWithIdx(semantic).GetNumRadicalElectrons()
@@ -426,6 +475,11 @@ def _prepare(request, original, *, include_svg):
             "formalCharge": atom.GetFormalCharge(),
             "hydrogenCount": atom.GetTotalNumHs(includeNeighbors=False),
             **({"atomMapNumber": atom.GetAtomMapNum()} if atom.GetAtomMapNum() else {}),
+            **(
+                {"assignedTetrahedralStereo": assigned_tetrahedral[atom.GetIdx()]}
+                if atom.GetIdx() in assigned_tetrahedral
+                else {}
+            ),
             **(
                 {"radicalElectrons": atom.GetNumRadicalElectrons()}
                 if atom.GetNumRadicalElectrons()
@@ -553,6 +607,8 @@ def _prepare(request, original, *, include_svg):
             raise PreparationError(stage="owner MOL export of atom-map numbers")
         if _stereo_groups(exported, Chem) != mapped_groups:
             raise PreparationError(stage="owner MOL export of enhanced stereochemistry")
+        if _assigned_tetrahedral_stereo(exported, Chem, rdCIPLabeler) != mapped_tetrahedral:
+            raise PreparationError(stage="owner MOL export of assigned tetrahedral stereochemistry")
 
         # The writer can change bond traversal. Compare the assigned and unknown endpoints.
         exported_assigned = _assigned_double_stereo(exported, Chem, rdCIPLabeler)
@@ -604,6 +660,16 @@ def _prepare(request, original, *, include_svg):
                         }
                     }
                     if assigned_double
+                    else {}
+                ),
+                **(
+                    {
+                        "assignedTetrahedralStereo": {
+                            "method": "AssignCIPLabels",
+                            "maxRecursiveIterations": MAX_CIP_ITERATIONS,
+                        }
+                    }
+                    if assigned_tetrahedral
                     else {}
                 ),
                 "maxAtoms": MAX_ATOMS,

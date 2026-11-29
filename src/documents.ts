@@ -401,6 +401,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
   const atomIds = new Set<string | number>();
   const atomIndices = new Set<string | number>();
   const radicalAtoms = new Map<string, number>();
+  const assignedTetrahedralAtoms = new Set<string>();
   array(value.atoms, "$.atoms", INPUT_LIMITS.maxAtoms, 1).forEach(
     (entry, i) => {
       const path = `$.atoms[${i}]`;
@@ -415,7 +416,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
           "formalCharge",
           "hydrogenCount",
         ],
-        ["radicalElectrons", "atomMapNumber"],
+        ["radicalElectrons", "atomMapNumber", "assignedTetrahedralStereo"],
         path,
       );
       const id = string(atom.id, `${path}.id`);
@@ -432,6 +433,14 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         integer(atom.hydrogenCount, `${path}.hydrogenCount`, 0);
       if (Object.hasOwn(atom, "atomMapNumber"))
         integer(atom.atomMapNumber, `${path}.atomMapNumber`, 1);
+      if (Object.hasOwn(atom, "assignedTetrahedralStereo")) {
+        choice(
+          atom.assignedTetrahedralStereo,
+          ["R", "S", "r", "s"],
+          `${path}.assignedTetrahedralStereo`,
+        );
+        assignedTetrahedralAtoms.add(id);
+      }
       if (Object.hasOwn(atom, "radicalElectrons")) {
         if (atom.radicalElectrons !== 1 && atom.radicalElectrons !== 2)
           fail(
@@ -520,11 +529,14 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         dativeFrom !== undefined ||
         bond.unknownDoubleStereo === true ||
         new Set(centers).size !== centers.length ||
-        centers.some((center) => !atoms.includes(center))
+        centers.some(
+          (center) =>
+            !atoms.includes(center) || assignedTetrahedralAtoms.has(center),
+        )
       )
         fail(
           field,
-          "Unknown tetrahedral centers must be distinct endpoints of a single bond.",
+          "Unknown tetrahedral centers must be distinct, unassigned endpoints of a single bond.",
         );
       unknownTetrahedralAtoms = centers;
     }
@@ -682,6 +694,12 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       "$.depiction.bonds",
       "This profile requires a complete bond bijection.",
     );
+  for (const atom of assignedTetrahedralAtoms)
+    if (!wedgeOrigins.has(atom))
+      fail(
+        "$.depiction.bonds",
+        "An assigned tetrahedral center requires a mapped wedge.",
+      );
   if (Object.hasOwn(value, "stereoGroups")) {
     const centers = new Set<string | number>();
     const identifiers = new Set<string | number>();
@@ -720,6 +738,11 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
               fail(
                 point,
                 "An enhanced stereo center requires a mapped wedge at a specified atom.",
+              );
+            if (kind !== "absolute" && assignedTetrahedralAtoms.has(atom))
+              fail(
+                point,
+                "A relative stereo center cannot declare an absolute CIP assignment.",
               );
             unique(centers, atom, point);
           },

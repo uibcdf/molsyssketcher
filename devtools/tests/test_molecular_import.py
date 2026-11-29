@@ -7,7 +7,10 @@ import sys
 import pytest
 from rdkit import Chem
 
-from devtools.check_svg_chemistry import verify_assigned_double_stereo
+from devtools.check_svg_chemistry import (
+    verify_assigned_double_stereo,
+    verify_assigned_tetrahedral_stereo,
+)
 from devtools.rdkit_adapter import prepare_source
 from devtools.rdkit_adapter._private.smonitor import (
     ArgumentError,
@@ -57,6 +60,9 @@ def test_native_source_and_owner_exports(controls, case_id):
     exported = Chem.MolFromMolBlock(exports["mol"], removeHs=False, strictParsing=True)
     assert Chem.MolToSmiles(exported, isomericSmiles=True) == item["referenceSmiles"]
     verify_assigned_double_stereo(exported, document, item.get("assignedDoubleStereo", {}))
+    verify_assigned_tetrahedral_stereo(
+        exported, document, item.get("assignedTetrahedralStereo", {})
+    )
     assert document.get("stereoGroups", []) == stereo_groups
     assert sorted(
         (str(group.GetGroupType()), group.GetReadId(), sorted(a.GetIdx() for a in group.GetAtoms()))

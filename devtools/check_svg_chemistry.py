@@ -239,6 +239,7 @@ def verify_reading(path):
 def verify_import(path):
     from devtools.rdkit_adapter.import_controls import (
         ASSIGNED_ALKENES,
+        ASSIGNED_TETRAHEDRAL,
         CASES,
         UNKNOWN_ALKENES,
         UNKNOWN_TETRAHEDRAL,
@@ -250,11 +251,17 @@ def verify_import(path):
         UNKNOWN_ALKENES,
         UNKNOWN_TETRAHEDRAL,
         ASSIGNED_ALKENES,
+        ASSIGNED_TETRAHEDRAL,
     )
 
 
 def verify_selection(
-    path, expected, unknown_alkenes=None, unknown_tetrahedral=None, assigned_alkenes=None
+    path,
+    expected,
+    unknown_alkenes=None,
+    unknown_tetrahedral=None,
+    assigned_alkenes=None,
+    assigned_tetrahedral=None,
 ):
     drawings = json.loads(Path(path).read_text())
     assert len(drawings) == len(expected) and {item["id"] for item in drawings} == expected
@@ -269,6 +276,11 @@ def verify_selection(
             verify_assigned_double_stereo(molecule, item["document"], assigned)
             if assigned:
                 chemistry["assignedDoubleStereo"] = assigned
+        if assigned_tetrahedral is not None:
+            assigned = assigned_tetrahedral.get(item["id"], {})
+            verify_assigned_tetrahedral_stereo(molecule, item["document"], assigned)
+            if assigned:
+                chemistry["assignedTetrahedralStereo"] = assigned
         if unknown_alkenes is not None:
             unknown = [
                 sorted((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
@@ -286,6 +298,25 @@ def verify_selection(
                 chemistry["unknownTetrahedral"] = received
         results.append(chemistry)
     print(json.dumps({"rdkit": rdBase.rdkitVersion, "received": results}, indent=2))
+
+
+def verify_assigned_tetrahedral_stereo(molecule, document, expected):
+    from rdkit.Chem import rdCIPLabeler
+
+    assert {
+        atom["providerIndex"]: atom["assignedTetrahedralStereo"]
+        for atom in document["atoms"]
+        if "assignedTetrahedralStereo" in atom
+    } == expected
+    for atom in molecule.GetAtoms():
+        atom.ClearProp("_CIPCode")
+    rdCIPLabeler.AssignCIPLabels(molecule, bondsToLabel=[], maxRecursiveIterations=100_000)
+    observed = {
+        atom.GetIdx(): atom.GetProp("_CIPCode")
+        for atom in molecule.GetAtoms()
+        if atom.HasProp("_CIPCode") and atom.GetIdx() in expected
+    }
+    assert observed == expected, (document["id"], observed, expected)
 
 
 def verify_assigned_double_stereo(molecule, document, expected):

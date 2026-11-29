@@ -181,6 +181,33 @@ test("enhanced stereo groups retain their identities and require explicit distin
   }
 });
 
+test("retains case-sensitive CIP descriptors at specified tetrahedral centers", () => {
+  const input = molecule();
+  const center = input.depiction.atoms[0];
+  const atom = input.atoms.find(({ id }) => id === center.atomId);
+  atom.assignedTetrahedralStereo = "s";
+  input.depiction.bonds[0].style = "solid-wedge";
+  input.depiction.bonds[0].from = center.id;
+  input.stereoGroups = [{ kind: "absolute", atomIds: [atom.id] }];
+  assert.equal(
+    prepareSuppliedMolecule(input).atoms.find(({ id }) => id === atom.id)
+      .assignedTetrahedralStereo,
+    "s",
+  );
+  for (const kind of ["and", "or"]) {
+    const candidate = structuredClone(input);
+    candidate.stereoGroups[0] = { kind, number: 1, atomIds: [atom.id] };
+    refuses(candidate);
+  }
+  delete input.stereoGroups;
+  input.bonds[0].unknownTetrahedralAtoms = [atom.id];
+  refuses(input);
+  delete input.bonds[0].unknownTetrahedralAtoms;
+  input.depiction.bonds[0].style = "single";
+  delete input.depiction.bonds[0].from;
+  refuses(input);
+});
+
 test("preserves explicit wedge origin across endpoint order and rejects missing direction", () => {
   const input = molecule();
   input.depiction.bonds[0].style = "solid-wedge";

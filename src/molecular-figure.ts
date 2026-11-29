@@ -4,6 +4,7 @@ import {
   ENHANCED_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
   ASSIGNED_DOUBLE_STEREO_LEGEND,
+  ASSIGNED_TETRAHEDRAL_STEREO_LEGEND,
   UNKNOWN_DOUBLE_STEREO_LEGEND,
   UNKNOWN_TETRAHEDRAL_STEREO_LEGEND,
 } from "./scene.js";
@@ -99,6 +100,12 @@ export function renderMolecularFigure(
     detail("Dative bond arrows point from donor to acceptor.");
   if (scene.bonds.some(({ assignedDoubleStereo }) => assignedDoubleStereo))
     detail(ASSIGNED_DOUBLE_STEREO_LEGEND);
+  if (
+    scene.atoms.some(
+      ({ assignedTetrahedralStereo }) => assignedTetrahedralStereo,
+    )
+  )
+    detail(ASSIGNED_TETRAHEDRAL_STEREO_LEGEND);
   if (scene.bonds.some(({ style }) => style === "crossed-double"))
     detail(UNKNOWN_DOUBLE_STEREO_LEGEND);
   if (

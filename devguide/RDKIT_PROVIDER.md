@@ -141,6 +141,36 @@ reopen it and retain its assignment with their complete SVG figures.
 [Receiving evidence](evidence/assigned_double_stereo_20261129.json) ·
 [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
 
+### Assigned tetrahedral CIP descriptors
+
+RDKit assigns `R`, `S`, `r` and `s` on a copy of the interpreted graph,
+with the same 100,000-iteration native limit. The optional
+`assignedTetrahedralStereo` declaration binds the descriptor to the exact
+semantic atom. The mapped wedge origin, prepared graph and owner MOL reread
+receive independent correspondence checks. The SVG keeps the wedge geometry,
+the exact atom and descriptor in figure metadata, and a visible explanation
+of the provider assignment. Both views expose the descriptor in the
+selection description. Older documents can omit the field.
+[RDKit CIP labeler](https://www.rdkit.org/docs/source/rdkit.Chem.rdCIPLabeler.html)
+
+The adapter limits these assignments to components with no `OR` or `AND`
+group. This keeps a descriptor from depending on the stored representative
+orientation of a relative center. Enhanced groups remain available for
+inspection. A separate component with specified absolute stereochemistry
+receives its own descriptors. The validator requires a mapped wedge and rejects a
+simultaneous unknown declaration or relative membership on the exact atom.
+[RDKit enhanced stereo](https://www.rdkit.org/docs/RDKit_Book.html#support-for-enhanced-stereochemistry)
+
+The controls include the two alanine configurations, one record with
+assigned and explicitly unknown centers, an isotope-dependent center and
+both lowercase pseudoasymmetric descriptors. Chromium and Sabueso Qt reopen
+and select the isotope-dependent center in the standalone drawing and in
+a native analytical MolSysMT contact. Native readback reconstructs its painted
+graph, rereads the owner MOL, and verifies the exact descriptor and sealed
+contact record independently.
+[Receiving evidence](evidence/assigned_tetrahedral_cip_20261129.json) ·
+[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
+
 ### Explicitly unknown double-bond stereochemistry
 
 The strict RDKit route admits a MOL or single-record SDF double bond when RDKit

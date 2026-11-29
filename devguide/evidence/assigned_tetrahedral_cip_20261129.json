@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/57",
+  "base": "faae6cfed4001a6e5aa3b7c59b759a9c2ed716aa",
+  "scope": "RDKit tetrahedral CIP descriptors at exact mapped centers in native intake, owner MOL, both public views, saved files and both complete SVG figures.",
+  "nativeProvider": {
+    "name": "RDKit",
+    "version": "2026.09.2",
+    "method": "AssignCIPLabels",
+    "iterationLimit": 100000
+  },
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "fcbada4d5489fc8aa0c5276b7d4ddeb7d7712cb38f6c0ec18455f28e619822b7",
+    "devtools/check_svg_chemistry.py": "86685d4625edd6ad2813025a13c66e5ea131932c95052f9c37273c7f078c39b1",
+    "devtools/molsysmt_adapter/stereo_interface.py": "0aa0da79c5a206fd7f7db2290f1fe0fb2b3be88e784bc7d4d76bc6a32ee27874",
+    "devtools/rdkit_adapter/import_controls.py": "1a63596ab0c9534ac0be4bb7f1ebc14554446f0c931c101a68afeeb217c54740",
+    "devtools/rdkit_adapter/preparation.py": "7c129886199e768ad1afbf1e7faabc698565f814825c057886f289b5c32e858c",
+    "devtools/receive-molecular-import.mjs": "fbe20e49482423036e9ba80f5c4ac74af6205ea1462900dac7c7e7f829278230",
+    "devtools/tests/test_molecular_import.py": "02538126b34478a4d18ac2e21380ba0c47a545018e3ab09f5ac160650e4bd195",
+    "src/documents.ts": "5f39085fcff4a873fd272cbc379a43fc499ecd98beb325a62465b17c85fff1e4",
+    "src/interaction-inspection.ts": "e26e3d4d7c6ea1849eb60790f07e6316573c73ecac6986d0494a47f383c5f591",
+    "src/interaction-svg.ts": "f50758ad874e901cbea31c44a3c72c1e49de0159bacb87ee7acd54b6d725fe6c",
+    "src/molecular-figure.ts": "2e5af20493685162f8d6e598c9eb920c28bd2236e04b7a28a037fa330ab8f61d",
+    "src/scene.ts": "4c7d8fc41529e5ddf5eac32be437e86554f52643cbcad513b47963e3eef4d8f3",
+    "src/svg.ts": "3ea4765759d434d4ddc9c1942ea9df3dc299105a9e340ecfb2fcb7ab1361b0aa",
+    "src/types.ts": "8b3daaad0b2f6f4465b07815ce0786af34d97baf005f7dca659db86d1a3e8653",
+    "src/view.ts": "a8ed2b3dbd0b817598bedb0ad829a04f40c0013f740e3bfb80adec38539fac2d",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf",
+    "tests/documents.test.mjs": "314aca002a24fa712b67c4231c78930379c5bc0f4ee73e485df28acfda979f0f"
+  },
+  "importControlsSha256": "c94da5015dfd3456d6a42134abaa0c6b0a5668a0d76210090e80f2448152f006",
+  "stagedManifestSha256": "aa751bf05fdfd65e7161a2986c6fc2c023fb16f6e1f6aff8a021a550a4749392",
+  "ownerExpectedDescriptors": {
+    "mol-v2000-tetra": {
+      "1": "S"
+    },
+    "sdf-tetra": {
+      "1": "R"
+    },
+    "sdf-mixed-tetra-stereo": {
+      "3": "R"
+    },
+    "mol-v3000-independent-stereo-components": {
+      "1": "S"
+    },
+    "sdf-isotopic-tetrahedral": {
+      "1": "R"
+    },
+    "smiles-pseudoasymmetric-r": {
+      "1": "r",
+      "2": "S",
+      "5": "R"
+    },
+    "smiles-pseudoasymmetric-s": {
+      "1": "s",
+      "2": "S",
+      "5": "R"
+    }
+  },
+  "negativeControls": [
+    "mol-v3000-relative-stereo",
+    "mol-v3000-separate-or-groups",
+    "sdf-v3000-mixed-stereo-groups",
+    "mol-v3000-wavy-tetra"
+  ],
+  "checks": {
+    "node": 49,
+    "pytestReceptor": 81,
+    "originalNativeCorpus": 12,
+    "hosts": {
+      "chromium": {
+        "browser": "158.0.8127.36",
+        "checksPassed": 123,
+        "focusedChecks": {
+          "reopened_molecule_trusted_pick_reports_exact_tetrahedral_cip": true,
+          "assigned_tetrahedral_interface_trusted_pick_reports_exact_atom": true,
+          "assigned_tetrahedral_interface_restores_source_and_routes": true,
+          "assigned_tetrahedral_interface_reopened_pick_reports_exact_atom": true,
+          "assigned_tetrahedral_interface_figure_preserves_assignedTetrahedralAtoms": true,
+          "assigned_tetrahedral_interface_live_svg_is_captured": true
+        },
+        "rdkitDrawingsReconstructed": 36,
+        "artifactReadbacks": {
+          "assigned-tetrahedral-molecule": {
+            "receiptSha256": "4d48d796ff83b7c7be2fd5c493f4030a16bd598af49bff25bc99486634384216",
+            "figureSha256": "beb8ed0c25389651460a40e93038dc9cd664d08418276ccdf5374d56dbe8c249"
+          },
+          "assigned-tetrahedral-interface": {
+            "receiptSha256": "277265f4cef08eb4d039cc6ef0cb88005411d326c5c55a6d9dff2774c151abe6",
+            "figureSha256": "33d6f2b3d1852cfbcf5a15a9723587c4c1befc16cde7a6cdb9f4ecd612cedad8"
+          }
+        }
+      },
+      "qt": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "checksPassed": 128,
+        "focusedChecks": {
+          "reopened_molecule_trusted_pick_reports_exact_tetrahedral_cip": true,
+          "assigned_tetrahedral_interface_trusted_pick_reports_exact_atom": true,
+          "assigned_tetrahedral_interface_restores_source_and_routes": true,
+          "assigned_tetrahedral_interface_reopened_pick_reports_exact_atom": true,
+          "assigned_tetrahedral_interface_figure_preserves_assignedTetrahedralAtoms": true,
+          "assigned_tetrahedral_interface_live_svg_is_captured": true
+        },
+        "rdkitDrawingsReconstructed": 36,
+        "artifactReadbacks": {
+          "assigned-tetrahedral-molecule": {
+            "receiptSha256": "a1224b1f87f22116de915c288ad59d38a00fbdd56ef53a08c1f5b408f1493902",
+            "figureSha256": "a07b43305ddc63cd8080fc9b0e12744b3a69d631817106de3bbab2a33ff542fb"
+          },
+          "assigned-tetrahedral-interface": {
+            "receiptSha256": "49ba735ebdc2313585bc6f54d6e67b4d3e271b2effc6817c987fc973fd14025b",
+            "figureSha256": "0ff687b40d1303af71316dfec830267e91e428edd46f30b87860ce345110227d"
+          }
+        },
+        "sabuesoHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "sabuesoQtModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+      }
+    }
+  },
+  "boundedExecutionPerHost": {
+    "cpuQuota": "200%",
+    "memoryHigh": "1G",
+    "memoryMax": "2G",
+    "taskLimit": 128,
+    "wallLimitSeconds": 105
+  },
+  "pending": "Independent review of the declared chemistry, broader chemical scope and product qualification."
+}
