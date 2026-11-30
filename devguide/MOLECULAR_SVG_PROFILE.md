@@ -94,6 +94,11 @@ the active component. The development gallery also provides native labeled butto
 the same semantic object. It does not emit cursor coordinates or every mouse
 move. Picks carry the exact instance/document/scene/context identity used by
 selection. Separate hover, focus and selection overlays have no pointer ownership.
+For a labeled atom or bond endpoint, each overlay's outline encloses the
+combined measured glyph bounds with clearance for its stroke. Unlabeled
+endpoints retain the position-centered rings. The isotopic carbon control
+keeps its isotope numeral and element glyph clear during exploration.
+[Browser and Qt review](RDKIT_PROVIDER.md#visible-preparation-refusals)
 Hover clears on leaving, navigation, explicit or observed CSS resize, accepted
 replacement and blur. Touch dragging does not manufacture hover. Disposal clears
 state and subscriptions without delivering further callbacks. Reentrant callbacks

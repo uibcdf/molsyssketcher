@@ -220,6 +220,59 @@ test("pointer picks remain CSS-pixel scoped after resizing and return exact IDs/
     assert.equal(await page.evaluate(() => events.at(-1).kind), "bond");
   }));
 
+test("selection, focus and hover outlines leave every glyph of an isotopic atom readable", async () =>
+  withPage(async (page) => {
+    const { index, id } = await page.evaluate(async () => {
+      window.view = api.createMolecularSvgView(document.querySelector("#a"), {
+        instanceId: "isotopic-indicators",
+      });
+      const source = corpus.find(({ id }) => id === "isotope").document;
+      const result = await view.replace(source);
+      const { atoms, glyphs } = result.accepted.scene;
+      const index = atoms.findIndex(({ isotope }) => isotope === 13);
+      const id = atoms[index].semanticId;
+      if (glyphs.filter(({ semanticId }) => semanticId === id).length < 2)
+        throw Error("Expected separate isotope and element glyphs.");
+      return { index, id };
+    });
+    await page.locator("#a > svg").focus();
+    for (let offset = 0; offset <= index; offset++)
+      await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    const pointer = await page.evaluate((id) => {
+      const glyph = [
+        ...document.querySelectorAll(`#a text[data-atom-id="${id}"]`),
+      ].find((element) => element.textContent === "C");
+      const { x, y, width, height } = glyph.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    }, id);
+    await page.mouse.move(pointer.x, pointer.y);
+    const outlines = await page.evaluate((id) => {
+      const root = document.querySelector("#a > svg");
+      const glyphs = [...root.querySelectorAll(`text[data-atom-id="${id}"]`)];
+      return ["selection", "focus", "hover"].map((role) => {
+        const outline = root.querySelector(`[data-layer="${role}"] > rect`);
+        if (!outline) return false;
+        const bounds = outline.getBBox();
+        const stroke = Number(outline.getAttribute("stroke-width")) / 2;
+        return glyphs.every((glyph) => {
+          const box = glyph.getBBox();
+          return (
+            box.x > bounds.x + stroke &&
+            box.y > bounds.y + stroke &&
+            box.x + box.width < bounds.x + bounds.width - stroke &&
+            box.y + box.height < bounds.y + bounds.height - stroke
+          );
+        });
+      });
+    }, id);
+    assert.deepEqual(outlines, [true, true, true]);
+    assert.equal(
+      await page.evaluate(() => view.state.selection.semanticId),
+      id,
+    );
+  }));
+
 test("keyboard navigation selects read-only semantic targets and respects modified shortcuts", async () =>
   withPage(async (page) => {
     await page.evaluate(async () => {
@@ -251,10 +304,7 @@ test("keyboard navigation selects read-only semantic targets and respects modifi
       await page.locator('#a [data-layer="selection"] circle').count(),
       0,
     );
-    assert.equal(
-      await page.locator('#a [data-layer="focus"] circle').count(),
-      1,
-    );
+    assert.equal(await page.locator('#a [data-layer="focus"] > *').count(), 1);
     await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => events.at(-1).kind), "atom");
     await page.keyboard.press("ArrowRight");
@@ -1076,7 +1126,7 @@ test("internal native draft journey restores graph, IDs, selection and actual dr
     assert.ok(restored.generation > initial.generation);
     assert.equal(restored.selection.semanticId, "bond:0");
     assert.equal(
-      await page.locator('#drawing [data-layer="selection"] circle').count(),
+      await page.locator('#drawing [data-layer="selection"] > *').count(),
       2,
     );
     assert.equal(restored.observation, false);

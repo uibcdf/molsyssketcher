@@ -357,7 +357,7 @@ indices for each control.
 Record which cases and host were inspected, whether the exact IDs and
 values can be followed after reopening, and any unresolved drawing or
 interpretation defect. Report the independent result in
-[Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
+[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
 
 The [remote review packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6)
 contains the prepared Molecular and Interaction View examples for this
@@ -367,6 +367,33 @@ Molecular selector has 55 cases. The interaction selector has the
 evaluated-empty references, both 4G0C modes and the peptide controls.
 The earlier 1IEP compound aromatic profile remains linked separately in
 the instructions. [Integrity and executed receipt](evidence/remote_review_and_worker_20261129.json)
+
+#### Visible preparation refusals
+
+The [refusal review files](evidence/molecular_refusal_review_20261130.zip)
+include the valid isotopic `R` source, the repeated SDF input, on-screen
+messages from both hosts, and the snapshot and figure produced by their
+download controls. Verify `SHA256SUMS` in the extracted directory. The figures
+and PNGs can be read directly. Use the staged live import form above to
+reproduce the journey with the files and instructions in the archive.
+
+After preparing `isotopic-R.sdf`, select the carbon at `atom:1` and pan the
+view. Clear the chosen file before testing `C(` and `C*` as SMILES. The
+malformed string receives “This source could not be prepared.” The dummy
+atom and the two-record `multiple.sdf` receive “This chemical feature is
+outside the preparation profile.” The accepted source, drawing, selection,
+inspection text and camera stay in place through each refusal. The measured
+outline leaves the isotope and element glyphs visible. Save and
+reopen `molecule.view.json`, select `atom:1` again and verify the same
+assigned `R` in the inspector and complete figure.
+
+Append `--review-refusals` to either `receive-molecular-import.mjs` command
+above to run this path alone. The selector uses the current form and native
+loopback preparation, and collects the file payload from the actual Save
+and Figure controls. It exercises a fresh reopen through the file input.
+The result supplies technical evidence for P2.2 and the independent review
+records its own observations under [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
+[Executed receipt](evidence/molecular_refusal_review_20261130.json)
 
 ## Support tools and qualification limits
 

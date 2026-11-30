@@ -10,6 +10,230 @@ import { captureMolecularDrawing } from "./svg-drawing.mjs";
 const kind = "molecular-import-example";
 const section = "#drawing > svg";
 
+async function receiveFormSource(page, { format, data, fileName }, status) {
+  await page.evaluate(
+    ({ format, data, fileName }) => {
+      const file = document.querySelector("#file");
+      document.querySelector("#format").value = format;
+      file.value = "";
+      document.querySelector("#input").value = fileName ? "" : data;
+      if (fileName) {
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([data], fileName));
+        file.files = transfer.files;
+      }
+      document.querySelector("#import").requestSubmit();
+      if (
+        document.querySelector("#status").textContent !== "Preparing molecule…"
+      )
+        throw Error("The form did not start the preparation request.");
+    },
+    { format, data, fileName },
+  );
+  await page.waitForFunction(
+    (status) => document.querySelector("#status").textContent === status,
+    status,
+  );
+}
+
+async function receiveReviewRefusals({ page, check, output }, send) {
+  await page.waitForFunction(() => !!window.molecularImport);
+  const source = await page.evaluate(async () => {
+    const { controls } = await fetch("./controls.json").then((r) => r.json());
+    return controls.find(({ id }) => id === "sdf-isotopic-tetrahedral").request
+      .original;
+  });
+  await receiveFormSource(
+    page,
+    { ...source, fileName: "isotopic-R.sdf" },
+    "Molecule prepared.",
+  );
+  await pickAtomGlyph(page, send, section, "atom:1", "C");
+  check(
+    "the_source_form_receives_the_exact_isotopic_R_atom",
+    await page.evaluate((data) => {
+      const { view } = molecularImport;
+      const pick = view.state.selection;
+      if (
+        pick?.semanticId !== "atom:1" ||
+        view.inspectSelection(pick).semantic.assignedTetrahedralStereo !==
+          "R" ||
+        view.exportChemical("original") !== data ||
+        document.querySelector("#source").textContent !== data
+      )
+        return false;
+      view.panBy(12, 9);
+      window.refusalBaseline = {
+        drawing: document.querySelector("#drawing > svg"),
+        accepted: view.state.accepted,
+        pick,
+        description: document.querySelector("#selection").textContent,
+        viewport: JSON.stringify(view.state.viewport),
+        snapshot: JSON.stringify(view.exportSnapshot()),
+        mol: view.exportChemical("mol"),
+      };
+      return true;
+    }, source.data),
+  );
+
+  check(
+    "the_selection_outline_leaves_the_isotope_and_element_glyphs_clear",
+    await page.evaluate(() => {
+      const root = document.querySelector("#drawing > svg");
+      const outline = root.querySelector('[data-layer="selection"] > rect');
+      const glyphs = [...root.querySelectorAll('text[data-atom-id="atom:1"]')];
+      if (!outline || glyphs.length < 2) return false;
+      const bounds = outline.getBBox();
+      const stroke = Number(outline.getAttribute("stroke-width")) / 2;
+      return glyphs.every((glyph) => {
+        const box = glyph.getBBox();
+        return (
+          box.x > bounds.x + stroke &&
+          box.y > bounds.y + stroke &&
+          box.x + box.width < bounds.x + bounds.width - stroke &&
+          box.y + box.height < bounds.y + bounds.height - stroke
+        );
+      });
+    }),
+  );
+
+  const cases = [
+    {
+      id: "malformed-smiles",
+      input: { format: "smiles", data: "C(" },
+      status: "This source could not be prepared.",
+    },
+    {
+      id: "dummy-atom",
+      input: { format: "smiles", data: "C*" },
+      status: "This chemical feature is outside the preparation profile.",
+    },
+    {
+      id: "multiple-sdf-records",
+      input: {
+        format: "sdf",
+        data: source.data.repeat(2),
+        fileName: "multiple.sdf",
+      },
+      status: "This chemical feature is outside the preparation profile.",
+    },
+  ];
+  for (const { id, input, status } of cases) {
+    await receiveFormSource(page, input, status);
+    check(
+      `${id}_visible_refusal_retains_the_accepted_view`,
+      await page.evaluate(() => {
+        const { view } = molecularImport;
+        const {
+          drawing,
+          accepted,
+          pick,
+          description,
+          viewport,
+          snapshot,
+          mol,
+        } = refusalBaseline;
+        return (
+          document.querySelector("#drawing > svg") === drawing &&
+          view.state.accepted === accepted &&
+          view.state.selection === pick &&
+          document.querySelector("#selection").textContent === description &&
+          JSON.stringify(view.state.viewport) === viewport &&
+          JSON.stringify(view.exportSnapshot()) === snapshot &&
+          view.exportChemical("mol") === mol
+        );
+      }),
+    );
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join(output, `${id}.png`) });
+  }
+
+  const [download] = await captureImportDownloads(page, ["#save-view"]);
+  check(
+    "save_control_downloads_the_accepted_snapshot_after_refusal",
+    download?.name === "molecule.view.json" &&
+      (await page.evaluate(
+        (text) => text === `${refusalBaseline.snapshot}\n`,
+        download.text,
+      )),
+  );
+  await page.evaluate((download) => {
+    const input = document.querySelector("#open-view");
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([download.text], download.name));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change"));
+  }, download);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent === "Saved view opened.",
+  );
+  await pickAtomGlyph(page, send, section, "atom:1", "C");
+  check(
+    "the_download_reopens_in_a_fresh_view_with_the_exact_native_assignment",
+    await page.evaluate(() => {
+      const { view } = molecularImport;
+      const pick = view.state.selection;
+      return (
+        document.querySelector("#drawing > svg") !== refusalBaseline.drawing &&
+        view.state.accepted.scene.generation >
+          refusalBaseline.accepted.scene.generation &&
+        JSON.stringify(view.exportSnapshot()) === refusalBaseline.snapshot &&
+        pick?.semanticId === "atom:1" &&
+        view.inspectSelection(pick).semantic.assignedTetrahedralStereo === "R"
+      );
+    }),
+  );
+  const [figure] = await captureImportDownloads(page, ["#figure"]);
+  check(
+    "the_complete_downloaded_figure_keeps_the_native_assignment",
+    figure?.name === "molecule.svg" &&
+      (await page.evaluate((text) => {
+        const svg = new DOMParser().parseFromString(text, "image/svg+xml");
+        return (
+          JSON.stringify(
+            JSON.parse(svg.querySelector("metadata").textContent)
+              .assignedTetrahedralAtoms,
+          ) === '[{"atomId":"atom:1","assignment":"R"}]'
+        );
+      }, figure.text)),
+  );
+  for (const file of [download, figure])
+    writeFileSync(join(output, file.name), file.text, { flag: "wx" });
+  writeFileSync(join(output, "isotopic-R.sdf"), source.data, { flag: "wx" });
+  writeFileSync(join(output, "multiple.sdf"), cases.at(-1).input.data, {
+    flag: "wx",
+  });
+}
+
+async function captureImportDownloads(page, selectors) {
+  return page.evaluate(async (selectors) => {
+    const files = [];
+    const createUrl = URL.createObjectURL;
+    const clickLink = HTMLAnchorElement.prototype.click;
+    URL.createObjectURL = (blob) => {
+      files.push({ blob });
+      return createUrl.call(URL, blob);
+    };
+    HTMLAnchorElement.prototype.click = function () {
+      files.at(-1).name = this.download;
+    };
+    try {
+      for (const selector of selectors)
+        document.querySelector(selector).click();
+      return await Promise.all(
+        files.map(async ({ name, blob }) => ({
+          name,
+          text: await blob.text(),
+        })),
+      );
+    } finally {
+      URL.createObjectURL = createUrl;
+      HTMLAnchorElement.prototype.click = clickLink;
+    }
+  }, selectors);
+}
+
 async function receive({ page, check, output }, send) {
   await page.waitForFunction(() => !!window.molecularImport);
   const inputs = await page.evaluate(() =>
@@ -422,35 +646,23 @@ async function receive({ page, check, output }, send) {
       },
     ),
   );
+  const formats = ["original", "smiles", "mol"];
+  const downloads = await captureImportDownloads(
+    page,
+    formats.map((format) => `[data-export="${format}"]`),
+  );
   check(
     "download_controls_offer_exact_source_and_owner_formats",
-    await page.evaluate(async () => {
-      const { view } = molecularImport;
-      const formats = ["original", "smiles", "mol"];
-      const files = [];
-      const createUrl = URL.createObjectURL;
-      const clickLink = HTMLAnchorElement.prototype.click;
-      URL.createObjectURL = (blob) => {
-        files.push({ blob });
-        return createUrl.call(URL, blob);
-      };
-      HTMLAnchorElement.prototype.click = function () {
-        files.at(-1).name = this.download;
-      };
-      try {
-        for (const format of formats)
-          document.querySelector(`[data-export="${format}"]`).click();
-        const data = await Promise.all(files.map(({ blob }) => blob.text()));
-        return (
-          files.map(({ name }) => name).join("|") ===
-            "molecule.sdf|molecule.smi|molecule.mol" &&
-          data.every((text, i) => text === view.exportChemical(formats[i]))
-        );
-      } finally {
-        URL.createObjectURL = createUrl;
-        HTMLAnchorElement.prototype.click = clickLink;
-      }
-    }),
+    downloads.map(({ name }) => name).join("|") ===
+      "molecule.sdf|molecule.smi|molecule.mol" &&
+      (await page.evaluate(
+        ({ downloads, formats }) =>
+          downloads.every(
+            ({ text }, i) =>
+              text === molecularImport.view.exportChemical(formats[i]),
+          ),
+        { downloads, formats },
+      )),
   );
   await page.evaluate(() => document.querySelector("#drawing > svg").focus());
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
@@ -1623,7 +1835,11 @@ async function receiveStereoInterface(
   });
 }
 
-const [mode, site, output, sabueso] = process.argv.slice(2);
+const inputs = process.argv.slice(2);
+const refusals = inputs.at(-1) === "--review-refusals";
+if (refusals) inputs.pop();
+const run = refusals ? receiveReviewRefusals : receive;
+const [mode, site, output, sabueso] = inputs;
 let receipt;
 if (mode === "qt") {
   receipt = await receiveQtExample({
@@ -1632,7 +1848,7 @@ if (mode === "qt") {
     output,
     scope: kind,
     receive: (context) =>
-      receive(context, (method, params) => context.page.send(method, params)),
+      run(context, (method, params) => context.page.send(method, params)),
   });
 } else if (mode === "chromium" && site && output) {
   receipt = await withLoopbackExample(site, (url) =>
@@ -1652,7 +1868,7 @@ if (mode === "qt") {
           ).status === 403,
         );
         const cdp = await context.page.context().newCDPSession(context.page);
-        await receive(context, (method, params) => cdp.send(method, params));
+        await run(context, (method, params) => cdp.send(method, params));
       },
     }),
   );

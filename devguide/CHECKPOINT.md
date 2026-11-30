@@ -387,6 +387,19 @@ launches. The plain button control reports 24 ms. P0.6, I5.4 and P5.2 retain
 their connected-display and accepted-budget requirements.
 [Pointer Event Timing](TESTS_AND_VALIDATION.md#browser-reported-next-paint-for-trusted-pointer-selection)
 
+## Visible molecular preparation refusals — 2026-11-30
+
+The live import form in Chromium and Sabueso Qt receives malformed SMILES,
+a dummy atom and an SDF with two complete records. Each refusal retains the
+accepted exact isotopic `R` source, inspected atom and camera. Both hosts save
+through their download control, reopen the resulting snapshot and select the
+same `atom:1` with its native assignment. The review files include the source
+inputs, on-screen notices, snapshots and figures. The original selection
+ring crossed the carbon glyph. The live hover, focus and selection outlines
+now surround the measured label. Independent P2.2 review remains with the
+scientific reviewer.
+[Review procedure and receipt](RDKIT_PROVIDER.md#visible-preparation-refusals)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned

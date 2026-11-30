@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/57",
+  "sourceBase": "8aa8cf6061084723d109c32fdfe773ef0953f9df",
+  "scope": "Native RDKit preparation, visible refusal and retained drawing, and download control payload reopened in Chromium and standalone Sabueso Qt",
+  "rdkit": "2026.09.2",
+  "controlsSha256": "122c08bb1692e9eb932274e51825dc25a3b5d6d8cc91bab1502e9c6aa7699b00",
+  "stageManifestSha256": "8287f03b4f8251a9318aaf4975362673cdcfa94c3608cb7877c6bd7dbc7ac83f",
+  "stageViewSha256": "1e9ceedda60fb5678cc72d1a41cac0618ae71af56127b4b88345f0388b729aba",
+  "resourceEnvelope": {
+    "cpus": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "deadlineSecondsPerHost": 120,
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8"
+  },
+  "sources": {
+    "src/view.ts": "e871483913baa1679e22f2e7f04b66d71ceb4a141cbba3bef74a67abf8fe36a6",
+    "devtools/receive-molecular-import.mjs": "572cb41fd106c14656ae64766e32aabcab138bb99ed939b458fa0e4407732bed",
+    "tests/browser/svg.browser.mjs": "008dbe10d4bca22c5528e3ff6dd2a90a73625e902ba6ff6d3d89d8bdf15ae352"
+  },
+  "observableRefusals": {
+    "malformed-smiles": {
+      "input": "C(",
+      "code": "invalid-input",
+      "status": "This source could not be prepared.",
+      "nativeCode": "MSS-RDKIT-MALFORMED",
+      "nativeExitCode": 2
+    },
+    "dummy-atom": {
+      "input": "C*",
+      "code": "unsupported-feature",
+      "status": "This chemical feature is outside the preparation profile.",
+      "nativeCode": "MSS-RDKIT-UNSUPPORTED",
+      "nativeExitCode": 2
+    },
+    "multiple-sdf-records": {
+      "input": "multiple.sdf",
+      "code": "unsupported-feature",
+      "status": "This chemical feature is outside the preparation profile.",
+      "nativeCode": "MSS-RDKIT-UNSUPPORTED",
+      "nativeExitCode": 2
+    }
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "39f86fd9af9b1237e9c5a1e3b54fa239ce8aafca0fafa4ef7c2250a8cedd894b",
+      "checks": {
+        "foreign_origin_refuses": true,
+        "the_source_form_receives_the_exact_isotopic_R_atom": true,
+        "the_selection_outline_leaves_the_isotope_and_element_glyphs_clear": true,
+        "malformed-smiles_visible_refusal_retains_the_accepted_view": true,
+        "dummy-atom_visible_refusal_retains_the_accepted_view": true,
+        "multiple-sdf-records_visible_refusal_retains_the_accepted_view": true,
+        "save_control_downloads_the_accepted_snapshot_after_refusal": true,
+        "the_download_reopens_in_a_fresh_view_with_the_exact_native_assignment": true,
+        "the_complete_downloaded_figure_keeps_the_native_assignment": true
+      }
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "6ed760ea1303b8aa1113ede9ddee3413db84879f142534607725832f44f724b8",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "the_source_form_receives_the_exact_isotopic_R_atom": true,
+        "the_selection_outline_leaves_the_isotope_and_element_glyphs_clear": true,
+        "malformed-smiles_visible_refusal_retains_the_accepted_view": true,
+        "dummy-atom_visible_refusal_retains_the_accepted_view": true,
+        "multiple-sdf-records_visible_refusal_retains_the_accepted_view": true,
+        "save_control_downloads_the_accepted_snapshot_after_refusal": true,
+        "the_download_reopens_in_a_fresh_view_with_the_exact_native_assignment": true,
+        "the_complete_downloaded_figure_keeps_the_native_assignment": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "ownedProcessesTerminated": true
+    }
+  },
+  "byteIdenticalSnapshots": true,
+  "reviewArchive": {
+    "sha256": "624eefed4c19fb6e556d77022f47e3332c45d35c2a551644770694a66e1f0a43",
+    "bytes": 298644,
+    "verifiedMembers": 13
+  },
+  "limit": "Technical receiving on developer hosts. Independent scientific and physical-display review have separate acceptance.",
+  "fullImport": {
+    "chromium": {
+      "checks": 90,
+      "nativeReconstructedDrawings": 36,
+      "receiptSha256": "8da87af2e554b7233d626b4ed86e8a170792679c2c67f20708488c3fd3bda34a",
+      "nativeReadbackSha256": "eb678ba68b8086c59d38da08c950fd1431ec66822d65a0374f2e81c94b4acb6f"
+    },
+    "qt": {
+      "checks": 95,
+      "nativeReconstructedDrawings": 36,
+      "receiptSha256": "3a031b5c1c4be8714a5f8508d6af08ac775abad381e70fe100340d7213fa67d8",
+      "nativeReadbackSha256": "eb678ba68b8086c59d38da08c950fd1431ec66822d65a0374f2e81c94b4acb6f"
+    }
+  },
+  "originalIndicatorControl": {
+    "outcome": "failed as expected for both selection and focus outline checks",
+    "stageManifestSha256": "356c5c3844eb52912b63baf2240fe63373c3779b1332c51e9b6399a81106172f",
+    "screenshotSha256": {
+      "chromium": "ced5410639de7da4ffd59e9a2d45fa83a209b86054d24cd9593feb3a7fef6cdd",
+      "qt": "2c204f1c9d8d8fb6a9527d22f3608ac8d3ce0268e24b6c4a777ff23231b3141e"
+    }
+  }
+}
