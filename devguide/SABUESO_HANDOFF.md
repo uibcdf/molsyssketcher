@@ -82,6 +82,37 @@ timeout preservation. The first Sabueso Card/Deck receiving run still needs
 the actual job transport, occurrence change, missing companion and independent
 dock lifetime. [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+### Relocated private worker trial
+
+The [private worker ZIP](https://git.uibcdf.org/attachments/82d90c97-2704-408e-bcd2-7ac31d93c764)
+contains a Python zipapp for the existing single-request stdin/stdout CLI.
+Its worker SHA-256 is
+`7da6b4f45cff4ea20844a598a960610e3a8f62902921e6832a59b39d5e13764e`.
+The outer ZIP and member digests are in the
+[trial receipt](evidence/remote_review_and_worker_20261129.json). Run the
+file with the selected Python that provides RDKit, ArgDigest, DepDigest
+and SMonitor. The archive contains the preparing code and license. The
+Python SDKs and native RDKit come from that interpreter's environment.
+
+```bash
+python devtools/stage-rdkit-worker.py "$worker_dir/molsyssketcher-preparer.pyz" > "$worker_dir/worker-manifest.json"
+python -I -B "$worker_dir/molsyssketcher-preparer.pyz" --stdio < "$worker_dir/request.json"
+```
+
+The development import stage selects this route with the absolute
+`MOLSYSSKETCHER_PREPARATION_ARCHIVE` path. Setting
+`MOLSYSSKETCHER_PROVIDER_ROOT` to an empty separate directory exercises the
+same isolated archive execution in Chromium and Qt. Independent invocations
+produce byte-identical UTF-8 JSON for the exact retained BTS request.
+Input errors return the existing codes. A missing core SDK returns
+`MSS-RDKIT-MISSING` and exit 2.
+
+Both development hosts received the archive with 17 BTS atoms and 18
+bonds, typed malformed preparation, explicit cancellation and eventual
+recovery. The actual Card and Deck job and supported installed deployment
+remain the P1.2 acceptance work with the Sabueso owner.
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

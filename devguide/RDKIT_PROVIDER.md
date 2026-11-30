@@ -84,6 +84,8 @@ controls. Its staged loopback service uses a session-specific URL, a
 intake and native execution. Provider output is capped at 2,000,000 bytes.
 This route remains source tooling and needs the provisioned Python environment.
 Production service deployment and companion packaging are tracked independently.
+The [relocated private worker trial](SABUESO_HANDOFF.md#relocated-private-worker-trial)
+executes the same CLI from an isolated zipapp using the provisioned Python.
 
 To reproduce in `MolI_dev@3.14`, use new directories in task-owned scratch:
 
@@ -356,6 +358,15 @@ Record which cases and host were inspected, whether the exact IDs and
 values can be followed after reopening, and any unresolved drawing or
 interpretation defect. Report the independent result in
 [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
+
+The [remote review packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6)
+contains the prepared Molecular and Interaction View examples for this
+review. Node 24 serves them on loopback with no Python provider. The
+Molecular selector has 55 cases. The interaction selector has the
+1BRS ionic reference, all eight historical windows, 1IEP directed and
+evaluated-empty references, both 4G0C modes and the peptide controls.
+The earlier 1IEP compound aromatic profile remains linked separately in
+the instructions. [Integrity and executed receipt](evidence/remote_review_and_worker_20261129.json)
 
 ## Support tools and qualification limits
 

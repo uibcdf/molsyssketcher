@@ -80,11 +80,20 @@ directory and pass it as `peptide_work`. Run each host in a bounded process
 scope. The Qt invocation uses the explicitly pinned development checkout and
 its required environment.
 
+MolSysMT migrated the bundled example to H5MSM 1.0. For the historical
+missing-order control, copy the exact earlier blob to the task directory.
+The explicit source argument keeps that control bound to the original
+checksum when the active provider's default has changed.
+
 ```bash
+git -C ../molsysmt show '43c5bb18b^:molsysmt/data/h5msm/proline_dipeptide.h5msm' \
+  > "$peptide_work/proline_dipeptide.h5msm"
 npm run build
 node --test --test-isolation=none tests/interaction-peptide.test.mjs
-python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_peptide_interface.py
-python -m devtools.molsysmt_adapter.peptide_interface "$peptide_work/inputs.json"
+MOLSYSSKETCHER_TEST_LEGACY_PROLINE="$peptide_work/proline_dipeptide.h5msm" \
+  python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_peptide_interface.py
+python -m devtools.molsysmt_adapter.peptide_interface "$peptide_work/inputs.json" \
+  --legacy-source "$peptide_work/proline_dipeptide.h5msm"
 node devtools/stage-peptide-interface.mjs "$peptide_work/site" "$peptide_work/inputs.json"
 node devtools/receive-peptide-interface.mjs chromium "$peptide_work/site" "$peptide_work/chromium"
 node devtools/receive-peptide-interface.mjs qt "$peptide_work/site" "$peptide_work/qt" "$qt_checkout"

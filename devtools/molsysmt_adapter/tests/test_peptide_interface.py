@@ -1,6 +1,7 @@
 """Owner-native controls for the declared peptide interface."""
 
 import json
+import os
 
 import numpy as np
 import pytest
@@ -13,7 +14,7 @@ from devtools.molsysmt_adapter.peptide_interface import CYCLIC, _model, _parent,
 def examples():
     pytest.importorskip("molsysmt")
     pytest.importorskip("rdkit")
-    return make_examples()["cases"]
+    return make_examples(legacy_source=os.getenv("MOLSYSSKETCHER_TEST_LEGACY_PROLINE"))["cases"]
 
 
 def test_capped_and_cyclic_axes_match_the_declared_sources(examples):

@@ -37,11 +37,11 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Review the declared chemical representations | P2.2 has a named check matrix and actual reference comparisons. Obtain independent review of the declared finite scope and record concrete representational defects against it. [Scientific review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) |
+| Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Both matched 1BRS layouts received extended 96-cycle combined-view sessions in Chromium and Qt. The verified inputs and receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Extended lifetime](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
-| Receive production preparation in Sabueso | Sabueso proposes jobs on its existing HTTP origin and a supervised stdio worker. Both development hosts receive native BTS preparation and explicit cancellation. The actual BTS Card job, Deck occurrence ownership and installed companion remain P1.2 work. [Sabueso handoff](SABUESO_HANDOFF.md#proposed-production-preparation) |
+| Receive production preparation in Sabueso | The private worker trial now runs from a relocated archive outside the checkout in both development hosts. The actual BTS Card job, Deck occurrence ownership and supported installed deployment remain P1.2 work. [Worker trial](SABUESO_HANDOFF.md#relocated-private-worker-trial) |
 | Receive the suite disposition | The original private archive used in Sabueso was reinstalled offline and its 59 resource hashes and prepared consumers verified. P0.4 awaits the suite disposition of the remaining qualification criteria. [Private receipt](evidence/installed_linked_readback_20261129.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
@@ -247,6 +247,23 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Remote scientific review and relocated worker — 2026-11-29
+
+The remote scientific review packet supplies static prepared documents,
+seven interaction cases and eight historical 1BRS windows. Its two local
+servers require Node 24. Chromium and Sabueso Qt accepted each of the 55
+molecular and 15 interaction choices, preserving the ionic continuation
+marks and native pages. The peptide generator accepts an explicit hash-pinned
+historical H5MSM when MolSysMT's default example has been migrated.
+Independent review remains in P2.2/I5.1/I5.2.
+
+The private RDKit zipapp preserves the existing UTF-8 stdio contract. Its
+output for the retained BTS source matched the checkout output byte for
+byte from an empty working directory. Chromium and Qt exercised this
+archive through the development HTTP route. Sabueso receives the worker
+for its actual Card/Deck trial. P1.2 retains that next gate.
+[Combined receipt](evidence/remote_review_and_worker_20261129.json)
 
 ## Foundation acceptance audit — 2026-11-29
 

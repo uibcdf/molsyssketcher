@@ -1,5 +1,6 @@
 // Bounded, loopback-only example route. The containing server owns access.
 import { spawn } from "node:child_process";
+import { isAbsolute } from "node:path";
 
 const INPUT_BYTES = 1_000_000;
 const OUTPUT_BYTES = 2_000_000;
@@ -153,8 +154,13 @@ function createEndpoint(module, resultKind) {
 }
 
 export function createPreparationEndpoint() {
+  const archive = process.env.MOLSYSSKETCHER_PREPARATION_ARCHIVE;
+  if (archive && !isAbsolute(archive))
+    throw Error("Supply the absolute path to the staged preparation archive.");
   return createEndpoint(
-    ["-m", "devtools.rdkit_adapter", "--stdio"],
+    archive
+      ? ["-I", "-B", archive, "--stdio"]
+      : ["-m", "devtools.rdkit_adapter", "--stdio"],
     "molecular-preparation-result",
   );
 }

@@ -339,16 +339,20 @@ def _case(key, left, right, revisions, msm, puw, Chem, np):
     return {"id": key, "windows": windows, "referenceSmiles": references}
 
 
-def make_examples():
+def make_examples(*, legacy_source=None):
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
     from rdkit import Chem
     from rdkit.Chem import rdDepictor
 
-    path = Path(msm.__file__).parent / "data" / "h5msm" / "proline_dipeptide.h5msm"
+    path = (
+        Path(legacy_source)
+        if legacy_source is not None
+        else Path(msm.__file__).parent / "data" / "h5msm" / "proline_dipeptide.h5msm"
+    )
     if path.stat().st_size > 200_000 or hashlib.sha256(path.read_bytes()).hexdigest() != LEGACY_SHA:
-        raise ValueError("Supply the frozen historical MolSysMT proline dipeptide source.")
+        raise ValueError("Supply the frozen historical proline dipeptide with --legacy-source.")
     legacy = msm.convert(str(path), to_form="molsysmt.MolSys")
     cyc = _model(CYCLIC, msm, Chem, rdDepictor)
     cap = _model(CAPPED, msm, Chem, rdDepictor)
@@ -364,8 +368,11 @@ def make_examples():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--legacy-source", type=Path, help="Checksum-pinned historical H5MSM")
     args = parser.parse_args()
-    data = json.dumps(make_examples(), allow_nan=False, ensure_ascii=False)
+    data = json.dumps(
+        make_examples(legacy_source=args.legacy_source), allow_nan=False, ensure_ascii=False
+    )
     with args.output.open("x", encoding="utf-8") as destination:
         destination.write(data + "\n")
 
