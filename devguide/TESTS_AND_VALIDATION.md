@@ -1975,6 +1975,58 @@ pixel comparison records the resulting rasterization differences.
 The physical-display measurement and budget approval stay open.
 [Connector mask receipt](evidence/summary_connector_masks_20261130.json)
 
+#### Molecular picking at the scene limit
+
+The molecular picker measures each glyph mask once per point and scans the
+atom centers in depiction order. It retains the closest atom within the
+inclusive CSS-pixel tolerance, with the earlier depicted atom winning a tie.
+The bond pass still runs when no atom is in range. The same picker serves
+prepared chemical fragments inside interaction diagrams.
+
+The comparison builds identical scenes through both public modules. It
+checks 64 queries per scene against the baseline, with atom centers, labels,
+bonds and misses under an identity viewport and a sheared viewport. Two
+warm-up batches precede ten timed batches, each pairing the builds and
+alternating their order. All scenes and returned picks match exactly.
+
+| Workload | Depicted atoms | Baseline median per pick | Revised median per pick |
+| --- | ---: | ---: | ---: |
+| Prepared BTS | 17 | 0.039 ms | 0.019 ms |
+| Synthetic grid | 64 | 0.449 ms | 0.085 ms |
+| Synthetic grid | 128 | 1.538 ms | 0.142 ms |
+| Synthetic grid | 256 | 5.699 ms | 0.274 ms |
+
+These are Node 24.22.1 batch timings with synthetic text metrics and one
+logical CPU. The 256-atom grid reaches the current scene limit. Its repeated
+two-atom components exercise picking cost without claiming a prepared
+scientific profile or a physical-display result.
+
+```bash
+node devtools/benchmark-molecular-picking.mjs "$baseline_dist" "$candidate_dist" "$work/picks.json"
+node devtools/receive-frame-latency.mjs stage "$work/bts"
+node devtools/receive-frame-latency.mjs stage "$work/grid" --molecular-components 128
+node devtools/receive-frame-latency.mjs chromium "$work/grid" "$work/chromium" \
+  --scenario molecular --operations pointer-select --samples 8 \
+  --retain-pointer-scene --timing-breakdown
+```
+
+The host comparison uses a retained scene and eight trusted clicks per
+launch. The 256-atom grid receives two launches per build and host, and
+BTS receives one. All 96 clicks preserve the exact target and its selected
+pixel fingerprint within each host and case. The two pre-click Qt BTS
+fingerprints occur in both builds.
+
+| 256-atom grid host | Median to DOM commit, baseline / revised | Median to changed PNG, baseline / revised |
+| --- | ---: | ---: |
+| Headless Chromium 158 | 26.30 / 3.80 ms | 37.03 / 21.46 ms |
+| Sabueso Qt 6.11.2 on Xvfb | 30.00 / 4.95 ms | 54.32 / 28.83 ms |
+
+Use the usual Qt selector and pass `--frame-unit` when the process runs
+inside a dedicated service. The connected-display measurements and budget
+acceptance remain open.
+[Executed receipt](evidence/molecular_picking_scale_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Task-unit observations during pointer capture
 
 On Linux, run the capture receiver directly in its dedicated cgroup v2

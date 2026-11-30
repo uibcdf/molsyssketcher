@@ -49,6 +49,12 @@ and sheared interaction viewport. The analytical water path and the deposited
 recheck covers both interaction modes.
 [Transformed viewports](INTERACTION_INSPECTION_PROFILE.md#pointer-picks-in-transformed-viewports)
 
+The molecular picker now measures each glyph mask once per query. An
+interleaved public-module comparison preserves the exact targets and lowers
+the median from 5.699 to 0.274 ms at the 256-atom scene limit. BTS and the
+same grid also receive trusted clicks in Chromium and Sabueso Qt.
+[Molecular picking comparison](TESTS_AND_VALIDATION.md#molecular-picking-at-the-scene-limit)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |

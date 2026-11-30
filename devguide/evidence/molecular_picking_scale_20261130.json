@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "855647f998c589f9ba8f5700c8eb7ae9f3b87e60",
+  "sourceSha256": {
+    "src/scene.ts": "bebd2b3f0a04cbc632b0cd902f0fb351e0a026d574400523ea3518026e871ed0",
+    "tests/scene.test.mjs": "77937a92289bf782be109ce42b84cf942bd8fc125092287869307682f84b195d",
+    "devtools/benchmark-molecular-picking.mjs": "437e8532b072c199c2b662324639ccabc275c92675bec4870d307ef219ef2898",
+    "devtools/receive-frame-latency.mjs": "65d65ba496aec1ed224f28ffd2880929e6957707ac9d228ea9859c4444d161fd",
+    "devtools/frame-latency/app.mjs": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc"
+  },
+  "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+  "publicModuleComparison": {
+    "node": "v24.22.1",
+    "metric": "batch milliseconds per pick",
+    "workloads": [
+      {
+        "id": "bts-retained-smiles",
+        "atoms": 17,
+        "glyphs": 8,
+        "bonds": 18,
+        "queriesPerBatch": 64,
+        "pickCounts": {
+          "atoms": 32,
+          "bonds": 16,
+          "misses": 16
+        },
+        "samplesMsPerPick": {
+          "baseline": [
+            0.03896604687500016,
+            0.03992270312500068,
+            0.038371859375000206,
+            0.04138028125000037,
+            0.04049543750000062,
+            0.03749281250000003,
+            0.03872160937500002,
+            0.037684953124999865,
+            0.038667765624999184,
+            0.036437343750000295
+          ],
+          "candidate": [
+            0.021763656250000096,
+            0.019058687500000282,
+            0.024347312500000662,
+            0.01882971875000017,
+            0.022762390625000073,
+            0.017469562499999647,
+            0.01714137500000046,
+            0.019442687499999778,
+            0.016787437500000557,
+            0.018423078125000103
+          ]
+        },
+        "mediansMsPerPick": {
+          "baseline": 0.0386946874999996,
+          "candidate": 0.018944203125000225
+        }
+      },
+      {
+        "id": "synthetic-grid-32",
+        "atoms": 64,
+        "glyphs": 64,
+        "bonds": 32,
+        "queriesPerBatch": 64,
+        "pickCounts": {
+          "atoms": 32,
+          "bonds": 16,
+          "misses": 16
+        },
+        "samplesMsPerPick": {
+          "baseline": [
+            0.4371833125000002,
+            1.038139046875001,
+            0.4421674687500001,
+            0.4193402812500011,
+            0.4099193281250013,
+            0.7049688593750023,
+            0.45584859375000164,
+            0.9975372500000006,
+            0.4741811250000012,
+            0.4126540156250016
+          ],
+          "candidate": [
+            0.08460548437500037,
+            0.08554003124999987,
+            0.13501654687499887,
+            0.8768305937500003,
+            0.06676156249999998,
+            0.07576635937500065,
+            0.10226871875000043,
+            0.09137975000000154,
+            0.07694551562500251,
+            0.07160404687499877
+          ]
+        },
+        "mediansMsPerPick": {
+          "baseline": 0.4490080312500009,
+          "candidate": 0.08507275781250012
+        }
+      },
+      {
+        "id": "synthetic-grid-64",
+        "atoms": 128,
+        "glyphs": 128,
+        "bonds": 64,
+        "queriesPerBatch": 64,
+        "pickCounts": {
+          "atoms": 32,
+          "bonds": 16,
+          "misses": 16
+        },
+        "samplesMsPerPick": {
+          "baseline": [
+            1.564952328124999,
+            1.534116156249997,
+            1.495807359375,
+            1.5616865000000004,
+            1.5137943281250017,
+            1.5563846562500032,
+            1.5169632343749981,
+            1.534219125,
+            1.5468845937500006,
+            1.541594046874998
+          ],
+          "candidate": [
+            0.1633170312499992,
+            0.1517668281249982,
+            0.13701206249999842,
+            0.13398229687500063,
+            0.14041132812499768,
+            0.13574537499999906,
+            0.14278989062500358,
+            0.14587584375000517,
+            0.147059984374998,
+            0.13653242187500325
+          ]
+        },
+        "mediansMsPerPick": {
+          "baseline": 1.537906585937499,
+          "candidate": 0.14160060937500063
+        }
+      },
+      {
+        "id": "synthetic-grid-128",
+        "atoms": 256,
+        "glyphs": 256,
+        "bonds": 128,
+        "queriesPerBatch": 64,
+        "pickCounts": {
+          "atoms": 32,
+          "bonds": 16,
+          "misses": 16
+        },
+        "samplesMsPerPick": {
+          "baseline": [
+            5.6982541406249965,
+            5.699884562500003,
+            5.685409234375001,
+            5.7659585781249945,
+            5.7119910625000045,
+            5.667815859374997,
+            5.694338031249998,
+            5.741739562500001,
+            5.639912437500001,
+            5.772893156249992
+          ],
+          "candidate": [
+            0.28087867187498716,
+            0.26498335937500883,
+            0.27279790624999123,
+            0.26128200000000845,
+            0.28027392187500766,
+            0.28070964062499115,
+            0.2742349374999975,
+            0.26238184374999207,
+            0.2775588437500005,
+            0.26412901562500224
+          ]
+        },
+        "mediansMsPerPick": {
+          "baseline": 5.6990693515625,
+          "candidate": 0.27351642187499436
+        }
+      }
+    ]
+  },
+  "hostProfile": "Headless Chromium and Sabueso Qt on Xvfb. One task unit at a time.",
+  "profiles": {
+    "bts": {
+      "inputSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "manifests": {
+        "baseline": "652643bce05228a9bcdbd1b322554180f739ddc8a82c3f4d809ea4083934ee54",
+        "fixed": "f10af179c1e4d5e4b42a10336e2801c2c4bad8497d16232328e0f3c82746bfdc"
+      },
+      "baselineMolecularModuleSha256": "168b6e2546a7f2efa64cded93f4a4949cc8020e80423d74a878da01a188c8902",
+      "fixedMolecularModuleSha256": "004c78161a35940beb3d3d073a9b3c5817ed708d57d6436d3a510f38f434afbc"
+    },
+    "extent": {
+      "inputSha256": "bb63c8afbb864f5a94b873adc0cd3b945ef02f9e1d5776c6356913c11fc4bc3e",
+      "manifests": {
+        "baseline": "7e7049e5028678c38facf98a4395d7424dfc6a547a3108eefe0c21ce5506661c",
+        "fixed": "762991349e0027bc91a067e23f0822458b715a1abfaeed4f721f66a6ea3c0dde"
+      },
+      "baselineMolecularModuleSha256": "168b6e2546a7f2efa64cded93f4a4949cc8020e80423d74a878da01a188c8902",
+      "fixedMolecularModuleSha256": "004c78161a35940beb3d3d073a9b3c5817ed708d57d6436d3a510f38f434afbc"
+    }
+  },
+  "hostSummaries": [
+    {
+      "host": "chromium",
+      "target": "bts",
+      "samplesPerBuild": 8,
+      "selectedAtom": "atom:0",
+      "matchedSelectedPixels": [
+        "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+      ],
+      "beforePixelFrequencies": {
+        "baseline": {
+          "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c": 8
+        },
+        "fixed": {
+          "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c": 8
+        }
+      },
+      "timings": {
+        "baseline": {
+          "inputToCommitMs": {
+            "median": 1.800048828125,
+            "p95": 3.800048828125,
+            "min": 1.199951171875,
+            "max": 3.800048828125
+          },
+          "inputToFrameMs": {
+            "median": 11.28515625,
+            "p95": 62.43701171875,
+            "min": 5.64111328125,
+            "max": 62.43701171875
+          }
+        },
+        "fixed": {
+          "inputToCommitMs": {
+            "median": 1.550048828125,
+            "p95": 2.199951171875,
+            "min": 1,
+            "max": 2.199951171875
+          },
+          "inputToFrameMs": {
+            "median": 8.5030517578125,
+            "p95": 18.682861328125,
+            "min": 4.97802734375,
+            "max": 18.682861328125
+          }
+        }
+      }
+    },
+    {
+      "host": "chromium",
+      "target": "extent",
+      "samplesPerBuild": 16,
+      "selectedAtom": "carbon-0",
+      "matchedSelectedPixels": [
+        "7c020ed271f9e26c60153eca46452b0541bce36f3d4f38d593cf0138063be97f"
+      ],
+      "beforePixelFrequencies": {
+        "baseline": {
+          "0adff5e096417fa751055cfaff20a8bc15e52a245f9203769ab4fcb80e7fcd39": 16
+        },
+        "fixed": {
+          "0adff5e096417fa751055cfaff20a8bc15e52a245f9203769ab4fcb80e7fcd39": 16
+        }
+      },
+      "timings": {
+        "baseline": {
+          "inputToCommitMs": {
+            "median": 26.2999267578125,
+            "p95": 44.099853515625,
+            "min": 25.10009765625,
+            "max": 44.099853515625
+          },
+          "inputToFrameMs": {
+            "median": 37.0345458984375,
+            "p95": 63.3857421875,
+            "min": 30.94482421875,
+            "max": 63.3857421875
+          }
+        },
+        "fixed": {
+          "inputToCommitMs": {
+            "median": 3.800048828125,
+            "p95": 22.300048828125,
+            "min": 2.39990234375,
+            "max": 22.300048828125
+          },
+          "inputToFrameMs": {
+            "median": 21.4581298828125,
+            "p95": 62.71923828125,
+            "min": 12.6669921875,
+            "max": 62.71923828125
+          }
+        }
+      }
+    },
+    {
+      "host": "qt",
+      "target": "bts",
+      "samplesPerBuild": 8,
+      "selectedAtom": "atom:0",
+      "matchedSelectedPixels": [
+        "8441ccf7e018e60e64c6f14145343108dbee208ff59b4a374bd7e305156bbac6"
+      ],
+      "beforePixelFrequencies": {
+        "baseline": {
+          "de614dc9a8399ee88837f1d32745c943aad653bc50c13275550cadb26659f06f": 5,
+          "e0a97aa7f2282c0e1c33329803010fc88fc6671cf04a6cb6a982ed321e29e80a": 3
+        },
+        "fixed": {
+          "de614dc9a8399ee88837f1d32745c943aad653bc50c13275550cadb26659f06f": 7,
+          "e0a97aa7f2282c0e1c33329803010fc88fc6671cf04a6cb6a982ed321e29e80a": 1
+        }
+      },
+      "timings": {
+        "baseline": {
+          "inputToCommitMs": {
+            "median": 1.85009765625,
+            "p95": 2.199951171875,
+            "min": 1.5,
+            "max": 2.199951171875
+          },
+          "inputToFrameMs": {
+            "median": 24.08642578125,
+            "p95": 32.31005859375,
+            "min": 23.655029296875,
+            "max": 32.31005859375
+          }
+        },
+        "fixed": {
+          "inputToCommitMs": {
+            "median": 1.60009765625,
+            "p95": 2,
+            "min": 1.400146484375,
+            "max": 2
+          },
+          "inputToFrameMs": {
+            "median": 23.660400390625,
+            "p95": 36.385009765625,
+            "min": 23.5,
+            "max": 36.385009765625
+          }
+        }
+      }
+    },
+    {
+      "host": "qt",
+      "target": "extent",
+      "samplesPerBuild": 16,
+      "selectedAtom": "carbon-0",
+      "matchedSelectedPixels": [
+        "b8822be3980e2a5d868d1723e3dec1113f3d8ac10026b61caa15c5b3be8fb397"
+      ],
+      "beforePixelFrequencies": {
+        "baseline": {
+          "f8dbd02484600efee23e96abb79f3408401d1b29c8c460d0b573e6c616efc623": 16
+        },
+        "fixed": {
+          "f8dbd02484600efee23e96abb79f3408401d1b29c8c460d0b573e6c616efc623": 16
+        }
+      },
+      "timings": {
+        "baseline": {
+          "inputToCommitMs": {
+            "median": 30.0,
+            "p95": 37.2998046875,
+            "min": 29.400146484375,
+            "max": 37.2998046875
+          },
+          "inputToFrameMs": {
+            "median": 54.3218994140625,
+            "p95": 65.785888671875,
+            "min": 53.0517578125,
+            "max": 65.785888671875
+          }
+        },
+        "fixed": {
+          "inputToCommitMs": {
+            "median": 4.949951171875,
+            "p95": 6.199951171875,
+            "min": 3.39990234375,
+            "max": 6.199951171875
+          },
+          "inputToFrameMs": {
+            "median": 28.8321533203125,
+            "p95": 38.575927734375,
+            "min": 26.137939453125,
+            "max": 38.575927734375
+          }
+        }
+      }
+    }
+  ],
+  "hostRuns": [
+    {
+      "run": "chromium-bts-baseline",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "a649d901bdb500572e65b0a68f86e11e685c480244c73ad443bdbdd4cdb62e9c",
+      "framesSha256": "13c79e6741d79d677dba8962b1ac5b245959d8956f9ceea202bbe74202ebeb7b",
+      "peakTasks": 103,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-bts-fixed",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "0506253d5f40cbd9bbb3da7935a0bfa03eaff741ccf7453ac639c4372fdc7050",
+      "framesSha256": "45ddb57f84eada921e47cf7263849117d2efa88ca746ecaad51ff3f02e68c768",
+      "peakTasks": 103,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-extent-baseline",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "e8e2ebfaebd26e27fe59c4c395e5ec86c704c3bbad41c9b74115d26784ce5ab2",
+      "framesSha256": "a019e63885b967af1faad70d671111b5ac4b6883b9b36f9196b417ea355c57ff",
+      "peakTasks": 107,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-extent-baseline-repeat",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "e8e2ebfaebd26e27fe59c4c395e5ec86c704c3bbad41c9b74115d26784ce5ab2",
+      "framesSha256": "4ab5067f91d70072494132905c4513d465ae775b2ca124eed676fa6b54f1526c",
+      "peakTasks": 106,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-extent-fixed",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "e2606f018aa7250ded529417517dea19d8c13788b66345f5a69795896761e870",
+      "framesSha256": "f0e42e5585d1ecfb09d38ef5e683147d586b45c466744246c7fba68e0cb93a70",
+      "peakTasks": 105,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-extent-fixed-repeat",
+      "browser": "158.0.8127.36",
+      "eightTrustedClicks": true,
+      "receiptSha256": "e2606f018aa7250ded529417517dea19d8c13788b66345f5a69795896761e870",
+      "framesSha256": "8b8539a2a0b9cc6104bfa84c1ac517a092af2fe01cddca872bf69459e5aab776",
+      "peakTasks": 105,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "qt-bts-baseline",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "09687ab95c4185e5f32545230d4fdd7260a4e98befec40ebe30841c2a2cb4cc2",
+      "framesSha256": "15cd2482da847783df427b436ee219e2077b8da9dab4f3e0da2cbfc57b549707",
+      "peakTasks": 67,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-bts-fixed",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "96b5c07c9271dacf3ad0e4d8f736804742a1d126055621d3bb09f1dc86578474",
+      "framesSha256": "9312333f0418332568cf2ca56ff56ac3356daa5b9026f3b3c8673abc2e787085",
+      "peakTasks": 72,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-extent-baseline",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "9a86b38c995bd5d232a668e6bafb6e883241fc221bdd6b380cc8c3046e726b53",
+      "framesSha256": "29c70c78de6eb87a646dcf95f5a54e2e03d65962e413c665942733ea80e9cdc8",
+      "peakTasks": 67,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-extent-baseline-repeat",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "9a86b38c995bd5d232a668e6bafb6e883241fc221bdd6b380cc8c3046e726b53",
+      "framesSha256": "543b5d4c97539ba82905a51e7c746597f7f41690aa0cb33243b3fdc416da5e06",
+      "peakTasks": 78,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-extent-fixed",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "b46f8b2a38b21faf6743f545d8c805e4fbb69faefa193feceb5206c8e7f5aa69",
+      "framesSha256": "fa1aa595dbe749e4b90d544349ab81c9a206bdb1eead344927e188ed6e81c8fe",
+      "peakTasks": 70,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-extent-fixed-repeat",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "eightTrustedClicks": true,
+      "receiptSha256": "b46f8b2a38b21faf6743f545d8c805e4fbb69faefa193feceb5206c8e7f5aa69",
+      "framesSha256": "7d4518ed7ec80c8bd502a805def8b6db0f3e5c50953e751c22da01924f11c912",
+      "peakTasks": 72,
+      "taskLimitEvents": 0,
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ]
+}

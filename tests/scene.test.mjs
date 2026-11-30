@@ -240,6 +240,23 @@ test("viewport hit testing follows rendered labels and bond primitives at differ
   );
 });
 
+test("equal atom distances keep depiction order and the inclusive atom tolerance", () => {
+  const input = molecule();
+  input.depiction.atoms[1].label = "";
+  const point = { x: 24, y: 0 };
+  for (const expected of ["carbon", "oxygen"]) {
+    const scene = buildMolecularScene(input, measure, options);
+    const picked = hitTestMolecularScene(scene, point, undefined, 24);
+    assert.equal(picked.kind, "atom");
+    assert.equal(picked.semanticId, expected);
+    assert.equal(
+      hitTestMolecularScene(scene, point, undefined, 23).semanticId,
+      "bond-co",
+    );
+    input.depiction.atoms.reverse();
+  }
+});
+
 test("all declared strokes have geometric primitives and invalid layouts/metrics refuse explicitly", () => {
   for (const [style, count] of [
     ["single", 1],

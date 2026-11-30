@@ -8,6 +8,7 @@ import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { createSyntheticInteractionExtent } from "../tests/helpers/interaction-extent.mjs";
+import { molecularPickingExtent } from "./benchmark-molecular-picking.mjs";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { attributeReplacementSamples } from "./frame-latency/cpu-attribution.mjs";
 import {
@@ -38,6 +39,7 @@ function stage(
   aromaticFile,
   ionicFile,
   layout,
+  molecularComponents,
 ) {
   const bts = readJson("examples/data/bts-prepared.json");
   const molecular = readJson("tests/data/rdkit-prepared.json").cases[0];
@@ -148,7 +150,12 @@ function stage(
     );
   }
   const inputs = {
-    molecular: { initial: bts.document, next: molecularNext },
+    molecular: {
+      initial: molecularComponents
+        ? molecularPickingExtent(molecularComponents)
+        : bts.document,
+      next: molecularNext,
+    },
     interaction: {
       initial: interactionInitial,
       next,
@@ -573,6 +580,7 @@ const { positionals, values } = parseArgs({
     "aromatic-ligand": { type: "string" },
     "ionic-reference": { type: "string" },
     "interface-layout": { type: "string" },
+    "molecular-components": { type: "string" },
     lifecycle: { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
@@ -634,6 +642,15 @@ const nativeInputs = [
   values["ionic-reference"],
 ];
 const interfaceLayout = values["interface-layout"];
+const molecularComponents = Number(values["molecular-components"] ?? 0);
+assert.ok(
+  values["molecular-components"] === undefined ||
+    (mode === "stage" &&
+      Number.isSafeInteger(molecularComponents) &&
+      molecularComponents >= 1 &&
+      molecularComponents <= 128),
+  "Stage between 1 and 128 synthetic two-atom components",
+);
 assert.ok(
   interfaceLayout === undefined ||
     (mode === "stage" && ["rail", "column"].includes(interfaceLayout)),
@@ -748,7 +765,7 @@ async function receive(transport) {
     : receiveFrames({ ...transport, plan });
 }
 if (mode === "stage" && site) {
-  stage(site, ...nativeInputs, interfaceLayout);
+  stage(site, ...nativeInputs, interfaceLayout, molecularComponents);
 } else if (mode === "chromium") {
   await receiveBrowserExample({
     site,
@@ -839,6 +856,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --retain-pointer-scene, --frame-unit, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] [--molecular-components COUNT] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --retain-pointer-scene, --frame-unit, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
   );
 }

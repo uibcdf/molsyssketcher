@@ -834,25 +834,33 @@ export function hitTestMolecularScene(
       "invalid-input",
       "Invalid viewport point or hit tolerance.",
     );
-  const atomScores = scene.atoms
-    .map((atom) => {
-      const position = transformPoint(atom.position, transform);
-      let distance = Math.hypot(position.x - point.x, position.y - point.y);
-      for (const glyph of scene.glyphs.filter(
-        (g) => g.semanticId === atom.semanticId,
-      ))
-        distance = Math.min(
-          distance,
-          distanceToPolygon(
-            point,
-            rectPoints(glyph.mask).map((p) => transformPoint(p, transform)),
-          ),
-        );
-      return { atom, distance };
-    })
-    .sort((a, b) => a.distance - b.distance);
-  if (atomScores[0] && atomScores[0].distance <= tolerance)
-    return createMolecularScenePick(scene, "atom", atomScores[0].atom);
+  const maskDistances = new Map<string, number>();
+  for (const glyph of scene.glyphs) {
+    const distance = distanceToPolygon(
+      point,
+      rectPoints(glyph.mask).map((p) => transformPoint(p, transform)),
+    );
+    maskDistances.set(
+      glyph.semanticId,
+      Math.min(maskDistances.get(glyph.semanticId) ?? Infinity, distance),
+    );
+  }
+  let nearestAtom: SceneAtom | undefined;
+  let atomDistance = Infinity;
+  for (const atom of scene.atoms) {
+    const position = transformPoint(atom.position, transform);
+    const distance = Math.min(
+      Math.hypot(position.x - point.x, position.y - point.y),
+      maskDistances.get(atom.semanticId) ?? Infinity,
+    );
+    // Equal distances keep the first depicted atom.
+    if (distance < atomDistance) {
+      nearestAtom = atom;
+      atomDistance = distance;
+    }
+  }
+  if (nearestAtom && atomDistance <= tolerance)
+    return createMolecularScenePick(scene, "atom", nearestAtom);
   let best: { bond: SceneBond; distance: number } | null = null;
   // Largest singular value: exact painted round-stroke radius for the view's
   // uniform camera, conservative under an externally supplied shear/stretch.
