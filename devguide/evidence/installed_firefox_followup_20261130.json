@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Exploratory Firefox receiving of the same locally installed private development archive.",
+  "originalReceipt": "installed_linux_hosts_20261130.json",
+  "firefox": {
+    "version": "144.0.2",
+    "playwright": "1.57.0",
+    "executableSha256": "f7d1b08a0adf3ffb0a4a389af0fc1d63e5f1f98d347b7f58cebeaf0e8600ab0f"
+  },
+  "tasksMax": 128,
+  "startup": {
+    "limits": {
+      "pageReached": false,
+      "peakTasks": 128,
+      "taskLimitEventsAfterShutdown": 3,
+      "rawLogSha256": "1af782e17502fd6759a26494181cfb48aab5115cde3014a8df00e8d3d2f1c278"
+    },
+    "persistent": {
+      "pageReached": false,
+      "peakTasks": 128,
+      "taskLimitEventsAfterShutdown": 2,
+      "rawLogSha256": "882e1db9c1eac014167265aba2e10b1d06e7e0ff48671712e2758c971a65c789"
+    },
+    "no-background-processes": {
+      "pageReached": false,
+      "peakTasks": 128,
+      "taskLimitEventsAfterShutdown": 1,
+      "rawLogSha256": "8270066013c936fb784e368f2a55c9a34c995803c4bf1be8c17ef5788c0059ec"
+    },
+    "visible-cpus": {
+      "pageReached": true,
+      "peakTasks": 128,
+      "taskLimitEventsAfterShutdown": 5,
+      "rawLogSha256": "98a67c562fa1c0b52bd81b82cc6c3f0dcb5b0ee9125e525b9efb7fc4ddf0819e"
+    }
+  },
+  "installedProfileAttempts": [
+    {
+      "profile": "bts",
+      "display": "headless",
+      "additionalSingleOriginProfile": false,
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "taskPeak": 128,
+      "taskLimitEvents": 2,
+      "state": "ended at first navigation",
+      "receiptSha256": "538bbb821f876a2fe275fae532701288ce797622430d8a581fdbaa709361c769"
+    },
+    {
+      "profile": "linked",
+      "display": "Xvfb",
+      "additionalSingleOriginProfile": false,
+      "manifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+      "taskPeak": 128,
+      "taskLimitEvents": 3,
+      "state": "ended at first navigation",
+      "receiptSha256": "1afb86a70fb3de3377db0cfc9e586fdb13016145a9efa53d712f9e1f218a5119"
+    },
+    {
+      "profile": "bts",
+      "display": "headless",
+      "additionalSingleOriginProfile": true,
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "taskPeak": 128,
+      "taskLimitEvents": 2,
+      "state": "ended at first navigation",
+      "receiptSha256": "538bbb821f876a2fe275fae532701288ce797622430d8a581fdbaa709361c769"
+    },
+    {
+      "profile": "linked",
+      "display": "Xvfb",
+      "additionalSingleOriginProfile": true,
+      "manifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+      "taskPeak": 128,
+      "taskLimitEvents": 4,
+      "state": "ended at first navigation",
+      "receiptSha256": "1afb86a70fb3de3377db0cfc9e586fdb13016145a9efa53d712f9e1f218a5119"
+    }
+  ],
+  "disposition": "A reduced one-CPU profile can reach a minimal document. Both installed visual profiles still stop at quota during navigation before application checks."
+}

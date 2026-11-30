@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Reference workspace actual native files in Chromium and the published Sabueso Qt development window.",
+  "baseRevision": "9f6872b68ff19ed264ee912ba367dc1b09ba281e",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+  "sourceSha256": {
+    "src/workspace.ts": "19506b370c6269dbcec383ac4ae23027ffbb79e9340ae5ed51d7c87674aab6e9",
+    "devtools/receive-workspace.mjs": "55179f13476af660814e5fbb4b8aa4e23d105ef169e8e54aed1940ef2d2c1ac6"
+  },
+  "baselineStage": {
+    "manifestSha256": "446ce55139a3d5cafb0d2106a5ace45d6efb8d95f56bb4e5a0797979678c3a9c",
+    "workspaceModuleSha256": "7be3439767c23bf5447b699d3dc911faee935460bc81ad501486ee4f7b8173d3",
+    "verifiedFiles": 90
+  },
+  "fixedStage": {
+    "manifestSha256": "2fda3ea6eb2561c611410dac20352a85f4185ce78471ef5ad0845928fb9aa08d",
+    "workspaceModuleSha256": "6f5a5924b6919c791c2c8e5af66a16e2e59acd81ff119f5a38e35149f8a92c83",
+    "verifiedFiles": 90
+  },
+  "commonSamplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+  "commonOutcomes": {
+    "baseline": {
+      "duringReplace": {
+        "first": "superseded",
+        "interrupted": "superseded",
+        "newest": "superseded",
+        "matchingPair": false,
+        "mounts": 2
+      },
+      "duringCancel": {
+        "first": "superseded",
+        "interrupted": null,
+        "newest": "superseded",
+        "matchingPair": false,
+        "mounts": 1
+      }
+    },
+    "fixed": {
+      "duringReplace": {
+        "first": "superseded",
+        "interrupted": "superseded",
+        "newest": "accepted",
+        "matchingPair": true,
+        "mounts": 1
+      },
+      "duringCancel": {
+        "first": "superseded",
+        "interrupted": null,
+        "newest": "accepted",
+        "matchingPair": true,
+        "mounts": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "phase": "baseline",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 30,
+      "receiptSha256": "995eff534d403acfcf553637721427e23421d05d86d83aa4624175a20d093a93"
+    },
+    {
+      "phase": "fixed",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 37,
+      "receiptSha256": "e4c6a57cbcd4499f1d8371d457b5115aa8b6764909eba890253f191e4dbfcd8b",
+      "ownerExportReadbackSha256": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+    },
+    {
+      "phase": "fixed",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 43,
+      "receiptSha256": "e095329c51df4aed3262e910fc5740b96588f0ac3b9615d8510996642be64734",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "ownerExportReadbackSha256": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+    }
+  ],
+  "remaining": "Installed Card/Deck lifecycle, connected-display measurements and accepted budgets remain open under P5.2."
+}

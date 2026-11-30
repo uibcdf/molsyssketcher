@@ -1084,6 +1084,46 @@ async function receive({ page, check, output, receipt }, send) {
       child.cleanup = cleanup;
       root().append(child);
     }
+    async function replaceFromStagedDisconnect(interrupt) {
+      let interrupted;
+      let newest;
+      const observer = new MutationObserver(() => {
+        const staged = host.querySelector(
+          "[data-molsyssketcher-workspace][hidden]",
+        );
+        if (!staged?.querySelector("[data-workspace-panel=interaction] > svg"))
+          return;
+        observer.disconnect();
+        const child = document.createElement("workspace-host-cleanup");
+        child.cleanup = () => {
+          newest = peer.replace(samples.ligand);
+        };
+        staged.append(child);
+        // Run after the prepared pane resolves but before the pair publishes.
+        queueMicrotask(() => {
+          interrupted = interrupt();
+        });
+      });
+      observer.observe(host, { subtree: true, childList: true });
+      try {
+        const first = await peer.replace(samples.historical);
+        const interruptedResult = await interrupted;
+        const newestResult = await newest;
+        return {
+          first: first.status,
+          interrupted: interruptedResult?.status ?? null,
+          newest: newestResult?.status ?? null,
+          matchingPair:
+            peer.views.molecular.state.accepted.document.id ===
+              samples.ligand.molecular.document.id &&
+            peer.views.interaction.state.accepted.document.id ===
+              samples.ligand.interaction.document.id,
+          mounts: host.childElementCount,
+        };
+      } finally {
+        observer.disconnect();
+      }
+    }
     try {
       await peer.replace(samples.interface);
       const original = JSON.stringify(peer.exportSnapshot());
@@ -1105,6 +1145,12 @@ async function receive({ page, check, output, receipt }, send) {
       const restored =
         JSON.stringify(peer.exportSnapshot()) === original && !peer.canUndo;
 
+      const duringReplace = await replaceFromStagedDisconnect(() =>
+        peer.replace(samples.interface),
+      );
+      const duringCancel = await replaceFromStagedDisconnect(() =>
+        peer.cancel(),
+      );
       const old = peer.views;
       let closing;
       onDisconnect(() => {
@@ -1119,6 +1165,8 @@ async function receive({ page, check, output, receipt }, send) {
         undone,
         restored,
         preservesHostFocus,
+        duringReplace,
+        duringCancel,
         closed: closed.status,
         currentRetired: closing !== old && peer.views === closing,
         bothPairsDisposed: [old, peer.views].every(
@@ -1149,6 +1197,19 @@ async function receive({ page, check, output, receipt }, send) {
     "workspace_publication_respects_focus_moved_by_host_disconnect",
     publication.preservesHostFocus,
   );
+  for (const [operation, reading] of [
+    ["replace", publication.duringReplace],
+    ["cancel", publication.duringCancel],
+  ])
+    check(
+      `staged_disconnect_during_${operation}_receives_the_newest_opening`,
+      reading.first === "superseded" &&
+        reading.interrupted ===
+          (operation === "replace" ? "superseded" : null) &&
+        reading.newest === "accepted" &&
+        reading.matchingPair &&
+        reading.mounts === 1,
+    );
   check(
     "host_disconnect_disposes_both_pairs_and_leaves_no_workspace_mount",
     publication.closed === "disposed" &&

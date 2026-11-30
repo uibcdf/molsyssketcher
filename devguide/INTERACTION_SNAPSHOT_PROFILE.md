@@ -89,6 +89,23 @@ supersession, refusal and exact reopening.
 [Executed receipt](evidence/workspace_publication_callbacks_20261130.json) ·
 [Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
 
+### Reentrant opening during staged teardown
+
+An opening or cancellation can retire a hidden pair after both panes have
+prepared, before the workspace publishes them. The retired pair is detached
+from the workspace's candidate slot, and the controller records the current
+intent before removing its DOM. A disconnect callback that requests another
+opening can therefore supersede the operation that retired the pair.
+
+The Chromium baseline lost that newer opening during both replacement and
+cancellation. The replacement also left a second mount. The corrected
+Chromium and Sabueso Qt receivers adopt the exact latest pair in both cases
+and retain a single mount. The ordinary file intake, native downloads,
+successful publication callbacks and independently operable views receive
+the same run.
+[Executed receipt](evidence/workspace_staged_teardown_20261130.json) ·
+[Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
+
 ### Native file downloads from relocated resources
 
 Set `MOLSYSSKETCHER_INSTALLED_PREFIX` when staging the site from a verified

@@ -163,19 +163,21 @@ export class SketcherWorkspace {
     remember: boolean,
   ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
     const intent = ++this.#intent;
-    this.#discardCandidate();
-    const result = await this.#controller.replace(input);
+    // Publish the newer request before removing DOM that can reenter the host.
+    const retired = this.#takeCandidate();
+    const pending = this.#controller.replace(input);
+    retired?.dispose();
+    const result = await pending;
     if (intent !== this.#intent || this.#disposed)
       return Object.freeze({
         status: this.#disposed ? "disposed" : "superseded",
         requestId: result.requestId,
       });
     if (result.status !== "accepted") {
-      this.#discardCandidate();
+      this.#takeCandidate()?.dispose();
       return result;
     }
-    const candidate = this.#candidate!;
-    this.#candidate = null;
+    const candidate = this.#takeCandidate()!;
     const previous = this.#current;
     if (
       !this.#container.isConnected ||
@@ -229,8 +231,9 @@ export class SketcherWorkspace {
   cancel(): void {
     if (this.#disposed) return;
     ++this.#intent;
-    this.#discardCandidate();
+    const retired = this.#takeCandidate();
     this.#controller.retire();
+    retired?.dispose();
   }
 
   exportSnapshot(): SketcherWorkspaceSnapshot {
@@ -257,7 +260,7 @@ export class SketcherWorkspace {
     if (this.#disposed) return;
     this.#disposed = true;
     this.#controller.dispose();
-    this.#discardCandidate();
+    this.#takeCandidate()?.dispose();
     this.#current.dispose();
     this.#previous = null;
   }
@@ -267,9 +270,10 @@ export class SketcherWorkspace {
       throw new SketcherError("disposed", "The workspace has been disposed.");
   }
 
-  #discardCandidate(): void {
-    this.#candidate?.dispose();
+  #takeCandidate(): MountedViews | null {
+    const candidate = this.#candidate;
     this.#candidate = null;
+    return candidate;
   }
 
   #mount(requestId: number, staged: boolean): MountedViews {

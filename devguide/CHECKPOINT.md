@@ -43,6 +43,11 @@ callback disposes both pairs. Installed explorer lifecycle and
 connected-display budgets remain under P5.2.
 [Workspace publication](INTERACTION_SNAPSHOT_PROFILE.md#host-teardown-during-publication)
 
+A host disconnect callback can now request a new opening when replacement
+or cancellation retires a prepared hidden pair. Chromium and Sabueso Qt
+verify that the callback's opening wins and leaves one workspace mount.
+[Staged workspace teardown](INTERACTION_SNAPSHOT_PROFILE.md#reentrant-opening-during-staged-teardown)
+
 Chromium and Sabueso Qt now pick the mapped fragment atom through a rotated
 and sheared interaction viewport. The analytical water path and the deposited
 4G0C first-leg deuterium receive exact pointer picks. The native 4G0C
@@ -84,7 +89,7 @@ the paired run. The retaining references and installed lifetime remain P5.2 work
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
-| Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
+| Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. Firefox reaches a minimal page but stops at the task cap when navigating to either installed site. [Installed-host receiving](LINKED_VIEW_PROFILE.md#fresh-installation-in-the-current-linux-hosts) [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
 queue on 2026-11-28. That turn never started. Scoped implementation and

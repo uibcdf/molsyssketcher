@@ -219,9 +219,12 @@ The exploratory Firefox run used Playwright's 144.0.2 build for Ubuntu 24.04
 on Ubuntu 26.04. Firefox exited during page creation in the 128-task service.
 Both headless diagnostics recorded task rejections. A separate virtual-display
 launch with fewer auxiliary processes still reached the same limit and logged
-a failed fork. Firefox compatibility remains open. P5.3 also retains its
-exact public-candidate requirement.
+a failed fork. A follow-up with a single visible CPU and fewer auxiliary
+processes reached a minimal document. BTS and linked 1BRS still reached
+128 tasks during the first navigation, before any application checks.
+Firefox compatibility and exact public-candidate receiving remain open.
 [Installed Linux receipt](evidence/installed_linux_hosts_20261130.json) ·
+[Firefox follow-up](evidence/installed_firefox_followup_20261130.json) ·
 [Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
 ## Card/Deck owner review
