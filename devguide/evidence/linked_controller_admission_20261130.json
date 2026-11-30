@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issuingRepository": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "receivingRepository": "https://git.uibcdf.org/MolI/sabueso/issues/149",
+  "overlay": {
+    "sourceRevision": "d8e4d8c2a2f3168ccb39cdc7c356330f201872be",
+    "originalManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "updatedManifestSha256": "506ed7ce0b7f603e9ae4e10f02d3ffa4ba809efd588019f1838d2a8c217c88b9",
+    "overlaySha256": "a3cdd24c70f2af10071a4f433cf4f3dd11f3d50530dd686b8b09521930a9ffed",
+    "overlayBytes": 8223,
+    "members": {
+      "linked.mjs": "ad03ea4eccdd93a7e951f61aa2df24b00f55cc1647f4c398627de2f66e9eae17",
+      "structure.mjs": "ef427be586220f35dbba48b9843d7d1b0935d28eda3a665bce816a2b2b38dcf3",
+      "handoff-manifest.json": "506ed7ce0b7f603e9ae4e10f02d3ffa4ba809efd588019f1838d2a8c217c88b9",
+      "sabueso-link.json": "91d4c0d554f31af1df8417581a1a97913e41244c47b7c3b24a353888181c8a53",
+      "SHA256SUMS": "1351ba764a9e3ad2c5808b8cb6816b7034bde843330ed7c58c2bd4ec6f71cfa4"
+    },
+    "changedStagePaths": [
+      "linked.mjs",
+      "structure.mjs",
+      "handoff-manifest.json",
+      "sabueso-link.json"
+    ],
+    "verifiedManifestFiles": 67
+  },
+  "retainedInputs": {
+    "originalCondaSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "originalDeckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "originalInstalledEsmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "viewerRuntimeSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "linkedModelSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd"
+  },
+  "binding": {
+    "handoffSha256": "506ed7ce0b7f603e9ae4e10f02d3ffa4ba809efd588019f1838d2a8c217c88b9",
+    "preparedSourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "cardRef": "sabueso:protein:uniprot:P00648@sha256:077f917d025281bd3c67440fb26c4392264e15006af0d60938b7855aafb6b6b1",
+    "deckOccurrence": "DM_80c06b317b051a5e32cbb1348c95531a084a8152fdef7f2a696f1f95dac71bfd",
+    "sourceAssertionId": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee",
+    "sourceAssertionSha256": "b142606b5e20c1f0f0c0e1b5df4d063a61575eec4d26b5068e304677af59370a"
+  },
+  "developmentHostRuns": {
+    "chromium": {
+      "selector": "devtools/receive-linked-browser.mjs",
+      "runtime": "158.0.8127.36",
+      "checks": 16,
+      "exitCode": 0,
+      "elapsedSeconds": 36.571,
+      "peakMemoryMiB": 614.4,
+      "receiptSha256": "ec2d7213224b5d037f6c76b67e80e1782a30159c38fbfdefce234ec68af56172",
+      "closedWhileReloading": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "parentReleasedViewer": true,
+        "frameReleasedReady": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      }
+    },
+    "qt": {
+      "selector": "devtools/receive-linked-qt.mjs",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "checks": 22,
+      "exitCode": 0,
+      "elapsedSeconds": 21.305,
+      "peakMemoryMiB": 825.9,
+      "receiptSha256": "60c3ee8928e3681725ec03a80c6cf856955550e5c68b2c98df20db2053269ce2",
+      "closedWhileReloading": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "parentReleasedViewer": true,
+        "frameReleasedReady": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      }
+    }
+  },
+  "installedPublishedLoaderControl": {
+    "publishedRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "noneditableInstalledModuleSha256": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+    "acceptedOriginalManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "acceptedOriginalServedFiles": 34,
+    "refusedUpdateManifestSha256": "506ed7ce0b7f603e9ae4e10f02d3ffa4ba809efd588019f1838d2a8c217c88b9",
+    "refusal": "Choose the verified MolSysSketcher 1BRS handoff. Check the documented values of this argument."
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 55,
+    "concurrency": 1
+  },
+  "remaining": "The original published admission rejects the new digest. The strict Card/Deck run on a supported installation with the updated admission remains pending."
+}

@@ -1548,6 +1548,34 @@ The legacy runs pass in both complete and prepared reading, including
 retention of the independent dock in the prepared run. The ordinary close
 control also passes. [Native close regression receipt](evidence/installed_linked_native_close_control_20261130.json)
 
+#### Current 1BRS overlay for Sabueso admission
+
+Use the [current overlay](evidence/linked_controller_admission_20261130.zip)
+for a new Sabueso admission. It supersedes the earlier teardown-only overlay
+for this purpose. It applies the two linked example scripts from `d8e4d8c`
+to a separate copy of the original 67-file site with manifest SHA-256
+`ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53`.
+The updated manifest has SHA-256
+`506ed7ce0b7f603e9ae4e10f02d3ffa4ba809efd588019f1838d2a8c217c88b9`.
+The ZIP has SHA-256
+`a3cdd24c70f2af10071a4f433cf4f3dd11f3d50530dd686b8b09521930a9ffed`.
+Verify the ZIP before extracting, and verify `SHA256SUMS` and all 67 manifest
+members in the resulting site. The binding changes only its manifest
+digest. The model and its 22 replay messages, viewer, installed ESM and
+original Card, Deck and source assertion identities remain exact.
+
+Chromium and the Sabueso Qt development window run the full linked receiver
+against this exact site. It checks the live mapping, closure during a held
+reload, controller disposal and release of both frame references.
+The previously installed noneditable Sabueso wheel's loader matches
+published `7be8e899` byte for byte. Its direct loader accepts the original
+manifest and refuses this update. Following owner admission, run
+`MOLSYSSKETCHER_LINKED_CLOSE=held-reload` against the installed Card/Deck
+with the overlay's `sabueso-link.json`, in both complete and prepared
+reading. The independent dock is part of the prepared control.
+[Admission receipt](evidence/linked_controller_admission_20261130.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 #### Isolated 1BRS surfaces in Qt
 
 Stage the recovered, manifest-verified 1BRS profile with

@@ -101,6 +101,13 @@ preserving the Card. Owner admission and renewed installed testing remain
 P5.2 work.
 [Installed teardown handoff](TESTS_AND_VALIDATION.md#updated-teardown-handoff-for-installed-receiving)
 
+The current Sabueso admission overlay combines both linked close fixes on
+the originally admitted 1BRS site. It keeps the source, Card and Deck
+binding exact. Chromium and Sabueso Qt receive that exact overlay.
+The published Sabueso loader still admits the original digest and refuses
+the updated digest. The strict installed Card/Deck run awaits admission.
+[Current admission overlay](TESTS_AND_VALIDATION.md#current-1brs-overlay-for-sabueso-admission)
+
 The installed Card/Deck receiver can now hold `clear_all` across the native
 Close action and compare the commands after teardown. The strict run
 detects the late command in the currently admitted handoff. The legacy
