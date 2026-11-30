@@ -159,6 +159,12 @@ replays the original 192 captures and reproduces its five cells within
 the proposed limits and three exceedances at the timestamp endpoint.
 [Timing endpoint replay](TESTS_AND_VALIDATION.md#assess-a-budget-at-its-recorded-endpoint)
 
+Chromium and Qt timing receipts now identify the exact file summarized.
+Both fresh 1BRS receivers pass with their own timings. The summary
+refuses both swapped files and reproduces all eight historical budget
+outcomes in its legacy reading mode.
+[Timing receipt verification](TESTS_AND_VALIDATION.md#match-timing-files-to-host-receipts)
+
 The stable four-child route queue lowers isolated full routing CPU in
 both 48-role controls. Thirteen scenes preserve exact paths and route
 diagnostics, including native 1BRS and the scattered fallback. The

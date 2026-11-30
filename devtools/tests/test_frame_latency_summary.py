@@ -2,6 +2,7 @@
 
 import json
 from base64 import b64encode
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from runpy import run_path
@@ -23,6 +24,7 @@ def write_session(
     role="donor",
     compositing="default",
     delivery=None,
+    bound=False,
 ):
     path.mkdir()
     receipt = {
@@ -68,8 +70,11 @@ def write_session(
             frameTimestampToListenerMs=delivery,
             listenerToDecodedMs=3,
         )
+    raw = json.dumps(measurement).encode("utf-8")
+    if bound:
+        receipt["frameLatencySha256"] = sha256(raw).hexdigest()
     (path / "receipt.json").write_text(json.dumps(receipt))
-    (path / "frame-latency.json").write_text(json.dumps(measurement))
+    (path / "frame-latency.json").write_bytes(raw)
     return path
 
 
@@ -82,6 +87,22 @@ def test_matching_runs_report_target_and_screen(tmp_path):
     assert cell["inputToFrameMs"]["p95"] == 12
     assert cell["target"]["role"] == "donor"
     assert summary["runtime"]["desktopContext"]["screenCssPixels"]["width"] == 1440
+
+
+def test_host_receipts_identify_exact_timing_files(tmp_path):
+    first = write_session(tmp_path / "first", 10, bound=True)
+    second = write_session(tmp_path / "second", 11, bound=True)
+    legacy = write_session(tmp_path / "legacy", 12)
+    summary = summarize([first, second], 100, require_bound_receipts=True)
+    assert all(session["frameReceiptBound"] for session in summary["workloads"][0]["sessions"])
+    summary = summarize([legacy], 100)
+    assert not summary["workloads"][0]["sessions"][0]["frameReceiptBound"]
+    with pytest.raises(ValueError, match="does not identify its timing file"):
+        summarize([first, legacy], 100, require_bound_receipts=True)
+
+    (first / "frame-latency.json").write_bytes((second / "frame-latency.json").read_bytes())
+    with pytest.raises(ValueError, match="Timing file digest differs"):
+        summarize([first], 100)
 
 
 def test_capture_timestamp_receipt_and_decode_have_separate_percentiles(tmp_path):

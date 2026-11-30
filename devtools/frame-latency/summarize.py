@@ -41,9 +41,15 @@ def statistics(values):
     }
 
 
-def receive(directory):
+def receive(directory, *, require_bound_receipts=False):
     receipt = json.loads((directory / "receipt.json").read_bytes())
     raw = (directory / "frame-latency.json").read_bytes()
+    digest = sha256(raw).hexdigest()
+    bound = "frameLatencySha256" in receipt
+    if bound and receipt["frameLatencySha256"] != digest:
+        raise ValueError(f"Timing file digest differs from the host receipt in {directory}")
+    if require_bound_receipts and not bound:
+        raise ValueError(f"The host receipt does not identify its timing file in {directory}")
     measurement = json.loads(raw)
     if (
         receipt.get("state", "passed") != "passed"
@@ -73,15 +79,17 @@ def receive(directory):
         identity["timingBreakdown"] = True
     if "resources" in measurement:
         identity["frameResourceLimits"] = measurement["resources"]["limits"]
-    return identity, measurement, sha256(raw).hexdigest()
+    return identity, measurement, digest, bound
 
 
-def summarize(directories, spike_ms, *, p95_budget=None):
+def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=False):
     identity = None
     groups = {}
     digests = set()
     for directory in directories:
-        current, measurement, digest = receive(directory)
+        current, measurement, digest, bound = receive(
+            directory, require_bound_receipts=require_bound_receipts
+        )
         if identity is not None and current != identity:
             mismatches = ", ".join(
                 field
@@ -168,6 +176,7 @@ def summarize(directories, spike_ms, *, p95_budget=None):
                 {
                     "name": directory.name,
                     "frameReceiptSha256": digest,
+                    "frameReceiptBound": bound,
                     "warmups": measurement["warmups"],
                     "medianFrameMs": round(median(frames), 4),
                     "maxFrameMs": round(max(frames), 4),
@@ -283,6 +292,11 @@ def main():
     parser.add_argument("directories", nargs="+", type=Path)
     parser.add_argument("--spike-ms", type=float, default=100)
     parser.add_argument(
+        "--require-bound-receipts",
+        action="store_true",
+        help="Require every host receipt to identify its exact timing file",
+    )
+    parser.add_argument(
         "--p95-budget",
         nargs=4,
         metavar=("SCENARIO", "OPERATION", "ENDPOINT", "MS"),
@@ -303,7 +317,12 @@ def main():
             parser.error("supply a positive finite p95 budget")
         budget = (scenario, operation, endpoint, limit)
     try:
-        result = summarize(directories, args.spike_ms, p95_budget=budget)
+        result = summarize(
+            directories,
+            args.spike_ms,
+            p95_budget=budget,
+            require_bound_receipts=args.require_bound_receipts,
+        )
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, allow_nan=False))

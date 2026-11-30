@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "4441bfad63366b8cca95384ef1c93896883f25b2",
+  "sourceSha256": {
+    "devtools/receive-frame-latency.mjs": "263acf327f1f411081f1573f75fc41adba588ed7828c649c7e61cc950c5cb5f8",
+    "devtools/frame-latency/summarize.py": "9a45c419a2bd7d43174440f023971dcad7c19c8cd9870bad3491381823ec3a55",
+    "devtools/tests/test_frame_latency_summary.py": "914c9cb41d20c2bc5757d47e2dfb577a128fbc99baacd52b5a9afa21efbb5158"
+  },
+  "baselineMismatchedReceipts": {
+    "exitCode": 0,
+    "misattributedBrowser": "158.0.8127.36",
+    "samplesFromQt": 6,
+    "hostAndTimingSha256": {
+      "chromiumReceipt": "933a6102ea4e4884b3748fc08ac8079791ed82de980a265386dc078627a4ccb2",
+      "qtTiming": "66c7f58fa3b2fe7b32fb5e0c293843441da2a4003c4f93024aedb8ea66f3a32c"
+    }
+  },
+  "stagedManifestSha256": "fe6593520262cbceb2922cb36a8d37c1069fcb483297d4190882ee66487181ea",
+  "verifiedStagedFiles": 90,
+  "boundReceiving": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "exitCode": 0,
+      "checks": 1,
+      "hostReceiptSha256": "dbfbe273eac4e27bcae2af7eb48095915f42363df8514872ca0cb4dfd3964b47",
+      "timingFileSha256": "3a3f00a4648a279c628d3dd862844d7d5611319ae50875d1c3dc149e2efdf116",
+      "sampleCount": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "summaryExitCode": 0,
+      "elapsedSeconds": 9.16,
+      "peakMemoryMiB": 278.5
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "exitCode": 0,
+      "checks": 7,
+      "hostReceiptSha256": "bab1d31fb62cccacdf8597d848e98f4d0fc596f7fe8db456128482345146cf01",
+      "timingFileSha256": "bc2faeb9c019db0f852e72f32bb37142c0224b5b98e96cb7a1f421963e34cecb",
+      "sampleCount": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "summaryExitCode": 0,
+      "elapsedSeconds": 10.55,
+      "peakMemoryMiB": 369.9
+    }
+  },
+  "refusals": {
+    "chromiumReceiptWithQtFrames": {
+      "defaultExitCode": 2,
+      "requiredBindingExitCode": 2
+    },
+    "qtReceiptWithChromiumFrames": {
+      "defaultExitCode": 2,
+      "requiredBindingExitCode": 2
+    },
+    "missingBindingWithStrictSelector": {
+      "exitCode": 2
+    }
+  },
+  "historicalBudgetReplay": [
+    {
+      "workload": "chromium-bts-hover",
+      "sampleCount": 24,
+      "historicalWithinLimit": true,
+      "exitCode": 0,
+      "timingFileSha256": "9b14848944092db97f440825538055c4133fa36d898035b9c8ee0b79da9cd373",
+      "hostReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961"
+    },
+    {
+      "workload": "chromium-bts-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": false,
+      "exitCode": 1,
+      "timingFileSha256": "9b14848944092db97f440825538055c4133fa36d898035b9c8ee0b79da9cd373",
+      "hostReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961"
+    },
+    {
+      "workload": "chromium-sparse-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": true,
+      "exitCode": 0,
+      "timingFileSha256": "fc3ab8047fd02958cbf5abaf80e236171225796209634f272512b946056ed4a0",
+      "hostReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961"
+    },
+    {
+      "workload": "chromium-dense-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": false,
+      "exitCode": 1,
+      "timingFileSha256": "fb91da0a839aacef5f9ad9db833e1571a61ab371e95d9f7a3a827606dc8903d3",
+      "hostReceiptSha256": "d37e37d76b1e0c2c560e0e3d730dfdd794a8e7d2d278f25ee32ea88e51538a2f"
+    },
+    {
+      "workload": "qt-bts-hover",
+      "sampleCount": 24,
+      "historicalWithinLimit": true,
+      "exitCode": 0,
+      "timingFileSha256": "3db39622927d5bc065f7a5faba73473817b9fd7cd13867417849a9ff31f1751b",
+      "hostReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857"
+    },
+    {
+      "workload": "qt-bts-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": true,
+      "exitCode": 0,
+      "timingFileSha256": "3db39622927d5bc065f7a5faba73473817b9fd7cd13867417849a9ff31f1751b",
+      "hostReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857"
+    },
+    {
+      "workload": "qt-sparse-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": false,
+      "exitCode": 1,
+      "timingFileSha256": "93b65265f3e33cb8cd3da796f4cb3c7b194e4e42c801b9f3aa79d6e67b435caa",
+      "hostReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857"
+    },
+    {
+      "workload": "qt-dense-pointer-select",
+      "sampleCount": 24,
+      "historicalWithinLimit": true,
+      "exitCode": 0,
+      "timingFileSha256": "0b25b0fd7be12b72038691633f98f5ef47f821a0e1c9511704be8fccf615e19f",
+      "hostReceiptSha256": "6de1c599700f74376d357f1e7f269fe27542266576fae5ba74be4beddf5cd8e6"
+    }
+  ],
+  "historicalSampleCount": 192,
+  "pythonSummaryChecks": 11,
+  "captureLimits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 40,
+    "concurrency": 1
+  },
+  "scope": "Host receipt and timing-file identity in current Chromium and Qt development receivers. Previously recorded results remain readable. These four fresh captures verify the receiver. Physical-display measurement and numerical budget acceptance remain open."
+}

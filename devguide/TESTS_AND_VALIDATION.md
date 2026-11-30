@@ -2365,6 +2365,22 @@ receiving remain open.
 [Replay receipt](evidence/frame_budget_endpoints_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Match timing files to host receipts
+
+The current Chromium and Qt receivers record the SHA-256 of
+`frame-latency.json` in `receipt.json`. The summarizer verifies the exact
+bytes before evaluating timings. In the previous implementation, a Chromium
+receipt could be paired with six Qt captures from the same staged 1BRS site
+and report them under Chromium. The current receiver passes two matched
+captures per host and the summarizer refuses both swapped combinations.
+
+Use `--require-bound-receipts` to require this evidence for a new
+comparison. Historical receipts can still be analyzed in the default mode.
+The summary labels each session with whether the host identified its timing
+file. Replaying the original 192 captures in that mode gives the same
+eight budget outcomes and p95 values.
+[Timing receipt verification](evidence/frame_receipt_binding_20261130.json)
+
 Current Chromium receipts record `passed` or `failed` in `receipt.json`.
 An interrupted capture retains any completed checks and its error. A failed
 CDP detach preserves the capture error when both fail. The selector
@@ -2801,14 +2817,16 @@ for launch in rail-1 column-1 column-2 rail-2; do
 done
 for host in chromium qt; do
   for layout in rail column; do
-    python devtools/frame-latency/summarize.py "$desktop_work"/"$host-$layout-"[12] \
+    python devtools/frame-latency/summarize.py --require-bound-receipts \
+      "$desktop_work"/"$host-$layout-"[12] \
       > "$desktop_work/$host-$layout.json"
   done
 done
 ```
 
-The summary rejects batches that mix desktop screen contexts or selection
-lifetimes. The [virtual control](evidence/desktop_timing_context_20261130.json)
+The summary checks the exact timing file for each host receipt and rejects
+batches that mix desktop screen contexts or selection lifetimes.
+The [virtual control](evidence/desktop_timing_context_20261130.json)
 checks that comparison in both engines with the same staged 1BRS site and
 donor at two X11 resolutions. Chromium's fixed emulated viewport previously
 reported the same screen dimensions on both displays. The new receipt

@@ -184,6 +184,7 @@ async function receiveFrames({
   listen,
   output,
   check,
+  receipt,
   plan,
   trace,
 }) {
@@ -494,8 +495,7 @@ async function receiveFrames({
       "trusted_input_and_changed_svg_pixels",
       workloads.length === selectedOperations.length * selectedScenarios.length,
     );
-    writeFileSync(
-      join(output, "frame-latency.json"),
+    const measurement =
       JSON.stringify(
         {
           schemaVersion: 1,
@@ -517,9 +517,13 @@ async function receiveFrames({
         },
         null,
         2,
-      ) + "\n",
-      { flag: "wx" },
-    );
+      ) + "\n";
+    writeFileSync(join(output, "frame-latency.json"), measurement, {
+      flag: "wx",
+    });
+    receipt.frameLatencySha256 = createHash("sha256")
+      .update(measurement)
+      .digest("hex");
   } finally {
     unsubscribe();
     try {
