@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "fe0d08f72f8fd1e0d8fdada370c86adcc2b190e9",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Isolated prepared 1BRS lifecycle with exact model message replay and per-cycle selection on published MolSysViewer. The loopback comparison uses fresh frames, the same frames with a fresh controller, or one retained controller. The product host lifecycle is outside this comparison.",
+  "originalManifestSha256": "fbd87a4c49ddc0a5c91603a495b08962891ecd43995aca402bd86df13e3f6030",
+  "stagedManifestSha256": "04d73aa150a441aae992d1b662e692f20c4dae449e6db5861aac74a37bf35730",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "viewerSha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494",
+  "linkedInputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "receivingSourceSha256": {
+    "devtools/receive-linked-isolation.mjs": "71a6b3f0d0f5c10479d22fc28984255fee796dd2c5bc8903f96c75cbd55c402a",
+    "devtools/linked-isolation/isolated.mjs": "3c9093b5199f74f7644b92db837dfbe644aa0aec9a69edc4457d67da1d2af3a4",
+    "devtools/linked-isolation/retained-viewer.mjs": "5747e86ec5be1b5fe2db8facd1e738acf676012c4ed1d29b2ee48a48cf6f48b3",
+    "devtools/frame-latency/lifecycle.mjs": "f621a30e76b014e3fec1ca275ef55e06436e27f26600a12f82f641aa74103957"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 140,
+    "lpNumThreads": 1,
+    "settleMs": 250
+  },
+  "runs": [
+    {
+      "session": "qt-fresh-a",
+      "host": "qt",
+      "mode": "viewer",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "481382586e7703f74188addd77063827cfbc53871465b5fb7bf8e2486af7df10",
+      "measurementSha256": "bf39c23ad6a1413bb12ee2e1369a2cc5ed99bccedfa74c0238ed1b383b95601a",
+      "openToReadyMs": [
+        3504.339,
+        3000.442,
+        3301.456,
+        2918.276,
+        2998.077,
+        2986.334
+      ],
+      "closeToRetiredMs": [
+        266.397,
+        221.156,
+        213.5,
+        222.304,
+        270.167,
+        177.517
+      ],
+      "openMedianMs": 2999.26,
+      "closeMedianMs": 221.73,
+      "combinedMedianMs": 3244.921,
+      "unitAnonymousGrowthMiB": 91.426,
+      "rendererAnonymousRssGrowthMiB": 57.332,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0,
+          "jsHeapBytes": 807136,
+          "unitAnonymousBytes": 643362816,
+          "rendererAnonymousRssBytes": 87085056,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 895037440,
+          "peakTasks": 78
+        },
+        {
+          "completedCycles": 6,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0,
+          "jsHeapBytes": 811756,
+          "unitAnonymousBytes": 739229696,
+          "rendererAnonymousRssBytes": 147202048,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 985137152,
+          "peakTasks": 78
+        }
+      ]
+    },
+    {
+      "session": "qt-document-a",
+      "host": "qt",
+      "mode": "viewer-reuse-document",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "ab1a2f119ff0e643ad0f429f48dfe8bafb79afe8122da125e2ca83067a9bd229",
+      "measurementSha256": "2b42d2bd4f7096869ee67e54094f6222d6a634a88e7cae47ee121046d49b3bd1",
+      "retainedViewer": {
+        "controllerCreations": 8,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        2382.507,
+        2171.095,
+        2731.835,
+        2102.323,
+        2166.037,
+        2274.351
+      ],
+      "closeToRetiredMs": [
+        216.024,
+        182.901,
+        137.688,
+        167.24,
+        171.86,
+        180.803
+      ],
+      "openMedianMs": 2222.723,
+      "closeMedianMs": 176.331,
+      "combinedMedianMs": 2404.575,
+      "unitAnonymousGrowthMiB": 44.309,
+      "rendererAnonymousRssGrowthMiB": 7.172,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2838,
+          "listeners": 614,
+          "jsHeapBytes": 29577548,
+          "unitAnonymousBytes": 660598784,
+          "rendererAnonymousRssBytes": 111673344,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 820588544,
+          "peakTasks": 78
+        },
+        {
+          "completedCycles": 6,
+          "documents": 3,
+          "nodes": 2844,
+          "listeners": 620,
+          "jsHeapBytes": 31698228,
+          "unitAnonymousBytes": 707059712,
+          "rendererAnonymousRssBytes": 119193600,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 906018816,
+          "peakTasks": 78
+        }
+      ]
+    },
+    {
+      "session": "qt-controller-a",
+      "host": "qt",
+      "mode": "viewer-reuse-controller",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "4564b503e8f884a1b5eb7074bdf0401f3deb42539c622065e702dc3d3f34e03a",
+      "measurementSha256": "a3f8b4fb5f465a7c0a5ee2a540dc981b7571fa52986f7fec8252098cb0ed9701",
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        588.712,
+        1417.357,
+        1497.864,
+        1390.973,
+        1431.946,
+        1772.386
+      ],
+      "closeToRetiredMs": [
+        253.033,
+        161.621,
+        162.839,
+        169.045,
+        171.213,
+        162.91
+      ],
+      "openMedianMs": 1424.652,
+      "closeMedianMs": 165.978,
+      "combinedMedianMs": 1591.068,
+      "unitAnonymousGrowthMiB": 9.953,
+      "rendererAnonymousRssGrowthMiB": 5.484,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 31718124,
+          "unitAnonymousBytes": 690106368,
+          "rendererAnonymousRssBytes": 115052544,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 834637824,
+          "peakTasks": 79
+        },
+        {
+          "completedCycles": 6,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 32978260,
+          "unitAnonymousBytes": 700542976,
+          "rendererAnonymousRssBytes": 120803328,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 942796800,
+          "peakTasks": 79
+        }
+      ]
+    },
+    {
+      "session": "qt-controller-b",
+      "host": "qt",
+      "mode": "viewer-reuse-controller",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "4564b503e8f884a1b5eb7074bdf0401f3deb42539c622065e702dc3d3f34e03a",
+      "measurementSha256": "0d23624a786d845b56f9001f6d7674d111b193f0fbdc8137b5714c045db21f42",
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        680.247,
+        1419.267,
+        1393.546,
+        1382.619,
+        1433.869,
+        1455.699
+      ],
+      "closeToRetiredMs": [
+        264.373,
+        161.905,
+        167.724,
+        160.218,
+        177.271,
+        173.922
+      ],
+      "openMedianMs": 1406.407,
+      "closeMedianMs": 170.823,
+      "combinedMedianMs": 1571.221,
+      "unitAnonymousGrowthMiB": 34.527,
+      "rendererAnonymousRssGrowthMiB": 5.188,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 31707720,
+          "unitAnonymousBytes": 649203712,
+          "rendererAnonymousRssBytes": 115310592,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 828059648,
+          "peakTasks": 79
+        },
+        {
+          "completedCycles": 6,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 32960496,
+          "unitAnonymousBytes": 685408256,
+          "rendererAnonymousRssBytes": 120750080,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 936054784,
+          "peakTasks": 79
+        }
+      ]
+    },
+    {
+      "session": "qt-document-b",
+      "host": "qt",
+      "mode": "viewer-reuse-document",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "ab1a2f119ff0e643ad0f429f48dfe8bafb79afe8122da125e2ca83067a9bd229",
+      "measurementSha256": "accd388060188d844392411c1f6d607d6ae3040654359408f06054647335d211",
+      "retainedViewer": {
+        "controllerCreations": 8,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        2410.619,
+        2287.332,
+        2826.783,
+        2235.44,
+        2502.665,
+        2209.602
+      ],
+      "closeToRetiredMs": [
+        183.283,
+        228.075,
+        148.828,
+        226.597,
+        150.769,
+        177.057
+      ],
+      "openMedianMs": 2348.975,
+      "closeMedianMs": 180.17,
+      "combinedMedianMs": 2554.654,
+      "unitAnonymousGrowthMiB": 44.379,
+      "rendererAnonymousRssGrowthMiB": 5.23,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2838,
+          "listeners": 614,
+          "jsHeapBytes": 29573152,
+          "unitAnonymousBytes": 655298560,
+          "rendererAnonymousRssBytes": 111263744,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 826908672,
+          "peakTasks": 78
+        },
+        {
+          "completedCycles": 6,
+          "documents": 3,
+          "nodes": 2844,
+          "listeners": 620,
+          "jsHeapBytes": 31626620,
+          "unitAnonymousBytes": 701833216,
+          "rendererAnonymousRssBytes": 116748288,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 872579072,
+          "peakTasks": 78
+        }
+      ]
+    },
+    {
+      "session": "qt-fresh-b",
+      "host": "qt",
+      "mode": "viewer",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "481382586e7703f74188addd77063827cfbc53871465b5fb7bf8e2486af7df10",
+      "measurementSha256": "1763d3b36a94e675030382bb36eb311ec206de6a349383ac9493fdf13c56cf8e",
+      "openToReadyMs": [
+        3765.684,
+        3188.208,
+        3046.579,
+        2809.664,
+        3058.663,
+        3066.642
+      ],
+      "closeToRetiredMs": [
+        266.026,
+        285.034,
+        169.916,
+        222.109,
+        260.282,
+        171.64
+      ],
+      "openMedianMs": 3062.652,
+      "closeMedianMs": 241.196,
+      "combinedMedianMs": 3278.613,
+      "unitAnonymousGrowthMiB": 54.02,
+      "rendererAnonymousRssGrowthMiB": 24.75,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0,
+          "jsHeapBytes": 807136,
+          "unitAnonymousBytes": 637550592,
+          "rendererAnonymousRssBytes": 87019520,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 888557568,
+          "peakTasks": 77
+        },
+        {
+          "completedCycles": 6,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0,
+          "jsHeapBytes": 811756,
+          "unitAnonymousBytes": 694194176,
+          "rendererAnonymousRssBytes": 112971776,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 957845504,
+          "peakTasks": 77
+        }
+      ]
+    },
+    {
+      "session": "chrome-fresh",
+      "host": "chromium",
+      "mode": "viewer",
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "3124a3ecdbb0a10e8ffc488bcf958f604d05d1097c6941ea0b09a0e8db19d707",
+      "measurementSha256": "594d17f0b1b77ad54d73a8474f60f15734107a040955764a1ccd06725ffb7d54",
+      "openToReadyMs": [
+        3059.643,
+        2752.096
+      ],
+      "closeToRetiredMs": [
+        3597.46,
+        4828.516
+      ],
+      "openMedianMs": 2905.869,
+      "closeMedianMs": 4212.988,
+      "combinedMedianMs": 7118.857,
+      "unitAnonymousGrowthMiB": 9.062,
+      "rendererAnonymousRssGrowthMiB": 14.656,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 13,
+          "jsHeapBytes": 1464852,
+          "unitAnonymousBytes": 375832576,
+          "rendererAnonymousRssBytes": 114561024,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 576471040,
+          "peakTasks": 128
+        },
+        {
+          "completedCycles": 2,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 13,
+          "jsHeapBytes": 1469044,
+          "unitAnonymousBytes": 385335296,
+          "rendererAnonymousRssBytes": 129929216,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 628879360,
+          "peakTasks": 128
+        }
+      ]
+    },
+    {
+      "session": "chrome-document",
+      "host": "chromium",
+      "mode": "viewer-reuse-document",
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "c56c1df684b439f403e7530e0a761b68266ebb0422bab558d10d4f58fb2ad11c",
+      "measurementSha256": "b647570e29c1147b94ce28900ba3b4f090c3f796d9a4c670278a4be836b57cd9",
+      "retainedViewer": {
+        "controllerCreations": 4,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        4098.056,
+        1351.193
+      ],
+      "closeToRetiredMs": [
+        3078.485,
+        1460.597
+      ],
+      "openMedianMs": 2724.624,
+      "closeMedianMs": 2269.541,
+      "combinedMedianMs": 4994.165,
+      "unitAnonymousGrowthMiB": 19.504,
+      "rendererAnonymousRssGrowthMiB": -0.277,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 5646,
+          "listeners": 1276,
+          "jsHeapBytes": 34333180,
+          "unitAnonymousBytes": 355663872,
+          "rendererAnonymousRssBytes": 158212096,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 485707776,
+          "peakTasks": 128
+        },
+        {
+          "completedCycles": 2,
+          "documents": 3,
+          "nodes": 2912,
+          "listeners": 669,
+          "jsHeapBytes": 32938664,
+          "unitAnonymousBytes": 376115200,
+          "rendererAnonymousRssBytes": 157921280,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 528666624,
+          "peakTasks": 128
+        }
+      ]
+    },
+    {
+      "session": "chrome-controller",
+      "host": "chromium",
+      "mode": "viewer-reuse-controller",
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "c56c1df684b439f403e7530e0a761b68266ebb0422bab558d10d4f58fb2ad11c",
+      "measurementSha256": "a45440d96b71bd11091bd8d1d63a986b195fff2a7713efbd5a1c82f076f161c7",
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        3299.767,
+        406.671
+      ],
+      "closeToRetiredMs": [
+        25.312,
+        193.285
+      ],
+      "openMedianMs": 1853.219,
+      "closeMedianMs": 109.299,
+      "combinedMedianMs": 1962.517,
+      "unitAnonymousGrowthMiB": 61.691,
+      "rendererAnonymousRssGrowthMiB": 10.316,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 3118,
+          "listeners": 794,
+          "jsHeapBytes": 32652748,
+          "unitAnonymousBytes": 382869504,
+          "rendererAnonymousRssBytes": 152551424,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 488996864,
+          "peakTasks": 128
+        },
+        {
+          "completedCycles": 2,
+          "documents": 3,
+          "nodes": 3266,
+          "listeners": 870,
+          "jsHeapBytes": 37454036,
+          "unitAnonymousBytes": 447557632,
+          "rendererAnonymousRssBytes": 163368960,
+          "rendererProcesses": 3,
+          "peakUnitMemoryBytes": 561262592,
+          "peakTasks": 128
+        }
+      ]
+    }
+  ],
+  "smoke": [
+    {
+      "session": "qt-smoke-controller",
+      "host": "qt",
+      "mode": "viewer-reuse-controller",
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "4564b503e8f884a1b5eb7074bdf0401f3deb42539c622065e702dc3d3f34e03a",
+      "measurementSha256": "4fc205a00fd5645502f94448bbc7539a6dbca5cbe23aec62e0ff8fdbcccf4afe",
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        710.594,
+        1600.415
+      ],
+      "closeToRetiredMs": [
+        265.393,
+        210.85
+      ],
+      "openMedianMs": 1155.504,
+      "closeMedianMs": 238.122,
+      "combinedMedianMs": 1393.626,
+      "unitAnonymousGrowthMiB": 2.57,
+      "rendererAnonymousRssGrowthMiB": 1.348,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 31636668,
+          "unitAnonymousBytes": 656027648,
+          "rendererAnonymousRssBytes": 115265536,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 834412544,
+          "peakTasks": 78
+        },
+        {
+          "completedCycles": 2,
+          "documents": 3,
+          "nodes": 2837,
+          "listeners": 648,
+          "jsHeapBytes": 32291520,
+          "unitAnonymousBytes": 658722816,
+          "rendererAnonymousRssBytes": 116678656,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 834412544,
+          "peakTasks": 78
+        }
+      ]
+    },
+    {
+      "session": "qt-smoke-document",
+      "host": "qt",
+      "mode": "viewer-reuse-document",
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "ab1a2f119ff0e643ad0f429f48dfe8bafb79afe8122da125e2ca83067a9bd229",
+      "measurementSha256": "4cc9da0f020be876b24cba48cc59d48b85d5ad746cb982c4398cee2795817c19",
+      "retainedViewer": {
+        "controllerCreations": 4,
+        "viewerResourceEntries": 1
+      },
+      "openToReadyMs": [
+        2454.273,
+        2341.428
+      ],
+      "closeToRetiredMs": [
+        179.279,
+        185.815
+      ],
+      "openMedianMs": 2397.85,
+      "closeMedianMs": 182.547,
+      "combinedMedianMs": 2580.397,
+      "unitAnonymousGrowthMiB": 24.316,
+      "rendererAnonymousRssGrowthMiB": 2.148,
+      "samples": [
+        {
+          "completedCycles": 0,
+          "documents": 3,
+          "nodes": 2838,
+          "listeners": 614,
+          "jsHeapBytes": 29577700,
+          "unitAnonymousBytes": 655360000,
+          "rendererAnonymousRssBytes": 111702016,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 814665728,
+          "peakTasks": 78
+        },
+        {
+          "completedCycles": 2,
+          "documents": 3,
+          "nodes": 2840,
+          "listeners": 616,
+          "jsHeapBytes": 30498144,
+          "unitAnonymousBytes": 680857600,
+          "rendererAnonymousRssBytes": 113954816,
+          "rendererProcesses": 1,
+          "peakUnitMemoryBytes": 824524800,
+          "peakTasks": 78
+        }
+      ]
+    }
+  ],
+  "measuredCycles": 42,
+  "rollup": [
+    {
+      "host": "chromium",
+      "mode": "viewer",
+      "combinedMedianMs": [
+        7118.857
+      ],
+      "unitAnonymousGrowthMiB": [
+        9.062
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        14.656
+      ]
+    },
+    {
+      "host": "chromium",
+      "mode": "viewer-reuse-controller",
+      "combinedMedianMs": [
+        1962.517
+      ],
+      "unitAnonymousGrowthMiB": [
+        61.691
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        10.316
+      ]
+    },
+    {
+      "host": "chromium",
+      "mode": "viewer-reuse-document",
+      "combinedMedianMs": [
+        4994.165
+      ],
+      "unitAnonymousGrowthMiB": [
+        19.504
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        -0.277
+      ]
+    },
+    {
+      "host": "qt",
+      "mode": "viewer",
+      "combinedMedianMs": [
+        3244.921,
+        3278.613
+      ],
+      "unitAnonymousGrowthMiB": [
+        91.426,
+        54.02
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        57.332,
+        24.75
+      ]
+    },
+    {
+      "host": "qt",
+      "mode": "viewer-reuse-controller",
+      "combinedMedianMs": [
+        1591.068,
+        1571.221
+      ],
+      "unitAnonymousGrowthMiB": [
+        9.953,
+        34.527
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        5.484,
+        5.188
+      ]
+    },
+    {
+      "host": "qt",
+      "mode": "viewer-reuse-document",
+      "combinedMedianMs": [
+        2404.575,
+        2554.654
+      ],
+      "unitAnonymousGrowthMiB": [
+        44.309,
+        44.379
+      ],
+      "rendererAnonymousRssGrowthMiB": [
+        7.172,
+        5.23
+      ]
+    }
+  ],
+  "diagramControl": {
+    "host": "chromium",
+    "measuredCycles": 2,
+    "receiptSha256": "3124a3ecdbb0a10e8ffc488bcf958f604d05d1097c6941ea0b09a0e8db19d707",
+    "measurementSha256": "583c221c1b9e3111cb62ffcd8690f165d64c58a0b7b03d22fc8eb80b6f6e43ff"
+  }
+}

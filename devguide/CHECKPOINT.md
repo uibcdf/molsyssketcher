@@ -399,6 +399,19 @@ warmup. Streaming that cached asset still grows unit anonymous memory by
 remaining memory diagnosis can focus on work after resource retrieval.
 [Viewer transport controls](TESTS_AND_VALIDATION.md#viewer-transport-compression-and-cache-reuse)
 
+The isolated 1BRS receiver now tests keeping the preview document or keeping
+both the document and the controller. A retained controller replays the
+original 48-atom model and restores frame 0 after clearing the prior model and
+selection. In two Qt launches, retaining the controller reduces median open
+plus close from 3.24–3.28 s in the fresh controls to 1.57–1.59 s. Unit
+anonymous growth is +9.95/+34.53 MiB over six cycles, compared with
++91.43/+54.02 MiB in the fresh controls. The retained modes start with a
+higher baseline. Chromium receives two cycles per mode. Reusing the controller
+in that host cuts the measured time but increases anonymous memory, nodes and
+listeners. The supported Card/Deck lifecycle, accepted product budgets and
+connected-display receiving remain P5.2 work.
+[Viewer document reuse](TESTS_AND_VALIDATION.md#retaining-the-1brs-viewer-document)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

@@ -2,7 +2,31 @@ const mode = new URL(location.href).searchParams.get("view");
 const data = await (await fetch("./linked.json")).json();
 
 const beforeController = ["viewer-fetch", "viewer-stream", "viewer-import"];
-if ([...beforeController, "viewer-empty", "viewer"].includes(mode)) {
+if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
+  const frame = document.querySelector("#structure");
+  const loaded = new Promise((resolve) =>
+    frame.addEventListener("load", resolve, { once: true }),
+  );
+  frame.src = "./structure-retained.html";
+  await loaded;
+  const host = frame.contentWindow.retainedStructureHost;
+  if (!host) throw Error("The retained viewer document did not start.");
+  window.isolated = {
+    async open() {
+      this.checked = false;
+      await host.open({
+        messages: data.messages,
+        atomCount: data.binding.target.atomCount,
+      });
+    },
+    async check() {
+      this.checked = await host.check();
+    },
+    close: () => host.close(mode === "viewer-reuse-controller"),
+    statistics: host.statistics,
+    dispose: host.dispose,
+  };
+} else if ([...beforeController, "viewer-empty", "viewer"].includes(mode)) {
   const frame = document.querySelector("#structure");
   const loaded = new Promise((resolve) =>
     frame.addEventListener("load", resolve, { once: true }),

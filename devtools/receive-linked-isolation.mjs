@@ -15,6 +15,10 @@ import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
 
 const kind = "linked-interaction-example";
+const retainedViewerModes = [
+  "viewer-reuse-document",
+  "viewer-reuse-controller",
+];
 const modes = [
   "diagram",
   "viewer-fetch",
@@ -22,6 +26,7 @@ const modes = [
   "viewer-import",
   "viewer-empty",
   "viewer",
+  ...retainedViewerModes,
   "linked",
 ];
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -71,6 +76,14 @@ function stage(profile, output) {
       new URL(`./linked-isolation/${script}`, import.meta.url),
     );
   }
+  files["structure-retained.html"] = structure.replace(
+    "./structure.mjs",
+    "./retained-viewer.mjs",
+  );
+  assert.notEqual(files["structure-retained.html"], structure);
+  files["retained-viewer.mjs"] = readFileSync(
+    new URL("./linked-isolation/retained-viewer.mjs", import.meta.url),
+  );
   files["index.html"] = `<!doctype html><meta charset="utf-8">
 <title>Linked view lifecycle measurement</title>
 <style>body{margin:0}iframe{width:100%;height:760px;border:0}</style>
@@ -92,11 +105,13 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     !measureViewerTransfer || mode === "viewer-stream" || mode === "viewer",
     "Viewer transfer sampling requires viewer-stream or viewer mode.",
   );
+  const retainViewer = retainedViewerModes.includes(mode);
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
   const exercise = async ({ page, check, send }) => {
     const times = [];
+    const closeTimes = [];
     const viewerTransfers = [];
     const measurement = await measureRendererLifetime({
       send,
@@ -105,14 +120,35 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       async exercise(count) {
         for (let i = 0; i < count; i++) {
           const started = performance.now();
-          await page.evaluate((mode) => {
-            const frame = document.createElement("iframe");
-            frame.src =
-              mode === "linked"
-                ? "linked-view.html"
-                : `isolated-view.html?view=${mode}`;
-            document.querySelector("main").append(frame);
-          }, mode);
+          await page.evaluate(
+            ({ mode, retainViewer }) => {
+              const mount = document.querySelector("main");
+              const previous = mount.querySelector("iframe");
+              if (retainViewer && previous) {
+                previous.hidden = false;
+              } else {
+                const frame = document.createElement("iframe");
+                frame.src =
+                  mode === "linked"
+                    ? "linked-view.html"
+                    : `isolated-view.html?view=${mode}`;
+                mount.append(frame);
+              }
+            },
+            { mode, retainViewer },
+          );
+          if (retainViewer) {
+            await page.waitForFunction(
+              () =>
+                !!document.querySelector("main iframe").contentWindow.isolated
+                  ?.open,
+            );
+            await page.evaluate(() =>
+              document
+                .querySelector("main iframe")
+                .contentWindow.isolated.open(),
+            );
+          }
           await page.waitForFunction((mode) => {
             const { contentWindow } = document.querySelector("main iframe");
             if (
@@ -190,23 +226,54 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
             );
             viewerTransfers.push(resource);
           }
-          await page.evaluate(() => {
+          const closeStarted = performance.now();
+          await page.evaluate(async (retainViewer) => {
             const frame = document.querySelector("main iframe");
             const { linkedExample, isolated } = frame.contentWindow;
-            (linkedExample ?? isolated).dispose();
-            frame.remove();
-            if (document.querySelector("main").childElementCount)
-              throw Error("Preview did not retire.");
-          });
+            if (retainViewer) {
+              await isolated.close();
+              frame.hidden = true;
+              if (frame.getBoundingClientRect().height)
+                throw Error("The closed preview is still visible.");
+            } else {
+              (linkedExample ?? isolated).dispose();
+              frame.remove();
+              if (document.querySelector("main").childElementCount)
+                throw Error("Preview did not retire.");
+            }
+          }, retainViewer);
+          closeTimes.push(performance.now() - closeStarted);
           if (settleMs) await delay(settleMs);
           times.push(openToReadyMs);
         }
       },
     });
+    let retainedViewer;
+    if (retainViewer) {
+      retainedViewer = await page.evaluate(() => {
+        const frame = document.querySelector("main iframe");
+        const { isolated } = frame.contentWindow;
+        const statistics = isolated.statistics();
+        isolated.dispose();
+        frame.remove();
+        if (document.querySelector("main").childElementCount)
+          throw Error("The retained preview did not retire.");
+        return statistics;
+      });
+      assert.deepEqual(retainedViewer, {
+        controllerCreations:
+          mode === "viewer-reuse-document"
+            ? cycles + measurement.warmupCycles
+            : 1,
+        viewerResourceEntries: 1,
+      });
+    }
     check(
-      mode.startsWith("viewer-")
-        ? "fresh_surface_and_disposal_each_cycle"
-        : "fresh_view_selection_and_disposal_each_cycle",
+      retainViewer
+        ? "fresh_exact_model_and_empty_closed_preview_each_cycle"
+        : mode.startsWith("viewer-")
+          ? "fresh_surface_and_disposal_each_cycle"
+          : "fresh_view_selection_and_disposal_each_cycle",
       true,
     );
     writeFileSync(
@@ -219,6 +286,8 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           ...(settleMs && { settleMs }),
           ...measurement,
           openToReadyMs: times.slice(measurement.warmupCycles),
+          closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
+          ...(retainedViewer && { retainedViewer }),
           ...(measureViewerTransfer && { viewerTransfers }),
         },
         null,

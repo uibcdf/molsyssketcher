@@ -1495,6 +1495,59 @@ results describe short reopens. The loaded comparisons have one launch per
 condition and the broader lifetime budgets remain open.
 [Transport and cache receipt](evidence/viewer_transport_cache_20261130.json)
 
+#### Retaining the 1BRS viewer document
+
+The isolated receiver accepts `viewer-reuse-document` and
+`viewer-reuse-controller` alongside the existing `viewer` control. Use the
+same staged site and a fresh host process for each launch. The control removes
+both preview frames after each close. The two reuse modes hide the frames and
+keep the imported module. The document mode disposes its controller at each
+close. The controller mode clears the active selection and all scene content
+before hiding the frames. Both modes dispose the retained preview after
+collecting the final sample.
+
+Each reopen replays the identical, checksum-bound prepared 1BRS messages
+using the published MolSysViewer bundle. The receiver checks the 48-atom
+axis, a visible canvas and selection of atom 29 on every reopen. Both reuse
+modes also check frame 0 and an empty initial selection. The retained
+controller must have an empty model and selection on close.
+Each reuse launch must record exactly one viewer module resource entry and
+the expected number of controller constructions. The open interval ends when
+the model is ready and the canvas has visible dimensions. The close interval
+includes cleanup and removal or hiding of the frames. Both intervals exclude
+the selection check and the 250 ms settle interval.
+Memory and DOM counters are sampled after forced collection, following two
+warmup cycles and at the end of the measured cycles.
+
+In Qt 6.11.2 on Xvfb, each mode receives two independent six-cycle launches.
+The second group reverses the order. The time column is the median of each
+cycle's open and close intervals added together. Anonymous growth is the
+change in the dedicated unit between the post-warmup and final samples.
+
+| Qt preview lifetime | Open plus close | Anonymous growth | Renderer anonymous RSS growth |
+| --- | ---: | ---: | ---: |
+| Fresh frames and controller | 3.24 / 3.28 s | +91.43 / +54.02 MiB | +57.33 / +24.75 MiB |
+| Retained frames, fresh controller | 2.40 / 2.55 s | +44.31 / +44.38 MiB | +7.17 / +5.23 MiB |
+| Retained frames and controller | 1.59 / 1.57 s | +9.95 / +34.53 MiB | +5.48 / +5.19 MiB |
+
+With one retained controller, the sampled document, node and listener
+counts stay constant in both launches. Recreating the controller in the
+retained document adds six nodes and six listeners in each launch. Retained
+frames start with a higher anonymous-memory baseline. The final memory
+ranges of fresh frames and a retained controller overlap.
+
+Headless Chromium 158 receives one two-cycle launch per mode. Open plus
+close is 7.12 s with fresh frames, 4.99 s with the retained document and
+1.96 s with one retained controller. Anonymous growth is +9.06, +19.50 and
++61.69 MiB, respectively. The retained controller adds 148 nodes and 76
+listeners between the two post-collection samples. These short launches
+confirm functional reuse and leave Chromium memory and longer-run cleanup
+open. All Chromium launches reach the 128-task occupancy limit. The samples
+record occupancy and do not measure denied task creation. Both hosts need
+an installed Card/Deck control and connected-display
+measurements before this can qualify the product lifecycle.
+[Comparison receipt](evidence/viewer_document_reuse_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
