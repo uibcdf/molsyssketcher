@@ -145,6 +145,26 @@ node devtools/receive-interaction-reading.mjs qt "$reading_work/site" "$reading_
 [Evidence](evidence/interaction_reading_20261125.json) ·
 [Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
 
+### Pointer picks in transformed viewports
+
+The Interaction View uses the full orientation-preserving 2D viewport matrix
+for hit testing. Boxes are tested in scene coordinates. Inside a chemical
+fragment, its scene offset is transformed before the molecular geometry is
+tested at the viewport point. The public selector checks rotation through
+90 degrees, shear and axis-aligned scales for roles, fragments, groups and
+observations. [SVG viewport matrix](https://www.w3.org/TR/SVG2/types.html#__svg__SVGGraphicsElement__getScreenCTM)
+
+Chromium and Sabueso Qt reproduce a lost atom selection beneath a rotated
+and sheared HTML ancestor. The corrected build receives the exact native
+role and its mapped atom in the analytical water path. Both hosts also
+select the deposited 4G0C first-leg deuterium at source index 4394 under the
+transformed ancestor, in ligand-centered and interface-centered views.
+PyUnitWizard and RDKit read back the original scientific records and drawings
+from the native corpus outputs. The independent scientific and physical-display
+reviews retain their separate acceptance.
+[Executed receipt](evidence/interaction_viewport_picks_20261130.json) ·
+[Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
+
 ## Executed selectors and limits
 
 Four public-module controls in `tests/interaction-filter.test.mjs` receive both

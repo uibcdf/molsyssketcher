@@ -130,7 +130,7 @@ export function unionRects(boxes: readonly Rect[]): Rect {
   };
 }
 
-export function validateViewportTransform(matrix: AffineTransform): void {
+export function validateViewportTransform(matrix: AffineTransform): number {
   const determinant = matrix.a * matrix.d - matrix.b * matrix.c;
   if (
     ![matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f].every(
@@ -144,4 +144,5 @@ export function validateViewportTransform(matrix: AffineTransform): void {
       "The viewport must have a finite, orientation-preserving transform.",
     );
   }
+  return determinant;
 }

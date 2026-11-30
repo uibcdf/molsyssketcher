@@ -874,34 +874,47 @@ export function hitTestInteractionDiagramScene(
   point: Point,
   transform: AffineTransform,
 ): InteractionDiagramPick | null {
-  validateViewportTransform(transform);
+  const determinant = validateViewportTransform(transform);
   if (![point.x, point.y].every(Number.isFinite))
     throw new SketcherError("invalid-input", "Invalid diagram hit position.");
-  const local = {
-    x: (point.x - transform.e) / transform.a,
-    y: (point.y - transform.f) / transform.d,
-  };
+  const { a, b, c, d, e, f } = transform;
+  const x = point.x - e;
+  const y = point.y - f;
+  const local =
+    b === 0 && c === 0
+      ? { x: x / a, y: y / d }
+      : {
+          x: (d * x - c * y) / determinant,
+          y: (a * y - b * x) / determinant,
+        };
   for (const g of scene.groups)
     if (inside(local, g.box)) return inspectDiagramTarget(scene, g.id);
   for (const r of scene.incidences)
     if (inside(local, r.row)) return inspectDiagramTarget(scene, r.id);
   for (const o of scene.observations)
     if (inside(local, o.box)) return inspectDiagramTarget(scene, o.id);
-  for (const f of scene.fragments) {
-    if (!inside(local, f.box)) continue;
-    if (f.summary) return inspectDiagramTarget(scene, f.summary.id);
-    if (!f.scene) continue;
-    const chemical = f.scene;
+  for (const fragment of scene.fragments) {
+    if (!inside(local, fragment.box)) continue;
+    if (fragment.summary)
+      return inspectDiagramTarget(scene, fragment.summary.id);
+    if (!fragment.scene) continue;
+    const chemical = fragment.scene;
+    const origin = transformPoint(fragment.offset, transform);
     const molecular = hitTestMolecularScene(chemical, point, {
-      a: transform.a,
-      b: transform.b,
-      c: transform.c,
-      d: transform.d,
-      e: transform.e + transform.a * f.offset.x,
-      f: transform.f + transform.d * f.offset.y,
+      a,
+      b,
+      c,
+      d,
+      e: origin.x,
+      f: origin.y,
     });
     if (molecular)
-      return diagramMolecularPick(scene, f.parentIndex, chemical, molecular);
+      return diagramMolecularPick(
+        scene,
+        fragment.parentIndex,
+        chemical,
+        molecular,
+      );
   }
   let nearest: DiagramIncidence | null = null,
     distance = 6;

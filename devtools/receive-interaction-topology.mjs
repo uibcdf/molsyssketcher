@@ -281,36 +281,52 @@ async function receive({ page, check, output }, send) {
             ["leg_2_hydrogen", 4076],
           ]
         : [["leg_2_hydrogen", 2]];
-      for (const [role, expectedSource] of isotopes) {
-        const target = await page.evaluate((role) => {
-          const { view } = interactionExample;
-          const { participants } = view.inspect().observations[0];
-          const { parentIndex, atomId, sourceIndex } = participants.find(
-            (participant) => participant.role === role,
-          ).atoms[0];
-          const root = document.querySelector("#diagram > svg");
-          root.scrollIntoView({ block: "center" });
-          const fragment = root.querySelector(
-            `svg[data-parent-index="${parentIndex}"]`,
-          );
-          const glyphs = [
-            ...fragment.querySelectorAll(`text[data-atom-id="${atomId}"]`),
-          ];
-          const box = glyphs[0].getBoundingClientRect();
-          return {
-            atomId,
-            parentIndex,
-            sourceIndex,
-            paintedMass: glyphs.some(
-              (glyph) => glyph.textContent === "2" && glyph.getBBox().width > 0,
-            ),
-            x: box.x + box.width / 2,
-            y: box.y + box.height / 2,
-          };
-        }, role);
+      const isotopePicks = isotopes.map(([role, expectedSource]) => ({
+        role,
+        expectedSource,
+        transformed: false,
+      }));
+      if (deposited)
+        isotopePicks.push({ ...isotopePicks[0], transformed: true });
+      for (const { role, expectedSource, transformed } of isotopePicks) {
+        const target = await page.evaluate(
+          ({ role, transformed }) => {
+            const { view } = interactionExample;
+            const { participants } = view.inspect().observations[0];
+            const { parentIndex, atomId, sourceIndex } = participants.find(
+              (participant) => participant.role === role,
+            ).atoms[0];
+            const root = document.querySelector("#diagram > svg");
+            root.scrollIntoView({ block: "center" });
+            if (transformed)
+              root.parentElement.style.transform =
+                "rotate(19deg) skewX(7deg) scale(0.85)";
+            const fragment = root.querySelector(
+              `svg[data-parent-index="${parentIndex}"]`,
+            );
+            const glyphs = [
+              ...fragment.querySelectorAll(`text[data-atom-id="${atomId}"]`),
+            ];
+            const box = glyphs[0].getBoundingClientRect();
+            const matrix = root.getScreenCTM();
+            return {
+              atomId,
+              parentIndex,
+              sourceIndex,
+              transformed: matrix.b !== 0 && matrix.c !== 0,
+              paintedMass: glyphs.some(
+                (glyph) =>
+                  glyph.textContent === "2" && glyph.getBBox().width > 0,
+              ),
+              x: box.x + box.width / 2,
+              y: box.y + box.height / 2,
+            };
+          },
+          { role, transformed },
+        );
         await click(target);
         check(
-          `trusted_deuterium_pick_${id}_${role}`,
+          `trusted_deuterium_${transformed ? "transformed_" : ""}pick_${id}_${role}`,
           await page.evaluate(
             ({
               atomId,
@@ -341,6 +357,14 @@ async function receive({ page, check, output }, send) {
             { ...target, expectedSource, deposited },
           ),
         );
+        if (transformed) {
+          check(`off_axis_viewport_${id}`, target.transformed);
+          await page.evaluate(() =>
+            document
+              .querySelector("#diagram")
+              .style.removeProperty("transform"),
+          );
+        }
       }
     }
     if (id === "4g0c-water-bridge-ligand-centered") {

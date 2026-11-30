@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "baseRevision": "5292ca4f023447cc620a095a0c6c0a830da72b7a",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/27",
+  "sourceSha256": {
+    "src/geometry.ts": "e11242eb9c8c3fcecb9195634632843b6c0e8007a743cab8e6d1865ec227876e",
+    "src/interaction-scene.ts": "bd82884bea606cec4424148ec66161d92c56d4f11c9d44599f689990f27ec5e5",
+    "tests/interaction-diagram.test.mjs": "3b2d91a6de76809be5130f3d64b0b6f74169eec217161ff47159011963f4b11b",
+    "devtools/receive-interaction-reading.mjs": "514c1216de7fa9570d2c30e5504854e98c77694b096cad7a8342d58e2c1325c8",
+    "devtools/receive-interaction-topology.mjs": "83c30608c7a85bfd9802546578dcc321cf84ede10825188aec7142ffbf1cef6b"
+  },
+  "baselineManifestSha256": "9ed118048ec5b637269bce384399c3f39c34b8b7dedbdda79a46543c1db7127c",
+  "fixedManifestSha256": "c552b93eeadda9d72593a03ca911ade5b3435159cd38cb2e2ee6940dda23e385",
+  "hostInputSha256": "18d5acb7541124bb4ed98b132056aaf06d6505a7c4e997b8374b7cb6ceceb00e",
+  "changedStagedPaths": [
+    "assets/share/molsyssketcher/asset-manifest.json",
+    "assets/share/molsyssketcher/dist/geometry.d.ts",
+    "assets/share/molsyssketcher/dist/geometry.js",
+    "assets/share/molsyssketcher/dist/interaction-scene.js"
+  ],
+  "publicModule": {
+    "baseline": "The exact role check fails under a quarter turn.",
+    "finalChecksPassed": 19,
+    "testedMatrices": [
+      "axis-aligned scale",
+      "large finite axis-aligned scale",
+      "quarter turn",
+      "shear"
+    ]
+  },
+  "native4G0C": {
+    "sourceDelivery": "https://git.uibcdf.org/MolI/molsysmt/issues/662",
+    "ownerArchiveSha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "corpusSha256": "419dec06cb4c71b37d83e2934dde38bf1d6dbe4643bdbebbee9b5a1f2e0c91c7",
+    "manifestSha256": "59560b835847f66bf559adcc019a564b08a2f9e2dbd904072374e33880796837",
+    "role": "leg_1_hydrogen",
+    "sourceIndex": 4394,
+    "isotope": 2,
+    "diagramModes": [
+      "ligand-centered",
+      "interface-centered"
+    ],
+    "ownerReadbackPerHost": {
+      "cases": 18,
+      "observations": 18,
+      "roles": 79,
+      "translatedRoles": 8,
+      "nativeChemicalDrawings": 46
+    }
+  },
+  "siteLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128
+  },
+  "runs": [
+    {
+      "phase": "baseline",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 8,
+      "receiptSha256": "2c930717fed51f936a6ec96ff59b88528d7a99e3960cb67168615a117d881454",
+      "picks": {
+        "b": 0.1447295937095661,
+        "c": -0.10110942674392012,
+        "expectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "expectedAtom": "atom:0",
+        "expectedParent": 0,
+        "selectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "selectedAtom": null,
+        "selectedParent": null
+      }
+    },
+    {
+      "phase": "fixed",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 12,
+      "receiptSha256": "009702bac48423ad01b8acec0b410b363c10318ffb6387964762cc1bdd346006",
+      "picks": {
+        "b": 0.1447295937095661,
+        "c": -0.10110942674392012,
+        "expectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "expectedAtom": "atom:0",
+        "expectedParent": 0,
+        "selectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "selectedAtom": "atom:0",
+        "selectedParent": 0
+      }
+    },
+    {
+      "phase": "native",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 96,
+      "receiptSha256": "57a7f21982d598e1e999cf8bd796e332eb78fe9b9fb4cd4fa88ddf3c8a41dbd5"
+    },
+    {
+      "phase": "baseline",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "failed",
+      "checksReached": 12,
+      "receiptSha256": "086e7eda69c6ed27227e386d6df2ff633bd1ccd4441bd0853f14f23735972d35",
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "picks": {
+        "b": 0.14439457150190507,
+        "c": -0.10087537714497587,
+        "expectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "expectedAtom": "atom:0",
+        "expectedParent": 0,
+        "selectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "selectedAtom": null,
+        "selectedParent": null
+      }
+    },
+    {
+      "phase": "fixed",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 18,
+      "receiptSha256": "853f45e513174e4f8b51dd8a06823d102929a7d240c373ae1eecf030fc188d0e",
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "picks": {
+        "b": 0.14439457150190507,
+        "c": -0.10087537714497587,
+        "expectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "expectedAtom": "atom:0",
+        "expectedParent": 0,
+        "selectedRole": "[\"interaction-gallery-1\",13,\"analytical-participant-fixture\",\"water-2-analysis\",\"1\",0,\"observation\",0]:participant:0",
+        "selectedAtom": "atom:0",
+        "selectedParent": 0
+      }
+    },
+    {
+      "phase": "native",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 102,
+      "receiptSha256": "db34144207b1af6ca16b6504ab05975750a290b1e2cc5467a131afccc8270b62",
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ]
+}

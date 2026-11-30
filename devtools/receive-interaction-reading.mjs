@@ -6,7 +6,7 @@ import { receiveQtExample } from "./qt-example.mjs";
 const [host, site, output, input, sabueso] = process.argv.slice(2);
 const { controls, layers } = JSON.parse(readFileSync(input));
 
-async function receive({ page, check }, send) {
+async function receive({ page, check, receipt }, send) {
   await page.waitForFunction(
     () => !!window.interactionExample?.view?.state.accepted,
   );
@@ -31,6 +31,20 @@ async function receive({ page, check }, send) {
         code,
         windowsVirtualKeyCode: vk,
         nativeVirtualKeyCode: vk,
+      });
+  }
+  async function clickAt(point) {
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...point });
+    for (const [type, buttons] of [
+      ["mousePressed", 1],
+      ["mouseReleased", 0],
+    ])
+      await send("Input.dispatchMouseEvent", {
+        type,
+        ...point,
+        button: "left",
+        buttons,
+        clickCount: 1,
       });
   }
 
@@ -162,18 +176,7 @@ async function receive({ page, check }, send) {
     );
     return { x: p.x, y: p.y };
   });
-  await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...point });
-  for (const [type, buttons] of [
-    ["mousePressed", 1],
-    ["mouseReleased", 0],
-  ])
-    await send("Input.dispatchMouseEvent", {
-      type,
-      ...point,
-      button: "left",
-      buttons,
-      clickCount: 1,
-    });
+  await clickAt(point);
   check(
     "actual_pointer_role_exposes_exact_named_source_atom",
     (await ax()).includes("Selected positive, occurrence 1, Cations K") &&
@@ -194,6 +197,81 @@ async function receive({ page, check }, send) {
             "#diagram [data-selection-target], #diagram [data-keyboard-target]",
           ),
       )),
+  );
+
+  const rotated = await page.evaluate(async (input) => {
+    const { view } = interactionExample;
+    const opening = await view.replace(input);
+    if (opening.status !== "accepted")
+      throw new Error(opening.error?.message ?? opening.status);
+    const host = document.querySelector("#diagram");
+    const svg = host.querySelector("svg");
+    view.resize(900, 360);
+    svg.scrollIntoView({ block: "center" });
+    host.style.transform = "rotate(25deg) skewX(8deg) scale(0.82)";
+    const matrix = svg.getScreenCTM();
+    const { scene } = opening.accepted;
+    const incidence = scene.incidences[0];
+    const { row } = incidence;
+    const { atomId, parentIndex } = incidence.member.atoms[0];
+    const fragment = scene.fragments.find(
+      (part) => part.parentIndex === parentIndex,
+    );
+    const { position } = fragment.scene.atoms.find(
+      (atom) => atom.semanticId === atomId,
+    );
+    const at = (x, y) => {
+      const p = new DOMPoint(x, y).matrixTransform(matrix);
+      if (!svg.contains(document.elementFromPoint(p.x, p.y)))
+        throw new Error("The transformed target is outside the live SVG.");
+      return { x: p.x, y: p.y };
+    };
+    return {
+      b: matrix.b,
+      c: matrix.c,
+      role: at(row.x + 22, row.y + row.height / 2),
+      atom: at(position.x + fragment.offset.x, position.y + fragment.offset.y),
+      roleId: incidence.id,
+      parentIndex,
+      atomId,
+    };
+  }, layers[0].document);
+  await clickAt(rotated.role);
+  const role = await page.evaluate(
+    () => interactionExample.view.state.selection,
+  );
+  await clickAt(rotated.atom);
+  const atom = await page.evaluate(
+    () => interactionExample.view.state.selection,
+  );
+  await page.evaluate(() =>
+    document.querySelector("#diagram").style.removeProperty("transform"),
+  );
+  receipt.transformedPicks = {
+    b: rotated.b,
+    c: rotated.c,
+    expectedRole: rotated.roleId,
+    expectedAtom: rotated.atomId,
+    expectedParent: rotated.parentIndex,
+    selectedRole: role?.visualId ?? null,
+    selectedAtom: atom?.molecular?.semanticId ?? null,
+    selectedParent: atom?.parentIndex ?? null,
+  };
+  check(
+    "rotated_ancestor_preserves_exact_pointer_role_and_fragment_atom",
+    rotated.b !== 0 &&
+      rotated.c !== 0 &&
+      role?.kind === "participant" &&
+      role.visualId === rotated.roleId &&
+      atom?.kind === "molecular" &&
+      atom.parentIndex === rotated.parentIndex &&
+      atom.molecular.semanticId === rotated.atomId &&
+      atom.memberships.some(({ atoms }) =>
+        atoms.some(
+          ({ parentIndex, atomId }) =>
+            parentIndex === rotated.parentIndex && atomId === rotated.atomId,
+        ),
+      ),
   );
 
   const roundtrip = await page.evaluate(

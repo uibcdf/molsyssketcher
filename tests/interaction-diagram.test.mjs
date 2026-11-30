@@ -229,60 +229,70 @@ test("failed atomic replacement retains the complete previous molecular/native b
   controller.dispose();
   assert.equal((await controller.replace(fixture())).status, "disposed");
 });
-test("CSS-scaled molecular, native role, group and observation hits return exact source context", () => {
+test("Affine viewport molecular, native role, group and observation hits return exact source context", () => {
   const scene = buildInteractionDiagramScene(
     fixture("two-water-interface-centered"),
     measure,
     options,
   );
-  const matrix = { a: 2, b: 0, c: 0, d: 2, e: 11, f: 17 },
-    screen = (p) => ({ x: p.x * 2 + 11, y: p.y * 2 + 17 });
-  const row = scene.incidences[2],
-    pick = hitTestInteractionDiagramScene(
-      scene,
-      screen({ x: row.row.x + 30, y: row.row.y + 12 }),
-      matrix,
+  const transforms = [
+    { a: 2, b: 0, c: 0, d: 2, e: 11, f: 17 },
+    { a: 1e153, b: 0, c: 0, d: 1e153, e: 0, f: 0 },
+    { a: 0, b: 2, c: -2, d: 0, e: 130, f: 20 },
+    { a: 2, b: 0.6, c: 0.4, d: 1.2, e: 11, f: 17 },
+  ];
+  for (const matrix of transforms) {
+    const screen = ({ x, y }) => ({
+      x: x * matrix.a + y * matrix.c + matrix.e,
+      y: x * matrix.b + y * matrix.d + matrix.f,
+    });
+    const row = scene.incidences[2],
+      pick = hitTestInteractionDiagramScene(
+        scene,
+        screen({ x: row.row.x + 30, y: row.row.y + 12 }),
+        matrix,
+      );
+    assert.equal(pick?.kind, "participant", JSON.stringify(matrix));
+    assert.equal(pick.member.role, "leg_1_acceptor");
+    assert.deepEqual(pick.native.analysis, scene.document.page.analysis);
+    const browserMatrix = Object.defineProperties(
+      {},
+      Object.fromEntries(
+        Object.entries(matrix).map(([key, value]) => [
+          key,
+          { value, enumerable: false },
+        ]),
+      ),
     );
-  assert.equal(pick.kind, "participant");
-  assert.equal(pick.member.role, "leg_1_acceptor");
-  assert.deepEqual(pick.native.analysis, scene.document.page.analysis);
-  const browserMatrix = Object.defineProperties(
-    {},
-    Object.fromEntries(
-      Object.entries(matrix).map(([key, value]) => [
-        key,
-        { value, enumerable: false },
-      ]),
-    ),
-  );
-  const f = scene.fragments[1],
-    a = f.scene.atoms[0],
-    atom = hitTestInteractionDiagramScene(
-      scene,
-      screen({ x: a.position.x + f.offset.x, y: a.position.y + f.offset.y }),
-      browserMatrix,
+    const f = scene.fragments[1],
+      a = f.scene.atoms[0],
+      atom = hitTestInteractionDiagramScene(
+        scene,
+        screen({ x: a.position.x + f.offset.x, y: a.position.y + f.offset.y }),
+        browserMatrix,
+      );
+    assert.equal(atom?.kind, "molecular", JSON.stringify(matrix));
+    assert.equal(atom.parentIndex, 1);
+    assert.equal(atom.memberships.length, 2);
+    const group = scene.groups[0];
+    assert.equal(
+      hitTestInteractionDiagramScene(
+        scene,
+        screen({ x: group.box.x + 4, y: group.box.y + 4 }),
+        matrix,
+      ).kind,
+      "group",
     );
-  assert.equal(atom.kind, "molecular");
-  assert.equal(atom.parentIndex, 1);
-  assert.equal(atom.memberships.length, 2);
-  const group = scene.groups[0];
-  assert.equal(
-    hitTestInteractionDiagramScene(
-      scene,
-      screen({ x: group.box.x + 4, y: group.box.y + 4 }),
-      matrix,
-    ).kind,
-    "group",
-  );
-  const o = scene.observations[0];
-  assert.equal(
-    hitTestInteractionDiagramScene(
-      scene,
-      screen({ x: o.box.x + 8, y: o.box.y + 8 }),
-      matrix,
-    ).native.memberships.length,
-    9,
-  );
+    const o = scene.observations[0];
+    assert.equal(
+      hitTestInteractionDiagramScene(
+        scene,
+        screen({ x: o.box.x + 8, y: o.box.y + 8 }),
+        matrix,
+      ).native.memberships.length,
+      9,
+    );
+  }
   assert.equal(inspectDiagramTarget(scene, "retired-id"), null);
 });
 test("native PBC images remain scientific records rather than physical diagram transforms", () => {

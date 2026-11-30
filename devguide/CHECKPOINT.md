@@ -43,6 +43,12 @@ callback disposes both pairs. Installed explorer lifecycle and
 connected-display budgets remain under P5.2.
 [Workspace publication](INTERACTION_SNAPSHOT_PROFILE.md#host-teardown-during-publication)
 
+Chromium and Sabueso Qt now pick the mapped fragment atom through a rotated
+and sheared interaction viewport. The analytical water path and the deposited
+4G0C first-leg deuterium receive exact pointer picks. The native 4G0C
+recheck covers both interaction modes.
+[Transformed viewports](INTERACTION_INSPECTION_PROFILE.md#pointer-picks-in-transformed-viewports)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
