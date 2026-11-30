@@ -59,6 +59,50 @@ test("a preparation timeout preserves the accepted generation and holds the owne
   assert.deepEqual(controller.state.work, { running: 0, queued: 0 });
 });
 
+test("synchronous validation and snapshot ownership respect the preparation deadline", async (t) => {
+  const budget = 30_000;
+  let now = 0;
+  let signal;
+  t.mock.method(performance, "now", () => now);
+  const controller = new DocumentController(
+    {
+      instanceId: "validation-deadline",
+      preparationDeadlineMs: budget,
+      prepare(input, context) {
+        signal = context.signal;
+        return input;
+      },
+    },
+    (input) => {
+      if (input.id === "slow-validator") now += budget;
+      if (input.id === "slow-copy")
+        return new Proxy(
+          { ...input },
+          {
+            ownKeys(target) {
+              now += budget;
+              return Reflect.ownKeys(target);
+            },
+          },
+        );
+      return input;
+    },
+  );
+  const first = await controller.replace(molecule("first"));
+  for (const id of ["slow-validator", "slow-copy"]) {
+    const expired = await controller.replace(molecule(id));
+    assert.equal(expired.status, "failed", id);
+    assert.equal(expired.error.code, "preparation-timeout");
+    assert.equal(signal.reason, expired.error);
+    assert.equal(controller.state.accepted, first.snapshot);
+    assert.deepEqual(controller.state.work, { running: 0, queued: 0 });
+  }
+  const recovered = await controller.replace(molecule("recovered"));
+  assert.equal(recovered.status, "accepted");
+  assert.equal(recovered.snapshot.generation, 2);
+  assert.equal(recovered.snapshot.document.id, "recovered");
+});
+
 test("deadline-enabled work settles retired callers without giving up a noncooperative slot", async () => {
   const owner = deferred();
   const controller = createMolecularController({

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/43",
+  "sourceBase": "047bb08205a21f532b5b6c48134063c4f48d0137",
+  "sourceSha256": {
+    "src/controller.ts": "04d85badb0e0dafebed0573762e40ae0fa402262754955730ceac05f56cea976",
+    "dist/controller.js": "15aa2ed32229c36e6017b5de3612a554f94458250258ad7d85a7e4c57d29ae05",
+    "tests/controller.test.mjs": "d312f7e41954e91094b42c715ff8f6a2d74e76d0c79447575c9eef3a1344eb20"
+  },
+  "scope": "Public DocumentController deadline after synchronous validation and creation of the owned accepted snapshot.",
+  "baseline": {
+    "outcome": "The regression fixture exceeded the validation deadline and returned accepted.",
+    "exitCode": 1
+  },
+  "node": {
+    "version": "24.22.1",
+    "npm": "11.19.1",
+    "selector": "node --test --test-isolation=none tests/controller.test.mjs tests/workspace.test.mjs",
+    "passed": 17,
+    "exitCode": 0
+  },
+  "hostChecks": {
+    "stagedManifestSha256": "69f894f4ab19216df0e3f766b7506ec3346a9ca84d1d81cd8c670d897a9747c0",
+    "clock": "Advance the test clock to the configured deadline from inside the validator or while copying its output.",
+    "chromium": {
+      "version": "158.0.8127.36",
+      "passed": 5,
+      "exitCode": 0,
+      "elapsedSeconds": 2.462,
+      "peakMemoryMiB": 220.5,
+      "receiptSha256": "de2d4fff9ae4e3d102a4a1340fd7666b08d16d2618dd11776c0ed6ae0a1b1eba"
+    },
+    "sabuesoQt": {
+      "revision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "passed": 11,
+      "exitCode": 0,
+      "elapsedSeconds": 8.893,
+      "peakMemoryMiB": 334,
+      "receiptSha256": "894866ad27563f1c55b0e51873185c7d54210c76da7125e3f9b76ca4d46b4ab0"
+    },
+    "resultInBothHosts": {
+      "cases": [
+        {
+          "phase": "validation",
+          "result": "failed",
+          "diagnostic": "preparation-timeout",
+          "signaled": true,
+          "preserved": true,
+          "work": {
+            "running": 0,
+            "queued": 0
+          }
+        },
+        {
+          "phase": "copy",
+          "result": "failed",
+          "diagnostic": "preparation-timeout",
+          "signaled": true,
+          "preserved": true,
+          "work": {
+            "running": 0,
+            "queued": 0
+          }
+        }
+      ],
+      "recovered": "accepted",
+      "generation": 2
+    }
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 30,
+    "hostLaunchesConcurrent": 1
+  },
+  "remaining": "The public controller contract is verified. Installed Card/Deck lifetime and accepted deployment budgets still require independent receiving."
+}

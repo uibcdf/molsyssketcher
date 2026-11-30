@@ -36,6 +36,11 @@ prepared 1BRS Card/Deck link alongside the original BTS asset. Development
 continues from those receipts. The annotated `0.1.0` tag records the agreed
 development checkpoint. Release creation and Conda publication are deferred.
 
+The replacement deadline covers final synchronous validation and snapshot
+ownership. Node, Chromium and Sabueso Qt refuse the late candidate, preserve
+the accepted generation and admit the next replacement.
+[Deadline receipt](evidence/controller_validation_deadline_20261130.json)
+
 During workspace replacement, a host disconnect callback now sees the
 visible accepted pair and its Undo history. Chromium and Sabueso Qt also
 verify that focus moved by the host is respected and closing from the

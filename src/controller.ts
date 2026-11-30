@@ -62,7 +62,7 @@ export interface ControllerOptions {
   readonly instanceId: string;
   /** Omit for already supplied data. No engine or transport is loaded implicitly. */
   readonly prepare?: PrepareDocument;
-  /** Time allowed for running preparation. Waiting for the slot is separate. */
+  /** Time allowed for running preparation and validation. Waiting for the slot is separate. */
   readonly preparationDeadlineMs?: number;
 }
 
@@ -323,6 +323,7 @@ export class DocumentController<T> {
         const document = this.#validate(snapshotJson(candidate));
         // A custom validator cannot leak its own mutable objects into accepted state.
         const ownedDocument = snapshotJson(document) as T;
+        if (reachedDeadline()) return;
         if (this.#disposed || request.id !== this.#intent) {
           request.resolve(
             Object.freeze({

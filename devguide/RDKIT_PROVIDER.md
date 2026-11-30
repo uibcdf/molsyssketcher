@@ -53,11 +53,15 @@ its slot until it returns. Late results and disposed mounts cannot publish.
 
 Set `preparationDeadlineMs` on `MolecularSvgViewOptions` to bound the active
 preparation interval. The deadline starts when the request occupies the slot.
-A waiting request receives its own interval when it starts. Timeout returns
+A waiting request receives its own interval when it starts. Validation and
+creation of the immutable accepted snapshot must also finish within that
+interval. Timeout returns
 `preparation-timeout` and signals the preparer to abort. The accepted scene
 remains available and the slot stays occupied until the host callback settles.
 Only the newest waiting request can run after that settlement. The same option
-is available to a direct document controller. [Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
+is available to a direct document controller.
+[Validation deadline receipt](evidence/controller_validation_deadline_20261130.json) ·
+[Forgejo #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
 
 Call `view.cancelPending()` when the user cancels unpublished preparation.
 A successful cancellation signals the host callback, preserves the accepted
