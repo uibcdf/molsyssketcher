@@ -6,8 +6,8 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **48 of 69 steps complete
-(69.6%)**, with 14 partial and 7 todo. The working target of 55 takes seven
+The [living plan](IMPLEMENTATION_PLAN.md) records **50 of 69 steps complete
+(72.5%)**, with 12 partial and 7 todo. The working target of 55 takes five
 more completed steps. Both primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
@@ -37,8 +37,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Continue local chemical receiving | P2.2 retains RDKit E/Z at exact double bonds and tetrahedral CIP descriptors at exact atoms through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned tetrahedral CIP](RDKIT_PROVIDER.md#assigned-tetrahedral-cip-descriptors) |
-| Preserve the source across draft reopening | The internal ethanol experiment receives exact draft files, including a chemically invalid draft, in Chromium and Qt. P1.1 still needs the production draft/edit/undo path at the final editor stage. [Draft file receiving](EDITOR.md#saved-drafts-in-the-internal-experiment) |
+| Review the declared chemical representations | P2.2 has a named check matrix and actual reference comparisons. Obtain independent review of the declared finite scope and record concrete representational defects against it. [Scientific review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Both matched 1BRS layouts received extended 96-cycle combined-view sessions in Chromium and Qt. The verified inputs and receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Extended lifetime](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
@@ -214,7 +213,7 @@ engineering adoption, eight synchronized guides and actual report lifecycle are
 preserved; original artifact/profile and full product acceptance remain partial
 under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 48 done, 14 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 50 done, 12 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -228,9 +227,9 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.1 and P4.2
 receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
+Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.1/P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
-I1.1/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
+I1.1/I1.2/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
 I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
@@ -248,6 +247,30 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Foundation acceptance audit — 2026-11-29
+
+The [original staged ledger](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/2b574b98bda2c424d42207e4478a41ce04343401/devguide/IMPLEMENTATION_PLAN.md)
+places the shared document foundation and first native adapter before
+exploration. D05 and D25 place production editing in P6. The P1.1
+foundation now receives source and mapping preservation, typed draft
+transitions, fresh revisions after undo and reopen, and rejection that
+preserves the accepted drawing. The draft experiment retains its internal
+scope. P6 still owns the public editor, application invalidation and
+transactional undo and redo.
+
+For I1.2, the bounded adapter reads real native MolSysMT pages. The current
+rerun receives 4G0C and the finite native inventory in Chromium and Qt.
+The owner readback compares native identifiers, method and software, original
+source maps, ordered roles and PyUnitWizard records. Coverage and scientific
+researcher review still belong to I5.1/I5.2, and installed host delivery
+retains its own gate.
+
+The latest source passed 63 selected Node and 51 pytest-receptor checks,
+the two host draft reopen checks, and the two host native corpus receives
+and return verifications. These two completed foundations bring the ledger
+to 50/69. P2.2 has an explicit finite scientific review matrix.
+[Executed audit receipt](evidence/foundation_closeout_20261129.json)
 
 ## Extended 1BRS combined-view lifetime — 2026-11-29
 
@@ -271,7 +294,8 @@ hosts preserve the drawing and selection after a mismatched-source Open,
 reopen the invalid graph at a fresh generation and reject the old validation
 ticket before receiving a new native report. Eight selected Node, four native
 RDKit and two existing Chromium experiment checks pass.
-P1.1 remains partial pending the production draft/edit/undo path.
+The later acceptance audit receives P1.1 for this document foundation.
+Production draft invalidation and undo/redo remain in P6.
 [Draft file contract](EDITOR.md#saved-drafts-in-the-internal-experiment) ·
 [Executed receipt](evidence/draft_reopen_20261129.json)
 
@@ -454,7 +478,7 @@ heap is 274 to 297 KiB above the respective first sample.
 
 The local host has no connected DRM output. Supported-host budgets,
 physical-display timing and broader load acceptance remain open under P0.6,
-P5.2 and I5.4. The plan remains at 48 of 69.
+P5.2 and I5.4. This checkpoint recorded 48 of 69 steps.
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
 [Run receipt](evidence/summary_column_frames_20261128.json)
 

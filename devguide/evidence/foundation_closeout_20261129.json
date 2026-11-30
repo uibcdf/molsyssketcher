@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Current source rerun of the typed editor experiment and finite native-result reader for the existing foundation requirements.",
+  "source": "026b2b4ac92b38220f91565316ffa257e095667c",
+  "originalPlan": "2b574b98bda2c424d42207e4478a41ce04343401",
+  "ledger": {
+    "done": 50,
+    "partial": 12,
+    "todo": 7
+  },
+  "checks": {
+    "publicAndExperimentNode": 63,
+    "pytestReceptor": 51
+  },
+  "resourceLimitsPerHost": {
+    "cpuQuota": "200%",
+    "memoryHigh": "1G",
+    "memoryMax": "2G",
+    "taskLimit": 128,
+    "wallLimitSeconds": 80,
+    "execution": "serial"
+  },
+  "steps": {
+    "P1.1": {
+      "required": "Exact original and mapped document projections, monotonic revisions, typed draft transitions and preserved accepted data.",
+      "hosts": {
+        "chromium": {
+          "browser": "158.0.8127.36",
+          "checks": 4,
+          "stagedManifestSha256": "35372b51f80db45c57f79b126f2dece735200bbfa50f0ff043f801bbaa30adcd",
+          "hostReceiptSha256": "586579a9523dcf1bd06e3f96cf467f9fcfd4ff1fa7a4c0b2517fa8899c8f4e49",
+          "draftSha256": "808c87eacf9de1860e91a8f506f151bf3e10c774571fddbcb3aca44b99ada32f"
+        },
+        "qt": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "checks": 10,
+          "stagedManifestSha256": "35372b51f80db45c57f79b126f2dece735200bbfa50f0ff043f801bbaa30adcd",
+          "hostReceiptSha256": "646b60cbc49755796c40848906177013c87177e6ff0ea2f85430c8a26d0c6043",
+          "sabuesoHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "sabuesoQtModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "draftSha256": "808c87eacf9de1860e91a8f506f151bf3e10c774571fddbcb3aca44b99ada32f"
+        }
+      },
+      "scopeRetainedElsewhere": "Production editing, live draft invalidation and transactional undo/redo in P6.1–P6.3."
+    },
+    "I1.2": {
+      "required": "First bounded native result adapter retaining exact method, producer, quantities and analysis-local identities.",
+      "4g0cOwnerZipSha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+      "4g0cOwnerPintPolicies": [
+        "nm/ps",
+        "pm/fs"
+      ],
+      "readerVersions": {
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "rdkit": "2026.09.2"
+      },
+      "derivedCorpusSha256": "419dec06cb4c71b37d83e2934dde38bf1d6dbe4643bdbebbee9b5a1f2e0c91c7",
+      "hosts": {
+        "chromium": {
+          "browser": "158.0.8127.36",
+          "checks": 68,
+          "stagedManifestSha256": "02c3f51ef1af9a036bce9ed0c7893c123ce741ca4e3fd1612d85e1935a52670f",
+          "hostReceiptSha256": "dccb07a59cb5100c6102990e85f4334afaed8c4078fc25a86d6f02730295ecff",
+          "ownerReadback": {
+            "cases": 18,
+            "observations": 18,
+            "roles": 79,
+            "translatedRoles": 8,
+            "nativeChemicalDrawings": 46
+          },
+          "diagramsExportSha256": "f219282ba9070911efcbd83245492770c63756cfccf8d38c87a85384bc7ce22a"
+        },
+        "qt": {
+          "browser": {
+            "protocolVersion": "1.3",
+            "product": "Sabueso/",
+            "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+            "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+            "jsVersion": "14.0.365.10"
+          },
+          "checks": 74,
+          "stagedManifestSha256": "02c3f51ef1af9a036bce9ed0c7893c123ce741ca4e3fd1612d85e1935a52670f",
+          "hostReceiptSha256": "7d0ad7466c331a730fb1bdea78612b71f452a0ef43260ba919c09b01b42fbeec",
+          "sabuesoHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+          "sabuesoQtModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+          "ownerReadback": {
+            "cases": 18,
+            "observations": 18,
+            "roles": 79,
+            "translatedRoles": 8,
+            "nativeChemicalDrawings": 46
+          },
+          "diagramsExportSha256": "95fc3ca1550cc264c424226aba18eecc76443e23c280ad9f0608fcf7eec937bc"
+        }
+      },
+      "scopeRetainedElsewhere": "Independent scientific review in I5. Actual production host and installed artifact retain their separate qualification."
+    }
+  },
+  "previousEvidenceSha256": {
+    "devguide/evidence/draft_reopen_20261129.json": "85879a4ec5a850117b2296bd3bc77985d696d1901020f8d1b6ea4228e00ca79b",
+    "devguide/evidence/4g0c_owner_20261129.json": "e746f1ca27edf18f125cf624bf13e8eabc76f6522e1fc10e45c351915c706140",
+    "devguide/evidence/owner_references_20261128.json": "6d69e38ce2c648601884fa684c7df974e75f1b5973ed9f13d6b73c2bca6de407"
+  }
+}

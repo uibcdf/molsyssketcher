@@ -11,6 +11,17 @@ production transport, linked 3D journey or installed Python facade is delivered
 by this boundary. The later [first SVG surface](INTERACTION_SVG_PROFILE.md) composes
 its prepared parents with this native envelope.
 
+## Current foundation receiving
+
+I1.2 is complete for the bounded native reader. Chromium and Sabueso Qt
+receive exact 1IEP, 1BRS and 4G0C pages. The current 4G0C rerun compares the
+original page, both saved and exported diagram modes, its six native role
+memberships and ten sealed quantities. Producer, reader and declared atom
+and frame identities remain distinct. P1.5 has its own trusted Python
+verification on Open. Scientific review of the real-complex diagrams,
+additional coverage and production delivery retain their I5 and P5 gates.
+[Executed foundation audit](evidence/foundation_closeout_20261129.json)
+
 ## Native boundary
 
 `devtools.molsysmt_adapter.project_interactions(analysis, request)` requires an
@@ -178,7 +189,8 @@ fresh native pages. Tests preserve each producer's metadata rather than claiming
 byte identity across differently stamped builds. Exact candidate CI is linked
 from issue #7. No published MolSysMT/Sketcher pair is qualified by this route.
 
-See [the local receipt](evidence/molsysmt_interactions_20261115.json).
-I1.2/I1.4 are partial; two-mode diagrams, broader participant science, quantity
-rendering, save/reopen, real molecular composition, browser/Qt host receiving and
-all primary-view delivery gates remain pending.
+The [original local receipt](evidence/molsysmt_interactions_20261115.json)
+recorded I1.2/I1.4 as partial. Its first-page tests had separate follow-ups
+for two-mode composition, quantities, save/reopen, scientific coverage
+and host receiving. The current outcomes are in the
+[living plan](IMPLEMENTATION_PLAN.md).

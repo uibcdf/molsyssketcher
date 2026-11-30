@@ -337,6 +337,26 @@ The native MOL writer's aromatic policy matters: writing aromatic `[nH]` with
 uses the standard kekulized export and verifies all twelve round trips. This
 is a route/option finding, not an asserted upstream defect.
 
+### Scientific review of the finite matrix
+
+P2.2 review covers the admitted depiction profile exercised in the
+following records. The independent reviewer checks whether the drawing,
+inspector and complete figure express the retained declaration and visible
+limits. Existing native references identify the expected values and source
+indices for each control.
+
+| Representation | Finite review evidence |
+| --- | --- |
+| Ordinary acyclic, aromatic and disconnected charged compounds | Methanol, benzene, aromatic `[nH]`, fused rings, a macrocycle and the charged branches/polyphosphate controls. Check element, H count, charge and bond order and follow the exact atom and bond picks. [Native corpus](#finite-matrix-and-native-evidence) · [Label fitting](MOLECULAR_SVG_PROFILE.md) |
+| Isotopes, explicit H, atom maps and radicals | Check distinct isotope and atom-map labels on the mapped source atoms and the declared one- and two-electron marks. [Import and export](#molecular-source-import-and-export) · [Radicals](#mapped-radical-atoms) |
+| Direction and stereochemistry | Compare assigned E/Z and R/S or r/s, explicitly unknown crossed and wavy bonds, numbered enhanced groups and dative arrows with the owner reference. Check directed endpoints and the documented axis/reflection outcome. [Assigned CIP](#assigned-tetrahedral-cip-descriptors) · [Enhanced stereo](#enhanced-tetrahedral-stereo-groups) · [Depiction contract](DEPICTION_CONTRACT.md#stereo-and-transforms) |
+| Native carried chemistry and supported limits | Inspect the open 1BRS ionic residues, the four recorded continuations and the capped and cyclic peptide controls. Verify the visible unsupported outcome for the original out-of-scope chemistry controls in the source import profile. [1BRS](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) · [Peptides](PEPTIDE_INTERFACE_PROFILE.md) |
+
+Record which cases and host were inspected, whether the exact IDs and
+values can be followed after reopening, and any unresolved drawing or
+interpretation defect. Report the independent result in
+[Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
+
 ## Support tools and qualification limits
 
 ArgDigest declares the closed call and registered bounded request pipeline.
