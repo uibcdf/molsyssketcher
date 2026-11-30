@@ -274,6 +274,109 @@ test("disposing a workspace releases mounts and callers while its verifier drain
     });
   }));
 
+test("workspace replacement handles closure during blur and restored focus", async () =>
+  withPage(async (page) => {
+    const results = await page.evaluate(async () => {
+      const host = document.querySelector("#a");
+      const outside = document.querySelector("#b");
+      const control = outside.appendChild(document.createElement("button"));
+      control.textContent = "Host focus target";
+      const root = "[data-molsyssketcher-workspace]";
+      const results = [];
+      try {
+        for (const action of [
+          "close-on-blur",
+          "close-on-focus",
+          "move-focus",
+        ]) {
+          const mount = host.appendChild(document.createElement("div"));
+          const workspace = api.createSketcherWorkspace(mount, {
+            instanceId: action,
+            rememberPrevious: true,
+          });
+          const hostSibling = mount.appendChild(document.createElement("span"));
+          try {
+            const previous = workspace.views;
+            await previous.molecular.replace(corpus[0].document);
+            await previous.interaction.replace(diagrams[0].input);
+            const snapshot = workspace.exportSnapshot();
+            const previousMount = mount.querySelector(root);
+            const previousSvg = previousMount.querySelector("svg");
+            previousSvg.focus();
+            if (document.activeElement !== previousSvg)
+              throw Error("The outgoing workspace drawing must have focus.");
+            let during;
+            const handleFocusChange = () => {
+              const incoming = [...mount.querySelectorAll(root)].find(
+                (element) => element !== previousMount,
+              );
+              during = {
+                newerPair: workspace.views !== previous,
+                visible: !!incoming?.isConnected && !incoming.hidden,
+                canUndo: workspace.canUndo,
+                exactPair:
+                  JSON.stringify(workspace.exportSnapshot()) ===
+                  JSON.stringify(snapshot),
+              };
+              if (action.startsWith("close-")) workspace.dispose();
+              else control.focus();
+            };
+            if (action === "close-on-focus")
+              mount.addEventListener("focusin", handleFocusChange, {
+                once: true,
+              });
+            else
+              previousSvg.addEventListener("blur", handleFocusChange, {
+                once: true,
+              });
+            const outcome = await workspace.replace(snapshot);
+            const active = mount.querySelector(root);
+            results.push({
+              action,
+              status: outcome.status,
+              during,
+              remainingMounts: mount.querySelectorAll(root).length,
+              originalPosition: active
+                ? active.nextElementSibling === hostSibling
+                : mount.firstElementChild === hostSibling,
+              previousDisposed:
+                previous.molecular.state.lifecycle === "disposed" &&
+                previous.interaction.state.lifecycle === "disposed",
+              hostFocused: document.activeElement === control,
+              ...workspace.work,
+            });
+          } finally {
+            workspace.dispose();
+            mount.remove();
+          }
+        }
+      } finally {
+        control.remove();
+      }
+      return results;
+    });
+    assert.equal(results.length, 3);
+    for (const row of results) {
+      const open = row.action === "move-focus";
+      assert.deepEqual(row, {
+        action: row.action,
+        status: open ? "accepted" : "disposed",
+        during: {
+          newerPair: true,
+          visible: true,
+          canUndo: true,
+          exactPair: true,
+        },
+        remainingMounts: open ? 1 : 0,
+        originalPosition: true,
+        previousDisposed: true,
+        hostFocused: open,
+        running: 0,
+        queued: 0,
+      });
+    }
+  }));
+
 test("focus callbacks can retire a replacement or select a target in a new layout", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {

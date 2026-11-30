@@ -89,6 +89,21 @@ supersession, refusal and exact reopening.
 [Executed receipt](evidence/workspace_publication_callbacks_20261130.json) ·
 [Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
 
+#### Closing from blur or restored focus
+
+The new pair stays in its staged position beside the outgoing pair. Both
+panes and the undo history are available when the outgoing pair retires.
+Closing the workspace from the old SVG's blur event removes both mounts.
+Closing it from restored focus on the new pair also returns `disposed`.
+When the host focuses its own control, that control keeps focus and the
+new pair occupies the outgoing pair's position among host siblings.
+
+The original Chromium build reinserted an empty mount after closure from
+blur. It returned `accepted` after closure from the incoming mount's focus
+event. Chromium and Sabueso Qt receive both corrected outcomes plus the
+existing focus and native file journeys.
+[Workspace focus receipt](evidence/workspace_focus_publication_20261130.json)
+
 ### Reentrant opening during staged teardown
 
 An opening or cancellation can retire a hidden pair after both panes have

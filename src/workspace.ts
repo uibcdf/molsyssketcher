@@ -219,16 +219,15 @@ export class SketcherWorkspace {
     candidate.element.hidden = false;
     candidate.element.inert = false;
     candidate.element.style.removeProperty("display");
-    // Removing the old mount can synchronously run host disconnect callbacks.
+    // Removing the old mount can synchronously run host focus and disconnect callbacks.
     this.#current = candidate;
     this.#previous = history;
-    previous.element.replaceWith(candidate.element);
     previous.dispose();
-    if (this.#disposed)
-      return Object.freeze({ status: "disposed", requestId: result.requestId });
-    if (transferFocus && doc.activeElement === doc.body)
+    if (!this.#disposed && transferFocus && doc.activeElement === doc.body)
       candidate.element.focus({ preventScroll: true });
-    return result;
+    return this.#disposed
+      ? Object.freeze({ status: "disposed", requestId: result.requestId })
+      : result;
   }
 
   /** Retire current opening work and preserve the mounted views. */
@@ -297,7 +296,9 @@ export class SketcherWorkspace {
     molecularRoot.dataset.workspacePanel = "molecular";
     interactionRoot.dataset.workspacePanel = "interaction";
     element.append(molecularRoot, interactionRoot);
-    this.#container.append(element);
+    const current = staged ? this.#current.element : null;
+    if (current?.parentNode === this.#container) current.after(element);
+    else this.#container.append(element);
     const id = `${this.#options.instanceId}/${requestId}`;
     let molecular: MolecularSvgView | undefined;
     try {

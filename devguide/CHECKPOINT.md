@@ -64,6 +64,11 @@ callback disposes both pairs. Installed explorer lifecycle and
 connected-display budgets remain under P5.2.
 [Workspace publication](INTERACTION_SNAPSHOT_PROFILE.md#host-teardown-during-publication)
 
+Workspace replacement keeps the prepared pair in its staged position.
+Closure during outgoing blur or restored focus returns `disposed` and
+leaves no workspace mounts. Host focus and sibling order are preserved.
+[Workspace focus receipt](evidence/workspace_focus_publication_20261130.json)
+
 A host disconnect callback can now request a new opening when replacement
 or cancellation retires a prepared hidden pair. Chromium and Sabueso Qt
 verify that the callback's opening wins and leaves one workspace mount.

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+  "sourceBase": "d4816ec45f65a6e0cf67b1665ba52ca244d33566",
+  "scope": "Replacement of a prepared workspace while the outgoing drawing loses focus or the incoming mount receives restored focus.",
+  "sourceSha256": {
+    "src/workspace.ts": "e81dbf8706906daad3759cbe9f87289d03005f465b52bd595c8b10e86db7b813",
+    "dist/workspace.js": "94ec0229de0f3602220fe85286f3fd0f20e522493e0fcf547d43175130573280",
+    "tests/browser/interactions.browser.mjs": "2291e74a062dd2f7ba031f2d5c5d43d3eafc20fb64784ffab80be5854b2dd715"
+  },
+  "baseline": {
+    "exitCode": 1,
+    "observed": [
+      {
+        "action": "close-on-blur",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "disposed",
+        "mounts": 1,
+        "hostFocused": false,
+        "workspaceFocused": false,
+        "viewsClosed": true
+      },
+      {
+        "action": "close-on-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "accepted",
+        "mounts": 0,
+        "hostFocused": false,
+        "workspaceFocused": false,
+        "viewsClosed": true
+      },
+      {
+        "action": "move-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "accepted",
+        "mounts": 1,
+        "hostFocused": true,
+        "workspaceFocused": false,
+        "viewsClosed": false
+      },
+      {
+        "action": "restore-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "accepted",
+        "mounts": 1,
+        "hostFocused": false,
+        "workspaceFocused": true,
+        "viewsClosed": false
+      }
+    ],
+    "mainSelectorLogSha256": "adba2c2469cd81a57446e32ec6a5b1c9f870fcf116eb2d11d87a8925bbadff78"
+  },
+  "fixedFocusChecks": {
+    "manifestSha256": "daaa2be8a466d2ad874d8846c2e3beca687db86afbe263d7151b0d9635c45c1b",
+    "observed": [
+      {
+        "action": "close-on-blur",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "disposed",
+        "mounts": 0,
+        "hostFocused": false,
+        "workspaceFocused": false,
+        "viewsClosed": true
+      },
+      {
+        "action": "close-on-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "disposed",
+        "mounts": 0,
+        "hostFocused": false,
+        "workspaceFocused": false,
+        "viewsClosed": true
+      },
+      {
+        "action": "move-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "accepted",
+        "mounts": 1,
+        "hostFocused": true,
+        "workspaceFocused": false,
+        "viewsClosed": false
+      },
+      {
+        "action": "restore-focus",
+        "during": {
+          "newer": true,
+          "bothAccepted": true,
+          "visible": true,
+          "canUndo": true
+        },
+        "status": "accepted",
+        "mounts": 1,
+        "hostFocused": false,
+        "workspaceFocused": true,
+        "viewsClosed": false
+      }
+    ],
+    "chromium": {
+      "checks": 4,
+      "exitCode": 0,
+      "elapsedSeconds": 2.77,
+      "peakMemoryMiB": 225.8,
+      "receiptSha256": "def6a64084f36ca77dd8cf51391106ebfc0aacc05645d816119e0b5cd7718340"
+    },
+    "qt": {
+      "checks": 10,
+      "exitCode": 0,
+      "elapsedSeconds": 9.348,
+      "peakMemoryMiB": 337.0,
+      "receiptSha256": "7714435a3af288d9f0e4e652ff0ad4505181000b320bb64eaadcb657c0901236"
+    },
+    "chromiumSelectorPassed": 4,
+    "chromiumSelectorLogSha256": "3ec7994c4eb9daca4bdc6f05e78d79d0608a00ed7f18e4faf419da6fdab5bcfb"
+  },
+  "normalFileJourney": {
+    "manifestSha256": "0136c46bc744cdc4543c1f8037ff4be6d90326376462ec27581151bbf58b7763",
+    "samplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "chromium": {
+      "checks": 37,
+      "exitCode": 0,
+      "elapsedSeconds": 9.083,
+      "peakMemoryMiB": 371.3,
+      "receiptSha256": "6c23b341691967d226a9f82b18f90de7b09d856d6463a0d587faf45c8e6c8720"
+    },
+    "qt": {
+      "checks": 43,
+      "exitCode": 0,
+      "elapsedSeconds": 13.889,
+      "peakMemoryMiB": 622.3,
+      "receiptSha256": "86d41d75c29d474da873cb0c234a600cd30cc63d3d793d9ccabb890a67e459df"
+    },
+    "nativeReadback": "The workspace and both figures retain exact owner records, source and presentation in Chromium and Qt.",
+    "nativeReadbackLogSha256": {
+      "chromium": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948",
+      "qt": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+    }
+  },
+  "hosts": {
+    "chromium": "158.0.8127.36",
+    "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "qtRuntime": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "qtFocusProbe": "The virtual X11 focus probe enables document focus emulation and checks actual active-element identity."
+  },
+  "publicModuleTests": 17,
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "concurrency": 1,
+    "focusWallSeconds": 35,
+    "normalWallSeconds": 45
+  }
+}
