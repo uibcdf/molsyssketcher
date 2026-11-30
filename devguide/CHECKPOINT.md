@@ -391,6 +391,14 @@ creating a viewer controller. P5.2 keeps its connected-display and accepted
 budget requirements.
 [Matched viewer retrieval](TESTS_AND_VALIDATION.md#matched-viewer-retrieval-in-chromium-and-qt)
 
+The transport controls receive the identical viewer asset with an encoded
+body of 1,557,899 gzip bytes or 7,896,467 raw bytes. In both hosts, the
+private gzip stream control reports zero viewer transfer size after its first
+warmup. Streaming that cached asset still grows unit anonymous memory by
+170–175 MiB in Chromium and 158–159 MiB in Qt across 12 cycles. The
+remaining memory diagnosis can focus on work after resource retrieval.
+[Viewer transport controls](TESTS_AND_VALIDATION.md#viewer-transport-compression-and-cache-reuse)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

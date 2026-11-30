@@ -1443,6 +1443,58 @@ initialization. These short runs leave long-run retention, connected-display
 behaviour and acceptable product budgets open.
 [Matched retrieval receipt](evidence/viewer_retrieval_hosts_20261130.json)
 
+#### Viewer transport compression and cache reuse
+
+Set `MOLSYSSKETCHER_LIFETIME_VIEWER_TRANSFER=1` with either `viewer-stream`
+or `viewer` in the same isolated receiver. Each fresh frame records the
+one viewer resource's transfer, encoded body and decoded body sizes from
+Resource Timing. The first two entries are warmups. The sample contains
+sizes only.
+
+The three loopback profiles use the same manifest-verified viewer and native
+1BRS input. They set an explicit content length for the viewer response.
+The controls serve the exact asset as raw bytes with `no-store`, gzip with
+`no-store`, and gzip with a private 300-second cache lifetime. The cache
+variation is confined to `viewer.js` and each launch uses a new origin.
+The server diffs and all matched manifest digests are retained in the receipt.
+
+The streamed control reaches all 7,896,467 decoded bytes with every policy.
+Gzip reduces its encoded body to 1,557,899 bytes. Each raw or gzip
+`no-store` run reports a transfer on all 12 measured reopens. The private
+gzip cache reports the initial warmup transfer, followed by zero transfer
+size for the second warmup and the 12 measured reopens in both hosts.
+
+| Streamed viewer, two launches per cell | Chromium anonymous growth | Sabueso Qt anonymous growth |
+| --- | ---: | ---: |
+| Raw, no store | +166.16 / +167.37 MiB | +120.86 / +105.09 MiB |
+| Gzip, no store | +170.56 / +179.47 MiB | +116.81 / +117.39 MiB |
+| Gzip, private cache | +170.30 / +174.78 MiB | +158.80 / +158.33 MiB |
+
+The repeated memory growth occurs even when Resource Timing reports no
+transfer for the viewer asset. Document, node and listener counts return to
+the post-warmup baseline in each launch. The unit's anonymous memory remains
+the comparable endpoint.
+
+Two preliminary runs changed only the cache policy of the original,
+uncompressed response. Chromium streaming and Qt viewer replay both
+reported a transfer on each of their two measured cycles. The Qt run
+reported a cache hit on its second warmup.
+
+The loaded Qt controls each reopen the actual 1BRS viewer six times and
+select atom 29. Anonymous memory grows by 81.24 MiB for raw `no-store`,
+107.55 MiB for gzip `no-store` and 115.18 MiB for the private gzip cache.
+Resource Timing reports zero viewer transfer size on all six measured reopens
+in the private gzip cache control. Each Qt control has one launch.
+
+The first loaded Chromium cache launch reaches its 140-second service
+limit before writing a complete receipt. Two shorter launches complete
+with two measured reopens per policy and exact atom 29 selection. The
+raw control reports two transfers and +14.06 MiB anonymous memory. The
+private gzip control reports zero transfers and +1.75 MiB. These two-cycle
+results describe short reopens. The loaded comparisons have one launch per
+condition and the broader lifetime budgets remain open.
+[Transport and cache receipt](evidence/viewer_transport_cache_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

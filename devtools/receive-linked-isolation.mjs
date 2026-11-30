@@ -86,11 +86,18 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
   assert.ok(modes.includes(mode));
   assert.ok(Number.isInteger(cycles) && cycles > 0 && cycles <= 24);
   assert.ok(Number.isInteger(settleMs) && settleMs >= 0 && settleMs <= 2_000);
+  const measureViewerTransfer =
+    process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_TRANSFER === "1";
+  assert.ok(
+    !measureViewerTransfer || mode === "viewer-stream" || mode === "viewer",
+    "Viewer transfer sampling requires viewer-stream or viewer mode.",
+  );
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
   const exercise = async ({ page, check, send }) => {
     const times = [];
+    const viewerTransfers = [];
     const measurement = await measureRendererLifetime({
       send,
       measuredCycles: cycles,
@@ -153,6 +160,36 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
               linkedExample?.applied[0] === 29
             );
           });
+          if (measureViewerTransfer) {
+            const resources = await page.evaluate(() => {
+              const preview =
+                document.querySelector("main iframe").contentWindow;
+              const viewer =
+                preview.document.querySelector("#structure").contentWindow;
+              return viewer.performance
+                .getEntriesByType("resource")
+                .filter(({ name }) =>
+                  new URL(name).pathname.endsWith("/viewer.js"),
+                )
+                .map(({ transferSize, encodedBodySize, decodedBodySize }) => ({
+                  transferSize,
+                  encodedBodySize,
+                  decodedBodySize,
+                }));
+            });
+            assert.equal(
+              resources.length,
+              1,
+              "Expected one viewer resource entry.",
+            );
+            const [resource] = resources;
+            assert.ok(
+              resource.encodedBodySize > 0 &&
+                resource.decodedBodySize > 0 &&
+                resource.transferSize >= 0,
+            );
+            viewerTransfers.push(resource);
+          }
           await page.evaluate(() => {
             const frame = document.querySelector("main iframe");
             const { linkedExample, isolated } = frame.contentWindow;
@@ -182,6 +219,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           ...(settleMs && { settleMs }),
           ...measurement,
           openToReadyMs: times.slice(measurement.warmupCycles),
+          ...(measureViewerTransfer && { viewerTransfers }),
         },
         null,
         2,
@@ -214,9 +252,11 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
               check,
               send: (method) => session.send(method),
             });
-          } finally {
-            await session.detach();
+          } catch (error) {
+            await session.detach().catch(() => {});
+            throw error;
           }
+          await session.detach();
         },
       }),
     );
