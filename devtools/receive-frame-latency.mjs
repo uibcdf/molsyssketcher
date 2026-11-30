@@ -243,6 +243,8 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     freshLayout,
     retainPointerScene,
     timingBreakdown,
+    unit,
+    beforeHost,
   } = plan;
   const interactionProfile = await page.evaluate(
     () => frameLatency.interactionProfile ?? "synthetic",
@@ -285,7 +287,9 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
         const samples = [];
         let viewport;
         let pointerSceneGeneration;
+        let beforeMeasured;
         for (let sample = 0; sample < measured + warmups; sample++) {
+          if (sample === warmups) beforeMeasured = unit?.sample();
           if (direct)
             await send("Input.dispatchMouseEvent", {
               type: "mouseMoved",
@@ -417,6 +421,9 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           operation,
           viewport,
           ...(retainPointerScene && { pointerSceneGeneration }),
+          ...(unit && {
+            resources: { beforeMeasured, afterMeasured: unit.sample() },
+          }),
           samples,
         });
       }
@@ -442,6 +449,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           ...(denseProfile && { denseProfile }),
           ...(profileClicks && { samplingIntervalUs }),
           ...(timingBreakdown && { timingBreakdown: true }),
+          ...(unit && { resources: { limits: unit.limits, beforeHost } }),
           workloads,
         },
         null,
@@ -545,6 +553,7 @@ const { positionals, values } = parseArgs({
     lifecycle: { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
+    "frame-unit": { type: "string" },
     desktop: { type: "boolean" },
     "timing-breakdown": { type: "boolean" },
   },
@@ -563,6 +572,11 @@ assert.ok(
   values["lifecycle-unit"] === undefined ||
     (values.lifecycle && ["chromium", "qt"].includes(mode)),
   "A dedicated service can accompany lifecycle receiving",
+);
+assert.ok(
+  values["frame-unit"] === undefined ||
+    (!values.lifecycle && ["chromium", "qt"].includes(mode)),
+  "A frame unit requires captured-frame receiving",
 );
 assert.ok(
   !values.desktop ||
@@ -652,6 +666,7 @@ assert.ok(
 );
 const lifecycleUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const freshLayout = values["fresh-layout"] || denseProfile === "cpu";
+const frameUnit = lifecycleUnitSampler(values["frame-unit"]);
 const plan = {
   scope: selectedOperations.some((operation) =>
     directOperations.includes(operation),
@@ -665,6 +680,8 @@ const plan = {
   freshLayout,
   retainPointerScene,
   timingBreakdown: values["timing-breakdown"],
+  unit: frameUnit,
+  beforeHost: frameUnit?.sample(),
 };
 async function receive(transport) {
   if (values.desktop) {
@@ -751,6 +768,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --retain-pointer-scene, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --retain-pointer-scene, --frame-unit, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
   );
 }

@@ -1950,6 +1950,45 @@ pixel comparison records the resulting rasterization differences.
 The physical-display measurement and budget approval stay open.
 [Connector mask receipt](evidence/summary_connector_masks_20261130.json)
 
+#### Task-unit observations during pointer capture
+
+On Linux, run the capture receiver directly in its dedicated cgroup v2
+service and pass `--frame-unit SERVICE`. The receipt samples the unit before
+launching the host and before and after the measured trials in each workload.
+It records the task cap, peak task count, memory events and, where available,
+rejected task creation from `pids.events`. The summarizer carries these
+samples into the individual sessions and checks the unit limits when it
+combines a batch.
+
+The comparison uses matched BTS atom 0 and dense 1BRS donor inputs. Both
+headless Chromium profiles use the same 128-task unit limit. The diagnostic
+profile requests a one-renderer limit, disables the spare renderer and
+requests single-threaded V8. All batches keep the same operations, viewport
+and current built module. Each target and browser profile has two launches
+of eight measured clicks. The second pass reverses the launch order.
+
+| Target and Chromium profile | Peak tasks by launch | Task rejections by launch | Capture median / p95 | Browser-reported next-paint median / p95 |
+| --- | ---: | ---: | ---: | ---: |
+| BTS, standard | 115 / 115 | 0 / 0 | 195.86 / 274.65 ms | 376 / 456 ms |
+| BTS, diagnostic | 104 / 105 | 0 / 0 | 187.31 / 276.05 ms | 376 / 384 ms |
+| Dense 1BRS, standard | 117 / 118 | 0 / 0 | 14.98 / 69.26 ms | 688 / 784 ms |
+| Dense 1BRS, diagnostic | 125 / 128 | 0 / 4 | 15.41 / 21.32 ms | 760 / 800 ms |
+
+Both BTS profiles exceed the 90 ms proposed capture ceiling. Both standard
+1BRS launches keep headroom below the task limit, and one produces a
+69.26 ms tail sample. The diagnostic 1BRS captures fit the 30 ms proposed
+ceiling in this sample, with a higher browser-reported next-paint median.
+The four task rejections occur after warmup in the second diagnostic 1BRS
+launch. All 64 clicks select the same current target and each target has
+matching pixel hashes across its two configurations.
+
+The observations separate task-limit events from the captured delay.
+The slow standard 1BRS tail occurs with no task rejections. Its
+input-to-commit p95 is 55.90 ms, compared with 2.10 ms in the diagnostic
+profile. The connected-display study and numerical budget approval
+remain open.
+[Task-unit and pointer receipt](evidence/pointer_unit_resources_20261130.json)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with

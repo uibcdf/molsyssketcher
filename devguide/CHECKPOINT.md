@@ -458,6 +458,15 @@ case exposes the 2/2/16 counts separately. Independent findings remain
 open under P4.5 and I5.5.
 [Workspace review packet](TESTS_AND_VALIDATION.md#workspace-prepared-for-the-connected-display-review)
 
+The pointer receiver records task-limit events alongside each workload.
+Both headless Chromium BTS profiles exceed the proposed 90 ms capture
+ceiling with zero task rejections. Dense 1BRS reaches 69.26 ms p95 with
+the standard Chromium launch and no rejections, and 21.32 ms with
+diagnostic process flags. The diagnostic browser-reported paint median is
+760 ms. Connected-display receiving and accepted numerical budgets remain
+P0.6 and I5.4 work.
+[Pointer task-unit control](TESTS_AND_VALIDATION.md#task-unit-observations-during-pointer-capture)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

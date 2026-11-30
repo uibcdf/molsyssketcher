@@ -56,6 +56,8 @@ def receive(directory):
     }
     if measurement.get("timingBreakdown"):
         identity["timingBreakdown"] = True
+    if "resources" in measurement:
+        identity["frameResourceLimits"] = measurement["resources"]["limits"]
     return identity, measurement, sha256(raw).hexdigest()
 
 
@@ -136,6 +138,11 @@ def summarize(directories, spike_ms):
                     "maxFrameMs": round(max(frames), 4),
                     "overSpikeCount": sum(frame > spike_ms for frame in frames),
                     "samplesMs": samples,
+                    **(
+                        {"resources": {**measurement["resources"], **cell["resources"]}}
+                        if "resources" in measurement
+                        else {}
+                    ),
                     **({"timingSamplesMs": timing_samples} if timing_samples else {}),
                     **({"eventTimingSamples": event_timings} if event_timings else {}),
                 }

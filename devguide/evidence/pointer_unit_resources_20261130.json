@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "3bb1735f8270b05141b9be5af3ac3c4816f149f7",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Matched headless Chromium pointer selection with Linux task-unit resource observations. The bounded browser profile is diagnostic.",
+  "sourceSha256": {
+    "devtools/receive-frame-latency.mjs": "08e357eb2f6a49c382a2425821d546517e9bc2201c0cd229e9c7b2a01123e0e0",
+    "devtools/frame-latency/lifecycle.mjs": "78d5d535dbfeab422aa7cbb726ebdd2c800b4591d5d3b631883c22e8496a47d8",
+    "devtools/frame-latency/summarize.py": "f29d6c96ccff3fff3c17da7956e767afa796833cbeb234ee356afbd7e5be196c",
+    "devtools/frame-latency/app.mjs": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc",
+    "devtools/browser-example.mjs": "89e67eae7699f798f1e1cb10d6e1b56f5ee8c454cbd739d3122ad815dfea29c3"
+  },
+  "staged": {
+    "bts": {
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "inputSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "moduleSha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    },
+    "1brs": {
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "inputSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "moduleSha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    }
+  },
+  "additionalFlags": {
+    "standard": [],
+    "bounded": [
+      "--renderer-process-limit=1",
+      "--disable-features=SpareRendererForSitePerProcess",
+      "--js-flags=--single-threaded"
+    ]
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 110,
+    "lpNumThreads": 1
+  },
+  "runs": [
+    {
+      "session": "bts-standard-a",
+      "target": "bts",
+      "profile": "standard",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "b89cabbd87da75b63494447e1a185dbe114492b1dc1918487ffa8171892334e3",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 47050752,
+          "peakMemoryBytes": 47050752,
+          "anonymousBytes": 43356160,
+          "fileBytes": 0,
+          "kernelBytes": 2191360,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 272916480,
+          "peakMemoryBytes": 275415040,
+          "anonymousBytes": 248737792,
+          "fileBytes": 4583424,
+          "kernelBytes": 16105472,
+          "tasks": 115,
+          "peakTasks": 115,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 288784384,
+          "peakMemoryBytes": 290570240,
+          "anonymousBytes": 264273920,
+          "fileBytes": 5570560,
+          "kernelBytes": 16777216,
+          "tasks": 115,
+          "peakTasks": 115,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 201.131,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 0.6,
+          "frameTimestampToListenerMs": 206.358,
+          "listenerToDecodedMs": 14.043,
+          "inputToNextPaintMs": 400,
+          "inputDelayMs": 0.8,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 199.49,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 14.9,
+          "frameTimestampToListenerMs": 208.766,
+          "listenerToDecodedMs": 12.693,
+          "inputToNextPaintMs": 400,
+          "inputDelayMs": 0.9,
+          "processingMs": 0.9
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 274.651,
+          "inputToCommitMs": 1.4,
+          "commitToAnimationCallbackMs": 10.9,
+          "frameTimestampToListenerMs": 117.989,
+          "listenerToDecodedMs": 14.851,
+          "inputToNextPaintMs": 384,
+          "inputDelayMs": 0.7,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 180.107,
+          "inputToCommitMs": 2.2,
+          "commitToAnimationCallbackMs": 11.7,
+          "frameTimestampToListenerMs": 203.518,
+          "listenerToDecodedMs": 11.013,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.4,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 264.159,
+          "inputToCommitMs": 56.5,
+          "commitToAnimationCallbackMs": 0.5,
+          "frameTimestampToListenerMs": 205.851,
+          "listenerToDecodedMs": 14.934,
+          "inputToNextPaintMs": 456,
+          "inputDelayMs": 55.9,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 272.519,
+          "inputToCommitMs": 1.9,
+          "commitToAnimationCallbackMs": 62,
+          "frameTimestampToListenerMs": 115.497,
+          "listenerToDecodedMs": 12.866,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.3,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 193.041,
+          "inputToCommitMs": 1.7,
+          "commitToAnimationCallbackMs": 8.6,
+          "frameTimestampToListenerMs": 191.156,
+          "listenerToDecodedMs": 12.866,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.2,
+          "processingMs": 0.5
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 96.104,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 11.7,
+          "frameTimestampToListenerMs": 193.444,
+          "listenerToDecodedMs": 11.207,
+          "inputToNextPaintMs": 280,
+          "inputDelayMs": 1,
+          "processingMs": 0.6
+        }
+      ]
+    },
+    {
+      "session": "bts-bounded-a",
+      "target": "bts",
+      "profile": "bounded",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "7e5a38a4d5faf69b0e2527d374c0de5a3e4f9e057bd3a7b908a30ed6a8f35bf8",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 46096384,
+          "peakMemoryBytes": 46100480,
+          "anonymousBytes": 42733568,
+          "fileBytes": 0,
+          "kernelBytes": 2195456,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 264486912,
+          "peakMemoryBytes": 266899456,
+          "anonymousBytes": 242855936,
+          "fileBytes": 4448256,
+          "kernelBytes": 14942208,
+          "tasks": 104,
+          "peakTasks": 104,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 284520448,
+          "peakMemoryBytes": 286916608,
+          "anonymousBytes": 260612096,
+          "fileBytes": 5419008,
+          "kernelBytes": 15609856,
+          "tasks": 104,
+          "peakTasks": 104,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 192.467,
+          "inputToCommitMs": 2,
+          "commitToAnimationCallbackMs": 7.5,
+          "frameTimestampToListenerMs": 194.128,
+          "listenerToDecodedMs": 13.032,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.2,
+          "processingMs": 0.9
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 276.049,
+          "inputToCommitMs": 3,
+          "commitToAnimationCallbackMs": 57.4,
+          "frameTimestampToListenerMs": 194.318,
+          "listenerToDecodedMs": 15.351,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.9,
+          "processingMs": 1.2
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 199.671,
+          "inputToCommitMs": 2.3,
+          "commitToAnimationCallbackMs": 65.2,
+          "frameTimestampToListenerMs": 189.041,
+          "listenerToDecodedMs": 14.193,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 178.161,
+          "inputToCommitMs": 3,
+          "commitToAnimationCallbackMs": 59.8,
+          "frameTimestampToListenerMs": 208.519,
+          "listenerToDecodedMs": 12.19,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 2.2,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 180.821,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 12.8,
+          "frameTimestampToListenerMs": 199.721,
+          "listenerToDecodedMs": 15.306,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 1.2,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 187.477,
+          "inputToCommitMs": 1.9,
+          "commitToAnimationCallbackMs": 2.8,
+          "frameTimestampToListenerMs": 201.269,
+          "listenerToDecodedMs": 12.96,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.2,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 187.133,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 2.8,
+          "frameTimestampToListenerMs": 108.682,
+          "listenerToDecodedMs": 14.394,
+          "inputToNextPaintMs": 288,
+          "inputDelayMs": 1,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 182.088,
+          "inputToCommitMs": 4.5,
+          "commitToAnimationCallbackMs": 17.6,
+          "frameTimestampToListenerMs": 198.197,
+          "listenerToDecodedMs": 10.428,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 3.4,
+          "processingMs": 1.2
+        }
+      ]
+    },
+    {
+      "session": "1brs-bounded-a",
+      "target": "1brs",
+      "profile": "bounded",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "36041817f701597e121876461708a8ca3c3a240eca0f2297cea354001816aab5",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 48107520,
+          "peakMemoryBytes": 48107520,
+          "anonymousBytes": 44515328,
+          "fileBytes": 0,
+          "kernelBytes": 2228224,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 282476544,
+          "peakMemoryBytes": 290156544,
+          "anonymousBytes": 259698688,
+          "fileBytes": 4378624,
+          "kernelBytes": 15089664,
+          "tasks": 107,
+          "peakTasks": 107,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 349736960,
+          "peakMemoryBytes": 352874496,
+          "anonymousBytes": 278073344,
+          "fileBytes": 54046720,
+          "kernelBytes": 15925248,
+          "tasks": 107,
+          "peakTasks": 125,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 19.127,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 668.229,
+          "listenerToDecodedMs": 11.125,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 20.747,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 666.659,
+          "listenerToDecodedMs": 13.449,
+          "inputToNextPaintMs": 672,
+          "inputDelayMs": 0.5,
+          "processingMs": 1.4
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 15.267,
+          "inputToCommitMs": 1.2,
+          "commitToAnimationCallbackMs": 1.1,
+          "frameTimestampToListenerMs": 754.828,
+          "listenerToDecodedMs": 15.933,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 15.487,
+          "inputToCommitMs": 1.2,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 762.437,
+          "listenerToDecodedMs": 11.352,
+          "inputToNextPaintMs": 768,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 15.337,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 756.385,
+          "listenerToDecodedMs": 14.443,
+          "inputToNextPaintMs": 688,
+          "inputDelayMs": 0.7,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 10.157,
+          "inputToCommitMs": 1,
+          "commitToAnimationCallbackMs": 0.8,
+          "frameTimestampToListenerMs": 775.112,
+          "listenerToDecodedMs": 11.219,
+          "inputToNextPaintMs": 776,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.5
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 20.707,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 786.999,
+          "listenerToDecodedMs": 10.069,
+          "inputToNextPaintMs": 800,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 17.251,
+          "inputToCommitMs": 2.1,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 754.479,
+          "listenerToDecodedMs": 10.072,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.5,
+          "processingMs": 1.6
+        }
+      ]
+    },
+    {
+      "session": "1brs-standard-a",
+      "target": "1brs",
+      "profile": "standard",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "c7bcfedec094aad7885daaf2266541528666b516f021560805352b09f9dd0754",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 44687360,
+          "peakMemoryBytes": 44687360,
+          "anonymousBytes": 41480192,
+          "fileBytes": 0,
+          "kernelBytes": 2203648,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 291434496,
+          "peakMemoryBytes": 299425792,
+          "anonymousBytes": 266338304,
+          "fileBytes": 4820992,
+          "kernelBytes": 17154048,
+          "tasks": 117,
+          "peakTasks": 117,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 319123456,
+          "peakMemoryBytes": 320753664,
+          "anonymousBytes": 292904960,
+          "fileBytes": 5824512,
+          "kernelBytes": 17158144,
+          "tasks": 117,
+          "peakTasks": 117,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 69.255,
+          "inputToCommitMs": 55.9,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 706.857,
+          "listenerToDecodedMs": 12.423,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.5,
+          "processingMs": 55.5
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 19.007,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 680.872,
+          "listenerToDecodedMs": 13.5,
+          "inputToNextPaintMs": 688,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 18.861,
+          "inputToCommitMs": 1.4,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 687.048,
+          "listenerToDecodedMs": 10.576,
+          "inputToNextPaintMs": 696,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 13.816,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 759.429,
+          "listenerToDecodedMs": 13.476,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 5.471,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 681.644,
+          "listenerToDecodedMs": 12.363,
+          "inputToNextPaintMs": 672,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 12.49,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 1.1,
+          "frameTimestampToListenerMs": 682.53,
+          "listenerToDecodedMs": 11.576,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 6.315,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.8,
+          "frameTimestampToListenerMs": 681.994,
+          "listenerToDecodedMs": 12.308,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 11.735,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 685.076,
+          "listenerToDecodedMs": 70.165,
+          "inputToNextPaintMs": 688,
+          "inputDelayMs": 0.4,
+          "processingMs": 0.7
+        }
+      ]
+    },
+    {
+      "session": "1brs-standard-b",
+      "target": "1brs",
+      "profile": "standard",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "8b0b080f66bd6a3cb1cdd9f82690cc595c87004ae8b1b3b2a12231a36cbb69d5",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 44978176,
+          "peakMemoryBytes": 44978176,
+          "anonymousBytes": 41476096,
+          "fileBytes": 0,
+          "kernelBytes": 2215936,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 288354304,
+          "peakMemoryBytes": 295313408,
+          "anonymousBytes": 263315456,
+          "fileBytes": 4415488,
+          "kernelBytes": 16871424,
+          "tasks": 116,
+          "peakTasks": 116,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 313081856,
+          "peakMemoryBytes": 314961920,
+          "anonymousBytes": 287981568,
+          "fileBytes": 5656576,
+          "kernelBytes": 16941056,
+          "tasks": 118,
+          "peakTasks": 118,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 4.321,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.6,
+          "frameTimestampToListenerMs": 685.712,
+          "listenerToDecodedMs": 10.822,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.4,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 17.51,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 758.054,
+          "listenerToDecodedMs": 12.727,
+          "inputToNextPaintMs": 768,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 7.994,
+          "inputToCommitMs": 1.4,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 691.601,
+          "listenerToDecodedMs": 11.835,
+          "inputToNextPaintMs": 688,
+          "inputDelayMs": 0.7,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 15.851,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 777.269,
+          "listenerToDecodedMs": 13.837,
+          "inputToNextPaintMs": 784,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 16.535,
+          "inputToCommitMs": 1.2,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 607.13,
+          "listenerToDecodedMs": 70.601,
+          "inputToNextPaintMs": 616,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 16.695,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 740.869,
+          "listenerToDecodedMs": 14.571,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 15.419,
+          "inputToCommitMs": 1,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 757.992,
+          "listenerToDecodedMs": 12.456,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.4,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 14.539,
+          "inputToCommitMs": 1.2,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 774.092,
+          "listenerToDecodedMs": 14.339,
+          "inputToNextPaintMs": 776,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.7
+        }
+      ]
+    },
+    {
+      "session": "1brs-bounded-b",
+      "target": "1brs",
+      "profile": "bounded",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "48cd87677e23979bc707043b2c8603b0b5951044d03a6ba5de5f6adc96061dd9",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 44752896,
+          "peakMemoryBytes": 44752896,
+          "anonymousBytes": 41512960,
+          "fileBytes": 0,
+          "kernelBytes": 2179072,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 283410432,
+          "peakMemoryBytes": 291414016,
+          "anonymousBytes": 261103616,
+          "fileBytes": 3411968,
+          "kernelBytes": 15773696,
+          "tasks": 106,
+          "peakTasks": 106,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 356265984,
+          "peakMemoryBytes": 358453248,
+          "anonymousBytes": 284557312,
+          "fileBytes": 53084160,
+          "kernelBytes": 15974400,
+          "tasks": 106,
+          "peakTasks": 128,
+          "taskLimitEvents": 4,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 5.015,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 769.25,
+          "listenerToDecodedMs": 12.853,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 19.7,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 1,
+          "frameTimestampToListenerMs": 753.651,
+          "listenerToDecodedMs": 12.594,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.5,
+          "processingMs": 1.2
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 21.321,
+          "inputToCommitMs": 1.3,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 753.384,
+          "listenerToDecodedMs": 12.543,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.6,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 14.071,
+          "inputToCommitMs": 1.2,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 675.068,
+          "listenerToDecodedMs": 79.414,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.4,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 8.991,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 752.94,
+          "listenerToDecodedMs": 13.724,
+          "inputToNextPaintMs": 688,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 9.411,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 777.135,
+          "listenerToDecodedMs": 10.772,
+          "inputToNextPaintMs": 776,
+          "inputDelayMs": 0.5,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 8.631,
+          "inputToCommitMs": 1.1,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 687.12,
+          "listenerToDecodedMs": 10.661,
+          "inputToNextPaintMs": 680,
+          "inputDelayMs": 0.4,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 20.217,
+          "inputToCommitMs": 2,
+          "commitToAnimationCallbackMs": 0.9,
+          "frameTimestampToListenerMs": 750.65,
+          "listenerToDecodedMs": 10.621,
+          "inputToNextPaintMs": 760,
+          "inputDelayMs": 0.6,
+          "processingMs": 1.4
+        }
+      ]
+    },
+    {
+      "session": "bts-bounded-b",
+      "target": "bts",
+      "profile": "bounded",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "2c292ebab4439db388b0bbef1f3bd5dad21b72dfae9191610d51bc0a926ed405",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 44912640,
+          "peakMemoryBytes": 44912640,
+          "anonymousBytes": 41918464,
+          "fileBytes": 0,
+          "kernelBytes": 2203648,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 269254656,
+          "peakMemoryBytes": 271626240,
+          "anonymousBytes": 246439936,
+          "fileBytes": 4534272,
+          "kernelBytes": 15659008,
+          "tasks": 105,
+          "peakTasks": 105,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 291655680,
+          "peakMemoryBytes": 293773312,
+          "anonymousBytes": 267673600,
+          "fileBytes": 5505024,
+          "kernelBytes": 15663104,
+          "tasks": 105,
+          "peakTasks": 105,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 177.589,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 56.3,
+          "frameTimestampToListenerMs": 201.862,
+          "listenerToDecodedMs": 12.656,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 1.1,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 261.775,
+          "inputToCommitMs": 2.2,
+          "commitToAnimationCallbackMs": 57.2,
+          "frameTimestampToListenerMs": 123.506,
+          "listenerToDecodedMs": 11.764,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.5,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 192.196,
+          "inputToCommitMs": 2.7,
+          "commitToAnimationCallbackMs": 6.7,
+          "frameTimestampToListenerMs": 193.345,
+          "listenerToDecodedMs": 13.461,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.9,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 181.952,
+          "inputToCommitMs": 3.2,
+          "commitToAnimationCallbackMs": 12.7,
+          "frameTimestampToListenerMs": 202.81,
+          "listenerToDecodedMs": 11.75,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 2.3,
+          "processingMs": 1
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 267.539,
+          "inputToCommitMs": 1.5,
+          "commitToAnimationCallbackMs": 0.6,
+          "frameTimestampToListenerMs": 122.688,
+          "listenerToDecodedMs": 11.954,
+          "inputToNextPaintMs": 384,
+          "inputDelayMs": 0.9,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 186.661,
+          "inputToCommitMs": 1.5,
+          "commitToAnimationCallbackMs": 2.4,
+          "frameTimestampToListenerMs": 194.033,
+          "listenerToDecodedMs": 10.201,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 0.9,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 186.917,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 2.3,
+          "frameTimestampToListenerMs": 194.599,
+          "listenerToDecodedMs": 9.493,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 1.2,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 261.211,
+          "inputToCommitMs": 4.4,
+          "commitToAnimationCallbackMs": 54.1,
+          "frameTimestampToListenerMs": 118.779,
+          "listenerToDecodedMs": 12.853,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 3.4,
+          "processingMs": 1
+        }
+      ]
+    },
+    {
+      "session": "bts-standard-b",
+      "target": "bts",
+      "profile": "standard",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "6962cde3c8abedb9b348d4acd4cd343834cd3041e08f01682af1de7991abeb29",
+      "resources": {
+        "beforeHost": {
+          "memoryBytes": 45383680,
+          "peakMemoryBytes": 45383680,
+          "anonymousBytes": 41996288,
+          "fileBytes": 0,
+          "kernelBytes": 2207744,
+          "tasks": 7,
+          "peakTasks": 8,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "beforeMeasured": {
+          "memoryBytes": 274362368,
+          "peakMemoryBytes": 277798912,
+          "anonymousBytes": 249667584,
+          "fileBytes": 4534272,
+          "kernelBytes": 16871424,
+          "tasks": 115,
+          "peakTasks": 115,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "afterMeasured": {
+          "memoryBytes": 297267200,
+          "peakMemoryBytes": 299380736,
+          "anonymousBytes": 271097856,
+          "fileBytes": 5541888,
+          "kernelBytes": 16875520,
+          "tasks": 115,
+          "peakTasks": 115,
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "samples": [
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 274.304,
+          "inputToCommitMs": 2.1,
+          "commitToAnimationCallbackMs": 6,
+          "frameTimestampToListenerMs": 108.235,
+          "listenerToDecodedMs": 12.79,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.3,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 183.461,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 0.6,
+          "frameTimestampToListenerMs": 203.056,
+          "listenerToDecodedMs": 14.894,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 1,
+          "processingMs": 0.9
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 197.583,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 13.3,
+          "frameTimestampToListenerMs": 192.036,
+          "listenerToDecodedMs": 14.473,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 0.8,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 190.869,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 6.3,
+          "frameTimestampToListenerMs": 197.289,
+          "listenerToDecodedMs": 15.38,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 0.8,
+          "processingMs": 0.8
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 183.928,
+          "inputToCommitMs": 1.8,
+          "commitToAnimationCallbackMs": 0.5,
+          "frameTimestampToListenerMs": 198.885,
+          "listenerToDecodedMs": 12.109,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.1,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 183.085,
+          "inputToCommitMs": 1.6,
+          "commitToAnimationCallbackMs": 64.5,
+          "frameTimestampToListenerMs": 198.082,
+          "listenerToDecodedMs": 9.409,
+          "inputToNextPaintMs": 368,
+          "inputDelayMs": 0.9,
+          "processingMs": 0.7
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 194.145,
+          "inputToCommitMs": 1.5,
+          "commitToAnimationCallbackMs": 9.7,
+          "frameTimestampToListenerMs": 194.531,
+          "listenerToDecodedMs": 12.416,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 0.9,
+          "processingMs": 0.6
+        },
+        {
+          "eventTimingStatus": "recorded",
+          "inputToFrameMs": 273.605,
+          "inputToCommitMs": 1.7,
+          "commitToAnimationCallbackMs": 54.9,
+          "frameTimestampToListenerMs": 111.877,
+          "listenerToDecodedMs": 76.081,
+          "inputToNextPaintMs": 376,
+          "inputDelayMs": 1.1,
+          "processingMs": 0.7
+        }
+      ]
+    }
+  ],
+  "rollup": [
+    {
+      "target": "1brs",
+      "profile": "bounded",
+      "pixelHashPairs": [
+        [
+          "6de955928759c2f1ad5a0ff89f104206316335cd3702bfaca99b409cac17f5f3",
+          "b070894757ccb38b73a6034ffb5bc49638dc1f386177aa039f827c3f6eca24b8"
+        ]
+      ],
+      "inputToFrameMs": {
+        "samples": 16,
+        "median": 15.412,
+        "p95": 21.321
+      },
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.25,
+        "p95": 2.1
+      },
+      "commitToAnimationCallbackMs": {
+        "samples": 16,
+        "median": 0.9,
+        "p95": 1.1
+      },
+      "frameTimestampToListenerMs": {
+        "samples": 16,
+        "median": 754.065,
+        "p95": 786.999
+      },
+      "listenerToDecodedMs": {
+        "samples": 16,
+        "median": 11.947,
+        "p95": 79.414
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 760.0,
+        "p95": 800
+      },
+      "inputDelayMs": {
+        "samples": 16,
+        "median": 0.5,
+        "p95": 0.7
+      },
+      "processingMs": {
+        "samples": 16,
+        "median": 0.75,
+        "p95": 1.6
+      }
+    },
+    {
+      "target": "1brs",
+      "profile": "standard",
+      "pixelHashPairs": [
+        [
+          "6de955928759c2f1ad5a0ff89f104206316335cd3702bfaca99b409cac17f5f3",
+          "b070894757ccb38b73a6034ffb5bc49638dc1f386177aa039f827c3f6eca24b8"
+        ]
+      ],
+      "inputToFrameMs": {
+        "samples": 16,
+        "median": 14.979,
+        "p95": 69.255
+      },
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.25,
+        "p95": 55.9
+      },
+      "commitToAnimationCallbackMs": {
+        "samples": 16,
+        "median": 0.9,
+        "p95": 1.1
+      },
+      "frameTimestampToListenerMs": {
+        "samples": 16,
+        "median": 689.324,
+        "p95": 777.269
+      },
+      "listenerToDecodedMs": {
+        "samples": 16,
+        "median": 12.591,
+        "p95": 70.601
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 688.0,
+        "p95": 784
+      },
+      "inputDelayMs": {
+        "samples": 16,
+        "median": 0.5,
+        "p95": 0.7
+      },
+      "processingMs": {
+        "samples": 16,
+        "median": 0.7,
+        "p95": 55.5
+      }
+    },
+    {
+      "target": "bts",
+      "profile": "bounded",
+      "pixelHashPairs": [
+        [
+          "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c",
+          "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+        ]
+      ],
+      "inputToFrameMs": {
+        "samples": 16,
+        "median": 187.305,
+        "p95": 276.049
+      },
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 2.1,
+        "p95": 4.5
+      },
+      "commitToAnimationCallbackMs": {
+        "samples": 16,
+        "median": 12.75,
+        "p95": 65.2
+      },
+      "frameTimestampToListenerMs": {
+        "samples": 16,
+        "median": 194.223,
+        "p95": 208.519
+      },
+      "listenerToDecodedMs": {
+        "samples": 16,
+        "median": 12.755,
+        "p95": 15.351
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 376.0,
+        "p95": 384
+      },
+      "inputDelayMs": {
+        "samples": 16,
+        "median": 1.35,
+        "p95": 3.4
+      },
+      "processingMs": {
+        "samples": 16,
+        "median": 0.8,
+        "p95": 1.2
+      }
+    },
+    {
+      "target": "bts",
+      "profile": "standard",
+      "pixelHashPairs": [
+        [
+          "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c",
+          "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+        ]
+      ],
+      "inputToFrameMs": {
+        "samples": 16,
+        "median": 195.864,
+        "p95": 274.651
+      },
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.7,
+        "p95": 56.5
+      },
+      "commitToAnimationCallbackMs": {
+        "samples": 16,
+        "median": 10.3,
+        "p95": 64.5
+      },
+      "frameTimestampToListenerMs": {
+        "samples": 16,
+        "median": 195.91,
+        "p95": 208.766
+      },
+      "listenerToDecodedMs": {
+        "samples": 16,
+        "median": 12.866,
+        "p95": 76.081
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 376.0,
+        "p95": 456
+      },
+      "inputDelayMs": {
+        "samples": 16,
+        "median": 1.0,
+        "p95": 55.9
+      },
+      "processingMs": {
+        "samples": 16,
+        "median": 0.75,
+        "p95": 0.9
+      }
+    }
+  ],
+  "matchedSummaries": {
+    "bts-standard": "55a538fa333a67c4afb92bd30b16c28b46ab68fb10dc50a75c6cac491c695d54",
+    "bts-bounded": "758f059d9079e12599ff4ee481e53e5537d2fa35162876986714ab9ec4d49cef",
+    "1brs-standard": "96061247863f0b001ba0ca6a676dac2a9c443e1346f812686e6669d9ad64e767",
+    "1brs-bounded": "3c7856e3b64c1283ee19d8a1ddac3d49809f99f6cfe2d6cd5815f492792cbe00"
+  },
+  "qtControl": {
+    "status": "passed",
+    "samples": 2,
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "receiptSha256": "2b401df3e9ac8f434f5667ca27fa7383b8963615df4945517c5d66e2428554af",
+    "measurementSha256": "491e76d43aac976e8d675c5f46df68163701fe93a1b3bd883390001292c78d99",
+    "summarySha256": "4149fd95d02d5e63abc24c6207826a58faec4186e415537e86c52069c473fda6",
+    "resources": {
+      "beforeMeasured": {
+        "memoryBytes": 383451136,
+        "peakMemoryBytes": 385867776,
+        "anonymousBytes": 353161216,
+        "fileBytes": 14979072,
+        "kernelBytes": 12218368,
+        "tasks": 77,
+        "peakTasks": 77,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "afterMeasured": {
+        "memoryBytes": 395288576,
+        "peakMemoryBytes": 398032896,
+        "anonymousBytes": 365113344,
+        "fileBytes": 14979072,
+        "kernelBytes": 12222464,
+        "tasks": 77,
+        "peakTasks": 77,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryEvents": 0,
+        "outOfMemoryKills": 0
+      }
+    }
+  },
+  "resourceControls": {
+    "differentLimitSummaryRefused": true,
+    "foreignUnitRefused": true,
+    "summaryTestsPassed": 4,
+    "rejectDifferentLimitSha256": "0e40658c4efcc9e6007a14057b828227ba0f28b0a351879c78b40280e6bd81f4",
+    "rejectForeignUnitSha256": "b3f8d39013baf80e412503dd7c4d6a0a475ca34e74cc84fdaca59d1501d2568e",
+    "summaryTestsReportSha256": "7130433309b9fd4284382ede26018e4919c1a376daa3f94a08505ac00bde0c2f"
+  },
+  "measuredSamples": 64
+}
