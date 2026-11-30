@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "baseRevision": "f4e1316119eef534defc8302c0ac07c8ed0b6205",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+  "scope": "Reference workspace in Chromium and the published Sabueso Qt development window.",
+  "sourceSha256": {
+    "src/workspace.ts": "d962828cf65f5fce0e6877720844490c2d4a96404fdc1bac65c4e347e4175c56",
+    "devtools/receive-workspace.mjs": "51565da69b3e2dfce7b0247ec72140359aae1cf0712a652a61ea240976cd4eb6"
+  },
+  "stages": {
+    "baseline": {
+      "manifestSha256": "cfe9dee8bb25ec6d789238ae73dc555ff79178c457cb39073b6f78be6bda826d",
+      "workspaceModuleSha256": "d5fd351f687fe03824b4a10255f64e90fe4108cb6f98568e0ec00da24489443d"
+    },
+    "fixed": {
+      "manifestSha256": "a5e4215240ea104f7ec0bbbf0f3eed5f3a836789c1606d1c6602bb0a58c88ec1",
+      "workspaceModuleSha256": "7be3439767c23bf5447b699d3dc911faee935460bc81ad501486ee4f7b8173d3"
+    }
+  },
+  "commonSamplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+  "baselineFirstFailedCheck": "host_disconnect_reads_the_published_pair_and_can_undo_it",
+  "commonOutcomes": {
+    "baseline": {
+      "published": {
+        "document": "two-water-interface-centered",
+        "visible": false,
+        "hasHistory": false
+      },
+      "expectedDocument": "barnase-barstar-interface-page-0",
+      "next": "accepted",
+      "undone": null,
+      "restored": false,
+      "preservesHostFocus": false,
+      "closed": "accepted",
+      "currentRetired": false,
+      "bothPairsDisposed": false,
+      "mountsAfterClose": 1,
+      "preservesHostControl": true
+    },
+    "fixed": {
+      "published": {
+        "document": "barnase-barstar-interface-page-0",
+        "visible": true,
+        "hasHistory": true
+      },
+      "expectedDocument": "barnase-barstar-interface-page-0",
+      "next": "accepted",
+      "undone": "accepted",
+      "restored": true,
+      "preservesHostFocus": true,
+      "closed": "disposed",
+      "currentRetired": true,
+      "bothPairsDisposed": true,
+      "mountsAfterClose": 0,
+      "preservesHostControl": true
+    }
+  },
+  "runs": [
+    {
+      "phase": "baseline",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 28,
+      "receiptSha256": "b94924ebad1db93eff7bae8fd816326b8c72d05170107840a1253a7e4cd2f992"
+    },
+    {
+      "phase": "fixed",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 35,
+      "receiptSha256": "8d074f3a985ac979f5c9ea11fbfbe619c9e22dca5648289ff7e3422422b469ce",
+      "fileCycleRegression": {
+        "warmups": 2,
+        "completedCycles": 6,
+        "lifetimeReceiptSha256": "43a18670c010f4eb4d2bfcfb079515abd918a2887e81550f34d26b65ae445176",
+        "limits": {
+          "cpuMax": "200000 100000",
+          "memoryHigh": "2147483648",
+          "memoryMax": "3221225472",
+          "pidsMax": "128"
+        }
+      },
+      "ownerExportReadback": "Passed for both SVGs and the native workspace download."
+    },
+    {
+      "phase": "baseline",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "failed",
+      "checksReached": 32,
+      "receiptSha256": "9f19cc8f3a087738f703d267cc7f7e8e4e5f20a9d77494ff4a7e0d149fc13764",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "phase": "fixed",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 41,
+      "receiptSha256": "e7343ffef0542407f55cdd0929e1c7c59b6bd021ac93c8adacc36640f5931a0c",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "fileCycleRegression": {
+        "warmups": 2,
+        "completedCycles": 6,
+        "lifetimeReceiptSha256": "58cb25c402ba65426d2f9fd2eb268d3c8bfebdb9c06d25cf18a1f75351a03e2c",
+        "limits": {
+          "cpuMax": "200000 100000",
+          "memoryHigh": "2147483648",
+          "memoryMax": "3221225472",
+          "pidsMax": "128"
+        }
+      },
+      "ownerExportReadback": "Passed for both SVGs and the native workspace download."
+    }
+  ]
+}

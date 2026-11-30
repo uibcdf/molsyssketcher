@@ -1060,6 +1060,104 @@ async function receive({ page, check, output, receipt }, send) {
     scheduling.latest,
   );
 
+  const publication = await page.evaluate(async () => {
+    const { samples } = workspaceExample;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const host = document.createElement("div");
+    const outside = document.createElement("button");
+    document.body.append(host, outside);
+    const peer = api.createSketcherWorkspace(host, {
+      instanceId: "workspace-publication",
+      rememberPrevious: true,
+    });
+    const root = () => host.querySelector("[data-molsyssketcher-workspace]");
+    customElements.define(
+      "workspace-host-cleanup",
+      class extends HTMLElement {
+        disconnectedCallback() {
+          this.cleanup();
+        }
+      },
+    );
+    function onDisconnect(cleanup) {
+      const child = document.createElement("workspace-host-cleanup");
+      child.cleanup = cleanup;
+      root().append(child);
+    }
+    try {
+      await peer.replace(samples.interface);
+      const original = JSON.stringify(peer.exportSnapshot());
+      root().focus();
+      let published;
+      let undo;
+      onDisconnect(() => {
+        published = {
+          document: peer.views.interaction.state.accepted.document.id,
+          visible: !root().hidden && !root().inert,
+          hasHistory: peer.canUndo,
+        };
+        outside.focus();
+        if (peer.canUndo) undo = peer.undo();
+      });
+      const next = await peer.replace(samples.historical);
+      const preservesHostFocus = document.activeElement === outside;
+      const undone = (await undo)?.status ?? null;
+      const restored =
+        JSON.stringify(peer.exportSnapshot()) === original && !peer.canUndo;
+
+      const old = peer.views;
+      let closing;
+      onDisconnect(() => {
+        closing = peer.views;
+        peer.dispose();
+      });
+      const closed = await peer.replace(samples.ligand);
+      return {
+        published,
+        expectedDocument: samples.historical.interaction.document.id,
+        next: next.status,
+        undone,
+        restored,
+        preservesHostFocus,
+        closed: closed.status,
+        currentRetired: closing !== old && peer.views === closing,
+        bothPairsDisposed: [old, peer.views].every(
+          ({ molecular, interaction }) =>
+            molecular.state.lifecycle === "disposed" &&
+            interaction.state.lifecycle === "disposed",
+        ),
+        mountsAfterClose: host.childElementCount,
+        preservesHostControl: outside.isConnected,
+      };
+    } finally {
+      peer.dispose();
+      host.remove();
+      outside.remove();
+    }
+  });
+  receipt.workspacePublication = publication;
+  check(
+    "host_disconnect_reads_the_published_pair_and_can_undo_it",
+    publication.published?.document === publication.expectedDocument &&
+      publication.published.visible &&
+      publication.published.hasHistory &&
+      publication.next === "accepted" &&
+      publication.undone === "accepted" &&
+      publication.restored,
+  );
+  check(
+    "workspace_publication_respects_focus_moved_by_host_disconnect",
+    publication.preservesHostFocus,
+  );
+  check(
+    "host_disconnect_disposes_both_pairs_and_leaves_no_workspace_mount",
+    publication.closed === "disposed" &&
+      publication.currentRetired &&
+      publication.bothPairsDisposed &&
+      publication.mountsAfterClose === 0 &&
+      publication.preservesHostControl,
+  );
+
   const ownership = await page.evaluate(async () => {
     const { workspace, samples } = workspaceExample;
     const api = await import("./assets/share/molsyssketcher/dist/index.js");

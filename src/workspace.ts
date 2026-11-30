@@ -192,9 +192,8 @@ export class SketcherWorkspace {
         ),
       });
     }
-    const transferFocus = previous.element.contains(
-      previous.element.ownerDocument.activeElement,
-    );
+    const doc = previous.element.ownerDocument;
+    const transferFocus = previous.element.contains(doc.activeElement);
     let history: SketcherWorkspaceSnapshot | null = null;
     if (
       remember &&
@@ -211,14 +210,18 @@ export class SketcherWorkspace {
         }
       }
     }
-    previous.element.replaceWith(candidate.element);
     candidate.element.hidden = false;
     candidate.element.inert = false;
     candidate.element.style.removeProperty("display");
+    // Removing the old mount can synchronously run host disconnect callbacks.
     this.#current = candidate;
     this.#previous = history;
+    previous.element.replaceWith(candidate.element);
     previous.dispose();
-    if (transferFocus) candidate.element.focus({ preventScroll: true });
+    if (this.#disposed)
+      return Object.freeze({ status: "disposed", requestId: result.requestId });
+    if (transferFocus && doc.activeElement === doc.body)
+      candidate.element.focus({ preventScroll: true });
     return result;
   }
 

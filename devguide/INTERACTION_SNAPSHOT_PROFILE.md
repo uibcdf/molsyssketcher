@@ -68,6 +68,27 @@ from the reported access file. The same reference host runs in Chromium and
 the bounded Sabueso Qt development window. Card/Deck adoption and wider
 installed-package/platform acceptance have separate plan steps.
 
+### Host teardown during publication
+
+During replacement, the host can run a custom element's
+`disconnectedCallback` as the old mount is detached. The callback receives
+the visible new pair through `workspace.views` and can undo it when prior
+history is available. Closing the workspace from that callback resolves
+the opening as disposed and releases both pairs. Focus returns to the
+workspace only when it was inside the retired pair and the browser has
+returned it to the document body. A control focused by the host keeps focus.
+
+Chromium and Sabueso Qt reproduce the old pair, incomplete history, stolen
+focus and live mount left by a callback that closes during publication.
+The corrected build restores the exact earlier snapshot through a callback
+that invokes Undo. A separate callback closes both pairs and leaves the
+host's unrelated control mounted. The full native file receiver passes 35
+checks in Chromium and 41 in Sabueso Qt, including ordinary focus transfer,
+supersession, refusal and exact reopening.
+[Custom element reactions](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-element-reactions) ·
+[Executed receipt](evidence/workspace_publication_callbacks_20261130.json) ·
+[Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
+
 ### Native file downloads from relocated resources
 
 Set `MOLSYSSKETCHER_INSTALLED_PREFIX` when staging the site from a verified

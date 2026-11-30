@@ -36,6 +36,13 @@ prepared 1BRS Card/Deck link alongside the original BTS asset. Development
 continues from those receipts. The annotated `0.1.0` tag records the agreed
 development checkpoint. Release creation and Conda publication are deferred.
 
+During workspace replacement, a host disconnect callback now sees the
+visible accepted pair and its Undo history. Chromium and Sabueso Qt also
+verify that focus moved by the host is respected and closing from the
+callback disposes both pairs. Installed explorer lifecycle and
+connected-display budgets remain under P5.2.
+[Workspace publication](INTERACTION_SNAPSHOT_PROFILE.md#host-teardown-during-publication)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
