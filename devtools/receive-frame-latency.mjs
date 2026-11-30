@@ -289,6 +289,7 @@ async function receiveFrames({
     denseProfile,
     freshLayout,
     retainPointerScene,
+    pointerConnector,
     timingBreakdown,
     unit,
     beforeHost,
@@ -349,6 +350,7 @@ async function receiveFrames({
             operation,
             freshLayout,
             ...(retainPointerScene && { retainPointerScene }),
+            ...(pointerConnector && { pointerConnector }),
             timingBreakdown,
             sequence: sequence++,
           });
@@ -619,6 +621,7 @@ const { positionals, values } = parseArgs({
     desktop: { type: "boolean" },
     "timing-breakdown": { type: "boolean" },
     "pointer-event-trace": { type: "boolean" },
+    "pointer-connector": { type: "boolean" },
     "software-compositing": { type: "boolean" },
   },
 });
@@ -742,6 +745,15 @@ assert.ok(
   "Lifecycle receiving requires exactly one scenario",
 );
 const retainPointerScene = values["retain-pointer-scene"];
+const pointerConnector = values["pointer-connector"];
+assert.ok(
+  !pointerConnector ||
+    (["chromium", "qt"].includes(mode) &&
+      only === "interaction" &&
+      values.operations === "pointer-select" &&
+      !values.lifecycle),
+  "Connector receiving requires direct pointer selection in the Interaction View",
+);
 assert.ok(
   !retainPointerScene ||
     (["chromium", "qt"].includes(mode) &&
@@ -765,6 +777,7 @@ const plan = {
   denseProfile,
   freshLayout,
   retainPointerScene,
+  pointerConnector,
   timingBreakdown: values["timing-breakdown"],
   unit: frameUnit,
   beforeHost: frameUnit?.sample(),

@@ -36,21 +36,29 @@ export function distanceToSegment(
   point: Point,
   first: Point,
   second: Point,
+  maximum?: number,
 ): number {
   const dx = second.x - first.x,
     dy = second.y - first.y;
+  const x = point.x - first.x,
+    y = point.y - first.y;
+  if (maximum !== undefined) {
+    // The projected residual stays between its values at t=0 and t=1.
+    // Use the same arithmetic as the projection to retain boundary picks.
+    const endX = x - dx,
+      endY = y - dy;
+    if (
+      (x > maximum && endX > maximum) ||
+      (x < -maximum && endX < -maximum) ||
+      (y > maximum && endY > maximum) ||
+      (y < -maximum && endY < -maximum)
+    )
+      return Infinity;
+  }
   const length2 = dx * dx + dy * dy;
   const t =
-    length2 === 0
-      ? 0
-      : Math.max(
-          0,
-          Math.min(
-            1,
-            ((point.x - first.x) * dx + (point.y - first.y) * dy) / length2,
-          ),
-        );
-  return Math.hypot(point.x - first.x - t * dx, point.y - first.y - t * dy);
+    length2 === 0 ? 0 : Math.max(0, Math.min(1, (x * dx + y * dy) / length2));
+  return Math.hypot(x - t * dx, y - t * dy);
 }
 
 export function distanceBetweenSegments(

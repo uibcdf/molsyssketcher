@@ -86,6 +86,13 @@ prove that it skips an unrelated changed frame before the target selection
 becomes visible. Connected-display receiving and budget approval remain open.
 [Pointer capture evidence](TESTS_AND_VALIDATION.md#changed-pixels-near-the-pointer)
 
+Connector picking now skips segments outside the current CSS-pixel distance
+and transforms each vertex once. The native eight-observation comparison
+reduces the median lookup from 19.85 to 11.61 microseconds with equal scenes
+and picks. The same exact connector receives eight trusted clicks and
+changed-pixel captures per host.
+[Connector picking](TESTS_AND_VALIDATION.md#connector-picking-on-retained-interaction-diagrams)
+
 The relocated RDKit worker now refuses duplicate JSON fields, unsupported
 encodings and incomplete Unicode in references before preparing a result.
 Both development hosts receive the typed refusal and then recover the valid

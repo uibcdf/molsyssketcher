@@ -2258,6 +2258,41 @@ headless Chromium measurements. Physical display and budget approval
 remain open.
 [Compositing receipts](evidence/chromium_compositing_20261130.json)
 
+#### Connector picking on retained interaction diagrams
+
+The picker transforms each vertex once per query and skips projections
+when both endpoint residuals lie outside the current CSS-pixel distance
+on an axis. Candidate segments still use the same closest-point and
+distance calculations. Equal distances follow paint order. A separate
+contract control receives both sides of the six-pixel boundary on two
+overlapping routes.
+
+The [comparison selector](../devtools/benchmark-interaction-picking.mjs)
+takes the baseline and candidate build directories, the native four- and
+eight-observation 1BRS corpora and an output JSON path. It compares complete
+scenes and picks before measuring alternating runs under identity, sheared
+and rotated transforms. Queries cover rows, connector neighborhoods and
+misses. The 48-role case is synthetic.
+
+| Input | Probes per batch | Baseline median per pick | Updated median per pick |
+| --- | ---: | ---: | ---: |
+| Native 1BRS, four observations | 546 | 13.22 μs | 8.77 μs |
+| Native 1BRS, eight observations | 441 | 19.85 μs | 11.61 μs |
+| Synthetic 48 roles | 576 | 61.00 μs | 33.46 μs |
+
+Use `--pointer-connector` with the existing interaction pointer selector
+to click on an isolated native line in the retained scene. The receiver
+chooses a CSS pixel outside observation, participant, group and fragment
+boxes. It checks the native role and the changed captured pixels near the
+pointer. Chromium and Sabueso Qt each receive eight trusted clicks on the
+acceptor connector of occurrence 0 in the same retained eight-observation
+window. Each sample changes the pixels near the pointer. Connector captures
+have their own target identity in each receipt. The isolated timings measure
+lookup work. Physical-display captures and
+accepted budgets remain open under P0.6 and I5.4.
+[Picking receipt](evidence/interaction_connector_picking_20261130.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with

@@ -23,6 +23,36 @@ const options = { instanceId: "layout", generation: 1 };
 const build = (input, pins = []) =>
   buildInteractionDiagramScene(input, measure, options, pins);
 
+test("connector picks preserve the six-pixel boundary and route paint order", () => {
+  const scene = build(cases[0].input);
+  const start = { x: scene.bounds.x + 2, y: scene.bounds.y + 4 };
+  const end = { x: start.x + 12, y: start.y };
+  const [behind, front] = scene.incidences;
+  const shared = {
+    ...scene,
+    incidences: [
+      { ...behind, route: [start, end] },
+      { ...front, route: [end, start] },
+    ],
+  };
+  const matrix = { a: 2, b: 0, c: 0.5, d: 1.5, e: 12, f: -4 };
+  const x = matrix.a * (start.x + 6) + matrix.c * start.y + matrix.e;
+  const y = matrix.d * start.y + matrix.f;
+  for (const offset of [-6, 0, 6]) {
+    const pick = hitTestInteractionDiagramScene(
+      shared,
+      { x, y: y + offset },
+      matrix,
+    );
+    assert.equal(pick?.visualId, front.id);
+  }
+  for (const offset of [-6.0001, 6.0001])
+    assert.equal(
+      hitTestInteractionDiagramScene(shared, { x, y: y + offset }, matrix),
+      null,
+    );
+});
+
 // Independent continuous line/rectangle clipping, including non-axis-aligned input.
 function enters(a, b, box) {
   let lo = 0,

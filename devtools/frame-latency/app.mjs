@@ -134,18 +134,92 @@ function complete(event, timingBreakdown) {
     });
 }
 
-function pointerTarget(operation, { kind, view }, timingBreakdown) {
+function connectorTarget(scene, svg) {
+  const matrix = svg.getScreenCTM();
+  const inverse = matrix.inverse();
+  const boxes = [
+    ...scene.groups.map(({ box }) => box),
+    ...scene.incidences.map(({ row }) => row),
+    ...scene.observations.map(({ box }) => box),
+    ...scene.fragments.map(({ box }) => box),
+  ];
+  const segments = scene.incidences.flatMap((role) =>
+    role.route.slice(1).map((end, index) => {
+      const start = role.route[index];
+      return {
+        role,
+        start,
+        end,
+        first: new DOMPoint(start.x, start.y).matrixTransform(matrix),
+        last: new DOMPoint(end.x, end.y).matrixTransform(matrix),
+      };
+    }),
+  );
+  function separation(p, { first, last }) {
+    const dx = last.x - first.x,
+      dy = last.y - first.y;
+    const length = Math.hypot(dx, dy);
+    if (!length) return Math.hypot(p.x - first.x, p.y - first.y);
+    const ux = dx / length,
+      uy = dy / length;
+    const x = p.x - first.x,
+      y = p.y - first.y;
+    const along = Math.max(0, Math.min(length, x * ux + y * uy));
+    return Math.hypot(x - along * ux, y - along * uy);
+  }
+  for (const { start, end, role } of segments) {
+    const center = new DOMPoint(
+      (start.x + end.x) / 2,
+      (start.y + end.y) / 2,
+    ).matrixTransform(matrix);
+    const position = new DOMPoint(Math.round(center.x), Math.round(center.y));
+    const { x, y } = position.matrixTransform(inverse);
+    if (
+      boxes.some(
+        (box) =>
+          x >= box.x &&
+          y >= box.y &&
+          x <= box.x + box.width &&
+          y <= box.y + box.height,
+      )
+    )
+      continue;
+    if (
+      position.x < 10 ||
+      position.x > innerWidth - 10 ||
+      position.y < 10 ||
+      position.y > innerHeight - 10
+    )
+      continue;
+    if (
+      segments.every(
+        (other) => other.role === role || separation(position, other) > 8,
+      )
+    )
+      return { position, role };
+  }
+  throw Error("Expected an isolated, visible native connector target");
+}
+
+function pointerTarget(
+  operation,
+  { kind, view },
+  timingBreakdown,
+  pointerConnector,
+) {
   const { scene } = view.state.accepted;
   const atom = kind === "molecular" && scene.atoms[0];
-  const role = kind === "interaction" && scene.incidences[0];
+  const svg = mounts[kind].querySelector(":scope > svg");
+  if (operation === "pointer-select") svg.focus({ preventScroll: true });
+  const connector = pointerConnector ? connectorTarget(scene, svg) : null;
+  const role =
+    kind === "interaction" && (connector?.role ?? scene.incidences[0]);
   const point = atom
     ? atom.position
     : { x: role.row.x + 22, y: role.row.y + role.row.height / 2 };
-  const svg = mounts[kind].querySelector(":scope > svg");
-  if (operation === "pointer-select") svg.focus({ preventScroll: true });
-  const position = new DOMPoint(point.x, point.y).matrixTransform(
-    svg.getScreenCTM(),
-  );
+  const position =
+    connector?.position ??
+    new DOMPoint(point.x, point.y).matrixTransform(svg.getScreenCTM());
   const hover = operation === "hover";
   svg.addEventListener(
     hover ? "pointermove" : "click",
@@ -159,7 +233,9 @@ function pointerTarget(operation, { kind, view }, timingBreakdown) {
           : pick.visualId !== role.id) ||
         (hover && view.state.selection)
       )
-        throw Error("Expected the exact native SVG pointer target");
+        throw Error(
+          `Expected pointer ${atom?.semanticId ?? role.id} at ${position.x},${position.y}; selected ${pick?.semanticId ?? pick?.visualId ?? pick?.kind ?? "none"} at ${event.clientX},${event.clientY}`,
+        );
       complete(event, timingBreakdown);
     },
     { once: true },
@@ -173,6 +249,7 @@ function pointerTarget(operation, { kind, view }, timingBreakdown) {
           kind: "participant",
           role: role.member.role,
           occurrenceIndex: role.member.occurrenceIndex,
+          ...(connector && { surface: "connector" }),
         },
   };
 }
@@ -197,6 +274,7 @@ window.frameLatency = {
     freshLayout,
     timingBreakdown,
     retainPointerScene,
+    pointerConnector,
   }) {
     armed = undefined;
     this.completion = null;
@@ -242,7 +320,12 @@ window.frameLatency = {
     const pointer = operation === "hover" || operation === "pointer-select";
     let position;
     if (pointer) {
-      position = pointerTarget(operation, active[0], timingBreakdown);
+      position = pointerTarget(
+        operation,
+        active[0],
+        timingBreakdown,
+        pointerConnector,
+      );
     } else {
       armed = { operation, timingBreakdown };
       const button = bounds(document.querySelector(`#${operation}`));

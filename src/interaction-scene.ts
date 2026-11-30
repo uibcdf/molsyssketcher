@@ -918,18 +918,19 @@ export function hitTestInteractionDiagramScene(
   }
   let nearest: DiagramIncidence | null = null,
     distance = 6;
-  for (const r of scene.incidences)
+  for (const r of scene.incidences) {
+    if (r.route.length < 2) continue;
+    let first = transformPoint(r.route[0]!, transform);
     for (let i = 1; i < r.route.length; i++) {
-      const candidate = distanceToSegment(
-        point,
-        transformPoint(r.route[i - 1]!, transform),
-        transformPoint(r.route[i]!, transform),
-      );
+      const second = transformPoint(r.route[i]!, transform);
+      const candidate = distanceToSegment(point, first, second, distance);
       // Equal distances follow SVG paint order: the last route is on top.
       if (candidate <= distance) {
         distance = candidate;
         nearest = r;
       }
+      first = second;
     }
+  }
   return nearest ? inspectDiagramTarget(scene, nearest.id) : null;
 }
