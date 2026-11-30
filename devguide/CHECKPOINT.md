@@ -495,6 +495,15 @@ tracing disabled. Receipts retain the separate endpoints for P0.6 and
 I5.4. Connected-display timing and budget acceptance remain open.
 [Pointer trace receiving](TESTS_AND_VALIDATION.md#chromium-trace-for-the-same-pointer-input)
 
+In a matched headless Chromium comparison, software compositing reduces
+median selected PNG delivery to 43.28 ms for BTS and 39.95 ms for
+dense 1BRS. Both configurations report the same SwiftShader renderer.
+A separate dense 1BRS pair with the standard browser process flags
+receives 686.39 and 40.69 ms medians with zero task rejections.
+The comparison keeps compositor identity in the receipt for P0.6 and
+I5.4. A connected-display budget still needs independent measurement.
+[Compositing comparison](TESTS_AND_VALIDATION.md#software-compositing-in-headless-chromium)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

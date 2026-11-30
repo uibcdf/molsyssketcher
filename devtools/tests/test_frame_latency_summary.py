@@ -6,12 +6,14 @@ from runpy import run_path
 
 import pytest
 
-summarize = run_path(
-    str(Path(__file__).resolve().parents[1] / "frame-latency" / "summarize.py")
-)["summarize"]
+summarize = run_path(str(Path(__file__).resolve().parents[1] / "frame-latency" / "summarize.py"))[
+    "summarize"
+]
 
 
-def write_session(path, frame_ms, *, retained=False, screen_width=1440, role="donor"):
+def write_session(
+    path, frame_ms, *, retained=False, screen_width=1440, role="donor", compositing="default"
+):
     path.mkdir()
     receipt = {
         "state": "passed",
@@ -21,6 +23,7 @@ def write_session(path, frame_ms, *, retained=False, screen_width=1440, role="do
         "manifestSha256": "test-manifest",
         "displayProfile": "existing-desktop",
         "desktopContext": {"screenCssPixels": {"width": screen_width, "height": 900}},
+        "chromiumCompositing": {"requested": compositing},
     }
     measurement = {
         "schemaVersion": 1,
@@ -70,6 +73,7 @@ def test_matching_runs_report_target_and_screen(tmp_path):
         ({"retained": True}, "measurementProfile"),
         ({"screen_width": 1280}, "desktopContext"),
         ({"role": "acceptor"}, "Target changed"),
+        ({"compositing": "software"}, "chromiumCompositing"),
     ],
 )
 def test_mixed_runs_are_refused(tmp_path, options, message):

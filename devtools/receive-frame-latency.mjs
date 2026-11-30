@@ -183,12 +183,16 @@ async function receiveFrames({
   const codec = spawn("python", ["-u", join(directory, "decode_frame.py")], {
     stdio: ["pipe", "pipe", "inherit"],
   });
-  const exited = once(codec, "exit");
+  const exited = new Promise((resolve) => codec.once("close", resolve));
+  await once(codec, "spawn");
   const replies = createInterface({ input: codec.stdout })[
     Symbol.asyncIterator
   ]();
   const frames = [];
   let failure;
+  codec.stdin.on("error", (error) => {
+    failure ??= error;
+  });
   const unsubscribe = listen((frame) => {
     const observedMs = plan.timingBreakdown ? epoch() : null;
     void send("Page.screencastFrameAck", { sessionId: frame.sessionId }).catch(
@@ -223,7 +227,7 @@ async function receiveFrames({
         JSON.stringify({ data: frame.data, marker, views, viewport }) + "\n",
       );
       const { value, done } = await replies.next();
-      if (done) throw Error("The frame decoder exited");
+      if (done) throw failure ?? Error("The frame decoder exited");
       const pixels = JSON.parse(value);
       if (
         pixels.marker.every((actual, i) => Math.abs(actual - color[i]) <= 12)
@@ -486,7 +490,7 @@ async function receiveFrames({
       } finally {
         codec.stdin.end();
         await replies.return();
-        const [code] = await exited;
+        const code = await exited;
         assert.equal(code, 0, "PNG decoder exit");
       }
     }
@@ -576,6 +580,7 @@ const { positionals, values } = parseArgs({
     desktop: { type: "boolean" },
     "timing-breakdown": { type: "boolean" },
     "pointer-event-trace": { type: "boolean" },
+    "software-compositing": { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
@@ -615,6 +620,12 @@ assert.ok(
       values.operations === "pointer-select" &&
       values["timing-breakdown"]),
   "The Chromium pointer event trace requires pointer selection and timing breakdown",
+);
+const softwareCompositing = values["software-compositing"] ?? false;
+assert.ok(
+  !softwareCompositing ||
+    (mode === "chromium" && !values.desktop && !values.lifecycle),
+  "Software compositing is a headless Chromium capture diagnostic",
 );
 const nativeInputs = [
   values["native-interface"],
@@ -744,7 +755,25 @@ if (mode === "stage" && site) {
     output,
     kind,
     desktop: values.desktop,
+    softwareCompositing,
     receive: async ({ page, check, receipt }) => {
+      if (softwareCompositing || values["pointer-event-trace"]) {
+        const browserSession = await page
+          .context()
+          .browser()
+          .newBrowserCDPSession();
+        try {
+          const { gpu } = await browserSession.send("SystemInfo.getInfo");
+          receipt.chromiumCompositing = {
+            requested: softwareCompositing ? "software" : "default",
+            gpuCompositing: gpu.featureStatus?.gpu_compositing ?? null,
+            rasterization: gpu.featureStatus?.rasterization ?? null,
+            renderer: gpu.auxAttributes?.glRenderer ?? null,
+          };
+        } finally {
+          await browserSession.detach();
+        }
+      }
       const session = await page.context().newCDPSession(page);
       let trace;
       try {

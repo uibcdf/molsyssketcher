@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceRevision": "b55e63805fde63fc95e7d98345169ed247d106cd",
+  "sourceSha256": {
+    "devtools/browser-example.mjs": "a29505154c84d85283a0f3850b5fb545185337d5478506b07739b62c316bc6fe",
+    "devtools/receive-frame-latency.mjs": "5399611eefaac3aa366209062861a3fefb464afc87c5b80ddfcc7f46db239f03",
+    "devtools/frame-latency/pointer-event-trace.mjs": "e5c5d42a6ea4e5d83108472388870760a42cc1b5223eeefcdbd87257da31bb8d",
+    "devtools/frame-latency/summarize.py": "aae47b61f06d5142fac575dab369bcefc2ae6bd135d8584ac459856768803f8a"
+  },
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Headless Chromium input through changed PNG arrival. Compositing diagnostics use the same staged documents, shared SwiftShader renderer and local task limits.",
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128
+  },
+  "commonDiagnosticBrowserFlags": [
+    "--renderer-process-limit=1",
+    "--disable-features=SpareRendererForSitePerProcess",
+    "--js-flags=--single-threaded"
+  ],
+  "softwareCompositingFlag": "--disable-gpu-compositing",
+  "selection": [
+    {
+      "target": "bts",
+      "mode": "baseline",
+      "expected": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "baselinePixels": [
+        "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c"
+      ],
+      "updatedPixels": [
+        "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+      ]
+    },
+    {
+      "target": "1brs",
+      "mode": "software",
+      "expected": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "baselinePixels": [
+        "a198d83c67dc5a9f9807cc0aa319ef58f82cb2f8715306f2833c3ba2fcf7e1b0"
+      ],
+      "updatedPixels": [
+        "a63480b3fc09996ecf11fb0dda5390069d10505764b53b1fe2560f1d6df0a72a"
+      ]
+    },
+    {
+      "target": "bts",
+      "mode": "software",
+      "expected": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "baselinePixels": [
+        "91940d6360056ca9108ab7f542a859d7de02957acf1d18a4316aaf07ee26588d"
+      ],
+      "updatedPixels": [
+        "dfb50c9fc350fc5df49c3861c94aaa53af07c5ca7fb8565afe5e7c26d70f30b4"
+      ]
+    },
+    {
+      "target": "1brs",
+      "mode": "baseline",
+      "expected": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "baselinePixels": [
+        "6de955928759c2f1ad5a0ff89f104206316335cd3702bfaca99b409cac17f5f3"
+      ],
+      "updatedPixels": [
+        "b070894757ccb38b73a6034ffb5bc49638dc1f386177aa039f827c3f6eca24b8"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "session": "bts-baseline-1",
+      "browser": "158.0.8127.36",
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "receiptSha256": "5caa3057eba4a7a13c9b462f375cf72d5685c03c5b0e124774873d1b1b6f94ee",
+      "measurementsSha256": "206d89efe3847f24b00f1fdf789b319b66e34b1c3f7305997c5492aa01cb86a2",
+      "traceSha256": "43b7f2c169164e2028509c350a3004efc4988099668840ffea979e02a12274ac",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 114,
+      "samples": [
+        {
+          "inputToDomCommitMs": 2.3,
+          "inputToFrameTimestampMs": 177.935,
+          "inputToPngListenerMs": 383.466,
+          "inputToCompositorCommitFinishMs": 12.391,
+          "inputToEventTimingEndMs": 373.031,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 3.3,
+          "inputToFrameTimestampMs": 210.087,
+          "inputToPngListenerMs": 410.588,
+          "inputToCompositorCommitFinishMs": 11.333,
+          "inputToEventTimingEndMs": 399.474,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.4,
+          "inputToFrameTimestampMs": 191.009,
+          "inputToPngListenerMs": 386.097,
+          "inputToCompositorCommitFinishMs": 8.889,
+          "inputToEventTimingEndMs": 374.264,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 3.1,
+          "inputToFrameTimestampMs": 179.695,
+          "inputToPngListenerMs": 383.524,
+          "inputToCompositorCommitFinishMs": 14.167,
+          "inputToEventTimingEndMs": 372.714,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 188.617,
+          "inputToPngListenerMs": 383.013,
+          "inputToCompositorCommitFinishMs": 6.318,
+          "inputToEventTimingEndMs": 372.62,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 282.203,
+          "inputToPngListenerMs": 397.891,
+          "inputToCompositorCommitFinishMs": 71.844,
+          "inputToEventTimingEndMs": 387.558,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 179.659,
+          "inputToPngListenerMs": 383.325,
+          "inputToCompositorCommitFinishMs": 14.18,
+          "inputToEventTimingEndMs": 372.936,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 4.4,
+          "inputToFrameTimestampMs": 191.881,
+          "inputToPngListenerMs": 383.206,
+          "inputToCompositorCommitFinishMs": 9.568,
+          "inputToEventTimingEndMs": 372.639,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-software-1",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "eaeba22779f83fe062afba27c4ce364d5574a2fe8834301e4a64596545f47bf9",
+      "measurementsSha256": "7de27c0c216eef27c4063a47fdb1b88ceb5ddae956416bbf6978506ba1e08f0d",
+      "traceSha256": "a49d2d4bd1bcb9dbfb3b8ae4dc3c73004921022c654f065356a5bc7a34ab3f67",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 114,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 23.545,
+          "inputToPngListenerMs": 41.592,
+          "inputToCompositorCommitFinishMs": 8.234,
+          "inputToEventTimingEndMs": 31.657,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 9.137,
+          "inputToPngListenerMs": 36.737,
+          "inputToCompositorCommitFinishMs": 3.668,
+          "inputToEventTimingEndMs": 26.989,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 19.795,
+          "inputToPngListenerMs": 37.035,
+          "inputToCompositorCommitFinishMs": 4.495,
+          "inputToEventTimingEndMs": 27.678,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 22.121,
+          "inputToPngListenerMs": 40.42,
+          "inputToCompositorCommitFinishMs": 6.734,
+          "inputToEventTimingEndMs": 30.536,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 22.747,
+          "inputToPngListenerMs": 42.059,
+          "inputToCompositorCommitFinishMs": 7.647,
+          "inputToEventTimingEndMs": 31.868,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 0.8,
+          "inputToFrameTimestampMs": 27.639,
+          "inputToPngListenerMs": 44.686,
+          "inputToCompositorCommitFinishMs": 12.443,
+          "inputToEventTimingEndMs": 35.121,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 22.365,
+          "inputToPngListenerMs": 40.455,
+          "inputToCompositorCommitFinishMs": 7.007,
+          "inputToEventTimingEndMs": 30.313,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 22.857,
+          "inputToPngListenerMs": 40.932,
+          "inputToCompositorCommitFinishMs": 7.519,
+          "inputToEventTimingEndMs": 31.042,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "bts-software-1",
+      "browser": "158.0.8127.36",
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "receiptSha256": "91edada9feb41b3b4b540e1f6eb69ac9966b6ff3ae69e75acf924499d5516afe",
+      "measurementsSha256": "c56ab6f535cf3d9e14ee73b849352182152ae6db70afa7253fd976a6be010a9c",
+      "traceSha256": "d8b540d523c093047ef66ff9485efb797bbf956d92173ed4c03d6de643a98672",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 113,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 17.701,
+          "inputToPngListenerMs": 38.74,
+          "inputToCompositorCommitFinishMs": 2.845,
+          "inputToEventTimingEndMs": 29.332,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.2,
+          "inputToFrameTimestampMs": 31.727,
+          "inputToPngListenerMs": 58.442,
+          "inputToCompositorCommitFinishMs": 26.596,
+          "inputToEventTimingEndMs": 49.139,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 31.953,
+          "inputToPngListenerMs": 58.843,
+          "inputToCompositorCommitFinishMs": 26.895,
+          "inputToEventTimingEndMs": 49.668,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.8,
+          "inputToFrameTimestampMs": 32.879,
+          "inputToPngListenerMs": 59.831,
+          "inputToCompositorCommitFinishMs": 27.75,
+          "inputToEventTimingEndMs": 50.482,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 22.339,
+          "inputToPngListenerMs": 42.918,
+          "inputToCompositorCommitFinishMs": 6.68,
+          "inputToEventTimingEndMs": 33.21,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 45.831,
+          "inputToPngListenerMs": 58.003,
+          "inputToCompositorCommitFinishMs": 26.716,
+          "inputToEventTimingEndMs": 49.303,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 16.725,
+          "inputToPngListenerMs": 38.573,
+          "inputToCompositorCommitFinishMs": 2.715,
+          "inputToEventTimingEndMs": 28.863,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 4.2,
+          "inputToFrameTimestampMs": 26.785,
+          "inputToPngListenerMs": 50.604,
+          "inputToCompositorCommitFinishMs": 11.315,
+          "inputToEventTimingEndMs": 40.748,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-baseline-1",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "1145d22fa5cbc856b1102a4cdaa1094b156d9a52459ffe484c017df6eae8e701",
+      "measurementsSha256": "8be93aba3fb6adeaad384dbbf03a2b8c50d0b5889d1dcb4ed742d19e187a8f5e",
+      "traceSha256": "1c8b4c6fb886acd59ce578cccc266e197e8d5c84eaa2d28826b2c5a736210d49",
+      "taskLimitEvents": 5,
+      "memoryHighEvents": 0,
+      "peakTasks": 128,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 13.082,
+          "inputToPngListenerMs": 770.146,
+          "inputToCompositorCommitFinishMs": 3.607,
+          "inputToEventTimingEndMs": 758.969,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 22.099,
+          "inputToPngListenerMs": 779.021,
+          "inputToCompositorCommitFinishMs": 4.023,
+          "inputToEventTimingEndMs": 767.239,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.7,
+          "inputToFrameTimestampMs": 11.249,
+          "inputToPngListenerMs": 689.134,
+          "inputToCompositorCommitFinishMs": 3.941,
+          "inputToEventTimingEndMs": 677.545,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 15.731,
+          "inputToPngListenerMs": 910.444,
+          "inputToCompositorCommitFinishMs": 3.608,
+          "inputToEventTimingEndMs": 768.373,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 21.343,
+          "inputToPngListenerMs": 685.357,
+          "inputToCompositorCommitFinishMs": 3.425,
+          "inputToEventTimingEndMs": 674.266,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 7.497,
+          "inputToPngListenerMs": 691.219,
+          "inputToCompositorCommitFinishMs": 3.575,
+          "inputToEventTimingEndMs": 679.805,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 16.251,
+          "inputToPngListenerMs": 706.725,
+          "inputToCompositorCommitFinishMs": 3.543,
+          "inputToEventTimingEndMs": 695.351,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.1,
+          "inputToFrameTimestampMs": 21.503,
+          "inputToPngListenerMs": 776.426,
+          "inputToCompositorCommitFinishMs": 4.233,
+          "inputToEventTimingEndMs": 765.079,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-baseline-2",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "1145d22fa5cbc856b1102a4cdaa1094b156d9a52459ffe484c017df6eae8e701",
+      "measurementsSha256": "5508c6561d3c321e2175bfdf346b44ba77ac7880af418adaaa1a7c16e3f154dc",
+      "traceSha256": "ad2cec51ce02403564369e7a4a8f64c1c37b0456b19bdcd8d410bc0e75cb2515",
+      "taskLimitEvents": 5,
+      "memoryHighEvents": 0,
+      "peakTasks": 128,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 14.972,
+          "inputToPngListenerMs": 688.4,
+          "inputToCompositorCommitFinishMs": 3.494,
+          "inputToEventTimingEndMs": 677.126,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 14.593,
+          "inputToPngListenerMs": 687.128,
+          "inputToCompositorCommitFinishMs": 4.049,
+          "inputToEventTimingEndMs": 674.244,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 9.917,
+          "inputToPngListenerMs": 776.641,
+          "inputToCompositorCommitFinishMs": 3.241,
+          "inputToEventTimingEndMs": 765.134,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 15.437,
+          "inputToPngListenerMs": 893.086,
+          "inputToCompositorCommitFinishMs": 3.459,
+          "inputToEventTimingEndMs": 880.985,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 14.449,
+          "inputToPngListenerMs": 684.795,
+          "inputToCompositorCommitFinishMs": 3.675,
+          "inputToEventTimingEndMs": 673.725,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 8.297,
+          "inputToPngListenerMs": 654.723,
+          "inputToCompositorCommitFinishMs": 3.315,
+          "inputToEventTimingEndMs": 643.156,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 14.585,
+          "inputToPngListenerMs": 695.036,
+          "inputToCompositorCommitFinishMs": 3.062,
+          "inputToEventTimingEndMs": 684.281,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.1,
+          "inputToFrameTimestampMs": 19.671,
+          "inputToPngListenerMs": 774.097,
+          "inputToCompositorCommitFinishMs": 4.283,
+          "inputToEventTimingEndMs": 762.139,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "bts-software-2",
+      "browser": "158.0.8127.36",
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "receiptSha256": "91edada9feb41b3b4b540e1f6eb69ac9966b6ff3ae69e75acf924499d5516afe",
+      "measurementsSha256": "da6304b21a3ad8b954211b9e0dde0b63286ae09f4834c6d71cfee21a9854b1b9",
+      "traceSha256": "ffd9d7be4aafc8f635fd371fb3797b112d2040910f69831c79a2be423c21c25c",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 115,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 19.849,
+          "inputToPngListenerMs": 40.003,
+          "inputToCompositorCommitFinishMs": 4.347,
+          "inputToEventTimingEndMs": 30.514,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.6,
+          "inputToFrameTimestampMs": 17.409,
+          "inputToPngListenerMs": 39.618,
+          "inputToCompositorCommitFinishMs": 4.022,
+          "inputToEventTimingEndMs": 30.125,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.2,
+          "inputToFrameTimestampMs": 24.069,
+          "inputToPngListenerMs": 44.329,
+          "inputToCompositorCommitFinishMs": 8.624,
+          "inputToEventTimingEndMs": 34.794,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.6,
+          "inputToFrameTimestampMs": 19.029,
+          "inputToPngListenerMs": 41.113,
+          "inputToCompositorCommitFinishMs": 3.985,
+          "inputToEventTimingEndMs": 31.161,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 23.789,
+          "inputToPngListenerMs": 42.966,
+          "inputToCompositorCommitFinishMs": 8.297,
+          "inputToEventTimingEndMs": 33.54,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 26.149,
+          "inputToPngListenerMs": 46.048,
+          "inputToCompositorCommitFinishMs": 10.738,
+          "inputToEventTimingEndMs": 36.401,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 22.509,
+          "inputToPngListenerMs": 42.218,
+          "inputToCompositorCommitFinishMs": 7.037,
+          "inputToEventTimingEndMs": 32.768,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 4.5,
+          "inputToFrameTimestampMs": 21.469,
+          "inputToPngListenerMs": 43.589,
+          "inputToCompositorCommitFinishMs": 6.013,
+          "inputToEventTimingEndMs": 33.891,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-software-2",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "eaeba22779f83fe062afba27c4ce364d5574a2fe8834301e4a64596545f47bf9",
+      "measurementsSha256": "8926be65e850c4d4eaea757d73b5711c3b5b07a8fe785515da72c2984b6e42af",
+      "traceSha256": "6210e5682e1e4e0375ad218c8ef1fa872a49fe1dac141691ebe12c4333ad8b03",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 112,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 17.775,
+          "inputToPngListenerMs": 36.016,
+          "inputToCompositorCommitFinishMs": 3.095,
+          "inputToEventTimingEndMs": 26.55,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 19.867,
+          "inputToPngListenerMs": 39.475,
+          "inputToCompositorCommitFinishMs": 4.687,
+          "inputToEventTimingEndMs": 29.477,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 18.825,
+          "inputToPngListenerMs": 37.12,
+          "inputToCompositorCommitFinishMs": 3.569,
+          "inputToEventTimingEndMs": 27.537,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 22.05,
+          "inputToPngListenerMs": 41.269,
+          "inputToCompositorCommitFinishMs": 6.892,
+          "inputToEventTimingEndMs": 31.607,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 23.277,
+          "inputToPngListenerMs": 43.429,
+          "inputToCompositorCommitFinishMs": 8.031,
+          "inputToEventTimingEndMs": 32.636,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 17.003,
+          "inputToPngListenerMs": 37.77,
+          "inputToCompositorCommitFinishMs": 2.843,
+          "inputToEventTimingEndMs": 27.678,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 19.129,
+          "inputToPngListenerMs": 37.111,
+          "inputToCompositorCommitFinishMs": 4.035,
+          "inputToEventTimingEndMs": 27.388,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 10.455,
+          "inputToPngListenerMs": 38.648,
+          "inputToCompositorCommitFinishMs": 3.64,
+          "inputToEventTimingEndMs": 28.603,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "bts-baseline-2",
+      "browser": "158.0.8127.36",
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "receiptSha256": "5caa3057eba4a7a13c9b462f375cf72d5685c03c5b0e124774873d1b1b6f94ee",
+      "measurementsSha256": "a55e71cc94e96566bd04aec55e78b6f3605fb931f7d16ff9ec8bd038a5890737",
+      "traceSha256": "9d3a80604f9fa38716be4d8e9fb88bca39a5bef3acccbcb9caccf81047bb749f",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 116,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.7,
+          "inputToFrameTimestampMs": 178.049,
+          "inputToPngListenerMs": 385.682,
+          "inputToCompositorCommitFinishMs": 62.123,
+          "inputToEventTimingEndMs": 375.509,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.7,
+          "inputToFrameTimestampMs": 189.801,
+          "inputToPngListenerMs": 389.983,
+          "inputToCompositorCommitFinishMs": 7.632,
+          "inputToEventTimingEndMs": 379.606,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 2.9,
+          "inputToFrameTimestampMs": 184.857,
+          "inputToPngListenerMs": 389.843,
+          "inputToCompositorCommitFinishMs": 4.245,
+          "inputToEventTimingEndMs": 379.395,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 56.3,
+          "inputToFrameTimestampMs": 270.609,
+          "inputToPngListenerMs": 379.072,
+          "inputToCompositorCommitFinishMs": 57.487,
+          "inputToEventTimingEndMs": 368.663,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 183.065,
+          "inputToPngListenerMs": 382.685,
+          "inputToCompositorCommitFinishMs": 3.101,
+          "inputToEventTimingEndMs": 372.572,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 180.321,
+          "inputToPngListenerMs": 382.955,
+          "inputToCompositorCommitFinishMs": 64.171,
+          "inputToEventTimingEndMs": 372.556,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 281.972,
+          "inputToPngListenerMs": 392.733,
+          "inputToCompositorCommitFinishMs": 66.485,
+          "inputToEventTimingEndMs": 382.419,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 4.6,
+          "inputToFrameTimestampMs": 193.895,
+          "inputToPngListenerMs": 381.051,
+          "inputToCompositorCommitFinishMs": 61.323,
+          "inputToEventTimingEndMs": 370.37,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-baseline-standard",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "unmodified-process-defaults",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "1145d22fa5cbc856b1102a4cdaa1094b156d9a52459ffe484c017df6eae8e701",
+      "measurementsSha256": "12c41e30e599e16c5a72378e49222b7f3009794eab8fc6bd6e685bb35ffc9cc7",
+      "traceSha256": "3947f707640b71938b57fabb1e722a1bca9f4b853d94c1e65bd7e979a71fb42d",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 126,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 18.077,
+          "inputToPngListenerMs": 684.349,
+          "inputToCompositorCommitFinishMs": 3.668,
+          "inputToEventTimingEndMs": 673.381,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.6,
+          "inputToFrameTimestampMs": 12.301,
+          "inputToPngListenerMs": 678.389,
+          "inputToCompositorCommitFinishMs": 3.71,
+          "inputToEventTimingEndMs": 666.342,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 18.825,
+          "inputToPngListenerMs": 685.321,
+          "inputToCompositorCommitFinishMs": 3.603,
+          "inputToEventTimingEndMs": 673.822,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 5.379,
+          "inputToPngListenerMs": 876.855,
+          "inputToCompositorCommitFinishMs": 3.601,
+          "inputToEventTimingEndMs": 863.997,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 20.661,
+          "inputToPngListenerMs": 687.458,
+          "inputToCompositorCommitFinishMs": 3.455,
+          "inputToEventTimingEndMs": 675.899,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 20.384,
+          "inputToPngListenerMs": 684.824,
+          "inputToCompositorCommitFinishMs": 3.56,
+          "inputToEventTimingEndMs": 673.445,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 10.538,
+          "inputToPngListenerMs": 690.356,
+          "inputToCompositorCommitFinishMs": 3.485,
+          "inputToEventTimingEndMs": 678.929,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 21.625,
+          "inputToPngListenerMs": 778.456,
+          "inputToCompositorCommitFinishMs": 3.562,
+          "inputToEventTimingEndMs": 766.742,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    },
+    {
+      "session": "1brs-software-standard",
+      "browser": "158.0.8127.36",
+      "target": "1brs",
+      "processProfile": "unmodified-process-defaults",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "receiptSha256": "eaeba22779f83fe062afba27c4ce364d5574a2fe8834301e4a64596545f47bf9",
+      "measurementsSha256": "176f153340f3ec1377b76b2dc24bd146289e0140af1f4c1d5fd575156e56198d",
+      "traceSha256": "01eeb7457c0956440afdc892a35a40298da745e9513d9cc8e7f9a1ec2d106223",
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "peakTasks": 125,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 26.571,
+          "inputToPngListenerMs": 44.796,
+          "inputToCompositorCommitFinishMs": 11.256,
+          "inputToEventTimingEndMs": 34.728,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.6,
+          "inputToFrameTimestampMs": 20.197,
+          "inputToPngListenerMs": 40.46,
+          "inputToCompositorCommitFinishMs": 5.062,
+          "inputToEventTimingEndMs": 30.076,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 20.823,
+          "inputToPngListenerMs": 39.162,
+          "inputToCompositorCommitFinishMs": 5.579,
+          "inputToEventTimingEndMs": 29.048,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 22.149,
+          "inputToPngListenerMs": 40.185,
+          "inputToCompositorCommitFinishMs": 6.806,
+          "inputToEventTimingEndMs": 30.152,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 22.475,
+          "inputToPngListenerMs": 36.326,
+          "inputToCompositorCommitFinishMs": 3.088,
+          "inputToEventTimingEndMs": 27.461,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 23.535,
+          "inputToPngListenerMs": 42.282,
+          "inputToCompositorCommitFinishMs": 8.181,
+          "inputToEventTimingEndMs": 31.978,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 22.661,
+          "inputToPngListenerMs": 41.052,
+          "inputToCompositorCommitFinishMs": 7.453,
+          "inputToEventTimingEndMs": 30.906,
+          "publicEventTimingStatus": "recorded"
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 22.087,
+          "inputToPngListenerMs": 40.918,
+          "inputToCompositorCommitFinishMs": 6.873,
+          "inputToEventTimingEndMs": 30.717,
+          "publicEventTimingStatus": "recorded"
+        }
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "mode": "baseline",
+      "inputToDomCommitMs": {
+        "samples": 16,
+        "median": 2.35,
+        "p95": 56.3
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 16,
+        "median": 189.209,
+        "p95": 282.203
+      },
+      "inputToPngListenerMs": {
+        "samples": 16,
+        "median": 383.495,
+        "p95": 410.588
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 16,
+        "median": 13.279,
+        "p95": 71.844
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 16,
+        "median": 372.983,
+        "p95": 399.474
+      }
+    },
+    {
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "mode": "software",
+      "inputToDomCommitMs": {
+        "samples": 16,
+        "median": 1.25,
+        "p95": 2
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 16,
+        "median": 20.959,
+        "p95": 27.639
+      },
+      "inputToPngListenerMs": {
+        "samples": 16,
+        "median": 39.948,
+        "p95": 44.686
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 16,
+        "median": 5.71,
+        "p95": 12.443
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 16,
+        "median": 29.895,
+        "p95": 35.121
+      }
+    },
+    {
+      "target": "bts",
+      "processProfile": "diagnostic-thread-limited",
+      "mode": "software",
+      "inputToDomCommitMs": {
+        "samples": 16,
+        "median": 1.75,
+        "p95": 4.5
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 16,
+        "median": 23.149,
+        "p95": 45.831
+      },
+      "inputToPngListenerMs": {
+        "samples": 16,
+        "median": 43.278,
+        "p95": 59.831
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 16,
+        "median": 7.667,
+        "p95": 27.75
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 16,
+        "median": 33.715,
+        "p95": 50.482
+      }
+    },
+    {
+      "target": "1brs",
+      "processProfile": "diagnostic-thread-limited",
+      "mode": "baseline",
+      "inputToDomCommitMs": {
+        "samples": 16,
+        "median": 1.4,
+        "p95": 2.1
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 16,
+        "median": 14.782,
+        "p95": 22.099
+      },
+      "inputToPngListenerMs": {
+        "samples": 16,
+        "median": 700.88,
+        "p95": 910.444
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 16,
+        "median": 3.591,
+        "p95": 4.283
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 16,
+        "median": 689.816,
+        "p95": 880.985
+      }
+    },
+    {
+      "target": "1brs",
+      "processProfile": "unmodified-process-defaults",
+      "mode": "baseline",
+      "inputToDomCommitMs": {
+        "samples": 8,
+        "median": 1.45,
+        "p95": 1.6
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 8,
+        "median": 18.451,
+        "p95": 21.625
+      },
+      "inputToPngListenerMs": {
+        "samples": 8,
+        "median": 686.389,
+        "p95": 876.855
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 8,
+        "median": 3.582,
+        "p95": 3.71
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 8,
+        "median": 674.861,
+        "p95": 863.997
+      }
+    },
+    {
+      "target": "1brs",
+      "processProfile": "unmodified-process-defaults",
+      "mode": "software",
+      "inputToDomCommitMs": {
+        "samples": 8,
+        "median": 1.25,
+        "p95": 1.6
+      },
+      "inputToFrameTimestampMs": {
+        "samples": 8,
+        "median": 22.312,
+        "p95": 26.571
+      },
+      "inputToPngListenerMs": {
+        "samples": 8,
+        "median": 40.689,
+        "p95": 44.796
+      },
+      "inputToCompositorCommitFinishMs": {
+        "samples": 8,
+        "median": 6.84,
+        "p95": 11.256
+      },
+      "inputToEventTimingEndMs": {
+        "samples": 8,
+        "median": 30.434,
+        "p95": 34.728
+      }
+    }
+  ],
+  "receiverChecks": {
+    "pilotDecoderStartup": "spawn python EAGAIN before receipt",
+    "missingDecoder": {
+      "state": "failed-with-receipt",
+      "exitStatus": 1,
+      "error": "spawn python ENOENT",
+      "receiptSha256": "e9979eb3cdea49cd777da966d522fcf880bef811dcdb59e03d8314d50e9bcd88"
+    },
+    "mixedCompositingSummary": "refused",
+    "matchingCompositingSummary": "passed",
+    "qtDecoderRegression": {
+      "samples": 4,
+      "checks": 7,
+      "state": "passed",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "2b401df3e9ac8f434f5667ca27fa7383b8963615df4945517c5d66e2428554af"
+    }
+  }
+}

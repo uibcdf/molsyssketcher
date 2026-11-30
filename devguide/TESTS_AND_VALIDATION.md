@@ -1826,6 +1826,11 @@ interrupted case previously wrote a receipt without an outcome field. A new
 Chromium 158 sanity run writes a passing receipt after four trusted pointer
 captures on the exact eight-observation fixture.
 
+The receiver also awaits the PNG decoder's process startup. A pilot launch
+failed with `EAGAIN` before a receipt was written. A controlled launch with
+Python absent now writes a failed receipt with `spawn python ENOENT` and
+exits with status 1.
+
 #### Browser-reported next paint for trusted pointer selection
 
 With `--timing-breakdown`, the staged pointer receiver matches a `click`
@@ -2032,6 +2037,41 @@ the browser-reported end also appears with tracing disabled. The dense
 sessions separate from budget runs. The connected-display study will
 retain both endpoints and receive the visual result independently.
 [Matched pointer trace receipt](evidence/pointer_trace_endpoints_20261130.json)
+
+#### Software compositing in headless Chromium
+
+Run the same headless capture with `--software-compositing` and a fresh
+output directory. The receiver requests `--disable-gpu-compositing`.
+`SystemInfo.getInfo` records the compositor, rasterization and renderer
+reported by Chromium before the first capture. The timing summarizer
+refuses to combine sessions with different compositing receipts.
+[Chromium SwiftShader modes](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gpu/swiftshader.md)
+
+The test uses the same staged BTS atom and dense 1BRS donor from the
+trace comparison. All clicks use a new accepted scene. The first and
+second passes use opposite order, with 16 measured clicks per target
+and compositor. All eight launches share the previously documented
+thread-limiting browser flags. Chromium reports `enabled` for GPU
+compositing in the baseline and `disabled_software` with the new option.
+Both report the same SwiftShader renderer and enabled rasterization.
+
+| Target and compositor | Frame timestamp median / p95 | PNG receiver median / p95 | Internal Event Timing end median / p95 |
+| --- | ---: | ---: | ---: |
+| BTS, baseline | 189.21 / 282.20 ms | 383.50 / 410.59 ms | 372.98 / 399.47 ms |
+| BTS, software | 23.15 / 45.83 ms | 43.28 / 59.83 ms | 33.72 / 50.48 ms |
+| Dense 1BRS, baseline | 14.78 / 22.10 ms | 700.88 / 910.44 ms | 689.82 / 880.99 ms |
+| Dense 1BRS, software | 20.96 / 27.64 ms | 39.95 / 44.69 ms | 29.89 / 35.12 ms |
+
+Both baseline 1BRS launches record five task rejections. A fresh 1BRS
+pair with the original browser process defaults receives eight clicks
+per compositor and records zero rejections. Its median time to PNG
+receipt is 686.39 ms with the default compositor and 40.69 ms with
+software compositing. Median Event Timing end is 674.86 and 30.43 ms,
+respectively. Every click selects the exact target. Pixel fingerprints
+are stable within each compositor and differ between them. These are
+headless Chromium measurements. Physical display and budget approval
+remain open.
+[Compositing receipts](evidence/chromium_compositing_20261130.json)
 
 ### Captured replacement frames for the 1BRS observation column
 

@@ -42,6 +42,7 @@ export async function receiveBrowserExample({
   nativeWindow = false,
   desktop = false,
   backForwardCache = false,
+  softwareCompositing = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -69,6 +70,7 @@ export async function receiveBrowserExample({
       ...(nativeWindow || desktop
         ? []
         : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
+      ...(softwareCompositing ? ["--disable-gpu-compositing"] : []),
       "--num-raster-threads=1",
       ...(desktop && !nativeAccessibility ? ["--window-size=1280,900"] : []),
       ...(nativeAccessibility

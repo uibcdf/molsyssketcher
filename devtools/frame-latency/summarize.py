@@ -46,8 +46,13 @@ def receive(directory):
     identity = {
         field: receipt[field]
         for field in (
-            "browser", "manifestSha256", "hostHead", "hostModuleSha256",
-            "displayProfile", "desktopContext",
+            "browser",
+            "manifestSha256",
+            "hostHead",
+            "hostModuleSha256",
+            "displayProfile",
+            "desktopContext",
+            "chromiumCompositing",
         )
         if field in receipt
     }
@@ -69,7 +74,8 @@ def summarize(directories, spike_ms):
         current, measurement, digest = receive(directory)
         if identity is not None and current != identity:
             mismatches = ", ".join(
-                field for field in sorted(identity.keys() | current.keys())
+                field
+                for field in sorted(identity.keys() | current.keys())
                 if identity.get(field) != current.get(field)
             )
             raise ValueError(f"Incompatible timing sessions in {directory}: {mismatches}")
