@@ -10,7 +10,10 @@ import { parseArgs } from "node:util";
 import { createSyntheticInteractionExtent } from "../tests/helpers/interaction-extent.mjs";
 import { receiveBrowserExample } from "./browser-example.mjs";
 import { attributeReplacementSamples } from "./frame-latency/cpu-attribution.mjs";
-import { receiveLifecycle } from "./frame-latency/lifecycle.mjs";
+import {
+  lifecycleUnitSampler,
+  receiveLifecycle,
+} from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
 
@@ -494,11 +497,27 @@ const { positionals, values } = parseArgs({
     "ionic-reference": { type: "string" },
     "interface-layout": { type: "string" },
     lifecycle: { type: "boolean" },
+    "lifecycle-cycles": { type: "string" },
+    "lifecycle-unit": { type: "string" },
     desktop: { type: "boolean" },
     "timing-breakdown": { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
+const lifecycleCycles = Number(values["lifecycle-cycles"] ?? 24);
+assert.ok(
+  values["lifecycle-cycles"] === undefined ||
+    (values.lifecycle &&
+      Number.isSafeInteger(lifecycleCycles) &&
+      lifecycleCycles >= 6 &&
+      lifecycleCycles <= 96),
+  "Select between 6 and 96 cycles for lifecycle receiving",
+);
+assert.ok(
+  values["lifecycle-unit"] === undefined ||
+    (values.lifecycle && ["chromium", "qt"].includes(mode)),
+  "A dedicated service can accompany lifecycle receiving",
+);
 assert.ok(
   !values.desktop ||
     (["chromium", "qt"].includes(mode) &&
@@ -562,8 +581,9 @@ assert.ok(
 );
 assert.ok(
   !values.lifecycle || (only && !values.operations && !values.samples),
-  "Lifecycle receiving requires exactly one scenario and uses fixed cycles",
+  "Lifecycle receiving requires exactly one scenario",
 );
+const lifecycleUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const freshLayout = values["fresh-layout"] || denseProfile === "cpu";
 const plan = {
   selectedScenarios,
@@ -575,7 +595,12 @@ const plan = {
 };
 const receive = (transport) =>
   values.lifecycle
-    ? receiveLifecycle({ ...transport, scenario: only })
+    ? receiveLifecycle({
+        ...transport,
+        scenario: only,
+        measuredCycles: lifecycleCycles,
+        unit: lifecycleUnit,
+      })
     : receiveFrames({ ...transport, plan });
 if (mode === "stage" && site) {
   stage(site, ...nativeInputs, interfaceLayout);
@@ -632,6 +657,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --lifecycle, --desktop or --timing-breakdown",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
   );
 }

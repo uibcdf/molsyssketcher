@@ -40,7 +40,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Continue local chemical receiving | P2.2 retains RDKit E/Z at exact double bonds and tetrahedral CIP descriptors at exact atoms through both views' figures and reopen paths. Independent chemical review and broader cases remain open. [Assigned tetrahedral CIP](RDKIT_PROVIDER.md#assigned-tetrahedral-cip-descriptors) |
 | Preserve the source across draft reopening | The internal ethanol experiment receives exact draft files, including a chemically invalid draft, in Chromium and Qt. P1.1 still needs the production draft/edit/undo path at the final editor stage. [Draft file receiving](EDITOR.md#saved-drafts-in-the-internal-experiment) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium delivers exact selection announcements to AT-SPI. Spoken receiving and a Qt build with the bridge enabled remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
-| Performance and budgets | The verified input archive and existing-desktop receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Both matched 1BRS layouts received extended 96-cycle combined-view sessions in Chromium and Qt. The verified inputs and receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Extended lifetime](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | Sabueso proposes jobs on its existing HTTP origin and a supervised stdio worker. Both development hosts receive native BTS preparation and explicit cancellation. The actual BTS Card job, Deck occurrence ownership and installed companion remain P1.2 work. [Sabueso handoff](SABUESO_HANDOFF.md#proposed-production-preparation) |
 | Receive the suite disposition | The original private archive used in Sabueso was reinstalled offline and its 59 resource hashes and prepared consumers verified. P0.4 awaits the suite disposition of the remaining qualification criteria. [Private receipt](evidence/installed_linked_readback_20261129.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
@@ -248,6 +248,19 @@ verifies native page quantities with PyUnitWizard before every accepted opening.
 Standalone browser verification remains tracked in
 [PyUnitWizard #82](https://git.uibcdf.org/MolI/pyunitwizard/issues/82).
 Schematic connection lengths are drawing coordinates.
+
+## Extended 1BRS combined-view lifetime — 2026-11-29
+
+Eight fresh Chromium and Sabueso Qt sessions received 768 measured cycles
+of both view mounts, exact replacements and disposal against the rail
+and observation-column layouts. Post-collection document, DOM node and
+listener counts stayed at their baseline. Private cgroup v2 checkpoints
+record anonymous, file and kernel memory and the unit peak. The final
+24-cycle anonymous-memory change ranged from +1.55 to +3.44 MiB in
+Chromium and −0.14 to +0.33 MiB in Qt. Longer application lifetime,
+physical-display timing and performance budget acceptance remain open.
+[Method and results](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) ·
+[Executed receipt](evidence/extended_lifetime_20261129.json)
 
 ## Draft file receiving — 2026-11-29
 

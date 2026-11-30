@@ -1,10 +1,69 @@
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const warmupCycles = 2;
-const blockCount = 4;
 const cyclesPerBlock = 6;
+
+/** Sample the complete task-owned Linux unit established before launching a host. */
+export function lifecycleUnitSampler(unit) {
+  if (!unit) return undefined;
+  const group = readFileSync("/proc/self/cgroup", "utf8")
+    .split("\n")
+    .find((line) => line.startsWith("0::/"))
+    ?.slice(3);
+  assert.ok(
+    /^[A-Za-z0-9_.@-]+\.service$/u.test(unit) && group?.endsWith(`/${unit}`),
+    "Run the receiver directly inside its named, dedicated cgroup v2 service",
+  );
+  const directory = join("/sys/fs/cgroup", group);
+  const read = (name) => readFileSync(join(directory, name), "utf8").trim();
+  function natural(value) {
+    const number = Number(value);
+    assert.ok(
+      /^\d+$/u.test(value) && Number.isSafeInteger(number),
+      "Expected a nonnegative integer from cgroup v2",
+    );
+    return number;
+  }
+  const counter = (name) => natural(read(name));
+  const statistics = (name) =>
+    new Map(
+      read(name)
+        .split("\n")
+        .map((row) => row.split(" ")),
+    );
+  assert.deepEqual(
+    read("cgroup.procs").split("\n").map(natural),
+    [process.pid],
+    "The service must contain only the receiver before launch",
+  );
+  const limits = {
+    cpuMax: read("cpu.max"),
+    memoryHigh: read("memory.high"),
+    memoryMax: read("memory.max"),
+    pidsMax: read("pids.max"),
+  };
+  return {
+    limits,
+    sample() {
+      const memory = statistics("memory.stat");
+      const events = statistics("memory.events");
+      return {
+        memoryBytes: counter("memory.current"),
+        peakMemoryBytes: counter("memory.peak"),
+        anonymousBytes: natural(memory.get("anon")),
+        fileBytes: natural(memory.get("file")),
+        kernelBytes: natural(memory.get("kernel")),
+        tasks: counter("pids.current"),
+        peakTasks: counter("pids.peak"),
+        memoryHighEvents: natural(events.get("high")),
+        outOfMemoryEvents: natural(events.get("oom")),
+        outOfMemoryKills: natural(events.get("oom_kill")),
+      };
+    },
+  };
+}
 
 export async function receiveLifecycle({
   page,
@@ -12,6 +71,8 @@ export async function receiveLifecycle({
   output,
   check,
   scenario,
+  measuredCycles = 24,
+  unit,
 }) {
   await page.waitForFunction(() => !!window.frameLatency);
   const interactionLayout = await page.evaluate(
@@ -44,19 +105,26 @@ export async function receiveLifecycle({
   const samples = [];
   const sample = async (completedCycles) => {
     const beforeCollection = await counters();
+    const unitBeforeCollection = unit?.sample();
     await send("HeapProfiler.collectGarbage");
     samples.push({
       completedCycles,
       beforeCollection,
       afterCollection: await counters(),
+      ...(unit && {
+        unitBeforeCollection,
+        unitAfterCollection: unit.sample(),
+      }),
     });
   };
 
   await exercise(warmupCycles);
   await sample(0);
-  for (let block = 1; block <= blockCount; block++) {
-    await exercise(cyclesPerBlock);
-    await sample(block * cyclesPerBlock);
+  for (let completed = 0; completed < measuredCycles; ) {
+    const block = Math.min(cyclesPerBlock, measuredCycles - completed);
+    await exercise(block);
+    completed += block;
+    await sample(completed);
   }
   check("fresh_replacement_and_disposal_in_each_cycle", true);
   writeFileSync(
@@ -66,6 +134,7 @@ export async function receiveLifecycle({
         schemaVersion: 1,
         scenario,
         warmupCycles,
+        ...(unit && { unitLimits: unit.limits }),
         ...(interactionLayout && { interactionLayout }),
         samples,
       },
@@ -74,7 +143,5 @@ export async function receiveLifecycle({
     ) + "\n",
     { flag: "wx" },
   );
-  console.log(
-    `Received ${blockCount * cyclesPerBlock} complete ${scenario} view cycles.`,
-  );
+  console.log(`Received ${measuredCycles} complete ${scenario} view cycles.`);
 }

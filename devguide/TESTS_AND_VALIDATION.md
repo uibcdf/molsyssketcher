@@ -900,6 +900,60 @@ proportional set size with RSS fallback when unavailable.
 [Paired Qt samples and renderer-lifetime counters](evidence/qt_replacement_and_lifecycle_20261125.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Extended combined-view lifetime
+
+Two fresh sessions per host and layout received 96 measured combined-view
+cycles each on the checksum-bound eight-observation 1BRS windows. Every cycle
+mounted both views, published the initial drawings and their replacements,
+and removed their owned SVGs on disposal. The second round reversed the
+first round's launch order. Each fresh process warmed up twice and sampled
+at baseline and after each six-cycle block.
+
+All 136 post-collection checkpoints retained one document, 36 DOM nodes
+and the host's baseline listener count. The complete cgroup stayed within
+its enforced memory and task limits. Each unit measured the receiver and
+its descendants, including Qt's private Xvfb server. Linux cgroup counters
+of anonymous memory and file cache are separate from the renderer JavaScript
+heap.
+
+| Development host and layout | Final JavaScript heap change | Anonymous memory change over the final 24 cycles | Highest unit peak |
+| --- | ---: | ---: | ---: |
+| Chromium rail | +314.7 to +322.5 KiB | +1.55 to +2.68 MiB | 259.59 MiB |
+| Chromium column | +330.8 to +331.2 KiB | +3.39 to +3.44 MiB | 254.39 MiB |
+| Sabueso Qt rail | +320.4 to +380.2 KiB | +0.13 to +0.33 MiB | 365.31 MiB |
+| Sabueso Qt column | +329.3 to +329.5 KiB | −0.14 to +0.28 MiB | 357.45 MiB |
+
+These are observations under headless Chromium and Qt on Xvfb. The nonzero
+late Chromium growth is retained in the receipt. Supported budgets,
+longer application lifetime and the physical-display result remain open.
+
+Use the staged rail and column sites from the
+[desktop inputs](#receiving-on-nauta-or-spika). The receiver accepts
+`--lifecycle-cycles 96` with the existing combined scenario. The default is
+24 cycles. Add `--lifecycle-unit "$unit"` when executing the Node receiver
+directly in the named dedicated cgroup v2 service. Pass the service name
+including `.service` and keep the unit's Node/Qt environment and limits
+explicit. The executed units used a 200% CPU quota, 1 GiB memory high, 2 GiB
+memory max, 128 tasks and a 100-second wall limit, one unit at a time.
+The receiver records the actual enforced limits and process-family memory
+counters alongside the renderer measurements.
+
+```bash
+lifetime_unit="sketcher-lifetime-qt-column-$BASHPID.service"
+sketcher_node=$(command -v node)
+systemd-run --user --wait --collect --pipe --unit="$lifetime_unit" \
+  --property=CPUQuota=200% --property=MemoryHigh=1G --property=MemoryMax=2G \
+  --property=TasksMax=128 --property=RuntimeMaxSec=100 --property=KillMode=control-group \
+  --working-directory="$PWD" --setenv=PATH="$PATH" --setenv=OPENBLAS_NUM_THREADS=1 \
+  --setenv=OMP_NUM_THREADS=1 --setenv=LP_NUM_THREADS=1 \
+  "$sketcher_node" devtools/receive-frame-latency.mjs qt "$desktop_work/site-column" \
+  "$desktop_work/qt-lifetime-column" "$sabueso_checkout" --scenario combined \
+  --lifecycle --lifecycle-cycles 96 --lifecycle-unit "$lifetime_unit"
+```
+
+[Executed receipt](evidence/extended_lifetime_20261129.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
