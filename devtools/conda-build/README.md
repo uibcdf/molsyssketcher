@@ -46,14 +46,19 @@ exports from becoming installed runtime dependencies.
 
 The private check uses Conda and conda-build 25.11.1 with libmamba. Provide an
 exact source export at `$RECIPE_SOURCE`, a bounded channel with the declared
-build and test inputs at `$RECIPE_CHANNEL`, and task-owned output paths.
-Populate the Conda cache from the local channel and provide the locked npm
-dependencies in a task-owned cache for the offline check shown here.
-Keep inherited remote indices out of the tool cache.
+build and test inputs at the local file URI `$RECIPE_CHANNEL`, and task-owned
+output paths. The offline builder and both dependency plans pass with the
+verified inventories. Provide the locked npm dependencies in a task-owned
+cache. Seed the task-owned Conda cache from the file channel before running
+libmamba offline. Keep inherited remote indices out of the tool cache.
+[Builder preflight](../../devguide/evidence/conda_builder_preflight_20261130.json)
 
 ```bash
 export MOLSYSSKETCHER_VERSION=0.0.0
 export MOLSYSSKETCHER_NPM_CACHE="$RECIPE_NPM_CACHE"
+export CONDA_PKGS_DIRS="$RECIPE_CONDA_CACHE"
+CONDA_OFFLINE=false CONDA_NO_PLUGINS=true conda search \
+  --override-channels -c "$RECIPE_CHANNEL" --repodata-fn repodata.json "nodejs=24.22.1"
 export npm_config_offline=true CONDA_OFFLINE=true CONDA_SOLVER=libmamba
 conda-build "$RECIPE_SOURCE/devtools/conda-build" \
   --override-channels -c "$RECIPE_CHANNEL" --croot "$RECIPE_WORK" \

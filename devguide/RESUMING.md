@@ -113,8 +113,11 @@ candidate checks sequentially.
 An offline install from an exact-source export verifies the pinned npm
 dependencies. The Linux archive inventory covers the recipe’s Node and Python
 dependencies and records the npm version read from the original Node archive.
-Confirm a usable Conda builder and its offline inputs before the candidate run.
-Use the verified runtime archives to assemble and test the bounded offline channel.
+The builder has started from its verified offline archive inventory. Libmamba
+resolved both recipe dependency sets in dry runs using the bounded file channel.
+Seed the local index when starting with an empty cache, as shown in the
+[recipe procedure](../devtools/conda-build/README.md#build-and-test-the-private-recipe).
+[Builder preflight](evidence/conda_builder_preflight_20261130.json) ·
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
 ```bash
