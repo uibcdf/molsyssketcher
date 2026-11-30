@@ -61,6 +61,13 @@ preserving the Card. Owner admission and renewed installed testing remain
 P5.2 work.
 [Installed teardown handoff](TESTS_AND_VALIDATION.md#updated-teardown-handoff-for-installed-receiving)
 
+The installed Card/Deck receiver can now hold `clear_all` across the native
+Close action and compare the commands after teardown. The strict run
+detects the late command in the currently admitted handoff. The legacy
+control receipts keep the exact Card, source and Deck for comparison after
+Sabueso admits the updated handoff.
+[Native close receiver](TESTS_AND_VALIDATION.md#updated-teardown-handoff-for-installed-receiving)
+
 Chromium and Sabueso Qt now pick the mapped fragment atom through a rotated
 and sheared interaction viewport. The analytical water path and the deposited
 4G0C first-leg deuterium receive exact pointer picks. The native 4G0C

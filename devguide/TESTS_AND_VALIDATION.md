@@ -1347,6 +1347,25 @@ digest and a fresh installed Card/Deck run remain P5.2 work.
 [Executed receipt](evidence/installed_linked_teardown_overlay_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+Use the same pinned Deck runner and the component's
+[`receive-installed-linked-lifetime.mjs`](../devtools/receive-installed-linked-lifetime.mjs)
+with `MOLSYSSKETCHER_LINKED_CLOSE=held-reload` to receive the corrected
+handoff after Sabueso admits its manifest. The receiver holds the actual
+`clear_all` reply, clicks Sabueso's Close button and checks for exactly one
+disposal and zero replay commands after close. Then it opens a fresh
+preview on the same Card, checks the original source assertion, and returns
+to the exact Deck. It also checks the separate dock in prepared reading.
+
+With the original manifest admitted, the strict mode must fail with the
+observed late `load_molsys_payload`. Set
+`MOLSYSSKETCHER_LINKED_CLOSE=held-reload-legacy` to record that historical
+behavior while continuing through fresh reopen and exact source return.
+The held modes default to one measured cycle after two warm-ups. Their
+timings include test instrumentation and stay outside performance budgets.
+The legacy runs pass in both complete and prepared reading, including
+retention of the independent dock in the prepared run. The ordinary close
+control also passes. [Native close regression receipt](evidence/installed_linked_native_close_control_20261130.json)
+
 #### Isolated 1BRS surfaces in Qt
 
 Stage the recovered, manifest-verified 1BRS profile with

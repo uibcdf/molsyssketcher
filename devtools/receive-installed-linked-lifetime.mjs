@@ -10,8 +10,12 @@ const frame = ".linked-drawing > iframe";
 const reading = '[data-reading-pane="primary"]';
 const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT);
 const closeMode = process.env.MOLSYSSKETCHER_LINKED_CLOSE ?? "normal";
-const measuredCycles = Number(process.env.MOLSYSSKETCHER_LINKED_CYCLES ?? 24);
-assert.ok(["normal", "observe", "dispose"].includes(closeMode));
+const legacyReload = closeMode === "held-reload-legacy";
+const heldReload = closeMode === "held-reload" || legacyReload;
+const measuredCycles = Number(
+  process.env.MOLSYSSKETCHER_LINKED_CYCLES ?? (heldReload ? 1 : 24),
+);
+assert.ok(["normal", "observe", "dispose"].includes(closeMode) || heldReload);
 assert.ok(
   Number.isInteger(measuredCycles) &&
     measuredCycles > 0 &&
@@ -32,6 +36,21 @@ export async function receiveLinkedSketcher(
     page.evaluate(async () => (await fetch("/api/panel")).json());
   const button = (name) =>
     page.getByRole("button", { name, exact: true }).click();
+  const openPreview = async () => {
+    await button("Open interaction preview");
+    await page.waitForFunction(
+      (frame) =>
+        !!document.querySelector(frame)?.contentWindow?.linkedExample?.target(),
+      frame,
+    );
+  };
+  const closePreview = async () => {
+    await button("Close interaction preview");
+    await page.waitForFunction(
+      (frame) => !document.querySelector(frame),
+      frame,
+    );
+  };
   const navigate = async (action) => {
     const { panel: before } = await state();
     await action();
@@ -70,14 +89,7 @@ export async function receiveLinkedSketcher(
           binding.sourceAssertionId,
         );
         const started = performance.now();
-        await button("Open interaction preview");
-        await page.waitForFunction(
-          (frame) =>
-            !!document
-              .querySelector(frame)
-              ?.contentWindow?.linkedExample?.target(),
-          frame,
-        );
+        await openPreview();
         const openToReadyMs = performance.now() - started;
         const target = await page.evaluate((frame) => {
           const outer = document.querySelector(frame);
@@ -146,7 +158,7 @@ export async function receiveLinkedSketcher(
         const closing = performance.now();
         if (closeMode !== "normal") {
           await page.evaluate(
-            ({ frame, closeMode }) => {
+            ({ frame, closeMode, heldReload }) => {
               const preview = document.querySelector(frame).contentWindow;
               const linked = preview.linkedExample;
               const events = {
@@ -177,16 +189,91 @@ export async function receiveLinkedSketcher(
                 ++events.viewerDisposeCompleted;
               };
               if (closeMode === "dispose") linked.dispose();
+              if (heldReload) {
+                const reload = preview.document.querySelector("#reload-model");
+                if (reload.disabled)
+                  throw Error("The 1BRS reload control is busy.");
+                const gate = Promise.withResolvers();
+                const held = {
+                  commands: [],
+                  reached: false,
+                  release: gate.resolve,
+                };
+                const send = linked.viewer.handleMessage.bind(linked.viewer);
+                window.receivedLinkedReload = held;
+                linked.viewer.handleMessage = async (message, options) => {
+                  held.commands.push(message.op);
+                  const result = await send(message, options);
+                  if (message.op === "clear_all") {
+                    held.reached = true;
+                    await gate.promise;
+                  }
+                  return result;
+                };
+                reload.click();
+              }
             },
-            { frame, closeMode },
+            { frame, closeMode, heldReload },
           );
         }
-        await button("Close interaction preview");
-        await page.waitForFunction(
-          (frame) => !document.querySelector(frame),
-          frame,
-        );
+        try {
+          if (heldReload)
+            await page.waitForFunction(
+              () => window.receivedLinkedReload.reached,
+            );
+          await closePreview();
+        } finally {
+          if (heldReload) {
+            await page.evaluate(async () => {
+              const held = window.receivedLinkedReload;
+              delete window.receivedLinkedReload;
+              const prior = held.commands.length;
+              held.release();
+              await new Promise((resolve) => setTimeout(resolve, 0));
+              window.receivedLinkedClose.commandsAfterClose =
+                held.commands.slice(prior);
+            });
+          }
+        }
         const closeMs = performance.now() - closing;
+        if (heldReload) {
+          const teardown = await page.evaluate(
+            () => window.receivedLinkedClose,
+          );
+          result.heldReloadAtNativeClose = teardown;
+          assert.equal(teardown.viewerDisposeCalls, 1);
+          assert.equal(teardown.viewerDisposeCompleted, 1);
+          assert.equal(teardown.previewPagehide, 1);
+          assert.deepEqual(
+            teardown.commandsAfterClose,
+            legacyReload ? ["load_molsys_payload"] : [],
+            "The native close must retire the held 1BRS replay.",
+          );
+          const { panel } = await state();
+          assert.equal(panel.view_ref, card.view_ref);
+          assert.deepEqual(panel.linked_drawing, card.linked_drawing);
+          await openPreview();
+          assert.ok(
+            await page.evaluate((frame) => {
+              const linked =
+                document.querySelector(frame).contentWindow.linkedExample;
+              return (
+                linked.target()?.structureIndex === 0 &&
+                linked.applied.length === 0 &&
+                linked.diagram.state.selection === null
+              );
+            }, frame),
+            "The Card must open a fresh linked target after native close.",
+          );
+          const reopenedSource = await navigate(() =>
+            button("Open retained 1BRS reference"),
+          );
+          assert.equal(reopenedSource.view_ref, source.view_ref);
+          assert.ok(reopenedSource.text.includes(binding.sourceAssertionId));
+          const reopenedCard = await navigate(() => button("Back"));
+          assert.equal(reopenedCard.view_ref, card.view_ref);
+          await closePreview();
+        }
         if (model) {
           assert.ok(
             await page.evaluate(
@@ -235,5 +322,7 @@ export async function receiveLinkedSketcher(
   result.scope =
     "Installed Sabueso 1BRS linked preview and repeated exact source return";
   result.checks.linked_preview_retires_after_each_source_return = true;
+  if (heldReload)
+    result.checks.native_close_preserves_card_and_compares_held_reload = true;
   if (model) result.checks.independent_model_survives_every_linked_close = true;
 }

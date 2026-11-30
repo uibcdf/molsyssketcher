@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Installed noneditable Sabueso Card/Deck on Linux Qt with the original admitted 1BRS handoff.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+    "https://git.uibcdf.org/MolI/sabueso/issues/149"
+  ],
+  "baseRevision": "18d223126d5c44c40ae851f81472217354cb559e",
+  "receiverSha256": "6745ebb1b47fb93ac12c972415567968d4fcc034da1f67a97e61b851acad8682",
+  "originalManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+  "updatedManifestSha256": "dc357a0a186a94b0104f01d3dc2ccd7241a4174dd1a59a8e7f7e47f14c4959ee",
+  "originalDeckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+  "sabuesoBase": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+  "installedSourcesVerified": {
+    "sabueso/explorer/_linked_sketcher.py": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+    "sabueso/explorer/_service.py": "96d1a72842728d138f270b3bffeedc652e1928022ded9ae79dbff459c1aaa7af",
+    "sabueso/explorer/_qt.py": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "sabueso/explorer/_assets/app.js": "797e4359831dd9ef332a6835bdad1e9c989408a0a4c8a06a0ae8335618955f06"
+  },
+  "runs": [
+    {
+      "case": "strict-baseline",
+      "mode": "held-reload",
+      "state": "failed",
+      "independentModel": false,
+      "checks": [],
+      "receiptSha256": "77f1abb244e9a6e08d23fefe66b1b8d01715ade09ceb7984aafe444dd99d08d1",
+      "observed": {
+        "previewPagehide": 1,
+        "viewerPagehide": 1,
+        "viewerDisposeCalls": 1,
+        "viewerDisposeCompleted": 1,
+        "commandsAfterClose": [
+          "load_molsys_payload"
+        ]
+      },
+      "expectedFailure": "AssertionError [ERR_ASSERTION]: The native close must retire the held 1BRS replay.\n+ actual - expected\n\n+ [\n+   'load_molsys_payload'\n+ ]\n- []\n"
+    },
+    {
+      "case": "legacy-complete",
+      "mode": "held-reload-legacy",
+      "state": "passed",
+      "independentModel": false,
+      "checks": [
+        "linked_preview_retires_after_each_source_return",
+        "native_close_preserves_card_and_compares_held_reload",
+        "actual_native_capture",
+        "input_unchanged",
+        "no_script_errors"
+      ],
+      "receiptSha256": "20bf52c11cc5d454c4acdff857cba4a7001029b0262dd756e9e93e6f23226ddb",
+      "observed": {
+        "previewPagehide": 1,
+        "viewerPagehide": 1,
+        "viewerDisposeCalls": 1,
+        "viewerDisposeCompleted": 1,
+        "commandsAfterClose": [
+          "load_molsys_payload"
+        ]
+      },
+      "warmUpCycles": 2,
+      "measuredCycles": 1,
+      "completeReceiptSha256": "d330022777e0efff7c0e0dfe0521fb71d8d08cfb2b82b6aadd24c90352977579"
+    },
+    {
+      "case": "legacy-prepared",
+      "mode": "held-reload-legacy",
+      "state": "passed",
+      "independentModel": true,
+      "checks": [
+        "linked_preview_retires_after_each_source_return",
+        "native_close_preserves_card_and_compares_held_reload",
+        "independent_model_survives_every_linked_close",
+        "actual_native_capture",
+        "input_unchanged",
+        "no_script_errors"
+      ],
+      "receiptSha256": "a7bfcdb59e609ee66e262cf393b83569adcc63578ae02044bd1eafd06b86ae85",
+      "observed": {
+        "previewPagehide": 1,
+        "viewerPagehide": 1,
+        "viewerDisposeCalls": 1,
+        "viewerDisposeCompleted": 1,
+        "commandsAfterClose": [
+          "load_molsys_payload"
+        ]
+      },
+      "warmUpCycles": 2,
+      "measuredCycles": 1,
+      "completeReceiptSha256": "3e69f84ef0e4a920a100afeb186b41f50af8b3e86c5a5cf5a5192d0bafa906ae"
+    },
+    {
+      "case": "ordinary-complete",
+      "mode": "normal",
+      "state": "passed",
+      "independentModel": false,
+      "checks": [
+        "linked_preview_retires_after_each_source_return",
+        "actual_native_capture",
+        "input_unchanged",
+        "no_script_errors"
+      ],
+      "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "warmUpCycles": 2,
+      "measuredCycles": 1,
+      "completeReceiptSha256": "3ede9b908dd75d08eb5651e8a47c3f0c30a2db2142d41d7ec9bc7b09a784596d"
+    }
+  ],
+  "remaining": "Receive the strict check with the installed Sabueso consumer after admission of the updated manifest."
+}
