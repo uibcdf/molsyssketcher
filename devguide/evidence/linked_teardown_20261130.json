@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "baseRevision": "8aee78099bc58c0033bf319f31fe541fc74e471a",
+  "scope": "Linked 1BRS example with the actual MolSysViewer controller and a held reply or readiness boundary in the development hosts.",
+  "ownerRuntime": {
+    "version": "0.24.0-560-gea515a2a",
+    "sha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494"
+  },
+  "inputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "changedStageFiles": {
+    "linked.mjs": "f29e8079414a0d03e6949812a041210188cbc8fed5dc87364e70e3e4b60d5555",
+    "structure.mjs": "8515e2edd885fe491e580992da9f48b7ce327feb0789306673d6d5096707fb48"
+  },
+  "stages": {
+    "original": {
+      "manifestSha256": "2ac1303ce0b0c8ce67b80b4342dd385c29efdb03ea4b23cfd156f12aadb84b2e",
+      "fileCount": 93
+    },
+    "updated": {
+      "manifestSha256": "588f30acca492fb5fb6115ae60aae8875ca4234cdfdb1a8c15ed2f18145119d5",
+      "fileCount": 93
+    }
+  },
+  "runs": [
+    {
+      "case": "reload",
+      "profile": "baseline-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 15,
+      "manifestSha256": "2ac1303ce0b0c8ce67b80b4342dd385c29efdb03ea4b23cfd156f12aadb84b2e",
+      "receiptSha256": "0e7d58c73b87bb04d72f2e94abc7e62d34c31416b239c8efb0d7a0e9ae1d69fa",
+      "observedOutcome": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": [
+          "load_molsys_payload"
+        ]
+      }
+    },
+    {
+      "case": "reload",
+      "profile": "final-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 15,
+      "manifestSha256": "588f30acca492fb5fb6115ae60aae8875ca4234cdfdb1a8c15ed2f18145119d5",
+      "receiptSha256": "ed86c306664d692d0813b23bc2202cb2f7d4f4913a4367d972590555eb1a0465",
+      "observedOutcome": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      }
+    },
+    {
+      "case": "reload",
+      "profile": "final-qt",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 21,
+      "manifestSha256": "588f30acca492fb5fb6115ae60aae8875ca4234cdfdb1a8c15ed2f18145119d5",
+      "receiptSha256": "1da67d33e94b1a7a6700e61cedf07cd2d9ef704cfb94929999c8d6aad8fd6d39",
+      "observedOutcome": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    },
+    {
+      "case": "startup",
+      "profile": "committed-baseline-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 1,
+      "manifestSha256": "2e4b218f3fb78171e9260c934d4e0b50276dc4935569f59a97b5039def6fb0b4",
+      "receiptSha256": "3325f85a06d19cf36b4e2e724d8a69135a9e1c2f4ce26d6d3f703953418c1b64",
+      "observedOutcome": {
+        "disposed": 0,
+        "operations": [
+          "clear_all",
+          "load_molsys_payload",
+          "set_hover_telemetry",
+          "set_whole_representation",
+          "show_whole",
+          "set_sections",
+          "set_active_selection",
+          "set_measurement_settings",
+          "set_trajectory_frame",
+          "set_trajectory_playback",
+          "set_addon_runtime_summary",
+          "set_addon_context_items",
+          "set_region_summaries",
+          "set_whole_summary",
+          "set_layer_summaries",
+          "set_annotation_summaries",
+          "set_measurement_summaries",
+          "set_shape_summaries",
+          "set_section_summaries",
+          "set_history_state",
+          "set_trajectory_summary",
+          "set_interaction_summaries",
+          "set_camera_sync_revision"
+        ],
+        "diagramPublished": true,
+        "retiredFrame": false
+      }
+    },
+    {
+      "case": "startup",
+      "profile": "committed-final-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 1,
+      "manifestSha256": "908b10dbeb699e2981bd508cd9373b517377368e394646a939e032ba36d9d6fb",
+      "receiptSha256": "de99e872086e8bfadd1078ba95b8ff436032ea3854d95435bec54da68623ca78",
+      "observedOutcome": {
+        "disposed": 1,
+        "operations": [],
+        "diagramPublished": false,
+        "retiredFrame": true
+      }
+    },
+    {
+      "case": "startup",
+      "profile": "committed-final-qt",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 7,
+      "manifestSha256": "908b10dbeb699e2981bd508cd9373b517377368e394646a939e032ba36d9d6fb",
+      "receiptSha256": "d1035d5d9a81aacc96faac1787f5ff862b7fd4a67fad1af55fd3c1f116585dfc",
+      "observedOutcome": {
+        "disposed": 1,
+        "operations": [],
+        "diagramPublished": false,
+        "retiredFrame": true
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    },
+    {
+      "case": "isolated",
+      "profile": "isolated-baseline-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 1,
+      "manifestSha256": "21ca3c1a63b18542ced8e60701f087d442f0d654e9234814c3056bb85d33273f",
+      "receiptSha256": "a6c203e00aa2a806c5e2a2b87968cf4970a3d826991ee95dfe72598689deaaf8"
+    },
+    {
+      "case": "isolated",
+      "profile": "isolated-final-chromium",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 1,
+      "manifestSha256": "415176cda972ada5a8abb8d5be2f2774cafabb0fa7d830b71ab563963f9b9b66",
+      "receiptSha256": "f3debdccd95c3f634125bc08d19b41acfb6390893fcf4143d28bf99e301e2e71"
+    }
+  ],
+  "remaining": "Supported installed Card/Deck lifecycle, physical-display receiving and accepted workloads and budgets for P5.2."
+}

@@ -356,3 +356,59 @@ export async function checkLinkedExample({ page, check, data }) {
       !!linkedExample.target(),
   );
 }
+
+export async function checkLinkedTeardown({ page, check, receipt }) {
+  const result = await page.evaluate(async () => {
+    const example = window.linkedExample;
+    const { viewer, diagram } = example;
+    const iframe = document.querySelector("#structure");
+    const operations = [];
+    const handle = viewer.handleMessage.bind(viewer);
+    const dispose = viewer.dispose.bind(viewer);
+    let disposed = 0;
+    viewer.dispose = () => {
+      disposed++;
+      dispose();
+    };
+    const reached = Promise.withResolvers();
+    const resume = Promise.withResolvers();
+    viewer.handleMessage = async (message, options) => {
+      operations.push(message.op);
+      const result = await handle(message, options);
+      if (message.op === "clear_all" && iframe.isConnected) {
+        reached.resolve();
+        await resume.promise;
+      }
+      return result;
+    };
+    document.querySelector("#reload-model").click();
+    await reached.promise;
+    const before = operations.length;
+    example.dispose();
+    example.dispose();
+    const status = document.querySelector("#status").textContent;
+    resume.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    viewer.handleMessage = handle;
+    viewer.dispose = dispose;
+    return {
+      disposed,
+      retiredDiagram: diagram.state.lifecycle === "disposed",
+      retiredFrame: !iframe.isConnected,
+      retiredTarget: example.target() === null,
+      statusUnchanged: document.querySelector("#status").textContent === status,
+      operationsAfterDispose: operations.slice(before),
+    };
+  });
+  receipt.closedWhileReloading = result;
+  check(
+    "both_views_disposed",
+    result.retiredDiagram && result.retiredFrame && result.disposed === 1,
+  );
+  check(
+    "closing_during_reload_retires_remaining_messages_and_status",
+    result.operationsAfterDispose.length === 0 &&
+      result.retiredTarget &&
+      result.statusUnchanged,
+  );
+}

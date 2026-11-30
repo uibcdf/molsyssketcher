@@ -227,6 +227,35 @@ Firefox compatibility and exact public-candidate receiving remain open.
 [Firefox follow-up](evidence/installed_firefox_followup_20261130.json) ·
 [Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
+### Closing during viewer opening or reload
+
+The linked example retires its lifetime before disposing of either view.
+Remaining replay commands and status updates stop at that boundary. The
+frame owns its viewer controller and disposes of it once, even when the
+controller finishes creating after the parent has closed.
+
+Use the standard linked receivers for the full mapping journey and the
+reload interruption. They hold the reply to the actual `clear_all` command,
+close both views and then release the reply. The original Chromium build
+sent `load_molsys_payload` to the disposed controller. The corrected
+Chromium and Sabueso Qt runs send no further commands and retain the final
+visible status.
+
+The startup receiver holds the actual controller before `ready` resolves
+and dispatches `pagehide` in the parent. Then it releases the controller.
+Both hosts receive exactly one disposal, zero initial commands and no
+published diagram. Use the same staged site and a fresh output directory.
+
+```bash
+node devtools/receive-linked-startup.mjs chromium "$site" "$work/startup-chromium"
+node devtools/receive-linked-startup.mjs qt "$site" "$work/startup-qt" "$sabueso"
+```
+
+This receives the linked example's lifecycle. The installed Card/Deck
+integration, physical-display timings and budget approvals remain P5.2 work.
+[Executed receipt](evidence/linked_teardown_20261130.json) ·
+[Lifecycle tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Card/Deck owner review
 
 The trial applies a patch to a disposable copy of Sabueso

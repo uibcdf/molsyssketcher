@@ -74,7 +74,8 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
       dispose() {},
     };
   } else {
-    const viewer = await frame.contentWindow.structureHost.ready;
+    const host = frame.contentWindow.structureHost;
+    const viewer = await host.ready;
     const send = (message) =>
       viewer.handleMessage(message, { throwOnError: true });
     if (mode === "viewer") {
@@ -95,7 +96,10 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
             viewer.currentActiveSelection.atom_indices.join(",") === "29";
         }
       },
-      dispose: () => viewer.dispose(),
+      dispose: () => {
+        if (typeof host.dispose === "function") host.dispose();
+        else viewer.dispose();
+      },
     };
   }
 } else if (mode === "diagram") {

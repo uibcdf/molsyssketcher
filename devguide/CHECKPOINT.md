@@ -48,6 +48,11 @@ or cancellation retires a prepared hidden pair. Chromium and Sabueso Qt
 verify that the callback's opening wins and leaves one workspace mount.
 [Staged workspace teardown](INTERACTION_SNAPSHOT_PROFILE.md#reentrant-opening-during-staged-teardown)
 
+The linked 1BRS example stops replay when closed during reload and retires
+the real viewer controller if it finishes starting after page hide.
+Chromium and Sabueso Qt receive both interruptions and the live mapping.
+[Linked teardown](LINKED_VIEW_PROFILE.md#closing-during-viewer-opening-or-reload)
+
 Chromium and Sabueso Qt now pick the mapped fragment atom through a rotated
 and sheared interaction viewport. The analytical water path and the deposited
 4G0C first-leg deuterium receive exact pointer picks. The native 4G0C

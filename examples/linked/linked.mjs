@@ -10,7 +10,10 @@ const frameButton = document.querySelector("#other-frame");
 const reloadButton = document.querySelector("#reload-model");
 const bindButton = document.querySelector("#bind-model");
 const focusButton = document.querySelector("#focus-participant");
+const controls = [frameButton, reloadButton, bindButton, focusButton];
 const candidates = document.querySelector("#role-candidates");
+const lifetime = new AbortController();
+const { signal } = lifetime;
 const diagram = createInteractionSvgView(document.querySelector("#diagram"), {
   instanceId: "linked-interaction",
 });
@@ -19,7 +22,6 @@ let loaded = false;
 let ownedSelection = false;
 let binding = null;
 let model = data.binding.target.model;
-let retired = false;
 let nativeSelectionEvents = 0;
 let applied = [];
 let mirroring = false;
@@ -27,20 +29,21 @@ let reversed = null;
 let reverseResult = null;
 // The iframe owns MolSysViewer's document-level styles and interaction panels.
 const frame = document.querySelector("#structure");
-const loadedFrame = new Promise((resolve) =>
-  frame.addEventListener("load", resolve, { once: true }),
-);
-frame.src = "./structure.html";
-await loadedFrame;
-const host = frame.contentWindow.structureHost;
-if (!host) throw Error("The MolSysViewer frame could not start.");
-const viewer = await host.ready;
+let host;
+let viewer;
+let stopTrajectory;
+let lastFrame;
 
-const send = (msg) => viewer.handleMessage(msg, { throwOnError: true });
+async function send(msg) {
+  signal.throwIfAborted();
+  await viewer.handleMessage(msg, { throwOnError: true });
+  signal.throwIfAborted();
+}
 
 function target() {
+  if (!loaded || busy || signal.aborted) return null;
   const structure = viewer.getStructureData();
-  if (!structure || !loaded || busy || retired) return null;
+  if (!structure) return null;
   return {
     model,
     structureIndex: viewer.trajectory.getTrajectoryState().currentFrame,
@@ -80,8 +83,9 @@ function clearReverse() {
   reversed = null;
 }
 
-host.receive = (event) => {
-  if (event.event !== "interaction_active_selection_changed" || retired) return;
+function receive(event) {
+  if (event.event !== "interaction_active_selection_changed" || signal.aborted)
+    return;
   ++nativeSelectionEvents;
   ownedSelection = false;
   applied = [];
@@ -117,7 +121,7 @@ host.receive = (event) => {
         button.type = "button";
         button.textContent = `${role.role.replaceAll("_", " ")} · occurrence ${role.occurrenceIndex}`;
         button.onclick = () => {
-          if (busy || retired || reverseResult !== result) return;
+          if (busy || signal.aborted || reverseResult !== result) return;
           const currentScene = diagram.state.accepted?.scene;
           const fresh =
             currentScene &&
@@ -168,7 +172,7 @@ host.receive = (event) => {
   } finally {
     focusButton.disabled = selectedViewerAtoms()?.status !== "mapped";
   }
-};
+}
 
 function unlock() {
   busy = false;
@@ -183,6 +187,7 @@ async function reload() {
   loaded = false;
   await send({ op: "clear_all", awaiting_structure: true });
   for (const message of data.messages) await send(message);
+  signal.throwIfAborted();
   if (viewer.getStructureData()?.elementCount !== data.binding.target.atomCount)
     throw Error("The viewer loaded a different atom axis.");
   loaded = true;
@@ -194,40 +199,42 @@ async function clearOwnedSelection() {
   applied = [];
 }
 
+function report(text) {
+  if (!signal.aborted) status.textContent = text;
+}
+
 async function run(operation) {
-  if (busy || retired) return;
+  if (busy || signal.aborted) return;
   busy = true;
-  for (const button of [frameButton, reloadButton, bindButton, focusButton])
-    button.disabled = true;
+  for (const button of controls) button.disabled = true;
   try {
     await operation();
   } catch (error) {
-    status.textContent = error.message;
+    report(error.message);
   } finally {
-    if (!retired) unlock();
+    if (!signal.aborted) unlock();
   }
 }
 
-let lastFrame = viewer.trajectory.getTrajectoryState().currentFrame;
-const stopTrajectory = viewer.onTrajectoryState(({ currentFrame }) => {
+function receiveFrame({ currentFrame }) {
   if (currentFrame === lastFrame) return;
   lastFrame = currentFrame;
-  if (!loaded || retired || busy) return;
+  if (!loaded || signal.aborted || busy) return;
   clearReverse();
   void run(async () => {
     await clearOwnedSelection();
-    status.textContent = `Viewing structure ${currentFrame + 1}.`;
+    report(`Viewing structure ${currentFrame + 1}.`);
   });
-});
+}
 
 diagram.subscribeSelection((pick) => {
-  if (busy || retired || mirroring) return;
+  if (busy || signal.aborted || mirroring) return;
   reversed = null;
   clearReverse();
   if (pick?.kind !== "participant") {
     void run(async () => {
       await clearOwnedSelection();
-      status.textContent = "Choose a native participant row.";
+      report("Choose a native participant row.");
     });
     return;
   }
@@ -241,7 +248,9 @@ diagram.subscribeSelection((pick) => {
     );
     if (result.status !== "mapped") {
       await clearOwnedSelection();
-      status.textContent = `Selection ${result.status} for the current 3D model and structure.`;
+      report(
+        `Selection ${result.status} for the current 3D model and structure.`,
+      );
       return;
     }
     const events = nativeSelectionEvents;
@@ -249,7 +258,7 @@ diagram.subscribeSelection((pick) => {
       op: "set_active_selection",
       atom_indices: result.atomIndices,
     });
-    if (nativeSelectionEvents === events) {
+    if (!signal.aborted && nativeSelectionEvents === events) {
       ownedSelection = true;
       applied = result.atomIndices;
       status.textContent = `Selected ${result.atomIndices.length} atom(s) in MolSysViewer.`;
@@ -265,27 +274,29 @@ focusButton.onclick = () => {
       atom_indices: result.atomIndices,
       options: { duration_ms: 0 },
     });
-    status.textContent = `Focused ${result.atomIndices.length} atom(s) in MolSysViewer.`;
+    report(`Focused ${result.atomIndices.length} atom(s) in MolSysViewer.`);
   });
 };
 frameButton.onclick = () =>
   run(async () => {
     clearReverse();
     await clearOwnedSelection();
+    signal.throwIfAborted();
     const next =
       viewer.trajectory.getTrajectoryState().currentFrame === 0 ? 1 : 0;
     if (!(await viewer.setTrajectoryFrame(next)))
       throw Error("The requested structure is unavailable.");
-    status.textContent = `Viewing structure ${next + 1}.`;
+    report(`Viewing structure ${next + 1}.`);
   });
 reloadButton.onclick = () =>
   run(async () => {
     clearReverse();
     await clearOwnedSelection();
+    signal.throwIfAborted();
     // Create the new identity before replay. Older bindings stay retired.
     model = { ...model, generation: String(Number(model.generation) + 1) };
     await reload();
-    status.textContent = "Model reloaded. Connect it to the diagram.";
+    report("Model reloaded. Connect it to the diagram.");
   });
 bindButton.onclick = () => {
   const current = target();
@@ -301,38 +312,66 @@ bindButton.onclick = () => {
 };
 
 function dispose() {
-  if (retired) return;
-  retired = true;
+  if (signal.aborted) return;
+  lifetime.abort();
+  ownedSelection = false;
+  applied = [];
+  reversed = reverseResult = null;
+  candidates.replaceChildren();
+  for (const button of controls) {
+    button.disabled = true;
+    button.onclick = null;
+  }
   diagram.dispose();
-  host.receive = null;
-  stopTrajectory();
-  viewer.dispose();
+  stopTrajectory?.();
+  (host ?? frame.contentWindow?.structureHost)?.dispose();
   frame.remove();
 }
-window.addEventListener("pagehide", dispose, { once: true });
+window.addEventListener("pagehide", dispose, { once: true, signal });
 
-await reload();
-const accepted = await diagram.replace(data.diagram);
-if (accepted.status !== "accepted")
-  throw Error("The interaction diagram could not open.");
-unlock();
-bindButton.click();
-// Development receiving can inspect the live render and exercise explicit host bindings.
-window.linkedExample = {
-  diagram,
-  viewer,
-  target,
-  get applied() {
-    return applied;
-  },
-  get nativeSelectionEvents() {
-    return nativeSelectionEvents;
-  },
-  get reverseResult() {
-    return reverseResult;
-  },
-  set binding(value) {
-    binding = value;
-  },
-  dispose,
-};
+try {
+  const loadedFrame = new Promise((resolve) => {
+    frame.addEventListener("load", resolve, { once: true, signal });
+    signal.addEventListener("abort", resolve, { once: true });
+  });
+  frame.src = "./structure.html";
+  await loadedFrame;
+  signal.throwIfAborted();
+  host = frame.contentWindow.structureHost;
+  if (!host) throw Error("The MolSysViewer frame could not start.");
+  viewer = await host.ready;
+  signal.throwIfAborted();
+  if (!viewer) throw Error("The MolSysViewer frame retired during opening.");
+  lastFrame = viewer.trajectory.getTrajectoryState().currentFrame;
+  host.receive = receive;
+  stopTrajectory = viewer.onTrajectoryState(receiveFrame);
+  await reload();
+  signal.throwIfAborted();
+  const accepted = await diagram.replace(data.diagram);
+  signal.throwIfAborted();
+  if (accepted.status !== "accepted")
+    throw Error("The interaction diagram could not open.");
+  unlock();
+  bindButton.click();
+  // Development receiving can inspect the live render and exercise explicit host bindings.
+  window.linkedExample = {
+    diagram,
+    viewer,
+    target,
+    get applied() {
+      return applied;
+    },
+    get nativeSelectionEvents() {
+      return nativeSelectionEvents;
+    },
+    get reverseResult() {
+      return reverseResult;
+    },
+    set binding(value) {
+      binding = value;
+    },
+    dispose,
+  };
+} catch (error) {
+  if (!signal.aborted) throw error;
+}
