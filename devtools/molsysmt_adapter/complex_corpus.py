@@ -20,13 +20,32 @@ EXPECTED_SOURCE_SHA256 = "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/real-interface.json"
 
 
+def _record_stage(stages, name, started, **extent):
+    if stages is None:
+        return
+    row = {"stage": name, "elapsedMs": (perf_counter_ns() - started) / 1e6, **extent}
+    try:
+        status = Path("/proc/self/status").read_text()
+    except OSError:
+        status = ""
+    keys = {"VmRSS:": "residentKiB", "VmHWM:": "peakResidentKiB"}
+    for line in status.splitlines():
+        fields = line.split()
+        if fields and fields[0] in keys:
+            row[keys[fields[0]]] = int(fields[1])
+    stages.append(row)
+
+
 def generate(source=None, *, timings=None, page_size=2):
+    started = perf_counter_ns()
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
 
     if page_size not in (2, 4, 8):
         raise ValueError("Use an admitted two-, four- or eight-observation interface window.")
+    stages = None if timings is None else timings.setdefault("stages", [])
+    _record_stage(stages, "provider-imported", started)
     source = (
         Path(source)
         if source is not None
@@ -37,10 +56,13 @@ def generate(source=None, *, timings=None, page_size=2):
         raise ValueError(
             "This provisional control requires the reviewed source bytes; request owner reference receiving before changing its chemistry scope."
         )
+    started = perf_counter_ns()
     original = msm.convert(str(source), to_form="molsysmt.MolSys")
     assert msm.get(
         original, n_atoms=True, n_groups=True, n_molecules=True, n_bonds=True, n_structures=True
     ) == [3159, 199, 2, 3193, 1]
+    _record_stage(stages, "source-open", started, atoms=3159, bytes=source.stat().st_size)
+    started = perf_counter_ns()
     original_types = msm.get(original, element="bond", bond_type=True)
     assert all(value is None for value in original_types)
     coordinates = msm.get(original, coordinates=True)
@@ -49,6 +71,7 @@ def generate(source=None, *, timings=None, page_size=2):
     # Caller-declared preparation of this control only, delegated to the owner.
     # No missing order, charge, stereo, H, edge or coordinate is inferred here.
     msm.set(model, element="bond", bond_type="covalent")
+    _record_stage(stages, "legacy-control-copy", started)
     native_started = perf_counter_ns()
     analysis = msm.interactions.hbonds.get_hbonds(
         model,
@@ -63,6 +86,7 @@ def generate(source=None, *, timings=None, page_size=2):
     if timings is not None:
         timings["nativeCalculationMs"] = (perf_counter_ns() - native_started) / 1e6
     assert analysis.n_interactions == 16
+    _record_stage(stages, "native-analysis", native_started, observations=analysis.n_interactions)
     np.testing.assert_array_equal(msm.get(model, element="bond", bonded_atom_pairs=True), edges)
     np.testing.assert_array_equal(
         puw.get_value(msm.get(model, coordinates=True), to_unit="nm"),
@@ -125,13 +149,25 @@ def generate(source=None, *, timings=None, page_size=2):
             "generation": digest,
         }
 
+    started = perf_counter_ns()
     query = analysis.query(structure_indices=[0])
+    _record_stage(stages, "query", started, observations=query.n_interactions)
     cases = []
     offset = 0
     while offset is not None:
         previous_offset = offset
+        started = perf_counter_ns()
         raw = query.to_page(offset=offset, limit=page_size)
         offset = raw["next_offset"]
+        _record_stage(
+            stages,
+            "native-page",
+            started,
+            offset=previous_offset,
+            limit=page_size,
+            observations=len(raw["occurrence_indices"]),
+            retainedSourceIndices=len(raw["atom_source_indices"]),
+        )
         assert offset is None or previous_offset < offset < query.n_interactions
         observed_atoms = sorted(set(map(int, raw["participant_atoms"])))
         side_summaries = page_size == 8
@@ -267,7 +303,17 @@ def generate(source=None, *, timings=None, page_size=2):
                 ],
             },
         }
+        started = perf_counter_ns()
         projection = project_interactions(query, request)
+        _record_stage(
+            stages,
+            "projection-with-native-page",
+            started,
+            offset=previous_offset,
+            limit=page_size,
+            boundAtoms=len(bindings),
+            parents=len(parents),
+        )
         indices = []
         for relation in raw["relation_indices"]:
             row = raw["relation_catalog_indices"].tolist().index(relation)

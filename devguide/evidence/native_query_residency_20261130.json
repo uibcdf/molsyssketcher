@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "c92dcd0a586778e5e21b35a58c6ca553c4e81ad8",
+  "generatorSha256": "ef46fd036a30117233d14423ef14cc85dedd768bcac025c16208bb04a0f5a227",
+  "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+  "scope": "Historical 1BRS owner calculation and finite projected pages. RSS is process-wide at stage boundaries; it includes imports, retained source/model, query and previously composed pages.",
+  "dependencies": {
+    "molsysmt": {
+      "editableCheckoutHead": "cf88578e1243bef72d46e4ab0e3043994dbd8437",
+      "reportedVersion": "0.23.0+1045.gbe9aadc06"
+    },
+    "pyunitwizard": {
+      "editableCheckoutHead": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "reportedVersion": "0.29.5+5.g4b68ca4"
+    }
+  },
+  "execution": {
+    "environment": "Linux x86_64; Python 3.14.10 in MolI_dev@3.14",
+    "rowsPerRound": [
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        8,
+        2,
+        4
+      ],
+      [
+        4,
+        8,
+        2
+      ]
+    ],
+    "limits": {
+      "cpuQuotaPercent": 200,
+      "allowedCPUs": [
+        0,
+        1
+      ],
+      "memoryHighMiB": 1024,
+      "memoryMaxMiB": 2048,
+      "tasksMax": 128,
+      "runtimeMaxSeconds": 165
+    },
+    "wallSeconds": 29.783,
+    "unitPeakMiB": 219.4
+  },
+  "measuredPages": 42,
+  "statuses": {
+    "currentNativeCorpusPytest": "4 passed; 3 expected H5MSM 0.4 deprecation warnings"
+  },
+  "pageSizes": {
+    "2": {
+      "corpusSha256": "b72d922026163e2d720b39dc4846906a4658899a353213307972217feafa3a2d",
+      "aggregate": {
+        "provider-imported": {
+          "count": 3,
+          "medianMs": 263.6686,
+          "minMs": 263.0394,
+          "maxMs": 267.5411,
+          "maxResidentKiB": 52968
+        },
+        "source-open": {
+          "count": 3,
+          "medianMs": 1398.1821,
+          "minMs": 1305.9931,
+          "maxMs": 1535.807,
+          "maxResidentKiB": 191736
+        },
+        "legacy-control-copy": {
+          "count": 3,
+          "medianMs": 36.6291,
+          "minMs": 34.6,
+          "maxMs": 48.9385,
+          "maxResidentKiB": 192616
+        },
+        "native-analysis": {
+          "count": 3,
+          "medianMs": 174.1344,
+          "minMs": 159.1937,
+          "maxMs": 234.5083,
+          "maxResidentKiB": 202672
+        },
+        "query": {
+          "count": 3,
+          "medianMs": 0.423,
+          "minMs": 0.3993,
+          "maxMs": 0.5574,
+          "maxResidentKiB": 203800
+        },
+        "native-page": {
+          "count": 24,
+          "medianMs": 0.474,
+          "minMs": 0.3824,
+          "maxMs": 2.8502,
+          "maxResidentKiB": 204788
+        },
+        "projection-with-native-page": {
+          "count": 24,
+          "medianMs": 9.4529,
+          "minMs": 7.7747,
+          "maxMs": 13.6138,
+          "maxResidentKiB": 205004
+        }
+      },
+      "runs": {
+        "a": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 267.541135,
+              "peakResidentKiB": 52832,
+              "residentKiB": 52832
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1535.806962,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191692,
+              "residentKiB": 191692
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 48.938477,
+              "peakResidentKiB": 192576,
+              "residentKiB": 192576
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 174.134396,
+              "observations": 16,
+              "peakResidentKiB": 202548,
+              "residentKiB": 202548
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.399281,
+              "observations": 16,
+              "peakResidentKiB": 203676,
+              "residentKiB": 203676
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.447893,
+              "offset": 0,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203684,
+              "residentKiB": 203684
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 13.613783,
+              "offset": 0,
+              "limit": 2,
+              "boundAtoms": 48,
+              "parents": 3,
+              "peakResidentKiB": 203704,
+              "residentKiB": 203704
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.476443,
+              "offset": 2,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203704,
+              "residentKiB": 203704
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.964964,
+              "offset": 2,
+              "limit": 2,
+              "boundAtoms": 51,
+              "parents": 3,
+              "peakResidentKiB": 203716,
+              "residentKiB": 203716
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.459645,
+              "offset": 4,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203720,
+              "residentKiB": 203720
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.356468,
+              "offset": 4,
+              "limit": 2,
+              "boundAtoms": 66,
+              "parents": 4,
+              "peakResidentKiB": 203852,
+              "residentKiB": 203852
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.391337,
+              "offset": 6,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203860,
+              "residentKiB": 203860
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.549316,
+              "offset": 6,
+              "limit": 2,
+              "boundAtoms": 43,
+              "parents": 3,
+              "peakResidentKiB": 204028,
+              "residentKiB": 204028
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.62764,
+              "offset": 8,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204032,
+              "residentKiB": 204032
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.32314,
+              "offset": 8,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204220,
+              "residentKiB": 204220
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.462625,
+              "offset": 10,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204224,
+              "residentKiB": 204224
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.839276,
+              "offset": 10,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204416,
+              "residentKiB": 204416
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.390839,
+              "offset": 12,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204424,
+              "residentKiB": 204424
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.857944,
+              "offset": 12,
+              "limit": 2,
+              "boundAtoms": 62,
+              "parents": 4,
+              "peakResidentKiB": 204656,
+              "residentKiB": 204656
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.471522,
+              "offset": 14,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204660,
+              "residentKiB": 204660
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.734794,
+              "offset": 14,
+              "limit": 2,
+              "boundAtoms": 65,
+              "parents": 4,
+              "peakResidentKiB": 204880,
+              "residentKiB": 204880
+            }
+          ],
+          "nativeCalculationMs": 174.113585,
+          "generationMs": 2161.395911,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 8,
+          "rawTimingSha256": "aa573d64906b44cc17c57a71d51d5b84edc3d59e81dcfca227a249eb4138aa1b"
+        },
+        "b": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 263.668556,
+              "peakResidentKiB": 52968,
+              "residentKiB": 52968
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1305.993113,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191736,
+              "residentKiB": 191736
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 34.600001,
+              "peakResidentKiB": 192616,
+              "residentKiB": 192616
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 159.193734,
+              "observations": 16,
+              "peakResidentKiB": 202672,
+              "residentKiB": 202672
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.557371,
+              "observations": 16,
+              "peakResidentKiB": 203800,
+              "residentKiB": 203800
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.534041,
+              "offset": 0,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203808,
+              "residentKiB": 203808
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.760732,
+              "offset": 0,
+              "limit": 2,
+              "boundAtoms": 48,
+              "parents": 3,
+              "peakResidentKiB": 203828,
+              "residentKiB": 203828
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.596928,
+              "offset": 2,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203828,
+              "residentKiB": 203828
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.360645,
+              "offset": 2,
+              "limit": 2,
+              "boundAtoms": 51,
+              "parents": 3,
+              "peakResidentKiB": 203840,
+              "residentKiB": 203840
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.554822,
+              "offset": 4,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203844,
+              "residentKiB": 203844
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.555473,
+              "offset": 4,
+              "limit": 2,
+              "boundAtoms": 66,
+              "parents": 4,
+              "peakResidentKiB": 203976,
+              "residentKiB": 203976
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.565289,
+              "offset": 6,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203980,
+              "residentKiB": 203980
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.691361,
+              "offset": 6,
+              "limit": 2,
+              "boundAtoms": 43,
+              "parents": 3,
+              "peakResidentKiB": 204152,
+              "residentKiB": 204152
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.499227,
+              "offset": 8,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204156,
+              "residentKiB": 204156
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.072832,
+              "offset": 8,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204344,
+              "residentKiB": 204344
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.422115,
+              "offset": 10,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204348,
+              "residentKiB": 204348
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.121635,
+              "offset": 10,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204540,
+              "residentKiB": 204540
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.539924,
+              "offset": 12,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204548,
+              "residentKiB": 204548
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.601828,
+              "offset": 12,
+              "limit": 2,
+              "boundAtoms": 62,
+              "parents": 4,
+              "peakResidentKiB": 204784,
+              "residentKiB": 204784
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.535131,
+              "offset": 14,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204788,
+              "residentKiB": 204788
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.62153,
+              "offset": 14,
+              "limit": 2,
+              "boundAtoms": 65,
+              "parents": 4,
+              "peakResidentKiB": 205004,
+              "residentKiB": 205004
+            }
+          ],
+          "nativeCalculationMs": 159.186502,
+          "generationMs": 1897.339918,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 8,
+          "rawTimingSha256": "627c755b9effa114765d9b34f4c0ccbf06a3b5e2c8aba357e8e2dcd9aec04ed5"
+        },
+        "c": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 263.039352,
+              "peakResidentKiB": 52924,
+              "residentKiB": 52924
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1398.18208,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191640,
+              "residentKiB": 191640
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 36.629085,
+              "peakResidentKiB": 192376,
+              "residentKiB": 192376
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 234.508325,
+              "observations": 16,
+              "peakResidentKiB": 202568,
+              "residentKiB": 202568
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.422983,
+              "observations": 16,
+              "peakResidentKiB": 203696,
+              "residentKiB": 203696
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.85022,
+              "offset": 0,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203704,
+              "residentKiB": 203704
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 11.662655,
+              "offset": 0,
+              "limit": 2,
+              "boundAtoms": 48,
+              "parents": 3,
+              "peakResidentKiB": 203724,
+              "residentKiB": 203724
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.464075,
+              "offset": 2,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203724,
+              "residentKiB": 203724
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.576964,
+              "offset": 2,
+              "limit": 2,
+              "boundAtoms": 51,
+              "parents": 3,
+              "peakResidentKiB": 203728,
+              "residentKiB": 203728
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.459909,
+              "offset": 4,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203728,
+              "residentKiB": 203728
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.219728,
+              "offset": 4,
+              "limit": 2,
+              "boundAtoms": 66,
+              "parents": 4,
+              "peakResidentKiB": 203864,
+              "residentKiB": 203864
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.491877,
+              "offset": 6,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203872,
+              "residentKiB": 203872
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.792609,
+              "offset": 6,
+              "limit": 2,
+              "boundAtoms": 43,
+              "parents": 3,
+              "peakResidentKiB": 204048,
+              "residentKiB": 204048
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.382404,
+              "offset": 8,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204052,
+              "residentKiB": 204052
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 7.774657,
+              "offset": 8,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204240,
+              "residentKiB": 204240
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.383896,
+              "offset": 10,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204244,
+              "residentKiB": 204244
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.522607,
+              "offset": 10,
+              "limit": 2,
+              "boundAtoms": 36,
+              "parents": 2,
+              "peakResidentKiB": 204436,
+              "residentKiB": 204436
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.421384,
+              "offset": 12,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204444,
+              "residentKiB": 204444
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.61558,
+              "offset": 12,
+              "limit": 2,
+              "boundAtoms": 62,
+              "parents": 4,
+              "peakResidentKiB": 204680,
+              "residentKiB": 204680
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.443344,
+              "offset": 14,
+              "limit": 2,
+              "observations": 2,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204684,
+              "residentKiB": 204684
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 8.241152,
+              "offset": 14,
+              "limit": 2,
+              "boundAtoms": 65,
+              "parents": 4,
+              "peakResidentKiB": 204904,
+              "residentKiB": 204904
+            }
+          ],
+          "nativeCalculationMs": 234.490602,
+          "generationMs": 2060.898491,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 8,
+          "rawTimingSha256": "521187f8e9e8ec631fd04e7489ef4f1fe978bcf9d883a868cc2d865b57412d28"
+        }
+      }
+    },
+    "4": {
+      "corpusSha256": "d319f4b32514a0d72eff3c19c3a84a1757cb83ceee8f503f78c0c3f9746ae949",
+      "aggregate": {
+        "provider-imported": {
+          "count": 3,
+          "medianMs": 260.7806,
+          "minMs": 254.5109,
+          "maxMs": 262.6733,
+          "maxResidentKiB": 53016
+        },
+        "source-open": {
+          "count": 3,
+          "medianMs": 1421.9481,
+          "minMs": 1348.4926,
+          "maxMs": 1529.3867,
+          "maxResidentKiB": 191864
+        },
+        "legacy-control-copy": {
+          "count": 3,
+          "medianMs": 43.5414,
+          "minMs": 35.8299,
+          "maxMs": 49.2095,
+          "maxResidentKiB": 192704
+        },
+        "native-analysis": {
+          "count": 3,
+          "medianMs": 177.9652,
+          "minMs": 153.2122,
+          "maxMs": 180.0246,
+          "maxResidentKiB": 202752
+        },
+        "query": {
+          "count": 3,
+          "medianMs": 0.4315,
+          "minMs": 0.3549,
+          "maxMs": 0.5316,
+          "maxResidentKiB": 203884
+        },
+        "native-page": {
+          "count": 12,
+          "medianMs": 0.5427,
+          "minMs": 0.437,
+          "maxMs": 3.2276,
+          "maxResidentKiB": 204124
+        },
+        "projection-with-native-page": {
+          "count": 12,
+          "medianMs": 10.3336,
+          "minMs": 9.2021,
+          "maxMs": 13.7886,
+          "maxResidentKiB": 204396
+        }
+      },
+      "runs": {
+        "a": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 262.673298,
+              "peakResidentKiB": 52984,
+              "residentKiB": 52984
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1348.492622,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191696,
+              "residentKiB": 191696
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 43.541358,
+              "peakResidentKiB": 192448,
+              "residentKiB": 192448
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 180.024558,
+              "observations": 16,
+              "peakResidentKiB": 202636,
+              "residentKiB": 202636
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.531579,
+              "observations": 16,
+              "peakResidentKiB": 203760,
+              "residentKiB": 203760
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 3.227557,
+              "offset": 0,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203772,
+              "residentKiB": 203772
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 13.788631,
+              "offset": 0,
+              "limit": 4,
+              "boundAtoms": 99,
+              "parents": 6,
+              "peakResidentKiB": 203780,
+              "residentKiB": 203780
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.557743,
+              "offset": 4,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203784,
+              "residentKiB": 203784
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.175421,
+              "offset": 4,
+              "limit": 4,
+              "boundAtoms": 109,
+              "parents": 7,
+              "peakResidentKiB": 203808,
+              "residentKiB": 203808
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.45085,
+              "offset": 8,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203812,
+              "residentKiB": 203812
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.215043,
+              "offset": 8,
+              "limit": 4,
+              "boundAtoms": 60,
+              "parents": 3,
+              "peakResidentKiB": 203992,
+              "residentKiB": 203992
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.507568,
+              "offset": 12,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203996,
+              "residentKiB": 203996
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.233127,
+              "offset": 12,
+              "limit": 4,
+              "boundAtoms": 110,
+              "parents": 7,
+              "peakResidentKiB": 204268,
+              "residentKiB": 204268
+            }
+          ],
+          "nativeCalculationMs": 180.016501,
+          "generationMs": 1935.473948,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 4,
+          "rawTimingSha256": "708b4e912d610ad7e13a0c54540ac53b75f2a73e6434bd4e5854e9078a3e16b2"
+        },
+        "b": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 254.510887,
+              "peakResidentKiB": 53016,
+              "residentKiB": 53016
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1421.948103,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191864,
+              "residentKiB": 191864
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 35.829856,
+              "peakResidentKiB": 192704,
+              "residentKiB": 192704
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 153.212199,
+              "observations": 16,
+              "peakResidentKiB": 202736,
+              "residentKiB": 202736
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.431457,
+              "observations": 16,
+              "peakResidentKiB": 203860,
+              "residentKiB": 203860
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.531493,
+              "offset": 0,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203872,
+              "residentKiB": 203872
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 11.443442,
+              "offset": 0,
+              "limit": 4,
+              "boundAtoms": 99,
+              "parents": 6,
+              "peakResidentKiB": 203880,
+              "residentKiB": 203880
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.491801,
+              "offset": 4,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203888,
+              "residentKiB": 203888
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.039857,
+              "offset": 4,
+              "limit": 4,
+              "boundAtoms": 109,
+              "parents": 7,
+              "peakResidentKiB": 203908,
+              "residentKiB": 203908
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.56829,
+              "offset": 8,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203912,
+              "residentKiB": 203912
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.434133,
+              "offset": 8,
+              "limit": 4,
+              "boundAtoms": 60,
+              "parents": 3,
+              "peakResidentKiB": 204092,
+              "residentKiB": 204092
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.641671,
+              "offset": 12,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204096,
+              "residentKiB": 204096
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 11.069621,
+              "offset": 12,
+              "limit": 4,
+              "boundAtoms": 110,
+              "parents": 7,
+              "peakResidentKiB": 204368,
+              "residentKiB": 204368
+            }
+          ],
+          "nativeCalculationMs": 153.205498,
+          "generationMs": 1955.849601,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 4,
+          "rawTimingSha256": "c1e9f627aecc5c900ad38f1d3767ec6116550a49f09d185891959fb3050bf02e"
+        },
+        "c": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 260.780629,
+              "peakResidentKiB": 52984,
+              "residentKiB": 52984
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1529.386728,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191720,
+              "residentKiB": 191720
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 49.209544,
+              "peakResidentKiB": 192512,
+              "residentKiB": 192512
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 177.965188,
+              "observations": 16,
+              "peakResidentKiB": 202752,
+              "residentKiB": 202752
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.354917,
+              "observations": 16,
+              "peakResidentKiB": 203884,
+              "residentKiB": 203884
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.447014,
+              "offset": 0,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203896,
+              "residentKiB": 203896
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 11.523735,
+              "offset": 0,
+              "limit": 4,
+              "boundAtoms": 99,
+              "parents": 6,
+              "peakResidentKiB": 203908,
+              "residentKiB": 203908
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.437013,
+              "offset": 4,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203912,
+              "residentKiB": 203912
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.803911,
+              "offset": 4,
+              "limit": 4,
+              "boundAtoms": 109,
+              "parents": 7,
+              "peakResidentKiB": 203940,
+              "residentKiB": 203940
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.527717,
+              "offset": 8,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203940,
+              "residentKiB": 203940
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.202075,
+              "offset": 8,
+              "limit": 4,
+              "boundAtoms": 60,
+              "parents": 3,
+              "peakResidentKiB": 204120,
+              "residentKiB": 204120
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.503493,
+              "offset": 12,
+              "limit": 4,
+              "observations": 4,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 204124,
+              "residentKiB": 204124
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.90364,
+              "offset": 12,
+              "limit": 4,
+              "boundAtoms": 110,
+              "parents": 7,
+              "peakResidentKiB": 204396,
+              "residentKiB": 204396
+            }
+          ],
+          "nativeCalculationMs": 177.958552,
+          "generationMs": 2107.480692,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 4,
+          "rawTimingSha256": "5067b83094f75dba9ad3cc6db20124fb17c2414d800df8760bd0b2b6f9e288dc"
+        }
+      }
+    },
+    "8": {
+      "corpusSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+      "aggregate": {
+        "provider-imported": {
+          "count": 3,
+          "medianMs": 238.6687,
+          "minMs": 228.9613,
+          "maxMs": 258.3426,
+          "maxResidentKiB": 52936
+        },
+        "source-open": {
+          "count": 3,
+          "medianMs": 1461.0544,
+          "minMs": 1337.8566,
+          "maxMs": 1556.8434,
+          "maxResidentKiB": 191776
+        },
+        "legacy-control-copy": {
+          "count": 3,
+          "medianMs": 35.866,
+          "minMs": 35.1513,
+          "maxMs": 42.9976,
+          "maxResidentKiB": 192668
+        },
+        "native-analysis": {
+          "count": 3,
+          "medianMs": 161.4664,
+          "minMs": 153.3495,
+          "maxMs": 164.0299,
+          "maxResidentKiB": 202660
+        },
+        "query": {
+          "count": 3,
+          "medianMs": 0.4018,
+          "minMs": 0.3395,
+          "maxMs": 0.4215,
+          "maxResidentKiB": 203784
+        },
+        "native-page": {
+          "count": 6,
+          "medianMs": 1.379,
+          "minMs": 0.5572,
+          "maxMs": 2.5323,
+          "maxResidentKiB": 203820
+        },
+        "projection-with-native-page": {
+          "count": 6,
+          "medianMs": 10.319,
+          "minMs": 9.2418,
+          "maxMs": 11.5223,
+          "maxResidentKiB": 203824
+        }
+      },
+      "runs": {
+        "a": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 238.668741,
+              "peakResidentKiB": 52864,
+              "residentKiB": 52864
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1461.054411,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191776,
+              "residentKiB": 191776
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 35.151329,
+              "peakResidentKiB": 192668,
+              "residentKiB": 192668
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 153.349454,
+              "observations": 16,
+              "peakResidentKiB": 202660,
+              "residentKiB": 202660
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.421534,
+              "observations": 16,
+              "peakResidentKiB": 203784,
+              "residentKiB": 203784
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.532263,
+              "offset": 0,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203800,
+              "residentKiB": 203800
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.976904,
+              "offset": 0,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203816,
+              "residentKiB": 203816
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.568997,
+              "offset": 8,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203820,
+              "residentKiB": 203820
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.241758,
+              "offset": 8,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203824,
+              "residentKiB": 203824
+            }
+          ],
+          "nativeCalculationMs": 153.342947,
+          "generationMs": 1948.015062,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 2,
+          "rawTimingSha256": "c6812b7757e4d09c69057e6dd558f32c723f9e4670911712696b2e5e7f7409fe"
+        },
+        "b": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 258.34265,
+              "peakResidentKiB": 52768,
+              "residentKiB": 52768
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1556.843446,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191424,
+              "residentKiB": 191424
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 42.997603,
+              "peakResidentKiB": 192176,
+              "residentKiB": 192176
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 161.466386,
+              "observations": 16,
+              "peakResidentKiB": 202416,
+              "residentKiB": 202416
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.339507,
+              "observations": 16,
+              "peakResidentKiB": 203548,
+              "residentKiB": 203548
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.189004,
+              "offset": 0,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203560,
+              "residentKiB": 203560
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 10.934692,
+              "offset": 0,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203576,
+              "residentKiB": 203576
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.557196,
+              "offset": 8,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203580,
+              "residentKiB": 203580
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.361914,
+              "offset": 8,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203600,
+              "residentKiB": 203600
+            }
+          ],
+          "nativeCalculationMs": 161.443542,
+          "generationMs": 2079.967188,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 2,
+          "rawTimingSha256": "f0f8f3c1321eb91b26c14d6719918195d55e9f9825c03698a88a56389d7aeb0e"
+        },
+        "c": {
+          "stages": [
+            {
+              "stage": "provider-imported",
+              "elapsedMs": 228.961277,
+              "peakResidentKiB": 52936,
+              "residentKiB": 52936
+            },
+            {
+              "stage": "source-open",
+              "elapsedMs": 1337.856646,
+              "atoms": 3159,
+              "bytes": 421861,
+              "peakResidentKiB": 191716,
+              "residentKiB": 191716
+            },
+            {
+              "stage": "legacy-control-copy",
+              "elapsedMs": 35.866016,
+              "peakResidentKiB": 192436,
+              "residentKiB": 192436
+            },
+            {
+              "stage": "native-analysis",
+              "elapsedMs": 164.029899,
+              "observations": 16,
+              "peakResidentKiB": 202632,
+              "residentKiB": 202632
+            },
+            {
+              "stage": "query",
+              "elapsedMs": 0.401772,
+              "observations": 16,
+              "peakResidentKiB": 203760,
+              "residentKiB": 203760
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 2.436471,
+              "offset": 0,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203776,
+              "residentKiB": 203776
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 11.522261,
+              "offset": 0,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203792,
+              "residentKiB": 203792
+            },
+            {
+              "stage": "native-page",
+              "elapsedMs": 0.567792,
+              "offset": 8,
+              "limit": 8,
+              "observations": 8,
+              "retainedSourceIndices": 3159,
+              "peakResidentKiB": 203796,
+              "residentKiB": 203796
+            },
+            {
+              "stage": "projection-with-native-page",
+              "elapsedMs": 9.703314,
+              "offset": 8,
+              "limit": 8,
+              "boundAtoms": 20,
+              "parents": 2,
+              "peakResidentKiB": 203812,
+              "residentKiB": 203812
+            }
+          ],
+          "nativeCalculationMs": 164.021977,
+          "generationMs": 1827.817107,
+          "producer": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06"
+          },
+          "sourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+          "observations": 16,
+          "pages": 2,
+          "rawTimingSha256": "f889ab066f2e52990cc3bfd1bc1a354ee7bc5f830aa7b1ef25d7587a10218adc"
+        }
+      }
+    }
+  },
+  "corpusComparison": {
+    "twoObservationStoredSha256": "1c7780989f20d9e705c205a0f2d8d0017ea3824fdf0cef6c91af7b11e933af6d",
+    "changeFromStoredTwoObservationCorpus": "Eight additional quantityRecordsText fields match the already retained parsed records; all other fields match.",
+    "eightObservationCorpusMatchesDisplayInputs": true
+  }
+}

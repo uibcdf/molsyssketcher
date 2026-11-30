@@ -13,8 +13,10 @@ scientific/public delivery receiving remains pending.
 Published policy-v1.6.0 registers MolSysSketcher as a primary, active, incubating
 TypeScript scientific component. The preserved engineering adoption is tracked
 in [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1), retaining the
-historical suite #199/component #8 references. Original artifact/profile and full
-product receiving remain pending; registration is not scientific qualification.
+historical suite #199/component #8 references. The foundation audit receives the
+original installed private generic archive and both prepared consumers. Both
+independent product gates and the exact public candidate retain their own
+qualification. [Foundation receipt](evidence/suite_foundation_20261130.json)
 
 Use the
 [official starter/admission route](https://github.com/uibcdf/molsyssuite/blob/main/devguide/new_component_starter_kit.md)

@@ -26,6 +26,7 @@ const readJson = (path) =>
 const warmups = 1;
 const scenarios = ["molecular", "interaction", "combined"];
 const operations = ["select", "zoom", "replace"];
+const directOperations = ["pointer-select", "hover"];
 const samplingIntervalUs = 1000;
 const epoch = () => performance.timeOrigin + performance.now();
 
@@ -278,9 +279,17 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     started = true;
     for (const scenario of selectedScenarios) {
       for (const operation of selectedOperations) {
+        const direct = directOperations.includes(operation);
+        const hover = operation === "hover";
         const samples = [];
         let viewport;
         for (let sample = 0; sample < measured + warmups; sample++) {
+          if (direct)
+            await send("Input.dispatchMouseEvent", {
+              type: "mouseMoved",
+              x: 5,
+              y: 5,
+            });
           frames.length = 0;
           const arm = await page.evaluate((trial) => frameLatency.arm(trial), {
             scenario,
@@ -289,32 +298,40 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             timingBreakdown,
             sequence: sequence++,
           });
-          const { x, y, readyMs, colors } = arm;
+          const { x, y, colors, target } = arm;
+          const move = () =>
+            send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+          let { readyMs } = arm;
+          if (operation === "pointer-select") {
+            await move();
+            readyMs = await page.evaluate(
+              (color) => frameLatency.readyFrame(color),
+              colors.ready,
+            );
+          }
           viewport ??= arm.viewport;
           assert.deepEqual(arm.viewport, viewport);
           const ready = await next(arm, colors.ready, readyMs - 25);
-          await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+          if (!direct) await move();
           const timed = sample >= warmups;
           const profiling = timed && profileClicks;
           if (profiling) await send("Profiler.start");
           let inputMs, commitMs, profile;
           try {
-            await send("Input.dispatchMouseEvent", {
-              type: "mousePressed",
-              x,
-              y,
-              button: "left",
-              buttons: 1,
-              clickCount: 1,
-            });
-            await send("Input.dispatchMouseEvent", {
-              type: "mouseReleased",
-              x,
-              y,
-              button: "left",
-              buttons: 0,
-              clickCount: 1,
-            });
+            if (hover) await move();
+            else
+              for (const [type, buttons] of [
+                ["mousePressed", 1],
+                ["mouseReleased", 0],
+              ])
+                await send("Input.dispatchMouseEvent", {
+                  type,
+                  x,
+                  y,
+                  button: "left",
+                  buttons,
+                  clickCount: 1,
+                });
             await page.waitForFunction(
               () => !!frameLatency.completion,
               undefined,
@@ -356,6 +373,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             samples.push({
               inputToCommitMs: commitMs - inputMs,
               inputToFrameMs: complete.frameMs - inputMs,
+              ...(target && { target }),
               baselinePixels: ready.hashes,
               updatedPixels: complete.hashes,
               ...(timing && { timingBreakdown: timing }),
@@ -386,7 +404,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
       JSON.stringify(
         {
           schemaVersion: 1,
-          scope,
+          scope: plan.scope,
           warmups,
           measured,
           interactionProfile,
@@ -556,8 +574,20 @@ const selectedScenarios = only ? [only] : scenarios;
 const selectedOperations = values.operations?.split(",") ?? operations;
 assert.ok(
   new Set(selectedOperations).size === selectedOperations.length &&
-    selectedOperations.every((operation) => operations.includes(operation)),
-  "Supply distinct operations from select, zoom and replace",
+    selectedOperations.every((operation) =>
+      [...operations, ...directOperations].includes(operation),
+    ),
+  "Supply distinct operations from select, zoom, replace, pointer-select and hover",
+);
+assert.ok(
+  !selectedOperations.includes("pointer-select") ||
+    only === "molecular" ||
+    only === "interaction",
+  "Direct pointer selection measures one molecular or interaction view",
+);
+assert.ok(
+  !selectedOperations.includes("hover") || only === "molecular",
+  "Hover measures the molecular view",
 );
 const measured = Number(values.samples ?? 6);
 assert.ok(
@@ -586,6 +616,11 @@ assert.ok(
 const lifecycleUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const freshLayout = values["fresh-layout"] || denseProfile === "cpu";
 const plan = {
+  scope: selectedOperations.some((operation) =>
+    directOperations.includes(operation),
+  )
+    ? "Trusted SVG pointer input through the first captured compositor frame with changed drawing pixels"
+    : scope,
   selectedScenarios,
   selectedOperations,
   measured,
@@ -636,7 +671,7 @@ if (mode === "stage" && site) {
     desktop: values.desktop,
     scope: values.lifecycle
       ? "Repeated SVG view lifetime and renderer counters"
-      : scope,
+      : plan.scope,
     receive: async ({ page, check }) => {
       await receive({
         page,

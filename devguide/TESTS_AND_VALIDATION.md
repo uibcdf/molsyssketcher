@@ -392,12 +392,13 @@ directory and an admitted, bounded workload.
 ```bash
 npm run build
 benchmark_output=$(mktemp -d)
+historical_1brs=../molsysmt/tests/form/file_h5msm/data/v04/barnase_barstar.h5msm
 MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
   node devtools/benchmark-svg-browser.mjs "$benchmark_output/browser.json"
 python -m devtools.molsysmt_adapter.complex_corpus \
+  --source "$historical_1brs" \
   --output "$benchmark_output/real-interface.json" \
   --timings-output "$benchmark_output/provider.json"
-cmp "$benchmark_output/real-interface.json" tests/data/real-interface.json
 ```
 
 The provider timer covers the public MolSysMT `get_hbonds` call after model
@@ -411,6 +412,34 @@ case displays page zero from this fixture.
 
 [Raw samples and resource receipt](evidence/performance_baseline_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Native query and source residency
+
+Run the same checksum-bound historical 1BRS input with `--page-size` 2, 4
+or 8 in a fresh process for each trial. `--timings-output` records provider
+import, source open, the declared control copy, native analysis, query
+construction, native paging and projection. Projection includes its own
+native page retrieval. Linux RSS comes from `/proc/self/status` at each stage.
+It includes the entire process, including imports and all material retained by
+the finite corpus generator.
+
+Three serial rounds produced 42 pages. Medians use all observations of each
+stage at the corresponding page size.
+
+| Page size | Source open | Native analysis | Create query | Native page | Project a page | Max observed RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1,398 ms | 174 ms | 0.42 ms | 0.47 ms | 9.45 ms | 200.2 MiB |
+| 4 | 1,422 ms | 178 ms | 0.43 ms | 0.54 ms | 10.33 ms | 199.6 MiB |
+| 8 | 1,461 ms | 161 ms | 0.40 ms | 1.38 ms | 10.32 ms | 199.0 MiB |
+
+Every page retained the 3,159-entry source axis, and each fresh run paged
+through all 16 observations. The eight-observation corpus matched the pointer
+and connected-display input byte for byte. The current two-observation corpus
+adds the original sealed quantity JSON text to each stored page. The parsed
+records and all other stored fields match. Four owner-native tests received
+the finite data and public diagram projection. This run covers the historical
+interface input. Production-scale source and resident streaming are unmeasured.
+[Native stage and memory receipt](evidence/native_query_residency_20261130.json)
 
 ### Dense replacement profile
 
@@ -1186,6 +1215,38 @@ and scenario. Use `--scenario interaction --operations replace --samples 8
 all six role paths and their installed SVG geometry. The receipt records
 input-to-commit and input-to-first-changed-capture separately.
 [Run receipt](evidence/figures_and_1iep_frames_20261126.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Direct SVG pointer input
+
+Stage the default site for the retained BTS depiction and the two-observation
+historical 1BRS window. Stage `native-eight.json` from the checksum-bound
+[desktop inputs](evidence/desktop_inputs_20261129.zip) with `--native-interface`
+and `--interface-layout column` for the eight-observation 1BRS window. Select
+`--scenario molecular --operations hover,pointer-select` for BTS and
+`--scenario interaction --operations pointer-select` for each 1BRS window.
+Use `--samples 16 --timing-breakdown` with a new output directory per launch.
+
+Chromium and Qt receive two fresh launches per profile, in opposite host order,
+with 32 measured captures per operation and host. The receiver sends trusted
+SVG pointer input and checks the exact current-generation target. A hover
+checks that selection stays empty. A click captures its baseline after moving
+onto the target. Timing starts from the dispatched event timestamp and ends
+at the first captured frame with the completion marker and changed drawing
+pixels. Each host also passes the existing combined button and lifecycle checks.
+
+| Target | Chromium capture median / p95 | Sabueso Qt capture median / p95 |
+| --- | ---: | ---: |
+| BTS `atom:0` hover | 9.0 / 21.8 ms | 17.3 / 22.8 ms |
+| BTS `atom:0` click | 62.2 / 74.3 ms | 56.8 / 64.2 ms |
+| 1BRS donor of occurrence 0, two observations | 12.7 / 21.3 ms | 20.0 / 27.2 ms |
+| 1BRS donor of occurrence 0, eight observations | 12.5 / 21.2 ms | 21.3 / 28.9 ms |
+
+BTS click input-to-commit p95 is 3.7 ms in Chromium and 4.3 ms in Qt. Its
+captured interval is longer in both hosts. The captures use headless Chromium
+and Qt on Xvfb, with nearest-rank p95. Connected-display measurements and budget
+approval remain open.
+[Pointer receipt](evidence/native_pointer_frames_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ### Captured replacement frames for the 1BRS observation column

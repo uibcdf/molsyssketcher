@@ -11,11 +11,15 @@ const mounts = Object.fromEntries(
   ]),
 );
 const marker = document.querySelector("#marker");
-const complete = [230, 32, 160];
+const completeColor = [230, 32, 160];
 const mark = (color) => {
   marker.style.backgroundColor = `rgb(${color.join(",")})`;
 };
 const epoch = () => performance.timeOrigin + performance.now();
+const readyFrame = (color) => {
+  mark(color);
+  return epoch();
+};
 const bounds = (element) => {
   const { x, y, width, height } = element.getBoundingClientRect();
   return { x, y, width, height };
@@ -103,10 +107,66 @@ const actions = {
   },
 };
 
+function complete(event, timingBreakdown) {
+  mark(completeColor);
+  const completion = {
+    inputMs: performance.timeOrigin + event.timeStamp,
+    commitMs: epoch(),
+  };
+  window.frameLatency.completion = completion;
+  if (timingBreakdown)
+    requestAnimationFrame(() => {
+      completion.animationFrameMs = epoch();
+    });
+}
+
+function pointerTarget(operation, { kind, view }, timingBreakdown) {
+  const { scene } = view.state.accepted;
+  const atom = kind === "molecular" && scene.atoms[0];
+  const role = kind === "interaction" && scene.incidences[0];
+  const point = atom
+    ? atom.position
+    : { x: role.row.x + 22, y: role.row.y + role.row.height / 2 };
+  const svg = mounts[kind].querySelector(":scope > svg");
+  const position = new DOMPoint(point.x, point.y).matrixTransform(
+    svg.getScreenCTM(),
+  );
+  const hover = operation === "hover";
+  svg.addEventListener(
+    hover ? "pointermove" : "click",
+    (event) => {
+      const pick = hover ? view.state.hover : view.state.selection;
+      if (
+        !event.isTrusted ||
+        pick?.sceneGeneration !== scene.generation ||
+        (atom
+          ? pick.semanticId !== atom.semanticId
+          : pick.visualId !== role.id) ||
+        (hover && view.state.selection)
+      )
+        throw Error("Expected the exact native SVG pointer target");
+      complete(event, timingBreakdown);
+    },
+    { once: true },
+  );
+  return {
+    x: position.x,
+    y: position.y,
+    target: atom
+      ? { kind: "atom", semanticId: atom.semanticId }
+      : {
+          kind: "participant",
+          role: role.member.role,
+          occurrenceIndex: role.member.occurrenceIndex,
+        },
+  };
+}
+
 window.frameLatency = {
   completion: null,
   interactionProfile: inputs.interaction.profile,
   interactionLayout: inputs.interaction.layout ?? null,
+  readyFrame,
   async arm({ scenario, operation, sequence, freshLayout, timingBreakdown }) {
     armed = undefined;
     this.completion = null;
@@ -121,17 +181,25 @@ window.frameLatency = {
       30 + (sequence % 7) * 29,
       30 + Math.floor(sequence / 7) * 26,
     ];
-    mark(ready);
-    armed = { operation, timingBreakdown };
-    const button = bounds(document.querySelector(`#${operation}`));
+    const pointer = operation === "hover" || operation === "pointer-select";
+    let position;
+    if (pointer) {
+      position = pointerTarget(operation, active[0], timingBreakdown);
+    } else {
+      armed = { operation, timingBreakdown };
+      const button = bounds(document.querySelector(`#${operation}`));
+      position = {
+        x: button.x + button.width / 2,
+        y: button.y + button.height / 2,
+      };
+    }
     return {
-      x: button.x + button.width / 2,
-      y: button.y + button.height / 2,
-      readyMs: epoch(),
+      ...position,
+      readyMs: operation === "pointer-select" ? null : readyFrame(ready),
       marker: bounds(marker),
       views: active.map(({ kind }) => bounds(mounts[kind])),
       viewport: { width: innerWidth, height: innerHeight },
-      colors: { ready, complete },
+      colors: { ready, complete: completeColor },
     };
   },
   inspectDenseReplacement() {
@@ -217,14 +285,7 @@ for (const [name, action] of Object.entries(actions)) {
         throw Error("Expected the armed trusted click");
       const { timingBreakdown } = armed;
       armed = undefined;
-      const inputMs = performance.timeOrigin + event.timeStamp;
       await Promise.all(active.map(action));
-      mark(complete);
-      const completion = { inputMs, commitMs: epoch() };
-      window.frameLatency.completion = completion;
-      if (timingBreakdown)
-        requestAnimationFrame(() => {
-          completion.animationFrameMs = epoch();
-        });
+      complete(event, timingBreakdown);
     });
 }

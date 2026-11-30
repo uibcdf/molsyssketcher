@@ -88,16 +88,18 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 50 done, 12 partial and 7 todo**. Five completed steps
+There are **69 microsteps: 51 done, 11 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **72.5%**. The working target
-of 55 requires five additional completions. Reaching 80% requires 56 done.
+These unweighted counts put step completion at **73.9%**. The working target
+of 55 requires four additional completions. Reaching 80% requires 56 done.
 The remaining scope
 and required evidence for each step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
 
 The two foundation closures are recorded in the
 [acceptance audit](CHECKPOINT.md#foundation-acceptance-audit--2026-11-29).
+P0.4 receives the published suite foundation and the original installed private
+resource profile. [Suite foundation audit](CHECKPOINT.md#suite-admission-and-generic-resource-foundation--2026-11-30)
 Use each remaining step's specific acceptance requirement to select new work.
 P2.2, I5.1 and I5.2 require distinct scientific reviews. P4.5 and I5.5 can
 receive their two independent findings in one connected-display session.
@@ -127,15 +129,15 @@ P6 is the final production capability.
 | P0.1 | done | Purpose, consumers and scientific boundaries recorded in PROJECT.md |
 | P0.2 | done | Architecture, document/provider contracts, editor path and tradeoffs recorded in the guide |
 | P0.3 | done | Staged plan, decisions, risks and continuation checkpoint recorded and documentation links checked |
-| P0.4 | partial | Published registration, eight canonical guides and TypeScript engineering adoption are received under component #8. The exact private archive used by Sabueso passes original and offline installed identity and both prepared consumers. Remaining qualification criteria retain their suite disposition. [Private receipt](evidence/installed_linked_readback_20261129.json) · [Suite Forgejo #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
+| P0.4 | done | Published TypeScript admission and generic-resource profile, adopted engineering and reporting routes, synchronized canonical guidance, and an original private Conda archive installed offline for both prepared consumers. Component #1 and suite #110 retain broader resource, product and delivery qualification alongside P5.2–P5.4. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite Forgejo #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | P0.5 | done | MIT selected by maintainer; Node/npm, TypeScript/Prettier pins, lockfile, ESM/declarations, executable local checks and clean packed-consumer route committed under component #1 |
-| P0.6 | partial | The measured matrix includes prepared ligand and native 1IEP and 1BRS windows, the 4,481-atom source axis and a synthetic 48-role extent. Both hosts receive matched cold 1BRS replacements and initial workspace opening through usable controls. Wider matrices and accepted budgets remain pending. [Matched layouts](TESTS_AND_VALIDATION.md#captured-replacement-frames-for-the-1brs-observation-column) · [Initial opening](TESTS_AND_VALIDATION.md#initial-workspace-opening) |
+| P0.6 | partial | The measured matrix includes prepared ligand and native 1IEP and 1BRS windows, the 4,481-atom source axis and a synthetic 48-role extent. Both hosts receive matched cold replacements, initial workspace opening and direct SVG pointer input. Wider matrices and accepted budgets remain pending. [Initial opening](TESTS_AND_VALIDATION.md#initial-workspace-opening) · [Pointer input](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) |
 | P0.7 | done | Source-backed conceptual review and prepared-depiction/transaction requirements recorded in CONCEPTUAL_REVIEW.md |
 | P0.8 | done | Maintainer's equal-pillar direction, complete interaction contract, separate readiness and integrated work ledger recorded |
 
-Review the official starter/profile without inventing an unused Python package
-for a TypeScript-first component. Published registration and engineering adoption
-are preserved; original artifact/profile and full product receiving remain pending.
+The official TypeScript starter and generic Conda resource profile support this
+component's ESM and declarations. Whole-product, platform and public-candidate
+receiving remain in the later qualification stages.
 
 ## P1 — Shared documents and scientific boundaries (partial)
 
@@ -243,7 +245,7 @@ Future ADMET/allostery science is outside these currently defined profiles.
 | I5.1 | partial | Both hosts receive the directed 1IEP Baker–Hubbard and compound aromaticity pages, the charge-defined evaluated-empty cation–π page, and the positive 4G0C water bridge. The independent review checks the declared roles and scope in 1IEP, the six exact roles and ten measurements in 4G0C, and the separation of retained occurrences from evaluated coverage. [Ligand-complex profile](PUBLIC_LIGAND_CONTACT_PROFILE.md) · [4G0C review files](https://git.uibcdf.org/attachments/13a9fb54-7473-44b4-8ad8-593c7a73b33c) · [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) |
 | I5.2 | partial | Both hosts receive mapped ARG A83/ASP D39, four deposited peptide boundaries and both complete roles of the 0.24972514891376116 nm 1BRS ionic observation. The independent review checks the recorded chemical/grouping scope, distinguishable boundaries and two-sided reading, including the separate preparation of the 16 historical hydrogen bonds. Record concrete chemistry or grouping gaps against this public reference. [1BRS profile](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) · [Forgejo #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52) |
 | I5.3 | done | The declared prepared 1BRS link receives actual bidirectional selection, focus, missing/stale safeguards, fresh reopen and repeated disposal in Sabueso main, with an independent live 3D dock. The standalone browser/Qt profile records ambiguous and incomplete reverse mappings. [Consumer receipt](SABUESO_HANDOFF.md#bidirectional-consumer-adoption) |
-| I5.4 | partial | Chromium and Qt receive four- and eight-observation native 1BRS windows, the two classified 1IEP transitions and the synthetic 48-role extent. The 1BRS column improves median capture time in both hosts and Chromium's captured p95 increases. Exact role routes, page extents and per-layout renderer lifetimes are recorded. Accepted budgets and physical display remain pending under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23). |
+| I5.4 | partial | Chromium and Qt receive four- and eight-observation native 1BRS replacements, classified 1IEP transitions and the synthetic 48-role extent. Direct native role selection has separate sparse and dense measurements. The native 1BRS benchmark now records source, query and projection residency for page sizes 2, 4 and 8. Accepted budgets and physical display remain pending. [Native stages](TESTS_AND_VALIDATION.md#native-query-and-source-residency) · [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | I5.5 | partial | BindingMT reopened 1IEP and 1BRS in Chromium on Ixtlilton's virtual display and received exact roles, quantities and continuations. The historical inspector now shows visible, retained and original query counts together. Independent physical-display review remains open under [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46). |
 
 Gate: interaction readiness has independent evidence. Molecular View tests,

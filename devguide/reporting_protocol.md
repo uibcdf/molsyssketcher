@@ -110,6 +110,11 @@ exercise route reuse, while the existing browser selectors cover atomic
 replacement, geometry changes and independent lifetime.
 [Route comparison](TESTS_AND_VALIDATION.md#route-planning-and-layout-reuse)
 
+For direct SVG pointer input, run the frame receiver with `--operations`
+`hover,pointer-select` for Molecular View or `pointer-select` for Interaction
+View. The recording checks exact current-generation targets and changed drawing
+pixels in Chromium and Qt. [Pointer controls](TESTS_AND_VALIDATION.md#direct-svg-pointer-input)
+
 For open covalent fragments use `tests/covalent-continuations.test.mjs` and the
 checksum-bound native selector
 `devtools/molsysmt_adapter/tests/test_open_fragments.py` through pytest-receptor.

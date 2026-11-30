@@ -6,8 +6,8 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **50 of 69 steps complete
-(72.5%)**, with 12 partial and 7 todo. The working target of 55 takes five
+The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
+(73.9%)**, with 11 partial and 7 todo. The working target of 55 takes four
 more completed steps. Both primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
@@ -39,10 +39,10 @@ development checkpoint. Release creation and Conda publication are deferred.
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
-| Performance and budgets | Chromium and Qt receive initial opening and 192 workspace file cycles. The noneditable Sabueso wheel receives 48 BTS Card/Deck cycles and exact saved-file reopen. Recover the pinned 1BRS linked payload, agree workload budgets and receive matched captures on a connected workstation. [Installed BTS lifetime](TESTS_AND_VALIDATION.md#installed-bts-carddeck-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS Card/Deck cycles and exact saved-file reopen. Recover the pinned 1BRS linked payload, agree workload budgets and receive matched captures on a connected workstation. [Pointer input](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | The private worker trial now runs from a relocated archive outside the checkout in both development hosts. The actual BTS Card job, Deck occurrence ownership and supported installed deployment remain P1.2 work. [Worker trial](SABUESO_HANDOFF.md#relocated-private-worker-trial) |
-| Receive the suite disposition | The original private archive used in Sabueso was reinstalled offline and its 59 resource hashes and prepared consumers verified. P0.4 awaits the suite disposition of the remaining qualification criteria. [Private receipt](evidence/installed_linked_readback_20261129.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
+| Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
@@ -207,13 +207,14 @@ placeholder. The private ESM package ships declarations and no runtime dependenc
 The versioned recipe and finite private browser/Qt installation checks are
 received. The current-model 3D link runs for the declared prepared control. Broader platform,
 production provider and public distribution work remains pending.
-Published policy-v1.6.0 registers this primary, active,
-incubating scientific component with TypeScript-package capability. The newer
-engineering adoption, eight synchronized guides and actual report lifecycle are
-preserved; original artifact/profile and full product acceptance remain partial
-under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
+Published policy-v1.6.0 registers this primary, active, incubating scientific
+component with TypeScript-package capability. The engineering adoption, current
+canonical guide and report lifecycle are verified. The original private generic
+archive passes installed resource validation and both prepared consumers.
+Whole-product and public-candidate qualification continue under
+[Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 50 done, 12 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 51 done, 11 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -227,7 +228,7 @@ and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence
 I5.2 retains the declared real-interface source journey. P4.1 and P4.2
 receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
-Completed items are P0.1/P0.2/P0.3/P0.5/P0.7/P0.8, P1.1/P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
+Completed items are P0.1/P0.2/P0.3/P0.4/P0.5/P0.7/P0.8, P1.1/P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
 I1.1/I1.2/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
 I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
@@ -288,6 +289,38 @@ the two host draft reopen checks, and the two host native corpus receives
 and return verifications. These two completed foundations bring the ledger
 to 50/69. P2.2 has an explicit finite scientific review matrix.
 [Executed audit receipt](evidence/foundation_closeout_20261129.json)
+
+## Suite admission and generic resource foundation — 2026-11-30
+
+P0.4's original ledger required formal admission, the TypeScript-first profile
+and registered guidance. The published policy-v1.6.0 contains the component
+registration and the accepted generic Conda resource profile. The frozen
+engineering checker passes with canonical guide checks delegated. Its bundled
+guide predates the synchronized component copy. The current suite checker,
+guide synchronization and committed-input guide audit all pass.
+
+The independent offline installation receives the original 59-resource Conda
+archive already identified by the prepared Sabueso application. The installed
+ESM accepts the exact BTS and prepared 1BRS controls with the declared maps.
+These results complete P0.4 and bring the ledger to 51/69. Component #1 and
+suite #110 remain open for broader acceptance, including the independent
+product, resource/platform and public-candidate work in P5.2–P5.4.
+[Foundation receipt](evidence/suite_foundation_20261130.json) ·
+[Original artifact readback](evidence/installed_linked_readback_20261129.json)
+
+## Native pointer and source performance — 2026-11-30
+
+Chromium and Sabueso Qt received 256 direct pointer captures across BTS hover,
+BTS selection and the first donor role in two- and eight-observation native
+1BRS windows. The BTS click had the longest captured interval in both hosts.
+The normal button and lifecycle selectors also passed. The separate Python
+benchmark parsed the checksum-bound historical 1BRS source, constructed the
+native query and projected 42 pages. All pages retained the 3,159-entry source
+axis. Whole-process RSS reached 200.2 MiB at the recorded stage checkpoints.
+Four native interface tests passed. The workload budgets and connected display
+remain in P0.6, I5.4 and P5.2.
+[Pointer results](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) ·
+[Native stage results](TESTS_AND_VALIDATION.md#native-query-and-source-residency)
 
 ## Extended 1BRS combined-view lifetime — 2026-11-29
 

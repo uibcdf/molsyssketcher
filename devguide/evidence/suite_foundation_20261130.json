@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "step": "P0.4",
+  "componentIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "suiteIssue": "https://git.uibcdf.org/MolI/MolSysSuite/issues/110",
+  "originalLedger": "2b574b98bda2c424d42207e4478a41ce04343401",
+  "engineeringAdoption": {
+    "commit": "e4342fed0a18b5ca6e64e8b21047ee36bf3c1422",
+    "receipt": "typescript_adoption_20261116.json"
+  },
+  "policy": {
+    "tag": "policy-v1.6.0",
+    "commit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+    "registry": {
+      "repository": "uibcdf/molsyssketcher",
+      "role": "scientific-component",
+      "membership": "primary",
+      "maturity": "incubating",
+      "developmentMode": "active",
+      "capabilities": [
+        "typescript-package"
+      ]
+    },
+    "genericResourceProfileSha256": "931a871bba1378593b87ff355f13455b5cc735a4ed501323ae0921f366bba92f"
+  },
+  "controls": {
+    "frozenCheckerWithTagGuide": [
+      "GUIDE_DRIFT"
+    ],
+    "frozenEngineeringCheckerWithGuideDelegation": [],
+    "currentSuiteChecker": {
+      "commit": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+      "findings": [],
+      "guideSync": "current"
+    },
+    "componentGuideAudit": {
+      "schema": "molsyssuite.component-guide-audit@1",
+      "repository": "uibcdf/molsyssketcher",
+      "source_commit": "c92dcd0a586778e5e21b35a58c6ca553c4e81ad8",
+      "state": "verified",
+      "finding_codes": [],
+      "inputs": {
+        "MOLSYSSUITE_GUIDE.md": "999e527f1e2014ec74491e3ca4d4ff994ddc0465f93390bfd9e4b3c80efd9abb",
+        "AGENTS.md": "cf0b9f532c9a797116db87baaad2a8794762a4f8db755197ac78f10250dd5608",
+        "devguide/AGENTS.md": "1bf766b90f84e2cb3f6fdcf2d74eebd25e28fe32d05d01450c8beed5e2c3515d"
+      }
+    },
+    "originalPrivateArchive": {
+      "receipt": "installed_linked_readback_20261129.json",
+      "sha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+      "installedManifestedResources": 59,
+      "independentPreparedConsumers": [
+        "BTS Molecular View",
+        "1BRS Interaction View"
+      ]
+    }
+  },
+  "scope": "Foundation admission, adopted TypeScript and reporting profile, current guide synchronization, and an original installed private generic archive. The frozen guide byte mismatch reflects a later canonical guide synchronization, verified with the current canonical checker.",
+  "remaining": [
+    "Component #1 and suite #110 broader qualification follow-up",
+    "Production provider and both independent product gates",
+    "Resource and platform performance receiving",
+    "Exact public candidate and public delivery"
+  ]
+}
