@@ -181,6 +181,13 @@ sampled native closes. The measured cycle ends 32.09 MiB above its
 starting Deck in unit anonymous memory, with increases in the Qt host
 and renderer process groups. [Installed close phases](TESTS_AND_VALIDATION.md#memory-through-native-close-and-deck-return)
 
+The Conda recipe test binds the exact inventory and public exports before
+loading the ESM. The local 85-file prefix passes after relocation and
+rejects five invalid variants. The original installed archive passes its
+embedded test. Its historical entry point predates the workspace factory
+required by the current recipe.
+[Resource inspection](evidence/conda_recipe_inventory_20261130.json)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |

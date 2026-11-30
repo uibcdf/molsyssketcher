@@ -17,6 +17,18 @@ canonical version identity and ESM imports from a staged prefix. The temporary
 Rattler-Build archive and Sabueso Card/Deck prototype are earlier separate
 controls. [Linked profile](../../devguide/LINKED_VIEW_PROFILE.md)
 
+The Node recipe test verifies the complete resource inventory, both public
+entries and the package export metadata before importing the ESM entry.
+The local layout check also rejects an omitted entry, a duplicate manifest
+member, an unlisted file, a symlink and an export targeting another module.
+The suite's prefix inspector confirms the generic inventory controls.
+
+The current local layout passes after relocation with 85 manifested files.
+The historical 59-file private install passes the test from its original
+archive. Its entry point predates the workspace API required by the current
+recipe. The current check exercised the layout without creating an archive.
+[Inventory and compatibility receipt](../../devguide/evidence/conda_recipe_inventory_20261130.json)
+
 ## Build and test the private recipe
 
 The recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical

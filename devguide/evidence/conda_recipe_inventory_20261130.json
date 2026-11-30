@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "2312c23f27d135fae6a40088f3736ef583894ad1",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "Local resource staging, relocation, invalid Node consumer controls and readback of the original historical install.",
+  "sourceSha256": {
+    "devtools/conda-build/run_test.mjs": "1c5bad46c123deff1f914d06aa456f917fb946ba1ab4c5bf2e2548d174fb30e8",
+    "devtools/check-conda-layout.mjs": "b7f76a57a9ee13ec19303ee18e41b26e334423e92fdf1a2f110c57b0311c0197",
+    "devtools/stage-conda-assets.mjs": "0255fda8586f4ff481623e8b2da84e27f2a2c5d1096b4b27bf7c51260f13ff3a",
+    "dist/index.js": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013",
+    "dist/workspace.js": "4ec77a3caba0992ebf7b9ed583dbb357a1dd36f534c1ae3cb6a3956813de9ad4"
+  },
+  "installedOriginal": {
+    "archiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "manifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "manifestedFiles": 59,
+    "embeddedRecipeTestSha256": "c48ab4b7e60185b6ff057fd1201de0e056b94bfe2b69c8f5ad12e4ba7306ba99",
+    "embeddedRecipeTest": "passed",
+    "currentRecipeTest": "The historical entry point lacks createSketcherWorkspace."
+  },
+  "localStaging": {
+    "version": "0.0.0",
+    "manifestSha256": "b42818977b715867a9a10955a07cbd3af2ca1634fe0783dafe7fee5dae5fb6c9",
+    "manifestedFiles": 85,
+    "relocatedApiTest": "passed",
+    "node": "24.22.1",
+    "resourceLimits": {
+      "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+      "allowedCpu": "2",
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 384,
+      "memoryMaxMiB": 512,
+      "memorySwapMaxMiB": 0,
+      "tasksMax": 24,
+      "runtimeMaxSeconds": 18
+    },
+    "exitCode": 0,
+    "wallSeconds": 1.815,
+    "memoryPeakMiB": 36.2,
+    "logSha256": "5a65662a681efde8aa2335c95b32080bdde6a5f6452bcfb1d471e8a2ea7dc369"
+  },
+  "inventoryControls": [
+    {
+      "case": "omitted-entry",
+      "baseline": "accepted",
+      "corrected": "refused",
+      "baselineLogSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319",
+      "correctedLogSha256": "005f93523fff35c62d99be6c82ed60d5082bb346c1539bdc6f902184eb2f3acb"
+    },
+    {
+      "case": "duplicate-member",
+      "baseline": "accepted",
+      "corrected": "refused",
+      "baselineLogSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319",
+      "correctedLogSha256": "2f8ab06f59d693d83666d8e1b6349acb633a4416842e2225f135e6f34c97d34a"
+    },
+    {
+      "case": "unlisted-resource",
+      "baseline": "accepted",
+      "corrected": "refused",
+      "baselineLogSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319",
+      "correctedLogSha256": "0d3ce2633fa1c7e22913bb48e49468f898ca44c542bc462003cf22a25fca0496"
+    },
+    {
+      "case": "linked-member",
+      "baseline": "accepted",
+      "corrected": "refused",
+      "baselineLogSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319",
+      "correctedLogSha256": "c1de418393562b2869a6eaa63854b54d741888f833bc67e4988a64055d5e8d0f"
+    },
+    {
+      "case": "wrong-export",
+      "baseline": "accepted",
+      "corrected": "refused",
+      "baselineLogSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319",
+      "correctedLogSha256": "9048aecc4853858c2bf14ba5c47827d6a36ca5faf387047c712cc34d10a5d107"
+    }
+  ],
+  "sharedPrefixInspection": {
+    "suiteRevision": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+    "controls": [
+      {
+        "case": "originalArchiveInstall",
+        "state": "verified",
+        "files": 59
+      },
+      {
+        "case": "currentStagedLayout",
+        "state": "verified",
+        "files": 85
+      },
+      {
+        "case": "omitted-entry",
+        "state": "refused",
+        "reason": "complete asset manifest differs from actual payload bytes"
+      },
+      {
+        "case": "duplicate-member",
+        "state": "refused",
+        "reason": "asset paths/hashes are ambiguous"
+      },
+      {
+        "case": "unlisted-resource",
+        "state": "refused",
+        "reason": "complete asset manifest differs from actual payload bytes"
+      },
+      {
+        "case": "linked-member",
+        "state": "refused",
+        "reason": "generic payload cannot use symlink aliases"
+      }
+    ],
+    "logSha256": "3b1b0fc3877af3b9ba562d55ee46494b156036093a2ed6a94d47a1d28071c3b6"
+  },
+  "remaining": "Exact candidate archive and installed consumer profiles, candidate validation turn and separate promotion authorization."
+}
