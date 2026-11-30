@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceRevision": "2bbb5d1a94ac2b6214593c074115c86fb9ee16ab",
+  "sourceSha256": {
+    "devtools/rdkit_adapter/preparation.py": "4de3bcdeed0d32dee093f1ef6ddebfe9737dfb8a338008e7fc17d745f869eff5",
+    "devtools/rdkit_adapter/import_controls.py": "c13cfa87fd764effe1f331e38ef53e65877680019862559d9d48d213ba5196e7",
+    "devtools/receive-molecular-import.mjs": "d454dbf18a1f1f2fcbf7c66fc5d1d35371a3a6cfc6b9999591187ab8226b2f65",
+    "devtools/tests/test_molecular_import.py": "3be82281794328165c569f653cd631b6edb17c52ed48a3ef623ef6a4f3b7a8e4"
+  },
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/57",
+  "scope": "Native MOL/SDF bond stereo intake and browser/Qt retention of the accepted molecular view. The complete supported matrix receives positive scientific readback.",
+  "rdkit": "2026.09.2",
+  "manifestSha256": "4200656d0dc67493d81d44d05eaaf3f8a9442b5b9b813c0059464a483e90e3be",
+  "controlsSha256": "bc9231ee252d817ad968e988e3d08a9cf120740088e009bd79669942ab1bef6c",
+  "nativeProvider": {
+    "selector": "devtools/tests/test_molecular_import.py",
+    "passed": 53
+  },
+  "baseline": [
+    {
+      "case": "mol-v2000-orphan-wedge",
+      "originalFormat": "mol",
+      "state": "accepted",
+      "ownerSmiles": "CCO",
+      "depictionBondStyles": [
+        "single",
+        "single"
+      ]
+    },
+    {
+      "case": "sdf-v3000-orphan-dash",
+      "originalFormat": "sdf",
+      "state": "accepted",
+      "ownerSmiles": "CCO.F[C@](Cl)(Br)I",
+      "depictionBondStyles": [
+        "single",
+        "single",
+        "hashed-wedge",
+        "single",
+        "single",
+        "single"
+      ]
+    },
+    {
+      "case": "mol-v2000-orphan-cross",
+      "originalFormat": "mol",
+      "state": "accepted",
+      "ownerSmiles": "C=CC",
+      "depictionBondStyles": [
+        "single",
+        "double"
+      ]
+    },
+    {
+      "case": "sdf-v3000-orphan-cross",
+      "originalFormat": "sdf",
+      "state": "accepted",
+      "ownerSmiles": "C=CC",
+      "depictionBondStyles": [
+        "single",
+        "double"
+      ]
+    }
+  ],
+  "inputFiles": [
+    {
+      "case": "mol-v2000-orphan-wedge",
+      "format": "mol",
+      "filename": "mol-v2000-orphan-wedge.mol",
+      "sha256": "8a413b25ef0e2abee5970f29711d1c968f3b8e02c8f78ccfc17d20d41908bc08"
+    },
+    {
+      "case": "sdf-v3000-orphan-dash",
+      "format": "sdf",
+      "filename": "sdf-v3000-orphan-dash.sdf",
+      "sha256": "c455e81f8337d1d1542e7de4bdca84cbb6087aafa592055d702c94ce937149dc"
+    },
+    {
+      "case": "mol-v2000-orphan-cross",
+      "format": "mol",
+      "filename": "mol-v2000-orphan-cross.mol",
+      "sha256": "73a11ed73b3536569f200a8b25df07c17ecaf1dd7acc7f523f8185cedcf42543"
+    },
+    {
+      "case": "sdf-v3000-orphan-cross",
+      "format": "sdf",
+      "filename": "sdf-v3000-orphan-cross.sdf",
+      "sha256": "1b3aced87730fddd6dd1a2f7b85bcefe3f09769b5297870027260eda4231f530"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "chromium",
+      "browser": "158.0.8127.36",
+      "focusedChecks": 16,
+      "fullChecks": 123,
+      "nativeDrawingsReceived": 36,
+      "focusedReceiptSha256": "aee6d5fc144b65cd88f5ae9d2c3693722185fefa790700296cdbc8af6beccc3d",
+      "fullReceiptSha256": "e3c9d8fcf71480223f5eef557c83bbe35a0a0a3ee9c26e1e5ddebff20d5dc52f",
+      "refusalScreenshotsSha256": {
+        "mol-v2000-orphan-wedge": "f5f0144c667f34a84419b88e73899e2da30ba9543215789ca528f4940cd51556",
+        "sdf-v3000-orphan-dash": "af39643f50543759bbba2891fc268cfd5ba96e52fd01796a1a48e2c0bdff1599",
+        "mol-v2000-orphan-cross": "dc38a2a4468d0965b1244f2713351af4eb6f3ec814e94eaf065cbdba4b5a5d56",
+        "sdf-v3000-orphan-cross": "26dbcdebeacf89873a9cd92ff09e1a07a4f91848622500adf95b2d7165da7b26"
+      },
+      "savedViewSha256": "8dbc0e3a55dac11124de2b8445c715f002c79665d4bb6fbfb9a07f058278bdd5",
+      "completeFigureSha256": "2ed2e24219b08374820c1a5e88a12fab070e873593cf1276cd4ef38d0e4a754b"
+    },
+    {
+      "host": "qt",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "focusedChecks": 21,
+      "fullChecks": 128,
+      "nativeDrawingsReceived": 36,
+      "focusedReceiptSha256": "c14eeaf133efded3e19d181cae33e95333c45d0fbde431e477f79be4c4041586",
+      "fullReceiptSha256": "9071a6cbd55d30a5cf4a074fdc028eed43a4b4180e42d5a303f534a4b5fbf718",
+      "refusalScreenshotsSha256": {
+        "mol-v2000-orphan-wedge": "738e1e62cc689b96ac4d94745d65abcb0cca0629e38280cf123c4139e764c18d",
+        "sdf-v3000-orphan-dash": "24c3d4d31ad65dd7283296a15f14228202ff0fbc381fbf465001cd02bb5bcb64",
+        "mol-v2000-orphan-cross": "96b320720b084b6b0c4c52f74387a8a0ef4d1eeab6b434525adc02686c35ad6d",
+        "sdf-v3000-orphan-cross": "19ae48b197486f43c1ee16a1bb828694df0fefbec9ec6071bf6160b6c331dfd6"
+      },
+      "savedViewSha256": "8dbc0e3a55dac11124de2b8445c715f002c79665d4bb6fbfb9a07f058278bdd5",
+      "completeFigureSha256": "c7986e86cc1b3d16282bdffff8b4a9219d559f78c49de7429df39216661d9d5f"
+    }
+  ],
+  "resourceLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpus": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128
+  },
+  "exactSavedViewAcrossHosts": true,
+  "relocatedWorker": {
+    "archiveSha256": "885317792364154f730d56231e0841fd44989ed7b331406ebb952f1fde91177b",
+    "checks": [
+      {
+        "case": "mol-v2000-orphan-wedge",
+        "state": "unsupported",
+        "code": "MSS-RDKIT-UNSUPPORTED"
+      },
+      {
+        "case": "sdf-v3000-orphan-dash",
+        "state": "unsupported",
+        "code": "MSS-RDKIT-UNSUPPORTED"
+      },
+      {
+        "case": "mol-v2000-orphan-cross",
+        "state": "unsupported",
+        "code": "MSS-RDKIT-UNSUPPORTED"
+      },
+      {
+        "case": "sdf-v3000-orphan-cross",
+        "state": "unsupported",
+        "code": "MSS-RDKIT-UNSUPPORTED"
+      },
+      {
+        "case": "mol-v2000-tetra",
+        "state": "accepted"
+      },
+      {
+        "case": "mol-v3000-unknown-alkene",
+        "state": "accepted"
+      }
+    ]
+  }
+}

@@ -145,12 +145,18 @@ def _assigned_tetrahedral_stereo(molecule, Chem, labeler):
 
 
 def _unknown_stereo(molecule, Chem):
-    declared_double = _unknown_double_bonds(molecule, Chem)
+    # The native reader can clear directions while assigning stereo.
+    declared = Chem.Mol(molecule)
+    Chem.ReapplyMolBlockWedging(declared)
+    declared_double = _unknown_double_bonds(molecule, Chem) | _unknown_double_bonds(declared, Chem)
     potential_double, potential_tetrahedral = set(), set()
+    assigned_tetrahedral = set()
     for stereo in Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True):
         if stereo.type not in (Chem.StereoType.Atom_Tetrahedral, Chem.StereoType.Bond_Double):
             raise UnsupportedFeatureError(reason="the supplied stereochemical class")
         if stereo.specified == Chem.StereoSpecified.Specified:
+            if stereo.type == Chem.StereoType.Atom_Tetrahedral:
+                assigned_tetrahedral.add(stereo.centeredOn)
             continue
         if stereo.specified != Chem.StereoSpecified.Unknown:
             raise UnsupportedFeatureError(reason="stereochemistry without a supported declaration")
@@ -163,13 +169,21 @@ def _unknown_stereo(molecule, Chem):
             reason="an unknown declaration outside explicit double stereo"
         )
 
-    # The MOL reader clears drawing directions after assigning stereo. Restore
-    # its explicit markers on an owned copy using RDKit's public reader API.
-    declared = Chem.Mol(molecule)
-    Chem.ReapplyMolBlockWedging(declared)
     single = {}
     for bond in declared.GetBonds():
-        if bond.GetBondDir() != Chem.BondDir.UNKNOWN:
+        direction = bond.GetBondDir()
+        if direction in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH) and (
+            bond.GetBondType() != Chem.BondType.SINGLE
+            or bond.GetBeginAtomIdx() not in assigned_tetrahedral
+        ):
+            raise UnsupportedFeatureError(
+                reason="a wedged bond without an assigned tetrahedral center at its origin"
+            )
+        if direction == Chem.BondDir.EITHERDOUBLE and bond.GetBondType() != Chem.BondType.DOUBLE:
+            raise UnsupportedFeatureError(
+                reason="an unknown double stereo marker on another bond type"
+            )
+        if direction != Chem.BondDir.UNKNOWN:
             continue
         endpoints = {bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()}
         centers = endpoints & potential_tetrahedral

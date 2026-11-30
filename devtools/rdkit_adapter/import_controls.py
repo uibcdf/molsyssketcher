@@ -163,6 +163,42 @@ def generate():
     return controls
 
 
+def bond_stereo_refusals():
+    """Mark known writer output to exercise conflicting input declarations."""
+    controls = []
+    for case_id, format_name, smiles, index, v3000, marker in (
+        ("mol-v2000-orphan-wedge", "mol", "CCO", 0, False, 1),
+        ("sdf-v3000-orphan-dash", "sdf", "CCO.F[C@](Cl)(Br)I", 0, True, 3),
+        ("mol-v2000-orphan-cross", "mol", "CC=C", 1, False, 3),
+        ("sdf-v3000-orphan-cross", "sdf", "CC=C", 1, True, 2),
+    ):
+        molecule = Chem.MolFromSmiles(smiles)
+        rdDepictor.Compute2DCoords(molecule)
+        lines = Chem.MolToMolBlock(molecule, forceV3000=v3000).splitlines()
+        if v3000:
+            row = lines.index("M  V30 BEGIN BOND") + 1 + index
+            assert lines[row].startswith(f"M  V30 {index + 1} ") and "CFG=" not in lines[row]
+            lines[row] += f" CFG={marker}"
+        else:
+            row = 4 + molecule.GetNumAtoms() + index
+            assert lines[row][9:12].strip() in ("", "0")
+            lines[row] = lines[row][:9] + f"{marker:3d}" + lines[row][12:]
+        data = "\n".join(lines) + "\n"
+        if format_name == "sdf":
+            data += ">  <label>\nMarked bond control\n\n$$$$\n"
+        controls.append(
+            {
+                "id": case_id,
+                "input": {
+                    "format": format_name,
+                    "data": data,
+                    "fileName": f"{case_id}.{format_name}",
+                },
+            }
+        )
+    return controls
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -174,6 +210,7 @@ if __name__ == "__main__":
     if arguments.stereo_interface:
         from devtools.molsysmt_adapter.stereo_interface import make_stereo_interface
 
+        payload["bondStereoRefusals"] = bond_stereo_refusals()
         payload["stereoInterface"] = make_stereo_interface(payload["controls"])
         payload["tetrahedralInterface"] = make_stereo_interface(
             payload["controls"], "mol-v3000-shared-wavy-centers"

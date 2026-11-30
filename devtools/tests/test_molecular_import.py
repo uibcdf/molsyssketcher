@@ -17,7 +17,7 @@ from devtools.rdkit_adapter._private.smonitor import (
     MalformedInputError,
     UnsupportedFeatureError,
 )
-from devtools.rdkit_adapter.import_controls import CASES, generate
+from devtools.rdkit_adapter.import_controls import CASES, bond_stereo_refusals, generate
 
 
 @pytest.fixture(scope="module")
@@ -228,6 +228,23 @@ def test_refuses_lost_smiles_stereo_declarations(controls, data):
     request = controls["smiles-triple"]["request"]
     with pytest.raises(UnsupportedFeatureError):
         prepare_source({**request, "original": {**request["original"], "data": data}})
+
+
+@pytest.mark.parametrize("case", bond_stereo_refusals(), ids=lambda case: case["id"])
+def test_refuses_stereo_bond_markers_without_a_native_assignment(controls, case):
+    request = controls["mol-v2000-tetra"]["request"]
+    raw = case["input"]
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_source(
+            {
+                **request,
+                "original": {
+                    **request["original"],
+                    "format": raw["format"],
+                    "data": raw["data"],
+                },
+            }
+        )
 
 
 def test_host_stereo_setting_cannot_hide_an_explicit_unsupported_center(controls):

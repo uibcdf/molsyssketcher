@@ -419,6 +419,26 @@ view, selection and camera available. The next Save and Open restore
 the original accepted view and its figure retains the exact assignment.
 [SMILES stereo intake receipt](evidence/smiles_stereo_intake_20261130.json)
 
+#### Explicit MOL and SDF bond stereo
+
+RDKit restores the bond marks read from a MOL block on an owned copy.
+The adapter checks a solid or hashed wedge against an assigned
+tetrahedral center at the source bond origin. Every restored crossed
+double-bond mark must match an exact double bond that RDKit recognizes as
+having unknown stereochemistry. The check uses the same bond axis as
+preparation and its native MOL readback.
+[RDKit MOL block wedging](https://www.rdkit.org/docs/source/rdkit.Chem.rdmolops.html#rdkit.Chem.rdmolops.ReapplyMolBlockWedging)
+
+The file controls use V2000 MOL and V3000 SDF. They exercise a wedge in
+ethanol, a dashed wedge in an ethanol component beside a valid tetrahedral
+fragment, and crossed terminal alkenes in both encodings. The controls
+used to produce ordinary bonds at those source marks. Both hosts now
+show the unsupported-chemistry message, retain the accepted isotope
+view after all four refusals, reopen its snapshot and export its figure
+with the same `R` assignment. The existing positive crossed, wavy and assigned
+stereo matrix receives its own figures and native readback.
+[MOL and SDF stereo receipt](evidence/mol_sdf_bond_stereo_20261130.json)
+
 ## Support tools and qualification limits
 
 ArgDigest declares the closed call and registered bounded request pipeline.

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -38,11 +39,21 @@ async function receiveFormSource(page, { format, data, fileName }, status) {
 
 async function receiveReviewRefusals({ page, check, output }, send) {
   await page.waitForFunction(() => !!window.molecularImport);
-  const source = await page.evaluate(async () => {
-    const { controls } = await fetch("./controls.json").then((r) => r.json());
-    return controls.find(({ id }) => id === "sdf-isotopic-tetrahedral").request
-      .original;
+  const { source, bondStereoRefusals } = await page.evaluate(async () => {
+    const { controls, bondStereoRefusals = [] } = await fetch(
+      "./controls.json",
+    ).then((r) => r.json());
+    return {
+      source: controls.find(({ id }) => id === "sdf-isotopic-tetrahedral")
+        .request.original,
+      bondStereoRefusals,
+    };
   });
+  for (const { id, input } of bondStereoRefusals) {
+    assert.match(id, /^[a-z0-9][a-z0-9-]{0,63}$/);
+    assert.ok(["mol", "sdf"].includes(input.format));
+    assert.equal(input.fileName, `${id}.${input.format}`);
+  }
   await receiveFormSource(
     page,
     { ...source, fileName: "isotopic-R.sdf" },
@@ -123,6 +134,10 @@ async function receiveReviewRefusals({ page, check, output }, send) {
       input: { format: "smiles", data: "F/C=C/Cl.C/C" },
       status: "This chemical feature is outside the preparation profile.",
     },
+    ...bondStereoRefusals.map((item) => ({
+      ...item,
+      status: "This chemical feature is outside the preparation profile.",
+    })),
     {
       id: "multiple-sdf-records",
       input: {
@@ -216,9 +231,9 @@ async function receiveReviewRefusals({ page, check, output }, send) {
   for (const file of [download, figure])
     writeFileSync(join(output, file.name), file.text, { flag: "wx" });
   writeFileSync(join(output, "isotopic-R.sdf"), source.data, { flag: "wx" });
-  writeFileSync(join(output, "multiple.sdf"), cases.at(-1).input.data, {
-    flag: "wx",
-  });
+  for (const { input } of cases)
+    if (input.fileName)
+      writeFileSync(join(output, input.fileName), input.data, { flag: "wx" });
 }
 
 async function captureImportDownloads(page, selectors) {

@@ -539,6 +539,15 @@ under P0.6 and I5.4.
 
 ## Visible molecular preparation refusals — 2026-11-30
 
+The strict MOL and SDF route compares RDKit's restored wedges and
+crossed-double marks with the native centers and bonds they declare.
+Both hosts refuse four files whose marks lose their meaning during the
+native read. The accepted isotope view remains available through the
+refusals, Save and Open. The positive legacy and V3000 stereo controls
+still receive their exact assignments and figures. Independent P2.2
+review remains open.
+[MOL and SDF stereo intake](RDKIT_PROVIDER.md#explicit-mol-and-sdf-bond-stereo)
+
 SMILES preparation checks declarations before RDKit's stereo cleanup.
 The live form refuses the unsupported allene, a discarded tetrahedral
 marker and a disconnected directional fragment in Chromium and Qt. In
