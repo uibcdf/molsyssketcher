@@ -256,6 +256,33 @@ The voice tests ran on private virtual desktops with development packages.
 [Integration contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
 [Executed receipt](evidence/host_inspector_announcements_20261129.json)
 
+#### Host callback refresh and disposal
+
+The public inspector selector exercises both views with a host callback that
+refreshes its picker synchronously. Both hosts reproduce a duplicate
+submission in the previous build. The new build submits once, keeps the
+focused control and writes the accepted status. A second control clears
+the selection during the callback. A third disposes the inspector while
+declining the message. In both cases the previous browser status remains
+untouched, including when the callback would otherwise trigger fallback.
+
+Chromium passes 35 inspector checks and Sabueso Qt passes 40. The checks
+include the existing trusted keyboard journey and callback fallback.
+
+With a private AT-SPI session, set `MOLSYSSKETCHER_ATSPI_CHECK=1` and
+`MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG` as above. Add
+`--announcements-only` to the Chromium selector to read native announcement
+events without launching the separate platform-tree queries. This run passes
+40 checks and receives the exact text once for each of five trusted actions,
+all with polite priority. Two combined attempts reach the task ceiling when
+the tree helper is launched after the first event.
+
+The Qt speech rerun stops before painting because the earlier isolated
+Ubuntu Qt prefix has been retired. The Sabueso Qt checks above use the
+development host, and the previous Qt/Orca receipt remains the earlier
+executed speech evidence.
+[Callback lifetime receipt](evidence/inspector_announcement_lifetime_20261130.json)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser

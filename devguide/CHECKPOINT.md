@@ -578,6 +578,15 @@ Chromium delivered the same seven messages after the host callback declined.
 [Host contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
 [Executed receipt](evidence/host_inspector_announcements_20261129.json)
 
+On 2026-11-30, Chromium and Qt reproduced duplicate submission when a host
+announcement callback refreshed the inspector synchronously. The corrected
+build submits once. The same selector also confirms that a callback can
+clear a selection or dispose its inspector without publishing the retired
+browser status. Chromium passes 35 checks and Sabueso Qt passes 40, including
+trusted keyboard input. The supported Qt bridge and independent review
+remain under P5.1.
+[Callback lifetime](TESTS_AND_VALIDATION.md#host-callback-refresh-and-disposal)
+
 ## Orca receiving and accessibility regressions — 2026-11-28
 
 The current build passed 34 Chromium checks with AT-SPI and 37 Sabueso Qt

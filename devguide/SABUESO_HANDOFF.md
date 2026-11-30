@@ -198,6 +198,11 @@ When it returns `false` or throws, the inspector uses the browser's
 `ariaNotify()` or its polite live region. The status text, focus and
 selection remain available in either mode.
 
+The inspector submits each pending status once even if the callback refreshes
+its picker synchronously. If the callback changes the current status or
+disposes the inspector, the inspector drops the pending browser announcement.
+The view's next update handles any new status.
+
 ```js
 const inspectorOptions = {
   announceSelection(message) {

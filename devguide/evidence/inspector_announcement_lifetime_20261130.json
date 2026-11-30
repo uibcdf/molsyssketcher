@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "5f7d0f353bd3c2cdd396ac7f1d401640e1ddda17",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceSha256": {
+    "src/inspectors.ts": "0d3cfa9b8868d980f4911b1b8326aa47cd7dce7db4b61d0d2dbabd98a048c0af",
+    "devtools/receive-inspectors.mjs": "f7e7394297d408f5dfe5003612cf926f361ef7fb5bebc5af597251324c7c5e67",
+    "devtools/receive-inspector-atspi.py": "5e08def779cbb4e679081196feb25e383d81bae5a0cf08ee0ee6a315e955d11e"
+  },
+  "profile": {
+    "archiveSha256": "143b0da1e431d2274b8c3ac411cf6c86462fc86e70317fa913e8fa714bcfbdb0",
+    "stages": {
+      "baseline": {
+        "manifestSha256": "bd16cb569b6ec0b1f12f6971f78083d9d181099dbf3382311c437791dd242f7d",
+        "inspectorsModuleSha256": "f00124456b5359ed150e58d347ac29066c33ea8ee4ea7b800761337d980a1491",
+        "nativeInputSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca"
+      },
+      "fixed": {
+        "manifestSha256": "f7be63bbd48898916bac4173982081bce29e55e1a36ce8a2fe03bfce172b0e40",
+        "inspectorsModuleSha256": "96871505c076b0ec6589a6feb0eb59152e66fd74e3364165d984502749893eec",
+        "nativeInputSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca"
+      }
+    }
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 100,
+    "regularCpuMask": "2,3",
+    "regularCpuQuota": "200%",
+    "nativeCpuMask": "2",
+    "nativeCpuQuota": "100%",
+    "chromiumCpuVisibilityShimSha256": "fe073847b56f4c25602585b260cb50f7c2ef515736ec19139bde08d3c18c985d"
+  },
+  "hostCallbackCases": [
+    "Synchronous picker refresh keeps focus and submits the status once.",
+    "Clearing selection during submission keeps the current browser status without a transient DOM write.",
+    "Disposing the inspector during a declined submission retires its pending browser status."
+  ],
+  "runs": [
+    {
+      "stage": "baseline",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "outcome": "failed",
+      "successfulChecks": 28,
+      "receiptSha256": "861f97a8da5fd13d77fbad644be12a726269c9c36495b03a6f29125d7a01c883",
+      "expectedFailure": "Synchronous picker refresh resubmits the same announcement."
+    },
+    {
+      "stage": "baseline",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "outcome": "failed",
+      "successfulChecks": 31,
+      "receiptSha256": "dec1503e63fb3ee15331bb934bd9e18089db69276ca204cb605e271cd8f4c8b2",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "expectedFailure": "Synchronous picker refresh resubmits the same announcement."
+    },
+    {
+      "stage": "fixed",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "outcome": "passed",
+      "successfulChecks": 35,
+      "receiptSha256": "6ad975da995905232ec8b77a6699457e8ebd4598afd67e67891d1a8c110e09c6"
+    },
+    {
+      "stage": "fixed",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "outcome": "passed",
+      "successfulChecks": 40,
+      "receiptSha256": "c781eb2fe673066245eb1a4af24f5855d3ba8fdfc82e342ee59100d54c8554e3",
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "chromiumNativeEvents": {
+    "mode": "announcements-only",
+    "runtime": "158.0.8127.36",
+    "nativeTreeQuery": false,
+    "checks": 40,
+    "receiptSha256": "f7e040ebc9cfc3b0c1d64b552f8e285deaf37b229522a0916459be4e8130dbbf",
+    "observedEventsSha256": "e5f134e35dfac3bcaf09bf2012cb3e8189ed08511ccedd3956849b3960b38d67",
+    "expectedOncePerTrustedAction": [
+      {
+        "name": "molecular_atom",
+        "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+        "priority": 1
+      },
+      {
+        "name": "molecular_bond",
+        "text": "Selected bond bond:2, double, between 297 and 298",
+        "priority": 1
+      },
+      {
+        "name": "clear_selection",
+        "text": "No selection.",
+        "priority": 1
+      },
+      {
+        "name": "interaction_observation",
+        "text": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+        "priority": 1
+      },
+      {
+        "name": "interaction_role",
+        "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+        "priority": 1
+      }
+    ],
+    "earlierCombinedAttempts": [
+      {
+        "run": "chromium-native-retry",
+        "receiptSha256": "edc5b6f68b09c8e9f96ea0f2db9b3f42ef87637333380e6b2bdd92c86343d939",
+        "exactEventsBeforeFailure": 1,
+        "failure": "Native tree helper could not start within the task ceiling."
+      },
+      {
+        "run": "chromium-native-bounded",
+        "receiptSha256": "edc5b6f68b09c8e9f96ea0f2db9b3f42ef87637333380e6b2bdd92c86343d939",
+        "exactEventsBeforeFailure": 1,
+        "failure": "Native tree helper could not start within the task ceiling."
+      }
+    ]
+  },
+  "qtNativeSpeechAttempt": {
+    "outcome": "Stopped before the browser rendered. The retained Ubuntu Qt prefix no longer contains QtWebEngineProcess.",
+    "measuredUtterances": 0,
+    "logSha256": "868f8813fa19ec3e84e3589fb53dbf3b3878549eab005e5343a1ed6bf47f3e0a"
+  }
+}

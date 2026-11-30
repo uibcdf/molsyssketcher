@@ -8,7 +8,10 @@ import { receiveQtExample } from "./qt-example.mjs";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { desktop: { type: "boolean" } },
+  options: {
+    desktop: { type: "boolean" },
+    "announcements-only": { type: "boolean" },
+  },
 });
 const [mode, site, output, sabueso] = positionals;
 const kind = "open-fragments-example";
@@ -37,6 +40,9 @@ const announcementLog =
   mode === "chromium" &&
   nativeAccessibility &&
   process.env.MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG;
+if (values["announcements-only"] && !announcementLog)
+  throw Error("Announcements-only receiving requires the Chromium AT-SPI log.");
+const nativeTree = nativeAccessibility && !values["announcements-only"];
 const announcements = () =>
   announcementLog
     ? readFileSync(announcementLog, "utf8")
@@ -283,7 +289,7 @@ async function receive({ page, check, receipt }, send) {
       "Selected atom 295",
     ) && (await active(`${molecular} button:first-of-type`)),
   );
-  if (nativeAccessibility) {
+  if (nativeTree) {
     receipt.atspi = nativeInspection(
       "Molecular inspector",
       await status(molecular),
@@ -390,7 +396,7 @@ async function receive({ page, check, receipt }, send) {
     "observation_retains_browser_status_role",
     observationStatus.role.value === "status",
   );
-  if (nativeAccessibility) {
+  if (nativeTree) {
     receipt.interactionAtspi = nativeInspection(
       "Interaction inspector",
       observation,
@@ -446,7 +452,7 @@ async function receive({ page, check, receipt }, send) {
     }),
   );
   await checkAnnouncement("interaction_role", beforeRole, interaction);
-  if (nativeAccessibility) {
+  if (nativeTree) {
     await ax(`${interaction} [role=status]`);
     receipt.interactionRoleAtspi = nativeInspection(
       "Interaction inspector",
@@ -676,6 +682,97 @@ async function receive({ page, check, receipt }, send) {
         } finally {
           inspector.dispose();
           mount.remove();
+        }
+      }
+      return true;
+    }),
+  );
+  check(
+    "host_announcement_reentry_preserves_current_status_and_lifetime",
+    await page.evaluate(async () => {
+      const { createMolecularInspector, createInteractionInspector } =
+        await import("./assets/share/molsyssketcher/dist/index.js");
+      for (const [view, createInspector] of [
+        [openFragments.molecular, createMolecularInspector],
+        [openFragments.interaction, createInteractionInspector],
+      ]) {
+        const { generation } = view.state.accepted.scene;
+        view.setSelection(null, generation);
+        await Promise.resolve();
+        const mount = document.createElement("div");
+        document.body.append(mount);
+        const messages = [];
+        let submission = "refresh";
+        const inspector = createInspector(mount, view, {
+          announceSelection(message) {
+            messages.push(message);
+            const action = submission;
+            submission = "accept";
+            if (action === "refresh") {
+              mount.querySelector("select").dispatchEvent(new Event("change"));
+            } else if (action === "clear") {
+              view.setSelection(null, generation);
+              return false;
+            } else if (action === "dispose") {
+              inspector.dispose();
+              return false;
+            }
+            return true;
+          },
+        });
+        const status = mount.querySelector("[role=status]");
+        const mutations = [];
+        const observer = new MutationObserver((records) => {
+          mutations.push(...records);
+        });
+        observer.observe(status.firstChild, { characterData: true });
+        try {
+          const [select, clear] = mount.querySelectorAll("button");
+          select.focus();
+          select.click();
+          await Promise.resolve();
+          if (
+            messages.length !== 1 ||
+            !messages[0].startsWith("Selected ") ||
+            status.textContent !== messages[0] ||
+            document.activeElement !== select
+          )
+            throw Error("The synchronous refresh must submit once.");
+          clear.click();
+          await Promise.resolve();
+          await Promise.resolve();
+          messages.length = 0;
+          mutations.length = 0;
+          submission = "clear";
+          select.click();
+          await Promise.resolve();
+          await Promise.resolve();
+          if (
+            messages.length !== 1 ||
+            !messages[0].startsWith("Selected ") ||
+            view.state.selection ||
+            status.textContent !== "No selection." ||
+            mutations.length
+          )
+            throw Error("A replaced selection must leave the current status.");
+          messages.length = 0;
+          submission = "dispose";
+          select.click();
+          await Promise.resolve();
+          await Promise.resolve();
+          if (
+            messages.length !== 1 ||
+            status.isConnected ||
+            status.textContent !== "No selection." ||
+            mutations.length
+          )
+            throw Error("Disposal must retire the pending browser status.");
+        } finally {
+          observer.disconnect();
+          inspector.dispose();
+          mount.remove();
+          view.setSelection(null, generation);
+          await Promise.resolve();
         }
       }
       return true;

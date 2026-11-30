@@ -52,6 +52,10 @@ interface InspectorSource {
   subscribe(listener: () => void): () => void;
 }
 
+function selectionStatus({ selection }: Inspection): string {
+  return selection ? `Selected ${selection.detail}` : "No selection.";
+}
+
 function mountInspector(
   container: HTMLElement,
   title: string,
@@ -116,6 +120,7 @@ function mountInspector(
 
   let generation: number | null | undefined;
   let selectionKey: string | null | undefined;
+  let submittingSelection = false;
   let query = "";
   let groups: readonly TargetGroup[] = [];
   const indexedText = new Map<string, string>();
@@ -191,26 +196,28 @@ function mountInspector(
           ? "No targets match this search."
           : "No inspectable targets."),
     );
-    const message = current.selection
-      ? `Selected ${current.selection.detail}`
-      : "No selection.";
-    if (message !== statusText.data) {
-      const previous = statusText.data;
-      let acceptedByHost = false;
-      if (previous && options.announceSelection) {
-        try {
-          acceptedByHost = options.announceSelection(message) === true;
-        } catch {
-          // A failed host submission leaves browser announcements available.
-        }
+    const message = selectionStatus(current);
+    const previous = statusText.data;
+    if (message === previous || submittingSelection) return;
+    let acceptedByHost = false;
+    if (previous && options.announceSelection) {
+      submittingSelection = true;
+      try {
+        acceptedByHost = options.announceSelection(message) === true;
+      } catch {
+        // A failed host submission leaves browser announcements available.
+      } finally {
+        submittingSelection = false;
       }
-      if (acceptedByHost || directStatus)
-        status.setAttribute("aria-live", "off");
-      else status.removeAttribute("aria-live");
-      statusText.data = message;
-      if (directStatus && previous && !acceptedByHost)
-        notify.call(status, message);
+      // Re-read after host code that may have changed or retired this status.
+      if (unsubscribe === null || selectionStatus(source.read()) !== message)
+        return;
     }
+    if (acceptedByHost || directStatus) status.setAttribute("aria-live", "off");
+    else status.removeAttribute("aria-live");
+    statusText.data = message;
+    if (directStatus && previous && !acceptedByHost)
+      notify.call(status, message);
   }
 
   function currentGeneration(): number | null {
