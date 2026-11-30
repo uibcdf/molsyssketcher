@@ -1570,6 +1570,54 @@ The rendering work responsible for the remaining delay and the actual
 connected-display result are open.
 [Executed comparison](evidence/pointer_event_timing_20261130.json)
 
+#### Direct selection on a retained SVG scene
+
+The standard pointer receiver replaces the document before each trial.
+With `--retain-pointer-scene`, it mounts the accepted SVG once per launch
+and clears selection through the public view before subsequent clicks. The
+probe checks that the SVG root and accepted generation persist, then sends
+the same trusted click and checks the same selected target and pixel change.
+This measures repeated exploration of an already open view.
+
+```bash
+node devtools/receive-frame-latency.mjs chromium SITE OUTPUT \
+  --scenario molecular --operations pointer-select --samples 8 \
+  --timing-breakdown --retain-pointer-scene
+```
+
+For 1BRS use `--scenario interaction` and the staged eight-observation
+column. For Sabueso Qt use `qt SITE OUTPUT SABUESO`. Omit
+`--retain-pointer-scene` for the replacement control, using the same site
+and a new output directory.
+
+Two eight-click launches per condition receive 128 captures in total.
+All clicks select the exact BTS atom or first 1BRS donor. Both modes
+produce the same selected 1BRS crop within each host. The selected BTS
+crop also matches in Chromium. Qt produces distinct selected BTS crops
+between conditions while resolving the same atom and changing the pixels
+in every trial. The retained scene keeps its normal hover and focus state.
+
+| Host and target | Median capture, replaced / retained | Median next paint, replaced / retained |
+| --- | ---: | ---: |
+| Chromium BTS | 193.67 / 13.44 ms | 376 / 168 ms |
+| Sabueso Qt BTS | 63.64 / 24.09 ms | 72 / 32 ms |
+| Chromium dense 1BRS | 14.86 / 14.36 ms | 864 / 824 ms |
+| Sabueso Qt dense 1BRS | 33.95 / 32.49 ms | 40 / 40 ms |
+
+The first-frame capture and Event Timing describe different endpoints.
+Repeated BTS selection benefits from the retained scene in both hosts.
+The large Chromium dense 1BRS Event Timing interval persists on the same
+SVG. The original proposed budgets remain tied to their original trial.
+
+A separate dense 1BRS control disables screencast. It waits two animation
+callbacks before clicking and queries Event Timing 950 ms after the next
+animation callback. Across 32 trusted clicks, only four matching entries
+are available at readback. Those four report 1,112–1,288 ms, including a
+click on the retained scene. The 28 unreported entries leave the next-paint
+distribution unresolved without capture. Connected-display receiving still
+needs separate measurements of the two endpoints.
+[Retained-scene receipt](evidence/retained_pointer_scenes_20261130.json)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with

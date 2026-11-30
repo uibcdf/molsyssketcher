@@ -27,6 +27,7 @@ const bounds = (element) => {
 let active = [];
 let currentScenario;
 let armed;
+let retainedPointerRoot;
 let clickObserver;
 const clickTimings = new Map();
 
@@ -188,7 +189,14 @@ window.frameLatency = {
       ? { status: "recorded", ...timing }
       : { status: "unreported" };
   },
-  async arm({ scenario, operation, sequence, freshLayout, timingBreakdown }) {
+  async arm({
+    scenario,
+    operation,
+    sequence,
+    freshLayout,
+    timingBreakdown,
+    retainPointerScene,
+  }) {
     armed = undefined;
     this.completion = null;
     if (
@@ -206,8 +214,25 @@ window.frameLatency = {
       for (const { view } of active) view.dispose();
       active = mountScenario(scenario);
       currentScenario = scenario;
+      retainedPointerRoot = undefined;
     }
-    await Promise.all(active.map((entry) => replace(entry, "initial")));
+    if (retainPointerScene && retainedPointerRoot) {
+      const { accepted } = active[0].view.state;
+      active[0].view.setSelection(null, accepted.scene.generation);
+    } else {
+      await Promise.all(active.map((entry) => replace(entry, "initial")));
+    }
+    let pointerSceneGeneration;
+    if (retainPointerScene) {
+      const { kind, view } = active[0];
+      const root = mounts[kind].querySelector(":scope > svg");
+      retainedPointerRoot ??= root;
+      if (!root || root !== retainedPointerRoot || view.state.selection)
+        throw Error("Expected the original SVG with cleared selection");
+      pointerSceneGeneration = view.state.accepted.scene.generation;
+    } else {
+      retainedPointerRoot = undefined;
+    }
     const ready = [
       25,
       30 + (sequence % 7) * 29,
@@ -232,6 +257,7 @@ window.frameLatency = {
       views: active.map(({ kind }) => bounds(mounts[kind])),
       viewport: { width: innerWidth, height: innerHeight },
       colors: { ready, complete: completeColor },
+      ...(retainPointerScene && { pointerSceneGeneration }),
     };
   },
   inspectDenseReplacement() {

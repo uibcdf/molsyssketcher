@@ -241,6 +241,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
     measured,
     denseProfile,
     freshLayout,
+    retainPointerScene,
     timingBreakdown,
   } = plan;
   const interactionProfile = await page.evaluate(
@@ -283,6 +284,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
         const hover = operation === "hover";
         const samples = [];
         let viewport;
+        let pointerSceneGeneration;
         for (let sample = 0; sample < measured + warmups; sample++) {
           if (direct)
             await send("Input.dispatchMouseEvent", {
@@ -295,10 +297,20 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             scenario,
             operation,
             freshLayout,
+            ...(retainPointerScene && { retainPointerScene }),
             timingBreakdown,
             sequence: sequence++,
           });
           const { x, y, colors, target } = arm;
+          if (retainPointerScene) {
+            assert.ok(
+              Number.isSafeInteger(arm.pointerSceneGeneration) &&
+                arm.pointerSceneGeneration >= 1,
+              "The staged example must support retained pointer scenes",
+            );
+            pointerSceneGeneration ??= arm.pointerSceneGeneration;
+            assert.equal(arm.pointerSceneGeneration, pointerSceneGeneration);
+          }
           const move = () =>
             send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
           let { readyMs } = arm;
@@ -400,7 +412,13 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
         console.log(
           `Received ${measured} trusted ${scenario}/${operation} frames.`,
         );
-        workloads.push({ scenario, operation, viewport, samples });
+        workloads.push({
+          scenario,
+          operation,
+          viewport,
+          ...(retainPointerScene && { pointerSceneGeneration }),
+          samples,
+        });
       }
     }
     check(
@@ -420,6 +438,7 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
           layoutLifetime: freshLayout
             ? "fresh-view-per-trial"
             : "retained-view",
+          ...(retainPointerScene && { pointerSceneLifetime: "retained" }),
           ...(denseProfile && { denseProfile }),
           ...(profileClicks && { samplingIntervalUs }),
           ...(timingBreakdown && { timingBreakdown: true }),
@@ -517,6 +536,7 @@ const { positionals, values } = parseArgs({
     samples: { type: "string" },
     "dense-profile": { type: "string" },
     "fresh-layout": { type: "boolean" },
+    "retain-pointer-scene": { type: "boolean" },
     "native-interface": { type: "string" },
     "classified-ligand": { type: "string" },
     "aromatic-ligand": { type: "string" },
@@ -621,6 +641,15 @@ assert.ok(
   !values.lifecycle || (only && !values.operations && !values.samples),
   "Lifecycle receiving requires exactly one scenario",
 );
+const retainPointerScene = values["retain-pointer-scene"];
+assert.ok(
+  !retainPointerScene ||
+    (["chromium", "qt"].includes(mode) &&
+      values.operations === "pointer-select" &&
+      !values["fresh-layout"] &&
+      !values.lifecycle),
+  "Retaining the SVG scene requires pointer selection without fresh layout",
+);
 const lifecycleUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const freshLayout = values["fresh-layout"] || denseProfile === "cpu";
 const plan = {
@@ -634,6 +663,7 @@ const plan = {
   measured,
   denseProfile,
   freshLayout,
+  retainPointerScene,
   timingBreakdown: values["timing-breakdown"],
 };
 const receive = (transport) =>
@@ -702,6 +732,6 @@ if (mode === "stage" && site) {
   });
 } else {
   throw Error(
-    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
+    "Usage: receive-frame-latency.mjs stage SITE [--native-interface FILE | --classified-ligand FILE | --aromatic-ligand FILE | --ionic-reference FILE] [--interface-layout rail|column] | chromium SITE OUTPUT | qt SITE OUTPUT SABUESO [SCENARIO], with optional --scenario, --operations, --samples, --dense-profile, --fresh-layout, --retain-pointer-scene, --lifecycle, --lifecycle-cycles, --lifecycle-unit, --desktop or --timing-breakdown",
   );
 }

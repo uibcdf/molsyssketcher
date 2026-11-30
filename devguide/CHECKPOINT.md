@@ -405,6 +405,17 @@ launches. The plain button control reports 24 ms. P0.6, I5.4 and P5.2 retain
 their connected-display and accepted-budget requirements.
 [Pointer Event Timing](TESTS_AND_VALIDATION.md#browser-reported-next-paint-for-trusted-pointer-selection)
 
+The retained-scene pointer receiver mounts the accepted SVG once and clears
+selection between trials. Across 128 matched clicks, BTS median capture
+changes from 193.67 to 13.44 ms in Chromium and from 63.64 to 24.09 ms in
+Qt. Dense 1BRS keeps the exact donor and the same selected crop within each
+host. Its Chromium capture median remains near 14 ms and its Event Timing
+median remains above 800 ms with capture active. The no-capture control
+reports only four matching entries across 32 clicks. The result separates
+selection in an open view from the first click after a replacement,
+preserving the original budget proposal and physical-display requirements.
+[Retained-scene selection](TESTS_AND_VALIDATION.md#direct-selection-on-a-retained-svg-scene)
+
 ## Visible molecular preparation refusals — 2026-11-30
 
 The live import form in Chromium and Sabueso Qt receives malformed SMILES,

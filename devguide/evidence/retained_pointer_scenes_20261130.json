@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "0ecbb66d18811c21cf71f570034c39fad6856755",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Trusted native clicks on BTS atom:0 and the first donor of the native eight-occurrence 1BRS column, with a replaced or retained SVG scene",
+  "staged": {
+    "bts": {
+      "manifestSha256": "7fbf881cf41b7406799b303ab664ef8d05f4716d8d78718ed487cbc4e79aafeb",
+      "previousStageManifestSha256": "bac8a412c5af28247277f08a619fbc5334a08aeb1be4d9aad25ffef8899b57be",
+      "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "indexSha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861",
+      "publicEntrySha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    },
+    "1brs": {
+      "manifestSha256": "16d02f7c4957fdb5dd1c614a0dfb2fe6fac4b1baed1f9ef4fe0a06f8119f16c7",
+      "previousStageManifestSha256": "128254980748e081a074144f20aa4e47db2519dc7c60a0bf4d02608d1bb2fec9",
+      "inputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "indexSha256": "69469666968af4add5778659a48eb5c06ed0adbdc217ff87783c0bcf60a2e861",
+      "publicEntrySha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    }
+  },
+  "sourceSha256": {
+    "devtools/frame-latency/app.mjs": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc",
+    "devtools/receive-frame-latency.mjs": "cb92d1cec890cd31b78981287518200b748c9f3acaa80df8f21b63e8859c5b30",
+    "devtools/browser-example.mjs": "68bc4d7430628cc79c4d464fb6e27ec70abb8e0863e333175b15a143c5f01ed8",
+    "devtools/qt-example.mjs": "4a2c486041c9be2e7253df567b04fe24acbd8dfd579b6f4c576c6abdb22a4566"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpus": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 100,
+    "lpNumThreads": 1
+  },
+  "warmupsPerRun": 1,
+  "runs": [
+    {
+      "run": "chromium-bts-rebuild-a",
+      "host": "chromium",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "0c1df180342f5d4c5c49767982fea6cf1d57f9fe4422535993a663886748f343",
+      "captureSha256": "fc0e93b22781653f1a111beccc2d3429dccff4ecbf5bad0d8148fa10eec33984",
+      "samples": [
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 277.861,
+          "commitToAnimationCallbackMs": 9.6,
+          "captureToReceiverMs": 192.615,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 456
+        },
+        {
+          "inputToCommitMs": 2.3,
+          "inputToCaptureMs": 191.713,
+          "commitToAnimationCallbackMs": 6.6,
+          "captureToReceiverMs": 195.117,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 184.473,
+          "commitToAnimationCallbackMs": 0.6,
+          "captureToReceiverMs": 197.079,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 368
+        },
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 185.429,
+          "commitToAnimationCallbackMs": 0.6,
+          "captureToReceiverMs": 200.031,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 184.989,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 197.284,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 368
+        },
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 195.619,
+          "commitToAnimationCallbackMs": 58,
+          "captureToReceiverMs": 183.354,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 368
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 277.305,
+          "commitToAnimationCallbackMs": 56.6,
+          "captureToReceiverMs": 106.141,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 188.26,
+          "commitToAnimationCallbackMs": 4.3,
+          "captureToReceiverMs": 197.578,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        }
+      ]
+    },
+    {
+      "run": "chromium-bts-retain-a",
+      "host": "chromium",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "0c1df180342f5d4c5c49767982fea6cf1d57f9fe4422535993a663886748f343",
+      "captureSha256": "398ebf152221e8d7dfa0d771edb2548b0a6768a9de8178e3c54b8ec08aceed65",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 18.703,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 157.033,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 8.604,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 169.437,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 17.577,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 83.366,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 88
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 19.418,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 158.387,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 12.521,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 170.755,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 176
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 4.893,
+          "commitToAnimationCallbackMs": 0.6,
+          "captureToReceiverMs": 176.242,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 6.461,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 172.24,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 19.828,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 80.277,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 88
+        }
+      ]
+    },
+    {
+      "run": "qt-bts-retain-a",
+      "host": "qt",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "a3aa7df663c482472a7b8d0c970586b304bf0c40eb9036c2b149e9418587b789",
+      "captureSha256": "3c0d7da0443c76b439083cbe2c67d4bce5c4154ea13b7d84c3e1355d02e246ae",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 24.304,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 52.113,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 2.2,
+          "inputToCaptureMs": 24.528,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 52.294,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 23.801,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 51.331,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 25.711,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 13.167,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 23.409,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 43.199,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 23.674,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 43.452,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 23.074,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 43.996,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 23.331,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 44.362,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        }
+      ]
+    },
+    {
+      "run": "qt-bts-rebuild-a",
+      "host": "qt",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "a3aa7df663c482472a7b8d0c970586b304bf0c40eb9036c2b149e9418587b789",
+      "captureSha256": "340cb25217ae1df23700cf340592159c92470f72e0933d079eddc80f3ae0d1ca",
+      "samples": [
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 70.832,
+          "commitToAnimationCallbackMs": 22.5,
+          "captureToReceiverMs": 50.115,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 2.4,
+          "inputToCaptureMs": 71.468,
+          "commitToAnimationCallbackMs": 22.3,
+          "captureToReceiverMs": 50.321,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 62.888,
+          "commitToAnimationCallbackMs": 20.6,
+          "captureToReceiverMs": 41.626,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 74.153,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 14.543,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 61.429,
+          "commitToAnimationCallbackMs": 22.5,
+          "captureToReceiverMs": 40.88,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 61.36,
+          "commitToAnimationCallbackMs": 22.7,
+          "captureToReceiverMs": 11.995,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 61.344,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 41.801,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 60.767,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 40.647,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 64
+        }
+      ]
+    },
+    {
+      "run": "qt-1brs-rebuild-a",
+      "host": "qt",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "fa6323c948a7130d65f4bb77bfe334a942e09ceba189d572bc187e479d808375",
+      "captureSha256": "cd50865e10991bf069f4e34609bce1d1c4cd88c89701cd0f036847bb3fe37371",
+      "samples": [
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.811,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 53.602,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 34.01,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.818,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1,
+          "inputToCaptureMs": 28.687,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 53.918,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 34.027,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 56.19,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 43.495,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 27.013,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 48
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 34.087,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.567,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 34.083,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.291,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 34.133,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.039,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "run": "qt-1brs-retain-a",
+      "host": "qt",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "fa6323c948a7130d65f4bb77bfe334a942e09ceba189d572bc187e479d808375",
+      "captureSha256": "3c9a637a2ff8c65e8516c89678c4fa312fa5910affe8dbdb575f09631082c6c0",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 31.712,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 54.186,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 32.462,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 52.927,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.423,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 53.126,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.7,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 55.572,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.731,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 67.399,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.02,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 15.249,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 32.335,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 52.622,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.373,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 52.764,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "run": "chromium-1brs-retain-a",
+      "host": "chromium",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "a1fd570ed4ad5b85e8a173f664561d38f707656caf148eaba942703f3972b326",
+      "captureSha256": "4622e303f9b4dd08b08857ae1f4d3c2415c70e32eebc5b960bc765d9cc3275e2",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 13.76,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 800.534,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 800
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 10.139,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 872.644,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 19.987,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 844.147,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 848
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 5.562,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 786.188,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 10.675,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 777.974,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 20.557,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 859.142,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 15.869,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 868.182,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 9.811,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 780.213,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        }
+      ]
+    },
+    {
+      "run": "chromium-1brs-rebuild-a",
+      "host": "chromium",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "a1fd570ed4ad5b85e8a173f664561d38f707656caf148eaba942703f3972b326",
+      "captureSha256": "afde9a092b20f485e2621d294df9208d7c256f14225dc8cda2e9a5bc144ca67c",
+      "samples": [
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 17.305,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 861.054,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 16.913,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 857.253,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 9.523,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 818.162,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 816
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 10.963,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 780.389,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 15.575,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 774.417,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 55.9,
+          "inputToCaptureMs": 65.955,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 810.402,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1,
+          "inputToCaptureMs": 16.669,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 873.966,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 880
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 10.611,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 869.631,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        }
+      ]
+    },
+    {
+      "run": "chromium-bts-retain-b",
+      "host": "chromium",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "0c1df180342f5d4c5c49767982fea6cf1d57f9fe4422535993a663886748f343",
+      "captureSha256": "8e0f621135fc49623471edb286cd1ddf55bd0bd01c89d80f7d398753a26ca83e",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 17.563,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 163.487,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 20.035,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 161.65,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 11.711,
+          "commitToAnimationCallbackMs": 0.6,
+          "captureToReceiverMs": 164.781,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 10.817,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 90.582,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 88
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 14.355,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 160.555,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 5.261,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 89.36,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 88
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 4.833,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 176.758,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 61.073,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 116.39,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 168
+        }
+      ]
+    },
+    {
+      "run": "chromium-bts-rebuild-b",
+      "host": "chromium",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "0c1df180342f5d4c5c49767982fea6cf1d57f9fe4422535993a663886748f343",
+      "captureSha256": "94d20af18044b031bfa9408dfe92055f78509375a15c753430f12d4007327820",
+      "samples": [
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 201.235,
+          "commitToAnimationCallbackMs": 0.6,
+          "captureToReceiverMs": 196.588,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 384
+        },
+        {
+          "inputToCommitMs": 2.2,
+          "inputToCaptureMs": 187.291,
+          "commitToAnimationCallbackMs": 2.2,
+          "captureToReceiverMs": 197.219,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 179.747,
+          "commitToAnimationCallbackMs": 58.6,
+          "captureToReceiverMs": 201.456,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 368
+        },
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 278.499,
+          "commitToAnimationCallbackMs": 57.1,
+          "captureToReceiverMs": 199.593,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 464
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 276.451,
+          "commitToAnimationCallbackMs": 9.1,
+          "captureToReceiverMs": 107.031,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 272.907,
+          "commitToAnimationCallbackMs": 52.4,
+          "captureToReceiverMs": 105.803,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 368
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 186.47,
+          "commitToAnimationCallbackMs": 2.2,
+          "captureToReceiverMs": 202.145,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 376
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 213.123,
+          "commitToAnimationCallbackMs": 11.8,
+          "captureToReceiverMs": 192.63,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 392
+        }
+      ]
+    },
+    {
+      "run": "qt-bts-rebuild-b",
+      "host": "qt",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "a3aa7df663c482472a7b8d0c970586b304bf0c40eb9036c2b149e9418587b789",
+      "captureSha256": "43d6a95693c780c80466be32c41926d24dd1d0c5a75cdbbcd6137c6bb92a5e4a",
+      "samples": [
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 74.081,
+          "commitToAnimationCallbackMs": 22.3,
+          "captureToReceiverMs": 12.556,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 2.1,
+          "inputToCaptureMs": 64.006,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 12.417,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 63.351,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 12.573,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 83.425,
+          "commitToAnimationCallbackMs": 30.9,
+          "captureToReceiverMs": 14.868,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 88
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 70.197,
+          "commitToAnimationCallbackMs": 22.5,
+          "captureToReceiverMs": 50.635,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 63.919,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 12.597,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 63.24,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 42.631,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        },
+        {
+          "inputToCommitMs": 1.9,
+          "inputToCaptureMs": 62.479,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 42.471,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 72
+        }
+      ]
+    },
+    {
+      "run": "qt-bts-retain-b",
+      "host": "qt",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "a3aa7df663c482472a7b8d0c970586b304bf0c40eb9036c2b149e9418587b789",
+      "captureSha256": "abcfd979ba16c5ffc57455a0b95ab021ca2022b2a546d136f9e50f8b3add168f",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 23.457,
+          "commitToAnimationCallbackMs": 0.7,
+          "captureToReceiverMs": 51.786,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 2.3,
+          "inputToCaptureMs": 24.762,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 51.402,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 24.471,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 50.819,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 2,
+          "inputToCaptureMs": 35.111,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 14.38,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 24.104,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 50.096,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 23.613,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 50.728,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 24.075,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 50.554,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.8,
+          "inputToCaptureMs": 24.292,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 50.608,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        }
+      ]
+    },
+    {
+      "run": "qt-1brs-retain-b",
+      "host": "qt",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "fa6323c948a7130d65f4bb77bfe334a942e09ceba189d572bc187e479d808375",
+      "captureSha256": "8e7bc63c44948672c51f687b7aef3ee87cf3a7d2c2c16f908563727c224451f1",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.17,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.03,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 32.526,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 56.135,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.38,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.613,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.28,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 56.04,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 47.628,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 51.637,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 48
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 33.929,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 54.566,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 34.179,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 54.326,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 34.897,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 54.879,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "run": "qt-1brs-rebuild-b",
+      "host": "qt",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "fa6323c948a7130d65f4bb77bfe334a942e09ceba189d572bc187e479d808375",
+      "captureSha256": "7849a390cdca3a7476df70acd10290b03fcbb3f38e4c1cce016d8566b3bda6d5",
+      "samples": [
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 35.537,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 54.693,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 35.63,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.027,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.636,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 54.494,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 31.936,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 53.186,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.885,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 74.227,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.866,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 15.725,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.27,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 52.996,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.354,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 59.236,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "run": "chromium-1brs-rebuild-b",
+      "host": "chromium",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "a1fd570ed4ad5b85e8a173f664561d38f707656caf148eaba942703f3972b326",
+      "captureSha256": "0bc0d1a04e1f078cd77c7aa0ffd3fd01b408812cec55841aea00524ee11c0733",
+      "samples": [
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 12.305,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 874.162,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 10.917,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 863.986,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 10.629,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 847.329,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 14.141,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 964.055,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 968
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 55.447,
+          "commitToAnimationCallbackMs": 49.5,
+          "captureToReceiverMs": 812.063,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 856
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 21.557,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 769.23,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 10.173,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 863.801,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 15.981,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 863.368,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        }
+      ]
+    },
+    {
+      "run": "chromium-1brs-retain-b",
+      "host": "chromium",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "a1fd570ed4ad5b85e8a173f664561d38f707656caf148eaba942703f3972b326",
+      "captureSha256": "3d5aef99a61c5b7f2a56d4daf34f41e8df03114e5feec71a061be0fe06800bde",
+      "sceneGeneration": 1,
+      "samples": [
+        {
+          "inputToCommitMs": 55.6,
+          "inputToCaptureMs": 76.909,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 809.673,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 9.657,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 859.895,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 856
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 14.969,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 773.834,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 19.177,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 770.552,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 10.893,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 775.335,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 21.105,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 857.881,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1,
+          "inputToCaptureMs": 15.017,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 874.951,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 9.559,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 782.859,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 784
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "host": "chromium",
+      "target": "1brs",
+      "scene": "rebuild",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.3,
+        "p95": 55.9
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 14.858,
+        "p95": 65.955
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 864.0,
+        "p95": 968
+      },
+      "pixelPairs": [
+        {
+          "baseline": "5bde77b185b87a01a7414a3a3da5decd44e3d2cb83d36ab8983d4361a45bf534",
+          "selected": "fb230bb7f921b94a989ab991be80441f22e83bc011cb9a318b964fa973744d0c"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "target": "1brs",
+      "scene": "retain",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.2,
+        "p95": 55.6
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 14.364,
+        "p95": 76.909
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 824.0,
+        "p95": 872
+      },
+      "pixelPairs": [
+        {
+          "baseline": "5bde77b185b87a01a7414a3a3da5decd44e3d2cb83d36ab8983d4361a45bf534",
+          "selected": "fb230bb7f921b94a989ab991be80441f22e83bc011cb9a318b964fa973744d0c"
+        },
+        {
+          "baseline": "fe8efe61a688bd4ef8e761e1b4703ddff0f5593f08d13845ac5c1e264ac99b7e",
+          "selected": "fb230bb7f921b94a989ab991be80441f22e83bc011cb9a318b964fa973744d0c"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "target": "bts",
+      "scene": "rebuild",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.8,
+        "p95": 2.3
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 193.666,
+        "p95": 278.499
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 376.0,
+        "p95": 464
+      },
+      "pixelPairs": [
+        {
+          "baseline": "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c",
+          "selected": "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "target": "bts",
+      "scene": "retain",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.4,
+        "p95": 1.8
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 13.438,
+        "p95": 61.073
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 168.0,
+        "p95": 176
+      },
+      "pixelPairs": [
+        {
+          "baseline": "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c",
+          "selected": "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "target": "1brs",
+      "scene": "rebuild",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.5,
+        "p95": 1.7
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 33.947,
+        "p95": 43.495
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 40.0,
+        "p95": 48
+      },
+      "pixelPairs": [
+        {
+          "baseline": "febcd1f5eb02919d1e3d9c1c85d5a43234a2a2660f0c6dda54798cfd12c900d0",
+          "selected": "682b683e3cb64ecca87e27da6bca4b84bcc6d9c65f4f3fa1e060acb7f169d7c0"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "target": "1brs",
+      "scene": "retain",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.5,
+        "p95": 1.7
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 32.494,
+        "p95": 47.628
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 40.0,
+        "p95": 48
+      },
+      "pixelPairs": [
+        {
+          "baseline": "febcd1f5eb02919d1e3d9c1c85d5a43234a2a2660f0c6dda54798cfd12c900d0",
+          "selected": "682b683e3cb64ecca87e27da6bca4b84bcc6d9c65f4f3fa1e060acb7f169d7c0"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "target": "bts",
+      "scene": "rebuild",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.9,
+        "p95": 2.4
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 63.635,
+        "p95": 83.425
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 72.0,
+        "p95": 88
+      },
+      "pixelPairs": [
+        {
+          "baseline": "77ac72d3d56ea9230cea583965825338e517503563c5f6bae92344a32f1947a1",
+          "selected": "3cbd9259832ded18eb651f139c722b16778bab1e5d50a02aae05d284c49f74ef"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "target": "bts",
+      "scene": "retain",
+      "inputToCommitMs": {
+        "samples": 16,
+        "median": 1.8,
+        "p95": 2.3
+      },
+      "inputToCaptureMs": {
+        "samples": 16,
+        "median": 24.09,
+        "p95": 35.111
+      },
+      "inputToNextPaintMs": {
+        "samples": 16,
+        "median": 32.0,
+        "p95": 40
+      },
+      "pixelPairs": [
+        {
+          "baseline": "557930b3983421cdc59983f95deae9bcda6151614491e99d55ff674cbfe05360",
+          "selected": "8441ccf7e018e60e64c6f14145343108dbee208ff59b4a374bd7e305156bbac6"
+        },
+        {
+          "baseline": "de614dc9a8399ee88837f1d32745c943aad653bc50c13275550cadb26659f06f",
+          "selected": "8441ccf7e018e60e64c6f14145343108dbee208ff59b4a374bd7e305156bbac6"
+        },
+        {
+          "baseline": "e0a97aa7f2282c0e1c33329803010fc88fc6671cf04a6cb6a982ed321e29e80a",
+          "selected": "8441ccf7e018e60e64c6f14145343108dbee208ff59b4a374bd7e305156bbac6"
+        }
+      ]
+    }
+  ],
+  "measuredClicks": 128,
+  "chromiumDenseWithoutCapture": {
+    "sourceSha256": "46cd4e00e0057546565da2a5f102db25c45d6bbcae3eaf42ec18d10a994790e7",
+    "waitAfterAnimationMs": 950,
+    "warmupsPerRun": 1,
+    "measuredClicks": 32,
+    "runs": [
+      {
+        "run": "rebuild-a",
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.36",
+          "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "scene": "rebuild",
+        "receiptSha256": "88cefe7adb446f6a42a6f94e38800baf0465ff6d1ce952b5fb25c846345d597a",
+        "measurementSha256": "e0ce37842ea12d711c2d343c1b037b544d151b6112a9c6e256e388339d28f1c7",
+        "nextPaintMs": {
+          "samples": 2,
+          "median": 1116.0,
+          "p95": 1120
+        },
+        "samples": [
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 682.5,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.5,
+            "commitToAnimationCallbackMs": 313.2,
+            "nextPaintStatus": "recorded",
+            "inputToNextPaintMs": 1120
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 1.6,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 689,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 2.3,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 82.3,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 7.5,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 315.2,
+            "nextPaintStatus": "recorded",
+            "inputToNextPaintMs": 1112
+          }
+        ]
+      },
+      {
+        "run": "retain-a",
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.36",
+          "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "scene": "retain",
+        "receiptSha256": "88cefe7adb446f6a42a6f94e38800baf0465ff6d1ce952b5fb25c846345d597a",
+        "measurementSha256": "9d2d76bf85c09aff1e620a0379e51903621b0b9ef125da08a11138d41325b2ca",
+        "nextPaintMs": {
+          "samples": 0
+        },
+        "samples": [
+          {
+            "inputToCommitMs": 1.4,
+            "commitToAnimationCallbackMs": 9.6,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 0.9,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 0.9,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 8.2,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 4.3,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 15.2,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 0.9,
+            "commitToAnimationCallbackMs": 6.2,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 1.7,
+            "nextPaintStatus": "unreported"
+          }
+        ]
+      },
+      {
+        "run": "retain-b",
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.36",
+          "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "scene": "retain",
+        "receiptSha256": "88cefe7adb446f6a42a6f94e38800baf0465ff6d1ce952b5fb25c846345d597a",
+        "measurementSha256": "7e58e7986baf466c9f6ffcdbba140c9503802705b8d909375e3665cc69753182",
+        "nextPaintMs": {
+          "samples": 1,
+          "median": 1200,
+          "p95": 1200
+        },
+        "samples": [
+          {
+            "inputToCommitMs": 1.5,
+            "commitToAnimationCallbackMs": 0.9,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 76.7,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 10.4,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 7.6,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 486.5,
+            "nextPaintStatus": "recorded",
+            "inputToNextPaintMs": 1200
+          },
+          {
+            "inputToCommitMs": 1.1,
+            "commitToAnimationCallbackMs": 80,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 2.2,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 1,
+            "nextPaintStatus": "unreported"
+          }
+        ]
+      },
+      {
+        "run": "rebuild-b",
+        "runtime": {
+          "protocolVersion": "1.3",
+          "product": "Chrome/158.0.8127.36",
+          "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "jsVersion": "15.8.62.31"
+        },
+        "scene": "rebuild",
+        "receiptSha256": "88cefe7adb446f6a42a6f94e38800baf0465ff6d1ce952b5fb25c846345d597a",
+        "measurementSha256": "481e6e1ec87067e1232d89a9a9dd80e9e0757c1b36a59bdc99b9b3586fb801f4",
+        "nextPaintMs": {
+          "samples": 1,
+          "median": 1288,
+          "p95": 1288
+        },
+        "samples": [
+          {
+            "inputToCommitMs": 1.2,
+            "commitToAnimationCallbackMs": 87,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 0.8,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 8.8,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 7.8,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 0.8,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1,
+            "commitToAnimationCallbackMs": 4.8,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 78.2,
+            "commitToAnimationCallbackMs": 1.1,
+            "nextPaintStatus": "unreported"
+          },
+          {
+            "inputToCommitMs": 1.3,
+            "commitToAnimationCallbackMs": 494.5,
+            "nextPaintStatus": "recorded",
+            "inputToNextPaintMs": 1288
+          }
+        ]
+      }
+    ]
+  }
+}
