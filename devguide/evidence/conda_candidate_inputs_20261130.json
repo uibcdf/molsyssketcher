@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "sourceCommit": "b7a5dfcfed42c9fc56e07cd602658699791e32bc",
+  "profile": "Ixtlilton, Linux x86_64",
+  "npm": {
+    "nodeVersion": "24.22.1",
+    "version": "11.19.1",
+    "packageJsonSha256": "dcbb3c4f8669b3cd848a2580cadd25d91f961195e98a8e16dad531f9cf8248fd",
+    "lockfileSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "source": "Clean Git export of package.json and package-lock.json, with a task-owned copy of the retained npm cache.",
+    "command": "npm ci --offline --ignore-scripts --no-audit --fund=false --cache <task-owned npm cache>",
+    "installed": {
+      "playwright": "1.57.0",
+      "playwright-core": "1.57.0",
+      "prettier": "3.6.2",
+      "typescript": "5.9.3"
+    },
+    "platformOptional": {
+      "name": "fsevents",
+      "version": "2.3.2",
+      "platform": "darwin"
+    },
+    "exitCode": 0,
+    "elapsedSeconds": 1.67,
+    "maximumProcessRssKiB": 154912,
+    "bounds": {
+      "logicalCpuCount": 1,
+      "nodeHeapMiB": 256,
+      "timeoutSeconds": 20
+    }
+  },
+  "conda": {
+    "directInputs": [
+      {
+        "archive": "nodejs-24.22.1-h5bd7f29_0.conda",
+        "subdir": "linux-64",
+        "bytes": 18944841,
+        "sha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+        "requestedBy": ["build", "test"]
+      },
+      {
+        "archive": "python-3.14.10-hcd007b5_100_cp314.conda",
+        "subdir": "linux-64",
+        "bytes": 26698311,
+        "sha256": "bb457298c776d0edd30d727d96629e57df63e9a4ba2dd11553019267b61ef5f4",
+        "requestedBy": ["build"]
+      }
+    ],
+    "verification": "Readable archive sizes and SHA-256 values matched the corresponding installed conda-meta records. The shared archive cache was read only.",
+    "historicalBuilder": "The earlier builder work directory is unreadable from this checkout's account. Its four exact producer archives were not found in the readable Miniconda package cache.",
+    "remaining": "Confirm the builder and the bounded offline channel with all transitive build and test inputs before the candidate run."
+  },
+  "scope": "Input preflight under D42. No Conda solve, package build, candidate suite or artifact qualification was performed."
+}

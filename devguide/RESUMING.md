@@ -110,6 +110,12 @@ then-current source SHA and bounded workload to the site operator for a new
 confirmed turn. Use the documented resource limits and run the applicable
 candidate checks sequentially.
 
+An offline install from an exact-source export verifies the pinned npm
+dependencies, and both direct Linux Conda input archives match their installed
+records. Confirm a usable Conda builder and a complete bounded offline channel
+before the candidate run.
+[Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
+
 ```bash
 npm run check
 npm run pack:check

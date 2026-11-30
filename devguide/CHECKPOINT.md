@@ -194,6 +194,11 @@ exact bytes from either prefix. Chromium and Sabueso Qt open the prepared
 two-view workspace from the current relocated development resources.
 [Shared resource receiving](evidence/conda_shared_inventory_receiving_20261130.json)
 
+The deferred Conda candidate has a verified offline npm cache and direct
+Linux Node and Python archives. Confirm the builder and full offline channel
+before the candidate turn.
+[Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
