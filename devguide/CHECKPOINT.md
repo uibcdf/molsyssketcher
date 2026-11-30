@@ -105,6 +105,12 @@ status announcements, including for the independent polite live region.
 Both runs stay below the task ceiling with zero rejections.
 [WebKitGTK status and speech](TESTS_AND_VALIDATION.md#webkitgtk-status-text-and-orca-speech)
 
+Firefox ESR receives both exact inspector statuses after trusted pointer
+selection. The final headless run prestarts the AT-SPI registry and stays
+below the task ceiling. Its native queries reach only the registry root.
+The Xvfb runs hit the task ceiling before selection announcements.
+[Firefox ESR status and AT-SPI](TESTS_AND_VALIDATION.md#firefox-esr-status-text-and-at-spi-limits)
+
 The historical 1BRS drawing and its accessible name now include the
 original query count. Chromium and Qt verify the canvas, inspector and
 complete figure at 2/2/16, 1/2/16, 0/2/16 and filtered snapshot reopen.

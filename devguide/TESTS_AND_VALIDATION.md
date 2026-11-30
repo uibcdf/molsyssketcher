@@ -184,6 +184,26 @@ researcher acceptance remain under P5.1.
 [Executed receipt](evidence/webkit_orca_status_20261130.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+#### Firefox ESR status text and AT-SPI limits
+
+Firefox 153.8.0 ESR receives the exact 1BRS atom status with its covalent
+continuation and the analytical π–π observation status with its eight
+measurements. A fresh headless profile starts on the verified loopback
+page and selects each target with WebDriver BiDi pointer input. The host
+exposes `ariaNotify()` and neither document permissions policy API. Both
+inspectors keep the implicit polite `role="status"` live region.
+
+Three private Xvfb sessions hit the 128-task ceiling before the first
+selection status. One reached the first paint of both views and closed
+before Orca started. Headless trials initially hit the same ceiling in
+the native reader or in the lazily activated AT-SPI registry. The final
+headless run starts the registry first and combines the server, input
+driver and native reader in one controller. Both DOM checks pass at
+126 tasks with zero rejections. The AT-SPI queries visit only the registry
+root and observe neither exact status. Firefox desktop speech remains
+unverified. [Executed receipt](evidence/firefox_inspector_status_20261130.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 #### Native selection announcements
 
 Both HTML inspectors keep a persistent `role="status"` for selection text.

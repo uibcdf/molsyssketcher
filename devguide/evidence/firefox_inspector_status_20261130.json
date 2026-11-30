@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Exact status text after trusted selection, separate AT-SPI tree observations, and attempted desktop speech receiving in Firefox ESR.",
+  "sourceBase": "4ea530adf8a885bfb058810dacd4e4ef90bdefc5",
+  "inspectorSourceSha256": "3e701b84324a3e646cae067c5f9d99da2f6cdfec738ade65e8cce470a9cf35c6",
+  "firefoxESR": {
+    "release": "153.8.0esr",
+    "buildId": "20261117185949",
+    "firefoxBinarySha256": "67c64bc7b03da8869d95aab6d8c651bcca882676f253374f5e12d34b6b392b89"
+  },
+  "releaseVerification": "installed_firefox_esr_20261130.json",
+  "fixturesSha256": "6873a061903ac73779732a4d8abe39d2544b5001608e7e2c0a9d26a5c7b0a5ff",
+  "stagedProductManifestSha256": "d51fdd741edb91256c866857cbec1fa2d427ab4fc20e7e8ce22bafa270f269b1",
+  "headlessProbeManifestSha256": "af2434033881a15faf073becda6e4197290b5ddbfa821b42cdac8582e93e8ccc",
+  "localLimits": {
+    "allowedCpu": "2",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128
+  },
+  "inspectorCapabilities": {
+    "ariaNotify": "function",
+    "featurePolicy": "undefined",
+    "permissionsPolicy": "undefined",
+    "ariaNotifyAllowed": null,
+    "live": null,
+    "implicitStatusLiveRegion": true
+  },
+  "runs": {
+    "trial": {
+      "setup": "Private Xvfb desktop with accessibility enabled before Firefox. The browser prepared the ligand case and exited before the first painted event.",
+      "observedBrowserEvents": [
+        "case"
+      ],
+      "browserEventsSha256": "a7b39603ecf08537d92fcb2e94dc560483133f13a99f9c1db3776fb5121d3e04",
+      "peakTasks": 128,
+      "taskLimitEvents": 2,
+      "exitCode": 1,
+      "logSha256": "6220f878b92922506eb66d39ee7720d7070cd123198444415df7c9b636bf3e01"
+    },
+    "delayed": {
+      "setup": "Private Xvfb desktop with delayed accessibility. The browser painted both views and exited before Orca started.",
+      "observedBrowserEvents": [
+        "case",
+        "painted"
+      ],
+      "browserEventsSha256": "aa3ce03fabfa1e70ebd79746039793cefe94f99ec1d6d9d0f679198d8c4a2729",
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "exitCode": 1,
+      "logSha256": "b5167790fbb4ec56ddcbdb981f3eb14622c5907c3a167d6ef15f89aaf390e479"
+    },
+    "native": {
+      "setup": "Private Xvfb desktop with delayed accessibility and no speech stack. The browser painted both views and timed out at the first control action after reaching the task ceiling.",
+      "observedBrowserEvents": [
+        "case",
+        "painted"
+      ],
+      "browserEventsSha256": "aa3ce03fabfa1e70ebd79746039793cefe94f99ec1d6d9d0f679198d8c4a2729",
+      "peakTasks": 128,
+      "taskLimitEvents": 2,
+      "exitCode": 1,
+      "logSha256": "1319f41873c3e3eea96fa73ee31f471658bed301914ef5dcfb989a352f96c024"
+    },
+    "offscreen": {
+      "setup": "Headless Firefox and a standalone AT-SPI reader. The reader failed to create its GLib D-Bus thread after the molecular DOM selection.",
+      "checks": {
+        "molecular_selection_status_visible": true
+      },
+      "receiptSha256": "568ec868415f8a91cf26b8f450e8e99ff5a6aa8cb65f054c43ad2d8aec463d94",
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "exitCode": 1,
+      "logSha256": "12fc8164ccb6ebd18d1a74909b8c4e6604aa112f49a0f22149215f35fa66a0da"
+    },
+    "headless": {
+      "setup": "Headless Firefox and a synchronous native reader. The lazily started AT-SPI registry failed to create its GLib D-Bus thread. The exit status covers both DOM checks.",
+      "checks": {
+        "molecular_selection_status_visible": true,
+        "interaction_selection_status_visible": true
+      },
+      "receiptSha256": "fa1969d36d0df5d1a5eb371c8c39b9340480c7f1407811b80dc9cd4c2019cf0a",
+      "peakTasks": 128,
+      "taskLimitEvents": 1,
+      "exitCode": 0,
+      "logSha256": "7453c88c913d0535c8d104b29e3ffa61b0bae6209430a076cb870d78473271d8"
+    },
+    "lean": {
+      "setup": "Headless Firefox with a registry started before Firefox. One controller serves verified resources, sends trusted WebDriver BiDi pointer input and reads AT-SPI synchronously. The exit status covers the two DOM checks.",
+      "platformRegistryPrepared": true,
+      "directStartup": true,
+      "checks": {
+        "molecular_selection_status_visible": true,
+        "interaction_selection_status_visible": true
+      },
+      "statuses": [
+        {
+          "panel": "molecular",
+          "status": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+          "nativeText": false,
+          "namedRoles": {},
+          "objectsVisited": 1,
+          "selectionTexts": []
+        },
+        {
+          "panel": "interaction",
+          "status": "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "nativeText": false,
+          "namedRoles": {},
+          "objectsVisited": 1,
+          "selectionTexts": []
+        }
+      ],
+      "receiptSha256": "39448ec5d7b6a3719c06b218129e3930d6ae6022c97dcd04aab907f0dff4e176",
+      "peakTasks": 126,
+      "taskLimitEvents": 0,
+      "exitCode": 0,
+      "logSha256": "1c8cf91e168afe5a59687e6a93b152617211d6202db4e1ac352acd89eefed01c"
+    }
+  },
+  "remaining": [
+    "Firefox ESR desktop speech receiving. The isolated desktop trials ended before selection announcements.",
+    "Native announcement integration in the supported Sabueso Qt host and independent researcher review under P5.1."
+  ]
+}
