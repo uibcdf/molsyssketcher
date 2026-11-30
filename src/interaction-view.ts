@@ -801,11 +801,12 @@ export class InteractionSvgView {
       svg.style.height = `${this.#viewport.height}px`;
     }
     const navigation = new SvgNavigation(svg, scene.bounds);
-    const old = this.#svg,
-      hadFocus = old !== null && old.ownerDocument.activeElement === old;
+    const old = this.#svg;
+    const owner = svg.ownerDocument;
+    const hadFocus = old !== null && owner.activeElement === old;
     this.#navigation?.dispose();
     if (old) this.#wire(old, false);
-    if (old?.parentNode === this.#container) old.replaceWith(svg);
+    if (old?.parentNode === this.#container) old.before(svg);
     else this.#container.append(svg);
     this.#svg = svg;
     this.#atomLayers = atomLayers;
@@ -823,7 +824,17 @@ export class InteractionSvgView {
     this.#wire(svg, true);
     this.#operation = Object.freeze({ status: "accepted", error: null });
     this.#inspectionUpdates.notify();
-    if (hadFocus) svg.focus({ preventScroll: true });
+    // Blur handlers can inspect the new drawing or choose where focus goes.
+    if (old?.parentNode === this.#container) {
+      old.blur();
+      if (old.parentNode === this.#container) old.remove();
+    }
+    if (
+      hadFocus &&
+      this.#accepted === accepted &&
+      owner.activeElement === owner.body
+    )
+      svg.focus({ preventScroll: true });
     return accepted;
   }
   #select(pick: InteractionDiagramPick | null): void {

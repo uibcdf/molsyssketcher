@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "a2e29ee61425d506b892a5ea7c5b89c7e6155a2a",
+  "sourceSha256": {
+    "src/view.ts": "1e8f7669a679ce091c5c83151d5c8c0263fea9b2d35c4c9db1edde78e8ca4d87",
+    "src/interaction-view.ts": "e3443865e512267c96323e709e81625076f5d92379d9848cdea73120e7ae009f",
+    "dist/view.js": "2c36739a758e58356cb580089ca8349debe906fea04ae5fd61ebb7ebe0aea51d",
+    "dist/interaction-view.js": "d0a103eebf1ec22c1edd89c759f014c81c2fc70914cd79f18142948ec1a44a38",
+    "tests/browser/interactions.browser.mjs": "758d2a35ebe6fbfbb4442db5daae6370ecd8a207122d04384466dccb70120884"
+  },
+  "scope": "Native blur during retirement of the previous focused SVG in both public views.",
+  "baseline": {
+    "exitCode": 1,
+    "result": "Chromium raised NotFoundError when the host disposed the molecular view during the retiring SVG blur.",
+    "stagedManifestSha256": "6bf56567a022f55a28c2f41bd33d02202005fe9c894277311625bc245693e8a0",
+    "selectorLogSha256": "25566de5d4d86cb4e75449c34bd0d3806efe923b8d7ee1ae36d9c732fa0709ab"
+  },
+  "chromiumSelectors": {
+    "interaction": {
+      "passed": 4,
+      "logSha256": "0987899d6f3238d1a49c52b8f64cc09fc017e2ec6e327923084d1f91b056c55b"
+    },
+    "molecular": {
+      "passed": 2,
+      "logSha256": "2039f204ecd3a920076517607f6ccfee6bc3f108f097cc9fbda4ce27442cc225"
+    }
+  },
+  "stagedManifestSha256": "7524f113057f46a9b3d91501b686c1291fbfb0602d1c1c57298b0ff7c3964a05",
+  "chromium": {
+    "exitCode": 0,
+    "version": "158.0.8127.36",
+    "checks": 6,
+    "elapsedSeconds": 2.757,
+    "peakMemoryMiB": 226.9,
+    "receiptSha256": "0fe04b5fd5c01de50c3008c162f35089db697e259dc168363506bc0cbbfb5365"
+  },
+  "qt": {
+    "exitCode": 0,
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "checks": 12,
+    "focus": "The Xvfb development session uses CDP document focus emulation and verifies actual SVG focus before invoking replacement.",
+    "elapsedSeconds": 9.275,
+    "peakMemoryMiB": 331.3,
+    "receiptSha256": "9a0e90016423806d26e9485f05807d92f49294c7dacfdf9eb7c63889b40b6e91"
+  },
+  "casesInBothHosts": [
+    {
+      "name": "molecular",
+      "action": "dispose",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "disposed",
+      "lifecycle": "disposed",
+      "accepted": false,
+      "svgCount": 0,
+      "otherFocused": false,
+      "newFocused": false
+    },
+    {
+      "name": "molecular",
+      "action": "move-focus",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "accepted",
+      "lifecycle": "ready",
+      "accepted": true,
+      "svgCount": 1,
+      "otherFocused": true,
+      "newFocused": false
+    },
+    {
+      "name": "molecular",
+      "action": "allow-focus",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "accepted",
+      "lifecycle": "ready",
+      "accepted": true,
+      "svgCount": 1,
+      "otherFocused": false,
+      "newFocused": false
+    },
+    {
+      "name": "interaction",
+      "action": "dispose",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "disposed",
+      "lifecycle": "disposed",
+      "accepted": false,
+      "svgCount": 0,
+      "otherFocused": false,
+      "newFocused": false
+    },
+    {
+      "name": "interaction",
+      "action": "move-focus",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "accepted",
+      "lifecycle": "ready",
+      "accepted": true,
+      "svgCount": 1,
+      "otherFocused": true,
+      "newFocused": false
+    },
+    {
+      "name": "interaction",
+      "action": "allow-focus",
+      "during": {
+        "changedGeneration": true,
+        "newSvgConnected": true
+      },
+      "result": "accepted",
+      "lifecycle": "ready",
+      "accepted": true,
+      "svgCount": 1,
+      "otherFocused": false,
+      "newFocused": true
+    }
+  ],
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 35,
+    "concurrency": 1
+  },
+  "testCorrections": [
+    "The first baseline selector combined both browser files in one process and hit the task ceiling. The isolated selector reproduced NotFoundError.",
+    "The first corrected standalone probe counted the nested fragment SVGs as distinct mounts. Its corrected selector counts only direct SVG children."
+  ]
+}

@@ -387,6 +387,80 @@ test("focus callbacks can retire a replacement or select a target in a new layou
     });
   }));
 
+test("retiring a focused SVG publishes the new state before host blur callbacks", async () =>
+  withPage(async (page) => {
+    const results = await page.evaluate(async () => {
+      const mount = document.querySelector("#a");
+      const control = document.body.appendChild(
+        document.createElement("button"),
+      );
+      control.textContent = "Host focus target";
+      const results = [];
+      try {
+        for (const [name, create, input] of [
+          ["molecular", api.createMolecularSvgView, corpus[0].document],
+          ["interaction", api.createInteractionSvgView, diagrams[0].input],
+        ]) {
+          for (const action of ["dispose", "move-focus"]) {
+            const view = create(mount, {
+              instanceId: `retire-${name}-${action}`,
+            });
+            try {
+              const first = (await view.replace(input)).accepted;
+              const previous = mount.querySelector(":scope > svg");
+              previous.focus();
+              if (document.activeElement !== previous)
+                throw Error("The retiring SVG must have keyboard focus.");
+              let publishedDuringBlur = false;
+              previous.addEventListener(
+                "blur",
+                () => {
+                  const { scene } = view.state.accepted;
+                  publishedDuringBlur =
+                    scene.generation !== first.scene.generation &&
+                    !!mount.querySelector(
+                      `:scope > svg[data-scene-generation="${scene.generation}"]`,
+                    );
+                  if (action === "dispose") view.dispose();
+                  else control.focus();
+                },
+                { once: true },
+              );
+              const result = await view.replace(input);
+              results.push({
+                name,
+                action,
+                publishedDuringBlur,
+                status: result.status,
+                open: view.state.accepted !== null,
+                drawings: mount.querySelectorAll(":scope > svg").length,
+                hostFocused: document.activeElement === control,
+              });
+            } finally {
+              view.dispose();
+            }
+          }
+        }
+      } finally {
+        control.remove();
+      }
+      return results;
+    });
+    assert.equal(results.length, 4);
+    for (const row of results) {
+      const live = row.action === "move-focus";
+      assert.deepEqual(row, {
+        name: row.name,
+        action: row.action,
+        publishedDuringBlur: true,
+        status: live ? "accepted" : "disposed",
+        open: live,
+        drawings: live ? 1 : 0,
+        hostFocused: live,
+      });
+    }
+  }));
+
 test("revisited route geometry keeps fresh native scope, pins, focus and figure metadata", async () =>
   withPage(async (page) => {
     const fixture = JSON.parse(

@@ -408,6 +408,17 @@ the controls.
 [Chromium focus emulation](https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#method-setFocusEmulationEnabled) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Host blur callbacks during SVG replacement
+
+Removing the previous focused SVG can invoke a host blur handler. Chromium
+reproduces a DOM removal error when that handler disposes the view during
+replacement. Both views now expose the newly mounted SVG and its accepted
+generation before blurring and retiring the old drawing. Disposal in the
+handler returns `disposed` and removes both drawings. A host control that
+takes focus keeps it. The Interaction View restores focus to the new SVG
+when the handler leaves focus with the document.
+[Blur receiving](evidence/view_blur_publication_20261130.json)
+
 ## Molecular corpus
 
 P0.6 creates public or synthetic inputs with origin/licensing records and

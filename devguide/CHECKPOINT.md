@@ -46,6 +46,11 @@ interaction filtering coherent. Chromium and Sabueso Qt receive the accepted
 result, later callbacks and the reported errors.
 [Action observer receipt](evidence/action_listener_isolation_20261130.json)
 
+Both views mount and publish the new SVG before their old drawing loses
+focus. A host blur handler can close the view or move keyboard focus.
+Chromium and Sabueso Qt receive both outcomes.
+[Blur receiving](evidence/view_blur_publication_20261130.json)
+
 During workspace replacement, a host disconnect callback now sees the
 visible accepted pair and its Undo history. Chromium and Sabueso Qt also
 verify that focus moved by the host is respected and closing from the

@@ -483,12 +483,12 @@ export class MolecularSvgView {
         },
       );
       const previous = this.#svg;
+      const hadHover = this.#hover !== null;
       this.#navigation?.dispose();
-      this.#navigation = null;
-      if (previous?.parentNode === this.#container)
-        previous.replaceWith(candidate.svg);
-      else this.#container.append(candidate.svg);
       if (previous) this.#wire(previous, false);
+      if (previous?.parentNode === this.#container)
+        previous.before(candidate.svg);
+      else this.#container.append(candidate.svg);
       this.#svg = candidate.svg;
       this.#accepted = Object.freeze({
         document: result.snapshot.document,
@@ -502,11 +502,24 @@ export class MolecularSvgView {
       this.#atomLayer = candidate.atomLayer;
       this.#annotations = candidate.annotations;
       this.#selection = null;
+      this.#hover = null;
       this.#focus = null;
       this.#navigation = navigation;
       this.#wire(this.#svg, true);
       this.#operation = Object.freeze({ status: "accepted", error: null });
-      this.#setHover(null);
+      this.#inspectionUpdates.notify();
+      // Blur handlers can inspect the new drawing or close the view.
+      if (previous?.parentNode === this.#container) {
+        previous.blur();
+        if (previous.parentNode === this.#container) previous.remove();
+      }
+      if (
+        !this.#disposed &&
+        intent === this.#intent &&
+        hadHover &&
+        !this.#hover
+      )
+        this.#emitInteraction({ kind: "hover", pick: null });
       if (!this.#disposed && intent === this.#intent)
         this.#emitInteraction({ kind: "scene", accepted: this.#accepted! });
       if (this.#disposed)
@@ -868,7 +881,7 @@ export class MolecularSvgView {
     if (!accepted || this.#disposed) return;
     const { kind } = change,
       intent = this.#intent;
-    if (kind === "scene" || kind === "selection" || kind === "atom-layer")
+    if (kind === "selection" || kind === "atom-layer")
       this.#inspectionUpdates.notify();
     const version = (this.#eventVersions[kind] ?? 0) + 1;
     this.#eventVersions[kind] = version;
