@@ -7,11 +7,13 @@ import { interactionTypeLabel } from "./interaction-scene.js";
 import {
   appendFigureCaption,
   figureCaption,
+  renderAtomOutline,
   renderMolecularSvg,
   showMolecularAtomLayer,
   SVG_COLORS,
   textStyle,
 } from "./svg.js";
+import type { AtomOutlineStyle } from "./svg.js";
 import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 import type {
   InteractionPharmacophore,
@@ -37,12 +39,44 @@ import {
 import { describeInteractionPeptides } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import { inspectNonbondedEnergy } from "./interaction-energy.js";
+import type { InteractionMembership } from "./interaction-topology.js";
 import {
   CARTESIAN_PANEL,
   renderInteractionProjectionSvg,
 } from "./projection-svg.js";
 
 const NS = "http://www.w3.org/2000/svg";
+type DiagramAtomBinding = Pick<
+  InteractionMembership["atoms"][number],
+  "parentIndex" | "atomId"
+>;
+
+function renderFragmentAtomOutlines(
+  document: Document,
+  scene: InteractionDiagramScene,
+  bindings: readonly DiagramAtomBinding[],
+  style: AtomOutlineStyle,
+): SVGElement[] {
+  return bindings.flatMap(({ parentIndex, atomId }) => {
+    const fragment = scene.fragments.find(
+      (item) => item.parentIndex === parentIndex,
+    );
+    if (!fragment?.scene || fragment.summary) return [];
+    const atom = fragment.scene.atoms.find(
+      ({ semanticId }) => semanticId === atomId,
+    );
+    if (!atom) return [];
+    const outline = renderAtomOutline(
+      document,
+      fragment.scene,
+      atom,
+      style,
+      fragment.offset,
+    );
+    outline.dataset.parentIndex = String(parentIndex);
+    return [outline];
+  });
+}
 let serial = 0;
 
 function svgElements(document: Document) {
@@ -444,20 +478,23 @@ export function renderInteractionDiagramSvg(
     "data-layer": "participant-anchors",
     "pointer-events": "none",
   });
+  const anchorStyle = {
+    radius: 7,
+    padding: 2,
+    stroke: accent,
+    strokeWidth: 1,
+    dash: "2 2",
+  };
   for (const incidence of scene.incidences) {
     const group = create("g", { "data-incidence-id": incidence.id });
-    for (const atom of incidence.visibleAtoms)
-      group.append(
-        create("circle", {
-          cx: String(atom.x),
-          cy: String(atom.y),
-          r: "7",
-          fill: "none",
-          stroke: accent,
-          "stroke-width": "1",
-          "stroke-dasharray": "2 2",
-        }),
-      );
+    group.append(
+      ...renderFragmentAtomOutlines(
+        document,
+        scene,
+        incidence.member.atoms,
+        anchorStyle,
+      ),
+    );
     if (incidence.visibleAtoms.length > 1)
       group.append(
         create("circle", {
@@ -906,27 +943,26 @@ export function drawDiagramIndicator(
       line.setAttribute(key, value);
     layer.append(line);
   }
-  const points =
-    pick.kind === "molecular"
-      ? scene.fragments
-          .filter((f) => f.parentIndex === pick.parentIndex)
-          .flatMap((f) =>
-            (f.scene?.atoms ?? [])
-              .filter((a) =>
-                pick.molecular.kind === "atom"
-                  ? a.semanticId === pick.molecular.semanticId
-                  : f
-                      .scene!.bonds.find(
-                        (b) => b.semanticId === pick.molecular.semanticId,
-                      )!
-                      .atoms.includes(a.displayId),
-              )
-              .map((a) => ({
-                x: a.position.x + f.offset.x,
-                y: a.position.y + f.offset.y,
-              })),
-          )
-      : incidences.flatMap((i) => i.visibleAtoms);
+  let bindings: DiagramAtomBinding[] = incidences.flatMap(
+    ({ member }) => member.atoms,
+  );
+  if (pick.kind === "molecular") {
+    const { parentIndex, molecular } = pick;
+    if (molecular.kind === "atom")
+      bindings = [{ parentIndex, atomId: molecular.semanticId }];
+    else {
+      const fragment = scene.fragments.find(
+        (item) => item.parentIndex === parentIndex,
+      )?.scene;
+      const bond = fragment?.bonds.find(
+        ({ semanticId }) => semanticId === molecular.semanticId,
+      );
+      bindings =
+        fragment?.atoms
+          .filter(({ displayId }) => bond?.atoms.includes(displayId))
+          .map(({ semanticId: atomId }) => ({ parentIndex, atomId })) ?? [];
+    }
+  }
   for (const f of scene.fragments.filter(
     (f) =>
       f.summary &&
@@ -950,18 +986,13 @@ export function drawDiagramIndicator(
       outline.setAttribute(k, String(v));
     layer.append(outline);
   }
-  for (const p of points) {
-    const circle = root.ownerDocument.createElementNS(NS, "circle");
-    for (const [k, v] of Object.entries({
-      cx: p.x,
-      cy: p.y,
-      r: role === "focus" ? 11 : 9,
-      fill: "none",
+  layer.append(
+    ...renderFragmentAtomOutlines(root.ownerDocument, scene, bindings, {
+      radius: role === "focus" ? 11 : 9,
+      padding: role === "focus" ? 6 : 4,
       stroke: SVG_COLORS[scene.theme].selection,
-      "stroke-width": 2,
-      "stroke-dasharray": role === "focus" ? "2 2" : "none",
-    }))
-      circle.setAttribute(k, String(v));
-    layer.append(circle);
-  }
+      strokeWidth: 2,
+      dash: role === "focus" ? "2 2" : "none",
+    }),
+  );
 }

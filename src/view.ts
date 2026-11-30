@@ -28,6 +28,7 @@ import {
 import type { MolecularScene, SceneOptions, ScenePick } from "./scene.js";
 import {
   createBrowserTextMeasurer,
+  renderAtomOutline,
   renderMolecularSvg,
   setSvgKeyboardTarget,
   showMolecularAtomLayer,
@@ -55,7 +56,6 @@ import type {
   DepictionBond,
 } from "./types.js";
 import { snapshotJson } from "./json.js";
-import { expandRect, unionRects } from "./geometry.js";
 import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
@@ -925,38 +925,15 @@ export class MolecularSvgView {
       : bond
         ? bond.atoms.map((id) => scene.atoms.find((a) => a.displayId === id)!)
         : [];
-    for (const { displayId, position } of atoms) {
-      const labelBoxes = scene.glyphs
-        .filter((glyph) => glyph.displayId === displayId)
-        .map(({ box }) => box);
-      const outline = this.#container.ownerDocument.createElementNS(
-        "http://www.w3.org/2000/svg",
-        labelBoxes.length ? "rect" : "circle",
-      );
-      const geometry = labelBoxes.length
-        ? {
-            ...expandRect(
-              unionRects(labelBoxes),
-              role === "focus" ? 6 : role === "hover" ? 2 : 4,
-            ),
-            rx: 2,
-          }
-        : {
-            cx: position.x,
-            cy: position.y,
-            r: role === "focus" ? 11 : role === "hover" ? 6 : 8,
-          };
-      for (const [key, value] of Object.entries({
-        ...geometry,
-        fill: "none",
-        stroke: color,
-        "stroke-width": role === "hover" ? 1 : 2,
-        "stroke-dasharray":
-          role === "focus" ? "2 2" : role === "hover" ? "1 2" : "none",
-      }))
-        outline.setAttribute(key, String(value));
-      layer.append(outline);
-    }
+    const style = {
+      radius: role === "focus" ? 11 : role === "hover" ? 6 : 8,
+      padding: role === "focus" ? 6 : role === "hover" ? 2 : 4,
+      stroke: color,
+      strokeWidth: role === "hover" ? 1 : 2,
+      dash: role === "focus" ? "2 2" : role === "hover" ? "1 2" : "none",
+    };
+    for (const atom of atoms)
+      layer.append(renderAtomOutline(layer.ownerDocument, scene, atom, style));
   }
 
   #liveNavigation(): SvgNavigation {

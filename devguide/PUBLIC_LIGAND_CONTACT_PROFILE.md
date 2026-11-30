@@ -239,6 +239,24 @@ lists the exact deuterium and shared-oxygen indices, native readings and
 source boundaries for the independent review in
 [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
 
+### 4G0C role markers and isotope labels
+
+In Chromium and Sabueso Qt, the corrected markers leave the measured element
+and isotope glyphs clear in both diagram modes. Trusted keyboard input
+visits all six native roles after Open. The static marker and the focus and
+selection outlines use the same exact prepared atom. The two roles of the
+shared oxygen remain individually selectable. The Pro201 role leads to its
+source-summary outline. A trusted pointer pick on each deuterium still
+reports its own source index and isotope 2.
+
+The [role review supplement](evidence/4g0c_role_labels_20261130.zip) contains
+the selected first-leg hydrogen in both diagram modes and hosts, complete
+figures, reopenable diagrams and the exact updated gallery. Verify its
+`SHA256SUMS` and run `node site/server.mjs` with Node 24 for local review.
+The gallery serves the prepared cases without a Python provider. The
+reopened native documents match the original 4G0C receiving.
+[Executed receipt](evidence/4g0c_role_labels_20261130.json)
+
 To reproduce both the initial deposit probe and the received H5MSM profile,
 use the checksum-pinned public mmCIF and unpack the verified owner ZIP into
 a new directory.

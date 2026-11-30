@@ -400,6 +400,16 @@ now surround the measured label. Independent P2.2 review remains with the
 scientific reviewer.
 [Review procedure and receipt](RDKIT_PROVIDER.md#visible-preparation-refusals)
 
+## Clear chemical labels in the 4G0C role walkthrough — 2026-11-30
+
+Both hosts now draw role anchors and focus and selection outlines around
+measured fragment glyphs. Chromium and Sabueso Qt receive all six roles in
+both 4G0C diagram modes after file reopen. The two pointer-selected deuteriums
+retain exact source indices, the shared oxygen keeps separate roles, and
+Pro201 retains its summary. The updated review images and figures use the
+same reopened native documents. I5.1 retains independent scientific review.
+[Role review supplement](PUBLIC_LIGAND_CONTACT_PROFILE.md#4g0c-role-markers-and-isotope-labels)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned

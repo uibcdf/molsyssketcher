@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+  "sourceBase": "bcaf7fe51c238a9b49d29fdd6ea50f06865b3fa9",
+  "scope": "Exact original 4G0C, six role focus and selection checks in both modes after Open, and native readback of both development hosts",
+  "diagramCorpusSha256": "419dec06cb4c71b37d83e2934dde38bf1d6dbe4643bdbebbee9b5a1f2e0c91c7",
+  "manifestBefore": "a4eee4c334f6667f96634545aef910334803be8810f629272367d468ed18e994",
+  "manifestAfter": "0981888f086bb3f3af8ac86cd7fa03d7ca0dd1a913a6a44ebfd24811826473a2",
+  "baselineControl": {
+    "receiptSha256": "027ea069a0e1757cd4afb50f5f32fae23201ab1f69cfca87b08a563bc885cafd",
+    "keyboardCheck": "exact_keyboard_role_4g0c-water-bridge-ligand-centered_leg_1_donor",
+    "passedKeyboardCheck": true,
+    "failedOutlineCheck": "exact_clear_role_outlines_4g0c-water-bridge-ligand-centered_leg_1_donor"
+  },
+  "sourceSha256": {
+    "src/svg.ts": "0588fa763729297fb89261b8c14083bc3460e577831b94b0c44980b4903ce966",
+    "src/view.ts": "1c4b9efc27ee85e441c3aa9b7b331612e8c84424dd54fad80c3b392528e16ef9",
+    "src/interaction-svg.ts": "c3dd777f9e40c36802dd7c58b0f42bda5aa222e6a9606fd33263761155bcccce",
+    "devtools/receive-interaction-topology.mjs": "39ba8370cfa815fdd9f8a5f695f2f3e23d6f765d52bf7f2f75b47892d7fd5333"
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "checks": 92,
+      "receiptSha256": "378c5692be1be7e87726991ddb2726e37bab1bcca766220af32764ff116fe116",
+      "topologySha256": "2a60b84ff3f051add0c14ff992da92d9689353889a9bf638e5a7cb5b061a041e",
+      "originalTopologySha256": "f219282ba9070911efcbd83245492770c63756cfccf8d38c87a85384bc7ce22a",
+      "snapshotsMatchingOriginal": 18,
+      "nativeReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      },
+      "nativeReadbackSha256": "934d8fb34d72fc9d54956f07f4b4e618b20db7650782da2311a651f4cbf68856",
+      "4g0cModes": {
+        "ligand-centered": {
+          "roles": [
+            "leg_1_donor",
+            "leg_1_hydrogen",
+            "leg_1_acceptor",
+            "leg_2_donor",
+            "leg_2_hydrogen",
+            "leg_2_acceptor"
+          ],
+          "deuteriumSourceIndices": [
+            4394,
+            4076
+          ],
+          "sharedOxygenSourceIndex": 4392,
+          "sourceSummaryParentIndex": 2,
+          "measurements": 10
+        },
+        "interface-centered": {
+          "roles": [
+            "leg_1_donor",
+            "leg_1_hydrogen",
+            "leg_1_acceptor",
+            "leg_2_donor",
+            "leg_2_hydrogen",
+            "leg_2_acceptor"
+          ],
+          "deuteriumSourceIndices": [
+            4394,
+            4076
+          ],
+          "sharedOxygenSourceIndex": 4392,
+          "sourceSummaryParentIndex": 2,
+          "measurements": 10
+        }
+      }
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": 98,
+      "receiptSha256": "d2cea0b7938148322ca839e2d10c215eae9eea66f8f6a5d79ff23c979942f183",
+      "topologySha256": "40a8dafd7d74541fcba14bf090dae401fb04d9f03c3073fe32ead6a0709e82dc",
+      "originalTopologySha256": "95fc3ca1550cc264c424226aba18eecc76443e23c280ad9f0608fcf7eec937bc",
+      "snapshotsMatchingOriginal": 18,
+      "nativeReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      },
+      "nativeReadbackSha256": "934d8fb34d72fc9d54956f07f4b4e618b20db7650782da2311a651f4cbf68856",
+      "4g0cModes": {
+        "ligand-centered": {
+          "roles": [
+            "leg_1_donor",
+            "leg_1_hydrogen",
+            "leg_1_acceptor",
+            "leg_2_donor",
+            "leg_2_hydrogen",
+            "leg_2_acceptor"
+          ],
+          "deuteriumSourceIndices": [
+            4394,
+            4076
+          ],
+          "sharedOxygenSourceIndex": 4392,
+          "sourceSummaryParentIndex": 2,
+          "measurements": 10
+        },
+        "interface-centered": {
+          "roles": [
+            "leg_1_donor",
+            "leg_1_hydrogen",
+            "leg_1_acceptor",
+            "leg_2_donor",
+            "leg_2_hydrogen",
+            "leg_2_acceptor"
+          ],
+          "deuteriumSourceIndices": [
+            4394,
+            4076
+          ],
+          "sharedOxygenSourceIndex": 4392,
+          "sourceSummaryParentIndex": 2,
+          "measurements": 10
+        }
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "ownedProcessesTerminated": true
+    }
+  },
+  "resourceEnvelope": {
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeLimitSecondsPerHost": 110
+  },
+  "limit": "Developer receiving. The independent scientific review and physical-display walkthrough retain their own acceptance.",
+  "archive": {
+    "verifiedMembers": 105,
+    "sha256": "98f8a1731674c93de2f7b99629b5352df216dac31a45912d369a975633f31e8b",
+    "bytes": 892307,
+    "extractedLoopbackChecks": {
+      "matchingAssets": 4,
+      "unauthenticatedAssetStatus": 404
+    }
+  }
+}

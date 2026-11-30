@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
-import type { Rect } from "./geometry.js";
-import type { MolecularScene, TextMeasurer } from "./scene.js";
+import { expandRect, unionRects } from "./geometry.js";
+import type { Point, Rect } from "./geometry.js";
+import type { MolecularScene, SceneAtom, TextMeasurer } from "./scene.js";
 import {
   ENHANCED_STEREO_LEGEND,
   RADICAL_ELECTRONS_LEGEND,
@@ -25,6 +26,47 @@ export const SVG_COLORS = Object.freeze({
     selection: "#78bfff",
   }),
 });
+
+export interface AtomOutlineStyle {
+  readonly radius: number;
+  readonly padding: number;
+  readonly stroke: string;
+  readonly strokeWidth: number;
+  readonly dash: string;
+}
+
+export function renderAtomOutline(
+  document: Document,
+  scene: MolecularScene,
+  atom: SceneAtom,
+  style: AtomOutlineStyle,
+  offset: Point = { x: 0, y: 0 },
+): SVGElement {
+  const boxes = scene.glyphs
+    .filter(({ displayId }) => displayId === atom.displayId)
+    .map(({ box }) => box);
+  const box = boxes.length
+    ? expandRect(unionRects(boxes), style.padding)
+    : null;
+  const outline = document.createElementNS(SVG_NS, box ? "rect" : "circle");
+  const geometry = box
+    ? { ...box, x: box.x + offset.x, y: box.y + offset.y, rx: 2 }
+    : {
+        cx: atom.position.x + offset.x,
+        cy: atom.position.y + offset.y,
+        r: style.radius,
+      };
+  for (const [key, value] of Object.entries({
+    ...geometry,
+    fill: "none",
+    stroke: style.stroke,
+    "stroke-width": style.strokeWidth,
+    "stroke-dasharray": style.dash,
+    "data-atom-outline": atom.semanticId,
+  }))
+    outline.setAttribute(key, String(value));
+  return outline;
+}
 
 const cssFontFamily = (family: string) =>
   family === "sans-serif" ? family : `"${family}"`;

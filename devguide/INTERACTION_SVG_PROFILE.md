@@ -73,6 +73,11 @@ visible. Hiding a summary does not hide or aggregate scientific observations.
 its protected generic sans-serif typography, bond primitives and unique masks.
 A shared label mask clips scientific connections behind chemical text. Nested
 fragment viewport transforms agree with the scene's translated atom anchors.
+Participant anchors, focus and selection use the parent and atom identities
+of each mapped constituent. The markers for labeled atoms surround their
+measured glyph bounds. Unlabeled atoms use centered rings. A source-summary
+participant receives its summary outline during exploration.
+[4G0C control](PUBLIC_LIGAND_CONTACT_PROFILE.md#4g0c-role-markers-and-isotope-labels)
 Individual fragment masks/IDs and diagram metadata remain independently owned.
 All user/source labels and metadata use text nodes, with no HTML interpretation.
 

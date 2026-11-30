@@ -11,7 +11,7 @@ if (!["chromium", "qt"].includes(mode) || !site || !output)
   );
 const { cases } = JSON.parse(readFileSync(join(site, "diagrams.json"), "utf8"));
 
-async function receive({ page, check }, send) {
+async function receive({ page, check, output }, send) {
   const casesReceived = [];
   async function press(key, code, vk) {
     for (const type of ["keyDown", "keyUp"])
@@ -155,7 +155,7 @@ async function receive({ page, check }, send) {
           reopened,
         ),
       );
-      if (deposited)
+      if (deposited) {
         check(
           `native_water_bridge_scope_${id}`,
           await page.evaluate(() => {
@@ -184,6 +184,97 @@ async function receive({ page, check }, send) {
             );
           }),
         );
+        const roles = await page.evaluate(() => {
+          const { view } = interactionExample;
+          document
+            .querySelector("#diagram > svg")
+            .focus({ preventScroll: true });
+          return view.state.accepted.scene.incidences.map(({ id, member }) => ({
+            id,
+            role: member.role,
+          }));
+        });
+        await press("ArrowRight", "ArrowRight", 39);
+        for (const { id: incidenceId, role } of roles) {
+          await press("ArrowRight", "ArrowRight", 39);
+          await press("Enter", "Enter", 13);
+          check(
+            `exact_keyboard_role_${id}_${role}`,
+            await page.evaluate((id) => {
+              const { selection } = interactionExample.view.state;
+              const focus = document.querySelector(
+                `[data-layer="diagram-focus"] > polyline[data-incidence-id="${CSS.escape(id)}"]`,
+              );
+              return selection?.visualId === id && !!focus;
+            }, incidenceId),
+          );
+          check(
+            `exact_clear_role_outlines_${id}_${role}`,
+            await page.evaluate((incidenceId) => {
+              const { view } = interactionExample;
+              const { scene } = view.state.accepted;
+              const incidence = scene.incidences.find(
+                ({ id }) => id === incidenceId,
+              );
+              const root = document.querySelector("#diagram > svg");
+              const staticMarks = root.querySelector(
+                `[data-layer="participant-anchors"] > [data-incidence-id="${CSS.escape(incidenceId)}"]`,
+              );
+              const selected = root.querySelector(
+                '[data-layer="diagram-selection"]',
+              );
+              const focused = root.querySelector(
+                '[data-layer="diagram-focus"]',
+              );
+              return incidence.member.atoms.every(({ parentIndex, atomId }) => {
+                const fragment = scene.fragments.find(
+                  (f) => f.parentIndex === parentIndex,
+                );
+                const marker = `[data-atom-outline="${CSS.escape(atomId)}"][data-parent-index="${parentIndex}"]`;
+                const marks = [staticMarks, selected, focused].map((layer) =>
+                  layer.querySelector(marker),
+                );
+                if (fragment.summary)
+                  return (
+                    marks.every((mark) => !mark) &&
+                    !!selected.querySelector(
+                      `[data-summary-parent-index="${parentIndex}"]`,
+                    )
+                  );
+                const glyphs = [
+                  ...root.querySelectorAll(
+                    `svg[data-parent-index="${parentIndex}"] text[data-atom-id="${CSS.escape(atomId)}"]`,
+                  ),
+                ];
+                return marks.every((mark) => {
+                  if (!mark) return false;
+                  if (!glyphs.length) return mark.localName === "circle";
+                  const outline = mark.getBoundingClientRect();
+                  const scale = mark.getScreenCTM().a;
+                  const stroke =
+                    (Number(mark.getAttribute("stroke-width")) * scale) / 2;
+                  return (
+                    mark.localName === "rect" &&
+                    glyphs.every((glyph) => {
+                      const box = glyph.getBoundingClientRect();
+                      return (
+                        box.x > outline.x + stroke &&
+                        box.y > outline.y + stroke &&
+                        box.right < outline.right - stroke &&
+                        box.bottom < outline.bottom - stroke
+                      );
+                    })
+                  );
+                });
+              });
+            }, incidenceId),
+          );
+          if (role === "leg_1_hydrogen")
+            await page.screenshot({
+              path: join(output, `${id}-deuterium-role.png`),
+            });
+        }
+      }
       const isotopes = deposited
         ? [
             ["leg_1_hydrogen", 4394],
@@ -227,10 +318,14 @@ async function receive({ page, check }, send) {
               sourceIndex,
               paintedMass,
               expectedSource,
+              deposited,
             }) => {
               const pick = interactionExample.view.state.selection;
               const desc = document.querySelector(
                 "#diagram > svg > desc[data-selection-target]",
+              );
+              const outline = document.querySelector(
+                `[data-layer="diagram-selection"] > rect[data-atom-outline="${atomId}"][data-parent-index="${parentIndex}"]`,
               );
               return (
                 sourceIndex === expectedSource &&
@@ -239,10 +334,11 @@ async function receive({ page, check }, send) {
                 pick.parentIndex === parentIndex &&
                 pick.molecular.kind === "atom" &&
                 pick.molecular.semanticId === atomId &&
-                desc?.textContent.includes("isotope 2")
+                desc?.textContent.includes("isotope 2") &&
+                (!deposited || outline?.getBBox().width > 0)
               );
             },
-            { ...target, expectedSource },
+            { ...target, expectedSource, deposited },
           ),
         );
       }
