@@ -183,6 +183,12 @@ refuses both swapped files and reproduces all eight historical budget
 outcomes in its legacy reading mode.
 [Timing receipt verification](TESTS_AND_VALIDATION.md#match-timing-files-to-host-receipts)
 
+The Nauta and Spika rail/column procedure now compares all four sessions in
+one report. It requires the same staged inputs outside the layout, host,
+capture settings, viewport and sample counts. The offline replay receives
+the 96 historical captures. Mixed hosts and viewports are refused.
+[Paired layout receiving](evidence/matched_layout_summary_20261130.json)
+
 The stable four-child route queue lowers isolated full routing CPU in
 both 48-role controls. Thirteen scenes preserve exact paths and route
 diagnostics, including native 1BRS and the scattered fallback. The

@@ -11,7 +11,9 @@ import pytest
 from PIL import Image
 
 TOOLS = Path(__file__).resolve().parents[1] / "frame-latency"
-summarize = run_path(str(TOOLS / "summarize.py"))["summarize"]
+summary_module = run_path(str(TOOLS / "summarize.py"))
+summarize = summary_module["summarize"]
+compare_layouts = summary_module["compare_layouts"]
 frame_pixels = run_path(str(TOOLS / "decode_frame.py"))["frame_pixels"]
 
 
@@ -103,6 +105,79 @@ def test_host_receipts_identify_exact_timing_files(tmp_path):
     (first / "frame-latency.json").write_bytes((second / "frame-latency.json").read_bytes())
     with pytest.raises(ValueError, match="Timing file digest differs"):
         summarize([first], 100)
+
+
+def write_layout_site(site, layout, source="original"):
+    site.mkdir()
+    payload = {"interaction": {"profile": "native-1brs-dense", "layout": layout, "source": source}}
+    raw = json.dumps(payload).encode()
+    (site / "inputs.json").write_bytes(raw)
+    manifest = {
+        "kind": "frame-latency-example",
+        "files": [{"path": "inputs.json", "sha256": sha256(raw).hexdigest()}],
+    }
+    path = site / "handoff-manifest.json"
+    path.write_text(json.dumps(manifest))
+    return sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.fixture
+def layout_pair(tmp_path):
+    sites = [tmp_path / f"site-{layout}" for layout in ("rail", "column")]
+    manifests = {
+        layout: write_layout_site(site, layout)
+        for layout, site in zip(("rail", "column"), sites, strict=True)
+    }
+    sessions = []
+    for index, layout in enumerate(("rail", "column", "column", "rail")):
+        session = write_session(tmp_path / f"{layout}-{index}", 10 + index)
+        receipt_path, timing_path = session / "receipt.json", session / "frame-latency.json"
+        receipt = json.loads(receipt_path.read_bytes())
+        measurement = json.loads(timing_path.read_bytes())
+        measurement["interactionLayout"] = layout
+        measurement["layoutLifetime"] = "fresh-view-per-trial"
+        measurement["workloads"][0]["operation"] = "replace"
+        raw = json.dumps(measurement).encode()
+        timing_path.write_bytes(raw)
+        receipt["manifestSha256"] = manifests[layout]
+        receipt["frameLatencySha256"] = sha256(raw).hexdigest()
+        receipt_path.write_text(json.dumps(receipt))
+        sessions.append(session)
+    return sessions, sites
+
+
+def test_matched_layouts_preserve_their_independent_timing_samples(layout_pair):
+    sessions, sites = layout_pair
+    result = compare_layouts(sessions, sites, 100, require_bound_receipts=True)
+    assert result["layoutOrder"] == ["rail", "column", "column", "rail"]
+    assert result["layouts"]["rail"]["workloads"][0]["inputToFrameMs"]["p95"] == 13
+    assert result["layouts"]["column"]["workloads"][0]["inputToFrameMs"]["p95"] == 12
+    with pytest.raises(ValueError, match="exact staged site"):
+        compare_layouts([sessions[i] for i in (1, 0, 3, 2)], sites, 100)
+
+
+def test_different_native_inputs_are_refused_for_the_other_layout(layout_pair, tmp_path):
+    sessions, sites = layout_pair
+    altered = tmp_path / "site-other-source"
+    write_layout_site(altered, "column", source="changed")
+    with pytest.raises(ValueError, match="outside the selected presentation"):
+        compare_layouts(sessions, [sites[0], altered], 100)
+
+
+def test_layouts_with_distinct_viewports_are_refused_even_if_each_pair_agrees(layout_pair):
+    sessions, sites = layout_pair
+    for session in sessions[1:3]:
+        path = session / "frame-latency.json"
+        measurement = json.loads(path.read_bytes())
+        measurement["workloads"][0]["viewport"]["width"] = 1200
+        raw = json.dumps(measurement).encode()
+        path.write_bytes(raw)
+        receipt_path = session / "receipt.json"
+        receipt = json.loads(receipt_path.read_bytes())
+        receipt["frameLatencySha256"] = sha256(raw).hexdigest()
+        receipt_path.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match="different host, capture context, viewport or target"):
+        compare_layouts(sessions, sites, 100, require_bound_receipts=True)
 
 
 def test_capture_timestamp_receipt_and_decode_have_separate_percentiles(tmp_path):

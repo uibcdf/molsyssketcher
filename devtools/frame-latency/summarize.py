@@ -25,6 +25,7 @@ PROFILE_FIELDS = (
     "denseProfile",
     "samplingIntervalUs",
 )
+LAYOUT_ORDER = ("rail", "column", "column", "rail")
 
 
 def nearest_rank_p95(ordered):
@@ -287,6 +288,73 @@ def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=
     }
 
 
+def read_layout_site(directory, layout):
+    raw_manifest = (directory / "handoff-manifest.json").read_bytes()
+    manifest = json.loads(raw_manifest)
+    entries = manifest.pop("files")
+    files = {entry["path"]: entry["sha256"] for entry in entries}
+    if manifest.get("kind") != "frame-latency-example" or len(files) != len(entries):
+        raise ValueError(f"Invalid frame-latency manifest in {directory}")
+    raw_input = (directory / "inputs.json").read_bytes()
+    if sha256(raw_input).hexdigest() != files.pop("inputs.json", None):
+        raise ValueError(f"Staged input digest differs from the manifest in {directory}")
+    inputs = json.loads(raw_input)
+    interaction = inputs["interaction"]
+    if interaction.pop("layout", None) != layout or interaction["profile"] != "native-1brs-dense":
+        raise ValueError(f"Expected the dense 1BRS {layout} site in {directory}")
+    normalized = json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return sha256(raw_manifest).hexdigest(), (manifest, files), normalized
+
+
+def compare_layouts(directories, sites, spike_ms, *, require_bound_receipts=False):
+    if len(directories) != len(LAYOUT_ORDER) or len(set(directories)) != len(LAYOUT_ORDER):
+        raise ValueError("Supply four distinct sessions in rail, column, column, rail order")
+    expected = None
+    sampling = []
+    results = {}
+    for layout, site in zip(("rail", "column"), sites, strict=True):
+        manifest_digest, assets, inputs = read_layout_site(site, layout)
+        current = (assets, inputs)
+        if expected is not None and current != expected:
+            raise ValueError("Layout sites differ outside the selected presentation")
+        expected = current
+        selected = [
+            directory
+            for directory, planned in zip(directories, LAYOUT_ORDER, strict=True)
+            if planned == layout
+        ]
+        summary = summarize(selected, spike_ms, require_bound_receipts=require_bound_receipts)
+        runtime = summary["runtime"].copy()
+        profile = runtime.pop("measurementProfile").copy()
+        if (
+            runtime.pop("manifestSha256", None) != manifest_digest
+            or profile.pop("interactionLayout", None) != layout
+        ):
+            raise ValueError(f"The {layout} sessions must use their exact staged site")
+        workloads = summary["workloads"]
+        if (
+            [(cell["scenario"], cell["operation"]) for cell in workloads]
+            != [("interaction", "replace")]
+            or profile.get("layoutLifetime") != "fresh-view-per-trial"
+            or profile.get("interactionProfile") != "native-1brs-dense"
+        ):
+            raise ValueError(f"The {layout} sessions need the fresh dense 1BRS replacement")
+        cell = workloads[0]
+        if layout == "rail":
+            rail_context = (runtime, profile, cell["viewport"], cell["target"])
+        elif (runtime, profile, cell["viewport"], cell["target"]) != rail_context:
+            raise ValueError("Layouts used different host, capture context, viewport or target")
+        sampling.extend((s["warmups"], len(s["samplesMs"])) for s in cell["sessions"])
+        results[layout] = summary
+    if len(set(sampling)) != 1:
+        raise ValueError("Layout sessions used different warmup or measured sample counts")
+    return {
+        "layoutOrder": list(LAYOUT_ORDER),
+        "stagedInputsWithoutLayoutSha256": sha256(inputs.encode("utf-8")).hexdigest(),
+        "layouts": results,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directories", nargs="+", type=Path)
@@ -295,6 +363,13 @@ def main():
         "--require-bound-receipts",
         action="store_true",
         help="Require every host receipt to identify its exact timing file",
+    )
+    parser.add_argument(
+        "--compare-layouts",
+        nargs=2,
+        type=Path,
+        metavar=("RAIL_SITE", "COLUMN_SITE"),
+        help="Compare four dense 1BRS replacements in rail, column, column, rail order",
     )
     parser.add_argument(
         "--p95-budget",
@@ -310,6 +385,8 @@ def main():
         parser.error("supply a positive finite spike threshold")
     budget = None
     if args.p95_budget:
+        if args.compare_layouts:
+            parser.error("assess the budget separately from the paired layout comparison")
         scenario, operation, endpoint, raw_limit = args.p95_budget
         try:
             limit = float(raw_limit)
@@ -317,12 +394,20 @@ def main():
             parser.error("supply a positive finite p95 budget")
         budget = (scenario, operation, endpoint, limit)
     try:
-        result = summarize(
-            directories,
-            args.spike_ms,
-            p95_budget=budget,
-            require_bound_receipts=args.require_bound_receipts,
-        )
+        if args.compare_layouts:
+            result = compare_layouts(
+                directories,
+                args.compare_layouts,
+                args.spike_ms,
+                require_bound_receipts=args.require_bound_receipts,
+            )
+        else:
+            result = summarize(
+                directories,
+                args.spike_ms,
+                p95_budget=budget,
+                require_bound_receipts=args.require_bound_receipts,
+            )
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -2816,16 +2816,22 @@ for launch in rail-1 column-1 column-2 rail-2; do
     "$desktop_work/site-$layout" "$desktop_work/qt-$launch" "$sabueso_checkout" "${frame_flags[@]}"
 done
 for host in chromium qt; do
-  for layout in rail column; do
-    python devtools/frame-latency/summarize.py --require-bound-receipts \
-      "$desktop_work"/"$host-$layout-"[12] \
-      > "$desktop_work/$host-$layout.json"
-  done
+  python devtools/frame-latency/summarize.py --require-bound-receipts \
+    --compare-layouts "$desktop_work/site-rail" "$desktop_work/site-column" \
+    "$desktop_work/$host-rail-1" "$desktop_work/$host-column-1" \
+    "$desktop_work/$host-column-2" "$desktop_work/$host-rail-2" \
+    > "$desktop_work/$host-layouts.json"
 done
 ```
 
-The summary checks the exact timing file for each host receipt and rejects
-batches that mix desktop screen contexts or selection lifetimes.
+The paired summary checks the exact timing files and both staged manifests.
+The native inputs must match after removing the selected layout. All four
+sessions must share the host, capture settings, viewport and sample counts.
+The output preserves separate rail and column timings and retains the two
+site identities. An offline replay reproduces the 96 original captures
+and refuses mixed hosts, mismatched viewports and changed native inputs.
+[Paired layout receiving](evidence/matched_layout_summary_20261130.json)
+
 The [virtual control](evidence/desktop_timing_context_20261130.json)
 checks that comparison in both engines with the same staged 1BRS site and
 donor at two X11 resolutions. Chromium's fixed emulated viewport previously

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "1bbf7e3ea140175295fd0c5993b8bf69fc674c71",
+  "sourceSha256": {
+    "devtools/frame-latency/summarize.py": "3aef3f2f40d67f478ea9ce3291d4fad7cb0c58cc64a0edb2fae1a4d3a6647925",
+    "devtools/tests/test_frame_latency_summary.py": "039441e555056f81b052c9d43b99b43add35eb3f16b44f4543ff943ae139cfec"
+  },
+  "historicalEvidenceSha256": "b5273cbb55e9b0dc19e22dbc6c82c258e04b56877d65ae8ee49ee33e9661a840",
+  "stagedManifestSha256": {
+    "rail": "44e6cf9cba7e254280f2e675fc59174ffd3eb29e391b3b18cff19485df6fc28a",
+    "column": "c6839a6fdf04db740dfc0fc7ffa0d45922352c1658cc19db355298fcb767dcf1"
+  },
+  "scope": "Offline comparison of the original 96 captured frames under the matched 1BRS replacement. Both layouts match the same staged scientific inputs with a presentation change.",
+  "layoutOrder": [
+    "rail",
+    "column",
+    "column",
+    "rail"
+  ],
+  "originalHosts": {
+    "chromium": {
+      "exitCode": 0,
+      "summarySha256": "b8dd7356902fdb0825539ef20134e15e210cc1b968d39ab3dd0e640f355c3a5c",
+      "layouts": {
+        "rail": {
+          "manifestSha256": "44e6cf9cba7e254280f2e675fc59174ffd3eb29e391b3b18cff19485df6fc28a",
+          "samples": 24,
+          "viewport": {
+            "width": 1240,
+            "height": 850
+          },
+          "inputToCommitMs": {
+            "median": 24.0502,
+            "p95": 49.5,
+            "min": 22.3,
+            "max": 66.4001
+          },
+          "inputToFrameMs": {
+            "median": 43.7029,
+            "p95": 72.855,
+            "min": 31.1968,
+            "max": 312.613
+          },
+          "timingFileSha256": [
+            "fe7c6556680f741a5ad4344984873192a5cc1a1599b0935e1a5f7cc35f189eb3",
+            "713f7f37d2fd69e05d0c1f0dfb64b86410e2fee8b61650bb0d041689d69609bc"
+          ]
+        },
+        "column": {
+          "manifestSha256": "c6839a6fdf04db740dfc0fc7ffa0d45922352c1658cc19db355298fcb767dcf1",
+          "samples": 24,
+          "viewport": {
+            "width": 1240,
+            "height": 850
+          },
+          "inputToCommitMs": {
+            "median": 16.2999,
+            "p95": 44.5,
+            "min": 12.7,
+            "max": 54.6001
+          },
+          "inputToFrameMs": {
+            "median": 30.952,
+            "p95": 253.4351,
+            "min": 24.8569,
+            "max": 265.0061
+          },
+          "timingFileSha256": [
+            "f7461b4570cba47a0c6f8cc1f6892659398c897069ea260da5aec77c4faed93b",
+            "294b0d8a8d5bb1a4188b1ab71689ec7f26c55d4af7d487789365ebf634d59721"
+          ]
+        }
+      }
+    },
+    "qt": {
+      "exitCode": 0,
+      "summarySha256": "7a837fa7cdc850d99395d81bd988a3d4c23851de6a55ad64db0a1bf89705a87f",
+      "layouts": {
+        "rail": {
+          "manifestSha256": "44e6cf9cba7e254280f2e675fc59174ffd3eb29e391b3b18cff19485df6fc28a",
+          "samples": 24,
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "inputToCommitMs": {
+            "median": 44.5,
+            "p95": 56.7002,
+            "min": 32.7,
+            "max": 57.1001
+          },
+          "inputToFrameMs": {
+            "median": 71.3704,
+            "p95": 85.1851,
+            "min": 55.9609,
+            "max": 85.627
+          },
+          "timingFileSha256": [
+            "bb2a74ad30d5def319689f288d1edc23a314197019f9fd4f834db6377c35025e",
+            "989bdebb8969a4e91e04e4e307a5fc8a03fbdc6c8ffc1b75484b1bdaf69a436d"
+          ]
+        },
+        "column": {
+          "manifestSha256": "c6839a6fdf04db740dfc0fc7ffa0d45922352c1658cc19db355298fcb767dcf1",
+          "samples": 24,
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "inputToCommitMs": {
+            "median": 26.05,
+            "p95": 42.8999,
+            "min": 20,
+            "max": 45
+          },
+          "inputToFrameMs": {
+            "median": 56.3459,
+            "p95": 83.396,
+            "min": 45.3301,
+            "max": 107.425
+          },
+          "timingFileSha256": [
+            "1f4f495c21f149b60735df18d2844692b083b41dd6cb744ffde0a697099fb3c1",
+            "d4063e6a829e907d8ed441f722c8b2ed626baf0ed9f46a2d3ef5afcc72fd4fc7"
+          ]
+        }
+      }
+    }
+  },
+  "previousSeparateSummariesAcceptedMixedHosts": true,
+  "refusals": {
+    "mixedHosts": {
+      "exitCode": 2,
+      "diagnostic": "Layouts used different host, capture context, viewport or target"
+    },
+    "reorderedSessions": {
+      "exitCode": 2,
+      "diagnostic": "sessions must use their exact staged site"
+    },
+    "legacyMissingTimingFileBinding": {
+      "exitCode": 2,
+      "diagnostic": "The host receipt does not identify its timing file"
+    },
+    "sameHostDifferentViewport": {
+      "exitCode": 2,
+      "diagnostic": "Layouts used different host, capture context, viewport or target"
+    },
+    "differentNativeInput": {
+      "exitCode": 2,
+      "diagnostic": "Layout sites differ outside the selected presentation"
+    }
+  },
+  "scopedPythonTests": 14,
+  "remaining": "New connected-display captures, actual physical display and graphics confirmation at the workstation, and numerical budget acceptance remain open."
+}
