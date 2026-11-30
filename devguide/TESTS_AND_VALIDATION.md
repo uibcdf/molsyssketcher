@@ -792,7 +792,9 @@ once the host and timing endpoint are accepted.
 Use the staged site and host setup from the initial profile, and switch the
 operation and host order between launches. Use a new output directory on each
 launch. The summarizer accepts one host's session directories at a time and
-checks their runtime, host module, viewport, staged manifest and changed pixels.
+checks their runtime, host module, viewport, staged manifest, measurement
+profile, exact target and changed pixels. Report reopened and retained SVG
+scenes separately. Older receipts remain readable with the fields they carry.
 
 ```bash
 MOLSYSSKETCHER_BROWSER_EXECUTABLE=/usr/bin/google-chrome \
@@ -1963,6 +1965,14 @@ resolution, scale and refresh rate, desktop protocol, browser and Qt versions,
 and graphics configuration. Run hosts sequentially within the limits approved
 for that workstation. Use the same viewport and launch order for both layouts.
 
+The frame receiver's `--desktop` receipt includes the browser-reported
+screen size in CSS pixels, color depth, device pixel ratio and visual viewport
+scale. It records the launcher platform and the declared X11 or Wayland
+session type when available. The measured viewport remains attached to each
+workload. Chromium uses the host window without viewport emulation on this
+route. Confirm the physical connection, output mode and refresh rate at the
+workstation.
+
 The [desktop inputs](evidence/desktop_inputs_20261129.zip) preserve the same
 two 1BRS windows and the earlier open-fragment inputs. Verify both member
 hashes before staging with the pinned tools and local Sabueso checkout.
@@ -2009,6 +2019,13 @@ for host in chromium qt; do
   done
 done
 ```
+
+The summary rejects batches that mix desktop screen contexts or selection
+lifetimes. The [virtual control](evidence/desktop_timing_context_20261130.json)
+checks that comparison in both engines with the same staged 1BRS site and
+donor at two X11 resolutions. Chromium's fixed emulated viewport previously
+reported the same screen dimensions on both displays. The new receipt
+captures the screen and viewport independently.
 
 Diagnostic timings separate the next animation callback after DOM commit,
 delivery from the compositor timestamp to the receiver and delivery to PNG

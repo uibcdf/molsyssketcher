@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "6ec203b47bbd1fe70056eee0c252aad0ddf641ba",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Existing desktop selector on two private Xvfb displays. Trusted native 1BRS donor selection and exact session grouping.",
+  "stageManifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+  "stageInputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+  "sourceSha256": {
+    "devtools/browser-example.mjs": "89e67eae7699f798f1e1cb10d6e1b56f5ee8c454cbd739d3122ad815dfea29c3",
+    "devtools/receive-frame-latency.mjs": "8d17507d34cb03a3c44dc99db8bc0a7b94148cd4eb40c273112a59bf55a7f4ab",
+    "devtools/frame-latency/summarize.py": "d12eada0cab1560cc0a6c3d2716a7c81fde666bb519238fdb3fb1c19bf62b9a6",
+    "devtools/tests/test_frame_latency_summary.py": "a305c5e82f1e94948f7ade109f78fd68c09429703d6c1f7cdbe0e5bcbc642a14"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSecondsPerGeometry": 130,
+    "lpNumThreads": 1
+  },
+  "chromiumAdditionalFlags": [
+    "--renderer-process-limit=1",
+    "--disable-features=SpareRendererForSitePerProcess",
+    "--js-flags=--single-threaded"
+  ],
+  "verifiedRuns": [
+    {
+      "session": "chromium-1440x900-1",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 813
+      },
+      "receiptSha256": "0a5597ecb7b593b1fcf60d615b288fd0d3b62b42bdce1b8ac61c4a96b1c6016f",
+      "measurementSha256": "e9169cfd794d179e8dc0d3492ab3d1377e94836e248f59f7a33ce850c17ad74f",
+      "measuredSamples": 2
+    },
+    {
+      "session": "chromium-1440x900-2",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 813
+      },
+      "receiptSha256": "0a5597ecb7b593b1fcf60d615b288fd0d3b62b42bdce1b8ac61c4a96b1c6016f",
+      "measurementSha256": "c58d951a99267338d1533e3d07d789bfc10fb3968852831da66f42cdc07e36a3",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1440x900-1",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "1c30f5eef30ab9668b64db90a30858e3fd053e0b274d4501020ecbde6ca694d7",
+      "measurementSha256": "03aaaeb641bbd4de7f9d0e1c85f26b180015f92ccf405b16b5a5ca3a89ecc2e8",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1440x900-2",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "1c30f5eef30ab9668b64db90a30858e3fd053e0b274d4501020ecbde6ca694d7",
+      "measurementSha256": "2224d0a85bd9881030b7afc8ed06025245ccb2392b0dc4526317def5524cea81",
+      "measuredSamples": 2
+    },
+    {
+      "session": "chromium-1600x1000-1",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1600,
+        "height": 1000
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1600,
+          "height": 1000
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 813
+      },
+      "receiptSha256": "bd42460bb677b0295445a4515b98d97c0ef885c92d8fe69b42c7ff4b063616fb",
+      "measurementSha256": "473ce577a8bb48de55902401039f9780f89c8001e83cf53ce9f175f75f22b755",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1600x1000-1",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1600,
+        "height": 1000
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1600,
+          "height": 1000
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "56b4d0896da5b7c013adf0d8dff9b454b24deab7d8f400c3790ae6c017c3ba86",
+      "measurementSha256": "d304971fcdf9727cd54a5b189a3fcbb152b92ba4ca2a114ec6cc5f71e00ef238",
+      "measuredSamples": 2
+    }
+  ],
+  "withEmulatedViewport": [
+    {
+      "session": "chromium-1440x900-1",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1240,
+          "height": 850
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "040ca55b6c2c221e090aaec096e8c43ec7cadc4aec583697b368d7e65eb5b6da",
+      "measurementSha256": "6348080124e03446c63fa5fe5ce3c66d2ab667f1373b07bc452a7765031ae444",
+      "measuredSamples": 2
+    },
+    {
+      "session": "chromium-1440x900-2",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1240,
+          "height": 850
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "040ca55b6c2c221e090aaec096e8c43ec7cadc4aec583697b368d7e65eb5b6da",
+      "measurementSha256": "f30b4d1e7d96cb2ceba610e9a5b8204292037681a5f6b773c1c2f6be2dea6820",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1440x900-1",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "1c30f5eef30ab9668b64db90a30858e3fd053e0b274d4501020ecbde6ca694d7",
+      "measurementSha256": "a002ed07ce9fcf3461576570a9091c3b7a064f1e7e4797e48f4c3846cdd0d961",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1440x900-2",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "1c30f5eef30ab9668b64db90a30858e3fd053e0b274d4501020ecbde6ca694d7",
+      "measurementSha256": "317ceb914d0676c6ea8258489b8bcdc7d5369dfb4ab00706d03e5a6473d7f7d5",
+      "measuredSamples": 2
+    },
+    {
+      "session": "chromium-1600x1000-1",
+      "host": "chromium",
+      "xvfbPixels": {
+        "width": 1600,
+        "height": 1000
+      },
+      "hostRuntime": "158.0.8127.36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1240,
+          "height": 850
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "040ca55b6c2c221e090aaec096e8c43ec7cadc4aec583697b368d7e65eb5b6da",
+      "measurementSha256": "9e3311dd456ee3d08ca70cdc26a18e0cec570be1b991b9405acc1570f23e1a0e",
+      "measuredSamples": 2
+    },
+    {
+      "session": "qt-1600x1000-1",
+      "host": "qt",
+      "xvfbPixels": {
+        "width": 1600,
+        "height": 1000
+      },
+      "hostRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1600,
+          "height": 1000
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "56b4d0896da5b7c013adf0d8dff9b454b24deab7d8f400c3790ae6c017c3ba86",
+      "measurementSha256": "091186045bce7e2b88ab9aa2b91eaead4908d8c50712fa653a8d1587b310eabe",
+      "measuredSamples": 2
+    }
+  ],
+  "verifiedSamples": 12,
+  "groups": {
+    "chromium": {
+      "sameScreenSummarySha256": "e1c3cacd0eac235b59e6a00e9e8daa62477fcf391b6c17c4750c95b48f16c7c9",
+      "sameScreenSamples": 4,
+      "mixedScreenStatus": "refused",
+      "diagnosticSha256": "7ea1e578a213ce3308622072be3a6632324a416b63adfd7401f86f5bfd53ba14"
+    },
+    "qt": {
+      "sameScreenSummarySha256": "3be688dc1429afd619d110d01d3a3ea1ff0fed07c3f6c6eb6aa26efe8a5b79b3",
+      "sameScreenSamples": 4,
+      "mixedScreenStatus": "refused",
+      "diagnosticSha256": "8b06c42c669bf1ab13ce32b9c3e15ed0a1fef60b8e3b211896561aee84944472"
+    }
+  },
+  "legacyResults": {
+    "rebuild": {
+      "samples": 16,
+      "summarySha256": "83f784e21f5c7f15784a8ab85292bf0582ec1cb580bbece53c4e3aa9507d0a61"
+    },
+    "retain": {
+      "samples": 16,
+      "summarySha256": "8032c6b753fb82649b9afbbd495d500d6a03dca3e35ae0dbd00eb34b66b0cf85"
+    },
+    "mixedSelectionLifetimes": {
+      "beforeSamples": 16,
+      "afterStatus": "refused",
+      "diagnosticSha256": "27f38111c9d8469fd1c5ed9f22473f8646d7cd8cb0ad3c10ab6fd918104cdd09"
+    }
+  },
+  "emulatedScreenMix": {
+    "beforeSamples": 4,
+    "afterStatus": "refused",
+    "previousSummarySha256": "a4af2ad0bd0a4dbe19ca8ecd0aea0a9339ada67359682d6f744075c66d8c957c"
+  },
+  "summaryRegression": {
+    "cases": 4,
+    "passed": 4,
+    "reportSha256": "7130433309b9fd4284382ede26018e4919c1a376daa3f94a08505ac00bde0c2f"
+  },
+  "desktopInspectorControl": {
+    "status": "passed",
+    "checks": 35,
+    "manifestSha256": "75e92339b61a81cc8c1c821f9c6e656d6d04aa345132b6ac52122f4b656f01eb",
+    "receiptSha256": "180309f926b85dc04c0a1c386cd51524a0a6fbd601dcb5eb688fd8605aa5ef2f",
+    "olderSiteStatus": "failed-current-announcement-guard",
+    "olderSiteReceiptSha256": "9bedaa91cd9d062001d46ebf83437de9ad558cfd63f8d1c36f4318472efc1435",
+    "staleDisplayReadinessAttemptSha256": "b31e385f910b47c68c7a99aef9212a469826f9751d9cfa6b480a48d01b0c486e"
+  }
+}

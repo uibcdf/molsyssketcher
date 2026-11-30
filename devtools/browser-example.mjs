@@ -115,7 +115,7 @@ export async function receiveBrowserExample({
     browser = await chromium.launch(options);
     receipt.browser = browser.version();
     const page = await browser.newPage({
-      viewport: { width: 1240, height: 850 },
+      viewport: desktop ? null : { width: 1240, height: 850 },
     });
     page.setDefaultTimeout(20000);
     page.on("pageerror", recordError);

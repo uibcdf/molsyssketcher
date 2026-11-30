@@ -666,8 +666,24 @@ const plan = {
   retainPointerScene,
   timingBreakdown: values["timing-breakdown"],
 };
-const receive = (transport) =>
-  values.lifecycle
+async function receive(transport) {
+  if (values.desktop) {
+    const display = await transport.page.evaluate(() => ({
+      screenCssPixels: { width: screen.width, height: screen.height },
+      colorDepth: screen.colorDepth,
+      devicePixelRatio: window.devicePixelRatio,
+      visualViewportScale: window.visualViewport?.scale ?? null,
+    }));
+    const sessionType = process.env.XDG_SESSION_TYPE;
+    transport.receipt.desktopContext = {
+      platform: process.platform,
+      sessionType: ["wayland", "x11"].includes(sessionType)
+        ? sessionType
+        : null,
+      ...display,
+    };
+  }
+  return values.lifecycle
     ? receiveLifecycle({
         ...transport,
         scenario: only,
@@ -675,6 +691,7 @@ const receive = (transport) =>
         unit: lifecycleUnit,
       })
     : receiveFrames({ ...transport, plan });
+}
 if (mode === "stage" && site) {
   stage(site, ...nativeInputs, interfaceLayout);
 } else if (mode === "chromium") {
@@ -683,13 +700,14 @@ if (mode === "stage" && site) {
     output,
     kind,
     desktop: values.desktop,
-    receive: async ({ page, check }) => {
+    receive: async ({ page, check, receipt }) => {
       const session = await page.context().newCDPSession(page);
       try {
         await receive({
           page,
           output,
           check,
+          receipt,
           send: session.send.bind(session),
           listen: (handler) => {
             session.on("Page.screencastFrame", handler);
@@ -712,11 +730,12 @@ if (mode === "stage" && site) {
     scope: values.lifecycle
       ? "Repeated SVG view lifetime and renderer counters"
       : plan.scope,
-    receive: async ({ page, check }) => {
+    receive: async ({ page, check, receipt }) => {
       await receive({
         page,
         output,
         check,
+        receipt,
         send: page.send.bind(page),
         listen: (handler) => {
           const receive = (event) => {

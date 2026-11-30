@@ -11,6 +11,14 @@ from statistics import median
 FIELDS = ("inputToFrameMs", "inputToCommitMs")
 TIMING_FIELDS = ("commitToAnimationCallbackMs", "frameTimestampToListenerMs", "listenerToDecodedMs")
 EVENT_TIMING_FIELDS = ("inputToNextPaintMs", "inputDelayMs", "processingMs")
+PROFILE_FIELDS = (
+    "interactionProfile",
+    "interactionLayout",
+    "layoutLifetime",
+    "pointerSceneLifetime",
+    "denseProfile",
+    "samplingIntervalUs",
+)
 
 
 def statistics(values):
@@ -37,8 +45,14 @@ def receive(directory):
         raise ValueError(f"Incomplete or failed receiver in {directory}")
     identity = {
         field: receipt[field]
-        for field in ("browser", "manifestSha256", "hostHead", "hostModuleSha256", "displayProfile")
+        for field in (
+            "browser", "manifestSha256", "hostHead", "hostModuleSha256",
+            "displayProfile", "desktopContext",
+        )
         if field in receipt
+    }
+    identity["measurementProfile"] = {
+        field: measurement[field] for field in PROFILE_FIELDS if field in measurement
     }
     if measurement.get("timingBreakdown"):
         identity["timingBreakdown"] = True
@@ -52,7 +66,11 @@ def summarize(directories, spike_ms):
     for directory in directories:
         current, measurement, digest = receive(directory)
         if identity is not None and current != identity:
-            raise ValueError("Use the same engine, host revision, and staged site per summary")
+            mismatches = ", ".join(
+                field for field in sorted(identity.keys() | current.keys())
+                if identity.get(field) != current.get(field)
+            )
+            raise ValueError(f"Incompatible timing sessions in {directory}: {mismatches}")
         identity = current
         if digest in digests:
             raise ValueError(f"Duplicate timing receipt in {directory}")
@@ -60,16 +78,29 @@ def summarize(directories, spike_ms):
         seen = set()
         for cell in measurement["workloads"]:
             key = (cell["scenario"], cell["operation"])
-            if key in seen or len(cell["samples"]) != measurement["measured"]:
+            if (
+                key in seen
+                or not cell["samples"]
+                or len(cell["samples"]) != measurement["measured"]
+            ):
                 raise ValueError(f"Unexpected samples for {key} in {directory}")
             seen.add(key)
-            group = groups.setdefault(key, {"viewport": cell["viewport"], "sessions": []})
+            group = groups.setdefault(
+                key,
+                {
+                    "viewport": cell["viewport"],
+                    "target": cell["samples"][0].get("target"),
+                    "sessions": [],
+                },
+            )
             if group["viewport"] != cell["viewport"]:
                 raise ValueError(f"Viewport changed for {key} in {directory}")
             samples = []
             timing_samples = []
             event_timings = []
             for sample in cell["samples"]:
+                if sample.get("target") != group["target"]:
+                    raise ValueError(f"Target changed for {key} in {directory}")
                 frame, commit = (sample[field] for field in FIELDS)
                 hashes = list(zip(sample["baselinePixels"], sample["updatedPixels"], strict=True))
                 if (
@@ -181,7 +212,11 @@ def main():
         parser.error("supply each session once")
     if not isfinite(args.spike_ms) or args.spike_ms <= 0:
         parser.error("supply a positive finite spike threshold")
-    print(json.dumps(summarize(directories, args.spike_ms), indent=2, allow_nan=False))
+    try:
+        result = summarize(directories, args.spike_ms)
+    except ValueError as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

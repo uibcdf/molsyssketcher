@@ -440,6 +440,15 @@ receive their connector cutouts. P0.6 and I5.4 retain approved-budget and
 connected-display receiving.
 [Source-summary connector masks](TESTS_AND_VALIDATION.md#connector-masks-on-source-summary-diagrams)
 
+Desktop timing receipts record screen dimensions and scales separately
+from the workload viewport. Chromium uses the host window without viewport
+emulation in desktop mode. The summarizer rejects different desktop
+contexts, measurement profiles and selected targets. Matching two-launch
+batches at 1440 × 900 pass on both engines, and mixing a 1600 × 1000
+display is refused. The existing-display rehearsal uses private Xvfb.
+Physical-display review and the performance budgets remain open.
+[Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.
