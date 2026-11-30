@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "1558b3c67904ce5e940a3e549ee7e4e18c9506f9",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "candidate": "Selecting score sets only when a route pair produces a measurable contribution.",
+  "sourceSha256": {
+    "base": "b58b137d2d0e3175a2c63263c991cd9a8e324b2638d62bfb59caed13f0e01436",
+    "candidate": "378aea240704baca18ebcaaf3386efbf869c3666ca6ed7a6fc04206ffd8752db",
+    "receiver": "cb92d1cec890cd31b78981287518200b748c9f3acaa80df8f21b63e8859c5b30",
+    "nodeProbe": "3c9790227149a6ae5cecaa654d554a2216236b5a8c62f4203b9cd76560d7e55c"
+  },
+  "stages": {
+    "synthetic": {
+      "base": {
+        "stagedManifestSha256": "b225e00f80596b5d16a63f012fbc54c97ab16cf3d1c4b5c98b8a0f345ccb6556",
+        "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+        "routingModuleSha256": "b75c05fa3a75bec79d59a672e16ea8b48479e0152a77029d51f9fb866a02a9c8"
+      },
+      "candidate": {
+        "stagedManifestSha256": "ae0fffe6aa562d58980d474388823a2b41681ebdba7df99479928dabd7a11afa",
+        "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+        "routingModuleSha256": "69dd3b856ce81e78fac82ad7860ebadbbde940e6cdea0c33efd3919f81e3aee9"
+      }
+    },
+    "native": {
+      "base": {
+        "stagedManifestSha256": "d1c6de71fd1b161e541c7adb664f5e58eaf9b1e73bd69b777279f1632182a82e",
+        "inputsSha256": "d1fee5eb02efec2f382b85c9ae2e3bffbb3b0d20d4a77c3b94297f0693f7835b",
+        "routingModuleSha256": "b75c05fa3a75bec79d59a672e16ea8b48479e0152a77029d51f9fb866a02a9c8"
+      },
+      "candidate": {
+        "stagedManifestSha256": "e5ee0629023c04c8aac558416fa07e92d0cadfa6de12f4a1e2f954e5f555feac",
+        "inputsSha256": "d1fee5eb02efec2f382b85c9ae2e3bffbb3b0d20d4a77c3b94297f0693f7835b",
+        "routingModuleSha256": "69dd3b856ce81e78fac82ad7860ebadbbde940e6cdea0c33efd3919f81e3aee9"
+      }
+    }
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "hostCpuMask": "2,3",
+    "hostCpuQuota": "200%",
+    "hostRuntimeSeconds": 85,
+    "nodeCpuMask": "2",
+    "nodeCpuQuota": "100%",
+    "nodeRuntimeSeconds": 70,
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "lpNumThreads": 1
+  },
+  "node": {
+    "sha256": "6da57329c4153c2b39f05aeb60c1481f064f5ad3d7c60d4b6e700b108a9f53af",
+    "seed": 315643,
+    "equivalentGrids": 72,
+    "requests": 666,
+    "warmupsPerBuild": 6,
+    "grids": [
+      {
+        "requests": 0,
+        "obstacles": 0,
+        "received": "3d2dd7e09dcaf4f8fe5aa860261a6b9047bdf74f7978f5ce9183e18c7aaffe98"
+      },
+      {
+        "requests": 1,
+        "obstacles": 1,
+        "received": "f040a97d3a2a082b605a7a1013f3eb47872a49876a99324a4940ecdd0c0076a1"
+      },
+      {
+        "requests": 2,
+        "obstacles": 2,
+        "received": "7220d83c3dd810a4bdb34076f7f45f59733cd8f2343bb2046ad653569d3a81f5"
+      },
+      {
+        "requests": 3,
+        "obstacles": 3,
+        "received": "773221e0b61fc938b376b4473e91ac3413acdf853e163281895a8a2317e4d6d8"
+      },
+      {
+        "requests": 4,
+        "obstacles": 4,
+        "received": "3b779e4f59e050381aacc2c25c1cb04b8c206d7ea52c017e739c7a42bad9ca53"
+      },
+      {
+        "requests": 5,
+        "obstacles": 0,
+        "received": "f6053d2ed2f899262479db13ee5f782ecf245c45bea80daa9f2c214b77ff0649"
+      },
+      {
+        "requests": 6,
+        "obstacles": 1,
+        "received": "7aab7767f4223ab87f29a7b0bf3f9b7354cefdc460013b47f720a31d0ec3d8a3"
+      },
+      {
+        "requests": 7,
+        "obstacles": 2,
+        "received": "c199807ef93fe0c6de1cd29b5e26d1ce7a00ff768379f1748799e1c647d68da2"
+      },
+      {
+        "requests": 8,
+        "obstacles": 3,
+        "received": "a0f4d9dbc2617ee306f3b9dae9f5a13317df0316156d8057ff51baf54c05817d"
+      },
+      {
+        "requests": 9,
+        "obstacles": 4,
+        "received": "d591ef1ba4eeec80fbf2ccf201f5baa63bd2c900e17dfe2709a1adaa6985c8d6"
+      },
+      {
+        "requests": 10,
+        "obstacles": 0,
+        "received": "d1f0547d7c0d5bfdd357bf630a79bd68446cb45a004496466e59f0b22b58d956"
+      },
+      {
+        "requests": 11,
+        "obstacles": 1,
+        "received": "3e489e424a64e5a7c8c7e1fb42d87ed8cb54ec3742aef77d98ebe93441160a88"
+      },
+      {
+        "requests": 12,
+        "obstacles": 2,
+        "received": "3ec528d6de780fa36e680c6ef4b1a6e210d063ca49ac14a3c6fd2226e20f7737"
+      },
+      {
+        "requests": 13,
+        "obstacles": 3,
+        "received": "6d95a89d87024dd41809423d5dbc8f50226c59f7f5cd2553c847130f1bc46112"
+      },
+      {
+        "requests": 14,
+        "obstacles": 4,
+        "received": "5a2c813587c9c8feb228cdc674ffdef57e150aeb247ddc59edd497cdb028fe6a"
+      },
+      {
+        "requests": 15,
+        "obstacles": 0,
+        "received": "9fb5f74478788b686edf125483d16432c9ebdc25fabae38c93bbf56461155ffe"
+      },
+      {
+        "requests": 16,
+        "obstacles": 1,
+        "received": "82a2194d5e05733c61855a44cf2e2610c0af2c98e219913eb0a501a17afd8d97"
+      },
+      {
+        "requests": 17,
+        "obstacles": 2,
+        "received": "acf64903c3d36536a020cf4a5ee303d796896868510c63bb535e92dfbf87ba5d"
+      },
+      {
+        "requests": 18,
+        "obstacles": 3,
+        "received": "4fa18fd534c9fac9084d8f9e258f5691493deb3c5ff036250afcf1882698a790"
+      },
+      {
+        "requests": 19,
+        "obstacles": 4,
+        "received": "dd4b412b8191a68c983bfe012392d0415b7b6fa0754b5da5fe4c7bbf47277c30"
+      },
+      {
+        "requests": 20,
+        "obstacles": 0,
+        "received": "51e2c1fa40aba3fe2f14baec38abd95f2d0b8bc1c9a90ecc93460209b7d415cf"
+      },
+      {
+        "requests": 0,
+        "obstacles": 1,
+        "received": "3d2dd7e09dcaf4f8fe5aa860261a6b9047bdf74f7978f5ce9183e18c7aaffe98"
+      },
+      {
+        "requests": 1,
+        "obstacles": 2,
+        "received": "543f3121abe2c67869b556fca203da23857bc53c98c8b6015e94cecb21a65b49"
+      },
+      {
+        "requests": 2,
+        "obstacles": 3,
+        "received": "fe9fc25754bc6c687b1e0cd0fb51d189e4d26c7083cbb5c86e03c3d24a25766f"
+      },
+      {
+        "requests": 3,
+        "obstacles": 4,
+        "received": "a5bbc94a6760c0bf4a69244b02b5a218594388840cbd4edf3e86d0395409f66a"
+      },
+      {
+        "requests": 4,
+        "obstacles": 0,
+        "received": "14c13c5095fb4719b2073dcd286532aa65e2effa1d85d230394c7a9c4ef02feb"
+      },
+      {
+        "requests": 5,
+        "obstacles": 1,
+        "received": "cabba98463284030f6e19b4b31b29e9a264177dd6c315c70819adb8c55d6ba9f"
+      },
+      {
+        "requests": 6,
+        "obstacles": 2,
+        "received": "550c2069b9449e22c5351194aac4bc3c1649e43e74fda04a00c5db8eb43bd65b"
+      },
+      {
+        "requests": 7,
+        "obstacles": 3,
+        "received": "b01630e128282767b39554e6fc29bf352367999baccd42cfdb53986be65d65a3"
+      },
+      {
+        "requests": 8,
+        "obstacles": 4,
+        "received": "9b536cad27b16d3cce4161e152b319fbf5731ea87e6927ae2d83ef1bedeadc6c"
+      },
+      {
+        "requests": 9,
+        "obstacles": 0,
+        "received": "a4a6fb5eb91c4c241e502dc13a190abce3b910ad0e1c291a93b25355fe86d54a"
+      },
+      {
+        "requests": 10,
+        "obstacles": 1,
+        "received": "bcd2bcf9d8546e498f5c7580de99cc2a30d2d3df053686fb23977d474cd60f15"
+      },
+      {
+        "requests": 11,
+        "obstacles": 2,
+        "received": "9386116eb97a56fc909f2c360b3be0ff94229f73d1f7d980c5f429406dea09db"
+      },
+      {
+        "requests": 12,
+        "obstacles": 3,
+        "received": "acb10677db2c5ceec6439ba0ce83e6a5d0177313d65e42522c910f70fb4c10cd"
+      },
+      {
+        "requests": 13,
+        "obstacles": 4,
+        "received": "9168c9cdd23e9b00f7782549bdb12ad7144df14925e2370754ee2799731e180d"
+      },
+      {
+        "requests": 14,
+        "obstacles": 0,
+        "received": "1e07779c0bae1c7646a040fd8ff4c6ccdaece25e6c0c8e4c2ecbf94ec58d30a0"
+      },
+      {
+        "requests": 15,
+        "obstacles": 1,
+        "received": "ed059ce4a7887b69992c3154fd3278aa52f1ddaea77a300f7985c4151b5ab207"
+      },
+      {
+        "requests": 16,
+        "obstacles": 2,
+        "received": "2deb24f2028db5de03b6cebdb9ed692887fba92119ecd9a7ceff76f1072b0a55"
+      },
+      {
+        "requests": 17,
+        "obstacles": 3,
+        "received": "4a7cf4a07d45c68774569a7829a79b7a7088a519884e57691ebdc3352ec7b7e7"
+      },
+      {
+        "requests": 18,
+        "obstacles": 4,
+        "received": "ff59a7ecab8fd445c0cff45df59577a2bc6158f9b1c184023f7387e1fb4e4dfb"
+      },
+      {
+        "requests": 19,
+        "obstacles": 0,
+        "received": "3724f1c4d4e27daca454c0faa2cd592357a20c0a9a9046729eaf0cd2ddaea58b"
+      },
+      {
+        "requests": 20,
+        "obstacles": 1,
+        "received": "17af34af798726897ca103cdd8ef6ba4e2965734d7ecdcea13ccdf55ba23adb9"
+      },
+      {
+        "requests": 0,
+        "obstacles": 2,
+        "received": "3d2dd7e09dcaf4f8fe5aa860261a6b9047bdf74f7978f5ce9183e18c7aaffe98"
+      },
+      {
+        "requests": 1,
+        "obstacles": 3,
+        "received": "ef5855880352019a16f0705891fd0c43e1909b5ce35c0021051307c30c11c5ae"
+      },
+      {
+        "requests": 2,
+        "obstacles": 4,
+        "received": "a5273e8c9bfb5e466477108932a6a51013bae31d84a67c6ce0e82250991981a6"
+      },
+      {
+        "requests": 3,
+        "obstacles": 0,
+        "received": "aa86c995dcad26594808aeae39e450514d2b2c88136fbcd62e70ee4924bf1edc"
+      },
+      {
+        "requests": 4,
+        "obstacles": 1,
+        "received": "94993190e90bf3b1c2e773e649f4f26bb0369ceb1f273c0a4ab2287a9a4f1e4a"
+      },
+      {
+        "requests": 5,
+        "obstacles": 2,
+        "received": "f0dd7633cc14afbaec4bd4224c57bc587f97b507bfe63400825cd735a50ab091"
+      },
+      {
+        "requests": 6,
+        "obstacles": 3,
+        "received": "b9788c671210370fe2865d856be8171695f317b682fb0604e0b31e2d6c1b35ee"
+      },
+      {
+        "requests": 7,
+        "obstacles": 4,
+        "received": "c104a16b81db940c57a0df99ffa70fd66c498511f5c546c2baa4ea76e56def7f"
+      },
+      {
+        "requests": 8,
+        "obstacles": 0,
+        "received": "a9997df7651e13811247dc075a786bac7f639e61fbd360c24e68fab8b0066a9a"
+      },
+      {
+        "requests": 9,
+        "obstacles": 1,
+        "received": "dbae78324759af4c0431cbd2ebbb699b45e9344d7c35883a3283d6bfc21cc408"
+      },
+      {
+        "requests": 10,
+        "obstacles": 2,
+        "received": "29c3ad27e1202bb41e8c2eb37fd638d27d1d2278dc252e8158c0c9ff4e9a494c"
+      },
+      {
+        "requests": 11,
+        "obstacles": 3,
+        "received": "2fbe4568187a57202999e76881786dfc9eb76be5843c2d00bbd75ffb6dfae7aa"
+      },
+      {
+        "requests": 12,
+        "obstacles": 4,
+        "received": "83024082538d4f5bf3f501b780ae0bce9b806956f8c297493a8eff373d73457a"
+      },
+      {
+        "requests": 13,
+        "obstacles": 0,
+        "received": "2817a1b53c08ad3fdba8b86ae33e8b4c94f3c997dd3dba238d36abe0f5fda885"
+      },
+      {
+        "requests": 14,
+        "obstacles": 1,
+        "received": "fea366bd73ca6f4988d9f7db5f1c1bb3909d5a7039c899e02665e67aaa903131"
+      },
+      {
+        "requests": 15,
+        "obstacles": 2,
+        "received": "f08e3c024cbbba6d21a7253737e4cb214ca45b73c3fd5a0c1d73f7f5564661c1"
+      },
+      {
+        "requests": 16,
+        "obstacles": 3,
+        "received": "1af4c7fee4c5047d92721e3aa4cbbb9b20a8379d04d7793a5dcb98aa52aa7746"
+      },
+      {
+        "requests": 17,
+        "obstacles": 4,
+        "received": "a0c68cecb46dc14c9d4c177f6c42d9108ecef1df2a71589816d1b6c6a9d16966"
+      },
+      {
+        "requests": 18,
+        "obstacles": 0,
+        "received": "3ca40b6c16e9aa6b51df5da55bb79228d0c702958ab481213e33be49eed12117"
+      },
+      {
+        "requests": 19,
+        "obstacles": 1,
+        "received": "90d21e4cb0a90de9b21ebf3927380d3022afdc52808407be9840944cd29fba57"
+      },
+      {
+        "requests": 20,
+        "obstacles": 2,
+        "received": "7422ff92119d495e52fa5fa2fa556dda2eebff8752b71f128b6ab2d9240c3225"
+      },
+      {
+        "requests": 0,
+        "obstacles": 3,
+        "received": "3d2dd7e09dcaf4f8fe5aa860261a6b9047bdf74f7978f5ce9183e18c7aaffe98"
+      },
+      {
+        "requests": 1,
+        "obstacles": 4,
+        "received": "d948020691dbd9ad0ee664d9b6e0f19620c5a539c80007f01a62ba00c6d9f183"
+      },
+      {
+        "requests": 2,
+        "obstacles": 0,
+        "received": "8c2ba16379bdebb4841e4d832a48d95c328eca809f771d4787443eadc82c815b"
+      },
+      {
+        "requests": 3,
+        "obstacles": 1,
+        "received": "86867a9624aafaeadad7a52d35d99265490742e8a33774977360cb52bfe2409f"
+      },
+      {
+        "requests": 4,
+        "obstacles": 2,
+        "received": "904ed22ff96ee22185efe8426c0b1dfa034797c08f231cc7ab8c278f404cb87b"
+      },
+      {
+        "requests": 5,
+        "obstacles": 3,
+        "received": "27e39a9313883e538948c2a737e7d520931d4314290fd21685a71dafe9fbc667"
+      },
+      {
+        "requests": 6,
+        "obstacles": 4,
+        "received": "6bfc6fda3e18c33d1b316ea2f2d073fde884a83497fa787bffd3017309d2b17e"
+      },
+      {
+        "requests": 7,
+        "obstacles": 0,
+        "received": "7a672b711f114a64456a457408e0ac03be797ac04fde38bd8e7a1b4450957517"
+      },
+      {
+        "requests": 8,
+        "obstacles": 1,
+        "received": "9bf9542421cd1ad042915a181102467d511c0bee87d2845c0e2ede5252625106"
+      }
+    ],
+    "profiles": [
+      {
+        "profile": "synthetic",
+        "receivedSceneSha256": "f9fd095df0e0c1612111d57148191eeaae1aec8657fa1949aa32a2c912656d70",
+        "roles": 48,
+        "base": {
+          "samples": 24,
+          "medianMs": 88.126,
+          "p95Ms": 142.699
+        },
+        "candidate": {
+          "samples": 24,
+          "medianMs": 85.108,
+          "p95Ms": 128.25
+        },
+        "baseMs": [
+          91.372,
+          86.567,
+          86.664,
+          80.317,
+          86.07,
+          88.382,
+          92.595,
+          85.073,
+          79.414,
+          212.688,
+          138.067,
+          98.206,
+          142.699,
+          97.116,
+          88.106,
+          88.804,
+          81.977,
+          83.483,
+          77.784,
+          100.569,
+          82.122,
+          88.145,
+          76.972,
+          109.678
+        ],
+        "candidateMs": [
+          85.01,
+          83.971,
+          92.962,
+          107.509,
+          95.922,
+          90.81,
+          88.665,
+          83.891,
+          83.024,
+          150.583,
+          126.966,
+          77.844,
+          87.662,
+          128.25,
+          83.057,
+          79.271,
+          78.211,
+          88.799,
+          85.144,
+          95.087,
+          77.728,
+          85.071,
+          83.212,
+          76.023
+        ]
+      },
+      {
+        "profile": "native",
+        "receivedSceneSha256": "eda46f3f79f5eb7cfd5d20f5e733b6d58b2b769e8debb323ba94111db555db0b",
+        "roles": 24,
+        "base": {
+          "samples": 24,
+          "medianMs": 18.7,
+          "p95Ms": 36.804
+        },
+        "candidate": {
+          "samples": 24,
+          "medianMs": 17.442,
+          "p95Ms": 49.037
+        },
+        "baseMs": [
+          22.726,
+          18.104,
+          19.911,
+          18.817,
+          17.392,
+          19.337,
+          17.61,
+          19.048,
+          18.584,
+          18.347,
+          17.581,
+          17.563,
+          17.739,
+          17.627,
+          19.493,
+          42.101,
+          18.577,
+          32.683,
+          18.947,
+          19.419,
+          36.804,
+          18.925,
+          17.239,
+          18.04
+        ],
+        "candidateMs": [
+          17.033,
+          52.868,
+          17.392,
+          16.735,
+          16.5,
+          16.368,
+          21.245,
+          17.001,
+          49.037,
+          18.817,
+          32.922,
+          16.184,
+          19.18,
+          17.716,
+          17.491,
+          18.122,
+          16.608,
+          16.077,
+          15.732,
+          17.683,
+          17.808,
+          16.569,
+          16.235,
+          19.381
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "session": "chromium-synthetic-base-a",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "synthetic",
+      "build": "base",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "7abf1efeb5859ef3ba344f739da722899cb4061785a4a16721ac3b8379139e39",
+      "captureSha256": "90006c7873ba4d7f252710e93bb444af1307a018b18141103c1f851f7149b4cd",
+      "samples": [
+        {
+          "inputToCommitMs": 342.1,
+          "inputToCaptureMs": 365.455
+        },
+        {
+          "inputToCommitMs": 168.7,
+          "inputToCaptureMs": 190.333
+        },
+        {
+          "inputToCommitMs": 187.7,
+          "inputToCaptureMs": 203.175
+        },
+        {
+          "inputToCommitMs": 129.3,
+          "inputToCaptureMs": 140.721
+        },
+        {
+          "inputToCommitMs": 130.1,
+          "inputToCaptureMs": 141.801
+        },
+        {
+          "inputToCommitMs": 381,
+          "inputToCaptureMs": 398.537
+        }
+      ]
+    },
+    {
+      "session": "chromium-synthetic-candidate-a",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "synthetic",
+      "build": "candidate",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "712868af30da41aee5474a6e3e6ed9f65b949507d545006688707d796ef1c471",
+      "captureSha256": "86211f9f603ac57b23fb2b08ea4a465c5826c951b294d03f33f53625abc36d90",
+      "samples": [
+        {
+          "inputToCommitMs": 136.5,
+          "inputToCaptureMs": 155.901
+        },
+        {
+          "inputToCommitMs": 366.9,
+          "inputToCaptureMs": 381.269
+        },
+        {
+          "inputToCommitMs": 149.2,
+          "inputToCaptureMs": 166.815
+        },
+        {
+          "inputToCommitMs": 125.5,
+          "inputToCaptureMs": 138.459
+        },
+        {
+          "inputToCommitMs": 121.2,
+          "inputToCaptureMs": 137.643
+        },
+        {
+          "inputToCommitMs": 125.3,
+          "inputToCaptureMs": 138.719
+        }
+      ]
+    },
+    {
+      "session": "qt-native-candidate-a",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "native",
+      "build": "candidate",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "5f5a2ee94977d6da35a03e223e6c5ae5b1c73ecb5653e6f9af3607ff5b01136a",
+      "captureSha256": "031b135cf8574a719c9a08e726c4530f0e55a090d4b63debc6d7bc6c65691d4c",
+      "samples": [
+        {
+          "inputToCommitMs": 70.3,
+          "inputToCaptureMs": 104.657
+        },
+        {
+          "inputToCommitMs": 65.4,
+          "inputToCaptureMs": 101.189
+        },
+        {
+          "inputToCommitMs": 60,
+          "inputToCaptureMs": 94.267
+        },
+        {
+          "inputToCommitMs": 62.7,
+          "inputToCaptureMs": 101.345
+        },
+        {
+          "inputToCommitMs": 63.8,
+          "inputToCaptureMs": 100.07
+        },
+        {
+          "inputToCommitMs": 67.8,
+          "inputToCaptureMs": 102.879
+        }
+      ]
+    },
+    {
+      "session": "qt-native-base-a",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "native",
+      "build": "base",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "7f503364fcbce0e3f547f7f7c81eed5ef40c800d9951a45e6213e73641e9770b",
+      "captureSha256": "a52cf8ffce71fb62f2328be7aee51bfe6da33e72c4f346f81bf1136606aa5f38",
+      "samples": [
+        {
+          "inputToCommitMs": 86.8,
+          "inputToCaptureMs": 123.242
+        },
+        {
+          "inputToCommitMs": 64.3,
+          "inputToCaptureMs": 98.955
+        },
+        {
+          "inputToCommitMs": 63.8,
+          "inputToCaptureMs": 97.985
+        },
+        {
+          "inputToCommitMs": 71.2,
+          "inputToCaptureMs": 108.312
+        },
+        {
+          "inputToCommitMs": 64.9,
+          "inputToCaptureMs": 100.074
+        },
+        {
+          "inputToCommitMs": 65.7,
+          "inputToCaptureMs": 112.579
+        }
+      ]
+    },
+    {
+      "session": "qt-synthetic-base-a",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "synthetic",
+      "build": "base",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "b4e131b5ac8e79f610f4645918fae40f275153ddd97e41d5f3000136ffea455b",
+      "captureSha256": "f69422609b86d645ac70a0dc247dde609a7d22cbfb7bff421ba1efac397dad1f",
+      "samples": [
+        {
+          "inputToCommitMs": 171.8,
+          "inputToCaptureMs": 218.889
+        },
+        {
+          "inputToCommitMs": 172.4,
+          "inputToCaptureMs": 219.706
+        },
+        {
+          "inputToCommitMs": 195.7,
+          "inputToCaptureMs": 244.525
+        },
+        {
+          "inputToCommitMs": 170.5,
+          "inputToCaptureMs": 217.74
+        },
+        {
+          "inputToCommitMs": 168.4,
+          "inputToCaptureMs": 215.876
+        },
+        {
+          "inputToCommitMs": 167.6,
+          "inputToCaptureMs": 215.171
+        }
+      ]
+    },
+    {
+      "session": "qt-synthetic-candidate-a",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "synthetic",
+      "build": "candidate",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "98a0a53ceb1dd68b35e82df849d9ddda2db72edc59ad2de6f6bace5fd40196d3",
+      "captureSha256": "321f847bc8b46cd6c1329333913008beaf7342e3f5d122be10a3f6904d2f42b5",
+      "samples": [
+        {
+          "inputToCommitMs": 177.4,
+          "inputToCaptureMs": 216.907
+        },
+        {
+          "inputToCommitMs": 167.7,
+          "inputToCaptureMs": 214.213
+        },
+        {
+          "inputToCommitMs": 175.7,
+          "inputToCaptureMs": 223.0
+        },
+        {
+          "inputToCommitMs": 164.6,
+          "inputToCaptureMs": 211.189
+        },
+        {
+          "inputToCommitMs": 162,
+          "inputToCaptureMs": 202.071
+        },
+        {
+          "inputToCommitMs": 160.8,
+          "inputToCaptureMs": 207.185
+        }
+      ]
+    },
+    {
+      "session": "chromium-native-candidate-a",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "native",
+      "build": "candidate",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "921873d0eca90607fb39bd5008ffb42a2355411b96305f03511ed25799f17848",
+      "captureSha256": "551eb7b6cf7120abc357a03c0e71536fedb9193a611f31e31b08597d04f1fe1c",
+      "samples": [
+        {
+          "inputToCommitMs": 266.3,
+          "inputToCaptureMs": 697.379
+        },
+        {
+          "inputToCommitMs": 116,
+          "inputToCaptureMs": 630.471
+        },
+        {
+          "inputToCommitMs": 72.6,
+          "inputToCaptureMs": 85.282
+        },
+        {
+          "inputToCommitMs": 48.2,
+          "inputToCaptureMs": 62.463
+        },
+        {
+          "inputToCommitMs": 90.7,
+          "inputToCaptureMs": 118.243
+        },
+        {
+          "inputToCommitMs": 47.6,
+          "inputToCaptureMs": 62.091
+        }
+      ]
+    },
+    {
+      "session": "chromium-native-base-a",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "native",
+      "build": "base",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "609881d31a762dbb6c979963b5f111f3c39f2b4638968dc67213626e232c04e8",
+      "captureSha256": "048d58b121db3204a05815c9997106271a7e559267af085a273d8845793c3f33",
+      "samples": [
+        {
+          "inputToCommitMs": 56.9,
+          "inputToCaptureMs": 67.331
+        },
+        {
+          "inputToCommitMs": 166.1,
+          "inputToCaptureMs": 681.154
+        },
+        {
+          "inputToCommitMs": 155.8,
+          "inputToCaptureMs": 665.676
+        },
+        {
+          "inputToCommitMs": 153,
+          "inputToCaptureMs": 663.861
+        },
+        {
+          "inputToCommitMs": 87.2,
+          "inputToCaptureMs": 101.205
+        },
+        {
+          "inputToCommitMs": 52.6,
+          "inputToCaptureMs": 77.385
+        }
+      ]
+    },
+    {
+      "session": "chromium-synthetic-candidate-b",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "synthetic",
+      "build": "candidate",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "712868af30da41aee5474a6e3e6ed9f65b949507d545006688707d796ef1c471",
+      "captureSha256": "a69563e228be358e9f91289647dd5da948668d903f357e2b1a9ecabb87563d3c",
+      "samples": [
+        {
+          "inputToCommitMs": 130.5,
+          "inputToCaptureMs": 145.985
+        },
+        {
+          "inputToCommitMs": 174.3,
+          "inputToCaptureMs": 187.863
+        },
+        {
+          "inputToCommitMs": 135.1,
+          "inputToCaptureMs": 162.507
+        },
+        {
+          "inputToCommitMs": 157.9,
+          "inputToCaptureMs": 175.248
+        },
+        {
+          "inputToCommitMs": 124.3,
+          "inputToCaptureMs": 146.597
+        },
+        {
+          "inputToCommitMs": 161.2,
+          "inputToCaptureMs": 170.809
+        }
+      ]
+    },
+    {
+      "session": "chromium-synthetic-base-b",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "synthetic",
+      "build": "base",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "7abf1efeb5859ef3ba344f739da722899cb4061785a4a16721ac3b8379139e39",
+      "captureSha256": "9f80d8d9531a13ab8458c803a3103be67950a4bf11b73d2465a05749d289ee7b",
+      "samples": [
+        {
+          "inputToCommitMs": 132.5,
+          "inputToCaptureMs": 154.247
+        },
+        {
+          "inputToCommitMs": 136.1,
+          "inputToCaptureMs": 146.527
+        },
+        {
+          "inputToCommitMs": 142.4,
+          "inputToCaptureMs": 154.173
+        },
+        {
+          "inputToCommitMs": 128.1,
+          "inputToCaptureMs": 144.079
+        },
+        {
+          "inputToCommitMs": 131.6,
+          "inputToCaptureMs": 154.129
+        },
+        {
+          "inputToCommitMs": 124.3,
+          "inputToCaptureMs": 138.939
+        }
+      ]
+    },
+    {
+      "session": "qt-native-base-b",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "native",
+      "build": "base",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "7f503364fcbce0e3f547f7f7c81eed5ef40c800d9951a45e6213e73641e9770b",
+      "captureSha256": "4f116cb1def5f032f8dd6baa095b15b3f385b03c558661b478c6aa3e24b27ec8",
+      "samples": [
+        {
+          "inputToCommitMs": 73.2,
+          "inputToCaptureMs": 108.295
+        },
+        {
+          "inputToCommitMs": 64.8,
+          "inputToCaptureMs": 98.651
+        },
+        {
+          "inputToCommitMs": 64.7,
+          "inputToCaptureMs": 109.329
+        },
+        {
+          "inputToCommitMs": 65.2,
+          "inputToCaptureMs": 100.076
+        },
+        {
+          "inputToCommitMs": 64.7,
+          "inputToCaptureMs": 111.319
+        },
+        {
+          "inputToCommitMs": 64.1,
+          "inputToCaptureMs": 99.118
+        }
+      ]
+    },
+    {
+      "session": "qt-native-candidate-b",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "native",
+      "build": "candidate",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "5f5a2ee94977d6da35a03e223e6c5ae5b1c73ecb5653e6f9af3607ff5b01136a",
+      "captureSha256": "259f68a94504a9c283d6b41c534692a64dd183457dffc8473b4d2a8db3344c8a",
+      "samples": [
+        {
+          "inputToCommitMs": 72.5,
+          "inputToCaptureMs": 108.573
+        },
+        {
+          "inputToCommitMs": 64.6,
+          "inputToCaptureMs": 99.838
+        },
+        {
+          "inputToCommitMs": 63.4,
+          "inputToCaptureMs": 98.613
+        },
+        {
+          "inputToCommitMs": 63.7,
+          "inputToCaptureMs": 106.162
+        },
+        {
+          "inputToCommitMs": 64.1,
+          "inputToCaptureMs": 99.416
+        },
+        {
+          "inputToCommitMs": 62.6,
+          "inputToCaptureMs": 109.581
+        }
+      ]
+    },
+    {
+      "session": "qt-synthetic-candidate-b",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "synthetic",
+      "build": "candidate",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "98a0a53ceb1dd68b35e82df849d9ddda2db72edc59ad2de6f6bace5fd40196d3",
+      "captureSha256": "8b10b0dba02bc37c4468348b5ed8c05ba78d9ef0d4177be71a0e93790f449877",
+      "samples": [
+        {
+          "inputToCommitMs": 177.4,
+          "inputToCaptureMs": 223.615
+        },
+        {
+          "inputToCommitMs": 170,
+          "inputToCaptureMs": 216.817
+        },
+        {
+          "inputToCommitMs": 173.4,
+          "inputToCaptureMs": 220.074
+        },
+        {
+          "inputToCommitMs": 166.7,
+          "inputToCaptureMs": 207.567
+        },
+        {
+          "inputToCommitMs": 163.7,
+          "inputToCaptureMs": 210.381
+        },
+        {
+          "inputToCommitMs": 161.9,
+          "inputToCaptureMs": 217.324
+        }
+      ]
+    },
+    {
+      "session": "qt-synthetic-base-b",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "profile": "synthetic",
+      "build": "base",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "b4e131b5ac8e79f610f4645918fae40f275153ddd97e41d5f3000136ffea455b",
+      "captureSha256": "a94915735e83881a0f8b53f313987a9507406c6447f1bc4af41d12a215eae4f1",
+      "samples": [
+        {
+          "inputToCommitMs": 203.8,
+          "inputToCaptureMs": 243.187
+        },
+        {
+          "inputToCommitMs": 173.1,
+          "inputToCaptureMs": 220.755
+        },
+        {
+          "inputToCommitMs": 180.2,
+          "inputToCaptureMs": 227.314
+        },
+        {
+          "inputToCommitMs": 173.3,
+          "inputToCaptureMs": 219.881
+        },
+        {
+          "inputToCommitMs": 171.9,
+          "inputToCaptureMs": 218.811
+        },
+        {
+          "inputToCommitMs": 166.6,
+          "inputToCaptureMs": 227.726
+        }
+      ]
+    },
+    {
+      "session": "chromium-native-base-b",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "native",
+      "build": "base",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "609881d31a762dbb6c979963b5f111f3c39f2b4638968dc67213626e232c04e8",
+      "captureSha256": "4cd363f9daba4a56b459766223cbaf5fbd40020b5d88e30f650985215635ddc8",
+      "samples": [
+        {
+          "inputToCommitMs": 99.7,
+          "inputToCaptureMs": 119.261
+        },
+        {
+          "inputToCommitMs": 54.1,
+          "inputToCaptureMs": 77.075
+        },
+        {
+          "inputToCommitMs": 48.2,
+          "inputToCaptureMs": 72.491
+        },
+        {
+          "inputToCommitMs": 47.5,
+          "inputToCaptureMs": 56.033
+        },
+        {
+          "inputToCommitMs": 50.9,
+          "inputToCaptureMs": 77.511
+        },
+        {
+          "inputToCommitMs": 97.6,
+          "inputToCaptureMs": 682.199
+        }
+      ]
+    },
+    {
+      "session": "chromium-native-candidate-b",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "profile": "native",
+      "build": "candidate",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "921873d0eca90607fb39bd5008ffb42a2355411b96305f03511ed25799f17848",
+      "captureSha256": "99b762a77bfb46dcc13633c6b21f2358d2ac0cbad03832df5a8b7fdc66d1b542",
+      "samples": [
+        {
+          "inputToCommitMs": 177.8,
+          "inputToCaptureMs": 681.155
+        },
+        {
+          "inputToCommitMs": 51.3,
+          "inputToCaptureMs": 61.601
+        },
+        {
+          "inputToCommitMs": 48.1,
+          "inputToCaptureMs": 61.317
+        },
+        {
+          "inputToCommitMs": 47.9,
+          "inputToCaptureMs": 66.828
+        },
+        {
+          "inputToCommitMs": 57.1,
+          "inputToCaptureMs": 72.111
+        },
+        {
+          "inputToCommitMs": 99.9,
+          "inputToCaptureMs": 122.525
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "host": "chromium",
+      "profile": "native",
+      "build": "base",
+      "commit": {
+        "samples": 12,
+        "medianMs": 72.05,
+        "p95Ms": 166.1
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 89.358,
+        "p95Ms": 682.199
+      },
+      "receivedPathsSha256": "d50a3bfc1643f6dd98a47ecf3da7f661c0ea7d01524d03a1d319b230ba46978b",
+      "renderedPixelPairs": [
+        {
+          "before": "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b",
+          "after": "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "profile": "native",
+      "build": "candidate",
+      "commit": {
+        "samples": 12,
+        "medianMs": 64.85,
+        "p95Ms": 266.3
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 78.697,
+        "p95Ms": 697.379
+      },
+      "receivedPathsSha256": "d50a3bfc1643f6dd98a47ecf3da7f661c0ea7d01524d03a1d319b230ba46978b",
+      "renderedPixelPairs": [
+        {
+          "before": "04a0837365c23497e65173fd4b82c0c565cd1f26e4cf3e7f3867084a6c640d4b",
+          "after": "3ff5171c530bc35188dca095bc1947f9d340f720e42ea65d5ac773e4ba0fbeb9"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "profile": "synthetic",
+      "build": "base",
+      "commit": {
+        "samples": 12,
+        "medianMs": 134.3,
+        "p95Ms": 381
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 154.151,
+        "p95Ms": 398.537
+      },
+      "receivedPathsSha256": "0a437aac770ce8ec25efde20235a5e3c9b3a6a79774aa61112cc14ad6b9dfa68",
+      "renderedPixelPairs": [
+        {
+          "before": "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+          "after": "34f944246883101dc6ad806f2e4e568cd5410ae0e5eb731733960be7ee5cedba"
+        }
+      ]
+    },
+    {
+      "host": "chromium",
+      "profile": "synthetic",
+      "build": "candidate",
+      "commit": {
+        "samples": 12,
+        "medianMs": 135.8,
+        "p95Ms": 366.9
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 159.204,
+        "p95Ms": 381.269
+      },
+      "receivedPathsSha256": "0a437aac770ce8ec25efde20235a5e3c9b3a6a79774aa61112cc14ad6b9dfa68",
+      "renderedPixelPairs": [
+        {
+          "before": "d508d97937be80c014c4b61a96776c33b8b2d8a8ed9a788d608c3989ae5632e3",
+          "after": "34f944246883101dc6ad806f2e4e568cd5410ae0e5eb731733960be7ee5cedba"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "profile": "native",
+      "build": "base",
+      "commit": {
+        "samples": 12,
+        "medianMs": 64.85,
+        "p95Ms": 86.8
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 104.185,
+        "p95Ms": 123.242
+      },
+      "receivedPathsSha256": "01a7d9b6a2d257072e816b2629469ea380d9ee4c001581f87ca0dd52b5900bdb",
+      "renderedPixelPairs": [
+        {
+          "before": "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc",
+          "after": "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "profile": "native",
+      "build": "candidate",
+      "commit": {
+        "samples": 12,
+        "medianMs": 63.95,
+        "p95Ms": 72.5
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 101.267,
+        "p95Ms": 109.581
+      },
+      "receivedPathsSha256": "01a7d9b6a2d257072e816b2629469ea380d9ee4c001581f87ca0dd52b5900bdb",
+      "renderedPixelPairs": [
+        {
+          "before": "905f96dbeff44179fcf092010ebf458c47b8e93fbb37b658aaab42d1e2dbbbcc",
+          "after": "5a90afc2c34b076fd5802fb7ece51f4203064f4a4861a3d396aab0dd0234e2ba"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "profile": "synthetic",
+      "build": "base",
+      "commit": {
+        "samples": 12,
+        "medianMs": 172.15,
+        "p95Ms": 203.8
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 219.793,
+        "p95Ms": 244.525
+      },
+      "receivedPathsSha256": "dbf63c58fe35071daaaedad0989dea78ee8c984d7d3607fd08eff6b72ea9acd6",
+      "renderedPixelPairs": [
+        {
+          "before": "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+          "after": "8f42881a57bc36d46d70662147a44eb0da62819bd50cdf6b9ccf0aab957de739"
+        }
+      ]
+    },
+    {
+      "host": "qt",
+      "profile": "synthetic",
+      "build": "candidate",
+      "commit": {
+        "samples": 12,
+        "medianMs": 167.2,
+        "p95Ms": 177.4
+      },
+      "capture": {
+        "samples": 12,
+        "medianMs": 215.515,
+        "p95Ms": 223.615
+      },
+      "receivedPathsSha256": "dbf63c58fe35071daaaedad0989dea78ee8c984d7d3607fd08eff6b72ea9acd6",
+      "renderedPixelPairs": [
+        {
+          "before": "b2746fb547e9fadb7e6660029415eb167a43f770eebfbec2825046e01696ae72",
+          "after": "8f42881a57bc36d46d70662147a44eb0da62819bd50cdf6b9ccf0aab957de739"
+        }
+      ]
+    }
+  ],
+  "measuredCaptures": 96,
+  "routingCpu": {
+    "sourceSha256": "8ce1b67f9720822d4b038d4502d6d0dacecec902c2dd26c6a0f9b19e72e0375b",
+    "receiptSha256": "7083a6757901c4778efb9d68dc536fdd693b08792a04e062ce5917ead05e0b52",
+    "blocksPerBuild": 8,
+    "setsPerBlock": 5,
+    "profiles": [
+      {
+        "profile": "synthetic",
+        "reqs": 48,
+        "obstacles": 12,
+        "baseCpuPerRouteSetMs": [
+          89.2966,
+          66.097,
+          83.8626,
+          75.558,
+          78.4662,
+          73.4588,
+          63.0244,
+          62.1212
+        ],
+        "candidateCpuPerRouteSetMs": [
+          135.9622,
+          78.9762,
+          90.9348,
+          81.036,
+          71.5468,
+          86.716,
+          78.0624,
+          69.3268
+        ],
+        "baseMedianMs": 74.508,
+        "candidateMedianMs": 80.006,
+        "candidateFasterBlocks": 1
+      },
+      {
+        "profile": "native",
+        "reqs": 24,
+        "obstacles": 10,
+        "baseCpuPerRouteSetMs": [
+          11.2486,
+          8.6762,
+          8.6008,
+          8.8234,
+          8.2032,
+          8.11,
+          8.1714,
+          8.8184
+        ],
+        "candidateCpuPerRouteSetMs": [
+          10.3606,
+          8.9222,
+          8.7564,
+          9.2848,
+          9.274,
+          9.0372,
+          8.4644,
+          8.7026
+        ],
+        "baseMedianMs": 8.639,
+        "candidateMedianMs": 8.98,
+        "candidateFasterBlocks": 2
+      }
+    ]
+  },
+  "decision": "Reject the candidate after mixed captured-frame timing and greater isolated router process CPU on both measured route sets.",
+  "candidatePatch": "diff --git a/src/interaction-routing.ts b/src/interaction-routing.ts\nindex 66f727b..63bf7d1 100644\n--- a/src/interaction-routing.ts\n+++ b/src/interaction-routing.ts\n@@ -55,6 +55,10 @@ type RouteTotals = {\n     \"score\"\n   >]: DiagramRouteMetrics[Key];\n };\n+interface RouteScoreSet {\n+  readonly omitted: number | null;\n+  readonly totals: RouteTotals;\n+}\n /** Measure axis ranges once before comparing each path with its peers. */\n function scoringPath(points: readonly Point[]) {\n   return {\n@@ -78,7 +82,9 @@ const atEndpoint = ({ start, end }: ScoringPath, x: number, y: number) =>\n function addRoutePair(\n   first: ScoringPath,\n   second: ScoringPath,\n-  included: readonly RouteTotals[],\n+  sets: readonly RouteScoreSet[],\n+  firstIndex: number,\n+  secondIndex: number,\n ): void {\n   let contacts: Set<string> | undefined;\n   for (const a of first.segments)\n@@ -91,12 +97,14 @@ function addRoutePair(\n           Math.min(a.to, b.to) - Math.max(a.from, b.from),\n         );\n         if (common === 0) continue;\n-        if (gap === 0) {\n-          for (const totals of included) totals.sharedLength += common;\n-        } else {\n-          const nearby = common * (1 - gap / DIAGRAM_ROUTING.trackSpacing);\n-          for (const totals of included) totals.nearbyLength += nearby;\n-        }\n+        const metric = gap === 0 ? \"sharedLength\" : \"nearbyLength\";\n+        const contribution =\n+          gap === 0\n+            ? common\n+            : common * (1 - gap / DIAGRAM_ROUTING.trackSpacing);\n+        for (const { omitted, totals } of sets)\n+          if (omitted !== firstIndex && omitted !== secondIndex)\n+            totals[metric] += contribution;\n       } else {\n         const h = a.h ? a : b,\n           v = a.h ? b : a;\n@@ -108,7 +116,9 @@ function addRoutePair(\n       }\n     }\n   if (contacts)\n-    for (const totals of included) totals.crossings += contacts.size;\n+    for (const { omitted, totals } of sets)\n+      if (omitted !== firstIndex && omitted !== secondIndex)\n+        totals.crossings += contacts.size;\n }\n \n function measureRouteSets(\n@@ -136,14 +146,9 @@ function measureRouteSets(\n   }\n   // Broadcast individual terms in the same order as scoring each subset. Pair\n   // sums or subtraction from the whole score can change floating-point ties.\n-  const included: RouteTotals[] = [];\n   for (let i = 0; i < paths.length; i++)\n-    for (let j = i + 1; j < paths.length; j++) {\n-      included.length = 0;\n-      for (const { omitted, totals } of sets)\n-        if (omitted !== i && omitted !== j) included.push(totals);\n-      if (included.length) addRoutePair(paths[i]!, paths[j]!, included);\n-    }\n+    for (let j = i + 1; j < paths.length; j++)\n+      addRoutePair(paths[i]!, paths[j]!, sets, i, j);\n   return sets.map(({ totals }) => ({\n     ...totals,\n     score:\n"
+}

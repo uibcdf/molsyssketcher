@@ -838,6 +838,41 @@ between the independent launches. The native 1BRS Chromium p95 increases
 from 127.3 to 149.0 ms. The existing router is retained.
 [Matched scores and timings](evidence/route_score_reuse_20261126.json)
 
+#### Filtering score sets after a route contribution
+
+The candidate checks which score sets contain a pair after the geometry
+produces a shared length, nearby length or crossing contribution. It keeps
+the same pair order and adds the same floating-point terms in sequence.
+The frozen routing digest and an independent comparison of 72 grids with
+666 requests receive the same paths and diagnostics.
+
+Stage the default synthetic profile and the historical eight-observation
+1BRS profile with `--native-interface CORPUS --interface-layout rail`. Run
+each host with `--scenario interaction --operations replace --samples 6
+--dense-profile control --fresh-layout`. The matched runs alternate build
+order and start each launch fresh. Each build receives 12 captures per host
+and profile.
+
+All 96 trials match the exact roles, paths, diagnostics and changed SVG
+pixel hashes within each host and profile. The median capture times vary
+by host and profile.
+
+| Workload | Baseline | Candidate |
+| --- | ---: | ---: |
+| Chromium synthetic, 48 roles | 154.15 ms | 159.20 ms |
+| Chromium native 1BRS, 24 roles | 89.36 ms | 78.70 ms |
+| Sabueso Qt synthetic, 48 roles | 219.79 ms | 215.52 ms |
+| Sabueso Qt native 1BRS, 24 roles | 104.19 ms | 101.27 ms |
+
+The separate router-only probe measures process CPU on the same ordered
+routing requests and obstacles, with eight alternating five-set blocks per
+build. Median CPU per route set rises from 74.51 to 80.01 ms on the synthetic
+geometry and from 8.64 to 8.98 ms on the native geometry. The candidate is
+faster in one of eight synthetic blocks and two of eight native blocks.
+Reject this candidate based on the isolated CPU result and mixed frame
+timings. The receipt includes its patch and the original timings.
+[Matched frame and CPU receipt](evidence/route_score_pair_contributions_20261130.json)
+
 ### Reuse of immutable native inputs
 
 The JSON receiver recognizes its own deeply frozen snapshots and the native

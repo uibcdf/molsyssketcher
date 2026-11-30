@@ -416,6 +416,14 @@ selection in an open view from the first click after a replacement,
 preserving the original budget proposal and physical-display requirements.
 [Retained-scene selection](TESTS_AND_VALIDATION.md#direct-selection-on-a-retained-svg-scene)
 
+The route-scoring comparison receives 96 captures across the synthetic
+48-role extent and native eight-observation 1BRS rail. Both profiles keep
+the exact routes, diagnostics and painted pixels. Deferring score-set
+membership checks raises isolated router CPU medians in both geometries.
+The candidate is rejected and its patch and measurements are recorded
+under P0.6 and I5.4.
+[Route scoring comparison](TESTS_AND_VALIDATION.md#filtering-score-sets-after-a-route-contribution)
+
 ## Visible molecular preparation refusals — 2026-11-30
 
 The live import form in Chromium and Sabueso Qt receives malformed SMILES,
