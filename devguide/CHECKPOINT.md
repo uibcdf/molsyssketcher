@@ -332,6 +332,16 @@ connected-display measurements.
 
 ## Recovered installed linked 1BRS profile — 2026-11-30
 
+The original `9dc48d25…` archive was reinstalled offline in a fresh Conda
+prefix. All 59 declared resource files and the manifest matched the archive
+and both staged sites. The current Linux Chromium and Sabueso Qt window
+receive the two installed profiles with 61 checks. RDKit reconstructs the
+17-atom, 18-bond BTS drawing. The archive predates the Molecular View
+snapshot API, as confirmed by strict TypeScript and runtime imports.
+A Firefox probe ended during browser startup at the site task cap.
+Broader host acceptance and exact candidate qualification remain under P5.3.
+[Fresh installed Linux receiving](LINKED_VIEW_PROFILE.md#fresh-installation-in-the-current-linux-hosts)
+
 The recovered `linked.json` and staged manifest match both original hashes
 recorded by Sabueso. All 67 manifest entries matched. From an empty directory,
 the noneditable Sabueso wheel passed 41 owner Card/Deck checks against the

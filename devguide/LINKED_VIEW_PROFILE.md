@@ -186,6 +186,44 @@ atom 431 to viewer atom 29 and refuses the stale frame. This matches the linked
 asset used in the actual Sabueso application receiving.
 [Original archive and installed readback](evidence/installed_linked_readback_20261129.json)
 
+### Fresh installation in the current Linux hosts
+
+Conda 26.9.4 installed the same `9dc48d25…` archive offline in a fresh
+prefix. All 59 declared resources and the manifest matched byte for byte
+across the archive, the prefix and both visual sites. BTS uses the original
+source-linked site. The 1BRS site uses the checksum-bound viewer and native
+input from the recovered Sabueso handoff. Its whole staged manifest matches
+that handoff.
+
+| Installed profile | Chromium 158 | Sabueso Qt 6.11.2 |
+| --- | ---: | ---: |
+| Retained BTS source and drawing | 5 checks | 22 checks |
+| Bidirectional 1BRS diagram and actual viewer | 14 checks | 20 checks |
+
+Chromium receives both sites in headless mode. Qt uses the unchanged
+Sabueso window from published revision `7be8e899` on private Xvfb. The 1BRS
+journey receives exact native selection in both directions, explicit choice
+among repeated roles, focus and frame retirement. RDKit reconstructs the
+17 atoms and 18 bonds from the Qt BTS drawing and matches its retained
+canonical isomeric SMILES.
+
+A separate strict TypeScript consumer resolves the installed public
+declarations and verifies the matching runtime exports. The archive offers
+Molecular View SVG export and Interaction View snapshot export. The
+Molecular View snapshot API entered the component in `2288d86` after this
+archive was built. Candidate qualification needs to receive the complete
+current Save/Open profile from installed bytes.
+[Molecular snapshot implementation](https://git.uibcdf.org/MolI/molsyssketcher/commit/2288d863878e17b11b90a3f136f62ec63a44dabd)
+
+The exploratory Firefox run used Playwright's 144.0.2 build for Ubuntu 24.04
+on Ubuntu 26.04. Firefox exited during page creation in the 128-task service.
+Both headless diagnostics recorded task rejections. A separate virtual-display
+launch with fewer auxiliary processes still reached the same limit and logged
+a failed fork. Firefox compatibility remains open. P5.3 also retains its
+exact public-candidate requirement.
+[Installed Linux receipt](evidence/installed_linux_hosts_20261130.json) ·
+[Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+
 ## Card/Deck owner review
 
 The trial applies a patch to a disposable copy of Sabueso

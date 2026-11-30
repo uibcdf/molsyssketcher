@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceRevision": "6a93dac4b389d9828c4846ea85db280d84047eb2",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "Original private Linux Conda archive receiving in Chromium and the native Sabueso Qt development window. Firefox startup was a separate exploratory check.",
+  "archive": {
+    "url": "https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997",
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "sha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "sizeBytes": 69156,
+    "installer": "Conda 26.9.4 classic offline in a fresh prefix",
+    "esmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "resourceManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "suiteInspectorCommit": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+    "suiteInspectorReceiptSha256": "4ad8ef1c98506843b5585bd12ccdfc0cd51785214d3579a24bc945350fd744e0"
+  },
+  "sitePreparation": {
+    "historicalStageRevision": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "btsManifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+    "linkedManifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+    "nativeLinkedInputSha256": "892a1155f1549973f619af6323f78f029f561121b31e4d69fbca046a3c391765",
+    "viewerModuleSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+  },
+  "nativeReadback": {
+    "resources": 60,
+    "manifested": 59,
+    "allFourCopiesEqual": true,
+    "rdkit": "2026.09.2",
+    "atoms": 17,
+    "bonds": 18,
+    "canonicalSmiles": "O=S(=O)(O)CCCSc1nc2ccccc2s1"
+  },
+  "localRuntime": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "node": "24.22.1",
+    "python": "3.14.10",
+    "qt": "6.11.2",
+    "pySide": "6.11.2",
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128
+  },
+  "hosts": [
+    {
+      "target": "bts",
+      "engine": "chromium",
+      "display": "headless",
+      "receiptSha256": "3dcd0868aa5c509e3d04df2e649e574043b35596492052af8b7e54b3cf92148b",
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "browser": "158.0.8127.36",
+      "checks": [
+        "retained_bts_counts",
+        "actual_pointer_selects_exact_atom",
+        "source_navigation_preserves_capture",
+        "back_preserves_drawing_selection_and_camera",
+        "view_disposed"
+      ]
+    },
+    {
+      "target": "bts",
+      "engine": "qt",
+      "display": "private-Xvfb",
+      "receiptSha256": "3ed2ac15db3d77ceaf56636dd8b9474ee2f3c50f43da051015cb4cbda6c2bf59",
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "checks": [
+        "unauthenticated_origin_refuses",
+        "foreign_origin_refuses",
+        "write_methods_refuse",
+        "owned_frame_verified",
+        "retained_bts_counts",
+        "actual_pointer_selects_exact_atom",
+        "selection_resolves_retained_source_and_display",
+        "source_navigation_retains_accepted_drawing",
+        "consumer_context_remains_explicit",
+        "back_retains_same_document_and_selection",
+        "back_retains_original_declaration",
+        "actual_pointer_selects_exact_bond",
+        "actual_keyboard_selects_atom",
+        "failed_preserves_source",
+        "public_zoom_pan_fit_resize",
+        "stale_selection_refuses",
+        "independent_instance_survives_disposal",
+        "disposed_inspection_refuses",
+        "original_still_unchanged",
+        "export_has_no_access_url",
+        "example_assets_and_host_module_unchanged",
+        "no_page_script_errors"
+      ]
+    },
+    {
+      "target": "linked",
+      "engine": "chromium",
+      "display": "headless",
+      "receiptSha256": "f90b1b950da58d6e258f73d1a8cdf7bf741a00a4ff8996b4e42f82094bea9f26",
+      "manifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+      "browser": "158.0.8127.36",
+      "checks": [
+        "live_native_model_with_nonidentity_axis",
+        "actual_pointer_selects_in_molstar_without_echo",
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+        "different_actual_structure_refuses_and_clears_owned_selection",
+        "replaced_live_model_refuses_the_retired_binding",
+        "missing_binding_preserves_the_2d_pick",
+        "partial_mapping_dispatches_no_viewer_subset",
+        "explicit_rebinding_selects_in_the_new_model",
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role",
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice",
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection",
+        "owner_frame_change_retires_reverse_choices_and_focus",
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection",
+        "both_views_disposed"
+      ]
+    },
+    {
+      "target": "linked",
+      "engine": "qt",
+      "display": "private-Xvfb",
+      "receiptSha256": "aa3ff3719bbcd755e67d45521b5fb1be3e18fc038e274ef6971d39f6f8e0862b",
+      "manifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "checks": [
+        "unauthenticated_origin_refuses",
+        "foreign_origin_refuses",
+        "write_methods_refuse",
+        "owned_frame_verified",
+        "live_native_model_with_nonidentity_axis",
+        "actual_pointer_selects_in_molstar_without_echo",
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+        "different_actual_structure_refuses_and_clears_owned_selection",
+        "replaced_live_model_refuses_the_retired_binding",
+        "missing_binding_preserves_the_2d_pick",
+        "partial_mapping_dispatches_no_viewer_subset",
+        "explicit_rebinding_selects_in_the_new_model",
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role",
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice",
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection",
+        "owner_frame_change_retires_reverse_choices_and_focus",
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection",
+        "both_views_disposed",
+        "example_assets_and_host_module_unchanged",
+        "no_page_script_errors"
+      ]
+    }
+  ],
+  "firefoxDiagnostic": {
+    "playwright": "1.57.0",
+    "browser": "144.0.2",
+    "build": "1497",
+    "downloadPlatformOverride": "ubuntu24.04-x64",
+    "executableSha256": "f7d1b08a0adf3ffb0a4a389af0fc1d63e5f1f98d347b7f58cebeaf0e8600ab0f",
+    "state": "ended-before-example",
+    "failure": "Firefox exited with SIGSEGV during browser.newPage. Runs with task counters reached 128. The reduced Xvfb launch logged a failed fork.",
+    "headlessTaskLimitEvents": [
+      3,
+      2
+    ],
+    "reducedXvfbTaskLimitEvents": 8,
+    "siteLoaded": false
+  },
+  "exactApiReceiving": {
+    "compiler": "TypeScript 5.9.3 strict NodeNext",
+    "workspaceAndArchiveBothPublic": true,
+    "archiveMolecularSvg": true,
+    "archiveMolecularSnapshot": false,
+    "archiveInteractionSnapshot": true,
+    "currentWorkspaceMolecularSnapshot": true,
+    "molecularSnapshotIntroducedIn": "2288d863878e17b11b90a3f136f62ec63a44dabd",
+    "executedLogSha256": "4688a473435b9d9605d7259a68ca799d7a01c17a23c4b44e53e79ff5d47537e0"
+  },
+  "unitCounters": {
+    "chromiumAfterBtsAndLinked": {
+      "cumulativeTaskRejections": [
+        0,
+        85
+      ],
+      "cumulativePeakTasks": [
+        116,
+        128
+      ]
+    },
+    "qtAfterBtsAndLinked": {
+      "cumulativeTaskRejections": [
+        0,
+        0
+      ],
+      "cumulativePeakTasks": [
+        78,
+        78
+      ]
+    }
+  }
+}
