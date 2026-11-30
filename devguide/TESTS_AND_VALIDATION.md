@@ -204,6 +204,21 @@ root and observe neither exact status. Firefox desktop speech remains
 unverified. [Executed receipt](evidence/firefox_inspector_status_20261130.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+A later private Xvfb run gives Firefox two TaskController worker threads.
+Its fresh profile opens the verified loopback page and receives both
+trusted WebDriver BiDi selections. AT-SPI exposes the exact 1BRS atom
+status and the π–π observation status as `statusbar` objects. The run
+peaks at 123 tasks with zero task-creation rejections.
+
+The desktop launches without the worker limit reach 128 tasks. The
+Firefox sandbox broker reports a failed thread creation before its IPC
+channel closes. A separate X11 pointer run with two workers paints both
+views and times out before a trusted selection. The speech probes with
+further thread controls reach 121 or 122 tasks before starting the
+reader and stop at the preflight budget for Orca and its synthesizer.
+[Native desktop readback](evidence/firefox_desktop_atspi_20261130.json) ·
+[Firefox TaskController](https://searchfox.org/firefox-main/source/xpcom/threads/TaskController.cpp#807)
+
 #### Native selection announcements
 
 Both HTML inspectors keep a persistent `role="status"` for selection text.

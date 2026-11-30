@@ -51,6 +51,12 @@ focus. A host blur handler can close the view or move keyboard focus.
 Chromium and Sabueso Qt receive both outcomes.
 [Blur receiving](evidence/view_blur_publication_20261130.json)
 
+Firefox ESR now exposes both exact inspector selection statuses through
+AT-SPI on a private Xvfb desktop with two browser TaskController workers.
+The desktop run stays within the task cap. Its speech probes still lack
+room for the reader and synthesizer.
+[Firefox desktop readback](evidence/firefox_desktop_atspi_20261130.json)
+
 During workspace replacement, a host disconnect callback now sees the
 visible accepted pair and its Undo history. Chromium and Sabueso Qt also
 verify that focus moved by the host is respected and closing from the

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceCommit": "a24c947bb74e5da2a44dc473b6361064af63975b",
+  "scope": "Firefox ESR native desktop AT-SPI text after trusted WebDriver BiDi selection.",
+  "firefoxVersion": "153.8.0 ESR",
+  "firefoxBinarySha256": "67c64bc7b03da8869d95aab6d8c651bcca882676f253374f5e12d34b6b392b89",
+  "distributionReceiving": "firefox_inspector_status_20261130.json",
+  "stagedManifestSha256": "2aa9be0158855742aa8193c2e41d0553217301b391b62468955fded6145f2172",
+  "sourceModuleSha256": "3e701b84324a3e646cae067c5f9d99da2f6cdfec738ade65e8cce470a9cf35c6",
+  "fixturesSha256": "6873a061903ac73779732a4d8abe39d2544b5001608e7e2c0a9d26a5c7b0a5ff",
+  "nativeReadback": {
+    "exitCode": 0,
+    "receiptSha256": "a74013c20bc6fe3c43eb539827be570406177d38e9683fb628442f82f00d3bf2",
+    "elapsedSeconds": 10.096,
+    "peakMemoryMiB": 400.8,
+    "peakTasks": 123,
+    "taskLimitEvents": 0,
+    "display": "Private Xvfb 1100 x 920, one AT-SPI application and a focused test document.",
+    "launcher": "Direct startup on the verified loopback page with a fresh profile. WebDriver BiDi sends trusted pointer input. The same Python controller serves the page and queries the AT-SPI tree.",
+    "firefoxTaskControllerThreadCount": 2,
+    "threadControlSource": "https://searchfox.org/firefox-main/source/xpcom/threads/TaskController.cpp#807",
+    "profilePreferencesSha256": "b6df53a1f848289082995e0e66b18b68b0f163c6efd3f7aac04e1a5bf257b3b4",
+    "capabilities": {
+      "ariaNotify": "function",
+      "featurePolicy": "undefined",
+      "permissionsPolicy": "undefined",
+      "live": null
+    },
+    "statusbarTexts": [
+      {
+        "panel": "molecular",
+        "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+        "atSpiRole": "statusbar",
+        "objectsVisited": 141
+      },
+      {
+        "panel": "interaction",
+        "text": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+        "atSpiRole": "statusbar",
+        "objectsVisited": 141
+      }
+    ]
+  },
+  "attempts": {
+    "directWithEarlyRegistry": {
+      "exitCode": 1,
+      "peakTasks": 128,
+      "taskLimitEvents": 4,
+      "observedEvents": [],
+      "tasksBeforeSpeech": null,
+      "outcome": "Connection to remote host was lost.",
+      "receiptSha256": "a6379f529047dd2aedfd3620bca31253671c2d447f9313b98d540552f307f75d",
+      "logSha256": "40ae982e61925de6981dcea355a6f8346e2b8ab4a45221a68ca15e9021aff0de"
+    },
+    "directWithLazyRegistry": {
+      "exitCode": 1,
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "observedEvents": [],
+      "tasksBeforeSpeech": null,
+      "outcome": "Connection to remote host was lost.",
+      "receiptSha256": "65f54d93a6e3760afe07b913d2f88c61808d30bca11e8b8be9eb8c57e8382ac7",
+      "logSha256": "1754d8695f2117eecdf126a72c8844626ad6b0b269a5220770ae947bd1c38018"
+    },
+    "nativeInputWithoutWorkerLimit": {
+      "exitCode": 1,
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "observedEvents": [
+        "case",
+        "painted"
+      ],
+      "tasksBeforeSpeech": null,
+      "outcome": "Firefox stopped with status -11",
+      "receiptSha256": "c272730b46b0565adb3483ef601ad86cbd26571625f4281ca086dc4982148432",
+      "logSha256": "80cb0a2acd68dc298f245afff6b0e049898f0bfd0f01a976261da50f86cd1b8e"
+    },
+    "nativeInputWithTwoWorkers": {
+      "exitCode": 1,
+      "peakTasks": 124,
+      "taskLimitEvents": 0,
+      "observedEvents": [
+        "case",
+        "painted"
+      ],
+      "tasksBeforeSpeech": null,
+      "outcome": "expected browser event missing",
+      "receiptSha256": "8cca7a5bf35107c671c8ed5ab4311a530bb3852795e3d93d56f9d0d768e26a2f",
+      "logSha256": "bef59cbf3e1078f97aaa00e0a6677f27082c6bed9ba5bb674c19f611b0223e62"
+    },
+    "speechWithAffinityShim": {
+      "exitCode": 1,
+      "peakTasks": 122,
+      "taskLimitEvents": 0,
+      "observedEvents": [],
+      "tasksBeforeSpeech": 122,
+      "outcome": "Insufficient task headroom for the reader and synthesizer.",
+      "receiptSha256": "723039a31b20ca90d15c7e178880d9b654f2ba81cfc52bef51a2f591a14f6066",
+      "logSha256": "04047375812c350980d5ebd940a95651f2c4eae6e03229473fc27918b43a0726"
+    },
+    "speechWithExtraThreadPreferences": {
+      "exitCode": 1,
+      "peakTasks": 123,
+      "taskLimitEvents": 0,
+      "observedEvents": [],
+      "tasksBeforeSpeech": 121,
+      "outcome": "Insufficient task headroom for the reader and synthesizer.",
+      "receiptSha256": "bfbd01065aec0bcd3d5c393b0c636fa5681939195f22e845cb10d0f6837a8c9f",
+      "logSha256": "11836bf3d69db1724eb0d947b05aec06f1bbe7a8a2dfe847d951ca7b06d09edf"
+    }
+  },
+  "startupEvidence": {
+    "nativeInputBrowserExitStatus": -11,
+    "diagnostic": "The Firefox sandbox broker reports thread creation failed with EAGAIN followed by an IPC channel error.",
+    "browserParentThreadsAtTaskCeiling": 80,
+    "contentThreadsAtSameSample": 22,
+    "scope": "Samples only processes in the owned unit."
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 768,
+    "memoryMaxMiB": 1280,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "ordinaryWallSeconds": 35,
+    "speechWallSeconds": 42,
+    "speechLaunchRequiredFreeTasks": 16,
+    "concurrency": 1
+  },
+  "remaining": "The native text check passes. The speech profiles stop before starting Orca under the local task cap. Supported Sabueso Qt speech and independent researcher review remain under P5.1."
+}
