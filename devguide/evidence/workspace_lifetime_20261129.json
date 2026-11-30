@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Repeated on-screen workspace file open, invalid input refusal, undo and view retirement under headless Chromium and private Xvfb/Sabueso Qt.",
+  "sourceBase": "17ef3e0229ac0b3464a7197cbf33df831f3c490b",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceSha256": {
+    "devtools/frame-latency/lifecycle.mjs": "da195dacf07454506fd3a221329baf355f0e2219fd066a2daea5c7a4ef45efb2",
+    "devtools/receive-workspace.mjs": "3a36dc7a9b6b7acb9af16d42e42f0d906340aeacb741363446deb08b5f71df69",
+    "examples/workspace.mjs": "fc02f4251d1f8b85b75cf0df9957e13704f4eb6e504bbb9e5f7860d06f7c2516"
+  },
+  "manifestSha256": "391a953357c3149eef460f6622c6890ea302cd3424dcb2603992fddfa86f6c39",
+  "inputs": {
+    "scienceSha256": "255eedc27b60e6a09eb260b462f39ff4539ff0a573e482d5b79b803ad9dc9325",
+    "stagedSamplesSha256": "3e996342347cfb8490ac1197d7e982acca8b060ecae294bef5a589e60304b844",
+    "molecule": "bts-retained-smiles",
+    "initialDiagram": "two-water-interface-centered",
+    "openedDiagram": "barnase-barstar-interface-page-0",
+    "historicalRetainedObservations": 2,
+    "historicalOriginalQueryObservations": 16
+  },
+  "host": {
+    "linuxSystem": "Ixtlilton",
+    "chromium": "158.0.8127.36",
+    "qtWebEngine": "6.11.2",
+    "qtUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "sabuesoCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "sabuesoHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "runOrder": [
+      "chromium-extended-a",
+      "qt-extended-a",
+      "qt-extended-b",
+      "chromium-extended-b"
+    ],
+    "memoryPressureBeforeRuns": [
+      "some avg10=0.00 avg60=1.33 avg300=3.37 total=44212753",
+      "full avg10=0.00 avg60=1.19 avg300=3.01 total=41564146"
+    ]
+  },
+  "warmupCyclesPerSession": 2,
+  "measuredCycles": 192,
+  "runs": [
+    {
+      "host": "chromium",
+      "session": "a",
+      "cycles": 48,
+      "exitCode": 0,
+      "hostReceiptSha256": "cd442953f251a936b6e30d6c53ef95822fcc0dd924e8447bb8be0a73a0228c25",
+      "samplesSha256": "028ca39faf9a45579237b2fc1ae8ec3c0b665ef521d0b97ed2a6ad0862080848",
+      "historicalFileSha256": "ba22ecee83bf506d59319481634d879431ac496f4b62db5eaccd3de584126582",
+      "invalidFileSha256": "bafebd36189ad3688b7b3915ea55d461e0bfcfbdde11e54b0a123999fb6be50f",
+      "wallSeconds": 20.111,
+      "cpuSeconds": 18.663,
+      "unitLimits": {
+        "cpuMax": "100000 100000",
+        "memoryHigh": "1073741824",
+        "memoryMax": "2147483648",
+        "pidsMax": "128"
+      },
+      "rendererPostCollection": {
+        "documents": 1,
+        "domNodes": 876,
+        "eventListeners": 51
+      },
+      "sampleCycles": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "rendererHeapBeforeCollectionBytes": [
+        6369664,
+        6294032,
+        13238524,
+        7962464,
+        8477100,
+        7018832,
+        6427692,
+        6730708,
+        6881320
+      ],
+      "rendererHeapAfterCollectionBytes": [
+        3390100,
+        3656008,
+        3710200,
+        3790068,
+        3815856,
+        3880284,
+        3895464,
+        3902268,
+        3911964
+      ],
+      "unitAnonymousAfterCollectionBytes": [
+        226787328,
+        289378304,
+        300863488,
+        307822592,
+        308396032,
+        309284864,
+        309821440,
+        311754752,
+        311095296
+      ],
+      "unitFileAfterCollectionBytes": [
+        1773568,
+        2609152,
+        3956736,
+        3960832,
+        3985408,
+        4001792,
+        4005888,
+        4009984,
+        4009984
+      ],
+      "unitKernelAfterCollectionBytes": [
+        17297408,
+        18202624,
+        18223104,
+        18198528,
+        18210816,
+        18210816,
+        18219008,
+        18227200,
+        18231296
+      ],
+      "unitPeakMemoryBytes": 355307520,
+      "unitPeakTasks": 118,
+      "unitOutOfMemoryEvents": 0,
+      "unitMemoryHighEvents": 0
+    },
+    {
+      "host": "qt",
+      "session": "a",
+      "cycles": 48,
+      "exitCode": 0,
+      "hostReceiptSha256": "cf0312af5c11fb6bafb007fbd0449b2f43bf58feb62e46541359f55ec5ea79df",
+      "samplesSha256": "3bf99437383fc71dfb00b9d0ef1502752a02dcc774f3a2c91b5ba49a7dcbc798",
+      "historicalFileSha256": "ba22ecee83bf506d59319481634d879431ac496f4b62db5eaccd3de584126582",
+      "invalidFileSha256": "bafebd36189ad3688b7b3915ea55d461e0bfcfbdde11e54b0a123999fb6be50f",
+      "wallSeconds": 37.226,
+      "cpuSeconds": 31.713,
+      "unitLimits": {
+        "cpuMax": "100000 100000",
+        "memoryHigh": "1073741824",
+        "memoryMax": "2147483648",
+        "pidsMax": "128"
+      },
+      "rendererPostCollection": {
+        "documents": 1,
+        "domNodes": 872,
+        "eventListeners": 38
+      },
+      "sampleCycles": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "rendererHeapBeforeCollectionBytes": [
+        58069124,
+        7202096,
+        7214756,
+        8941824,
+        12734820,
+        7282064,
+        7070856,
+        7296316,
+        7044468
+      ],
+      "rendererHeapAfterCollectionBytes": [
+        2629424,
+        2864568,
+        2913568,
+        2979072,
+        2984240,
+        3001444,
+        3011716,
+        3015696,
+        3023032
+      ],
+      "unitAnonymousAfterCollectionBytes": [
+        331816960,
+        333737984,
+        334479360,
+        336318464,
+        338661376,
+        341323776,
+        342757376,
+        343158784,
+        343158784
+      ],
+      "unitFileAfterCollectionBytes": [
+        36646912,
+        36646912,
+        36450304,
+        36450304,
+        36450304,
+        36450304,
+        36450304,
+        36450304,
+        36450304
+      ],
+      "unitKernelAfterCollectionBytes": [
+        11771904,
+        11771904,
+        11784192,
+        11829248,
+        11825152,
+        11821056,
+        11821056,
+        11825152,
+        11825152
+      ],
+      "unitPeakMemoryBytes": 443482112,
+      "unitPeakTasks": 65,
+      "unitOutOfMemoryEvents": 0,
+      "unitMemoryHighEvents": 0
+    },
+    {
+      "host": "qt",
+      "session": "b",
+      "cycles": 48,
+      "exitCode": 0,
+      "hostReceiptSha256": "cf0312af5c11fb6bafb007fbd0449b2f43bf58feb62e46541359f55ec5ea79df",
+      "samplesSha256": "bca374ba61457c89fe03a9c2bc891e64d53ae7b6a380b4e5b0b7520beb2e2571",
+      "historicalFileSha256": "ba22ecee83bf506d59319481634d879431ac496f4b62db5eaccd3de584126582",
+      "invalidFileSha256": "bafebd36189ad3688b7b3915ea55d461e0bfcfbdde11e54b0a123999fb6be50f",
+      "wallSeconds": 37.944,
+      "cpuSeconds": 31.492,
+      "unitLimits": {
+        "cpuMax": "100000 100000",
+        "memoryHigh": "1073741824",
+        "memoryMax": "2147483648",
+        "pidsMax": "128"
+      },
+      "rendererPostCollection": {
+        "documents": 1,
+        "domNodes": 872,
+        "eventListeners": 38
+      },
+      "sampleCycles": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "rendererHeapBeforeCollectionBytes": [
+        59229520,
+        3225312,
+        9580860,
+        6779372,
+        8566788,
+        3353992,
+        7326920,
+        4374260,
+        7012568
+      ],
+      "rendererHeapAfterCollectionBytes": [
+        2629536,
+        2865312,
+        2913568,
+        2979840,
+        2984620,
+        3001204,
+        3011824,
+        3015576,
+        3023376
+      ],
+      "unitAnonymousAfterCollectionBytes": [
+        331104256,
+        332763136,
+        333230080,
+        335634432,
+        338579456,
+        341745664,
+        342618112,
+        343646208,
+        343695360
+      ],
+      "unitFileAfterCollectionBytes": [
+        36646912,
+        36646912,
+        36450304,
+        36450304,
+        36450304,
+        36450304,
+        36450304,
+        36442112,
+        36450304
+      ],
+      "unitKernelAfterCollectionBytes": [
+        11804672,
+        11792384,
+        11767808,
+        11780096,
+        11776000,
+        11808768,
+        11804672,
+        11808768,
+        11812864
+      ],
+      "unitPeakMemoryBytes": 444600320,
+      "unitPeakTasks": 64,
+      "unitOutOfMemoryEvents": 0,
+      "unitMemoryHighEvents": 0
+    },
+    {
+      "host": "chromium",
+      "session": "b",
+      "cycles": 48,
+      "exitCode": 0,
+      "hostReceiptSha256": "cd442953f251a936b6e30d6c53ef95822fcc0dd924e8447bb8be0a73a0228c25",
+      "samplesSha256": "c0b56b6380e1dd7e37ef7ecd092bf4530b750903f6473f76b685b3708fbee144",
+      "historicalFileSha256": "ba22ecee83bf506d59319481634d879431ac496f4b62db5eaccd3de584126582",
+      "invalidFileSha256": "bafebd36189ad3688b7b3915ea55d461e0bfcfbdde11e54b0a123999fb6be50f",
+      "wallSeconds": 21.072,
+      "cpuSeconds": 19.06,
+      "unitLimits": {
+        "cpuMax": "100000 100000",
+        "memoryHigh": "1073741824",
+        "memoryMax": "2147483648",
+        "pidsMax": "128"
+      },
+      "rendererPostCollection": {
+        "documents": 1,
+        "domNodes": 876,
+        "eventListeners": 51
+      },
+      "sampleCycles": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "rendererHeapBeforeCollectionBytes": [
+        7164264,
+        7058704,
+        9222124,
+        11703640,
+        6762328,
+        11589896,
+        7549912,
+        11540444,
+        7145224
+      ],
+      "rendererHeapAfterCollectionBytes": [
+        3389832,
+        3686680,
+        3767236,
+        3861576,
+        3862500,
+        3885300,
+        3895232,
+        3917328,
+        3923176
+      ],
+      "unitAnonymousAfterCollectionBytes": [
+        225079296,
+        297254912,
+        303136768,
+        309202944,
+        309837824,
+        310517760,
+        311382016,
+        313516032,
+        312954880
+      ],
+      "unitFileAfterCollectionBytes": [
+        1658880,
+        2625536,
+        3833856,
+        3870720,
+        3874816,
+        3874816,
+        3891200,
+        3895296,
+        3903488
+      ],
+      "unitKernelAfterCollectionBytes": [
+        18059264,
+        18395136,
+        18382848,
+        18395136,
+        18395136,
+        18395136,
+        18395136,
+        18403328,
+        18419712
+      ],
+      "unitPeakMemoryBytes": 355049472,
+      "unitPeakTasks": 121,
+      "unitOutOfMemoryEvents": 0,
+      "unitMemoryHighEvents": 0
+    }
+  ],
+  "compatibility": {
+    "sixCycleWorkspaceSmokeReceiptSha256": {
+      "chrome": "cd442953f251a936b6e30d6c53ef95822fcc0dd924e8447bb8be0a73a0228c25",
+      "qt": "cf0312af5c11fb6bafb007fbd0449b2f43bf58feb62e46541359f55ec5ea79df"
+    },
+    "oldCombinedViewSampler": {
+      "cycles": 6,
+      "manifestSha256": "ac61b3689b0dd843f2f83a6b233cc301b2ab5891e998da81d0e3cee85b9c88b0",
+      "receiptSha256": "52800538b7a93a069a96441a2e95ec7b0945fbe95cb9faa8dc23581a49fff444"
+    },
+    "normalWorkspace": {
+      "chromium": {
+        "checksPassed": 28,
+        "receiptSha256": "ac0c57ab6dc154d9204b4c00941cc5daac3ba39fbfce6be1a4883665ea7122da",
+        "independentOwnerExportReadbackPassed": true
+      },
+      "qt": {
+        "checksPassed": 34,
+        "receiptSha256": "66ecef2f4fe989add90075f09b0aefba698b8ca4d39da24e09c9ff97eb9dea0a",
+        "independentOwnerExportReadbackPassed": true
+      }
+    },
+    "publicModuleTestsPassed": 17
+  },
+  "remaining": [
+    "Installed explorer lifetime, workload budgets and connected-display timing."
+  ]
+}

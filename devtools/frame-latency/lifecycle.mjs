@@ -65,19 +65,12 @@ export function lifecycleUnitSampler(unit) {
   };
 }
 
-export async function receiveLifecycle({
-  page,
+export async function measureRendererLifetime({
   send,
-  output,
-  check,
-  scenario,
-  measuredCycles = 24,
+  exercise,
+  measuredCycles,
   unit,
 }) {
-  await page.waitForFunction(() => !!window.frameLatency);
-  const interactionLayout = await page.evaluate(
-    () => frameLatency.interactionLayout,
-  );
   const counters = async () => {
     const usage = await send("Runtime.getHeapUsage");
     const dom = await send("Memory.getDOMCounters");
@@ -94,14 +87,6 @@ export async function receiveLifecycle({
       );
     return { ...usage, ...dom };
   };
-  async function exercise(cycles) {
-    const completed = await page.evaluate(
-      (request) => frameLatency.exerciseLifecycle(request),
-      { scenario, cycles },
-    );
-    assert.equal(completed, cycles);
-  }
-
   const samples = [];
   const sample = async (completedCycles) => {
     const beforeCollection = await counters();
@@ -126,6 +111,34 @@ export async function receiveLifecycle({
     completed += block;
     await sample(completed);
   }
+  return { warmupCycles, ...(unit && { unitLimits: unit.limits }), samples };
+}
+
+export async function receiveLifecycle({
+  page,
+  send,
+  output,
+  check,
+  scenario,
+  measuredCycles = 24,
+  unit,
+}) {
+  await page.waitForFunction(() => !!window.frameLatency);
+  const interactionLayout = await page.evaluate(
+    () => frameLatency.interactionLayout,
+  );
+  const measurement = await measureRendererLifetime({
+    send,
+    measuredCycles,
+    unit,
+    async exercise(cycles) {
+      const completed = await page.evaluate(
+        (request) => frameLatency.exerciseLifecycle(request),
+        { scenario, cycles },
+      );
+      assert.equal(completed, cycles);
+    },
+  });
   check("fresh_replacement_and_disposal_in_each_cycle", true);
   writeFileSync(
     join(output, "lifecycle-memory.json"),
@@ -133,10 +146,8 @@ export async function receiveLifecycle({
       {
         schemaVersion: 1,
         scenario,
-        warmupCycles,
-        ...(unit && { unitLimits: unit.limits }),
         ...(interactionLayout && { interactionLayout }),
-        samples,
+        ...measurement,
       },
       null,
       2,

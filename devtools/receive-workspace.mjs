@@ -1,17 +1,43 @@
+import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import {
   receiveBrowserExample,
   withLoopbackExample,
 } from "./browser-example.mjs";
+import {
+  lifecycleUnitSampler,
+  measureRendererLifetime,
+} from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
-const [mode, site, output, sabueso] = process.argv.slice(2);
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: {
+    "lifecycle-cycles": { type: "string" },
+    "lifecycle-unit": { type: "string" },
+  },
+});
+const [mode, site, output, sabueso] = positionals;
 if (!["chromium", "qt"].includes(mode) || !site || !output)
   throw Error(
     "Supply a host, staged site, evidence directory and Qt checkout when applicable.",
   );
 const kind = "workspace-example";
+const lifecycleCycles = values["lifecycle-cycles"];
+assert.ok(
+  lifecycleCycles === undefined ||
+    (/^\d+$/u.test(lifecycleCycles) &&
+      Number(lifecycleCycles) >= 6 &&
+      Number(lifecycleCycles) <= 96),
+  "Select between 6 and 96 workspace lifetime cycles",
+);
+assert.ok(
+  lifecycleCycles !== undefined || values["lifecycle-unit"] === undefined,
+  "A workspace lifetime service requires lifecycle cycles",
+);
+const lifetimeUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 
 async function receiveFigureCaptions(page, check, output) {
   const result = await page.evaluate(async () => {
@@ -180,9 +206,7 @@ async function receive({ page, check, output }, send) {
           nativeVirtualKeyCode: 8,
         });
   }
-  async function openFile(name, text) {
-    const path = resolve(output, name);
-    writeFileSync(path, text);
+  async function chooseFile(path) {
     const { root } = await send("DOM.getDocument");
     const { nodeId } = await send("DOM.querySelector", {
       nodeId: root.nodeId,
@@ -190,8 +214,109 @@ async function receive({ page, check, output }, send) {
     });
     await send("DOM.setFileInputFiles", { nodeId, files: [path] });
   }
+  function openFile(name, text) {
+    const path = resolve(output, name);
+    writeFileSync(path, text);
+    return chooseFile(path);
+  }
 
   await status("Workspace opened.");
+  if (lifecycleCycles !== undefined) {
+    const historical = resolve(output, "historical-workspace.json");
+    const refused = resolve(output, "unsupported-workspace.json");
+    writeFileSync(
+      historical,
+      await page.evaluate(() => {
+        const { workspace, samples } = workspaceExample;
+        window.workspaceLifetime = {
+          initial: JSON.stringify(workspace.exportSnapshot()),
+          before: null,
+        };
+        return JSON.stringify(samples.historical);
+      }),
+    );
+    writeFileSync(refused, '{"schemaVersion":2}');
+    const lifetime = await measureRendererLifetime({
+      send,
+      measuredCycles: Number(lifecycleCycles),
+      unit: lifetimeUnit,
+      async exercise(cycles) {
+        for (let cycle = 0; cycle < cycles; cycle++) {
+          await page.evaluate(() => {
+            workspaceLifetime.before = workspaceExample.workspace.views;
+          });
+          await chooseFile(historical);
+          await page.waitForFunction(
+            () =>
+              document.querySelector("#status").textContent ===
+                "Workspace opened." &&
+              workspaceExample.workspace.views !== workspaceLifetime.before,
+          );
+          assert.ok(
+            await page.evaluate(() => {
+              const { workspace, samples } = workspaceExample;
+              const { before } = workspaceLifetime;
+              workspaceLifetime.before = workspace.views;
+              return (
+                before.molecular.state.lifecycle === "disposed" &&
+                before.interaction.state.lifecycle === "disposed" &&
+                workspace.canUndo &&
+                JSON.stringify(
+                  workspace.views.interaction.state.accepted.document,
+                ) === JSON.stringify(samples.historical.interaction.document)
+              );
+            }),
+            "The historical file replaces both views and preserves the native page",
+          );
+          await chooseFile(refused);
+          await status("The workspace could not be opened.");
+          assert.ok(
+            await page.evaluate(
+              () =>
+                workspaceExample.workspace.views === workspaceLifetime.before &&
+                workspaceExample.workspace.canUndo &&
+                !document.querySelector("#undo").disabled,
+            ),
+            "A refused file preserves the visible views and undo history",
+          );
+          await click("#undo");
+          await status("Previous workspace restored.");
+          assert.ok(
+            await page.evaluate(() => {
+              const { workspace } = workspaceExample;
+              const { before, initial } = workspaceLifetime;
+              workspaceLifetime.before = null;
+              return (
+                before.molecular.state.lifecycle === "disposed" &&
+                before.interaction.state.lifecycle === "disposed" &&
+                !workspace.canUndo &&
+                document.querySelector("#undo").disabled &&
+                document.querySelectorAll("[data-molsyssketcher-workspace]")
+                  .length === 1 &&
+                document.querySelectorAll("[data-workspace-panel] > svg")
+                  .length === 2 &&
+                document.querySelectorAll("[data-workspace-panel] > fieldset")
+                  .length === 2 &&
+                JSON.stringify(workspace.exportSnapshot()) === initial
+              );
+            }),
+            "Undo restores the exact workspace and retires both displaced views",
+          );
+        }
+      },
+    });
+    check("exact_file_reopen_refusal_and_undo_in_each_workspace_cycle", true);
+    writeFileSync(
+      join(output, "lifecycle-memory.json"),
+      JSON.stringify(
+        { schemaVersion: 1, scenario: "workspace", ...lifetime },
+        null,
+        2,
+      ) + "\n",
+      { flag: "wx" },
+    );
+    return;
+  }
   await receiveFigureCaptions(page, check, output);
   check(
     "independent_prepared_molecular_and_interface_panels_are_visible",

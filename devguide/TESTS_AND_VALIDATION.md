@@ -1015,6 +1015,42 @@ systemd-run --user --wait --collect --pipe --unit="$lifetime_unit" \
 [Executed receipt](evidence/extended_lifetime_20261129.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Repeated workspace file open and undo
+
+The staged workspace application starts with BTS and the water-bridge
+control. Each cycle opens a saved workspace containing the historical
+1BRS page with two retained observations from the 16-observation query.
+It then rejects an invalid file and activates **Undo opening**. The
+receiver checks that rejection preserves the active views and opening
+history, both accepted transitions dispose the views they displaced, and
+undo restores the exact starting snapshot with two SVGs and two inspectors.
+
+Two fresh sessions per host completed 48 measured cycles each after two
+warm-ups, for 192 measured cycles. At the nine post-collection checkpoints
+in each session, Chromium consistently reported one document, 876 DOM
+nodes and 51 JavaScript event listeners. Qt consistently reported one
+document, 872 nodes and 38 listeners.
+
+| Development host | JS heap change over 48 cycles | Whole-unit anonymous memory change over 48 cycles | Anonymous memory change over the final 24 cycles | Highest unit peak |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium | +510 to +521 KiB | +80.40 to +83.80 MiB | +2.57 to +2.97 MiB | 338.85 MiB |
+| Sabueso Qt | +384 to +385 KiB | +10.82 to +12.01 MiB | +4.29 to +4.88 MiB | 424.00 MiB |
+
+Chromium gained 59.69 to 68.83 MiB of anonymous memory in the first
+six measured cycles. The late changes remain visible in both hosts.
+The profile used headless Chromium and Sabueso Qt on private Xvfb,
+with a single logical CPU and a 128-task limit per session. Installed
+explorer lifetime, deployment budgets and connected-display timing remain
+open under P5.2.
+
+Stage the [workspace application](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
+and pass `--lifecycle-cycles 48` to either existing workspace selector.
+When using a dedicated cgroup v2 service, add `--lifecycle-unit` with the
+service name including `.service`. The receiver writes renderer and
+whole-unit samples to `lifecycle-memory.json`.
+[Executed receipt](evidence/workspace_lifetime_20261129.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
