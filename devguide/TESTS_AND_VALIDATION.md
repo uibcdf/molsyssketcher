@@ -348,6 +348,13 @@ announcements once each with polite priority.
 [Subscriber failure receipt](evidence/inspection_listener_isolation_20261130.json) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+The selector also checks synchronous selection and scene subscribers. A
+throwing observer previously caused selection, molecular replacement and
+interaction filtering to raise after changing the view. Chromium and
+Sabueso Qt now receive the accepted result, notify the later observer and
+report each exception through the browser error event.
+[Action observer receipt](evidence/action_listener_isolation_20261130.json)
+
 #### Picker descriptions after reopening
 
 In both views, the focused inspector list exposes its scope and current

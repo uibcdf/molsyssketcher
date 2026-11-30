@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceBase": "a53e55560ca39b720b6bd31a6a46e37ad3b84d04",
+  "scope": "Public synchronous selection and scene observers during exact selection, molecular replacement and interaction filtering.",
+  "sourceSha256": {
+    "src/inspection-updates.ts": "a8c53c57f84f10449b9c2a7026fec58df7ad73ccc4eea34b037200c587cf269f",
+    "src/view.ts": "0957f2a586f3b5cd7b9d4e553e77fd2956e88d2203da81dbe8ead68285c271fa",
+    "src/interaction-view.ts": "7119c229f418590f1c4a83617eb42ca7961b0c1a2a812b081e9489395a32b090",
+    "dist/inspection-updates.js": "b8b4b43b586dfd4225d8e5052e50ac58ab61733a47da9460ea9c93d4a209bc53",
+    "dist/view.js": "3523281118106cce9b90c1d86115816b07eb60160cdec77939152eb8adcd59f0",
+    "dist/interaction-view.js": "60bb6fd459cfbaf06e0658f267d2da5bb9d2fd7a36ee1bdcd68d755f8c4bbab6",
+    "devtools/receive-inspectors.mjs": "36c8769249f439cc1a8ea84c878b5fb61168e8eccdf6e5d40a2e0b24cb20a87c"
+  },
+  "selector": "node devtools/receive-inspectors.mjs <host> <staged-site> <output> [sabueso-checkout]",
+  "baselineChromium": {
+    "exitCode": 1,
+    "receiptSha256": "af559f88a8e68dabdac0f6c986f4f48d9b74026ac474f8a53f4368ae69a166a2",
+    "manifestSha256": "1c76176ef38db396b2ec399989108576688180fb6d18701f1d2a11d376b2e3c2",
+    "results": [
+      {
+        "name": "molecular",
+        "selected": "Host action observer failed for molecular",
+        "published": "Host action observer failed for molecular",
+        "reportedErrors": 0
+      },
+      {
+        "name": "interaction",
+        "selected": "Host action observer failed for interaction",
+        "published": "Host action observer failed for interaction",
+        "reportedErrors": 0
+      }
+    ]
+  },
+  "stagedManifestSha256": "161a0b2e164bd012a2cb0affa5ab637af9338f388f7a5d0c71035d3f81eb1cf0",
+  "chromium": {
+    "exitCode": 0,
+    "checks": 38,
+    "version": "158.0.8127.36",
+    "receiptSha256": "233c4886eafb6e2351a113d7313871f3cfd67253a048cd95cd25dceab4de92d1",
+    "elapsedSeconds": 4.073,
+    "peakMemoryMiB": 297.6
+  },
+  "qt": {
+    "exitCode": 0,
+    "checks": 43,
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "receiptSha256": "cc6a4dd58291f88e96cc57971aafca0b0aec67a2a01b2fe0f97d3f6dc10b9058",
+    "elapsedSeconds": 12.738,
+    "peakMemoryMiB": 466.4
+  },
+  "resultsInBothHosts": [
+    {
+      "name": "molecular",
+      "selected": true,
+      "published": true,
+      "reportedErrors": 2
+    },
+    {
+      "name": "interaction",
+      "selected": true,
+      "published": true,
+      "reportedErrors": 2
+    }
+  ],
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 35,
+    "concurrency": 1
+  }
+}

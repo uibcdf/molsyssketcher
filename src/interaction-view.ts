@@ -57,7 +57,7 @@ import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 import { SvgNavigation } from "./svg-navigation.js";
-import { InspectionUpdates } from "./inspection-updates.js";
+import { InspectionUpdates, notifyObserver } from "./inspection-updates.js";
 import type { Point } from "./geometry.js";
 import { requireAdjacentInteractionPage } from "./interaction-page.js";
 import type {
@@ -839,7 +839,7 @@ export class InteractionSvgView {
         this.#accepted !== accepted
       )
         break;
-      if (this.#listeners.has(listener)) listener(pick);
+      if (this.#listeners.has(listener)) notifyObserver(listener, pick);
     }
   }
   #syncAccessibility(): void {

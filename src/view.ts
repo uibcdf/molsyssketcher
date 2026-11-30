@@ -60,7 +60,7 @@ import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
-import { InspectionUpdates } from "./inspection-updates.js";
+import { InspectionUpdates, notifyObserver } from "./inspection-updates.js";
 
 export type MolecularSvgViewOptions = Omit<SceneOptions, "generation"> & {
   readonly preparationDeadlineMs?: number;
@@ -883,7 +883,7 @@ export class MolecularSvgView {
         kind === "selection" ? this.#listeners : this.#hoverListeners;
       for (const listener of [...listeners]) {
         if (!current()) return;
-        if (listeners.has(listener)) listener(change.pick);
+        if (listeners.has(listener)) notifyObserver(listener, change.pick);
       }
     }
     const event = Object.freeze({
@@ -894,7 +894,8 @@ export class MolecularSvgView {
     });
     for (const listener of observers) {
       if (!current()) return;
-      if (this.#interactionListeners.has(listener)) listener(event);
+      if (this.#interactionListeners.has(listener))
+        notifyObserver(listener, event);
     }
   }
 

@@ -957,6 +957,94 @@ async function receive({ page, check, receipt }, send) {
         trial.controlsRetired,
     ),
   );
+  const actionObservers = await page.evaluate(async () => {
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const trials = [];
+    for (const [name, createView, original] of [
+      ["molecular", api.createMolecularSvgView, openFragments.molecular],
+      ["interaction", api.createInteractionSvgView, openFragments.interaction],
+    ]) {
+      const canvas = document.body.appendChild(document.createElement("div"));
+      const view = createView(canvas, {
+        instanceId: `action-observer-${name}`,
+      });
+      const input = original.state.accepted.document;
+      const first = (await view.replace(input)).accepted;
+      const scene = first.scene;
+      const molecular = name === "molecular";
+      const target = molecular
+        ? { kind: "atom", semanticId: scene.atoms[0].semanticId }
+        : scene.observations[0].id;
+      const message = `Host action observer failed for ${name}`;
+      const errors = [];
+      const selections = [];
+      const scenes = [];
+      const capture = (event) => {
+        if (event.error?.message !== message) return;
+        errors.push(message);
+        event.preventDefault();
+      };
+      const fail = () => {
+        throw Error(message);
+      };
+      window.addEventListener("error", capture);
+      view.subscribeSelection(fail);
+      view.subscribeSelection((pick) => selections.push(pick));
+      if (molecular) {
+        view.subscribeInteraction((event) => {
+          if (event.kind === "scene") fail();
+        });
+        view.subscribeInteraction((event) => {
+          if (event.kind === "scene") scenes.push(event.accepted);
+        });
+      }
+      try {
+        let selected, published;
+        try {
+          view.setSelection(target, scene.generation);
+          selected = view.state.selection === selections[0];
+        } catch (error) {
+          selected = error.message;
+        }
+        try {
+          const accepted = molecular
+            ? (await view.replace(input)).accepted
+            : view.setFilter({ occurrenceIndices: [] }, scene.generation);
+          published =
+            accepted !== first &&
+            view.state.accepted === accepted &&
+            view.state.selection === null &&
+            (molecular
+              ? scenes.length === 1 && scenes[0] === accepted
+              : selections.length === 2 && selections[1] === null);
+        } catch (error) {
+          published = error.message;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        trials.push({
+          name,
+          selected,
+          published,
+          reportedErrors: errors.length,
+        });
+      } finally {
+        view.dispose();
+        window.removeEventListener("error", capture);
+        canvas.remove();
+      }
+    }
+    return trials;
+  });
+  receipt.actionObservers = actionObservers;
+  check(
+    "throwing_action_observers_leave_selection_and_publication_results_coherent",
+    actionObservers.every(
+      (trial) =>
+        trial.selected === true &&
+        trial.published === true &&
+        trial.reportedErrors === 2,
+    ),
+  );
   check(
     "retirement_clears_controls_and_leaves_the_other_view_untouched",
     await page.evaluate(async () => {

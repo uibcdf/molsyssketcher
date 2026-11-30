@@ -109,6 +109,8 @@ view.dispose();
 accepted bundle on failure. Bursts keep one running and the newest queued input;
 retired DOM events cannot select a new scene. Instances own their probes,
 listeners and roots and preserve unrelated host content on disposal.
+If a selection listener throws, the browser reports the error separately after
+the view has notified the remaining current listeners.
 
 Pointer selection distinguishes chemical atoms/bonds, role rows/connections,
 observation cards and explicit group summaries. Chemical hits include their

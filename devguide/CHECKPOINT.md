@@ -41,6 +41,11 @@ ownership. Node, Chromium and Sabueso Qt refuse the late candidate, preserve
 the accepted generation and admit the next replacement.
 [Deadline receipt](evidence/controller_validation_deadline_20261130.json)
 
+Throwing host observers leave public selection, molecular replacement and
+interaction filtering coherent. Chromium and Sabueso Qt receive the accepted
+result, later callbacks and the reported errors.
+[Action observer receipt](evidence/action_listener_isolation_20261130.json)
+
 During workspace replacement, a host disconnect callback now sees the
 visible accepted pair and its Undo history. Chromium and Sabueso Qt also
 verify that focus moved by the host is respected and closing from the

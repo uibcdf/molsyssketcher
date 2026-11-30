@@ -1,5 +1,19 @@
 import { SketcherError } from "./diagnostics.js";
 
+export function notifyObserver<Args extends unknown[]>(
+  listener: (...args: Args) => void,
+  ...args: Args
+): void {
+  try {
+    listener(...args);
+  } catch (error) {
+    // Report host errors after the view and its other observers have settled.
+    queueMicrotask(() => {
+      throw error;
+    });
+  }
+}
+
 /** Notify HTML companions after the synchronous view transition has settled. */
 export class InspectionUpdates {
   readonly #listeners = new Set<() => void>();
@@ -30,15 +44,7 @@ export class InspectionUpdates {
       this.#pending = false;
       try {
         for (const listener of [...this.#listeners]) {
-          if (!this.#listeners.has(listener)) continue;
-          try {
-            listener();
-          } catch (error) {
-            // Report the host's error after the other companions have refreshed.
-            queueMicrotask(() => {
-              throw error;
-            });
-          }
+          if (this.#listeners.has(listener)) notifyObserver(listener);
         }
       } finally {
         if (this.#closed && !this.#pending) this.#listeners.clear();

@@ -257,7 +257,9 @@ Use the scene event to refresh dependents on successful replacement, which
 resets transient targets and presentation layers. Changes deliver synchronously
 after publication. Legacy selection and hover callbacks run first. Unsubscribed
 listeners, disposed views, superseded same-kind changes and retired replacement
-intent stop outdated delivery. The host owns its panels, cross-view maps and
+intent stop outdated delivery. If a listener throws, the browser reports the
+error separately after the view has notified the remaining current listeners.
+The host owns its panels, cross-view maps and
 lifetime of subscriptions.
 
 ### Host fonts and dense labels
