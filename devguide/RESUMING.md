@@ -111,9 +111,10 @@ confirmed turn. Use the documented resource limits and run the applicable
 candidate checks sequentially.
 
 An offline install from an exact-source export verifies the pinned npm
-dependencies, and both direct Linux Conda input archives match their installed
-records. Confirm a usable Conda builder and a complete bounded offline channel
-before the candidate run.
+dependencies. The Linux archive inventory covers the recipe’s Node and Python
+dependencies and records the npm version read from the original Node archive.
+Confirm a usable Conda builder and its offline inputs before the candidate run.
+Use the verified runtime archives to assemble and test the bounded offline channel.
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
 ```bash

@@ -194,9 +194,9 @@ exact bytes from either prefix. Chromium and Sabueso Qt open the prepared
 two-view workspace from the current relocated development resources.
 [Shared resource receiving](evidence/conda_shared_inventory_receiving_20261130.json)
 
-The deferred Conda candidate has a verified offline npm cache and direct
-Linux Node and Python archives. Confirm the builder and full offline channel
-before the candidate turn.
+The deferred Conda candidate has a verified offline npm cache and 29 verified
+Linux archives covering the recipe’s Node and Python dependencies. Confirm
+the builder and test the bounded offline channel during candidate qualification.
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
 | Next work | What would move it forward |
