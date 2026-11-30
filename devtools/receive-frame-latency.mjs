@@ -658,9 +658,11 @@ if (mode === "stage" && site) {
             return () => session.off("Page.screencastFrame", handler);
           },
         });
-      } finally {
-        await session.detach();
+      } catch (error) {
+        await session.detach().catch(() => {});
+        throw error;
       }
+      await session.detach();
     },
   });
 } else if (mode === "qt") {

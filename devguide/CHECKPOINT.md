@@ -7,8 +7,9 @@ indefinitely. GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
-(73.9%)**, with 11 partial and 7 todo. The working target of 55 takes four
-more completed steps. Both primary views retain independent acceptance.
+(73.9%)**, with 11 partial and 7 todo. Continue the remaining steps toward
+69/69 as their acceptance evidence becomes available. Both primary views
+retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
 The preceding dense-interface baseline is
@@ -362,6 +363,20 @@ original prepared input and pinned assets. Each selected the expected target
 and left its renderer counts at baseline after disposal. The isolation puts
 the next allocation investigation in the viewer replay or its Qt runtime.
 [Isolation comparison](TESTS_AND_VALIDATION.md#isolated-1brs-surfaces-in-qt)
+
+The standalone 1BRS selector also received the published MolSysViewer bundle
+at `ea515a2a` with the original source, model messages, diagram and participant
+mapping. Across two 12-cycle viewer-only launches per bundle, anonymous growth
+was 62.30–68.55 MiB with the published bundle and 56.66–100.79 MiB with the
+original. Twelve more linked reopen cycles received both surfaces and their
+mapped participant selection, with 65.11 MiB of growth. The comparison keeps
+the accepted Sabueso bundle pinned.
+[Viewer revision comparison](TESTS_AND_VALIDATION.md#published-viewer-revision-in-the-isolated-1brs-profile)
+
+Interrupted Chromium receiving now records the failure, completed checks and
+diagnostic together. The capture receiver preserves its primary error if CDP
+detachment also fails.
+[Chromium receiving control](TESTS_AND_VALIDATION.md#proposed-pointer-budgets-and-fresh-repeat)
 
 ## Installed BTS worker candidate — 2026-11-30
 

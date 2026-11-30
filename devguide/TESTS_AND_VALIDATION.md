@@ -1270,6 +1270,40 @@ software Qt profile. Accepted budgets and connected-display measurements
 remain open.
 [Isolation receipt](evidence/linked_component_isolation_20261130.json)
 
+#### Published viewer revision in the isolated 1BRS profile
+
+Repeat the viewer-only arm with the original bundle and the bundle committed
+by MolSysViewer at `ea515a2a7377b50343af0ec1d78e8753da3f0846`. Restore the
+original profile into a task-owned directory. Verify the original manifest,
+extract `molsysviewer/viewer.js` from that commit and verify its SHA-256 of
+`a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494`.
+Replace `viewer.js`, update the runtime descriptor in `linked.json` and
+recompute the two entries in the copied manifest. The other 65 entries,
+the prepared model messages, diagram, binding and source descriptor match
+the original. Stage both profiles with the isolated selector above.
+
+Run the original, published, published and original profiles in sequence
+with `qt SITE SABUESO OUTPUT viewer 12`. Per-run cgroup limits and warmups
+match the previous isolation. All 48 measured cycles pass seven checks per
+launch. Each collection returns one document, 14 nodes and zero listeners.
+
+| Run order and viewer bundle | Anonymous growth across 12 cycles | Median ready time |
+| --- | ---: | ---: |
+| 1. Original | +100.79 MiB | 3,032 ms |
+| 2. Published | +68.55 MiB | 3,200 ms |
+| 3. Published | +62.30 MiB | 2,992 ms |
+| 4. Original | +56.66 MiB | 3,084 ms |
+
+The original range spans both published runs. Anonymous memory continues to
+grow across reopen cycles with both bundles. A separate 12-cycle `linked`
+launch with the published bundle displays both surfaces and applies the
+diagram participant selection to viewer atom 29 on every open. Its median
+readiness is 3,412 ms and its unit grows 65.11 MiB. The cgroup measurement
+covers the full standalone Qt runtime. The accepted Sabueso profile keeps
+its pinned bundle, and P5.2 retains installed, connected-display and budget
+receiving.
+[Viewer revision comparison](evidence/linked_viewer_revision_comparison_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
@@ -1407,6 +1441,15 @@ dense cell passed in its own fresh bounded unit with the same fixture and
 target. Other bounded work ran on separate CPUs during this headless repeat.
 These results retain the original proposal and its exceedances for review.
 [Budget proposal and 192 measured captures](evidence/native_pointer_budget_repeat_20261130.json)
+
+Current Chromium receipts record `passed` or `failed` in `receipt.json`.
+An interrupted capture retains any completed checks and its error. A failed
+CDP detach preserves the capture error when both fail. The selector
+`tests/browser/receiving.browser.mjs` closes a real Chromium page before
+reporting a controlled interruption, then checks an uninterrupted run. The
+interrupted case previously wrote a receipt without an outcome field. A new
+Chromium 158 sanity run writes a passing receipt after four trusted pointer
+captures on the exact eight-observation fixture.
 
 ### Captured replacement frames for the 1BRS observation column
 

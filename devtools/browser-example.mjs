@@ -56,7 +56,7 @@ export async function receiveBrowserExample({
     }),
   );
   mkdirSync(output, { mode: 0o700 });
-  const browser = await chromium.launch({
+  const options = {
     headless: !nativeAccessibility && !desktop,
     ignoreDefaultArgs: backForwardCache
       ? ["--disable-back-forward-cache"]
@@ -92,26 +92,33 @@ export async function receiveBrowserExample({
           ]
         : []),
     ],
-  });
+  };
   const receipt = {
-    browser: browser.version(),
+    state: "failed",
     manifestSha256: hash(raw),
     ...(desktop && { displayProfile: "existing-desktop" }),
     checks: {},
     errors: [],
   };
+  const recordError = (error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    receipt.errors.push(
+      loopbackUrl
+        ? message.replaceAll(loopbackUrl, "[owned-origin]/")
+        : message,
+    );
+  };
+  let browser;
+  let failure;
+  let received = false;
   try {
+    browser = await chromium.launch(options);
+    receipt.browser = browser.version();
     const page = await browser.newPage({
       viewport: { width: 1240, height: 850 },
     });
     page.setDefaultTimeout(20000);
-    page.on("pageerror", (error) =>
-      receipt.errors.push(
-        loopbackUrl
-          ? error.message.replaceAll(loopbackUrl, "[owned-origin]/")
-          : error.message,
-      ),
-    );
+    page.on("pageerror", recordError);
     const origin = "http://sketcher.example";
     if (!loopbackUrl)
       await page.route("**/*", async (route) => {
@@ -135,13 +142,24 @@ export async function receiveBrowserExample({
       assert.equal(value, true, name);
     };
     await receive({ page, check, files, output, receipt });
-    assert.deepEqual(receipt.errors, []);
-  } finally {
-    await browser.close();
-    writeFileSync(
-      join(output, "receipt.json"),
-      JSON.stringify(receipt, null, 2) + "\n",
-    );
+    received = true;
+  } catch (error) {
+    failure = error;
+    recordError(error);
   }
+  try {
+    await browser?.close();
+    if (received) assert.deepEqual(receipt.errors, []);
+  } catch (error) {
+    if (received) failure = error;
+    received = false;
+    recordError(error);
+  }
+  if (received) receipt.state = "passed";
+  writeFileSync(
+    join(output, "receipt.json"),
+    JSON.stringify(receipt, null, 2) + "\n",
+  );
+  if (!received) throw failure;
   return receipt;
 }

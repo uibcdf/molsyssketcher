@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "56d88f79a71586a8bd530c678736fcf3253d5101",
+  "scope": "Standalone software-rendered Qt on Linux, original prepared 1BRS data and installed Sketcher ESM",
+  "profiles": {
+    "original": {
+      "bundle": {
+        "version": "0.24.0+501.g2a58c31d",
+        "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+      },
+      "profileManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+      "stagedManifestSha256": "769792e8133a6500821890edea9a01af2d01263dc6a1a994e0568d36661d81ce",
+      "linkedEnvelopeSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd"
+    },
+    "published": {
+      "bundle": {
+        "version": "0.24.0-560-gea515a2a",
+        "sha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494"
+      },
+      "profileManifestSha256": "fbd87a4c49ddc0a5c91603a495b08962891ecd43995aca402bd86df13e3f6030",
+      "stagedManifestSha256": "a19f5ca8da4c22fe67fd74d21e574351f77984a993c1165b74f8c784cb7f8910",
+      "linkedEnvelopeSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+      "ownerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+      "ownerBlob": "504693d0924ce2701fce25672a04a165900581bf",
+      "ownerBundlePath": "molsysviewer/viewer.js"
+    }
+  },
+  "verifiedProfileAssets": {
+    "entriesPerManifest": 67,
+    "unchanged": 65,
+    "replaced": [
+      "linked.json runtime descriptor",
+      "viewer.js"
+    ]
+  },
+  "receiverSha256": {
+    "devtools/receive-linked-isolation.mjs": "4c0df422090a19be032a5502f6511f5cb4b18a3c1d50cdc2ee712eead3250ae4",
+    "devtools/linked-isolation/isolated.mjs": "20f4b22bdc8b517ceee6792a709c971a30b2175e405d70b62a0b659a9d20fdf7"
+  },
+  "processLimits": {
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaximumSeconds": 135,
+    "softwareRendererThreads": 1
+  },
+  "profilesMeasuredInOrder": [
+    {
+      "session": "historic-a",
+      "bundle": "original",
+      "mode": "viewer",
+      "cycles": 12,
+      "warmupCycles": 2,
+      "receiptSha256": "61962b034870d2c37c0fe8bfcb175bf0087e434ad2ae4e5ec399c3249c7d903c",
+      "measurementSha256": "29d86f95a5dba37331754d124bb91f9b2c3e3263b118649bd2e8048f918270a5",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "unitAnonymousGrowthMiB": 100.789,
+      "medianOpenToReadyMs": 3031.853,
+      "openToReadyMs": [
+        3520.883,
+        3016.616,
+        3117.485,
+        2823.74,
+        2919.508,
+        3052.975,
+        3516.183,
+        3015.746,
+        3047.091,
+        2796.276,
+        2966.568,
+        3162.427
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 619278336,
+          "unitPeakMemoryBytes": 869134336,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 805764,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 709693440,
+          "unitPeakMemoryBytes": 958758912,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 810384,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 724963328,
+          "unitPeakMemoryBytes": 994529280,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 812004,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "published-a",
+      "bundle": "published",
+      "mode": "viewer",
+      "cycles": 12,
+      "warmupCycles": 2,
+      "receiptSha256": "1185ab581af0bae041654e08d9f2e72efe57c6b5c0fade50cfd45947132ee5dd",
+      "measurementSha256": "770df0fb4071b6b7593df06153d3af3c655668aea67f1502ac5346c158a06c62",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "unitAnonymousGrowthMiB": 68.547,
+      "medianOpenToReadyMs": 3200.124,
+      "openToReadyMs": [
+        3674.517,
+        3227.371,
+        3318.978,
+        2955.864,
+        3063.399,
+        3173.105,
+        3624.717,
+        3227.144,
+        3289.948,
+        2878.663,
+        2936.626,
+        3097.952
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 614621184,
+          "unitPeakMemoryBytes": 869486592,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 807136,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 659574784,
+          "unitPeakMemoryBytes": 926609408,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 811756,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 686497792,
+          "unitPeakMemoryBytes": 967241728,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 813376,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "published-b",
+      "bundle": "published",
+      "mode": "viewer",
+      "cycles": 12,
+      "warmupCycles": 2,
+      "receiptSha256": "1185ab581af0bae041654e08d9f2e72efe57c6b5c0fade50cfd45947132ee5dd",
+      "measurementSha256": "4572e743b968667af6129c3827b040625d4df78ea980e029fbfe5e4b31a16303",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "unitAnonymousGrowthMiB": 62.297,
+      "medianOpenToReadyMs": 2991.882,
+      "openToReadyMs": [
+        3419.389,
+        2945.057,
+        3090.526,
+        2825.607,
+        2818.652,
+        2971.927,
+        3431.677,
+        3011.836,
+        3057.454,
+        2775.091,
+        2898.693,
+        3052.799
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 614203392,
+          "unitPeakMemoryBytes": 869494784,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 806704,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 662679552,
+          "unitPeakMemoryBytes": 929824768,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 811756,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 679526400,
+          "unitPeakMemoryBytes": 958410752,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 813376,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "historic-b",
+      "bundle": "original",
+      "mode": "viewer",
+      "cycles": 12,
+      "warmupCycles": 2,
+      "receiptSha256": "61962b034870d2c37c0fe8bfcb175bf0087e434ad2ae4e5ec399c3249c7d903c",
+      "measurementSha256": "67ba7de421292490d9145828622fe976ba2ad909853c9af8a8b8f4a917679d3b",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "unitAnonymousGrowthMiB": 56.656,
+      "medianOpenToReadyMs": 3083.763,
+      "openToReadyMs": [
+        3566.493,
+        3055.626,
+        3088.054,
+        2859.138,
+        2974.598,
+        3035.685,
+        3504.708,
+        3111.571,
+        3079.473,
+        2778.101,
+        3224.533,
+        3127.363
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 631283712,
+          "unitPeakMemoryBytes": 881258496,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 805764,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 668205056,
+          "unitPeakMemoryBytes": 943370240,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 810384,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 690692096,
+          "unitPeakMemoryBytes": 965472256,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 812004,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "published-linked",
+      "bundle": "published",
+      "mode": "linked",
+      "cycles": 12,
+      "warmupCycles": 2,
+      "receiptSha256": "9634d54b90ca51c00146380e5e6236e8436c3a4cd318c0084844b3ba6de889b1",
+      "measurementSha256": "f9faf3434663221f089d196b6dfac6e46469b42ebab23874b25ad195d8be30f9",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "unitAnonymousGrowthMiB": 65.109,
+      "medianOpenToReadyMs": 3412.194,
+      "openToReadyMs": [
+        3804.735,
+        3346.491,
+        3313.63,
+        3266.49,
+        3729.441,
+        3337.285,
+        4031.571,
+        3380.425,
+        3292.325,
+        3443.962,
+        3471.101,
+        3531.6
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 628174848,
+          "unitPeakMemoryBytes": 926642176,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 846404,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 671997952,
+          "unitPeakMemoryBytes": 926642176,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 851240,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 696446976,
+          "unitPeakMemoryBytes": 928485376,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 852240,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    }
+  ],
+  "totalMeasuredCycles": 60,
+  "result": "Both original and published viewer-only ranges overlap, and every Qt unit ends above its anonymous-memory baseline. The published linked profile selects the expected mapped viewer atom in every cycle."
+}

@@ -90,10 +90,9 @@ executed integration evidence.
 
 There are **69 microsteps: 51 done, 11 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **73.9%**. The working target
-of 55 requires four additional completions. Reaching 80% requires 56 done.
-The remaining scope
-and required evidence for each step are in this ledger and the
+These unweighted counts put step completion at **73.9%**. The goal is to
+receive all 69 steps. The remaining scope and required evidence for each
+step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
 
 The two foundation closures are recorded in the
@@ -270,7 +269,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium delivers exact native AT-SPI announcements and Orca speech. Ubuntu Qt 6.10.2 receives exact spoken selection via the public inspector callback and a QWebChannel test endpoint. Supported Qt host integration and independent researcher review remain open. [Accessibility evidence](TESTS_AND_VALIDATION.md#host-announcement-callback) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
-| P5.2 | partial | The matched 1BRS layouts receive 768 isolated view cycles. The workspace application receives 192 file open, refusal and undo cycles. Noneditable Sabueso receives 48 BTS cycles, linked 1BRS and saved-file reopen. Viewer teardown passes, and the standalone Qt viewer replay reproduces growth with the diagram absent. Closing during initialization preserves the exact Card and fresh reopen. Accepted budgets and physical-display measurements remain open. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Isolation](TESTS_AND_VALIDATION.md#isolated-1brs-surfaces-in-qt) |
+| P5.2 | partial | The matched 1BRS layouts receive 768 isolated view cycles. The workspace application receives 192 file open, refusal and undo cycles. Noneditable Sabueso receives 48 BTS cycles, linked 1BRS and saved-file reopen. Viewer teardown passes, and standalone Qt viewer replay shows overlapping anonymous memory growth across the original and published MolSysViewer bundles. Closing during initialization preserves the exact Card and fresh reopen. Accepted budgets and physical-display measurements remain open. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Viewer revision comparison](TESTS_AND_VALIDATION.md#published-viewer-revision-in-the-isolated-1brs-profile) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. A separate temporary-recipe archive supports the bounded Card/Deck receiving. Broader installed host and exact public-candidate qualification remain pending. |
 | P5.4 | todo | Applicable CI, governance and delivery route and exact-candidate checks. The internal tag records a development checkpoint. Full Ixtlilton validation and package checks are postponed indefinitely. Publication remains deferred. [Resumption conditions](RESUMING.md#deferred-candidate-validation) |
 
