@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "2b02bde5da7b6ff24bc857c41b158b43e308082f",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceSha256": {
+    "src/inspectors.ts": "8a25af32d4a9ccd88746196d3c54751d9567e952d7f811b68c0ccbd9d4cb0247",
+    "devtools/receive-workspace.mjs": "5171015435d4e46fb3a03d5e79019470838bb5c6bf653f76610c48930d688569",
+    "devtools/receive-inspectors.mjs": "f7e7394297d408f5dfe5003612cf926f361ef7fb5bebc5af597251324c7c5e67"
+  },
+  "profile": {
+    "workspaceDownload": "native-files",
+    "reopen": "Browser file input receives the downloaded workspace.",
+    "focus": "Trusted Tab and End on both native inspector lists. The diagram selection remains empty.",
+    "accessibilityScope": "Computed Chromium and Qt WebEngine browser trees.",
+    "sharedInputSha256": {
+      "app.mjs": "6ccc0f1bf338c1eac16aeeda211bbb987215e1c93ba8adb23d7116363e410363",
+      "index.html": "e4a85a7717b5ba5dc0f12f28a1080161a71d04e469ba5b7b730cf035aba84d4b",
+      "samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+    },
+    "baseline": {
+      "manifestSha256": "28bf67985689905011d97ade11547257b2e0be063e0e7c5effbc9a96994adcc4",
+      "inspectorsModuleSha256": "96871505c076b0ec6589a6feb0eb59152e66fd74e3364165d984502749893eec"
+    },
+    "fixed": {
+      "manifestSha256": "cfe9dee8bb25ec6d789238ae73dc555ff79178c457cb39073b6f78be6bda826d",
+      "inspectorsModuleSha256": "00c21e81a6ea466992fc57fdb2fc73c9a973c721d543fe24aa220fd415404487"
+    },
+    "inspectorRegression": {
+      "manifestSha256": "e4270fc35e501f9412e3346de10911338f9174c6c908caa516be8a4e6df0e5c0",
+      "inspectorsModuleSha256": "00c21e81a6ea466992fc57fdb2fc73c9a973c721d543fe24aa220fd415404487"
+    },
+    "readback": "Both hosts' workspace files and figures retain the exact owner records, source and presentation."
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "workspaceRuntimeMaxSeconds": 105,
+    "readbackAndInspectorRuntimeMaxSeconds": 110
+  },
+  "baseline": [
+    {
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "6583c62aa054759907fabb0967adc02df654e425e86ba063b5a37a5d77d00cef",
+      "successfulChecks": 20,
+      "failedCheck": "reopened_molecular_list_exposes_scope_and_keyboard_target_in_ax_description"
+    },
+    {
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "b5e46bca25ee6fdef2373b5fe2084dbf2d85120199317125271c9248b944fc05",
+      "successfulChecks": 24,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "failedCheck": "reopened_molecular_list_exposes_scope_and_keyboard_target_in_ax_description"
+    }
+  ],
+  "fixed": [
+    {
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "19cb38760ce1d573862fda08c8ac91b3197db29511db48f8cb3aa2bf2884e19c",
+      "successfulChecks": 32
+    },
+    {
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "87eba70095b21c77a5841fc3b232d2cb29c12f4b9c62554be0e892f5ed96b075",
+      "successfulChecks": 38,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "inspectorRegression": [
+    {
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "f926bd2d8afac769d21bc411b6e8d69cc672d5ea9ffcf62b5224b31586c7e84e",
+      "successfulChecks": 35
+    },
+    {
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "7b853c9745be8a9bf44a30747b1c6a73c027f4688edeac7f18ec71fdd8e9a838",
+      "successfulChecks": 40,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "identicalComputedDescriptions": {
+    "molecular": {
+      "afterTab": "17 depicted atoms and 18 depicted bonds. atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+      "afterEnd": "17 depicted atoms and 18 depicted bonds. bond bond:17, single, between atom:8 and atom:3"
+    },
+    "interaction": {
+      "afterTab": "1 visible of 1 retained observations · 1 in the original query. Water-mediated path, occurrence 0, 9 roles, leg 1 donor hydrogen distance 0.09999999999999998 nm, leg 1 donor acceptor distance 0.3 nm, leg 1 hydrogen acceptor distance 0.2 nm, leg 1 dha angle 3.141592653589793 radians, leg 1 hda angle 0 radians, leg 2 donor hydrogen distance 0.1 nm, leg 2 donor acceptor distance 0.3 nm, leg 2 hydrogen acceptor distance 0.19999999999999998 nm, leg 2 dha angle 3.141592653589793 radians, leg 2 hda angle 0 radians, leg 3 donor hydrogen distance 0.10000000000000003 nm, leg 3 donor acceptor distance 0.3 nm, leg 3 hydrogen acceptor distance 0.19999999999999996 nm, leg 3 dha angle 3.141592653589793 radians, leg 3 hda angle 0 radians",
+      "afterEnd": "1 visible of 1 retained observations · 1 in the original query. Ammonia, 4 atoms · 2/2 shown/retained native roles"
+    }
+  }
+}

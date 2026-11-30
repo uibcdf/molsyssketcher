@@ -264,6 +264,72 @@ async function receive({ page, check, output, receipt }, send) {
     writeFileSync(path, text);
     return chooseFile(path);
   }
+  async function checkReopenedInspector(panel) {
+    const fieldset = `[data-workspace-panel=${panel}] fieldset`;
+    const selector = `${fieldset} select`;
+    const { root } = await send("DOM.getDocument");
+    const { nodeId } = await send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector,
+    });
+    async function key(name, number) {
+      for (const type of ["keyDown", "keyUp"])
+        await send("Input.dispatchKeyEvent", {
+          type,
+          key: name,
+          code: name,
+          windowsVirtualKeyCode: number,
+          nativeVirtualKeyCode: number,
+        });
+    }
+    async function inspect() {
+      const view = await page.evaluate(
+        ({ fieldset, selector, panel }) => {
+          const group = document.querySelector(fieldset);
+          const picker = document.querySelector(selector);
+          return {
+            focus: document.activeElement === picker,
+            value: picker.value,
+            detail: picker.parentElement.nextElementSibling.textContent,
+            scope: group.querySelector("p").textContent,
+            selection: workspaceExample.workspace.views[panel].state.selection,
+          };
+        },
+        { fieldset, selector, panel },
+      );
+      const {
+        nodes: [node],
+      } = await send("Accessibility.getPartialAXTree", {
+        nodeId,
+        fetchRelatives: false,
+      });
+      return {
+        ...view,
+        description: node.description?.value ?? null,
+        expected: `${view.scope} ${view.detail}`.replace(/\s+/g, " ").trim(),
+      };
+    }
+
+    await click(`${fieldset} input[type=search]`);
+    await key("Tab", 9);
+    const first = await inspect();
+    await key("End", 35);
+    const last = await inspect();
+    (receipt.reopenedInspectors ??= {})[panel] = { first, last };
+    check(
+      `reopened_${panel}_list_exposes_scope_and_keyboard_target_in_ax_description`,
+      first.focus &&
+        last.focus &&
+        first.selection === null &&
+        last.selection === null &&
+        first.value !== last.value &&
+        !!first.detail &&
+        !!last.detail &&
+        first.detail !== last.detail &&
+        first.description === first.expected &&
+        last.description === last.expected,
+    );
+  }
 
   await status("Workspace opened.");
   if (values["initial-open"]) {
@@ -861,6 +927,8 @@ async function receive({ page, check, output, receipt }, send) {
       );
     }, saved),
   );
+  await checkReopenedInspector("molecular");
+  await checkReopenedInspector("interaction");
   await page.evaluate(() => {
     window.beforeBadFile = workspaceExample.workspace.views;
   });

@@ -734,6 +734,13 @@ trusted keyboard input. The supported Qt bridge and independent review
 remain under P5.1.
 [Callback lifetime](TESTS_AND_VALIDATION.md#host-callback-refresh-and-disposal)
 
+After saving and reopening a workspace through the native file controls,
+both inspector lists now expose the displayed scope and current keyboard
+target in the computed accessibility tree. Chromium and Sabueso Qt verify
+focus and the exact descriptions before and after a trusted End key,
+including the BTS mass and analytical water-path measurements.
+[Picker descriptions](TESTS_AND_VALIDATION.md#picker-descriptions-after-reopening)
+
 ## Orca receiving and accessibility regressions — 2026-11-28
 
 The current build passed 34 Chromium checks with AT-SPI and 37 Sabueso Qt

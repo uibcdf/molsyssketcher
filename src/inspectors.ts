@@ -56,6 +56,8 @@ function selectionStatus({ selection }: Inspection): string {
   return selection ? `Selected ${selection.detail}` : "No selection.";
 }
 
+let inspectorSerial = 0;
+
 function mountInspector(
   container: HTMLElement,
   title: string,
@@ -71,13 +73,17 @@ function mountInspector(
   const fieldset = doc.createElement("fieldset");
   const legend = doc.createElement("legend");
   legend.textContent = title;
+  const prefix = `mss-inspector-${++inspectorSerial}`;
   const scope = doc.createElement("p");
+  scope.id = `${prefix}-scope`;
   const label = doc.createElement("label");
   label.textContent = "Inspect target ";
   const picker = doc.createElement("select");
   picker.size = 6;
   label.append(picker);
   const detail = doc.createElement("p");
+  detail.id = `${prefix}-target`;
+  picker.setAttribute("aria-describedby", `${scope.id} ${detail.id}`);
   const select = doc.createElement("button");
   select.type = "button";
   select.textContent = "Select target";

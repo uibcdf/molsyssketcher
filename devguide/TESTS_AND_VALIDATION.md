@@ -283,6 +283,26 @@ development host, and the previous Qt/Orca receipt remains the earlier
 executed speech evidence.
 [Callback lifetime receipt](evidence/inspector_announcement_lifetime_20261130.json)
 
+#### Picker descriptions after reopening
+
+In both views, the focused inspector list exposes its scope and current
+target detail through `aria-describedby`. The workspace receiver saves with
+the actual download controls and reopens the saved file through the file
+input. After reopening, trusted Tab focuses the list and End moves to its
+last target. The selector reads the computed accessibility description at
+both positions. It checks the exact visible scope and target text, including
+the BTS carbon mass and the distances and angles of the analytical water
+path. Moving between targets preserves focus and leaves the diagram
+selection empty.
+
+Both hosts reproduce the missing description before the change. With the
+same workspace inputs, Chromium passes 32 checks and Sabueso Qt passes 38.
+This receipt covers the computed browser tree. Native Qt speech in the
+supported Sabueso host and independent researcher review remain P5.1 work.
+[ARIA description](https://www.w3.org/TR/wai-aria-1.2/#aria-describedby) ·
+[Reopening receipt](evidence/inspector_picker_descriptions_20261130.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser
