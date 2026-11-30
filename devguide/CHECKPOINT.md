@@ -116,8 +116,12 @@ remain P1.2 work.
 Chromium creation traces locate detached 1BRS viewer nodes in the catalog
 and panel option redraws. The model and frame control reaches the same
 workspace refresh as the two-summary replay, with fewer detached roots in
-the paired run. The retaining references and installed lifetime remain P5.2 work.
+the paired run. A matched Chromium control attributes the progressive
+growth to the diagnostic's retained node bindings. The receiver now clears
+them after each sample and offers a final-only query. The remaining detached
+nodes and installed lifetime are still P5.2 work.
 [Viewer creation traces](TESTS_AND_VALIDATION.md#creation-traces-for-detached-viewer-nodes)
+[Inspector influence](TESTS_AND_VALIDATION.md#inspector-influence-on-detached-node-counts)
 
 | Next work | What would move it forward |
 | --- | --- |

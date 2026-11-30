@@ -99,7 +99,12 @@ function stage(profile, output) {
   });
 }
 
-async function inspectRetainedViewer(page, send, captureCreationStacks) {
+async function inspectRetainedViewer(
+  page,
+  send,
+  captureCreationStacks,
+  queryDetachedDom,
+) {
   const connected = await page.evaluate(() => {
     const preview = document.querySelector("main iframe").contentDocument;
     const inner = preview.querySelector("#structure").contentDocument;
@@ -112,6 +117,7 @@ async function inspectRetainedViewer(page, send, captureCreationStacks) {
       canvases: inner.querySelectorAll("canvas").length,
     };
   });
+  if (!queryDetachedDom) return { connected };
   const { detachedNodes } = await send("DOM.getDetachedDomNodes");
   const rootCounts = {};
   for (const { treeNode, retainedNodeIds } of detachedNodes) {
@@ -126,7 +132,7 @@ async function inspectRetainedViewer(page, send, captureCreationStacks) {
     count.trees++;
     count.retainedNodes += retainedNodeIds.length;
   }
-  return {
+  const inspection = {
     connected,
     detachedTrees: detachedNodes.length,
     detachedRetainedNodes: Object.values(rootCounts).reduce(
@@ -138,6 +144,9 @@ async function inspectRetainedViewer(page, send, captureCreationStacks) {
       creationStacks: await readDetachedCreationStacks(send, detachedNodes),
     }),
   };
+  // A detached DOM query binds nodes to this session until the node map resets.
+  await send("DOM.getDocument", { depth: 0 });
+  return inspection;
 }
 
 async function readDetachedCreationStacks(send, detachedNodes) {
@@ -191,6 +200,12 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     !captureCreationStacks || inspection,
     "Viewer creation stacks require the Chromium viewer inspection.",
   );
+  const inspectFinalOnly =
+    process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_DETACHED_FINAL_ONLY === "1";
+  assert.ok(
+    !inspectFinalOnly || inspection,
+    "Final-only detached DOM queries require the Chromium viewer inspection.",
+  );
   const operations = process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS;
   const extras = operations ? operations.split(",") : [];
   let expectedViewerOperations;
@@ -218,6 +233,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
             page,
             send,
             captureCreationStacks && completed === cycles,
+            !inspectFinalOnly || completed === cycles,
           ),
       }),
       async exercise(count) {
@@ -401,6 +417,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
           ...(retainedViewer && { retainedViewer }),
           ...(inspection && { viewerInspection: inspection }),
+          ...(inspectFinalOnly && { detachedDomQuery: "final only" }),
           ...(expectedViewerOperations && {
             replayedViewerOperations: expectedViewerOperations,
           }),

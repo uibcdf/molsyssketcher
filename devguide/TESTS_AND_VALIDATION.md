@@ -1686,8 +1686,9 @@ reopens. After the two warmups and at 6, 12 and 18 reopens, CDP reports
 278, 587, 722 and 949 detached retained nodes. The connected count stays
 at 1,537. Anonymous memory in the unit samples 406.05, 426.77, 418.32 and
 409.73 MiB. The two rejected tasks precede the post-warmup sample. The
-diagnostic confirms progressive detached DOM growth on this interval.
-The specific operation and retaining references remain open.
+diagnostic recorded progressive detached DOM growth on this interval. The
+later matched control measures the influence of repeated inspector queries.
+[Inspector influence](#inspector-influence-on-detached-node-counts)
 [Diagnostic receipt](evidence/viewer_cleanup_diagnostics_20261130.json)
 
 #### Isolating viewer replay operations
@@ -1771,6 +1772,44 @@ yielding a snapshot. The installed lifecycle and the references that keep
 these nodes live remain open under P5.2.
 [Executed receipt](evidence/viewer_detached_creation_20261130.json) ·
 [Catalog setters](https://git.uibcdf.org/MolI/molsysviewer/src/commit/ea515a2a7377b50343af0ec1d78e8753da3f0846/molsysviewer/js/src/ui/addons-panel.ts#L307) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
+#### Inspector influence on detached node counts
+
+Chromium's `DOM.getDetachedDomNodes` binds returned trees to the inspector
+session's node map. A depth-zero `DOM.getDocument` clears that map after
+the detached count and any requested allocation stacks are recorded. The
+receiver also supports `MOLSYSSKETCHER_LIFETIME_VIEWER_DETACHED_FINAL_ONLY=1`
+to collect detached-tree data only after the last sample. Every sample
+still records renderer counters and the connected viewer structure.
+[Chromium detached-tree bindings](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/core/inspector/inspector_dom_agent.cc#3591) ·
+[Chromium node-map reset](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/core/inspector/inspector_dom_agent.cc#794)
+
+Three Chromium 158 launches use the same 1BRS model, frame and two summary
+messages. Each launch verifies the exact model, selection and cleanup in
+12 measured cycles after two warmups. The connected viewer keeps 1,537 nodes
+and one canvas. The detached counts below are nodes reported by Chromium.
+
+| Detached-tree query | After warmup | At six cycles | At twelve cycles | Renderer node change |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated, keeping inspector bindings | 167 | 302 | 596 | +1,238 |
+| Final sample only | | | 71 | −86 |
+| Repeated, clearing inspector bindings | 165 | 89 | 146 | −27 |
+
+The matched runs attribute the progressive increase in this control to the
+inspector bindings. The remaining detached nodes and the installed viewer
+lifetime still require their own measurements. Each row records one launch
+under the same resource caps with zero task-limit events.
+
+```bash
+MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION=model \
+MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS=set_whole_summary,set_addon_runtime_summary \
+MOLSYSSKETCHER_LIFETIME_VIEWER_DETACHED_FINAL_ONLY=1 \
+node devtools/receive-linked-isolation.mjs chromium SITE OUTPUT viewer-reuse-controller 12 250
+```
+
+Omit the final-only setting to sample at each interval with the new reset.
+[Matched receipt](evidence/viewer_detached_query_20261130.json) ·
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
 
 ## Selecting checks and reporting
