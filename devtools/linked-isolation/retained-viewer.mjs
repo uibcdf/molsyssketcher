@@ -20,7 +20,7 @@ function dispose() {
 }
 
 window.retainedStructureHost = {
-  async open({ messages, atomCount }) {
+  async open({ messages, atomCount, structureIndex, reset }) {
     if (!viewer) {
       viewer = await MolSysViewerController.create(
         container,
@@ -33,25 +33,35 @@ window.retainedStructureHost = {
       controllerCreations++;
     }
     requireEmptyViewer();
-    await send({ op: "clear_all", awaiting_structure: true });
+    if (reset) await send({ op: "clear_all", awaiting_structure: true });
     for (const message of messages) await send(message);
+    if (!atomCount) {
+      requireEmptyViewer();
+      return;
+    }
     if (
       viewer.getStructureData()?.elementCount !== atomCount ||
-      viewer.trajectory.getTrajectoryState().currentFrame !== 0 ||
+      viewer.trajectory.getTrajectoryState().currentFrame !== structureIndex ||
       viewer.currentActiveSelection?.atom_indices?.length
     )
       throw Error(
         "The viewer did not reopen the original atom axis and frame.",
       );
   },
-  async check() {
+  async check(selectAtom) {
+    if (!selectAtom) {
+      requireEmptyViewer();
+      return true;
+    }
     await send({ op: "set_active_selection", atom_indices: [29] });
     return viewer.currentActiveSelection?.atom_indices.join(",") === "29";
   },
-  async close(keepController) {
+  async close(keepController, reset) {
     if (keepController) {
-      await send({ op: "clear_active_selection" });
-      await send({ op: "clear_all", awaiting_structure: true });
+      if (reset) {
+        await send({ op: "clear_active_selection" });
+        await send({ op: "clear_all", awaiting_structure: true });
+      }
       requireEmptyViewer();
     } else {
       dispose();

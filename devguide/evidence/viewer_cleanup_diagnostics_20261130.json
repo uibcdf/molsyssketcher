@@ -1,0 +1,1664 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "8027aa21c5810494a432a5cef484c44f6e6d72d6",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Closed retained viewer in headless Chromium. Idle visibility, empty reset, model replay and full 1BRS replay use one controller and one copy of the published viewer module in each launch.",
+  "manifestSha256": "eec34e6dbcbec2a6d16159eef20c5f265c146877f74adce7bdfbb3c4435e0dc0",
+  "earlyStageManifestSha256": "18b083cf8313e6b78d9fa1e30fc279aeb750c43c115bac4c09ffc225fd512d1c",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "viewerSha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494",
+  "linkedInputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "receivingSourceSha256": {
+    "devtools/receive-linked-isolation.mjs": "52491e86a72c513fe0a5c97edfa0268bfbe77054a166709e5c609d3fdbe72075",
+    "devtools/linked-isolation/isolated.mjs": "21fff0cf50e8a6093ecee72fa94a35a1ad12149462530abdffadf1d0bed74c79",
+    "devtools/linked-isolation/retained-viewer.mjs": "e4657101649cdbcd0cde5cb58e04f0670a764629a3a4f44ac37d87a087b46088",
+    "devtools/frame-latency/lifecycle.mjs": "78d5d535dbfeab422aa7cbb726ebdd2c800b4591d5d3b631883c22e8496a47d8"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 140,
+    "lpNumThreads": 1
+  },
+  "launchProfiles": {
+    "default": [],
+    "renderer-limited": [
+      "--renderer-process-limit=1",
+      "--disable-features=SpareRendererForSitePerProcess"
+    ],
+    "thread-bounded": [
+      "--renderer-process-limit=1",
+      "--disable-features=SpareRendererForSitePerProcess",
+      "--js-flags=--single-threaded"
+    ]
+  },
+  "runs": [
+    {
+      "session": "idle-short",
+      "replay": "idle",
+      "launchProfile": "thread-bounded",
+      "settleMs": 250,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "61ee1644e60c774c9773b88078b6f0b00bbc00e846e6933f498cec40bd587ac0",
+      "measurementSha256": "535402f1ea8f57f2d83379cb06300bb5edff0278a7adcfa35adeda033071c10c",
+      "openMedianMs": 46.485,
+      "closeMedianMs": 2.466,
+      "growth": {
+        "nodes": 0,
+        "listeners": 0,
+        "detachedTrees": 0,
+        "detachedRetainedNodes": 0,
+        "unitAnonymousBytes": 8695808
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30548284,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 30,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "DIV": {
+              "trees": 2,
+              "retainedNodes": 16
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 395333632,
+          "rendererAnonymousRssBytes": 123437056,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30645756,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 30,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "DIV": {
+              "trees": 2,
+              "retainedNodes": 16
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 404029440,
+          "rendererAnonymousRssBytes": 123756544,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "empty-short",
+      "replay": "empty",
+      "launchProfile": "thread-bounded",
+      "settleMs": 250,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "61ee1644e60c774c9773b88078b6f0b00bbc00e846e6933f498cec40bd587ac0",
+      "measurementSha256": "092bb9f88c7bda0e29335d65cd6a096ff36b780f3f12a97570902bd9c7ff2de3",
+      "openMedianMs": 132.5,
+      "closeMedianMs": 85.267,
+      "growth": {
+        "nodes": 82,
+        "listeners": 34,
+        "detachedTrees": 20,
+        "detachedRetainedNodes": 40,
+        "unitAnonymousBytes": 19734528
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 24,
+        "FORM": 8,
+        "BUTTON": 4,
+        "SPAN": 4
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2208,
+          "listeners": 588,
+          "jsHeapBytes": 30907144,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 24,
+          "detachedRetainedNodes": 61,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "DIV": {
+              "trees": 10,
+              "retainedNodes": 35
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 390049792,
+          "rendererAnonymousRssBytes": 123867136,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2290,
+          "listeners": 622,
+          "jsHeapBytes": 31029056,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 44,
+          "detachedRetainedNodes": 101,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "DIV": {
+              "trees": 20,
+              "retainedNodes": 59
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 16
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 6,
+              "retainedNodes": 6
+            },
+            "BUTTON": {
+              "trees": 6,
+              "retainedNodes": 6
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 409784320,
+          "rendererAnonymousRssBytes": 125304832,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "model-short",
+      "replay": "model",
+      "launchProfile": "thread-bounded",
+      "settleMs": 250,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "cd08be0964f61a10d5ae663f7bd7a272a6f9f018c89a394550e46fa93bdd1986",
+      "openMedianMs": 218.089,
+      "closeMedianMs": 20.818,
+      "growth": {
+        "nodes": 109,
+        "listeners": 59,
+        "detachedTrees": 11,
+        "detachedRetainedNodes": 18,
+        "unitAnonymousBytes": 1650688
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 12,
+        "FORM": 4,
+        "IMG": 2
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2302,
+          "listeners": 663,
+          "jsHeapBytes": 36504824,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 21,
+          "detachedRetainedNodes": 81,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 11,
+              "retainedNodes": 67
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 3
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 6
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 452943872,
+          "rendererAnonymousRssBytes": 134275072,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2411,
+          "listeners": 722,
+          "jsHeapBytes": 38491616,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 32,
+          "detachedRetainedNodes": 99,
+          "roots": {
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "DIV": {
+              "trees": 18,
+              "retainedNodes": 79
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 10
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 3
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 454594560,
+          "rendererAnonymousRssBytes": 138313728,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "full-short",
+      "replay": "full",
+      "launchProfile": "thread-bounded",
+      "settleMs": 250,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "b8ee68594ea8b8ce3923dba155a3f6b49aab6c541f2a24c931602da4e49f06a3",
+      "openMedianMs": 1945.633,
+      "closeMedianMs": 146.607,
+      "growth": {
+        "nodes": 646,
+        "listeners": 203,
+        "detachedTrees": 19,
+        "detachedRetainedNodes": 227,
+        "unitAnonymousBytes": 58277888
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 219,
+        "FORM": 6,
+        "INPUT": 2
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 3117,
+          "listeners": 794,
+          "jsHeapBytes": 32923408,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 37,
+          "detachedRetainedNodes": 206,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 18,
+              "retainedNodes": 175
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "SPAN": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "BUTTON": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "INPUT": {
+              "trees": 1,
+              "retainedNodes": 1
+            }
+          },
+          "unitAnonymousBytes": 390393856,
+          "rendererAnonymousRssBytes": 129703936,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 3763,
+          "listeners": 997,
+          "jsHeapBytes": 38556948,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 56,
+          "detachedRetainedNodes": 433,
+          "roots": {
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 33,
+              "retainedNodes": 394
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "INPUT": {
+              "trees": 3,
+              "retainedNodes": 3
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 14
+            },
+            "SPAN": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "BUTTON": {
+              "trees": 4,
+              "retainedNodes": 4
+            }
+          },
+          "unitAnonymousBytes": 448671744,
+          "rendererAnonymousRssBytes": 142970880,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "full-long",
+      "replay": "full",
+      "launchProfile": "thread-bounded",
+      "settleMs": 1500,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "0a89c159efba187e0fcae776b50b4b2f9d16d770d306557deb14c6a0ce904d45",
+      "openMedianMs": 2917.004,
+      "closeMedianMs": 180.136,
+      "growth": {
+        "nodes": 669,
+        "listeners": 205,
+        "detachedTrees": 27,
+        "detachedRetainedNodes": 309,
+        "unitAnonymousBytes": 12234752
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 293,
+        "FORM": 8,
+        "BUTTON": 2,
+        "IMG": 2,
+        "INPUT": 2,
+        "SPAN": 2
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 3205,
+          "listeners": 847,
+          "jsHeapBytes": 37030540,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 36,
+          "detachedRetainedNodes": 278,
+          "roots": {
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 20,
+              "retainedNodes": 250
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 428785664,
+          "rendererAnonymousRssBytes": 137748480,
+          "peakTasks": 127,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 3874,
+          "listeners": 1052,
+          "jsHeapBytes": 38645216,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 63,
+          "detachedRetainedNodes": 587,
+          "roots": {
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 37,
+              "retainedNodes": 543
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "SPAN": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "BUTTON": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 16
+            },
+            "INPUT": {
+              "trees": 4,
+              "retainedNodes": 4
+            }
+          },
+          "unitAnonymousBytes": 441020416,
+          "rendererAnonymousRssBytes": 140087296,
+          "peakTasks": 128,
+          "taskLimitEvents": 2
+        }
+      ]
+    },
+    {
+      "session": "model-long",
+      "replay": "model",
+      "launchProfile": "thread-bounded",
+      "settleMs": 1500,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "9b5d8ba713158911be4fecf58f63b66918ce915e0b4bf09d4873fc4b7885a4bb",
+      "openMedianMs": 546.562,
+      "closeMedianMs": 103.006,
+      "growth": {
+        "nodes": 76,
+        "listeners": 32,
+        "detachedTrees": 8,
+        "detachedRetainedNodes": 12,
+        "unitAnonymousBytes": 14372864
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 8,
+        "FORM": 4
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2276,
+          "listeners": 640,
+          "jsHeapBytes": 36672148,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 23,
+          "detachedRetainedNodes": 83,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 3
+            },
+            "DIV": {
+              "trees": 11,
+              "retainedNodes": 67
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 6
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 424816640,
+          "rendererAnonymousRssBytes": 135049216,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2352,
+          "listeners": 672,
+          "jsHeapBytes": 38137588,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 31,
+          "detachedRetainedNodes": 95,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "DIV": {
+              "trees": 17,
+              "retainedNodes": 75
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 10
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 3
+            }
+          },
+          "unitAnonymousBytes": 439189504,
+          "rendererAnonymousRssBytes": 138338304,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "empty-long",
+      "replay": "empty",
+      "launchProfile": "thread-bounded",
+      "settleMs": 1500,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "61ee1644e60c774c9773b88078b6f0b00bbc00e846e6933f498cec40bd587ac0",
+      "measurementSha256": "bfabd68ab6a24dbc01ab2088d5c37a0763e0c3e4ef8c55254d49d49a7fa1077d",
+      "openMedianMs": 177.931,
+      "closeMedianMs": 13.741,
+      "growth": {
+        "nodes": 59,
+        "listeners": 26,
+        "detachedTrees": 14,
+        "detachedRetainedNodes": 31,
+        "unitAnonymousBytes": 6426624
+      },
+      "retainedNodeGrowthByDetachedRoot": {
+        "DIV": 19,
+        "FORM": 8,
+        "BUTTON": 2,
+        "SPAN": 2
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2208,
+          "listeners": 588,
+          "jsHeapBytes": 30837608,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 24,
+          "detachedRetainedNodes": 61,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 10,
+              "retainedNodes": 35
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 376033280,
+          "rendererAnonymousRssBytes": 123826176,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2267,
+          "listeners": 614,
+          "jsHeapBytes": 31123504,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 38,
+          "detachedRetainedNodes": 92,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "BUTTON": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "DIV": {
+              "trees": 18,
+              "retainedNodes": 54
+            },
+            "FORM": {
+              "trees": 4,
+              "retainedNodes": 16
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 382459904,
+          "rendererAnonymousRssBytes": 125292544,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ]
+    },
+    {
+      "session": "idle-long",
+      "replay": "idle",
+      "launchProfile": "thread-bounded",
+      "settleMs": 1500,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "61ee1644e60c774c9773b88078b6f0b00bbc00e846e6933f498cec40bd587ac0",
+      "measurementSha256": "847df9db2088ff4274f9bb4ff7257f4d71d8804ded8ee954db41ee60ebc1c1c1",
+      "openMedianMs": 173.568,
+      "closeMedianMs": 2.822,
+      "growth": {
+        "nodes": 0,
+        "listeners": 0,
+        "detachedTrees": 0,
+        "detachedRetainedNodes": 0,
+        "unitAnonymousBytes": 14647296
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30611240,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 30,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "DIV": {
+              "trees": 2,
+              "retainedNodes": 16
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 378122240,
+          "rendererAnonymousRssBytes": 123252736,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30810084,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 30,
+          "roots": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "DIV": {
+              "trees": 2,
+              "retainedNodes": 16
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "unitAnonymousBytes": 392769536,
+          "rendererAnonymousRssBytes": 123723776,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ]
+    }
+  ],
+  "exploratoryRuns": [
+    {
+      "session": "smoke-empty",
+      "replay": "empty",
+      "launchProfile": "default",
+      "settleMs": 250,
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "5d113feb94a4e2dab7684b6b04d88d28f4ad92498fe953b6f9499690e2c41e0b",
+      "measurementSha256": "379f0ab5da45b113e49f1c2a4d6de67232692e2a3980803ac3023d4b13c2fe43",
+      "openMedianMs": 200.369,
+      "closeMedianMs": 56.166,
+      "growth": {
+        "nodes": 82,
+        "listeners": 34,
+        "detachedTrees": 20,
+        "detachedRetainedNodes": 40,
+        "unitAnonymousBytes": 8646656
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2208,
+          "listeners": 588,
+          "jsHeapBytes": 30310036,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 24,
+          "detachedRetainedNodes": 61,
+          "unitAnonymousBytes": 396283904,
+          "rendererAnonymousRssBytes": 146128896,
+          "peakTasks": 128,
+          "taskLimitEvents": 124
+        },
+        {
+          "cycles": 2,
+          "documents": 3,
+          "nodes": 2290,
+          "listeners": 622,
+          "jsHeapBytes": 30519280,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 44,
+          "detachedRetainedNodes": 101,
+          "unitAnonymousBytes": 404930560,
+          "rendererAnonymousRssBytes": 147755008,
+          "peakTasks": 128,
+          "taskLimitEvents": 216
+        }
+      ]
+    },
+    {
+      "session": "smoke-model",
+      "replay": "model",
+      "launchProfile": "default",
+      "settleMs": 250,
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "2a30afa3fbe2290cbb3db3c695ca4ed162b15a8b8ef464b1ebe6987570f1061c",
+      "measurementSha256": "c13956750c6c8fe25cfb77f6a68f652468df8a0189dc0e037c68e0c128473229",
+      "openMedianMs": 227.461,
+      "closeMedianMs": 17.06,
+      "growth": {
+        "nodes": 153,
+        "listeners": 86,
+        "detachedTrees": 13,
+        "detachedRetainedNodes": 39,
+        "unitAnonymousBytes": 70086656
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2302,
+          "listeners": 663,
+          "jsHeapBytes": 36026568,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 29,
+          "detachedRetainedNodes": 116,
+          "unitAnonymousBytes": 401551360,
+          "rendererAnonymousRssBytes": 158871552,
+          "peakTasks": 128,
+          "taskLimitEvents": 162
+        },
+        {
+          "cycles": 2,
+          "documents": 3,
+          "nodes": 2455,
+          "listeners": 749,
+          "jsHeapBytes": 36982268,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 42,
+          "detachedRetainedNodes": 155,
+          "unitAnonymousBytes": 471638016,
+          "rendererAnonymousRssBytes": 161529856,
+          "peakTasks": 128,
+          "taskLimitEvents": 232
+        }
+      ]
+    },
+    {
+      "session": "probe-limited-idle",
+      "replay": "idle",
+      "launchProfile": "renderer-limited",
+      "settleMs": 250,
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "61ee1644e60c774c9773b88078b6f0b00bbc00e846e6933f498cec40bd587ac0",
+      "measurementSha256": "b32557c7c7d60899c6e529b9b796612e9b89e7743b4f2c4b52e8e7ccc7452a49",
+      "openMedianMs": 743.688,
+      "closeMedianMs": 39.185,
+      "growth": {
+        "nodes": 0,
+        "listeners": 0,
+        "detachedTrees": 0,
+        "detachedRetainedNodes": 0,
+        "unitAnonymousBytes": 11558912
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30088108,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 18,
+          "unitAnonymousBytes": 357273600,
+          "rendererAnonymousRssBytes": 125149184,
+          "peakTasks": 128,
+          "taskLimitEvents": 19
+        },
+        {
+          "cycles": 2,
+          "documents": 3,
+          "nodes": 2147,
+          "listeners": 562,
+          "jsHeapBytes": 30313720,
+          "connected": {
+            "nodes": 1188,
+            "elements": 779,
+            "canvases": 1
+          },
+          "detachedTrees": 10,
+          "detachedRetainedNodes": 18,
+          "unitAnonymousBytes": 368832512,
+          "rendererAnonymousRssBytes": 125878272,
+          "peakTasks": 128,
+          "taskLimitEvents": 42
+        }
+      ]
+    },
+    {
+      "session": "probe-limited-full",
+      "replay": "full",
+      "launchProfile": "renderer-limited",
+      "settleMs": 250,
+      "measuredCycles": 2,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "4d79de4438525a3f6d93bd33e41a98446cece29b55642481c8f78081ad27a489",
+      "openMedianMs": 2493.754,
+      "closeMedianMs": 33.046,
+      "growth": {
+        "nodes": 692,
+        "listeners": 224,
+        "detachedTrees": 17,
+        "detachedRetainedNodes": 155,
+        "unitAnonymousBytes": 40157184
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 3117,
+          "listeners": 794,
+          "jsHeapBytes": 32616760,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 31,
+          "detachedRetainedNodes": 180,
+          "unitAnonymousBytes": 392642560,
+          "rendererAnonymousRssBytes": 131801088,
+          "peakTasks": 128,
+          "taskLimitEvents": 41
+        },
+        {
+          "cycles": 2,
+          "documents": 3,
+          "nodes": 3809,
+          "listeners": 1018,
+          "jsHeapBytes": 37330076,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 48,
+          "detachedRetainedNodes": 335,
+          "unitAnonymousBytes": 432799744,
+          "rendererAnonymousRssBytes": 143179776,
+          "peakTasks": 128,
+          "taskLimitEvents": 111
+        }
+      ]
+    },
+    {
+      "session": "bounded-full",
+      "replay": "full",
+      "launchProfile": "thread-bounded",
+      "settleMs": 250,
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.36",
+        "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+      "measurementSha256": "ba60accd1d0c5ca17092348e3f0ec88da65ba4b24529a0e1f3cc366e9c0deda7",
+      "openMedianMs": 1687.452,
+      "closeMedianMs": 178.854,
+      "growth": {
+        "nodes": 647,
+        "listeners": 205,
+        "detachedTrees": 29,
+        "detachedRetainedNodes": 330,
+        "unitAnonymousBytes": 82722816
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "nodes": 3118,
+          "listeners": 794,
+          "jsHeapBytes": 33065652,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 37,
+          "detachedRetainedNodes": 206,
+          "unitAnonymousBytes": 364523520,
+          "rendererAnonymousRssBytes": 130068480,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "nodes": 3765,
+          "listeners": 999,
+          "jsHeapBytes": 38608252,
+          "connected": {
+            "nodes": 1537,
+            "elements": 987,
+            "canvases": 1
+          },
+          "detachedTrees": 66,
+          "detachedRetainedNodes": 536,
+          "unitAnonymousBytes": 447246336,
+          "rendererAnonymousRssBytes": 139476992,
+          "peakTasks": 120,
+          "taskLimitEvents": 0
+        }
+      ]
+    }
+  ],
+  "persistenceRun": {
+    "session": "full-persistence",
+    "replay": "full",
+    "launchProfile": "thread-bounded",
+    "settleMs": 1500,
+    "measuredCycles": 18,
+    "warmupCycles": 2,
+    "runtime": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.36",
+      "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+    "measurementSha256": "ef10a14ab90a29d34f41756adef8a2c8251ab542ae5ccc9cc0cfa50bea6a738e",
+    "openMedianMs": 3473.174,
+    "closeMedianMs": 196.083,
+    "growth": {
+      "nodes": 1894,
+      "listeners": 534,
+      "detachedTrees": 61,
+      "detachedRetainedNodes": 671,
+      "unitAnonymousBytes": 3862528
+    },
+    "retainedNodeGrowthByDetachedRoot": {
+      "DIV": 641,
+      "FORM": 18,
+      "INPUT": 6,
+      "BUTTON": 2,
+      "IMG": 2,
+      "SPAN": 2
+    },
+    "samples": [
+      {
+        "cycles": 0,
+        "documents": 3,
+        "nodes": 3205,
+        "listeners": 847,
+        "jsHeapBytes": 36950604,
+        "connected": {
+          "nodes": 1537,
+          "elements": 987,
+          "canvases": 1
+        },
+        "detachedTrees": 36,
+        "detachedRetainedNodes": 278,
+        "roots": {
+          "IMG": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "CANVAS": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "DIV": {
+            "trees": 20,
+            "retainedNodes": 250
+          },
+          "SELECT": {
+            "trees": 3,
+            "retainedNodes": 9
+          },
+          "META": {
+            "trees": 1,
+            "retainedNodes": 1
+          },
+          "INPUT": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "FORM": {
+            "trees": 2,
+            "retainedNodes": 8
+          },
+          "SPAN": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "BUTTON": {
+            "trees": 2,
+            "retainedNodes": 2
+          }
+        },
+        "unitAnonymousBytes": 425771008,
+        "rendererAnonymousRssBytes": 137515008,
+        "peakTasks": 128,
+        "taskLimitEvents": 2
+      },
+      {
+        "cycles": 6,
+        "documents": 3,
+        "nodes": 3874,
+        "listeners": 1052,
+        "jsHeapBytes": 38655092,
+        "connected": {
+          "nodes": 1537,
+          "elements": 987,
+          "canvases": 1
+        },
+        "detachedTrees": 63,
+        "detachedRetainedNodes": 587,
+        "roots": {
+          "IMG": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "DIV": {
+            "trees": 37,
+            "retainedNodes": 543
+          },
+          "INPUT": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "FORM": {
+            "trees": 4,
+            "retainedNodes": 16
+          },
+          "SPAN": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "BUTTON": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "CANVAS": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "SELECT": {
+            "trees": 3,
+            "retainedNodes": 9
+          },
+          "META": {
+            "trees": 1,
+            "retainedNodes": 1
+          }
+        },
+        "unitAnonymousBytes": 447504384,
+        "rendererAnonymousRssBytes": 139735040,
+        "peakTasks": 128,
+        "taskLimitEvents": 2
+      },
+      {
+        "cycles": 12,
+        "documents": 3,
+        "nodes": 4512,
+        "listeners": 1230,
+        "jsHeapBytes": 39465736,
+        "connected": {
+          "nodes": 1537,
+          "elements": 987,
+          "canvases": 1
+        },
+        "detachedTrees": 78,
+        "detachedRetainedNodes": 722,
+        "roots": {
+          "DIV": {
+            "trees": 48,
+            "retainedNodes": 672
+          },
+          "FORM": {
+            "trees": 6,
+            "retainedNodes": 20
+          },
+          "INPUT": {
+            "trees": 6,
+            "retainedNodes": 6
+          },
+          "IMG": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "SPAN": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "BUTTON": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "CANVAS": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "SELECT": {
+            "trees": 3,
+            "retainedNodes": 9
+          },
+          "META": {
+            "trees": 1,
+            "retainedNodes": 1
+          }
+        },
+        "unitAnonymousBytes": 438644736,
+        "rendererAnonymousRssBytes": 139087872,
+        "peakTasks": 128,
+        "taskLimitEvents": 2
+      },
+      {
+        "cycles": 18,
+        "documents": 3,
+        "nodes": 5099,
+        "listeners": 1381,
+        "jsHeapBytes": 39800108,
+        "connected": {
+          "nodes": 1537,
+          "elements": 987,
+          "canvases": 1
+        },
+        "detachedTrees": 97,
+        "detachedRetainedNodes": 949,
+        "roots": {
+          "DIV": {
+            "trees": 63,
+            "retainedNodes": 891
+          },
+          "INPUT": {
+            "trees": 8,
+            "retainedNodes": 8
+          },
+          "FORM": {
+            "trees": 8,
+            "retainedNodes": 26
+          },
+          "SPAN": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "BUTTON": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "META": {
+            "trees": 1,
+            "retainedNodes": 1
+          },
+          "IMG": {
+            "trees": 4,
+            "retainedNodes": 4
+          },
+          "CANVAS": {
+            "trees": 2,
+            "retainedNodes": 2
+          },
+          "SELECT": {
+            "trees": 3,
+            "retainedNodes": 9
+          }
+        },
+        "unitAnonymousBytes": 429633536,
+        "rendererAnonymousRssBytes": 139943936,
+        "peakTasks": 128,
+        "taskLimitEvents": 2
+      }
+    ]
+  },
+  "qtDefaultControl": {
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "cycles": 2,
+    "runtime": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "receiptSha256": "30a26d62e475d7f9f8969a7c9497ca7dffac76254b428774c5ab025fc75af6bf",
+    "measurementSha256": "dea6fbb85838ff0113c016e41deca04afb261a1d519937b853b09c874b77085c"
+  },
+  "measuredCycles": 48
+}

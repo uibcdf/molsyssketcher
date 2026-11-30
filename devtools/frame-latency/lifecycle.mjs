@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 const warmupCycles = 2;
@@ -64,6 +64,7 @@ export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
   );
   const directory = join("/sys/fs/cgroup", group);
   const read = (name) => readFileSync(join(directory, name), "utf8").trim();
+  const taskEventsAvailable = existsSync(join(directory, "pids.events"));
   function natural(value) {
     const number = Number(value);
     assert.ok(
@@ -103,6 +104,9 @@ export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
         kernelBytes: natural(memory.get("kernel")),
         tasks: counter("pids.current"),
         peakTasks: counter("pids.peak"),
+        ...(taskEventsAvailable && {
+          taskLimitEvents: natural(statistics("pids.events").get("max")),
+        }),
         memoryHighEvents: natural(events.get("high")),
         outOfMemoryEvents: natural(events.get("oom")),
         outOfMemoryKills: natural(events.get("oom_kill")),
@@ -122,6 +126,7 @@ export async function measureRendererLifetime({
   exercise,
   measuredCycles,
   unit,
+  inspect,
 }) {
   const counters = async () => {
     const usage = await send("Runtime.getHeapUsage");
@@ -144,14 +149,17 @@ export async function measureRendererLifetime({
     const beforeCollection = await counters();
     const unitBeforeCollection = unit?.sample();
     await send("HeapProfiler.collectGarbage");
+    const afterCollection = await counters();
+    const unitAfterCollection = unit?.sample();
     samples.push({
       completedCycles,
       beforeCollection,
-      afterCollection: await counters(),
+      afterCollection,
       ...(unit && {
         unitBeforeCollection,
-        unitAfterCollection: unit.sample(),
+        unitAfterCollection,
       }),
+      ...(inspect && { inspection: await inspect() }),
     });
   };
 

@@ -1,4 +1,5 @@
-const mode = new URL(location.href).searchParams.get("view");
+const params = new URL(location.href).searchParams;
+const mode = params.get("view");
 const data = await (await fetch("./linked.json")).json();
 
 const beforeController = ["viewer-fetch", "viewer-stream", "viewer-import"];
@@ -11,18 +12,41 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
   await loaded;
   const host = frame.contentWindow.retainedStructureHost;
   if (!host) throw Error("The retained viewer document did not start.");
+  const replay = params.get("replay") ?? "full";
+  if (!["idle", "empty", "model", "full"].includes(replay))
+    throw Error("Unknown retained viewer replay.");
+  const { atomCount, structureIndex } = data.binding.target;
+  const selectAtom = replay === "model" || replay === "full";
+  const reset = replay !== "idle";
+  const messages =
+    replay === "full"
+      ? data.messages
+      : replay === "model"
+        ? data.messages.filter(({ op }) =>
+            ["load_molsys_payload", "set_trajectory_frame"].includes(op),
+          )
+        : [];
+  if (
+    replay === "model" &&
+    (messages.length !== 2 ||
+      messages[0].op !== "load_molsys_payload" ||
+      messages[1].op !== "set_trajectory_frame")
+  )
+    throw Error("The model replay requires one payload and frame message.");
   window.isolated = {
     async open() {
       this.checked = false;
       await host.open({
-        messages: data.messages,
-        atomCount: data.binding.target.atomCount,
+        messages,
+        atomCount: selectAtom ? atomCount : 0,
+        structureIndex,
+        reset,
       });
     },
     async check() {
-      this.checked = await host.check();
+      this.checked = await host.check(selectAtom);
     },
-    close: () => host.close(mode === "viewer-reuse-controller"),
+    close: () => host.close(mode === "viewer-reuse-controller", reset),
     statistics: host.statistics,
     dispose: host.dispose,
   };

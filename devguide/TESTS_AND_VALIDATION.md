@@ -1548,6 +1548,57 @@ an installed Card/Deck control and connected-display
 measurements before this can qualify the product lifecycle.
 [Comparison receipt](evidence/viewer_document_reuse_20261130.json)
 
+#### Inspecting the closed retained viewer in Chromium
+
+Set `MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION` when running
+`viewer-reuse-controller` in headless Chromium. The value selects the
+viewer messages sent each cycle.
+
+| Value | Messages |
+| --- | --- |
+| `idle` | Keep the controller empty and toggle the preview visibility. |
+| `empty` | Clear the empty scene on open. Clear active selection and the scene on close. |
+| `model` | Also replay the original 48-atom payload and frame, then check selection of atom 29. |
+| `full` | Also replay all original 1BRS scene and panel messages and check selection of atom 29. |
+
+All four controls use the same isolated documents and check that the closed
+controller has no model or selection. The receiver records connected
+light-DOM nodes in the viewer document and detached trees reported by CDP,
+grouped by their root tag and first CSS class. It measures these alongside
+browser DOM counters after each scheduled collection. The cgroup's
+`pids.events` `max` field records rejected task creation where available.
+
+The comparison receives all four controls for six measured cycles each.
+It uses one launch with a 250 ms settle interval and a second launch with
+1,500 ms per control, in reversed order. The headless Chromium 158 profile
+adds `--renderer-process-limit=1`,
+`--disable-features=SpareRendererForSitePerProcess` and
+`--js-flags=--single-threaded`. These flags keep the diagnosis within the
+128-task unit. Seven launches record no rejected task creations. The full
+1,500 ms launch records two. The full 250 ms result also reproduces in the
+first six-cycle probe with no rejected creation.
+
+| Replay | CDP node increase, 250 / 1,500 ms | Listener increase, 250 / 1,500 ms | Detached retained node increase, 250 / 1,500 ms |
+| --- | ---: | ---: | ---: |
+| Idle | 0 / 0 | 0 / 0 | 0 / 0 |
+| Empty reset | +82 / +59 | +34 / +26 | +40 / +31 |
+| Model and frame | +109 / +76 | +59 / +32 | +18 / +12 |
+| Full | +646 / +669 | +203 / +205 | +227 / +309 |
+
+Within every launch, the closed viewer keeps the same connected light-DOM
+count and one canvas. The full replay grows chiefly in detached `DIV` trees.
+The additional scene and panel messages distinguish the full replay from the
+minimal model control.
+
+A separate full launch at 1,500 ms extends the observation to 18 measured
+reopens. After the two warmups and at 6, 12 and 18 reopens, CDP reports
+278, 587, 722 and 949 detached retained nodes. The connected count stays
+at 1,537. Anonymous memory in the unit samples 406.05, 426.77, 418.32 and
+409.73 MiB. The two rejected tasks precede the post-warmup sample. The
+diagnostic confirms progressive detached DOM growth on this interval.
+The specific operation and retaining references remain open.
+[Diagnostic receipt](evidence/viewer_cleanup_diagnostics_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

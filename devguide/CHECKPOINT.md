@@ -412,6 +412,17 @@ listeners. The supported Card/Deck lifecycle, accepted product budgets and
 connected-display receiving remain P5.2 work.
 [Viewer document reuse](TESTS_AND_VALIDATION.md#retaining-the-1brs-viewer-document)
 
+The Chromium inspection compares visibility alone, empty reset, exact model
+and frame, and the full 1BRS messages. Across six cycles, the idle controller
+adds no detached nodes. The model control adds 12–18 retained nodes, while
+the full replay adds 227–309 at the two settle intervals. Connected viewer
+counts stay stable. The full 250 ms result reproduces without any cgroup
+task limit events. In a separate 18-cycle launch at 1,500 ms, detached
+retained nodes rise from 278 after warmup to 949, with a stable connected
+count and nonmonotonic unit memory. The specific messages and retaining
+references remain open under P5.2.
+[Detached viewer inspection](TESTS_AND_VALIDATION.md#inspecting-the-closed-retained-viewer-in-chromium)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

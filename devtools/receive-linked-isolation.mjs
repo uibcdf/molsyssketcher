@@ -95,6 +95,44 @@ function stage(profile, output) {
   });
 }
 
+async function inspectRetainedViewer(page, send) {
+  const connected = await page.evaluate(() => {
+    const preview = document.querySelector("main iframe").contentDocument;
+    const inner = preview.querySelector("#structure").contentDocument;
+    const walker = inner.createTreeWalker(inner);
+    let nodes = 0;
+    while (walker.nextNode()) nodes++;
+    return {
+      nodes,
+      elements: inner.querySelectorAll("*").length,
+      canvases: inner.querySelectorAll("canvas").length,
+    };
+  });
+  const { detachedNodes } = await send("DOM.getDetachedDomNodes");
+  const rootCounts = {};
+  for (const { treeNode, retainedNodeIds } of detachedNodes) {
+    const { nodeName, attributes = [] } = treeNode;
+    const classIndex = attributes.findIndex(
+      (name, index) => index % 2 === 0 && name === "class",
+    );
+    const className =
+      classIndex < 0 ? "" : attributes[classIndex + 1].trim().split(/\s+/u)[0];
+    const key = className ? `${nodeName}.${className}` : nodeName;
+    const count = (rootCounts[key] ??= { trees: 0, retainedNodes: 0 });
+    count.trees++;
+    count.retainedNodes += retainedNodeIds.length;
+  }
+  return {
+    connected,
+    detachedTrees: detachedNodes.length,
+    detachedRetainedNodes: Object.values(rootCounts).reduce(
+      (sum, { retainedNodes }) => sum + retainedNodes,
+      0,
+    ),
+    rootCounts,
+  };
+}
+
 async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
   assert.ok(modes.includes(mode));
   assert.ok(Number.isInteger(cycles) && cycles > 0 && cycles <= 24);
@@ -106,6 +144,14 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     "Viewer transfer sampling requires viewer-stream or viewer mode.",
   );
   const retainViewer = retainedViewerModes.includes(mode);
+  const inspection = process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION;
+  assert.ok(
+    !inspection ||
+      (host === "chromium" &&
+        mode === "viewer-reuse-controller" &&
+        ["idle", "empty", "model", "full"].includes(inspection)),
+    "Viewer inspection requires Chromium controller reuse and idle, empty, model or full replay.",
+  );
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
@@ -117,25 +163,28 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       send,
       measuredCycles: cycles,
       unit,
+      ...(inspection && { inspect: () => inspectRetainedViewer(page, send) }),
       async exercise(count) {
         for (let i = 0; i < count; i++) {
           const started = performance.now();
           await page.evaluate(
-            ({ mode, retainViewer }) => {
+            ({ mode, retainViewer, inspection }) => {
               const mount = document.querySelector("main");
               const previous = mount.querySelector("iframe");
               if (retainViewer && previous) {
                 previous.hidden = false;
               } else {
                 const frame = document.createElement("iframe");
+                const params = new URLSearchParams({ view: mode });
+                if (inspection) params.set("replay", inspection);
                 frame.src =
                   mode === "linked"
                     ? "linked-view.html"
-                    : `isolated-view.html?view=${mode}`;
+                    : `isolated-view.html?${params}`;
                 mount.append(frame);
               }
             },
-            { mode, retainViewer },
+            { mode, retainViewer, inspection },
           );
           if (retainViewer) {
             await page.waitForFunction(
@@ -269,11 +318,13 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       });
     }
     check(
-      retainViewer
-        ? "fresh_exact_model_and_empty_closed_preview_each_cycle"
-        : mode.startsWith("viewer-")
-          ? "fresh_surface_and_disposal_each_cycle"
-          : "fresh_view_selection_and_disposal_each_cycle",
+      ["idle", "empty"].includes(inspection)
+        ? "empty_controller_each_cycle"
+        : retainViewer
+          ? "fresh_exact_model_and_empty_closed_preview_each_cycle"
+          : mode.startsWith("viewer-")
+            ? "fresh_surface_and_disposal_each_cycle"
+            : "fresh_view_selection_and_disposal_each_cycle",
       true,
     );
     writeFileSync(
@@ -288,6 +339,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           openToReadyMs: times.slice(measurement.warmupCycles),
           closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
           ...(retainedViewer && { retainedViewer }),
+          ...(inspection && { viewerInspection: inspection }),
           ...(measureViewerTransfer && { viewerTransfers }),
         },
         null,
