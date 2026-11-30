@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+  "sourceBase": "6c2645c0798d4b7499f74c64b809a610ed523c57",
+  "sourceSha256": {
+    "src/interaction-inspection.ts": "5fcfa3741688a88e20e589bdd326c873f3639f3365eeb790f35c9659ce33bbd1",
+    "devtools/receive-interaction-topology.mjs": "e58c625059c1e241413fef38041b2e6c5f5537180d7470595f95134bc05baeca"
+  },
+  "ownerZipSha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+  "corpusSha256": "419dec06cb4c71b37d83e2934dde38bf1d6dbe4643bdbebbee9b5a1f2e0c91c7",
+  "stagedSiteManifestSha256": {
+    "baseline": "e3c9947af96d71ce57a6bf92e348bfd16c1ab056a40bb58abab7aa3472b8e94a",
+    "fixed": "993098f4b0a3ce3490b5289d5b27702e4c1d4113a2e452402ba507d98968d701"
+  },
+  "verifiedFilesPerSite": 91,
+  "changedStagedFiles": [
+    "assets/share/molsyssketcher/asset-manifest.json",
+    "assets/share/molsyssketcher/dist/interaction-inspection.js"
+  ],
+  "scopedNodeChecks": 14,
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "wallSeconds": 50,
+    "concurrency": 1
+  },
+  "runs": {
+    "chromium-baseline": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "2fd434d376da8cba98aef5875ef2707a525dea411897c3b7c48470f70daf580a",
+      "checksPassed": 60,
+      "exitCode": 1,
+      "keyboardRoles": [
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "focus": "Focused leg 1 hydrogen, occurrence 0, DOD A1106 atom:2.",
+          "selection": "Selected leg 1 hydrogen, occurrence 0, DOD A1106 atom:2.",
+          "described": true
+        }
+      ],
+      "elapsedSeconds": 8.403,
+      "peakMemoryMiB": 368.0,
+      "failedCheck": "keyboard_role_keeps_the_declared_isotope_4g0c-water-bridge-ligand-centered_leg_1_hydrogen"
+    },
+    "chromium-fixed": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "79a16ce9a18180f9b687f3e8d85b8f6b047015d9d4312d510169e928a5fd1587",
+      "checksPassed": 102,
+      "exitCode": 0,
+      "keyboardRoles": [
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "focus": "Focused leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "selection": "Selected leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "focus": "Focused leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "selection": "Selected leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "focus": "Focused leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "selection": "Selected leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "focus": "Focused leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "selection": "Selected leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "described": true
+        }
+      ],
+      "elapsedSeconds": 14.605,
+      "peakMemoryMiB": 399.2,
+      "nativeReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      },
+      "nativeReadbackSha256": "934d8fb34d72fc9d54956f07f4b4e618b20db7650782da2311a651f4cbf68856",
+      "topologySha256": "fa5c1ebe9f97d29d8d2df894e78c59c8b224aa6a3b41f4ceac4fd094f0c047b3",
+      "snapshotsEqualToPreviousReceiving": 18,
+      "figureIsotopeGlyphs": [
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        }
+      ]
+    },
+    "qt-fixed": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "36861d000281460083b4268b28cfc19138e7a74346a40da15e717ccd13e80903",
+      "checksPassed": 108,
+      "exitCode": 0,
+      "keyboardRoles": [
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "focus": "Focused leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "selection": "Selected leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "focus": "Focused leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "selection": "Selected leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "focus": "Focused leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "selection": "Selected leg 1 hydrogen, occurrence 0, DOD A1106 atom:2, element H, isotope 2.",
+          "described": true
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "focus": "Focused leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "selection": "Selected leg 2 hydrogen, occurrence 0, AZM A302 atom:16, element H, isotope 2.",
+          "described": true
+        }
+      ],
+      "elapsedSeconds": 19.874,
+      "peakMemoryMiB": 557.3,
+      "nativeReadback": {
+        "cases": 18,
+        "observations": 18,
+        "roles": 79,
+        "translatedRoles": 8,
+        "nativeChemicalDrawings": 46
+      },
+      "nativeReadbackSha256": "934d8fb34d72fc9d54956f07f4b4e618b20db7650782da2311a651f4cbf68856",
+      "topologySha256": "be0a2463255e554240f88088cd9ac1a8e0a79bf168ce20edddbd92afdb3b6bff",
+      "snapshotsEqualToPreviousReceiving": 18,
+      "figureIsotopeGlyphs": [
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-ligand-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_1_hydrogen",
+          "source": 4394,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        },
+        {
+          "caseId": "4g0c-water-bridge-interface-centered",
+          "role": "leg_2_hydrogen",
+          "source": 4076,
+          "glyphs": [
+            "H",
+            "2"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Accessible SVG keyboard descriptions and complete figure glyphs for both isotope-labeled 4G0C roles after reopen in both modes. Independent researcher review remains I5.1 work."
+}

@@ -40,8 +40,9 @@ export function describeInteractionTarget(
   atomLayers?: InteractionAtomLayers | null,
 ): string {
   const parent = (index: number) =>
-    scene.document.parents.find((p) => p.parentIndex === index)!.label;
+    scene.document.parents.find((p) => p.parentIndex === index)!;
   if (pick.kind === "molecular") {
+    const parentLabel = parent(pick.parentIndex).label;
     const fragment = scene.fragments.find(
       (f) => f.parentIndex === pick.parentIndex,
     );
@@ -53,17 +54,17 @@ export function describeInteractionTarget(
             pick.molecular.semanticId,
           )
         : undefined;
-    let label = `${parent(pick.parentIndex)}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
+    let label = `${parentLabel}, ${pick.molecular.kind} ${detail ?? pick.molecular.semanticId}, ${pick.visibleMemberships.length} visible native roles`;
     if (pick.molecular.kind === "bond") {
       const bond = fragment?.scene?.bonds.find(
         (bond) => bond.semanticId === pick.molecular.semanticId,
       );
       if (bond?.dative)
-        return `${parent(pick.parentIndex)}, ${describeDativeBond(bond.semanticId, bond.dative.donor, bond.dative.acceptor)}, ${pick.visibleMemberships.length} visible native roles`;
+        return `${parentLabel}, ${describeDativeBond(bond.semanticId, bond.dative.donor, bond.dative.acceptor)}, ${pick.visibleMemberships.length} visible native roles`;
       if (bond?.style === "crossed-double")
-        return `${parent(pick.parentIndex)}, ${describeUnknownDoubleStereo(bond.semanticId)}, ${pick.visibleMemberships.length} visible native roles`;
+        return `${parentLabel}, ${describeUnknownDoubleStereo(bond.semanticId)}, ${pick.visibleMemberships.length} visible native roles`;
       if (bond?.unknownTetrahedralAtoms)
-        return `${parent(pick.parentIndex)}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
+        return `${parentLabel}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
       if (bond?.assignedDoubleStereo)
         label += `, assigned ${bond.assignedDoubleStereo} stereochemistry`;
       return label;
@@ -108,9 +109,7 @@ export function describeInteractionTarget(
       : `${label}, ${layer.label} unavailable. ${row.reason}`;
   }
   if (pick.kind === "parent-summary") {
-    const document = scene.document.parents.find(
-      (p) => p.parentIndex === pick.parentIndex,
-    )!;
+    const document = parent(pick.parentIndex);
     const fragment = scene.fragments.find(
       (f) => f.parentIndex === pick.parentIndex,
     )!;
@@ -126,7 +125,14 @@ export function describeInteractionTarget(
   if (pick.member) {
     const { atoms, role, occurrenceIndex } = pick.member;
     const labels = atoms.map(({ parentIndex, atomId, index }) => {
-      const label = `${parent(parentIndex)} ${atomId}`;
+      const fragment = parent(parentIndex);
+      const atom =
+        "molecule" in fragment
+          ? fragment.molecule.atoms.find(({ id }) => id === atomId)
+          : undefined;
+      let label = `${fragment.label} ${atomId}`;
+      if (atom?.isotope !== undefined)
+        label += `, element ${atom.element}, isotope ${atom.isotope}`;
       const mapping = describeInteractionAtomSource(scene, index);
       return mapping ? `${label} (${mapping})` : label;
     });

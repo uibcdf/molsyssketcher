@@ -249,6 +249,14 @@ shared oxygen remain individually selectable. The Pro201 role leads to its
 source-summary outline. A trusted pointer pick on each deuterium still
 reports its own source index and isotope 2.
 
+The accessible focus and selection descriptions for the two native
+hydrogen roles also give the element H and isotope number 2. They read the
+declaration from the exact prepared constituent. Chromium and Sabueso Qt
+verify both descriptions after reopening each mode. Each complete figure
+keeps both the H and 2 glyphs bound to the exact role constituents, with
+deuterium source indices 4394 and 4076.
+[Isotope role descriptions](evidence/4g0c_isotope_role_descriptions_20261130.json)
+
 The [role review supplement](evidence/4g0c_role_labels_20261130.zip) contains
 the selected first-leg hydrogen in both diagram modes and hosts, complete
 figures, reopenable diagrams and the exact updated gallery. Verify its

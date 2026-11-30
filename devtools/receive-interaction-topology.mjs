@@ -11,8 +11,9 @@ if (!["chromium", "qt"].includes(mode) || !site || !output)
   );
 const { cases } = JSON.parse(readFileSync(join(site, "diagrams.json"), "utf8"));
 
-async function receive({ page, check, output }, send) {
+async function receive({ page, check, output, receipt }, send) {
   const casesReceived = [];
+  const deuteriumRoles = [];
   async function press(key, code, vk) {
     for (const type of ["keyDown", "keyUp"])
       await send("Input.dispatchKeyEvent", {
@@ -128,6 +129,12 @@ async function receive({ page, check, output }, send) {
       );
     }
     const deposited = id.startsWith("4g0c-water-bridge-");
+    const isotopes = deposited
+      ? [
+          ["leg_1_hydrogen", 4394],
+          ["leg_2_hydrogen", 4076],
+        ]
+      : [["leg_2_hydrogen", 2]];
     if (deposited || id.startsWith("one-water-deuterated-")) {
       const reopened = await page.evaluate(() => {
         const { view } = interactionExample;
@@ -195,6 +202,7 @@ async function receive({ page, check, output }, send) {
           }));
         });
         await press("ArrowRight", "ArrowRight", 39);
+        const isotopeSources = new Map(isotopes);
         for (const { id: incidenceId, role } of roles) {
           await press("ArrowRight", "ArrowRight", 39);
           await press("Enter", "Enter", 13);
@@ -269,18 +277,71 @@ async function receive({ page, check, output }, send) {
               });
             }, incidenceId),
           );
+          if (isotopeSources.has(role)) {
+            const isotope = await page.evaluate(() => {
+              const { selection } = interactionExample.view.state;
+              const root = document.querySelector("#diagram > svg");
+              const focused = root.querySelector("desc[data-keyboard-target]");
+              const selected = root.querySelector(
+                "desc[data-selection-target]",
+              );
+              const descriptions = root
+                .getAttribute("aria-describedby")
+                .split(" ");
+              return {
+                source: selection.member.atoms[0].sourceIndex,
+                focus: focused.textContent,
+                selection: selected.textContent,
+                described:
+                  descriptions.includes(focused.id) &&
+                  descriptions.includes(selected.id),
+              };
+            });
+            deuteriumRoles.push({ caseId: id, role, ...isotope });
+            receipt.deuteriumRoles = deuteriumRoles;
+            check(
+              `keyboard_role_keeps_the_declared_isotope_${id}_${role}`,
+              isotope.source === isotopeSources.get(role) &&
+                isotope.described &&
+                isotope.focus.includes("element H, isotope 2") &&
+                isotope.selection.includes("element H, isotope 2"),
+            );
+          }
           if (role === "leg_1_hydrogen")
             await page.screenshot({
               path: join(output, `${id}-deuterium-role.png`),
             });
         }
+        check(
+          `complete_figure_paints_both_declared_isotopes_${id}`,
+          await page.evaluate((expected) => {
+            const { view } = interactionExample;
+            const figure = new DOMParser().parseFromString(
+              view.exportFigureSvg(),
+              "image/svg+xml",
+            );
+            const metadata = JSON.parse(
+              figure.querySelector("metadata").textContent,
+            );
+            const [observation] = metadata.inspection.observations;
+            return expected.every(([role, source]) => {
+              const [atom] = observation.participants.find(
+                (member) => member.role === role,
+              ).atoms;
+              const glyphs = [
+                ...figure.querySelectorAll(
+                  `svg[data-parent-index="${atom.parentIndex}"] text[data-atom-id="${CSS.escape(atom.atomId)}"]`,
+                ),
+              ].map(({ textContent }) => textContent);
+              return (
+                atom.sourceIndex === source &&
+                glyphs.includes("H") &&
+                glyphs.includes("2")
+              );
+            });
+          }, isotopes),
+        );
       }
-      const isotopes = deposited
-        ? [
-            ["leg_1_hydrogen", 4394],
-            ["leg_2_hydrogen", 4076],
-          ]
-        : [["leg_2_hydrogen", 2]];
       const isotopePicks = isotopes.map(([role, expectedSource]) => ({
         role,
         expectedSource,

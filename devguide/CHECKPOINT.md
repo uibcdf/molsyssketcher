@@ -42,6 +42,12 @@ return from it to the prepared frame with the same numeric structure index
 and preserve the peer pane.
 [Frame choice receiving](evidence/investigation_frame_choice_20261130.json)
 
+Both 4G0C native hydrogen roles now identify element H and isotope 2 in
+their accessible keyboard focus and selection descriptions. Chromium and
+Sabueso Qt verify both roles and their complete figure glyphs after
+reopening each composition mode.
+[Isotope role descriptions](evidence/4g0c_isotope_role_descriptions_20261130.json)
+
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
 prepared 1BRS Card/Deck link alongside the original BTS asset. Development
