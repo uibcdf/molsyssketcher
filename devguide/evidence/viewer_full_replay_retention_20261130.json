@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "99288a744b71a960e3d166207bca2ee7d035b0e3",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "viewerIssue": "https://git.uibcdf.org/MolI/molsysviewer/issues/386",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "viewerSha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494",
+  "linkedInputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "siteManifestSha256": "9a17d315e85e5e24dcb4043d5512d408390e1b208e3ed5c872584fd655e4567f",
+  "runnerSha256": {
+    "devtools/receive-linked-isolation.mjs": "81fa033161da8c21f4c10ae3f83685d972b11640b5d6342bbabd1a73347bd448",
+    "devtools/frame-latency/lifecycle.mjs": "370d61a7b5e4870d21ee7ae0ae97cf945536cad87832e71525a6cddc96f24387"
+  },
+  "stagedHelpersSha256": {
+    "isolated.mjs": "1c2576ebe9d5666e96fa96f8d351f56e52e734118a11dcc787e83cbae3615f93",
+    "replay-operations.mjs": "14b46445ab08347cd2007d2cfe8e93c32015721694e4d359d39af64edd75e3d5",
+    "retained-viewer.mjs": "e4657101649cdbcd0cde5cb58e04f0670a764629a3a4f44ac37d87a087b46088"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.36",
+    "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "unitLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "memorySwapMaxBytes": 0,
+    "runtimeMaxSeconds": 125,
+    "cpuMax": "200000 100000",
+    "memoryHigh": "2147483648",
+    "memoryMax": "3221225472",
+    "pidsMax": "128"
+  },
+  "warmupCycles": 2,
+  "measuredCycles": 18,
+  "settleMs": 1500,
+  "replayedOperations": [
+    "load_molsys_payload",
+    "set_hover_telemetry",
+    "set_whole_representation",
+    "show_whole",
+    "set_sections",
+    "set_active_selection",
+    "set_measurement_settings",
+    "set_trajectory_frame",
+    "set_trajectory_playback",
+    "set_addon_runtime_summary",
+    "set_addon_context_items",
+    "set_region_summaries",
+    "set_whole_summary",
+    "set_layer_summaries",
+    "set_annotation_summaries",
+    "set_measurement_summaries",
+    "set_shape_summaries",
+    "set_section_summaries",
+    "set_history_state",
+    "set_trajectory_summary",
+    "set_interaction_summaries",
+    "set_camera_sync_revision"
+  ],
+  "connectedViewerAtEverySample": {
+    "nodes": 1537,
+    "elements": 987,
+    "canvases": 1
+  },
+  "functionalCheck": {
+    "atomCount": 48,
+    "frameIndex": 0,
+    "selectedViewerAtom": 29,
+    "emptyModelAndSelectionAfterEachClose": true
+  },
+  "historicalReference": {
+    "historicalSiteManifestSha256": "eec34e6dbcbec2a6d16159eef20c5f265c146877f74adce7bdfbb3c4435e0dc0",
+    "receiptSha256": "4a5cec95820c5074820683b7f6cde7850d9d58db12cb26f302e976c02391d341",
+    "traceSha256": "ef10a14ab90a29d34f41756adef8a2c8251ab542ae5ccc9cc0cfa50bea6a738e",
+    "changedStagingFiles": [
+      "isolated.mjs",
+      "replay-operations.mjs"
+    ],
+    "taskLimitEvents": 2,
+    "rendererNodes": [
+      3205,
+      3874,
+      4512,
+      5099
+    ],
+    "detachedRetainedNodes": [
+      278,
+      587,
+      722,
+      949
+    ]
+  },
+  "runs": [
+    {
+      "detachedDomQuery": "repeated with release of bindings",
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "traceSha256": "339ab2176816ad2f70793b92358f39ef066874007a25971096a8fc434fa2e227",
+      "serviceRuntime": "1min 47.834s",
+      "openMedianMs": 2954.787,
+      "closeMedianMs": 198.525,
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "rendererNodes": 3205,
+          "rendererJsListeners": 847,
+          "rendererHeapBytes": 37011168,
+          "unitAnonymousBytes": 425902080,
+          "unitPeakBytes": 557195264,
+          "peakTasks": 128,
+          "taskLimitEvents": 1,
+          "detachedTrees": 36,
+          "detachedRetainedNodes": 278,
+          "rootCounts": {
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 20,
+              "retainedNodes": 250
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 137625600
+          }
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "rendererNodes": 3205,
+          "rendererJsListeners": 847,
+          "rendererHeapBytes": 38439636,
+          "unitAnonymousBytes": 439308288,
+          "unitPeakBytes": 632266752,
+          "peakTasks": 128,
+          "taskLimitEvents": 1,
+          "detachedTrees": 34,
+          "detachedRetainedNodes": 257,
+          "rootCounts": {
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 18,
+              "retainedNodes": 229
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 138444800
+          }
+        },
+        {
+          "cycles": 12,
+          "documents": 3,
+          "rendererNodes": 3205,
+          "rendererJsListeners": 847,
+          "rendererHeapBytes": 39210892,
+          "unitAnonymousBytes": 426082304,
+          "unitPeakBytes": 634896384,
+          "peakTasks": 128,
+          "taskLimitEvents": 1,
+          "detachedTrees": 24,
+          "detachedRetainedNodes": 85,
+          "rootCounts": {
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 12,
+              "retainedNodes": 65
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 4
+            }
+          },
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 135065600
+          }
+        },
+        {
+          "cycles": 18,
+          "documents": 3,
+          "rendererNodes": 3207,
+          "rendererJsListeners": 849,
+          "rendererHeapBytes": 39575988,
+          "unitAnonymousBytes": 423866368,
+          "unitPeakBytes": 634896384,
+          "peakTasks": 128,
+          "taskLimitEvents": 1,
+          "detachedTrees": 36,
+          "detachedRetainedNodes": 259,
+          "rootCounts": {
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 18,
+              "retainedNodes": 229
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 135995392
+          }
+        }
+      ]
+    },
+    {
+      "detachedDomQuery": "final only",
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "traceSha256": "ed76765c55706c2add1fde0f4e7bdc02109a406c348fac0d987ad50197371f7c",
+      "serviceRuntime": "1min 55.821s",
+      "openMedianMs": 3553.756,
+      "closeMedianMs": 195.026,
+      "samples": [
+        {
+          "cycles": 0,
+          "documents": 3,
+          "rendererNodes": 3206,
+          "rendererJsListeners": 847,
+          "rendererHeapBytes": 37099668,
+          "unitAnonymousBytes": 431538176,
+          "unitPeakBytes": 572723200,
+          "peakTasks": 128,
+          "taskLimitEvents": 2,
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 137965568
+          }
+        },
+        {
+          "cycles": 6,
+          "documents": 3,
+          "rendererNodes": 3205,
+          "rendererJsListeners": 847,
+          "rendererHeapBytes": 38402168,
+          "unitAnonymousBytes": 426840064,
+          "unitPeakBytes": 610689024,
+          "peakTasks": 128,
+          "taskLimitEvents": 2,
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 137953280
+          }
+        },
+        {
+          "cycles": 12,
+          "documents": 3,
+          "rendererNodes": 3207,
+          "rendererJsListeners": 849,
+          "rendererHeapBytes": 39290420,
+          "unitAnonymousBytes": 442687488,
+          "unitPeakBytes": 639668224,
+          "peakTasks": 128,
+          "taskLimitEvents": 2,
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 136486912
+          }
+        },
+        {
+          "cycles": 18,
+          "documents": 3,
+          "rendererNodes": 3207,
+          "rendererJsListeners": 849,
+          "rendererHeapBytes": 39567112,
+          "unitAnonymousBytes": 428998656,
+          "unitPeakBytes": 639668224,
+          "peakTasks": 128,
+          "taskLimitEvents": 2,
+          "detachedTrees": 38,
+          "detachedRetainedNodes": 280,
+          "rootCounts": {
+            "META": {
+              "trees": 1,
+              "retainedNodes": 1
+            },
+            "IMG": {
+              "trees": 4,
+              "retainedNodes": 4
+            },
+            "CANVAS": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "DIV": {
+              "trees": 20,
+              "retainedNodes": 250
+            },
+            "SELECT": {
+              "trees": 3,
+              "retainedNodes": 9
+            },
+            "FORM": {
+              "trees": 2,
+              "retainedNodes": 8
+            },
+            "INPUT": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "SPAN": {
+              "trees": 2,
+              "retainedNodes": 2
+            },
+            "BUTTON": {
+              "trees": 2,
+              "retainedNodes": 2
+            }
+          },
+          "rendererAnonymousMemory": {
+            "processes": 2,
+            "rssAnonymousBytes": 135090176
+          }
+        }
+      ]
+    }
+  ]
+}

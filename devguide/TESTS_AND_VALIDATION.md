@@ -1812,6 +1812,47 @@ Omit the final-only setting to sample at each interval with the new reset.
 [Matched receipt](evidence/viewer_detached_query_20261130.json) ·
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
 
+#### Full 1BRS replay with the corrected receiver
+
+Two headless Chromium launches use the same staged bundle and all 22
+prepared 1BRS messages in their original order. After two warmups, each
+launch performs 18 measured reopens with a 1,500 ms settle interval. Each
+reopen checks the 48-atom model, frame 0 and atom 29 selection. Each close
+clears the model and selection. One controller and one loaded viewer
+module serve the run. The connected structure keeps 1,537 nodes and one
+canvas in both launches.
+
+The launches compare detached-tree queries after each collection with a
+single query after the last collection. Both use the corrected receiver.
+The earlier 18-cycle record uses the same model data, message sequence,
+viewer bundle and Chromium build. Its staged replay helper and task-limit
+event totals differ from the new paired runs.
+
+| Detached-tree query | Renderer nodes at cycles 0 / 6 / 12 / 18 | Detached nodes after 18 cycles |
+| --- | --- | ---: |
+| Earlier receiver, inspector bindings retained | 3,205 / 3,874 / 4,512 / 5,099 | 949 |
+| Corrected receiver, query every sample | 3,205 / 3,205 / 3,205 / 3,207 | 259 |
+| Corrected receiver, final query only | 3,206 / 3,205 / 3,207 / 3,207 | 280 |
+
+The repeated corrected queries report 278, 257, 85 and 259 detached nodes.
+Both corrected runs keep renderer node and listener counts within two of
+their post-warmup values. Anonymous memory fluctuates and ends below its
+post-warmup value in each launch. Both launches reach 128 tasks. One and
+two task creation rejections, respectively, are recorded by the first
+sample and the counters remain unchanged through cycle 18. These controls
+resolve the earlier progressive DOM count for the isolated retained viewer.
+Residual detached nodes, the installed Card/Deck lifetime and
+connected-display budgets still require measurement.
+
+```bash
+MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION=full \
+MOLSYSSKETCHER_LIFETIME_VIEWER_DETACHED_FINAL_ONLY=1 \
+node devtools/receive-linked-isolation.mjs chromium SITE OUTPUT viewer-reuse-controller 18 1500
+```
+
+[Executed receipt](evidence/viewer_full_replay_retention_20261130.json) ·
+[Previous 18-cycle result](evidence/viewer_cleanup_diagnostics_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

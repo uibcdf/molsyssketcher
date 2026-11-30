@@ -123,6 +123,12 @@ nodes and installed lifetime are still P5.2 work.
 [Viewer creation traces](TESTS_AND_VALIDATION.md#creation-traces-for-detached-viewer-nodes)
 [Inspector influence](TESTS_AND_VALIDATION.md#inspector-influence-on-detached-node-counts)
 
+The corrected receiver also checks all 22 prepared viewer messages across
+18 1BRS reopens per launch. Both Chromium query schedules finish at 3,207
+renderer nodes, within two of their post-warmup counts, and keep the
+connected viewer structure and exact selection and cleanup checks.
+[Full replay](TESTS_AND_VALIDATION.md#full-1brs-replay-with-the-corrected-receiver)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
