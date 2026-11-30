@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "fd9b1b9b25a0562865999d9a032d6380f6b5fd2b",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Native Close and Deck return in the installed private Sabueso complete-reading profile with phase collection.",
+  "artifacts": {
+    "python": "3.14.10",
+    "pyside": "6.11.2",
+    "qt": "6.11.2",
+    "installedSources": {
+      "sabueso/explorer/_linked_sketcher.py": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+      "sabueso/explorer/_service.py": "96d1a72842728d138f270b3bffeedc652e1928022ded9ae79dbff459c1aaa7af",
+      "sabueso/explorer/_qt.py": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "sabueso/explorer/_assets/app.js": "797e4359831dd9ef332a6835bdad1e9c989408a0a4c8a06a0ae8335618955f06"
+    },
+    "manifest": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "manifestMembers": 67,
+    "wheel": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+    "deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "btsHandoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5"
+  },
+  "ownerRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+  "workingSnapshotDifference": {
+    "path": "sabueso/explorer/_service.py",
+    "publishedSha256": "e5ea5dc54c025d48916fe16e488dfac6346ab4a9e950e28c0082d3b9e8879335",
+    "description": "The installed wheel chooses lookup_workspace for a cache fast path. The manifest admission code, Qt host module and application script match the published revision."
+  },
+  "receiverSha256": {
+    "devtools/receive-installed-linked-lifetime.mjs": "c4789e1fcdf934f1f2b4855d35d366334a36016f28a8f2bd001bfa5879c04fd6",
+    "devtools/frame-latency/lifecycle.mjs": "1347ccb128e4039bd8580e40dc4afb9184e1275a2ca3e0209dada4ff39039800"
+  },
+  "ownerDriverSha256": {
+    "devtools/deck_explorer_journey.mjs": "907de00869ed2d8ec5a36fedc9c9ac922f17d719304c2948b2bd45aca41c6368",
+    "devtools/standalone_probe/cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995"
+  },
+  "unitLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "memorySwapMaxBytes": 0,
+    "runtimeMaxSeconds": 55,
+    "cpuMax": "200000 100000",
+    "memoryHigh": "2147483648",
+    "memoryMax": "3221225472",
+    "pidsMax": "128"
+  },
+  "execution": {
+    "exitCode": 0,
+    "wallSeconds": 37.446,
+    "memoryPeakMiB": 822.5,
+    "pidsPeak": 74,
+    "taskLimitEvents": 0,
+    "logSha256": "128e092381fccae9115a2865367e714b667d194c718417f398bb24df4807b452",
+    "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+    "memoryReceiptSha256": "f1e96441095c59753d324dce9a3fed4cd735339e3fb8d4ccfb885b3dc4280026",
+    "nativeCaptureSha256": "3c5952df54cf022a4cfa5ac5b1b9517571e08745c7da9e5c9562f4484da53f5f"
+  },
+  "warmupCycles": 2,
+  "measuredCycles": 1,
+  "checks": {
+    "linked_preview_retires_after_each_source_return": true,
+    "actual_native_capture": true,
+    "input_unchanged": true,
+    "no_script_errors": true
+  },
+  "phaseSamplesAfterCollection": [
+    {
+      "cycle": 1,
+      "phase": "deckBeforeOpen",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 2498140,
+      "unitAnonymousBytes": 332165120,
+      "qtHostGroupRssAnonymousBytes": 257372160,
+      "rendererGroupRssAnonymousBytes": 26947584,
+      "taskCount": 64
+    },
+    {
+      "cycle": 1,
+      "phase": "cardBeforePreview",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 2776092,
+      "unitAnonymousBytes": 342511616,
+      "qtHostGroupRssAnonymousBytes": 263163904,
+      "rendererGroupRssAnonymousBytes": 30326784,
+      "taskCount": 64
+    },
+    {
+      "cycle": 1,
+      "phase": "previewAfterSourceReturn",
+      "dom": {
+        "documents": 3,
+        "nodes": 3802,
+        "jsEventListeners": 1395
+      },
+      "jsHeapUsedBytes": 34503468,
+      "unitAnonymousBytes": 702439424,
+      "qtHostGroupRssAnonymousBytes": 525602816,
+      "rendererGroupRssAnonymousBytes": 125480960,
+      "taskCount": 74
+    },
+    {
+      "cycle": 1,
+      "phase": "cardAfterNativeClose",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 3244920,
+      "unitAnonymousBytes": 630394880,
+      "qtHostGroupRssAnonymousBytes": 494215168,
+      "rendererGroupRssAnonymousBytes": 84754432,
+      "taskCount": 74
+    },
+    {
+      "cycle": 1,
+      "phase": "deckAfterReturn",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 3340824,
+      "unitAnonymousBytes": 629624832,
+      "qtHostGroupRssAnonymousBytes": 494223360,
+      "rendererGroupRssAnonymousBytes": 83845120,
+      "taskCount": 74
+    },
+    {
+      "cycle": 2,
+      "phase": "deckBeforeOpen",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 3340824,
+      "unitAnonymousBytes": 629624832,
+      "qtHostGroupRssAnonymousBytes": 494223360,
+      "rendererGroupRssAnonymousBytes": 83845120,
+      "taskCount": 74
+    },
+    {
+      "cycle": 2,
+      "phase": "cardBeforePreview",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 3417252,
+      "unitAnonymousBytes": 633315328,
+      "qtHostGroupRssAnonymousBytes": 494223360,
+      "rendererGroupRssAnonymousBytes": 84750336,
+      "taskCount": 74
+    },
+    {
+      "cycle": 2,
+      "phase": "previewAfterSourceReturn",
+      "dom": {
+        "documents": 3,
+        "nodes": 3802,
+        "jsEventListeners": 1395
+      },
+      "jsHeapUsedBytes": 34586876,
+      "unitAnonymousBytes": 745529344,
+      "qtHostGroupRssAnonymousBytes": 536682496,
+      "rendererGroupRssAnonymousBytes": 155783168,
+      "taskCount": 74
+    },
+    {
+      "cycle": 2,
+      "phase": "cardAfterNativeClose",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 3315864,
+      "unitAnonymousBytes": 679759872,
+      "qtHostGroupRssAnonymousBytes": 512008192,
+      "rendererGroupRssAnonymousBytes": 114647040,
+      "taskCount": 74
+    },
+    {
+      "cycle": 2,
+      "phase": "deckAfterReturn",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 3283428,
+      "unitAnonymousBytes": 678555648,
+      "qtHostGroupRssAnonymousBytes": 512008192,
+      "rendererGroupRssAnonymousBytes": 113438720,
+      "taskCount": 74
+    },
+    {
+      "cycle": 3,
+      "phase": "deckBeforeOpen",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 3283428,
+      "unitAnonymousBytes": 678555648,
+      "qtHostGroupRssAnonymousBytes": 512008192,
+      "rendererGroupRssAnonymousBytes": 113438720,
+      "taskCount": 74
+    },
+    {
+      "cycle": 3,
+      "phase": "cardBeforePreview",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 3344656,
+      "unitAnonymousBytes": 679354368,
+      "qtHostGroupRssAnonymousBytes": 512008192,
+      "rendererGroupRssAnonymousBytes": 114221056,
+      "taskCount": 74
+    },
+    {
+      "cycle": 3,
+      "phase": "previewAfterSourceReturn",
+      "dom": {
+        "documents": 3,
+        "nodes": 3802,
+        "jsEventListeners": 1395
+      },
+      "jsHeapUsedBytes": 34585084,
+      "unitAnonymousBytes": 778768384,
+      "qtHostGroupRssAnonymousBytes": 551809024,
+      "rendererGroupRssAnonymousBytes": 174108672,
+      "taskCount": 74
+    },
+    {
+      "cycle": 3,
+      "phase": "cardAfterNativeClose",
+      "dom": {
+        "documents": 1,
+        "nodes": 837,
+        "jsEventListeners": 662
+      },
+      "jsHeapUsedBytes": 3365004,
+      "unitAnonymousBytes": 713551872,
+      "qtHostGroupRssAnonymousBytes": 527151104,
+      "rendererGroupRssAnonymousBytes": 133214208,
+      "taskCount": 74
+    },
+    {
+      "cycle": 3,
+      "phase": "deckAfterReturn",
+      "dom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "jsHeapUsedBytes": 3324564,
+      "unitAnonymousBytes": 712204288,
+      "qtHostGroupRssAnonymousBytes": 527151104,
+      "rendererGroupRssAnonymousBytes": 131842048,
+      "taskCount": 74
+    }
+  ],
+  "measurementLimits": "One short run. Forced collection in this diagnostic profile affects latency. Per-role anonymous RSS and whole-unit anonymous memory are distinct counters.",
+  "remaining": "Receive the new manifest in the supported installed Card/Deck and measure accepted budgets on a connected display."
+}

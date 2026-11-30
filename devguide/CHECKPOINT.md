@@ -153,6 +153,12 @@ the frames. Thirteen listeners and 160 MiB of unit anonymous memory remain
 above the initial sample. Installed Card/Deck lifetime remains open.
 [Terminal teardown](TESTS_AND_VALIDATION.md#terminal-teardown-of-the-retained-1brs-preview)
 
+The private installed Qt wheel with the original admitted manifest
+recovers the matching Card and Deck renderer counters in all three
+sampled native closes. The measured cycle ends 32.09 MiB above its
+starting Deck in unit anonymous memory, with increases in the Qt host
+and renderer process groups. [Installed close phases](TESTS_AND_VALIDATION.md#memory-through-native-close-and-deck-return)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |

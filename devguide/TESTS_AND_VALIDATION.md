@@ -1412,6 +1412,39 @@ measurement covers the whole software-rendered Qt unit. The allocation source
 remains open. The installed early-close and later reopen checks both passed.
 [Executed comparison](evidence/installed_linked_close_comparison_20261130.json)
 
+#### Memory through native Close and Deck return
+
+Set `MOLSYSSKETCHER_LINKED_CLOSE_PHASES=1` with the ordinary native close
+and `MOLSYSSKETCHER_LINKED_CYCLES=1`. The installed receiver samples five
+positions in each warmup and measured cycle. It forces collection at each
+position and records renderer counters and both unit and process-group
+memory. The added collections affect latency.
+
+One private, noneditable Sabueso wheel on Qt 6.11.2 receives the original
+admitted 1BRS artifact in complete reading. Its installed service differs
+from the published source in the workspace cache lookup. Its linked
+manifest admission, Qt host module and application script match the
+published revision. The run verifies the unchanged original Deck, the
+exact source return and mapped selection, a fresh selection on every
+open, native close and a real QWidget capture.
+
+| Measured phase | Documents / nodes / listeners | Unit anonymous memory |
+| --- | ---: | ---: |
+| Deck before open | 1 / 327 / 582 | 647.12 MiB |
+| Card before preview | 1 / 837 / 662 | 647.88 MiB |
+| Preview after source return | 3 / 3,802 / 1,395 | 742.69 MiB |
+| Card after native Close | 1 / 837 / 662 | 680.50 MiB |
+| Deck after return | 1 / 327 / 582 | 679.21 MiB |
+
+The two warmups and the measured cycle all recover their Card and Deck
+document, node and listener counts. The measured Deck ends with 32.09 MiB
+more unit anonymous memory. The Qt host group adds 14.44 MiB of anonymous
+RSS and the renderer group adds 17.55 MiB. Both process groups still
+contribute after the view is removed. These samples leave allocator
+attribution and the installed route with the updated handoff open.
+[Executed phase receipt](evidence/installed_linked_close_phases_20261130.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies

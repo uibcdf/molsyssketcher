@@ -2,20 +2,29 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  collectRendererLifetime,
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
 
 const frame = ".linked-drawing > iframe";
 const reading = '[data-reading-pane="primary"]';
-const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT);
 const closeMode = process.env.MOLSYSSKETCHER_LINKED_CLOSE ?? "normal";
+const measureClosePhases =
+  process.env.MOLSYSSKETCHER_LINKED_CLOSE_PHASES === "1";
+const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
+  processMemory: measureClosePhases,
+});
 const legacyReload = closeMode === "held-reload-legacy";
 const heldReload = closeMode === "held-reload" || legacyReload;
 const measuredCycles = Number(
   process.env.MOLSYSSKETCHER_LINKED_CYCLES ?? (heldReload ? 1 : 24),
 );
 assert.ok(["normal", "observe", "dispose"].includes(closeMode) || heldReload);
+assert.ok(
+  !measureClosePhases || closeMode === "normal",
+  "Close-phase measurements use the uninstrumented native close.",
+);
 assert.ok(
   Number.isInteger(measuredCycles) &&
     measuredCycles > 0 &&
@@ -72,12 +81,22 @@ export async function receiveLinkedSketcher(
   assert.ok(entry, "The original Deck needs the linked 1BRS entry");
   const row = `${reading} [data-item-ref="${entry.ref}"] [data-reading-control="open"]`;
   const timings = [];
+  const closePhases = [];
+  const send = (method) => page.send(method);
+  const recordPhase = async (phase) => {
+    closePhases.push({
+      cycle: timings.length + 1,
+      phase,
+      ...(await collectRendererLifetime(send, unit)),
+    });
+  };
   const measurement = await measureRendererLifetime({
-    send: (method) => page.send(method),
+    send,
     measuredCycles,
     unit,
     async exercise(cycles) {
       for (let i = 0; i < cycles; i++) {
+        if (measureClosePhases) await recordPhase("deckBeforeOpen");
         const card = await navigate(() => page.locator(row).click());
         assert.equal(card.linked_drawing?.card_ref, binding.cardRef);
         assert.equal(
@@ -88,6 +107,7 @@ export async function receiveLinkedSketcher(
           card.linked_drawing.source_assertion_id,
           binding.sourceAssertionId,
         );
+        if (measureClosePhases) await recordPhase("cardBeforePreview");
         const started = performance.now();
         await openPreview();
         const openToReadyMs = performance.now() - started;
@@ -155,6 +175,7 @@ export async function receiveLinkedSketcher(
         );
         const sourceBackMs = performance.now() - sourceStarted;
 
+        if (measureClosePhases) await recordPhase("previewAfterSourceReturn");
         const closing = performance.now();
         if (closeMode !== "normal") {
           await page.evaluate(
@@ -236,6 +257,7 @@ export async function receiveLinkedSketcher(
           }
         }
         const closeMs = performance.now() - closing;
+        if (measureClosePhases) await recordPhase("cardAfterNativeClose");
         if (heldReload) {
           const teardown = await page.evaluate(
             () => window.receivedLinkedClose,
@@ -287,6 +309,7 @@ export async function receiveLinkedSketcher(
         const restored = await navigate(() => button("Return to Deck"));
         assert.equal(restored.view_ref, deck.view_ref);
         assert.ok(!restored.linked_drawing);
+        if (measureClosePhases) await recordPhase("deckAfterReturn");
         const teardown =
           closeMode === "normal"
             ? undefined
@@ -313,6 +336,7 @@ export async function receiveLinkedSketcher(
         measuredCycles,
         ...measurement,
         timingsMs: samples,
+        ...(measureClosePhases && { closePhases }),
       },
       null,
       2,
