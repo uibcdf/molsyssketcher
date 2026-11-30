@@ -1,28 +1,60 @@
 const mode = new URL(location.href).searchParams.get("view");
 const data = await (await fetch("./linked.json")).json();
 
-if (mode === "viewer") {
+const beforeController = ["viewer-fetch", "viewer-stream", "viewer-import"];
+if ([...beforeController, "viewer-empty", "viewer"].includes(mode)) {
   const frame = document.querySelector("#structure");
   const loaded = new Promise((resolve) =>
     frame.addEventListener("load", resolve, { once: true }),
   );
-  frame.src = "./structure.html";
+  const withoutController = beforeController.includes(mode);
+  frame.src = withoutController
+    ? `./structure-${mode.slice("viewer-".length)}.html`
+    : "./structure.html";
   await loaded;
-  const viewer = await frame.contentWindow.structureHost.ready;
-  const send = (message) =>
-    viewer.handleMessage(message, { throwOnError: true });
-  await send({ op: "clear_all", awaiting_structure: true });
-  for (const message of data.messages) await send(message);
-  if (viewer.getStructureData()?.elementCount !== data.binding.target.atomCount)
-    throw Error("The viewer loaded a different atom axis.");
-  window.isolated = {
-    async select() {
-      await send({ op: "set_active_selection", atom_indices: [29] });
-      this.selectionReceived =
-        viewer.currentActiveSelection.atom_indices.join(",") === "29";
-    },
-    dispose: () => viewer.dispose(),
-  };
+  if (withoutController) {
+    const inner = frame.contentWindow;
+    if (mode === "viewer-fetch") {
+      if ((await inner.viewerFetchReady) !== data.runtime.sha256)
+        throw Error("The raw viewer download differs from the profile digest.");
+    } else if (mode === "viewer-stream") {
+      if ((await inner.viewerStreamReady) !== true)
+        throw Error(
+          "The streamed viewer byte count differs from the staged file.",
+        );
+    } else if (inner.viewerImported !== true)
+      throw Error("The exact viewer module did not import.");
+    window.isolated = {
+      check() {
+        this.checked = !frame.contentDocument.querySelector("canvas");
+      },
+      dispose() {},
+    };
+  } else {
+    const viewer = await frame.contentWindow.structureHost.ready;
+    const send = (message) =>
+      viewer.handleMessage(message, { throwOnError: true });
+    if (mode === "viewer") {
+      await send({ op: "clear_all", awaiting_structure: true });
+      for (const message of data.messages) await send(message);
+      if (
+        viewer.getStructureData()?.elementCount !==
+        data.binding.target.atomCount
+      )
+        throw Error("The viewer loaded a different atom axis.");
+    }
+    window.isolated = {
+      async check() {
+        if (mode === "viewer-empty") this.checked = !viewer.getStructureData();
+        else {
+          await send({ op: "set_active_selection", atom_indices: [29] });
+          this.checked =
+            viewer.currentActiveSelection.atom_indices.join(",") === "29";
+        }
+      },
+      dispose: () => viewer.dispose(),
+    };
+  }
 } else if (mode === "diagram") {
   const { createInteractionSvgView } = await import(
     "./assets/share/molsyssketcher/dist/index.js"
@@ -34,10 +66,9 @@ if (mode === "viewer") {
   if (result.status !== "accepted") throw Error("The diagram did not mount.");
   const { scene } = view.state.accepted;
   window.isolated = {
-    select() {
+    check() {
       view.setSelection(scene.incidences[0].id, scene.generation);
-      this.selectionReceived =
-        view.state.selection?.member.atoms[0].sourceIndex === 431;
+      this.checked = view.state.selection?.member.atoms[0].sourceIndex === 431;
     },
     dispose: () => view.dispose(),
   };

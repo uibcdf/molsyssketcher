@@ -1,12 +1,58 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 const warmupCycles = 2;
 const cyclesPerBlock = 6;
 
+function processAnonymousMemory(pids, group) {
+  const roles = {};
+  let unavailable = 0;
+  for (const pid of pids) {
+    const read = (name) => readFileSync(`/proc/${pid}/${name}`, "utf8");
+    try {
+      if (!read("cgroup").split("\n").includes(`0::${group}`)) {
+        unavailable++;
+        continue;
+      }
+      const status = read("status");
+      const rss = status.match(/^RssAnon:\s+(\d+) kB$/m);
+      if (!rss) {
+        unavailable++;
+        continue;
+      }
+      const command = read("cmdline");
+      const engineRole = command.match(
+        /(?:^|[\0 ])--type=(renderer|gpu-process|utility|zygote)(?=[\0 ]|$)/u,
+      )?.[1];
+      const executable = basename(command.split(/[\0 ]/u, 1)[0]);
+      const name = status.match(/^Name:\s+([^\n]+)$/m)?.[1];
+      const role =
+        engineRole ??
+        (/^python[\d.]*$/u.test(name ?? "")
+          ? "qt-host"
+          : name === "Xvfb"
+            ? "xvfb"
+            : name === "node" || executable === "node"
+              ? "node"
+              : "other");
+      const aggregate = (roles[role] ??= {
+        processes: 0,
+        rssAnonymousBytes: 0,
+      });
+      aggregate.processes++;
+      aggregate.rssAnonymousBytes += Number(rss[1]) * 1024;
+    } catch (error) {
+      if (!["ENOENT", "ESRCH", "EACCES", "EPERM"].includes(error.code))
+        throw error;
+      unavailable++;
+    }
+  }
+  return { roles, unavailable };
+}
+
 /** Sample the complete task-owned Linux unit established before launching a host. */
-export function lifecycleUnitSampler(unit) {
+export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
   if (!unit) return undefined;
   const group = readFileSync("/proc/self/cgroup", "utf8")
     .split("\n")
@@ -60,6 +106,12 @@ export function lifecycleUnitSampler(unit) {
         memoryHighEvents: natural(events.get("high")),
         outOfMemoryEvents: natural(events.get("oom")),
         outOfMemoryKills: natural(events.get("oom_kill")),
+        ...(processMemory && {
+          processAnonymousMemory: processAnonymousMemory(
+            read("cgroup.procs").split("\n").map(natural),
+            group,
+          ),
+        }),
       };
     },
   };

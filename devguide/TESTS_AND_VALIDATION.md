@@ -1304,6 +1304,46 @@ its pinned bundle, and P5.2 retains installed, connected-display and budget
 receiving.
 [Viewer revision comparison](evidence/linked_viewer_revision_comparison_20261130.json)
 
+#### Viewer startup and asset retrieval in Qt
+
+Stage the manifest-verified profile with the published `ea515a2a` viewer and
+use a fresh managed unit per run. Pass `12 250` after the mode to record 12
+cycles with a 250 ms pause after each frame closes. All modes use the same
+nested frame arrangement, `linked.json`, exact viewer asset and 2-cycle warmup.
+The controls use the following boundaries.
+
+- `viewer-fetch` reads the whole bundle into an `ArrayBuffer` and checks its SHA-256.
+- `viewer-stream` consumes the served bundle by chunks and checks its staged
+  byte count. The local server verifies the asset SHA-256 before it serves it.
+- `viewer-import` imports the exact module and checks that its controller
+  factory is callable, with no canvas in the inner frame.
+- `viewer-empty` creates the unmodified nested controller, checks its canvas
+  and confirms that it has no structure.
+- `viewer` replays the exact 1BRS messages and selects atom 29 as before.
+
+| Qt control | Anonymous growth in the unit across 12 cycles | Renderer `RssAnon` growth in measured follow-ups |
+| --- | ---: | ---: |
+| Whole download and SHA-256 | +157.04 / +157.41 MiB | +153.88 / +155.48 MiB |
+| Streamed download | +116.77 / +111.53 MiB | +113.68 / +109.13 MiB |
+| Module import | +56.87 / +29.98 MiB initially, +57.15 / +40.63 MiB in the follow-ups | +55.50 / +37.75 MiB |
+| Empty controller | +66.31 / +63.52 MiB |  |
+| Exact 1BRS replay | +77.43 / +94.79 MiB |  |
+
+All 144 measured cycles return one document, 14 nodes and zero listeners
+after collection. The older staged diagram also passes its two-cycle replay
+with the updated receiver. A first buffered-fetch attempt ended before its
+asynchronous hash completed. The executed raw-fetch control awaits that
+promise explicitly.
+
+The growth occurs in Qt even when the bundle is consumed as a raw stream and
+no viewer controller or molecule is created. In the retrieval and repeated
+import runs, the renderer shows the largest `RssAnon` increase. The first
+series uses whole-unit totals. The follow-up sampler recognizes the packed
+Qt WebEngine process arguments and separates the renderer, zygotes, Qt host
+and other task-owned processes. Process RSS may count shared pages more than
+once. The precise allocator and connected-display behaviour remain open.
+[Startup and retrieval receipt](evidence/viewer_startup_memory_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

@@ -373,6 +373,15 @@ mapped participant selection, with 65.11 MiB of growth. The comparison keeps
 the accepted Sabueso bundle pinned.
 [Viewer revision comparison](TESTS_AND_VALIDATION.md#published-viewer-revision-in-the-isolated-1brs-profile)
 
+The startup controls receive 144 Qt cycles with the published viewer asset.
+The unit grows across 12 opens even when an inner frame simply streams the
+module bytes before any controller exists. The streamed controls gain
+111.53–116.77 MiB, the full download with SHA-256 gains 157.04–157.41 MiB, and
+the empty controller gains 63.52–66.31 MiB. The measured retrieval deltas
+concentrate in renderer anonymous RSS. The underlying allocation and
+connected-display receiving remain P5.2 work.
+[Viewer startup and asset retrieval](TESTS_AND_VALIDATION.md#viewer-startup-and-asset-retrieval-in-qt)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.
