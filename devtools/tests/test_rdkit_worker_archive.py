@@ -53,10 +53,27 @@ def test_relocated_worker_is_reproducible_and_receives_exact_native_bts(tmp_path
     assert (len(prepared["atoms"]), len(prepared["bonds"])) == (17, 18)
     assert prepared["original"] == payload["original"] and prepared["context"] == payload["context"]
 
+    oversized_integer = (
+        b'{"schemaVersion":' + b"9" * (sys.int_info.default_max_str_digits + 1) + b"}"
+    )
     for invocation, received, code in (
         (worker_command, b"{", "MSS-RDKIT-ARGUMENT"),
+        (worker_command, oversized_integer, "MSS-RDKIT-ARGUMENT"),
         ([sys.executable, "-I", "-B", "-S", str(relocated), "--stdio"], body, "MSS-RDKIT-MISSING"),
     ):
         failure = subprocess.run(invocation, cwd=tmp_path, input=received, capture_output=True)
         assert failure.returncode == 2
         assert json.loads(failure.stdout) == {"status": "failed", "code": code}
+
+    invalid_request = tmp_path / "invalid.json"
+    invalid_request.write_bytes(oversized_integer)
+    output = tmp_path / "accepted.json"
+    output.write_bytes(result.stdout)
+    failure = subprocess.run(
+        [sys.executable, "-I", "-B", str(relocated), str(invalid_request), str(output)],
+        cwd=tmp_path,
+        capture_output=True,
+    )
+    assert failure.returncode == 2
+    assert json.loads(failure.stderr)["code"] == "MSS-RDKIT-ARGUMENT"
+    assert output.read_bytes() == result.stdout

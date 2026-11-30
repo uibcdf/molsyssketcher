@@ -336,6 +336,17 @@ the performance budget and physical-display checks.
 [Recovered inputs](evidence/restored_linked_1brs_20261130.zip) ·
 [Installed receipt](evidence/installed_linked_lifetime_20261130.json)
 
+The follow-up compared 72 preview cycles over four fresh installed Qt sessions.
+Both frames received `pagehide` and the viewer completed exactly one disposal
+per cycle. Calling disposal before the normal close yielded no memory
+improvement. Anonymous growth across 18 cycles was 90.56–94.01 MiB during
+normal closure and 105.86–125.09 MiB with explicit disposal. The same Card and
+source navigation with its preview closed grew 13.83 MiB. Twelve interrupted
+preview opens preserved the Card and the next fresh preview returned from its
+exact original source. These results narrow the memory investigation and keep
+budget acceptance and connected-display receiving in P5.2.
+[Teardown comparison](TESTS_AND_VALIDATION.md#viewer-teardown-in-the-installed-preview)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned
@@ -347,6 +358,12 @@ occurrence. The independent model stays live. A separate process receives the
 unavailable-companion fallback. P1.2 awaits the owner's published revision
 and supported installed configuration.
 [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json)
+
+The current worker also receives the JSON decoder's integer-limit refusal as a
+typed argument error. The fixed development archive returns exit 2, preserves
+existing file output and retains byte-identical valid BTS output compared with
+the historical archive. Forty-two selected RDKit tests pass.
+[Worker decoder result](SABUESO_HANDOFF.md#relocated-private-worker-trial)
 
 ## Extended 1BRS combined-view lifetime — 2026-11-29
 

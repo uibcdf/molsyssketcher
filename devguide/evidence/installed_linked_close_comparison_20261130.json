@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "da8caef41d0e064f7632b2380c0373f5c878219f",
+  "inputs": {
+    "recoveryZipSha256": "8d0c0f03e3cda37bd3ec33bbfc58b0fb3b17e144e273c5debf445876982de8bb",
+    "previousReviewFixtureSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42",
+    "recoveredLinkedFixtureSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "recoveredManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "admittedFilesVerified": 67,
+    "recoveredBindingSha256": "a3353eef08bad20f8124bea03754511aa0a48083346823b1829cc6242c024eb8",
+    "originalCondaSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "sketcherInstalledResourceSource": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "originalInstalledEsmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "viewerSource": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+    "viewerRuntimeSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "originalDeckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "independentPdbSha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+  },
+  "wheelSha256": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+  "host": "Linux Qt WebEngine 6.11.2 under Xvfb with the restored, verified 1BRS handoff",
+  "scope": "Complete reading in the installed Sabueso wheel with no independent 3D dock attached",
+  "receiverSha256": "4451f21c2f6dd3318f32f567bd5b445f95bd206af18af5d869c138f32d64de2d",
+  "heldConstant": [
+    "Original Deck, binding, preview files and installed ESM",
+    "Exact role selection and source assertion round trip in the four close sessions",
+    "Two warmup cycles before the first post-collection reading, followed by three six-cycle blocks"
+  ],
+  "runOrder": [
+    "observe-a",
+    "dispose-a",
+    "dispose-b",
+    "observe-b"
+  ],
+  "runs": [
+    {
+      "session": "observe-a",
+      "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeScreenshotSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+      "checks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "measurementSha256": "548a4ac39081f12d793002456df36d83ab5c5fb78448538907dce6659c5856c6",
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "anonymousBytes": 637263872,
+          "peakMemoryBytes": 982134784,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3413364
+        },
+        {
+          "cycles": 6,
+          "anonymousBytes": 708657152,
+          "peakMemoryBytes": 982134784,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3359660
+        },
+        {
+          "cycles": 12,
+          "anonymousBytes": 717803520,
+          "peakMemoryBytes": 986525696,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3433272
+        },
+        {
+          "cycles": 18,
+          "anonymousBytes": 735838208,
+          "peakMemoryBytes": 1013051392,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3483116
+        }
+      ],
+      "cycles": [
+        {
+          "openToReadyMs": 3962.0198310000014,
+          "sourceBackMs": 840.1606350000002,
+          "closeMs": 361.9437570000009,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3250.003117999997,
+          "sourceBackMs": 934.8692179999998,
+          "closeMs": 171.94681800000035,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3337.2914210000017,
+          "sourceBackMs": 820.2338779999991,
+          "closeMs": 345.14461400000073,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3318.0350650000037,
+          "sourceBackMs": 737.805597000006,
+          "closeMs": 184.16380899999785,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3121.014314,
+          "sourceBackMs": 885.8111619999981,
+          "closeMs": 332.04295500000444,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3194.3110369999995,
+          "sourceBackMs": 942.855604000004,
+          "closeMs": 184.11555099999532,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3859.821195000004,
+          "sourceBackMs": 680.7886080000026,
+          "closeMs": 203.2154889999947,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3147.222449999994,
+          "sourceBackMs": 807.1588450000054,
+          "closeMs": 331.64057600000524,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3344.978458999998,
+          "sourceBackMs": 748.9646720000019,
+          "closeMs": 192.18288200000097,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3088.582258000002,
+          "sourceBackMs": 1033.1164290000015,
+          "closeMs": 326.50024799999665,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3095.478166000001,
+          "sourceBackMs": 945.2102979999909,
+          "closeMs": 178.5943879999977,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3062.5360010000004,
+          "sourceBackMs": 808.652986000001,
+          "closeMs": 189.47395099999267,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3791.8140120000025,
+          "sourceBackMs": 759.0511019999976,
+          "closeMs": 363.2878449999989,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3094.7526579999976,
+          "sourceBackMs": 718.7358989999921,
+          "closeMs": 192.38732900000468,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3456.007713999992,
+          "sourceBackMs": 700.7905900000042,
+          "closeMs": 157.81350299999758,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3191.8353399999905,
+          "sourceBackMs": 863.7743159999955,
+          "closeMs": 328.6565660000051,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 2963.35799199999,
+          "sourceBackMs": 815.7601829999912,
+          "closeMs": 185.92030599999998,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3149.2751080000016,
+          "sourceBackMs": 982.151933000001,
+          "closeMs": 326.5973030000023,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        }
+      ]
+    },
+    {
+      "session": "dispose-a",
+      "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeScreenshotSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+      "checks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "measurementSha256": "28fae76aeacce5ee7a6ebb0333b9fe19830595b48ca5a0e4fa142eede08e52b2",
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "anonymousBytes": 612966400,
+          "peakMemoryBytes": 964255744,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3413964
+        },
+        {
+          "cycles": 6,
+          "anonymousBytes": 685858816,
+          "peakMemoryBytes": 991850496,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3353888
+        },
+        {
+          "cycles": 12,
+          "anonymousBytes": 723906560,
+          "peakMemoryBytes": 991850496,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3429944
+        },
+        {
+          "cycles": 18,
+          "anonymousBytes": 723968000,
+          "peakMemoryBytes": 1018224640,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3479508
+        }
+      ],
+      "cycles": [
+        {
+          "openToReadyMs": 4040.533019999999,
+          "sourceBackMs": 740.8179230000023,
+          "closeMs": 180.32514699999956,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3306.0068820000015,
+          "sourceBackMs": 909.2357529999972,
+          "closeMs": 129.44953800000076,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3165.0242580000013,
+          "sourceBackMs": 1033.2309080000014,
+          "closeMs": 148.4841779999988,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 2872.9026960000047,
+          "sourceBackMs": 1048.3425869999992,
+          "closeMs": 177.68784099999903,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 2984.413053999997,
+          "sourceBackMs": 808.6410469999973,
+          "closeMs": 200.54000099999394,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3186.299479000001,
+          "sourceBackMs": 805.127118999997,
+          "closeMs": 199.57215300000098,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3854.7198470000003,
+          "sourceBackMs": 767.0495290000035,
+          "closeMs": 101.99285200000304,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3207.830102,
+          "sourceBackMs": 809.7963009999949,
+          "closeMs": 144.7307359999977,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3335.7466449999993,
+          "sourceBackMs": 788.7911030000032,
+          "closeMs": 142.38133400000515,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3458.583077000003,
+          "sourceBackMs": 753.1146750000044,
+          "closeMs": 124.35919000000285,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3374.4247380000015,
+          "sourceBackMs": 803.1435599999968,
+          "closeMs": 131.54098099999828,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3126.7022460000007,
+          "sourceBackMs": 818.3354760000075,
+          "closeMs": 98.47066399999312,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3719.3341470000014,
+          "sourceBackMs": 841.0125140000018,
+          "closeMs": 149.05028200001107,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3578.7620689999894,
+          "sourceBackMs": 680.5533599999908,
+          "closeMs": 192.1361220000108,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3322.1124699999928,
+          "sourceBackMs": 796.3025199999975,
+          "closeMs": 199.15888299999642,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3168.196512999988,
+          "sourceBackMs": 901.6219180000044,
+          "closeMs": 196.30057900000247,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3280.0201589999924,
+          "sourceBackMs": 985.70169300001,
+          "closeMs": 128.61537900000985,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3316.8843160000106,
+          "sourceBackMs": 862.3133210000087,
+          "closeMs": 183.10869300000195,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        }
+      ]
+    },
+    {
+      "session": "dispose-b",
+      "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeScreenshotSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+      "checks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "measurementSha256": "43484f464aa71e1d15fdf36fc167bfd5da41fe5f25fc0587cc0029459113d56f",
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "anonymousBytes": 607645696,
+          "peakMemoryBytes": 972148736,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3413020
+        },
+        {
+          "cycles": 6,
+          "anonymousBytes": 673230848,
+          "peakMemoryBytes": 972148736,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3355008
+        },
+        {
+          "cycles": 12,
+          "anonymousBytes": 722370560,
+          "peakMemoryBytes": 983314432,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3429452
+        },
+        {
+          "cycles": 18,
+          "anonymousBytes": 738816000,
+          "peakMemoryBytes": 987684864,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3480440
+        }
+      ],
+      "cycles": [
+        {
+          "openToReadyMs": 3989.521074,
+          "sourceBackMs": 774.377067999998,
+          "closeMs": 181.36009000000195,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3317.662066000001,
+          "sourceBackMs": 802.9393070000006,
+          "closeMs": 187.60088800000085,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3215.8028080000004,
+          "sourceBackMs": 1029.6287730000004,
+          "closeMs": 194.62941400000273,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 2940.420680000003,
+          "sourceBackMs": 804.6892579999985,
+          "closeMs": 191.35664600000018,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3210.669781000004,
+          "sourceBackMs": 880.6673900000023,
+          "closeMs": 151.9671640000015,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3204.808312000001,
+          "sourceBackMs": 959.6033279999974,
+          "closeMs": 205.41453999999794,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3819.5068509999983,
+          "sourceBackMs": 773.892061999999,
+          "closeMs": 193.99939299999824,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3122.4756949999937,
+          "sourceBackMs": 836.3085320000027,
+          "closeMs": 181.1353220000019,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3411.981455999994,
+          "sourceBackMs": 816.8637279999966,
+          "closeMs": 84.25822200000403,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3203.1821460000065,
+          "sourceBackMs": 791.4618400000036,
+          "closeMs": 114.30682199999865,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3197.3993069999997,
+          "sourceBackMs": 804.5637549999956,
+          "closeMs": 147.42411999999604,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3188.916817999998,
+          "sourceBackMs": 777.7727169999998,
+          "closeMs": 200.22800700001244,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3922.1692810000095,
+          "sourceBackMs": 701.40357699999,
+          "closeMs": 176.94456999999238,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3235.7669440000027,
+          "sourceBackMs": 813.4392059999955,
+          "closeMs": 113.25568099999509,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3337.2950060000003,
+          "sourceBackMs": 771.8149700000067,
+          "closeMs": 127.27392099999997,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3155.518578999996,
+          "sourceBackMs": 757.749146999995,
+          "closeMs": 193.79880800000683,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3157.959235000002,
+          "sourceBackMs": 737.896166999999,
+          "closeMs": 187.5113249999995,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3249.4480150000018,
+          "sourceBackMs": 754.9788709999993,
+          "closeMs": 207.191611000002,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        }
+      ]
+    },
+    {
+      "session": "observe-b",
+      "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeScreenshotSha256": "feb3269efc32526a72e8cd465dc56e6fa6675e777ddc041a11c91e6238e3a8fb",
+      "checks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "measurementSha256": "cf2f2cf0f0ddf031d05c9e72ea82db8eaed6b6e0f0dfdf0b76bc152abd744c91",
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "samples": [
+        {
+          "cycles": 0,
+          "anonymousBytes": 618168320,
+          "peakMemoryBytes": 965017600,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3413364
+        },
+        {
+          "cycles": 6,
+          "anonymousBytes": 691277824,
+          "peakMemoryBytes": 965017600,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3360960
+        },
+        {
+          "cycles": 12,
+          "anonymousBytes": 721903616,
+          "peakMemoryBytes": 977928192,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3432664
+        },
+        {
+          "cycles": 18,
+          "anonymousBytes": 713129984,
+          "peakMemoryBytes": 1003053056,
+          "documents": 1,
+          "nodes": 327,
+          "listeners": 582,
+          "heapUsedBytes": 3483772
+        }
+      ],
+      "cycles": [
+        {
+          "openToReadyMs": 3899.8120199999994,
+          "sourceBackMs": 768.0942030000006,
+          "closeMs": 335.25168699999995,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3254.790355000001,
+          "sourceBackMs": 846.080323000002,
+          "closeMs": 446.22614599999724,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3299.977954000002,
+          "sourceBackMs": 776.5851440000006,
+          "closeMs": 179.70404899999994,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3088.690438999998,
+          "sourceBackMs": 869.2561730000016,
+          "closeMs": 379.0354179999995,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3057.910370999998,
+          "sourceBackMs": 1005.9265830000004,
+          "closeMs": 341.09866099999635,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3160.080550999999,
+          "sourceBackMs": 785.4259129999991,
+          "closeMs": 156.76177299999836,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3806.801569000003,
+          "sourceBackMs": 818.8559329999989,
+          "closeMs": 169.44516300000396,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3174.3684319999957,
+          "sourceBackMs": 811.1744479999979,
+          "closeMs": 153.8045420000053,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3119.9248860000007,
+          "sourceBackMs": 843.7315039999958,
+          "closeMs": 157.20500199999515,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3267.7864719999925,
+          "sourceBackMs": 803.4190610000078,
+          "closeMs": 160.89249900000868,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3146.913545000003,
+          "sourceBackMs": 833.5287010000029,
+          "closeMs": 340.38830900000175,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3023.996266000002,
+          "sourceBackMs": 781.5340530000103,
+          "closeMs": 182.44322000000102,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3701.681733999998,
+          "sourceBackMs": 762.2615409999999,
+          "closeMs": 158.13406899999245,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3272.288375999997,
+          "sourceBackMs": 732.2015189999947,
+          "closeMs": 179.84723500000837,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3108.3765459999995,
+          "sourceBackMs": 776.47323399999,
+          "closeMs": 158.39879599999404,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3130.340299999996,
+          "sourceBackMs": 800.5394159999996,
+          "closeMs": 331.1486150000128,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3109.4149330000073,
+          "sourceBackMs": 721.3362400000042,
+          "closeMs": 208.5593380000064,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        },
+        {
+          "openToReadyMs": 3274.642510999998,
+          "sourceBackMs": 784.5814589999936,
+          "closeMs": 153.85046299999522,
+          "teardown": {
+            "previewPagehide": 1,
+            "viewerPagehide": 1,
+            "viewerDisposeCalls": 1,
+            "viewerDisposeCompleted": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sourceOnly": {
+    "receiptSha256": "a26a60a763024f233613f8fb67f514159cb83e4a39771bf3dd168d8df8fe31a8",
+    "nativeScreenshotSha256": "c727d8087ec09149fa1e027948df39db6c00565ee604e07826eca8fdd42fe10f",
+    "checks": {
+      "exact_source_return_with_preview_left_closed": true,
+      "actual_native_capture": true,
+      "input_unchanged": true,
+      "no_script_errors": true
+    },
+    "receiverSha256": "886cad008aea986f6dcb42df5cd64fed025ae2ffea6e5e0d3e0c460990ebed86",
+    "measurementSha256": "11ae70edc7de86b7ea3b4d9c076e435b251198291bc9170a8bc6d3ade3fd7041",
+    "waitPerCycleMs": 3200,
+    "unitLimits": {
+      "cpuMax": "200000 100000",
+      "memoryHigh": "2147483648",
+      "memoryMax": "3221225472",
+      "pidsMax": "96"
+    },
+    "samples": [
+      {
+        "cycles": 0,
+        "anonymousBytes": 347860992,
+        "peakMemoryBytes": 401559552,
+        "documents": 1,
+        "nodes": 327,
+        "listeners": 582,
+        "heapUsedBytes": 3119044
+      },
+      {
+        "cycles": 6,
+        "anonymousBytes": 355762176,
+        "peakMemoryBytes": 432865280,
+        "documents": 1,
+        "nodes": 327,
+        "listeners": 582,
+        "heapUsedBytes": 3236876
+      },
+      {
+        "cycles": 12,
+        "anonymousBytes": 358957056,
+        "peakMemoryBytes": 435990528,
+        "documents": 1,
+        "nodes": 327,
+        "listeners": 582,
+        "heapUsedBytes": 3282528
+      },
+      {
+        "cycles": 18,
+        "anonymousBytes": 362360832,
+        "peakMemoryBytes": 437542912,
+        "documents": 1,
+        "nodes": 327,
+        "listeners": 582,
+        "heapUsedBytes": 3356600
+      }
+    ],
+    "sourceBackMs": [
+      379.2691530000011,
+      374.34044300000096,
+      393.91356599999926,
+      359.92621599999984,
+      385.2190730000002,
+      381.42000699999335,
+      407.02009499999986,
+      375.485391000002,
+      375.59793199999694,
+      413.79036499999347,
+      382.81798799999524,
+      355.80191200000263,
+      388.1539619999967,
+      373.92171199999575,
+      347.6234140000015,
+      348.5651760000037,
+      379.91400299999805,
+      373.7929429999931
+    ]
+  },
+  "earlyClose": {
+    "receiptSha256": "cf91fabdfb8e6e379997df1563dfa0c613c3ef3d065cb11e9dd3faa5898c5ea5",
+    "nativeScreenshotSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+    "checks": {
+      "close_during_preview_initialization_preserves_the_original_card": true,
+      "preview_reopens_fresh_and_keeps_exact_source_after_interrupted_opens": true,
+      "actual_native_capture": true,
+      "input_unchanged": true,
+      "no_script_errors": true
+    },
+    "receiverSha256": "c476e8b6e6661b197a50b3749fc1b9e35c540fde3c3352d78c1868fe5cbfb5f4",
+    "measurementSha256": "aadb9e556399430306bcc1bc76516f70e069ddceac322b300b5a45035f959b38",
+    "cycles": [
+      {
+        "cycle": 0,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 1,
+        "viewerStarted": true,
+        "notReady": true
+      },
+      {
+        "cycle": 2,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 3,
+        "viewerStarted": true,
+        "notReady": true
+      },
+      {
+        "cycle": 4,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 5,
+        "viewerStarted": true,
+        "notReady": true
+      },
+      {
+        "cycle": 6,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 7,
+        "viewerStarted": true,
+        "notReady": true
+      },
+      {
+        "cycle": 8,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 9,
+        "viewerStarted": true,
+        "notReady": true
+      },
+      {
+        "cycle": 10,
+        "viewerStarted": false,
+        "notReady": true
+      },
+      {
+        "cycle": 11,
+        "viewerStarted": true,
+        "notReady": true
+      }
+    ]
+  },
+  "limits": "Four close sessions ran serially on CPUs 2\u20133. The early-close and source-only controls used separate CPUs 4\u20135. Results retain whole-unit anonymous memory, with no causal attribution to a specific allocator or memory leak."
+}

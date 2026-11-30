@@ -9,6 +9,14 @@ import {
 const frame = ".linked-drawing > iframe";
 const reading = '[data-reading-pane="primary"]';
 const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT);
+const closeMode = process.env.MOLSYSSKETCHER_LINKED_CLOSE ?? "normal";
+const measuredCycles = Number(process.env.MOLSYSSKETCHER_LINKED_CYCLES ?? 24);
+assert.ok(["normal", "observe", "dispose"].includes(closeMode));
+assert.ok(
+  Number.isInteger(measuredCycles) &&
+    measuredCycles > 0 &&
+    measuredCycles <= 96,
+);
 
 // This selector plugs into the pinned Sabueso Deck runner. That runner owns the
 // actual Qt application, local transport, native capture and process cleanup.
@@ -45,7 +53,6 @@ export async function receiveLinkedSketcher(
   assert.ok(entry, "The original Deck needs the linked 1BRS entry");
   const row = `${reading} [data-item-ref="${entry.ref}"] [data-reading-control="open"]`;
   const timings = [];
-  const measuredCycles = 24;
   const measurement = await measureRendererLifetime({
     send: (method) => page.send(method),
     measuredCycles,
@@ -137,6 +144,43 @@ export async function receiveLinkedSketcher(
         const sourceBackMs = performance.now() - sourceStarted;
 
         const closing = performance.now();
+        if (closeMode !== "normal") {
+          await page.evaluate(
+            ({ frame, closeMode }) => {
+              const preview = document.querySelector(frame).contentWindow;
+              const linked = preview.linkedExample;
+              const events = {
+                previewPagehide: 0,
+                viewerPagehide: 0,
+                viewerDisposeCalls: 0,
+                viewerDisposeCompleted: 0,
+              };
+              // Record scalars in the app so the probe keeps no reference to a
+              // retired frame after reading the counters.
+              window.receivedLinkedClose = events;
+              preview.addEventListener(
+                "pagehide",
+                () => ++events.previewPagehide,
+                { once: true },
+              );
+              preview.document
+                .querySelector("#structure")
+                .contentWindow.addEventListener(
+                  "pagehide",
+                  () => ++events.viewerPagehide,
+                  { once: true },
+                );
+              const dispose = linked.viewer.dispose;
+              linked.viewer.dispose = function () {
+                ++events.viewerDisposeCalls;
+                dispose.call(this);
+                ++events.viewerDisposeCompleted;
+              };
+              if (closeMode === "dispose") linked.dispose();
+            },
+            { frame, closeMode },
+          );
+        }
         await button("Close interaction preview");
         await page.waitForFunction(
           (frame) => !document.querySelector(frame),
@@ -156,7 +200,15 @@ export async function receiveLinkedSketcher(
         const restored = await navigate(() => button("Return to Deck"));
         assert.equal(restored.view_ref, deck.view_ref);
         assert.ok(!restored.linked_drawing);
-        timings.push({ openToReadyMs, sourceBackMs, closeMs });
+        const teardown =
+          closeMode === "normal"
+            ? undefined
+            : await page.evaluate(() => window.receivedLinkedClose);
+        if (closeMode === "dispose") {
+          assert.equal(teardown.viewerDisposeCalls, 1);
+          assert.equal(teardown.viewerDisposeCompleted, 1);
+        }
+        timings.push({ openToReadyMs, sourceBackMs, closeMs, teardown });
       }
     },
   });
@@ -169,6 +221,7 @@ export async function receiveLinkedSketcher(
       {
         schemaVersion: 1,
         mode: scoped ? "prepared" : "complete",
+        ...(closeMode !== "normal" && { closeMode }),
         independentModel: Boolean(model),
         measuredCycles,
         ...measurement,

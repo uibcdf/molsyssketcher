@@ -122,6 +122,17 @@ configuration.
 [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+Current development workers report JSON decoding failure as
+`MSS-RDKIT-ARGUMENT` through both entry points. A 4,301-digit schema integer
+in a request below the byte limit exposed an uncaught decoder `ValueError`.
+The rebuilt archive returns exit 2 and the typed failure. Its exact BTS
+response matches the earlier archive byte for byte
+(`a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260`).
+The file control preserves a pre-existing accepted result. The 42 selected
+RDKit tests pass through pytest-receptor. The historical Sabueso acceptance
+uses the original archive digest listed above.
+[Worker archive regression](../devtools/tests/test_rdkit_worker_archive.py)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

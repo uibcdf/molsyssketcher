@@ -1197,6 +1197,43 @@ acceptance and connected-display receiving remain pending.
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
 [Camera replay #373](https://git.uibcdf.org/MolI/molsysviewer/issues/373)
 
+#### Viewer teardown in the installed preview
+
+Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed
+preview and its nested viewer and to record the viewer controller's completed
+`dispose()` call. The `dispose` mode also calls the linked page's public
+`dispose()` before pressing Sabueso's ordinary close button. The probe retains
+only the counters in the application context. Each session had two warm-ups
+and 18 measured cycles in complete reading without an independent dock. Four
+fresh processes ran in normal, explicit, explicit and normal order, with the
+same admitted bytes and the same role and source-return checks.
+
+The separate source-only control opens the same 1BRS Card and preserved source
+without starting the preview. A 3.2 s pause per cycle supplies a similar waiting
+interval. An early-close control closes the actual preview 12 times before
+readiness, including six trials that wait for nested viewer initialization.
+It checks that the exact Card remains current and that a subsequent fresh
+preview opens and returns from its original source.
+
+Both frames received one `pagehide` and the viewer completed one `dispose()`
+in every measured cycle in both modes. All post-collection readings kept one
+document, 327 nodes and 582 listeners.
+
+| Session | Anonymous memory change across 18 cycles | Change across the final 12 |
+| --- | ---: | ---: |
+| Normal close, first | +94.01 MiB | +25.92 MiB |
+| Explicit disposal, first | +105.86 MiB | +36.34 MiB |
+| Explicit disposal, second | +125.09 MiB | +62.55 MiB |
+| Normal close, second | +90.56 MiB | +20.84 MiB |
+| Source-only control | +13.83 MiB | +6.29 MiB |
+
+Explicit disposal completed before Sabueso removed the preview and yielded no
+improvement in anonymous memory in these sessions. The smaller source-only
+change narrows the investigation to work associated with the preview. The
+measurement covers the whole software-rendered Qt unit. The allocation source
+remains open. The installed early-close and later reopen checks both passed.
+[Executed comparison](evidence/installed_linked_close_comparison_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

@@ -29,14 +29,17 @@ def main():
                 raw = stream.read(1_000_001)
         if len(raw) > 1_000_000:
             raise ArgumentError(reason="request-file byte limit exceeded")
-        request = json.loads(raw)
+        try:
+            request = json.loads(raw)
+        except (ValueError, RecursionError) as error:
+            raise ArgumentError(reason="malformed request JSON") from error
         if options.stdio or (
             isinstance(request, dict) and request.get("kind") == "molecular-preparation-request"
         ):
             result = prepare_source(request)
         else:
             result = prepare_smiles(request)
-    except (AdapterError, json.JSONDecodeError, UnicodeDecodeError, RecursionError) as error:
+    except (AdapterError, RecursionError) as error:
         if options.stdio:
             print(
                 json.dumps(
