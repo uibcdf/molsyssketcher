@@ -1100,9 +1100,9 @@ async function receive({ page, check, output, receipt }, send) {
       }),
     );
     let missing;
+    const directory = join(output, "missing-mass");
+    mkdirSync(directory, { mode: 0o700 });
     if (nativeDownloads) {
-      const directory = join(output, "missing-mass");
-      mkdirSync(directory, { mode: 0o700 });
       missing = await receiveNativeDownload(
         page,
         send,
@@ -1132,6 +1132,69 @@ async function receive({ page, check, output, receipt }, send) {
             workspace.views.molecular.state.accepted.scene.atoms.length
         );
       }, missing),
+    );
+    check(
+      "historical_inspector_keeps_all_three_counts_after_workspace_reopen",
+      await page.evaluate(() =>
+        document
+          .querySelector("[data-workspace-panel=interaction] fieldset")
+          .textContent.includes(
+            "2 visible of 2 retained observations · 16 in the original query.",
+          ),
+      ),
+    );
+    let figure;
+    if (nativeDownloads) {
+      figure = await receiveNativeDownload(
+        page,
+        send,
+        click,
+        directory,
+        exportControls[1],
+      );
+    } else {
+      await click("#molecular-svg");
+      figure = await page.evaluate(() => workspaceDownloads.at(-1).text);
+      writeFileSync(join(directory, "molecular.svg"), figure);
+    }
+    check(
+      "missing_mass_figure_labels_all_values_unavailable_and_keeps_the_exact_layer",
+      await page.evaluate((text) => {
+        const { samples } = workspaceExample;
+        const expected = samples["missing-mass"].molecular.atomLayer;
+        const svg = new DOMParser().parseFromString(text, "image/svg+xml");
+        const metadata = JSON.parse(svg.querySelector("metadata").textContent);
+        const legend = svg.querySelector('[data-layer="figure-legend"]');
+        const marks = [...svg.querySelectorAll("[data-layer-display-id]")];
+        const dashed = '[fill="none"][stroke-dasharray="2 3"]';
+        return (
+          legend.textContent.includes(
+            `${expected.label} (${expected.quantity.unit})`,
+          ) &&
+          legend.textContent.includes(
+            "No values available for the depicted atoms",
+          ) &&
+          legend.querySelectorAll("circle").length === 1 &&
+          legend.querySelector(`circle${dashed}`) !== null &&
+          svg
+            .querySelector("desc")
+            .textContent.includes(
+              "No values available for the depicted atoms",
+            ) &&
+          marks.every((mark) =>
+            mark.matches(`[data-status="missing"]${dashed}`),
+          ) &&
+          marks
+            .map((mark) => mark.getAttribute("data-layer-display-id"))
+            .sort()
+            .join() ===
+            expected.atoms
+              .map(({ displayId }) => displayId)
+              .sort()
+              .join() &&
+          JSON.stringify(metadata.atomLayer) === JSON.stringify(expected)
+        );
+      }, figure),
     );
   }
 

@@ -120,15 +120,19 @@ export function renderMolecularFigure(
   for (const cut of scene.covalentContinuations?.declaration.cuts ?? [])
     detail(describeCovalentContinuation(cut), 13);
   if (layer) {
-    const range = layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
+    const hasValues = layer.quantity.record !== null;
+    const range =
+      hasValues && layer.scale ? ` · ${layer.scale.domain.join(" to ")}` : "";
     y += 27;
     line(`${layer.label} (${layer.quantity.unit})${range}`);
-    for (const entry of layer.legend) {
-      y += 21;
-      legend.append(
-        create("circle", { cx: 30, cy: y - 4, r: 5, fill: entry.color }),
-      );
-      line(entry.label, 43, 13);
+    if (hasValues) {
+      for (const entry of layer.legend) {
+        y += 21;
+        legend.append(
+          create("circle", { cx: 30, cy: y - 4, r: 5, fill: entry.color }),
+        );
+        line(entry.label, 43, 13);
+      }
     }
     if (layer.atoms.some((row) => row.status === "missing")) {
       y += 21;
@@ -142,7 +146,13 @@ export function renderMolecularFigure(
           "stroke-dasharray": "2 3",
         }),
       );
-      line("Value unavailable", 43, 13);
+      line(
+        hasValues
+          ? "Value unavailable"
+          : "No values available for the depicted atoms",
+        43,
+        13,
+      );
     }
   }
   const pageHeight = y + 24;
