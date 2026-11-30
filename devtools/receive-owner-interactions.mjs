@@ -6,7 +6,7 @@ import {
 } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
-async function receive({ page, check, output }, send) {
+async function receive({ page, check, output, receipt }, send) {
   await page.waitForFunction(
     () => !!window.investigationExample?.ownerReferences,
   );
@@ -474,6 +474,79 @@ async function receive({ page, check, output }, send) {
       );
     }),
   );
+  const refusal = await page.evaluate(async () => {
+    const { view, pages } = investigationExample.ownerReferences;
+    const selector = document.querySelector("#owner-page");
+    const drawing = document.querySelector("#owner-drawing > svg");
+    const measurements = document.querySelector("#owner-measurements");
+    const boundaries = document.querySelector("#owner-boundaries");
+    const button = boundaries.querySelector("button");
+    button.click();
+    await Promise.resolve();
+    const { accepted, selection } = view.state;
+    const boundaryText = boundaries.textContent;
+    const measurementText = measurements.textContent;
+    const hostFetch = window.fetch;
+    const candidate = pages.get("1iep-cation-pi").page.native.page;
+    let hostRefusal;
+    window.fetch = async (url, options) => {
+      if (!new URL(url, location.href).pathname.endsWith("/verify-quantities"))
+        return hostFetch(url, options);
+      const request = JSON.parse(options.body);
+      if (request.page.method !== candidate.method)
+        return hostFetch(url, options);
+      const records = JSON.parse(request.quantityRecordsText);
+      records.distance.digest = records.distance.digest.replace(
+        /.$/u,
+        (last) => (last === "0" ? "1" : "0"),
+      );
+      request.quantityRecordsText = JSON.stringify(records);
+      const response = await hostFetch(url, {
+        ...options,
+        body: JSON.stringify(request),
+      });
+      hostRefusal = {
+        httpStatus: response.status,
+        ...(await response.clone().json()),
+      };
+      return response;
+    };
+    try {
+      selector.value = "1iep-cation-pi";
+      await selector.onchange();
+      return {
+        hostRefusal,
+        chosenPage: selector.value,
+        enabled: !selector.disabled,
+        status: document.querySelector("#owner-status").textContent,
+        sameView:
+          view.state.accepted === accepted &&
+          view.state.selection === selection &&
+          selection?.kind === "molecular" &&
+          document.querySelector("#owner-drawing > svg") === drawing,
+        sameSourceDetails:
+          !measurements.hidden &&
+          measurements.textContent === measurementText &&
+          measurementText.includes("distance 0.24972514891376116 nm") &&
+          button.isConnected &&
+          boundaries.textContent === boundaryText &&
+          boundaries.children.length === 4,
+      };
+    } finally {
+      window.fetch = hostFetch;
+    }
+  });
+  receipt.refusedOwnerPage = refusal;
+  check(
+    "a_refused_owner_page_keeps_the_exact_accepted_choice_and_source_details",
+    refusal.hostRefusal?.httpStatus === 422 &&
+      refusal.hostRefusal.code === "quantity-verification-failed" &&
+      refusal.chosenPage === "1brs-ionic" &&
+      refusal.enabled &&
+      refusal.status.includes("Still showing 1BRS ionic contact.") &&
+      refusal.sameView &&
+      refusal.sameSourceDetails,
+  );
   await page.evaluate(() => {
     const selector = document.querySelector("#owner-page");
     selector.value = "1iep-cation-pi";
@@ -484,14 +557,19 @@ async function receive({ page, check, output }, send) {
   );
   check(
     "switching_to_an_unmapped_case_retires_ionic_map_and_boundary_details",
-    await page.evaluate(
-      () =>
+    await page.evaluate(() => {
+      const { view, pages } = investigationExample.ownerReferences;
+      return (
+        view.state.accepted.document.id === pages.get("1iep-cation-pi").id &&
+        view.state.accepted.pageVerifiedByHost === true &&
+        document.querySelector("#owner-page").value === "1iep-cation-pi" &&
         document.querySelector("#owner-inspector").hidden &&
         document.querySelector("#owner-boundary-context").hidden &&
         document.querySelector("#owner-measurements").hidden &&
         document.querySelector("#owner-measurements").textContent === "" &&
-        document.querySelector("#owner-boundaries").childElementCount === 0,
-    ),
+        document.querySelector("#owner-boundaries").childElementCount === 0
+      );
+    }),
   );
   const summary = await page.evaluate(
     () => investigationExample.input.references["temporal-presence"].summary,

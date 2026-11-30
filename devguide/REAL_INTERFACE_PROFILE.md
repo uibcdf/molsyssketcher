@@ -93,6 +93,22 @@ the extracted site selects the same four boundaries in Chromium. Independent
 scientific review remains open.
 [Executed receipt](evidence/1brs_ionic_keyboard_20261130.json)
 
+### Keeping the accepted page after verification refusal
+
+The reference gallery restores the accepted page in its selector when the
+Python host refuses a new page. The status names the page still displayed.
+This keeps the source label consistent with the drawing, selected atom,
+measurements and four peptide boundaries.
+
+Both development hosts open the exact 1BRS ionic case, select a deposited
+boundary atom and try to open 1IEP with its distance seal altered only in the
+verification request. The real PyUnitWizard route returns HTTP 422 with
+`quantity-verification-failed`. The earlier Chromium receiver keeps 1BRS in
+the drawing while the selector shows 1IEP. The current receivers restore the
+1BRS choice, preserve the exact accepted view and then open the unchanged 1IEP
+case successfully. The accepted transition clears the ionic detail.
+[Verification refusal receipt](evidence/owner_page_refusal_20261130.json)
+
 ## Deposited 1BRS open-fragment receiving
 
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)

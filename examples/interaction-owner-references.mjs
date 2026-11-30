@@ -65,16 +65,22 @@ export async function mountOwnerReferences(container, references, verifyPage) {
     }
     boundaryContext.hidden = boundaries.childElementCount === 0;
   });
+  let acceptedKey = null;
   async function open(key) {
     const candidate = pages.get(key);
-    if (!candidate) return;
+    if (!candidate || selector.disabled) return;
     selector.disabled = true;
     try {
       const result = await view.replace(candidate);
       if (result.status !== "accepted") {
         status.textContent = "Native page refused.";
+        if (acceptedKey !== null) {
+          selector.value = acceptedKey;
+          status.textContent += ` Still showing ${selector.selectedOptions[0].textContent}.`;
+        }
         return;
       }
+      acceptedKey = selector.value = key;
       const details = view.inspect();
       inspector.hidden = !details.covalentSourceMap;
       const values =

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/52",
+  "sourceBase": "ab1d7be88e44f5292be43d6bf096854ee7932c3b",
+  "sourceSha256": {
+    "examples/interaction-owner-references.mjs": "71405627a2071e5b5824d95b5982fae0e7cab99eda688b2c5d906df1af6c4a7e",
+    "devtools/receive-owner-interactions.mjs": "24c56708a6dde6c3e010f56bab81d723dd13b1fe69ea5a9fb9a5876672ca9724"
+  },
+  "pyunitwizardRevision": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+  "pyunitwizardRecordSourceSha256": "d9206185f08f0897ca377c6ba69bdd4dbdca8d62d686637009a1a1a6372cfc61",
+  "manifests": {
+    "baseline": "754bb3de7800fa3818885758d724d3df8ade26485f3b60ae6bf6a023e117c79a",
+    "fixed": "3c86a05ff661057c0f6c2002b4eba21433f6326b35bfe1b6ba083d6adf3672db"
+  },
+  "verifiedFilesPerSite": 93,
+  "stagedInputsSha256": "3a1c79b00e87a5a1bf11c321b5d76c6c18ca29d01dc075e9f5e9d312279e3027",
+  "changedStagedFiles": [
+    "owner-references.mjs"
+  ],
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "wallSeconds": 50,
+    "concurrency": 1
+  },
+  "runs": {
+    "chromium-baseline": {
+      "runtime": "158.0.8127.36",
+      "exitCode": 1,
+      "receiptSha256": "7052e4647e41566779f92368a2960ea8f760e4ce45e9713616c83ebf48674fff",
+      "checksPassed": 21,
+      "refusedOwnerPage": {
+        "hostRefusal": {
+          "httpStatus": 422,
+          "status": "failed",
+          "code": "quantity-verification-failed"
+        },
+        "chosenPage": "1iep-cation-pi",
+        "enabled": true,
+        "status": "Native page refused.",
+        "sameView": true,
+        "sameSourceDetails": true
+      },
+      "elapsedSeconds": 19.555,
+      "peakMemoryMiB": 444.6
+    },
+    "chromium-fixed": {
+      "runtime": "158.0.8127.36",
+      "exitCode": 0,
+      "receiptSha256": "468cedd880e00180d3162393e8e82e9e7350ee3ff9383b579fac01b426172857",
+      "checksPassed": 23,
+      "refusedOwnerPage": {
+        "hostRefusal": {
+          "httpStatus": 422,
+          "status": "failed",
+          "code": "quantity-verification-failed"
+        },
+        "chosenPage": "1brs-ionic",
+        "enabled": true,
+        "status": "Native page refused. Still showing 1BRS ionic contact.",
+        "sameView": true,
+        "sameSourceDetails": true
+      },
+      "elapsedSeconds": 21.088,
+      "peakMemoryMiB": 450.0,
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "exportedReferencesSha256": "337811aacf2ffc6085b2d65c3bb5ffece4a352135044b9d24c21f87fca239eec",
+      "verifiedSnapshotsAndCompleteFigures": 5,
+      "unchanged1iepAdmittedAfterRefusal": true
+    },
+    "qt-fixed": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "exitCode": 0,
+      "receiptSha256": "591de84248504c6acb210ff6cc9842c62bd61917e3e31b976d69525ff71b30ba",
+      "checksPassed": 29,
+      "refusedOwnerPage": {
+        "hostRefusal": {
+          "httpStatus": 422,
+          "status": "failed",
+          "code": "quantity-verification-failed"
+        },
+        "chosenPage": "1brs-ionic",
+        "enabled": true,
+        "status": "Native page refused. Still showing 1BRS ionic contact.",
+        "sameView": true,
+        "sameSourceDetails": true
+      },
+      "elapsedSeconds": 21.787,
+      "peakMemoryMiB": 487.3,
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "exportedReferencesSha256": "7092fa554a34ad760992125ac847d6f0227f1159a9ec7b8dd2b95430c3f16c03",
+      "verifiedSnapshotsAndCompleteFigures": 5,
+      "unchanged1iepAdmittedAfterRefusal": true
+    }
+  },
+  "scope": "Exact received 1BRS and 1IEP gallery pages with the real host verifier. Only the verification request for the intentionally refused candidate has an altered seal. Independent scientific and physical-display reviews remain open."
+}

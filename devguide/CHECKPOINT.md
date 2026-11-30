@@ -30,6 +30,12 @@ are complete for the admitted host verification and temporal profiles.
 [Mapped 1BRS profile](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) ·
 [Reference receiving](INTERACTION_INVESTIGATION_PROFILE.md#three-owner-reference-analyses)
 
+The native reference gallery keeps the accepted 1BRS page selected when
+the Python host rejects an altered 1IEP quantity seal. Both development
+hosts keep the drawing, selected atom, native distance and four boundaries.
+Both then admit the unchanged 1IEP page and clear the 1BRS detail.
+[Verified gallery refusal](REAL_INTERFACE_PROFILE.md#keeping-the-accepted-page-after-verification-refusal)
+
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
 prepared 1BRS Card/Deck link alongside the original BTS asset. Development
