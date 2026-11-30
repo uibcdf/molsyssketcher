@@ -2129,6 +2129,30 @@ one closure per revision and host. Installed Card/Deck lifecycle, repeatable
 process-memory budgets and connected-display validation remain P5.2 work.
 [Matched collection receipt](evidence/linked_viewer_collection_20261130.json)
 
+#### Memory after a pressure request on the closed view
+
+The development receivers use the fixed `d8e4d8c` site and the same admitted
+48-atom model. Chromium and Sabueso Qt each run twice, with the host order
+reversed on the second pass. Each run sets the diagram selection through its
+API, waits for viewer atom 29, closes both frames and verifies that the
+linked objects can be collected. With the shell still open, it samples
+an extra 500 ms wait with collection, sends
+`Memory.simulatePressureNotification` at `critical` level, then samples
+again after 500 ms and 1 s. Both engines acknowledge the request.
+
+| Development host | Unit anonymous change during the extra wait | Change after the pressure request | Remaining above the empty shell |
+| --- | ---: | ---: | ---: |
+| Chromium 158, two runs | +0.11 and −0.01 MiB | −9.41 and −9.15 MiB | +126.44 and +124.28 MiB |
+| Sabueso Qt 6.11.2, two runs | <0.01 MiB in magnitude | <0.01 MiB in magnitude | +276.19 and +277.55 MiB |
+
+Chromium's GPU process anonymous RSS falls by 9.45 and 9.18 MiB. The
+renderer group and JavaScript heap stay stable through the request. Qt's
+host and renderer group measurements stay stable. Both engines retain
+the empty shell's one document and 14 nodes. Process RSS and cgroup
+anonymous memory are independent observations. Native allocator
+attribution and the supported Card/Deck budget remain open.
+[Executed receipt](evidence/linked_viewer_pressure_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

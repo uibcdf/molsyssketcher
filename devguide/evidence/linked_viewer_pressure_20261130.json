@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Two independent 1BRS open, exact mapped selection and closure runs per development host. Each run compares an extra post-collection wait with the subsequent experimental CDP pressure request.",
+  "source": {
+    "linkedScriptsRevision": "d8e4d8c2a2f3168ccb39cdc7c356330f201872be",
+    "stagedManifestSha256": "c7f5c3752179bbf72611d4692db12e5ec53b20efa11f08071dedf4381fb03ec6",
+    "stagedFilesVerified": 80,
+    "selectorSha256": "6dff7f9c358d223123526b116713687986c8d636ec3673e2cec8dcd80eb7fbae"
+  },
+  "protocol": {
+    "rendererCollection": "HeapProfiler.collectGarbage before each post-collection reading",
+    "pressureCommand": "Memory.simulatePressureNotification",
+    "level": "critical",
+    "settlementMs": 500,
+    "modelAtoms": 48,
+    "structureIndex": 0,
+    "selectedViewerAtom": 29
+  },
+  "serialLimits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 35
+  },
+  "launches": [
+    {
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "hostHead": null,
+      "receiptSha256": "4d8c1e3c904e6a13d22c127f54e4680c25dffc1ccb63a5cd8c4b0b0eb2619a80",
+      "checksPassed": 8,
+      "pressureRequestAccepted": true,
+      "elapsedSeconds": 15.867,
+      "peakTasks": 123,
+      "limitEvents": 0,
+      "phases": {
+        "emptyShell": {
+          "unitAnonymousBytes": 195592192,
+          "rendererHeapUsedBytes": 631492,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 79802368,
+            "other": 3428352,
+            "zygote": 32772096,
+            "gpu-process": 23605248,
+            "utility": 35749888,
+            "renderer": 59457536
+          }
+        },
+        "afterSecondCollection": {
+          "unitAnonymousBytes": 337928192,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81526784,
+            "other": 3428352,
+            "zygote": 32772096,
+            "gpu-process": 133181440,
+            "utility": 37187584,
+            "renderer": 89055232
+          }
+        },
+        "afterWaitWithoutPressure": {
+          "unitAnonymousBytes": 338042880,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81530880,
+            "other": 3428352,
+            "zygote": 32772096,
+            "gpu-process": 133210112,
+            "utility": 37191680,
+            "renderer": 89063424
+          }
+        },
+        "afterPressureRequest": {
+          "unitAnonymousBytes": 328175616,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81539072,
+            "other": 3428352,
+            "zygote": 32772096,
+            "gpu-process": 123301888,
+            "utility": 37191680,
+            "renderer": 89059328
+          }
+        },
+        "afterPressureSettlement": {
+          "unitAnonymousBytes": 328175616,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81539072,
+            "other": 3428352,
+            "zygote": 32772096,
+            "gpu-process": 123301888,
+            "utility": 37191680,
+            "renderer": 89063424
+          }
+        }
+      }
+    },
+    {
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "816a052bed5eb1340141dd53084e3663006b522909ec0ef8600153e5f735f6b1",
+      "checksPassed": 14,
+      "pressureRequestAccepted": true,
+      "elapsedSeconds": 18.687,
+      "peakTasks": 78,
+      "limitEvents": 0,
+      "phases": {
+        "emptyShell": {
+          "unitAnonymousBytes": 308928512,
+          "rendererHeapUsedBytes": 442884,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 87388160,
+            "xvfb": 12390400,
+            "qt-host": 182005760,
+            "zygote": 20414464,
+            "renderer": 16834560
+          }
+        },
+        "afterSecondCollection": {
+          "unitAnonymousBytes": 598519808,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91951104,
+            "xvfb": 12390400,
+            "qt-host": 408231936,
+            "zygote": 20414464,
+            "renderer": 75182080
+          }
+        },
+        "afterWaitWithoutPressure": {
+          "unitAnonymousBytes": 598519808,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91951104,
+            "xvfb": 12390400,
+            "qt-host": 408231936,
+            "zygote": 20414464,
+            "renderer": 75182080
+          }
+        },
+        "afterPressureRequest": {
+          "unitAnonymousBytes": 598519808,
+          "rendererHeapUsedBytes": 844400,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91951104,
+            "xvfb": 12390400,
+            "qt-host": 408231936,
+            "zygote": 20414464,
+            "renderer": 75182080
+          }
+        },
+        "afterPressureSettlement": {
+          "unitAnonymousBytes": 598532096,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91955200,
+            "xvfb": 12390400,
+            "qt-host": 408231936,
+            "zygote": 20414464,
+            "renderer": 75182080
+          }
+        }
+      }
+    },
+    {
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "receiptSha256": "3602813dace0b0ac65cf5dd4b818de5b32845ee1c6c69000123f7214c5d6dc28",
+      "checksPassed": 14,
+      "pressureRequestAccepted": true,
+      "elapsedSeconds": 18.271,
+      "peakTasks": 78,
+      "limitEvents": 0,
+      "phases": {
+        "emptyShell": {
+          "unitAnonymousBytes": 309706752,
+          "rendererHeapUsedBytes": 442884,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 87027712,
+            "xvfb": 12390400,
+            "qt-host": 182767616,
+            "zygote": 20402176,
+            "renderer": 16842752
+          }
+        },
+        "afterSecondCollection": {
+          "unitAnonymousBytes": 600743936,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91480064,
+            "xvfb": 12390400,
+            "qt-host": 411037696,
+            "zygote": 20402176,
+            "renderer": 75079680
+          }
+        },
+        "afterWaitWithoutPressure": {
+          "unitAnonymousBytes": 600743936,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91480064,
+            "xvfb": 12390400,
+            "qt-host": 411037696,
+            "zygote": 20402176,
+            "renderer": 75079680
+          }
+        },
+        "afterPressureRequest": {
+          "unitAnonymousBytes": 600743936,
+          "rendererHeapUsedBytes": 844400,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91484160,
+            "xvfb": 12390400,
+            "qt-host": 411037696,
+            "zygote": 20402176,
+            "renderer": 75079680
+          }
+        },
+        "afterPressureSettlement": {
+          "unitAnonymousBytes": 600743936,
+          "rendererHeapUsedBytes": 844404,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 91484160,
+            "xvfb": 12390400,
+            "qt-host": 411037696,
+            "zygote": 20402176,
+            "renderer": 75079680
+          }
+        }
+      }
+    },
+    {
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "hostHead": null,
+      "receiptSha256": "6819d3129df4aac5badaa5ad567ae8feaccae79b144cccc47905815a24175447",
+      "checksPassed": 8,
+      "pressureRequestAccepted": true,
+      "elapsedSeconds": 15.698,
+      "peakTasks": 120,
+      "limitEvents": 0,
+      "phases": {
+        "emptyShell": {
+          "unitAnonymousBytes": 194269184,
+          "rendererHeapUsedBytes": 631492,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0,
+          "processGroupRssAnonymousBytes": {
+            "node": 79314944,
+            "other": 3432448,
+            "zygote": 32768000,
+            "gpu-process": 23379968,
+            "utility": 35766272,
+            "renderer": 59514880
+          }
+        },
+        "afterSecondCollection": {
+          "unitAnonymousBytes": 334192640,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81240064,
+            "other": 3432448,
+            "zygote": 32768000,
+            "gpu-process": 130371584,
+            "utility": 37203968,
+            "renderer": 88625152
+          }
+        },
+        "afterWaitWithoutPressure": {
+          "unitAnonymousBytes": 334184448,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81240064,
+            "other": 3432448,
+            "zygote": 32768000,
+            "gpu-process": 130396160,
+            "utility": 37203968,
+            "renderer": 88625152
+          }
+        },
+        "afterPressureRequest": {
+          "unitAnonymousBytes": 324587520,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81248256,
+            "other": 3432448,
+            "zygote": 32768000,
+            "gpu-process": 120766464,
+            "utility": 37203968,
+            "renderer": 88633344
+          }
+        },
+        "afterPressureSettlement": {
+          "unitAnonymousBytes": 324587520,
+          "rendererHeapUsedBytes": 1528704,
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 13,
+          "processGroupRssAnonymousBytes": {
+            "node": 81248256,
+            "other": 3432448,
+            "zygote": 32768000,
+            "gpu-process": 120766464,
+            "utility": 37203968,
+            "renderer": 88629248
+          }
+        }
+      }
+    }
+  ]
+}

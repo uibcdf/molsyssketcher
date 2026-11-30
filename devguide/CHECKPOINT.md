@@ -96,6 +96,13 @@ preview is removed. Unit anonymous memory remains above the empty-shell
 sample after both frames retire in all four executions.
 [Matched collection](TESTS_AND_VALIDATION.md#collection-after-closing-the-linked-1brs-view)
 
+After closing the same linked view, a pressure request to the test browser
+recovers 9.15–9.41 MiB of Chromium unit anonymous memory in two runs.
+The GPU process RSS falls by a similar amount. Sabueso Qt shows no
+measurable decrease in two runs. Both engines keep the empty shell's
+document and node counts. The installed Card/Deck budget remains open.
+[Pressure comparison](TESTS_AND_VALIDATION.md#memory-after-a-pressure-request-on-the-closed-view)
+
 Firefox ESR now exposes both exact inspector selection statuses through
 AT-SPI on a private Xvfb desktop with two browser TaskController workers.
 The desktop run stays within the task cap. Its speech probes still lack
