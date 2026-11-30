@@ -51,6 +51,12 @@ focus. A host blur handler can close the view or move keyboard focus.
 Chromium and Sabueso Qt receive both outcomes.
 [Blur receiving](evidence/view_blur_publication_20261130.json)
 
+The linked 1BRS example clears the parent's viewer handle and the
+structure frame's readiness promise when the example closes. The route
+receives the same installed module, model and viewer with the updated
+example scripts.
+[Controller reference receipt](evidence/linked_controller_release_20261130.json)
+
 Firefox ESR now exposes both exact inspector selection statuses through
 AT-SPI on a private Xvfb desktop with two browser TaskController workers.
 The desktop run stays within the task cap. Its speech probes still lack

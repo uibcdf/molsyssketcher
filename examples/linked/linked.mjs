@@ -28,7 +28,7 @@ let mirroring = false;
 let reversed = null;
 let reverseResult = null;
 // The iframe owns MolSysViewer's document-level styles and interaction panels.
-const frame = document.querySelector("#structure");
+let frame = document.querySelector("#structure");
 let host;
 let viewer;
 let stopTrajectory;
@@ -314,6 +314,14 @@ bindButton.onclick = () => {
 function dispose() {
   if (signal.aborted) return;
   lifetime.abort();
+  const retiredFrame = frame;
+  const viewerHost = host ?? retiredFrame.contentWindow?.structureHost;
+  const unsubscribe = stopTrajectory;
+  frame = null;
+  host = null;
+  viewer = null;
+  stopTrajectory = null;
+  binding = null;
   ownedSelection = false;
   applied = [];
   reversed = reverseResult = null;
@@ -322,10 +330,16 @@ function dispose() {
     button.disabled = true;
     button.onclick = null;
   }
-  diagram.dispose();
-  stopTrajectory?.();
-  (host ?? frame.contentWindow?.structureHost)?.dispose();
-  frame.remove();
+  try {
+    diagram.dispose();
+    unsubscribe?.();
+  } finally {
+    try {
+      viewerHost?.dispose();
+    } finally {
+      retiredFrame.remove();
+    }
+  }
 }
 window.addEventListener("pagehide", dispose, { once: true, signal });
 
@@ -339,9 +353,13 @@ try {
   signal.throwIfAborted();
   host = frame.contentWindow.structureHost;
   if (!host) throw Error("The MolSysViewer frame could not start.");
-  viewer = await host.ready;
-  signal.throwIfAborted();
-  if (!viewer) throw Error("The MolSysViewer frame retired during opening.");
+  {
+    const preparedViewer = await host.ready;
+    signal.throwIfAborted();
+    if (!preparedViewer)
+      throw Error("The MolSysViewer frame retired during opening.");
+    viewer = preparedViewer;
+  }
   lastFrame = viewer.trajectory.getTrajectoryState().currentFrame;
   host.receive = receive;
   stopTrajectory = viewer.onTrajectoryState(receiveFrame);
@@ -356,7 +374,9 @@ try {
   // Development receiving can inspect the live render and exercise explicit host bindings.
   window.linkedExample = {
     diagram,
-    viewer,
+    get viewer() {
+      return viewer;
+    },
     target,
     get applied() {
       return applied;
@@ -368,7 +388,7 @@ try {
       return reverseResult;
     },
     set binding(value) {
-      binding = value;
+      if (!signal.aborted) binding = value;
     },
     dispose,
   };

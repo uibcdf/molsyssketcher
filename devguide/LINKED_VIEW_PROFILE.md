@@ -313,6 +313,13 @@ node devtools/receive-linked-startup.mjs chromium "$site" "$work/startup-chromiu
 node devtools/receive-linked-startup.mjs qt "$site" "$work/startup-qt" "$sabueso"
 ```
 
+After teardown, the parent's development handle returns `null` for the
+viewer, and the frame clears its controller readiness promise. In the
+earlier build both references survived disposal and frame removal. The
+reload receiver checks the two references alongside single disposal and
+the absence of later viewer commands.
+[Controller reference receipt](evidence/linked_controller_release_20261130.json)
+
 This receives the linked example's lifecycle. The installed Card/Deck
 integration, physical-display timings and budget approvals remain P5.2 work.
 [Executed receipt](evidence/linked_teardown_20261130.json) ·

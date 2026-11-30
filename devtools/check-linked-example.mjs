@@ -362,6 +362,7 @@ export async function checkLinkedTeardown({ page, check, receipt }) {
     const example = window.linkedExample;
     const { viewer, diagram } = example;
     const iframe = document.querySelector("#structure");
+    const structureHost = iframe.contentWindow.structureHost;
     const operations = [];
     const handle = viewer.handleMessage.bind(viewer);
     const dispose = viewer.dispose.bind(viewer);
@@ -396,6 +397,8 @@ export async function checkLinkedTeardown({ page, check, receipt }) {
       retiredDiagram: diagram.state.lifecycle === "disposed",
       retiredFrame: !iframe.isConnected,
       retiredTarget: example.target() === null,
+      parentReleasedViewer: example.viewer === null,
+      frameReleasedReady: structureHost.ready === null,
       statusUnchanged: document.querySelector("#status").textContent === status,
       operationsAfterDispose: operations.slice(before),
     };
@@ -410,5 +413,9 @@ export async function checkLinkedTeardown({ page, check, receipt }) {
     result.operationsAfterDispose.length === 0 &&
       result.retiredTarget &&
       result.statusUnchanged,
+  );
+  check(
+    "both_frames_release_their_controller_references",
+    result.parentReleasedViewer && result.frameReleasedReady,
   );
 }

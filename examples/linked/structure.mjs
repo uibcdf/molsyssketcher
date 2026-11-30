@@ -6,8 +6,10 @@ function dispose() {
   if (retired) return;
   retired = true;
   host.receive = null;
-  viewer?.dispose();
+  host.ready = null;
+  const retiredViewer = viewer;
   viewer = null;
+  retiredViewer?.dispose();
 }
 
 const host = {

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "079c320471b113587c77f3eaf1c81d08c909a12c",
+  "scope": "Controller references held by the two linked-example scripts during closure of the 1BRS preview.",
+  "sourceSha256": {
+    "examples/linked/linked.mjs": "ad03ea4eccdd93a7e951f61aa2df24b00f55cc1647f4c398627de2f66e9eae17",
+    "examples/linked/structure.mjs": "ef427be586220f35dbba48b9843d7d1b0935d28eda3a665bce816a2b2b38dcf3",
+    "devtools/check-linked-example.mjs": "315b716b088b68003be3df24fca168de90de47b731ecb2a12259d486650c1c71"
+  },
+  "stagedInputs": {
+    "privateCondaArchiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "installedResourcesManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "linkedModelSha256": "892a1155f1549973f619af6323f78f029f561121b31e4d69fbca046a3c391765",
+    "viewerBundleSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "baselineManifestSha256": "dd4ba51af28014d734e0a90a89dc47363f62a9b946d519668a9ca1f98d302fde",
+    "fixedManifestSha256": "f38a22b9b25ef0e3bdfac60ac20da4363a9c8c4e53777114ad5d270252c985bd",
+    "changedSiteFiles": [
+      "linked.mjs",
+      "structure.mjs"
+    ]
+  },
+  "baseline": {
+    "exitCode": 1,
+    "receiptSha256": "313d21601d075944b4ac22616e58e0884e303f64558a047ad29ab55d03cbc1d4",
+    "result": {
+      "disposed": 1,
+      "retiredDiagram": true,
+      "retiredFrame": true,
+      "retiredTarget": true,
+      "parentReleasedViewer": false,
+      "frameReleasedReady": false,
+      "statusUnchanged": true,
+      "operationsAfterDispose": []
+    }
+  },
+  "fullJourney": {
+    "chromium": {
+      "checks": 16,
+      "exitCode": 0,
+      "elapsedSeconds": 37.198,
+      "peakMemoryMiB": 593.9,
+      "receiptSha256": "72ec107f68d156cfd81f3c2eba0e7a34a2d62909e1986c16dd7866c20febf328"
+    },
+    "qt": {
+      "checks": 22,
+      "exitCode": 0,
+      "elapsedSeconds": 20.84,
+      "peakMemoryMiB": 829.3,
+      "receiptSha256": "1b406ee59cff883a0d209a03e8df50f9e61ce46201555dad5310b6731e2ca1d9"
+    },
+    "closedWhileReloading": {
+      "disposed": 1,
+      "retiredDiagram": true,
+      "retiredFrame": true,
+      "retiredTarget": true,
+      "parentReleasedViewer": true,
+      "frameReleasedReady": true,
+      "statusUnchanged": true,
+      "operationsAfterDispose": []
+    }
+  },
+  "interruptedStartup": {
+    "chromium": {
+      "checks": 1,
+      "exitCode": 0,
+      "elapsedSeconds": 6.574,
+      "peakMemoryMiB": 416.7,
+      "receiptSha256": "b120cc7d99748fa76362ab62e54c31257309bf400a26ed9bdc95d4aa731c65ac"
+    },
+    "qt": {
+      "checks": 7,
+      "exitCode": 0,
+      "elapsedSeconds": 11.996,
+      "peakMemoryMiB": 632.0,
+      "receiptSha256": "474cbae595e1baaaca3a87754839d3db75589f04ac053808651a5f4f66ce08e9"
+    },
+    "result": {
+      "disposed": 1,
+      "operations": [],
+      "diagramPublished": false,
+      "retiredFrame": true
+    }
+  },
+  "hosts": {
+    "chromium": "158.0.8127.36",
+    "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "qtRuntime": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    }
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 55,
+    "concurrency": 1
+  },
+  "remaining": "The development host receives the scope above with the original installed ESM resources. The installed Card/Deck path awaits owner admission. The reference check leaves process-memory and physical-display budgets open."
+}
