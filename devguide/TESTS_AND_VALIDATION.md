@@ -691,6 +691,35 @@ remain separate acceptance work.
 [Comparison receipt](evidence/route_search_allocations_20261124.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Four-child route queue
+
+Both route searches use a four-child heap to reduce the number of levels
+traversed per queue update. Priority and state-ID tie order are preserved.
+An independent sorted-map check verifies 4,901 removals across 14 capacities,
+with equal priorities, decreases and clearing. The built candidate matches
+the complete scenes, routes and diagnostics of the binary heap on 13 cases,
+including both native eight-observation 1BRS pages and the scattered
+limited case. The baseline-path comparison matches 1,728 requests on 72
+seeded grids, including 436 refusals.
+
+Each reported median uses four interleaved blocks of three complete route
+sets per build on one logical CPU. The inputs are the ordered ports and
+expanded panel rectangles from the same three built scenes.
+
+| Workload | Binary heap | Four-child heap |
+| --- | ---: | ---: |
+| Native 1BRS, 24 roles | 15.34 ms | 14.97 ms |
+| Synthetic dense, 48 roles | 71.77 ms | 61.09 ms |
+| Synthetic scattered, 48 roles | 89.73 ms | 74.85 ms |
+
+A separate candidate reused obstacle checks across baseline paths. Its
+fallback-only timings improved, with no consistent improvement in the
+complete route set. The runtime uses the heap update. These are
+process CPU measurements. Matched Chromium and Qt captures await an
+operator-confirmed test turn, and physical-display budgets remain open.
+[Comparison and resource receipt](evidence/route_queue_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Route planning and layout reuse
 
 The coordinated solver indexes every open state once in a stable priority

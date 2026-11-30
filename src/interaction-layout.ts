@@ -127,7 +127,7 @@ export function panelsOverlap(a: Rect, b: Rect, gap = 0): boolean {
 const interior = (p: Point, r: Rect) =>
   p.x > r.x && p.x < r.x + r.width && p.y > r.y && p.y < r.y + r.height;
 
-/** Private stable priority queue reused by both visual routing searches. */
+/** Stable four-child heap shared by both visual routing searches. */
 export function createRouteQueue(capacity: number) {
   const heap = new Int32Array(capacity),
     positions = new Int32Array(capacity).fill(-1),
@@ -147,7 +147,7 @@ export function createRouteQueue(capacity: number) {
     if (index === -1) index = length++;
     priorities[id] = cost;
     while (index) {
-      const parent = (index - 1) >> 1;
+      const parent = (index - 1) >> 2;
       const parentId = heap[parent]!;
       if (!less(id, parentId)) break;
       place(index, parentId);
@@ -161,9 +161,12 @@ export function createRouteQueue(capacity: number) {
     positions[first] = -1;
     if (length) {
       let index = 0;
-      while (2 * index + 1 < length) {
-        let child = 2 * index + 1;
-        if (child + 1 < length && less(heap[child + 1]!, heap[child]!)) child++;
+      while (4 * index + 1 < length) {
+        const firstChild = 4 * index + 1;
+        const afterLastChild = Math.min(firstChild + 4, length);
+        let child = firstChild;
+        for (let next = firstChild + 1; next < afterLastChild; next++)
+          if (less(heap[next]!, heap[child]!)) child = next;
         const childId = heap[child]!;
         if (!less(childId, last)) break;
         place(index, childId);

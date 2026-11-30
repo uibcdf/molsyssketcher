@@ -93,6 +93,12 @@ and picks. The same exact connector receives eight trusted clicks and
 changed-pixel captures per host.
 [Connector picking](TESTS_AND_VALIDATION.md#connector-picking-on-retained-interaction-diagrams)
 
+The stable four-child route queue lowers isolated full routing CPU in
+both 48-role controls. Thirteen scenes preserve exact paths and route
+diagnostics, including native 1BRS and the scattered fallback. The
+matched Chromium and Qt capture run awaits an operator-confirmed turn.
+[Route queue comparison](TESTS_AND_VALIDATION.md#four-child-route-queue)
+
 Both HTML inspectors keep selection and disposal current after a host
 inspection listener throws. Chromium and Qt also receive the error through
 the browser. Chromium retains the five exact direct native announcements

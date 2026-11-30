@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Independent exact route comparison and process CPU for the common route queue. Includes an obstacle-filter alternative.",
+  "sourceBase": "a3b5608d98e0e15da496ccb040dfda905b3ccfff",
+  "sourceSha256": {
+    "baseline": "623093d72093d51c58116a2cf6fbd927e9af120d19c08493fa2902b036aefc27",
+    "fourChildren": "20434754a335016c28fc977526920ebd60ad368518d8649020a08c41e1c7b632",
+    "baselineObstacleFilter": {
+      "interaction-routing.ts": "2ca3ba12e881a3cd6fe9ffc8f20cbfb0b63a790fb3bf8cd55fd117bfa2ef3d92",
+      "interaction-layout.ts": "25d0f4f957b386c146e2f0ddd976808265854a4a302dc24446f9afa162b2524e"
+    }
+  },
+  "inputsSha256": {
+    "eightObservation1BRS": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+    "nativeFixtureCases": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "syntheticExtentHelper": "738883993b5d7613f1852c1dda67974479c392ed597a43eef984c6ac4495a3ee"
+  },
+  "node": "24.22.1",
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuQuotaPercent": 100,
+    "allowedCpu": "2",
+    "memoryHighMiB": 768,
+    "memoryMaxMiB": 1024,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 32,
+    "maximumUnitDurationSeconds": 45,
+    "concurrency": 1
+  },
+  "parity": {
+    "exactSceneCount": 13,
+    "sceneSha256": "130507970a498cf44051e75f2c26e21e97ad58494acb78db9b38c30383e9df10",
+    "baselinePathSweep": {
+      "seed": 539912,
+      "grids": 72,
+      "requests": 1728,
+      "refused": 436
+    },
+    "queueSortedMap": {
+      "seed": 2097031,
+      "capacities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        17,
+        21,
+        22,
+        63,
+        64,
+        65,
+        162,
+        513
+      ],
+      "counts": {
+        "insertions": 9350,
+        "decreases": 6953,
+        "pops": 4901,
+        "clears": 484
+      }
+    }
+  },
+  "timing": {
+    "unit": "ms of process CPU per route set",
+    "order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline",
+      "candidate",
+      "baseline",
+      "baseline",
+      "candidate"
+    ],
+    "fourChildren": {
+      "barnase-barstar-source-sides-page-8": {
+        "requests": 24,
+        "obstacles": 10,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              0.7477,
+              0.86475,
+              0.6709,
+              0.79155
+            ],
+            "complete": [
+              17.234333333333332,
+              10.449,
+              23.558,
+              13.455666666666668
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              0.80095,
+              0.8911,
+              0.6857,
+              0.7852
+            ],
+            "complete": [
+              17.82,
+              13.893,
+              16.038,
+              9.617333333333333
+            ]
+          }
+        }
+      },
+      "synthetic": {
+        "requests": 48,
+        "obstacles": 12,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              1.7729,
+              2.01655,
+              1.80195,
+              1.768
+            ],
+            "complete": [
+              71.91766666666666,
+              88.226,
+              71.629,
+              70.64366666666666
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              1.6767,
+              1.67615,
+              1.81315,
+              1.9647
+            ],
+            "complete": [
+              60.019666666666666,
+              78.28066666666666,
+              60.995666666666665,
+              61.19266666666667
+            ]
+          }
+        }
+      },
+      "limited": {
+        "requests": 48,
+        "obstacles": 12,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              2.12575,
+              2.18685,
+              2.5159,
+              2.0712
+            ],
+            "complete": [
+              105.59633333333333,
+              88.379,
+              88.336,
+              91.07833333333333
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              1.97835,
+              1.98415,
+              3.12325,
+              2.0069
+            ],
+            "complete": [
+              86.85566666666666,
+              74.98166666666667,
+              73.879,
+              74.71566666666666
+            ]
+          }
+        }
+      }
+    },
+    "baselineObstacleFilter": {
+      "barnase-barstar-source-sides-page-8": {
+        "requests": 24,
+        "obstacles": 10,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              1.00075,
+              1.65945,
+              1.51535,
+              1.50435
+            ],
+            "complete": [
+              19.059,
+              9.973333333333333,
+              15.175666666666666,
+              10.337333333333333
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              1.17135,
+              1.52775,
+              1.07675,
+              1.45115
+            ],
+            "complete": [
+              23.159,
+              14.197,
+              30.258666666666667,
+              9.989
+            ]
+          }
+        }
+      },
+      "synthetic": {
+        "requests": 48,
+        "obstacles": 12,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              1.8475,
+              1.7223,
+              1.6706,
+              1.719
+            ],
+            "complete": [
+              75.177,
+              92.76066666666667,
+              74.43466666666667,
+              75.45933333333333
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              1.72945,
+              1.45925,
+              1.7009,
+              1.4569
+            ],
+            "complete": [
+              70.919,
+              90.249,
+              71.095,
+              73.47966666666666
+            ]
+          }
+        }
+      },
+      "limited": {
+        "requests": 48,
+        "obstacles": 12,
+        "repeats": {
+          "fallback": 20,
+          "complete": 3
+        },
+        "timing": {
+          "baseline": {
+            "fallback": [
+              2.0151,
+              2.22825,
+              2.2047,
+              1.99115
+            ],
+            "complete": [
+              105.731,
+              91.68833333333333,
+              91.78766666666667,
+              91.877
+            ]
+          },
+          "candidate": {
+            "fallback": [
+              1.5094,
+              1.85825,
+              1.69205,
+              1.4982
+            ],
+            "complete": [
+              103.50166666666667,
+              88.58366666666667,
+              88.62266666666666,
+              89.496
+            ]
+          }
+        }
+      }
+    }
+  },
+  "runs": {
+    "fourChildrenComparison": {
+      "exitCode": 0,
+      "wallSeconds": 24.292,
+      "peakMemoryMiB": 254.5,
+      "logSha256": "3311ba0aa072f8f1648b7dbd78b18aa458d0e753992ec762aedcae5ff12a249e"
+    },
+    "baselineObstacleFilterComparison": {
+      "exitCode": 0,
+      "wallSeconds": 9.05,
+      "peakMemoryMiB": 77.8,
+      "logSha256": "3bcffec8f80aba47e3d3a9eab8acf82ea4545874e0e6a1f46125bdcd29572871"
+    },
+    "publicModule": {
+      "passed": 35,
+      "exitCode": 0,
+      "wallSeconds": 16.742,
+      "peakMemoryMiB": 254.2,
+      "logSha256": "f125d40e0e8bfe014a555943623d59fd0365d380b9fdc5e2be8c50760ea68d89"
+    },
+    "browserAndQtCaptures": {
+      "state": "deferred",
+      "reason": "Automatic approval review rejected the batch of eight browser and Qt launches without a confirmed operator turn. The batch did not launch."
+    }
+  }
+}
