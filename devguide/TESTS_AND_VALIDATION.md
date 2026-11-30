@@ -1234,6 +1234,42 @@ measurement covers the whole software-rendered Qt unit. The allocation source
 remains open. The installed early-close and later reopen checks both passed.
 [Executed comparison](evidence/installed_linked_close_comparison_20261130.json)
 
+#### Isolated 1BRS surfaces in Qt
+
+Stage the recovered, manifest-verified 1BRS profile with
+`devtools/receive-linked-isolation.mjs stage PROFILE SITE`. With the pinned
+Sabueso Qt checkout, run `qt SITE SABUESO OUTPUT MODE 12` using a fresh
+output directory and dedicated lifetime unit for each run. The modes are
+`diagram`, `viewer` and `linked`. They retain the same frame layout and
+prepared model and diagram data. The linked mode opens the full staged page.
+The viewer-only mode replays the same owner-provided structure messages in
+the same nested viewer. The diagram-only mode mounts the same Interaction
+View with the untouched installed module. Each mode checks the applicable
+surface dimensions and the first exact participant or viewer selection.
+
+Two rounds reverse the mode order. Each process warms up twice before taking
+the baseline and collects renderer and unit memory after six and twelve
+cycles. Every cycle removes its owned preview after explicit disposal. This
+probe uses a standalone Qt window and its own verified site. The installed
+Card/Deck journey retains the separate evidence above.
+
+All 72 measured cycles passed. Each post-collection sample kept one document,
+14 nodes and zero listeners. Anonymous memory grew in the viewer-only arm
+without a linked diagram or Card/Deck. Memory is accounted for at unit scope.
+
+| Profile | Anonymous growth across 12 cycles, first / second | Median ready time, first / second |
+| --- | ---: | ---: |
+| Diagram only | +12.66 / +12.76 MiB | 451 / 470 ms |
+| Viewer only | +105.04 / +125.12 MiB | 3,136 / 3,136 ms |
+| Linked view | +83.21 / +81.27 MiB | 3,523 / 3,340 ms |
+
+The first viewer smoke reached its 110-task limit during renderer thread
+creation. The measured sessions use a 128-task cap and `LP_NUM_THREADS=1`.
+The complete viewer replay remains the target for allocation diagnosis in the
+software Qt profile. Accepted budgets and connected-display measurements
+remain open.
+[Isolation receipt](evidence/linked_component_isolation_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
@@ -1345,6 +1381,32 @@ and Qt on Xvfb, with nearest-rank p95. Connected-display measurements and budget
 approval remain open.
 [Pointer receipt](evidence/native_pointer_frames_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+#### Proposed pointer budgets and fresh repeat
+
+The reference limits use the first study's nearest-rank p95 plus 20%, rounded
+up to the next 5 ms. The numeric proposal was recorded before the fresh
+repeat. Both hosts selected the same current-generation targets from the
+same staged manifests. The new sample has 24 captures per operation per host.
+
+| Target | Chromium limit / repeat p95 | Sabueso Qt limit / repeat p95 |
+| --- | ---: | ---: |
+| BTS `atom:0` hover | 30 / 18.27 ms | 30 / 28.45 ms |
+| BTS `atom:0` click | 90 / 275.51 ms | 80 / 71.41 ms |
+| 1BRS donor, two observations | 30 / 19.85 ms | 35 / 35.40 ms |
+| 1BRS donor, eight observations | 30 / 73.68 ms | 35 / 33.92 ms |
+
+Five cells fit the proposed ceilings. All 24 Chromium BTS clicks exceed the
+90 ms capture ceiling. Across all eight cells the p95 to DOM commit is at
+most 2.41 ms. The three misses therefore warrant investigation of the time
+from DOM commit through capture as well as connected-display measurements.
+
+The initial batch reached its unit time limit during the last Chromium dense
+cell. The five completed session receipts remain in the comparison. The
+dense cell passed in its own fresh bounded unit with the same fixture and
+target. Other bounded work ran on separate CPUs during this headless repeat.
+These results retain the original proposal and its exceedances for review.
+[Budget proposal and 192 measured captures](evidence/native_pointer_budget_repeat_20261130.json)
 
 ### Captured replacement frames for the 1BRS observation column
 

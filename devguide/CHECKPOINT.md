@@ -322,6 +322,13 @@ remain in P0.6, I5.4 and P5.2.
 [Pointer results](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) ·
 [Native stage results](TESTS_AND_VALIDATION.md#native-query-and-source-residency)
 
+The 192-capture repeat checked eight reference p95 ceilings set before
+execution. Five meet the proposal. The Chromium BTS click and dense 1BRS role
+and the Qt sparse 1BRS role exceed it. All eight DOM-commit p95 values are at
+most 2.41 ms. Budget approval awaits a stable capture profile and
+connected-display measurements.
+[Pointer budget repeat](TESTS_AND_VALIDATION.md#proposed-pointer-budgets-and-fresh-repeat)
+
 ## Recovered installed linked 1BRS profile — 2026-11-30
 
 The recovered `linked.json` and staged manifest match both original hashes
@@ -346,6 +353,15 @@ preview opens preserved the Card and the next fresh preview returned from its
 exact original source. These results narrow the memory investigation and keep
 budget acceptance and connected-display receiving in P5.2.
 [Teardown comparison](TESTS_AND_VALIDATION.md#viewer-teardown-in-the-installed-preview)
+
+Six more standalone Qt sessions isolated the original 1BRS diagram, viewer
+and combined preview. Across 12 measured cycles per session, the exact viewer
+replay alone grew 105.04–125.12 MiB and the diagram alone grew 12.66–12.76 MiB.
+The linked preview grew 81.27–83.21 MiB. The diagram and viewer used the same
+original prepared input and pinned assets. Each selected the expected target
+and left its renderer counts at baseline after disposal. The isolation puts
+the next allocation investigation in the viewer replay or its Qt runtime.
+[Isolation comparison](TESTS_AND_VALIDATION.md#isolated-1brs-surfaces-in-qt)
 
 ## Installed BTS worker candidate — 2026-11-30
 

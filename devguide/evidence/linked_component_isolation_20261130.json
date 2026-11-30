@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "d8abc961c1335a83c6b61309b034836c28492c73",
+  "scope": "Software-rendered Linux Qt standalone developer window with the original prepared 1BRS input and verified installed ESM",
+  "experimentManifestSha256": "769792e8133a6500821890edea9a01af2d01263dc6a1a994e0568d36661d81ce",
+  "originalRestoredManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+  "preservedAssets": {
+    "linked.json": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "viewer.js": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "structure.html": "da88228e201f7d98939e1fbec3046316a8b7048bf4eefaf5cad56b3143ed368c",
+    "structure.mjs": "daddbc092e6492443315e35e43cae0af7856c6d7564e55f7baccc77ad64d046e",
+    "linked.mjs": "d9aa64dc570d4579bf49301de596f91a3e78198d9debaddbaea48fe2bf18c6ea",
+    "assets/share/molsyssketcher/dist/index.js": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db"
+  },
+  "receiverSha256": {
+    "devtools/receive-linked-isolation.mjs": "4c0df422090a19be032a5502f6511f5cb4b18a3c1d50cdc2ee712eead3250ae4",
+    "devtools/linked-isolation/isolated.mjs": "20f4b22bdc8b517ceee6792a709c971a30b2175e405d70b62a0b659a9d20fdf7"
+  },
+  "measuredCycles": 72,
+  "controls": {
+    "firstViewerSmoke": "Terminated after a thread-creation failure in the 110-task probe and an observed readiness timeout.",
+    "confirmedServices": "A 128-task cap and LP_NUM_THREADS=1 allowed the viewer and linked smoke checks and all six measured services.",
+    "measurement": "Fresh owned Qt processes, two warmup cycles and post-GC counts at baseline, six and twelve cycles",
+    "timing": "Receiver time from frame creation request to the selected rendered surface ready; includes observation"
+  },
+  "runs": [
+    {
+      "session": "diagram-a",
+      "receiptSha256": "7792a34d78072aa084c613bef4c28278349e3d9554ba0e2c2026ced8ac9afbdb",
+      "measurementSha256": "06674d4c03c4ad2734b761f4dfee20637f529ace1cacb2a6ba5ff28e5f545c49",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 12.664,
+      "medianOpenToReadyMs": 450.504,
+      "openToReadyMs": [
+        483.0692390000004,
+        453.17580200000066,
+        453.5328589999999,
+        455.3491010000007,
+        447.8329399999993,
+        446.0175399999998,
+        498.50782699999945,
+        446.3869259999992,
+        424.661603999999,
+        471.03468900000007,
+        436.9093040000007,
+        423.81132499999876
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 307253248,
+          "unitPeakMemoryBytes": 385810432,
+          "unitPeakTasks": 69,
+          "heapUsedBytes": 676372,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 315936768,
+          "unitPeakMemoryBytes": 425029632,
+          "unitPeakTasks": 74,
+          "heapUsedBytes": 677636,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 320532480,
+          "unitPeakMemoryBytes": 435556352,
+          "unitPeakTasks": 74,
+          "heapUsedBytes": 679040,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "viewer-a",
+      "receiptSha256": "61962b034870d2c37c0fe8bfcb175bf0087e434ad2ae4e5ec399c3249c7d903c",
+      "measurementSha256": "fb5b3184a538506a43f9db12c49cdb0498332c6eb889f410a7f33eb6a5065ea2",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 105.043,
+      "medianOpenToReadyMs": 3136.439,
+      "openToReadyMs": [
+        3616.7970779999996,
+        3142.7130579999975,
+        3433.3097689999995,
+        2986.264432,
+        3130.1653650000007,
+        3256.999596999998,
+        3438.1569670000026,
+        2968.3322130000015,
+        3042.1881369999974,
+        2806.3871949999957,
+        2898.676698999996,
+        3154.120019000002
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 612540416,
+          "unitPeakMemoryBytes": 872349696,
+          "unitPeakTasks": 77,
+          "heapUsedBytes": 805332,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 673959936,
+          "unitPeakMemoryBytes": 930435072,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 810384,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 722685952,
+          "unitPeakMemoryBytes": 993660928,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 812004,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "linked-a",
+      "receiptSha256": "a469f9931cfa3d5daf548df9b5ed9571c3b69651c336b1595552b592cc0b98f7",
+      "measurementSha256": "7abb4812c95c729f6f39a08650ac236b28fde04668d6ca65433590058c9875aa",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 83.211,
+      "medianOpenToReadyMs": 3523.093,
+      "openToReadyMs": [
+        4052.2515840000015,
+        3483.107226,
+        3268.306302000001,
+        3601.759421999999,
+        3406.6855020000003,
+        3532.208759000001,
+        3920.829918999996,
+        3224.5478159999984,
+        3393.069712000004,
+        3613.781148000002,
+        3513.9764859999996,
+        3716.7250029999996
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 608722944,
+          "unitPeakMemoryBytes": 935563264,
+          "unitPeakTasks": 79,
+          "heapUsedBytes": 845032,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 665731072,
+          "unitPeakMemoryBytes": 935563264,
+          "unitPeakTasks": 79,
+          "heapUsedBytes": 849868,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 695975936,
+          "unitPeakMemoryBytes": 955760640,
+          "unitPeakTasks": 79,
+          "heapUsedBytes": 850868,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "linked-b",
+      "receiptSha256": "a469f9931cfa3d5daf548df9b5ed9571c3b69651c336b1595552b592cc0b98f7",
+      "measurementSha256": "9c79afa1c912c8b59886b878536c36ef6f03298131d48a428733600bc65a7b83",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 81.266,
+      "medianOpenToReadyMs": 3339.906,
+      "openToReadyMs": [
+        3975.7608230000005,
+        3208.2326270000012,
+        3322.4024040000004,
+        3649.5877,
+        3100.6711609999984,
+        3441.1531939999986,
+        3743.4590279999975,
+        3317.364870999998,
+        3346.3014600000024,
+        3398.957414999997,
+        3104.9912970000005,
+        3333.5114049999975
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 619909120,
+          "unitPeakMemoryBytes": 918208512,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 845032,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 675475456,
+          "unitPeakMemoryBytes": 1014824960,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 849868,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 705122304,
+          "unitPeakMemoryBytes": 1052913664,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 850868,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "viewer-b",
+      "receiptSha256": "61962b034870d2c37c0fe8bfcb175bf0087e434ad2ae4e5ec399c3249c7d903c",
+      "measurementSha256": "8bbaa35f43d53ec4c05f0506fc43c5e1490fa564b8bd6d8bfdc04c7cc517d00f",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 125.117,
+      "medianOpenToReadyMs": 3135.977,
+      "openToReadyMs": [
+        3664.518532,
+        3197.591479999999,
+        3027.638618000001,
+        3024.722776999999,
+        3010.4626899999967,
+        3126.957480000001,
+        3546.3867200000022,
+        3162.5366710000017,
+        3153.0125899999985,
+        2971.5607639999944,
+        3019.1966979999997,
+        3144.9962220000016
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 607866880,
+          "unitPeakMemoryBytes": 885547008,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 805764,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 709369856,
+          "unitPeakMemoryBytes": 983072768,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 810384,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 739061760,
+          "unitPeakMemoryBytes": 1005948928,
+          "unitPeakTasks": 78,
+          "heapUsedBytes": 812004,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    },
+    {
+      "session": "diagram-b",
+      "receiptSha256": "7792a34d78072aa084c613bef4c28278349e3d9554ba0e2c2026ced8ac9afbdb",
+      "measurementSha256": "a77404dac00640930a65be96c5a4eba1f6a0b63d6f4bef09deac5adbc49be8f4",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "fresh_view_selection_and_disposal_each_cycle": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "3221225472",
+        "pidsMax": "128"
+      },
+      "unitAnonymousGrowthMiB": 12.758,
+      "medianOpenToReadyMs": 469.736,
+      "openToReadyMs": [
+        472.74204400000053,
+        468.35678499999995,
+        473.92343699999947,
+        496.8264300000001,
+        455.590048,
+        450.57598700000017,
+        489.8013889999993,
+        453.6784120000002,
+        455.7527630000004,
+        491.8141599999999,
+        471.1143579999989,
+        446.93278700000155
+      ],
+      "samples": [
+        {
+          "cycles": 0,
+          "unitAnonymousBytes": 306073600,
+          "unitPeakMemoryBytes": 390029312,
+          "unitPeakTasks": 69,
+          "heapUsedBytes": 676372,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 6,
+          "unitAnonymousBytes": 315224064,
+          "unitPeakMemoryBytes": 429109248,
+          "unitPeakTasks": 76,
+          "heapUsedBytes": 677636,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        },
+        {
+          "cycles": 12,
+          "unitAnonymousBytes": 319451136,
+          "unitPeakMemoryBytes": 431382528,
+          "unitPeakTasks": 76,
+          "heapUsedBytes": 679040,
+          "documents": 1,
+          "nodes": 14,
+          "listeners": 0
+        }
+      ]
+    }
+  ]
+}
