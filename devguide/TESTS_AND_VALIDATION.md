@@ -379,6 +379,28 @@ Record the exact component/provider/artifact revisions, tools, inputs,
 environment, selected checks, results and remaining limits. A skipped provider
 test is not an installed-provider pass.
 
+### Host focus callbacks during Interaction View publication
+
+Restoring keyboard focus to a newly published interaction SVG can invoke
+a host focus handler before the publication call returns. If that handler
+closes or invalidates the view, the pending replacement now reports
+`disposed` or `superseded`, respectively. A synchronous relayout returns
+the exact snapshot it published. It preserves a selection made in the
+new SVG's focus handler and permits the host to retire the published
+scene during that handler.
+
+The original build reported acceptance after both retirement callbacks
+and cleared a selection made during the filter's focus transfer.
+Chromium 158 passes the new control and five related replacement,
+filtering and lifecycle tests. The same test body passes on Sabueso Qt
+6.11.2 on Xvfb with document focus emulation enabled. The initial
+inactive Qt document changed its active element without exercising the
+focus callbacks. The second run verifies document focus before running
+the controls.
+[Executed receipt](evidence/interaction_focus_reentry_20261130.json) ·
+[Chromium focus emulation](https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#method-setFocusEmulationEnabled) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Molecular corpus
 
 P0.6 creates public or synthetic inputs with origin/licensing records and

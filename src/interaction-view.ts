@@ -286,6 +286,12 @@ export class InteractionSvgView {
         candidate.atomLayers,
         candidate.pharmacophore,
       );
+      // Focusing the new SVG can synchronously run host handlers.
+      if (this.#disposed || intent !== this.#intent)
+        return Object.freeze({
+          status: this.#disposed ? "disposed" : "superseded",
+          requestId: result.requestId,
+        });
       return Object.freeze({
         status: "accepted",
         requestId: result.requestId,
@@ -614,7 +620,7 @@ export class InteractionSvgView {
       this.#container.ownerDocument,
     );
     const hadSelection = this.#selection !== null;
-    this.#publish(
+    const accepted = this.#publish(
       scene,
       svg,
       current.document,
@@ -622,8 +628,8 @@ export class InteractionSvgView {
       this.#atomLayers,
       this.#pharmacophore,
     );
-    const accepted = this.#accepted!;
-    if (hadSelection) this.#select(null);
+    if (hadSelection && this.#accepted === accepted && !this.#selection)
+      this.#select(null);
     return accepted;
   }
   inspect(): InteractionDiagramInspection {
@@ -787,7 +793,7 @@ export class InteractionSvgView {
     documentGeneration: number,
     atomLayers: InteractionAtomLayers | null = null,
     pharmacophore: InteractionPharmacophore | null = null,
-  ): void {
+  ): AcceptedInteractionView {
     if (atomLayers) showInteractionAtomLayers(svg, scene, atomLayers);
     if (pharmacophore) showInteractionPharmacophore(svg, scene, pharmacophore);
     if (this.#viewport) {
@@ -807,16 +813,18 @@ export class InteractionSvgView {
     this.#navigation = navigation;
     this.#selection = null;
     this.#focus = null;
-    this.#accepted = Object.freeze({
+    const accepted = Object.freeze({
       document,
       documentGeneration,
       scene,
       ...(this.#verifyPage && { pageVerifiedByHost: true as const }),
     });
+    this.#accepted = accepted;
     this.#wire(svg, true);
     this.#operation = Object.freeze({ status: "accepted", error: null });
     this.#inspectionUpdates.notify();
     if (hadFocus) svg.focus({ preventScroll: true });
+    return accepted;
   }
   #select(pick: InteractionDiagramPick | null): void {
     const accepted = this.#accepted;

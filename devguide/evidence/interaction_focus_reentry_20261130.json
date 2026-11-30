@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Focus-driven host callbacks during Interaction View replacement and synchronous relayout through the built public module.",
+  "sourceBase": "c3a9a274a1fa93f92ad28a5f76dd52b13f0f3813",
+  "sourceSha256": {
+    "src/interaction-view.ts": "152a0c1345e3aa1c1fc5f02585f60dcbdc0e5cc55de09308cead9ecf1bdba8cb",
+    "tests/browser/interactions.browser.mjs": "f83ab431618429d1b41c798783aed4308790b3d382fb4fabe4d38635f61d5f8f",
+    "tests/data/interaction-diagrams.json": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "dist/interaction-view.js": "3449b988e62827b409ae16c95b68c664eb0d4fda0ce2f883dbca88643d32d1b5"
+  },
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "concurrency": 1
+  },
+  "chromium": {
+    "version": "158.0.8127.36",
+    "baseline": {
+      "observed": [
+        "Both replacements report accepted after disposal or invalidation has retired the drawing.",
+        "Relayout clears the selection chosen by the focus callback."
+      ],
+      "exitCode": 1,
+      "wallSeconds": 8.117,
+      "memoryPeakMiB": 307.7,
+      "logSha256": "bdef3ab8faf41acce354521ab62790af26c4f9d88f057b276c7aab207c58ee33"
+    },
+    "corrected": {
+      "passedCases": [
+        "focus callbacks can retire a replacement or select a target in a new layout",
+        "revisited route geometry keeps fresh native scope, pins, focus and figure metadata",
+        "layout selection clearing tolerates callback reentry and independent-instance disposal",
+        "diagram text/export remain inert and callback disposal retires owned resources",
+        "atomic failed/burst replacement retires old DOM events and preserves independent instances",
+        "whole-observation filters preserve retained science and refuse stale, unsafe and conflicting changes atomically"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 12.288,
+      "memoryPeakMiB": 305.5,
+      "logSha256": "8b99864aa90ba8a48cacb4208ca799bfc1968cebee75ca2ea7b1fb027d8f3c76"
+    }
+  },
+  "qt": {
+    "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "siteManifestSha256": "924da34e1b8deac6ca0b980dc028d7f22f990478ac0ea90cd94ca8e7023604c3",
+    "sharedBrowserTestBodySha256": "ad188fdb5de439daf66a975f83125d69dbd8198ac3fca9ebc87a7e2dd484863c",
+    "withoutFocusEmulation": {
+      "result": "An inactive document changed activeElement without calling the test focus handlers during the synchronous check.",
+      "receiptSha256": "b695ebbd5836ef639530cea2d6200fd1f79ea6fed361a4305f2c94d33ea5893a",
+      "unitLogSha256": "e98799b07e5650b62bda1aed7fcb782c66e9c7480064067104ede1b2fd977f99"
+    },
+    "withFocusEmulation": {
+      "documentFocusBefore": false,
+      "documentFocusAfter": true,
+      "observed": {
+        "disposed": {
+          "status": "disposed",
+          "hasAccepted": false,
+          "hasHistorical": false,
+          "hasSvg": false
+        },
+        "invalidated": {
+          "status": "superseded",
+          "hasAccepted": false,
+          "hasHistorical": true,
+          "hasSvg": false
+        },
+        "selectedDuringFilter": true,
+        "filterPublished": true,
+        "focusRetained": true,
+        "retiredFilterKeepsPublication": true
+      },
+      "passed": 13,
+      "receiptSha256": "42b6148da2d8f4726e1bd864d9c7a1820f33d26394d8fbd8a4bb0db45c9c7f06",
+      "exitCode": 0,
+      "wallSeconds": 9.849,
+      "memoryPeakMiB": 415.6,
+      "logSha256": "8d80db248a690127dd5f1d027e1faa5c7f0b994cb7b2366371bb5a1a50bb8c08"
+    }
+  },
+  "remaining": "Physical display, native announcements and installed Card/Deck profile retain separate acceptance."
+}

@@ -105,6 +105,12 @@ the browser. Chromium retains the five exact direct native announcements
 in a separate AT-SPI run.
 [Inspection subscriber failure](TESTS_AND_VALIDATION.md#inspection-subscriber-failure)
 
+Interaction replacement now reports retirement when a host focus handler
+closes or invalidates the newly published view. Filtering preserves a
+selection made during the focus transfer. Chromium and the focused
+Sabueso Qt document receive both controls.
+[Interaction focus reentry](TESTS_AND_VALIDATION.md#host-focus-callbacks-during-interaction-view-publication)
+
 WebKitGTK exposes six exact status texts through AT-SPI after trusted
 pointer actions. Orca speaks the focused controls and emits no exact
 status announcements, including for the independent polite live region.

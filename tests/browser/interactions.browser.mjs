@@ -105,6 +105,119 @@ async function withPage(work, options = {}) {
   }
 }
 
+test("focus callbacks can retire a replacement or select a target in a new layout", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const mount = document.querySelector("#a");
+      const input = diagrams.find(
+        ({ id }) => id === "two-water-interface-centered",
+      ).input;
+      const root = () => mount.querySelector(":scope > svg");
+      const observations = input.page.native.page.occurrence_indices;
+
+      async function replaceOnFocus(action) {
+        const view = api.createInteractionSvgView(mount, {
+          instanceId: `replace-${action}`,
+        });
+        try {
+          await view.replace(input);
+          root().focus();
+          mount.addEventListener(
+            "focusin",
+            () => {
+              if (action === "dispose") view.dispose();
+              else {
+                const { scene } = view.state.accepted;
+                view.invalidate({
+                  kind: "frame",
+                  instanceId: scene.instanceId,
+                  sceneGeneration: scene.generation,
+                });
+              }
+            },
+            { once: true },
+          );
+          const replacement = await view.replace(input);
+          return {
+            status: replacement.status,
+            hasAccepted: Boolean(view.state.accepted),
+            hasHistorical: Boolean(view.state.historical),
+            hasSvg: Boolean(root()),
+          };
+        } finally {
+          view.dispose();
+        }
+      }
+
+      const disposed = await replaceOnFocus("dispose");
+      const invalidated = await replaceOnFocus("invalidate");
+      const view = api.createInteractionSvgView(mount, {
+        instanceId: "filter-focus",
+      });
+      try {
+        await view.replace(input);
+        const { scene } = view.state.accepted;
+        root().focus();
+        view.setSelection(scene.incidences[0].id, scene.generation);
+        let selected;
+        mount.addEventListener(
+          "focusin",
+          () => {
+            const current = view.state.accepted.scene;
+            selected = current.incidences[0].id;
+            view.setSelection(selected, current.generation);
+          },
+          { once: true },
+        );
+        const filtered = view.setFilter(
+          { occurrenceIndices: observations.slice(0, 1) },
+          scene.generation,
+        );
+        const selectedDuringFilter =
+          Boolean(selected) && view.state.selection?.visualId === selected;
+        const filterPublished = view.state.accepted === filtered;
+        const focusRetained = document.activeElement === root();
+        mount.addEventListener("focusin", () => view.dispose(), { once: true });
+        const retired = view.setFilter(
+          { occurrenceIndices: [] },
+          filtered.scene.generation,
+        );
+        return {
+          disposed,
+          invalidated,
+          selectedDuringFilter,
+          filterPublished,
+          focusRetained,
+          retiredFilterKeepsPublication:
+            retired.scene.filter.occurrenceIndices.length === 0 &&
+            view.state.lifecycle === "disposed" &&
+            view.state.accepted === null &&
+            root() === null,
+        };
+      } finally {
+        view.dispose();
+      }
+    });
+    assert.deepEqual(result, {
+      disposed: {
+        status: "disposed",
+        hasAccepted: false,
+        hasHistorical: false,
+        hasSvg: false,
+      },
+      invalidated: {
+        status: "superseded",
+        hasAccepted: false,
+        hasHistorical: true,
+        hasSvg: false,
+      },
+      selectedDuringFilter: true,
+      filterPublished: true,
+      focusRetained: true,
+      retiredFilterKeepsPublication: true,
+    });
+  }));
+
 test("revisited route geometry keeps fresh native scope, pins, focus and figure metadata", async () =>
   withPage(async (page) => {
     const fixture = JSON.parse(
