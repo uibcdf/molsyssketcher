@@ -342,6 +342,29 @@ development host, and the previous Qt/Orca receipt remains the earlier
 executed speech evidence.
 [Callback lifetime receipt](evidence/inspector_announcement_lifetime_20261130.json)
 
+#### Announcements from the current workspace
+
+The workspace receiver mounts both inspectors with the native host callback
+contract. It selects the BTS carbon and the active observation, refuses an
+invalid workspace, opens the ligand workspace, restores the prior workspace
+with Undo and closes the pair. In the initial Chromium build, the host
+callback receives six extra `No selection.` messages from already detached
+panels, twice each during replacement, Undo and disposal.
+
+Chromium and the Sabueso Qt development window receive the six exact
+selection statuses from the connected pairs with no messages from detached
+panels. The refused opening preserves both panels and their selection statuses.
+Undo restores the intended workspace and closure leaves no mounts. The complete
+workspace receivers pass 39 Chromium and 45 Qt checks, including native
+file downloads, reopen and figure export. The workspace messages are submissions
+to the host callback. A separate Chromium AT-SPI run receives the five exact
+native selection announcements with polite priority. The connected inspector
+receivers also exercise browser fallback and an explicit selection clear.
+[Workspace announcement receipt](evidence/workspace_inspector_announcements_20261130.json)
+
+To repeat just the announcement sequence, use `--inspector-announcements`
+with the [workspace receiver](../devtools/receive-workspace.mjs).
+
 #### Inspection subscriber failure
 
 The public inspection update queue delivers the current view state to the

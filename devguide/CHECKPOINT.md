@@ -51,6 +51,12 @@ focus. A host blur handler can close the view or move keyboard focus.
 Chromium and Sabueso Qt receive both outcomes.
 [Blur receiving](evidence/view_blur_publication_20261130.json)
 
+The workspace inspectors submit selection announcements only while their
+status nodes are connected. Chromium and Sabueso Qt preserve both status
+texts on refused open and skip the retired pair's clearing messages on
+replacement, Undo and closure.
+[Workspace announcement receipt](evidence/workspace_inspector_announcements_20261130.json)
+
 The linked 1BRS example clears the parent's viewer handle and the
 structure frame's readiness promise when the example closes. The route
 receives the same installed module, model and viewer with the updated

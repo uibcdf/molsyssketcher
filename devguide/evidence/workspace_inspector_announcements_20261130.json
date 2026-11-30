@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Host callback ownership across workspace refusal, replacement, Undo and closure.",
+  "sourceBase": "6db9253b6e1f9ea06c34874abb533d29629e57ff",
+  "sourceSha256": {
+    "src/inspectors.ts": "072c41e92edd7a13c905983a9f84cf7ac8eb24aad8cbe77b98a796fb62c50bdf",
+    "devtools/receive-workspace.mjs": "007054ade25553f6d52e53fffa800d7a9c93f1ed8eb3b973b0880c239ec30834"
+  },
+  "stagedInputs": {
+    "baselineWorkspaceManifestSha256": "0136c46bc744cdc4543c1f8037ff4be6d90326376462ec27581151bbf58b7763",
+    "fixedWorkspaceManifestSha256": "4e5892d9c2f232d5cc56aabefe6cbcc28df29580f20052ea2858a0ce49e46760",
+    "samplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "verifiedWorkspaceFilesPerSite": 90,
+    "changedStagedFiles": [
+      "assets/share/molsyssketcher/asset-manifest.json",
+      "assets/share/molsyssketcher/dist/inspectors.d.ts",
+      "assets/share/molsyssketcher/dist/inspectors.js"
+    ],
+    "fragmentSiteManifestSha256": "23e63b0de0f13ce36e2276995add9c1351130f9a0a53e63c9b714d903a19a068"
+  },
+  "connectedSubmissionTexts": [
+    "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+    "Selected Water-mediated path, occurrence 0, 9 roles, leg 1 donor hydrogen distance 0.09999999999999998 nm, leg 1 donor acceptor distance 0.3 nm, leg 1 hydrogen acceptor distance 0.2 nm, leg 1 dha angle 3.141592653589793 radians, leg 1 hda angle 0 radians, leg 2 donor hydrogen distance 0.1 nm, leg 2 donor acceptor distance 0.3 nm, leg 2 hydrogen acceptor distance 0.19999999999999998 nm, leg 2 dha angle 3.141592653589793 radians, leg 2 hda angle 0 radians, leg 3 donor hydrogen distance 0.10000000000000003 nm, leg 3 donor acceptor distance 0.3 nm, leg 3 hydrogen acceptor distance 0.19999999999999996 nm, leg 3 dha angle 3.141592653589793 radians, leg 3 hda angle 0 radians",
+    "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+    "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+    "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+    "Selected Water-mediated path, occurrence 0, 9 roles, leg 1 donor hydrogen distance 0.09999999999999998 nm, leg 1 donor acceptor distance 0.3 nm, leg 1 hydrogen acceptor distance 0.2 nm, leg 1 dha angle 3.141592653589793 radians, leg 1 hda angle 0 radians, leg 2 donor hydrogen distance 0.1 nm, leg 2 donor acceptor distance 0.3 nm, leg 2 hydrogen acceptor distance 0.19999999999999998 nm, leg 2 dha angle 3.141592653589793 radians, leg 2 hda angle 0 radians, leg 3 donor hydrogen distance 0.10000000000000003 nm, leg 3 donor acceptor distance 0.3 nm, leg 3 hydrogen acceptor distance 0.19999999999999996 nm, leg 3 dha angle 3.141592653589793 radians, leg 3 hda angle 0 radians"
+  ],
+  "workspace": {
+    "baselineChromium": {
+      "exitCode": 1,
+      "checks": 1,
+      "receiptSha256": "f85d6582f9f5ede3627437292cd04e476ea770f8c91fb157573ac5a8a7f666ed",
+      "elapsedSeconds": 2.531,
+      "peakMemoryMiB": 239.0,
+      "browser": "158.0.8127.36",
+      "nameOfFailedCheck": "both_workspace_inspectors_announce_only_while_mounted",
+      "connectedSubmissions": 6,
+      "detachedSubmissions": [
+        {
+          "name": "molecular",
+          "message": "No selection.",
+          "connected": false
+        },
+        {
+          "name": "interaction",
+          "message": "No selection.",
+          "connected": false
+        },
+        {
+          "name": "molecular",
+          "message": "No selection.",
+          "connected": false
+        },
+        {
+          "name": "interaction",
+          "message": "No selection.",
+          "connected": false
+        },
+        {
+          "name": "molecular",
+          "message": "No selection.",
+          "connected": false
+        },
+        {
+          "name": "interaction",
+          "message": "No selection.",
+          "connected": false
+        }
+      ],
+      "refusedOpenPreservedSelection": true,
+      "undoRestoredWorkspace": true,
+      "mountsRemainingAfterClose": 0
+    },
+    "chromium": {
+      "exitCode": 0,
+      "checks": 39,
+      "receiptSha256": "8497f3ccc31049132ddf20745df5f06a5059f35a4b327569d6f026cd498cd682",
+      "elapsedSeconds": 9.94,
+      "peakMemoryMiB": 395.1,
+      "browser": "158.0.8127.36",
+      "connectedSubmissions": 6,
+      "detachedSubmissions": [],
+      "refusedOpenPreservedSelection": true,
+      "undoRestoredWorkspace": true,
+      "mountsRemainingAfterClose": 0
+    },
+    "qt": {
+      "exitCode": 0,
+      "checks": 45,
+      "receiptSha256": "317dd75e1b3354d4eef61978241253c6ee467537396bf70b6b329a2cabd089e9",
+      "elapsedSeconds": 14.196,
+      "peakMemoryMiB": 645.4,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "connectedSubmissions": 6,
+      "detachedSubmissions": [],
+      "refusedOpenPreservedSelection": true,
+      "undoRestoredWorkspace": true,
+      "mountsRemainingAfterClose": 0
+    }
+  },
+  "connectedInspectorControls": {
+    "chromium": {
+      "exitCode": 0,
+      "checks": 38,
+      "receiptSha256": "c4c4f74630a5a3f09581f2b9c3ea721d4fc2672fb901740cfe0ea3f5a1daa038",
+      "elapsedSeconds": 4.225,
+      "peakMemoryMiB": 297.3,
+      "browser": "158.0.8127.36",
+      "selectionStatusMode": "direct-notification"
+    },
+    "qt": {
+      "exitCode": 0,
+      "checks": 43,
+      "receiptSha256": "b5e59febc830d167cc2b2b07eddc6f542116b1f581097252494ddd8ffe43c69e",
+      "elapsedSeconds": 12.715,
+      "peakMemoryMiB": 474.6,
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "selectionStatusMode": "live-status"
+    },
+    "chromiumAtSpiEvents": {
+      "exitCode": 0,
+      "checks": 43,
+      "receiptSha256": "e107988bbf85926c5b9e99f41230a1c22bb20b3f410f5782584fcfb274ba01d0",
+      "elapsedSeconds": 5.394,
+      "peakMemoryMiB": 355.3,
+      "browser": "158.0.8127.36",
+      "selectionStatusMode": "direct-notification",
+      "nativeAnnouncementsLogSha256": "e5f134e35dfac3bcaf09bf2012cb3e8189ed08511ccedd3956849b3960b38d67",
+      "verifiedPoliteAnnouncements": [
+        {
+          "name": "molecular_atom",
+          "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+          "priority": 1
+        },
+        {
+          "name": "molecular_bond",
+          "text": "Selected bond bond:2, double, between 297 and 298",
+          "priority": 1
+        },
+        {
+          "name": "clear_selection",
+          "text": "No selection.",
+          "priority": 1
+        },
+        {
+          "name": "interaction_observation",
+          "text": "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "priority": 1
+        },
+        {
+          "name": "interaction_role",
+          "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "priority": 1
+        }
+      ]
+    }
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 1536,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "workspaceWallSeconds": 45,
+    "nativeAtSpiWallSeconds": 35,
+    "concurrency": 1
+  },
+  "remaining": "The workspace measures host callback submissions. The separate Chromium control receives native announcement events on a private virtual desktop. Supported Sabueso Qt integration and the independent researcher review remain open."
+}

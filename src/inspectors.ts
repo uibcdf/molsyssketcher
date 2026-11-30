@@ -20,7 +20,8 @@ export interface ViewInspectorOptions {
   /** Add a search field that filters the inspector's native list. */
   readonly search?: boolean;
   /**
-   * Return true after accepting a changed selection status for announcement.
+   * Return true after accepting a changed selection status from the mounted
+   * inspector for announcement.
    * A false return or a thrown error leaves announcement to the browser.
    */
   readonly announceSelection?: (message: string) => boolean;
@@ -209,7 +210,7 @@ function mountInspector(
     const previous = statusText.data;
     if (message === previous || submittingSelection) return;
     let acceptedByHost = false;
-    if (previous && options.announceSelection) {
+    if (previous && status.isConnected && options.announceSelection) {
       submittingSelection = true;
       try {
         acceptedByHost = options.announceSelection(message) === true;
@@ -225,7 +226,7 @@ function mountInspector(
     if (acceptedByHost || directStatus) status.setAttribute("aria-live", "off");
     else status.removeAttribute("aria-live");
     statusText.data = message;
-    if (directStatus && previous && !acceptedByHost)
+    if (directStatus && previous && !acceptedByHost && status.isConnected)
       notify.call(status, message);
   }
 

@@ -17,6 +17,7 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     "initial-open": { type: "boolean" },
+    "inspector-announcements": { type: "boolean" },
     "native-downloads": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
@@ -46,8 +47,15 @@ assert.ok(
 );
 assert.ok(
   !values["native-downloads"] ||
-    (!values["initial-open"] && lifecycleCycles === undefined),
+    (!values["initial-open"] &&
+      !values["inspector-announcements"] &&
+      lifecycleCycles === undefined),
   "Native downloads require the complete workspace selector",
+);
+assert.ok(
+  !values["inspector-announcements"] ||
+    (!values["initial-open"] && lifecycleCycles === undefined),
+  "Select announcement receiving, initial opening or lifetime measurements",
 );
 const lifetimeUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const exportControls = [
@@ -206,6 +214,106 @@ async function receiveFigureCaptions(page, check, output) {
   );
 }
 
+async function receiveInspectorAnnouncements(page, check, receipt) {
+  const result = await page.evaluate(async () => {
+    const { samples } = workspaceExample;
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const host = document.createElement("div");
+    document.body.append(host);
+    const workspace = api.createSketcherWorkspace(host, {
+      instanceId: "workspace-announcement-control",
+      rememberPrevious: true,
+    });
+    const inspectors = [];
+    const messages = [];
+    function observeCurrent() {
+      return [
+        ["molecular", api.createMolecularInspector],
+        ["interaction", api.createInteractionInspector],
+      ].map(([name, createInspector]) => {
+        const panel = host.querySelector(`[data-workspace-panel="${name}"]`);
+        const inspector = createInspector(panel, workspace.views[name], {
+          announceSelection(message) {
+            messages.push({ name, message, connected: panel.isConnected });
+            return true;
+          },
+        });
+        inspectors.push(inspector);
+        const select = panel.querySelector("button");
+        const status = panel.querySelector("[role=status]");
+        select.click();
+        return { panel, status };
+      });
+    }
+    const currentStatus = (observed) =>
+      observed.map(({ status }) => status.textContent);
+    const disconnected = (observed) =>
+      observed.every(({ panel }) => !panel.isConnected);
+    try {
+      const opened = await workspace.replace(samples.interface);
+      if (opened.status !== "accepted")
+        throw Error("Initial pair was refused.");
+      const before = observeCurrent();
+      await Promise.resolve();
+      const selectedBefore = currentStatus(before);
+      const refused = await workspace.replace({});
+      const preserved =
+        refused.status === "failed" &&
+        before.every(({ panel }) => panel.isConnected) &&
+        currentStatus(before).every(
+          (status, i) => status === selectedBefore[i],
+        );
+      const replaced = await workspace.replace(samples.ligand);
+      if (replaced.status !== "accepted")
+        throw Error("Replacement pair was refused.");
+      const after = observeCurrent();
+      await Promise.resolve();
+      const selectedAfter = currentStatus(after);
+      const undone = await workspace.undo();
+      const restored =
+        undone.status === "accepted" &&
+        workspace.views.interaction.state.accepted.document.id ===
+          samples.interface.interaction.document.id;
+      const final = observeCurrent();
+      await Promise.resolve();
+      const selectedFinal = currentStatus(final);
+      workspace.dispose();
+      await Promise.resolve();
+      return {
+        messages,
+        expected: [...selectedBefore, ...selectedAfter, ...selectedFinal],
+        preserved,
+        restored,
+        retired: [before, after, final].every(disconnected),
+        mountsRemaining: host.childElementCount,
+      };
+    } finally {
+      for (const inspector of inspectors) inspector.dispose();
+      workspace.dispose();
+      host.remove();
+    }
+  });
+  receipt.workspaceInspectorAnnouncements = result;
+  check(
+    "both_workspace_inspectors_announce_only_while_mounted",
+    result.messages.length === result.expected.length &&
+      result.messages.every(
+        ({ name, message, connected }, i) =>
+          connected &&
+          name === (i % 2 ? "interaction" : "molecular") &&
+          message.startsWith("Selected ") &&
+          message === result.expected[i],
+      ),
+  );
+  check(
+    "workspace_refusal_undo_and_disposal_preserve_the_expected_mounts",
+    result.preserved &&
+      result.restored &&
+      result.retired &&
+      !result.mountsRemaining,
+  );
+}
+
 async function receive({ page, check, output, receipt }, send) {
   await page.waitForFunction(() => !!window.workspaceExample);
   const status = (value) =>
@@ -332,6 +440,10 @@ async function receive({ page, check, output, receipt }, send) {
   }
 
   await status("Workspace opened.");
+  if (values["inspector-announcements"]) {
+    await receiveInspectorAnnouncements(page, check, receipt);
+    return;
+  }
   if (values["initial-open"]) {
     const initial = await page.evaluate(() => {
       const navigation = performance.getEntriesByType("navigation")[0];
@@ -470,6 +582,7 @@ async function receive({ page, check, output, receipt }, send) {
     return;
   }
   await receiveFigureCaptions(page, check, output);
+  await receiveInspectorAnnouncements(page, check, receipt);
   check(
     "independent_prepared_molecular_and_interface_panels_are_visible",
     await page.evaluate(() => {

@@ -230,6 +230,10 @@ The inspector submits each pending status once even if the callback refreshes
 its picker synchronously. If the callback changes the current status or
 disposes the inspector, the inspector drops the pending browser announcement.
 The view's next update handles any new status.
+An inspector whose status has left the document stays silent during the
+view's final update. A workspace may retire the outgoing pair before the
+host has disposed its inspector handles.
+[Workspace receiving](TESTS_AND_VALIDATION.md#announcements-from-the-current-workspace)
 
 ```js
 const inspectorOptions = {
