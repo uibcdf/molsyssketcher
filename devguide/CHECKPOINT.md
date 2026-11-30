@@ -726,7 +726,9 @@ from the workload viewport. Chromium uses the host window without viewport
 emulation in desktop mode. The summarizer rejects different desktop
 contexts, measurement profiles and selected targets. Matching two-launch
 batches at 1440 × 900 pass on both engines, and mixing a 1600 × 1000
-display is refused. The existing-display rehearsal uses private Xvfb.
+display is refused. Both engines record the workstation and display
+endpoint in a private Xvfb rehearsal. The strict desktop comparison also
+refuses two workstations or two endpoints with identical screen geometry.
 Physical-display review and the performance budgets remain open.
 [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
 

@@ -306,7 +306,9 @@ def read_layout_site(directory, layout):
     return sha256(raw_manifest).hexdigest(), (manifest, files), normalized
 
 
-def compare_layouts(directories, sites, spike_ms, *, require_bound_receipts=False):
+def compare_layouts(
+    directories, sites, spike_ms, *, require_bound_receipts=False, require_desktop_context=False
+):
     if len(directories) != len(LAYOUT_ORDER) or len(set(directories)) != len(LAYOUT_ORDER):
         raise ValueError("Supply four distinct sessions in rail, column, column, rail order")
     expected = None
@@ -325,6 +327,15 @@ def compare_layouts(directories, sites, spike_ms, *, require_bound_receipts=Fals
         ]
         summary = summarize(selected, spike_ms, require_bound_receipts=require_bound_receipts)
         runtime = summary["runtime"].copy()
+        if require_desktop_context:
+            desktop = runtime.get("desktopContext", {})
+            endpoints = desktop.get("displayEndpoints", {})
+            if (
+                runtime.get("displayProfile") != "existing-desktop"
+                or not desktop.get("workstation")
+                or not (endpoints.get("x11") or endpoints.get("wayland"))
+            ):
+                raise ValueError(f"The {layout} sessions need a recorded workstation and display")
         profile = runtime.pop("measurementProfile").copy()
         if (
             runtime.pop("manifestSha256", None) != manifest_digest
@@ -372,6 +383,11 @@ def main():
         help="Compare four dense 1BRS replacements in rail, column, column, rail order",
     )
     parser.add_argument(
+        "--require-desktop-context",
+        action="store_true",
+        help="Require a recorded workstation and display for paired layout comparison",
+    )
+    parser.add_argument(
         "--p95-budget",
         nargs=4,
         metavar=("SCENARIO", "OPERATION", "ENDPOINT", "MS"),
@@ -383,6 +399,8 @@ def main():
         parser.error("supply each session once")
     if not isfinite(args.spike_ms) or args.spike_ms <= 0:
         parser.error("supply a positive finite spike threshold")
+    if args.require_desktop_context and not args.compare_layouts:
+        parser.error("--require-desktop-context requires --compare-layouts")
     budget = None
     if args.p95_budget:
         if args.compare_layouts:
@@ -400,6 +418,7 @@ def main():
                 args.compare_layouts,
                 args.spike_ms,
                 require_bound_receipts=args.require_bound_receipts,
+                require_desktop_context=args.require_desktop_context,
             )
         else:
             result = summarize(

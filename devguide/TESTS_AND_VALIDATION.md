@@ -2781,11 +2781,11 @@ for that workstation. Use the same viewport and launch order for both layouts.
 
 The frame receiver's `--desktop` receipt includes the browser-reported
 screen size in CSS pixels, color depth, device pixel ratio and visual viewport
-scale. It records the launcher platform and the declared X11 or Wayland
-session type when available. The measured viewport remains attached to each
-workload. Chromium uses the host window without viewport emulation on this
-route. Confirm the physical connection, output mode and refresh rate at the
-workstation.
+scale. It also records the workstation hostname, the launcher's declared
+X11 or Wayland session type and its configured display endpoints. The
+measured viewport remains attached to each workload. Chromium uses the
+host window without viewport emulation on this route. Confirm the physical
+connection, output mode and refresh rate at the workstation.
 
 The [desktop inputs](evidence/desktop_inputs_20261129.zip) preserve the same
 two 1BRS windows and the earlier open-fragment inputs. Verify both member
@@ -2828,6 +2828,7 @@ for launch in rail-1 column-1 column-2 rail-2; do
 done
 for host in chromium qt; do
   python devtools/frame-latency/summarize.py --require-bound-receipts \
+    --require-desktop-context \
     --compare-layouts "$desktop_work/site-rail" "$desktop_work/site-column" \
     "$desktop_work/$host-rail-1" "$desktop_work/$host-column-1" \
     "$desktop_work/$host-column-2" "$desktop_work/$host-rail-2" \
@@ -2837,11 +2838,24 @@ done
 
 The paired summary checks the exact timing files and both staged manifests.
 The native inputs must match after removing the selected layout. All four
-sessions must share the host, capture settings, viewport and sample counts.
+sessions must share the engine, workstation, display endpoints, capture
+settings, viewport and sample counts. The strict desktop mode refuses older
+receipts that lack a workstation or a configured display endpoint.
 The output preserves separate rail and column timings and retains the two
 site identities. An offline replay reproduces the 96 original captures
 and refuses mixed hosts, mismatched viewports and changed native inputs.
 [Paired layout receiving](evidence/matched_layout_summary_20261130.json)
+
+On Ixtlilton, Chromium 158.0.8127.36 and Sabueso QtWebEngine 6.11.2 at
+`7be8e899` each captured two replacements on the same private 1440 × 900
+X11 display. Both receipts identified the same workstation and endpoint and
+bound their timing files. The staged manifest SHA-256 was
+`c6839a6fdf04db740dfc0fc7ffa0d45922352c1658cc19db355298fcb767dcf1`.
+The focused comparison tests refuse receipts from two workstations or
+two display endpoints even with matching geometry. The original 96 captures
+replay byte for byte through the historical summary route. The strict
+desktop route refuses those earlier receipts because they lack workstation
+and endpoint fields.
 
 The [virtual control](evidence/desktop_timing_context_20261130.json)
 checks that comparison in both engines with the same staged 1BRS site and

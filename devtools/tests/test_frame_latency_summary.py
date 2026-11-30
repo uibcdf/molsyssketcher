@@ -180,6 +180,36 @@ def test_layouts_with_distinct_viewports_are_refused_even_if_each_pair_agrees(la
         compare_layouts(sessions, sites, 100, require_bound_receipts=True)
 
 
+@pytest.mark.parametrize(("other_workstation", "other_display"), [("spika", ":0"), ("nauta", ":1")])
+def test_desktop_layouts_require_the_same_workstation_and_display(
+    layout_pair, other_workstation, other_display
+):
+    sessions, sites = layout_pair
+    options = {"require_bound_receipts": True, "require_desktop_context": True}
+    with pytest.raises(ValueError, match="need a recorded workstation and display"):
+        compare_layouts(sessions, sites, 100, **options)
+
+    for session in sessions:
+        path = session / "receipt.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["desktopContext"].update(
+            workstation="nauta", displayEndpoints={"x11": ":0", "wayland": None}
+        )
+        path.write_text(json.dumps(receipt))
+    result = compare_layouts(sessions, sites, 100, **options)
+    assert result["layouts"]["rail"]["runtime"]["desktopContext"]["workstation"] == "nauta"
+
+    for session in sessions[1:3]:
+        path = session / "receipt.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["desktopContext"].update(
+            workstation=other_workstation, displayEndpoints={"x11": other_display, "wayland": None}
+        )
+        path.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match="different host, capture context, viewport or target"):
+        compare_layouts(sessions, sites, 100, **options)
+
+
 def test_capture_timestamp_receipt_and_decode_have_separate_percentiles(tmp_path):
     first = write_session(tmp_path / "first", 10, delivery=-2)
     second = write_session(tmp_path / "second", 5, delivery=25)

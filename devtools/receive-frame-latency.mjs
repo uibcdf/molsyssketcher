@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { hostname } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
@@ -797,9 +798,14 @@ async function receive(transport) {
     const sessionType = process.env.XDG_SESSION_TYPE;
     transport.receipt.desktopContext = {
       platform: process.platform,
+      workstation: hostname(),
       sessionType: ["wayland", "x11"].includes(sessionType)
         ? sessionType
         : null,
+      displayEndpoints: {
+        x11: process.env.DISPLAY || null,
+        wayland: process.env.WAYLAND_DISPLAY || null,
+      },
       ...display,
     };
   }
