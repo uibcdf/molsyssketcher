@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   renameSync,
@@ -12,6 +13,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { stageExample } from "./staged-example.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const temporary = mkdtempSync(join(tmpdir(), "molsyssketcher-conda-layout-"));
@@ -35,6 +37,17 @@ function checkRefusal(relocated, name, change, diagnostic) {
   if (result.error) throw result.error;
   assert.equal(result.status, 1, `Expected installed refusal for ${name}.`);
   assert.match(result.stderr, diagnostic);
+  const site = join(temporary, `site-${name}`);
+  assert.throws(
+    () =>
+      stageExample(site, {
+        kind: "workspace-example",
+        files: { "index.html": "<title>Resource receiver</title>" },
+        installedPrefix: fixture,
+      }),
+    diagnostic,
+  );
+  assert.equal(existsSync(site), false, `Expected no staged site for ${name}.`);
 }
 
 try {

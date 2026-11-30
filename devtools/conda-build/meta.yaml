@@ -24,6 +24,8 @@ test:
   requires:
     - nodejs 24.22.1
   source_files:
+    - devtools/version.mjs
+    - devtools/conda-build/installed-resources.mjs
     - devtools/conda-build/run_test.mjs
   commands:
     - node devtools/conda-build/run_test.mjs

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "5b624c7fd5d5f71346a8838a361324c9f6671ed2",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "Shared installed resource verification in the standalone Conda recipe test and in staging for visual consumers.",
+  "sourceSha256": {
+    "devtools/conda-build/installed-resources.mjs": "11d3751cc83f16d11de6248da5a757b777997b70991f8ad66fd0442a0cf01ce4",
+    "devtools/conda-build/run_test.mjs": "d2fbde9453420e71cd5f5629af7f8b79785007515abeb92487ee7b463bc10189",
+    "devtools/conda-build/meta.yaml": "40cf1d21c20988947d1b8b2d56f19035b391e8dae0e93485b5b14d765b5ac31c",
+    "devtools/staged-example.mjs": "def5d646646bea514f1afdca6c74e4835d907b6f1cf8998615c6976fa6eb3135",
+    "devtools/check-conda-layout.mjs": "8833249e47463b68ca311296145e6e370561b696c76613d9153bb8b1e1c5d47d",
+    "devtools/version.mjs": "746b0851ee77f67c875ca05f6ad4f43c67b3fd643103cc795b8ec6a9cce22698"
+  },
+  "positiveStaging": {
+    "original": {
+      "manifestedResources": 59,
+      "siteBytesMatchBaseline": true,
+      "siteManifestSha256": "5bef56971c299a4e21e71fb386ed0169bbb020b721f816a8bab4e30e767ceadd",
+      "assetManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a"
+    },
+    "staged": {
+      "manifestedResources": 85,
+      "siteBytesMatchBaseline": true,
+      "siteManifestSha256": "7d7b00ef011443ec4d303aad161691624f259c7635db539da0a24d913b9705af",
+      "assetManifestSha256": "b42818977b715867a9a10955a07cbd3af2ca1634fe0783dafe7fee5dae5fb6c9"
+    }
+  },
+  "negativeStaging": [
+    {
+      "case": "unlisted-module",
+      "baselineSiteManifestSha256": "7d7b00ef011443ec4d303aad161691624f259c7635db539da0a24d913b9705af",
+      "corrected": "refused with no staged site",
+      "logSha256": "34ed0b36fda63ad1e6e63803c3fa1072ee17911130b12b36ebde4ac1934167e6"
+    },
+    {
+      "case": "missing-readme-from-root-and-manifest",
+      "baselineSiteManifestSha256": "2bd1c0d214020d79ab8311bd2c593a02747688467a58013924ab1fe5ccd14af7",
+      "corrected": "refused with no staged site",
+      "logSha256": "5882d85946174ff7823c273994c2792042add0cc07dc8f0eeb0b2dd5c9a1903e"
+    }
+  ],
+  "localReceiving": {
+    "handoffPassed": 5,
+    "negativeCasesReceivedByBoth": 5,
+    "recipeSourceFiles": [
+      "devtools/conda-build/installed-resources.mjs",
+      "devtools/conda-build/run_test.mjs",
+      "devtools/version.mjs"
+    ],
+    "recipeTestSourceCopy": "passed",
+    "exitCode": 0,
+    "elapsedSeconds": 7.708,
+    "peakMemoryMiB": 55.2,
+    "logSha256": "72fc39d1c1a6df48a1ff6eea4d4a82ddb8fa45897081be08515cd5ec371d56bc"
+  },
+  "workspaceInitialOpen": {
+    "scope": "Current relocated development prefix, one controlled first open per host.",
+    "reviewZipSha256": "50242d4a5529c390ba2ca92dca4de759da0778c3615aa2a4220b781c5569ae8b",
+    "samplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "siteManifestSha256": "5000d0190ece481d47dc23139bba421c404bd9567d6c9ad9b906b3b77242eedc",
+    "hosts": {
+      "chromium": {
+        "browser": "158.0.8127.36",
+        "checks": {
+          "initial_open_publishes_two_drawings_inspectors_and_save": true,
+          "navigation_and_workspace_ready_timestamps_are_ordered": true
+        },
+        "viewState": {
+          "atomCount": 17,
+          "observationCount": 1,
+          "viewport": [
+            1240,
+            850
+          ],
+          "usable": true
+        },
+        "receiptSha256": "038dc955f7ed3d768f32f23be4942d6f7ce0926510b543b9649145f23875de1f",
+        "exitCode": 0,
+        "elapsedSeconds": 2.437,
+        "peakMemoryMiB": 223.0,
+        "logSha256": "756f5402935a37c60f5d2f46d8ce2f46fc80f207d8202e71a97be93f2452a76a"
+      },
+      "qt": {
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "sabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "initial_open_publishes_two_drawings_inspectors_and_save": true,
+          "navigation_and_workspace_ready_timestamps_are_ordered": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "viewState": {
+          "atomCount": 17,
+          "observationCount": 1,
+          "viewport": [
+            1280,
+            900
+          ],
+          "usable": true
+        },
+        "receiptSha256": "965695cb0476db94373ab7d2b7e4ec722c65569a79246fa23dd221e5dbf19bbe",
+        "exitCode": 0,
+        "elapsedSeconds": 9.477,
+        "peakMemoryMiB": 352.3,
+        "logSha256": "6c0c7e3bc7c31c9f185ade1cb721216f32b52441bc39c5c8a8946d5e373c76cf"
+      }
+    }
+  },
+  "remaining": "Exact Conda candidate, full installed profiles and authorized delivery."
+}

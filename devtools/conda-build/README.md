@@ -22,6 +22,12 @@ entries and the package export metadata before importing the ESM entry.
 The local layout check also rejects an omitted entry, a duplicate manifest
 member, an unlisted file, a symlink and an export targeting another module.
 The suite's prefix inspector confirms the generic inventory controls.
+The recipe test and visual example staging share the installed resource
+reader. A missing README or an unlisted module now prevents staging. The
+historical and current valid prefixes keep byte-identical BTS sites.
+Chromium and Sabueso Qt also open both views from the relocated current
+development layout using this reader.
+[Shared receiving receipt](../../devguide/evidence/conda_shared_inventory_receiving_20261130.json)
 
 The current local layout passes after relocation with 85 manifested files.
 The historical 59-file private install passes the test from its original

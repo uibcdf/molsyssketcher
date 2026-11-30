@@ -188,6 +188,12 @@ embedded test. Its historical entry point predates the workspace factory
 required by the current recipe.
 [Resource inspection](evidence/conda_recipe_inventory_20261130.json)
 
+Visual site staging uses the same resource reader as the Conda recipe.
+Both paths reject the five defective variants. Valid BTS sites keep their
+exact bytes from either prefix. Chromium and Sabueso Qt open the prepared
+two-view workspace from the current relocated development resources.
+[Shared resource receiving](evidence/conda_shared_inventory_receiving_20261130.json)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
