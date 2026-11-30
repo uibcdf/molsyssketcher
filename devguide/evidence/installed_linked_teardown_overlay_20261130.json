@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+    "https://git.uibcdf.org/MolI/sabueso/issues/149"
+  ],
+  "overlay": {
+    "sourceRevision": "4a5acffab041e774d1bb3bd8d6c7bf082cce697f",
+    "originalManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "updatedManifestSha256": "dc357a0a186a94b0104f01d3dc2ccd7241a4174dd1a59a8e7f7e47f14c4959ee",
+    "overlaySha256": "3f9db0cf149a1bf01ea1a64dd752d0a3294b49265905e1e74d9f2097372ca360",
+    "overlayBytes": 8115,
+    "members": {
+      "linked.mjs": "f29e8079414a0d03e6949812a041210188cbc8fed5dc87364e70e3e4b60d5555",
+      "structure.mjs": "8515e2edd885fe491e580992da9f48b7ce327feb0789306673d6d5096707fb48",
+      "handoff-manifest.json": "dc357a0a186a94b0104f01d3dc2ccd7241a4174dd1a59a8e7f7e47f14c4959ee",
+      "sabueso-link.json": "dad9d52c920fce1a0bd4e56e4a5af387eb2ce1efb88a5286e1d013d9be0afd2c",
+      "SHA256SUMS": "dc16fff4222d630ddae09b80835abfe54a35ad10f843c795d9282e1960e4b109"
+    },
+    "changedStagePaths": [
+      "linked.mjs",
+      "structure.mjs",
+      "handoff-manifest.json",
+      "sabueso-link.json"
+    ],
+    "verifiedManifestFiles": 67
+  },
+  "retainedInputs": {
+    "originalCondaSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "originalDeckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "originalInstalledEsmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "viewerRuntimeSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd"
+  },
+  "hostRuns": {
+    "overlay-chromium": {
+      "checks": 15,
+      "host": "158.0.8127.36",
+      "receiptSha256": "80725531f3de99d7ff0a827bdbd45ba2f9ed064ed4e4cd538cd7e97548d67d6d",
+      "observed": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      }
+    },
+    "overlay-qt": {
+      "checks": 21,
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "53d895941b08b9e9fd1c0933a5952f3838440e12e3edc219f2ae115e00b0fbcd",
+      "observed": {
+        "disposed": 1,
+        "retiredDiagram": true,
+        "retiredFrame": true,
+        "retiredTarget": true,
+        "statusUnchanged": true,
+        "operationsAfterDispose": []
+      }
+    },
+    "startup-chromium": {
+      "checks": 1,
+      "host": "158.0.8127.36",
+      "receiptSha256": "f7006c929a4a3ddeef5bcb24cb8f4ac54d5ea5ee36b419edd96c9942d6f05d1e",
+      "observed": {
+        "disposed": 1,
+        "operations": [],
+        "diagramPublished": false,
+        "retiredFrame": true
+      }
+    },
+    "startup-qt": {
+      "checks": 7,
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "0f0c87878ede50615637b2f47328d6971a1823277e8d2eccb0fdf96cc56e5348",
+      "observed": {
+        "disposed": 1,
+        "operations": [],
+        "diagramPublished": false,
+        "retiredFrame": true
+      }
+    }
+  },
+  "installedTrial": {
+    "sabuesoBase": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "priorPrivateNoneditableWheelSha256": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+    "installedSourcesVerified": {
+      "sabueso/explorer/_linked_sketcher.py": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+      "sabueso/explorer/_service.py": "96d1a72842728d138f270b3bffeedc652e1928022ded9ae79dbff459c1aaa7af",
+      "sabueso/explorer/_qt.py": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "sabueso/explorer/_assets/app.js": "797e4359831dd9ef332a6835bdad1e9c989408a0a4c8a06a0ae8335618955f06"
+    },
+    "runs": {
+      "card-accepted": {
+        "checks": [
+          "no_link_at_deck_root",
+          "bts_uses_original_zip_module",
+          "exact_original_binding",
+          "preview_waits_for_user",
+          "linked_uses_verified_installed_module",
+          "native_2d_pointer_maps_source_atom_431",
+          "original_assertion_opens",
+          "source_back_retains_model_and_selection",
+          "native_close_during_held_reload_disposes_once",
+          "preview_close_unmounts_only_its_frame",
+          "native_close_keeps_exact_card_and_link",
+          "linked_preview_reopens_with_fresh_target",
+          "original_assertion_remains_exact_after_native_close",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "receiptSha256": "18f1d310f2628fbe9bb5a795a4678cf425b2831dc95b496c0728ab3d792f632f",
+        "observed": {
+          "pageHide": 1,
+          "disposed": 1,
+          "commandsAfterClose": [
+            "load_molsys_payload"
+          ]
+        }
+      },
+      "card-refusal": {
+        "checks": [
+          "no_link_at_deck_root",
+          "linked_handoff_failure_reported",
+          "bts_uses_original_zip_module",
+          "invalid_link_leaves_original_card_readable",
+          "linked_route_refuses_the_new_manifest_on_the_exact_card",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "receiptSha256": "a00cd0285a9665ab1bc4e3d69b1552871b93ee1b0a7a6618f8478a4281773760",
+        "observed": "Linked 1BRS preview unavailable: Choose the verified MolSysSketcher 1BRS handoff. Check the documented values of this argument."
+      }
+    },
+    "precedingTrial": "The extended native pointer journey stopped at an obscured THR 42 control. The focused installed run measures Close during reload, exact Card and source identity, and fresh reopen. The standalone updated receivers also exercise the complete bidirectional route."
+  },
+  "remaining": "Sabueso admission of the new manifest and receiving the corrected preview through the installed Card/Deck route."
+}

@@ -53,6 +53,14 @@ the real viewer controller if it finishes starting after page hide.
 Chromium and Sabueso Qt receive both interruptions and the live mapping.
 [Linked teardown](LINKED_VIEW_PROFILE.md#closing-during-viewer-opening-or-reload)
 
+The two teardown scripts now have an overlay on the original installed
+1BRS profile. Both development hosts receive the exact retained model and
+viewer with the overlay. The installed Card/Deck reproduces one late model
+command with its admitted profile and refuses the updated digest while
+preserving the Card. Owner admission and renewed installed testing remain
+P5.2 work.
+[Installed teardown handoff](TESTS_AND_VALIDATION.md#updated-teardown-handoff-for-installed-receiving)
+
 Chromium and Sabueso Qt now pick the mapped fragment atom through a rotated
 and sheared interaction viewport. The analytical water path and the deposited
 4G0C first-leg deuterium receive exact pointer picks. The native 4G0C

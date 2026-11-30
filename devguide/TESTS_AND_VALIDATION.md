@@ -1318,6 +1318,35 @@ measurement covers the whole software-rendered Qt unit. The allocation source
 remains open. The installed early-close and later reopen checks both passed.
 [Executed comparison](evidence/installed_linked_close_comparison_20261130.json)
 
+#### Updated teardown handoff for installed receiving
+
+The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies
+the two linked example scripts from MolSysSketcher `4a5acff` to the verified
+67-file 1BRS site reconstructed above. It supplies the updated manifest,
+the matching binding file and member checksums. The model, mapping, viewer,
+ESM resources, Card, Deck occurrence and source assertion keep their exact
+original identities. Apply the overlay in a separate copy of the original
+site with manifest digest `ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53`.
+
+The updated manifest SHA-256 is
+`dc357a0a186a94b0104f01d3dc2ccd7241a4174dd1a59a8e7f7e47f14c4959ee`.
+Verify `SHA256SUMS` in the updated site, then verify all manifest members.
+The linked development receivers pass 15 Chromium and 21 Sabueso Qt checks
+with the original installed ESM and viewer. Both hosts also retire a late
+controller during startup with zero replay commands.
+
+In the private noneditable Sabueso wheel, hold the reply to `clear_all`
+while reloading the admitted 1BRS preview. Press Sabueso's own Close
+interaction preview button, then release the held reply. The admitted
+version receives page hide and disposes once. It still dispatches
+`load_molsys_payload` after close. The exact Card, fresh preview and
+original source assertion remain available. When launched with the overlay,
+the same wheel reports its manifest refusal and preserves the original
+1BRS Card and the independent BTS drawing. Owner admission of the new
+digest and a fresh installed Card/Deck run remain P5.2 work.
+[Executed receipt](evidence/installed_linked_teardown_overlay_20261130.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 #### Isolated 1BRS surfaces in Qt
 
 Stage the recovered, manifest-verified 1BRS profile with
