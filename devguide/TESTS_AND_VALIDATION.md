@@ -2046,6 +2046,38 @@ lifetime open under P5.2.
 [Executed teardown receipt](evidence/viewer_terminal_teardown_20261130.json) ·
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
 
+#### Collection after closing the linked 1BRS view
+
+The matched development-host comparison stages the linked example from
+`079c320` and `d8e4d8c` under the same shell using the isolation receiver's
+`stage` selector. All 80 files per site are checked. The two linked example
+scripts are the only file differences. The original installed module, model
+and viewer bundle are shared. Each revision runs once in Chromium 158 and
+once in the Sabueso Qt development window with QtWebEngine 6.11.2 on Xvfb.
+
+Each run receives the 48-atom structure 0 and selects viewer atom 29 through
+the diagram. The shell retains only weak references to the viewer controller,
+3D frame, 3D document and preview document. It invokes the linked example's
+disposal while leaving the preview mounted. Each sample forces collection
+through CDP before reading the weak references. A held plain object survives
+until its explicit release, and an unheld control is collected.
+
+| Host and revision | 3D controller and document still reachable inside closed preview | Renderer nodes at that point | Renderer heap used at that point | Final unit anonymous memory above empty shell |
+| --- | --- | ---: | ---: | ---: |
+| Chromium `079c320` | Yes | 2,830 | 30.81 MiB | 130.25 MiB |
+| Chromium `d8e4d8c` | No | 77 | 2.61 MiB | 161.52 MiB |
+| Sabueso Qt `079c320` | Yes | 2,832 | 28.17 MiB | 263.83 MiB |
+| Sabueso Qt `d8e4d8c` | No | 77 | 1.78 MiB | 277.63 MiB |
+
+After removing the preview, all four runs return to one document and 14
+renderer nodes. The final samples follow a second collection after another
+500 ms. The observed objects are unreachable in both revisions at that point.
+Thirteen Chromium listeners remain in each run. The two Qt runs return to
+zero listeners. The separate unit anonymous-memory measurements are from
+one closure per revision and host. Installed Card/Deck lifecycle, repeatable
+process-memory budgets and connected-display validation remain P5.2 work.
+[Matched collection receipt](evidence/linked_viewer_collection_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

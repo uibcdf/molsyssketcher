@@ -57,6 +57,14 @@ receives the same installed module, model and viewer with the updated
 example scripts.
 [Controller reference receipt](evidence/linked_controller_release_20261130.json)
 
+After forced collection, the updated linked example releases the 1BRS
+controller and the 3D document while the parent preview remains mounted.
+Chromium and Sabueso Qt both observe this with the original model and viewer
+bundle. The matched previous revision releases those objects after the
+preview is removed. Unit anonymous memory remains above the empty-shell
+sample after both frames retire in all four executions.
+[Matched collection](TESTS_AND_VALIDATION.md#collection-after-closing-the-linked-1brs-view)
+
 Firefox ESR now exposes both exact inspector selection statuses through
 AT-SPI on a private Xvfb desktop with two browser TaskController workers.
 The desktop run stays within the task cap. Its speech probes still lack

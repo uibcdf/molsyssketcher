@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "One matched 48-atom 1BRS closure per revision in each development host.",
+  "source": {
+    "baseline": {
+      "revision": "079c320471b113587c77f3eaf1c81d08c909a12c",
+      "stagedManifestSha256": "9c1af5ccbab73f9e2beda923c6dbd8d9a1738b80bb0b8cacdac4acef94ccf1dc"
+    },
+    "fixed": {
+      "revision": "d8e4d8c2a2f3168ccb39cdc7c356330f201872be",
+      "stagedManifestSha256": "c7f5c3752179bbf72611d4692db12e5ec53b20efa11f08071dedf4381fb03ec6"
+    }
+  },
+  "stagedInputs": {
+    "installedResourcesManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "linkedModelSha256": "892a1155f1549973f619af6323f78f029f561121b31e4d69fbca046a3c391765",
+    "viewerBundleSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "verifiedFilesPerSite": 80,
+    "changedSiteFiles": [
+      "linked.mjs",
+      "structure.mjs"
+    ],
+    "stageSelector": "node devtools/receive-linked-isolation.mjs stage PROFILE SITE",
+    "receiverSha256": "7ddbc9607c116250edaf7ddbb11fecfe90d1b940ca7a377af4a4c4bc5128e758"
+  },
+  "protocol": {
+    "modelAtoms": 48,
+    "structureIndex": 0,
+    "selectedViewerAtom": 29,
+    "settlementMs": 500,
+    "collectionCommand": "HeapProfiler.collectGarbage",
+    "samples": [
+      "Empty shell before preview allocation",
+      "Exact linked scene with 3D atom 29 selected",
+      "Linked example disposed and 3D frame removed, with the parent preview still mounted",
+      "Parent preview removed and held control released",
+      "A second collection after another 500 ms with both frames removed"
+    ],
+    "controls": "The shell holds WeakRefs only to each observed object. A retained plain object stays readable until explicitly released. A second plain object without a strong reference is collected. Each sample forces collection in a separate CDP call before reading the WeakRefs."
+  },
+  "hosts": {
+    "chromium": "158.0.8127.36",
+    "chromiumDisplay": "headless Chromium with software rendering",
+    "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "qtRuntime": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "qtDisplay": "private Xvfb display with Sabueso Qt development window"
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2048,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "wallSeconds": 40,
+    "concurrency": 1
+  },
+  "runs": {
+    "chromium": {
+      "baseline": {
+        "receiptSha256": "9b4ec63caab7bf76e9b4a6f7cf6fecf35fe883eac23ef090a5f84f6c9ed6bc86",
+        "elapsedSeconds": 14.773,
+        "peakMemoryMiB": 488.3,
+        "peakTasksAtFinalSample": 123,
+        "taskLimitEventsAtFinalSample": 0,
+        "memoryHighEventsAtFinalSample": 0,
+        "exitCode": 0,
+        "checks": 7,
+        "disposed": {
+          "previewMounted": true,
+          "structureRemoved": true,
+          "diagramDisposed": true,
+          "targetRetired": true,
+          "parentHandleCleared": false,
+          "readinessCleared": false
+        },
+        "phases": {
+          "emptyShell": {
+            "rendererHeapUsedBytes": 631492,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 193892352
+          },
+          "selected": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 36877036,
+            "rendererDocuments": 3,
+            "rendererNodes": 3012,
+            "rendererJsListeners": 758,
+            "unitAnonymousBytes": 452124672
+          },
+          "closedInsideMountedPreview": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 32304240,
+            "rendererDocuments": 3,
+            "rendererNodes": 2830,
+            "rendererJsListeners": 655,
+            "unitAnonymousBytes": 408379392
+          },
+          "previewRemoved": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 1528800,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 13,
+            "unitAnonymousBytes": 365113344
+          },
+          "afterSecondCollection": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 1528684,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 13,
+            "unitAnonymousBytes": 330465280
+          }
+        },
+        "terminalProcessAnonymousRss": {
+          "node": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 78557184,
+            "anonymousRssBytesAtEnd": 80072704
+          },
+          "other": {
+            "processesAtStart": 4,
+            "processesAtEnd": 4,
+            "anonymousRssBytesAtStart": 3428352,
+            "anonymousRssBytesAtEnd": 3428352
+          },
+          "zygote": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 32772096,
+            "anonymousRssBytesAtEnd": 32772096
+          },
+          "gpu-process": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 23298048,
+            "anonymousRssBytesAtEnd": 126906368
+          },
+          "utility": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 35749888,
+            "anonymousRssBytesAtEnd": 37265408
+          },
+          "renderer": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 59449344,
+            "anonymousRssBytesAtEnd": 89280512
+          }
+        }
+      },
+      "fixed": {
+        "receiptSha256": "3e53d0acdf0656f7934499764d34e4a69eb7d9ec36464a4deb5b5cd7e3b3b465",
+        "elapsedSeconds": 16.766,
+        "peakMemoryMiB": 508.2,
+        "peakTasksAtFinalSample": 121,
+        "taskLimitEventsAtFinalSample": 0,
+        "memoryHighEventsAtFinalSample": 0,
+        "exitCode": 0,
+        "checks": 7,
+        "disposed": {
+          "previewMounted": true,
+          "structureRemoved": true,
+          "diagramDisposed": true,
+          "targetRetired": true,
+          "parentHandleCleared": true,
+          "readinessCleared": true
+        },
+        "phases": {
+          "emptyShell": {
+            "rendererHeapUsedBytes": 631492,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 195813376
+          },
+          "selected": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 37069428,
+            "rendererDocuments": 3,
+            "rendererNodes": 2983,
+            "rendererJsListeners": 735,
+            "unitAnonymousBytes": 460210176
+          },
+          "closedInsideMountedPreview": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 2733172,
+            "rendererDocuments": 2,
+            "rendererNodes": 77,
+            "rendererJsListeners": 13,
+            "unitAnonymousBytes": 369315840
+          },
+          "previewRemoved": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 1528800,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 13,
+            "unitAnonymousBytes": 367411200
+          },
+          "afterSecondCollection": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 1528684,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 13,
+            "unitAnonymousBytes": 365174784
+          }
+        },
+        "terminalProcessAnonymousRss": {
+          "node": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 79069184,
+            "anonymousRssBytesAtEnd": 81690624
+          },
+          "other": {
+            "processesAtStart": 4,
+            "processesAtEnd": 4,
+            "anonymousRssBytesAtStart": 3436544,
+            "anonymousRssBytesAtEnd": 3436544
+          },
+          "zygote": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 32772096,
+            "anonymousRssBytesAtEnd": 32772096
+          },
+          "gpu-process": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 23429120,
+            "anonymousRssBytesAtEnd": 159584256
+          },
+          "utility": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 35856384,
+            "anonymousRssBytesAtEnd": 37220352
+          },
+          "renderer": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 59449344,
+            "anonymousRssBytesAtEnd": 88727552
+          }
+        }
+      }
+    },
+    "qt": {
+      "baseline": {
+        "receiptSha256": "7001d9fece89a557d630050c1a2302b10992f398b7a228722bc7746b62573e77",
+        "elapsedSeconds": 17.268,
+        "peakMemoryMiB": 706.2,
+        "peakTasksAtFinalSample": 78,
+        "taskLimitEventsAtFinalSample": 0,
+        "memoryHighEventsAtFinalSample": 0,
+        "exitCode": 0,
+        "checks": 13,
+        "disposed": {
+          "previewMounted": true,
+          "structureRemoved": true,
+          "diagramDisposed": true,
+          "targetRetired": true,
+          "parentHandleCleared": false,
+          "readinessCleared": false
+        },
+        "phases": {
+          "emptyShell": {
+            "rendererHeapUsedBytes": 442884,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 307216384
+          },
+          "selected": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 31921248,
+            "rendererDocuments": 3,
+            "rendererNodes": 2985,
+            "rendererJsListeners": 722,
+            "unitAnonymousBytes": 629686272
+          },
+          "closedInsideMountedPreview": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 29538504,
+            "rendererDocuments": 3,
+            "rendererNodes": 2832,
+            "rendererJsListeners": 644,
+            "unitAnonymousBytes": 618459136
+          },
+          "previewRemoved": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 844560,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 583864320
+          },
+          "afterSecondCollection": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 844404,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 583864320
+          }
+        },
+        "terminalProcessAnonymousRss": {
+          "node": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 85041152,
+            "anonymousRssBytesAtEnd": 90382336
+          },
+          "xvfb": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 12394496,
+            "anonymousRssBytesAtEnd": 12394496
+          },
+          "qt-host": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 182263808,
+            "anonymousRssBytesAtEnd": 394510336
+          },
+          "zygote": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 20410368,
+            "anonymousRssBytesAtEnd": 20410368
+          },
+          "renderer": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 16830464,
+            "anonymousRssBytesAtEnd": 75575296
+          }
+        }
+      },
+      "fixed": {
+        "receiptSha256": "b3f8bb0eaa58a3430e902de62bbd4d3b496217a6297429600b58c83fd2bbe8cf",
+        "elapsedSeconds": 17.198,
+        "peakMemoryMiB": 717.0,
+        "peakTasksAtFinalSample": 78,
+        "taskLimitEventsAtFinalSample": 0,
+        "memoryHighEventsAtFinalSample": 0,
+        "exitCode": 0,
+        "checks": 13,
+        "disposed": {
+          "previewMounted": true,
+          "structureRemoved": true,
+          "diagramDisposed": true,
+          "targetRetired": true,
+          "parentHandleCleared": true,
+          "readinessCleared": true
+        },
+        "phases": {
+          "emptyShell": {
+            "rendererHeapUsedBytes": 442884,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 305790976
+          },
+          "selected": {
+            "weakReferencesReachable": {
+              "viewer": true,
+              "structureFrame": true,
+              "structureDocument": true,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 31750056,
+            "rendererDocuments": 3,
+            "rendererNodes": 2983,
+            "rendererJsListeners": 722,
+            "unitAnonymousBytes": 638296064
+          },
+          "closedInsideMountedPreview": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": true,
+              "heldControl": true,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 1870880,
+            "rendererDocuments": 2,
+            "rendererNodes": 77,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 599412736
+          },
+          "previewRemoved": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 844560,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 596910080
+          },
+          "afterSecondCollection": {
+            "weakReferencesReachable": {
+              "viewer": false,
+              "structureFrame": false,
+              "structureDocument": false,
+              "previewDocument": false,
+              "heldControl": false,
+              "unheldControl": false
+            },
+            "rendererHeapUsedBytes": 844404,
+            "rendererDocuments": 1,
+            "rendererNodes": 14,
+            "rendererJsListeners": 0,
+            "unitAnonymousBytes": 596910080
+          }
+        },
+        "terminalProcessAnonymousRss": {
+          "node": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 84373504,
+            "anonymousRssBytesAtEnd": 89976832
+          },
+          "xvfb": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 12394496,
+            "anonymousRssBytesAtEnd": 12394496
+          },
+          "qt-host": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 181874688,
+            "anonymousRssBytesAtEnd": 408764416
+          },
+          "zygote": {
+            "processesAtStart": 2,
+            "processesAtEnd": 2,
+            "anonymousRssBytesAtStart": 20414464,
+            "anonymousRssBytesAtEnd": 20414464
+          },
+          "renderer": {
+            "processesAtStart": 1,
+            "processesAtEnd": 1,
+            "anonymousRssBytesAtStart": 16822272,
+            "anonymousRssBytesAtEnd": 75018240
+          }
+        }
+      }
+    }
+  },
+  "remaining": "Object collectability is observed after forced collection. Final anonymous memory remains above the starting value in every run. The four executions leave installed Card/Deck admission, product budgets and physical-display lifetime open."
+}
