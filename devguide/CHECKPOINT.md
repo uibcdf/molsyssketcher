@@ -431,6 +431,15 @@ panel DOM. The two owner paths are reported in MolSysViewer #386. The
 two-cycle default Qt receiver still passes.
 [Replay operation receiving](TESTS_AND_VALIDATION.md#isolating-viewer-replay-operations)
 
+Source-summary diagrams now omit the all-white connector mask. The native
+eight-observation 1BRS comparison receives 64 trusted clicks across both
+hosts. Qt's capture p95 falls from 71.09 to 34.84 ms. Headless Chromium's
+capture p95 reads 73.37 and 72.90 ms. Changes in rasterization are recorded
+alongside the exact normalized SVG match. Prepared chemical glyphs still
+receive their connector cutouts. P0.6 and I5.4 retain approved-budget and
+connected-display receiving.
+[Source-summary connector masks](TESTS_AND_VALIDATION.md#connector-masks-on-source-summary-diagrams)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

@@ -213,6 +213,8 @@ test("crowded native connections expose masked complete selection/focus traces a
         root = document.querySelector("#a > svg"),
         edges = root.querySelector('[data-layer="native-connections"]'),
         mask = edges.getAttribute("mask");
+      if (!mask || !root.querySelector('mask rect[fill="black"]'))
+        throw Error("Chemical labels need connector cutouts");
       const received = [];
       for (const incidence of scene.incidences) {
         view.setSelection(incidence.id, scene.generation);
@@ -2368,6 +2370,15 @@ test("real interface pages render exact source summaries, native roles and schem
           root = document.querySelector("#a > svg"),
           selection = view.state.selection,
           camera = JSON.stringify(view.state.viewport);
+        const traces = root.querySelectorAll(
+          '[data-layer="diagram-selection"] polyline',
+        );
+        if (
+          root.querySelector('mask, [data-layer="native-connections"][mask]') ||
+          !traces.length ||
+          [...traces].some((trace) => trace.hasAttribute("mask"))
+        )
+          throw Error("Source summaries must retain unmasked selection paths");
         const bad = structuredClone(c.input);
         bad.parents[0].summary.atomIds.pop();
         if (
@@ -2394,6 +2405,8 @@ test("real interface pages render exact source summaries, native roles and schem
         const info = view.inspect(),
           svg = view.exportSvg(),
           dom = new DOMParser().parseFromString(svg, "image/svg+xml");
+        if (dom.querySelector('mask, [data-layer="native-connections"][mask]'))
+          throw Error("Source summary exports must omit the empty mask");
         if (
           JSON.stringify(
             JSON.parse(dom.querySelector("metadata").textContent).inspection,

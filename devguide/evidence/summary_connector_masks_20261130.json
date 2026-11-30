@@ -1,0 +1,1057 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "2a3384b250a70c7978c7e72a666b12862f36efb0",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Trusted pointer selection of donor occurrence 0 in the native 1BRS eight-observation column. Both parents are source summaries.",
+  "staged": {
+    "manifestSha256": {
+      "baseline": "ae71a4b259f279d9115e658d1eb1936c15836cd6c18e602002c216e258fe2396",
+      "candidate": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78"
+    },
+    "sharedInputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+    "harnessSha256": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc",
+    "changedAssets": {
+      "assets/share/molsyssketcher/asset-manifest.json": {
+        "baseline": "78429d8b027de042f61e3ab4d85d137b11dd090cea33eabf6dcbc2d33092ad21",
+        "candidate": "b95fe190f8225935b44a9285b8d7fb96786a8b18781e7d1aaf22f48394f2016e"
+      },
+      "assets/share/molsyssketcher/dist/interaction-svg.js": {
+        "baseline": "ed0360f8bff7ec4248fbfcc79d87519ec019574541b8d1fbd1f8d69b917b0798",
+        "candidate": "300dd061b84bfec7f58679c8d96b1cf848f5f0c3db4fdab99d0592c9d10d08a4"
+      }
+    }
+  },
+  "sourceSha256": {
+    "src/interaction-svg.ts": "a1a3fd9f42121ef6ec9559b5a06d1d35d648c32707dfb5aa33be6265d41a5574",
+    "tests/browser/interactions.browser.mjs": "ff601fa0e9dae2ae3ec62d706111f6eb95d2e72ad66dcfdf87c1b20b37b617e2",
+    "devtools/frame-latency/app.mjs": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc",
+    "devtools/receive-frame-latency.mjs": "cb92d1cec890cd31b78981287518200b748c9f3acaa80df8f21b63e8859c5b30",
+    "devtools/browser-example.mjs": "68bc4d7430628cc79c4d464fb6e27ec70abb8e0863e333175b15a143c5f01ed8",
+    "devtools/qt-example.mjs": "4a2c486041c9be2e7253df567b04fe24acbd8dfd579b6f4c576c6abdb22a4566"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 100,
+    "lpNumThreads": 1
+  },
+  "runs": [
+    {
+      "session": "chromium-1brs-baseline-a",
+      "host": "chromium",
+      "variant": "baseline",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "3222e0f9d546622291d6c1d972bc6f4071bdc23b316e9269817f15149796db8a",
+      "measurementSha256": "04a0d00864a3df3ceadbea2f41f174284330df05e1b3583931b8830aa04b1123",
+      "samples": [
+        {
+          "inputToCommitMs": 57.4,
+          "inputToCaptureMs": 73.367,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 802.395,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 71.179,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 813.712,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 15.723,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 780.354,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 784
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 5.599,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 811.145,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 808
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 16.243,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 780.239,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 784
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 20.725,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 957.969,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 968
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 13.031,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 802.678,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 808
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 15.678,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 870.128,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        }
+      ]
+    },
+    {
+      "session": "chromium-1brs-candidate-a",
+      "host": "chromium",
+      "variant": "candidate",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "631987dcdbcc6aa474d3c247285d1c78723e150c7c96eee22cef5b204fd948ed",
+      "samples": [
+        {
+          "inputToCommitMs": 56.2,
+          "inputToCaptureMs": 67.755,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 706.905,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 760
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 18.077,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 672.156,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 680
+        },
+        {
+          "inputToCommitMs": 61,
+          "inputToCaptureMs": 72.899,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 703.62,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 768
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 18.425,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 862.795,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 872
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 17.741,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 756.654,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 760
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 8.795,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 685.166,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 680
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 20.785,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 756.134,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 768
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 19.867,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 735.12,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 744
+        }
+      ]
+    },
+    {
+      "session": "qt-1brs-candidate-a",
+      "host": "qt",
+      "variant": "candidate",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "2b401df3e9ac8f434f5667ca27fa7383b8963615df4945517c5d66e2428554af",
+      "measurementSha256": "202778a3eeed92e410cf3b1e0756ec904663ab0d9d02691cdcef825eea799327",
+      "samples": [
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 26.671,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.966,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 26.329,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 53.815,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 26.2,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 56.274,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 26.14,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 56.627,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 34.842,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 18.611,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.7,
+          "inputToCaptureMs": 21.597,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.291,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 24
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 27.27,
+          "commitToAnimationCallbackMs": 1.3,
+          "captureToReceiverMs": 54.271,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 26.365,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 56.009,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        }
+      ]
+    },
+    {
+      "session": "qt-1brs-baseline-a",
+      "host": "qt",
+      "variant": "baseline",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "63061b07c1c9c3be0deb077de61e431dc349c3880ab0d6fb5053388120cf752b",
+      "measurementSha256": "590b893442ea2e829eaf23608bf2f29a2607d5eb1f07a24c9c484e0720997e98",
+      "samples": [
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.295,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 53.427,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.376,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.751,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 33.355,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 55.489,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.11,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.627,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.933,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 66.484,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.986,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 14.851,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.221,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 59.24,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 32.287,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 55.742,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "session": "qt-1brs-baseline-b",
+      "host": "qt",
+      "variant": "baseline",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "63061b07c1c9c3be0deb077de61e431dc349c3880ab0d6fb5053388120cf752b",
+      "measurementSha256": "99786b6dc7e0b7043c13c8e1b65879b0f3fe854d723941c113d71f90e39bb069",
+      "samples": [
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 29.824,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 55.892,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 30.781,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 55.685,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 33.062,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 55.184,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.567,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 56.013,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 71.092,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 16.433,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 80
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 33.065,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 52.688,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 32.666,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 54.908,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 32.325,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 53.79,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 40
+        }
+      ]
+    },
+    {
+      "session": "qt-1brs-candidate-b",
+      "host": "qt",
+      "variant": "candidate",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "receiptSha256": "2b401df3e9ac8f434f5667ca27fa7383b8963615df4945517c5d66e2428554af",
+      "measurementSha256": "73963cfa1b3af949314c5f387fead2246cc027ddb03890566a4c739d6683c091",
+      "samples": [
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 24.943,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 51.692,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 25.924,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 51.957,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 26.289,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 54.042,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.6,
+          "inputToCaptureMs": 26.507,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 54.73,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.5,
+          "inputToCaptureMs": 26.545,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 67.273,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 26.468,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 15.635,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 25.811,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 53.368,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 26.243,
+          "commitToAnimationCallbackMs": 1.2,
+          "captureToReceiverMs": 52.409,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 32
+        }
+      ]
+    },
+    {
+      "session": "chromium-1brs-candidate-b",
+      "host": "chromium",
+      "variant": "candidate",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "b80eba4c28f365f21e7b6a0c7ba83a8453ff4a17a7264718a81c088e7b527cc0",
+      "samples": [
+        {
+          "inputToCommitMs": 57.2,
+          "inputToCaptureMs": 65.991,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 706.382,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 760
+        },
+        {
+          "inputToCommitMs": 1.4,
+          "inputToCaptureMs": 17.313,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 670.995,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 680
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 16.937,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 755.696,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 760
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 7.691,
+          "commitToAnimationCallbackMs": 0.8,
+          "captureToReceiverMs": 782.902,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 14.677,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 755.558,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 760
+        },
+        {
+          "inputToCommitMs": 1,
+          "inputToCaptureMs": 6.831,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 683.302,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 680
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 5.655,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 676.266,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 672
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 16.445,
+          "commitToAnimationCallbackMs": 0.9,
+          "captureToReceiverMs": 759.224,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 768
+        }
+      ]
+    },
+    {
+      "session": "chromium-1brs-baseline-b",
+      "host": "chromium",
+      "variant": "baseline",
+      "runtime": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "3222e0f9d546622291d6c1d972bc6f4071bdc23b316e9269817f15149796db8a",
+      "measurementSha256": "48a028981e6e3285934dcedef437aa5042fd332a7b6fe04df1b62c3036ecf03a",
+      "samples": [
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 66.634,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 813.466,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 66.247,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 807.908,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 16.461,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 769.181,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 21.269,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 767.361,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 776
+        },
+        {
+          "inputToCommitMs": 1.2,
+          "inputToCaptureMs": 11.115,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 785.113,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 784
+        },
+        {
+          "inputToCommitMs": 1.1,
+          "inputToCaptureMs": 18.193,
+          "commitToAnimationCallbackMs": 1.1,
+          "captureToReceiverMs": 853.496,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 864
+        },
+        {
+          "inputToCommitMs": 0.9,
+          "inputToCaptureMs": 5.739,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 884.692,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 880
+        },
+        {
+          "inputToCommitMs": 1.3,
+          "inputToCaptureMs": 10.047,
+          "commitToAnimationCallbackMs": 1,
+          "captureToReceiverMs": 783.456,
+          "nextPaintStatus": "recorded",
+          "inputToNextPaintMs": 784
+        }
+      ]
+    }
+  ],
+  "rollup": [
+    {
+      "host": "chromium",
+      "variant": "baseline",
+      "pixelHashPairs": [
+        [
+          "5bde77b185b87a01a7414a3a3da5decd44e3d2cb83d36ab8983d4361a45bf534",
+          "fb230bb7f921b94a989ab991be80441f22e83bc011cb9a318b964fa973744d0c"
+        ]
+      ],
+      "capture": {
+        "samples": 16,
+        "median": 16.352,
+        "p95": 73.367
+      },
+      "nextPaint": {
+        "samples": 16,
+        "median": 836.0,
+        "p95": 968
+      },
+      "commit": {
+        "samples": 16,
+        "median": 1.25,
+        "p95": 57.4
+      }
+    },
+    {
+      "host": "chromium",
+      "variant": "candidate",
+      "pixelHashPairs": [
+        [
+          "6de955928759c2f1ad5a0ff89f104206316335cd3702bfaca99b409cac17f5f3",
+          "b070894757ccb38b73a6034ffb5bc49638dc1f386177aa039f827c3f6eca24b8"
+        ]
+      ],
+      "capture": {
+        "samples": 16,
+        "median": 17.527,
+        "p95": 72.899
+      },
+      "nextPaint": {
+        "samples": 16,
+        "median": 760.0,
+        "p95": 872
+      },
+      "commit": {
+        "samples": 16,
+        "median": 1.25,
+        "p95": 61
+      }
+    },
+    {
+      "host": "qt",
+      "variant": "candidate",
+      "pixelHashPairs": [
+        [
+          "4dcc294a377e8de956629285e14700f31c01b5e433e7379df3d9d04bd37b10ca",
+          "480177bb85c4dfa50475f321ed8e767d318bf81a165ec2a709d1a942a069026b"
+        ]
+      ],
+      "capture": {
+        "samples": 16,
+        "median": 26.309,
+        "p95": 34.842
+      },
+      "nextPaint": {
+        "samples": 16,
+        "median": 32.0,
+        "p95": 40
+      },
+      "commit": {
+        "samples": 16,
+        "median": 1.5,
+        "p95": 1.7
+      }
+    },
+    {
+      "host": "qt",
+      "variant": "baseline",
+      "pixelHashPairs": [
+        [
+          "febcd1f5eb02919d1e3d9c1c85d5a43234a2a2660f0c6dda54798cfd12c900d0",
+          "682b683e3cb64ecca87e27da6bca4b84bcc6d9c65f4f3fa1e060acb7f169d7c0"
+        ]
+      ],
+      "capture": {
+        "samples": 16,
+        "median": 33.165,
+        "p95": 71.092
+      },
+      "nextPaint": {
+        "samples": 16,
+        "median": 40.0,
+        "p95": 80
+      },
+      "commit": {
+        "samples": 16,
+        "median": 1.4,
+        "p95": 1.6
+      }
+    }
+  ],
+  "visualComparison": {
+    "chromium": {
+      "structure": {
+        "baseline": [
+          {
+            "phase": "ready",
+            "maskCount": 1,
+            "maskReferences": 1,
+            "traceCount": 0,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "818ac9c15b2a3f36779e3eb629eb8e0311433fb1889d1cce8e84e22611df332f"
+          },
+          {
+            "phase": "selected",
+            "maskCount": 1,
+            "maskReferences": 2,
+            "traceCount": 1,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "679fdca04576091d9152828373b7ae9542cfb3bf049b2f478710dd2f14f65581"
+          }
+        ],
+        "candidate": [
+          {
+            "phase": "ready",
+            "maskCount": 0,
+            "maskReferences": 0,
+            "traceCount": 0,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "818ac9c15b2a3f36779e3eb629eb8e0311433fb1889d1cce8e84e22611df332f"
+          },
+          {
+            "phase": "selected",
+            "maskCount": 0,
+            "maskReferences": 0,
+            "traceCount": 1,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "679fdca04576091d9152828373b7ae9542cfb3bf049b2f478710dd2f14f65581"
+          }
+        ]
+      },
+      "cropRgbDifferences": {
+        "ready": {
+          "samples": 132000,
+          "changed": 2856,
+          "fraction": 0.021636363636363638,
+          "maxDeltaPerPixelHistogram": {
+            "0": 129144,
+            "1": 2839,
+            "7": 5,
+            "14": 3,
+            "15": 3,
+            "25": 6
+          },
+          "maxChannelDifference": 25,
+          "boundingBoxPixels": [
+            162,
+            21,
+            281,
+            295
+          ]
+        },
+        "selected": {
+          "samples": 132000,
+          "changed": 585,
+          "fraction": 0.004431818181818182,
+          "maxDeltaPerPixelHistogram": {
+            "0": 131415,
+            "1": 219,
+            "2": 1,
+            "8": 4,
+            "11": 65,
+            "14": 3,
+            "15": 81,
+            "22": 85,
+            "24": 1,
+            "25": 6,
+            "30": 34,
+            "32": 81,
+            "36": 1,
+            "43": 1,
+            "44": 3
+          },
+          "maxChannelDifference": 44,
+          "boundingBoxPixels": [
+            77,
+            32,
+            277,
+            291
+          ]
+        }
+      },
+      "runs": {
+        "baseline": {
+          "receiptSha256": "45237a36e0ea22f5c23280f8f5a3eef48a67d3f1de2550910eae36f8e044eee6",
+          "screenshotSha256": {
+            "ready": "a7bb9751ac0393c6cddb6354375239cf628f57d994c24824a73e13023ca3141b",
+            "selected": "9162cecedbfaf6007d5d3178c482fb3738b258f911b50dd9269ace8c4ef97f73"
+          }
+        },
+        "candidate": {
+          "receiptSha256": "f29a373fec5066df315d148beca0423e58a7088602b13300bf39cc30974e071c",
+          "screenshotSha256": {
+            "ready": "877f874f03add117804b222da87afbe1a052df62533ededfe6b038e4732ec694",
+            "selected": "05a1c42c2b5665910cafb2ce1ba30ef7917fcce6eb3bd68b684b8b1455d335e0"
+          }
+        }
+      }
+    },
+    "qt": {
+      "structure": {
+        "baseline": [
+          {
+            "phase": "ready",
+            "maskCount": 1,
+            "maskReferences": 1,
+            "traceCount": 0,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "4772a5647fcffc2f38a8951df89cd2863ed36c96b5fa9631a42ab834aa622925"
+          },
+          {
+            "phase": "selected",
+            "maskCount": 1,
+            "maskReferences": 2,
+            "traceCount": 1,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "16546a23243288508338a14222f49f55b02ab6b3eb2e44373816dc0cd2cb71da"
+          }
+        ],
+        "candidate": [
+          {
+            "phase": "ready",
+            "maskCount": 0,
+            "maskReferences": 0,
+            "traceCount": 0,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "4772a5647fcffc2f38a8951df89cd2863ed36c96b5fa9631a42ab834aa622925"
+          },
+          {
+            "phase": "selected",
+            "maskCount": 0,
+            "maskReferences": 0,
+            "traceCount": 1,
+            "bounds": {
+              "x": 12,
+              "y": 85,
+              "width": 440,
+              "height": 300
+            },
+            "normalizedSvgSha256": "16546a23243288508338a14222f49f55b02ab6b3eb2e44373816dc0cd2cb71da"
+          }
+        ]
+      },
+      "cropRgbDifferences": {
+        "ready": {
+          "samples": 132000,
+          "changed": 295,
+          "fraction": 0.002234848484848485,
+          "maxDeltaPerPixelHistogram": {
+            "0": 131705,
+            "1": 290,
+            "2": 4,
+            "3": 1
+          },
+          "maxChannelDifference": 3,
+          "boundingBoxPixels": [
+            162,
+            32,
+            281,
+            291
+          ]
+        },
+        "selected": {
+          "samples": 132000,
+          "changed": 296,
+          "fraction": 0.0022424242424242424,
+          "maxDeltaPerPixelHistogram": {
+            "0": 131704,
+            "1": 291,
+            "2": 4,
+            "3": 1
+          },
+          "maxChannelDifference": 3,
+          "boundingBoxPixels": [
+            162,
+            32,
+            281,
+            291
+          ]
+        }
+      },
+      "runs": {
+        "baseline": {
+          "receiptSha256": "0ed33f1b1382ac78a495303e3ee417ed64efb3cea4e7811f2a9bea18a1efd51e",
+          "screenshotSha256": {
+            "ready": "027b34f16dd52112b681d90b39662c29f959b1f3c5d3087df6a95c1e44cbfdd5",
+            "selected": "8b2c0c8b5121b55abf63cb85aeed2a981841d1eaf3fa0731586e437955bef890"
+          }
+        },
+        "candidate": {
+          "receiptSha256": "3fb4f322f999db1b8b9cab8dfeaec90d3b53f7bc9fa1863b5ca146707502d816",
+          "screenshotSha256": {
+            "ready": "a1a5f7b7aa3be16d5e49325aa2d49e59466e57354d118fb1a7ed7b0a95860294",
+            "selected": "8beec85b90529f172780d2e6050c48074fd8f7b8e9fefdc8063ef3afe5b6de29"
+          }
+        }
+      }
+    }
+  },
+  "initialVisualAttempt": {
+    "status": "failed",
+    "reason": "The exploratory receiver called the staged API before module readiness. No images were produced.",
+    "receiptSha256": "e80ca5c8eeac9a28db8d86e2f272eb289db45e9c3524fc6c618b39b027fc34a4"
+  },
+  "validation": {
+    "npmCiOffline": true,
+    "repositoryCheck": true,
+    "packCheck": true,
+    "interactionBrowserCases": 30,
+    "interactionBrowserCasesPassed": 30,
+    "checkLogSha256": "5a94699c45a19971a0f01dbfcba89e515205509bcb1bd512de5fd3eb0a07011c",
+    "interactionBrowserLogSha256": "11b9dfe0323d578015f054def32c7550a660fdd0a1cf855df35e535de9ef3457"
+  },
+  "measuredCycles": 64
+}

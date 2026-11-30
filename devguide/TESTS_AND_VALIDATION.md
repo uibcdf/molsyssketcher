@@ -1885,6 +1885,40 @@ distribution unresolved without capture. Connected-display receiving still
 needs separate measurements of the two endpoints.
 [Retained-scene receipt](evidence/retained_pointer_scenes_20261130.json)
 
+#### Connector masks on source-summary diagrams
+
+The Interaction View creates the connector mask when a displayed chemical
+glyph needs a cutout. Base connectors and selection and focus paths use
+the shared mask in that case. Source-summary diagrams draw the same paths
+directly. Interaction layout bounds include the full routes with a margin.
+The browser controls check the cutouts in prepared views and the selection
+paths, zoom, pan and standalone SVG in native source-summary views.
+
+Eight launches receive 64 trusted clicks on the first donor of the native
+eight-observation 1BRS column, with two launches per host and build. The
+two staged manifests differ only in the interaction SVG module and its
+asset manifest entry. Each launch rebuilds the SVG before the click and
+checks the exact selected role and changed drawing pixels.
+
+| Host | Capture median / p95 with mask | Capture median / p95 without mask | Browser-reported next-paint median with / without mask |
+| --- | ---: | ---: | ---: |
+| Headless Chromium 158 | 16.35 / 73.37 ms | 17.53 / 72.90 ms | 836 / 760 ms |
+| Sabueso Qt 6.11.2 on Xvfb | 33.17 / 71.09 ms | 26.31 / 34.84 ms | 40 / 32 ms |
+
+The Qt repeat fits the existing 35 ms proposed capture ceiling in this
+sample. Chromium's capture median rises slightly and its tail is similar.
+All 64 clicks have a matched Event Timing entry.
+
+Separately, the SVGs before and after selection match byte for byte after
+removing the original white mask and its references. In 440 × 300 pixel
+crops, Chromium changes 2,856 pixels before selection and 585 after.
+The largest RGB channel differences are 25 and 44 on the 0–255 scale.
+Qt changes 295 and 296 pixels with a maximum channel difference of 3.
+The structure check establishes exact route and indicator geometry. The
+pixel comparison records the resulting rasterization differences.
+The physical-display measurement and budget approval stay open.
+[Connector mask receipt](evidence/summary_connector_masks_20261130.json)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with

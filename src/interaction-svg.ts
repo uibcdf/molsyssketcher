@@ -403,42 +403,42 @@ export function renderInteractionDiagramSvg(
     frame.append(group);
   }
   root.append(frame);
-  const defs = create("defs"),
-    mask = create("mask", {
-      id: `${prefix}-chemical-labels`,
-      maskUnits: "userSpaceOnUse",
-      x: String(b.x),
-      y: String(b.y),
-      width: String(b.width),
-      height: String(b.height),
-    });
-  mask.style.maskType = "luminance";
-  mask.append(
-    create("rect", {
-      x: String(b.x),
-      y: String(b.y),
-      width: String(b.width),
-      height: String(b.height),
-      fill: "white",
-    }),
-  );
-  for (const f of scene.fragments.filter((f) => !f.summary))
-    for (const g of f.scene?.glyphs ?? [])
-      mask.append(
-        create("rect", {
-          x: String(g.mask.x + f.offset.x),
-          y: String(g.mask.y + f.offset.y),
-          width: String(g.mask.width),
-          height: String(g.mask.height),
-          fill: "black",
-        }),
-      );
-  defs.append(mask);
-  root.append(defs);
-  const edges = create("g", {
-    "data-layer": "native-connections",
-    mask: `url(#${prefix}-chemical-labels)`,
-  });
+  const edges = create("g", { "data-layer": "native-connections" });
+  if (
+    scene.fragments.some(
+      ({ summary, scene }) => !summary && scene?.glyphs.length,
+    )
+  ) {
+    const defs = create("defs"),
+      maskId = `${prefix}-chemical-labels`,
+      extent = {
+        x: String(b.x),
+        y: String(b.y),
+        width: String(b.width),
+        height: String(b.height),
+      },
+      mask = create("mask", {
+        id: maskId,
+        maskUnits: "userSpaceOnUse",
+        ...extent,
+      });
+    mask.style.maskType = "luminance";
+    mask.append(create("rect", { ...extent, fill: "white" }));
+    for (const f of scene.fragments.filter((f) => !f.summary))
+      for (const g of f.scene?.glyphs ?? [])
+        mask.append(
+          create("rect", {
+            x: String(g.mask.x + f.offset.x),
+            y: String(g.mask.y + f.offset.y),
+            width: String(g.mask.width),
+            height: String(g.mask.height),
+            fill: "black",
+          }),
+        );
+    defs.append(mask);
+    root.append(defs);
+    edges.setAttribute("mask", `url(#${maskId})`);
+  }
   edges.style.pointerEvents = "none";
   for (const incidence of scene.incidences) {
     const line = create("polyline", {
@@ -927,6 +927,9 @@ export function drawDiagramIndicator(
                 ? i.member.atoms.some((a) => a.parentIndex === pick.parentIndex)
                 : i.nodeId === pick.visualId,
         );
+  const traceMask = root
+    .querySelector('[data-layer="native-connections"]')!
+    .getAttribute("mask");
   for (const incidence of incidences) {
     const line = root.ownerDocument.createElementNS(NS, "polyline");
     for (const [key, value] of Object.entries({
@@ -935,9 +938,7 @@ export function drawDiagramIndicator(
       stroke: SVG_COLORS[scene.theme].selection,
       "stroke-width": role === "focus" ? "3" : "4",
       "stroke-dasharray": role === "focus" ? "2 2" : "none",
-      mask: root
-        .querySelector('[data-layer="native-connections"]')!
-        .getAttribute("mask")!,
+      ...(traceMask && { mask: traceMask }),
       "data-incidence-id": incidence.id,
     }))
       line.setAttribute(key, value);
