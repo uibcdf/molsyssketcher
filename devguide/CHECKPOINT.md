@@ -539,6 +539,15 @@ under P0.6 and I5.4.
 
 ## Visible molecular preparation refusals — 2026-11-30
 
+SMILES preparation checks declarations before RDKit's stereo cleanup.
+The live form refuses the unsupported allene, a discarded tetrahedral
+marker and a disconnected directional fragment in Chromium and Qt. In
+each host the previously accepted isotope, selection, camera and source
+survive all refusals and a fresh file reopen. The owner-positive E/Z and
+tetrahedral routes retain their existing meaning. Independent P2.2
+review remains open.
+[SMILES stereo intake](RDKIT_PROVIDER.md#explicit-smiles-stereo-declarations)
+
 The live import form in Chromium and Sabueso Qt receives malformed SMILES,
 a dummy atom and an SDF with two complete records. Each refusal retains the
 accepted exact isotopic `R` source, inspected atom and camera. Both hosts save

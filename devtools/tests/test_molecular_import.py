@@ -214,6 +214,54 @@ def test_rejects_bad_input_without_format_fallback(controls):
             )
 
 
+@pytest.mark.parametrize(
+    "data",
+    [
+        "FC(Cl)=[C@AL1]=C(Br)I",
+        "F[C@](F)(Cl)Br",
+        "C/C",
+        "C/C=C",
+        "F/C=C/Cl.C/C",
+    ],
+)
+def test_refuses_lost_smiles_stereo_declarations(controls, data):
+    request = controls["smiles-triple"]["request"]
+    with pytest.raises(UnsupportedFeatureError):
+        prepare_source({**request, "original": {**request["original"], "data": data}})
+
+
+def test_host_stereo_setting_cannot_hide_an_explicit_unsupported_center(controls):
+    request = controls["smiles-triple"]["request"]
+    data = "FC(Cl)=[C@AL1]=C(Br)I.F[C@@](Cl)(Br)I"
+    configured = Chem.GetAllowNontetrahedralChirality()
+    try:
+        Chem.SetAllowNontetrahedralChirality(False)
+        with pytest.raises(UnsupportedFeatureError):
+            prepare_source({**request, "original": {**request["original"], "data": data}})
+    finally:
+        Chem.SetAllowNontetrahedralChirality(configured)
+
+
+@pytest.mark.parametrize(
+    ("data", "label"),
+    [("F[C@TH1](Cl)(Br)I", "S"), ("C/C=C/F", "E"), ("F/C=C(/Cl)\\Br", "Z")],
+)
+def test_admits_owner_assigned_smiles_stereo(controls, data, label):
+    request = controls["smiles-triple"]["request"]
+    result = prepare_source({**request, "original": {**request["original"], "data": data}})
+    assert result["document"]["original"]["data"] == data
+    assignments = {
+        item[key]
+        for axis, key in (
+            ("atoms", "assignedTetrahedralStereo"),
+            ("bonds", "assignedDoubleStereo"),
+        )
+        for item in result["document"][axis]
+        if key in item
+    }
+    assert assignments == {label}
+
+
 def test_stdio_results_and_metadata_only_failure(controls):
     command = [sys.executable, "-m", "devtools.rdkit_adapter", "--stdio"]
     item = controls["smiles-triple"]

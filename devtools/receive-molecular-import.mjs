@@ -109,6 +109,21 @@ async function receiveReviewRefusals({ page, check, output }, send) {
       status: "This chemical feature is outside the preparation profile.",
     },
     {
+      id: "unsupported-allene-declaration",
+      input: { format: "smiles", data: "FC(Cl)=[C@AL1]=C(Br)I" },
+      status: "This chemical feature is outside the preparation profile.",
+    },
+    {
+      id: "unassigned-tetrahedral-marker",
+      input: { format: "smiles", data: "F[C@](F)(Cl)Br" },
+      status: "This chemical feature is outside the preparation profile.",
+    },
+    {
+      id: "direction-outside-the-assigned-double-bond",
+      input: { format: "smiles", data: "F/C=C/Cl.C/C" },
+      status: "This chemical feature is outside the preparation profile.",
+    },
+    {
       id: "multiple-sdf-records",
       input: {
         format: "sdf",

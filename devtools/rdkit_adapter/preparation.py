@@ -348,12 +348,69 @@ def prepare_source(request):
     }
 
 
+def _check_smiles_stereo(text, declared, interpreted, Chem):
+    if declared is None or declared.GetNumAtoms() != interpreted.GetNumAtoms():
+        raise PreparationError(stage="SMILES stereo declaration readback")
+    tetrahedral = {
+        Chem.ChiralType.CHI_TETRAHEDRAL_CW,
+        Chem.ChiralType.CHI_TETRAHEDRAL_CCW,
+    }
+    marked_atoms = [
+        atom
+        for atom in declared.GetAtoms()
+        if atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+    ]
+    # After native syntax validation, @ and @@ each declare one atomic center.
+    # RDKit can drop non-tetrahedral tags on intake under its host setting.
+    if len(marked_atoms) != text.count("@") - text.count("@@"):
+        raise UnsupportedFeatureError(reason="an atom stereo marker discarded by the native reader")
+    for atom in marked_atoms:
+        tag = atom.GetChiralTag()
+        if tag not in tetrahedral:
+            raise UnsupportedFeatureError(reason="non-tetrahedral atom stereochemistry")
+        if interpreted.GetAtomWithIdx(atom.GetIdx()).GetChiralTag() != tag:
+            raise UnsupportedFeatureError(
+                reason="a tetrahedral marker not preserved by native stereo assignment"
+            )
+
+    directions = {Chem.BondDir.ENDUPRIGHT, Chem.BondDir.ENDDOWNRIGHT}
+    directed = {
+        _bond_endpoints(declared, bond.GetIdx())
+        for bond in declared.GetBonds()
+        if bond.GetBondDir() in directions
+    }
+    if not directed:
+        return
+    assigned = {
+        Chem.BondStereo.STEREOE,
+        Chem.BondStereo.STEREOZ,
+        Chem.BondStereo.STEREOCIS,
+        Chem.BondStereo.STEREOTRANS,
+    }
+    received = {
+        _bond_endpoints(interpreted, neighbor.GetIdx())
+        for bond in interpreted.GetBonds()
+        if bond.GetBondType() == Chem.BondType.DOUBLE and bond.GetStereo() in assigned
+        for atom in (bond.GetBeginAtom(), bond.GetEndAtom())
+        for neighbor in atom.GetBonds()
+        if neighbor.GetBondType() == Chem.BondType.SINGLE
+    }
+    if not directed <= received:
+        raise UnsupportedFeatureError(reason="a directional bond without a received E/Z assignment")
+
+
 def _read_molecule(format_name, data, Chem):
     if format_name == "smiles":
         parameters = Chem.SmilesParserParams()
         for key, value in PARSER_OPTIONS.items():
             setattr(parameters, key, value)
-        return Chem.MolFromSmiles(data.strip(), parameters), PARSER_OPTIONS
+        text = data.strip()
+        molecule = Chem.MolFromSmiles(text, parameters)
+        if molecule is not None and any(marker in text for marker in ("@", "/", "\\")):
+            # Read the same atom order before RDKit's stereo cleanup.
+            parameters.sanitize = False
+            _check_smiles_stereo(text, Chem.MolFromSmiles(text, parameters), molecule, Chem)
+        return molecule, PARSER_OPTIONS
 
     lines = data.splitlines()
     ends = [i for i, line in enumerate(lines) if line.rstrip() == "M  END"]

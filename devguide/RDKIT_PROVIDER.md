@@ -395,6 +395,30 @@ The result supplies technical evidence for P2.2 and the independent review
 records its own observations under [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
 [Executed receipt](evidence/molecular_refusal_review_20261130.json)
 
+#### Explicit SMILES stereo declarations
+
+After the strict native read, SMILES with atom or directional stereo
+markers also receive an RDKit read before sanitization. The adapter checks
+each atomic declaration against the interpreted tag on the same atom.
+Each directional bond must neighbor an owner-assigned double bond on the
+same atom axis. Redundant directional marks on the assigned double-bond
+neighbors remain admissible. The atom-marker count detects a declaration
+lost when the host's RDKit setting disables non-tetrahedral stereo.
+[RDKit's SMILES stereo inputs](https://www.rdkit.org/docs/RDKit_Book.html#sources-of-information-about-stereochemistry)
+
+The native controls refuse an explicitly declared allene, a tetrahedral
+marker on an atom with identical substituents, a directional marker on
+ethane or a terminal alkene, and a disconnected mixture with a valid
+assigned alkene plus an unrelated directional bond. The accepted controls
+retain explicit `@TH1`, E/Z and redundant alkene direction markers.
+
+The live refusal route checks the allene, the discarded tetrahedral
+marker and the disconnected mixture in both hosts. Each shows the
+unsupported-chemistry message and leaves the accepted isotopic `R`
+view, selection and camera available. The next Save and Open restore
+the original accepted view and its figure retains the exact assignment.
+[SMILES stereo intake receipt](evidence/smiles_stereo_intake_20261130.json)
+
 ## Support tools and qualification limits
 
 ArgDigest declares the closed call and registered bounded request pipeline.
