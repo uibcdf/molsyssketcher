@@ -57,6 +57,13 @@ texts on refused open and skip the retired pair's clearing messages on
 replacement, Undo and closure.
 [Workspace announcement receipt](evidence/workspace_inspector_announcements_20261130.json)
 
+The updated BTS preparation worker is packaged with its exact checksums
+and a public BTS request for Sabueso admission. Both provisioned interpreters
+produce the same BTS response from the extracted zipapp. The previous
+noneditable wheel admits the earlier digest. P1.2 awaits the published
+revision and supported Card/Deck receiving with the updated companion.
+[Current BTS companion](SABUESO_HANDOFF.md#current-worker-for-sabueso-admission)
+
 The linked 1BRS example clears the parent's viewer handle and the
 structure frame's readiness promise when the example closes. The route
 receives the same installed module, model and viewer with the updated

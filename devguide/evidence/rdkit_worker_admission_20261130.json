@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "consumerIssue": "https://git.uibcdf.org/MolI/sabueso/issues/149",
+  "workerSource": "73f73243feaab37fb2466cc3001edd446fe45deb",
+  "receivingSourceBase": "d5063e89717ddeed136364b47dd089d57fcf2404",
+  "verifiedWorkerArchiveSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+  "verifiedWorkerArchiveMembers": 12,
+  "outerZipSha256": "bad68f66352582b40319a19a72dbf1aba9afcad076de09a26057676bfcf5ba9d",
+  "outerZipBytes": 15007,
+  "members": {
+    "RUN.md": "4c551f67fb5e80205e1fd5bb3702af85c8eadc0c4efad4d4f1904b6e2c92d7a4",
+    "bts-request.json": "4efaf08febfbd7005d957445ad408fd27023228011054dce01a31365363f4535",
+    "molsyssketcher-preparer.pyz": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+    "worker-manifest.json": "4e1569e1689e9ee70ca8076af47caaee28186d55aa281edeb45ddf9e6ba2bde0",
+    "SHA256SUMS": "bf10c6131427537b45f1bade1bcc44b13ec997378a250a304e9b781d037ac7f7"
+  },
+  "frozenAndCurrentBuildsEqual": true,
+  "publishedSabuesoRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+  "previousPrivateWheelAdmittedSha256": "7da6b4f45cff4ea20844a598a960610e3a8f62902921e6832a59b39d5e13764e",
+  "relocatedWorkerRuns": {
+    "provisionedDevelopmentInterpreter": {
+      "providerVersions": {
+        "python": "3.14.10",
+        "rdkit": "2026.9.2",
+        "argdigest": "0.17.1+10.g39e10ff",
+        "depdigest": "0.15.2+7.g60179c1",
+        "smonitor": "0.23.0+7.g0319f65"
+      },
+      "btsExitCode": 0,
+      "btsOutputSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+      "btsAtoms": 17,
+      "btsBonds": 18,
+      "originalAndContextPreserved": true,
+      "malformedExitCode": 2,
+      "malformedError": "MSS-RDKIT-ARGUMENT"
+    },
+    "previousNoneditableSabuesoWheelInterpreter": {
+      "providerVersions": {
+        "python": "3.14.10",
+        "rdkit": "2026.9.2",
+        "argdigest": "0.17.1+10.g39e10ff",
+        "depdigest": "0.15.2+7.g60179c1",
+        "smonitor": "0.23.0+7.g0319f65"
+      },
+      "btsExitCode": 0,
+      "btsOutputSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+      "btsAtoms": 17,
+      "btsBonds": 18,
+      "originalAndContextPreserved": true,
+      "malformedExitCode": 2,
+      "malformedError": "MSS-RDKIT-ARGUMENT"
+    }
+  },
+  "scope": "Direct execution of the extracted companion with both provisioned interpreters. The host revision with the updated admission and the installed Card/Deck job remain pending.",
+  "previousPrivateWheelAdmissionControl": {
+    "installedModuleSha256": "93b7a7e8a64d37b306d59df9d361a4c9cc0b0d25534d4c691ede25339d29e335",
+    "originalStaged": true,
+    "updatedStaged": false,
+    "updatedRefusal": "Choose the verified MolSysSketcher preparation worker."
+  },
+  "rebuildAndWorkerControlUnit": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 512,
+    "memoryMaxMiB": 768,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 48,
+    "wallSeconds": 25,
+    "elapsedSeconds": 1.629,
+    "peakMemoryMiB": 39.6,
+    "exitCode": 0
+  }
+}

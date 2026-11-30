@@ -161,6 +161,28 @@ worker digest.
 [Executed receipt](evidence/rdkit_worker_envelope_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+### Current worker for Sabueso admission
+
+The current [private worker ZIP](evidence/rdkit_worker_admission_20261130.zip)
+contains the updated zipapp, its manifest and checksums, and the public BTS
+request for an installation check. Use this bundle for the next admission.
+Its ZIP SHA-256 is
+`bad68f66352582b40319a19a72dbf1aba9afcad076de09a26057676bfcf5ba9d`.
+The inner zipapp SHA-256 is
+`3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3`.
+
+Builds from `73f7324` and the current source produce the same zipapp and
+manifest. Verify `SHA256SUMS` from the extracted directory and run the
+included request with the host's provisioned Python using `-I -B`.
+The selected development interpreter and the interpreter used for the earlier
+noneditable Sabueso wheel both return the same exact BTS response with 17 atoms
+and 18 bonds. Both return `MSS-RDKIT-ARGUMENT` with exit 2 for malformed JSON.
+The wheel's direct loader stages the original admitted worker and refuses
+the updated digest. The published Sabueso revision with preparation support
+and the installed Card/Deck run using the agreed digest remain P1.2 work.
+[Companion admission receipt](evidence/rdkit_worker_admission_20261130.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained
