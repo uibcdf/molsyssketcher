@@ -111,13 +111,14 @@ element("interaction-svg").onclick = () =>
     "image/svg+xml",
   );
 await open(() => samples.interface);
-window.workspaceExample = { workspace, samples };
-window.addEventListener(
-  "pagehide",
-  () => {
-    ++intent;
-    for (const panel of inspectors) panel.dispose();
-    workspace.dispose();
-  },
-  { once: true },
-);
+window.workspaceExample = {
+  workspace,
+  samples,
+  initialReadyAt: performance.now(),
+};
+window.addEventListener("pagehide", (event) => {
+  if (event.persisted) return;
+  ++intent;
+  for (const panel of inspectors) panel.dispose();
+  workspace.dispose();
+});

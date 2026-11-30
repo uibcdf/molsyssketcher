@@ -1051,6 +1051,29 @@ whole-unit samples to `lifecycle-memory.json`.
 [Executed receipt](evidence/workspace_lifetime_20261129.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Initial workspace opening
+
+The staged workspace records the browser's monotonic time after opening its
+initial pair and enabling the controls. The receiver verifies the 17-atom BTS
+drawing, the single water-bridge observation, two visible SVG bounds, both
+inspectors and Save. The interval starts at document navigation and includes
+the document response, module loading, sample fetch, validation and SVG
+publication. Browser process launch and presentation to a physical display
+have separate endpoints.
+
+Five fresh processes per host received the same staged bytes, alternating
+host order on a single logical CPU. Both hosts ran at device scale 1.
+
+| Development host | Viewport | Navigation to ready median | Range | Document response end to ready median |
+| --- | --- | ---: | ---: | ---: |
+| Headless Chromium 158.0.8127.36 | 1240 × 850 | 658 ms | 591–728 ms | 630 ms |
+| Sabueso Qt WebEngine 6.11.2 on Xvfb | 1280 × 900 | 1545 ms | 1459–1660 ms | 1161 ms |
+
+Pass `--initial-open` to either staged workspace selector. Each run records
+the individual navigation timings and viewport in its receipt.
+[Executed receipt](evidence/workspace_history_and_initial_open_20261129.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

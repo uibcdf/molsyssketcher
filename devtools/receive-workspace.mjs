@@ -15,6 +15,7 @@ import { receiveQtExample } from "./qt-example.mjs";
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    "initial-open": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
   },
@@ -36,6 +37,10 @@ assert.ok(
 assert.ok(
   lifecycleCycles !== undefined || values["lifecycle-unit"] === undefined,
   "A workspace lifetime service requires lifecycle cycles",
+);
+assert.ok(
+  !values["initial-open"] || lifecycleCycles === undefined,
+  "Select either initial opening or lifetime measurements",
 );
 const lifetimeUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 
@@ -161,7 +166,7 @@ async function receiveFigureCaptions(page, check, output) {
   );
 }
 
-async function receive({ page, check, output }, send) {
+async function receive({ page, check, output, receipt }, send) {
   await page.waitForFunction(() => !!window.workspaceExample);
   const status = (value) =>
     page.waitForFunction(
@@ -221,6 +226,47 @@ async function receive({ page, check, output }, send) {
   }
 
   await status("Workspace opened.");
+  if (values["initial-open"]) {
+    const initial = await page.evaluate(() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const { workspace, initialReadyAt } = workspaceExample;
+      const roots = [
+        ...document.querySelectorAll("[data-workspace-panel] > svg"),
+      ];
+      return {
+        navigationToDocumentResponseEndMs: navigation.responseEnd,
+        navigationToReadyMs: initialReadyAt,
+        documentResponseEndToReadyMs: initialReadyAt - navigation.responseEnd,
+        viewport: [innerWidth, innerHeight],
+        devicePixelRatio,
+        atomCount: workspace.views.molecular.state.accepted.scene.atoms.length,
+        observationCount:
+          workspace.views.interaction.state.accepted.scene.observations.length,
+        usable:
+          roots.length === 2 &&
+          roots.every((root) => {
+            const bounds = root.getBoundingClientRect();
+            return bounds.width > 0 && bounds.height > 0;
+          }) &&
+          document.querySelectorAll("[data-workspace-panel] > fieldset")
+            .length === 2 &&
+          !document.querySelector("#save").disabled,
+      };
+    });
+    check(
+      "initial_open_publishes_two_drawings_inspectors_and_save",
+      initial.usable &&
+        initial.atomCount === 17 &&
+        initial.observationCount === 1,
+    );
+    check(
+      "navigation_and_workspace_ready_timestamps_are_ordered",
+      initial.navigationToDocumentResponseEndMs > 0 &&
+        initial.documentResponseEndToReadyMs > 0,
+    );
+    receipt.initialOpen = initial;
+    return;
+  }
   if (lifecycleCycles !== undefined) {
     const historical = resolve(output, "historical-workspace.json");
     const refused = resolve(output, "unsupported-workspace.json");

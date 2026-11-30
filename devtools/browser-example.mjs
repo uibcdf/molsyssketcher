@@ -41,6 +41,7 @@ export async function receiveBrowserExample({
   nativeAccessibility = false,
   nativeWindow = false,
   desktop = false,
+  backForwardCache = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -57,6 +58,9 @@ export async function receiveBrowserExample({
   mkdirSync(output, { mode: 0o700 });
   const browser = await chromium.launch({
     headless: !nativeAccessibility && !desktop,
+    ignoreDefaultArgs: backForwardCache
+      ? ["--disable-back-forward-cache"]
+      : undefined,
     env: nativeAccessibility
       ? { ...process.env, LD_LIBRARY_PATH: "", LP_NUM_THREADS: "1" }
       : undefined,

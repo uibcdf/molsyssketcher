@@ -68,6 +68,24 @@ from the reported access file. The same reference host runs in Chromium and
 the bounded Sabueso Qt development window. Card/Deck adoption and wider
 installed-package/platform acceptance have separate plan steps.
 
+### Return through browser history
+
+When the browser keeps the workspace page in its back-forward cache, the
+page retains both views, selection and undo history. An ordinary document
+unload disposes both views and their inspectors. In Chromium, the targeted
+receiver restores the same page twice, verifies the original SVGs and
+selections, uses Undo opening and then verifies disposal on reload.
+
+```bash
+node devtools/receive-workspace-history.mjs "$work/site" "$work/history"
+```
+
+The receiver uses local intercepted resources that permit the browser
+history cache. The staging server continues to serve its original
+`Cache-Control: no-store` profile.
+[Browser lifecycle](https://web.dev/articles/bfcache) ·
+[Executed receipt](evidence/workspace_history_and_initial_open_20261129.json)
+
 ## Capture and reopen
 
 ```javascript

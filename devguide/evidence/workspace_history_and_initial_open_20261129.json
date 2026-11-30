@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Workspace history regression in Chromium and navigation-to-controls-ready measurements in fresh Chromium and Sabueso Qt processes.",
+  "sourceBase": "e9b2845116c7631719c8ca94470f346e3f32b359",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "sourceSha256": {
+    "examples/workspace.mjs": "969f30b197fc49e764ef3c84c8bb6496fcf7843ffad4576a3ac104c93e6ed9c9",
+    "devtools/browser-example.mjs": "627034effa14b68a87eb9360c18686427514918021e2dab5f7a56bd5b0370a54",
+    "devtools/receive-workspace-history.mjs": "d28888e86582a65b512f46b595ccc17fa348e3439300e12a7fd150214d5d3cd8",
+    "devtools/receive-workspace.mjs": "37668d4a5601cac8b018191ad0344817d9dcb50fdfcf2583864c350263849748"
+  },
+  "manifestSha256": "5aa3388e2b266c173c4206af8e9b89f883e307c42bb4265c615bf258a94ac74d",
+  "stagedSamplesSha256": "3e996342347cfb8490ac1197d7e982acca8b060ecae294bef5a589e60304b844",
+  "host": {
+    "chromium": "158.0.8127.36",
+    "qtWebEngine": "6.11.2",
+    "qtUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "sabuesoCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "sabuesoHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "display": "Chromium headless and Sabueso Qt on private Xvfb",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "unitLimits": {
+      "cpuQuotaPercent": 100,
+      "pidsMax": 128,
+      "memoryMaxBytes": 2147483648
+    }
+  },
+  "history": {
+    "baselineRoutedRegressionReceiptSha256": "a274698042f7bdb0d34c1b225f3ddbe737bb7181ec8c5606e8a31ac60aab6004",
+    "baselineExpectedFailure": "cached_return_1_retains_original_views_selection_and_undo",
+    "fixedRoutedChecks": {
+      "cached_return_1_retains_original_views_selection_and_undo": true,
+      "cached_return_2_retains_original_views_selection_and_undo": true,
+      "undo_after_cached_returns_restores_the_original_snapshot": true,
+      "noncached_leave_disposes_both_views_after_cached_returns": true
+    },
+    "fixedRoutedReceiptSha256": "48febae8761956912a9382ad74bc05f86db2a6d1b8795324e339ba9eff345290",
+    "loopbackControlBeforeFix": {
+      "before": {
+        "historyEvents": [
+          [
+            "pageshow",
+            false
+          ]
+        ],
+        "undo": true,
+        "views": 2,
+        "selection": [
+          "atom",
+          "observation"
+        ],
+        "lifecycle": [
+          "ready",
+          "ready"
+        ]
+      },
+      "after": {
+        "historyEvents": [
+          [
+            "pageshow",
+            false
+          ],
+          [
+            "pagehide",
+            true
+          ],
+          [
+            "pageshow",
+            true
+          ]
+        ],
+        "undo": false,
+        "views": 0,
+        "selection": [
+          null,
+          null
+        ],
+        "lifecycle": [
+          "disposed",
+          "disposed"
+        ]
+      },
+      "misses": []
+    },
+    "loopbackControlAfterFix": {
+      "before": {
+        "historyEvents": [
+          [
+            "pageshow",
+            false
+          ]
+        ],
+        "undo": true,
+        "views": 2,
+        "selection": [
+          "atom",
+          "observation"
+        ],
+        "lifecycle": [
+          "ready",
+          "ready"
+        ]
+      },
+      "after": {
+        "historyEvents": [
+          [
+            "pageshow",
+            false
+          ],
+          [
+            "pagehide",
+            true
+          ],
+          [
+            "pageshow",
+            true
+          ]
+        ],
+        "undo": true,
+        "views": 2,
+        "selection": [
+          "atom",
+          "observation"
+        ],
+        "lifecycle": [
+          "ready",
+          "ready"
+        ]
+      },
+      "misses": []
+    },
+    "loopbackCacheControl": "private, max-age=60 on a disposable copy with a verified manifest",
+    "defaultHandoffCacheControl": "no-store"
+  },
+  "initialOpening": {
+    "sampleOrder": [
+      "chromium-1",
+      "qt-1",
+      "qt-2",
+      "chromium-2",
+      "chromium-3",
+      "qt-3",
+      "qt-4",
+      "chromium-4",
+      "chromium-5",
+      "qt-5"
+    ],
+    "medianNavigationToReadyMs": {
+      "chromium": 657.6000001430511,
+      "qt": 1545
+    },
+    "runs": {
+      "chromium": [
+        {
+          "round": 1,
+          "receiptSha256": "feee6ad1519eec88b2c22a2531cd2afcfc1acd0a96a29693fdb61496c591b622",
+          "navigationToDocumentResponseEndMs": 34,
+          "navigationToReadyMs": 727.7000000476837,
+          "documentResponseEndToReadyMs": 693.7000000476837,
+          "viewport": [
+            1240,
+            850
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 2,
+          "receiptSha256": "e382b4697bcbf213bdd6347ad1233f78d6cd039a1ce8c00adb351fa4c84b2064",
+          "navigationToDocumentResponseEndMs": 35.200000047683716,
+          "navigationToReadyMs": 631.0999999046326,
+          "documentResponseEndToReadyMs": 595.8999998569489,
+          "viewport": [
+            1240,
+            850
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 3,
+          "receiptSha256": "a0fda74f1f46fb69385cf461367131a8e01ff7e34ef34bce74e524b3cbc83026",
+          "navigationToDocumentResponseEndMs": 27.700000047683716,
+          "navigationToReadyMs": 657.6000001430511,
+          "documentResponseEndToReadyMs": 629.9000000953674,
+          "viewport": [
+            1240,
+            850
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 4,
+          "receiptSha256": "2f9cf000071cc5880f5d8f541bd00a400269f1171fc7879fa88a003da85a771c",
+          "navigationToDocumentResponseEndMs": 45.700000047683716,
+          "navigationToReadyMs": 685.2999999523163,
+          "documentResponseEndToReadyMs": 639.5999999046326,
+          "viewport": [
+            1240,
+            850
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 5,
+          "receiptSha256": "26d33b83b89c639320e0e6bcfa0992966a939444208d9d76b0275047eb840650",
+          "navigationToDocumentResponseEndMs": 29.09999990463257,
+          "navigationToReadyMs": 590.5,
+          "documentResponseEndToReadyMs": 561.4000000953674,
+          "viewport": [
+            1240,
+            850
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        }
+      ],
+      "qt": [
+        {
+          "round": 1,
+          "receiptSha256": "9d137e2efbe2d661e4b4138a3b05cc8cf6b652e95249a7597414d31358f803a1",
+          "navigationToDocumentResponseEndMs": 432.90000009536743,
+          "navigationToReadyMs": 1660.2999999523163,
+          "documentResponseEndToReadyMs": 1227.3999998569489,
+          "viewport": [
+            1280,
+            900
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 2,
+          "receiptSha256": "9c60cc87c049a880cd04d87e373044eac6366fb35b301c0c16d48ec3ae57335d",
+          "navigationToDocumentResponseEndMs": 383.60000014305115,
+          "navigationToReadyMs": 1545,
+          "documentResponseEndToReadyMs": 1161.3999998569489,
+          "viewport": [
+            1280,
+            900
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 3,
+          "receiptSha256": "e1971d7f41f9c7a7f1fd0ed2fc63d2b56199a127dab1fc1c05e1a1d48985eef6",
+          "navigationToDocumentResponseEndMs": 367.30000019073486,
+          "navigationToReadyMs": 1618.8000001907349,
+          "documentResponseEndToReadyMs": 1251.5,
+          "viewport": [
+            1280,
+            900
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 4,
+          "receiptSha256": "1759513145ff765bba4d35a48de4652efb433d965e9234551e0c805341bb17e8",
+          "navigationToDocumentResponseEndMs": 352.59999990463257,
+          "navigationToReadyMs": 1475.3999998569489,
+          "documentResponseEndToReadyMs": 1122.7999999523163,
+          "viewport": [
+            1280,
+            900
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        },
+        {
+          "round": 5,
+          "receiptSha256": "8ceb1b774b676de5164f0e46e5f02e64feb71693a9d8bb4cd9c00b367fba41e8",
+          "navigationToDocumentResponseEndMs": 343,
+          "navigationToReadyMs": 1458.5999999046326,
+          "documentResponseEndToReadyMs": 1115.5999999046326,
+          "viewport": [
+            1280,
+            900
+          ],
+          "devicePixelRatio": 1,
+          "atomCount": 17,
+          "observationCount": 1,
+          "usable": true
+        }
+      ]
+    },
+    "scope": "Verified loopback document navigation through mounted, usable workspace controls. Each sample used a fresh host process.",
+    "memoryPressureBeforeRuns": [
+      "some avg10=0.00 avg60=0.00 avg300=0.13 total=44212758",
+      "full avg10=0.00 avg60=0.00 avg300=0.12 total=41564151"
+    ]
+  },
+  "compatibility": {
+    "normalWorkspace": {
+      "chromium": {
+        "checkCount": 28,
+        "independentOwnerExportReadbackPassed": true,
+        "receiptSha256": "1e5413ad6944426d44b34eeaac83f548b76382566724aee964eed02b3412e261"
+      },
+      "qt": {
+        "checkCount": 34,
+        "independentOwnerExportReadbackPassed": true,
+        "receiptSha256": "492435058d0c377330ca44436f9fb5b8d160553a551ab30244c6b64675d9dd1f"
+      }
+    },
+    "publicWorkspaceTestsPassed": 3
+  }
+}
