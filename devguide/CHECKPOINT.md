@@ -459,6 +459,14 @@ the extracted standalone review route with opaque seal retention. I5.2
 retains independent review of the declared chemical and two-sided scope.
 [Reading procedure and supplement](REAL_INTERFACE_PROFILE.md#reading-the-ionic-roles-and-deposited-boundaries-together)
 
+Both hosts now select all four 1BRS boundary atoms through the gallery's
+keyboard controls. The exact carrier and deposited references, source bonds
+and native ionic values remain readable. Reopen replaces the controls and a
+parent summary disables its two buttons while keeping their descriptions.
+The extracted review ZIP replays the four actions in Chromium. Independent
+I5.2 review remains open.
+[Boundary keyboard review](REAL_INTERFACE_PROFILE.md#selecting-a-deposited-boundary-by-keyboard)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned

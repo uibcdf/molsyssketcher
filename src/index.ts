@@ -110,6 +110,7 @@ export {
 } from "./interaction-scene.js";
 export type {
   InteractionDiagramScene,
+  InteractionDiagramAtomTarget,
   InteractionDiagramPick,
   DiagramFragment,
   DiagramIncidence,

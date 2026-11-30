@@ -22,6 +22,7 @@ import {
   describeUnknownDoubleStereo,
   describeUnknownTetrahedralStereo,
   enhancedStereoLabel,
+  createMolecularScenePick,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -644,16 +645,11 @@ export class MolecularSvgView {
         "The semantic selection target is unavailable.",
       );
     this.#select(
-      Object.freeze({
-        kind: selection.kind as "atom" | "bond",
-        semanticId: object.semanticId,
-        displayId: object.displayId,
-        instanceId: scene.instanceId,
-        documentId: scene.documentId,
-        sceneGeneration: scene.generation,
-        depictionGeneration: scene.depictionGeneration,
-        context: scene.context,
-      }),
+      createMolecularScenePick(
+        scene,
+        selection.kind as ScenePick["kind"],
+        object,
+      ),
     );
   }
 

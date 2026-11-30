@@ -28,6 +28,43 @@ export async function mountOwnerReferences(container, references, verifyPage) {
     verifyPage,
   );
   createInteractionInspector(inspector, view, { search: true });
+  let boundaryGeneration = null;
+  view.subscribeInspection(() => {
+    const scene = view.state.accepted?.scene;
+    const generation = scene?.generation ?? null;
+    if (generation === boundaryGeneration) return;
+    boundaryGeneration = generation;
+    boundaries.replaceChildren();
+    for (const { parentIndex, scene: chemical, summary } of scene?.fragments ??
+      []) {
+      const declaration = chemical?.covalentContinuations?.declaration;
+      if (!declaration) continue;
+      const { label } = scene.document.parents.find(
+        (parent) => parent.parentIndex === parentIndex,
+      );
+      for (const cut of declaration.cuts) {
+        const retained = declaration.retainedAtoms.find(
+          (atom) => atom.atomId === cut.atomId,
+        );
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.disabled = summary !== null;
+        button.dataset.boundaryBond = String(cut.sourceBondIndex);
+        button.textContent = `${label} ${cut.atomId} [deposited ${retained.sourceIndex}]`;
+        button.onclick = () => {
+          if (view.state.accepted?.scene.generation === generation)
+            view.setSelection({ parentIndex, atomId: cut.atomId }, generation);
+        };
+        row.append(
+          button,
+          ` → ${cut.external.label} [deposited ${cut.external.sourceIndex}] · source bond ${cut.sourceBondIndex} · order ${cut.order} · ${cut.evidence}`,
+        );
+        boundaries.append(row);
+      }
+    }
+    boundaryContext.hidden = boundaries.childElementCount === 0;
+  });
   async function open(key) {
     const candidate = pages.get(key);
     if (!candidate) return;
@@ -58,22 +95,6 @@ export async function mountOwnerReferences(container, references, verifyPage) {
           ? " · declared RDKit receptor charge model"
           : "";
       status.textContent = `${candidate.page.native.page.method} · ${details.coverage} · ${details.pagination.total} observations${scope}`;
-      boundaries.replaceChildren();
-      for (const { parentIndex, covalentContinuations } of details.depictions) {
-        if (!covalentContinuations) continue;
-        const { label } = candidate.parents.find(
-          (parent) => parent.parentIndex === parentIndex,
-        );
-        for (const cut of covalentContinuations.cuts) {
-          const retained = covalentContinuations.retainedAtoms.find(
-            (atom) => atom.atomId === cut.atomId,
-          );
-          const row = document.createElement("li");
-          row.textContent = `${label} ${cut.atomId} [deposited ${retained.sourceIndex}] → ${cut.external.label} [deposited ${cut.external.sourceIndex}] · source bond ${cut.sourceBondIndex} · order ${cut.order} · ${cut.evidence}`;
-          boundaries.append(row);
-        }
-      }
-      boundaryContext.hidden = boundaries.childElementCount === 0;
     } finally {
       selector.disabled = false;
     }

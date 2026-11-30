@@ -799,6 +799,24 @@ export function describeUnknownTetrahedralStereo(
   return `single bond ${id}, explicitly unknown tetrahedral stereochemistry at ${centers.join(" and ")}`;
 }
 
+/** Materialize the exact current scene reference for a resolved object. */
+export function createMolecularScenePick(
+  scene: MolecularScene,
+  kind: ScenePick["kind"],
+  target: { readonly semanticId: string; readonly displayId: string },
+): ScenePick {
+  return Object.freeze({
+    kind,
+    semanticId: target.semanticId,
+    displayId: target.displayId,
+    instanceId: scene.instanceId,
+    documentId: scene.documentId,
+    sceneGeneration: scene.generation,
+    depictionGeneration: scene.depictionGeneration,
+    context: scene.context,
+  });
+}
+
 /** Pick in viewport CSS pixels using the same glyph masks and bond primitives. */
 export function hitTestMolecularScene(
   scene: MolecularScene,
@@ -816,20 +834,6 @@ export function hitTestMolecularScene(
       "invalid-input",
       "Invalid viewport point or hit tolerance.",
     );
-  const pick = (
-    kind: "atom" | "bond",
-    target: { semanticId: string; displayId: string },
-  ): ScenePick =>
-    Object.freeze({
-      kind,
-      semanticId: target.semanticId,
-      displayId: target.displayId,
-      instanceId: scene.instanceId,
-      documentId: scene.documentId,
-      sceneGeneration: scene.generation,
-      depictionGeneration: scene.depictionGeneration,
-      context: scene.context,
-    });
   const atomScores = scene.atoms
     .map((atom) => {
       const position = transformPoint(atom.position, transform);
@@ -848,7 +852,7 @@ export function hitTestMolecularScene(
     })
     .sort((a, b) => a.distance - b.distance);
   if (atomScores[0] && atomScores[0].distance <= tolerance)
-    return pick("atom", atomScores[0].atom);
+    return createMolecularScenePick(scene, "atom", atomScores[0].atom);
   let best: { bond: SceneBond; distance: number } | null = null;
   // Largest singular value: exact painted round-stroke radius for the view's
   // uniform camera, conservative under an externally supplied shear/stretch.
@@ -873,5 +877,5 @@ export function hitTestMolecularScene(
       if (distance <= tolerance && (!best || distance < best.distance))
         best = { bond, distance };
     }
-  return best ? pick("bond", best.bond) : null;
+  return best ? createMolecularScenePick(scene, "bond", best.bond) : null;
 }

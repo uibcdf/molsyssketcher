@@ -12,10 +12,12 @@ import { SketcherError } from "./diagnostics.js";
 import {
   buildInteractionSceneWithRouting,
   hitTestInteractionDiagramScene,
+  inspectDiagramAtom,
   inspectDiagramTarget,
 } from "./interaction-scene.js";
 import type {
   InteractionDiagramScene,
+  InteractionDiagramAtomTarget,
   InteractionDiagramPick,
 } from "./interaction-scene.js";
 import {
@@ -468,23 +470,48 @@ export class InteractionSvgView {
       );
     return this.#navigation;
   }
-  setSelection(visualId: string | null, expectedSceneGeneration: number): void {
+  /** Select a visual target or an atom in an exact visible chemical parent. */
+  setSelection(
+    target: string | InteractionDiagramAtomTarget | null,
+    expectedSceneGeneration: number,
+  ): void {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
     if (
       !this.#accepted ||
-      expectedSceneGeneration !== this.#accepted.scene.generation ||
-      (visualId !== null && typeof visualId !== "string")
+      expectedSceneGeneration !== this.#accepted.scene.generation
     )
       throw new SketcherError(
         "invalid-input",
         "Supply the exact current diagram generation and target.",
       );
-    const pick =
-      visualId === null
-        ? null
-        : inspectDiagramTarget(this.#accepted.scene, visualId);
-    if (visualId !== null && !pick)
+    if (target === null) {
+      this.#select(null);
+      return;
+    }
+    const { scene } = this.#accepted;
+    const input = typeof target === "string" ? target : snapshotJson(target);
+    let pick: InteractionDiagramPick | null = null;
+    if (typeof input === "string") {
+      pick = inspectDiagramTarget(scene, input);
+    } else if (
+      input &&
+      typeof input === "object" &&
+      !Array.isArray(input) &&
+      Object.keys(input).length === 2 &&
+      "parentIndex" in input &&
+      "atomId" in input &&
+      typeof input.parentIndex === "number" &&
+      Number.isSafeInteger(input.parentIndex) &&
+      input.parentIndex >= 0 &&
+      typeof input.atomId === "string"
+    ) {
+      pick = inspectDiagramAtom(scene, {
+        parentIndex: input.parentIndex,
+        atomId: input.atomId,
+      });
+    }
+    if (!pick)
       throw new SketcherError(
         "invalid-input",
         "Unknown current diagram target.",

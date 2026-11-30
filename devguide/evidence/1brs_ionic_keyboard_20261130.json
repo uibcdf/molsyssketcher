@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "952ed965f4a4b6ef6183944cdc128502e33200ca",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/52"
+  ],
+  "scope": "Exact 1BRS retained boundary atoms selected with a keyboard after verified reopen in Chromium and Sabueso Qt.",
+  "inputsSha256": "3a1c79b00e87a5a1bf11c321b5d76c6c18ca29d01dc075e9f5e9d312279e3027",
+  "manifests": {
+    "baseline": "69d04ed1ba4bad230c30d4309d9da45895647833b34a7a9949a08de757934807",
+    "fixed": "00950dbf3af0b2ac496f82e6ae2134f126d5e5f0c20eb7542450f30435184b7e"
+  },
+  "pyunitwizardSourceRevision": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+  "sourceSha256": {
+    "src/index.ts": "20f970c7903cfc4efefd0e472f0696027616d705c618b4092942cc7838136ddd",
+    "src/interaction-scene.ts": "48e8d52ae98d4141bbaa3f20e43027addc4ebca717a522724e3b9fad08f5c8ba",
+    "src/interaction-view.ts": "b5cf15ef9f9629dbd677eab45fcdab02f4a3a7d0cf8e8d8e0c401c17f8815c3c",
+    "src/scene.ts": "2aeb6e95e185a14d85a8071b28641d1e26273896fe740bf22179686a27c40771",
+    "src/view.ts": "da6e18f5ae8fb2498151888f3777b4e41520eaebf078d4cd2de48d46e528047e",
+    "examples/interaction-owner-references.mjs": "a7e6df18ded797cff25f484fb6cff3947aa267f0902fd81d25548c096159b5b7",
+    "examples/interaction-investigation.html": "2988b560a8c5e6e6e4e4d8ef05b5c78c2a5849c9bdc41ec5f50cbb890be914ec",
+    "devtools/receive-owner-interactions.mjs": "e439df8351b2845bb4607eab667549283d64e72725c02482ba457430aad3222f"
+  },
+  "exactTargets": [
+    {
+      "sourceBond": 621,
+      "parentIndex": 0,
+      "atomId": "N",
+      "carrierAtom": 0,
+      "depositedAtom": 614,
+      "external": "PHE A:82 C"
+    },
+    {
+      "sourceBond": 633,
+      "parentIndex": 0,
+      "atomId": "C",
+      "carrierAtom": 2,
+      "depositedAtom": 616,
+      "external": "ASN A:84 N"
+    },
+    {
+      "sourceBond": 2947,
+      "parentIndex": 1,
+      "atomId": "N",
+      "carrierAtom": 11,
+      "depositedAtom": 2890,
+      "external": "TRP D:38 C"
+    },
+    {
+      "sourceBond": 2963,
+      "parentIndex": 1,
+      "atomId": "C",
+      "carrierAtom": 13,
+      "depositedAtom": 2892,
+      "external": "ALA D:40 N"
+    }
+  ],
+  "hostChecks": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "passedChecks": 22,
+      "baselineReceiptSha256": "ed29f6a97bc2de767a611b2b2278c6a7031e4bd32644d7a5a48d88a36370f858",
+      "passingReceiptSha256": "eb243e3c3532812f5206424c37f932089ad7d5ba9cc52fa251896d6d0f0fec7d",
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "matchingSnapshots": 5,
+      "exportedPagesSha256": "1aa93a13c9edd51680e052b072fe8e1e96ff772836ba32cd0e8dfddef0b45464",
+      "boundaryChecks": [
+        "each_deposited_boundary_has_a_keyboard_control",
+        "reopen_rebinds_boundary_controls_and_refuses_retired_atom_targets",
+        "summary_disables_only_its_boundary_controls_and_refuses_hidden_atoms",
+        "keyboard_boundary_621_selects_the_mapped_atom",
+        "keyboard_boundary_633_selects_the_mapped_atom",
+        "keyboard_boundary_2947_selects_the_mapped_atom",
+        "keyboard_boundary_2963_selects_the_mapped_atom"
+      ]
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "passedChecks": 28,
+      "baselineReceiptSha256": "4870eb107bc5b0c906bf8a8e1105a2f660250463b05c87850c1a3c86b93cb383",
+      "passingReceiptSha256": "7245e120a073fed7a4be17453ea87a7fcb876281390b29faff6eb4c29cb969e9",
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "matchingSnapshots": 5,
+      "exportedPagesSha256": "f9c4b2f33b79b009c2afa29526e679fbe79b7cf5791296bb0df60428f6154155",
+      "boundaryChecks": [
+        "each_deposited_boundary_has_a_keyboard_control",
+        "reopen_rebinds_boundary_controls_and_refuses_retired_atom_targets",
+        "summary_disables_only_its_boundary_controls_and_refuses_hidden_atoms",
+        "keyboard_boundary_621_selects_the_mapped_atom",
+        "keyboard_boundary_633_selects_the_mapped_atom",
+        "keyboard_boundary_2947_selects_the_mapped_atom",
+        "keyboard_boundary_2963_selects_the_mapped_atom"
+      ],
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    }
+  },
+  "browserRegression": {
+    "passed": 50,
+    "sourceLogSha256": "40c22276974e0e7c7f6a480b0c9f2fa011b885323a42183ac9ba35576e963f5c"
+  },
+  "reviewArchive": {
+    "sha256": "220481a5d6dea54127c4534c06de11e226bcf3605aba84e4b129120065068bd2",
+    "bytes": 600830,
+    "verifiedMembers": 95,
+    "standaloneManifestSha256": "a7b998f22ef7f27c35903f685ccd6ea1828d63632d420cc5838db26826a9ab3b",
+    "extractedReplayReceiptSha256": "3d7b22a6a9ba42a9f59550fd3d0cc24a751a25547286617033c806ac5f91cb48",
+    "trustedSelections": [
+      "standalone_trusted_boundary_621",
+      "standalone_trusted_boundary_633",
+      "standalone_trusted_boundary_2947",
+      "standalone_trusted_boundary_2963"
+    ]
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeSecondsPerHost": 100
+  }
+}

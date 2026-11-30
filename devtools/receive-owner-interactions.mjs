@@ -316,6 +316,164 @@ async function receive({ page, check, output }, send) {
   await page.screenshot({
     path: join(output, "ionic-inspector-and-boundaries.png"),
   });
+  const boundaries = [
+    {
+      bond: "621",
+      parent: 0,
+      atom: "N",
+      deposited: 614,
+      external: "PHE A:82 C",
+    },
+    {
+      bond: "633",
+      parent: 0,
+      atom: "C",
+      deposited: 616,
+      external: "ASN A:84 N",
+    },
+    {
+      bond: "2947",
+      parent: 1,
+      atom: "N",
+      deposited: 2890,
+      external: "TRP D:38 C",
+    },
+    {
+      bond: "2963",
+      parent: 1,
+      atom: "C",
+      deposited: 2892,
+      external: "ALA D:40 N",
+    },
+  ];
+  check(
+    "each_deposited_boundary_has_a_keyboard_control",
+    await page.evaluate(
+      (expected) =>
+        [...document.querySelectorAll("#owner-boundaries button")]
+          .map((button) => button.dataset.boundaryBond)
+          .join() === expected.join(),
+      boundaries.map(({ bond }) => bond),
+    ),
+  );
+  async function key(key, code, vk) {
+    for (const type of ["keyDown", "keyUp"])
+      await send("Input.dispatchKeyEvent", {
+        type,
+        key,
+        code,
+        windowsVirtualKeyCode: vk,
+        nativeVirtualKeyCode: vk,
+      });
+  }
+  await page.evaluate(() =>
+    document.querySelector("#owner-boundaries button").focus(),
+  );
+  for (const [index, expected] of boundaries.entries()) {
+    if (index) await key("Tab", "Tab", 9);
+    await key(" ", "Space", 32);
+    check(
+      `keyboard_boundary_${expected.bond}_selects_the_mapped_atom`,
+      await page.evaluate(({ bond, parent, atom, deposited, external }) => {
+        const { view } = investigationExample.ownerReferences;
+        const pick = view.state.selection;
+        const detail = document.querySelector("#owner-inspector [role=status]");
+        const outline = document.querySelector(
+          "#owner-drawing [data-layer=diagram-selection] > [data-parent-index]",
+        );
+        const bounds = outline?.getBoundingClientRect();
+        return (
+          document.activeElement.dataset.boundaryBond === bond &&
+          pick?.kind === "molecular" &&
+          pick.molecular.kind === "atom" &&
+          pick.parentIndex === parent &&
+          pick.molecular.semanticId === atom &&
+          outline?.dataset.parentIndex === String(parent) &&
+          bounds?.width > 0 &&
+          bounds.height > 0 &&
+          bounds.top >= 0 &&
+          bounds.bottom <= innerHeight &&
+          detail.textContent.includes(`deposited atom ${deposited}`) &&
+          detail.textContent.includes(external) &&
+          detail.textContent.includes(`source bond ${bond}`) &&
+          document
+            .querySelector("#owner-measurements")
+            .textContent.includes("distance 0.24972514891376116 nm")
+        );
+      }, expected),
+    );
+  }
+  await page.screenshot({ path: join(output, "ionic-boundary-keyboard.png") });
+  check(
+    "reopen_rebinds_boundary_controls_and_refuses_retired_atom_targets",
+    await page.evaluate(async () => {
+      const { view } = investigationExample.ownerReferences;
+      const target = { parentIndex: 0, atomId: "N" };
+      const oldGeneration = view.state.accepted.scene.generation;
+      const button = document.querySelector("#owner-boundaries button");
+      if ((await view.replace(view.exportSnapshot())).status !== "accepted")
+        return false;
+      const currentButton = document.querySelector("#owner-boundaries button");
+      if (currentButton === button || button.isConnected) return false;
+      button.click();
+      if (view.state.selection) return false;
+      const generation = view.state.accepted.scene.generation;
+      for (const [candidate, suppliedGeneration] of [
+        [target, oldGeneration],
+        [{ parentIndex: 2, atomId: "N" }, generation],
+      ]) {
+        try {
+          view.setSelection(candidate, suppliedGeneration);
+          return false;
+        } catch (error) {
+          if (error.code !== "invalid-input" || view.state.selection)
+            return false;
+        }
+      }
+      currentButton.click();
+      return view.state.selection?.molecular.semanticId === "N";
+    }),
+  );
+  check(
+    "summary_disables_only_its_boundary_controls_and_refuses_hidden_atoms",
+    await page.evaluate(async () => {
+      const { view } = investigationExample.ownerReferences;
+      view.setPresentation(
+        { collapsedParents: [0] },
+        view.state.accepted.scene.generation,
+      );
+      await Promise.resolve();
+      const disabled = [
+        ...document.querySelectorAll("#owner-boundaries button:disabled"),
+      ]
+        .map((button) => button.dataset.boundaryBond)
+        .join();
+      const selected = view.state.selection;
+      try {
+        view.setSelection(
+          { parentIndex: 0, atomId: "N" },
+          view.state.accepted.scene.generation,
+        );
+        return false;
+      } catch (error) {
+        if (
+          error.code !== "invalid-input" ||
+          view.state.selection !== selected ||
+          disabled !== "621,633"
+        )
+          return false;
+      }
+      view.setPresentation(
+        { collapsedParents: [] },
+        view.state.accepted.scene.generation,
+      );
+      await Promise.resolve();
+      return (
+        document.querySelectorAll("#owner-boundaries button:enabled").length ===
+        4
+      );
+    }),
+  );
   await page.evaluate(() => {
     const selector = document.querySelector("#owner-page");
     selector.value = "1iep-cation-pi";

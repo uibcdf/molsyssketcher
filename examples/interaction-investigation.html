@@ -63,6 +63,22 @@
     #comparison ul {
       margin: 8px 0;
     }
+    #owner-controls {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 900px) {
+      #owner-reading:has(#owner-inspector:not([hidden])) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      #owner-reading:has(#owner-inspector:not([hidden])) #owner-diagram {
+        position: sticky;
+        top: 12px;
+        align-self: start;
+      }
+    }
     @media (max-width: 760px) {
       main {
         grid-template-columns: 1fr;
@@ -148,13 +164,19 @@
       </select>
     </label>
     <p id="owner-status" role="status"></p>
-    <div id="owner-drawing" class="mount"></div>
-    <p id="owner-measurements" hidden></p>
-    <div id="owner-inspector" hidden></div>
-    <section id="owner-boundary-context" hidden>
-      <h3>Deposited peptide boundaries</h3>
-      <ul id="owner-boundaries"></ul>
-    </section>
+    <div id="owner-reading">
+      <div id="owner-diagram">
+        <div id="owner-drawing" class="mount"></div>
+        <p id="owner-measurements" hidden></p>
+      </div>
+      <div id="owner-controls">
+        <div id="owner-inspector" hidden></div>
+        <section id="owner-boundary-context" hidden>
+          <h3>Deposited peptide boundaries</h3>
+          <ul id="owner-boundaries"></ul>
+        </section>
+      </div>
+    </div>
   </article>
   <script type="module" src="./app.mjs"></script>
 </html>

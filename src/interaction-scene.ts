@@ -13,6 +13,7 @@ import type {
 } from "./interaction-topology.js";
 import {
   buildMolecularScene,
+  createMolecularScenePick,
   hitTestMolecularScene,
   validateSceneOptions,
 } from "./scene.js";
@@ -110,6 +111,11 @@ export interface InteractionDiagramScene {
   readonly routing: typeof DIAGRAM_ROUTING;
   readonly routeQuality: DiagramRoutingQuality;
 }
+export interface InteractionDiagramAtomTarget {
+  readonly parentIndex: number;
+  readonly atomId: string;
+}
+
 export type InteractionDiagramPick =
   | {
       readonly kind: "parent-summary";
@@ -808,6 +814,61 @@ export function inspectDiagramTarget(
   });
 }
 
+function diagramMolecularPick(
+  scene: InteractionDiagramScene,
+  parentIndex: number,
+  chemical: MolecularScene,
+  molecular: ScenePick,
+): InteractionDiagramPick {
+  const atomIds =
+    molecular.kind === "atom"
+      ? [molecular.semanticId]
+      : chemical.bonds
+          .find((b) => b.semanticId === molecular.semanticId)!
+          .atoms.map(
+            (id) => chemical.atoms.find((a) => a.displayId === id)!.semanticId,
+          );
+  const memberships = scene.topology.observations
+    .flatMap((o) => o.participants)
+    .filter((m) =>
+      m.atoms.some(
+        (a) => a.parentIndex === parentIndex && atomIds.includes(a.atomId),
+      ),
+    );
+  return Object.freeze({
+    kind: "molecular",
+    sceneGeneration: scene.generation,
+    parentIndex,
+    molecular,
+    context: scene.document.page.document.parents,
+    memberships: Object.freeze(memberships),
+    visibleMemberships: Object.freeze(
+      memberships.filter((m) =>
+        scene.observations.some((o) => o.occurrenceIndex === m.occurrenceIndex),
+      ),
+    ),
+  });
+}
+
+/** Resolve an atom in the exact visible chemical parent of a current diagram. */
+export function inspectDiagramAtom(
+  scene: InteractionDiagramScene,
+  { parentIndex, atomId }: InteractionDiagramAtomTarget,
+): InteractionDiagramPick | null {
+  const fragment = scene.fragments.find((f) => f.parentIndex === parentIndex);
+  if (!fragment?.scene || fragment.summary) return null;
+  const chemical = fragment.scene;
+  const atom = chemical.atoms.find((a) => a.semanticId === atomId);
+  return atom
+    ? diagramMolecularPick(
+        scene,
+        parentIndex,
+        chemical,
+        createMolecularScenePick(chemical, "atom", atom),
+      )
+    : null;
+}
+
 export function hitTestInteractionDiagramScene(
   scene: InteractionDiagramScene,
   point: Point,
@@ -839,40 +900,8 @@ export function hitTestInteractionDiagramScene(
       e: transform.e + transform.a * f.offset.x,
       f: transform.f + transform.d * f.offset.y,
     });
-    if (molecular) {
-      const atomIds =
-        molecular.kind === "atom"
-          ? [molecular.semanticId]
-          : chemical.bonds
-              .find((b) => b.semanticId === molecular.semanticId)!
-              .atoms.map(
-                (id) =>
-                  chemical.atoms.find((a) => a.displayId === id)!.semanticId,
-              );
-      const memberships = scene.topology.observations
-        .flatMap((o) => o.participants)
-        .filter((m) =>
-          m.atoms.some(
-            (a) =>
-              a.parentIndex === f.parentIndex && atomIds.includes(a.atomId),
-          ),
-        );
-      return Object.freeze({
-        kind: "molecular",
-        sceneGeneration: scene.generation,
-        parentIndex: f.parentIndex,
-        molecular,
-        context: scene.document.page.document.parents,
-        memberships: Object.freeze(memberships),
-        visibleMemberships: Object.freeze(
-          memberships.filter((m) =>
-            scene.observations.some(
-              (o) => o.occurrenceIndex === m.occurrenceIndex,
-            ),
-          ),
-        ),
-      });
-    }
+    if (molecular)
+      return diagramMolecularPick(scene, f.parentIndex, chemical, molecular);
   }
   let nearest: DiagramIncidence | null = null,
     distance = 6;

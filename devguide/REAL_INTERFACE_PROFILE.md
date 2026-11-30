@@ -69,6 +69,30 @@ opaquely. The separate host receipts cover PyUnitWizard verification. The
 historical 16-observation Baker–Hubbard profile below keeps its own preparation.
 [Executed receipt](evidence/1brs_ionic_reading_20261130.json)
 
+### Selecting a deposited boundary by keyboard
+
+Tab to the retained-atom buttons in **Deposited peptide boundaries** and
+press Space. The Interaction View outlines the exact atom and updates its
+inspector while focus stays on the button. The list still shows the external
+endpoint, both deposited indices and source bond evidence. The native distance
+and charges stay visible independently of the chemical selection. On a wide
+viewport the drawing stays beside the controls while the reviewer tabs
+through the list.
+
+The public `setSelection({ parentIndex, atomId }, sceneGeneration)` accepts
+an exact atom in a visible chemical parent. It uses the same scoped pick as
+pointer input. Reopen creates fresh buttons. Previous scene targets and
+atoms hidden by a parent summary refuse. A parent summary keeps the boundary
+descriptions visible and disables its selection buttons.
+
+Chromium and Sabueso Qt select all four exact mapped atoms with trusted
+keyboard input and independently reread the five native snapshots and figures.
+The [keyboard review ZIP](evidence/1brs_ionic_keyboard_review_20261130.zip)
+contains the ready-to-run gallery, two captures and file checksums. Replay of
+the extracted site selects the same four boundaries in Chromium. Independent
+scientific review remains open.
+[Executed receipt](evidence/1brs_ionic_keyboard_20261130.json)
+
 ## Deposited 1BRS open-fragment receiving
 
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)
