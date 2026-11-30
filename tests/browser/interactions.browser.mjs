@@ -105,6 +105,103 @@ async function withPage(work, options = {}) {
   }
 }
 
+test("workspace cancellation settles before a held page verifier and preserves its slot", async () =>
+  withPage(async (page) => {
+    for (const deadline of [null, 10_000]) {
+      const result = await page.evaluate(async (deadline) => {
+        const mount = document.querySelector("#a");
+        const ligand = diagrams[0].input;
+        const molecule = corpus[0].document;
+        const entered = Promise.withResolvers();
+        const held = Promise.withResolvers();
+        let verifications = 0;
+        const workspace = api.createSketcherWorkspace(
+          mount,
+          {
+            instanceId: "cancel-held-verification",
+            rememberPrevious: true,
+            ...(deadline !== null && {
+              interaction: { preparationDeadlineMs: deadline },
+            }),
+          },
+          async (_page, { signal }) => {
+            if (++verifications === 2) {
+              entered.resolve(signal);
+              await held.promise;
+            }
+            return true;
+          },
+        );
+        try {
+          const before = workspace.views;
+          await before.molecular.replace(molecule);
+          await before.interaction.replace(ligand);
+          const { scene } = before.molecular.state.accepted;
+          before.molecular.setSelection(
+            { kind: "atom", semanticId: scene.atoms[0].semanticId },
+            scene.generation,
+          );
+          const selection = before.molecular.state.selection;
+          const snapshot = workspace.exportSnapshot();
+          const pending = workspace.replace(snapshot);
+          const signal = await entered.promise;
+          workspace.cancel();
+          const next = workspace.replace(snapshot);
+          const openingOutcome = await Promise.race([
+            pending.then(({ status }) => status),
+            new Promise((resolve) => setTimeout(() => resolve("pending"), 0)),
+          ]);
+          if (deadline !== null)
+            await new Promise((resolve) => setTimeout(resolve, 80));
+          const beforeRelease = {
+            openingOutcome,
+            aborted: signal.aborted,
+            viewsPreserved: workspace.views === before,
+            selectionPreserved: before.molecular.state.selection === selection,
+            mounted: mount.childElementCount,
+            verifications,
+            ...workspace.work,
+          };
+          held.resolve();
+          const [canceled, recovered] = await Promise.all([pending, next]);
+          return {
+            beforeRelease,
+            finalCanceled: canceled.status,
+            recovery: recovered.status,
+            verifications,
+            mounted: mount.childElementCount,
+            restored:
+              workspace.views !== before &&
+              JSON.stringify(workspace.exportSnapshot()) ===
+                JSON.stringify(snapshot),
+            canUndo: workspace.canUndo,
+          };
+        } finally {
+          held.resolve();
+          workspace.dispose();
+        }
+      }, deadline);
+      assert.deepEqual(result, {
+        beforeRelease: {
+          openingOutcome: "superseded",
+          aborted: true,
+          viewsPreserved: true,
+          selectionPreserved: true,
+          mounted: 1,
+          verifications: 2,
+          running: 1,
+          queued: deadline === null ? 1 : 0,
+        },
+        finalCanceled: "superseded",
+        recovery: "accepted",
+        verifications: 3,
+        mounted: 1,
+        restored: true,
+        canUndo: true,
+      });
+    }
+  }));
+
 test("focus callbacks can retire a replacement or select a target in a new layout", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {

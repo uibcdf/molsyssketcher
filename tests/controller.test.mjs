@@ -122,6 +122,39 @@ test("explicit cancellation retires running and queued requests without changing
   }
 });
 
+test("retirement settles the caller while noncooperative preparation retains its slot", async () => {
+  const held = deferred();
+  let blockedSignal;
+  const controller = createMolecularController({
+    instanceId: "retired-dependency",
+    prepare(input, { signal }) {
+      if (input.id !== "held") return input;
+      blockedSignal = signal;
+      return held.promise;
+    },
+  });
+  const first = await controller.replace(molecule("first"));
+  const running = controller.replace(molecule("held"));
+  const skipped = controller.replace(molecule("skipped"));
+  controller.retire();
+  const next = controller.replace(molecule("next"));
+  const status = await Promise.race([
+    running.then((result) => result.status),
+    new Promise((resolve) => setImmediate(() => resolve("pending"))),
+  ]);
+  const retired = controller.state;
+  held.resolve(molecule("held"));
+  assert.equal(status, "superseded");
+  assert.equal((await skipped).status, "superseded");
+  assert.equal(blockedSignal.aborted, true);
+  assert.equal(retired.accepted, null);
+  assert.deepEqual(retired.work, { running: 1, queued: 1 });
+  const recovered = await next;
+  assert.equal(recovered.status, "accepted");
+  assert.equal(recovered.snapshot.document.id, "next");
+  assert.equal(recovered.snapshot.generation, first.snapshot.generation + 1);
+});
+
 test("preserves the valid accepted document after schema, input and provider failures", async () => {
   const controller = createMolecularController({
     instanceId: "view-1",

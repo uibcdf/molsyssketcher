@@ -208,6 +208,7 @@ export class DocumentController<T> {
     queued?.resolve(
       Object.freeze({ status: "superseded", requestId: queued.id }),
     );
+    this.#settleRetired?.();
     this.#running?.abort();
   }
 

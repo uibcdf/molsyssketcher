@@ -106,6 +106,27 @@ the same run.
 [Executed receipt](evidence/workspace_staged_teardown_20261130.json) ·
 [Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
 
+### Canceling a workspace with host verification in flight
+
+Canceling a staged opening settles its caller as `superseded` and keeps
+the accepted pair and selection available. The canceled verifier receives
+its abort signal. If it keeps working, a successor waits before starting
+another staged verification. A pane deadline can settle the pane's own
+caller early. The workspace waits for the pending host call before another
+staged mount starts verification.
+
+The Chromium baseline holds the canceled caller until the host replies.
+Settling that caller by itself leaves a second failure when the pane has
+a configured deadline. The next verifier starts before the canceled host
+call finishes. The corrected Chromium and Sabueso Qt controls hold the
+host response open with and without a deadline configured and verify one
+active mount, the original selection and no new verification. Releasing
+the held call lets the newest opening restore the exact snapshot and
+retain undo history.
+[Executed receipt](evidence/workspace_canceled_verification_20261130.json) ·
+[Workspace #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42) ·
+[Preparation #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
+
 ### Native file downloads from relocated resources
 
 Set `MOLSYSSKETCHER_INSTALLED_PREFIX` when staging the site from a verified

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "5c38678fbc78e348e67bb892a0434b7aaa386b26",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/43"
+  ],
+  "scope": "Explicit cancellation of an unpublished workspace while its host page verification remains in flight, with and without a pane deadline configured.",
+  "sourceSha256": {
+    "src/controller.ts": "69e5ec24e8e2aeb60435188a90ca03693665d7e1f569acd1df44b2ac18d8a353",
+    "src/workspace.ts": "5482eebf8c28a1765f6be4b81cb90b6042d557ad5826ea33069c6b1640f1eee3",
+    "tests/browser/interactions.browser.mjs": "d26dfc30d457acda3337511d4bd119161707a73a0cd8e25c839cd6fdc7b456fb",
+    "tests/controller.test.mjs": "13acd88b063a5fb123c0c0740d2e8b1a87835944a37ba0325c36ee7e1b707776",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf",
+    "tests/data/interaction-diagrams.json": "55e5b4ee69fd52c92ffc4c437bee1d0245378c8db15adf27db292a5f046d9e6c",
+    "dist/controller.js": "cc6647fd38128fa9c1185b2ce84169cf17bbfed590b68ef7ace8b45ba08d3050",
+    "dist/workspace.js": "837388d66024976b9eb7ecf99cedbb5de19a4a0c06f91997b495d7d8971397cd"
+  },
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "concurrency": 1
+  },
+  "baseline": {
+    "fixtureSetup": {
+      "result": "The first harness route for the molecule fixture did not return JSON. The reproduced failure uses the built-in host corpus.",
+      "exitCode": 1,
+      "elapsedSeconds": 7.759,
+      "peakMemoryMiB": 303.4,
+      "logSha256": "9aeb6cc6218601e64bb44c43b6b86231f74202ecb08953cbb1ba300b23cb7be7"
+    },
+    "withoutDeadline": {
+      "result": "The canceled caller remained pending while the host verifier was held.",
+      "exitCode": 1,
+      "elapsedSeconds": 1.812,
+      "peakMemoryMiB": 210.0,
+      "logSha256": "89560f014d65e9e5b30ddc93e3469df7e3ba22eae88269da70fa72c4ee544799"
+    },
+    "deadlineWithoutWorkspaceGate": {
+      "result": "Settling the canceled caller alone allows a new staged verifier and workspace publication before the earlier host verifier ends.",
+      "exitCode": 1,
+      "elapsedSeconds": 1.91,
+      "peakMemoryMiB": 211.1,
+      "logSha256": "4ead160d61783e5c8ac13292445df65441d0e0dbccd8be21a084d71044b9e84a"
+    }
+  },
+  "corrected": {
+    "chromiumVersion": "158.0.8127.36",
+    "publicControllerPassed": 13,
+    "chromiumBrowserPassed": 4,
+    "chromium": {
+      "exitCode": 0,
+      "elapsedSeconds": 10.607,
+      "peakMemoryMiB": 299.3,
+      "logSha256": "5aad5c5fe75d2c1b2921385047027f72bb8d6b51f26f89b427a579fec357c809"
+    },
+    "qt": {
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "b0ce62fca9446836b965d9aeb3b747e4a1d18e895dc9b12784b8b09e3da1b4c7",
+      "sharedBrowserTestBodySha256": "9db52a2de5877883d732574e034f47c4fc5db1e6450f2fec1f642348cc03cd4c",
+      "receiptSha256": "4b3adc4184562fd6fe7be53e0895942f5d235ff8cb70971662747d5e2a8ea420",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "default": true,
+        "deadline": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "workspaceCancellation": {
+        "default": {
+          "beforeRelease": {
+            "openingOutcome": "superseded",
+            "aborted": true,
+            "viewsPreserved": true,
+            "selectionPreserved": true,
+            "mounted": 1,
+            "verifications": 2,
+            "running": 1,
+            "queued": 1
+          },
+          "finalCanceled": "superseded",
+          "recovery": "accepted",
+          "verifications": 3,
+          "mounted": 1,
+          "restored": true,
+          "canUndo": true
+        },
+        "deadline": {
+          "beforeRelease": {
+            "openingOutcome": "superseded",
+            "aborted": true,
+            "viewsPreserved": true,
+            "selectionPreserved": true,
+            "mounted": 1,
+            "verifications": 2,
+            "running": 1,
+            "queued": 0
+          },
+          "finalCanceled": "superseded",
+          "recovery": "accepted",
+          "verifications": 3,
+          "mounted": 1,
+          "restored": true,
+          "canUndo": true
+        }
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 10.12,
+      "peakMemoryMiB": 397.0,
+      "logSha256": "c3929a805d6e1794bc6cee9d10c391a5f6471cce32ebdadd71cdbdc5f67d3a97"
+    }
+  },
+  "remaining": "Installed Sabueso Card/Deck acceptance and connected-display budgets remain in P5.2."
+}

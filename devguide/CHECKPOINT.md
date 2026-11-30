@@ -111,6 +111,11 @@ the browser. Chromium retains the five exact direct native announcements
 in a separate AT-SPI run.
 [Inspection subscriber failure](TESTS_AND_VALIDATION.md#inspection-subscriber-failure)
 
+Workspace cancellation settles the caller before a held host verifier
+responds. Chromium and Sabueso Qt retain the accepted pair and selection,
+and the next opening waits for the held verifier with or without a pane
+deadline. [Canceled verification](INTERACTION_SNAPSHOT_PROFILE.md#canceling-a-workspace-with-host-verification-in-flight)
+
 Interaction replacement now reports retirement when a host focus handler
 closes or invalidates the newly published view. Filtering preserves a
 selection made during the focus transfer. Chromium and the focused

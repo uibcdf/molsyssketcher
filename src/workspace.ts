@@ -92,6 +92,7 @@ export class SketcherWorkspace {
   readonly #controller: DocumentController<SketcherWorkspaceSnapshot>;
   #current: MountedViews;
   #candidate: MountedViews | null = null;
+  #stagedVerification: Promise<void> | null = null;
   #previous: SketcherWorkspaceSnapshot | null = null;
   #intent = 0;
   #disposed = false;
@@ -304,7 +305,7 @@ export class SketcherWorkspace {
       const interaction = createInteractionSvgView(
         interactionRoot,
         { ...this.#options.interaction, instanceId: `${id}/interaction` },
-        this.#verifyPage,
+        this.#verifierFor(element, staged),
       );
       const views = Object.freeze({ molecular, interaction });
       return {
@@ -326,11 +327,35 @@ export class SketcherWorkspace {
     }
   }
 
+  #verifierFor(
+    element: HTMLElement,
+    staged: boolean,
+  ): InteractionPageVerifier | undefined {
+    const verify = this.#verifyPage;
+    if (!verify || !staged) return verify;
+    return (page, context) => {
+      if (this.#current.element === element) return verify(page, context);
+      const answer = Promise.resolve(verify(page, context));
+      const clear = () => {
+        if (this.#stagedVerification === finished)
+          this.#stagedVerification = null;
+      };
+      const finished = answer.then(clear, clear);
+      this.#stagedVerification = finished;
+      return answer;
+    };
+  }
+
   async #prepare(
     input: unknown,
     requestId: number,
     signal: AbortSignal,
   ): Promise<SketcherWorkspaceSnapshot> {
+    // A pane can report cancellation or timeout before its host verifier exits.
+    if (this.#stagedVerification) {
+      await this.#stagedVerification;
+      signal.throwIfAborted();
+    }
     const snapshot = prepareSketcherWorkspaceSnapshot(input);
     const candidate = this.#mount(requestId, true);
     const cancel = () => candidate.dispose();
