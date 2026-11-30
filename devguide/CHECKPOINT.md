@@ -423,6 +423,14 @@ count and nonmonotonic unit memory. The specific messages and retaining
 references remain open under P5.2.
 [Detached viewer inspection](TESTS_AND_VALIDATION.md#inspecting-the-closed-retained-viewer-in-chromium)
 
+The Chromium subsets identify two contributors to retained DOM growth.
+Six-cycle replays with the individual `set_whole_summary` and
+`set_addon_runtime_summary` messages add 112 and 124 detached nodes. Omitting both from the
+full replay reduces the increase from 242 to 100 and changes the connected
+panel DOM. The two owner paths are reported in MolSysViewer #386. The
+two-cycle default Qt receiver still passes.
+[Replay operation receiving](TESTS_AND_VALIDATION.md#isolating-viewer-replay-operations)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

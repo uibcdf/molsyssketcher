@@ -1599,6 +1599,55 @@ diagnostic confirms progressive detached DOM growth on this interval.
 The specific operation and retaining references remain open.
 [Diagnostic receipt](evidence/viewer_cleanup_diagnostics_20261130.json)
 
+#### Isolating viewer replay operations
+
+In the Chromium `model` inspection, set
+`MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS` to a comma-separated list of
+additional operation names from the staged `linked.json`. The receiver
+always includes the original model payload and frame, keeps fixture order
+and verifies the exact operation sequence in the browser. Repeated, unknown
+or ambiguous operation names are refused before opening the browser. Each
+cycle checks the 48-atom axis, frame 0, atom 29 selection and model and
+selection cleanup.
+
+Use the [published 1BRS viewer profile](#published-viewer-revision-in-the-isolated-1brs-profile)
+and the bounded flags from the [preceding inspection](#inspecting-the-closed-retained-viewer-in-chromium).
+For example, this adds the whole-representation summary to model and frame.
+
+```bash
+MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION=model \
+MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS=set_whole_summary \
+node devtools/receive-linked-isolation.mjs chromium SITE OUTPUT viewer-reuse-controller 6 250
+```
+
+The four-cycle controls compare detached retained nodes after collection.
+Model and frame add 98. Adding the scene commands yields 31, adding the
+panel updates yields 227, and replaying the complete fixture yields 328.
+The panel-only path keeps the same 1,537 connected light-DOM nodes as
+the full replay. The observed detached count varies between launches.
+
+The six-cycle controls isolate `set_whole_summary` and
+`set_addon_runtime_summary`. Each raises detached node counts on its own.
+Together they recreate the full replay's connected light-DOM count.
+`set_interaction_summaries` adds 14 detached retained nodes in its
+single-operation launch and keeps the model-only connected count.
+
+| Six-cycle replay | Connected viewer nodes | DOM node growth | Listener growth | Detached retained node growth |
+| --- | ---: | ---: | ---: | ---: |
+| Model, frame and whole summary | 1,336 | +349 | +39 | +112 |
+| Model, frame and addon runtime summary | 1,389 | +333 | +163 | +124 |
+| Model, frame and both summaries | 1,537 | +696 | +203 | +144 |
+| Full without the two summaries | 1,188 | +138 | +103 | +100 |
+| Full | 1,537 | +647 | +205 | +242 |
+
+Each six-cycle row is one launch. The 15 launches together receive 76
+measured cycles, with no task limit events. The two-operation result and the
+corresponding omission control identify both summary paths for owner
+investigation. The omission changes the connected panel DOM and leaves
+detached node growth. The published 1BRS profile keeps its complete replay.
+[Operation receipt](evidence/viewer_replay_operation_20261130.json) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

@@ -1,0 +1,910 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "673921209f345adb440abdf43576c1d6925720fe",
+  "issue": "https://git.uibcdf.org/MolI/molsysviewer/issues/386",
+  "consumerIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Order-preserving subsets of the published prepared 1BRS scene, always checking the exact model axis, frame and selected atom.",
+  "manifestSha256": "9a17d315e85e5e24dcb4043d5512d408390e1b208e3ed5c872584fd655e4567f",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "viewerSha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494",
+  "linkedInputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "receivingSourceSha256": {
+    "devtools/receive-linked-isolation.mjs": "64afa5d62668d9cfdd3b9e5659bd6d99da262c1b051d1349ee3678232f63fdea",
+    "devtools/linked-isolation/isolated.mjs": "1c2576ebe9d5666e96fa96f8d351f56e52e734118a11dcc787e83cbae3615f93",
+    "devtools/linked-isolation/replay-operations.mjs": "14b46445ab08347cd2007d2cfe8e93c32015721694e4d359d39af64edd75e3d5",
+    "devtools/linked-isolation/retained-viewer.mjs": "e4657101649cdbcd0cde5cb58e04f0670a764629a3a4f44ac37d87a087b46088",
+    "devtools/frame-latency/lifecycle.mjs": "78d5d535dbfeab422aa7cbb726ebdd2c800b4591d5d3b631883c22e8496a47d8"
+  },
+  "launchFlags": [
+    "--renderer-process-limit=1",
+    "--disable-features=SpareRendererForSitePerProcess",
+    "--js-flags=--single-threaded"
+  ],
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 140,
+    "lpNumThreads": 1
+  },
+  "runs": [
+    {
+      "session": "model-group",
+      "group": "scene-versus-panel",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame"
+      ],
+      "verifiedOperationSequence": false,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "af9066cf8a55532b916493abf89d527d929ee358002dcee73dd566ad3a48447d",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2302,
+          "listeners": 646,
+          "lightDomNodes": 1188,
+          "detachedNodes": 116,
+          "detachedTrees": 33,
+          "detachedDivNodes": 86,
+          "unitAnonymousBytes": 384016384,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 2439,
+          "listeners": 747,
+          "lightDomNodes": 1188,
+          "detachedNodes": 214,
+          "detachedTrees": 52,
+          "detachedDivNodes": 172,
+          "unitAnonymousBytes": 429166592,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 137,
+        "listeners": 101,
+        "detachedNodes": 98,
+        "detachedTrees": 19,
+        "detachedDivNodes": 86,
+        "unitAnonymousBytes": 45150208
+      }
+    },
+    {
+      "session": "scene-group",
+      "group": "scene-versus-panel",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_hover_telemetry",
+        "set_whole_representation",
+        "show_whole",
+        "set_sections",
+        "set_active_selection",
+        "set_measurement_settings",
+        "set_trajectory_frame",
+        "set_trajectory_playback",
+        "set_camera_sync_revision"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "2ad3b2091e830b19c562e0c8e1b4eb0bc70d30188b76fa21be662064ca802810",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2302,
+          "listeners": 646,
+          "lightDomNodes": 1188,
+          "detachedNodes": 116,
+          "detachedTrees": 33,
+          "detachedDivNodes": 86,
+          "unitAnonymousBytes": 382996480,
+          "peakTasks": 116,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 2351,
+          "listeners": 672,
+          "lightDomNodes": 1188,
+          "detachedNodes": 147,
+          "detachedTrees": 47,
+          "detachedDivNodes": 105,
+          "unitAnonymousBytes": 427212800,
+          "peakTasks": 116,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 49,
+        "listeners": 26,
+        "detachedNodes": 31,
+        "detachedTrees": 14,
+        "detachedDivNodes": 19,
+        "unitAnonymousBytes": 44216320
+      }
+    },
+    {
+      "session": "panels-group",
+      "group": "scene-versus-panel",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_addon_runtime_summary",
+        "set_addon_context_items",
+        "set_region_summaries",
+        "set_whole_summary",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_interaction_summaries"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "1795623dd6e3274e74924c351e498243453553ca2abe8d7986ffa0461d027e73",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 3179,
+          "listeners": 824,
+          "lightDomNodes": 1537,
+          "detachedNodes": 259,
+          "detachedTrees": 36,
+          "detachedDivNodes": 229,
+          "unitAnonymousBytes": 431214592,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 3845,
+          "listeners": 1027,
+          "lightDomNodes": 1537,
+          "detachedNodes": 486,
+          "detachedTrees": 55,
+          "detachedDivNodes": 448,
+          "unitAnonymousBytes": 455049216,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 666,
+        "listeners": 203,
+        "detachedNodes": 227,
+        "detachedTrees": 19,
+        "detachedDivNodes": 219,
+        "unitAnonymousBytes": 23834624
+      }
+    },
+    {
+      "session": "full-group",
+      "group": "scene-versus-panel",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_hover_telemetry",
+        "set_whole_representation",
+        "show_whole",
+        "set_sections",
+        "set_active_selection",
+        "set_measurement_settings",
+        "set_trajectory_frame",
+        "set_trajectory_playback",
+        "set_addon_runtime_summary",
+        "set_addon_context_items",
+        "set_region_summaries",
+        "set_whole_summary",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_interaction_summaries",
+        "set_camera_sync_revision"
+      ],
+      "verifiedOperationSequence": false,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "ae36bc6928047d440535a21c49140a0d2248a122bb7280d9afb708ce02b2bebe",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 3117,
+          "listeners": 794,
+          "lightDomNodes": 1537,
+          "detachedNodes": 206,
+          "detachedTrees": 37,
+          "detachedDivNodes": 175,
+          "unitAnonymousBytes": 385241088,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 3763,
+          "listeners": 997,
+          "lightDomNodes": 1537,
+          "detachedNodes": 534,
+          "detachedTrees": 64,
+          "detachedDivNodes": 489,
+          "unitAnonymousBytes": 447033344,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 646,
+        "listeners": 203,
+        "detachedNodes": 328,
+        "detachedTrees": 27,
+        "detachedDivNodes": 314,
+        "unitAnonymousBytes": 61792256
+      }
+    },
+    {
+      "session": "panel-content",
+      "group": "panel-content-versus-status",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_region_summaries",
+        "set_whole_summary",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "baf6adcba9907e6f303a84a83c0e89a7e465eb472cdab13f3fab77de5fa27188",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2735,
+          "listeners": 674,
+          "lightDomNodes": 1336,
+          "detachedNodes": 85,
+          "detachedTrees": 24,
+          "detachedDivNodes": 69,
+          "unitAnonymousBytes": 428261376,
+          "peakTasks": 116,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 3172,
+          "listeners": 788,
+          "lightDomNodes": 1336,
+          "detachedNodes": 278,
+          "detachedTrees": 45,
+          "detachedDivNodes": 250,
+          "unitAnonymousBytes": 441741312,
+          "peakTasks": 116,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 437,
+        "listeners": 114,
+        "detachedNodes": 193,
+        "detachedTrees": 21,
+        "detachedDivNodes": 181,
+        "unitAnonymousBytes": 13479936
+      }
+    },
+    {
+      "session": "panel-status",
+      "group": "panel-content-versus-status",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_addon_runtime_summary",
+        "set_addon_context_items",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_interaction_summaries"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "ae2cc107c67b103daccc8a474352f8ec2d92dc25033c101863ff512afc93bb6e",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2657,
+          "listeners": 760,
+          "lightDomNodes": 1389,
+          "detachedNodes": 191,
+          "detachedTrees": 36,
+          "detachedDivNodes": 160,
+          "unitAnonymousBytes": 381952000,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 2916,
+          "listeners": 875,
+          "lightDomNodes": 1389,
+          "detachedNodes": 359,
+          "detachedTrees": 58,
+          "detachedDivNodes": 312,
+          "unitAnonymousBytes": 456228864,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 259,
+        "listeners": 115,
+        "detachedNodes": 168,
+        "detachedTrees": 22,
+        "detachedDivNodes": 152,
+        "unitAnonymousBytes": 74276864
+      }
+    },
+    {
+      "session": "only-whole-summary",
+      "group": "panel-subsets",
+      "measuredCycles": 4,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_whole_summary"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "f73512b1a733927ff981b3ca6ef1847fee4d9bb95f5053b4df96a7179957dfde",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2762,
+          "listeners": 680,
+          "lightDomNodes": 1336,
+          "detachedNodes": 131,
+          "detachedTrees": 34,
+          "detachedDivNodes": 101,
+          "unitAnonymousBytes": 384237568,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 4,
+          "nodes": 3229,
+          "listeners": 804,
+          "lightDomNodes": 1336,
+          "detachedNodes": 298,
+          "detachedTrees": 53,
+          "detachedDivNodes": 258,
+          "unitAnonymousBytes": 422174720,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 467,
+        "listeners": 124,
+        "detachedNodes": 167,
+        "detachedTrees": 19,
+        "detachedDivNodes": 157,
+        "unitAnonymousBytes": 37937152
+      }
+    },
+    {
+      "session": "only-whole-confirm",
+      "group": "whole-and-interaction-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_whole_summary"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "80a84fb058f753b48011ce4db39b092d96b7778f823510c316f934125be2560b",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2735,
+          "listeners": 674,
+          "lightDomNodes": 1336,
+          "detachedNodes": 85,
+          "detachedTrees": 24,
+          "detachedDivNodes": 69,
+          "unitAnonymousBytes": 435318784,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 3084,
+          "listeners": 713,
+          "lightDomNodes": 1336,
+          "detachedNodes": 197,
+          "detachedTrees": 34,
+          "detachedDivNodes": 175,
+          "unitAnonymousBytes": 429801472,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 349,
+        "listeners": 39,
+        "detachedNodes": 112,
+        "detachedTrees": 10,
+        "detachedDivNodes": 106,
+        "unitAnonymousBytes": -5517312
+      }
+    },
+    {
+      "session": "only-interactions-confirm",
+      "group": "whole-and-interaction-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_interaction_summaries"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "a955ae50d986c1624f560ca3e13d2896fbf58248aba0bdd9421ee84b7a2fec47",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2303,
+          "listeners": 646,
+          "lightDomNodes": 1188,
+          "detachedNodes": 116,
+          "detachedTrees": 33,
+          "detachedDivNodes": 86,
+          "unitAnonymousBytes": 377184256,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 2383,
+          "listeners": 682,
+          "lightDomNodes": 1188,
+          "detachedNodes": 130,
+          "detachedTrees": 43,
+          "detachedDivNodes": 94,
+          "unitAnonymousBytes": 447848448,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 80,
+        "listeners": 36,
+        "detachedNodes": 14,
+        "detachedTrees": 10,
+        "detachedDivNodes": 8,
+        "unitAnonymousBytes": 70664192
+      }
+    },
+    {
+      "session": "pair-confirm",
+      "group": "whole-and-interaction-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_whole_summary",
+        "set_interaction_summaries"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "dffb118bfda743f111af183d4a6fa3a6febc6a8fd1c8afd845489e37130565b9",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2762,
+          "listeners": 697,
+          "lightDomNodes": 1336,
+          "detachedNodes": 83,
+          "detachedTrees": 22,
+          "detachedDivNodes": 69,
+          "unitAnonymousBytes": 423063552,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 3173,
+          "listeners": 788,
+          "lightDomNodes": 1336,
+          "detachedNodes": 230,
+          "detachedTrees": 37,
+          "detachedDivNodes": 208,
+          "unitAnonymousBytes": 442183680,
+          "peakTasks": 117,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 411,
+        "listeners": 91,
+        "detachedNodes": 147,
+        "detachedTrees": 15,
+        "detachedDivNodes": 139,
+        "unitAnonymousBytes": 19120128
+      }
+    },
+    {
+      "session": "full-minus-pair-confirm",
+      "group": "whole-and-interaction-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_hover_telemetry",
+        "set_whole_representation",
+        "show_whole",
+        "set_sections",
+        "set_active_selection",
+        "set_measurement_settings",
+        "set_trajectory_frame",
+        "set_trajectory_playback",
+        "set_addon_runtime_summary",
+        "set_addon_context_items",
+        "set_region_summaries",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_camera_sync_revision"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "417fab8890857450893c90c37b9f40123668d04e92369e05dd8a997ff17e7eb0",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2806,
+          "listeners": 836,
+          "lightDomNodes": 1389,
+          "detachedNodes": 275,
+          "detachedTrees": 41,
+          "detachedDivNodes": 249,
+          "unitAnonymousBytes": 421834752,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 3064,
+          "listeners": 949,
+          "lightDomNodes": 1389,
+          "detachedNodes": 441,
+          "detachedTrees": 61,
+          "detachedDivNodes": 401,
+          "unitAnonymousBytes": 425332736,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 258,
+        "listeners": 113,
+        "detachedNodes": 166,
+        "detachedTrees": 20,
+        "detachedDivNodes": 152,
+        "unitAnonymousBytes": 3497984
+      }
+    },
+    {
+      "session": "full-confirm",
+      "group": "whole-and-interaction-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_hover_telemetry",
+        "set_whole_representation",
+        "show_whole",
+        "set_sections",
+        "set_active_selection",
+        "set_measurement_settings",
+        "set_trajectory_frame",
+        "set_trajectory_playback",
+        "set_addon_runtime_summary",
+        "set_addon_context_items",
+        "set_region_summaries",
+        "set_whole_summary",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_interaction_summaries",
+        "set_camera_sync_revision"
+      ],
+      "verifiedOperationSequence": false,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "d95f5b9c12084479e22c99a1ee27fcd3a39bcd44e026331bfaad11cbca008843",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 3118,
+          "listeners": 794,
+          "lightDomNodes": 1537,
+          "detachedNodes": 206,
+          "detachedTrees": 37,
+          "detachedDivNodes": 175,
+          "unitAnonymousBytes": 365977600,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 3765,
+          "listeners": 999,
+          "lightDomNodes": 1537,
+          "detachedNodes": 448,
+          "detachedTrees": 58,
+          "detachedDivNodes": 407,
+          "unitAnonymousBytes": 450682880,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 647,
+        "listeners": 205,
+        "detachedNodes": 242,
+        "detachedTrees": 21,
+        "detachedDivNodes": 232,
+        "unitAnonymousBytes": 84705280
+      }
+    },
+    {
+      "session": "only-addons-confirm",
+      "group": "whole-and-addon-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_addon_runtime_summary"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "4bf845a0ca52f6ad1bfbfe135123c83c6fe9a02157f68d96777a6661287e26e9",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2659,
+          "listeners": 740,
+          "lightDomNodes": 1389,
+          "detachedNodes": 186,
+          "detachedTrees": 32,
+          "detachedDivNodes": 162,
+          "unitAnonymousBytes": 410357760,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 2992,
+          "listeners": 903,
+          "lightDomNodes": 1389,
+          "detachedNodes": 310,
+          "detachedTrees": 47,
+          "detachedDivNodes": 278,
+          "unitAnonymousBytes": 476499968,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 333,
+        "listeners": 163,
+        "detachedNodes": 124,
+        "detachedTrees": 15,
+        "detachedDivNodes": 116,
+        "unitAnonymousBytes": 66142208
+      }
+    },
+    {
+      "session": "whole-addons-confirm",
+      "group": "whole-and-addon-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_addon_runtime_summary",
+        "set_whole_summary"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "15abcecca712d29f11ce6bfbd8860a21b317047f7aa466011b7fe84d7db70728",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 3117,
+          "listeners": 772,
+          "lightDomNodes": 1537,
+          "detachedNodes": 211,
+          "detachedTrees": 31,
+          "detachedDivNodes": 183,
+          "unitAnonymousBytes": 407605248,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 3813,
+          "listeners": 975,
+          "lightDomNodes": 1537,
+          "detachedNodes": 355,
+          "detachedTrees": 50,
+          "detachedDivNodes": 319,
+          "unitAnonymousBytes": 446427136,
+          "peakTasks": 118,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 696,
+        "listeners": 203,
+        "detachedNodes": 144,
+        "detachedTrees": 19,
+        "detachedDivNodes": 136,
+        "unitAnonymousBytes": 38821888
+      }
+    },
+    {
+      "session": "full-minus-whole-addons",
+      "group": "whole-and-addon-summaries",
+      "measuredCycles": 6,
+      "warmupCycles": 2,
+      "settleMs": 250,
+      "runtime": "Chrome/158.0.8127.36",
+      "runtimeRevision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+      "replayedOperations": [
+        "load_molsys_payload",
+        "set_hover_telemetry",
+        "set_whole_representation",
+        "show_whole",
+        "set_sections",
+        "set_active_selection",
+        "set_measurement_settings",
+        "set_trajectory_frame",
+        "set_trajectory_playback",
+        "set_addon_context_items",
+        "set_region_summaries",
+        "set_layer_summaries",
+        "set_annotation_summaries",
+        "set_measurement_summaries",
+        "set_shape_summaries",
+        "set_section_summaries",
+        "set_history_state",
+        "set_trajectory_summary",
+        "set_interaction_summaries",
+        "set_camera_sync_revision"
+      ],
+      "verifiedOperationSequence": true,
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "measurementSha256": "6552339484742e7adc43f1138b3f6168aa86bcdcb0be8197d3b75903004d56e3",
+      "samples": [
+        {
+          "cycles": 0,
+          "nodes": 2303,
+          "listeners": 646,
+          "lightDomNodes": 1188,
+          "detachedNodes": 116,
+          "detachedTrees": 33,
+          "detachedDivNodes": 86,
+          "unitAnonymousBytes": 380006400,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        },
+        {
+          "cycles": 6,
+          "nodes": 2441,
+          "listeners": 749,
+          "lightDomNodes": 1188,
+          "detachedNodes": 216,
+          "detachedTrees": 54,
+          "detachedDivNodes": 172,
+          "unitAnonymousBytes": 448872448,
+          "peakTasks": 119,
+          "taskLimitEvents": 0
+        }
+      ],
+      "growth": {
+        "nodes": 138,
+        "listeners": 103,
+        "detachedNodes": 100,
+        "detachedTrees": 21,
+        "detachedDivNodes": 86,
+        "unitAnonymousBytes": 68866048
+      }
+    }
+  ],
+  "measuredCycles": 76,
+  "qtDefaultControl": {
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "runtime": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "cycles": 2,
+    "receiptSha256": "f56d1fca78bae0a97b68b38e635b7926976d7e82538025c301a6b37437824e85",
+    "measurementSha256": "299d4258463604ff68534ac83d6fda6d02f21eb3146c391b107c64d9b0171aa9"
+  }
+}

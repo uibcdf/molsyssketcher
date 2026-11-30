@@ -11,6 +11,7 @@ import {
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
+import { selectModelReplay } from "./linked-isolation/replay-operations.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
 
@@ -84,6 +85,9 @@ function stage(profile, output) {
   files["retained-viewer.mjs"] = readFileSync(
     new URL("./linked-isolation/retained-viewer.mjs", import.meta.url),
   );
+  files["replay-operations.mjs"] = readFileSync(
+    new URL("./linked-isolation/replay-operations.mjs", import.meta.url),
+  );
   files["index.html"] = `<!doctype html><meta charset="utf-8">
 <title>Linked view lifecycle measurement</title>
 <style>body{margin:0}iframe{width:100%;height:760px;border:0}</style>
@@ -152,6 +156,16 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         ["idle", "empty", "model", "full"].includes(inspection)),
     "Viewer inspection requires Chromium controller reuse and idle, empty, model or full replay.",
   );
+  const operations = process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS;
+  const extras = operations ? operations.split(",") : [];
+  let expectedViewerOperations;
+  if (extras.length) {
+    assert.equal(inspection, "model", "Extra operations require model replay.");
+    const { messages } = JSON.parse(readFileSync(join(site, "linked.json")));
+    expectedViewerOperations = selectModelReplay(messages, extras).map(
+      ({ op }) => op,
+    );
+  }
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
@@ -168,7 +182,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         for (let i = 0; i < count; i++) {
           const started = performance.now();
           await page.evaluate(
-            ({ mode, retainViewer, inspection }) => {
+            ({ mode, retainViewer, inspection, extras }) => {
               const mount = document.querySelector("main");
               const previous = mount.querySelector("iframe");
               if (retainViewer && previous) {
@@ -177,6 +191,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
                 const frame = document.createElement("iframe");
                 const params = new URLSearchParams({ view: mode });
                 if (inspection) params.set("replay", inspection);
+                for (const op of extras) params.append("op", op);
                 frame.src =
                   mode === "linked"
                     ? "linked-view.html"
@@ -184,7 +199,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
                 mount.append(frame);
               }
             },
-            { mode, retainViewer, inspection },
+            { mode, retainViewer, inspection, extras },
           );
           if (retainViewer) {
             await page.waitForFunction(
@@ -299,16 +314,20 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     });
     let retainedViewer;
     if (retainViewer) {
-      retainedViewer = await page.evaluate(() => {
+      const retired = await page.evaluate(() => {
         const frame = document.querySelector("main iframe");
         const { isolated } = frame.contentWindow;
         const statistics = isolated.statistics();
+        const operations = isolated.replayedOperations;
         isolated.dispose();
         frame.remove();
         if (document.querySelector("main").childElementCount)
           throw Error("The retained preview did not retire.");
-        return statistics;
+        return { statistics, operations };
       });
+      retainedViewer = retired.statistics;
+      if (expectedViewerOperations)
+        assert.deepEqual(retired.operations, expectedViewerOperations);
       assert.deepEqual(retainedViewer, {
         controllerCreations:
           mode === "viewer-reuse-document"
@@ -340,6 +359,9 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
           ...(retainedViewer && { retainedViewer }),
           ...(inspection && { viewerInspection: inspection }),
+          ...(expectedViewerOperations && {
+            replayedViewerOperations: expectedViewerOperations,
+          }),
           ...(measureViewerTransfer && { viewerTransfers }),
         },
         null,

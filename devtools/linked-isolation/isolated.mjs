@@ -1,3 +1,5 @@
+import { selectModelReplay } from "./replay-operations.mjs";
+
 const params = new URL(location.href).searchParams;
 const mode = params.get("view");
 const data = await (await fetch("./linked.json")).json();
@@ -18,21 +20,13 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
   const { atomCount, structureIndex } = data.binding.target;
   const selectAtom = replay === "model" || replay === "full";
   const reset = replay !== "idle";
+  const extras = params.getAll("op");
   const messages =
     replay === "full"
       ? data.messages
       : replay === "model"
-        ? data.messages.filter(({ op }) =>
-            ["load_molsys_payload", "set_trajectory_frame"].includes(op),
-          )
+        ? selectModelReplay(data.messages, extras)
         : [];
-  if (
-    replay === "model" &&
-    (messages.length !== 2 ||
-      messages[0].op !== "load_molsys_payload" ||
-      messages[1].op !== "set_trajectory_frame")
-  )
-    throw Error("The model replay requires one payload and frame message.");
   window.isolated = {
     async open() {
       this.checked = false;
@@ -48,6 +42,7 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
     },
     close: () => host.close(mode === "viewer-reuse-controller", reset),
     statistics: host.statistics,
+    replayedOperations: messages.map(({ op }) => op),
     dispose: host.dispose,
   };
 } else if ([...beforeController, "viewer-empty", "viewer"].includes(mode)) {
