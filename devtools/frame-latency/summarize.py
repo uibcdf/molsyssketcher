@@ -12,6 +12,7 @@ FIELDS = ("inputToFrameMs", "inputToCommitMs")
 TIMING_FIELDS = ("commitToAnimationCallbackMs", "frameTimestampToListenerMs", "listenerToDecodedMs")
 EVENT_TIMING_FIELDS = ("inputToNextPaintMs", "inputDelayMs", "processingMs")
 PROFILE_FIELDS = (
+    "captureEvidence",
     "interactionProfile",
     "interactionLayout",
     "layoutLifetime",
@@ -122,6 +123,17 @@ def summarize(directories, spike_ms):
                     raise ValueError(
                         f"Invalid timing or pixel observation for {key} in {directory}"
                     )
+                if (
+                    measurement.get("captureEvidence") == "changed-drawing-and-pointer-neighborhood@1"
+                    and cell["operation"] in {"hover", "pointer-select"}
+                ):
+                    pointer = sample.get("pointerPixels", {})
+                    before, after = pointer.get("before"), pointer.get("after")
+                    if (
+                        not isinstance(before, str) or not isinstance(after, str)
+                        or len(before) != 64 or len(after) != 64 or before == after
+                    ):
+                        raise ValueError(f"Missing changed pointer pixels for {key} in {directory}")
                 samples.append([frame, commit])
                 if current.get("timingBreakdown"):
                     timing = sample.get("timingBreakdown", {})

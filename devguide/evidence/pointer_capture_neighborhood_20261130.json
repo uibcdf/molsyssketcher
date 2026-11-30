@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "aee3e31c466336e5d404664d731008ca5726f2f1",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceSha256": {
+    "devtools/receive-frame-latency.mjs": "192dcdc8c779683fd12a9e91bc78b559f7ea4e14cb3a58a6d1491d87b0686514",
+    "devtools/frame-latency/app.mjs": "358d1aaf9f04bdfff0d60e02b5ad8981b873d363ddbaebfa0d589e8bbe7e08b6",
+    "devtools/frame-latency/decode_frame.py": "11df5945158ecc922f0576c50df3263db090a15bdee2315eab32630248d24968",
+    "devtools/frame-latency/summarize.py": "302149bd4173181de2e91aa5740b3025080740a33a893823eb8f5f7d13746c91",
+    "devtools/tests/test_frame_latency_summary.py": "a0c1d6cf83d87f88883862ab8801344cecf84591035a636508c326bbb04fd58f"
+  },
+  "earlierReceiverSha256": "65d65ba496aec1ed224f28ffd2880929e6957707ac9d228ea9859c4444d161fd",
+  "captureRule": "changed-drawing-and-pointer-neighborhood@1",
+  "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+  "diagnosticQtBts": {
+    "beforeFrames": {
+      "retained": [
+        {
+          "fingerprint": "77ac72d3d56ea9230cea583965825338e517503563c5f6bae92344a32f1947a1",
+          "focused": false,
+          "hoverIndicators": 1,
+          "selectionIndicators": 0,
+          "frames": 1
+        },
+        {
+          "fingerprint": "de614dc9a8399ee88837f1d32745c943aad653bc50c13275550cadb26659f06f",
+          "focused": true,
+          "hoverIndicators": 1,
+          "selectionIndicators": 0,
+          "frames": 13
+        },
+        {
+          "fingerprint": "e0a97aa7f2282c0e1c33329803010fc88fc6671cf04a6cb6a982ed321e29e80a",
+          "focused": true,
+          "hoverIndicators": 1,
+          "selectionIndicators": 0,
+          "frames": 3
+        }
+      ],
+      "replaced": [
+        {
+          "fingerprint": "77ac72d3d56ea9230cea583965825338e517503563c5f6bae92344a32f1947a1",
+          "focused": false,
+          "hoverIndicators": 1,
+          "selectionIndicators": 0,
+          "frames": 17
+        }
+      ]
+    },
+    "focusedChangedPixels": 7
+  },
+  "control": {
+    "setup": "Hide the actual SVG selection, set the completion marker, add a magenta block away from the pointer, then remove it and reveal the selection.",
+    "blockTopLeftOffsetFromMountCssPixels": [
+      8,
+      8
+    ],
+    "blockSizeCssPixels": [
+      12,
+      12
+    ],
+    "timerDelayMs": 450,
+    "runs": [
+      {
+        "run": "chromium-controlled-earlier",
+        "host": "158.0.8127.36",
+        "manifestSha256": "9a5c5487828a4598708e29f4a245574aa0d59af4549fa5c0169606babee7eae5",
+        "receiptSha256": "d55ffcc3256f7adadc6f1a3aba2c9013abcc0d07b0af9d5a6eba720a0df24e1c",
+        "framesSha256": "d8eca9bc09baee55c1813f8f95773ed5f03bd0cc2f685dc2ad355e694c4c4f22",
+        "samples": 2,
+        "target": {
+          "kind": "atom",
+          "semanticId": "atom:0"
+        },
+        "skippedMarkedFrames": 0,
+        "peakTasks": 105,
+        "taskLimitEvents": 0,
+        "inputToCommitMs": [
+          1.699951171875,
+          2.60009765625
+        ],
+        "inputToFrameMs": [
+          19.19873046875,
+          21.166748046875
+        ],
+        "selectedFingerprint": "359313fa6915ffb88fd679cdccee3a74c50b76d9fc36c8348df4ca4e2dd1997d"
+      },
+      {
+        "run": "chromium-controlled-updated",
+        "host": "158.0.8127.36",
+        "manifestSha256": "9a5c5487828a4598708e29f4a245574aa0d59af4549fa5c0169606babee7eae5",
+        "receiptSha256": "d55ffcc3256f7adadc6f1a3aba2c9013abcc0d07b0af9d5a6eba720a0df24e1c",
+        "framesSha256": "7460d510bf8f9ea196a1e127946b878895b0159a16e8ce8f5b68bec2a1ce1fdf",
+        "samples": 2,
+        "target": {
+          "kind": "atom",
+          "semanticId": "atom:0"
+        },
+        "skippedMarkedFrames": 2,
+        "peakTasks": 103,
+        "taskLimitEvents": 0,
+        "inputToCommitMs": [
+          1.900146484375,
+          2.400146484375
+        ],
+        "inputToFrameMs": [
+          459.791748046875,
+          464.7529296875
+        ],
+        "selectedFingerprint": "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+      },
+      {
+        "run": "qt-controlled-earlier",
+        "host": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "9a5c5487828a4598708e29f4a245574aa0d59af4549fa5c0169606babee7eae5",
+        "receiptSha256": "ed8eb1ab834df1f3dbf2f5156f1bf4e13d7dcb0edad13e3f016c0e9a0c9ae922",
+        "framesSha256": "99be0bd70080702feca626d090fd2c65ad1cdf6dc83e3257cdde47e3b8aed078",
+        "samples": 2,
+        "target": {
+          "kind": "atom",
+          "semanticId": "atom:0"
+        },
+        "skippedMarkedFrames": 0,
+        "peakTasks": 69,
+        "taskLimitEvents": 0,
+        "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "inputToCommitMs": [
+          2.60009765625,
+          2.699951171875
+        ],
+        "inputToFrameMs": [
+          24.10009765625,
+          24.25390625
+        ],
+        "selectedFingerprint": "f9c95600af652f30daea63cfb467b8f7db508033e3e22f2d2b802c525fc6d9bb"
+      },
+      {
+        "run": "qt-controlled-updated",
+        "host": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "manifestSha256": "9a5c5487828a4598708e29f4a245574aa0d59af4549fa5c0169606babee7eae5",
+        "receiptSha256": "ed8eb1ab834df1f3dbf2f5156f1bf4e13d7dcb0edad13e3f016c0e9a0c9ae922",
+        "framesSha256": "e5d88307f9e46664aae2ad7210c16dffc3208cd8f2286815c65a19dc91834cb0",
+        "samples": 2,
+        "target": {
+          "kind": "atom",
+          "semanticId": "atom:0"
+        },
+        "skippedMarkedFrames": 2,
+        "peakTasks": 74,
+        "taskLimitEvents": 0,
+        "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+        "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+        "inputToCommitMs": [
+          2.5,
+          2.5
+        ],
+        "inputToFrameMs": [
+          475.799072265625,
+          475.856201171875
+        ],
+        "selectedFingerprint": "8441ccf7e018e60e64c6f14145343108dbee208ff59b4a374bd7e305156bbac6"
+      }
+    ]
+  },
+  "normalRuns": [
+    {
+      "run": "chromium-bts-selected",
+      "host": "158.0.8127.36",
+      "manifestSha256": "3524b8dbdb7db262d30ec7c9eca35ba7ec6af55103f4831a5ac6fc861f9c1be1",
+      "receiptSha256": "b3572697f377030b148d53a9a65fc9a88f8e5366d3532605765207d4245b2b55",
+      "framesSha256": "4ad0091ea189e6d5f48cf26128585aa1abb1bc7cef9fc77a46f6f61b84659a58",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 104,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-bts-hover",
+      "host": "158.0.8127.36",
+      "manifestSha256": "3524b8dbdb7db262d30ec7c9eca35ba7ec6af55103f4831a5ac6fc861f9c1be1",
+      "receiptSha256": "b3572697f377030b148d53a9a65fc9a88f8e5366d3532605765207d4245b2b55",
+      "framesSha256": "336244888bd83c875194f27ab34d9ddabd5d9b9ce9db1430100d49346c971ac2",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 104,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-grid-selected",
+      "host": "158.0.8127.36",
+      "manifestSha256": "04289cda36b97a22a6a900f249167642c0ac59301238c1b4ce3562e51caddaca",
+      "receiptSha256": "5c54a820863e7255d93f98a31d4fbcd586d5bc14e4a99693a523d2c1e5bd92a1",
+      "framesSha256": "e5a8ce90b7d659da739f129269442d5bbac479ebb42a08aaf3cc9f3171b03e6e",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "carbon-0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 106,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "chromium-1brs-selected",
+      "host": "158.0.8127.36",
+      "manifestSha256": "fe6593520262cbceb2922cb36a8d37c1069fcb483297d4190882ee66487181ea",
+      "receiptSha256": "933a6102ea4e4884b3748fc08ac8079791ed82de980a265386dc078627a4ccb2",
+      "framesSha256": "b1c5cb68aa9b85fe8cbd964f7f7b258ea0d06434e176b0065f7718ebbcd77bb9",
+      "samples": 6,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 122,
+      "taskLimitEvents": 0
+    },
+    {
+      "run": "qt-bts-selected",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "3524b8dbdb7db262d30ec7c9eca35ba7ec6af55103f4831a5ac6fc861f9c1be1",
+      "receiptSha256": "f041b6cb9784bf80d88cf256f9cd6bb18ab2d63eb38a31e01914ba6e17ce62b8",
+      "framesSha256": "60011a2677b92a10c6295105a339db7d50c295e9d78fad8d81af8c4ee56ec474",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 72,
+      "taskLimitEvents": 0,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-bts-hover",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "3524b8dbdb7db262d30ec7c9eca35ba7ec6af55103f4831a5ac6fc861f9c1be1",
+      "receiptSha256": "f041b6cb9784bf80d88cf256f9cd6bb18ab2d63eb38a31e01914ba6e17ce62b8",
+      "framesSha256": "1d9a3367f7875bc48fc75e7289c8da81d8d6adc55595887934f424afaa245fec",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 68,
+      "taskLimitEvents": 0,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-grid-selected",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "04289cda36b97a22a6a900f249167642c0ac59301238c1b4ce3562e51caddaca",
+      "receiptSha256": "c4cd4585148fbd49d2915d022584b9d8ae1c6cf749c04a0d0af5eabce3859a57",
+      "framesSha256": "a7b16b17876a0efac022d0670a1873645aa9e4b95694bf7e095bd0dab8902352",
+      "samples": 6,
+      "target": {
+        "kind": "atom",
+        "semanticId": "carbon-0"
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 70,
+      "taskLimitEvents": 0,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-1brs-selected",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "fe6593520262cbceb2922cb36a8d37c1069fcb483297d4190882ee66487181ea",
+      "receiptSha256": "3389110cfa74ddc9a76f9b82e1838d67096705e99868105c487360fc46168af1",
+      "framesSha256": "66c7f58fa3b2fe7b32fb5e0c293843441da2a4003c4f93024aedb8ea66f3a32c",
+      "samples": 6,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "skippedMarkedFrames": 0,
+      "peakTasks": 71,
+      "taskLimitEvents": 0,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    },
+    {
+      "run": "qt-bts-select",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "3524b8dbdb7db262d30ec7c9eca35ba7ec6af55103f4831a5ac6fc861f9c1be1",
+      "receiptSha256": "f95600db356adbcebeabfbc59a25f6ffd83ff94f76fffad23f3f52853f463daf",
+      "framesSha256": "80bb8a019aeddd2498d4319cd57738b81d27baae34396bf765692782992de87a",
+      "samples": 6,
+      "target": null,
+      "skippedMarkedFrames": 0,
+      "peakTasks": 72,
+      "taskLimitEvents": 0,
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "virtualDesktopRuns": [
+    {
+      "run": "chromium-virtual-selected",
+      "host": "158.0.8127.36",
+      "manifestSha256": "fe6593520262cbceb2922cb36a8d37c1069fcb483297d4190882ee66487181ea",
+      "receiptSha256": "0f7f037ccec6e7320bd57b083a5ebc7d96e61cb86abef589efc80b87a6985f3f",
+      "framesSha256": "cfb090bebb86afe5b117be48ce182e7510cddfe987bbcc925f9bfe09f46b745f",
+      "samples": 4,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "skippedMarkedFrames": 0,
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 813
+      }
+    },
+    {
+      "run": "qt-virtual-selected",
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "manifestSha256": "fe6593520262cbceb2922cb36a8d37c1069fcb483297d4190882ee66487181ea",
+      "receiptSha256": "660c1bdf0e9e703d5258e595a87c9ed3cc3fb5c5a3b61b72ef72f798c1bf1b16",
+      "framesSha256": "cde488115c7569a52ceef616d89c3ad861896c7215933b4b80888919cfd7a6f7",
+      "samples": 4,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "skippedMarkedFrames": 0,
+      "desktopContext": {
+        "platform": "linux",
+        "sessionType": "x11",
+        "screenCssPixels": {
+          "width": 1440,
+          "height": 900
+        },
+        "colorDepth": 24,
+        "devicePixelRatio": 1,
+        "visualViewportScale": 1
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "scope": "DevTools PNG capture in headless Chromium, Sabueso Qt and an existing private X11 display."
+}

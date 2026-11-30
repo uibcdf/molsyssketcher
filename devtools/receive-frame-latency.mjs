@@ -22,6 +22,7 @@ import { stageExample } from "./staged-example.mjs";
 const kind = "frame-latency-example";
 const scope =
   "Trusted host clicks through the first captured PNG compositor frame with changed SVG pixels";
+const captureEvidence = "changed-drawing-and-pointer-neighborhood@1";
 const directory = join(import.meta.dirname, "frame-latency");
 const readJson = (path) =>
   JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
@@ -214,8 +215,14 @@ async function receiveFrames({
     frames.push({ frame, observedMs });
   });
   let started = false;
-  async function next({ marker, views, viewport }, color, threshold) {
+  async function next(
+    { marker, views, viewport, pointer },
+    color,
+    threshold,
+    before,
+  ) {
     const expires = Date.now() + 4500;
+    let rejectedCompletedFrames = 0;
     while (Date.now() < expires) {
       if (failure) throw failure;
       const observed = frames.shift();
@@ -231,7 +238,8 @@ async function receiveFrames({
       );
       if (frameMs < threshold) continue;
       codec.stdin.write(
-        JSON.stringify({ data: frame.data, marker, views, viewport }) + "\n",
+        JSON.stringify({ data: frame.data, marker, views, viewport, pointer }) +
+          "\n",
       );
       const { value, done } = await replies.next();
       if (done) throw failure ?? Error("The frame decoder exited");
@@ -243,11 +251,30 @@ async function receiveFrames({
           pixels.views.every(({ drawn }) => drawn),
           "Each measured SVG must contain rendered detail",
         );
+        const hashes = pixels.views.map(({ sha256 }) => sha256);
+        if (pointer)
+          assert.equal(
+            typeof pixels.pointerPixels,
+            "string",
+            "Missing pointer crop",
+          );
+        if (before) {
+          assert.equal(hashes.length, before.hashes.length);
+          if (
+            hashes.some((hash, i) => hash === before.hashes[i]) ||
+            (pointer && pixels.pointerPixels === before.pointerPixels)
+          ) {
+            rejectedCompletedFrames++;
+            continue;
+          }
+        }
         return {
           frameMs,
           observedMs,
           decodedMs: plan.timingBreakdown ? epoch() : null,
-          hashes: pixels.views.map(({ sha256 }) => sha256),
+          hashes,
+          pointerPixels: pixels.pointerPixels,
+          rejectedCompletedFrames,
         };
       }
     }
@@ -326,6 +353,7 @@ async function receiveFrames({
             sequence: sequence++,
           });
           const { x, y, colors, target } = arm;
+          const regions = direct ? { ...arm, pointer: { x, y } } : arm;
           if (retainPointerScene) {
             assert.ok(
               Number.isSafeInteger(arm.pointerSceneGeneration) &&
@@ -347,7 +375,7 @@ async function receiveFrames({
           }
           viewport ??= arm.viewport;
           assert.deepEqual(arm.viewport, viewport);
-          const ready = await next(arm, colors.ready, readyMs - 25);
+          const ready = await next(regions, colors.ready, readyMs - 25);
           if (!direct) await move();
           const timed = sample >= warmups;
           const profiling = timed && profileClicks;
@@ -380,7 +408,7 @@ async function receiveFrames({
             if (profiling) ({ profile } = await send("Profiler.stop"));
           }
           assert.ok(inputMs >= readyMs && commitMs >= inputMs);
-          const complete = await next(arm, colors.complete, inputMs);
+          const complete = await next(regions, colors.complete, inputMs, ready);
           let timing;
           if (timed && timingBreakdown) {
             await page.waitForFunction(
@@ -418,11 +446,6 @@ async function receiveFrames({
                 },
               );
           }
-          assert.equal(complete.hashes.length, ready.hashes.length);
-          assert.ok(
-            complete.hashes.every((hash, i) => hash !== ready.hashes[i]),
-            `${scenario}/${operation} must change every measured SVG region`,
-          );
           if (timed)
             samples.push({
               inputToCommitMs: commitMs - inputMs,
@@ -430,6 +453,13 @@ async function receiveFrames({
               ...(target && { target }),
               baselinePixels: ready.hashes,
               updatedPixels: complete.hashes,
+              rejectedCompletedFrames: complete.rejectedCompletedFrames,
+              ...(direct && {
+                pointerPixels: {
+                  before: ready.pointerPixels,
+                  after: complete.pointerPixels,
+                },
+              }),
               ...(timing && { timingBreakdown: timing }),
               ...(denseProfile && {
                 receivedPathsSha256: await receiveReplacementPaths(
@@ -467,6 +497,7 @@ async function receiveFrames({
       JSON.stringify(
         {
           schemaVersion: 1,
+          captureEvidence,
           scope: plan.scope,
           warmups,
           measured,

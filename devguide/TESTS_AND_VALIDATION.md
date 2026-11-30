@@ -1811,6 +1811,37 @@ approval remain open.
 [Pointer receipt](evidence/native_pointer_frames_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Changed pixels near the pointer
+
+The direct pointer receiver now requires a change in the measured SVG crop
+and in a second crop around the dispatched point. The second crop extends
+20 CSS pixels in each direction and stays within the measured SVG interior.
+The decoder maps both crops to the captured PNG dimensions. Pointer-selection
+trials focus the SVG before sampling the baseline. The receiver continues
+reading when a frame has the completion marker and lacks the required pixel
+change. The receipt identifies the capture rule and counts skipped frames.
+[Screencast protocol](https://chromedevtools.github.io/devtools-protocol/tot/Page/#event-screencastFrame)
+
+In two diagnostic Qt BTS launches, the unfocused baseline differed from the
+focused capture. Two focused captures with one hover indicator and no
+selection differed in seven pixels. A separate BTS control temporarily hides the
+selection layer, paints a 12 × 12 CSS-pixel block away from the pointer and
+sets the completion marker. After 450 ms it removes the block and shows the
+original selection. Both receiver revisions used the same staged control.
+The earlier receiver accepted the distant change at 19–24 ms. The new
+receiver discarded one marked frame per measured click and received the
+selected crop at 460–476 ms. Those intervals are from the deliberate
+diagnostic delay.
+
+The summarizer keeps historical receipts readable and rejects a comparison
+that mixes capture rules. Both hosts receive 48 direct pointer captures
+across BTS, the 256-atom grid and dense 1BRS, with six additional Qt
+button-selection captures. The desktop selector receives four 1BRS clicks
+per host on a private 1440 × 900 X11 display. Connected-display timing and
+budget acceptance remain open.
+[Executed receipt](evidence/pointer_capture_neighborhood_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Proposed pointer budgets and fresh repeat
 
 The reference limits use the first study's nearest-rank p95 plus 20%, rounded

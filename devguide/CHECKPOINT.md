@@ -55,6 +55,12 @@ the median from 5.699 to 0.274 ms at the 256-atom scene limit. BTS and the
 same grid also receive trusted clicks in Chromium and Sabueso Qt.
 [Molecular picking comparison](TESTS_AND_VALIDATION.md#molecular-picking-at-the-scene-limit)
 
+The pointer timing receiver now waits for a changed crop around the input
+point as well as the completion marker and changed SVG. Chromium and Qt
+prove that it skips an unrelated changed frame before the target selection
+becomes visible. Connected-display receiving and budget approval remain open.
+[Pointer capture evidence](TESTS_AND_VALIDATION.md#changed-pixels-near-the-pointer)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |

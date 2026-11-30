@@ -142,6 +142,7 @@ function pointerTarget(operation, { kind, view }, timingBreakdown) {
     ? atom.position
     : { x: role.row.x + 22, y: role.row.y + role.row.height / 2 };
   const svg = mounts[kind].querySelector(":scope > svg");
+  if (operation === "pointer-select") svg.focus({ preventScroll: true });
   const position = new DOMPoint(point.x, point.y).matrixTransform(
     svg.getScreenCTM(),
   );
