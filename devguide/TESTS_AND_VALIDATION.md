@@ -1926,6 +1926,38 @@ node devtools/receive-linked-isolation.mjs chromium SITE OUTPUT viewer-reuse-con
 [Executed receipt](evidence/viewer_full_replay_retention_20261130.json) ·
 [Previous 18-cycle result](evidence/viewer_cleanup_diagnostics_20261130.json)
 
+#### Terminal teardown of the retained 1BRS preview
+
+During Chromium viewer inspection, the receiver samples the initial page
+and collects again after disposal of the retained controller, after
+removal of the preview and nested viewer frames, and after the configured
+settle interval when nonzero. Each detached-tree read releases its own
+inspector bindings. The final-only setting controls the queries during
+repeated reopens. The terminal samples keep their own queries.
+
+One Chromium 158 launch uses the same verified site, viewer bundle and
+22-message replay as the 18-cycle control. After two warmups it verifies
+four reopens, each with the original model and frame, receipt of atom 29
+and an empty model and selection on close. The table records each phase
+after forced collection.
+
+| Preview state | Documents | Renderer nodes | Listeners | Detached nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Before first open | 1 | 14 | 0 | 0 |
+| Hidden after final close, controller retained | 3 | 3,178 | 824 | 259 |
+| Controller disposed, frames still mounted | 3 | 3,178 | 789 | 1,830 |
+| Frames removed | 1 | 14 | 13 | 0 |
+| After 750 ms | 1 | 14 | 13 | 0 |
+
+Removing the frames restores the initial document and node counts. The
+task unit retains 160.00 MiB more anonymous memory than the initial
+sample. The unit peaks at 117 tasks with no rejections. The remaining
+listener count and anonymous memory are separate observations. The
+isolated execution leaves installed Card/Deck and connected-display
+lifetime open under P5.2.
+[Executed teardown receipt](evidence/viewer_terminal_teardown_20261130.json) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

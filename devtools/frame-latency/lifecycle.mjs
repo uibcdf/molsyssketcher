@@ -121,6 +121,39 @@ export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
   };
 }
 
+async function readRendererCounters(send) {
+  const usage = await send("Runtime.getHeapUsage");
+  const dom = await send("Memory.getDOMCounters");
+  for (const value of [
+    usage.usedSize,
+    usage.totalSize,
+    dom.documents,
+    dom.nodes,
+    dom.jsEventListeners,
+  ])
+    assert.ok(
+      Number.isFinite(value) && value >= 0,
+      "Expected renderer heap and DOM counters",
+    );
+  return { ...usage, ...dom };
+}
+
+export async function collectRendererLifetime(send, unit) {
+  const beforeCollection = await readRendererCounters(send);
+  const unitBeforeCollection = unit?.sample();
+  await send("HeapProfiler.collectGarbage");
+  const afterCollection = await readRendererCounters(send);
+  const unitAfterCollection = unit?.sample();
+  return {
+    beforeCollection,
+    afterCollection,
+    ...(unit && {
+      unitBeforeCollection,
+      unitAfterCollection,
+    }),
+  };
+}
+
 export async function measureRendererLifetime({
   send,
   exercise,
@@ -128,37 +161,11 @@ export async function measureRendererLifetime({
   unit,
   inspect,
 }) {
-  const counters = async () => {
-    const usage = await send("Runtime.getHeapUsage");
-    const dom = await send("Memory.getDOMCounters");
-    for (const value of [
-      usage.usedSize,
-      usage.totalSize,
-      dom.documents,
-      dom.nodes,
-      dom.jsEventListeners,
-    ])
-      assert.ok(
-        Number.isFinite(value) && value >= 0,
-        "Expected renderer heap and DOM counters",
-      );
-    return { ...usage, ...dom };
-  };
   const samples = [];
   const sample = async (completedCycles) => {
-    const beforeCollection = await counters();
-    const unitBeforeCollection = unit?.sample();
-    await send("HeapProfiler.collectGarbage");
-    const afterCollection = await counters();
-    const unitAfterCollection = unit?.sample();
     samples.push({
       completedCycles,
-      beforeCollection,
-      afterCollection,
-      ...(unit && {
-        unitBeforeCollection,
-        unitAfterCollection,
-      }),
+      ...(await collectRendererLifetime(send, unit)),
       ...(inspect && { inspection: await inspect(completedCycles) }),
     });
   };

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "cf2414acb4b669c2d6cac2576b52f766a6c60465",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "viewerIssue": "https://git.uibcdf.org/MolI/molsysviewer/issues/386",
+  "scope": "Terminal teardown of a retained 1BRS preview after exact model and selection checks in isolated headless Chromium.",
+  "historicalReplayReceipt": "viewer_full_replay_retention_20261130.json",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "siteManifestSha256": "9a17d315e85e5e24dcb4043d5512d408390e1b208e3ed5c872584fd655e4567f",
+  "sourceSha256": {
+    "devtools/receive-linked-isolation.mjs": "84383bb734a1a6d4542108bc32367d4636e208f347d35c37a441646f372d3988",
+    "devtools/frame-latency/lifecycle.mjs": "1347ccb128e4039bd8580e40dc4afb9184e1275a2ca3e0209dada4ff39039800"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.36",
+    "revision": "@14d6f648e8cd7ad750a4044200ce94d3321be260",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "launcherSha256": "42787b8b4ee1f80b47d5b65d517df41f149017964c94750372a504ef0a04197f",
+  "unitLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "memorySwapMaxBytes": 0,
+    "runtimeMaxSeconds": 50,
+    "cpuMax": "200000 100000",
+    "memoryHigh": "2147483648",
+    "memoryMax": "3221225472",
+    "pidsMax": "128"
+  },
+  "warmupCycles": 2,
+  "measuredCycles": 4,
+  "settleMs": 750,
+  "checks": {
+    "fresh_exact_model_and_empty_closed_preview_each_cycle": true
+  },
+  "retainedViewer": {
+    "controllerCreations": 1,
+    "viewerResourceEntries": 1
+  },
+  "warmup": {
+    "renderer": {
+      "documents": 3,
+      "nodes": 3205,
+      "jsEventListeners": 847,
+      "usedSize": 36870920
+    },
+    "taskUnit": {
+      "anonymousBytes": 426520576,
+      "memoryBytes": 451006464,
+      "tasks": 117,
+      "peakTasks": 117,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "outOfMemoryKills": 0
+    }
+  },
+  "teardown": {
+    "beforeFirstOpen": {
+      "renderer": {
+        "documents": 1,
+        "nodes": 14,
+        "jsEventListeners": 0,
+        "usedSize": 608652
+      },
+      "taskUnit": {
+        "anonymousBytes": 194068480,
+        "memoryBytes": 213712896,
+        "tasks": 106,
+        "peakTasks": 106,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "detachedTrees": 0,
+      "detachedRetainedNodes": 0
+    },
+    "afterFinalClose": {
+      "renderer": {
+        "documents": 3,
+        "nodes": 3178,
+        "jsEventListeners": 824,
+        "usedSize": 38556568
+      },
+      "taskUnit": {
+        "anonymousBytes": 446255104,
+        "memoryBytes": 471502848,
+        "tasks": 117,
+        "peakTasks": 117,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "detachedTrees": 36,
+      "detachedRetainedNodes": 259
+    },
+    "controllerDisposed": {
+      "renderer": {
+        "documents": 3,
+        "nodes": 3178,
+        "jsEventListeners": 789,
+        "usedSize": 33790284
+      },
+      "taskUnit": {
+        "anonymousBytes": 403734528,
+        "memoryBytes": 426647552,
+        "tasks": 117,
+        "peakTasks": 117,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "detachedTrees": 104,
+      "detachedRetainedNodes": 1830
+    },
+    "framesRemoved": {
+      "renderer": {
+        "documents": 1,
+        "nodes": 14,
+        "jsEventListeners": 13,
+        "usedSize": 1506444
+      },
+      "taskUnit": {
+        "anonymousBytes": 362045440,
+        "memoryBytes": 384688128,
+        "tasks": 117,
+        "peakTasks": 117,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "detachedTrees": 0,
+      "detachedRetainedNodes": 0
+    },
+    "afterSettle": {
+      "renderer": {
+        "documents": 1,
+        "nodes": 14,
+        "jsEventListeners": 13,
+        "usedSize": 1506444
+      },
+      "taskUnit": {
+        "anonymousBytes": 361844736,
+        "memoryBytes": 384360448,
+        "tasks": 117,
+        "peakTasks": 117,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "detachedTrees": 0,
+      "detachedRetainedNodes": 0
+    }
+  },
+  "disposalDetachedRoots": {
+    "DIV": {
+      "trees": 28,
+      "retainedNodes": 1702
+    },
+    "META": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "SELECT": {
+      "trees": 5,
+      "retainedNodes": 51
+    },
+    "type": {
+      "trees": 14,
+      "retainedNodes": 14
+    },
+    "placeholder": {
+      "trees": 8,
+      "retainedNodes": 8
+    },
+    "data-molsysviewer-query-input": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "style": {
+      "trees": 16,
+      "retainedNodes": 16
+    },
+    "data-molsysviewer-selection-cheatsheet-toggle": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "title": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "data-molsysviewer-regions-cheatsheet-toggle": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "IMG": {
+      "trees": 4,
+      "retainedNodes": 4
+    },
+    "CANVAS": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "INPUT": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "FORM": {
+      "trees": 2,
+      "retainedNodes": 8
+    },
+    "data-molsysviewer-annotation-create-text": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "data-molsysviewer-measurement-name-input": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "data-molsysviewer-interaction-field": {
+      "trees": 6,
+      "retainedNodes": 6
+    },
+    "aria-label": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "data-molsysviewer-shape-new-tag": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "SPAN": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "BUTTON": {
+      "trees": 2,
+      "retainedNodes": 2
+    },
+    "data-molsysviewer-layer-create-input": {
+      "trees": 1,
+      "retainedNodes": 1
+    },
+    "data-molsysviewer-work-file-path": {
+      "trees": 1,
+      "retainedNodes": 1
+    }
+  },
+  "execution": {
+    "exitCode": 0,
+    "wallSeconds": 36.374,
+    "peakMemoryMiB": 550.5,
+    "logSha256": "4c8c89cc3e4a03698ae7ebd59132880cb64a6c030fe68791ef414720118fc350",
+    "browserReceiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+    "lifetimeReceiptSha256": "50dea7327be965205eeae1bfbde0ca3ac9dc954700c206696d2f59fbd0189b27"
+  },
+  "remaining": "Listener count and anonymous memory remain above the initial sample. The installed native Card/Deck and accepted performance budgets retain their own qualification."
+}

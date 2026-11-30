@@ -8,6 +8,7 @@ import {
   withLoopbackExample,
 } from "./browser-example.mjs";
 import {
+  collectRendererLifetime,
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
@@ -118,6 +119,13 @@ async function inspectRetainedViewer(
     };
   });
   if (!queryDetachedDom) return { connected };
+  return {
+    connected,
+    ...(await inspectDetachedDom(send, captureCreationStacks)),
+  };
+}
+
+async function inspectDetachedDom(send, captureCreationStacks = false) {
   const { detachedNodes } = await send("DOM.getDetachedDomNodes");
   const rootCounts = {};
   for (const { treeNode, retainedNodeIds } of detachedNodes) {
@@ -133,7 +141,6 @@ async function inspectRetainedViewer(
     count.retainedNodes += retainedNodeIds.length;
   }
   const inspection = {
-    connected,
     detachedTrees: detachedNodes.length,
     detachedRetainedNodes: Object.values(rootCounts).reduce(
       (sum, { retainedNodes }) => sum + retainedNodes,
@@ -223,6 +230,14 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     const times = [];
     const closeTimes = [];
     const viewerTransfers = [];
+    const teardown = {};
+    const recordTeardown = async (phase) => {
+      teardown[phase] = {
+        ...(await collectRendererLifetime(send, unit)),
+        detached: await inspectDetachedDom(send),
+      };
+    };
+    if (inspection) await recordTeardown("beforeFirstOpen");
     const measurement = await measureRendererLifetime({
       send,
       measuredCycles: cycles,
@@ -378,11 +393,22 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         const statistics = isolated.statistics();
         const operations = isolated.replayedOperations;
         isolated.dispose();
+        return { statistics, operations };
+      });
+      if (inspection) await recordTeardown("controllerDisposed");
+      await page.evaluate(() => {
+        const frame = document.querySelector("main iframe");
         frame.remove();
         if (document.querySelector("main").childElementCount)
           throw Error("The retained preview did not retire.");
-        return { statistics, operations };
       });
+      if (inspection) {
+        await recordTeardown("framesRemoved");
+        if (settleMs) {
+          await delay(settleMs);
+          await recordTeardown("afterSettle");
+        }
+      }
       retainedViewer = retired.statistics;
       if (expectedViewerOperations)
         assert.deepEqual(retired.operations, expectedViewerOperations);
@@ -417,6 +443,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
           ...(retainedViewer && { retainedViewer }),
           ...(inspection && { viewerInspection: inspection }),
+          ...(inspection && { teardown }),
           ...(inspectFinalOnly && { detachedDomQuery: "final only" }),
           ...(expectedViewerOperations && {
             replayedViewerOperations: expectedViewerOperations,
