@@ -160,6 +160,30 @@ that limit and ended before mounting the view. Firefox ESR 153.7.0 reached
 the limit before loading the control. The results support another desktop
 configuration for spoken receiving. [Native desktop receipt](evidence/orca_native_desktop_20261128.json)
 
+#### WebKitGTK status text and Orca speech
+
+MiniBrowser on WebKitGTK 2.52.6 uses the staged build and the same six
+trusted pointer actions as the Chromium speech control. It receives the
+independent live region, the 1BRS atom and bond, molecular clearing, the
+ligand observation and the water-path role. The two inspectors use their
+implicit status live regions. Their `ariaNotify` API is unavailable in this
+host. Xvfb, AT-SPI, Orca and Speech Dispatcher share one task-owned session.
+
+Both executions receive all six exact DOM statuses. In the second
+execution the AT-SPI reader also finds all six exact texts. Orca speaks
+focused controls and options and produces PCM in each phase. Its speech
+trace contains zero exact status announcements in either execution. This
+includes the independent explicit polite live region. For that control,
+Orca logs a native `object:children-changed:add` event on the web document
+with a status-bar payload carrying the exact text and polite setting.
+
+The speech assertion fails in the first execution. The separate native
+text assertions pass in the second. The units peak at 92 and 98 tasks
+with zero rejections. Supported Qt announcements and independent
+researcher acceptance remain under P5.1.
+[Executed receipt](evidence/webkit_orca_status_20261130.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 #### Native selection announcements
 
 Both HTML inspectors keep a persistent `role="status"` for selection text.

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "81b6801dd6600afd930413abb7b8158d7c3558d7",
+  "productRevision": "4ea530adf8a885bfb058810dacd4e4ef90bdefc5",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "manifestSha256": "d51fdd741edb91256c866857cbec1fa2d427ab4fc20e7e8ce22bafa270f269b1",
+  "speechFixturesSha256": "6873a061903ac73779732a4d8abe39d2544b5001608e7e2c0a9d26a5c7b0a5ff",
+  "toolsSha256": {
+    "drive.py": "344ef6573524836251e81c8f3dd548c6c16b1ecbec8b3bd82352edc1ab058261",
+    "drive-readback.py": "1089dd54bc74093d8adfbbf8ff5bec6e54f2f6d60b831602715e2c77a5e76b5a",
+    "isolate.sh": "73263624b4d0734929c1920695640ce33b9e583de50b3697198e7f55ee121734",
+    "speech-probe.mjs": "ef6bcc7612811c3916e893f453aa764d342965d09cca6ec6ead66c2ca094d5a1"
+  },
+  "nativeObserverSha256": "5e08def779cbb4e679081196feb25e383d81bae5a0cf08ee0ee6a315e955d11e",
+  "platform": {
+    "webkitGTK": "2.52.6",
+    "miniBrowserSha256": "64f4e409ce0d844ee3a5bb61f8b770b29bf23783d1cf89370ac60790a7e6ea99",
+    "orca": "50.3",
+    "speechDispatcher": "0.12.1",
+    "espeakNG": "1.52.0",
+    "atSpiPackageVersion": "2.60.4-0ubuntu0.1",
+    "privateUbuntuPackagesSha256": {
+      "espeak-ng_1.52.0+dfsg-5build1_amd64.deb": "01ed5ada622dd0f3eef34f6cd545a6be9ece8a8a6b58b70a552dc12b4852454c",
+      "orca_50.3-0ubuntu0.1_all.deb": "ab851792bc0d56b595eabd99bce52cd29f15a155bc21ffb7c86de664fc1edeab",
+      "speech-dispatcher_0.12.1-2ubuntu1_amd64.deb": "f8300fd793a251968e7e7d98b5adc7e8365ca320cb8bd39a465142ffa6b78785"
+    },
+    "display": {
+      "width": 1280,
+      "height": 1080
+    }
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpu": "2",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 105
+  },
+  "plainControlPlatformEvent": {
+    "type": "object:children-changed:add",
+    "sourceRole": "document web",
+    "payloadRole": "status bar",
+    "live": "polite"
+  },
+  "runs": [
+    {
+      "mode": "Orca without explicit tree queries",
+      "processExit": 1,
+      "speechExactStatuses": 0,
+      "domStatusChanges": 6,
+      "nativeExactStatuses": null,
+      "statusModes": [
+        {
+          "panel": "molecular",
+          "live": null,
+          "ariaNotify": "undefined"
+        },
+        {
+          "panel": "interaction",
+          "live": null,
+          "ariaNotify": "undefined"
+        }
+      ],
+      "peakTasks": 92,
+      "taskLimitEvents": 0,
+      "logSha256": "85589d8848e8ee0cabffde622d4ede52a3561df3f3884fc4638c99d3931b6922",
+      "rawSha256": {
+        "events.json": "5ecdc0ff1eca46a0f840c22e9f90d980507aa70046bbfef7b5d4589ce0bd731a",
+        "phases.json": "b6f1a1a3ef17e24995fad6b54902a4282890af0af458f0c4261cefa8868835a8",
+        "utterances.json": "922e02e6ecb4b9c61417b5b86f07f50068520cb585421cf230f6a6c15fd83c62",
+        "orca.debug": "b7e8f24c997fb53efe1424947dafdf8e2e48821016a2fb9095a5d91e77e83b00",
+        "speech.pcm": "6b7042daca6fba58ca4bc709c9e9107605b3aa3847db776c59f8457f7cdca55f"
+      },
+      "phases": [
+        {
+          "panel": "plain",
+          "text": "Native announcement control confirmed.",
+          "speechPcmDeltaBytes": 184062,
+          "spokenExact": false
+        },
+        {
+          "panel": "molecular",
+          "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "speechPcmDeltaBytes": 738256,
+          "spokenExact": false
+        },
+        {
+          "panel": "molecular",
+          "text": "Selected bond bond:0, single, between 295 and 296",
+          "speechPcmDeltaBytes": 597936,
+          "spokenExact": false
+        },
+        {
+          "panel": "molecular",
+          "text": "No selection.",
+          "speechPcmDeltaBytes": 136492,
+          "spokenExact": false
+        },
+        {
+          "panel": "interaction",
+          "text": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "speechPcmDeltaBytes": 1013284,
+          "spokenExact": false
+        },
+        {
+          "panel": "interaction",
+          "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "speechPcmDeltaBytes": 134426,
+          "spokenExact": false
+        }
+      ]
+    },
+    {
+      "mode": "AT-SPI text readback with Orca",
+      "processExit": 0,
+      "speechExactStatuses": 0,
+      "domStatusChanges": 6,
+      "nativeExactStatuses": 6,
+      "statusModes": [
+        {
+          "panel": "molecular",
+          "live": null,
+          "ariaNotify": "undefined"
+        },
+        {
+          "panel": "interaction",
+          "live": null,
+          "ariaNotify": "undefined"
+        }
+      ],
+      "peakTasks": 98,
+      "taskLimitEvents": 0,
+      "logSha256": "509d00273525cf5fdf29cb24d2ffc3ddb415302719b3dc62cb360bdaec05a150",
+      "rawSha256": {
+        "events.json": "5ecdc0ff1eca46a0f840c22e9f90d980507aa70046bbfef7b5d4589ce0bd731a",
+        "phases.json": "0b7231bb372ce2358b7988cca64f57c0a0d481abc147dabb4e8a61a2720b7efd",
+        "utterances.json": "922e02e6ecb4b9c61417b5b86f07f50068520cb585421cf230f6a6c15fd83c62",
+        "orca.debug": "3b218f4321dd20a9942af1d2b788f34e0cae55e4872a1e0dcc91c68a8316a2d7",
+        "speech.pcm": "c8bdf19dc0ce6edcf94c3cfb16ae2c45b039d300cb5c49ae5c459bc2840cae8e"
+      },
+      "phases": [
+        {
+          "panel": "plain",
+          "text": "Native announcement control confirmed.",
+          "speechPcmDeltaBytes": 184062,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 186
+        },
+        {
+          "panel": "molecular",
+          "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "speechPcmDeltaBytes": 713206,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 186
+        },
+        {
+          "panel": "molecular",
+          "text": "Selected bond bond:0, single, between 295 and 296",
+          "speechPcmDeltaBytes": 597936,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 186
+        },
+        {
+          "panel": "molecular",
+          "text": "No selection.",
+          "speechPcmDeltaBytes": 136492,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 186
+        },
+        {
+          "panel": "interaction",
+          "text": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "speechPcmDeltaBytes": 1003284,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 186
+        },
+        {
+          "panel": "interaction",
+          "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "speechPcmDeltaBytes": 134426,
+          "spokenExact": false,
+          "atSpiTextVerified": true,
+          "nativeObjectsVisited": 252
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Supported Sabueso Qt announcement endpoint.",
+    "Independent researcher receiving."
+  ]
+}

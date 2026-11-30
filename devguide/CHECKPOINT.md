@@ -99,6 +99,12 @@ the browser. Chromium retains the five exact direct native announcements
 in a separate AT-SPI run.
 [Inspection subscriber failure](TESTS_AND_VALIDATION.md#inspection-subscriber-failure)
 
+WebKitGTK exposes six exact status texts through AT-SPI after trusted
+pointer actions. Orca speaks the focused controls and emits no exact
+status announcements, including for the independent polite live region.
+Both runs stay below the task ceiling with zero rejections.
+[WebKitGTK status and speech](TESTS_AND_VALIDATION.md#webkitgtk-status-text-and-orca-speech)
+
 The historical 1BRS drawing and its accessible name now include the
 original query count. Chromium and Qt verify the canvas, inspector and
 complete figure at 2/2/16, 1/2/16, 0/2/16 and filtered snapshot reopen.
