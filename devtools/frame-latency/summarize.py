@@ -11,6 +11,11 @@ from statistics import median
 FIELDS = ("inputToFrameMs", "inputToCommitMs")
 TIMING_FIELDS = ("commitToAnimationCallbackMs", "frameTimestampToListenerMs", "listenerToDecodedMs")
 EVENT_TIMING_FIELDS = ("inputToNextPaintMs", "inputDelayMs", "processingMs")
+BUDGET_ENDPOINTS = {
+    "frame-timestamp": "inputToFrameMs",
+    "frame-receipt": "inputToFrameReceiptMs",
+    "decoded-frame": "inputToDecodedFrameMs",
+}
 PROFILE_FIELDS = (
     "captureEvidence",
     "interactionProfile",
@@ -22,11 +27,15 @@ PROFILE_FIELDS = (
 )
 
 
+def nearest_rank_p95(ordered):
+    return ordered[ceil(0.95 * len(ordered)) - 1]
+
+
 def statistics(values):
     ordered = sorted(values)
     return {
         "median": round(median(ordered), 4),
-        "p95": round(ordered[ceil(0.95 * len(ordered)) - 1], 4),
+        "p95": round(nearest_rank_p95(ordered), 4),
         "min": round(ordered[0], 4),
         "max": round(ordered[-1], 4),
     }
@@ -67,7 +76,7 @@ def receive(directory):
     return identity, measurement, sha256(raw).hexdigest()
 
 
-def summarize(directories, spike_ms):
+def summarize(directories, spike_ms, *, p95_budget=None):
     identity = None
     groups = {}
     digests = set()
@@ -142,7 +151,15 @@ def summarize(directories, spike_ms):
                         for field in TIMING_FIELDS
                     ):
                         raise ValueError(f"Incomplete diagnostic timing for {key} in {directory}")
-                    timing_samples.append([timing[field] for field in TIMING_FIELDS])
+                    parts = [timing[field] for field in TIMING_FIELDS]
+                    animation, delivery, decode = parts
+                    receipt_time = frame + delivery
+                    if any(
+                        not isfinite(value) or value < 0
+                        for value in (animation, receipt_time, decode, receipt_time + decode)
+                    ):
+                        raise ValueError(f"Invalid capture delivery timing for {key} in {directory}")
+                    timing_samples.append(parts)
                     event_timing = timing.get("eventTiming")
                     if event_timing is not None:
                         event_timings.append(event_timing)
@@ -166,7 +183,17 @@ def summarize(directories, spike_ms):
                 }
             )
 
+    if p95_budget is not None:
+        budget_scenario, budget_operation, endpoint, limit = p95_budget
+        budget_workload = (budget_scenario, budget_operation)
+        if endpoint not in BUDGET_ENDPOINTS:
+            raise ValueError("Supply a supported p95 budget endpoint")
+        if not isfinite(limit) or limit <= 0:
+            raise ValueError("Supply a positive finite p95 budget")
+        if budget_workload not in groups:
+            raise ValueError(f"No timing samples for budget workload {budget_workload}")
     workloads = []
+    budget_result = None
     for (scenario, operation), group in sorted(groups.items()):
         samples = [row for session in group["sessions"] for row in session["samplesMs"]]
         frame, commit = zip(*samples, strict=True)
@@ -174,6 +201,29 @@ def summarize(directories, spike_ms):
         timing_samples = [
             row for session in group["sessions"] for row in session.get("timingSamplesMs", [])
         ]
+        endpoints = {"inputToFrameMs": frame}
+        if timing_samples:
+            delivery = [
+                stamp + parts[1] for stamp, parts in zip(frame, timing_samples, strict=True)
+            ]
+            endpoints["inputToFrameReceiptMs"] = delivery
+            endpoints["inputToDecodedFrameMs"] = [
+                elapsed + parts[2] for elapsed, parts in zip(delivery, timing_samples, strict=True)
+            ]
+        if p95_budget is not None and (scenario, operation) == budget_workload:
+            samples_at_endpoint = endpoints.get(BUDGET_ENDPOINTS[endpoint])
+            if samples_at_endpoint is None:
+                raise ValueError(f"The {endpoint} budget requires timing-breakdown samples")
+            received = nearest_rank_p95(sorted(samples_at_endpoint))
+            budget_result = {
+                "scenario": scenario,
+                "operation": operation,
+                "endpoint": endpoint,
+                "sampleCount": len(samples_at_endpoint),
+                "limitMs": limit,
+                "observedP95Ms": received,
+                "withinLimit": received <= limit,
+            }
         event_timings = [
             event
             for session in group["sessions"]
@@ -193,7 +243,7 @@ def summarize(directories, spike_ms):
                 "scenario": scenario,
                 "operation": operation,
                 "sampleCount": len(samples),
-                "inputToFrameMs": statistics(frame),
+                **{field: statistics(values) for field, values in endpoints.items()},
                 "inputToCommitMs": statistics(commit),
                 "commitToCaptureMs": statistics(after_commit),
                 "captureTimestampPrecedesCommitCount": sum(value < 0 for value in after_commit),
@@ -223,6 +273,7 @@ def summarize(directories, spike_ms):
         "spikeThresholdMs": spike_ms,
         "sampleFields": list(FIELDS),
         **({"timingSampleFields": list(TIMING_FIELDS)} if identity.get("timingBreakdown") else {}),
+        **({"p95Budget": budget_result} if budget_result is not None else {}),
         "workloads": workloads,
     }
 
@@ -231,18 +282,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directories", nargs="+", type=Path)
     parser.add_argument("--spike-ms", type=float, default=100)
+    parser.add_argument(
+        "--p95-budget",
+        nargs=4,
+        metavar=("SCENARIO", "OPERATION", "ENDPOINT", "MS"),
+        help="Assess a workload's p95 for frame-timestamp, frame-receipt or decoded-frame",
+    )
     args = parser.parse_args()
     directories = [path.resolve(strict=True) for path in args.directories]
     if len(directories) != len(set(directories)):
         parser.error("supply each session once")
     if not isfinite(args.spike_ms) or args.spike_ms <= 0:
         parser.error("supply a positive finite spike threshold")
+    budget = None
+    if args.p95_budget:
+        scenario, operation, endpoint, raw_limit = args.p95_budget
+        try:
+            limit = float(raw_limit)
+        except ValueError:
+            parser.error("supply a positive finite p95 budget")
+        budget = (scenario, operation, endpoint, limit)
     try:
-        result = summarize(directories, args.spike_ms)
+        result = summarize(directories, args.spike_ms, p95_budget=budget)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, allow_nan=False))
+    return int("p95Budget" in result and not result["p95Budget"]["withinLimit"])
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

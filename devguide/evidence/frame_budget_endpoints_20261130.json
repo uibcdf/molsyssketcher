@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "30178ee2a34b56e1eb196f5bf11a34978ebcf378",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Offline reanalysis of verified original frame receipts using separate timestamp, receiver and decode endpoints.",
+  "originalEvidenceSha256": {
+    "native_pointer_budget_repeat_20261130.json": "ad8151a6bc4eb4c65ba5e8999a0dde09011a59283b2981168c0073da46a0a2cf",
+    "pointer_trace_endpoints_20261130.json": "d539ab9f2f2165b77078167ee8478af2010e1d469b936fee00619919863ddeec",
+    "desktop_timing_context_20261130.json": "d0702e7fd73cd5a48e2944d51a582dc6fccc921310d258b8e6a99485e7b27f64"
+  },
+  "sourceSha256": {
+    "devtools/frame-latency/summarize.py": "08995735f7367c4b5cbc2b4c0b181648d93d93be95cd9a355963e21862182a69",
+    "devtools/tests/test_frame_latency_summary.py": "84c46baebe4d4321eaa23b7c453fb0f82b59c23ea357c9e41ef8ebde78738feb"
+  },
+  "python": "3.14.10",
+  "checks": {
+    "summaryFocusedTests": 10,
+    "archiveReads": "Existing receipt hashes and checked timing samples. Browsers did not relaunch."
+  },
+  "originalBudgetReplay": [
+    {
+      "workload": "chromium-bts-hover",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "9b14848944092db97f440825538055c4133fa36d898035b9c8ee0b79da9cd373",
+      "nativeReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 18.269,
+        "inputToFrameReceiptMs": 186.5818,
+        "inputToDecodedFrameMs": 199.6953
+      },
+      "originalBudget": {
+        "scenario": "molecular",
+        "operation": "hover",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 30.0,
+        "observedP95Ms": 18.26904296875,
+        "withinLimit": true
+      },
+      "budgetExitCode": 0
+    },
+    {
+      "workload": "chromium-bts-pointer-select",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "9b14848944092db97f440825538055c4133fa36d898035b9c8ee0b79da9cd373",
+      "nativeReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 275.5132,
+        "inputToFrameReceiptMs": 457.4688,
+        "inputToDecodedFrameMs": 472.4114
+      },
+      "originalBudget": {
+        "scenario": "molecular",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 90.0,
+        "observedP95Ms": 275.51318359375,
+        "withinLimit": false
+      },
+      "budgetExitCode": 1
+    },
+    {
+      "workload": "chromium-sparse-pointer-select",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "fc3ab8047fd02958cbf5abaf80e236171225796209634f272512b946056ed4a0",
+      "nativeReceiptSha256": "05c04121c1a955dd0f80397307c355dd773da15024b140182df9f0f2fa43b961",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 19.8528,
+        "inputToFrameReceiptMs": 480.2844,
+        "inputToDecodedFrameMs": 491.9114
+      },
+      "originalBudget": {
+        "scenario": "interaction",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 30.0,
+        "observedP95Ms": 19.852783203125,
+        "withinLimit": true
+      },
+      "budgetExitCode": 0
+    },
+    {
+      "workload": "chromium-dense-pointer-select",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "manifestSha256": "e56332efad109d5e61249fe92a0a6ca6543bc2063723805343bde882b67e2b85",
+      "measurementSha256": "fb91da0a839aacef5f9ad9db833e1571a61ab371e95d9f7a3a827606dc8903d3",
+      "nativeReceiptSha256": "d37e37d76b1e0c2c560e0e3d730dfdd794a8e7d2d278f25ee32ea88e51538a2f",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 73.677,
+        "inputToFrameReceiptMs": 873.1221,
+        "inputToDecodedFrameMs": 887.2896
+      },
+      "originalBudget": {
+        "scenario": "interaction",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 30.0,
+        "observedP95Ms": 73.677001953125,
+        "withinLimit": false
+      },
+      "budgetExitCode": 1
+    },
+    {
+      "workload": "qt-bts-hover",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "3db39622927d5bc065f7a5faba73473817b9fd7cd13867417849a9ff31f1751b",
+      "nativeReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 28.4502,
+        "inputToFrameReceiptMs": 84.0552,
+        "inputToDecodedFrameMs": 94.7598
+      },
+      "originalBudget": {
+        "scenario": "molecular",
+        "operation": "hover",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 30.0,
+        "observedP95Ms": 28.4501953125,
+        "withinLimit": true
+      },
+      "budgetExitCode": 0
+    },
+    {
+      "workload": "qt-bts-pointer-select",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "3db39622927d5bc065f7a5faba73473817b9fd7cd13867417849a9ff31f1751b",
+      "nativeReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 71.4131,
+        "inputToFrameReceiptMs": 105.3347,
+        "inputToDecodedFrameMs": 115.0083
+      },
+      "originalBudget": {
+        "scenario": "molecular",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 80.0,
+        "observedP95Ms": 71.4130859375,
+        "withinLimit": true
+      },
+      "budgetExitCode": 0
+    },
+    {
+      "workload": "qt-sparse-pointer-select",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "measurementSha256": "93b65265f3e33cb8cd3da796f4cb3c7b194e4e42c801b9f3aa79d6e67b435caa",
+      "nativeReceiptSha256": "29ec03c9744638aef94ce7f1516dbb995bd5c8597707f8c39728fb22d89f4857",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 35.4041,
+        "inputToFrameReceiptMs": 89.4214,
+        "inputToDecodedFrameMs": 98.8052
+      },
+      "originalBudget": {
+        "scenario": "interaction",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 35.0,
+        "observedP95Ms": 35.404052734375,
+        "withinLimit": false
+      },
+      "budgetExitCode": 1
+    },
+    {
+      "workload": "qt-dense-pointer-select",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "manifestSha256": "e56332efad109d5e61249fe92a0a6ca6543bc2063723805343bde882b67e2b85",
+      "measurementSha256": "0b25b0fd7be12b72038691633f98f5ef47f821a0e1c9511704be8fccf615e19f",
+      "nativeReceiptSha256": "6de1c599700f74376d357f1e7f269fe27542266576fae5ba74be4beddf5cd8e6",
+      "sampleCount": 24,
+      "p95Ms": {
+        "inputToFrameMs": 33.9211,
+        "inputToFrameReceiptMs": 90.6636,
+        "inputToDecodedFrameMs": 101.9133
+      },
+      "originalBudget": {
+        "scenario": "interaction",
+        "operation": "pointer-select",
+        "endpoint": "frame-timestamp",
+        "sampleCount": 24,
+        "limitMs": 35.0,
+        "observedP95Ms": 33.921142578125,
+        "withinLimit": true
+      },
+      "budgetExitCode": 0
+    }
+  ],
+  "traceReplay": [
+    {
+      "target": "bts",
+      "mode": "control",
+      "sampleCount": 16,
+      "p95Ms": {
+        "inputToFrameMs": 278.7869,
+        "inputToFrameReceiptMs": 401.5383,
+        "inputToDecodedFrameMs": 463.4128
+      }
+    },
+    {
+      "target": "bts",
+      "mode": "traced",
+      "sampleCount": 16,
+      "p95Ms": {
+        "inputToFrameMs": 276.5339,
+        "inputToFrameReceiptMs": 406.9153,
+        "inputToDecodedFrameMs": 466.7703
+      }
+    },
+    {
+      "target": "1brs",
+      "mode": "control",
+      "sampleCount": 16,
+      "p95Ms": {
+        "inputToFrameMs": 21.2109,
+        "inputToFrameReceiptMs": 775.3499,
+        "inputToDecodedFrameMs": 789.6826
+      }
+    },
+    {
+      "target": "1brs",
+      "mode": "traced",
+      "sampleCount": 16,
+      "p95Ms": {
+        "inputToFrameMs": 66.3948,
+        "inputToFrameReceiptMs": 881.2563,
+        "inputToDecodedFrameMs": 894.9924
+      }
+    }
+  ],
+  "virtualDesktopReplay": [
+    {
+      "host": "chromium",
+      "sampleCount": 4,
+      "p95Ms": {
+        "inputToFrameMs": 19.1292,
+        "inputToFrameReceiptMs": 35.9639,
+        "inputToDecodedFrameMs": 49.4609
+      }
+    },
+    {
+      "host": "qt",
+      "sampleCount": 4,
+      "p95Ms": {
+        "inputToFrameMs": 26.9629,
+        "inputToFrameReceiptMs": 83.5964,
+        "inputToDecodedFrameMs": 92.6196
+      }
+    }
+  ],
+  "acceptanceRemaining": "Independent agreement on the endpoint and numerical budget for each supported context, plus connected-display measurements."
+}

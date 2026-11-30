@@ -15,7 +15,14 @@ frame_pixels = run_path(str(TOOLS / "decode_frame.py"))["frame_pixels"]
 
 
 def write_session(
-    path, frame_ms, *, retained=False, screen_width=1440, role="donor", compositing="default"
+    path,
+    frame_ms,
+    *,
+    retained=False,
+    screen_width=1440,
+    role="donor",
+    compositing="default",
+    delivery=None,
 ):
     path.mkdir()
     receipt = {
@@ -54,6 +61,13 @@ def write_session(
     }
     if retained:
         measurement["pointerSceneLifetime"] = "retained"
+    if delivery is not None:
+        measurement["timingBreakdown"] = True
+        measurement["workloads"][0]["samples"][0]["timingBreakdown"] = dict(
+            commitToAnimationCallbackMs=2,
+            frameTimestampToListenerMs=delivery,
+            listenerToDecodedMs=3,
+        )
     (path / "receipt.json").write_text(json.dumps(receipt))
     (path / "frame-latency.json").write_text(json.dumps(measurement))
     return path
@@ -68,6 +82,47 @@ def test_matching_runs_report_target_and_screen(tmp_path):
     assert cell["inputToFrameMs"]["p95"] == 12
     assert cell["target"]["role"] == "donor"
     assert summary["runtime"]["desktopContext"]["screenCssPixels"]["width"] == 1440
+
+
+def test_capture_timestamp_receipt_and_decode_have_separate_percentiles(tmp_path):
+    first = write_session(tmp_path / "first", 10, delivery=-2)
+    second = write_session(tmp_path / "second", 5, delivery=25)
+    summary = summarize(
+        [first, second], 100, p95_budget=("interaction", "pointer-select", "frame-receipt", 20)
+    )
+    (cell,) = summary["workloads"]
+    assert cell["inputToFrameMs"]["p95"] == 10
+    assert cell["inputToFrameReceiptMs"] == {"median": 19, "p95": 30, "min": 8, "max": 30}
+    assert cell["inputToDecodedFrameMs"]["p95"] == 33
+    assert summary["p95Budget"] == {
+        "scenario": "interaction",
+        "operation": "pointer-select",
+        "endpoint": "frame-receipt",
+        "sampleCount": 2,
+        "limitMs": 20,
+        "observedP95Ms": 30,
+        "withinLimit": False,
+    }
+
+
+def test_p95_budget_uses_unrounded_samples_and_requires_the_named_endpoint(tmp_path):
+    session = write_session(tmp_path / "session", 10.00001)
+    summary = summarize(
+        [session], 100, p95_budget=("interaction", "pointer-select", "frame-timestamp", 10)
+    )
+    assert summary["workloads"][0]["inputToFrameMs"]["p95"] == 10
+    assert not summary["p95Budget"]["withinLimit"]
+    assert summary["p95Budget"]["observedP95Ms"] == 10.00001
+    with pytest.raises(ValueError, match="requires timing-breakdown samples"):
+        summarize([session], 100, p95_budget=("interaction", "pointer-select", "frame-receipt", 10))
+    with pytest.raises(ValueError, match="No timing samples for budget workload"):
+        summarize([session], 100, p95_budget=("molecular", "pointer-select", "frame-timestamp", 10))
+
+
+def test_delivery_cannot_precede_the_input(tmp_path):
+    session = write_session(tmp_path / "session", 10, delivery=-11)
+    with pytest.raises(ValueError, match="Invalid capture delivery timing"):
+        summarize([session], 100)
 
 
 @pytest.mark.parametrize(

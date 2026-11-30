@@ -2211,6 +2211,44 @@ target. Other bounded work ran on separate CPUs during this headless repeat.
 These results retain the original proposal and its exceedances for review.
 [Budget proposal and 192 measured captures](evidence/native_pointer_budget_repeat_20261130.json)
 
+#### Assess a budget at its recorded endpoint
+
+The timing summary reports the compositor frame timestamp, receipt of the
+changed PNG and completion of PNG decoding separately when the run includes
+`--timing-breakdown`. It adds the delivery intervals to each sample before
+calculating its percentile. The captured frame measurements describe the
+DevTools receiver. An optical measurement covers panel presentation.
+
+Pass the scenario, operation, endpoint and budget in milliseconds to
+`--p95-budget`. Use the recorded workload and environment that the budget
+covers. The selector compares the unrounded nearest-rank p95 and prints the
+identity, samples and budget result. An exceeded limit exits with code 1.
+A missing workload or missing delivery samples for the chosen endpoint
+exits with code 2. Available endpoints are `frame-timestamp`,
+`frame-receipt` and `decoded-frame`.
+
+```bash
+python devtools/frame-latency/summarize.py "$capture_run" \
+  --p95-budget interaction pointer-select frame-timestamp 30
+```
+
+Offline replay of the original 192 captures reproduces five cells within
+the compositor-timestamp proposal and three exceedances. The two dense
+1BRS cells show how the choice of endpoint changes the comparison.
+
+| Original dense 1BRS workload | Frame timestamp p95 | PNG receipt p95 | PNG decoded p95 |
+| --- | ---: | ---: | ---: |
+| Chromium headless | 73.68 ms | 873.12 ms | 887.29 ms |
+| Sabueso Qt/Xvfb | 33.92 ms | 90.66 ms | 101.91 ms |
+
+The replay also reproduces the PNG receipt p95 from the 64 Chromium trace
+and control samples. Eight previously captured selections exercise the
+virtual 1440 × 900 desktop profiles. The published proposal retains its
+compositor-timestamp endpoint. Supported budgets and physical-display
+receiving remain open.
+[Replay receipt](evidence/frame_budget_endpoints_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 Current Chromium receipts record `passed` or `failed` in `receipt.json`.
 An interrupted capture retains any completed checks and its error. A failed
 CDP detach preserves the capture error when both fail. The selector

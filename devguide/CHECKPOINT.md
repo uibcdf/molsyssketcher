@@ -93,6 +93,12 @@ and picks. The same exact connector receives eight trusted clicks and
 changed-pixel captures per host.
 [Connector picking](TESTS_AND_VALIDATION.md#connector-picking-on-retained-interaction-diagrams)
 
+The timing summary reports three distinct p95 values for the compositor
+timestamp, PNG receipt and decoded frame. A workload-specific budget check
+replays the original 192 captures and reproduces its five cells within
+the proposed limits and three exceedances at the timestamp endpoint.
+[Timing endpoint replay](TESTS_AND_VALIDATION.md#assess-a-budget-at-its-recorded-endpoint)
+
 The stable four-child route queue lowers isolated full routing CPU in
 both 48-role controls. Thirteen scenes preserve exact paths and route
 diagnostics, including native 1BRS and the scattered fallback. The
