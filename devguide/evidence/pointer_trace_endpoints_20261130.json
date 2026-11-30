@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "16e68c0ae7eea09ef8df3da277616a068c8d5ac5",
+  "scope": "Headless Chromium screencast and renderer Event Timing for matched trusted pointer selections after scene replacement. Trace is a diagnostic and these measurements have no physical display.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceSha256": {
+    "devtools/receive-frame-latency.mjs": "d274a452ca09eaa704636643034ca1aebfb6d881c60db9280ca3394ef417ff36",
+    "devtools/frame-latency/pointer-event-trace.mjs": "2aedfd5c45b992f274588f6dee3eb75b56ddd47f327758e1d4499ff3b12de387",
+    "devtools/frame-latency/app.mjs": "b822ac1a9661139a6f3a314d254c3f8fe80536d1535a05a2849f20c2b66157bc",
+    "devtools/browser-example.mjs": "89e67eae7699f798f1e1cb10d6e1b56f5ee8c454cbd739d3122ad815dfea29c3",
+    "devtools/frame-latency/decode_frame.py": "2e07191632f0567a16877a4be1de2a188862fa2056539889231d975b6ab97847"
+  },
+  "staged": {
+    "bts": {
+      "manifestSha256": "2e25fe834a9794160a71375e4f52f8e43df84cbafdca683b26c945f2a0ff32c1",
+      "inputSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "moduleSha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    },
+    "1brs": {
+      "manifestSha256": "310ec6ece4cc706842c20b53f82cbb35ee97e9d74be8c6d361117fc2d56a2e78",
+      "inputSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "moduleSha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013"
+    }
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 110,
+    "lpNumThreads": 1
+  },
+  "runs": [
+    {
+      "session": "bts-control-a",
+      "target": "bts",
+      "mode": "control",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "cf0136e0031fdfdcceab1e0183743ef8ecb9f2d648561c53a16ae9e320be6736",
+      "peakTasks": 114,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 278.641,
+          "inputToFrameListenerMs": 388.892,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 196.071,
+          "inputToFrameListenerMs": 385.642,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 2.1,
+          "inputToFrameTimestampMs": 188.957,
+          "inputToFrameListenerMs": 388.494,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 183.513,
+          "inputToFrameListenerMs": 382.396,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 178.869,
+          "inputToFrameListenerMs": 383.396,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 207.221,
+          "inputToFrameListenerMs": 401.538,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 392
+        },
+        {
+          "inputToDomCommitMs": 2.2,
+          "inputToFrameTimestampMs": 272.881,
+          "inputToFrameListenerMs": 380.237,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 368
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 197.311,
+          "inputToFrameListenerMs": 386.728,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        }
+      ]
+    },
+    {
+      "session": "1brs-traced-a",
+      "target": "1brs",
+      "mode": "traced",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "6bc64f564be2f440ed63a3b1ba646b363ab55ebcba9e71927cf5563e7a304776",
+      "peakTasks": 125,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 17.053,
+          "inputToFrameListenerMs": 774.119,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 762.602,
+          "inputToBrowserCommitFinishMs": 3.403,
+          "listenerMinusEventTimingEndMs": 11.517
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 18.473,
+          "inputToFrameListenerMs": 771.72,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 760.139,
+          "inputToBrowserCommitFinishMs": 3.552,
+          "listenerMinusEventTimingEndMs": 11.581
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 15.826,
+          "inputToFrameListenerMs": 687.089,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 675.451,
+          "inputToBrowserCommitFinishMs": 3.52,
+          "listenerMinusEventTimingEndMs": 11.638
+        },
+        {
+          "inputToDomCommitMs": 1.6,
+          "inputToFrameTimestampMs": 7.351,
+          "inputToFrameListenerMs": 689.206,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 677.654,
+          "inputToBrowserCommitFinishMs": 3.72,
+          "listenerMinusEventTimingEndMs": 11.552
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 15.133,
+          "inputToFrameListenerMs": 685.232,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 673.405,
+          "inputToBrowserCommitFinishMs": 3.232,
+          "listenerMinusEventTimingEndMs": 11.827
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 10.686,
+          "inputToFrameListenerMs": 695.396,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 683.645,
+          "inputToBrowserCommitFinishMs": 3.296,
+          "listenerMinusEventTimingEndMs": 11.751
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 9.807,
+          "inputToFrameListenerMs": 686.704,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 674.288,
+          "inputToBrowserCommitFinishMs": 3.157,
+          "listenerMinusEventTimingEndMs": 12.416
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 66.395,
+          "inputToFrameListenerMs": 773.944,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 762.881,
+          "inputToBrowserCommitFinishMs": 57.358,
+          "listenerMinusEventTimingEndMs": 11.063
+        }
+      ],
+      "traceSha256": "6d139e138af15b1ad095249ceb8146cd4139d3a1a368dd388f2ea6f237ba8dff"
+    },
+    {
+      "session": "bts-traced-a",
+      "target": "bts",
+      "mode": "traced",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "f493bf3b7f5af7b0d7c52c7f647f8314e9ce1490f1e6ab337c898cafb7d29890",
+      "peakTasks": 127,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 2.2,
+          "inputToFrameTimestampMs": 195.823,
+          "inputToFrameListenerMs": 388.346,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 378.613,
+          "inputToBrowserCommitFinishMs": 67.782,
+          "listenerMinusEventTimingEndMs": 9.733
+        },
+        {
+          "inputToDomCommitMs": 2.5,
+          "inputToFrameTimestampMs": 188.675,
+          "inputToFrameListenerMs": 384.814,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 374.271,
+          "inputToBrowserCommitFinishMs": 59.312,
+          "listenerMinusEventTimingEndMs": 10.543
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 195.131,
+          "inputToFrameListenerMs": 385.618,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 374.736,
+          "inputToBrowserCommitFinishMs": 67.458,
+          "listenerMinusEventTimingEndMs": 10.882
+        },
+        {
+          "inputToDomCommitMs": 2.1,
+          "inputToFrameTimestampMs": 274.617,
+          "inputToFrameListenerMs": 391.5,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 384,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 380.836,
+          "inputToBrowserCommitFinishMs": 10.794,
+          "listenerMinusEventTimingEndMs": 10.664
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 205.972,
+          "inputToFrameListenerMs": 406.915,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 400,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 396.001,
+          "inputToBrowserCommitFinishMs": 7.193,
+          "listenerMinusEventTimingEndMs": 10.914
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 195.795,
+          "inputToFrameListenerMs": 384.539,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 373.97,
+          "inputToBrowserCommitFinishMs": 13.812,
+          "listenerMinusEventTimingEndMs": 10.569
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 194.85,
+          "inputToFrameListenerMs": 386.414,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 375.919,
+          "inputToBrowserCommitFinishMs": 66.579,
+          "listenerMinusEventTimingEndMs": 10.495
+        },
+        {
+          "inputToDomCommitMs": 1.6,
+          "inputToFrameTimestampMs": 187.707,
+          "inputToFrameListenerMs": 379.775,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 368,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 369.3,
+          "inputToBrowserCommitFinishMs": 5.7,
+          "listenerMinusEventTimingEndMs": 10.475
+        }
+      ],
+      "traceSha256": "6f1a9eb568d526251fc15b9cf3d6027bd4d256f80fee155cb54262869dad06a5"
+    },
+    {
+      "session": "1brs-control-a",
+      "target": "1brs",
+      "mode": "control",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "84261dd0ff1e6f5396df2b0951135aa2f1d86564a21ae65354c1d9d421dd3090",
+      "peakTasks": 122,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 12.598,
+          "inputToFrameListenerMs": 703.246,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 688
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 6.185,
+          "inputToFrameListenerMs": 685.176,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 11.675,
+          "inputToFrameListenerMs": 772.427,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 18.959,
+          "inputToFrameListenerMs": 730.436,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 720
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 21.211,
+          "inputToFrameListenerMs": 682.295,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 9.335,
+          "inputToFrameListenerMs": 767.951,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 12.055,
+          "inputToFrameListenerMs": 688.947,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 10.675,
+          "inputToFrameListenerMs": 774.129,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760
+        }
+      ]
+    },
+    {
+      "session": "1brs-control-b",
+      "target": "1brs",
+      "mode": "control",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "cab1403c330eac7b3cd33a8375c0f2fee5a330ea9e5e91f3d32c030c79a79bfb",
+      "peakTasks": 120,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 16.484,
+          "inputToFrameListenerMs": 712.055,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 696
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 9.571,
+          "inputToFrameListenerMs": 693.267,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 19.225,
+          "inputToFrameListenerMs": 709.225,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 696
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 15.377,
+          "inputToFrameListenerMs": 681.876,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672
+        },
+        {
+          "inputToDomCommitMs": 1.3,
+          "inputToFrameTimestampMs": 17.401,
+          "inputToFrameListenerMs": 774.286,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 6.255,
+          "inputToFrameListenerMs": 688.172,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680
+        },
+        {
+          "inputToDomCommitMs": 1.1,
+          "inputToFrameTimestampMs": 15.009,
+          "inputToFrameListenerMs": 704.014,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 696
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 18.861,
+          "inputToFrameListenerMs": 775.35,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 768
+        }
+      ]
+    },
+    {
+      "session": "bts-traced-b",
+      "target": "bts",
+      "mode": "traced",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "031353af8b026217bd878030d9fef4075dbcd3eccc997724c4d43ce624026278",
+      "peakTasks": 126,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 179.971,
+          "inputToFrameListenerMs": 380.549,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 368,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 370.253,
+          "inputToBrowserCommitFinishMs": 14.485,
+          "listenerMinusEventTimingEndMs": 10.296
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 179.427,
+          "inputToFrameListenerMs": 382.451,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 372.532,
+          "inputToBrowserCommitFinishMs": 14.189,
+          "listenerMinusEventTimingEndMs": 9.919
+        },
+        {
+          "inputToDomCommitMs": 1.9,
+          "inputToFrameTimestampMs": 180.383,
+          "inputToFrameListenerMs": 385.207,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 374.666,
+          "inputToBrowserCommitFinishMs": 15.611,
+          "listenerMinusEventTimingEndMs": 10.541
+        },
+        {
+          "inputToDomCommitMs": 1.6,
+          "inputToFrameTimestampMs": 276.534,
+          "inputToFrameListenerMs": 389.775,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 378.807,
+          "inputToBrowserCommitFinishMs": 11.604,
+          "listenerMinusEventTimingEndMs": 10.968
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 269.091,
+          "inputToFrameListenerMs": 383.605,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 373.122,
+          "inputToBrowserCommitFinishMs": 3.551,
+          "listenerMinusEventTimingEndMs": 10.483
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 190.72,
+          "inputToFrameListenerMs": 382.119,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 368,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 371.792,
+          "inputToBrowserCommitFinishMs": 61.461,
+          "listenerMinusEventTimingEndMs": 10.327
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 269.607,
+          "inputToFrameListenerMs": 385.649,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 375.287,
+          "inputToBrowserCommitFinishMs": 4.119,
+          "listenerMinusEventTimingEndMs": 10.362
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 181.763,
+          "inputToFrameListenerMs": 383.52,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 372.785,
+          "inputToBrowserCommitFinishMs": 21.823,
+          "listenerMinusEventTimingEndMs": 10.735
+        }
+      ],
+      "traceSha256": "d0b3a2b91646fe8a0804f83657fdbaa7570f8eb2e63338e715040e9ff01085ae"
+    },
+    {
+      "session": "1brs-traced-b",
+      "target": "1brs",
+      "mode": "traced",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "83331b2c0252153348fc07c0aac64cffa0be91217e4b7e575b172b9814715f06",
+      "measurementSha256": "415fa71a2493e25805024fc733aea64d25cd0baa27a1af78bf384f0c7ce45bb4",
+      "peakTasks": 127,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 8.131,
+          "inputToFrameListenerMs": 690.418,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 679.029,
+          "inputToBrowserCommitFinishMs": 3.425,
+          "listenerMinusEventTimingEndMs": 11.389
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 13.016,
+          "inputToFrameListenerMs": 772.841,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 760,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 761.173,
+          "inputToBrowserCommitFinishMs": 3.523,
+          "listenerMinusEventTimingEndMs": 11.668
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 11.071,
+          "inputToFrameListenerMs": 687.18,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 675.865,
+          "inputToBrowserCommitFinishMs": 3.615,
+          "listenerMinusEventTimingEndMs": 11.315
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 5.495,
+          "inputToFrameListenerMs": 881.256,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 872,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 869.134,
+          "inputToBrowserCommitFinishMs": 3.326,
+          "listenerMinusEventTimingEndMs": 12.122
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 6.41,
+          "inputToFrameListenerMs": 683.812,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 672.202,
+          "inputToBrowserCommitFinishMs": 3.7,
+          "listenerMinusEventTimingEndMs": 11.61
+        },
+        {
+          "inputToDomCommitMs": 0.9,
+          "inputToFrameTimestampMs": 19.001,
+          "inputToFrameListenerMs": 687.115,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 675.73,
+          "inputToBrowserCommitFinishMs": 2.399,
+          "listenerMinusEventTimingEndMs": 11.385
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 7.555,
+          "inputToFrameListenerMs": 686.888,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 672,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 675.39,
+          "inputToBrowserCommitFinishMs": 3.153,
+          "listenerMinusEventTimingEndMs": 11.498
+        },
+        {
+          "inputToDomCommitMs": 1.2,
+          "inputToFrameTimestampMs": 8.375,
+          "inputToFrameListenerMs": 693.168,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 680,
+          "traceStatus": "recorded",
+          "inputToEventTimingEndMs": 678.754,
+          "inputToBrowserCommitFinishMs": 3.156,
+          "listenerMinusEventTimingEndMs": 14.414
+        }
+      ],
+      "traceSha256": "b47d94135fb5e960e5629ca7fedc0269fd2e5c14132f7c516260aacb636b3bff"
+    },
+    {
+      "session": "bts-control-b",
+      "target": "bts",
+      "mode": "control",
+      "browser": "158.0.8127.36",
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "receiptSha256": "eebfc76f576453fce40af4fa91fed44829548ebc2c139fd01a05e02fd1cec27c",
+      "measurementSha256": "a9208eb44dbe1e50778e093b86317aaa4543996409abbbcfe012be6f1ac5d13c",
+      "peakTasks": 119,
+      "taskLimitEvents": 0,
+      "memoryHighEvents": 0,
+      "samples": [
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 177.479,
+          "inputToFrameListenerMs": 382.757,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.8,
+          "inputToFrameTimestampMs": 188.735,
+          "inputToFrameListenerMs": 388.781,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 278.787,
+          "inputToFrameListenerMs": 384.167,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 2.1,
+          "inputToFrameTimestampMs": 182.443,
+          "inputToFrameListenerMs": 383.293,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.5,
+          "inputToFrameTimestampMs": 182.799,
+          "inputToFrameListenerMs": 383.27,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 1.4,
+          "inputToFrameTimestampMs": 199.821,
+          "inputToFrameListenerMs": 388.275,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        },
+        {
+          "inputToDomCommitMs": 2,
+          "inputToFrameTimestampMs": 182.211,
+          "inputToFrameListenerMs": 391.228,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 384
+        },
+        {
+          "inputToDomCommitMs": 1.7,
+          "inputToFrameTimestampMs": 276.063,
+          "inputToFrameListenerMs": 385.938,
+          "eventTimingStatus": "recorded",
+          "publicEventTimingMs": 376
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "bts": {
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "baselinePixels": [
+        "61ff1ca91b057105e6d4cec0f194adb543dd16cc980ed899f25675d8ac50554c"
+      ],
+      "updatedPixels": [
+        "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+      ]
+    },
+    "1brs": {
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "baselinePixels": [
+        "6de955928759c2f1ad5a0ff89f104206316335cd3702bfaca99b409cac17f5f3"
+      ],
+      "updatedPixels": [
+        "b070894757ccb38b73a6034ffb5bc49638dc1f386177aa039f827c3f6eca24b8"
+      ]
+    }
+  },
+  "summary": [
+    {
+      "target": "bts",
+      "mode": "control",
+      "samples": 16,
+      "inputToDomCommitMs": {
+        "n": 16,
+        "median": 1.8,
+        "p95": 2.2
+      },
+      "inputToFrameTimestampMs": {
+        "n": 16,
+        "median": 192.514,
+        "p95": 278.787
+      },
+      "inputToFrameListenerMs": {
+        "n": 16,
+        "median": 385.79,
+        "p95": 401.538
+      },
+      "publicEventTimingMs": {
+        "n": 16,
+        "median": 376.0,
+        "p95": 392
+      }
+    },
+    {
+      "target": "bts",
+      "mode": "traced",
+      "samples": 16,
+      "inputToDomCommitMs": {
+        "n": 16,
+        "median": 1.95,
+        "p95": 2.5
+      },
+      "inputToFrameTimestampMs": {
+        "n": 16,
+        "median": 194.99,
+        "p95": 276.534
+      },
+      "inputToBrowserCommitFinishMs": {
+        "n": 16,
+        "median": 14.337,
+        "p95": 67.782
+      },
+      "inputToEventTimingEndMs": {
+        "n": 16,
+        "median": 374.469,
+        "p95": 396.001
+      },
+      "inputToFrameListenerMs": {
+        "n": 16,
+        "median": 385.01,
+        "p95": 406.915
+      },
+      "listenerMinusEventTimingEndMs": {
+        "n": 16,
+        "median": 10.518,
+        "p95": 10.968
+      },
+      "publicEventTimingMs": {
+        "n": 16,
+        "median": 376.0,
+        "p95": 400
+      }
+    },
+    {
+      "target": "1brs",
+      "mode": "control",
+      "samples": 16,
+      "inputToDomCommitMs": {
+        "n": 16,
+        "median": 1.3,
+        "p95": 1.4
+      },
+      "inputToFrameTimestampMs": {
+        "n": 16,
+        "median": 13.803,
+        "p95": 21.211
+      },
+      "inputToFrameListenerMs": {
+        "n": 16,
+        "median": 706.62,
+        "p95": 775.35
+      },
+      "publicEventTimingMs": {
+        "n": 16,
+        "median": 696.0,
+        "p95": 768
+      }
+    },
+    {
+      "target": "1brs",
+      "mode": "traced",
+      "samples": 16,
+      "inputToDomCommitMs": {
+        "n": 16,
+        "median": 1.4,
+        "p95": 1.6
+      },
+      "inputToFrameTimestampMs": {
+        "n": 16,
+        "median": 10.878,
+        "p95": 66.395
+      },
+      "inputToBrowserCommitFinishMs": {
+        "n": 16,
+        "median": 3.414,
+        "p95": 57.358
+      },
+      "inputToEventTimingEndMs": {
+        "n": 16,
+        "median": 678.204,
+        "p95": 869.134
+      },
+      "inputToFrameListenerMs": {
+        "n": 16,
+        "median": 689.812,
+        "p95": 881.256
+      },
+      "listenerMinusEventTimingEndMs": {
+        "n": 16,
+        "median": 11.595,
+        "p95": 14.414
+      },
+      "publicEventTimingMs": {
+        "n": 16,
+        "median": 680.0,
+        "p95": 872
+      }
+    }
+  ]
+}

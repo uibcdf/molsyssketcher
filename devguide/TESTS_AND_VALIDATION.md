@@ -1989,6 +1989,50 @@ profile. The connected-display study and numerical budget approval
 remain open.
 [Task-unit and pointer receipt](evidence/pointer_unit_resources_20261130.json)
 
+#### Chromium trace for the same pointer input
+
+Add `--pointer-event-trace` to the Chromium receiver with
+`--operations pointer-select --timing-breakdown`. This adds a
+`pointer-event-trace.json` sidecar in measured sample order. The receiver
+marks each click's existing event timestamp after receiving the selected
+frame. It joins the mark to Chromium's internal click trace on the same
+renderer thread and checks both trace and document-relative clocks within
+0.25 ms. Missing or ambiguous trace entries carry an explicit status.
+
+The capture timestamp, actual receipt of the changed PNG, compositor
+commit finish reported in the trace, and Event Timing end are separate
+observations. The current Chromium capture code derives frame metadata
+from the capturer's expected display time when available. Chromium's
+Event Timing code calculates the end independently and exposes its
+duration with 8 ms rounding. Measuring physical scanout requires an
+instrumented display.
+[Chromium screencast timestamp](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/browser/devtools/protocol/page_handler.cc#172) ·
+[Chromium Event Timing end](https://chromium.googlesource.com/chromium/src/+/dc057766a20e7b696fc9c74fd290682a79263aa5/third_party/blink/renderer/core/timing/window_performance.cc#1148)
+
+The matched run uses standard headless Chromium 158.0.8127.36 with the
+same stages, task limit and pointer operations as the prior control. Each
+target has two measured launches with tracing and two without, with eight
+clicks per launch. The second pass reverses the first pass's launch order.
+All 64 clicks receive the exact target and the expected stable pixel
+fingerprints. The 32 traced clicks each match one internal event whose
+duration agrees with the public entry within its 4 ms rounding tolerance.
+The unit records zero task rejections and zero memory-high events.
+
+| Target and profile | Capture timestamp median / p95 | Compositor commit finish median / p95 | Internal Event Timing end median / p95 | PNG listener median / p95 |
+| --- | ---: | ---: | ---: | ---: |
+| BTS, control | 192.51 / 278.79 ms | — | — | 385.79 / 401.54 ms |
+| BTS, traced | 194.99 / 276.53 ms | 14.34 / 67.78 ms | 374.47 / 396.00 ms | 385.01 / 406.92 ms |
+| Dense 1BRS, control | 13.80 / 21.21 ms | — | — | 706.62 / 775.35 ms |
+| Dense 1BRS, traced | 10.88 / 66.40 ms | 3.41 / 57.36 ms | 678.20 / 869.13 ms | 689.81 / 881.26 ms |
+
+For each traced selection, PNG receipt follows the internal Event Timing
+end by at most 14.42 ms. The large gap between the capture timestamp and
+the browser-reported end also appears with tracing disabled. The dense
+1BRS capture tail varies across the launches, so keep these diagnostic
+sessions separate from budget runs. The connected-display study will
+retain both endpoints and receive the visual result independently.
+[Matched pointer trace receipt](evidence/pointer_trace_endpoints_20261130.json)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with

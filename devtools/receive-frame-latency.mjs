@@ -14,6 +14,7 @@ import {
   lifecycleUnitSampler,
   receiveLifecycle,
 } from "./frame-latency/lifecycle.mjs";
+import { startPointerEventTrace } from "./frame-latency/pointer-event-trace.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
 
@@ -169,7 +170,15 @@ function stage(
   });
 }
 
-async function receiveFrames({ page, send, listen, output, check, plan }) {
+async function receiveFrames({
+  page,
+  send,
+  listen,
+  output,
+  check,
+  plan,
+  trace,
+}) {
   await page.waitForFunction(() => !!window.frameLatency);
   const codec = spawn("python", ["-u", join(directory, "decode_frame.py")], {
     stdio: ["pipe", "pipe", "inherit"],
@@ -381,11 +390,21 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
             };
             if (operation === "pointer-select")
               timing.eventTiming = await page.evaluate(
-                (time) =>
-                  frameLatency.clickTiming?.(time) ?? {
-                    status: "probe-unavailable",
-                  },
-                inputMs,
+                ({ time, marker }) => {
+                  if (marker)
+                    performance.mark(marker, {
+                      startTime: time - performance.timeOrigin,
+                    });
+                  return (
+                    frameLatency.clickTiming?.(time) ?? {
+                      status: "probe-unavailable",
+                    }
+                  );
+                },
+                {
+                  time: inputMs,
+                  marker: trace && trace.markerPrefix + samples.length,
+                },
               );
           }
           assert.equal(complete.hashes.length, ready.hashes.length);
@@ -556,6 +575,7 @@ const { positionals, values } = parseArgs({
     "frame-unit": { type: "string" },
     desktop: { type: "boolean" },
     "timing-breakdown": { type: "boolean" },
+    "pointer-event-trace": { type: "boolean" },
   },
 });
 const [mode, site, output, sabueso, nativeScenario] = positionals;
@@ -588,6 +608,13 @@ assert.ok(
   !values["timing-breakdown"] ||
     (["chromium", "qt"].includes(mode) && !values.lifecycle),
   "Timing breakdown is available for frame receiving",
+);
+assert.ok(
+  !values["pointer-event-trace"] ||
+    (mode === "chromium" &&
+      values.operations === "pointer-select" &&
+      values["timing-breakdown"]),
+  "The Chromium pointer event trace requires pointer selection and timing breakdown",
 );
 const nativeInputs = [
   values["native-interface"],
@@ -719,19 +746,34 @@ if (mode === "stage" && site) {
     desktop: values.desktop,
     receive: async ({ page, check, receipt }) => {
       const session = await page.context().newCDPSession(page);
+      let trace;
       try {
+        if (values["pointer-event-trace"])
+          trace = await startPointerEventTrace(session);
         await receive({
           page,
           output,
           check,
           receipt,
+          trace,
           send: session.send.bind(session),
           listen: (handler) => {
             session.on("Page.screencastFrame", handler);
             return () => session.off("Page.screencastFrame", handler);
           },
         });
+        if (trace) {
+          const pointerTrace = trace;
+          trace = undefined;
+          const samples = await pointerTrace.finish(measured);
+          writeFileSync(
+            join(output, "pointer-event-trace.json"),
+            JSON.stringify({ schemaVersion: 1, samples }, null, 2) + "\n",
+            { flag: "wx" },
+          );
+        }
       } catch (error) {
+        await trace?.finish().catch(() => {});
         await session.detach().catch(() => {});
         throw error;
       }

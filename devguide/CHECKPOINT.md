@@ -467,6 +467,15 @@ diagnostic process flags. The diagnostic browser-reported paint median is
 P0.6 and I5.4 work.
 [Pointer task-unit control](TESTS_AND_VALIDATION.md#task-unit-observations-during-pointer-capture)
 
+Eight matched Chromium launches receive 64 BTS and dense 1BRS clicks.
+The 32 traced clicks pair the selected PNG with the same internal
+Event Timing entry. Dense 1BRS reaches the traced compositor commit
+at 3.41 ms median, and the changed PNG reaches the listener at 689.81 ms
+median. The early capture timestamp and late listener also occur with
+tracing disabled. Receipts retain the separate endpoints for P0.6 and
+I5.4. Connected-display timing and budget acceptance remain open.
+[Pointer trace receiving](TESTS_AND_VALIDATION.md#chromium-trace-for-the-same-pointer-input)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.
