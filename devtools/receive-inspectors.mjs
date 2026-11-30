@@ -32,10 +32,11 @@ const mediator = diagrams.find(
   ({ id }) => id === "two-water-interface-centered",
 ).input;
 const nativeInterface = cases("real-interface")[0].input;
-const nativeAccessibility =
-  mode === "chromium" && process.env.MOLSYSSKETCHER_ATSPI_CHECK === "1";
+const nativeAccessibility = process.env.MOLSYSSKETCHER_ATSPI_CHECK === "1";
 const announcementLog =
-  nativeAccessibility && process.env.MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG;
+  mode === "chromium" &&
+  nativeAccessibility &&
+  process.env.MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG;
 const announcements = () =>
   announcementLog
     ? readFileSync(announcementLog, "utf8")
@@ -162,6 +163,7 @@ async function receive({ page, check, receipt }, send) {
           title,
           "Inspect target",
           selection,
+          mode,
         ],
         {
           encoding: "utf8",

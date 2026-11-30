@@ -182,17 +182,56 @@ Two repetitions reached the thread limit during the separate native tree read.
 Sabueso Qt passed 37 keyboard and computed-tree checks using the live region.
 The received Qt WebEngine build has its native AT-SPI bridge disabled.
 
-Orca spoke the Chromium window and document again in the isolated audio
-trial. The reader and browser together reached the 128-task ceiling before
-trusted selection events could be tested in speech. Native Qt announcements,
-spoken selection status and independent researcher review remain open.
-
 For the native selector, start `receive-inspector-atspi.py --announcements`
 in the private X11 and AT-SPI session and redirect its output to a fresh log.
 After it emits `READY`, run `receive-inspectors.mjs chromium` in that session
 with `MOLSYSSKETCHER_ATSPI_CHECK=1` and
 `MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG` set to the log path.
 [Receiving evidence](evidence/inspector_announcements_20261129.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+#### Orca selection speech and the Ubuntu Qt bridge
+
+On a private X11 display with normal Chromium accessibility activation,
+Orca 50.3 sent the exact status text once to Speech Dispatcher for an
+independent announcement control and for five trusted pointer actions. The
+actions selected the mapped 1BRS atom 295 and its continuation to LYS A39 C,
+selected a bond, cleared selection and selected an interaction observation and
+a participant role from analytical controls. eSpeak NG produced PCM during
+each action. The existing native selector independently covers the same
+selection types with trusted keyboard input. Starting Orca after Chromium's
+startup workers became idle lowered the starting task count to 98. The run
+completed within the 128-task ceiling despite early thread-creation failures.
+
+Ubuntu 26.04's Qt 6.10.2 and PySide6 6.10.2 were extracted from distribution
+packages into a disposable prefix. The Qt GUI headers declare the native
+AT-SPI bridge enabled. The unchanged Sabueso window passed 41 checks with
+the isolated packages, including exact selection text for a mapped atom, an
+observation and a participant role on the native bus. This Qt build exposes the
+picker as a combo box and the selection text as a label. Run the native
+selector with the display and bus set to the same private session.
+
+```bash
+MOLSYSSKETCHER_ATSPI_CHECK=1 node devtools/receive-inspectors.mjs qt \
+  "$staged_site" "$evidence_dir" "$sabueso_checkout" --desktop
+```
+
+Orca spoke focused HTML controls in this Qt window. The five updated DOM
+statuses and the plain HTML live-region control did not produce standalone
+spoken announcements. The same build exposes the interaction text as part
+of panel descriptions during focus navigation. In separate controls,
+`QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(...))`
+produced the expected utterance for a native widget.
+
+A temporary receiver forwarded the six DOM status changes from the same
+trusted action sequence to the native announcement API in Sabueso's window.
+Orca sent each exact message once and generated PCM. The receiver compared
+the ordered DOM statuses, forwarded messages and exact spoken strings. The
+out-of-band test relay used Sabueso's existing polling hook and has no
+production host integration. P5.1 still requires the supported Qt host
+path and independent researcher review.
+[Qt announcement API](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QAccessibleAnnouncementEvent.html) ·
+[Executed receipt](evidence/orca_selection_and_ubuntu_qt_20261129.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ## Evidence levels

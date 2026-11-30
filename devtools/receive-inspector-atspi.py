@@ -71,15 +71,22 @@ def observations(bus, group, picker, selection):
 
 
 def main():
-    group, picker, selection = (" ".join(text.split()) for text in sys.argv[1:])
+    group, picker, selection = (" ".join(text.split()) for text in sys.argv[1:4])
+    host = sys.argv[4] if len(sys.argv) > 4 else "chromium"
+    picker_roles = {"list", "list box"}
+    selection_roles = {"statusbar"}
+    if host == "qt":
+        # Qt 6.10 exposes the list as a combo box and the status text as a label.
+        picker_roles.add("combo box")
+        selection_roles.add("label")
     bus = accessibility_bus()
     deadline = time.monotonic() + 6
     while True:
         results, visited, selection_texts = observations(bus, group, picker, selection)
         matched = (
             bool(results.get(group, set()) & {"panel", "grouping", "section", "form"})
-            and bool(results.get(picker, set()) & {"list", "list box"})
-            and "statusbar" in results.get(selection, set())
+            and bool(results.get(picker, set()) & picker_roles)
+            and bool(results.get(selection, set()) & selection_roles)
         )
         if matched or time.monotonic() >= deadline:
             print(
