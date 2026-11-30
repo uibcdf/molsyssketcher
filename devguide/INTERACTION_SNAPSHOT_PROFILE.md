@@ -127,6 +127,23 @@ retain undo history.
 [Workspace #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42) ·
 [Preparation #43](https://git.uibcdf.org/MolI/molsyssketcher/issues/43)
 
+### Disposing a workspace with host verification in flight
+
+`dispose()` removes the active and staged mounts, aborts the staged
+verification and settles running and queued openings as `disposed`.
+`workspace.work.running` continues to report the staged verification
+until its host settles. A late result leaves the workspace closed.
+
+With a held host verifier, the original Chromium build removed both
+mounts and settled the queued opening while the running caller still
+waited. Chromium and Sabueso Qt now receive both `disposed` results
+before the verifier settles. They observe one running verifier and zero
+mounts at that point, then zero running work after release. Both hosts
+also repeat the cancel and exact recovery path with and without a pane
+deadline. The held verifier is a controlled test of the public API.
+[Executed receipt](evidence/workspace_disposal_verification_20261130.json) ·
+[Forgejo #42](https://git.uibcdf.org/MolI/molsyssketcher/issues/42)
+
 ### Native file downloads from relocated resources
 
 Set `MOLSYSSKETCHER_INSTALLED_PREFIX` when staging the site from a verified

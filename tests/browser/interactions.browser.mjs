@@ -151,8 +151,7 @@ test("workspace cancellation settles before a held page verifier and preserves i
             pending.then(({ status }) => status),
             new Promise((resolve) => setTimeout(() => resolve("pending"), 0)),
           ]);
-          if (deadline !== null)
-            await new Promise((resolve) => setTimeout(resolve, 80));
+          await new Promise((resolve) => setTimeout(resolve, 80));
           const beforeRelease = {
             openingOutcome,
             aborted: signal.aborted,
@@ -190,7 +189,7 @@ test("workspace cancellation settles before a held page verifier and preserves i
           mounted: 1,
           verifications: 2,
           running: 1,
-          queued: deadline === null ? 1 : 0,
+          queued: 0,
         },
         finalCanceled: "superseded",
         recovery: "accepted",
@@ -200,6 +199,79 @@ test("workspace cancellation settles before a held page verifier and preserves i
         canUndo: true,
       });
     }
+  }));
+
+test("disposing a workspace releases mounts and callers while its verifier drains", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const mount = document.querySelector("#a");
+      const entered = Promise.withResolvers();
+      const held = Promise.withResolvers();
+      let verifications = 0;
+      const workspace = api.createSketcherWorkspace(
+        mount,
+        { instanceId: "dispose-held-verification" },
+        async (_page, { signal }) => {
+          if (++verifications === 2) {
+            entered.resolve(signal);
+            await held.promise;
+          }
+          return true;
+        },
+      );
+      try {
+        await workspace.views.molecular.replace(corpus[0].document);
+        await workspace.views.interaction.replace(diagrams[0].input);
+        const snapshot = workspace.exportSnapshot();
+        const running = workspace.replace(snapshot);
+        const signal = await entered.promise;
+        const queued = workspace.replace(snapshot);
+        workspace.dispose();
+        const runningStatus = await Promise.race([
+          running.then(({ status }) => status),
+          new Promise((resolve) => setTimeout(() => resolve("pending"), 0)),
+        ]);
+        const queuedStatus = (await queued).status;
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const beforeRelease = {
+          runningStatus,
+          queuedStatus,
+          aborted: signal.aborted,
+          mounted: mount.childElementCount,
+          ...workspace.work,
+        };
+        held.resolve();
+        const lateStatus = (await running).status;
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        return {
+          beforeRelease,
+          lateStatus,
+          retryStatus: (await workspace.replace(snapshot)).status,
+          verifications,
+          mounted: mount.childElementCount,
+          ...workspace.work,
+        };
+      } finally {
+        held.resolve();
+        workspace.dispose();
+      }
+    });
+    assert.deepEqual(result, {
+      beforeRelease: {
+        runningStatus: "disposed",
+        queuedStatus: "disposed",
+        aborted: true,
+        mounted: 0,
+        running: 1,
+        queued: 0,
+      },
+      lateStatus: "disposed",
+      retryStatus: "disposed",
+      verifications: 2,
+      mounted: 0,
+      running: 0,
+      queued: 0,
+    });
   }));
 
 test("focus callbacks can retire a replacement or select a target in a new layout", async () =>

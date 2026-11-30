@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "5729e3bd937d1ca1f15dbbaad546987d75590440",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/42",
+  "scope": "Terminal workspace disposal while a staged host verifier ignores abort until the test releases the response.",
+  "sourceSha256": {
+    "src/controller.ts": "25d4cfe179b6961260d9346415c8fde28a57c1ddc8a32b86449a42307d354b89",
+    "src/workspace.ts": "039b35e74b42709adbd60205020bc202b1ad41127049816c3e58b7db924b232a",
+    "dist/controller.js": "67b56e8024148f96dd4621d26563955aae4eb43b78d73bab343c528bc5790fa5",
+    "dist/workspace.js": "4ec77a3caba0992ebf7b9ed583dbb357a1dd36f534c1ae3cb6a3956813de9ad4",
+    "tests/browser/interactions.browser.mjs": "dec7c4c96a26a8c4e3634263690b3ebd6ab15e7d059353ad832d529381e87caa",
+    "tests/controller.test.mjs": "0dfb4fb1c4489a13f891e1fc1806b95891fd22f34434b026697ddaba3592a3e4",
+    "tests/interaction-investigation.test.mjs": "1d1967e2b89aa9e7732fa1dd846d5c7707e36b226e438df5ba3522dd27a0de22"
+  },
+  "localLimits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "concurrency": 1
+  },
+  "chromium158": {
+    "baseline": {
+      "result": "The running opening stayed pending after disconnection and queue disposal.",
+      "exitCode": 1,
+      "elapsedSeconds": 8.065,
+      "peakMemoryMiB": 306.9,
+      "logSha256": "24f99849c67ffece66c04d76f97fb088f32c7b67a18e5bacd6cc9f26fc70049b"
+    },
+    "corrected": {
+      "publicModulePassed": 16,
+      "browserPassed": 4,
+      "exitCode": 0,
+      "elapsedSeconds": 10.716,
+      "peakMemoryMiB": 301.9,
+      "logSha256": "683842d7b88d128b830a3ce192666d7fbbe7241a9cadb3b5029e7c81569ed741"
+    }
+  },
+  "qt": {
+    "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "siteManifestSha256": "33bcee303edc2ab8a9a9ce67402865fbc0aeb8f9b378ce7e282b6868959a6182",
+    "testBodySha256": "5ee069656af76304a5a2fd05e646921a984454bf67ca96bc7ff583a3ddf0a6a4",
+    "receiptSha256": "afaf05e31b3d944080b7f772503ada1986ef4bdb4c07f03cc86bebec906bfcf5",
+    "checks": {
+      "unauthenticated_origin_refuses": true,
+      "foreign_origin_refuses": true,
+      "write_methods_refuse": true,
+      "owned_frame_verified": true,
+      "disposal": true,
+      "cancel_default": true,
+      "cancel_with_deadline": true,
+      "example_assets_and_host_module_unchanged": true,
+      "no_page_script_errors": true
+    },
+    "observed": {
+      "disposal": {
+        "beforeRelease": {
+          "runningStatus": "disposed",
+          "queuedStatus": "disposed",
+          "aborted": true,
+          "mounted": 0,
+          "running": 1,
+          "queued": 0
+        },
+        "lateStatus": "disposed",
+        "retryStatus": "disposed",
+        "verifications": 2,
+        "mounted": 0,
+        "running": 0,
+        "queued": 0
+      },
+      "cancel_default": {
+        "beforeRelease": {
+          "openingOutcome": "superseded",
+          "aborted": true,
+          "viewsPreserved": true,
+          "selectionPreserved": true,
+          "mounted": 1,
+          "verifications": 2,
+          "running": 1,
+          "queued": 0
+        },
+        "finalCanceled": "superseded",
+        "recovery": "accepted",
+        "verifications": 3,
+        "mounted": 1,
+        "restored": true,
+        "canUndo": true
+      },
+      "cancel_with_deadline": {
+        "beforeRelease": {
+          "openingOutcome": "superseded",
+          "aborted": true,
+          "viewsPreserved": true,
+          "selectionPreserved": true,
+          "mounted": 1,
+          "verifications": 2,
+          "running": 1,
+          "queued": 0
+        },
+        "finalCanceled": "superseded",
+        "recovery": "accepted",
+        "verifications": 3,
+        "mounted": 1,
+        "restored": true,
+        "canUndo": true
+      }
+    },
+    "exitCode": 0,
+    "elapsedSeconds": 10.164,
+    "peakMemoryMiB": 411.2,
+    "logSha256": "45524c8c83023b74f4b8c1b8af559d7015453e3c36e14b35f3dbf270cff2f020"
+  },
+  "remaining": "Independent acceptance of installed Card/Deck lifetime and supported deployment budgets."
+}

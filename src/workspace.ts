@@ -135,7 +135,10 @@ export class SketcherWorkspace {
   }
 
   get work() {
-    return this.#controller.state.work;
+    const work = this.#controller.state.work;
+    if (this.#stagedVerification && !work.running)
+      return Object.freeze({ ...work, running: 1 });
+    return work;
   }
 
   get canUndo(): boolean {

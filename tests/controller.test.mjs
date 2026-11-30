@@ -256,9 +256,11 @@ test("a rejected newest input retires pending work and leaves accepted data inta
 
 test("disposal retires work without falsely freeing an uncancellable running slot", async () => {
   const gate = deferred();
+  let preparationSignal;
   const controller = createMolecularController({
     instanceId: "view-1",
-    prepare() {
+    prepare(_input, { signal }) {
+      preparationSignal = signal;
       return gate.promise;
     },
   });
@@ -269,8 +271,15 @@ test("disposal retires work without falsely freeing an uncancellable running slo
   assert.equal((await queued).status, "disposed");
   assert.equal((await controller.replace(molecule())).status, "disposed");
   assert.deepEqual(controller.state.work, { running: 1, queued: 0 });
+  const earlyStatus = await Promise.race([
+    running.then(({ status }) => status),
+    new Promise((resolve) => setImmediate(() => resolve("pending"))),
+  ]);
   gate.resolve(molecule());
+  assert.equal(earlyStatus, "disposed");
+  assert.equal(preparationSignal.aborted, true);
   assert.equal((await running).status, "disposed");
+  await new Promise((resolve) => setImmediate(resolve));
   assert.equal(controller.state.accepted, null);
   assert.deepEqual(controller.state.work, { running: 0, queued: 0 });
 });

@@ -226,6 +226,7 @@ export class DocumentController<T> {
       status: "disposed",
       error: null,
     });
+    this.#settleRetired?.();
     this.#running?.abort();
   }
 

@@ -116,6 +116,11 @@ responds. Chromium and Sabueso Qt retain the accepted pair and selection,
 and the next opening waits for the held verifier with or without a pane
 deadline. [Canceled verification](INTERACTION_SNAPSHOT_PROFILE.md#canceling-a-workspace-with-host-verification-in-flight)
 
+Workspace disposal settles running and queued callers as `disposed` and
+removes both mounts while a held verifier still occupies its slot.
+Chromium and Sabueso Qt receive zero mounts at close and after the late
+result. [Disposal with held verification](INTERACTION_SNAPSHOT_PROFILE.md#disposing-a-workspace-with-host-verification-in-flight)
+
 Interaction replacement now reports retirement when a host focus handler
 closes or invalidates the newly published view. Filtering preserves a
 selection made during the focus transfer. Chromium and the focused
