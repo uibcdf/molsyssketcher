@@ -35,15 +35,28 @@ const views = {
     verifyPage,
   ),
 };
+const chosenFrames = { left: null, right: null };
 let comparison = null;
 let openIntent = 0;
 element("host-open").hidden = verifyPage === undefined;
+
+function chosenFrame(side, accepted) {
+  const previous = chosenFrames[side];
+  return previous && previous.generation === accepted?.documentGeneration
+    ? previous.index
+    : null;
+}
 
 function update() {
   for (const [side, view] of Object.entries(views)) {
     const current = view.state.accepted;
     const historical = view.state.historical;
     const page = current?.document.page;
+    const choice = chosenFrame(side, current);
+    const control = element(`${side}-frame`);
+    control.value = choice === null ? "" : String(choice);
+    control.options[0].textContent =
+      current && choice === null ? "Opened diagram" : "Choose a prepared frame";
     element(`${side}-context`).textContent = page
       ? `${page.native.page.method} · ${view.inspect().coverage} · ${page.native.page.total_count} observations${current.pageVerifiedByHost ? " · quantities verified by host" : ""}`
       : "Choose a live frame.";
@@ -106,18 +119,33 @@ function update() {
 async function choose(side, index) {
   const view = views[side];
   const current = view.state.accepted;
+  const choice = chosenFrame(side, current);
+  const control = element(`${side}-frame`);
+  const candidate = input.frames[index];
+  control.value = choice === null ? "" : String(choice);
   if (
-    current?.document.page.structureIndex === index ||
+    !candidate ||
+    index === choice ||
+    control.disabled ||
     view.state.operation.status === "pending"
   )
     return;
-  const control = element(`${side}-frame`);
   control.disabled = true;
   try {
-    const result = current
-      ? await view.replaceFrame(current.documentGeneration, input.frames[index])
-      : await view.replace(input.frames[index]);
-    if (result.status === "accepted") update();
+    const result =
+      choice === null
+        ? await view.replace(candidate)
+        : await view.replaceFrame(current.documentGeneration, candidate);
+    if (
+      result.status === "accepted" &&
+      view.state.accepted === result.accepted
+    ) {
+      chosenFrames[side] = {
+        index,
+        generation: result.accepted.documentGeneration,
+      };
+      update();
+    }
   } finally {
     control.disabled = false;
   }
@@ -135,8 +163,10 @@ const ownerReferences = input.references
     )
   : null;
 for (const side of Object.keys(views))
-  element(`${side}-frame`).onchange = (event) =>
-    choose(side, Number(event.target.value));
+  element(`${side}-frame`).onchange = (event) => {
+    if (event.target.value !== "")
+      return choose(side, Number(event.target.value));
+  };
 element("mapped").onchange = update;
 element("open-left").onchange = async (event) => {
   const picker = event.target;

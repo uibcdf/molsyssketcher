@@ -6,6 +6,127 @@ import {
 } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 
+async function receiveFrameChoices(page, check, receipt) {
+  const result = await page.evaluate(async () => {
+    const { views, input } = investigationExample;
+    const { left, right } = views;
+    const control = (side) => document.querySelector(`#${side}-frame`);
+    async function chooseFrame(side, value) {
+      const select = control(side);
+      select.value = value;
+      await select.onchange({ target: select });
+    }
+    const { accepted: currentLeft } = left.state;
+    const role = currentLeft.scene.incidences[0];
+    left.setSelection(role.id, currentLeft.scene.generation);
+    const selection = left.state.selection;
+    const currentRight = right.state.accepted;
+    const comparison = investigationExample.comparison;
+    const rightSvg = document.querySelector("#right-view > svg");
+    const hostFetch = window.fetch;
+    let hostRefusal;
+    window.fetch = async (url, options) => {
+      if (!new URL(url, location.href).pathname.endsWith("/verify-quantities"))
+        return hostFetch(url, options);
+      const request = JSON.parse(options.body);
+      const records = JSON.parse(request.quantityRecordsText);
+      const distance = records.distance;
+      distance.digest =
+        distance.digest.slice(0, -1) +
+        (distance.digest.endsWith("0") ? "1" : "0");
+      request.quantityRecordsText = JSON.stringify(records);
+      const response = await hostFetch(url, {
+        ...options,
+        body: JSON.stringify(request),
+      });
+      hostRefusal = {
+        httpStatus: response.status,
+        code: (await response.clone().json()).code,
+      };
+      return response;
+    };
+    let refused;
+    try {
+      await chooseFrame("right", "0");
+      refused = {
+        hostRefusal,
+        rightChoice: control("right").value,
+        enabled: !control("right").disabled,
+        preserved:
+          right.state.accepted === currentRight &&
+          document.querySelector("#right-view > svg") === rightSvg &&
+          investigationExample.comparison === comparison &&
+          left.state.accepted === currentLeft &&
+          left.state.selection === selection,
+      };
+    } finally {
+      window.fetch = hostFetch;
+    }
+    await chooseFrame("right", "0");
+    const siblingAdmitted =
+      right.state.accepted.document.id === input.frames[0].id &&
+      JSON.stringify(right.state.historical.snapshot.document) ===
+        JSON.stringify(currentRight.document) &&
+      right.state.accepted.pageVerifiedByHost === true;
+    await chooseFrame("right", "1");
+
+    const original = input.references["1iep-cation-pi"];
+    const file = document.querySelector("#open-left");
+    const files = new DataTransfer();
+    files.items.add(
+      new File([JSON.stringify(original)], "1iep.json", {
+        type: "application/json",
+      }),
+    );
+    file.files = files.files;
+    await file.onchange({ target: file });
+    const external = {
+      documentId: left.state.accepted.document.id,
+      structureIndex: left.state.accepted.document.page.structureIndex,
+      verified: left.state.accepted.pageVerifiedByHost === true,
+      leftChoice: control("left").value,
+      label: control("left").selectedOptions[0]?.textContent,
+    };
+    const acceptedRight = right.state.accepted;
+    await chooseFrame("left", "0");
+    const returned = {
+      documentId: left.state.accepted.document.id,
+      leftChoice: control("left").value,
+      verified: left.state.accepted.pageVerifiedByHost === true,
+      otherPaneUnchanged: right.state.accepted === acceptedRight,
+    };
+    return {
+      refused,
+      siblingAdmitted,
+      external,
+      returned,
+      expected: { external: original.id, prepared: input.frames[0].id },
+    };
+  });
+  receipt.comparisonFrameChoices = result;
+  check(
+    "refused_frame_change_preserves_the_accepted_choice_and_both_panes",
+    result.refused.hostRefusal?.httpStatus === 422 &&
+      result.refused.hostRefusal.code === "quantity-verification-failed" &&
+      result.refused.rightChoice === "1" &&
+      result.refused.enabled &&
+      result.refused.preserved &&
+      result.siblingAdmitted,
+  );
+  check(
+    "opened_reference_with_the_same_index_allows_a_return_to_the_prepared_frame",
+    result.external.documentId === result.expected.external &&
+      result.external.structureIndex === 0 &&
+      result.external.verified &&
+      result.external.leftChoice === "" &&
+      result.external.label === "Opened diagram" &&
+      result.returned.documentId === result.expected.prepared &&
+      result.returned.leftChoice === "0" &&
+      result.returned.verified &&
+      result.returned.otherPaneUnchanged,
+  );
+}
+
 async function receive({ page, check, output, receipt }, send) {
   await page.waitForFunction(
     () => !!window.investigationExample?.ownerReferences,
@@ -578,6 +699,7 @@ async function receive({ page, check, output, receipt }, send) {
     join(output, "owner-references.json"),
     JSON.stringify({ summary, pages }) + "\n",
   );
+  await receiveFrameChoices(page, check, receipt);
 }
 
 const [mode, site, output, sabueso] = process.argv.slice(2);

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/25",
+  "sourceBase": "62ad029a16e77381d40032adff19c7bc496029e0",
+  "sourceSha256": {
+    "examples/interaction-investigation.html": "fdc5e14be88e207847c76464ad3d22e49eaa78d4d06a8865d1941cd89e955162",
+    "examples/interaction-investigation.mjs": "b03de55e1a245476f42b1ac1af6df9734e95ed3cd5f5b764570e8af2e0cfbf2e",
+    "devtools/receive-owner-interactions.mjs": "6edcfea67e345fa90196958952a911d67495e6796a5e8359397fd9a7eddbb125"
+  },
+  "stagedManifests": {
+    "baseline": {
+      "manifestSha256": "3c86a05ff661057c0f6c2002b4eba21433f6326b35bfe1b6ba083d6adf3672db",
+      "verifiedFiles": 93
+    },
+    "fixed": {
+      "manifestSha256": "5541307fe5d73ddb88f7757a763ed7bfe7a0ab7dba3674ec09378adee36fca70",
+      "verifiedFiles": 93
+    },
+    "standalone": {
+      "manifestSha256": "9127ee09bf9a7608164f307363784d497e613025e050ca2025c739da893532ea",
+      "verifiedFiles": 90
+    }
+  },
+  "sameHostedInputsSha256": "3a1c79b00e87a5a1bf11c321b5d76c6c18ca29d01dc075e9f5e9d312279e3027",
+  "changedHostedFiles": [
+    "app.mjs",
+    "index.html"
+  ],
+  "pyunitwizardRevision": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+  "pyunitwizardRecordSourceSha256": "d9206185f08f0897ca377c6ba69bdd4dbdca8d62d686637009a1a1a6372cfc61",
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "wallSeconds": 50,
+    "concurrency": 1
+  },
+  "runs": {
+    "chromium-baseline": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "f11e43dcdb84732812711188ae79a087f67a45b10a1f319818ed8f907c37683a",
+      "checksPassed": 23,
+      "exitCode": 1,
+      "elapsedSeconds": 23.201,
+      "peakMemoryMiB": 448.3,
+      "comparisonFrameChoices": {
+        "refused": {
+          "hostRefusal": {
+            "httpStatus": 422,
+            "code": "quantity-verification-failed"
+          },
+          "rightChoice": "0",
+          "enabled": true,
+          "preserved": true
+        },
+        "siblingAdmitted": true,
+        "external": {
+          "documentId": "1iep-cation-pi-evaluated-empty",
+          "structureIndex": 0,
+          "verified": true,
+          "leftChoice": "0",
+          "label": "0"
+        },
+        "returned": {
+          "documentId": "1iep-cation-pi-evaluated-empty",
+          "leftChoice": "0",
+          "verified": true,
+          "otherPaneUnchanged": true
+        },
+        "expected": {
+          "external": "1iep-cation-pi-evaluated-empty",
+          "prepared": "ionic-native-frame-0"
+        }
+      }
+    },
+    "chromium-fixed": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "a5a3f351a135d69c44809cba493768c0beb00cd165599ab4086952ffd620d9c1",
+      "checksPassed": 25,
+      "exitCode": 0,
+      "elapsedSeconds": 24.549,
+      "peakMemoryMiB": 447.4,
+      "comparisonFrameChoices": {
+        "refused": {
+          "hostRefusal": {
+            "httpStatus": 422,
+            "code": "quantity-verification-failed"
+          },
+          "rightChoice": "1",
+          "enabled": true,
+          "preserved": true
+        },
+        "siblingAdmitted": true,
+        "external": {
+          "documentId": "1iep-cation-pi-evaluated-empty",
+          "structureIndex": 0,
+          "verified": true,
+          "leftChoice": "",
+          "label": "Opened diagram"
+        },
+        "returned": {
+          "documentId": "ionic-native-frame-0",
+          "leftChoice": "0",
+          "verified": true,
+          "otherPaneUnchanged": true
+        },
+        "expected": {
+          "external": "1iep-cation-pi-evaluated-empty",
+          "prepared": "ionic-native-frame-0"
+        }
+      },
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "exportedReferencesSha256": "337811aacf2ffc6085b2d65c3bb5ffece4a352135044b9d24c21f87fca239eec",
+      "nativePagesVerified": 5
+    },
+    "qt-fixed": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "4311d8f09d92fb6ef7c90a4e6d0540443d86ee95fc48409a466b6239c0191199",
+      "checksPassed": 31,
+      "exitCode": 0,
+      "elapsedSeconds": 25.364,
+      "peakMemoryMiB": 519.1,
+      "comparisonFrameChoices": {
+        "refused": {
+          "hostRefusal": {
+            "httpStatus": 422,
+            "code": "quantity-verification-failed"
+          },
+          "rightChoice": "1",
+          "enabled": true,
+          "preserved": true
+        },
+        "siblingAdmitted": true,
+        "external": {
+          "documentId": "1iep-cation-pi-evaluated-empty",
+          "structureIndex": 0,
+          "verified": true,
+          "leftChoice": "",
+          "label": "Opened diagram"
+        },
+        "returned": {
+          "documentId": "ionic-native-frame-0",
+          "leftChoice": "0",
+          "verified": true,
+          "otherPaneUnchanged": true
+        },
+        "expected": {
+          "external": "1iep-cation-pi-evaluated-empty",
+          "prepared": "ionic-native-frame-0"
+        }
+      },
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "exportedReferencesSha256": "7092fa554a34ad760992125ac847d6f0227f1159a9ec7b8dd2b95430c3f16c03",
+      "nativePagesVerified": 5
+    },
+    "chromium-standalone": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "48dee1efee7c22fc69a51efe3b3af9b70fc658326cca2ab540caf5b51f7b1ba0",
+      "checksPassed": 11,
+      "exitCode": 0,
+      "elapsedSeconds": 3.372,
+      "peakMemoryMiB": 262.7
+    },
+    "qt-standalone": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "6437a099f1eaabd579d378455d38fa6eae22f69efa78258a432bc9a3c1062c53",
+      "checksPassed": 17,
+      "exitCode": 0,
+      "elapsedSeconds": 10.134,
+      "peakMemoryMiB": 359.8
+    }
+  },
+  "scope": "Native prepared-frame selection and verified 1IEP file opening in the current temporal gallery. Both hosts also run the standalone comparison. Independent I5.1 review remains open."
+}

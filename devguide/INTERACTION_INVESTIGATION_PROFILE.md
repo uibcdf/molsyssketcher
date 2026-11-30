@@ -19,6 +19,19 @@ frame on refusal. Successful navigation retains the outgoing historical
 snapshot. `replacePage` continues to navigate native query windows within one
 frame.
 
+The gallery's structure selectors represent the accepted prepared frames.
+If native verification refuses a frame, the selector keeps the prior
+choice and leaves both panes and their comparison intact. A file accepted
+through **Open diagram** is labeled **Opened diagram**, even when its native
+structure index matches a prepared frame. Choosing a prepared frame from
+that state opens it as its own analysis. Later changes within the prepared
+analysis use ordinary sibling-frame navigation and preserve its history.
+
+Chromium and Sabueso Qt verify refusal and recovery with the pinned Python
+verifier. They also open the charge-defined 1IEP structure 0 from a file and
+return to the prepared temporal structure 0 while the right pane stays
+unchanged. [Frame choice receiving](evidence/investigation_frame_choice_20261130.json)
+
 The source-development fixture invokes the public MolSysMT ionic method. It
 receives two native observations in frame 0, evaluated-empty frame 1 and
 unevaluated frame 2. The source-summary panels retain exact source atoms

@@ -36,6 +36,12 @@ hosts keep the drawing, selected atom, native distance and four boundaries.
 Both then admit the unchanged 1IEP page and clear the 1BRS detail.
 [Verified gallery refusal](REAL_INTERFACE_PROFILE.md#keeping-the-accepted-page-after-verification-refusal)
 
+The temporal comparison selectors keep the accepted frame after host
+refusal. An opened 1IEP file has its own choice label. Chromium and Qt
+return from it to the prepared frame with the same numeric structure index
+and preserve the peer pane.
+[Frame choice receiving](evidence/investigation_frame_choice_20261130.json)
+
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
 prepared 1BRS Card/Deck link alongside the original BTS asset. Development
