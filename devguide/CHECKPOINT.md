@@ -99,6 +99,11 @@ the browser. Chromium retains the five exact direct native announcements
 in a separate AT-SPI run.
 [Inspection subscriber failure](TESTS_AND_VALIDATION.md#inspection-subscriber-failure)
 
+The historical 1BRS drawing and its accessible name now include the
+original query count. Chromium and Qt verify the canvas, inspector and
+complete figure at 2/2/16, 1/2/16, 0/2/16 and filtered snapshot reopen.
+[Live and figure counts](INTERACTION_INSPECTION_PROFILE.md#original-query-count-in-the-drawing)
+
 The relocated RDKit worker now refuses duplicate JSON fields, unsupported
 encodings and incomplete Unicode in references before preparing a result.
 Both development hosts receive the typed refusal and then recover the valid

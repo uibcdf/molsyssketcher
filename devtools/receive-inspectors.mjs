@@ -529,6 +529,89 @@ async function receive({ page, check, receipt }, send) {
       );
     }),
   );
+  const historicalWindow = await page.evaluate(async () => {
+    const { interaction } = openFragments;
+    const before = JSON.stringify(interaction.state.accepted.document.page);
+    const first =
+      interaction.state.accepted.scene.observations[0].occurrenceIndex;
+    const setFilter = (occurrenceIndices) =>
+      interaction.setFilter(
+        { occurrenceIndices },
+        interaction.state.accepted.scene.generation,
+      );
+    const observations = [];
+    function inspect(expected) {
+      const canvas = document.querySelector(
+        'svg[data-molsyssketcher-view="interactions"]',
+      );
+      const count = `${expected} visible of 2 retained observations · 16 in the original query.`;
+      const caption = [...canvas.querySelectorAll("text")].find((node) =>
+        node.textContent.includes(count),
+      );
+      const ink = caption?.getBoundingClientRect();
+      const viewport = canvas.getBoundingClientRect();
+      const svg = new DOMParser().parseFromString(
+        interaction.exportFigureSvg(),
+        "image/svg+xml",
+      );
+      const metadata = JSON.parse(svg.querySelector("metadata").textContent);
+      observations.push({
+        expected,
+        visibleCanvas:
+          !!ink &&
+          ink.width > 0 &&
+          ink.height > 0 &&
+          ink.left >= viewport.left &&
+          ink.right <= viewport.right &&
+          ink.top >= viewport.top &&
+          ink.bottom <= viewport.bottom,
+        accessibleCanvas: canvas
+          .querySelector("title")
+          .textContent.includes("16 in the original query"),
+        inspector:
+          document.querySelector("#interaction-inspector fieldset > p")
+            .textContent === count,
+        completeFigure: svg
+          .querySelector('[data-layer="figure-legend"]')
+          .textContent.includes(
+            `${expected} shown of 2 retained · 16 in native query`,
+          ),
+        exactPage:
+          JSON.stringify(interaction.state.accepted.document.page) === before &&
+          metadata.inspection.pagination.total === 16 &&
+          metadata.inspection.display.visibleCount === expected &&
+          metadata.inspection.display.retainedCount === 2,
+      });
+    }
+    inspect(2);
+    setFilter([first]);
+    await Promise.resolve();
+    inspect(1);
+    setFilter([]);
+    await Promise.resolve();
+    inspect(0);
+    const saved = JSON.parse(JSON.stringify(interaction.exportSnapshot()));
+    setFilter(null);
+    if ((await interaction.replace(saved)).status !== "accepted")
+      throw Error("Expected the saved filtered 1BRS window to reopen");
+    await Promise.resolve();
+    inspect(0);
+    setFilter(null);
+    await Promise.resolve();
+    return observations;
+  });
+  receipt.historicalWindow = historicalWindow;
+  receipt.historicalWindowName = (
+    await ax('svg[data-molsyssketcher-view="interactions"]')
+  ).name.value;
+  check(
+    "historical_canvas_inspector_and_figure_keep_all_three_counts_after_filter_and_reopen",
+    receipt.historicalWindowName.includes("2 displayed / 2 retained") &&
+      receipt.historicalWindowName.includes("16 in the original query") &&
+      historicalWindow.every(({ expected: _expected, ...checks }) =>
+        Object.values(checks).every(Boolean),
+      ),
+  );
   await chooseGroup(interaction, "Parent summaries");
   check(
     "native_interface_summary_exactly_describes_its_own_parent",

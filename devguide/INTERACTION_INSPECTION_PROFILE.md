@@ -145,6 +145,25 @@ node devtools/receive-interaction-reading.mjs qt "$reading_work/site" "$reading_
 [Evidence](evidence/interaction_reading_20261125.json) ·
 [Forgejo #27](https://git.uibcdf.org/MolI/molsyssketcher/issues/27)
 
+### Original query count in the drawing
+
+Partial native windows and explicit display filters show three counts on
+the drawing itself. The label gives the visible observations, the retained
+window and the original query total. Partial windows also carry the
+original total in the SVG's accessible name. The HTML inspector uses the
+same count formatter, and the complete figure retains the counts in its
+printed legend and inspection metadata.
+
+Chromium and Sabueso Qt receive the historical 1BRS window with `2/2/16`,
+filter it to `1/2/16` and `0/2/16`, and reopen the serialized `0/2/16`
+snapshot. The canvas caption stays inside the SVG viewport and the
+accessible name identifies the original total. The inspector and figure
+match the chosen subset at all four points. The original native page
+remains byte-identical as serialized JSON. Independent scientific and
+physical-display acceptance retain their own evidence.
+[Executed receipt](evidence/interaction_window_scope_20261130.json) ·
+[1BRS review #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52)
+
 ### Pointer picks in transformed viewports
 
 The Interaction View uses the full orientation-preserving 2D viewport matrix

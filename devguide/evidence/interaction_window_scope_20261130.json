@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "baseRevision": "765063f86caf165919a913d9f0723139c0e23ab2",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/52",
+  "sourceSha256": {
+    "src/inspectors.ts": "3e701b84324a3e646cae067c5f9d99da2f6cdfec738ade65e8cce470a9cf35c6",
+    "src/interaction-page.ts": "871e5c32d28ff776debe2e4211186cd367dfa951e6fd278a359c52c746cf6b01",
+    "src/interaction-scene.ts": "2c6f5269b1d53e7f6b1d60b0414f4200e08202de8fa517398a649b0ad4d9ab4f",
+    "src/interaction-svg.ts": "4c7cd897785a2ba53dc4d38332f4df6fe1238608c2fc7e8e61bf03f1d3850232",
+    "devtools/receive-inspectors.mjs": "5df217062f4b7589b17aa2df04d17d050c49a507cada30389a78c83fe3735b14"
+  },
+  "baselineManifestSha256": "71d71845cc652f04142927ce76a230ee3b2dacc18d501405afcdb47ed567bd35",
+  "fixedManifestSha256": "d51fdd741edb91256c866857cbec1fa2d427ab4fc20e7e8ce22bafa270f269b1",
+  "hostInputSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "changedStagedPaths": [
+    "assets/share/molsyssketcher/asset-manifest.json",
+    "assets/share/molsyssketcher/dist/inspectors.js",
+    "assets/share/molsyssketcher/dist/interaction-page.d.ts",
+    "assets/share/molsyssketcher/dist/interaction-page.js",
+    "assets/share/molsyssketcher/dist/interaction-scene.js",
+    "assets/share/molsyssketcher/dist/interaction-svg.js"
+  ],
+  "builtModuleChecksPassed": 37,
+  "additionalChromiumChecksPassed": [
+    "Whole-observation filter preserves retained science and refuses stale or conflicting updates.",
+    "Gallery Save/Open and figure-context download preserve the exact displayed subset.",
+    "Forward and backward navigation keep native page rows distinct from display filters."
+  ],
+  "originalQueryCount": 16,
+  "retainedCount": 2,
+  "runs": [
+    {
+      "phase": "baseline",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "failed",
+      "checksReached": 25,
+      "receiptSha256": "81c29a989babe5f7b11278cccd9c81ffacae366bfd905fba84015233f29a4d7c",
+      "historicalWindow": [
+        {
+          "stage": "unfiltered",
+          "expected": 2,
+          "visibleCanvas": false,
+          "accessibleCanvas": false,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "single observation",
+          "expected": 1,
+          "visibleCanvas": false,
+          "accessibleCanvas": false,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "empty filter",
+          "expected": 0,
+          "visibleCanvas": false,
+          "accessibleCanvas": false,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "reopened empty filter",
+          "expected": 0,
+          "visibleCanvas": false,
+          "accessibleCanvas": false,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        }
+      ],
+      "historicalWindowName": "interface-centered: 2 displayed / 2 retained native observations.",
+      "expectedFailure": "historical_canvas_inspector_and_figure_keep_all_three_counts_after_filter_and_reopen"
+    },
+    {
+      "phase": "fixed",
+      "host": "chromium",
+      "runtime": "158.0.8127.36",
+      "state": "passed",
+      "checksReached": 37,
+      "receiptSha256": "14e88f6335a516e8e78bf99efd06717f113bb5d4650ce2cf855661b26504eced",
+      "historicalWindow": [
+        {
+          "stage": "unfiltered",
+          "expected": 2,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "single observation",
+          "expected": 1,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "empty filter",
+          "expected": 0,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "reopened empty filter",
+          "expected": 0,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        }
+      ],
+      "historicalWindowName": "interface-centered: 2 displayed / 2 retained native observations. 16 in the original query."
+    },
+    {
+      "phase": "fixed",
+      "host": "qt",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "state": "passed",
+      "checksReached": 42,
+      "receiptSha256": "7adc64002adfd7ccb6f07f2c5db6a9d74ccc47aaa6d53fc0c384dc11e136c3cd",
+      "historicalWindow": [
+        {
+          "stage": "unfiltered",
+          "expected": 2,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "single observation",
+          "expected": 1,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "empty filter",
+          "expected": 0,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        },
+        {
+          "stage": "reopened empty filter",
+          "expected": 0,
+          "visibleCanvas": true,
+          "accessibleCanvas": true,
+          "inspector": true,
+          "completeFigure": true,
+          "exactPage": true
+        }
+      ],
+      "historicalWindowName": "interface-centered: 2 displayed / 2 retained native observations. 16 in the original query.",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662"
+    }
+  ],
+  "acceptancePending": [
+    "Independent scientific review of the historical preparation and two-sided reading.",
+    "Independent connected-display review."
+  ]
+}

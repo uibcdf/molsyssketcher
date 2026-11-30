@@ -1,7 +1,10 @@
 import { SketcherError } from "./diagnostics.js";
 import { prepareInteractionDiagram } from "./interaction-diagram.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
-import { getInteractionPageStatus } from "./interaction-page.js";
+import {
+  describeInteractionWindowCounts,
+  getInteractionPageStatus,
+} from "./interaction-page.js";
 import {
   buildInteractionTopology,
   inspectInteractionTopology,
@@ -695,10 +698,10 @@ export function buildInteractionSceneWithRouting(
       12,
     ),
   ];
-  if (filter.occurrenceIndices !== null)
+  if (topology.partial || filter.occurrenceIndices !== null)
     header.push(
       text(
-        `Visual filter: showing ${observations.length} of ${topology.observations.length} retained observations.`,
+        `${filter.occurrenceIndices === null ? "" : "Visual filter: "}${describeInteractionWindowCounts(document.page, observations.length)}`,
         parentBounds.x,
         contentTop - 96,
         12,

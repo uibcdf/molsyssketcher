@@ -270,6 +270,8 @@ export function renderInteractionDiagramSvg(
   root.style.touchAction = "none";
   const title = create("title", { id: `${prefix}-title` });
   title.textContent = `${scene.document.composition.mode}: ${scene.observations.length} displayed / ${scene.topology.observations.length} retained native observations.`;
+  if (scene.topology.partial)
+    title.textContent += ` ${scene.document.page.native.page.total_count} in the original query.`;
   const description = create("desc", { id: `${prefix}-description` });
   description.textContent = `Read-only schematic interaction diagram. Drag to pan; wheel zooms at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter or Space selects; Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Native measurement columns retain their units. Method: ${scene.document.page.native.page.method}.`;
   if (scene.routeQuality.status !== "clear")

@@ -4,7 +4,10 @@ import {
   describeInteractionAtomSource,
   describeInteractionTarget,
 } from "./interaction-inspection.js";
-import { getInteractionPageStatus } from "./interaction-page.js";
+import {
+  describeInteractionWindowCounts,
+  getInteractionPageStatus,
+} from "./interaction-page.js";
 import type { InteractionSvgView } from "./interaction-view.js";
 import type { ScenePick } from "./scene.js";
 import type { MolecularSvgView } from "./view.js";
@@ -404,7 +407,10 @@ export function createInteractionInspector(
           selection: null,
         };
       const { scene } = accepted;
-      const counts = `${scene.observations.length} visible of ${scene.topology.observations.length} retained observations · ${scene.document.page.native.page.total_count} in the original query.`;
+      const counts = describeInteractionWindowCounts(
+        scene.document.page,
+        scene.observations.length,
+      );
       const scope = {
         unevaluated: "This frame was not evaluated.",
         "evaluated-empty": "This frame was evaluated without observations.",

@@ -115,6 +115,15 @@ export function getInteractionPageStatus(page: InteractionPage) {
   return "observations" as const;
 }
 
+/** Distinguish the visible subset, retained window and full native query. */
+export function describeInteractionWindowCounts(
+  { native }: InteractionPage,
+  visibleCount: number,
+): string {
+  const page = native.page;
+  return `${visibleCount} visible of ${page.occurrence_indices.length} retained observations · ${page.total_count} in the original query.`;
+}
+
 /** Describe the admitted Baker–Hubbard criterion using its declared field units. */
 export function describeBakerHubbardCriteria(
   page: InteractionPage,
