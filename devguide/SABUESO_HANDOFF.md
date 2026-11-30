@@ -274,6 +274,18 @@ current 2D selection. The separate 1TCD dock survives linked-pane closure.
 Fallback keeps the original BTS Card readable from its verified ZIP.
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149#issuecomment-11849)
 
+The 2026-11-30 installed receiving recovered the original Deck and binding
+from the #21 review bundle and the pinned generic Conda resources from the
+separate bidirectional delivery. Rebuilding with the recorded MolSysMT and
+MolSysViewer revisions preserved the diagram, prepared source and exact atom
+binding of the earlier review. The viewer's add-on discovery and lifecycle
+summary differed. Both the older review's linked payload and the rebuilt
+payload differ from the bidirectional digest. The installed wheel reported
+the incompatible linked preview and received the ordinary 1BRS Card and
+verified BTS drawing.
+[Installed control and input identities](evidence/installed_bts_lifetime_20261130.json) ·
+[Original bidirectional evidence](evidence/reverse_link_20261125.json)
+
 The executed provider input remains the private archive
 `9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222`
 at MolSysSketcher commit `81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f`.

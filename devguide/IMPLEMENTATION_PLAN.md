@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-11-29. The versioned Conda recipe builds the private archive
+Updated: 2026-11-30. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
 publication are deferred under D33. The full Ixtlilton candidate-validation
@@ -268,7 +268,7 @@ longer completes P4.4.
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium delivers exact native AT-SPI announcements and Orca speech. Ubuntu Qt 6.10.2 receives exact spoken selection via the public inspector callback and a QWebChannel test endpoint. Supported Qt host integration and independent researcher review remain open. [Accessibility evidence](TESTS_AND_VALIDATION.md#host-announcement-callback) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
-| P5.2 | partial | Retained and cold controls measure dense replacement cost in both hosts. The matched 1BRS layouts receive 768 isolated view cycles. The workspace application receives 192 file open, refusal and undo cycles with exact snapshot restoration. Renderer and whole-unit memory measurements are retained for both hosts. Installed explorer lifetime, accepted budgets and physical-display measurements remain open. [Workspace lifetime](TESTS_AND_VALIDATION.md#repeated-workspace-file-open-and-undo) · [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| P5.2 | partial | The matched 1BRS layouts receive 768 isolated view cycles. The workspace application receives 192 file open, refusal and undo cycles. Noneditable Sabueso receives 48 BTS Card/Deck cycles and exact saved-file reopen. The installed linked 1BRS lifetime, accepted budgets and physical-display measurements remain open. [Workspace lifetime](TESTS_AND_VALIDATION.md#repeated-workspace-file-open-and-undo) · [Installed BTS lifetime](TESTS_AND_VALIDATION.md#installed-bts-carddeck-lifetime) · [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. A separate temporary-recipe archive supports the bounded Card/Deck receiving. Broader installed host and exact public-candidate qualification remain pending. |
 | P5.4 | todo | Applicable CI, governance and delivery route and exact-candidate checks. The internal tag records a development checkpoint. Full Ixtlilton validation and package checks are postponed indefinitely. Publication remains deferred. [Resumption conditions](RESUMING.md#deferred-candidate-validation) |
 

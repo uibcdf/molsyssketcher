@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "6eecb65e7080fd125f65bc2810fcf786afcaade5",
+  "scope": "Actual Qt explorer from a verified noneditable private Sabueso wheel. Exact original Deck and BTS asset receiving. Negative control for the reconstructed 1BRS linked manifest.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/21"
+  ],
+  "installedEnvironment": {
+    "sabuesoWheel": "sabueso-0.16.0+55.g7be8e899.dirty-py3-none-any.whl",
+    "wheelSha256": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+    "sabuesoBaseCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "importedFromNoneditableWheelOutsideCheckout": true,
+    "systemDependencies": "Inherits the existing MolI_dev@3.14 site packages",
+    "python": "3.14.10",
+    "qtWebEngine": "6.11.2",
+    "display": "Private Xvfb, 1280 × 900",
+    "node": "24.22.1",
+    "ownerRunnerSha256": "907de00869ed2d8ec5a36fedc9c9ac922f17d719304c2948b2bd45aca41c6368",
+    "ownerFallbackSelectorSha256": "38e36231028a8dc879cc08dc8413763f433c5dc0d7b5e79687f0c3465ca137f2"
+  },
+  "inputs": {
+    "reviewBundle": "https://git.uibcdf.org/attachments/2b323cf0-6f60-42e7-a946-508d22d83848",
+    "reviewBundleSha256": "9b41c2b049a8fc19cf007db8ac6e4ba41a3e5b55309d0a4a19daef75d356eb92",
+    "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "btsHandoffZipSha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "btsServedModuleSha256": "29612b5ec333222ccb57d46cfcfa414feea26578c3eb3d979f8964cdfebf8f4f",
+    "bidirectionalDelivery": "https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997",
+    "bidirectionalCondaArchiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "originalNativeSourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "requiredNativeFixtureSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "olderReviewNativeFixtureSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42",
+    "rebuiltNativeFixtureSha256": "892a1155f1549973f619af6323f78f029f561121b31e4d69fbca046a3c391765",
+    "rebuiltManifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+    "requiredManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "rebuiltComparedWithOlderReview": {
+      "identicalDiagramSourceRuntimeAndBinding": true,
+      "differingViewerMessage": "set_addon_runtime_summary"
+    },
+    "rebuiltFrom": {
+      "molSysSketcher": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+      "molSysMT": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "molSysViewer": "2a58c31d1eb6a190401d6b77f86d6e738992526e"
+    }
+  },
+  "fallbackSmoke": {
+    "checks": {
+      "no_link_at_deck_root": true,
+      "linked_handoff_failure_reported": true,
+      "bts_uses_original_zip_module": true,
+      "invalid_link_leaves_original_card_readable": true,
+      "actual_native_capture": true,
+      "input_unchanged": true,
+      "no_script_errors": true
+    },
+    "sha256": "c4c8129a42d143e306c5d2bdea1b7d15e3c8f738e859d5f089a3c62ad0fb405b"
+  },
+  "measuredCycles": 48,
+  "runs": [
+    {
+      "session": "a",
+      "exitCode": 0,
+      "checks": {
+        "no_link_at_deck_root": true,
+        "linked_handoff_failure_reported": true,
+        "bts_uses_original_zip_module": true,
+        "invalid_link_leaves_original_card_readable": true,
+        "installed_bts_drawing_retires_after_every_exact_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "receiptSha256": "8fdbcd06f5b4ec5f73d3e142b592b50aecb28508ade2f226f09a553399978e21",
+      "lifetimeDataSha256": "ff3f66cbfc830f9b60d8d1c8f39640edb6ef6ab0b4630428c49404a5c2c77737",
+      "diagnosticReceiverSha256": "1a9aebc39cb3b771be5d3ab07ae825e02975563cdafb2a08af7c2effb94593dc",
+      "measuredCycles": 24,
+      "warmupCycles": 2,
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "wholeRunUnitPeakMemoryMiB": 389.2,
+      "cycleSamplePositions": [
+        0,
+        6,
+        12,
+        18,
+        24
+      ],
+      "afterCollection": {
+        "documents": 1,
+        "listeners": 582,
+        "domNodes": [
+          327,
+          327,
+          327,
+          327,
+          330
+        ],
+        "heapBytes": [
+          3519508,
+          3673580,
+          3764664,
+          3806304,
+          3828740
+        ],
+        "unitAnonymousBytes": [
+          339382272,
+          343638016,
+          346140672,
+          347136000,
+          349794304
+        ],
+        "unitPeakMemoryBytesDuringCycles": 408178688,
+        "unitPeakTasksDuringCycles": 60
+      },
+      "timingMs": {
+        "openToReadyMs": {
+          "median": 218.726,
+          "samples": [
+            257.21,
+            220.549,
+            179.744,
+            193.369,
+            243.954,
+            185.538,
+            72.473,
+            257.906,
+            222.248,
+            102.455,
+            270.928,
+            183.478,
+            189.3,
+            216.903,
+            151.212,
+            198.424,
+            151.91,
+            261.993,
+            226.091,
+            220.791,
+            263.638,
+            220.845,
+            221.735,
+            154.112
+          ]
+        },
+        "sourceRoundTripMs": {
+          "median": 392.607,
+          "samples": [
+            363.465,
+            464.239,
+            312.119,
+            435.378,
+            375.087,
+            388.424,
+            413.447,
+            275.89,
+            423.754,
+            396.935,
+            368.42,
+            455.276,
+            428.602,
+            449.396,
+            376.785,
+            425.065,
+            393.935,
+            422.774,
+            365.005,
+            391.278,
+            373.691,
+            343.634,
+            416.365,
+            388.818
+          ]
+        },
+        "deckReturnMs": {
+          "median": 94.431,
+          "samples": [
+            62.327,
+            154.498,
+            183.934,
+            67.94,
+            187.796,
+            161.392,
+            58.053,
+            101.693,
+            56.349,
+            95.699,
+            196.226,
+            66.117,
+            64.647,
+            164.793,
+            101.176,
+            154.379,
+            61.224,
+            51.986,
+            157.285,
+            58.429,
+            92.527,
+            93.164,
+            194.668,
+            54.879
+          ]
+        }
+      }
+    },
+    {
+      "session": "b",
+      "exitCode": 0,
+      "checks": {
+        "no_link_at_deck_root": true,
+        "linked_handoff_failure_reported": true,
+        "bts_uses_original_zip_module": true,
+        "invalid_link_leaves_original_card_readable": true,
+        "installed_save_and_file_reopen_bind_original_bts_with_fresh_svg": true,
+        "installed_bts_drawing_retires_after_every_exact_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "receiptSha256": "5544cffdd1a39fb6447aa85e6a39fe5182fb63939c616fe4644e29a682e0a270",
+      "lifetimeDataSha256": "2ad3b3a7e9f1db16d3d01d254b26f3510e898ee6fac677497b6834336ab28001",
+      "diagnosticReceiverSha256": "1a8a03de7fd440d8d413d8f0ff3ba09aa34c24d424d71297d302fea9daebecaf",
+      "measuredCycles": 24,
+      "warmupCycles": 2,
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "3221225472",
+        "memoryMax": "4294967296",
+        "pidsMax": "128"
+      },
+      "wholeRunUnitPeakMemoryMiB": 747.2,
+      "cycleSamplePositions": [
+        0,
+        6,
+        12,
+        18,
+        24
+      ],
+      "afterCollection": {
+        "documents": 1,
+        "listeners": 582,
+        "domNodes": [
+          330,
+          327,
+          327,
+          327,
+          327
+        ],
+        "heapBytes": [
+          3524240,
+          3678652,
+          3769488,
+          3807820,
+          3833796
+        ],
+        "unitAnonymousBytes": [
+          343703552,
+          345583616,
+          348688384,
+          349675520,
+          351768576
+        ],
+        "unitPeakMemoryBytesDuringCycles": 410693632,
+        "unitPeakTasksDuringCycles": 63
+      },
+      "timingMs": {
+        "openToReadyMs": {
+          "median": 207.383,
+          "samples": [
+            220.327,
+            232.418,
+            129.121,
+            232.426,
+            195.137,
+            265.225,
+            224.054,
+            196.946,
+            206.986,
+            207.781,
+            188.424,
+            195.213,
+            235.499,
+            264.643,
+            182.097,
+            156.098,
+            240.697,
+            153.675,
+            223.474,
+            136.575,
+            178.323,
+            280.944,
+            91.295,
+            287.624
+          ]
+        },
+        "sourceRoundTripMs": {
+          "median": 408.469,
+          "samples": [
+            479.43,
+            445.564,
+            414.46,
+            376.581,
+            323.002,
+            380.95,
+            371.457,
+            373.237,
+            347.681,
+            444.505,
+            402.477,
+            425.935,
+            448.446,
+            440.734,
+            396.878,
+            436.398,
+            386.934,
+            440.079,
+            381.172,
+            383.313,
+            389.619,
+            425.093,
+            463.554,
+            436.63
+          ]
+        },
+        "deckReturnMs": {
+          "median": 92.964,
+          "samples": [
+            161.373,
+            60.94,
+            196.11,
+            90.993,
+            135.443,
+            64.932,
+            163.019,
+            119.975,
+            94.934,
+            104.968,
+            192.596,
+            102.849,
+            65.967,
+            109.573,
+            163.687,
+            60.606,
+            78.776,
+            56.351,
+            58.434,
+            130.775,
+            53.53,
+            71.64,
+            61.833,
+            61.629
+          ]
+        }
+      }
+    }
+  ],
+  "saveAndReopen": {
+    "session": "b",
+    "outsideMeasuredCycles": true,
+    "fileSha256": "6567b2013809489dcfb50e6992fbe442ed40d2f1da026d73c82a19797d8a9b2f",
+    "fileBytes": 855324,
+    "exactCardDeckOccurrenceAndSourceAssertion": true,
+    "freshSvg": true
+  },
+  "remaining": [
+    "Positive receiving for the pinned installed 1BRS linked profile.",
+    "Accepted workload budgets and connected-display measurements."
+  ]
+}

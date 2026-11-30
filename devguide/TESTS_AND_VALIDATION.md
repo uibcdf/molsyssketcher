@@ -1074,6 +1074,40 @@ the individual navigation timings and viewport in its receipt.
 [Executed receipt](evidence/workspace_history_and_initial_open_20261129.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+### Installed BTS Card/Deck lifetime
+
+Two fresh Qt explorer processes imported a verified noneditable Sabueso
+wheel outside the checkout. Both used the original #21 Deck and the
+original BTS handoff ZIP. Each run completed two warm-ups and 24 measured
+cycles. The receiver opened the exact BTS occurrence, verified the served
+module digest, selected an atom using the keyboard, opened the retained
+source and went Back. It checked the retained SVG, selection and camera.
+Returning to the Deck removed the SVG in every cycle.
+
+| Measurement | First session | Second session |
+| --- | ---: | ---: |
+| Deck click to BTS SVG ready, median | 219 ms | 207 ms |
+| Source and Back, median | 393 ms | 409 ms |
+| Return to Deck, median | 94 ms | 93 ms |
+| Whole-unit anonymous memory change across 24 cycles | +9.93 MiB | +7.69 MiB |
+| Whole-unit anonymous memory change across the last 12 cycles | +3.48 MiB | +2.94 MiB |
+| Whole-unit peak during the measured cycles | 389.27 MiB | 391.67 MiB |
+
+At all ten post-collection checkpoints, the renderer retained one
+document and 582 event listeners. DOM counts ranged from 327 to 330.
+After the second measured sequence, the actual Save workspace and
+Open reading controls restored the exact Card, Deck occurrence and source
+assertion in a fresh SVG. The second unit's complete peak including Save
+and reopen was 747.2 MiB.
+
+The reconstructed 1BRS linked fixture has a different manifest from the
+wheel's admitted digest. The application's refusal preserves the ordinary
+1BRS Card and the independent BTS drawing. The installed 1BRS preview
+lifetime, supported workload budgets and connected-display measurements
+remain open.
+[Executed receipt](evidence/installed_bts_lifetime_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact
