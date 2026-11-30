@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "788003cf9b80042701d8db76bc58da2192fccef1",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "previousInstalledLinuxReceiving": "installed_linux_hosts_20261130.json",
+  "firefoxESR": {
+    "release": "153.8.0esr",
+    "buildId": "20261117185949",
+    "download": "https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/linux-x86_64/en-US/firefox-153.8.0esr.tar.xz",
+    "releaseSha256": "a252c83e79b5520d452c6d49917c4ab3482ba9f35f856477b6c545efc5c493ac",
+    "checksumManifestSha256": "7dc641adc335214e16394e806d79f8284e9b2ada25216b5a2ab6dcdae5a097bd",
+    "signingSubkeyFingerprint": "827E658608679618CD349F93678E455D76767AA3",
+    "primaryKeyFingerprint": "14F26682D0916CDD81E37B6D61B7B526D98F0353",
+    "firefoxBinarySha256": "67c64bc7b03da8869d95aab6d8c651bcca882676f253374f5e12d34b6b392b89"
+  },
+  "archiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+  "verifiedResourceCount": 59,
+  "manifests": {
+    "bts": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+    "linked": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772"
+  },
+  "localLimits": {
+    "allowedCpu": "2",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128
+  },
+  "receiving": {
+    "historicalSelectorRevision": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "historicalSelectorsSha256": {
+      "receive-molecular-example-browser.mjs": "f97f1c716c3db01e8b9334ce277c33916e8f0effd42d874a93496e63e8011e71",
+      "receive-molecular-atom-layer.mjs": "d8838fd1d3fbb1555ac5c25baa5f4f1e41acf54af4dc4d06fd644db3248c947d",
+      "check-linked-example.mjs": "e88e6b9d0de7f717b305a1c3608eb42fb9561ad69683808838b0d7a8116582d5",
+      "receive-linked-browser.mjs": "e61255b3fe9d3f620eb97eb5610f2918157d32bc35c384369e29ef86ff75a955"
+    },
+    "btsBiDiAdapterSha256": "ea7beac52813f4933625dabffdc4429810f8de6b4075c523ab035f96f6755b60",
+    "linkedBiDiAdapterSha256": "dc674b15a17834d3c4d538454376c1ce74b8b9947a99bdb5b8845b0857880948",
+    "affinityHelperSha256": "eb47cd91bca964b8c7f984e24a984b61b5ea34428da8928cf76927e89fa55da4",
+    "directStartup": "Verified loopback URL at launch and native WebDriver BiDi in a fresh profile.",
+    "siteIsolationProcessObserved": true
+  },
+  "headlessStartupCrash": {
+    "reason": "MOZ_CRASH(Failed to create IPC I/O Thread)",
+    "annotationSha256": "672a7e611bc2e808c9d3b505a33a153f7a7653c58d25c5d677db96e1b797626f"
+  },
+  "runs": [
+    {
+      "profile": "bts",
+      "setup": "Playwright loopback",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "rawReceiptSha256": "4fd01273838c71353d4639830d2600cc1b34e14947e25b16fabb5a98cccc67dd",
+      "logSha256": "b24d4f470732af13247df186825d8a32292a1a6d5e01267125d118c406a44e51",
+      "browser": "144.0.2",
+      "errors": [
+        "browser.newPage: Target page, context or browser has been closed"
+      ]
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR headless, blank startup",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "rawReceiptSha256": "b0f6e659fe4e8b77aa70ed901f65b33e3371961879c873c580fdf91aec1593ea",
+      "logSha256": "a9ef960977f811c84491bae71913f3f94dba287a3357abb479001ecc09f880a0",
+      "errors": [
+        "Error: session.new: closed: BiDi session closed"
+      ]
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR Xvfb, blank startup",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "rawReceiptSha256": "b0f6e659fe4e8b77aa70ed901f65b33e3371961879c873c580fdf91aec1593ea",
+      "logSha256": "dc80b2c4dccd018b8d61cc9f01342cbb5d5805bd5332e1a4ef2861de3dd920fa",
+      "errors": [
+        "Error: session.new: closed: BiDi session closed"
+      ],
+      "taskSampleSha256": "84d6ba5d0f3e1ebb511e89f63b0d47cd719e5d1bf1fa71bbcd3cd4a960a1d8e0",
+      "heaviestObservedSample": {
+        "used": 126,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 4,
+          "firefox-bin": 83,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "bwrap": 2,
+          "glycin-image-rs": 3,
+          "Socket Process": 6,
+          "WebExtensions": 15,
+          "RDD Process": 5,
+          "Web Content": 3
+        }
+      }
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR Xvfb, reduced auxiliary processes",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 1,
+      "rawReceiptSha256": "22afa2eafed786123b5755bbaa7b5466877322b48beec4a65623d468b3d83b19",
+      "logSha256": "dd45027e3f314a1f0b86c05c5070cd32ae21fc987fa84c60fb142c5d1b300332",
+      "browser": "153.8.0",
+      "errors": [
+        "Error: BiDi command timed out: browsingContext.navigate"
+      ],
+      "taskSampleSha256": "d06849ce7f4b52319970ab9bbee4071544268dbd97ef33f9dd9be6d734c516c7",
+      "heaviestObservedSample": {
+        "used": 128,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 8,
+          "firefox-bin": 81,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "bwrap": 2,
+          "glycin-image-rs": 3,
+          "Web Content": 25,
+          "Utility Process": 4
+        }
+      }
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR Xvfb, same-process loopback server",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 2,
+      "rawReceiptSha256": "9e2907c9478663fa18bc2463b91fa376e43f5ef4fd7b3df4b4d248d9781931cb",
+      "logSha256": "15a16c957ec5c123cc1bab40d188f5f43589a65ff58c684779c75d0d09db39a0",
+      "browser": "153.8.0",
+      "errors": [
+        "Error: browsingContext.navigate: unknown error: Error: Address rejected"
+      ],
+      "taskSampleSha256": "2790fa8cf6f79674a59712a4480ad9efce847964d0a430248c91a8aefb803051",
+      "heaviestObservedSample": {
+        "used": 128,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 4,
+          "firefox-bin": 83,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "bwrap": 2,
+          "glycin-image-rs": 3,
+          "Web Content": 27,
+          "Utility Process": 4
+        }
+      }
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR headless, same-process loopback server",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 1,
+      "rawReceiptSha256": "9e2907c9478663fa18bc2463b91fa376e43f5ef4fd7b3df4b4d248d9781931cb",
+      "logSha256": "229016708f1693cc333b3f118cded7e3a9419229e58b8a25185e9bbe0733e56f",
+      "browser": "153.8.0",
+      "errors": [
+        "Error: browsingContext.navigate: unknown error: Error: Address rejected"
+      ],
+      "taskSampleSha256": "931c7f50c327d9a0054a5644192b0627e79882deec7ade3664b662983ca7487e",
+      "heaviestObservedSample": {
+        "used": 128,
+        "counts": {
+          "bash": 1,
+          "MainThread": 4,
+          "firefox-bin": 78,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "Web Content": 22,
+          "Utility Process": 4,
+          "Isolated Web Co": 16
+        }
+      }
+    },
+    {
+      "profile": "bts",
+      "setup": "ESR headless, direct startup",
+      "state": "passed",
+      "checks": [
+        "retained_bts_counts",
+        "actual_pointer_selects_exact_atom",
+        "source_navigation_preserves_capture",
+        "back_preserves_drawing_selection_and_camera",
+        "view_disposed"
+      ],
+      "peakTasks": 118,
+      "taskLimitEvents": 0,
+      "rawReceiptSha256": "50bcfd4975dae1dd8b03756c90e2c9dd32c8eb1d8b0a3242d97c3f9333e5b290",
+      "logSha256": "cdf3b64bb1e103bfd50a5f9df5f12650646fa938fe681402a106f541df20f35d",
+      "browser": "153.8.0",
+      "taskSampleSha256": "752a917e6e946a1a91bbe4f89d0fbf71d2702a34fe177011e54625c3c3b5062d",
+      "heaviestObservedSample": {
+        "used": 118,
+        "counts": {
+          "bash": 1,
+          "MainThread": 4,
+          "firefox-bin": 81,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "Isolated Web Co": 25,
+          "Utility Process": 4
+        }
+      },
+      "viewport": {
+        "width": 1366,
+        "height": 682
+      },
+      "screenshotSha256": {
+        "bts.png": "4621c0884897c65abea5ee3b02fbe02a31c880f5df51e04e9bc79d8da2984db0"
+      }
+    },
+    {
+      "profile": "linked",
+      "setup": "ESR Xvfb, direct startup",
+      "state": "failed",
+      "checks": [],
+      "peakTasks": 128,
+      "taskLimitEvents": 2,
+      "rawReceiptSha256": "50c73bdab93b11786b37ec26825e33ffda83da5b1e9ad29e0073a434126a4b43",
+      "logSha256": "c4747879eb04aa771caaca9a2fa8d27805ee532202e13f9ba295cc28b46b2dd6",
+      "browser": "153.8.0",
+      "errors": [
+        "Error: script.evaluate: closed: BiDi session closed"
+      ],
+      "taskSampleSha256": "09910cb744fe8562fca1cf54286a5f9e4563d6d07e6054d6d87818d7cf82c9a6",
+      "heaviestObservedSample": {
+        "used": 128,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 4,
+          "firefox-bin": 86,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "bwrap": 2,
+          "glycin-image-rs": 3,
+          "Isolated Web Co": 24,
+          "Utility Process": 4
+        }
+      }
+    },
+    {
+      "profile": "linked",
+      "setup": "ESR headless with Xvfb, top-level pointer actions",
+      "state": "failed",
+      "checks": [
+        "live_native_model_with_nonidentity_axis",
+        "actual_pointer_selects_in_molstar_without_echo",
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+        "different_actual_structure_refuses_and_clears_owned_selection",
+        "replaced_live_model_refuses_the_retired_binding",
+        "missing_binding_preserves_the_2d_pick",
+        "partial_mapping_dispatches_no_viewer_subset",
+        "explicit_rebinding_selects_in_the_new_model"
+      ],
+      "peakTasks": 127,
+      "taskLimitEvents": 0,
+      "rawReceiptSha256": "22801a169ca568ba9e11807241332432ab16c87ce751484b230a22c11a7447fe",
+      "logSha256": "1392cf566bb33e39d2e9d5e6b5b905840e8a95b71d61d0c215487cf5b3836b3f",
+      "browser": "153.8.0",
+      "errors": [
+        "Error: Timed out waiting for () => linkedExample.reverseResult?.status === \"mapped\""
+      ],
+      "taskSampleSha256": "07706de0c8512d477581f961244ccf9a5041d7353b196c3bf0cc8ed9b95a7cbf",
+      "heaviestObservedSample": {
+        "used": 126,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 4,
+          "firefox-bin": 89,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "Isolated Web Co": 24,
+          "Utility Process": 4
+        }
+      }
+    },
+    {
+      "profile": "linked",
+      "setup": "ESR headless with Xvfb, child-frame pointer actions",
+      "state": "passed",
+      "checks": [
+        "live_native_model_with_nonidentity_axis",
+        "actual_pointer_selects_in_molstar_without_echo",
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+        "different_actual_structure_refuses_and_clears_owned_selection",
+        "replaced_live_model_refuses_the_retired_binding",
+        "missing_binding_preserves_the_2d_pick",
+        "partial_mapping_dispatches_no_viewer_subset",
+        "explicit_rebinding_selects_in_the_new_model",
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role",
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice",
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection",
+        "owner_frame_change_retires_reverse_choices_and_focus",
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection",
+        "both_views_disposed"
+      ],
+      "peakTasks": 121,
+      "taskLimitEvents": 0,
+      "rawReceiptSha256": "d3b94735db0ca5645124413f52a19fbbb8bf552410c1abd9126a9ff14747f068",
+      "logSha256": "1bed99fd037b36fe4ebdc9be055ee8d9be374a4f56ba519ae696c1c942aab0e2",
+      "browser": "153.8.0",
+      "taskSampleSha256": "cd9315a2d15f36ccd07d71f01bc59614de4cde87c8b6be0c32fdfa797b0cd2f4",
+      "heaviestObservedSample": {
+        "used": 121,
+        "counts": {
+          "bash": 1,
+          "Xvfb": 1,
+          "MainThread": 4,
+          "firefox-bin": 85,
+          "crashhelper": 2,
+          "forkserver": 1,
+          "Isolated Web Co": 23,
+          "Utility Process": 4
+        }
+      },
+      "viewport": {
+        "width": 1366,
+        "height": 682
+      },
+      "screenshotSha256": {
+        "initial.png": "be9998c26bbea19e8cf80184003ff2d607c3b583d171a9aca80ec1d0f5028737",
+        "linked.png": "cf246b2cd5307ec5b584202ccc835b157d6d98f58e5908911b61bea2cff75009"
+      }
+    }
+  ],
+  "acceptancePending": "Exact current Conda candidate and supported host qualification."
+}

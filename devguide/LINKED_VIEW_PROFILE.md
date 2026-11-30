@@ -222,7 +222,7 @@ launch with fewer auxiliary processes still reached the same limit and logged
 a failed fork. A follow-up with a single visible CPU and fewer auxiliary
 processes reached a minimal document. BTS and linked 1BRS still reached
 128 tasks during the first navigation, before any application checks.
-Firefox compatibility and exact public-candidate receiving remain open.
+The later ESR receiving below reaches both installed profiles.
 [Installed Linux receipt](evidence/installed_linux_hosts_20261130.json) ·
 [Firefox follow-up](evidence/installed_firefox_followup_20261130.json) ·
 [Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
@@ -247,9 +247,46 @@ declaration and Back. The 1BRS journey reaches the live 48-atom viewer,
 both selection directions, explicit choice among repeated roles, focus,
 frame retirement and disposal. The runs use a private Xvfb display at
 1440 × 900, a 1370 × 802 content viewport and software GL. The display has
-no accessibility bus. Firefox receiving and the exact current Conda
-candidate with both views' Save/Open remain open under P5.3.
+no accessibility bus. The exact current Conda candidate with both views'
+Save/Open remains open under P5.3.
 [Executed receipt](evidence/installed_webkit_hosts_20261130.json) ·
+[Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+
+### Firefox ESR receiving of the private Conda archive
+
+Firefox 153.8.0 ESR from Mozilla receives the same offline installed
+archive, 59 resource hashes and both site manifests. The release tarball
+matches Mozilla's signed checksum manifest. The archived Chromium
+selectors run through the Firefox WebDriver BiDi endpoint in a fresh
+profile with one effective CPU and a 128-task service cap.
+[Mozilla ESR files](https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/) ·
+[Firefox Remote Agent](https://firefox-source-docs.mozilla.org/remote/Security.html)
+
+The early ESR headless run records an IPC I/O thread creation failure as
+the service reaches 128 tasks. The graphical process sample shows the
+main browser alongside extension, socket and decoder processes. Reducing
+those auxiliary processes allows the automation session to start. With a
+blank startup tab, a later sample also sees the initial content process
+and the isolated loopback content process live at the same time.
+
+The successful profile starts directly at the verified loopback URL.
+The receiver serves the manifest files from its own process and verifies
+the running tab's exact URL before checking the page. The fresh profile
+limits auxiliary processes and still reports an isolated web content
+process. The linked profile uses headless Firefox with private Xvfb for
+software WebGL. BiDi issues the viewer's pointer input directly in the
+viewer frame and the archived selector records trusted clicks there.
+
+| Installed profile | Firefox ESR checks | Peak tasks | Task creation rejections |
+| --- | ---: | ---: | ---: |
+| Retained BTS source and drawing | 5 | 118 | 0 |
+| Bidirectional 1BRS diagram and actual viewer | 14 | 121 | 0 |
+
+BTS receives the exact atom and the return from the retained source.
+1BRS receives both mapping directions, explicit repeated-role choice,
+focus, frame retirement and disposal with the actual viewer. Exact
+current Conda candidate receiving remains under P5.3.
+[Executed receipt](evidence/installed_firefox_esr_20261130.json) ·
 [Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
 ### Closing during viewer opening or reload
