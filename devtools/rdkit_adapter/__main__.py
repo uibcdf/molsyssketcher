@@ -9,6 +9,13 @@ from . import prepare_smiles, prepare_source
 from ._private.smonitor import AdapterError, ArgumentError
 
 
+def _unique_members(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("repeated JSON member")
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path, nargs="?")
@@ -30,7 +37,7 @@ def main():
         if len(raw) > 1_000_000:
             raise ArgumentError(reason="request-file byte limit exceeded")
         try:
-            request = json.loads(raw)
+            request = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique_members)
         except (ValueError, RecursionError) as error:
             raise ArgumentError(reason="malformed request JSON") from error
         if options.stdio or (

@@ -11,8 +11,21 @@ MAX_BLOCK_LENGTH = 131072
 MAX_ATOMS = 256
 
 
+def _unicode_text(value):
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def _identifier(value):
-    return isinstance(value, str) and bool(value.strip()) and len(value) <= 256
+    return (
+        isinstance(value, str)
+        and bool(value.strip())
+        and len(value) <= 256
+        and _unicode_text(value)
+    )
 
 
 def _reference(value):
@@ -32,6 +45,7 @@ def validate_request(value, ctx):
         not isinstance(smiles, str)
         or not 0 < len(smiles) <= MAX_SMILES_LENGTH
         or len(smiles.split()) != 1
+        or not _unicode_text(smiles)
     ):
         raise ArgumentError(reason="expected one nonempty SMILES token within the size limit")
     _validate_scope(value["documentId"], value["source"], value["context"])

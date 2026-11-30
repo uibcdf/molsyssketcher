@@ -133,6 +133,34 @@ RDKit tests pass through pytest-receptor. The historical Sabueso acceptance
 uses the original archive digest listed above.
 [Worker archive regression](../devtools/tests/test_rdkit_worker_archive.py)
 
+### JSON request encoding and exact references
+
+The worker decodes each request as UTF-8 and accepts an initial UTF-8 byte
+order mark. JSON object names are unique at every depth, including names
+that become equal after decoding escapes. The source, document and context
+references require well-formed Unicode. The same rules apply to stdio and
+file requests. [JSON encoding and object names](https://www.rfc-editor.org/rfc/rfc8259.html)
+
+An earlier archive accepted UTF-16, UTF-32 and repeated request fields.
+It also accepted a reference with an unpaired surrogate through stdio.
+Writing that result through the file route stopped during encoding and
+left an incomplete file. The updated worker returns exit 2 with
+`MSS-RDKIT-ARGUMENT` for all these cases. The file route refuses the request
+before creating an output. The exact valid BTS stdio response is identical
+across builds and with a UTF-8 byte order mark. A separate control preserves
+non-ASCII characters in a valid reference.
+
+Chromium and Sabueso Qt receive the same relocated archive through the
+bounded loopback route. They verify the typed HTTP refusal and subsequent
+valid intake. The installed private Sabueso wheel pins the original worker
+digest. Its BTS Card refuses the updated archive and preserves the drawing,
+selection, camera and original source route. The same installation receives
+the original worker through the full supervised job. P1.2 requires a
+published Sabueso revision and a supported installation that agree on the
+worker digest.
+[Executed receipt](evidence/rdkit_worker_envelope_20261130.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

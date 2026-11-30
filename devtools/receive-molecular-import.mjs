@@ -264,7 +264,7 @@ async function captureImportDownloads(page, selectors) {
   }, selectors);
 }
 
-async function receive({ page, check, output }, send) {
+async function receive({ page, check, output, receipt }, send) {
   await page.waitForFunction(() => !!window.molecularImport);
   const inputs = await page.evaluate(() =>
     fetch("./controls.json").then((response) => response.json()),
@@ -939,6 +939,34 @@ async function receive({ page, check, output }, send) {
     const bad = await post("{private-input-marker");
     const text = await bad.text();
     const valid = JSON.stringify(request);
+    const duplicate = await post(
+      valid.replace('"data":', '"d\\u0061ta":"CC","data":'),
+    );
+    const encoded = new Uint8Array(2 + valid.length * 2);
+    encoded.set([255, 254]);
+    const utf16 = new DataView(encoded.buffer);
+    for (let i = 0; i < valid.length; i++)
+      utf16.setUint16(2 + 2 * i, valid.charCodeAt(i), true);
+    const wrongEncoding = await post(encoded);
+    const invalidReference = await post(
+      JSON.stringify({
+        ...request,
+        context: { ...request.context, structure: "\ud800" },
+      }),
+    );
+    const malformedEnvelopes = [duplicate, wrongEncoding, invalidReference];
+    const envelopeResults = await Promise.all(
+      malformedEnvelopes.map(async (response) => {
+        const body = await response.json();
+        return {
+          status: response.status,
+          code: body.code ?? null,
+          typedFailure:
+            JSON.stringify(body) ===
+            '{"status":"failed","code":"MSS-RDKIT-ARGUMENT"}',
+        };
+      }),
+    );
     const concurrent = await Promise.all([post(valid), post(valid)]);
     return {
       access: unauthenticated.status === 404 && wrongMethod.status === 405,
@@ -947,6 +975,10 @@ async function receive({ page, check, output }, send) {
         bad.status === 400 &&
         JSON.parse(text).code === "MSS-RDKIT-ARGUMENT" &&
         !text.includes("private-input-marker"),
+      envelopes: envelopeResults.every(
+        ({ status, typedFailure }) => status === 400 && typedFailure,
+      ),
+      envelopeResults,
       busy:
         concurrent
           .map((item) => item.status)
@@ -957,6 +989,11 @@ async function receive({ page, check, output }, send) {
   check("local_route_requires_token_and_post", transport.access);
   check("local_route_bounds_http_input", transport.intake);
   check("local_route_failure_reports_metadata_only", transport.redacted);
+  receipt.workerEnvelopeResults = transport.envelopeResults;
+  check(
+    "local_route_refuses_ambiguous_or_invalid_json_envelopes",
+    transport.envelopes,
+  );
   check("local_route_admits_one_native_process", transport.busy);
   await page.screenshot({ path: join(output, "prepared.png") });
   check(

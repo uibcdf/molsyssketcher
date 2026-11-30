@@ -1,0 +1,249 @@
+{
+  "format": "molsyssketcher.rdkit_worker_envelope_receiving@1",
+  "date": "2026-11-30",
+  "scope": "Task-owned Linux software receiving, isolated worker archive and private Sabueso wheel",
+  "baseCommit": "00eee95fc7da7238b6ddb3328b4fb8b98f15c3cc",
+  "baselineArchive": {
+    "sha256": "885317792364154f730d56231e0841fd44989ed7b331406ebb952f1fde91177b",
+    "manifestSha256": "a29c17f14eae0ac3746ba8d4e3907f663e3ea8e5f7ca7e08d38ee91c40ce97c1",
+    "verifiedFiles": 12
+  },
+  "receivedArchive": {
+    "sha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+    "manifestSha256": "4e1569e1689e9ee70ca8076af47caaee28186d55aa281edeb45ddf9e6ba2bde0",
+    "verifiedFiles": 12
+  },
+  "changedArchiveMemberSha256": {
+    "devtools/rdkit_adapter/__main__.py": "69e9911474257562d64a761d8ac32aef8ae6e3d27be22a7d2386ec7f14540e6c",
+    "devtools/rdkit_adapter/_private/arguments.py": "d091c31fffe2edc2777f3bae8dc917d02e80e8424a05af011564c9bcdcf9d75d"
+  },
+  "directWorkerRequests": {
+    "baseline": {
+      "utf8": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17
+      },
+      "utf8-bom": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17
+      },
+      "utf16": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17,
+        "fileExit": 0,
+        "fileCreated": true
+      },
+      "utf32": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17,
+        "fileExit": 0,
+        "fileCreated": true
+      },
+      "duplicate-document": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17,
+        "fileExit": 0,
+        "fileCreated": true
+      },
+      "duplicate-source-text": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17,
+        "fileExit": 0,
+        "fileCreated": true
+      },
+      "invalid-reference-text": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17,
+        "fileExit": 1,
+        "fileCreated": true
+      }
+    },
+    "received": {
+      "utf8": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17
+      },
+      "utf8-bom": {
+        "exit": 0,
+        "code": null,
+        "atoms": 17
+      },
+      "utf16": {
+        "exit": 2,
+        "code": "MSS-RDKIT-ARGUMENT",
+        "atoms": 0,
+        "fileExit": 2,
+        "fileCreated": false
+      },
+      "utf32": {
+        "exit": 2,
+        "code": "MSS-RDKIT-ARGUMENT",
+        "atoms": 0,
+        "fileExit": 2,
+        "fileCreated": false
+      },
+      "duplicate-document": {
+        "exit": 2,
+        "code": "MSS-RDKIT-ARGUMENT",
+        "atoms": 0,
+        "fileExit": 2,
+        "fileCreated": false
+      },
+      "duplicate-source-text": {
+        "exit": 2,
+        "code": "MSS-RDKIT-ARGUMENT",
+        "atoms": 0,
+        "fileExit": 2,
+        "fileCreated": false
+      },
+      "invalid-reference-text": {
+        "exit": 2,
+        "code": "MSS-RDKIT-ARGUMENT",
+        "atoms": 0,
+        "fileExit": 2,
+        "fileCreated": false
+      }
+    }
+  },
+  "exactBtsResponse": {
+    "sha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+    "atoms": 17,
+    "bonds": 18,
+    "identicalAcrossBothBuildsWithAndWithoutUtf8Bom": true
+  },
+  "developerHosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "1930da277c818f8e650698c6f9ecd405d57a494c2e49eeb0604dc4e69ab25244",
+      "manifestSha256": "171f385d00f9aee3e22dd6b2d8497962a33e43a37764913eda1f5ec67e158f0b",
+      "passingChecks": 124,
+      "invalidLoopbackRequests": [
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        },
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        },
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        }
+      ],
+      "independentNativeReadbackCases": 36,
+      "independentNativeReadbackSha256": "eb678ba68b8086c59d38da08c950fd1431ec66822d65a0374f2e81c94b4acb6f"
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "e3a4aeb54b953e0a5e8809c5a8f4a20ef222b12915014141d03bc2ade2c4fe16",
+      "manifestSha256": "171f385d00f9aee3e22dd6b2d8497962a33e43a37764913eda1f5ec67e158f0b",
+      "passingChecks": 129,
+      "invalidLoopbackRequests": [
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        },
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        },
+        {
+          "status": 400,
+          "code": "MSS-RDKIT-ARGUMENT",
+          "typedFailure": true
+        }
+      ],
+      "independentNativeReadbackCases": 36,
+      "independentNativeReadbackSha256": "eb678ba68b8086c59d38da08c950fd1431ec66822d65a0374f2e81c94b4acb6f"
+    }
+  },
+  "installedSabuesoWheel": {
+    "filename": "sabueso-0.16.0+55.g7be8e899.dirty-py3-none-any.whl",
+    "sha256": "939908aebd8b12900d1fd5c898d38378495b75059d9638c33c72e87b02555639",
+    "versions": {
+      "sabueso": "0.16.0+55.g7be8e899.dirty",
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "PySide6": "6.11.2"
+    },
+    "verifiedInstalledModules": {
+      "sabueso/explorer/__main__.py": "8057c8cfa0d4700b7ca5fe6495d6fe629e23cf3e4fc10151c2f749537240e23b",
+      "sabueso/explorer/_service.py": "f0698fa700686f9f234f2cf902133ad20637187d27571ae721cf8a655ba23bbc",
+      "sabueso/explorer/_sketcher.py": "fb9d1dc73ffe9468397eb098bdf32dc41aa29d7a81a3fd4dee667b19901166e9",
+      "sabueso/explorer/_sketcher_preparation.py": "93b7a7e8a64d37b306d59df9d361a4c9cc0b0d25534d4c691ede25339d29e335",
+      "sabueso/explorer/_assets/app.js": "1ac2c9461935e4469eef77872058a08d3635d6993491757f3c90180a0a35c0ed"
+    },
+    "pinnedWorkerSha256": "7da6b4f45cff4ea20844a598a960610e3a8f62902921e6832a59b39d5e13764e",
+    "digestMismatch": {
+      "receiptSha256": "89a041dd0fc5d966e7ee9caa701cd12945cc687214490977ecac784dabb7b8d0",
+      "checks": {
+        "unverified_companion_preserves_the_drawing_and_source": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "message": "Choose the verified MolSysSketcher preparation worker."
+    },
+    "missingCompanion": {
+      "receiptSha256": "a5a29c95c80436db28e2b956f5051986ff6b708f609f5175b80641ea62f52268",
+      "checks": {
+        "missing_companion_preserves_the_drawing_and_source": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "message": null
+    },
+    "pinnedCompanion": {
+      "receiptSha256": "b421a2fdb16830326ec2aafa968b97d15e9fae795bd4267d5cb1c6fa55656bbd",
+      "checks": {
+        "cancel_reaps_provider_and_keeps_reading_and_drawing": true,
+        "timeout_reaps_provider_and_keeps_selection_and_camera": true,
+        "leaving_first_occurrence_retires_its_preparation": true,
+        "retried_preparation_draws_exact_bts_in_the_repeated_occurrence": true,
+        "independent_molecular_dock_stays_live": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "message": null
+    }
+  },
+  "validation": {
+    "pytestReceptorPassingTests": 96,
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "unitLimits": {
+      "allowedCpus": [
+        2,
+        3
+      ],
+      "cpuQuotaPercent": 200,
+      "memoryHighMiB": 2048,
+      "memoryMaxMiB": 3072,
+      "tasksMax": 128
+    }
+  },
+  "remaining": "Receive the published Sabueso revision and supported installation with an agreed worker digest."
+}
