@@ -227,6 +227,31 @@ Firefox compatibility and exact public-candidate receiving remain open.
 [Firefox follow-up](evidence/installed_firefox_followup_20261130.json) ·
 [Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
 
+### WebKitGTK receiving of the private Conda archive
+
+MiniBrowser on Ubuntu 26.04 uses WebKitGTK 2.52.6 and the matching Ubuntu
+WebDriver package extracted into the task directory. The 59 resource
+hashes agree across the original Conda archive, its offline installed
+prefix and both staged sites. The site manifests match those received by
+Chromium and Sabueso Qt above. The two archived Chromium selectors and
+their helpers run through a local W3C WebDriver adapter. Native pointer
+actions select BTS and the native group items in the linked 1BRS viewer.
+
+| Installed profile | WebKitGTK checks | Peak tasks | Task creation rejections |
+| --- | ---: | ---: | ---: |
+| Retained BTS source and drawing | 5 | 78 | 0 |
+| Bidirectional 1BRS diagram and actual viewer | 14 | 105 | 0 |
+
+BTS retains the exact atom selection and camera through Original
+declaration and Back. The 1BRS journey reaches the live 48-atom viewer,
+both selection directions, explicit choice among repeated roles, focus,
+frame retirement and disposal. The runs use a private Xvfb display at
+1440 × 900, a 1370 × 802 content viewport and software GL. The display has
+no accessibility bus. Firefox receiving and the exact current Conda
+candidate with both views' Save/Open remain open under P5.3.
+[Executed receipt](evidence/installed_webkit_hosts_20261130.json) ·
+[Distribution tracking](https://git.uibcdf.org/MolI/molsyssketcher/issues/1)
+
 ### Closing during viewer opening or reload
 
 The linked example retires its lifetime before disposing of either view.

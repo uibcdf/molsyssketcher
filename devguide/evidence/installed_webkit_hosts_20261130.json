@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "80e6ae2608a1c97785ee50c0283e8b78659d5ce3",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "originalLinuxReceiving": "installed_linux_hosts_20261130.json",
+  "archive": {
+    "url": "https://git.uibcdf.org/attachments/9b364601-7ca7-4e15-8248-1c1ef1844997",
+    "coordinate": "noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "sha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "sizeBytes": 69156,
+    "installer": "Conda 26.9.4 classic offline in a fresh prefix",
+    "esmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "resourceManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a",
+    "suiteInspectorCommit": "115f9a8f9c75cf54bd4bf56744616607fec21b3d",
+    "suiteInspectorReceiptSha256": "4ad8ef1c98506843b5585bd12ccdfc0cd51785214d3579a24bc945350fd744e0"
+  },
+  "verifiedResourceCount": 59,
+  "verifiedCopies": [
+    "archive",
+    "installed prefix",
+    "BTS site",
+    "linked 1BRS site"
+  ],
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "webKitPackageVersion": "2.52.6-0ubuntu0.26.04.2",
+    "miniBrowserSha256": "64f4e409ce0d844ee3a5bb61f8b770b29bf23783d1cf89370ac60790a7e6ea99",
+    "driverPackageVersion": "2.52.6-0ubuntu0.26.04.2",
+    "driverPackageSha256": "e839d9703dc0bf2662dd273098a5daf0aa08a891e068ae9898183c481846d9b0",
+    "driverSha256": "0e6fa75933a1328356740e6f13a415c53fd74f93f87a87d56e501fb18639096f",
+    "virtualDisplay": {
+      "width": 1440,
+      "height": 900
+    },
+    "softwareGL": true,
+    "accessibilityBusAvailable": false
+  },
+  "unit": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 75
+  },
+  "receiving": {
+    "historicalSelectorRevision": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "selectorSha256": {
+      "devtools/receive-molecular-example-browser.mjs": "f97f1c716c3db01e8b9334ce277c33916e8f0effd42d874a93496e63e8011e71",
+      "devtools/receive-molecular-atom-layer.mjs": "d8838fd1d3fbb1555ac5c25baa5f4f1e41acf54af4dc4d06fd644db3248c947d",
+      "devtools/check-linked-example.mjs": "e88e6b9d0de7f717b305a1c3608eb42fb9561ad69683808838b0d7a8116582d5",
+      "devtools/receive-linked-browser.mjs": "e61255b3fe9d3f620eb97eb5610f2918157d32bc35c384369e29ef86ff75a955"
+    },
+    "transport": "Loopback staging server and W3C WebDriver pointer and element actions.",
+    "taskLocalAdapterSha256": "8def10dde441efd36eb6a29ee49d95f23a28479a89dc011f8fa1832f85d93cfb"
+  },
+  "runs": [
+    {
+      "profile": "bts",
+      "manifestSha256": "f673f65ded90de59d6c2cfa43c9f9ecc142195405641c8fe8df9c05aed68ab19",
+      "browser": "2.52.6",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": {
+        "height": 802,
+        "width": 1370
+      },
+      "passedChecks": [
+        "retained_bts_counts",
+        "actual_pointer_selects_exact_atom",
+        "source_navigation_preserves_capture",
+        "back_preserves_drawing_selection_and_camera",
+        "view_disposed"
+      ],
+      "taskPeak": 78,
+      "taskLimitEvents": 0,
+      "rawReceiptSha256": "29cd4b9ddb1279dd2cf8182713f8a14cc6d51ed0d8669fcb0e10ed0216e315e9",
+      "logSha256": "9bd16b4d7bb8c7c12d29fb787e054f5fc5d945d840b76235c030105581f4a0fa",
+      "screenshotSha256": {
+        "bts.png": "c58e29d096fd172ae99006374d850d1ca6e9c8c636bebcbae20844d71146e49d"
+      }
+    },
+    {
+      "profile": "linked",
+      "manifestSha256": "fd9052596a2fdb7bec5daf001bdfab2a5352e28b65fd25d4f8aa3d02de1e2772",
+      "browser": "2.52.6",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "viewport": {
+        "height": 802,
+        "width": 1370
+      },
+      "passedChecks": [
+        "live_native_model_with_nonidentity_axis",
+        "actual_pointer_selects_in_molstar_without_echo",
+        "explicit_focus_moves_the_owner_camera_without_echo_or_selection_change",
+        "different_actual_structure_refuses_and_clears_owned_selection",
+        "replaced_live_model_refuses_the_retired_binding",
+        "missing_binding_preserves_the_2d_pick",
+        "partial_mapping_dispatches_no_viewer_subset",
+        "explicit_rebinding_selects_in_the_new_model",
+        "trusted_owner_group_pick_selects_the_unique_exact_native_role",
+        "repeated_native_roles_remain_distinct_without_an_automatic_choice",
+        "explicit_candidate_choice_does_not_replace_or_echo_the_viewer_selection",
+        "owner_frame_change_retires_reverse_choices_and_focus",
+        "display_hidden_roles_are_reported_without_changing_the_native_viewer_selection",
+        "both_views_disposed"
+      ],
+      "taskPeak": 105,
+      "taskLimitEvents": 0,
+      "rawReceiptSha256": "68b73045004b8dc4e55bd68737b1553d9e1e72414d57d8bc77ed84bccd7f6a09",
+      "logSha256": "9974bcde69f61bca9a6d3afbfb982ad24b30a2dc82245a6282c91558158b61ef",
+      "screenshotSha256": {
+        "initial.png": "d678203078eab0cf089491dac339a0550761eb40b36f9000f615d72dd71c9b11",
+        "linked.png": "7f185b245bc52860b67a36266be89f221f9dce0b5c603cd1f6de52e07a6d3d51"
+      }
+    }
+  ],
+  "remaining": [
+    "Exact current Conda candidate and its Save/Open profile.",
+    "Independent physical-display and accessibility acceptance."
+  ]
+}
