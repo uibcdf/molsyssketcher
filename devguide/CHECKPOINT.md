@@ -382,6 +382,15 @@ concentrate in renderer anonymous RSS. The underlying allocation and
 connected-display receiving remain P5.2 work.
 [Viewer startup and asset retrieval](TESTS_AND_VALIDATION.md#viewer-startup-and-asset-retrieval-in-qt)
 
+A matched 96-cycle comparison uses the same verified asset and loopback server
+in headless Chromium and Sabueso Qt. Downloading the asset by chunks adds about
+168 MiB per 12 cycles in Chromium and 120–136 MiB in Qt. Both runtimes return
+to their post-warmup DOM counters, and renderer RSS accounts for the largest
+process increase. This reproduces the growth on both runtimes without
+creating a viewer controller. P5.2 keeps its connected-display and accepted
+budget requirements.
+[Matched viewer retrieval](TESTS_AND_VALIDATION.md#matched-viewer-retrieval-in-chromium-and-qt)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

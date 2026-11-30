@@ -1344,6 +1344,43 @@ and other task-owned processes. Process RSS may count shared pages more than
 once. The precise allocator and connected-display behaviour remain open.
 [Startup and retrieval receipt](evidence/viewer_startup_memory_20261130.json)
 
+#### Matched viewer retrieval in Chromium and Qt
+
+Stage the same profile once with `receive-linked-isolation.mjs stage`. Run
+the two modes in separate task-owned units. Both hosts use the staged HTTP
+server on loopback, which verifies the same viewer bytes before serving them
+with `Cache-Control: no-store`. Run the following command inside each unit,
+setting `MOLSYSSKETCHER_LIFETIME_UNIT` to that unit's name:
+
+```bash
+node devtools/receive-linked-isolation.mjs chromium SITE OUTPUT viewer-stream 12 250
+node devtools/receive-linked-isolation.mjs qt SITE SABUESO OUTPUT viewer-stream 12 250
+```
+
+Repeat with `viewer-fetch`, using a new output directory for each launch. The
+matched runs use headless Chromium 158.0.8127.36 and Sabueso Qt WebEngine
+6.11.2 (Chromium 140) on its owned virtual X display. Cgroup anonymous memory
+is the common endpoint. The browser and Qt each keep their own display and
+process configurations.
+
+| Retrieval control | Chromium task-unit anonymous growth | Sabueso Qt task-unit anonymous growth |
+| --- | ---: | ---: |
+| Streamed viewer asset | +167.89 / +167.88 MiB | +120.48 / +135.58 MiB |
+| Whole download and SHA-256 | +172.91 / +170.29 MiB | +158.35 / +158.43 MiB |
+
+All 96 measured cycles retire their nested frames. In both hosts, document,
+node and listener counts stay at each launch's post-warmup baseline after
+collection. The largest anonymous RSS increase is in the renderer category,
+which contains three processes on Chromium and one on Qt. No unit records
+memory-high or out-of-memory events. The first Chromium launch used an older
+stage that lacked the stream mode and ended before producing any measurement.
+The table uses the fresh common stage.
+
+The same raw download reproduces growth in both hosts before viewer
+initialization. These short runs leave long-run retention, connected-display
+behaviour and acceptable product budgets open.
+[Matched retrieval receipt](evidence/viewer_retrieval_hosts_20261130.json)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

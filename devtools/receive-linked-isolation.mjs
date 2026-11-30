@@ -4,6 +4,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
+import {
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
@@ -78,129 +82,163 @@ function stage(profile, output) {
   });
 }
 
-async function receive(site, sabueso, output, mode, cycles, settleMs) {
+async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
   assert.ok(modes.includes(mode));
   assert.ok(Number.isInteger(cycles) && cycles > 0 && cycles <= 24);
   assert.ok(Number.isInteger(settleMs) && settleMs >= 0 && settleMs <= 2_000);
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
-  await receiveQtExample({
-    site,
-    sabueso,
-    output,
-    scope: `Isolated Qt lifecycle of the prepared 1BRS ${mode} view`,
-    async receive({ page, check, output }) {
-      const times = [];
-      const measurement = await measureRendererLifetime({
-        send: (method) => page.send(method),
-        measuredCycles: cycles,
-        unit,
-        async exercise(count) {
-          for (let i = 0; i < count; i++) {
-            const started = performance.now();
-            await page.evaluate((mode) => {
-              const frame = document.createElement("iframe");
-              frame.src =
-                mode === "linked"
-                  ? "linked-view.html"
-                  : `isolated-view.html?view=${mode}`;
-              document.querySelector("main").append(frame);
-            }, mode);
-            await page.waitForFunction((mode) => {
-              const { contentWindow } = document.querySelector("main iframe");
-              if (
-                !contentWindow.linkedExample?.target() &&
-                !contentWindow.isolated
-              )
-                return false;
-              const visible = (node) => {
-                const box = node?.getBoundingClientRect();
-                return !!box?.width && !!box.height;
-              };
-              const frameDocument = contentWindow.document;
-              const diagram = frameDocument.querySelector("#diagram svg");
-              const canvas = frameDocument
-                .querySelector("#structure")
-                ?.contentDocument?.querySelector("canvas");
-              if (
-                ["viewer-import", "viewer-fetch", "viewer-stream"].includes(
-                  mode,
-                )
-              )
-                return !visible(canvas);
-              if (mode === "diagram") return visible(diagram);
-              return visible(canvas) && (mode !== "linked" || visible(diagram));
-            }, mode);
-            const openToReadyMs = performance.now() - started;
-            await page.evaluate(async () => {
-              const frame = document.querySelector("main iframe");
-              const { linkedExample, isolated } = frame.contentWindow;
-              if (isolated) {
-                if (isolated.check) await isolated.check();
-                else await isolated.select();
-              } else {
-                const { accepted } = linkedExample.diagram.state;
-                linkedExample.diagram.setSelection(
-                  accepted.scene.incidences[0].id,
-                  accepted.scene.generation,
-                );
-              }
-            });
-            await page.waitForFunction(() => {
-              const { linkedExample, isolated } =
-                document.querySelector("main iframe").contentWindow;
-              return (
-                isolated?.checked ||
-                isolated?.selectionReceived ||
-                linkedExample?.applied[0] === 29
+  const exercise = async ({ page, check, send }) => {
+    const times = [];
+    const measurement = await measureRendererLifetime({
+      send,
+      measuredCycles: cycles,
+      unit,
+      async exercise(count) {
+        for (let i = 0; i < count; i++) {
+          const started = performance.now();
+          await page.evaluate((mode) => {
+            const frame = document.createElement("iframe");
+            frame.src =
+              mode === "linked"
+                ? "linked-view.html"
+                : `isolated-view.html?view=${mode}`;
+            document.querySelector("main").append(frame);
+          }, mode);
+          await page.waitForFunction((mode) => {
+            const { contentWindow } = document.querySelector("main iframe");
+            if (
+              !contentWindow.linkedExample?.target() &&
+              !contentWindow.isolated
+            )
+              return false;
+            const visible = (node) => {
+              const box = node?.getBoundingClientRect();
+              return !!box?.width && !!box.height;
+            };
+            const frameDocument = contentWindow.document;
+            const diagram = frameDocument.querySelector("#diagram svg");
+            const canvas = frameDocument
+              .querySelector("#structure")
+              ?.contentDocument?.querySelector("canvas");
+            if (
+              ["viewer-import", "viewer-fetch", "viewer-stream"].includes(mode)
+            )
+              return !visible(canvas);
+            if (mode === "diagram") return visible(diagram);
+            return visible(canvas) && (mode !== "linked" || visible(diagram));
+          }, mode);
+          const openToReadyMs = performance.now() - started;
+          await page.evaluate(async () => {
+            const frame = document.querySelector("main iframe");
+            const { linkedExample, isolated } = frame.contentWindow;
+            if (isolated) {
+              if (isolated.check) await isolated.check();
+              else await isolated.select();
+            } else {
+              const { accepted } = linkedExample.diagram.state;
+              linkedExample.diagram.setSelection(
+                accepted.scene.incidences[0].id,
+                accepted.scene.generation,
               );
+            }
+          });
+          await page.waitForFunction(() => {
+            const { linkedExample, isolated } =
+              document.querySelector("main iframe").contentWindow;
+            return (
+              isolated?.checked ||
+              isolated?.selectionReceived ||
+              linkedExample?.applied[0] === 29
+            );
+          });
+          await page.evaluate(() => {
+            const frame = document.querySelector("main iframe");
+            const { linkedExample, isolated } = frame.contentWindow;
+            (linkedExample ?? isolated).dispose();
+            frame.remove();
+            if (document.querySelector("main").childElementCount)
+              throw Error("Preview did not retire.");
+          });
+          if (settleMs) await delay(settleMs);
+          times.push(openToReadyMs);
+        }
+      },
+    });
+    check(
+      mode.startsWith("viewer-")
+        ? "fresh_surface_and_disposal_each_cycle"
+        : "fresh_view_selection_and_disposal_each_cycle",
+      true,
+    );
+    writeFileSync(
+      join(output, "isolated-lifetime.json"),
+      JSON.stringify(
+        {
+          schemaVersion: 1,
+          mode,
+          cycles,
+          ...(settleMs && { settleMs }),
+          ...measurement,
+          openToReadyMs: times.slice(measurement.warmupCycles),
+        },
+        null,
+        2,
+      ) + "\n",
+      { flag: "wx" },
+    );
+  };
+  if (host === "qt") {
+    await receiveQtExample({
+      site,
+      sabueso,
+      output,
+      scope: `Isolated Qt lifecycle of the prepared 1BRS ${mode} view`,
+      receive: ({ page, check }) =>
+        exercise({ page, check, send: (method) => page.send(method) }),
+    });
+  } else {
+    await withLoopbackExample(site, (loopbackUrl) =>
+      receiveBrowserExample({
+        site,
+        output,
+        kind,
+        loopbackUrl,
+        async receive({ page, check, receipt }) {
+          const session = await page.context().newCDPSession(page);
+          try {
+            receipt.cdpBrowser = await session.send("Browser.getVersion");
+            await exercise({
+              page,
+              check,
+              send: (method) => session.send(method),
             });
-            await page.evaluate(() => {
-              const frame = document.querySelector("main iframe");
-              const { linkedExample, isolated } = frame.contentWindow;
-              (linkedExample ?? isolated).dispose();
-              frame.remove();
-              if (document.querySelector("main").childElementCount)
-                throw Error("Preview did not retire.");
-            });
-            if (settleMs) await delay(settleMs);
-            times.push(openToReadyMs);
+          } finally {
+            await session.detach();
           }
         },
-      });
-      check(
-        mode.startsWith("viewer-")
-          ? "fresh_surface_and_disposal_each_cycle"
-          : "fresh_view_selection_and_disposal_each_cycle",
-        true,
-      );
-      writeFileSync(
-        join(output, "isolated-lifetime.json"),
-        JSON.stringify(
-          {
-            schemaVersion: 1,
-            mode,
-            cycles,
-            ...(settleMs && { settleMs }),
-            ...measurement,
-            openToReadyMs: times.slice(measurement.warmupCycles),
-          },
-          null,
-          2,
-        ) + "\n",
-        { flag: "wx" },
-      );
-    },
-  });
+      }),
+    );
+  }
 }
 
-const [command, first, second, output, mode, cycles = "12", settleMs = "0"] =
-  process.argv.slice(2);
-if (command === "stage" && first && second) stage(first, second);
-else if (command === "qt" && first && second && output)
-  await receive(first, second, output, mode, Number(cycles), Number(settleMs));
-else
+const [command, first, ...args] = process.argv.slice(2);
+if (command === "stage" && first && args[0]) {
+  stage(first, args[0]);
+} else if (["chromium", "qt"].includes(command) && first) {
+  const sabueso = command === "qt" ? args.shift() : undefined;
+  const [output, mode, cycles = "12", settleMs = "0"] = args;
+  await receive(
+    command,
+    first,
+    output,
+    mode,
+    Number(cycles),
+    Number(settleMs),
+    sabueso,
+  );
+} else
   throw Error(
-    "Use stage PROFILE SITE or qt SITE SABUESO OUTPUT MODE [CYCLES] [SETTLE_MS].",
+    "Use stage PROFILE SITE, chromium SITE OUTPUT MODE [CYCLES] [SETTLE_MS] or qt SITE SABUESO OUTPUT MODE [CYCLES] [SETTLE_MS].",
   );
