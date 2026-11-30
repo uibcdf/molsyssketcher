@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "720a58479c18716890a1ab68574d234604f31454",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "resourceSourceRevision": "f8bf990b705bb444ddc9183eba4ed523f70deb35",
+  "priorWorkspaceReceiving": "installed_workspace_files_20261130.json",
+  "webkitPrivateArchiveReceiving": "installed_webkit_hosts_20261130.json",
+  "resourceLayout": {
+    "manifestSha256": "b95fe190f8225935b44a9285b8d7fb96786a8b18781e7d1aaf22f48394f2016e",
+    "manifestFiles": 85,
+    "entrySha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013",
+    "workspaceStageSha256": "28bf67985689905011d97ade11547257b2e0be063e0e7c5effbc9a96994adcc4",
+    "preparedInputsSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "matchedOfflineDistFiles": 82,
+  "verifiedStageFiles": 90,
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "webKitPackageVersion": "2.52.6-0ubuntu0.26.04.2",
+    "miniBrowserSha256": "64f4e409ce0d844ee3a5bb61f8b770b29bf23783d1cf89370ac60790a7e6ea99",
+    "driverPackageVersion": "2.52.6-0ubuntu0.26.04.2",
+    "driverPackageSha256": "e839d9703dc0bf2662dd273098a5daf0aa08a891e068ae9898183c481846d9b0",
+    "driverSha256": "0e6fa75933a1328356740e6f13a415c53fd74f93f87a87d56e501fb18639096f",
+    "virtualDisplay": {
+      "width": 1440,
+      "height": 900
+    },
+    "softwareGL": true,
+    "accessibilityBusAvailable": false
+  },
+  "browser": "2.52.6",
+  "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+  "viewport": {
+    "height": 802,
+    "width": 1370
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 100
+  },
+  "taskPeak": 87,
+  "taskLimitEvents": 0,
+  "checks": [
+    "both_initial_views_are_visible",
+    "trusted_molecular_pick_before_save",
+    "native_downloads_match_filtered_collapsed_pinned_workspace",
+    "both_native_figures_preserve_visible_scope_and_units",
+    "ligand_replacement_changes_the_accepted_analysis",
+    "real_json_reopen_restores_sources_filter_collapse_and_pin",
+    "bad_native_file_preserves_the_current_pair_and_controls",
+    "missing_masses_reopen_with_the_source_and_explicit_absence",
+    "download_export_and_file_selection_events_are_trusted",
+    "host_wrote_every_named_profile_file"
+  ],
+  "trustedEvents": {
+    "opens": [
+      [
+        "workspace.json",
+        true
+      ],
+      [
+        "corrupt.json",
+        true
+      ],
+      [
+        "workspace.json",
+        true
+      ]
+    ],
+    "clicks": [
+      [
+        "save",
+        true
+      ],
+      [
+        "molecular-svg",
+        true
+      ],
+      [
+        "interaction-svg",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ],
+      [
+        "save",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ]
+    ]
+  },
+  "rawReceiptSha256": "0fcffc0b1158316237ee8df9ce265e2c861f7f1b94eb705fcd76795005a66a70",
+  "logSha256": "238562ef1006673a31b0de65e01138c726cfbe6f0dd59b993275b26f09d775b9",
+  "selectorSha256": {
+    "native-workspace.mjs": "3a250ac592bf7427829cb682c4c6606daa335cfef5dae13c770257319cdf2583",
+    "browser-example.mjs": "d5b000f2d7860c399086ffca7b0472bb95aaf58f6c1e956fecc727bf521e5d96",
+    "run.sh": "78a2a970218a9aeac513f80cd9d0f885332a22a71f6fa599fc1c3248a9189dbe"
+  },
+  "verifiedDownloadsSha256": {
+    "workspace.json": "5d4a9d96de4340718a95aa5e3f5cb4af7acf51da597df4d0ac5a2ed5f3d644a5",
+    "molecular.svg": "845f106d55e10b9db184a2cdc7d7797bd7251e5ef8f4201242f5b2034ea5b1c5",
+    "interaction.svg": "fcbb277792a3c820b8fe49383251cc860de0f9acf2d32d218a2bc23a53ff8c0d",
+    "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5"
+  },
+  "screenshotSha256": "a2b7e55bed751a38529bc312177514eccdc1e6305a8cbd837a8a147b85f60a39",
+  "ownerReadback": {
+    "state": "passed",
+    "pyUnitWizard": "0.29.5+5.g4b68ca4",
+    "pint": "0.26.2",
+    "checkOwnerExportsSha256": "fcbada4d5489fc8aa0c5276b7d4ddeb7d7712cb38f6c0ec18455f28e619822b7"
+  },
+  "crossHost": {
+    "missingMassWorkspaceBytesIdentical": true,
+    "editedWorkspacesDifferOnlyInPinPosition": true,
+    "pinByHost": {
+      "chromium": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 536.2768775266122,
+          "y": -92
+        }
+      },
+      "qt": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 537.3706275266122,
+          "y": -92.5
+        }
+      },
+      "webkitgtk": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 538.2768775266122,
+          "y": -92.5
+        }
+      }
+    }
+  },
+  "outstanding": "Exact current Conda artifact and installed candidate qualification."
+}

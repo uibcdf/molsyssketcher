@@ -141,6 +141,30 @@ the missing workspace factory, before its file data could be received. The
 exact Conda candidate and its host qualifications remain under P5.3.
 [Executed receipt](evidence/installed_workspace_files_20261130.json)
 
+#### WebKitGTK native downloads and reopen
+
+WebKitGTK 2.52.6 uses the same relocated resource manifest and prepared
+input as the Chromium and Sabueso Qt checks above. The 82 built modules
+and declarations match the offline npm installation. A private Xvfb
+MiniBrowser session writes to a task-owned XDG Downloads directory.
+WebDriver supplies the written path to the real file input. The receiver
+records trusted button clicks and trusted file-change events.
+[Default WebKitGTK download destination](https://www.webkitgtk.org/reference/webkit2gtk/stable/method.Download.set_destination.html) ·
+[WebDriver file input](https://www.w3.org/TR/webdriver/#element-send-keys)
+
+The ten checks receive the workspace JSON, both SVG figures and a second
+workspace with intentionally missing masses. The valid JSON reopens with
+the exact native page, filter, collapsed parent and pin. A wrong-schema
+file preserves both accepted views and their original SVGs. The missing
+mass example reopens with the original source and explicit missing marks.
+PyUnitWizard reopens the sealed owner measures from the native downloads.
+
+The three hosts produce identical missing-mass JSON. Only the coordinates
+of the same host-measured interaction pin differ in the edited workspace.
+The WebKitGTK unit peaks at 87 tasks with zero rejections. This receives the
+development resource layout. The exact Conda candidate remains pending.
+[Executed receipt](evidence/installed_workspace_webkit_20261130.json)
+
 ### Return through browser history
 
 When the browser keeps the workspace page in its back-forward cache, the
