@@ -165,6 +165,27 @@ The WebKitGTK unit peaks at 87 tasks with zero rejections. This receives the
 development resource layout. The exact Conda candidate remains pending.
 [Executed receipt](evidence/installed_workspace_webkit_20261130.json)
 
+#### Firefox ESR native downloads and reopen
+
+Firefox 153.8.0 ESR uses the same relocated resource manifest, offline npm
+module bytes and prepared workspace input. It starts directly at the local
+site in a fresh headless profile. WebDriver BiDi directs native downloads
+to a task-owned directory and supplies the actual file paths to the Open
+control. The same ten file checks as WebKitGTK receive trusted clicks and
+file selection. The service peaks at 118 tasks with zero rejections.
+[BiDi download behavior](https://w3c.github.io/webdriver-bidi/#command-browser-setDownloadBehavior) ·
+[BiDi file selection](https://w3c.github.io/webdriver-bidi/#command-input-setFiles)
+
+Firefox writes the workspace JSON and both complete SVGs. It restores the
+exact filtered, collapsed and pinned state from the downloaded JSON. A
+wrong-schema file preserves both current panes. The missing-mass workspace
+reopens with the original source and explicit absence. PyUnitWizard with
+Pint independently verifies the sealed inputs in the written JSON and SVGs.
+All four hosts produce identical missing-mass JSON. The edited workspace
+differs only in the host-measured coordinates of the same pin. Exact
+current Conda-candidate validation remains under P5.3.
+[Executed receipt](evidence/installed_workspace_firefox_20261130.json)
+
 ### Return through browser history
 
 When the browser keeps the workspace page in its back-forward cache, the

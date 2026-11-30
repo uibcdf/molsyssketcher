@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "a7f20f423bd8db4ca60be5e77e5f809c777e49ca",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "resourceSourceRevision": "f8bf990b705bb444ddc9183eba4ed523f70deb35",
+  "priorRelocatedResourceReceiving": [
+    "installed_workspace_files_20261130.json",
+    "installed_workspace_webkit_20261130.json"
+  ],
+  "priorInstalledFirefoxReceiving": "installed_firefox_esr_20261130.json",
+  "resourceLayout": {
+    "manifestSha256": "b95fe190f8225935b44a9285b8d7fb96786a8b18781e7d1aaf22f48394f2016e",
+    "manifestFiles": 85,
+    "entrySha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013",
+    "workspaceStageSha256": "28bf67985689905011d97ade11547257b2e0be063e0e7c5effbc9a96994adcc4",
+    "preparedInputsSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "matchedOfflineDistFiles": 82,
+  "verifiedStageFiles": 90,
+  "firefox": {
+    "release": "153.8.0esr",
+    "buildId": "20261117185949",
+    "download": "https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/linux-x86_64/en-US/firefox-153.8.0esr.tar.xz",
+    "releaseSha256": "a252c83e79b5520d452c6d49917c4ab3482ba9f35f856477b6c545efc5c493ac",
+    "checksumManifestSha256": "7dc641adc335214e16394e806d79f8284e9b2ada25216b5a2ab6dcdae5a097bd",
+    "signingSubkeyFingerprint": "827E658608679618CD349F93678E455D76767AA3",
+    "primaryKeyFingerprint": "14F26682D0916CDD81E37B6D61B7B526D98F0353",
+    "firefoxBinarySha256": "67c64bc7b03da8869d95aab6d8c651bcca882676f253374f5e12d34b6b392b89"
+  },
+  "browser": "153.8.0",
+  "viewport": {
+    "width": 1366,
+    "height": 682
+  },
+  "scope": "Native JSON and SVG workspace downloads and reopen from the relocated development resource layout.",
+  "transport": [
+    "Direct loopback startup",
+    "WebDriver BiDi browser.setDownloadBehavior",
+    "WebDriver BiDi input.setFiles"
+  ],
+  "limits": {
+    "runtimeMaxSeconds": 100,
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "allowedCpu": "2",
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128
+  },
+  "taskPeak": 118,
+  "taskLimitEvents": 0,
+  "checks": [
+    "both_initial_views_are_visible",
+    "trusted_molecular_pick_before_save",
+    "native_downloads_match_filtered_collapsed_pinned_workspace",
+    "both_native_figures_preserve_visible_scope_and_units",
+    "ligand_replacement_changes_the_accepted_analysis",
+    "real_json_reopen_restores_sources_filter_collapse_and_pin",
+    "bad_native_file_preserves_the_current_pair_and_controls",
+    "missing_masses_reopen_with_the_source_and_explicit_absence",
+    "download_export_and_file_selection_events_are_trusted",
+    "host_wrote_every_named_profile_file"
+  ],
+  "trustedEvents": {
+    "clicks": [
+      [
+        "save",
+        true
+      ],
+      [
+        "molecular-svg",
+        true
+      ],
+      [
+        "interaction-svg",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ],
+      [
+        "save",
+        true
+      ],
+      [
+        "open-example",
+        true
+      ]
+    ],
+    "opens": [
+      [
+        "workspace.json",
+        true
+      ],
+      [
+        "corrupt.json",
+        true
+      ],
+      [
+        "workspace.json",
+        true
+      ]
+    ]
+  },
+  "rawReceiptSha256": "84976173f930a4f048d871fd96d0b0da7906ab30796adfccedbaf71bae016051",
+  "logSha256": "ccb8705dd82e2868ec32c2d7dcb28e21cfc40abd5ac28d1f33063d97a42a7268",
+  "selectorSha256": {
+    "native-workspace.mjs": "3a250ac592bf7427829cb682c4c6606daa335cfef5dae13c770257319cdf2583",
+    "browser-example.mjs": "d511649c1bf964b844c4909174d3cde3ce554ecc27297bfc81ff14c6fb159e46",
+    "run.sh": "eab8e02f64a2600457f82b3eca133b567a3668cc1f960119c9995b88033db5d7"
+  },
+  "verifiedDownloadsSha256": {
+    "workspace.json": "11c2946fd2508e9eeb99e9eb9f612eea7860cf22a1c633d36ac2ad0973095464",
+    "molecular.svg": "a9e282be5350dcfd1a56a0effd2d035127e66bc7343640a654fe55af4aff3f9f",
+    "interaction.svg": "21621710a284948a708cc5f304725a3dee74b03eb412461c828f87ba24b8669e",
+    "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5"
+  },
+  "screenshotSha256": "9f52e7015ca18b3d3d815a9cf6cd33f38e1890e7fbe906349606380b6e0a18a7",
+  "ownerReadback": {
+    "state": "passed",
+    "pyUnitWizard": "0.29.5+5.g4b68ca4",
+    "pint": "0.26.2",
+    "checkOwnerExportsSha256": "fcbada4d5489fc8aa0c5276b7d4ddeb7d7712cb38f6c0ec18455f28e619822b7"
+  },
+  "crossHost": {
+    "missingMassWorkspaceBytesIdentical": true,
+    "editedWorkspacesDifferOnlyInPinPosition": true,
+    "pinByHost": {
+      "chromium": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 536.2768775266122,
+          "y": -92
+        }
+      },
+      "qt": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 537.3706275266122,
+          "y": -92.5
+        }
+      },
+      "webkitgtk": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 538.2768775266122,
+          "y": -92.5
+        }
+      },
+      "firefox-esr": {
+        "kind": "parent",
+        "parentIndex": 3,
+        "position": {
+          "x": 537.3458777707528,
+          "y": -92.72000122070312
+        }
+      }
+    }
+  },
+  "outstanding": "Exact current Conda artifact and installed candidate qualification."
+}
