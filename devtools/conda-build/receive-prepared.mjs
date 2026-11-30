@@ -1,21 +1,23 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { readInstalledResources } from "./installed-resources.mjs";
 
 const [prefix, ligandPath, linkedPath] = process.argv.slice(2);
 assert.ok(
   prefix && ligandPath && linkedPath,
   "Expected PREFIX BTS_JSON LINKED_JSON.",
 );
+const { directory, version, rawManifest, files } =
+  readInstalledResources(prefix);
 const {
   buildMolecularScene,
   buildInteractionDiagramScene,
   hitTestMolecularScene,
   mapInteractionParticipantToViewer,
-} = await import(
-  pathToFileURL(resolve(prefix, "share/molsyssketcher/dist/index.js")).href
-);
+} = await import(pathToFileURL(join(directory, "dist/index.js")).href);
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const measure = (text, size) => ({
   x: 0,
@@ -80,5 +82,10 @@ console.log(
     viewerAtoms: ordered.length,
     frameGuard: "stale",
     nodeVersion: process.versions.node,
+    installedVersion: version,
+    installedResourceFiles: files.size,
+    resourceManifestSha256: createHash("sha256")
+      .update(rawManifest)
+      .digest("hex"),
   }),
 );

@@ -254,6 +254,13 @@ exact bytes from either prefix. Chromium and Sabueso Qt open the prepared
 two-view workspace from the current relocated development resources.
 [Shared resource receiving](evidence/conda_shared_inventory_receiving_20261130.json)
 
+The prepared BTS and 1BRS Node consumer checks the complete resource
+inventory before importing the installed module. It receives the original
+private Conda prefix, its relocated copy and the current development layout.
+It refuses a missing README or changed declaration, and its receipt records
+the exact manifest of each admitted prefix.
+[Prepared inventory receipt](evidence/conda_prepared_inventory_20261130.json)
+
 The Conda builder starts from 122 verified archives in a fresh offline prefix.
 Its bounded local channel receives libmamba dry runs for both recipe prefixes
 using the 29 verified dependency archives. The npm cache installs the locked

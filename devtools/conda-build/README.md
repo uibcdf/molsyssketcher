@@ -29,6 +29,14 @@ Chromium and Sabueso Qt also open both views from the relocated current
 development layout using this reader.
 [Shared receiving receipt](../../devguide/evidence/conda_shared_inventory_receiving_20261130.json)
 
+The prepared BTS and 1BRS Node consumer also uses this reader before
+importing the installed module. The original 59-file private prefix and its
+relocated copy return identical receipts. The current 85-file staged prefix
+returns the same prepared identities. The local layout check includes seven
+refusal cases across the two Node consumers and visual staging, including a
+missing README and a changed declaration.
+[Prepared inventory receipt](../../devguide/evidence/conda_prepared_inventory_20261130.json)
+
 The current local layout passes after relocation with 85 manifested files.
 The historical 59-file private install passes the test from its original
 archive. Its entry point predates the workspace API required by the current

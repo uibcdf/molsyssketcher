@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "sourceBase": "152737795d4e53ef7664130000cacecfda609af9",
+  "sourceSha256": {
+    "devtools/check-conda-layout.mjs": "61854f0780db2c5a863d4cffd303841597062955fe674373423984a737b56b3c",
+    "devtools/conda-build/receive-prepared.mjs": "1a2a7a3e60bb160f126e3342972e19579c03600f0cf1568ea61e4605b14ec897",
+    "devtools/conda-build/installed-resources.mjs": "11d3751cc83f16d11de6248da5a757b777997b70991f8ad66fd0442a0cf01ce4"
+  },
+  "originalPrivateArchiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+  "scientificInputs": {
+    "btsPreparedSha256": "70c8ba5bc2f221923e595eba11baddf066fbe3740d39cc0a5c3ab4aeb9c70376",
+    "linked1brsSha256": "892a1155f1549973f619af6323f78f029f561121b31e4d69fbca046a3c391765"
+  },
+  "positive": {
+    "prefix": {
+      "exitCode": 0,
+      "receiptSha256": "4fe708f01d6632f004c090d13d7587fedf3bb5a5b9eaed89b525b0bc23ec4e52",
+      "receipt": {
+        "state": "passed",
+        "molecularAtoms": 17,
+        "nativeObservations": 2,
+        "participantRows": 6,
+        "sourceIndices": [
+          431
+        ],
+        "viewerIndices": [
+          29
+        ],
+        "viewerAtoms": 48,
+        "frameGuard": "stale",
+        "nodeVersion": "24.22.1",
+        "installedVersion": "0.0.0",
+        "installedResourceFiles": 59,
+        "resourceManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a"
+      }
+    },
+    "relocated": {
+      "exitCode": 0,
+      "receiptSha256": "4fe708f01d6632f004c090d13d7587fedf3bb5a5b9eaed89b525b0bc23ec4e52",
+      "receipt": {
+        "state": "passed",
+        "molecularAtoms": 17,
+        "nativeObservations": 2,
+        "participantRows": 6,
+        "sourceIndices": [
+          431
+        ],
+        "viewerIndices": [
+          29
+        ],
+        "viewerAtoms": 48,
+        "frameGuard": "stale",
+        "nodeVersion": "24.22.1",
+        "installedVersion": "0.0.0",
+        "installedResourceFiles": 59,
+        "resourceManifestSha256": "c90c3cb621886c3c21c11ade0371a916ed80b2e42aff3066d748545e2082d02a"
+      }
+    },
+    "dev-prefix": {
+      "exitCode": 0,
+      "receiptSha256": "85c786fef41825e99091e4a6d1095f0365faa114a5f66f71f30e08d1ab161ba0",
+      "receipt": {
+        "state": "passed",
+        "molecularAtoms": 17,
+        "nativeObservations": 2,
+        "participantRows": 6,
+        "sourceIndices": [
+          431
+        ],
+        "viewerIndices": [
+          29
+        ],
+        "viewerAtoms": 48,
+        "frameGuard": "stale",
+        "nodeVersion": "24.22.1",
+        "installedVersion": "0.0.0",
+        "installedResourceFiles": 85,
+        "resourceManifestSha256": "70834b39669a854916582a52b0162a222530ac010163589ec498dcf00f41ace6"
+      }
+    }
+  },
+  "independentConsumer": {
+    "checkoutImports": false,
+    "copiedSelectorAndHelpers": true,
+    "preparedReceiptSha256": "4fe708f01d6632f004c090d13d7587fedf3bb5a5b9eaed89b525b0bc23ec4e52"
+  },
+  "negativeOriginalPrivatePrefixCopies": {
+    "missing-readme": {
+      "baselineExitCode": 0,
+      "baselineReceiptSha256": "10e78e23ed287795c2028682375ee3f042cb1a86625e608289565873c290fc54",
+      "updatedExitCode": 1,
+      "updatedDiagnostic": "The installed resource root has missing or unlisted entries."
+    },
+    "changed-declaration": {
+      "baselineExitCode": 0,
+      "baselineReceiptSha256": "10e78e23ed287795c2028682375ee3f042cb1a86625e608289565873c290fc54",
+      "updatedExitCode": 1,
+      "updatedDiagnostic": "Installed resource digest mismatch."
+    }
+  },
+  "currentStagedLayout": {
+    "selector": "node devtools/check-conda-layout.mjs",
+    "validRelocatedRecipeTest": true,
+    "refusedVariantsInBothNodeConsumersAndVisualStaging": [
+      "omitted-entry",
+      "duplicate-member",
+      "unlisted-resource",
+      "linked-member",
+      "missing-readme",
+      "changed-declaration",
+      "wrong-export"
+    ]
+  },
+  "unit": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 512,
+    "memoryMaxMiB": 768,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 48,
+    "wallSeconds": 25,
+    "exitCode": 0,
+    "elapsedSeconds": 4.976,
+    "peakMemoryMiB": 40.6
+  },
+  "remaining": "Existing private artifact receiving and current local staging. Exact candidate checks, archive production, installation and public promotion remain separate gates."
+}

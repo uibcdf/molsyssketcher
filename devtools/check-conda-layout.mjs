@@ -21,6 +21,7 @@ const version = JSON.parse(
   readFileSync(join(root, "package.json"), "utf8"),
 ).version;
 const recipeTest = join(root, "devtools/conda-build/run_test.mjs");
+const preparedTest = join(root, "devtools/conda-build/receive-prepared.mjs");
 
 function checkRefusal(relocated, name, change, diagnostic) {
   const fixture = join(temporary, name);
@@ -30,13 +31,19 @@ function checkRefusal(relocated, name, change, diagnostic) {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   change(resources, manifest);
   writeFileSync(manifestPath, JSON.stringify(manifest) + "\n");
-  const result = spawnSync(process.execPath, [recipeTest, fixture, version], {
-    cwd: temporary,
-    encoding: "utf8",
-  });
-  if (result.error) throw result.error;
-  assert.equal(result.status, 1, `Expected installed refusal for ${name}.`);
-  assert.match(result.stderr, diagnostic);
+  const consumers = [
+    [recipeTest, fixture, version],
+    [preparedTest, fixture, "unused-bts.json", "unused-linked.json"],
+  ];
+  for (const command of consumers) {
+    const result = spawnSync(process.execPath, command, {
+      cwd: temporary,
+      encoding: "utf8",
+    });
+    if (result.error) throw result.error;
+    assert.equal(result.status, 1, `Expected installed refusal for ${name}.`);
+    assert.match(result.stderr, diagnostic);
+  }
   const site = join(temporary, `site-${name}`);
   assert.throws(
     () =>
@@ -103,6 +110,22 @@ try {
       );
     },
     /The installed resource root must use regular files and directories/,
+  );
+  checkRefusal(
+    relocated,
+    "missing-readme",
+    (path) => {
+      rmSync(join(path, "README.md"));
+    },
+    /The installed resource root has missing or unlisted entries/,
+  );
+  checkRefusal(
+    relocated,
+    "changed-declaration",
+    (path) => {
+      writeFileSync(join(path, "dist", "index.d.ts"), "export {};\n");
+    },
+    /Installed resource digest mismatch/,
   );
   checkRefusal(
     relocated,

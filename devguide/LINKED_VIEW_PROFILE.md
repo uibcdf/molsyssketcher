@@ -109,14 +109,20 @@ opened the prepared BTS molecular scene and the native barnase–barstar diagram
 from both resource locations. Native source atom 431 maps to viewer index 29
 for structure 0. Structure 1 returns `stale`.
 
-For receiving an installed prefix, copy the scripts and original prepared
-inputs to a temporary consumer directory. From that directory use the pinned
-Node runtime and the prefix created by Conda.
+For receiving an installed prefix, copy the checked-in `devtools/conda-build/`
+directory, `devtools/version.mjs` and the original prepared inputs to a
+temporary consumer directory, preserving their relative paths. From that
+directory use the pinned Node runtime and the prefix created by Conda.
 
 ```bash
-node run_test.mjs "$PREFIX" 0.0.0
-node receive-prepared.mjs "$PREFIX" bts-prepared.json linked.json
+node devtools/conda-build/run_test.mjs "$PREFIX" 0.0.0
+node devtools/conda-build/receive-prepared.mjs "$PREFIX" bts-prepared.json linked.json
 ```
+
+`receive-prepared.mjs` validates the complete installed inventory before
+importing the library. Its receipt includes the manifest hash, installed
+version and verified file count alongside the molecular and interface results.
+[Inventory receiving](evidence/conda_prepared_inventory_20261130.json)
 
 `run_test.mjs` and `receive-prepared.mjs` live in
 [`devtools/conda-build`](../devtools/conda-build/).
