@@ -13,6 +13,11 @@ export interface ViewInspector {
 export interface ViewInspectorOptions {
   /** Add a search field that filters the inspector's native list. */
   readonly search?: boolean;
+  /**
+   * Return true after accepting a changed selection status for announcement.
+   * A false return or a thrown error leaves announcement to the browser.
+   */
+  readonly announceSelection?: (message: string) => boolean;
 }
 
 interface Target {
@@ -47,7 +52,7 @@ interface InspectorSource {
 function mountInspector(
   container: HTMLElement,
   title: string,
-  searchable: boolean,
+  options: ViewInspectorOptions,
   source: InspectorSource,
 ): ViewInspector {
   if (!container?.isConnected || !container.ownerDocument)
@@ -90,9 +95,8 @@ function mountInspector(
   const directStatus =
     typeof notify === "function" &&
     policy?.allowsFeature("aria-notify") === true;
-  if (directStatus) status.setAttribute("aria-live", "off");
   fieldset.append(legend, scope);
-  const search = searchable ? doc.createElement("input") : null;
+  const search = options.search === true ? doc.createElement("input") : null;
   const matches = search ? doc.createElement("p") : null;
   if (search && matches) {
     search.type = "search";
@@ -189,8 +193,20 @@ function mountInspector(
       : "No selection.";
     if (message !== statusText.data) {
       const previous = statusText.data;
+      let acceptedByHost = false;
+      if (previous && options.announceSelection) {
+        try {
+          acceptedByHost = options.announceSelection(message) === true;
+        } catch {
+          // A failed host submission leaves browser announcements available.
+        }
+      }
+      if (acceptedByHost || directStatus)
+        status.setAttribute("aria-live", "off");
+      else status.removeAttribute("aria-live");
       statusText.data = message;
-      if (directStatus && previous) notify.call(status, message);
+      if (directStatus && previous && !acceptedByHost)
+        notify.call(status, message);
     }
   }
 
@@ -248,7 +264,7 @@ export function createMolecularInspector(
   options: ViewInspectorOptions = {},
 ): ViewInspector {
   const searchable = options.search === true;
-  return mountInspector(container, "Molecular inspector", searchable, {
+  return mountInspector(container, "Molecular inspector", options, {
     read() {
       const { lifecycle, accepted, selection } = view.state;
       return {
@@ -356,7 +372,7 @@ export function createInteractionInspector(
   options: ViewInspectorOptions = {},
 ): ViewInspector {
   const searchable = options.search === true;
-  return mountInspector(container, "Interaction inspector", searchable, {
+  return mountInspector(container, "Interaction inspector", options, {
     read() {
       const { lifecycle, accepted, selection, atomLayers, historical } =
         view.state;

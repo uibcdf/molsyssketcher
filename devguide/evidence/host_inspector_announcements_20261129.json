@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "scope": "Public inspector host callback, refusal and failure fallback in both development hosts, plus exact Qt WebChannel and Orca speech on a private virtual desktop.",
+  "sourceBase": "4bbe6f15f775039f90c8716263b884be964a8418",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "sourceSha256": {
+    "src/inspectors.ts": "7dd1487a2bf7de8becf489b870c3d1e3a9580aa993482f8badba59a4795b1c6d",
+    "devtools/receive-inspectors.mjs": "ee67d9d1deca15320ad641e5249c8f26e00e2c93bc2e7a98a5d5228c8a00c57d"
+  },
+  "manifestSha256": "247a3870484043c01435bad1fa31b2e6610d3d85faebef9691952415e38f016d",
+  "inputsSha256": {
+    "depositedOpenFragments": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+    "speechControls": "6873a061903ac73779732a4d8abe39d2544b5001608e7e2c0a9d26a5c7b0a5ff"
+  },
+  "platform": {
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "158.0.8127.36",
+    "qtWebEngine": "6.10.2",
+    "pySide": "6.10.2",
+    "qtGuiAtSpiBridgeFeature": 1,
+    "orca": "50.3",
+    "atSpi": "2.60.4",
+    "speechDispatcher": "0.12.1",
+    "sabuesoCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "sabuesoHostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "display": "Private 1280 × 1080 Xvfb and Matchbox session"
+  },
+  "runs": {
+    "chromiumBrowser": {
+      "passed": 34,
+      "receiptSha256": "9ed2392b51bb78246231d50cc97fdcb303a7c033347735a83aea39bbfc170474"
+    },
+    "qtNativeTreeAndControls": {
+      "passed": 42,
+      "receiptSha256": "a247e2f9fde66deb3dfbe5ccb67a3361ed5a3e93508762855c4d7ca90b853a85"
+    },
+    "qtWebChannelSpeech": {
+      "exitCode": 0,
+      "mode": "Selection callback to QWebChannel to native Qt announcement on the owned Sabueso window. DOM status mutations supply the comparison trace.",
+      "exactStandaloneUtterances": 7,
+      "nativeMessages": [
+        "Native announcement control confirmed.",
+        "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+        "Selected bond bond:0, single, between 295 and 296",
+        "No selection.",
+        "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+        "No selection.",
+        "Selected leg 1 donor, occurrence 0, Ammonia atom:0"
+      ],
+      "capturePcmBytes": 2789754,
+      "capturePcmSha256": "d5a699101a49d128ee2ae9698f1361af691030631a27c88983834be1c84d249b",
+      "wallSeconds": 23.705,
+      "peakMemoryMiB": 340.9,
+      "peakTasks": 79,
+      "taskLimitEvents": 0,
+      "phaseSignals": [
+        {
+          "pcmChangeBytes": 478540,
+          "panel": "plain",
+          "state": "Native announcement control confirmed.",
+          "phrases": [
+            "Native announcement control confirmed.",
+            "Browse mode",
+            "MolSysSketcher spoken inspector controls",
+            "document web",
+            "Update live-region control",
+            "button."
+          ],
+          "tasks": 76
+        },
+        {
+          "pcmChangeBytes": 573502,
+          "panel": "molecular",
+          "state": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+          "phrases": [
+            "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+            "Browse mode",
+            "Select target",
+            "button."
+          ],
+          "tasks": 76
+        },
+        {
+          "pcmChangeBytes": 249742,
+          "panel": "molecular",
+          "state": "Selected bond bond:0, single, between 295 and 296",
+          "phrases": [
+            "Selected bond bond:0, single, between 295 and 296",
+            "Browse mode",
+            "Select target",
+            "button."
+          ],
+          "tasks": 76
+        },
+        {
+          "pcmChangeBytes": 143706,
+          "panel": "molecular",
+          "state": "No selection.",
+          "phrases": [
+            "No selection.",
+            "Clear selection",
+            "button."
+          ],
+          "tasks": 76
+        },
+        {
+          "pcmChangeBytes": 341368,
+          "panel": "interaction",
+          "state": "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "phrases": [
+            "leaving panel.",
+            "Interaction inspector 1 visible of 1 retained observations · 1 in the original query. Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+            "panel",
+            "Inspect target",
+            "combo box.",
+            "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+            "Browse mode",
+            "Select target",
+            "button."
+          ],
+          "tasks": 75
+        },
+        {
+          "pcmChangeBytes": 187182,
+          "panel": "interaction",
+          "state": "No selection.",
+          "phrases": [
+            "No selection.",
+            "leaving panel.",
+            "Show water path",
+            "button."
+          ],
+          "tasks": 75
+        },
+        {
+          "pcmChangeBytes": 349636,
+          "panel": "interaction",
+          "state": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "phrases": [
+            "Interaction inspector 1 visible of 1 retained observations · 1 in the original query. leg 1 donor, occurrence 0, Ammonia atom:0 Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+            "panel",
+            "Inspect target",
+            "combo box.",
+            "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+            "Browse mode",
+            "Select target",
+            "button."
+          ],
+          "tasks": 75
+        }
+      ]
+    },
+    "focusedBuildAndChecks": {
+      "publicModulePassed": 28,
+      "typeCheckPassed": true,
+      "documentationPassed": true,
+      "reportIndexesPassed": true,
+      "formatPassed": true
+    },
+    "chromiumNativeTreeAttempts": {
+      "result": "Interrupted on both attempts before the first live native tree read. The exact first selection announcement arrived once each time.",
+      "exitCode": 1,
+      "failure": "EAGAIN when starting the second AT-SPI observer process within the 128-task ceiling",
+      "observedFirstSelection": {
+        "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+        "priority": 1
+      }
+    },
+    "chromiumDirectSpeech": {
+      "exitCode": 0,
+      "mode": "No host endpoint. The new public callback declined each submission and the browser delivered its direct announcements.",
+      "exactStandaloneUtterances": 7,
+      "capturePcmBytes": 10281098,
+      "capturePcmSha256": "a6be4311fc6403427bd51b5b2e35179a67d20058784f14ba566ce938812ecd95",
+      "wallSeconds": 57.095,
+      "peakMemoryMiB": 274.5,
+      "peakTasks": 128,
+      "taskLimitEvents": 4,
+      "phaseSignals": [
+        {
+          "pcmChangeBytes": 559634,
+          "panel": "plain",
+          "state": "Native announcement control confirmed.",
+          "phrases": [
+            "Native announcement control confirmed."
+          ],
+          "tasks": 119
+        },
+        {
+          "pcmChangeBytes": 1309008,
+          "panel": "molecular",
+          "state": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297",
+          "phrases": [
+            "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C · single · inferred · source bond 297"
+          ],
+          "tasks": 119
+        },
+        {
+          "pcmChangeBytes": 1398954,
+          "panel": "molecular",
+          "state": "Selected bond bond:0, single, between 295 and 296",
+          "phrases": [
+            "Focus mode",
+            "Selected bond bond:0, single, between 295 and 296"
+          ],
+          "tasks": 119
+        },
+        {
+          "pcmChangeBytes": 530702,
+          "panel": "molecular",
+          "state": "No selection.",
+          "phrases": [
+            "No selection."
+          ],
+          "tasks": 120
+        },
+        {
+          "pcmChangeBytes": 1639374,
+          "panel": "interaction",
+          "state": "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "phrases": [
+            "Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+            "Read-only schematic interaction diagram. Drag to pan; wheel zooms at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter or Space selects; Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: evaluated. Native measurement columns retain their units. Method: molsysmt.interactions.pi_pi.get_pi_pi_interactions. Selected Pi–pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm."
+          ],
+          "tasks": 120
+        },
+        {
+          "pcmChangeBytes": 2771738,
+          "panel": "interaction",
+          "state": "No selection.",
+          "phrases": [
+            "No selection."
+          ],
+          "tasks": 119
+        },
+        {
+          "pcmChangeBytes": 529162,
+          "panel": "interaction",
+          "state": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "phrases": [
+            "leaving panel.",
+            "Select target",
+            "button.",
+            "Browse mode",
+            "Selected leg 1 donor, occurrence 0, Ammonia atom:0"
+          ],
+          "tasks": 118
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Wiring and receiving the announcement endpoint in the supported Sabueso explorer deployment.",
+    "Independent researcher accessibility review."
+  ]
+}

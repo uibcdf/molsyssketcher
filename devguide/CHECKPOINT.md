@@ -38,7 +38,7 @@ development checkpoint. Release creation and Conda publication are deferred.
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
-| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Orca speaks the five Chromium selections. Ubuntu Qt exposes exact native selection text and a test relay produces the equivalent speech. Supported Qt host integration and independent researcher review remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Orca speaks the five Chromium selections. The public inspector callback now receives equivalent speech through QWebChannel and Ubuntu Qt's native bridge. Supported Qt host integration and independent researcher review remain P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | Performance and budgets | Both matched 1BRS layouts received extended 96-cycle combined-view sessions in Chromium and Qt. The verified inputs and receiver are ready for Nauta or Spika. Take matched captures on the connected workstation and agree workload-specific budgets for P0.6/P5.2/I5.4. [Extended lifetime](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | The private worker trial now runs from a relocated archive outside the checkout in both development hosts. The actual BTS Card job, Deck occurrence ownership and supported installed deployment remain P1.2 work. [Worker trial](SABUESO_HANDOFF.md#relocated-private-worker-trial) |
@@ -387,6 +387,16 @@ relay using Qt's native announcement API received exact speech for all
 five selections. P5.1 retains supported Qt host integration and independent
 researcher review.
 [Accessibility evidence](TESTS_AND_VALIDATION.md#orca-selection-speech-and-the-ubuntu-qt-bridge)
+
+The public `announceSelection` callback now supports both inspectors. The
+Chromium and Qt selectors passed 34 and 42 checks respectively, with fallback
+after host refusal or failure. In the Qt control the callback submitted six
+exact selection updates and the independent control through QWebChannel.
+Orca spoke each once on the isolated Ubuntu Qt bridge build. The additional
+update cleared the old selection when the interaction diagram changed.
+Chromium delivered the same seven messages after the host callback declined.
+[Host contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
+[Executed receipt](evidence/host_inspector_announcements_20261129.json)
 
 ## Orca receiving and accessibility regressions — 2026-11-28
 

@@ -606,6 +606,82 @@ async function receive({ page, check, receipt }, send) {
     }),
   );
   check(
+    "host_announcements_receive_exact_changes_and_restore_browser_fallback",
+    await page.evaluate(async () => {
+      const { createMolecularInspector, createInteractionInspector } =
+        await import("./assets/share/molsyssketcher/dist/index.js");
+      for (const [view, createInspector] of [
+        [openFragments.molecular, createMolecularInspector],
+        [openFragments.interaction, createInteractionInspector],
+      ]) {
+        const { generation } = view.state.accepted.scene;
+        view.setSelection(null, generation);
+        await Promise.resolve();
+        const mount = document.createElement("div");
+        document.body.append(mount);
+        const messages = [];
+        let submission = "accept";
+        const inspector = createInspector(mount, view, {
+          announceSelection(message) {
+            messages.push(message);
+            if (submission === "throw")
+              throw Error("Announcement unavailable.");
+            return submission === "accept";
+          },
+        });
+        try {
+          const status = mount.querySelector("[role=status]");
+          const baselineLive = status.getAttribute("aria-live");
+          const [select, clear] = mount.querySelectorAll("button");
+          if (messages.length || status.textContent !== "No selection.")
+            return false;
+          select.focus();
+          select.click();
+          await Promise.resolve();
+          const selected = status.textContent;
+          if (
+            !selected.startsWith("Selected ") ||
+            messages.length !== 1 ||
+            messages[0] !== selected ||
+            status.getAttribute("aria-live") !== "off" ||
+            document.activeElement !== select
+          )
+            return false;
+          select.click();
+          await Promise.resolve();
+          if (messages.length !== 1) return false;
+          submission = "decline";
+          clear.click();
+          await Promise.resolve();
+          if (
+            messages[1] !== "No selection." ||
+            status.textContent !== messages[1] ||
+            status.getAttribute("aria-live") !== baselineLive
+          )
+            return false;
+          submission = "throw";
+          select.click();
+          await Promise.resolve();
+          if (
+            messages[2] !== selected ||
+            status.textContent !== selected ||
+            status.getAttribute("aria-live") !== baselineLive ||
+            !view.state.selection
+          )
+            return false;
+          inspector.dispose();
+          view.setSelection(null, generation);
+          await Promise.resolve();
+          if (messages.length !== 3) return false;
+        } finally {
+          inspector.dispose();
+          mount.remove();
+        }
+      }
+      return true;
+    }),
+  );
+  check(
     "retirement_clears_controls_and_leaves_the_other_view_untouched",
     await page.evaluate(async () => {
       const { interaction, molecular } = openFragments;

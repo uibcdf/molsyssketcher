@@ -234,6 +234,28 @@ path and independent researcher review.
 [Executed receipt](evidence/orca_selection_and_ubuntu_qt_20261129.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+#### Host announcement callback
+
+Both Chromium and Qt receive the public inspector option for host
+announcements. The selector checks exact text, quiet initial rendering,
+suppression of repeated statuses, focus retention, fallback after a false
+return or an exception, and disposal. The live status remains available to
+the accessibility tree when the host accepts the announcement.
+
+The Qt speech control used the public callback in both inspectors and sent
+the text over QWebChannel to Qt's native announcement API. The owned
+loopback document and Sabueso window produced one exact Orca utterance and
+synthesized audio for the plain control and every status change. In
+addition to the five selection actions, switching the interaction diagram
+announced the clearing of its previous selection. The DOM trace, native
+endpoint and Orca trace agreed in order and exact text. A separate Chromium
+run declined all host submissions and delivered the same seven messages
+through the browser's direct announcements. The automatic Chromium native
+tree read reached the process ceiling after receiving the first event.
+The voice tests ran on private virtual desktops with development packages.
+[Integration contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
+[Executed receipt](evidence/host_inspector_announcements_20261129.json)
+
 ## Evidence levels
 
 Keep source inspection, a synthetic control, a real provider test, browser

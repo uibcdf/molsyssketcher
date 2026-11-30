@@ -167,6 +167,42 @@ fields while programmatic selection returned the declared public fields.
 atoms and bonds. A public-module Node regression and actual pointer receiving
 cover the correction; the inspector keeps its strict correspondence checks.
 
+## Native inspector announcements
+
+Both HTML inspector factories accept `ViewInspectorOptions.announceSelection`.
+The synchronous callback receives the exact changed status text, including
+clear actions and a new diagram clearing its previous selection. Initial
+rendering and unchanged text are quiet. A callback that accepts the message
+returns `true`, which makes the host responsible for that announcement.
+When it returns `false` or throws, the inspector uses the browser's
+`ariaNotify()` or its polite live region. The status text, focus and
+selection remain available in either mode.
+
+```js
+const inspectorOptions = {
+  announceSelection(message) {
+    if (!announcementEndpoint) return false;
+    announcementEndpoint.announce(message);
+    return true;
+  },
+};
+
+createMolecularInspector(molecularControls, molecular, inspectorOptions);
+createInteractionInspector(interactionControls, interaction, inspectorOptions);
+```
+
+The Qt trial supplied `announcementEndpoint` through QWebChannel after
+initialization on the owned loopback document. Its native slot checked the
+current page and dispatched the exact text on the accessible view with
+`QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(view, message))`.
+The handler submitted plain text through Qt with polite priority. Ubuntu
+PySide/Qt WebEngine 6.10.2 with an enabled AT-SPI bridge received this path.
+The supported Sabueso installation still needs the native endpoint wired into
+its actual explorer and a Qt build with that bridge enabled.
+[Qt WebChannel](https://doc.qt.io/qt-6/qtwebchannel-javascript.html) ·
+[Native announcement API](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QAccessibleAnnouncementEvent.html) ·
+[Receiving evidence](evidence/host_inspector_announcements_20261129.json)
+
 ## Executed receiving and remaining consumer work
 
 The optional selector is:

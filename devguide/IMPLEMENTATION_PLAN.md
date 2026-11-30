@@ -24,7 +24,8 @@ P5.3 retains its partial state. P5.1 receives opt-in native HTML inspectors
 alongside both SVG views. Chromium delivers exact native AT-SPI selection
 announcements and Orca speaks the five selection statuses. The Sabueso
 window receives the native tree on Ubuntu's AT-SPI-enabled Qt 6.10.2.
-A test relay confirms exact Qt speech via the native announcement API.
+Both inspectors support a host announcement callback. A QWebChannel trial
+receives exact Qt speech via the native announcement API.
 Supported Qt host integration and independent researcher review remain P5.1 work.
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
@@ -266,7 +267,7 @@ longer completes P4.4.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium delivers exact native AT-SPI announcements and Orca speech for an atom, bond, clear action, observation and role. The Sabueso window exposes exact selection text through Ubuntu Qt 6.10.2's native bridge and a test relay confirms the same exact speech via the native announcement API. Supported Qt host integration and independent researcher review remain open. [Accessibility evidence](TESTS_AND_VALIDATION.md#orca-selection-speech-and-the-ubuntu-qt-bridge) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
+| P5.1 | partial | Both SVG roots expose keyboard focus. The HTML inspectors receive trusted keyboard selection and mapped search in both hosts. Chromium delivers exact native AT-SPI announcements and Orca speech for an atom, bond, clear action, observation and role. Ubuntu Qt 6.10.2 receives the exact native tree and spoken selection via the public inspector callback and a QWebChannel test endpoint. Supported Qt host integration and independent researcher review remain open. [Accessibility evidence](TESTS_AND_VALIDATION.md#host-announcement-callback) · [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) |
 | P5.2 | partial | Retained and cold controls measure dense replacement cost in both hosts. The matched two 1BRS layouts receive 768 combined-view replacement and disposal cycles over eight fresh sessions. Renderer counters and complete task-owned Linux cgroup memory are retained separately. Longer application lifetime, accepted budgets and physical-display measurements remain pending. [Extended lifetime](TESTS_AND_VALIDATION.md#extended-combined-view-lifetime) · [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | P5.3 | partial | The versioned generic recipe builds a private archive that passes the recipe test, independent installation and both visual profiles in Chromium and Qt. A separate temporary-recipe archive supports the bounded Card/Deck receiving. Broader installed host and exact public-candidate qualification remain pending. |
 | P5.4 | todo | Applicable CI, governance and delivery route and exact-candidate checks. The internal tag records a development checkpoint. Full Ixtlilton validation and package checks are postponed indefinitely. Publication remains deferred. [Resumption conditions](RESUMING.md#deferred-candidate-validation) |
