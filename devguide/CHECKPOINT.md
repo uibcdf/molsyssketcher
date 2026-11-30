@@ -93,6 +93,12 @@ and picks. The same exact connector receives eight trusted clicks and
 changed-pixel captures per host.
 [Connector picking](TESTS_AND_VALIDATION.md#connector-picking-on-retained-interaction-diagrams)
 
+Both HTML inspectors keep selection and disposal current after a host
+inspection listener throws. Chromium and Qt also receive the error through
+the browser. Chromium retains the five exact direct native announcements
+in a separate AT-SPI run.
+[Inspection subscriber failure](TESTS_AND_VALIDATION.md#inspection-subscriber-failure)
+
 The relocated RDKit worker now refuses duplicate JSON fields, unsupported
 encodings and incomplete Unicode in references before preparing a result.
 Both development hosts receive the typed refusal and then recover the valid

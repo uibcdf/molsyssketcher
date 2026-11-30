@@ -778,6 +778,102 @@ async function receive({ page, check, receipt }, send) {
       return true;
     }),
   );
+  const listenerIsolation = await page.evaluate(async () => {
+    const api = await import("./assets/share/molsyssketcher/dist/index.js");
+    const nextTask = () => new Promise((resolve) => setTimeout(resolve, 0));
+    const trials = [];
+    for (const [name, createView, createInspector, original] of [
+      [
+        "Molecular",
+        api.createMolecularSvgView,
+        api.createMolecularInspector,
+        openFragments.molecular,
+      ],
+      [
+        "Interaction",
+        api.createInteractionSvgView,
+        api.createInteractionInspector,
+        openFragments.interaction,
+      ],
+    ]) {
+      const canvas = document.createElement("div");
+      const mount = document.createElement("div");
+      document.body.append(canvas, mount);
+      const view = createView(canvas, {
+        instanceId: `inspection-error-${name}`,
+      });
+      const input = original.state.accepted.document;
+      if ((await view.replace(input)).status !== "accepted")
+        throw Error(
+          "Expected the original prepared view for the listener test.",
+        );
+      const message = `Host inspection observer failed for ${name} View`;
+      const errors = [];
+      const announcements = [];
+      const lifecycle = [];
+      const capture = (event) => {
+        if (event.error?.message !== message) return;
+        errors.push(event.error.message);
+        event.preventDefault();
+      };
+      window.addEventListener("error", capture);
+      const removeFailure = view.subscribeInspection(() => {
+        throw Error(message);
+      });
+      const inspector = createInspector(mount, view, {
+        announceSelection(text) {
+          announcements.push(text);
+          return true;
+        },
+      });
+      const removeSibling = view.subscribeInspection(() =>
+        lifecycle.push(view.state.lifecycle),
+      );
+      try {
+        const status = mount.querySelector("[role=status]");
+        mount.querySelector("button").click();
+        await nextTask();
+        const selection = status.textContent;
+        view.dispose();
+        await nextTask();
+        trials.push({
+          name,
+          errors,
+          announcements,
+          lifecycle,
+          selection,
+          closedStatus: status.textContent,
+          closedScope: mount.querySelector("fieldset > p").textContent,
+          controlsRetired: mount.querySelector("select").disabled,
+        });
+      } finally {
+        removeFailure();
+        removeSibling();
+        inspector.dispose();
+        view.dispose();
+        window.removeEventListener("error", capture);
+        mount.remove();
+        canvas.remove();
+      }
+    }
+    return trials;
+  });
+  receipt.listenerIsolation = listenerIsolation;
+  check(
+    "throwing_inspection_observer_reports_errors_and_leaves_both_companions_current",
+    listenerIsolation.every(
+      (trial) =>
+        trial.errors.length === 2 &&
+        trial.lifecycle.join() === "ready,disposed" &&
+        trial.selection.startsWith("Selected ") &&
+        trial.announcements.length === 2 &&
+        trial.announcements[0] === trial.selection &&
+        trial.announcements[1] === "No selection." &&
+        trial.closedStatus === "No selection." &&
+        trial.closedScope === `${trial.name} View closed.` &&
+        trial.controlsRetired,
+    ),
+  );
   check(
     "retirement_clears_controls_and_leaves_the_other_view_untouched",
     await page.evaluate(async () => {

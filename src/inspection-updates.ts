@@ -30,7 +30,15 @@ export class InspectionUpdates {
       this.#pending = false;
       try {
         for (const listener of [...this.#listeners]) {
-          if (this.#listeners.has(listener)) listener();
+          if (!this.#listeners.has(listener)) continue;
+          try {
+            listener();
+          } catch (error) {
+            // Report the host's error after the other companions have refreshed.
+            queueMicrotask(() => {
+              throw error;
+            });
+          }
         }
       } finally {
         if (this.#closed && !this.#pending) this.#listeners.clear();

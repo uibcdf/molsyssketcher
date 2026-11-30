@@ -283,6 +283,27 @@ development host, and the previous Qt/Orca receipt remains the earlier
 executed speech evidence.
 [Callback lifetime receipt](evidence/inspector_announcement_lifetime_20261130.json)
 
+#### Inspection subscriber failure
+
+The public inspection update queue delivers the current view state to the
+remaining subscribers when one listener throws. Each error still reaches
+the browser's error event. This keeps an HTML inspector and a separate
+subscriber current through selection and disposal even when an earlier
+host observer fails.
+
+The same [inspector receiver](../devtools/receive-inspectors.mjs) mounts
+each view with a throwing subscriber before its HTML inspector and a
+healthy subscriber after it. The earlier Chromium build reports two
+errors per view, omits both selection transitions and leaves the closed
+view's controls active. The corrected builds report the errors while
+delivering the selected status, the cleared status, the closed scope and
+the retired controls.
+Chromium passes 36 inspector checks and Sabueso Qt passes 41. A separate
+isolated Chromium AT-SPI run passes 41 and receives the same five native
+announcements once each with polite priority.
+[Subscriber failure receipt](evidence/inspection_listener_isolation_20261130.json) ·
+[Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 #### Picker descriptions after reopening
 
 In both views, the focused inspector list exposes its scope and current

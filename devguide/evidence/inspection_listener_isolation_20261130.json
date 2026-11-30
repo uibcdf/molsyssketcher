@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "baseRevision": "b137f2226d9bd511fd769a839c1c21595d177894",
+  "scope": "Public HTML inspectors and subscriber error reporting in Chromium and Sabueso Qt, plus Chromium AT-SPI events on an isolated virtual display.",
+  "baselineStage": {
+    "manifestSha256": "5169cb9781f683a004139b80e5e33964f50880eefa8b585000303c68d1f0c361",
+    "inspectorUpdateModuleSha256": "36b45946e0e7de17b27986475da536a346651a624d4f3ad1bb9f5ad3fa076521",
+    "verifiedFiles": 90
+  },
+  "fixedStage": {
+    "manifestSha256": "71d71845cc652f04142927ce76a230ee3b2dacc18d501405afcdb47ed567bd35",
+    "inspectorUpdateModuleSha256": "9ce7489131472a5128acc02e25801e586535ef34aa1feff0324356a0e4661c2c",
+    "verifiedFiles": 90
+  },
+  "inputSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+  "receiverSha256": "8aba0eda317f35de35633717f8f6b5e980724506e379e476d519634a2aa1b1f4",
+  "runs": [
+    {
+      "case": "baseline-chromium",
+      "state": "failed",
+      "checksReached": 30,
+      "host": "158.0.8127.36",
+      "receiptSha256": "2400448bf115c9e94d6b8b755c6445ce09ce3fbbdd995c07f672a9de6f880510",
+      "cases": [
+        {
+          "name": "Molecular",
+          "errors": [
+            "Host inspection observer failed for Molecular View",
+            "Host inspection observer failed for Molecular View"
+          ],
+          "announcements": [],
+          "lifecycle": [],
+          "selection": "No selection.",
+          "closedStatus": "No selection.",
+          "closedScope": "4 depicted atoms and 3 depicted bonds.",
+          "controlsRetired": false
+        },
+        {
+          "name": "Interaction",
+          "errors": [
+            "Host inspection observer failed for Interaction View",
+            "Host inspection observer failed for Interaction View"
+          ],
+          "announcements": [],
+          "lifecycle": [],
+          "selection": "No selection.",
+          "closedStatus": "No selection.",
+          "closedScope": "2 visible of 2 retained observations \u00b7 16 in the original query.",
+          "controlsRetired": false
+        }
+      ]
+    },
+    {
+      "case": "fixed-chromium",
+      "state": "passed",
+      "checksReached": 36,
+      "host": "158.0.8127.36",
+      "receiptSha256": "b8d29893739e2261f24a4b79955f1cf76b552cb4749508c5b976863c9a797780",
+      "cases": [
+        {
+          "name": "Molecular",
+          "errors": [
+            "Host inspection observer failed for Molecular View",
+            "Host inspection observer failed for Molecular View"
+          ],
+          "announcements": [
+            "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "closedStatus": "No selection.",
+          "closedScope": "Molecular View closed.",
+          "controlsRetired": true
+        },
+        {
+          "name": "Interaction",
+          "errors": [
+            "Host inspection observer failed for Interaction View",
+            "Host inspection observer failed for Interaction View"
+          ],
+          "announcements": [
+            "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+          "closedStatus": "No selection.",
+          "closedScope": "Interaction View closed.",
+          "controlsRetired": true
+        }
+      ]
+    },
+    {
+      "case": "fixed-qt",
+      "state": "passed",
+      "checksReached": 41,
+      "host": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "36ffdbb3e25217766972f637fba749a146c586aa17b357a0b8eec6f2e5d31b1e",
+      "cases": [
+        {
+          "name": "Molecular",
+          "errors": [
+            "Host inspection observer failed for Molecular View",
+            "Host inspection observer failed for Molecular View"
+          ],
+          "announcements": [
+            "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "closedStatus": "No selection.",
+          "closedScope": "Molecular View closed.",
+          "controlsRetired": true
+        },
+        {
+          "name": "Interaction",
+          "errors": [
+            "Host inspection observer failed for Interaction View",
+            "Host inspection observer failed for Interaction View"
+          ],
+          "announcements": [
+            "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+          "closedStatus": "No selection.",
+          "closedScope": "Interaction View closed.",
+          "controlsRetired": true
+        }
+      ],
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    },
+    {
+      "case": "chromium-native-events-only",
+      "state": "passed",
+      "checksReached": 41,
+      "host": "158.0.8127.36",
+      "receiptSha256": "c77bbb34c01f6b71ac6f61da404171f8417bac7d031ffe1de85b9b7a094a5bd8",
+      "cases": [
+        {
+          "name": "Molecular",
+          "errors": [
+            "Host inspection observer failed for Molecular View",
+            "Host inspection observer failed for Molecular View"
+          ],
+          "announcements": [
+            "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "closedStatus": "No selection.",
+          "closedScope": "Molecular View closed.",
+          "controlsRetired": true
+        },
+        {
+          "name": "Interaction",
+          "errors": [
+            "Host inspection observer failed for Interaction View",
+            "Host inspection observer failed for Interaction View"
+          ],
+          "announcements": [
+            "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+            "No selection."
+          ],
+          "lifecycle": [
+            "ready",
+            "disposed"
+          ],
+          "selection": "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+          "closedStatus": "No selection.",
+          "closedScope": "Interaction View closed.",
+          "controlsRetired": true
+        }
+      ],
+      "nativeAnnouncements": [
+        {
+          "name": "molecular_atom",
+          "text": "Selected atom 295, N, 1 attached hydrogens. Open covalent link from atom 295 to LYS A39 C \u00b7 single \u00b7 inferred \u00b7 source bond 297",
+          "priority": 1
+        },
+        {
+          "name": "molecular_bond",
+          "text": "Selected bond bond:2, double, between 297 and 298",
+          "priority": 1
+        },
+        {
+          "name": "clear_selection",
+          "text": "No selection.",
+          "priority": 1
+        },
+        {
+          "name": "interaction_observation",
+          "text": "Selected Pi\u2013pi observation, occurrence 0, 2 roles, distance 0.35 nm, plane angle 0 radians, offset a 0 nm, offset b 0 nm, rms deviation a 0 nm, rms deviation b 0 nm, max deviation a 0 nm, max deviation b 0 nm",
+          "priority": 1
+        },
+        {
+          "name": "interaction_role",
+          "text": "Selected leg 1 donor, occurrence 0, Ammonia atom:0",
+          "priority": 1
+        }
+      ],
+      "nativeLogSha256": "558df1aaf961bad78c4249ae086b7e6c2c267c7348ab72e9b07a067759549163"
+    }
+  ],
+  "remaining": "Supported Qt host integration and independent researcher acceptance remain open under P5.1."
+}
