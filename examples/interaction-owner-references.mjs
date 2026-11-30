@@ -1,4 +1,5 @@
 import {
+  createInteractionInspector,
   createInteractionSvgView,
   renderInteractionTemporalSummary,
 } from "./assets/share/molsyssketcher/dist/index.js";
@@ -11,6 +12,9 @@ export async function mountOwnerReferences(container, references, verifyPage) {
   );
   const selector = find("owner-page");
   const status = find("owner-status");
+  const measurements = find("owner-measurements");
+  const inspector = find("owner-inspector");
+  const boundaryContext = find("owner-boundary-context");
   const boundaries = find("owner-boundaries");
   const pages = new Map([
     ...frames.map((page) => [`temporal-${page.page.structureIndex}`, page]),
@@ -23,6 +27,7 @@ export async function mountOwnerReferences(container, references, verifyPage) {
     { instanceId: "molsyssmt-owner-references" },
     verifyPage,
   );
+  createInteractionInspector(inspector, view, { search: true });
   async function open(key) {
     const candidate = pages.get(key);
     if (!candidate) return;
@@ -34,6 +39,20 @@ export async function mountOwnerReferences(container, references, verifyPage) {
         return;
       }
       const details = view.inspect();
+      inspector.hidden = !details.covalentSourceMap;
+      const values =
+        key === "1brs-ionic" && details.observations.length === 1
+          ? details.observations[0].measurements
+          : [];
+      measurements.hidden = values.length === 0;
+      measurements.textContent = values.length
+        ? `Ionic contact · ${values
+            .map(
+              ({ field, value, unit }) =>
+                `${field.replaceAll("_", " ")} ${value} ${unit}`,
+            )
+            .join(" · ")}`
+        : "";
       const scope =
         key === "1iep-cation-pi"
           ? " · declared RDKit receptor charge model"
@@ -50,11 +69,11 @@ export async function mountOwnerReferences(container, references, verifyPage) {
             (atom) => atom.atomId === cut.atomId,
           );
           const row = document.createElement("li");
-          row.textContent = `${label} ${cut.atomId} [${retained.sourceIndex}] – ${cut.external.label} [${cut.external.sourceIndex}] · order ${cut.order} · ${cut.evidence}`;
+          row.textContent = `${label} ${cut.atomId} [deposited ${retained.sourceIndex}] → ${cut.external.label} [deposited ${cut.external.sourceIndex}] · source bond ${cut.sourceBondIndex} · order ${cut.order} · ${cut.evidence}`;
           boundaries.append(row);
         }
       }
-      boundaries.hidden = boundaries.childElementCount === 0;
+      boundaryContext.hidden = boundaries.childElementCount === 0;
     } finally {
       selector.disabled = false;
     }

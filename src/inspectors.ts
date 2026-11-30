@@ -1,6 +1,9 @@
 import { SketcherError } from "./diagnostics.js";
 import { inspectDiagramTarget } from "./interaction-scene.js";
-import { describeInteractionTarget } from "./interaction-inspection.js";
+import {
+  describeInteractionAtomSource,
+  describeInteractionTarget,
+} from "./interaction-inspection.js";
 import { getInteractionPageStatus } from "./interaction-page.js";
 import type { InteractionSvgView } from "./interaction-view.js";
 import type { ScenePick } from "./scene.js";
@@ -440,8 +443,8 @@ export function createInteractionInspector(
               searchable
                 ? member.atoms
                     .map(
-                      ({ parentIndex, atomId, sourceIndex }) =>
-                        `${scene.document.parents.find((parent) => parent.parentIndex === parentIndex)!.label} ${atomId} source ${sourceIndex}`,
+                      ({ parentIndex, atomId, sourceIndex, index }) =>
+                        `${scene.document.parents.find((parent) => parent.parentIndex === parentIndex)!.label} ${atomId} source ${sourceIndex} ${describeInteractionAtomSource(scene, index) ?? ""}`,
                     )
                     .join(" ")
                 : undefined,

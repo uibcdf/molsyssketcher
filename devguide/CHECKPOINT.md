@@ -410,6 +410,18 @@ Pro201 retains its summary. The updated review images and figures use the
 same reopened native documents. I5.1 retains independent scientific review.
 [Role review supplement](PUBLIC_LIGAND_CONTACT_PROFILE.md#4g0c-role-markers-and-isotope-labels)
 
+## Ionic role and deposited boundary reading — 2026-11-30
+
+The 1BRS reference gallery shows each constituent's carrier index and
+deposited identity beside the native distance and charges. The four peptide
+boundaries have a separate list with their own source bond indices. Both hosts
+receive each role after the PyUnitWizard-verified reopen, find the negative
+role by deposited atom and dismiss the ionic panels on a switch to 1IEP. All
+five reopened documents match their original contents. Chromium also receives
+the extracted standalone review route with opaque seal retention. I5.2
+retains independent review of the declared chemical and two-sided scope.
+[Reading procedure and supplement](REAL_INTERFACE_PROFILE.md#reading-the-ionic-roles-and-deposited-boundaries-together)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned

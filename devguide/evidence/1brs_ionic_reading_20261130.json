@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/52",
+  "sourceBase": "d7047912ca88c88fc354ee7684df1cacff0255dd",
+  "scope": "Mapped native ionic role reading in Chromium and Sabueso Qt, host-verified Open and standalone review",
+  "inputsSha256": "1c4298544aa5cbbb8d8643e6492f9f30dc50983113cd7c009d193113c3009d28",
+  "baselineManifestSha256": "1ca0baf74421334b47c2e422996b42aa13154928d4799359bf34e7d11466d687",
+  "verifiedManifestSha256": "69d04ed1ba4bad230c30d4309d9da45895647833b34a7a9949a08de757934807",
+  "pyunitwizardSourceRevision": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+  "pyunitwizardRecordSourceSha256": "d9206185f08f0897ca377c6ba69bdd4dbdca8d62d686637009a1a1a6372cfc61",
+  "regressionBefore": {
+    "receiptSha256": "e15a040dbf7b4ad4eb4ea04ee70f7ed079fd3ce314fc202e5fba4b79c873cffb",
+    "nativeRoleSelection": "passed",
+    "mappedDescription": "failed"
+  },
+  "quantityAndBoundaryFacts": {
+    "distanceNm": 0.24972514891376116,
+    "positiveChargeE": 1,
+    "negativeChargeE": -1,
+    "boundaryBondIndices": [
+      621,
+      633,
+      2947,
+      2963
+    ],
+    "orderedCarrierAtoms": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        16,
+        17,
+        18
+      ]
+    ],
+    "orderedDepositedAtoms": [
+      [
+        621,
+        622,
+        623,
+        624
+      ],
+      [
+        2895,
+        2896,
+        2897
+      ]
+    ]
+  },
+  "resourceEnvelope": {
+    "cpus": "2,3",
+    "cpuQuota": "200%",
+    "memoryMaxBytes": 3221225472,
+    "taskLimit": 128,
+    "runtimeLimitSecondsPerVerifiedHost": 100
+  },
+  "sourceSha256": {
+    "src/interaction-inspection.ts": "23228421931f3d318ff059a3a11c1b12dd1b1d36e60262c6ac1d3519006aba1a",
+    "src/inspectors.ts": "7d7cd2d1b1388112149fb09d4fb90c2d706ef5e72d6c3791ddc498c807b26c8b",
+    "examples/interaction-investigation.html": "70f8532f0625aac51a8a3299606c5f937cf355979e35fb59ea0ee06200308f37",
+    "examples/interaction-owner-references.mjs": "f9622a446deabf5291381cdd4d501f272d87bfbe56f1113346feff9f1e8b3fd3",
+    "devtools/receive-owner-interactions.mjs": "15f72ad9e6212083e565207f3f801cc82fa5c30f5b0a60d5fddbddc55ad8f015"
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "passedChecks": 15,
+      "receiptSha256": "cc43cb9c0ab9fafaa55ce68a3eb11b886ae73d47aa53da4378f180b4a4c7fc4e",
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "matchingSnapshots": 5,
+      "previousSnapshotsSha256": "aeb859cc5498fa400315a7195ed033ed82b4f83904a7b9fbf7f56a5a96466648",
+      "receivedSnapshotsSha256": "1aa93a13c9edd51680e052b072fe8e1e96ff772836ba32cd0e8dfddef0b45464"
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "passedChecks": 21,
+      "receiptSha256": "a40e8eeeeaf4040b8841d44c865bff9080c1a4e1d882da26a40fd75f6b18c377",
+      "nativeReadbackSha256": "1ae9a7ac6f4f59a2d5b41f01a702b44a221d66c5d575b2186fd72134aa63041d",
+      "matchingSnapshots": 5,
+      "previousSnapshotsSha256": "2fdbc870320fe73affccf06a96128a0c0c055733e70a4335980e617a21adcd6c",
+      "receivedSnapshotsSha256": "f9c4b2f33b79b009c2afa29526e679fbe79b7cf5791296bb0df60428f6154155",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    }
+  },
+  "standalone": {
+    "manifestSha256": "988ade77dd00d7322779308be4eb084ee0c393edda5ffe90e6074e943877fdba",
+    "receiptSha256": "af173f19d334ba688bd4849fc57085a5aa95c2e70e9fd3affd077d4f515cd1c1",
+    "check": "actual selection, exact prepared native values, and no verified-host flag"
+  },
+  "limit": "Technical receiving for the exact owner profile. Independent scientific and physical-display review retain their own acceptance.",
+  "archive": {
+    "sha256": "150d60b035f68f7d124ffbfa4044270edf8a39b38d5c572ebe389d134ada0547",
+    "verifiedMembers": 98,
+    "bytes": 569872,
+    "extractedBrowserReceiptSha256": "af173f19d334ba688bd4849fc57085a5aa95c2e70e9fd3affd077d4f515cd1c1"
+  }
+}

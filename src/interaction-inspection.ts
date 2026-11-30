@@ -20,6 +20,19 @@ import {
   describeUnknownTetrahedralStereo,
 } from "./scene.js";
 
+export function describeInteractionAtomSource(
+  scene: InteractionDiagramScene,
+  nativeIndex: number,
+): string | undefined {
+  const deposited = scene.document.covalentSourceMap?.atoms.find(
+    (row) => row.nativeIndex === nativeIndex,
+  );
+  return (
+    deposited &&
+    `carrier atom ${nativeIndex} → deposited atom ${deposited.sourceIndex}, ID ${deposited.sourceAtomId}`
+  );
+}
+
 /** Accessible description of a target already resolved in this scene. */
 export function describeInteractionTarget(
   scene: InteractionDiagramScene,
@@ -68,6 +81,17 @@ export function describeInteractionTarget(
       atomIds.includes(pick.molecular.semanticId),
     );
     if (stereoGroup) label += `, ${describeEnhancedStereo(stereoGroup)}`;
+    if (scene.document.covalentSourceMap) {
+      const binding = scene.document.page.correspondence.atoms.find(
+        ({ parentIndex, atomId }) =>
+          parentIndex === pick.parentIndex &&
+          atomId === pick.molecular.semanticId,
+      );
+      if (binding) {
+        const mapping = describeInteractionAtomSource(scene, binding.index);
+        if (mapping) label += `. ${mapping}`;
+      }
+    }
     for (const cut of fragment?.scene?.covalentContinuations?.declaration
       .cuts ?? [])
       if (cut.atomId === pick.molecular.semanticId)
@@ -101,7 +125,12 @@ export function describeInteractionTarget(
   }
   if (pick.member) {
     const { atoms, role, occurrenceIndex } = pick.member;
-    return `${role.replaceAll("_", " ")}, occurrence ${occurrenceIndex}, ${atoms.map((a) => `${parent(a.parentIndex)} ${a.atomId}`).join(", ")}`;
+    const labels = atoms.map(({ parentIndex, atomId, index }) => {
+      const label = `${parent(parentIndex)} ${atomId}`;
+      const mapping = describeInteractionAtomSource(scene, index);
+      return mapping ? `${label} (${mapping})` : label;
+    });
+    return `${role.replaceAll("_", " ")}, occurrence ${occurrenceIndex}, ${labels.join(", ")}`;
   }
   const observation = scene.topology.observations.find(
     (o) => o.id === pick.visualId,

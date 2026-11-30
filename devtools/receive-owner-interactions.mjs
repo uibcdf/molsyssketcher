@@ -106,6 +106,31 @@ async function receive({ page, check, output }, send) {
       );
     }),
   );
+  check(
+    "deposited_peptide_boundaries_have_their_own_visible_source_context",
+    await page.evaluate(() => {
+      const section = document.querySelector("#owner-boundary-context");
+      const rows = [...section.querySelectorAll("li")].map(
+        (row) => row.textContent,
+      );
+      return (
+        !section.hidden &&
+        section.querySelector("h3").textContent ===
+          "Deposited peptide boundaries" &&
+        rows.length === 4 &&
+        [
+          ["PHE A:82 C", 621],
+          ["ASN A:84 N", 633],
+          ["TRP D:38 C", 2947],
+          ["ALA D:40 N", 2963],
+        ].every(
+          ([atom, bond], index) =>
+            rows[index].includes(atom) &&
+            rows[index].includes(`source bond ${bond}`),
+        )
+      );
+    }),
+  );
   async function click(point) {
     for (const type of ["mousePressed", "mouseReleased"])
       await send("Input.dispatchMouseEvent", {
@@ -147,7 +172,12 @@ async function receive({ page, check, output }, send) {
         pick.molecular.kind === "atom" &&
         pick.molecular.semanticId === "N" &&
         pick.parentIndex === 0 &&
-        describeInteractionTarget(accepted.scene, pick).includes("PHE A:82 C")
+        describeInteractionTarget(accepted.scene, pick).includes(
+          "PHE A:82 C",
+        ) &&
+        describeInteractionTarget(accepted.scene, pick).includes(
+          "carrier atom 0 → deposited atom 614, ID 615",
+        )
       );
     }),
   );
@@ -183,18 +213,22 @@ async function receive({ page, check, output }, send) {
       return true;
     }),
   );
-  const point = await page.evaluate(() => {
-    const root = document.querySelector("#owner-drawing > svg");
-    root.scrollIntoView({ block: "center" });
-    const { view } = investigationExample.ownerReferences;
-    const role = view.state.accepted.scene.incidences[0];
-    const position = new DOMPoint(
-      role.row.x + role.row.width / 2,
-      role.row.y + role.row.height / 2,
-    ).matrixTransform(root.getScreenCTM());
-    return { x: position.x, y: position.y };
-  });
-  await click(point);
+  async function clickRole(index) {
+    await click(
+      await page.evaluate((index) => {
+        const root = document.querySelector("#owner-drawing > svg");
+        root.scrollIntoView({ block: "center" });
+        const { view } = investigationExample.ownerReferences;
+        const { row } = view.state.accepted.scene.incidences[index];
+        const position = new DOMPoint(
+          row.x + row.width / 2,
+          row.y + row.height / 2,
+        ).matrixTransform(root.getScreenCTM());
+        return { x: position.x, y: position.y };
+      }, index),
+    );
+  }
+  await clickRole(0);
   const exactRole = await page.evaluate(() => {
     const { view } = investigationExample.ownerReferences;
     const pick = view.state.selection;
@@ -215,6 +249,91 @@ async function receive({ page, check, output }, send) {
   check(
     "trusted_ionic_role_pick_preserves_complete_constituents_and_distance",
     exactRole,
+  );
+  check(
+    "positive_role_distinguishes_carrier_atoms_from_deposited_atoms",
+    await page.evaluate(async () => {
+      const { describeInteractionTarget } = await import(
+        "./assets/share/molsyssketcher/dist/index.js"
+      );
+      const { view } = investigationExample.ownerReferences;
+      const description = describeInteractionTarget(
+        view.state.accepted.scene,
+        view.state.selection,
+      );
+      return [
+        "NE (carrier atom 7 → deposited atom 621, ID 622)",
+        "CZ (carrier atom 8 → deposited atom 622, ID 623)",
+        "NH1 (carrier atom 9 → deposited atom 623, ID 624)",
+        "NH2 (carrier atom 10 → deposited atom 624, ID 625)",
+      ].every((label) => description.includes(label));
+    }),
+  );
+  await clickRole(1);
+  check(
+    "negative_role_lists_only_its_three_mapped_atoms_in_the_visible_inspector",
+    await page.evaluate(() => {
+      const { view } = investigationExample.ownerReferences;
+      const section = document.querySelector("#owner-inspector");
+      const message = section.querySelector('[role="status"]').textContent;
+      const measurements = document.querySelector("#owner-measurements");
+      const selection = view.state.selection;
+      return (
+        !section.hidden &&
+        !measurements.hidden &&
+        measurements.textContent.includes("distance 0.24972514891376116 nm") &&
+        selection?.kind === "participant" &&
+        selection.member.role === "negative" &&
+        [
+          "CG (carrier atom 16 → deposited atom 2895, ID 2898)",
+          "OD1 (carrier atom 17 → deposited atom 2896, ID 2899)",
+          "OD2 (carrier atom 18 → deposited atom 2897, ID 2900)",
+        ].every((label) => message.includes(label)) &&
+        (message.match(/carrier atom /g) ?? []).length === 3
+      );
+    }),
+  );
+  check(
+    "deposited_atom_search_finds_its_native_participant_role",
+    await page.evaluate(() => {
+      const section = document.querySelector("#owner-inspector");
+      const search = section.querySelector('input[type="search"]');
+      search.value = "deposited atom 2896";
+      search.dispatchEvent(new Event("input"));
+      const options = [...section.querySelectorAll("select option")];
+      const exact =
+        options.length === 1 && options[0].textContent.startsWith("negative,");
+      search.value = "";
+      search.dispatchEvent(new Event("input"));
+      return exact;
+    }),
+  );
+  await page.evaluate(() =>
+    document
+      .querySelector("#owner-inspector")
+      .scrollIntoView({ block: "center" }),
+  );
+  await page.screenshot({
+    path: join(output, "ionic-inspector-and-boundaries.png"),
+  });
+  await page.evaluate(() => {
+    const selector = document.querySelector("#owner-page");
+    selector.value = "1iep-cation-pi";
+    selector.dispatchEvent(new Event("change"));
+  });
+  await page.waitForFunction(
+    () => !document.querySelector("#owner-page").disabled,
+  );
+  check(
+    "switching_to_an_unmapped_case_retires_ionic_map_and_boundary_details",
+    await page.evaluate(
+      () =>
+        document.querySelector("#owner-inspector").hidden &&
+        document.querySelector("#owner-boundary-context").hidden &&
+        document.querySelector("#owner-measurements").hidden &&
+        document.querySelector("#owner-measurements").textContent === "" &&
+        document.querySelector("#owner-boundaries").childElementCount === 0,
+    ),
   );
   const summary = await page.evaluate(
     () => investigationExample.input.references["temporal-presence"].summary,

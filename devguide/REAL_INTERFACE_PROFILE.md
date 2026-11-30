@@ -44,6 +44,31 @@ chemistry and independent researcher review remain under I5.2.
 [Forgejo #52](https://git.uibcdf.org/MolI/molsyssketcher/issues/52) ·
 [Execution receipt](evidence/ionic_open_fragments_20261128.json)
 
+### Reading the ionic roles and deposited boundaries together
+
+The Interaction Inspector shows the carrier atom index, deposited atom index
+and deposited atom ID for each constituent of the selected role. This detail
+also appears in the accessible selection description. Search accepts the
+deposited index, for example `deposited atom 2896` for ASP D39 OD1 in the
+negative role. Picking a retained atom directly keeps its own mapping and any
+declared continuation.
+
+The reference gallery keeps the native distance and charges visible while the
+reviewer moves between the four-atom ARG role and the three-atom ASP role.
+The separate peptide-boundary list shows the four deposited source bonds
+621, 633, 2947 and 2963, with the retained atom, external endpoint, order and
+evidence for each. Switching to 1IEP clears the 1BRS measurement and source
+panels. Chromium and Sabueso Qt exercise both roles after the verified reopen,
+and PyUnitWizard readback receives the original sealed values and maps.
+
+The [ionic review supplement](evidence/1brs_ionic_reading_20261130.zip) includes
+the current gallery, both host captures, the exact saved diagram and the
+complete figures. Verify its `SHA256SUMS` and start `node site/server.mjs`
+with Node 24. The review site serves prepared cases and retains their seals
+opaquely. The separate host receipts cover PyUnitWizard verification. The
+historical 16-observation Baker–Hubbard profile below keeps its own preparation.
+[Executed receipt](evidence/1brs_ionic_reading_20261130.json)
+
 ## Deposited 1BRS open-fragment receiving
 
 [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662#issuecomment-11824)
