@@ -27,6 +27,19 @@ const bounds = (element) => {
 let active = [];
 let currentScenario;
 let armed;
+let clickObserver;
+const clickTimings = new Map();
+
+function recordClickTimings(entries) {
+  for (const entry of entries) {
+    if (entry.name !== "click") continue;
+    clickTimings.set(performance.timeOrigin + entry.startTime, {
+      inputToNextPaintMs: entry.duration,
+      inputDelayMs: entry.processingStart - entry.startTime,
+      processingMs: entry.processingEnd - entry.processingStart,
+    });
+  }
+}
 
 function mountScenario(scenario) {
   const kinds = scenario === "combined" ? Object.keys(mounts) : [scenario];
@@ -167,9 +180,28 @@ window.frameLatency = {
   interactionProfile: inputs.interaction.profile,
   interactionLayout: inputs.interaction.layout ?? null,
   readyFrame,
+  clickTiming(inputMs) {
+    if (!clickObserver) return { status: "unsupported" };
+    recordClickTimings(clickObserver.takeRecords());
+    const timing = clickTimings.get(inputMs);
+    return timing
+      ? { status: "recorded", ...timing }
+      : { status: "unreported" };
+  },
   async arm({ scenario, operation, sequence, freshLayout, timingBreakdown }) {
     armed = undefined;
     this.completion = null;
+    if (
+      timingBreakdown &&
+      operation === "pointer-select" &&
+      !clickObserver &&
+      window.PerformanceObserver?.supportedEntryTypes.includes("event")
+    ) {
+      clickObserver = new PerformanceObserver((list) =>
+        recordClickTimings(list.getEntries()),
+      );
+      clickObserver.observe({ type: "event", durationThreshold: 16 });
+    }
     if (freshLayout || scenario !== currentScenario) {
       for (const { view } of active) view.dispose();
       active = mountScenario(scenario);

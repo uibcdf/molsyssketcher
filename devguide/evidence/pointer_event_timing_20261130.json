@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "c21ffd6bce1f534bc55196dfc49962196efc891b",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Trusted pointer selection in headless Chromium and standalone Sabueso Qt on Xvfb, with Chromium-only timing controls",
+  "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+  "resourceEnvelope": {
+    "allowedCpus": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "lpNumThreads": 1,
+    "maxSecondsPerPairedUnit": 100,
+    "maxSecondsPerScreencastControl": 70,
+    "maxSecondsForButtonControl": 55
+  },
+  "sources": {
+    "devtools/frame-latency/app.mjs": "d955ac9aa0debabebe14a57cd0cd07da3268e8d3266a24dd026022924a471563",
+    "devtools/receive-frame-latency.mjs": "6bdff7f857d93eadeff974c69e29dea7cb95956ae19fa4d3b0c822e89254ebfe",
+    "devtools/frame-latency/summarize.py": "d0a8d972cf23aa006c769e037aabd19c2c31bfafea40841c9749bbc7229cab8f",
+    "devtools/frame-latency/decode_frame.py": "2e07191632f0567a16877a4be1de2a188862fa2056539889231d975b6ab97847"
+  },
+  "stagedReceipts": {
+    "bts": {
+      "originalManifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+      "updatedManifestSha256": "bac8a412c5af28247277f08a619fbc5334a08aeb1be4d9aad25ffef8899b57be",
+      "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "unchangedEntries": 89
+    },
+    "column": {
+      "originalManifestSha256": "e56332efad109d5e61249fe92a0a6ca6543bc2063723805343bde882b67e2b85",
+      "updatedManifestSha256": "128254980748e081a074144f20aa4e47db2519dc7c60a0bf4d02608d1bb2fec9",
+      "inputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "unchangedEntries": 89
+    }
+  },
+  "captureRuns": [
+    {
+      "session": "chromium-bts",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "54ebfc642c50ef69a9b5a1bed8d3cffa51a495d59618fa3fa4c06237144975a9",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "measurementSha256": "d163318ff701f5ba1290c6090802f32d8bb1f6bc2ea12204a3ca68a9c1c3f9da",
+      "samplesMs": [
+        [
+          1.7,
+          176.9631,
+          9.2002,
+          205.1873,
+          13.3921,
+          376,
+          0.9,
+          0.8
+        ],
+        [
+          2.1001,
+          194.8843,
+          10,
+          197.728,
+          14.1443,
+          384,
+          1.4,
+          0.8
+        ],
+        [
+          1.8999,
+          189.1411,
+          59.8,
+          196.8623,
+          10.1687,
+          376,
+          1.3,
+          0.7
+        ],
+        [
+          1.1001,
+          179.1272,
+          11.7,
+          203.458,
+          10.6072,
+          368,
+          0.5,
+          0.6
+        ],
+        [
+          0.8,
+          186.2832,
+          2.7,
+          115.5234,
+          11.1426,
+          288,
+          0.4,
+          0.4
+        ],
+        [
+          1.2,
+          185.8379,
+          1.8,
+          206.0151,
+          14.0781,
+          384,
+          0.8,
+          0.5
+        ],
+        [
+          1.7,
+          187.2688,
+          2.7,
+          198.3948,
+          14.3965,
+          376,
+          1.1,
+          0.6
+        ],
+        [
+          1.7002,
+          202.9553,
+          1.8999,
+          118.3884,
+          80.7502,
+          312,
+          1.2,
+          0.5
+        ],
+        [
+          1.8999,
+          177.7109,
+          9.8,
+          203.9011,
+          14.7402,
+          368,
+          1.2,
+          0.7
+        ],
+        [
+          1.7,
+          183.167,
+          20.5,
+          202.8193,
+          11.9878,
+          376,
+          1.1,
+          0.6
+        ],
+        [
+          1.2,
+          189.189,
+          5.2002,
+          193.0352,
+          10.1365,
+          368,
+          0.6,
+          0.6
+        ],
+        [
+          1.2,
+          193.1411,
+          9.1001,
+          194.8,
+          12.9873,
+          376,
+          0.7,
+          0.5
+        ],
+        [
+          1.5,
+          191.1011,
+          62.6001,
+          189.4656,
+          10.2502,
+          368,
+          1.1,
+          0.5
+        ],
+        [
+          1,
+          185.457,
+          1.5999,
+          199.6187,
+          11.874,
+          376,
+          0.5,
+          0.5
+        ],
+        [
+          1.5999,
+          181.2429,
+          19.9001,
+          110.968,
+          10.2146,
+          280,
+          1.1,
+          0.6
+        ],
+        [
+          1,
+          180.499,
+          13.3,
+          205.5884,
+          13.8914,
+          376,
+          0.6,
+          0.5
+        ],
+        [
+          1.0999,
+          176.355,
+          9.2,
+          205.76,
+          14.0366,
+          376,
+          0.5,
+          0.6
+        ],
+        [
+          1.1001,
+          193.1772,
+          65.7,
+          190.178,
+          11.436,
+          376,
+          0.6,
+          0.5
+        ],
+        [
+          1.0999,
+          188.7332,
+          61,
+          193.4971,
+          12.6077,
+          368,
+          0.6,
+          0.5
+        ],
+        [
+          1.2,
+          177.2271,
+          10,
+          205.9026,
+          12.5232,
+          376,
+          0.7,
+          0.5
+        ],
+        [
+          1.0999,
+          178.1819,
+          10.9001,
+          206.6521,
+          13.9434,
+          376,
+          0.5,
+          0.6
+        ],
+        [
+          1,
+          188.2051,
+          4.3,
+          193.2405,
+          9.709,
+          368,
+          0.6,
+          0.5
+        ],
+        [
+          1.0999,
+          274.3911,
+          63.8,
+          208.3547,
+          12.0503,
+          472,
+          0.5,
+          0.6
+        ],
+        [
+          1.2,
+          175.3428,
+          8.1001,
+          114.3052,
+          82.052,
+          280,
+          0.7,
+          0.6
+        ]
+      ],
+      "matchedEventTiming": 24,
+      "inputToCommit": {
+        "medianMs": 1.2,
+        "p95Ms": 1.9,
+        "maxMs": 2.1
+      },
+      "inputToFrame": {
+        "medianMs": 186.061,
+        "p95Ms": 202.955,
+        "maxMs": 274.391
+      },
+      "inputToFrameListener": {
+        "medianMs": 382.857,
+        "p95Ms": 392.612,
+        "maxMs": 482.746
+      },
+      "inputToNextPaint": {
+        "medianMs": 376.0,
+        "p95Ms": 384,
+        "maxMs": 472
+      }
+    },
+    {
+      "session": "qt-bts",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "ab4a1cb2d3b1f2b1b1a75ead0ef0d4650990139be8040553a0e974f9221f2974",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "measurementSha256": "6c885e3e3ff80551eddd77028d01686877dd3411af0b03a90775b46421928544",
+      "samplesMs": [
+        [
+          2,
+          75.283,
+          22.2998,
+          13.2764,
+          9.5632,
+          80,
+          0.9,
+          1.1
+        ],
+        [
+          2,
+          75.5991,
+          22.0999,
+          13.5886,
+          8.3064,
+          80,
+          0.9,
+          1.1
+        ],
+        [
+          1.9001,
+          95.9282,
+          22,
+          41.8489,
+          11.0708,
+          112,
+          0.9,
+          1
+        ],
+        [
+          1.8999,
+          72.3979,
+          22.7,
+          53.0615,
+          10.5403,
+          80,
+          0.8,
+          1.2
+        ],
+        [
+          1.7998,
+          73.2739,
+          0.7002,
+          12.7454,
+          8.1182,
+          80,
+          0.8,
+          1
+        ],
+        [
+          1.7002,
+          72.3372,
+          23,
+          12.4421,
+          6.4543,
+          80,
+          0.9,
+          0.9
+        ],
+        [
+          1.5999,
+          71.9519,
+          23,
+          12.4199,
+          6.5308,
+          80,
+          0.8,
+          0.9
+        ],
+        [
+          1.8,
+          72.0991,
+          3.8,
+          12.5403,
+          8.2395,
+          80,
+          0.8,
+          1.1
+        ],
+        [
+          1.8999,
+          71.3501,
+          27.6001,
+          12.3789,
+          8.2827,
+          80,
+          0.9,
+          1
+        ],
+        [
+          1.2,
+          63.7439,
+          0.5999,
+          42.3584,
+          11.6082,
+          72,
+          0.7,
+          0.5
+        ],
+        [
+          1.6001,
+          63.6753,
+          0.8,
+          43.0117,
+          11.5151,
+          72,
+          0.9,
+          0.8
+        ],
+        [
+          1.5,
+          63.428,
+          0.7,
+          43.0496,
+          11.8323,
+          72,
+          0.9,
+          0.7
+        ],
+        [
+          1.5,
+          63.3943,
+          0.7002,
+          44.1707,
+          10.7251,
+          72,
+          0.8,
+          0.7
+        ],
+        [
+          1.6001,
+          64.9951,
+          22.7,
+          43.6465,
+          8.3987,
+          72,
+          0.8,
+          0.8
+        ],
+        [
+          1.5999,
+          64.75,
+          0.7002,
+          42.6096,
+          9.6018,
+          72,
+          0.9,
+          0.7
+        ],
+        [
+          1.5,
+          63.9651,
+          0.8,
+          41.5059,
+          7.093,
+          72,
+          0.8,
+          0.7
+        ],
+        [
+          1.5,
+          63.6943,
+          3.4001,
+          42.3398,
+          11.6694,
+          72,
+          0.8,
+          0.7
+        ],
+        [
+          1.4001,
+          62.9783,
+          22.3999,
+          41.1064,
+          6.9995,
+          72,
+          0.8,
+          0.7
+        ],
+        [
+          1.7,
+          63.7629,
+          0.8,
+          44.3191,
+          9.4714,
+          72,
+          1,
+          0.7
+        ],
+        [
+          1.5999,
+          63.54,
+          22.7,
+          42.2031,
+          11.5483,
+          72,
+          0.9,
+          0.7
+        ],
+        [
+          1.5,
+          63.79,
+          22.8,
+          42.3604,
+          9.616,
+          72,
+          0.9,
+          0.7
+        ],
+        [
+          1.5,
+          63.9761,
+          0.7,
+          43.448,
+          11.6846,
+          72,
+          0.8,
+          0.7
+        ],
+        [
+          1.4001,
+          65.3372,
+          22.8,
+          42.0703,
+          9.3765,
+          72,
+          0.7,
+          0.8
+        ],
+        [
+          1.5999,
+          66.9431,
+          23.2,
+          41.9456,
+          11.7632,
+          72,
+          0.7,
+          0.9
+        ]
+      ],
+      "matchedEventTiming": 24,
+      "inputToCommit": {
+        "medianMs": 1.6,
+        "p95Ms": 2,
+        "maxMs": 2
+      },
+      "inputToFrame": {
+        "medianMs": 64.873,
+        "p95Ms": 75.599,
+        "maxMs": 95.928
+      },
+      "inputToFrameListener": {
+        "medianMs": 106.126,
+        "p95Ms": 125.459,
+        "maxMs": 137.777
+      },
+      "inputToNextPaint": {
+        "medianMs": 72.0,
+        "p95Ms": 80,
+        "maxMs": 112
+      }
+    },
+    {
+      "session": "qt-column",
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "receiptSha256": "ca8f8be3cea2309f0ca71f41a1e53f4314ef202c567dd3ddc5771e49d5d45b9e",
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "measurementSha256": "bffa02a9361a1bc09ae8ec589f7d527ba69bad6fa817cf19b86a9f53ed27822d",
+      "samplesMs": [
+        [
+          1.5,
+          32.249,
+          1.3,
+          55.8391,
+          7.8308,
+          40,
+          0.7,
+          0.9
+        ],
+        [
+          1.4001,
+          32.6311,
+          1.2,
+          55.0688,
+          9.8088,
+          40,
+          0.5,
+          1
+        ],
+        [
+          1.5,
+          32.6689,
+          1.2,
+          52.9148,
+          11.4524,
+          40,
+          0.6,
+          0.9
+        ],
+        [
+          1.5,
+          32.5962,
+          1.2002,
+          12.3303,
+          10.8662,
+          40,
+          0.5,
+          1.1
+        ],
+        [
+          1.3999,
+          32.5239,
+          1.2002,
+          77.7275,
+          11.3999,
+          40,
+          0.5,
+          0.9
+        ],
+        [
+          1.1001,
+          31.5991,
+          0.8999,
+          15.3042,
+          12.575,
+          40,
+          0.4,
+          0.7
+        ],
+        [
+          1.4001,
+          32.4431,
+          1.2,
+          52.3452,
+          9.927,
+          40,
+          0.6,
+          0.8
+        ],
+        [
+          1.6001,
+          32.738,
+          1.2,
+          53.6492,
+          8.5847,
+          40,
+          0.7,
+          0.9
+        ],
+        [
+          1.7002,
+          32.8921,
+          1.2,
+          55.1047,
+          9.1704,
+          40,
+          0.5,
+          1.2
+        ],
+        [
+          1.2998,
+          32.5859,
+          1.2002,
+          54.8574,
+          9.3899,
+          40,
+          0.5,
+          0.9
+        ],
+        [
+          1.3,
+          32.52,
+          1.2,
+          55.7429,
+          7.7017,
+          40,
+          0.6,
+          0.7
+        ],
+        [
+          1.3999,
+          32.6328,
+          1.2,
+          53.5964,
+          8.8003,
+          40,
+          0.7,
+          0.7
+        ]
+      ],
+      "matchedEventTiming": 12,
+      "inputToCommit": {
+        "medianMs": 1.4,
+        "p95Ms": 1.7,
+        "maxMs": 1.7
+      },
+      "inputToFrame": {
+        "medianMs": 32.591,
+        "p95Ms": 32.892,
+        "maxMs": 32.892
+      },
+      "inputToFrameListener": {
+        "medianMs": 86.915,
+        "p95Ms": 110.251,
+        "maxMs": 110.251
+      },
+      "inputToNextPaint": {
+        "medianMs": 40.0,
+        "p95Ms": 40,
+        "maxMs": 40
+      }
+    },
+    {
+      "session": "chromium-column",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "6e8845633b8dec5014d391261b10c37f85680fb077a69ae75c0575d30269d7c8",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "measurementSha256": "5131c1ddf3a7ec5f285cbd3596ae80450ebb09e77fb6c390b6f7a23fa87f010c",
+      "samplesMs": [
+        [
+          1.2998,
+          10.2729,
+          0.9001,
+          869.4297,
+          15.6433,
+          864,
+          0.5,
+          0.8
+        ],
+        [
+          1.3999,
+          5.0149,
+          0.8999,
+          786.6897,
+          82.9421,
+          784,
+          0.5,
+          0.9
+        ],
+        [
+          1.2002,
+          17.793,
+          1.0999,
+          860.3269,
+          12.6445,
+          864,
+          0.6,
+          0.7
+        ],
+        [
+          1.2,
+          7.2349,
+          1,
+          876.4529,
+          13.6021,
+          872,
+          0.5,
+          0.7
+        ],
+        [
+          1.0999,
+          13.2129,
+          1,
+          860.2114,
+          13.0959,
+          864,
+          0.5,
+          0.7
+        ],
+        [
+          1.0999,
+          21.125,
+          1,
+          856.2834,
+          11.2083,
+          864,
+          0.5,
+          0.6
+        ],
+        [
+          1,
+          18.2329,
+          0.8999,
+          857.6418,
+          10.5344,
+          864,
+          0.4,
+          0.6
+        ],
+        [
+          1.2,
+          11.1448,
+          1,
+          870.5945,
+          15.0359,
+          872,
+          0.5,
+          0.7
+        ],
+        [
+          1.2,
+          9.4568,
+          1,
+          861.8564,
+          11.113,
+          856,
+          0.5,
+          0.7
+        ],
+        [
+          0.9001,
+          8.0029,
+          1,
+          873.4463,
+          11.0791,
+          872,
+          0.5,
+          0.5
+        ],
+        [
+          1,
+          21.1147,
+          1,
+          779.113,
+          10.7568,
+          792,
+          0.5,
+          0.5
+        ],
+        [
+          0.8999,
+          6.731,
+          1,
+          788.521,
+          72.7368,
+          784,
+          0.4,
+          0.5
+        ]
+      ],
+      "matchedEventTiming": 12,
+      "inputToCommit": {
+        "medianMs": 1.15,
+        "p95Ms": 1.4,
+        "maxMs": 1.4
+      },
+      "inputToFrame": {
+        "medianMs": 10.709,
+        "p95Ms": 21.125,
+        "maxMs": 21.125
+      },
+      "inputToFrameListener": {
+        "medianMs": 876.642,
+        "p95Ms": 883.688,
+        "maxMs": 883.688
+      },
+      "inputToNextPaint": {
+        "medianMs": 864.0,
+        "p95Ms": 872,
+        "maxMs": 872
+      }
+    }
+  ],
+  "browserEventControls": [
+    {
+      "session": "no-screencast-a",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "af797aea25c17e197b67f7d4f8998da21eda641fc41d7ba02f3a506fde0e1f2c",
+      "measurementSha256": "01febc6489ee942e371a53f358d52e5c22c81d19303443972906193845460041",
+      "screencastFramesReceived": 0,
+      "inputToNextPaintSamplesMs": [
+        392,
+        392,
+        312,
+        400,
+        312,
+        392,
+        312,
+        304,
+        304,
+        392,
+        288,
+        312,
+        392,
+        288,
+        288,
+        312,
+        392,
+        304,
+        320,
+        288,
+        400,
+        288,
+        312,
+        392
+      ],
+      "eventTimingStatusCounts": {
+        "recorded": 24
+      },
+      "inputToCommit": {
+        "medianMs": 1.4,
+        "p95Ms": 74.4,
+        "maxMs": 80.5
+      },
+      "inputToNextPaint": {
+        "medianMs": 312.0,
+        "p95Ms": 400,
+        "maxMs": 400
+      }
+    },
+    {
+      "session": "screencast-a",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "af797aea25c17e197b67f7d4f8998da21eda641fc41d7ba02f3a506fde0e1f2c",
+      "measurementSha256": "fa66424462a564cf60d1364f9f3ce79318a0d9ba9bcadd6585f1295a5561a308",
+      "screencastFramesReceived": 124,
+      "inputToNextPaintSamplesMs": [
+        392,
+        392,
+        504,
+        496,
+        504,
+        504,
+        304,
+        584,
+        512,
+        408,
+        496,
+        512,
+        304,
+        496,
+        584,
+        384,
+        584,
+        504,
+        416,
+        304,
+        392,
+        504,
+        304,
+        392
+      ],
+      "eventTimingStatusCounts": {
+        "recorded": 24
+      },
+      "inputToCommit": {
+        "medianMs": 1.2,
+        "p95Ms": 1.9,
+        "maxMs": 82.4
+      },
+      "inputToNextPaint": {
+        "medianMs": 496.0,
+        "p95Ms": 584,
+        "maxMs": 584
+      }
+    },
+    {
+      "session": "screencast-b",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "af797aea25c17e197b67f7d4f8998da21eda641fc41d7ba02f3a506fde0e1f2c",
+      "measurementSha256": "3e8eb7b7996f3c22acc06b1f6e246f496f27afbec15de65bb568a5e61d76a969",
+      "screencastFramesReceived": 129,
+      "inputToNextPaintSamplesMs": [
+        408,
+        592,
+        504,
+        592,
+        512,
+        512,
+        496,
+        504,
+        504,
+        392,
+        512,
+        504,
+        592,
+        496,
+        504,
+        null,
+        304,
+        504,
+        504,
+        504,
+        512,
+        392,
+        512,
+        392
+      ],
+      "eventTimingStatusCounts": {
+        "recorded": 23,
+        "unreported": 1
+      },
+      "inputToCommit": {
+        "medianMs": 1.3,
+        "p95Ms": 1.9,
+        "maxMs": 81.8
+      },
+      "inputToNextPaint": {
+        "medianMs": 504,
+        "p95Ms": 592,
+        "maxMs": 592
+      }
+    },
+    {
+      "session": "no-screencast-b",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "af797aea25c17e197b67f7d4f8998da21eda641fc41d7ba02f3a506fde0e1f2c",
+      "measurementSha256": "9d1e6d98f095f19676b107c0fa57f15fcce76ef7682c15f14672a456d497831c",
+      "screencastFramesReceived": 0,
+      "inputToNextPaintSamplesMs": [
+        288,
+        272,
+        320,
+        288,
+        312,
+        288,
+        384,
+        384,
+        384,
+        384,
+        304,
+        288,
+        304,
+        384,
+        288,
+        288,
+        312,
+        288,
+        288,
+        288,
+        400,
+        304,
+        296,
+        312
+      ],
+      "eventTimingStatusCounts": {
+        "recorded": 24
+      },
+      "inputToCommit": {
+        "medianMs": 1.35,
+        "p95Ms": 81,
+        "maxMs": 81.2
+      },
+      "inputToNextPaint": {
+        "medianMs": 304.0,
+        "p95Ms": 384,
+        "maxMs": 400
+      }
+    },
+    {
+      "session": "plain-button",
+      "runtime": "158.0.8127.36",
+      "receiptSha256": "cf2cdec465abca4627802e4e75d127ddfeb425508221bcd4da3581941a241595",
+      "measurementSha256": "b6ae005967c0476e42db5a48020daf9213203d99b931fd16fee25eacb3782b24",
+      "screencastFramesReceived": 0,
+      "inputToNextPaintSamplesMs": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "eventTimingStatusCounts": {
+        "recorded": 12
+      },
+      "inputToCommit": {
+        "medianMs": 0.4,
+        "p95Ms": 0.5,
+        "maxMs": 0.5
+      },
+      "inputToNextPaint": {
+        "medianMs": 24.0,
+        "p95Ms": 24,
+        "maxMs": 24
+      }
+    }
+  ],
+  "captureSampleFieldsMs": [
+    "inputToCommitMs",
+    "inputToFrameMs",
+    "commitToAnimationCallbackMs",
+    "frameTimestampToListenerMs",
+    "listenerToDecodedMs",
+    "inputToNextPaintMs",
+    "inputDelayMs",
+    "processingMs"
+  ],
+  "totalChangedCaptures": 72,
+  "controlsMethod": "Each uses a fresh headless Chromium process, one warmup and two animation callbacks after setting the ready color. After the trusted click and the next animation callback, allow 450 ms before reading Event Timing. Screencast arms request the same 640x450 PNG parameters as the paired receiver and acknowledge frames without decoding. The plain-button arm replaces the body with an HTML button that swaps its background on trusted click.",
+  "limits": "The endpoints measure captured SVG changes or browser-reported rendering updates. The experiment covers neither optical panel response nor accepted connected-display budgets. It does not attribute remaining timing to a specific rendering step.",
+  "olderStageControl": {
+    "host": "158.0.8127.36",
+    "manifestSha256": "d7471d274ab61c0e1baf718e5ce19d6023cb31097d7771a9ec533b243bcaac06",
+    "receiptSha256": "7b7a0a7cdc5069e426433b1963959df6d6f7ecc989146877e910f1ad6b1a7c42",
+    "measurementsSha256": "70252858a5f5c66a1266ebd61e28fd332b42f27c98dca0f1aa165d2b44bde77d",
+    "successfulCaptures": 2,
+    "eventTimingStatusCounts": {
+      "probe-unavailable": 2
+    }
+  }
+}

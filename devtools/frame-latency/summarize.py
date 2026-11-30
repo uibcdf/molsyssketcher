@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import Counter
 from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
@@ -9,6 +10,7 @@ from statistics import median
 
 FIELDS = ("inputToFrameMs", "inputToCommitMs")
 TIMING_FIELDS = ("commitToAnimationCallbackMs", "frameTimestampToListenerMs", "listenerToDecodedMs")
+EVENT_TIMING_FIELDS = ("inputToNextPaintMs", "inputDelayMs", "processingMs")
 
 
 def statistics(values):
@@ -66,6 +68,7 @@ def summarize(directories, spike_ms):
                 raise ValueError(f"Viewport changed for {key} in {directory}")
             samples = []
             timing_samples = []
+            event_timings = []
             for sample in cell["samples"]:
                 frame, commit = (sample[field] for field in FIELDS)
                 hashes = list(zip(sample["baselinePixels"], sample["updatedPixels"], strict=True))
@@ -89,6 +92,9 @@ def summarize(directories, spike_ms):
                     ):
                         raise ValueError(f"Incomplete diagnostic timing for {key} in {directory}")
                     timing_samples.append([timing[field] for field in TIMING_FIELDS])
+                    event_timing = timing.get("eventTiming")
+                    if event_timing is not None:
+                        event_timings.append(event_timing)
             frames = [frame for frame, _ in samples]
             group["sessions"].append(
                 {
@@ -100,6 +106,7 @@ def summarize(directories, spike_ms):
                     "overSpikeCount": sum(frame > spike_ms for frame in frames),
                     "samplesMs": samples,
                     **({"timingSamplesMs": timing_samples} if timing_samples else {}),
+                    **({"eventTimingSamples": event_timings} if event_timings else {}),
                 }
             )
 
@@ -111,6 +118,20 @@ def summarize(directories, spike_ms):
         timing_samples = [
             row for session in group["sessions"] for row in session.get("timingSamplesMs", [])
         ]
+        event_timings = [
+            event
+            for session in group["sessions"]
+            for event in session.get("eventTimingSamples", [])
+        ]
+        recorded_events = [event for event in event_timings if event["status"] == "recorded"]
+        event_timing_summary = {
+            "statusCounts": dict(Counter(event["status"] for event in event_timings)),
+            **{
+                field: statistics([event[field] for event in recorded_events])
+                for field in EVENT_TIMING_FIELDS
+                if recorded_events
+            },
+        }
         workloads.append(
             {
                 "scenario": scenario,
@@ -136,6 +157,7 @@ def summarize(directories, spike_ms):
                     if timing_samples
                     else {}
                 ),
+                **({"eventTiming": event_timing_summary} if event_timings else {}),
                 **group,
             }
         )

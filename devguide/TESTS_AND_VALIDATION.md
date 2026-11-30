@@ -1451,6 +1451,48 @@ interrupted case previously wrote a receipt without an outcome field. A new
 Chromium 158 sanity run writes a passing receipt after four trusted pointer
 captures on the exact eight-observation fixture.
 
+#### Browser-reported next paint for trusted pointer selection
+
+With `--timing-breakdown`, the staged pointer receiver matches a `click`
+entry to the timestamp of the trusted event that selects the exact atom or
+role. Event Timing measures through the browser's next rendering update and
+rounds the duration to 8 ms. The observer requests the minimum 16 ms duration
+threshold. The receipt distinguishes recorded, unreported, unsupported and
+older staged probes that lack this observer. `summarize.py` reports the
+available durations and the coverage of each outcome. These are browser
+rendering measurements. Visible panel response still needs an optical check.
+[Event Timing specification](https://www.w3.org/TR/event-timing/)
+
+The updated stages match the previous manifest entries except for `app.mjs`.
+All 72 trusted clicks change the expected pixels and receive a matched Event
+Timing entry. Chromium runs headless and Sabueso Qt uses Xvfb.
+
+| Host and exact pointer target | Samples | Median to DOM commit | Median to changed capture | Median to browser-reported next paint |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium BTS `atom:0` | 24 | 1.20 ms | 186.06 ms | 376 ms |
+| Qt BTS `atom:0` | 24 | 1.60 ms | 64.87 ms | 72 ms |
+| Chromium 1BRS first donor, eight observations | 12 | 1.15 ms | 10.71 ms | 864 ms |
+| Qt 1BRS first donor, eight observations | 12 | 1.40 ms | 32.59 ms | 40 ms |
+
+Chromium's median click-to-frame delivery to the receiver is 382.86 ms for
+BTS and 876.64 ms for 1BRS. The timestamp of the 1BRS capture is much earlier
+than either delivery or Event Timing. Measure the three intervals separately
+when judging a display budget.
+
+A second headless Chromium control uses the same BTS stage and trusted
+`atom:0` clicks. It waits two animation callbacks after the ready marker and
+450 ms after the click callback, with one warmup and 24 measured clicks per
+launch. The two middle launches start the same PNG screencast, acknowledge
+each frame and skip decoding. Their browser-reported paint medians are 496
+and 504 ms, with 47 matched entries across 48 clicks. The first and last
+launches skip the screencast and return 312 and 304 ms from all 48 clicks.
+A plain HTML button in the same headless profile changes its background in
+24 ms median across 12 clicks, with no SVG or screencast. This control shows
+that the longer BTS interval persists with capture disabled in this profile.
+The rendering work responsible for the remaining delay and the actual
+connected-display result are open.
+[Executed comparison](evidence/pointer_event_timing_20261130.json)
+
 ### Captured replacement frames for the 1BRS observation column
 
 Stage the same two eight-observation 1BRS windows separately with
@@ -1557,6 +1599,16 @@ three samples each on an existing private Xvfb display. That rehearsal
 used reduced Chromium worker settings after the standard headful launch
 reached the process ceiling. [Executed receipt](evidence/desktop_and_bts_20261129.json)
 
+For the direct pointer budget, stage an additional default site for BTS and
+the two-observation 1BRS page. Use this site for `--scenario molecular
+--operations hover,pointer-select` and for `--scenario interaction
+--operations pointer-select`. Use the existing column site for the same
+Interaction View selector with eight observations. Set `--samples 24
+--desktop --timing-breakdown` for each launch, using separate output
+directories for each host and target. Compare capture and Event Timing as
+distinct endpoints.
+[Pointer measurement](#browser-reported-next-paint-for-trusted-pointer-selection)
+
 Use the same existing desktop for keyboard and computed-accessibility controls.
 Run Orca separately from frame timing. Open the inspector example from its
 loopback access file in Chromium. Select an atom, clear the selection, select
@@ -1583,6 +1635,9 @@ Documentation-only changes need applicable link/status/whitespace checks.
 Code changes need tests for the changed behavior and relevant integration.
 Run selected gates independently and inspect their actual exit status/output.
 Broaden checks when failures or changed boundaries justify it.
+`npm run test:browser` runs each selector in a separate process and keeps the
+selectors serial. Set `MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR` and
+`MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR` to task-owned directories.
 
 If a Python adapter is introduced, use the applicable suite Python environment,
 editable-origin checks and published pytest-receptor route. Native TypeScript

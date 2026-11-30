@@ -33,7 +33,7 @@
     "test": "npm run build && node --test --test-isolation=none tests/*.test.mjs",
     "test:provider": "npm run build && python -m pytest --receptor=llm devtools/tests",
     "test:interactions": "npm run build && python -m pytest --receptor=llm devtools/molsysmt_adapter/tests",
-    "test:browser": "npm run build:experiment && node --test --test-isolation=none tests/browser/*.browser.mjs",
+    "test:browser": "npm run build:experiment && node --test --test-isolation=process --test-concurrency=1 tests/browser/*.browser.mjs",
     "demo": "npm run build:experiment && node devtools/demo.mjs",
     "corpus:prepare": "python -m devtools.rdkit_adapter.corpus",
     "corpus:check": "python -m devtools.rdkit_adapter.corpus --check",

@@ -378,6 +378,15 @@ diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.
 [Chromium receiving control](TESTS_AND_VALIDATION.md#proposed-pointer-budgets-and-fresh-repeat)
 
+The matched pointer receiver also records the browser's next rendering update
+for trusted clicks by exact timestamp. All 72 paired selections receive a
+reported entry. The Chromium headless medians for BTS and dense 1BRS are 376
+and 864 ms, compared with 72 and 40 ms in Qt on Xvfb. A same-site Chromium
+BTS control with screencast disabled still reports 304–312 ms across two
+launches. The plain button control reports 24 ms. P0.6, I5.4 and P5.2 retain
+their connected-display and accepted-budget requirements.
+[Pointer Event Timing](TESTS_AND_VALIDATION.md#browser-reported-next-paint-for-trusted-pointer-selection)
+
 ## Installed BTS worker candidate — 2026-11-30
 
 The application-owned BTS worker passes 12 native Qt checks in a task-owned

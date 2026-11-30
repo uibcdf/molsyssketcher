@@ -363,6 +363,14 @@ async function receiveFrames({ page, send, listen, output, check, plan }) {
                 complete.observedMs - complete.frameMs,
               listenerToDecodedMs: complete.decodedMs - complete.observedMs,
             };
+            if (operation === "pointer-select")
+              timing.eventTiming = await page.evaluate(
+                (time) =>
+                  frameLatency.clickTiming?.(time) ?? {
+                    status: "probe-unavailable",
+                  },
+                inputMs,
+              );
           }
           assert.equal(complete.hashes.length, ready.hashes.length);
           assert.ok(
