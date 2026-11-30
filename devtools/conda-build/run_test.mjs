@@ -44,10 +44,29 @@ const {
   createMolecularController,
   createInteractionController,
   createMolecularSvgView,
+  createInteractionSvgView,
+  createSketcherWorkspace,
+  MolecularSvgView,
+  InteractionSvgView,
+  SketcherWorkspace,
   buildMolecularScene,
 } = await import(pathToFileURL(join(directory, "dist/index.js")).href);
 assert.equal(typeof createMolecularSvgView, "function");
+assert.equal(typeof createInteractionSvgView, "function");
+assert.equal(
+  typeof createSketcherWorkspace,
+  "function",
+  "Missing installed createSketcherWorkspace factory",
+);
 assert.equal(typeof buildMolecularScene, "function");
+for (const view of [MolecularSvgView, InteractionSvgView, SketcherWorkspace]) {
+  for (const method of ["exportSnapshot", "replace"])
+    assert.equal(
+      typeof view.prototype[method],
+      "function",
+      `Missing installed ${view.name}.${method} method`,
+    );
+}
 const molecular = createMolecularController({
   instanceId: "installed-molecular",
 });

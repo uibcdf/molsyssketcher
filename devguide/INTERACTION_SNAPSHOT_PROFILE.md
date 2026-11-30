@@ -68,6 +68,41 @@ from the reported access file. The same reference host runs in Chromium and
 the bounded Sabueso Qt development window. Card/Deck adoption and wider
 installed-package/platform acceptance have separate plan steps.
 
+### Native file downloads from relocated resources
+
+Set `MOLSYSSKETCHER_INSTALLED_PREFIX` when staging the site from a verified
+resource prefix. Use `--native-downloads` with the full workspace receiver
+in both hosts.
+
+```bash
+MOLSYSSKETCHER_INSTALLED_PREFIX="$prefix" \
+  node devtools/stage-workspace.mjs "$work/site" "$work/science.json"
+node devtools/receive-workspace.mjs chromium "$work/site" "$work/chromium" --native-downloads
+PYTHONPATH="$sabueso" node devtools/receive-workspace.mjs qt "$work/site" "$work/qt" "$sabueso" --native-downloads
+```
+
+Chromium waits for completed Playwright downloads. The Qt development
+receiver enables downloads to its task-owned directory using the page
+DevTools command. Both receivers open the JSON written by the host via the
+file input. Each rerun also downloads the two SVGs and opens the saved
+missing-mass workspace from its own path.
+[DevTools page download command](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-setDownloadBehavior)
+
+With current development bytes, Chromium passes 30 checks and Sabueso
+Qt 6.11.2 passes 36. The relocated resource layout and an offline npm
+installation share the same 82 ESM and declaration files. PyUnitWizard
+reopens the sealed owner records from the actual downloads. The saved
+missing-mass workspaces are byte-identical. The edited workspaces differ
+only in the coordinates of a pin derived from their respective diagram
+bounds. Each host restores its own coordinates exactly.
+
+The recipe's installed test also requires the snapshot export and
+replacement methods on both views and on their joint workspace. Its
+current relocated resources pass. The historical private archive stops at
+the missing workspace factory, before its file data could be received. The
+exact Conda candidate and its host qualifications remain under P5.3.
+[Executed receipt](evidence/installed_workspace_files_20261130.json)
+
 ### Return through browser history
 
 When the browser keeps the workspace page in its back-forward cache, the

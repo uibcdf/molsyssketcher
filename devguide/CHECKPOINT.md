@@ -332,6 +332,15 @@ connected-display measurements.
 
 ## Recovered installed linked 1BRS profile — 2026-11-30
 
+The current relocated resource layout and the offline npm installation
+match all 82 ESM and declaration files. Chromium and Sabueso Qt download
+and reopen the workspace and its missing-mass control, and write both SVG
+figures as files. All 66 host checks pass. PyUnitWizard reopens the sealed
+owner records. The recipe test now rejects the historical archive's
+missing workspace API and passes with the current layout.
+P5.3 still needs the exact Conda candidate.
+[Native file receiving](INTERACTION_SNAPSHOT_PROFILE.md#native-file-downloads-from-relocated-resources)
+
 The original `9dc48d25…` archive was reinstalled offline in a fresh Conda
 prefix. All 59 declared resource files and the manifest matched the archive
 and both staged sites. The current Linux Chromium and Sabueso Qt window

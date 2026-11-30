@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceRevision": "f8bf990b705bb444ddc9183eba4ed523f70deb35",
+  "scope": "Development npm package and relocated Conda resource layout, with native file downloads and reopening in the two Linux development hosts. The public Conda candidate has separate qualification.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "sourceSha256": {
+    "devtools/receive-workspace.mjs": "cc6b375a8d695f54d352e3ce93a6a6148ee8ab664048b02193728546888f5e4e",
+    "devtools/conda-build/run_test.mjs": "297982aa1cb6e5c8b21384d3a3bd6c8b2805bcebe703539058a93a3a922854cd"
+  },
+  "offlineNpm": {
+    "version": "0.0.0",
+    "archiveSha256": "c2d892b99558d79a7ae7096498b566cc9b2bc89ce9cbed72304328f545760705",
+    "integrity": "sha512-d7KSftPO8CpMDChCfthD6bjXkLerFZgbCCY9ltxPFky7WEWwLQOlx4FdbMJCNvy80Fo+IF4IYFDrY8R3OPqVOw==",
+    "installedDistFilesMatchedToPrefix": 82
+  },
+  "resourceLayout": {
+    "manifestSha256": "b95fe190f8225935b44a9285b8d7fb96786a8b18781e7d1aaf22f48394f2016e",
+    "manifestFiles": 85,
+    "entrySha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013",
+    "workspaceStageSha256": "28bf67985689905011d97ade11547257b2e0be063e0e7c5effbc9a96994adcc4",
+    "preparedInputsSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "recipeGuard": {
+    "currentRelocatedLayout": "passed",
+    "originalArchiveSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "originalArchive": "refused-missing-workspace-factory",
+    "originalArchiveLogSha256": "fff449998566cf87ec1de0882a2494e5e202e237c8d2c2167061d368fc568b69"
+  },
+  "hostRuns": [
+    {
+      "host": "chromium",
+      "browser": "158.0.8127.36",
+      "receiptSha256": "3347e44568ac11bf6f6056a0bb58df39758a137c364665d153872bfbeb874a08",
+      "checks": [
+        "measured_multiline_figure_legends_fit_the_page_without_squeezing_or_touching_artwork",
+        "long_source_identity_summary_reason_and_native_quantities_are_retained",
+        "independent_prepared_molecular_and_interface_panels_are_visible",
+        "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference",
+        "trusted_search_matches_exact_native_role_and_source_axis",
+        "molecular_display_identity_search_is_independent_of_native_role_search",
+        "no_match_disables_new_selection_and_preserves_accepted_native_observation",
+        "clearing_search_restores_the_full_lists_and_the_previous_selected_target",
+        "pane_resize_updates_owned_svg_sizes_without_replacing_either_scientific_scene",
+        "preparation_mount_is_hidden_and_inert_even_with_host_grid_styles",
+        "measured_second_pane_failure_preserves_existing_pair_and_resources",
+        "filter_collapse_and_pin_preserve_molecular_selection_and_exact_visible_subset",
+        "workspace_and_both_figures_written_by_host_downloads",
+        "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend",
+        "actual_example_switch_retires_both_old_views_and_opens_ligand_pane",
+        "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles",
+        "failed_opening_preserves_the_single_undo_entry",
+        "trusted_undo_restores_exact_prior_snapshot_with_fresh_views_and_no_redo",
+        "actual_file_reopen_restores_exact_sources_layers_and_presentation",
+        "bad_file_leaves_the_current_panes_visibly_usable",
+        "missing_mass_example_keeps_atom_axis_and_exposes_the_reason",
+        "saved_missing_mass_example_reopens_with_exact_absence_and_original_source",
+        "cancel_retires_opening_and_preserves_the_current_pair",
+        "one_running_and_one_newest_queued_workspace_open",
+        "superseded_pairs_never_publish_and_all_staged_dom_is_released",
+        "exact_parent_retirement_keeps_pinned_molecule_and_disables_stale_save",
+        "joint_reopen_recovers_retired_pane_and_transfers_inner_focus",
+        "standalone_molecule_replacement_preserves_live_historical_1brs_summary",
+        "1brs_figure_reports_exact_native_query_window_and_display_truncation",
+        "disposal_during_opening_preserves_peer_and_host_dom_and_releases_measurers"
+      ],
+      "downloadsSha256": {
+        "workspace.json": "eadf99a0b35b1770e9926553ef1d403147a5ac40dc41ce7bc45c8635972821bc",
+        "molecular.svg": "3a89ec7eec66e0c05bd71b56a571b132c70c3c089a76e688190506103f7be032",
+        "interaction.svg": "b05840efdf090f164d0e853832712180b44b07e9e861fc457abb9675651a93d1",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5"
+      }
+    },
+    {
+      "host": "qt",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "hostModuleSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "receiptSha256": "6b251dc529956192440c984f23eb6dcf90502cc69de21fa4a86bd6324855a438",
+      "checks": [
+        "unauthenticated_origin_refuses",
+        "foreign_origin_refuses",
+        "write_methods_refuse",
+        "owned_frame_verified",
+        "measured_multiline_figure_legends_fit_the_page_without_squeezing_or_touching_artwork",
+        "long_source_identity_summary_reason_and_native_quantities_are_retained",
+        "independent_prepared_molecular_and_interface_panels_are_visible",
+        "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference",
+        "trusted_search_matches_exact_native_role_and_source_axis",
+        "molecular_display_identity_search_is_independent_of_native_role_search",
+        "no_match_disables_new_selection_and_preserves_accepted_native_observation",
+        "clearing_search_restores_the_full_lists_and_the_previous_selected_target",
+        "pane_resize_updates_owned_svg_sizes_without_replacing_either_scientific_scene",
+        "preparation_mount_is_hidden_and_inert_even_with_host_grid_styles",
+        "measured_second_pane_failure_preserves_existing_pair_and_resources",
+        "filter_collapse_and_pin_preserve_molecular_selection_and_exact_visible_subset",
+        "workspace_and_both_figures_written_by_host_downloads",
+        "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend",
+        "actual_example_switch_retires_both_old_views_and_opens_ligand_pane",
+        "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles",
+        "failed_opening_preserves_the_single_undo_entry",
+        "trusted_undo_restores_exact_prior_snapshot_with_fresh_views_and_no_redo",
+        "actual_file_reopen_restores_exact_sources_layers_and_presentation",
+        "bad_file_leaves_the_current_panes_visibly_usable",
+        "missing_mass_example_keeps_atom_axis_and_exposes_the_reason",
+        "saved_missing_mass_example_reopens_with_exact_absence_and_original_source",
+        "cancel_retires_opening_and_preserves_the_current_pair",
+        "one_running_and_one_newest_queued_workspace_open",
+        "superseded_pairs_never_publish_and_all_staged_dom_is_released",
+        "exact_parent_retirement_keeps_pinned_molecule_and_disables_stale_save",
+        "joint_reopen_recovers_retired_pane_and_transfers_inner_focus",
+        "standalone_molecule_replacement_preserves_live_historical_1brs_summary",
+        "1brs_figure_reports_exact_native_query_window_and_display_truncation",
+        "disposal_during_opening_preserves_peer_and_host_dom_and_releases_measurers",
+        "example_assets_and_host_module_unchanged",
+        "no_page_script_errors"
+      ],
+      "downloadsSha256": {
+        "workspace.json": "1a5653f7a2843eb407f5fa9fa9f0085e67805e1f6cc4f2ca2f42946e04287d2f",
+        "molecular.svg": "f223676763605eca5a49841f4c8afe70abf5cb41c284a275d6444a5d0f9bbbee",
+        "interaction.svg": "35788ceece19cf30e05dc0bfb7d6ccbe3f91248821803c897ff030dc6a06e96b",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5"
+      }
+    }
+  ],
+  "nativeQuantityReadback": {
+    "state": "passed",
+    "checkedHosts": [
+      "chromium",
+      "qt"
+    ],
+    "pyunitwizardVersion": "0.29.5+5.g4b68ca4"
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuQuotaPercent": 200,
+    "cpus": [
+      2,
+      3
+    ],
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 110
+  },
+  "crossHost": {
+    "missingMassWorkspacesByteIdentical": true,
+    "onlyEditedWorkspaceDifference": "positions of a drawing pin derived from the host layout bounds",
+    "pinPositions": {
+      "chromium": [
+        {
+          "kind": "parent",
+          "parentIndex": 3,
+          "position": {
+            "x": 536.2768775266122,
+            "y": -92
+          }
+        }
+      ],
+      "qt": [
+        {
+          "kind": "parent",
+          "parentIndex": 3,
+          "position": {
+            "x": 537.3706275266122,
+            "y": -92.5
+          }
+        }
+      ]
+    }
+  }
+}

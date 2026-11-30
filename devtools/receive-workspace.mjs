@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import {
   receiveBrowserExample,
@@ -16,6 +17,7 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     "initial-open": { type: "boolean" },
+    "native-downloads": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
   },
@@ -42,7 +44,45 @@ assert.ok(
   !values["initial-open"] || lifecycleCycles === undefined,
   "Select either initial opening or lifetime measurements",
 );
+assert.ok(
+  !values["native-downloads"] ||
+    (!values["initial-open"] && lifecycleCycles === undefined),
+  "Native downloads require the complete workspace selector",
+);
 const lifetimeUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
+const exportControls = [
+  { selector: "#save", name: "workspace.json", type: "application/json" },
+  { selector: "#molecular-svg", name: "molecular.svg", type: "image/svg+xml" },
+  {
+    selector: "#interaction-svg",
+    name: "interaction.svg",
+    type: "image/svg+xml",
+  },
+];
+
+async function receiveNativeDownload(page, send, click, output, control) {
+  const { selector, name } = control;
+  const path = join(output, name);
+  assert.ok(!existsSync(path), `Expected a fresh download path for ${name}`);
+  if (mode === "chromium") {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      click(selector),
+    ]);
+    assert.equal(download.suggestedFilename(), name);
+    await download.saveAs(path);
+  } else {
+    await send("Page.setDownloadBehavior", {
+      behavior: "allow",
+      downloadPath: output,
+    });
+    await click(selector);
+    const deadline = Date.now() + 10000;
+    while (!existsSync(path) && Date.now() < deadline) await delay(50);
+    assert.ok(existsSync(path), `Qt did not finish writing ${name}`);
+  }
+  return readFileSync(path, "utf8");
+}
 
 async function receiveFigureCaptions(page, check, output) {
   const result = await page.evaluate(async () => {
@@ -637,41 +677,55 @@ async function receive({ page, check, output, receipt }, send) {
     edited,
   );
 
-  // Observe file bytes at the actual download boundary.
-  await page.evaluate(() => {
-    const old = URL.createObjectURL;
-    window.workspaceDownloads = [];
-    URL.createObjectURL = (blob) => {
-      const url = old.call(URL, blob);
-      workspaceDownloads.push({ url, type: blob.type, text: blob.text() });
-      return url;
-    };
-    HTMLAnchorElement.prototype.click = function () {
-      workspaceDownloads.find(({ url }) => url === this.href).name =
-        this.download;
-    };
-  });
-  for (const control of ["#save", "#molecular-svg", "#interaction-svg"])
-    await click(control);
-  const downloads = await page.evaluate(() =>
-    Promise.all(
-      workspaceDownloads.map(async ({ name, type, text }) => ({
-        name,
-        type,
-        text: await text,
-      })),
-    ),
-  );
-  check(
-    "save_and_both_figures_use_the_host_download_controls",
-    downloads.map(({ name, type }) => `${name}/${type}`).join("|") ===
-      "workspace.json/application/json|molecular.svg/image/svg+xml|interaction.svg/image/svg+xml",
-  );
-  const [saved, molecularSvg, interactionSvg] = downloads.map(
-    ({ text }) => text,
-  );
-  for (const { name, text } of downloads)
-    writeFileSync(join(output, name), text);
+  const nativeDownloads = values["native-downloads"];
+  let saved, molecularSvg, interactionSvg;
+  if (nativeDownloads) {
+    const downloads = [];
+    for (const control of exportControls)
+      downloads.push(
+        await receiveNativeDownload(page, send, click, output, control),
+      );
+    [saved, molecularSvg, interactionSvg] = downloads;
+    check(
+      "workspace_and_both_figures_written_by_host_downloads",
+      downloads.every((text) => text.length > 0),
+    );
+    receipt.downloadProfile = "native-files";
+  } else {
+    await page.evaluate(() => {
+      const old = URL.createObjectURL;
+      window.workspaceDownloads = [];
+      URL.createObjectURL = (blob) => {
+        const url = old.call(URL, blob);
+        workspaceDownloads.push({ url, type: blob.type, text: blob.text() });
+        return url;
+      };
+      HTMLAnchorElement.prototype.click = function () {
+        workspaceDownloads.find(({ url }) => url === this.href).name =
+          this.download;
+      };
+    });
+    for (const { selector } of exportControls) await click(selector);
+    const downloads = await page.evaluate(() =>
+      Promise.all(
+        workspaceDownloads.map(async ({ name, type, text }) => ({
+          name,
+          type,
+          text: await text,
+        })),
+      ),
+    );
+    check(
+      "save_and_both_figures_use_the_host_download_controls",
+      JSON.stringify(downloads.map(({ name, type }) => ({ name, type }))) ===
+        JSON.stringify(
+          exportControls.map(({ name, type }) => ({ name, type })),
+        ),
+    );
+    [saved, molecularSvg, interactionSvg] = downloads.map(({ text }) => text);
+    for (const { name, text } of downloads)
+      writeFileSync(join(output, name), text);
+  }
   check(
     "figure_capture_matches_the_save_with_exact_criteria_units_and_visible_legend",
     await page.evaluate(
@@ -790,7 +844,8 @@ async function receive({ page, check, output, receipt }, send) {
     }, saved),
   );
 
-  await openFile("reopen.json", saved);
+  if (nativeDownloads) await chooseFile(resolve(output, "workspace.json"));
+  else await openFile("reopen.json", saved);
   await status("Workspace opened.");
   check(
     "actual_file_reopen_restores_exact_sources_layers_and_presentation",
@@ -863,9 +918,23 @@ async function receive({ page, check, output, receipt }, send) {
         );
       }),
     );
-    await click("#save");
-    const missing = await page.evaluate(() => workspaceDownloads.at(-1).text);
-    await openFile("missing-mass-reopened.json", missing);
+    let missing;
+    if (nativeDownloads) {
+      const directory = join(output, "missing-mass");
+      mkdirSync(directory, { mode: 0o700 });
+      missing = await receiveNativeDownload(
+        page,
+        send,
+        click,
+        directory,
+        exportControls[0],
+      );
+      await chooseFile(join(directory, "workspace.json"));
+    } else {
+      await click("#save");
+      missing = await page.evaluate(() => workspaceDownloads.at(-1).text);
+      await openFile("missing-mass-reopened.json", missing);
+    }
     await status("Workspace opened.");
     check(
       "saved_missing_mass_example_reopens_with_exact_absence_and_original_source",
