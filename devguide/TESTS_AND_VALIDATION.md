@@ -1670,6 +1670,40 @@ detached node growth. The published 1BRS profile keeps its complete replay.
 [Operation receipt](evidence/viewer_replay_operation_20261130.json) ·
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
 
+#### Creation traces for detached viewer nodes
+
+Set `MOLSYSSKETCHER_LIFETIME_VIEWER_CREATION_STACKS=1` on the Chromium
+inspection to record the creation stacks of detached roots after the last
+measured cycle and garbage collection. The receiver binds up to 96 roots
+after the lifetime samples and keeps up to eight frames from `viewer.js`
+per root. The locations use one-based line and column coordinates in the
+exact staged bundle. The CDP instrumentation identifies allocation sites.
+The retaining references require a separate measurement.
+[Chromium DOM protocol](https://chromedevtools.github.io/devtools-protocol/tot/DOM/#method-getNodeStackTraces)
+
+Two four-cycle runs received the same published 1BRS model and frame, with
+the second also receiving the two summaries in fixture order. Every final
+detached root had a recorded `viewer.js` stack. The catalog and panel
+counts below are subsets of the common workspace chrome refresh count.
+
+| Replay | Final detached roots | Workspace chrome refresh | Catalog render | Panel option render |
+| --- | ---: | ---: | ---: | ---: |
+| Model and frame | 32 | 16 | 10 | 0 |
+| Model, frame and both summaries | 53 | 34 | 26 | 4 |
+
+The catalog stacks reach `renderCatalogView` through `setWorkspaces` or
+`setWorkspacePanels`. Each setter requests a render, and the catalog path
+replaces its children. The panel-option stacks reach `setPanelOptions`
+from `setPanelStack`. Both groups trace back to
+`refreshPanelWorkspaceChrome` on the shipped viewer. Both runs preserve
+the exact model, frame, selected atom and cleanup, with zero task-limit
+events. A separate full-heap capture reached its soft memory limit before
+yielding a snapshot. The installed lifecycle and the references that keep
+these nodes live remain open under P5.2.
+[Executed receipt](evidence/viewer_detached_creation_20261130.json) ·
+[Catalog setters](https://git.uibcdf.org/MolI/molsysviewer/src/commit/ea515a2a7377b50343af0ec1d78e8753da3f0846/molsysviewer/js/src/ui/addons-panel.ts#L307) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
 ## Selecting checks and reporting
 
 ### Native 1IEP aromatic contact

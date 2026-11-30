@@ -159,7 +159,7 @@ export async function measureRendererLifetime({
         unitBeforeCollection,
         unitAfterCollection,
       }),
-      ...(inspect && { inspection: await inspect() }),
+      ...(inspect && { inspection: await inspect(completedCycles) }),
     });
   };
 

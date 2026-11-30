@@ -70,6 +70,12 @@ route. A published Sabueso revision and supported worker installation
 remain P1.2 work.
 [Worker envelope receiving](SABUESO_HANDOFF.md#json-request-encoding-and-exact-references)
 
+Chromium creation traces locate detached 1BRS viewer nodes in the catalog
+and panel option redraws. The model and frame control reaches the same
+workspace refresh as the two-summary replay, with fewer detached roots in
+the paired run. The retaining references and installed lifetime remain P5.2 work.
+[Viewer creation traces](TESTS_AND_VALIDATION.md#creation-traces-for-detached-viewer-nodes)
+
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |

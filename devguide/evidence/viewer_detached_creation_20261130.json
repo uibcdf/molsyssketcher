@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Matched Chromium creation-stack diagnostic on the prepared 1BRS fixture. Snapshot of detected detached roots after the last measured cycle.",
+  "sourceBase": "73f73243feaab37fb2466cc3001edd446fe45deb",
+  "issue": "https://git.uibcdf.org/MolI/molsysviewer/issues/386",
+  "manifestSha256": "9a17d315e85e5e24dcb4043d5512d408390e1b208e3ed5c872584fd655e4567f",
+  "viewerRevision": "ea515a2a7377b50343af0ec1d78e8753da3f0846",
+  "viewerSha256": "a198488357143693e66266b6a1517df7130269a10cc78bcf2741dc19c5195494",
+  "linkedInputSha256": "ce4c1cde02015afacb4cd0ba18acce968d3a21655f10c7ac4848f2ad211e6fc7",
+  "launchFlags": [
+    "--renderer-process-limit=1",
+    "--disable-features=SpareRendererForSitePerProcess",
+    "--js-flags=--single-threaded"
+  ],
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 140,
+    "lpNumThreads": 1
+  },
+  "receivingSourceSha256": {
+    "devtools/receive-linked-isolation.mjs": "acbffa3bae2ed820a0b574949f52da427da6e129f71e8a208d1103173295d307",
+    "devtools/frame-latency/lifecycle.mjs": "370d61a7b5e4870d21ee7ae0ae97cf945536cad87832e71525a6cddc96f24387"
+  },
+  "runs": [
+    {
+      "replay": "model",
+      "selectedOperations": [
+        "existing model payload",
+        "frame"
+      ],
+      "browser": "158.0.8127.36",
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "lifetimeSha256": "51a553c4a0298d841effba4d302eb4e58f71ac39cf076d2b565286f722cafa69",
+      "warmupCycles": 2,
+      "measuredCycles": 4,
+      "detachedRetainedNodesInitial": 83,
+      "detachedRetainedNodesFinal": 99,
+      "detachedRootsFinal": 32,
+      "sampledRootsFinal": 32,
+      "rootsWithViewerCreationStack": 32,
+      "stackCounts": {
+        "catalogRefresh": 10,
+        "panelOptionsRefresh": 0,
+        "workspaceChromeRefresh": 16
+      },
+      "exampleCreationStacks": {
+        "catalogRefresh": {
+          "node": "DIV",
+          "frames": [
+            {
+              "functionName": "renderCatalogView",
+              "line": 189316,
+              "column": 31
+            },
+            {
+              "functionName": "render",
+              "line": 189109,
+              "column": 12
+            },
+            {
+              "functionName": "setWorkspaces",
+              "line": 189021,
+              "column": 10
+            },
+            {
+              "functionName": "refreshPanelWorkspaceChrome",
+              "line": 191921,
+              "column": 22
+            },
+            {
+              "functionName": "handleMessage",
+              "line": 193239,
+              "column": 43
+            }
+          ]
+        }
+      },
+      "taskLimitHits": 0
+    },
+    {
+      "replay": "pair",
+      "selectedOperations": [
+        "load_molsys_payload",
+        "set_trajectory_frame",
+        "set_addon_runtime_summary",
+        "set_whole_summary"
+      ],
+      "browser": "158.0.8127.36",
+      "receiptSha256": "61b7c36e086b1a15f60ba54cabe4d6585d42391041c4b9905b03d76f02effa85",
+      "lifetimeSha256": "60750fdff4bfe9cb322de4b85354cd8f32de9f09759f182d06552bc819c8ebc2",
+      "warmupCycles": 2,
+      "measuredCycles": 4,
+      "detachedRetainedNodesInitial": 165,
+      "detachedRetainedNodesFinal": 472,
+      "detachedRootsFinal": 53,
+      "sampledRootsFinal": 53,
+      "rootsWithViewerCreationStack": 53,
+      "stackCounts": {
+        "catalogRefresh": 26,
+        "panelOptionsRefresh": 4,
+        "workspaceChromeRefresh": 34
+      },
+      "exampleCreationStacks": {
+        "catalogRefresh": {
+          "node": "DIV",
+          "frames": [
+            {
+              "functionName": "renderCatalogView",
+              "line": 189127,
+              "column": 30
+            },
+            {
+              "functionName": "render",
+              "line": 189109,
+              "column": 12
+            },
+            {
+              "functionName": "setWorkspaces",
+              "line": 189021,
+              "column": 10
+            },
+            {
+              "functionName": "refreshPanelWorkspaceChrome",
+              "line": 191921,
+              "column": 22
+            },
+            {
+              "functionName": "handleMessage",
+              "line": 193239,
+              "column": 43
+            }
+          ]
+        },
+        "panelOptionsRefresh": {
+          "node": "SPAN",
+          "frames": [
+            {
+              "functionName": "setPanelOptions",
+              "line": 186715,
+              "column": 29
+            },
+            {
+              "functionName": "setPanelStack",
+              "line": 188500,
+              "column": 18
+            },
+            {
+              "functionName": "refreshPanelWorkspaceChrome",
+              "line": 191936,
+              "column": 21
+            },
+            {
+              "functionName": "handleMessage",
+              "line": 193239,
+              "column": 43
+            }
+          ]
+        }
+      },
+      "taskLimitHits": 0
+    }
+  ],
+  "limitsOfEvidence": "The creation frames identify where the sampled roots were allocated. Their retaining references and installed-lifecycle acceptance remain open."
+}

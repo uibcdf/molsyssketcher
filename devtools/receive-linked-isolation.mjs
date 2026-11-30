@@ -99,7 +99,7 @@ function stage(profile, output) {
   });
 }
 
-async function inspectRetainedViewer(page, send) {
+async function inspectRetainedViewer(page, send, captureCreationStacks) {
   const connected = await page.evaluate(() => {
     const preview = document.querySelector("main iframe").contentDocument;
     const inner = preview.querySelector("#structure").contentDocument;
@@ -134,6 +134,35 @@ async function inspectRetainedViewer(page, send) {
       0,
     ),
     rootCounts,
+    ...(captureCreationStacks && {
+      creationStacks: await readDetachedCreationStacks(send, detachedNodes),
+    }),
+  };
+}
+
+async function readDetachedCreationStacks(send, detachedNodes) {
+  const roots = detachedNodes.slice(0, 96).map(({ treeNode }) => treeNode);
+  const { nodeIds } = await send("DOM.pushNodesByBackendIdsToFrontend", {
+    backendNodeIds: roots.map(({ backendNodeId }) => backendNodeId),
+  });
+  const records = [];
+  for (const [index, nodeId] of nodeIds.entries()) {
+    if (!nodeId) continue;
+    const { creation } = await send("DOM.getNodeStackTraces", { nodeId });
+    const frames = creation?.callFrames
+      .filter(({ url }) => url.endsWith("/viewer.js"))
+      .slice(0, 8)
+      .map(({ functionName, lineNumber, columnNumber }) => ({
+        functionName,
+        line: lineNumber + 1,
+        column: columnNumber + 1,
+      }));
+    if (frames?.length) records.push({ node: roots[index].nodeName, frames });
+  }
+  return {
+    availableRoots: detachedNodes.length,
+    sampledRoots: roots.length,
+    records,
   };
 }
 
@@ -156,6 +185,12 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         ["idle", "empty", "model", "full"].includes(inspection)),
     "Viewer inspection requires Chromium controller reuse and idle, empty, model or full replay.",
   );
+  const captureCreationStacks =
+    process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_CREATION_STACKS === "1";
+  assert.ok(
+    !captureCreationStacks || inspection,
+    "Viewer creation stacks require the Chromium viewer inspection.",
+  );
   const operations = process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_OPERATIONS;
   const extras = operations ? operations.split(",") : [];
   let expectedViewerOperations;
@@ -177,7 +212,14 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       send,
       measuredCycles: cycles,
       unit,
-      ...(inspection && { inspect: () => inspectRetainedViewer(page, send) }),
+      ...(inspection && {
+        inspect: (completed) =>
+          inspectRetainedViewer(
+            page,
+            send,
+            captureCreationStacks && completed === cycles,
+          ),
+      }),
       async exercise(count) {
         for (let i = 0; i < count; i++) {
           const started = performance.now();
@@ -390,10 +432,17 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           const session = await page.context().newCDPSession(page);
           try {
             receipt.cdpBrowser = await session.send("Browser.getVersion");
+            if (captureCreationStacks) {
+              await session.send("DOM.enable");
+              await session.send("DOM.getDocument", { depth: 0 });
+              await session.send("DOM.setNodeStackTracesEnabled", {
+                enable: true,
+              });
+            }
             await exercise({
               page,
               check,
-              send: (method) => session.send(method),
+              send: (method, params) => session.send(method, params),
             });
           } catch (error) {
             await session.detach().catch(() => {});
