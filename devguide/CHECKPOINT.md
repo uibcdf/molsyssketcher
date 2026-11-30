@@ -449,6 +449,15 @@ display is refused. The existing-display rehearsal uses private Xvfb.
 Physical-display review and the performance budgets remain open.
 [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
 
+The connected-display review workspace is available as one verified archive.
+It contains the original BTS with three annotations, a labeled demonstration
+of the missing mass mark, and portable workspaces retaining the directed
+1IEP and ionic 1BRS diagrams. Chromium and Qt receive the extracted site,
+exact role selections, complete figures and Save/Open. The historical 1BRS
+case exposes the 2/2/16 counts separately. Independent findings remain
+open under P4.5 and I5.5.
+[Workspace review packet](TESTS_AND_VALIDATION.md#workspace-prepared-for-the-connected-display-review)
+
 Interrupted Chromium receiving now records the failure, completed checks and
 diagnostic together. The capture receiver preserves its primary error if CDP
 detachment also fails.

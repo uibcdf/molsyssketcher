@@ -1715,6 +1715,35 @@ the visible count. The validation includes 2/2/16 before and after a filter
 and 1/2/16 while the filter is active. The independent physical-display review
 remains open. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
+#### Workspace prepared for the connected-display review
+
+The [workspace review ZIP](evidence/workspace_visual_review_20261130.zip)
+contains the current staged workspace, the retained directed 1IEP and ionic
+1BRS cases, and the review instructions. SHA-256 is
+`50242d4a5529c390ba2ca92dca4de759da0778c3615aa2a4220b781c5569ae8b`.
+Verify its member sums in the extracted directory and start the loopback
+site with Node 24.
+
+```bash
+sha256sum -c SHA256SUMS
+node site/server.mjs
+```
+
+The initial BTS has all 17 reference masses and the original three
+annotations. **Missing mass demonstration** opens the same depiction and
+source with all 17 rows declared missing and no quantity record. The
+inspector explains the deliberately absent values. The native 1IEP file
+includes occurrence 3 and its three roles. The ionic 1BRS file opens both
+charged roles, the exact distance and the four peptide continuations.
+**1BRS · source summaries** opens the historical result with its own
+2 visible, 2 retained and 16 original query counts.
+
+The extracted site runs in development Chromium and Sabueso Qt. Both
+receive the original and demonstration mass views, exact inspection,
+Save/Open and figure export. The independent reviewer records the two
+view outcomes separately on the connected display. [Executed receipt](evidence/workspace_visual_review_20261130.json) ·
+[Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
 ### Captured replacement frames for classified 1IEP
 
 Generate the checksum-bound 1IEP source control with `--native-hydrogen-bonds`.

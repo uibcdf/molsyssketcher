@@ -17,7 +17,7 @@ const { molecular, diagrams } = JSON.parse(readFileSync(prepared));
 const { cases } = JSON.parse(
   readFileSync(new URL("../tests/data/real-interface.json", import.meta.url)),
 );
-const snapshot = (entry, schemaVersion) =>
+const snapshot = (entry, schemaVersion, molecule = molecular) =>
   prepareSketcherWorkspaceSnapshot({
     schemaVersion: 1,
     kind: "sketcher-workspace-snapshot",
@@ -25,7 +25,7 @@ const snapshot = (entry, schemaVersion) =>
       schemaVersion: 1,
       kind: "molecular-view-snapshot",
       coordinateSystem: "nonphysical-drawing-units",
-      ...molecular,
+      ...molecule,
     },
     interaction: {
       schemaVersion,
@@ -43,6 +43,31 @@ const samples = {
   ligand: snapshot(diagrams[1], 4),
   historical: snapshot({ document: cases[0].input }, 3),
 };
+const layer = molecular.atomLayer;
+if (layer?.quantity.field === "atomic_mass") {
+  const { field, unit } = layer.quantity;
+  samples["missing-mass"] = snapshot({ document: cases[0].input }, 3, {
+    ...molecular,
+    atomLayer: {
+      ...layer,
+      id: "review-missing-mass",
+      label: "Reference atomic mass (demonstration)",
+      result: {
+        owner: "molsyssketcher-example",
+        id: "intentionally-unavailable-mass",
+        generation: "1",
+      },
+      quantity: { field, unit, record: null },
+      atoms: layer.atoms.map(({ atomId, displayId, providerIndex }) => ({
+        atomId,
+        displayId,
+        providerIndex,
+        status: "missing",
+        reason: "Mass values are intentionally absent in this demonstration.",
+      })),
+    },
+  });
+}
 stageExample(site, {
   kind: "workspace-example",
   files: {

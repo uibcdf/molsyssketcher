@@ -821,6 +821,70 @@ async function receive({ page, check, output, receipt }, send) {
     ),
   );
 
+  if (await page.evaluate(() => !!workspaceExample.samples["missing-mass"])) {
+    await page.evaluate(() => {
+      document.querySelector("#sample").value = "missing-mass";
+    });
+    await click("#open-example");
+    await status("Workspace opened.");
+    await page.evaluate(() => {
+      const picker = document.querySelector(
+        "[data-workspace-panel=molecular] fieldset select",
+      );
+      picker.value = "atom:atom:0";
+      picker.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click(
+      "[data-workspace-panel=molecular] fieldset button:first-of-type",
+    );
+    check(
+      "missing_mass_example_keeps_atom_axis_and_exposes_the_reason",
+      await page.evaluate(() => {
+        const { workspace, samples } = workspaceExample;
+        const { molecular } = workspace.views;
+        const { scene } = molecular.state.accepted;
+        const panel = document.querySelector(
+          "[data-workspace-panel=molecular]",
+        );
+        const marks = panel.querySelectorAll(
+          '[data-layer-display-id][data-status="missing"][stroke-dasharray="2 3"]',
+        );
+        return (
+          marks.length === scene.atoms.length &&
+          molecular.state.selection?.semanticId === "atom:0" &&
+          panel
+            .querySelector("[role=status]")
+            .textContent.includes(
+              "Mass values are intentionally absent in this demonstration.",
+            ) &&
+          molecular.state.atomLayer.quantity.record === null &&
+          JSON.stringify(molecular.state.accepted.document) ===
+            JSON.stringify(samples.interface.molecular.document)
+        );
+      }),
+    );
+    await click("#save");
+    const missing = await page.evaluate(() => workspaceDownloads.at(-1).text);
+    await openFile("missing-mass-reopened.json", missing);
+    await status("Workspace opened.");
+    check(
+      "saved_missing_mass_example_reopens_with_exact_absence_and_original_source",
+      await page.evaluate((saved) => {
+        const { workspace, samples } = workspaceExample;
+        return (
+          JSON.stringify(workspace.exportSnapshot()) ===
+            JSON.stringify(JSON.parse(saved)) &&
+          JSON.stringify(JSON.parse(saved)) ===
+            JSON.stringify(samples["missing-mass"]) &&
+          document.querySelectorAll(
+            '[data-workspace-panel=molecular] [data-status="missing"]',
+          ).length ===
+            workspace.views.molecular.state.accepted.scene.atoms.length
+        );
+      }, missing),
+    );
+  }
+
   const scheduling = await page.evaluate(async () => {
     const { workspace, samples } = workspaceExample;
     const before = workspace.views;

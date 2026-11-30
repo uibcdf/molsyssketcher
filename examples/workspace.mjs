@@ -15,6 +15,10 @@ const workspace = createSketcherWorkspace(host, {
 const response = await fetch("./samples.json");
 if (!response.ok) throw Error("The prepared examples are unavailable.");
 const samples = await response.json();
+if (samples["missing-mass"])
+  element("sample").append(
+    new Option("Missing mass demonstration", "missing-mass"),
+  );
 let inspectors = [];
 let intent = 0;
 

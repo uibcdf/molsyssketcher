@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "b455cef1d6265ae6f63edf1713255f448574c730",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+  "scope": "Prepared connected-display review packet. Automated file, figure, native record and inspection rehearsal in development Chromium and Sabueso Qt.",
+  "archive": {
+    "sha256": "50242d4a5529c390ba2ca92dca4de759da0778c3615aa2a4220b781c5569ae8b",
+    "bytes": 257246,
+    "memberChecksums": 94,
+    "memberChecksumFileSha256": "fcd7299eebf632535aba175dae8dbc2e161f883737707e4e04b9253fddbd7e2e",
+    "siteManifestSha256": "28bf67985689905011d97ade11547257b2e0be063e0e7c5effbc9a96994adcc4"
+  },
+  "inputs": {
+    "workspaceScienceSha256": "255eedc27b60e6a09eb260b462f39ff4539ff0a573e482d5b79b803ad9dc9325",
+    "previousWorkspaceSamplesSha256": "3e996342347cfb8490ac1197d7e982acca8b060ecae294bef5a589e60304b844",
+    "originalOwnerReviewZipSha256": "fc2a4c729c3e7df3b5eb5753938130e55f12016fc8fcf439fc0985e3831b63ef"
+  },
+  "sourceSha256": {
+    "examples/workspace.mjs": "6ccc0f1bf338c1eac16aeeda211bbb987215e1c93ba8adb23d7116363e410363",
+    "devtools/stage-workspace.mjs": "0cbe448ceac0a7c4db4ce553732d30b635284f38b7f6fca21c144d4126a9c90d",
+    "devtools/receive-workspace.mjs": "28763e04747c03fdb0903320e4691029254800eb4d30b569585df66455119a7b",
+    "devtools/browser-example.mjs": "89e67eae7699f798f1e1cb10d6e1b56f5ee8c454cbd739d3122ad815dfea29c3",
+    "devtools/qt-example.mjs": "4a2c486041c9be2e7253df567b04fe24acbd8dfd579b6f4c576c6abdb22a4566",
+    "devtools/check_owner_exports.py": "fcbada4d5489fc8aa0c5276b7d4ddeb7d7712cb38f6c0ec18455f28e619822b7"
+  },
+  "cases": {
+    "1iep-directed": {
+      "sourceSnapshotSha256": "ff581831175737a24f3a5aa18f45dd466e0b599862020afc6bbe9018a77a5388",
+      "workspaceSha256": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1"
+    },
+    "1brs-ionic": {
+      "sourceSnapshotSha256": "31e829c6f8c59076ba91635cbf9dd53e149505985339fdc05bc59d4cece88ab3",
+      "workspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f"
+    }
+  },
+  "molecular": {
+    "atomCount": 17,
+    "realAtomZeroMassDalton": 12.011,
+    "annotations": 3,
+    "demonstrationMissingRows": 17,
+    "sameOriginalIdentity": true
+  },
+  "limits": {
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cpuMask": "2,3",
+    "cpuQuota": "200%",
+    "memoryHighBytes": 2147483648,
+    "memoryMaxBytes": 3221225472,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 110,
+    "lpNumThreads": 1
+  },
+  "hosts": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "extractedPacketChecks": 14,
+      "normalWorkspaceChecks": 30,
+      "extractedPacketReceiptSha256": "ee333210b454b5dcf92af86e3216005e7d66ff0b699e010b65ca6a649c26210f",
+      "normalWorkspaceReceiptSha256": "2fe181d4dbe69a882f3f0f2eaa6a693eb58466b0f185d560b82bfb4acc08bc32",
+      "exactCases": {
+        "1iep-directed": {
+          "roles": [
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:0",
+              "role": "donor",
+              "occurrence": 3,
+              "sourceIndices": [
+                1584
+              ]
+            },
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:1",
+              "role": "hydrogen",
+              "occurrence": 3,
+              "sourceIndices": [
+                1585
+              ]
+            },
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:2",
+              "role": "acceptor",
+              "occurrence": 3,
+              "sourceIndices": [
+                4
+              ]
+            }
+          ],
+          "quantities": [
+            {
+              "field": "donor_hydrogen_distance",
+              "value": 0.10198048832987604,
+              "unit": "nm"
+            },
+            {
+              "field": "donor_acceptor_distance",
+              "value": 0.28992702530119513,
+              "unit": "nm"
+            },
+            {
+              "field": "hydrogen_acceptor_distance",
+              "value": 0.19556027203908244,
+              "unit": "nm"
+            },
+            {
+              "field": "dha_angle",
+              "value": 2.6634730139930745,
+              "unit": "radians"
+            },
+            {
+              "field": "hda_angle",
+              "value": 0.3155629328304753,
+              "unit": "radians"
+            }
+          ],
+          "boundaries": []
+        },
+        "1brs-ionic": {
+          "roles": [
+            {
+              "id": "[\"review-workspace/10/interaction\",1,\"MolSysMT\",\"1BRS_ARG83_ASP39_ionic_interface\",\"e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751\",0,\"observation\",0]:participant:0",
+              "role": "positive",
+              "occurrence": 0,
+              "sourceIndices": [
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            {
+              "id": "[\"review-workspace/10/interaction\",1,\"MolSysMT\",\"1BRS_ARG83_ASP39_ionic_interface\",\"e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751\",0,\"observation\",0]:participant:1",
+              "role": "negative",
+              "occurrence": 0,
+              "sourceIndices": [
+                16,
+                17,
+                18
+              ]
+            }
+          ],
+          "quantities": [
+            {
+              "field": "distance",
+              "value": 0.24972514891376116,
+              "unit": "nm"
+            },
+            {
+              "field": "negative_charge",
+              "value": -1,
+              "unit": "e"
+            },
+            {
+              "field": "positive_charge",
+              "value": 1,
+              "unit": "e"
+            }
+          ],
+          "boundaries": [
+            621,
+            633,
+            2947,
+            2963
+          ]
+        }
+      },
+      "artifactSha256": {
+        "1brs-ionic-interaction.svg": "f59c083963e1282e1fe356b4dc06450a821cb3978593fa974840701f4bf07199",
+        "1brs-ionic-molecular.svg": "f3b6d00c666b13f7379ecc7f85677295c9176e30ad246c5f4d85501e4fe83c73",
+        "1brs-ionic-saved.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+        "1iep-directed-interaction.svg": "e4ed4ed8a4db69d124a5effd09cd92547b603b068825cda0afcee82bcd2dd269",
+        "1iep-directed-molecular.svg": "0692ec836842771ad7fef67f59d139d7a8e603891d42e0c868f1c991f1bdf490",
+        "1iep-directed-saved.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1"
+      }
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "extractedPacketChecks": 20,
+      "normalWorkspaceChecks": 36,
+      "extractedPacketReceiptSha256": "83a668f411ba128f24a965e11fff6c055fb7e619982981f0d4c2a7b237626f5b",
+      "normalWorkspaceReceiptSha256": "43c2c1b25b39bd46331d04cc90d53472b7824bb836cb8d1d693354e4eef1145c",
+      "exactCases": {
+        "1iep-directed": {
+          "roles": [
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:0",
+              "role": "donor",
+              "occurrence": 3,
+              "sourceIndices": [
+                1584
+              ]
+            },
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:1",
+              "role": "hydrogen",
+              "occurrence": 3,
+              "sourceIndices": [
+                1585
+              ]
+            },
+            {
+              "id": "[\"review-workspace/6/interaction\",1,\"molsyssketcher-1iep-control\",\"1IEP/baker-hubbard/0.25nm\",\"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7\",0,\"observation\",3]:participant:2",
+              "role": "acceptor",
+              "occurrence": 3,
+              "sourceIndices": [
+                4
+              ]
+            }
+          ],
+          "quantities": [
+            {
+              "field": "donor_hydrogen_distance",
+              "value": 0.10198048832987604,
+              "unit": "nm"
+            },
+            {
+              "field": "donor_acceptor_distance",
+              "value": 0.28992702530119513,
+              "unit": "nm"
+            },
+            {
+              "field": "hydrogen_acceptor_distance",
+              "value": 0.19556027203908244,
+              "unit": "nm"
+            },
+            {
+              "field": "dha_angle",
+              "value": 2.6634730139930745,
+              "unit": "radians"
+            },
+            {
+              "field": "hda_angle",
+              "value": 0.3155629328304753,
+              "unit": "radians"
+            }
+          ],
+          "boundaries": []
+        },
+        "1brs-ionic": {
+          "roles": [
+            {
+              "id": "[\"review-workspace/10/interaction\",1,\"MolSysMT\",\"1BRS_ARG83_ASP39_ionic_interface\",\"e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751\",0,\"observation\",0]:participant:0",
+              "role": "positive",
+              "occurrence": 0,
+              "sourceIndices": [
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            {
+              "id": "[\"review-workspace/10/interaction\",1,\"MolSysMT\",\"1BRS_ARG83_ASP39_ionic_interface\",\"e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751\",0,\"observation\",0]:participant:1",
+              "role": "negative",
+              "occurrence": 0,
+              "sourceIndices": [
+                16,
+                17,
+                18
+              ]
+            }
+          ],
+          "quantities": [
+            {
+              "field": "distance",
+              "value": 0.24972514891376116,
+              "unit": "nm"
+            },
+            {
+              "field": "negative_charge",
+              "value": -1,
+              "unit": "e"
+            },
+            {
+              "field": "positive_charge",
+              "value": 1,
+              "unit": "e"
+            }
+          ],
+          "boundaries": [
+            621,
+            633,
+            2947,
+            2963
+          ]
+        }
+      },
+      "artifactSha256": {
+        "1brs-ionic-interaction.svg": "0befb1e1cd8810510435de3253ecb1a998b7a630facf4d8c408d6212cbd89c23",
+        "1brs-ionic-molecular.svg": "83e6c9a7d44ad226c186498d2c4e730e9713a81e39934515f0f0d5dccfb79195",
+        "1brs-ionic-saved.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+        "1iep-directed-interaction.svg": "57ae11691dee33dd5882d9304989c18d5547445e0fb1400232c86c2f203184f0",
+        "1iep-directed-molecular.svg": "db7eff7ae71d64d8ab418e954065aa57fcafc6bb466ecc791f9072be4e17dc78",
+        "1iep-directed-saved.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1"
+      }
+    }
+  },
+  "initialReceiverAttempt": {
+    "status": "failed",
+    "reason": "The check selected through the view API before reading the inspector announcement. The delivered selector activates the actual inspector button.",
+    "receiptSha256": "8bc7e1118a9637dc519689e0b8a8bde1c65701e41e20fc1fbf7df3daa3ce84c0"
+  },
+  "nativeReadback": {
+    "ownerCasePairs": 4,
+    "ordinaryWorkspacePairs": 2,
+    "reportSha256": "d6cc80569567d7b3b7905c76a77adf4d28f0ca136b5cac866dd404edbd1069c1"
+  }
+}
