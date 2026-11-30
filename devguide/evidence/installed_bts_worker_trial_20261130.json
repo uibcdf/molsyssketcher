@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "step": "P1.2",
+  "consumerIssue": "https://git.uibcdf.org/MolI/sabueso/issues/149",
+  "sourceBase": "3bbcf266fa2859121f51d883f784d98d21cc0eea",
+  "trialSource": {
+    "sabuesoCheckoutBase": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "status": "Unpublished owner working-copy snapshot copied into a task-owned checkout",
+    "readbackOfOwnerWorkingReceiptSha256": "f15ed0f4e050d3048907c70ac933b278b0d55791bee6d6dd253a975d60a4fd1f",
+    "sourceSha256": {
+      "sabueso/explorer/__main__.py": "8057c8cfa0d4700b7ca5fe6495d6fe629e23cf3e4fc10151c2f749537240e23b",
+      "sabueso/explorer/_service.py": "f0698fa700686f9f234f2cf902133ad20637187d27571ae721cf8a655ba23bbc",
+      "sabueso/explorer/_sketcher.py": "fb9d1dc73ffe9468397eb098bdf32dc41aa29d7a81a3fd4dee667b19901166e9",
+      "sabueso/explorer/_sketcher_preparation.py": "93b7a7e8a64d37b306d59df9d361a4c9cc0b0d25534d4c691ede25339d29e335",
+      "sabueso/explorer/_assets/app.js": "1ac2c9461935e4469eef77872058a08d3635d6993491757f3c90180a0a35c0ed",
+      "frontend/explorer/src/app.tsx": "72afe7fc0d94fc1e162c5776446463a780df0e4b939c478eeb7e37937dcef144",
+      "frontend/explorer/src/ligand_drawing.tsx": "61203e6111d05dacf8b9559b7db4266a28cd6f6ba418bb368ca11d980dc05b49",
+      "devtools/deck_explorer_journey.mjs": "b0e46daba23cbbb4dc3ad949bd940962016a71c24dbe782bfa3adeda853bef2d",
+      "devtools/standalone_probe/receive_sketcher_jobs.mjs": "1a8af305741deda28ba656d21112c69402e454666d8e61eda50cef8d6382fce6",
+      "tests/explorer/test_sketcher_preparation_offline.py": "4b9125e3c2a6a84a3f88dd40eeb9648da68c669a4f2dc0eee3d911e3a5418176"
+    },
+    "trackedPatchSha256": "2dae2cacfe57010ca863777fb0edf60fbd5e8bcaf7c76d955f11d5554fa51ec4",
+    "wheelAndInstalledModuleHashesMatch": {
+      "sabueso/explorer/__main__.py": "8057c8cfa0d4700b7ca5fe6495d6fe629e23cf3e4fc10151c2f749537240e23b",
+      "sabueso/explorer/_service.py": "f0698fa700686f9f234f2cf902133ad20637187d27571ae721cf8a655ba23bbc",
+      "sabueso/explorer/_sketcher.py": "fb9d1dc73ffe9468397eb098bdf32dc41aa29d7a81a3fd4dee667b19901166e9",
+      "sabueso/explorer/_sketcher_preparation.py": "93b7a7e8a64d37b306d59df9d361a4c9cc0b0d25534d4c691ede25339d29e335",
+      "sabueso/explorer/_assets/app.js": "1ac2c9461935e4469eef77872058a08d3635d6993491757f3c90180a0a35c0ed"
+    }
+  },
+  "identity": {
+    "noneditableWheelFilename": "sabueso-0.16.0+55.g7be8e899.dirty-py3-none-any.whl",
+    "wheelSha256": "939908aebd8b12900d1fd5c898d38378495b75059d9638c33c72e87b02555639",
+    "outsideCheckout": true,
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "display": "Linux Qt offscreen",
+    "qtWebEngine": "6.11.2",
+    "rdkit": "2026.09.2",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "depdigest": "0.15.2+7.g60179c1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "workload": "Public retained PDB CCD BTS Card in two Deck occurrences, alongside an independent 1TCD preview.",
+    "source_sha256": "12ec33e38ebf5a0fbfaf0d960610807228a279b7d3bca531cd035fe4afb3a5c8",
+    "deck_sha256": "5b9fee470adb12aa3c98620d31a1920c59c03bce78f6a524a2de34f00fb927b0",
+    "model_sha256": "b4e6f1aacef0ea7a9287d3b71f9804beffae942b3132c82e4df2ce5af918af48",
+    "handoff_sha256": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "worker_sha256": "7da6b4f45cff4ea20844a598a960610e3a8f62902921e6832a59b39d5e13764e"
+  },
+  "checks": {
+    "available": {
+      "sha256": "b421a2fdb16830326ec2aafa968b97d15e9fae795bd4267d5cb1c6fa55656bbd",
+      "nativeScreenshotSha256": "a4e7f291159f788cf7ef57dcf0094be12d64c0d67eb745427addc9608c228bb0",
+      "format": "sabueso.deck_explorer_journey@1",
+      "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+      "checks": {
+        "cancel_reaps_provider_and_keeps_reading_and_drawing": true,
+        "timeout_reaps_provider_and_keeps_selection_and_camera": true,
+        "leaving_first_occurrence_retires_its_preparation": true,
+        "retried_preparation_draws_exact_bts_in_the_repeated_occurrence": true,
+        "independent_molecular_dock_stays_live": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "errors": [],
+      "input_sha256": "5b9fee470adb12aa3c98620d31a1920c59c03bce78f6a524a2de34f00fb927b0",
+      "state": "passed"
+    },
+    "unavailable": {
+      "sha256": "a5a29c95c80436db28e2b956f5051986ff6b708f609f5175b80641ea62f52268",
+      "nativeScreenshotSha256": "51f761863cfad4da0d920127a8b30bbf71810fbd1c2c1f21ddbc4d9b1d509941",
+      "format": "sabueso.deck_explorer_journey@1",
+      "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+      "checks": {
+        "missing_companion_preserves_the_drawing_and_source": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "errors": [],
+      "input_sha256": "5b9fee470adb12aa3c98620d31a1920c59c03bce78f6a524a2de34f00fb927b0",
+      "state": "passed"
+    }
+  },
+  "firstUnavailableAttempt": "The receiver was started without selecting its explicit absent-companion case. It attempted to open an unavailable Prepare drawing control. The corrected selector with a nonexistent companion path passed independently.",
+  "remaining": "Rerun against the published owner revision and record support for its installed companion. This private working-copy wheel receipt establishes installed behavior for the exact tested source."
+}

@@ -1129,13 +1129,73 @@ Open reading controls restored the exact Card, Deck occurrence and source
 assertion in a fresh SVG. The second unit's complete peak including Save
 and reopen was 747.2 MiB.
 
-The reconstructed 1BRS linked fixture has a different manifest from the
-wheel's admitted digest. The application's refusal preserves the ordinary
-1BRS Card and the independent BTS drawing. The installed 1BRS preview
-lifetime, supported workload budgets and connected-display measurements
-remain open.
+The first 1BRS reconstruction exercised the wheel's integrity refusal. The
+ordinary 1BRS Card and independent BTS drawing stayed available. The
+recovered exact profile has its own installed run below.
 [Executed receipt](evidence/installed_bts_lifetime_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+### Installed linked 1BRS Card/Deck lifetime
+
+The [recovery ZIP](evidence/restored_linked_1brs_20261130.zip) contains the
+exact model sidecar, pre-existing admitted manifest, exact Card/Deck binding
+and `SHA256SUMS`. Extract into a task-owned directory and verify the sums.
+Use the original Deck `252b2bf7…` from the #21 review bundle and install the
+Conda archive `9dc48d25…` offline into a separate prefix. Stage that prefix
+with the `stage-linked-example.mjs` selector from MolSysSketcher
+`81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f` and the MolSysViewer runtime at
+`2a58c31d1eb6a190401d6b77f86d6e738992526e`. Compare the staged manifest
+byte for byte with the archive member, then copy `sabueso-link.json` beside it.
+
+Use the pinned `deck_explorer_journey.mjs --receive-linked-sketcher` from
+Sabueso `7be8e89927526bd082dcacbb2dc1a2b701c1ed36` with the noneditable
+wheel's Python and an empty application directory. Supply the original BTS
+handoff and pass the recovered binding with `--linked-sketcher-handoff`.
+For prepared reading, add `--experimental-scope` and use the original
+independent `1tcd.pdb` as `--model`. The complete and prepared runs check
+the served installed ESM, bidirectional mapping, focus, frame retirement,
+source return, exact Save/Open and the repeated occurrence refusal.
+
+To measure repeated opens, use a task-owned copy of that Deck runner with
+its linked-selector import pointed at
+[`receive-installed-linked-lifetime.mjs`](../devtools/receive-installed-linked-lifetime.mjs)
+and its matching `frame-latency/lifecycle.mjs`. Set
+`MOLSYSSKETCHER_LIFETIME_UNIT` to the dedicated service's full name. For every
+cycle the receiver opens the exact 1BRS occurrence, measures the preview to
+readiness, clicks the role that maps source atom 431 to viewer atom 29, checks
+that Back preserves the source assertion's selection and closes the preview.
+In the prepared run the independent dock retains its own iframe. The host
+returns to the original Deck before each post-collection memory sample.
+
+The installed wheel passed 21 functional checks with prepared reading and the
+independent model, and 20 with complete reading. The two separate lifetime
+sessions then completed two warm-ups and 24 measured cycles each.
+
+| Measurement | Prepared with independent dock | Complete without independent dock |
+| --- | ---: | ---: |
+| Preview click to ready, median | 3,030 ms | 3,149 ms |
+| Source and Back, median | 1,050 ms | 812 ms |
+| Close preview, median | 149 ms | 270 ms |
+| Whole-unit anonymous memory change across 24 cycles | +62.83 MiB | +121.25 MiB |
+| Whole-unit anonymous memory change across the final 12 cycles | +19.41 MiB | +63.19 MiB |
+| Whole-unit peak during the measured cycles | 1,578.50 MiB | 1,002.97 MiB |
+
+Post-collection document, node and listener counts returned to their respective
+baseline at every checkpoint. Whole-service anonymous memory kept growing in
+both workloads. The two profiles vary both reading mode and dock presence.
+An additional 24-cycle complete-reading run sampled Linux anonymous
+proportional set size (`Pss_Anon`) for every process in the same dedicated
+unit. The Qt application process gained 44.80 MiB and three processes grouped
+as other gained 38.33 MiB. The Python reading service gained 0.13 MiB. The
+unit's anonymous memory rose from 607.32 to 691.50 MiB and read 691.44 MiB
+after another 30 seconds with the linked preview closed.
+
+The pinned viewer also reproduced the known camera revision warning on each
+open. The readback keeps the required historical runtime. Workload budget
+acceptance and connected-display receiving remain pending.
+[Executed receipt](evidence/installed_linked_lifetime_20261130.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
+[Camera replay #373](https://git.uibcdf.org/MolI/molsysviewer/issues/373)
 
 ## Selecting checks and reporting
 

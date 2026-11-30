@@ -39,9 +39,9 @@ development checkpoint. Release creation and Conda publication are deferred.
 | --- | --- |
 | Review the declared chemical representations | The remote review packet serves 55 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt received every case. Independent scientific review remains open. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
-| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS Card/Deck cycles and exact saved-file reopen. Recover the pinned 1BRS linked payload, agree workload budgets and receive matched captures on a connected workstation. [Pointer input](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS cycles, 48 linked 1BRS cycles and exact saved-file reopen. The linked runs grow unit anonymous memory with stable DOM counters. Agree workload budgets and receive matched captures on a connected workstation. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
-| Receive production preparation in Sabueso | The private worker trial now runs from a relocated archive outside the checkout in both development hosts. The actual BTS Card job, Deck occurrence ownership and supported installed deployment remain P1.2 work. [Worker trial](SABUESO_HANDOFF.md#relocated-private-worker-trial) |
+| Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. [Deferred validation](RESUMING.md#deferred-candidate-validation) |
 
@@ -321,6 +321,32 @@ Four native interface tests passed. The workload budgets and connected display
 remain in P0.6, I5.4 and P5.2.
 [Pointer results](TESTS_AND_VALIDATION.md#direct-svg-pointer-input) ·
 [Native stage results](TESTS_AND_VALIDATION.md#native-query-and-source-residency)
+
+## Recovered installed linked 1BRS profile — 2026-11-30
+
+The recovered `linked.json` and staged manifest match both original hashes
+recorded by Sabueso. All 67 manifest entries matched. From an empty directory,
+the noneditable Sabueso wheel passed 41 owner Card/Deck checks against the
+actual private Conda resources. Two fresh sessions completed 48 measured links,
+exact source return and preview closure. The independent dock in the prepared
+reading stayed live. DOM, listener and document counts returned to baseline.
+Whole-unit anonymous memory rose by 62.83 MiB in prepared reading with the
+independent model and 121.25 MiB in complete reading without it. P5.2 retains
+the performance budget and physical-display checks.
+[Recovered inputs](evidence/restored_linked_1brs_20261130.zip) ·
+[Installed receipt](evidence/installed_linked_lifetime_20261130.json)
+
+## Installed BTS worker candidate — 2026-11-30
+
+The application-owned BTS worker passes 12 native Qt checks in a task-owned
+noneditable wheel built from the Sabueso working snapshot. The private worker
+digest and the ten files bound by the owner development receipt match. The
+installed app reaps cancelled and timed-out processes, keeps the accepted
+camera and selection, and binds a successful retry to the second exact Deck
+occurrence. The independent model stays live. A separate process receives the
+unavailable-companion fallback. P1.2 awaits the owner's published revision
+and supported installed configuration.
+[Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json)
 
 ## Extended 1BRS combined-view lifetime — 2026-11-29
 

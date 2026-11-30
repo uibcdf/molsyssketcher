@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/21"
+  ],
+  "sourceBase": "3bbcf266fa2859121f51d883f784d98d21cc0eea",
+  "inputs": {
+    "recoveryZipSha256": "8d0c0f03e3cda37bd3ec33bbfc58b0fb3b17e144e273c5debf445876982de8bb",
+    "previousReviewFixtureSha256": "7e32d0cd1e66a65dcd4651db75c8e447cff1fecd455d2b4cc729faf6acb14c42",
+    "recoveredLinkedFixtureSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "recoveredManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "admittedFilesVerified": 67,
+    "recoveredBindingSha256": "a3353eef08bad20f8124bea03754511aa0a48083346823b1829cc6242c024eb8",
+    "originalCondaSha256": "9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222",
+    "sketcherInstalledResourceSource": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "originalInstalledEsmSha256": "2c2646af62836262bdbca300e286275ef109ddfb7771c3d6724d412fb2e437db",
+    "viewerSource": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+    "viewerRuntimeSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "originalDeckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "independentPdbSha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+  },
+  "recovery": {
+    "scope": "The original digest matched after reconstructing the previously observed add-on summary. Comparison with the original review records shows only the viewer add-on summary differs. The diagram, prepared source, atom binding, runtime and other viewer messages match.",
+    "changedViewerOperation": "set_addon_runtime_summary"
+  },
+  "host": {
+    "privateNoneditableWheel": "sabueso-0.16.0+55.g7be8e899.dirty-py3-none-any.whl",
+    "wheelSha256": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+    "sabuesoBase": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "outsideCheckout": true,
+    "profile": "Linux Qt WebEngine 6.11.2 on Xvfb; Python 3.14.10; Node 24.22.1",
+    "installedSources": {
+      "sabueso/explorer/_linked_sketcher.py": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+      "sabueso/explorer/_service.py": "96d1a72842728d138f270b3bffeedc652e1928022ded9ae79dbff459c1aaa7af",
+      "sabueso/explorer/_qt.py": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "sabueso/explorer/_assets/app.js": "797e4359831dd9ef332a6835bdad1e9c989408a0a4c8a06a0ae8335618955f06"
+    },
+    "pinnedOwnerRunnerSha256": "907de00869ed2d8ec5a36fedc9c9ac922f17d719304c2948b2bd45aca41c6368",
+    "pinnedOwnerFunctionalSelectorSha256": "38e36231028a8dc879cc08dc8413763f433c5dc0d7b5e79687f0c3465ca137f2",
+    "lifetimeSelectorSha256": "a76b1c8fc97bdfbf3ccd4744a049ba7924e7d282ee601cf17f3ea6a6ed45cc7a",
+    "lifetimeRunnerSha256": "0e28c18afc20d4a0dd5adceb3ef6de07f8e9edac68fc7ca1cdcf6a3f7c691576",
+    "allowedCpus": [
+      2,
+      3
+    ],
+    "knownViewerIssue": "https://git.uibcdf.org/MolI/molsysviewer/issues/373"
+  },
+  "functionalChecks": 41,
+  "measuredCycles": 48,
+  "runs": {
+    "prepared": {
+      "independentModel": true,
+      "functional": {
+        "receiptSha256": "3e27e17c76b247d2dffc80e53c13650179deaa1a0ce3ae21d59a932cbb2e5817",
+        "format": "sabueso.deck_explorer_journey@1",
+        "scope": "Actual Linux Qt Card/Deck with the installed 1BRS profile and the independent BTS handoff",
+        "checks": {
+          "no_link_at_deck_root": true,
+          "bts_uses_original_zip_module": true,
+          "exact_original_binding": true,
+          "preview_waits_for_user": true,
+          "linked_uses_verified_installed_module": true,
+          "native_2d_pointer_maps_source_atom_431": true,
+          "original_assertion_opens": true,
+          "source_back_retains_model_and_selection": true,
+          "focus_moves_camera_and_preserves_selection": true,
+          "native_3d_pointer_selects_original_role": true,
+          "frame_retires_2d_selection": true,
+          "independent_3d_dock_keeps_unbound_model": true,
+          "preview_close_unmounts_only_its_frame": true,
+          "preview_restart_has_fresh_state": true,
+          "workspace_picker_reopen_binds_exact_occurrence": true,
+          "workspace_reopen_retires_preview": true,
+          "reopened_assertion_remains_exact": true,
+          "repeat_occurrence_declines_link": true,
+          "actual_native_capture": true,
+          "input_unchanged": true,
+          "no_script_errors": true
+        },
+        "errors": [],
+        "input_sha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+        "state": "passed"
+      },
+      "lifetime": {
+        "receiptSha256": "850f7bd4cbe18dfa42fa00ec4a91a675cc092e4364dcf4cfafcf0e823bd18531",
+        "format": "sabueso.deck_explorer_journey@1",
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "checks": {
+          "linked_preview_retires_after_each_source_return": true,
+          "independent_model_survives_every_linked_close": true,
+          "actual_native_capture": true,
+          "input_unchanged": true,
+          "no_script_errors": true
+        },
+        "errors": [],
+        "input_sha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+        "state": "passed"
+      },
+      "lifetimeSha256": "245cbc22582e3f4c04f27679fe360081bc04efd722922b72be98a7258761efa3",
+      "knownCameraWarningCount": 26,
+      "summary": {
+        "timingMedianMs": {
+          "openToReadyMs": 3029.812,
+          "sourceBackMs": 1049.979,
+          "closeMs": 148.7
+        },
+        "timingMinMs": {
+          "openToReadyMs": 2649.352,
+          "sourceBackMs": 731.947,
+          "closeMs": 131.318
+        },
+        "timingMaxMs": {
+          "openToReadyMs": 3960.208,
+          "sourceBackMs": 1139.781,
+          "closeMs": 176.79
+        },
+        "afterCollection": {
+          "documents": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "nodes": [
+            6691,
+            6691,
+            6691,
+            6691,
+            6691
+          ],
+          "jsEventListeners": [
+            5484,
+            5484,
+            5484,
+            5484,
+            5484
+          ],
+          "usedSize": [
+            35383240,
+            35653328,
+            34577756,
+            34638724,
+            34663808
+          ]
+        },
+        "unitAnonymousMiB": [
+          1043.863,
+          1075.48,
+          1087.277,
+          1098.25,
+          1106.691
+        ],
+        "unitAnonymousChangeMiB": 62.828,
+        "unitAnonymousFinal12ChangeMiB": 19.414,
+        "unitPeakMiB": 1578.504
+      },
+      "measurement": {
+        "schemaVersion": 1,
+        "mode": "prepared",
+        "independentModel": true,
+        "measuredCycles": 24,
+        "warmupCycles": 2,
+        "unitLimits": {
+          "cpuMax": "200000 100000",
+          "memoryHigh": "3221225472",
+          "memoryMax": "4294967296",
+          "pidsMax": "128"
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 175927196,
+              "totalSize": 187756544,
+              "embedderHeapUsedSize": 75066384,
+              "backingStorageSize": 56661811,
+              "documents": 9,
+              "nodes": 32821,
+              "jsEventListeners": 13856
+            },
+            "afterCollection": {
+              "usedSize": 35383240,
+              "totalSize": 38621184,
+              "embedderHeapUsedSize": 12940104,
+              "backingStorageSize": 29247591,
+              "documents": 2,
+              "nodes": 6691,
+              "jsEventListeners": 5484
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 1396527104,
+              "peakMemoryBytes": 1422663680,
+              "anonymousBytes": 1331118080,
+              "fileBytes": 49831936,
+              "kernelBytes": 12857344,
+              "tasks": 63,
+              "peakTasks": 63,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 1160425472,
+              "peakMemoryBytes": 1422663680,
+              "anonymousBytes": 1094569984,
+              "fileBytes": 49831936,
+              "kernelBytes": 13299712,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 168429268,
+              "totalSize": 212660224,
+              "embedderHeapUsedSize": 53200432,
+              "backingStorageSize": 56487691,
+              "documents": 9,
+              "nodes": 24689,
+              "jsEventListeners": 11702
+            },
+            "afterCollection": {
+              "usedSize": 35653328,
+              "totalSize": 39669760,
+              "embedderHeapUsedSize": 13150632,
+              "backingStorageSize": 29247591,
+              "documents": 2,
+              "nodes": 6691,
+              "jsEventListeners": 5484
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 1464479744,
+              "peakMemoryBytes": 1490817024,
+              "anonymousBytes": 1397993472,
+              "fileBytes": 49831936,
+              "kernelBytes": 13463552,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 1193689088,
+              "peakMemoryBytes": 1490817024,
+              "anonymousBytes": 1127723008,
+              "fileBytes": 49831936,
+              "kernelBytes": 13471744,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 195939804,
+              "totalSize": 201125888,
+              "embedderHeapUsedSize": 79269688,
+              "backingStorageSize": 56784263,
+              "documents": 9,
+              "nodes": 33646,
+              "jsEventListeners": 14119
+            },
+            "afterCollection": {
+              "usedSize": 34577756,
+              "totalSize": 38883328,
+              "embedderHeapUsedSize": 13187904,
+              "backingStorageSize": 29165678,
+              "documents": 2,
+              "nodes": 6691,
+              "jsEventListeners": 5484
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 1492062208,
+              "peakMemoryBytes": 1532071936,
+              "anonymousBytes": 1425641472,
+              "fileBytes": 49831936,
+              "kernelBytes": 13553664,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 1206730752,
+              "peakMemoryBytes": 1532071936,
+              "anonymousBytes": 1140092928,
+              "fileBytes": 49831936,
+              "kernelBytes": 13516800,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 186448728,
+              "totalSize": 244645888,
+              "embedderHeapUsedSize": 55731264,
+              "backingStorageSize": 58565042,
+              "documents": 11,
+              "nodes": 27819,
+              "jsEventListeners": 12339
+            },
+            "afterCollection": {
+              "usedSize": 34638724,
+              "totalSize": 38883328,
+              "embedderHeapUsedSize": 13404280,
+              "backingStorageSize": 29165678,
+              "documents": 2,
+              "nodes": 6691,
+              "jsEventListeners": 5484
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 1611829248,
+              "peakMemoryBytes": 1655181312,
+              "anonymousBytes": 1545334784,
+              "fileBytes": 49963008,
+              "kernelBytes": 13787136,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 1218256896,
+              "peakMemoryBytes": 1655181312,
+              "anonymousBytes": 1151598592,
+              "fileBytes": 49963008,
+              "kernelBytes": 13697024,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 218110220,
+              "totalSize": 228134912,
+              "embedderHeapUsedSize": 81500680,
+              "backingStorageSize": 58876585,
+              "documents": 11,
+              "nodes": 36486,
+              "jsEventListeners": 14919
+            },
+            "afterCollection": {
+              "usedSize": 34663808,
+              "totalSize": 38621184,
+              "embedderHeapUsedSize": 13650840,
+              "backingStorageSize": 29165693,
+              "documents": 2,
+              "nodes": 6691,
+              "jsEventListeners": 5484
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 1574510592,
+              "peakMemoryBytes": 1655181312,
+              "anonymousBytes": 1508712448,
+              "fileBytes": 49963008,
+              "kernelBytes": 13565952,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 1226829824,
+              "peakMemoryBytes": 1655181312,
+              "anonymousBytes": 1160450048,
+              "fileBytes": 49963008,
+              "kernelBytes": 13459456,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          }
+        ],
+        "timingsMs": [
+          {
+            "openToReadyMs": 3420.467704999999,
+            "sourceBackMs": 731.9468349999988,
+            "closeMs": 143.24307100000078
+          },
+          {
+            "openToReadyMs": 3076.63205,
+            "sourceBackMs": 1090.3979789999976,
+            "closeMs": 138.87107999999716
+          },
+          {
+            "openToReadyMs": 3052.625657000004,
+            "sourceBackMs": 891.297897000004,
+            "closeMs": 146.5584480000034
+          },
+          {
+            "openToReadyMs": 2649.3516279999967,
+            "sourceBackMs": 1024.2661279999957,
+            "closeMs": 159.4669869999998
+          },
+          {
+            "openToReadyMs": 3023.0236179999993,
+            "sourceBackMs": 1121.916787000002,
+            "closeMs": 146.005717
+          },
+          {
+            "openToReadyMs": 2686.775421999999,
+            "sourceBackMs": 1011.3660100000052,
+            "closeMs": 131.31830600000103
+          },
+          {
+            "openToReadyMs": 3663.5239599999986,
+            "sourceBackMs": 745.7880650000006,
+            "closeMs": 166.9270680000045
+          },
+          {
+            "openToReadyMs": 2888.129525000004,
+            "sourceBackMs": 1075.6249150000003,
+            "closeMs": 144.1890110000022
+          },
+          {
+            "openToReadyMs": 3092.0687090000065,
+            "sourceBackMs": 1060.025972000003,
+            "closeMs": 152.82351200000267
+          },
+          {
+            "openToReadyMs": 2760.3084090000048,
+            "sourceBackMs": 1047.5930240000016,
+            "closeMs": 155.66266400000313
+          },
+          {
+            "openToReadyMs": 3036.599577000001,
+            "sourceBackMs": 1061.4470819999988,
+            "closeMs": 133.9985500000039
+          },
+          {
+            "openToReadyMs": 2709.2505479999963,
+            "sourceBackMs": 1019.8915370000032,
+            "closeMs": 135.43065500000375
+          },
+          {
+            "openToReadyMs": 3819.58447300001,
+            "sourceBackMs": 823.050488000008,
+            "closeMs": 150.60416299999633
+          },
+          {
+            "openToReadyMs": 2771.090612,
+            "sourceBackMs": 1084.7665029999916,
+            "closeMs": 148.753045999998
+          },
+          {
+            "openToReadyMs": 3141.0910689999873,
+            "sourceBackMs": 1052.3642709999986,
+            "closeMs": 139.9894409999979
+          },
+          {
+            "openToReadyMs": 2669.497703999994,
+            "sourceBackMs": 1109.152602000002,
+            "closeMs": 163.54797400000098
+          },
+          {
+            "openToReadyMs": 3216.4954699999944,
+            "sourceBackMs": 977.9055720000033,
+            "closeMs": 176.79015900001104
+          },
+          {
+            "openToReadyMs": 2682.8351240000047,
+            "sourceBackMs": 986.6327960000053,
+            "closeMs": 142.78858700000274
+          },
+          {
+            "openToReadyMs": 3960.2077429999918,
+            "sourceBackMs": 799.775661000007,
+            "closeMs": 153.8074939999933
+          },
+          {
+            "openToReadyMs": 2827.0187480000022,
+            "sourceBackMs": 1064.751986000003,
+            "closeMs": 148.64703200000804
+          },
+          {
+            "openToReadyMs": 3201.7284409999993,
+            "sourceBackMs": 1102.2633959999948,
+            "closeMs": 160.77583400000003
+          },
+          {
+            "openToReadyMs": 2915.378330000007,
+            "sourceBackMs": 1080.3965630000166,
+            "closeMs": 174.37004299997352
+          },
+          {
+            "openToReadyMs": 3190.929368000012,
+            "sourceBackMs": 1139.7808230000082,
+            "closeMs": 151.30133299998124
+          },
+          {
+            "openToReadyMs": 2878.606487000012,
+            "sourceBackMs": 1045.7505479999818,
+            "closeMs": 144.08375600000727
+          }
+        ]
+      }
+    },
+    "complete": {
+      "independentModel": false,
+      "functional": {
+        "receiptSha256": "9e7c23f08a899b55e5b2da0d046bdcdd8736ac88d21b3119518226e7377f32fa",
+        "format": "sabueso.deck_explorer_journey@1",
+        "scope": "Actual Linux Qt Card/Deck with the installed 1BRS profile and the independent BTS handoff",
+        "checks": {
+          "no_link_at_deck_root": true,
+          "bts_uses_original_zip_module": true,
+          "exact_original_binding": true,
+          "preview_waits_for_user": true,
+          "linked_uses_verified_installed_module": true,
+          "native_2d_pointer_maps_source_atom_431": true,
+          "original_assertion_opens": true,
+          "source_back_retains_model_and_selection": true,
+          "focus_moves_camera_and_preserves_selection": true,
+          "native_3d_pointer_selects_original_role": true,
+          "frame_retires_2d_selection": true,
+          "preview_close_unmounts_only_its_frame": true,
+          "preview_restart_has_fresh_state": true,
+          "workspace_picker_reopen_binds_exact_occurrence": true,
+          "workspace_reopen_retires_preview": true,
+          "reopened_assertion_remains_exact": true,
+          "repeat_occurrence_declines_link": true,
+          "actual_native_capture": true,
+          "input_unchanged": true,
+          "no_script_errors": true
+        },
+        "errors": [],
+        "input_sha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+        "state": "passed"
+      },
+      "lifetime": {
+        "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+        "format": "sabueso.deck_explorer_journey@1",
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "checks": {
+          "linked_preview_retires_after_each_source_return": true,
+          "actual_native_capture": true,
+          "input_unchanged": true,
+          "no_script_errors": true
+        },
+        "errors": [],
+        "input_sha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+        "state": "passed"
+      },
+      "lifetimeSha256": "a7250b8709897c305763e79252a1f4ec4a6e0b93d2839e1a95516a3cc7f40e01",
+      "knownCameraWarningCount": 26,
+      "summary": {
+        "timingMedianMs": {
+          "openToReadyMs": 3148.664,
+          "sourceBackMs": 811.798,
+          "closeMs": 269.969
+        },
+        "timingMinMs": {
+          "openToReadyMs": 2870.565,
+          "sourceBackMs": 626.641,
+          "closeMs": 139.928
+        },
+        "timingMaxMs": {
+          "openToReadyMs": 3936.818,
+          "sourceBackMs": 1038.003,
+          "closeMs": 522.88
+        },
+        "afterCollection": {
+          "documents": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "nodes": [
+            327,
+            327,
+            327,
+            327,
+            327
+          ],
+          "jsEventListeners": [
+            582,
+            582,
+            582,
+            582,
+            582
+          ],
+          "usedSize": [
+            3410520,
+            3360472,
+            3433076,
+            3484512,
+            3504976
+          ]
+        },
+        "unitAnonymousMiB": [
+          621.73,
+          662.859,
+          679.789,
+          690.43,
+          742.98
+        ],
+        "unitAnonymousChangeMiB": 121.25,
+        "unitAnonymousFinal12ChangeMiB": 63.191,
+        "unitPeakMiB": 1002.973
+      },
+      "measurement": {
+        "schemaVersion": 1,
+        "mode": "complete",
+        "independentModel": false,
+        "measuredCycles": 24,
+        "warmupCycles": 2,
+        "unitLimits": {
+          "cpuMax": "200000 100000",
+          "memoryHigh": "3221225472",
+          "memoryMax": "4294967296",
+          "pidsMax": "128"
+        },
+        "samples": [
+          {
+            "completedCycles": 0,
+            "beforeCollection": {
+              "usedSize": 181935524,
+              "totalSize": 183037952,
+              "embedderHeapUsedSize": 65662200,
+              "backingStorageSize": 28839924,
+              "documents": 12,
+              "nodes": 27528,
+              "jsEventListeners": 8467
+            },
+            "afterCollection": {
+              "usedSize": 3410520,
+              "totalSize": 5242880,
+              "embedderHeapUsedSize": 1208344,
+              "backingStorageSize": 720833,
+              "documents": 1,
+              "nodes": 327,
+              "jsEventListeners": 582
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 963317760,
+              "peakMemoryBytes": 971247616,
+              "anonymousBytes": 921993216,
+              "fileBytes": 27484160,
+              "kernelBytes": 10747904,
+              "tasks": 63,
+              "peakTasks": 63,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 693612544,
+              "peakMemoryBytes": 971247616,
+              "anonymousBytes": 651931648,
+              "fileBytes": 27484160,
+              "kernelBytes": 11141120,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 6,
+            "beforeCollection": {
+              "usedSize": 86445532,
+              "totalSize": 122511360,
+              "embedderHeapUsedSize": 32466832,
+              "backingStorageSize": 22679479,
+              "documents": 3,
+              "nodes": 13731,
+              "jsEventListeners": 4456
+            },
+            "afterCollection": {
+              "usedSize": 3360472,
+              "totalSize": 8650752,
+              "embedderHeapUsedSize": 1409840,
+              "backingStorageSize": 719319,
+              "documents": 1,
+              "nodes": 327,
+              "jsEventListeners": 582
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 916901888,
+              "peakMemoryBytes": 982519808,
+              "anonymousBytes": 875450368,
+              "fileBytes": 27484160,
+              "kernelBytes": 11292672,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 736751616,
+              "peakMemoryBytes": 982519808,
+              "anonymousBytes": 695058432,
+              "fileBytes": 27484160,
+              "kernelBytes": 11276288,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 12,
+            "beforeCollection": {
+              "usedSize": 51994812,
+              "totalSize": 76107776,
+              "embedderHeapUsedSize": 10726144,
+              "backingStorageSize": 22287626,
+              "documents": 3,
+              "nodes": 4774,
+              "jsEventListeners": 2024
+            },
+            "afterCollection": {
+              "usedSize": 3433076,
+              "totalSize": 6029312,
+              "embedderHeapUsedSize": 1596048,
+              "backingStorageSize": 719319,
+              "documents": 1,
+              "nodes": 327,
+              "jsEventListeners": 582
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 918712320,
+              "peakMemoryBytes": 996081664,
+              "anonymousBytes": 876670976,
+              "fileBytes": 27484160,
+              "kernelBytes": 11304960,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 755097600,
+              "peakMemoryBytes": 996081664,
+              "anonymousBytes": 712810496,
+              "fileBytes": 27484160,
+              "kernelBytes": 11284480,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 18,
+            "beforeCollection": {
+              "usedSize": 39679380,
+              "totalSize": 86069248,
+              "embedderHeapUsedSize": 10751632,
+              "backingStorageSize": 21882000,
+              "documents": 3,
+              "nodes": 4761,
+              "jsEventListeners": 2024
+            },
+            "afterCollection": {
+              "usedSize": 3484512,
+              "totalSize": 5767168,
+              "embedderHeapUsedSize": 1772984,
+              "backingStorageSize": 719319,
+              "documents": 1,
+              "nodes": 327,
+              "jsEventListeners": 582
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 924299264,
+              "peakMemoryBytes": 1009745920,
+              "anonymousBytes": 882237440,
+              "fileBytes": 27496448,
+              "kernelBytes": 11071488,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 765599744,
+              "peakMemoryBytes": 1009745920,
+              "anonymousBytes": 723968000,
+              "fileBytes": 27496448,
+              "kernelBytes": 11046912,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          },
+          {
+            "completedCycles": 24,
+            "beforeCollection": {
+              "usedSize": 88661276,
+              "totalSize": 112033792,
+              "embedderHeapUsedSize": 36605608,
+              "backingStorageSize": 22679462,
+              "documents": 3,
+              "nodes": 13731,
+              "jsEventListeners": 4456
+            },
+            "afterCollection": {
+              "usedSize": 3504976,
+              "totalSize": 6815744,
+              "embedderHeapUsedSize": 1883264,
+              "backingStorageSize": 719319,
+              "documents": 1,
+              "nodes": 327,
+              "jsEventListeners": 582
+            },
+            "unitBeforeCollection": {
+              "memoryBytes": 992870400,
+              "peakMemoryBytes": 1051693056,
+              "anonymousBytes": 950853632,
+              "fileBytes": 27484160,
+              "kernelBytes": 11251712,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            },
+            "unitAfterCollection": {
+              "memoryBytes": 821022720,
+              "peakMemoryBytes": 1051693056,
+              "anonymousBytes": 779071488,
+              "fileBytes": 27484160,
+              "kernelBytes": 11247616,
+              "tasks": 73,
+              "peakTasks": 73,
+              "memoryHighEvents": 0,
+              "outOfMemoryEvents": 0,
+              "outOfMemoryKills": 0
+            }
+          }
+        ],
+        "timingsMs": [
+          {
+            "openToReadyMs": 3936.817605,
+            "sourceBackMs": 785.9901660000032,
+            "closeMs": 393.0627690000001
+          },
+          {
+            "openToReadyMs": 3174.376690000001,
+            "sourceBackMs": 1038.0026780000007,
+            "closeMs": 154.78063100000145
+          },
+          {
+            "openToReadyMs": 3065.417916999999,
+            "sourceBackMs": 1024.2594419999987,
+            "closeMs": 374.8884330000001
+          },
+          {
+            "openToReadyMs": 2870.565351999998,
+            "sourceBackMs": 896.2159919999976,
+            "closeMs": 179.68162499999744
+          },
+          {
+            "openToReadyMs": 3096.978995999998,
+            "sourceBackMs": 901.3834720000013,
+            "closeMs": 173.9875849999953
+          },
+          {
+            "openToReadyMs": 3107.231648000001,
+            "sourceBackMs": 817.582736999997,
+            "closeMs": 340.0877939999991
+          },
+          {
+            "openToReadyMs": 3750.7684149999986,
+            "sourceBackMs": 762.4163689999987,
+            "closeMs": 187.8427659999943
+          },
+          {
+            "openToReadyMs": 3372.6286739999996,
+            "sourceBackMs": 837.4057049999974,
+            "closeMs": 332.2531089999975
+          },
+          {
+            "openToReadyMs": 2928.938621000001,
+            "sourceBackMs": 806.0142600000036,
+            "closeMs": 522.879565999996
+          },
+          {
+            "openToReadyMs": 2898.1078220000054,
+            "sourceBackMs": 850.4809349999996,
+            "closeMs": 320.49195000001055
+          },
+          {
+            "openToReadyMs": 3046.0979910000024,
+            "sourceBackMs": 689.1642130000109,
+            "closeMs": 188.77891100000124
+          },
+          {
+            "openToReadyMs": 3210.1072459999996,
+            "sourceBackMs": 851.4360850000085,
+            "closeMs": 323.34013500000583
+          },
+          {
+            "openToReadyMs": 3679.052714000005,
+            "sourceBackMs": 626.640533999991,
+            "closeMs": 192.15516599999683
+          },
+          {
+            "openToReadyMs": 3106.6961379999993,
+            "sourceBackMs": 771.1913629999908,
+            "closeMs": 359.09827900001255
+          },
+          {
+            "openToReadyMs": 3144.8556390000012,
+            "sourceBackMs": 775.9677110000048,
+            "closeMs": 332.2215089999954
+          },
+          {
+            "openToReadyMs": 3308.066663999998,
+            "sourceBackMs": 802.1240539999999,
+            "closeMs": 320.9036180000112
+          },
+          {
+            "openToReadyMs": 2906.658335,
+            "sourceBackMs": 820.0078829999984,
+            "closeMs": 339.4617719999951
+          },
+          {
+            "openToReadyMs": 3152.472993000003,
+            "sourceBackMs": 916.9016399999964,
+            "closeMs": 185.37781800000812
+          },
+          {
+            "openToReadyMs": 3805.594597000003,
+            "sourceBackMs": 690.0398920000007,
+            "closeMs": 139.92848400000366
+          },
+          {
+            "openToReadyMs": 3103.189910999994,
+            "sourceBackMs": 713.1690159999998,
+            "closeMs": 219.44554400000197
+          },
+          {
+            "openToReadyMs": 3169.2359429999924,
+            "sourceBackMs": 747.6467560000019,
+            "closeMs": 190.83949800000119
+          },
+          {
+            "openToReadyMs": 3216.812675999987,
+            "sourceBackMs": 817.6824939999933,
+            "closeMs": 159.7710839999927
+          },
+          {
+            "openToReadyMs": 2946.609010999993,
+            "sourceBackMs": 828.5671819999989,
+            "closeMs": 160.55726299999515
+          },
+          {
+            "openToReadyMs": 3185.3488770000113,
+            "sourceBackMs": 800.1807939999853,
+            "closeMs": 328.0713929999911
+          }
+        ]
+      }
+    }
+  },
+  "limitations": "The two workloads vary reading scope and independent dock presence. Resource counts are for a dedicated local service and do not establish a memory ceiling, a physical-display result or a public candidate.",
+  "completeReadingProcessAttribution": {
+    "observedProcessMemory": "Linux Pss_Anon from /proc/PID/smaps_rollup, grouped by command line for processes in the dedicated unit",
+    "measuredCycles": 24,
+    "postCloseIdleSeconds": 30,
+    "receiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+    "measurementSha256": "78dd5b94997efcb1b47c67660ed4fa7909ec40e06cc00aaf6a54c988df0dfb81",
+    "instrumentationSha256": "86812824552d715191c44d952a4152bcd13f1a44f39778569bd6ca9834082523",
+    "checkpoints": [
+      {
+        "completedCycles": 0,
+        "unitAnonymousBytes": 636817408,
+        "pssAnonByProcessGroup": {
+          "receiver": {
+            "count": 1,
+            "pssAnonKiB": 27996
+          },
+          "Xvfb": {
+            "count": 1,
+            "pssAnonKiB": 12100
+          },
+          "sabueso.explorer": {
+            "count": 1,
+            "pssAnonKiB": 402824
+          },
+          "sabueso.explorer._service": {
+            "count": 1,
+            "pssAnonKiB": 69624
+          },
+          "other": {
+            "count": 3,
+            "pssAnonKiB": 109348
+          }
+        },
+        "unobservedPids": 0
+      },
+      {
+        "completedCycles": 6,
+        "unitAnonymousBytes": 687845376,
+        "pssAnonByProcessGroup": {
+          "receiver": {
+            "count": 1,
+            "pssAnonKiB": 30696
+          },
+          "Xvfb": {
+            "count": 1,
+            "pssAnonKiB": 12100
+          },
+          "sabueso.explorer": {
+            "count": 1,
+            "pssAnonKiB": 422840
+          },
+          "sabueso.explorer._service": {
+            "count": 1,
+            "pssAnonKiB": 69712
+          },
+          "other": {
+            "count": 3,
+            "pssAnonKiB": 136376
+          }
+        },
+        "unobservedPids": 0
+      },
+      {
+        "completedCycles": 12,
+        "unitAnonymousBytes": 722534400,
+        "pssAnonByProcessGroup": {
+          "receiver": {
+            "count": 1,
+            "pssAnonKiB": 31516
+          },
+          "Xvfb": {
+            "count": 1,
+            "pssAnonKiB": 12100
+          },
+          "sabueso.explorer": {
+            "count": 1,
+            "pssAnonKiB": 448524
+          },
+          "sabueso.explorer._service": {
+            "count": 1,
+            "pssAnonKiB": 69752
+          },
+          "other": {
+            "count": 3,
+            "pssAnonKiB": 143708
+          }
+        },
+        "unobservedPids": 0
+      },
+      {
+        "completedCycles": 18,
+        "unitAnonymousBytes": 712818688,
+        "pssAnonByProcessGroup": {
+          "receiver": {
+            "count": 1,
+            "pssAnonKiB": 26928
+          },
+          "Xvfb": {
+            "count": 1,
+            "pssAnonKiB": 12100
+          },
+          "sabueso.explorer": {
+            "count": 1,
+            "pssAnonKiB": 440144
+          },
+          "sabueso.explorer._service": {
+            "count": 1,
+            "pssAnonKiB": 69760
+          },
+          "other": {
+            "count": 3,
+            "pssAnonKiB": 147216
+          }
+        },
+        "unobservedPids": 0
+      },
+      {
+        "completedCycles": 24,
+        "unitAnonymousBytes": 725086208,
+        "pssAnonByProcessGroup": {
+          "receiver": {
+            "count": 1,
+            "pssAnonKiB": 28936
+          },
+          "Xvfb": {
+            "count": 1,
+            "pssAnonKiB": 12100
+          },
+          "sabueso.explorer": {
+            "count": 1,
+            "pssAnonKiB": 448700
+          },
+          "sabueso.explorer._service": {
+            "count": 1,
+            "pssAnonKiB": 69760
+          },
+          "other": {
+            "count": 3,
+            "pssAnonKiB": 148596
+          }
+        },
+        "unobservedPids": 0
+      }
+    ],
+    "afterIdle": {
+      "unitAnonymousBytes": 725024768,
+      "pssAnonByProcessGroup": {
+        "receiver": {
+          "count": 1,
+          "pssAnonKiB": 28936
+        },
+        "Xvfb": {
+          "count": 1,
+          "pssAnonKiB": 12100
+        },
+        "sabueso.explorer": {
+          "count": 1,
+          "pssAnonKiB": 448700
+        },
+        "sabueso.explorer._service": {
+          "count": 1,
+          "pssAnonKiB": 69760
+        },
+        "other": {
+          "count": 3,
+          "pssAnonKiB": 148536
+        }
+      },
+      "unobservedPids": 0
+    },
+    "groupScope": "sabueso.explorer and sabueso.explorer._service are identifiable from their module arguments. Three other processes in the unit remain grouped as other."
+  }
+}

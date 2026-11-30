@@ -108,9 +108,18 @@ Input errors return the existing codes. A missing core SDK returns
 `MSS-RDKIT-MISSING` and exit 2.
 
 Both development hosts received the archive with 17 BTS atoms and 18
-bonds, typed malformed preparation, explicit cancellation and eventual
-recovery. The actual Card and Deck job and supported installed deployment
-remain the P1.2 acceptance work with the Sabueso owner.
+bonds, typed malformed preparation, explicit cancellation and eventual recovery.
+The application-owned job was subsequently received in a noneditable private
+wheel built from a detached copy of the Sabueso working snapshot. All ten
+relevant source files matched the owner development receipt. The worker and
+the two-occurrence BTS Deck matched their archived digests. Native Qt checks
+closed or timed out the exact child process, preserved selection and camera,
+retired the old occurrence's job, and drew exact BTS from the second
+occurrence. The independent 1TCD dock stayed live. A separate run with the
+companion path unavailable preserved the existing drawing and exact source.
+P1.2 awaits receiving the published Sabueso revision and supported install
+configuration.
+[Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
 ## Exact input and caller context
@@ -276,7 +285,7 @@ Fallback keeps the original BTS Card readable from its verified ZIP.
 
 The 2026-11-30 installed receiving recovered the original Deck and binding
 from the #21 review bundle and the pinned generic Conda resources from the
-separate bidirectional delivery. Rebuilding with the recorded MolSysMT and
+separate bidirectional delivery. The first rebuild with the recorded MolSysMT and
 MolSysViewer revisions preserved the diagram, prepared source and exact atom
 binding of the earlier review. The viewer's add-on discovery and lifecycle
 summary differed. Both the older review's linked payload and the rebuilt
@@ -285,6 +294,16 @@ the incompatible linked preview and received the ordinary 1BRS Card and
 verified BTS drawing.
 [Installed control and input identities](evidence/installed_bts_lifetime_20261130.json) ·
 [Original bidirectional evidence](evidence/reverse_link_20261125.json)
+
+The original linked payload has since been recovered by combining the archived
+viewer add-on summary variants and checking the complete bytes against the
+previously recorded SHA-256. The pinned profile was staged from the original
+installed Conda resources and viewer runtime. All 67 entries matched the
+manifest whose SHA-256 is already required by Sabueso. The three recovery
+inputs `linked.json`, `handoff-manifest.json` and `sabueso-link.json` and their
+checksums are preserved together.
+[Recovered inputs](evidence/restored_linked_1brs_20261130.zip) ·
+[Installed receiving](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime)
 
 The executed provider input remains the private archive
 `9dc48d2586b1799a91e2461523e35fa95ef2cd364a263777f41da6569c71b222`
