@@ -339,7 +339,7 @@ export function renderMolecularSvg(
   );
   if (assignedDoubleStereoBonds.length)
     description.textContent +=
-      " Select a double bond to read its assigned E/Z stereochemistry.";
+      " Select a double bond to read its assigned stereochemistry.";
   const unknownDoubleStereoBonds = scene.bonds
     .filter(({ style }) => style === "crossed-double")
     .map(({ semanticId }) => semanticId);

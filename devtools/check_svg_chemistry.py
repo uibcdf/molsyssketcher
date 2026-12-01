@@ -345,7 +345,7 @@ def verify_assigned_double_stereo(molecule, document, expected):
         for bond in molecule.GetBonds()
         if bond.GetIdx() in candidates
         and bond.HasProp("_CIPCode")
-        and bond.GetProp("_CIPCode") in ("E", "Z")
+        and bond.GetProp("_CIPCode") in ("E", "Z", "e", "z")
     } == expected_endpoints
 
 

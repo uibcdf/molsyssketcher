@@ -22,11 +22,12 @@ import type {
   PreparedMolecule,
   ResourceReference,
   SemanticAtom,
+  SemanticBond,
 } from "./types.js";
 
 export type TextMeasurer = (text: string, fontSize: number) => Rect;
 export const ASSIGNED_DOUBLE_STEREO_LEGEND =
-  "E/Z stereochemistry uses the chemical provider's bond assignments.";
+  "Double-bond CIP descriptors use the chemical provider's bond assignments.";
 export const ASSIGNED_TETRAHEDRAL_STEREO_LEGEND =
   "Tetrahedral CIP descriptors use the chemical provider's atom assignments.";
 export const UNKNOWN_DOUBLE_STEREO_LEGEND =
@@ -77,7 +78,7 @@ export interface SceneBond {
   readonly atoms: readonly [string, string];
   readonly primitives: readonly BondPrimitive[];
   readonly dative?: { readonly donor: string; readonly acceptor: string };
-  readonly assignedDoubleStereo?: "E" | "Z";
+  readonly assignedDoubleStereo?: SemanticBond["assignedDoubleStereo"];
   readonly unknownTetrahedralAtoms?: readonly string[];
 }
 export interface SceneCovalentContinuations {

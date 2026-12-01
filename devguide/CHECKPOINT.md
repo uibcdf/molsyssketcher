@@ -985,6 +985,12 @@ P2.2 remains partial pending broader chemistry and independent scientific review
 [RDKit receiving](RDKIT_PROVIDER.md#assigned-double-bond-stereochemistry) ·
 [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
 
+The provider and both views also keep the lowercase `e` and `z` descriptors
+on the exact pseudoasymmetric double bond. Chromium and Qt receive both
+inputs and reopen the nested `z` case with its native contact and complete
+figures. The 36 earlier provider controls retain their original results.
+[Lowercase double-bond receiving](RDKIT_PROVIDER.md#pseudoasymmetric-double-bonds)
+
 ## Native selection announcements — 2026-11-29
 
 Chromium 158 delivered five exact polite AT-SPI announcements for trusted

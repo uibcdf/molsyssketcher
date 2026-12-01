@@ -278,6 +278,7 @@ async function receive({ page, check, output, receipt }, send) {
     atomMapInterface,
     enhancedStereoInterface,
     assignedStereoInterface,
+    pseudoasymmetricStereoInterface,
     assignedTetrahedralInterface,
   } = inputs;
   await page.evaluate((data) => {
@@ -1325,25 +1326,33 @@ async function receive({ page, check, output, receipt }, send) {
       description: "explicitly unknown E/Z stereochemistry",
       referenceSmiles: "FC=CCl",
     });
-  if (assignedStereoInterface)
-    await receiveStereoInterface(
-      page,
-      send,
-      check,
-      output,
-      assignedStereoInterface,
-      {
-        name: "assigned-double-stereo",
-        style: "double",
-        bondId: "bond:3",
-        assignment: "E",
-        description: "assigned E stereochemistry",
-        legend: "chemical provider's bond assignments",
-        referenceSmiles: controls.find(
-          ({ id }) => id === "mol-v3000-fumaric-acid",
-        ).referenceSmiles,
-      },
-    );
+  for (const { input, caseId, name, bondId, assignment } of [
+    {
+      input: assignedStereoInterface,
+      caseId: "mol-v3000-fumaric-acid",
+      name: "assigned-double-stereo",
+      bondId: "bond:3",
+      assignment: "E",
+    },
+    {
+      input: pseudoasymmetricStereoInterface,
+      caseId: "sdf-v3000-pseudoasymmetric-z",
+      name: "pseudoasymmetric-double-stereo",
+      bondId: "bond:2",
+      assignment: "z",
+    },
+  ]) {
+    if (!input) continue;
+    await receiveStereoInterface(page, send, check, output, input, {
+      name,
+      style: "double",
+      bondId,
+      assignment,
+      description: `assigned ${assignment} stereochemistry`,
+      legend: "chemical provider's bond assignments",
+      referenceSmiles: controls.find(({ id }) => id === caseId).referenceSmiles,
+    });
+  }
   if (tetrahedralInterface)
     await receiveStereoInterface(
       page,

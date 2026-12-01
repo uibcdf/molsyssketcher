@@ -16,6 +16,7 @@ import type {
   MolecularViewSnapshot,
   PreparedMolecule,
   ResourceReference,
+  SemanticBond,
 } from "./types.js";
 
 type RecordValue = { readonly [key: string]: JsonValue };
@@ -458,7 +459,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
     {
       atoms: readonly [string, string];
       dativeFrom?: string;
-      assignedDoubleStereo?: "E" | "Z";
+      assignedDoubleStereo?: SemanticBond["assignedDoubleStereo"];
       unknownDoubleStereo: boolean;
       unknownTetrahedralAtoms?: readonly string[];
     }
@@ -502,12 +503,17 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
         `${path}.unknownDoubleStereo`,
         "An explicit unknown stereo declaration requires a non-dative double bond.",
       );
-    let assignedDoubleStereo: "E" | "Z" | undefined;
+    let assignedDoubleStereo: SemanticBond["assignedDoubleStereo"];
     if (Object.hasOwn(bond, "assignedDoubleStereo")) {
       const field = `${path}.assignedDoubleStereo`;
       const assignment = bond.assignedDoubleStereo;
-      if (assignment !== "E" && assignment !== "Z")
-        fail(field, "Expected E or Z stereochemistry.");
+      if (
+        assignment !== "E" &&
+        assignment !== "Z" &&
+        assignment !== "e" &&
+        assignment !== "z"
+      )
+        fail(field, "Expected an E, Z, e or z double-bond descriptor.");
       if (
         dativeFrom ||
         bond.unknownDoubleStereo ||
@@ -654,7 +660,7 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       if (semantic.assignedDoubleStereo && style !== "double")
         fail(
           `${path}.style`,
-          "Assigned E/Z stereochemistry requires a double bond.",
+          "An assigned double-bond descriptor requires a double bond.",
         );
       if (semantic.unknownTetrahedralAtoms && style !== "wavy")
         fail(

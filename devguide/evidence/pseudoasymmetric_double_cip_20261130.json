@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/57",
+  "scope": "Explicit native lowercase CIP assignments for prepared double bonds, in the two development hosts.",
+  "baseRevision": "9279399796a547899da6dbbc303830516653c411",
+  "controlsSha256": "9e0658d9af7df51d372af360fa57b20d4f3e578f07686156b9732bdf79ec753e",
+  "siteManifestSha256": "bb2dfa8c77416dc045f60526eecec6624089fddfbb20bc7a8f69d6f608798c8f",
+  "providerComparison": {
+    "smiles-pseudoasymmetric-e": {
+      "format": "smiles",
+      "sourceSha256": "41e8a85e2bb0959656990e78a861171a48e3e3990503c6028cbe283369fbaac5",
+      "semanticBond": "bond:2",
+      "endpoints": [
+        "atom:1",
+        "atom:3"
+      ],
+      "baselineSemanticAssignment": null,
+      "updatedSemanticAssignment": "e",
+      "ownerMolAssignmentBothVersions": "e",
+      "sameOwnerExports": true,
+      "ownerMolSha256": "a0cd7d05b0bf18793a8400b2d3d9700632d342439a604456e9bfcc260c6ddf8b"
+    },
+    "sdf-v3000-pseudoasymmetric-z": {
+      "format": "sdf",
+      "sourceSha256": "9dbd4e3e4ed01269ce4e0f8d83944ad31b20bcd80a1b454fba569fe6f1142262",
+      "semanticBond": "bond:2",
+      "endpoints": [
+        "atom:1",
+        "atom:3"
+      ],
+      "baselineSemanticAssignment": null,
+      "updatedSemanticAssignment": "z",
+      "ownerMolAssignmentBothVersions": "z",
+      "sameOwnerExports": true,
+      "ownerMolSha256": "86b5e565dbfdfeaa364d6906383594af465c8367d4b642a483968e3aa5d188b1"
+    }
+  },
+  "unchangedPreviousProviderControls": 36,
+  "focusedNodeTestsPassed": 48,
+  "focusedNativeTestsPassed": 83,
+  "originalNativeCorpusCasesPassed": 12,
+  "analyticalInterface": {
+    "bond": "bond:2",
+    "assignment": "z",
+    "contactDistanceNm": 0.22
+  },
+  "hosts": {
+    "chromium": {
+      "browser": "158.0.8127.36",
+      "hostHead": null,
+      "checksPassed": 133,
+      "caseChecks": [
+        "native_exact_smiles-pseudoasymmetric-e",
+        "native_exact_sdf-v3000-pseudoasymmetric-z",
+        "pseudoasymmetric-double-stereo_trusted_bond_pick_reports_exact_declaration",
+        "pseudoasymmetric-double-stereo_trusted_nested_bond_reports_the_same_declaration",
+        "pseudoasymmetric-double-stereo_figures_keep_visible_mark_and_explain_stereo",
+        "pseudoasymmetric-double-stereo_native_interface_reopens_exact_contact_and_fragment",
+        "pseudoasymmetric-double-stereo_saved_view_opens_without_reusing_selection_or_owner_exports",
+        "pseudoasymmetric-double-stereo_reopened_views_expose_the_same_assigned_bond",
+        "pseudoasymmetric-double-stereo_nested_geometry_is_received_from_live_dom"
+      ],
+      "rdkit": "2026.09.2",
+      "nativeDrawingsRead": 38,
+      "pseudoasymmetricDrawings": [
+        {
+          "id": "smiles-pseudoasymmetric-e",
+          "bonds": 9,
+          "isomericSmiles": "F/C(Cl)=C(\\[C@H](Br)I)[C@@H](Br)I",
+          "assignedDoubleStereo": {
+            "2": "e"
+          },
+          "assignedTetrahedralStereo": {
+            "4": "R",
+            "7": "S"
+          }
+        },
+        {
+          "id": "sdf-v3000-pseudoasymmetric-z",
+          "bonds": 9,
+          "isomericSmiles": "F/C(Cl)=C(/[C@H](Br)I)[C@@H](Br)I",
+          "assignedDoubleStereo": {
+            "2": "z"
+          },
+          "assignedTetrahedralStereo": {
+            "4": "R",
+            "7": "S"
+          }
+        }
+      ],
+      "hostReceiptSha256": "a122668e66ca8203ee7091de786b23a25bb9980bc1f9a9859b0fbbd401f0a7df",
+      "nativeReadbackSha256": "eb38889cc83abe90ea34b20990de146f71284bb2f324fd49f33e12cdc894b6eb",
+      "svgReconstructionSha256": "d7fbe47ac53d70ea993bd1d69160f74bd8b1acb46cb4744f3026fa2096dc975a",
+      "pairedArtifactSha256": "1005fbedbc1f4e86b69d4dd435d320971489b19e0652a9e5f41021bdf853966f",
+      "exactSharedPayloadDigests": {
+        "snapshot": "e321504ca75c14ee068b6e48142f5876eae09d9da3592d237227b50addb9c48c",
+        "interfaceSnapshot": "1dc6faa25cefaf913aed18097c77c06ac765feab8d66d023cda62c0f1f6ae209",
+        "mol": "31ac8a449eba83f9738fe8e6b7c3eddc66dfbec59c4b9708843f8cb0bcd10641"
+      }
+    },
+    "qt": {
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "checksPassed": 138,
+      "caseChecks": [
+        "native_exact_smiles-pseudoasymmetric-e",
+        "native_exact_sdf-v3000-pseudoasymmetric-z",
+        "pseudoasymmetric-double-stereo_trusted_bond_pick_reports_exact_declaration",
+        "pseudoasymmetric-double-stereo_trusted_nested_bond_reports_the_same_declaration",
+        "pseudoasymmetric-double-stereo_figures_keep_visible_mark_and_explain_stereo",
+        "pseudoasymmetric-double-stereo_native_interface_reopens_exact_contact_and_fragment",
+        "pseudoasymmetric-double-stereo_saved_view_opens_without_reusing_selection_or_owner_exports",
+        "pseudoasymmetric-double-stereo_reopened_views_expose_the_same_assigned_bond",
+        "pseudoasymmetric-double-stereo_nested_geometry_is_received_from_live_dom"
+      ],
+      "rdkit": "2026.09.2",
+      "nativeDrawingsRead": 38,
+      "pseudoasymmetricDrawings": [
+        {
+          "id": "smiles-pseudoasymmetric-e",
+          "bonds": 9,
+          "isomericSmiles": "F/C(Cl)=C(\\[C@H](Br)I)[C@@H](Br)I",
+          "assignedDoubleStereo": {
+            "2": "e"
+          },
+          "assignedTetrahedralStereo": {
+            "4": "R",
+            "7": "S"
+          }
+        },
+        {
+          "id": "sdf-v3000-pseudoasymmetric-z",
+          "bonds": 9,
+          "isomericSmiles": "F/C(Cl)=C(/[C@H](Br)I)[C@@H](Br)I",
+          "assignedDoubleStereo": {
+            "2": "z"
+          },
+          "assignedTetrahedralStereo": {
+            "4": "R",
+            "7": "S"
+          }
+        }
+      ],
+      "hostReceiptSha256": "6a244c97cc9b6df8fc5d7fd2b622902dde899618a4473fa0c2c49b76d458731f",
+      "nativeReadbackSha256": "eb38889cc83abe90ea34b20990de146f71284bb2f324fd49f33e12cdc894b6eb",
+      "svgReconstructionSha256": "d7fbe47ac53d70ea993bd1d69160f74bd8b1acb46cb4744f3026fa2096dc975a",
+      "pairedArtifactSha256": "eba4652c3612d8ec8e40c39854e8849ce01b0097932606d961afdda6d5b6ce2a",
+      "exactSharedPayloadDigests": {
+        "snapshot": "e321504ca75c14ee068b6e48142f5876eae09d9da3592d237227b50addb9c48c",
+        "interfaceSnapshot": "1dc6faa25cefaf913aed18097c77c06ac765feab8d66d023cda62c0f1f6ae209",
+        "mol": "31ac8a449eba83f9738fe8e6b7c3eddc66dfbec59c4b9708843f8cb0bcd10641"
+      }
+    }
+  }
+}

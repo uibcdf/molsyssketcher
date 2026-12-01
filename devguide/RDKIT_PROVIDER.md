@@ -128,12 +128,12 @@ coordination encodings and stereo classes remain outside this receiving.
 
 ### Assigned double-bond stereochemistry
 
-RDKit `AssignCIPLabels` assigns E or Z on an owned molecule copy for double
-bonds with specified stereochemistry. The adapter labels only those bonds
+RDKit `AssignCIPLabels` assigns E, Z, e or z on an owned molecule copy for
+double bonds with specified stereochemistry. The adapter labels only those bonds
 and bounds the native operation at 100,000 recursive iterations. It retains the
 assignment and method and verifies the same label and mapped endpoints on the
 prepared graph and the native MOL reread. Carbonyl and explicitly unknown
-double bonds carry no E/Z assignment. The supplied-document profile accepts
+double bonds carry no assigned descriptor. The supplied-document profile accepts
 older documents without the optional `assignedDoubleStereo` field.
 [RDKit CIP labeler](https://www.rdkit.org/docs/source/rdkit.Chem.rdCIPLabeler.html)
 
@@ -146,6 +146,22 @@ distance from analytical positions. Both views inspect the same assigned bond,
 reopen it and retain its assignment with their complete SVG figures.
 [Receiving evidence](evidence/assigned_double_stereo_20261129.json) ·
 [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57)
+
+#### Pseudoasymmetric double bonds
+
+The SMILES `e` control and single-record V3000 SDF `z` control each retain
+their lowercase descriptor on `bond:2` between `atom:1` and `atom:3`. Native
+RDKit readback verifies the separate absolute `R` and `S` centers and the
+lowercase double-bond descriptor. Before the change, the owner MOL already
+retained both lowercase labels while the prepared semantic bonds omitted them.
+The original input and owner exports match the baseline for both new controls.
+All 36 previous prepared controls retain identical provider results.
+
+The live import matrix exercises both sources. The SDF case also receives
+trusted selection and Save/Open in the standalone drawing and in a mapped
+analytical interface. The complete figures carry the original descriptor
+with its bond ID, and native readback verifies the nested fragment and sealed
+0.22 nm contact. [Executed receipt](evidence/pseudoasymmetric_double_cip_20261130.json)
 
 ### Assigned tetrahedral CIP descriptors
 

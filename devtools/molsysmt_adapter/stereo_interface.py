@@ -57,6 +57,12 @@ def make_stereo_interface(controls, case_id="mol-v2000-unknown-alkene"):
             "Fumaric acid",
             ["O", "C", "O", "C", "C", "C", "O", "O"],
         )
+    elif case_id == "sdf-v3000-pseudoasymmetric-z":
+        identifier, label, fragment_elements = (
+            "analytical-pseudoasymmetric-double-bond-contact",
+            "Pseudoasymmetric double bond",
+            ["F", "C", "Cl", "C", "C", "Br", "I", "C", "Br", "I"],
+        )
     elif case_id == "sdf-isotopic-tetrahedral":
         identifier, label, fragment_elements = (
             "analytical-isotopic-tetrahedral-contact",

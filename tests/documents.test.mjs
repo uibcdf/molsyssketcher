@@ -108,15 +108,18 @@ test("preserves repeated owner atom-map numbers on distinct atoms", () => {
   }
 });
 
-test("preserves owner E/Z on its exact double bond and refuses incompatible declarations", () => {
+test("preserves the case of owner CIP descriptors on an exact double bond", () => {
   const input = molecule();
   input.bonds[0].assignedDoubleStereo = "Z";
   input.depiction.bonds[0].style = "double";
   input.depiction.bonds[0].atoms.reverse();
-  assert.equal(
-    prepareSuppliedMolecule(input).bonds[0].assignedDoubleStereo,
-    "Z",
-  );
+  for (const assignment of ["E", "Z", "e", "z"]) {
+    input.bonds[0].assignedDoubleStereo = assignment;
+    assert.equal(
+      prepareSuppliedMolecule(input).bonds[0].assignedDoubleStereo,
+      assignment,
+    );
+  }
   for (const mutate of [
     (candidate) => {
       candidate.bonds[0].assignedDoubleStereo = "cis";

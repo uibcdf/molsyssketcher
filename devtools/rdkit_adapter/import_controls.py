@@ -46,6 +46,8 @@ CASES = (
     ("sdf-isotopic-tetrahedral", "sdf", "[2H][13C@](F)(Cl)[H]"),
     ("smiles-pseudoasymmetric-r", "smiles", "F[C@H]([C@H](Br)Cl)[C@@H](Br)Cl"),
     ("smiles-pseudoasymmetric-s", "smiles", "F[C@@H]([C@H](Br)Cl)[C@@H](Br)Cl"),
+    ("smiles-pseudoasymmetric-e", "smiles", r"F/C(Cl)=C(\[C@H](Br)I)[C@@H](Br)I"),
+    ("sdf-v3000-pseudoasymmetric-z", "sdf", "F/C(Cl)=C(/[C@H](Br)I)[C@@H](Br)I"),
 )
 
 ASSIGNED_ALKENES = {
@@ -55,6 +57,8 @@ ASSIGNED_ALKENES = {
     "smiles-maleic-acid": {3: "Z"},
     "mol-v3000-fumaric-acid": {3: "E"},
     "sdf-assigned-isotope": {2: "E"},
+    "smiles-pseudoasymmetric-e": {2: "e"},
+    "sdf-v3000-pseudoasymmetric-z": {2: "z"},
 }
 
 ASSIGNED_TETRAHEDRAL = {
@@ -65,6 +69,8 @@ ASSIGNED_TETRAHEDRAL = {
     "sdf-isotopic-tetrahedral": {1: "R"},
     "smiles-pseudoasymmetric-r": {1: "r", 2: "S", 5: "R"},
     "smiles-pseudoasymmetric-s": {1: "s", 2: "S", 5: "R"},
+    "smiles-pseudoasymmetric-e": {4: "R", 7: "S"},
+    "sdf-v3000-pseudoasymmetric-z": {4: "R", 7: "S"},
 }
 
 UNKNOWN_ALKENES = {
@@ -224,6 +230,9 @@ if __name__ == "__main__":
         )
         payload["assignedStereoInterface"] = make_stereo_interface(
             payload["controls"], "mol-v3000-fumaric-acid"
+        )
+        payload["pseudoasymmetricStereoInterface"] = make_stereo_interface(
+            payload["controls"], "sdf-v3000-pseudoasymmetric-z"
         )
         payload["assignedTetrahedralInterface"] = make_stereo_interface(
             payload["controls"], "sdf-isotopic-tetrahedral"

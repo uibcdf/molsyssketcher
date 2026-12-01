@@ -94,7 +94,7 @@ def _assigned_double_stereo(molecule, Chem, labeler):
         bond = owned.GetBondWithIdx(index)
         if bond.HasProp("_CIPCode"):
             label = bond.GetProp("_CIPCode")
-            if label in ("E", "Z"):
+            if label in ("E", "Z", "e", "z"):
                 assignments[index] = label
     return assignments
 

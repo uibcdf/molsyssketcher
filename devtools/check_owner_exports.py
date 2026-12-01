@@ -273,6 +273,13 @@ def _stereo_interface(directory, inputs):
             "assignedDoubleStereoBonds",
             [{"bondId": "bond:3", "assignment": "E"}],
         ),
+        (
+            "pseudoasymmetricStereoInterface",
+            "pseudoasymmetric-double-stereo.json",
+            "sdf-v3000-pseudoasymmetric-z",
+            "assignedDoubleStereoBonds",
+            [{"bondId": "bond:2", "assignment": "z"}],
+        ),
     ):
         if case not in inputs:
             continue
@@ -296,7 +303,7 @@ def _stereo_interface(directory, inputs):
             reconstruct_molecule(received["nested"]),
         ):
             assert Chem.MolToSmiles(molecule, isomericSmiles=True) == control["referenceSmiles"]
-            if case == "assignedStereoInterface":
+            if key == "assignedDoubleStereoBonds":
                 verify_assigned_double_stereo(
                     molecule,
                     expected_molecule,

@@ -178,8 +178,9 @@ their own scope. [RDKit profile](RDKIT_PROVIDER.md#directed-dative-import-contro
 
 ### Assigned double bonds
 
-An owner can declare `assignedDoubleStereo: "E"` or `"Z"` on a mapped
-double bond. The drawing uses the prepared double-bond geometry. Bond selection
+An owner can supply `assignedDoubleStereo` with an `E`, `Z`, `e` or `z`
+CIP descriptor on a mapped double bond. The drawing uses the prepared
+double-bond geometry. Bond selection
 reads the assignment in both views, and complete SVG figures retain the exact
 bond ID and label in `assignedDoubleStereoBonds` metadata. The snapshot retains
 the original assignment for inspection after reopening.
