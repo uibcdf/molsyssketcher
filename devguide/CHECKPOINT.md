@@ -18,7 +18,9 @@ The exact cases and samples from Nauta are retained in the refreshed ZIP.
 Chromium and Sabueso Qt receive the named pane, boundary selections, Undo,
 file refusal and native Save/Open. The owner gallery also receives ordinary
 1BRS atom descriptions with the exact deposited mapping and the declared
-4G0C isotopes remain readable. P4.5 and I5.5 still require independent review.
+4G0C isotopes remain readable. Diego opened the refreshed archive on Nauta
+and confirmed the BTS heading and the matching highlights from the 1BRS
+boundary controls. P4.5 and I5.5 still require independent review.
 [Guided review workspace](TESTS_AND_VALIDATION.md#guided-review-workspace)
 
 Diego completed the maintainer walkthrough for both views on Nauta's

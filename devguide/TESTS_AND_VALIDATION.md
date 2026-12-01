@@ -2742,6 +2742,11 @@ the placeholder isotope value on ordinary
 atoms and retain `element H, isotope 2` on the two 4G0C roles in both
 composition modes. These checks receive the updated review route for
 independent P4.5 and I5.5 review.
+
+Diego opened the refreshed archive on Nauta's connected desktop. He confirmed
+that the left pane identifies BTS and that the 1BRS boundary controls
+highlight their corresponding atoms in the drawing. The receipt records
+these two maintainer observations alongside the development-host checks.
 [Executed guided workspace receipt](evidence/guided_workspace_review_20261201.json)
 
 ### Captured replacement frames for classified 1IEP

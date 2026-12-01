@@ -139,5 +139,12 @@
     ]
   },
   "selectedNodeTestsPassed": 27,
+  "maintainerPhysicalFollowup": {
+    "date": "2026-12-01",
+    "reviewer": "Diego",
+    "workstation": "Nauta",
+    "visibleMoleculeIdentifier": "BTS",
+    "ionicBoundarySelectionsHighlightTheirCorrespondingAtoms": true
+  },
   "independentPhysicalReview": "pending"
 }
