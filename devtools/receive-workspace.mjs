@@ -18,6 +18,7 @@ const { positionals, values } = parseArgs({
   options: {
     "initial-open": { type: "boolean" },
     "inspector-announcements": { type: "boolean" },
+    "ionic-review": { type: "string" },
     "native-downloads": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
@@ -30,6 +31,15 @@ if (!["chromium", "qt"].includes(mode) || !site || !output)
   );
 const kind = "workspace-example";
 const lifecycleCycles = values["lifecycle-cycles"];
+const ionicReview = values["ionic-review"];
+assert.ok(
+  !ionicReview ||
+    (!values["initial-open"] &&
+      !values["inspector-announcements"] &&
+      !values["native-downloads"] &&
+      lifecycleCycles === undefined),
+  "Select the ionic review or a general workspace profile.",
+);
 assert.ok(
   lifecycleCycles === undefined ||
     (/^\d+$/u.test(lifecycleCycles) &&
@@ -440,6 +450,100 @@ async function receive({ page, check, output, receipt }, send) {
   }
 
   await status("Workspace opened.");
+  if (ionicReview) {
+    const titleSelector = "[data-workspace-panel=molecular] > h2";
+    const boundaries = "[data-deposited-boundaries]";
+    const bonds = [621, 633, 2947, 2963];
+    const expectPanel = (name, cuts) =>
+      page.evaluate(
+        ({ titleSelector, boundaries, name, cuts }) => {
+          const section = document.querySelector(boundaries);
+          const rows = [...section.querySelectorAll("[data-boundary-bond]")];
+          return (
+            document.querySelector(titleSelector).textContent ===
+              `Molecular View · ${name}` &&
+            section.hidden === (cuts.length === 0) &&
+            rows.map((row) => Number(row.dataset.boundaryBond)).join() ===
+              cuts.join()
+          );
+        },
+        { titleSelector, boundaries, name, cuts },
+      );
+    check(
+      "initial_heading_names_bts_and_empty_boundaries_are_hidden",
+      await expectPanel("BTS", []),
+    );
+    await chooseFile(resolve(ionicReview));
+    await page.waitForFunction(
+      (selector) => !document.querySelector(selector).hidden,
+      boundaries,
+    );
+    check(
+      "ionic_file_shows_four_deposited_boundaries_beside_bts",
+      await expectPanel("BTS", bonds),
+    );
+    for (const [index, bond] of bonds.entries()) {
+      await click(`${boundaries} [data-boundary-bond="${bond}"]`);
+      check(
+        `boundary_${bond}_selects_its_exact_retained_atom`,
+        await page.evaluate(
+          ({ bond, index }) => {
+            const { state } = workspaceExample.workspace.views.interaction;
+            const { parentIndex, molecular } = state.selection ?? {};
+            return (
+              parentIndex === Math.floor(index / 2) &&
+              molecular?.semanticId === (index % 2 ? "C" : "N") &&
+              document.activeElement.dataset.boundaryBond === String(bond)
+            );
+          },
+          { bond, index },
+        ),
+      );
+    }
+    const saved = await receiveNativeDownload(
+      page,
+      send,
+      click,
+      output,
+      exportControls[0],
+    );
+    assert.deepEqual(JSON.parse(saved), JSON.parse(readFileSync(ionicReview)));
+    check("ionic_workspace_save_keeps_the_exact_scientific_snapshot", true);
+    await openFile("refused-review.json", '{"schemaVersion":2}');
+    await status("The workspace could not be opened.");
+    check(
+      "refusal_preserves_the_molecular_heading_and_boundaries",
+      await expectPanel("BTS", bonds),
+    );
+    await click("#undo");
+    await status("Previous workspace restored.");
+    check(
+      "undo_clears_the_retired_boundary_list",
+      await expectPanel("BTS", []),
+    );
+    await chooseFile(join(output, "workspace.json"));
+    await status("Workspace opened.");
+    check(
+      "file_reopen_recovers_the_exact_four_boundaries",
+      await expectPanel("BTS", bonds),
+    );
+
+    const other = JSON.parse(saved);
+    other.molecular.document.context.molecule.id = "Review control";
+    other.molecular.atomLayer = null;
+    other.molecular.annotations = null;
+    await openFile("another-molecule.json", JSON.stringify(other));
+    await page.waitForFunction(
+      (selector) =>
+        document.querySelector(selector).textContent.endsWith("Review control"),
+      titleSelector,
+    );
+    check(
+      "heading_uses_the_newly_accepted_molecule_identity",
+      await expectPanel("Review control", bonds),
+    );
+    return;
+  }
   if (values["inspector-announcements"]) {
     await receiveInspectorAnnouncements(page, check, receipt);
     return;

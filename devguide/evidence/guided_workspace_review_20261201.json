@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Guided standalone workspace after the Nauta maintainer review. Scoped Chromium and Sabueso Qt receiving and exact source readback.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+  "sourceBase": "386988b3a89cb63db64956bc33d4a61c10bfc3f7",
+  "sourceSha256": {
+    "examples/deposited-boundaries.mjs": "defd3c4b22bbb117899ebd26336756199546fc27302043c09a40f6f2bb366b4b",
+    "examples/workspace.mjs": "a36aa5f232725c380d6c2b41d50fa225c8a002310d191aee9aca3352b3fc577f",
+    "examples/workspace.html": "53d0d39576c223daaf59ebcfa755f59c3d175189761a6bb4262ca41c1cefe257",
+    "examples/interaction-owner-references.mjs": "e97d463f22b0446132b17ad120ddbce3766b17e668276d7fe7c241cc9b6d9b44",
+    "devtools/stage-workspace.mjs": "fc3bff6407e00e5813ecb61c928a636e27df1771a25eadf1d2991de45392bc8c",
+    "devtools/stage-interaction-investigation.mjs": "2c7a63f9ff7fc4e7d25e3fe7476f016058188deba5a36d6c00ca3dfe4c972d50",
+    "devtools/receive-workspace.mjs": "44b7503575fd5bf8fb5a75a17e0e69e7fa6616786d4c65854551be0ef7322b7d",
+    "src/interaction-inspection.ts": "936207ca7e51241d558148f815557531160853105cded3e237a994d4e8061862"
+  },
+  "archive": {
+    "sha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "membersWithChecksums": 95,
+    "manifestSha256": "3701f8c2b66b1e12cdab1445e5eb78eabc05ebdb6b3818a9f62a168a02d6c570",
+    "retainedScientificInputs": {
+      "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+      "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+      "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+    }
+  },
+  "previousReviewArchiveSha256": "0c139ba5c26b09fd4eef3841cd7db9253c48683f99fddde4956a4d9ae552cb37",
+  "ownerSite": {
+    "inputsSha256": "1c4298544aa5cbbb8d8643e6492f9f30dc50983113cd7c009d193113c3009d28",
+    "manifestSha256": "66ef34085ba69844d6eb08f49844dbc8dbe0a8f22f81c9c75992a39d814b1182",
+    "pyunitwizard": "0.29.5+5.g4b68ca4"
+  },
+  "regression": {
+    "baselineOwnerReceiptSha256": "1843281fd4503c34f4e010267d72c96c502456a93a791552fd5f6f32ac8eb0b4",
+    "baselineOwnerExitCode": 1,
+    "baselineOrdinaryRoleReportedIsotopeNull": true,
+    "correctedOrdinaryRolesKeepExactDepositedMapping": true,
+    "retainedDeclaredDeuteriumSourceIndices": [
+      4394,
+      4076
+    ],
+    "compositionModes": [
+      "ligand-centered",
+      "interface-centered"
+    ]
+  },
+  "limits": {
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "swapMaxMiB": 0,
+    "pidsMax": 128,
+    "runtimeMaxSeconds": 110,
+    "concurrency": 1
+  },
+  "runs": {
+    "ionic-chromium": {
+      "checks": 11,
+      "receiptSha256": "ef58a3014ca9da4f95a79f13082c1a8037351a3e5285d65ed9c6270906267460",
+      "browser": "158.0.8127.88",
+      "unitLogSha256": "60908ae01eca8eb8af0a538cbcb76e8c93d9d1e38cae32124549157c3eab98d9"
+    },
+    "ionic-qt": {
+      "checks": 17,
+      "receiptSha256": "76d333d76e532691538bbce32fee14d9dc1366932e35e2016a83075e56c6533e",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLogSha256": "d91ce1a806f6261a0136a04faca022c697f3aab4534002b297cc32764b391872"
+    },
+    "full-chromium": {
+      "checks": 41,
+      "receiptSha256": "a82c7ec4051572b52c66e828b76e4604e5f440d27a4d3f4aecebe2d4b317e9e0",
+      "browser": "158.0.8127.88",
+      "unitLogSha256": "4f9e87f7398e1318dc884a358a98d697336db5d45930b2042a71ab5024e54420"
+    },
+    "full-qt": {
+      "checks": 47,
+      "receiptSha256": "abb8bafd810d03f047ca0360f28b0d2cad9797e74ddf2055b93f3b0ec5ec98b4",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLogSha256": "fcea286a12dde5336b5e4c70affd88dd0b808d1f54cbb8a598837e8c310a6ae4"
+    },
+    "owner-chromium": {
+      "checks": 25,
+      "receiptSha256": "aad2eeb19d21a3690f154ec97d1e8cd803c4721e95e81cd44527014813a276bf",
+      "browser": "158.0.8127.88",
+      "unitLogSha256": "4410791dcf8f6744a45dc8af2a747d230cfdc4d03a764afe82fd3ca72c90c134"
+    },
+    "owner-qt": {
+      "checks": 31,
+      "receiptSha256": "50de68b20d489febc038824fe9ffe4b274260cb4579594f2fc0518d9fd617248",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLogSha256": "f1b0eedd0a0059df3f00792aeee754d90fd8e594ce6c6d375ca840819a2749e4"
+    },
+    "archive-chromium": {
+      "checks": 11,
+      "receiptSha256": "ef58a3014ca9da4f95a79f13082c1a8037351a3e5285d65ed9c6270906267460",
+      "browser": "158.0.8127.88",
+      "unitLogSha256": "153b0d4333c102a75b3f8a1afc0059012843384185de8424615e0d9a2d75e4ac"
+    },
+    "archive-qt": {
+      "checks": 17,
+      "receiptSha256": "76d333d76e532691538bbce32fee14d9dc1366932e35e2016a83075e56c6533e",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "unitLogSha256": "f2d45bc5d0b683664da31e5e5e4796e30e616f2bab3ad75dcc8d3c8640ec2cc4"
+    }
+  },
+  "independentOwnerExportReadback": {
+    "workspace": [
+      "chromium",
+      "qt"
+    ],
+    "ownerReferences": [
+      "chromium",
+      "qt"
+    ]
+  },
+  "selectedNodeTestsPassed": 27,
+  "independentPhysicalReview": "pending"
+}

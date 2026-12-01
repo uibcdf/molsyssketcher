@@ -2641,6 +2641,9 @@ remains open. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Workspace prepared for the connected-display review
 
+The current [guided review workspace](#guided-review-workspace) includes
+the named Molecular View and selectable peptide boundaries.
+
 The [workspace review ZIP](evidence/workspace_visual_review_figures_20261130.zip)
 contains the staged workspace, the retained directed 1IEP and ionic 1BRS cases,
 and the updated `REVIEW.md`. SHA-256 is
@@ -2708,6 +2711,38 @@ the guidance needed to locate the BTS carbon and the 1BRS marks. The two
 findings are maintainer evidence for P4.5 and I5.5. Independent acceptance
 remains open for both views.
 [Nauta human review record](evidence/nauta_maintainer_visual_review_20261201.json)
+
+##### Guided review workspace
+
+The [guided review archive](evidence/workspace_visual_review_guided_20261201.zip)
+contains the same scientific cases and samples verified on Nauta. Check its
+95 member sums with `sha256sum -c SHA256SUMS` and start `node site/server.mjs`.
+The left heading shows the accepted molecule's declared identity, including
+**Molecular View · BTS** in the starting case. In the ionic 1BRS case,
+**Deposited peptide boundaries** lists the four original bonds beside the
+drawing and selects each retained atom. The workspace and owner reference
+gallery share the boundary control. The list follows the accepted view when
+opening and undoing workspaces.
+
+The file selectors exercise each native button, unchanged scientific data
+on Save, rejected-file retention, Undo and exact reopen. The alternate name
+control verifies that the heading follows the accepted molecular identity.
+The extracted archive passes 11 Chromium and 17 Sabueso Qt checks. The
+ordinary native-download journeys pass 41 and 47 checks, respectively. To
+replay the guided controls from the extracted directory, run the selector
+with its native ionic workspace file.
+
+```bash
+node devtools/receive-workspace.mjs chromium SITE OUTPUT --ionic-review CASE
+```
+
+The owner gallery retains both mapped ionic roles and its keyboard boundary
+route with 25 Chromium and 31 Sabueso Qt checks. The role descriptions omit
+the placeholder isotope value on ordinary
+atoms and retain `element H, isotope 2` on the two 4G0C roles in both
+composition modes. These checks receive the updated review route for
+independent P4.5 and I5.5 review.
+[Executed guided workspace receipt](evidence/guided_workspace_review_20261201.json)
 
 ### Captured replacement frames for classified 1IEP
 

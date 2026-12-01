@@ -3,6 +3,7 @@ import {
   createMolecularInspector,
   createSketcherWorkspace,
 } from "./assets/share/molsyssketcher/dist/index.js";
+import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
 
 const element = (id) => document.getElementById(id);
 const host = element("workspace");
@@ -19,7 +20,7 @@ if (samples["missing-mass"])
   element("sample").append(
     new Option("Missing mass demonstration", "missing-mass"),
   );
-let inspectors = [];
+let controls = [];
 let intent = 0;
 
 async function open(input) {
@@ -36,13 +37,31 @@ async function open(input) {
       : workspace.undo());
     if (request !== intent) return;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
-    for (const panel of inspectors) panel.dispose();
+    for (const control of controls) control.dispose();
     const { molecular, interaction } = workspace.views;
     const mount = (kind) =>
       host.querySelector(`[data-workspace-panel="${kind}"]`);
-    inspectors = [
-      createMolecularInspector(mount("molecular"), molecular, { search: true }),
-      createInteractionInspector(mount("interaction"), interaction, {
+    const molecularPanel = mount("molecular");
+    const interactionPanel = mount("interaction");
+    const molecule = molecular.state.accepted.document.context.molecule;
+    const title = document.createElement("h2");
+    title.textContent = `Molecular View · ${molecule.id}`;
+    molecularPanel.prepend(title);
+
+    const boundaries = document.createElement("section");
+    boundaries.dataset.depositedBoundaries = "";
+    const heading = document.createElement("h2");
+    heading.textContent = "Deposited peptide boundaries";
+    const hint = document.createElement("p");
+    hint.textContent =
+      "Select an endpoint to locate the short capped mark where the chain continues.";
+    const list = document.createElement("ul");
+    boundaries.append(heading, hint, list);
+    interactionPanel.append(boundaries);
+    controls = [
+      createMolecularInspector(molecularPanel, molecular, { search: true }),
+      mountDepositedBoundaries(boundaries, list, interaction),
+      createInteractionInspector(interactionPanel, interaction, {
         search: true,
       }),
     ];
@@ -123,6 +142,6 @@ window.workspaceExample = {
 window.addEventListener("pagehide", (event) => {
   if (event.persisted) return;
   ++intent;
-  for (const panel of inspectors) panel.dispose();
+  for (const control of controls) control.dispose();
   workspace.dispose();
 });

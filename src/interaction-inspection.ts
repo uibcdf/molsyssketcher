@@ -132,7 +132,7 @@ export function describeInteractionTarget(
           ? fragment.molecule.atoms.find(({ id }) => id === atomId)
           : undefined;
       let label = `${fragment.label} ${atomId}`;
-      if (atom?.isotope !== undefined)
+      if (atom && atom.isotope !== null)
         label += `, element ${atom.element}, isotope ${atom.isotope}`;
       const mapping = describeInteractionAtomSource(scene, index);
       return mapping ? `${label} (${mapping})` : label;

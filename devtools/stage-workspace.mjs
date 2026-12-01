@@ -77,6 +77,9 @@ stageExample(site, {
     "app.mjs": readFileSync(
       new URL("../examples/workspace.mjs", import.meta.url),
     ),
+    "deposited-boundaries.mjs": readFileSync(
+      new URL("../examples/deposited-boundaries.mjs", import.meta.url),
+    ),
     "samples.json": JSON.stringify(samples) + "\n",
   },
 });

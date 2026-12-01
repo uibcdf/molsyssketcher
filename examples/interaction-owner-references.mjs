@@ -3,6 +3,7 @@ import {
   createInteractionSvgView,
   renderInteractionTemporalSummary,
 } from "./assets/share/molsyssketcher/dist/index.js";
+import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
 
 export async function mountOwnerReferences(container, references, verifyPage) {
   const find = (id) => container.querySelector(`#${id}`);
@@ -28,43 +29,7 @@ export async function mountOwnerReferences(container, references, verifyPage) {
     verifyPage,
   );
   createInteractionInspector(inspector, view, { search: true });
-  let boundaryGeneration = null;
-  view.subscribeInspection(() => {
-    const scene = view.state.accepted?.scene;
-    const generation = scene?.generation ?? null;
-    if (generation === boundaryGeneration) return;
-    boundaryGeneration = generation;
-    boundaries.replaceChildren();
-    for (const { parentIndex, scene: chemical, summary } of scene?.fragments ??
-      []) {
-      const declaration = chemical?.covalentContinuations?.declaration;
-      if (!declaration) continue;
-      const { label } = scene.document.parents.find(
-        (parent) => parent.parentIndex === parentIndex,
-      );
-      for (const cut of declaration.cuts) {
-        const retained = declaration.retainedAtoms.find(
-          (atom) => atom.atomId === cut.atomId,
-        );
-        const row = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.disabled = summary !== null;
-        button.dataset.boundaryBond = String(cut.sourceBondIndex);
-        button.textContent = `${label} ${cut.atomId} [deposited ${retained.sourceIndex}]`;
-        button.onclick = () => {
-          if (view.state.accepted?.scene.generation === generation)
-            view.setSelection({ parentIndex, atomId: cut.atomId }, generation);
-        };
-        row.append(
-          button,
-          ` → ${cut.external.label} [deposited ${cut.external.sourceIndex}] · source bond ${cut.sourceBondIndex} · order ${cut.order} · ${cut.evidence}`,
-        );
-        boundaries.append(row);
-      }
-    }
-    boundaryContext.hidden = boundaries.childElementCount === 0;
-  });
+  mountDepositedBoundaries(boundaryContext, boundaries, view);
   let acceptedKey = null;
   async function open(key) {
     const candidate = pages.get(key);

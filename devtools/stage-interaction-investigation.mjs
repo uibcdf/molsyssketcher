@@ -22,6 +22,9 @@ stageExample(site, {
       ? JSON.stringify({ ...supplied, verifyQuantities: true })
       : raw,
     ...(supplied.references && {
+      "deposited-boundaries.mjs": readFileSync(
+        new URL("../examples/deposited-boundaries.mjs", import.meta.url),
+      ),
       "owner-references.mjs": readFileSync(
         new URL(
           "../examples/interaction-owner-references.mjs",
