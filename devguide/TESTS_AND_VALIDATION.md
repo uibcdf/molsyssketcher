@@ -2811,6 +2811,37 @@ Accessibility, performance and delivery retain their own checks.
 [Guided follow-up and acceptance](evidence/guided_workspace_review_20261201.json) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
+##### Scientific review receiving under maintainer supervision
+
+Diego used the guided workspace on Nauta to select the negative ionic
+role of ASP D39. He confirmed that OD1 is identified as carrier atom 17
+and deposited atom 2896. The ionic reference retains both mapped roles,
+four deposited source bonds and the signed native charges and distance.
+The historical Baker–Hubbard query has its own prepared state and 16
+occurrences across eight windows. Its scientific reading and acceptance
+are tracked separately under I5.2.
+
+The original historical fixture retained structured quantity records. The
+browser-saved file in the review ZIP omitted producer text, so PyUnitWizard
+refused its normalized numeric representation. A bounded replay encoded
+the original fixture records with `owner_json_text` before staging. All
+eight pages kept the original measurements and seals through the actual
+snapshot and complete SVG exports. The Python reader verified 48 roles
+across eight windows from each host. The receiving passed 59 checks in
+Chromium 158.0.8127.88 and 65 in Sabueso QtWebEngine 6.11.2 at `7be8e899`.
+The older archive remains usable for the standalone visual walkthrough.
+
+The 1IEP aromatic reference was recovered from the owner's archive and
+verified against both pinned SHA-256 values. The ligand gallery passed
+21 Chromium and 27 Qt checks, including exact reopen and complete figure
+export. Separate Python readback verified the two ring roles, eight native
+quantities and analysis scope. The scientific review also has guided
+workspace inputs for the 1IEP evaluated-empty result and both 4G0C
+compositions. I5.1 has its own scientific acceptance.
+[Historical preparation](REAL_INTERFACE_PROFILE.md#real-source-and-declared-control) ·
+[Aromatic reference](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
+[Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
 ### Captured replacement frames for classified 1IEP
 
 Generate the checksum-bound 1IEP source control with `--native-hydrogen-bonds`.

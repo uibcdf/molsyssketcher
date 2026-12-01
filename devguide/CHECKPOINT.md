@@ -18,6 +18,14 @@ the guided follow-up and the existing BindingMT and development-host evidence.
 Scientific review, accessibility, performance and candidate qualification keep
 their own acceptance. [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
 
+The supervised scientific review has begun with 1BRS. Diego confirmed the
+carrier and deposited indices for OD1 in the guided workspace. Chromium and
+Qt retain the original signed measurements for all eight historical windows
+when the producer text is supplied. The restored 1IEP aromatic control also
+passes reopen and exact figure receiving in both hosts. The historical
+reading and the distinct I5.1 scientific acceptance remain active.
+[Scientific review receiving](TESTS_AND_VALIDATION.md#scientific-review-receiving-under-maintainer-supervision)
+
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
 median open plus close compared with 1.94–2.05 s for fresh frames. Ten seconds

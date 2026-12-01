@@ -103,6 +103,11 @@ Use each remaining step's specific acceptance requirement to select new work.
 P2.2, I5.1 and I5.2 require distinct scientific reviews. P4.5 and I5.5 received
 maintainer acceptance for their two connected-display journeys under D44.
 [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
+The supervised scientific review has received the ionic OD1 mapping on Nauta.
+Both hosts retain the sealed historical measurements and the native 1IEP
+aromatic result in the bounded replay. I5.1 and I5.2 remain partial pending
+their full scientific reading and acceptance.
+[Scientific review receiving](TESTS_AND_VALIDATION.md#scientific-review-receiving-under-maintainer-supervision)
 P1.2 can close separately once the actual Sabueso Card job and installed
 companion are received.
 
