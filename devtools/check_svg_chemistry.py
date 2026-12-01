@@ -335,6 +335,22 @@ def verify_assigned_double_stereo(molecule, document, expected):
     if candidates:
         rdCIPLabeler.AssignCIPLabels(molecule, atomsToLabel=[], bondsToLabel=candidates)
     indices = {atom["id"]: atom["providerIndex"] for atom in document["atoms"]}
+    relative_centers = {
+        indices[atom]
+        for group in document.get("stereoGroups", [])
+        if group["kind"] != "absolute"
+        for atom in group["atomIds"]
+    }
+    relative_atoms = (
+        {
+            index
+            for fragment in Chem.GetMolFrags(molecule)
+            if relative_centers.intersection(fragment)
+            for index in fragment
+        }
+        if relative_centers
+        else set()
+    )
     expected_endpoints = {
         frozenset(indices[atom] for atom in bond["atoms"]): expected[bond["providerIndex"]]
         for bond in document["bonds"]
@@ -344,6 +360,7 @@ def verify_assigned_double_stereo(molecule, document, expected):
         frozenset((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx())): bond.GetProp("_CIPCode")
         for bond in molecule.GetBonds()
         if bond.GetIdx() in candidates
+        and bond.GetBeginAtomIdx() not in relative_atoms
         and bond.HasProp("_CIPCode")
         and bond.GetProp("_CIPCode") in ("E", "Z", "e", "z")
     } == expected_endpoints

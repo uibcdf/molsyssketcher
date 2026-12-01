@@ -85,6 +85,7 @@ def receive(directory, *, require_bound_receipts=False):
 
 def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=False):
     identity = None
+    budget_design = None
     groups = {}
     digests = set()
     for directory in directories:
@@ -102,6 +103,17 @@ def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=
         if digest in digests:
             raise ValueError(f"Duplicate timing receipt in {directory}")
         digests.add(digest)
+        if p95_budget is not None:
+            design = (
+                measurement["warmups"],
+                measurement["measured"],
+                tuple((cell["scenario"], cell["operation"]) for cell in measurement["workloads"]),
+            )
+            if budget_design is not None and design != budget_design:
+                raise ValueError(
+                    f"Different workload order or sample counts in budget session {directory}"
+                )
+            budget_design = design
         seen = set()
         for cell in measurement["workloads"]:
             key = (cell["scenario"], cell["operation"])

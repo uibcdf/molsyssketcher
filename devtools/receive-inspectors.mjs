@@ -113,6 +113,67 @@ async function receive({ page, check, receipt }, send) {
         }
       }),
     );
+  if (!announcementLog && receipt.selectionStatusMode === "direct-notification")
+    check(
+      "failed_native_notification_restores_live_status",
+      await page.evaluate(async () => {
+        const { createMolecularInspector, createMolecularSvgView } =
+          await import("/assets/share/molsyssketcher/dist/index.js");
+        const mount = document.createElement("div");
+        const drawing = document.createElement("div");
+        mount.append(drawing);
+        document.body.append(mount);
+        const view = createMolecularSvgView(drawing, {
+          instanceId: "notification-fallback",
+        });
+        let inspector;
+        try {
+          const result = await view.replace(
+            openFragments.molecular.exportSnapshot(),
+          );
+          if (result.status !== "accepted") return false;
+          const original = Object.getOwnPropertyDescriptor(
+            Element.prototype,
+            "ariaNotify",
+          );
+          let calls = 0;
+          Object.defineProperty(Element.prototype, "ariaNotify", {
+            configurable: true,
+            value() {
+              calls++;
+              throw new Error("The native notification was refused.");
+            },
+          });
+          try {
+            inspector = createMolecularInspector(mount, view);
+          } finally {
+            if (original)
+              Object.defineProperty(Element.prototype, "ariaNotify", original);
+            else delete Element.prototype.ariaNotify;
+          }
+          const status = mount.querySelector("[role=status]");
+          if (status.getAttribute("aria-live") !== "off") return false;
+          mount.querySelector("fieldset button").click();
+          await Promise.resolve();
+          if (
+            !status.textContent.startsWith("Selected ") ||
+            status.hasAttribute("aria-live")
+          )
+            return false;
+          mount.querySelector("fieldset button:last-of-type").click();
+          await Promise.resolve();
+          return (
+            calls === 1 &&
+            status.textContent === "No selection." &&
+            !status.hasAttribute("aria-live")
+          );
+        } finally {
+          inspector?.dispose();
+          view.dispose();
+          mount.remove();
+        }
+      }),
+    );
   async function key(key, code, vk, modifiers = 0) {
     for (const type of ["keyDown", "keyUp"])
       await send("Input.dispatchKeyEvent", {

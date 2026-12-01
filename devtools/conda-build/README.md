@@ -60,6 +60,13 @@ snapshot types, exercises the workspace factory's signature and checks that the
 original source declaration is typed as immutable. The prepared Node receiver
 also accepts the intact historical private prefix and the current staged layout.
 
+The stager now verifies its output before reporting success. With a missing
+`workspace.d.ts`, the previous stager emitted an incomplete resource tree.
+The current stager refuses it and removes the resource directory it created.
+A sibling resource remains available, and retrying the same prefix with the
+restored declaration passes the recipe receiver.
+[Focused validation](../../devguide/evidence/remote_acceptance_controls_20261130.json)
+
 ## Build and test the private recipe
 
 The recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical

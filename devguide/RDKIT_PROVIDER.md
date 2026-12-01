@@ -163,6 +163,19 @@ analytical interface. The complete figures carry the original descriptor
 with its bond ID, and native readback verifies the nested fragment and sealed
 0.22 nm contact. [Executed receipt](evidence/pseudoasymmetric_double_cip_20261130.json)
 
+#### Double bonds in relative stereo groups
+
+Two V3000 controls carry the same native enhanced-stereo CXSMILES and the
+same two members of OR7. RDKit's CIP label on their stored representative
+is `e` in one case and `z` in the other. The adapter now applies the same
+relative-component rule to bond and atom descriptors. It retains the
+prepared double-bond geometry, original declaration, enhanced group and
+owner MOL export. Absolute bond descriptors in independent components
+retain their ordinary receiving path.
+Chromium and Sabueso Qt receive both V3000 controls in the live matrix.
+RDKit independently reconstructs all 40 host drawings and confirms each
+representative's geometry. [Focused validation](evidence/remote_acceptance_controls_20261130.json)
+
 ### Assigned tetrahedral CIP descriptors
 
 RDKit assigns `R`, `S`, `r` and `s` on a copy of the interpreted graph,

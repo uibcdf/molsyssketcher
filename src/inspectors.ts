@@ -109,7 +109,7 @@ function mountInspector(
       featurePolicy?: { allowsFeature(feature: string): boolean };
     }
   ).featurePolicy;
-  const directStatus =
+  let directStatus =
     typeof notify === "function" &&
     policy?.allowsFeature("aria-notify") === true;
   fieldset.append(legend, scope);
@@ -223,11 +223,16 @@ function mountInspector(
       if (unsubscribe === null || selectionStatus(source.read()) !== message)
         return;
     }
+    if (directStatus && previous && !acceptedByHost && status.isConnected) {
+      try {
+        notify!.call(status, message);
+      } catch {
+        directStatus = false;
+      }
+    }
     if (acceptedByHost || directStatus) status.setAttribute("aria-live", "off");
     else status.removeAttribute("aria-live");
     statusText.data = message;
-    if (directStatus && previous && !acceptedByHost && status.isConnected)
-      notify.call(status, message);
   }
 
   function currentGeneration(): number | null {

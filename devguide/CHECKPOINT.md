@@ -12,6 +12,15 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+The six locally actionable steps have new scoped evidence. Budget replay
+requires matching workload order and sample counts. Both development hosts
+receive relative stereo without deriving absolute bond labels from OR
+representatives, and both release the linked viewer after a startup refusal.
+The Chromium inspector recovers polite live status when direct notification
+throws and retains the five native announcements on the working path. Conda
+staging verifies its own output and allows retry after a refused prefix.
+[Executed controls](evidence/remote_acceptance_controls_20261130.json)
+
 The preceding dense-interface baseline is
 [`6cba09b`](https://git.uibcdf.org/MolI/molsyssketcher/commit/6cba09b2967720dde10f0f691e19f24dcf9539e3).
 Both Chromium and Sabueso Qt received the two eight-observation 1BRS windows

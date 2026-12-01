@@ -48,6 +48,8 @@ CASES = (
     ("smiles-pseudoasymmetric-s", "smiles", "F[C@@H]([C@H](Br)Cl)[C@@H](Br)Cl"),
     ("smiles-pseudoasymmetric-e", "smiles", r"F/C(Cl)=C(\[C@H](Br)I)[C@@H](Br)I"),
     ("sdf-v3000-pseudoasymmetric-z", "sdf", "F/C(Cl)=C(/[C@H](Br)I)[C@@H](Br)I"),
+    ("mol-v3000-relative-alkene-z", "mol", "F/C(Cl)=C(/[C@H](Br)I)[C@@H](Br)I |o7:4,7|"),
+    ("mol-v3000-relative-alkene-e", "mol", "F/C(Cl)=C(/[C@@H](Br)I)[C@H](Br)I |o7:4,7|"),
 )
 
 ASSIGNED_ALKENES = {

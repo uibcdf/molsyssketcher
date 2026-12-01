@@ -393,5 +393,12 @@ try {
     dispose,
   };
 } catch (error) {
-  if (!signal.aborted) throw error;
+  if (!signal.aborted) {
+    status.textContent = "The linked view could not open.";
+    try {
+      dispose();
+    } finally {
+      throw error;
+    }
+  }
 }

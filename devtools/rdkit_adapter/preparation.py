@@ -68,12 +68,14 @@ def _unknown_double_bonds(molecule, Chem):
 
 
 def _assigned_double_stereo(molecule, Chem, labeler):
+    relative_atoms = _relative_stereo_component_atoms(molecule, Chem)
     candidates = [
         bond.GetIdx()
         for bond in molecule.GetBonds()
         if bond.GetBondType() == Chem.BondType.DOUBLE
         and bond.GetStereo() > Chem.BondStereo.STEREOANY
         and bond.GetBondDir() != Chem.BondDir.EITHERDOUBLE
+        and bond.GetBeginAtomIdx() not in relative_atoms
     ]
     if not candidates:
         return {}
@@ -99,7 +101,7 @@ def _assigned_double_stereo(molecule, Chem, labeler):
     return assignments
 
 
-def _assigned_tetrahedral_stereo(molecule, Chem, labeler):
+def _relative_stereo_component_atoms(molecule, Chem):
     relative_centers = {
         atom.GetIdx()
         for group in molecule.GetStereoGroups()
@@ -107,18 +109,24 @@ def _assigned_tetrahedral_stereo(molecule, Chem, labeler):
         for atom in group.GetAtoms()
     }
     # CIP priorities can depend on other stereocenters in the same component.
-    relative_components = {
+    if not relative_centers:
+        return set()
+    return {
         index
         for component in Chem.GetMolFrags(molecule)
         if relative_centers.intersection(component)
         for index in component
     }
+
+
+def _assigned_tetrahedral_stereo(molecule, Chem, labeler):
+    relative_atoms = _relative_stereo_component_atoms(molecule, Chem)
     candidates = [
         atom.GetIdx()
         for atom in molecule.GetAtoms()
         if atom.GetChiralTag()
         in (Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralType.CHI_TETRAHEDRAL_CCW)
-        and atom.GetIdx() not in relative_components
+        and atom.GetIdx() not in relative_atoms
     ]
     if not candidates:
         return {}

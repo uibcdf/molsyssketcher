@@ -260,6 +260,29 @@ def test_host_stereo_setting_cannot_hide_an_explicit_unsupported_center(controls
 
 
 @pytest.mark.parametrize(
+    ("case_id", "representative"),
+    [
+        ("mol-v3000-relative-alkene-z", "z"),
+        ("mol-v3000-relative-alkene-e", "e"),
+    ],
+)
+def test_relative_alkene_retains_geometry_without_an_absolute_descriptor(
+    controls, case_id, representative
+):
+    from rdkit.Chem import rdCIPLabeler
+
+    item = controls[case_id]
+    result = prepare_source(item["request"])
+    assert result["document"]["stereoGroups"] == [
+        {"kind": "or", "number": 7, "atomIds": ["atom:4", "atom:7"]}
+    ]
+    assert all("assignedDoubleStereo" not in bond for bond in result["document"]["bonds"])
+    reread = Chem.MolFromMolBlock(result["exports"]["mol"], removeHs=False, strictParsing=True)
+    rdCIPLabeler.AssignCIPLabels(reread)
+    assert reread.GetBondWithIdx(2).GetProp("_CIPCode") == representative
+
+
+@pytest.mark.parametrize(
     ("data", "label"),
     [("F[C@TH1](Cl)(Br)I", "S"), ("C/C=C/F", "E"), ("F/C=C(/Cl)\\Br", "Z")],
 )

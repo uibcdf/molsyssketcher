@@ -251,6 +251,29 @@ def test_delivery_cannot_precede_the_input(tmp_path):
         summarize([session], 100)
 
 
+@pytest.mark.parametrize("change", ["missing-workload", "different-warmups", "different-measured"])
+def test_budget_comparison_requires_the_same_workload_and_sample_design(tmp_path, change):
+    first = write_session(tmp_path / "first", 10)
+    second = write_session(tmp_path / "second", 20)
+    path = second / "frame-latency.json"
+    measurement = json.loads(path.read_bytes())
+    if change == "missing-workload":
+        measurement["workloads"][0]["operation"] = "hover"
+    elif change == "different-warmups":
+        measurement["warmups"] += 1
+    else:
+        measurement["measured"] += 1
+        measurement["workloads"][0]["samples"] *= 2
+    path.write_text(json.dumps(measurement))
+    assert summarize([first, second], 100)["workloads"]
+    with pytest.raises(ValueError, match="Different workload order or sample counts"):
+        summarize(
+            [first, second],
+            100,
+            p95_budget=("interaction", "pointer-select", "frame-timestamp", 30),
+        )
+
+
 @pytest.mark.parametrize(
     ("options", "message"),
     [

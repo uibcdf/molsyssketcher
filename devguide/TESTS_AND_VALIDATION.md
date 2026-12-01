@@ -337,6 +337,14 @@ host. [Executed receipt](evidence/cip_selection_speech_20261130.json)
 
 #### Host callback refresh and disposal
 
+If direct browser notification throws, the current inspector resumes its
+polite live-region status before publishing the selection text. The focused
+Chromium control injects one native exception and verifies selection and
+clear through that fallback. The inspector keeps the fallback for the rest
+of its lifetime. An independent Chromium run retains all five expected
+AT-SPI announcements on the working direct path. The Qt development run
+retains the ordinary inspector controls. [Focused validation](evidence/remote_acceptance_controls_20261130.json)
+
 The public inspector selector exercises both views with a host callback that
 refreshes its picker synchronously. Both hosts reproduce a duplicate
 submission in the previous build. The new build submits once, keeps the
@@ -2177,6 +2185,15 @@ one closure per revision and host. Installed Card/Deck lifecycle, repeatable
 process-memory budgets and connected-display validation remain P5.2 work.
 [Matched collection receipt](evidence/linked_viewer_collection_20261130.json)
 
+#### Teardown after a linked startup refusal
+
+A controlled diagram-schema refusal happens after the real linked 1BRS
+viewer has initialized. The previous Chromium preview left its frame
+mounted and displayed its opening message. Chromium and Sabueso Qt now
+invoke the viewer's disposal once, clear the readiness handle and remove
+the frame. The preview reports the failure and retains the original error
+for the caller. [Focused validation](evidence/remote_acceptance_controls_20261130.json)
+
 #### Memory after a pressure request on the closed view
 
 The development receivers use the fixed `d8e4d8c` site and the same admitted
@@ -2417,6 +2434,13 @@ changed PNG and completion of PNG decoding separately when the run includes
 `--timing-breakdown`. It adds the delivery intervals to each sample before
 calculating its percentile. The captured frame measurements describe the
 DevTools receiver. An optical measurement covers panel presentation.
+
+A budget comparison requires the same ordered workloads, warmup count and
+measured count in every session. The offline tests refuse a missing workload
+and changed sample counts. The general descriptive summary can still read
+heterogeneous sessions. The original 192 measured captures reproduce all
+eight budget outcomes with the new checks.
+[Focused validation](evidence/remote_acceptance_controls_20261130.json)
 
 Pass the scenario, operation, endpoint and budget in milliseconds to
 `--p95-budget`. Use the recorded workload and environment that the budget
