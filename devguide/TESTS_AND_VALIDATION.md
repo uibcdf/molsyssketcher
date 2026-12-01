@@ -1848,6 +1848,44 @@ standalone software-rendering profile. Allocation ownership within that
 stage and the supported installed Card/Deck budget remain open.
 [Executed stage comparison](evidence/qt_viewer_stages_network_off_20261201.json)
 
+#### Standalone WebGL 2 canvas and empty viewer in Qt
+
+Add `viewer-webgl` to the previous standalone comparison. This mode imports
+the exact same viewer bundle in the nested frame. It creates one WebGL 2
+canvas, clears the color, depth and stencil buffers, reads back the expected
+RGBA pixel and requests a rendering frame. It explicitly loses the WebGL
+context and checks `isContextLost()` before removing the canvas and its frames.
+The `viewer-empty` comparison creates and disposes the original controller
+with an empty model. Both canvas modes suppress the nested frame's scrollbars
+and record drawing-buffer size, context version and context attributes on
+every cycle. `viewer-import` keeps the module and frames without a canvas.
+
+The six launches use the previous unit limits, two warmups, twelve measured
+cycles and a 250 ms settle. They run import, WebGL and empty controller, then
+reverse that order. The same historical 67-file profile supplies all inputs,
+and the corrected receiver keeps DevTools Network recording disabled.
+
+All 72 measured cycles pass. Both canvas modes report a 616 × 480 drawing
+buffer and matching WebGL 2 context attributes at all 56 warmup and measured
+checks. The empty shell recovers one document, 14 nodes and zero listeners
+after collection. All sampled resource-limit event counters remain zero.
+
+| Stage | Whole-unit anonymous increase, MiB | Qt application anonymous RSS increase, MiB | Renderer anonymous RSS increase, MiB |
+| --- | ---: | ---: | ---: |
+| Import only | 31.94 / 52.89 | 0.32 / 0.32 | 15.68 / 37.22 |
+| Import and standalone WebGL 2 | 40.88 / 46.95 | 9.48 / 9.44 | 15.79 / 20.80 |
+| Import and empty viewer controller | 76.51 / 79.68 | 18.71 / 27.12 | 40.30 / 33.67 |
+
+The standalone canvas consistently raises anonymous RSS in the Qt
+application. The empty viewer raises it further with the same drawing
+buffer and context attributes. In both canvas modes, the positive change
+in the application is in unnamed mappings. The renderer reaches 37.22 MiB
+in one import-only launch, within the empty viewer's range. The strongest
+separation is in the Qt application. This comparison covers a standalone
+software-rendering profile on Xvfb. Native allocation ownership within the
+empty viewer and supported Card/Deck receiving remain open under P5.2.
+[Executed canvas comparison](evidence/qt_webgl_canvas_comparison_20261201.json)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies

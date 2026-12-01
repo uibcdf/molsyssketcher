@@ -1,0 +1,1357 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Matched Qt viewer import, standalone WebGL 2 and empty controller lifetime with DevTools Network disabled.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "baseRevision": "b5fe55cc349eb0c06fba2b8353cea6215f5961d9",
+  "previousViewerStageReceiptSha256": "c73ac6de0c681d851a077306937112c723ec801441914864ee168e2be7319c50",
+  "selectors": {
+    "devtools/receive-linked-isolation.mjs": "cf1d0fccfa3fbf674af0a26615494f76b2705e5a9569828a3d99b7f6e6835bd3",
+    "devtools/frame-latency/lifecycle.mjs": "6380c51dcc87c8d0fd06406f43694d05c4e919cf7b6086e5adba0064f7a498ce",
+    "devtools/linked-isolation/isolated.mjs": "55623bfcf37062c0e03138a1af62cf1ace7c4fd46276aa70b4bb3db05bc56870",
+    "devtools/linked-isolation/webgl-only.mjs": "93b415faa51bc1cdb9593ca5a10ad94efa89eeb1f03eb1f07c4d992a582c0f03"
+  },
+  "stagedScripts": {
+    "isolated.mjs": "c11f420b6e7fc368e9571e68a4e72a3ce09830c934a923cc43b32ccbab7c0270",
+    "webgl-only.mjs": "93b415faa51bc1cdb9593ca5a10ad94efa89eeb1f03eb1f07c4d992a582c0f03"
+  },
+  "artifacts": {
+    "originalSourceRevision": "81f76ea1465f739b5ba7ffd4bd36ebd4d706a76f",
+    "originalManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "verifiedOriginalMembers": 67,
+    "isolationManifestSha256": "85abb9395e1cf585baa9afdb4013ef871db531687c430e78109202e212b0eded",
+    "viewerRevision": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+    "viewerSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+    "preparedModelSha256": "d67468c3db4e0b34c93d6b7208abe7e579848f959f2ef90c300222f418470afd",
+    "qtHostRevision": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtHostSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "qtBrowser": {
+      "protocolVersion": "1.3",
+      "product": "Sabueso/",
+      "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+      "jsVersion": "14.0.365.10"
+    },
+    "xvfb": "2:21.1.22-1ubuntu1.3",
+    "node": "24.22.1",
+    "npm": "11.19.1"
+  },
+  "settings": {
+    "networkRecording": false,
+    "warmups": 2,
+    "measuredCycles": 12,
+    "settleMs": 250,
+    "sitePolicyRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "unit": {
+      "cpuMax": "200000 100000",
+      "memoryHigh": "2147483648",
+      "memoryMax": "3221225472",
+      "pidsMax": "128",
+      "processCpuAffinity": "2,3",
+      "swapMaxMiB": 0,
+      "runtimeMaxSeconds": 100,
+      "concurrency": 1
+    }
+  },
+  "canvasProfile": {
+    "width": 616,
+    "height": 480,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "attributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": true,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": true,
+      "xrCompatible": false
+    }
+  },
+  "smoke": {
+    "firstAttempt": {
+      "state": "failed",
+      "exitCode": 1,
+      "reason": "The frame load preceded the standalone module readiness assignment while the module awaited an animation frame.",
+      "hostReceiptSha256": "109e34ac743542f641dd230d46ef70ec3784713872cbc6157e43071b15fc84ed"
+    },
+    "viewer-webgl-matched-smoke": {
+      "state": "passed",
+      "hostReceiptSha256": "cd2be72337099f45d5ced5b16f5177cd20f94794b7d255a681a5e32b620558d8"
+    },
+    "viewer-empty-matched-smoke": {
+      "state": "passed",
+      "hostReceiptSha256": "bcf8c46e1369afa4b33dbd95d1ac340c7aa7c805ccb135f6a3a3d4f968b4500d"
+    }
+  },
+  "order": [
+    "viewer-import-a",
+    "viewer-webgl-a",
+    "viewer-empty-a",
+    "viewer-empty-b",
+    "viewer-webgl-b",
+    "viewer-import-b"
+  ],
+  "runs": {
+    "viewer-import-a": {
+      "mode": "viewer-import",
+      "wallSeconds": 21.949,
+      "hostReceiptSha256": "8f7795c76965a326e846f01ed77107db91dee5ea2b08edbcee376e3a31cbbdad",
+      "lifetimeReceiptSha256": "3e9fc220bce2295dcf1504340ed0b4eda900490e287ff2e8b32845e7f98a846a",
+      "unitLogSha256": "a6730778af7598e75a9f5f922cbbe9bf3078fd08a071a274ae04e14a3269381a",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 380600320,
+          "peakUnitBytes": 514977792,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 530648,
+          "roleAnonymousRssBytes": {
+            "node": 88203264,
+            "xvfb": 12402688,
+            "qt-host": 191578112,
+            "zygote": 20418560,
+            "renderer": 77692928
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56455168,
+              "heap": 113152000,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 58114048,
+              "[anon:v8]": 626688,
+              "[anon:partition_alloc]": 888832,
+              "other": 9302016,
+              "heap": 8654848,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 408334336,
+          "peakUnitBytes": 619225088,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 530896,
+          "roleAnonymousRssBytes": {
+            "node": 96878592,
+            "xvfb": 12402688,
+            "qt-host": 191827968,
+            "zygote": 20418560,
+            "renderer": 96468992
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56705024,
+              "heap": 113152000,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 73797632,
+              "[anon:v8]": 753664,
+              "[anon:partition_alloc]": 1765376,
+              "other": 9302016,
+              "heap": 10743808,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 414093312,
+          "peakUnitBytes": 619225088,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 530896,
+          "roleAnonymousRssBytes": {
+            "node": 104497152,
+            "xvfb": 12402688,
+            "qt-host": 191913984,
+            "zygote": 20418560,
+            "renderer": 94130176
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56791040,
+              "heap": 113152000,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 68874240,
+              "[anon:v8]": 868352,
+              "[anon:partition_alloc]": 2138112,
+              "other": 9302016,
+              "heap": 12840960,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 27734016,
+        "rendererJsHeapUsedBytes": 248,
+        "roleAnonymousRssBytes": {
+          "node": 8675328,
+          "qt-host": 249856,
+          "renderer": 18776064,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 249856
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 876544,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 126976,
+            "heap": 2088960,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 15683584
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 5758976,
+        "rendererJsHeapUsedBytes": 0,
+        "roleAnonymousRssBytes": {
+          "node": 7618560,
+          "qt-host": 86016,
+          "renderer": -2338816,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 86016
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 372736,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 114688,
+            "heap": 2097152,
+            "other": 0,
+            "stack": 0,
+            "unnamed": -4923392
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 33492992,
+        "rendererJsHeapUsedBytes": 248,
+        "roleAnonymousRssBytes": {
+          "node": 16293888,
+          "qt-host": 335872,
+          "renderer": 16437248,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 335872
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 1249280,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 241664,
+            "heap": 4186112,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 10760192
+          }
+        }
+      },
+      "medianOpenToReadyMs": 597.8599575000007,
+      "medianCloseToRetiredMs": 6.7961725000000115
+    },
+    "viewer-webgl-a": {
+      "mode": "viewer-webgl",
+      "verifiedCanvases": 14,
+      "wallSeconds": 23.671,
+      "hostReceiptSha256": "cd2be72337099f45d5ced5b16f5177cd20f94794b7d255a681a5e32b620558d8",
+      "lifetimeReceiptSha256": "a393789d1431fb9017a6c7f543ce703f5aca510d7d884321ae7eaf1dcef9a442",
+      "unitLogSha256": "7df2d796656ee9749b4e12a60568cdcd398b0a524359c5e5b413fabf77886a5e",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 408743936,
+          "peakUnitBytes": 543547392,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675580,
+          "roleAnonymousRssBytes": {
+            "node": 87371776,
+            "xvfb": 12398592,
+            "qt-host": 216072192,
+            "zygote": 20418560,
+            "renderer": 82141184
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 82296832,
+              "heap": 111804416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 62541824,
+              "[anon:partition_alloc]": 778240,
+              "[anon:v8]": 655360,
+              "other": 9302016,
+              "heap": 8761344,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 86016
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 437948416,
+          "peakUnitBytes": 622923776,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675664,
+          "roleAnonymousRssBytes": {
+            "node": 96997376,
+            "xvfb": 12398592,
+            "qt-host": 225914880,
+            "zygote": 20418560,
+            "renderer": 91877376
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 92139520,
+              "heap": 111804416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 68718592,
+              "[anon:partition_alloc]": 2097152,
+              "[anon:v8]": 835584,
+              "other": 9302016,
+              "heap": 10821632,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 86016
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 451604480,
+          "peakUnitBytes": 622923776,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675664,
+          "roleAnonymousRssBytes": {
+            "node": 103735296,
+            "xvfb": 12398592,
+            "qt-host": 226013184,
+            "zygote": 20418560,
+            "renderer": 98697216
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 92237824,
+              "heap": 111804416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 74285056,
+              "[anon:partition_alloc]": 1126400,
+              "[anon:v8]": 962560,
+              "other": 9302016,
+              "heap": 12918784,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 86016
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 29204480,
+        "rendererJsHeapUsedBytes": 84,
+        "roleAnonymousRssBytes": {
+          "node": 9625600,
+          "qt-host": 9842688,
+          "renderer": 9736192,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 9842688
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 1318912,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 180224,
+            "heap": 2060288,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 6176768
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 13656064,
+        "rendererJsHeapUsedBytes": 0,
+        "roleAnonymousRssBytes": {
+          "node": 6737920,
+          "qt-host": 98304,
+          "renderer": 6819840,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 98304
+          },
+          "renderer": {
+            "[anon:partition_alloc]": -970752,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 126976,
+            "heap": 2097152,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 5566464
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 42860544,
+        "rendererJsHeapUsedBytes": 84,
+        "roleAnonymousRssBytes": {
+          "node": 16363520,
+          "qt-host": 9940992,
+          "renderer": 16556032,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 9940992
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 348160,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 307200,
+            "heap": 4157440,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 11743232
+          }
+        }
+      },
+      "medianOpenToReadyMs": 666.963103,
+      "medianCloseToRetiredMs": 44.194441500000266
+    },
+    "viewer-empty-a": {
+      "mode": "viewer-empty",
+      "verifiedCanvases": 14,
+      "wallSeconds": 38.796,
+      "hostReceiptSha256": "bcf8c46e1369afa4b33dbd95d1ac340c7aa7c805ccb135f6a3a3d4f968b4500d",
+      "lifetimeReceiptSha256": "8bc07e5a0aab0a7646a12f25711762f72c2f08d3dceed4871050ace1fa3a7af5",
+      "unitLogSha256": "dd034056018ed3b7867d7189e7b3899116e8a25efee372f69ef5cc39d45bfac2",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 550039552,
+          "peakUnitBytes": 754589696,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 804892,
+          "roleAnonymousRssBytes": {
+            "node": 85757952,
+            "xvfb": 12402688,
+            "qt-host": 378486784,
+            "zygote": 20414464,
+            "renderer": 62627840
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 244178944,
+              "heap": 112336896,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 37208064,
+              "[anon:partition_alloc]": 1314816,
+              "[anon:v8]": 1101824,
+              "other": 9302016,
+              "heap": 13582336,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 616869888,
+          "peakUnitBytes": 813961216,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 805804,
+          "roleAnonymousRssBytes": {
+            "node": 97394688,
+            "xvfb": 12402688,
+            "qt-host": 395243520,
+            "zygote": 20414464,
+            "renderer": 101064704
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 260935680,
+              "heap": 112336896,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 74772480,
+              "[anon:partition_alloc]": 1499136,
+              "[anon:v8]": 1138688,
+              "other": 9302016,
+              "heap": 14233600,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 630263808,
+          "peakUnitBytes": 844021760,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 807424,
+          "roleAnonymousRssBytes": {
+            "node": 104103936,
+            "xvfb": 12402688,
+            "qt-host": 398102528,
+            "zygote": 20414464,
+            "renderer": 104890368
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 263794688,
+              "heap": 112336896,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 75296768,
+              "[anon:partition_alloc]": 1388544,
+              "[anon:v8]": 1404928,
+              "other": 9302016,
+              "heap": 17379328,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 66830336,
+        "rendererJsHeapUsedBytes": 912,
+        "roleAnonymousRssBytes": {
+          "node": 11636736,
+          "qt-host": 16756736,
+          "renderer": 38436864,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 16756736
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 184320,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 36864,
+            "heap": 651264,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 37564416
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 13393920,
+        "rendererJsHeapUsedBytes": 1620,
+        "roleAnonymousRssBytes": {
+          "node": 6709248,
+          "qt-host": 2859008,
+          "renderer": 3825664,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 2859008
+          },
+          "renderer": {
+            "[anon:partition_alloc]": -110592,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 266240,
+            "heap": 3145728,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 524288
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 80224256,
+        "rendererJsHeapUsedBytes": 2532,
+        "roleAnonymousRssBytes": {
+          "node": 18345984,
+          "qt-host": 19615744,
+          "renderer": 42262528,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 19615744
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 73728,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 303104,
+            "heap": 3796992,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 38088704
+          }
+        }
+      },
+      "medianOpenToReadyMs": 1243.6393224999993,
+      "medianCloseToRetiredMs": 185.54612199999974
+    },
+    "viewer-empty-b": {
+      "mode": "viewer-empty",
+      "verifiedCanvases": 14,
+      "wallSeconds": 38.474,
+      "hostReceiptSha256": "bcf8c46e1369afa4b33dbd95d1ac340c7aa7c805ccb135f6a3a3d4f968b4500d",
+      "lifetimeReceiptSha256": "183a526967e4624728d3471deadd033df36e9b88d6f4c42a0d02b1ea2ff82196",
+      "unitLogSha256": "dca5e8bff33e50c0515ac3c039cc0df6dde44f8925d8b2ea529c0b27a8955ad9",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 554373120,
+          "peakUnitBytes": 749924352,
+          "peakTasks": 61,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 804892,
+          "roleAnonymousRssBytes": {
+            "node": 85483520,
+            "xvfb": 12402688,
+            "qt-host": 379207680,
+            "zygote": 20418560,
+            "renderer": 66506752
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 244748288,
+              "heap": 112484352,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 262144
+            },
+            "renderer": {
+              "unnamed": 41152512,
+              "[anon:v8]": 1114112,
+              "[anon:partition_alloc]": 1208320,
+              "other": 9302016,
+              "heap": 13611008,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 631590912,
+          "peakUnitBytes": 834019328,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 805804,
+          "roleAnonymousRssBytes": {
+            "node": 97988608,
+            "xvfb": 12402688,
+            "qt-host": 408145920,
+            "zygote": 20418560,
+            "renderer": 102281216
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 273686528,
+              "heap": 112484352,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 262144
+            },
+            "renderer": {
+              "unnamed": 75141120,
+              "[anon:v8]": 1138688,
+              "[anon:partition_alloc]": 2531328,
+              "other": 9302016,
+              "heap": 14049280,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 637923328,
+          "peakUnitBytes": 847392768,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 807424,
+          "roleAnonymousRssBytes": {
+            "node": 105291776,
+            "xvfb": 12402688,
+            "qt-host": 407646208,
+            "zygote": 20418560,
+            "renderer": 101810176
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 277794816,
+              "heap": 107876352,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 262144
+            },
+            "renderer": {
+              "unnamed": 75325440,
+              "[anon:v8]": 1540096,
+              "[anon:partition_alloc]": 1474560,
+              "other": 9302016,
+              "heap": 14049280,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 102400
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 77217792,
+        "rendererJsHeapUsedBytes": 912,
+        "roleAnonymousRssBytes": {
+          "node": 12505088,
+          "qt-host": 28938240,
+          "renderer": 35774464,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 28938240
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 1323008,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 24576,
+            "heap": 438272,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 33988608
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 6332416,
+        "rendererJsHeapUsedBytes": 1620,
+        "roleAnonymousRssBytes": {
+          "node": 7303168,
+          "qt-host": -499712,
+          "renderer": -471040,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": -4608000,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 4108288
+          },
+          "renderer": {
+            "[anon:partition_alloc]": -1056768,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 401408,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 184320
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 83550208,
+        "rendererJsHeapUsedBytes": 2532,
+        "roleAnonymousRssBytes": {
+          "node": 19808256,
+          "qt-host": 28438528,
+          "renderer": 35303424,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": -4608000,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 33046528
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 266240,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 425984,
+            "heap": 438272,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 34172928
+          }
+        }
+      },
+      "medianOpenToReadyMs": 1221.9385914999993,
+      "medianCloseToRetiredMs": 165.21079650000047
+    },
+    "viewer-webgl-b": {
+      "mode": "viewer-webgl",
+      "verifiedCanvases": 14,
+      "wallSeconds": 23.404,
+      "hostReceiptSha256": "cd2be72337099f45d5ced5b16f5177cd20f94794b7d255a681a5e32b620558d8",
+      "lifetimeReceiptSha256": "c8286a417d6c22b8306038677b49878b5334a40c4ed1828ddca3afb8bc45734f",
+      "unitLogSha256": "d99f71f7d2028d5c50e034a465ac7091b572becb914530132e1aae51e8f239bd",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 404033536,
+          "peakUnitBytes": 541949952,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675580,
+          "roleAnonymousRssBytes": {
+            "node": 85450752,
+            "xvfb": 12402688,
+            "qt-host": 217636864,
+            "zygote": 20414464,
+            "renderer": 77791232
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 82325504,
+              "heap": 113340416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 58224640,
+              "[anon:v8]": 643072,
+              "[anon:partition_alloc]": 778240,
+              "other": 9302016,
+              "heap": 8736768,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 442269696,
+          "peakUnitBytes": 622530560,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675664,
+          "roleAnonymousRssBytes": {
+            "node": 95707136,
+            "xvfb": 12402688,
+            "qt-host": 227467264,
+            "zygote": 20414464,
+            "renderer": 95940608
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 92155904,
+              "heap": 113340416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 73797632,
+              "[anon:v8]": 827392,
+              "[anon:partition_alloc]": 1110016,
+              "other": 9302016,
+              "heap": 10797056,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 453267456,
+          "peakUnitBytes": 623837184,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 675664,
+          "roleAnonymousRssBytes": {
+            "node": 102981632,
+            "xvfb": 12402688,
+            "qt-host": 227532800,
+            "zygote": 20414464,
+            "renderer": 99598336
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 92221440,
+              "heap": 113340416,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 74604544,
+              "[anon:v8]": 991232,
+              "[anon:partition_alloc]": 1699840,
+              "other": 9302016,
+              "heap": 12894208,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 38236160,
+        "rendererJsHeapUsedBytes": 84,
+        "roleAnonymousRssBytes": {
+          "node": 10256384,
+          "qt-host": 9830400,
+          "renderer": 18149376,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 9830400
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 331776,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 184320,
+            "heap": 2060288,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 15572992
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 10997760,
+        "rendererJsHeapUsedBytes": 0,
+        "roleAnonymousRssBytes": {
+          "node": 7274496,
+          "qt-host": 65536,
+          "renderer": 3657728,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 65536
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 589824,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 163840,
+            "heap": 2097152,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 806912
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 49233920,
+        "rendererJsHeapUsedBytes": 84,
+        "roleAnonymousRssBytes": {
+          "node": 17530880,
+          "qt-host": 9895936,
+          "renderer": 21807104,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 9895936
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 921600,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 348160,
+            "heap": 4157440,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 16379904
+          }
+        }
+      },
+      "medianOpenToReadyMs": 638.7483360000006,
+      "medianCloseToRetiredMs": 42.051572500000475
+    },
+    "viewer-import-b": {
+      "mode": "viewer-import",
+      "wallSeconds": 21.703,
+      "hostReceiptSha256": "8f7795c76965a326e846f01ed77107db91dee5ea2b08edbcee376e3a31cbbdad",
+      "lifetimeReceiptSha256": "81e8371463c711e35faefcf16c5202320384a2968fc72c82336dd147d1a5d075",
+      "unitLogSha256": "9b3eb5c04f2a82b672b9943b632cff69a0086c8c947db2f48777c27ae0141ebb",
+      "samples": [
+        {
+          "completedCycles": 0,
+          "unitAnonymousBytes": 356429824,
+          "peakUnitBytes": 489414656,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 530648,
+          "roleAnonymousRssBytes": {
+            "node": 88285184,
+            "xvfb": 12398592,
+            "qt-host": 191086592,
+            "zygote": 20418560,
+            "renderer": 53948416
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56619008,
+              "heap": 112496640,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 34525184,
+              "[anon:v8]": 626688,
+              "[anon:partition_alloc]": 737280,
+              "other": 9302016,
+              "heap": 8650752,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 6,
+          "unitAnonymousBytes": 402227200,
+          "peakUnitBytes": 617582592,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 531040,
+          "roleAnonymousRssBytes": {
+            "node": 96821248,
+            "xvfb": 12398592,
+            "qt-host": 191381504,
+            "zygote": 20418560,
+            "renderer": 90873856
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56913920,
+              "heap": 112496640,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 68366336,
+              "[anon:v8]": 757760,
+              "[anon:partition_alloc]": 1601536,
+              "other": 9302016,
+              "heap": 10739712,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        },
+        {
+          "completedCycles": 12,
+          "unitAnonymousBytes": 411889664,
+          "peakUnitBytes": 617582592,
+          "peakTasks": 62,
+          "dom": {
+            "documents": 1,
+            "nodes": 14,
+            "jsEventListeners": 0
+          },
+          "rendererJsHeapUsedBytes": 578656,
+          "roleAnonymousRssBytes": {
+            "node": 104337408,
+            "xvfb": 12398592,
+            "qt-host": 191426560,
+            "zygote": 20418560,
+            "renderer": 92975104
+          },
+          "roleMappingAnonymousBytes": {
+            "qt-host": {
+              "other": 21696512,
+              "unnamed": 56958976,
+              "heap": 112496640,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 258048
+            },
+            "renderer": {
+              "unnamed": 68964352,
+              "[anon:v8]": 851968,
+              "[anon:partition_alloc]": 913408,
+              "other": 9302016,
+              "heap": 12836864,
+              "[anon:tls-mmap-allocator]": 16384,
+              "stack": 90112
+            }
+          }
+        }
+      ],
+      "firstSix": {
+        "unitAnonymousBytes": 45797376,
+        "rendererJsHeapUsedBytes": 392,
+        "roleAnonymousRssBytes": {
+          "node": 8536064,
+          "qt-host": 294912,
+          "renderer": 36925440,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 294912
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 864256,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 131072,
+            "heap": 2088960,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 33841152
+          }
+        }
+      },
+      "lastSix": {
+        "unitAnonymousBytes": 9662464,
+        "rendererJsHeapUsedBytes": 47616,
+        "roleAnonymousRssBytes": {
+          "node": 7516160,
+          "qt-host": 45056,
+          "renderer": 2101248,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 45056
+          },
+          "renderer": {
+            "[anon:partition_alloc]": -688128,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 94208,
+            "heap": 2097152,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 598016
+          }
+        }
+      },
+      "allTwelve": {
+        "unitAnonymousBytes": 55459840,
+        "rendererJsHeapUsedBytes": 48008,
+        "roleAnonymousRssBytes": {
+          "node": 16052224,
+          "qt-host": 339968,
+          "renderer": 39026688,
+          "xvfb": 0,
+          "zygote": 0
+        },
+        "roleMappingAnonymousBytes": {
+          "qt-host": {
+            "[anon:tls-mmap-allocator]": 0,
+            "heap": 0,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 339968
+          },
+          "renderer": {
+            "[anon:partition_alloc]": 176128,
+            "[anon:tls-mmap-allocator]": 0,
+            "[anon:v8]": 225280,
+            "heap": 4186112,
+            "other": 0,
+            "stack": 0,
+            "unnamed": 34439168
+          }
+        }
+      },
+      "medianOpenToReadyMs": 560.4485235000002,
+      "medianCloseToRetiredMs": 6.223897500000021
+    }
+  }
+}

@@ -12,6 +12,14 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+In standalone Qt with Network recording off, a minimal WebGL 2 canvas
+adds 9.44–9.48 MiB of application anonymous RSS after twelve cycles. The
+empty viewer with the same 616 × 480 drawing buffer and context attributes
+adds 18.71–27.12 MiB. The import-only renderer reaches the empty viewer's
+range in one launch. All 72 cycles pass. P5.2 retains native allocation
+attribution, supported Card/Deck receiving and physical-display budgets.
+[Matched WebGL 2 comparison](TESTS_AND_VALIDATION.md#standalone-webgl-2-canvas-and-empty-viewer-in-qt)
+
 With Network recording off, the standalone Qt receiver completes 72 cycles
 comparing module import, an empty controller and full 1BRS replay. After
 twelve cycles, the empty controller adds 80.20–82.53 MiB of unit anonymous

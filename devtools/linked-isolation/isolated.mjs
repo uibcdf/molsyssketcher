@@ -4,7 +4,12 @@ const params = new URL(location.href).searchParams;
 const mode = params.get("view");
 const data = await (await fetch("./linked.json")).json();
 
-const beforeController = ["viewer-fetch", "viewer-stream", "viewer-import"];
+const beforeController = [
+  "viewer-fetch",
+  "viewer-stream",
+  "viewer-import",
+  "viewer-webgl",
+];
 if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
   const frame = document.querySelector("#structure");
   const loaded = new Promise((resolve) =>
@@ -51,12 +56,24 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
     frame.addEventListener("load", resolve, { once: true }),
   );
   const withoutController = beforeController.includes(mode);
+  // Keep scrollbars from changing the drawing-buffer size in the comparison.
+  if (mode === "viewer-webgl" || mode === "viewer-empty")
+    frame.scrolling = "no";
   frame.src = withoutController
     ? `./structure-${mode.slice("viewer-".length)}.html`
     : "./structure.html";
   await loaded;
-  if (withoutController) {
-    const inner = frame.contentWindow;
+  const inner = frame.contentWindow;
+  if (mode === "viewer-webgl") {
+    const control = inner.webglOnly;
+    if (!control) throw Error("The standalone WebGL context did not start.");
+    window.isolated = {
+      async check() {
+        this.checked = await control.check();
+      },
+      dispose: control.dispose,
+    };
+  } else if (withoutController) {
     if (mode === "viewer-fetch") {
       if ((await inner.viewerFetchReady) !== data.runtime.sha256)
         throw Error("The raw viewer download differs from the profile digest.");
@@ -74,7 +91,7 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
       dispose() {},
     };
   } else {
-    const host = frame.contentWindow.structureHost;
+    const host = inner.structureHost;
     const viewer = await host.ready;
     const send = (message) =>
       viewer.handleMessage(message, { throwOnError: true });

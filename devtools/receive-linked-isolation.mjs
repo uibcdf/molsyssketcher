@@ -28,6 +28,7 @@ const modes = [
   "viewer-fetch",
   "viewer-stream",
   "viewer-import",
+  "viewer-webgl",
   "viewer-empty",
   "viewer",
   ...retainedViewerModes,
@@ -71,7 +72,7 @@ function stage(profile, output) {
   );
   const structure = files["structure.html"].toString("utf8");
   files["viewer-bytes.json"] = JSON.stringify(files["viewer.js"].byteLength);
-  for (const probe of ["fetch", "stream", "import"]) {
+  for (const probe of ["fetch", "stream", "import", "webgl"]) {
     const script = `${probe}-only.mjs`;
     const page = `structure-${probe}.html`;
     files[page] = structure.replace("./structure.mjs", `./${script}`);
@@ -249,6 +250,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     const times = [];
     const closeTimes = [];
     const viewerTransfers = [];
+    const canvasProfiles = [];
     const teardown = {};
     const recordTeardown = async (phase) => {
       teardown[phase] = {
@@ -357,6 +359,24 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
               linkedExample?.applied[0] === 29
             );
           });
+          if (["viewer-webgl", "viewer-empty"].includes(mode)) {
+            const profile = await page.evaluate(() => {
+              const viewerDocument = document
+                .querySelector("main iframe")
+                .contentDocument.querySelector("#structure").contentDocument;
+              const canvas = viewerDocument.querySelector("canvas");
+              const gl =
+                canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+              return {
+                width: gl.drawingBufferWidth,
+                height: gl.drawingBufferHeight,
+                version: gl.getParameter(gl.VERSION),
+                attributes: gl.getContextAttributes(),
+              };
+            });
+            assert.ok(profile.width > 0 && profile.height > 0);
+            canvasProfiles.push(profile);
+          }
           if (measureViewerTransfer) {
             const resources = await page.evaluate(() => {
               const preview =
@@ -484,6 +504,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
             replayedViewerOperations: expectedViewerOperations,
           }),
           ...(measureViewerTransfer && { viewerTransfers }),
+          ...(canvasProfiles.length && { canvasProfiles }),
         },
         null,
         2,
