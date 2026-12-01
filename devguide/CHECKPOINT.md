@@ -12,6 +12,14 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+The installed 1BRS close diagnostic localizes 15.68–15.83 MiB of the
+renderer increase to PartitionAlloc mappings and 6.74–7.64 MiB of the Qt
+host group increase to unnamed mappings. The matched source-only route
+adds 0.23–0.25 MiB in the renderer's PartitionAlloc mappings. Both routes
+recover their Deck DOM counters. P5.2 retains the supported installed
+lifecycle, resource budgets and physical-display receiving.
+[Installed memory mapping comparison](TESTS_AND_VALIDATION.md#anonymous-mappings-after-returning-to-the-deck)
+
 The six locally actionable steps have new scoped evidence. Budget replay
 requires matching workload order and sample counts. Both development hosts
 receive relative stereo without deriving absolute bond labels from OR

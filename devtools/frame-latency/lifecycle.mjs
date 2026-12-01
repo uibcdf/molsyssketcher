@@ -5,7 +5,34 @@ import { basename, join } from "node:path";
 const warmupCycles = 2;
 const cyclesPerBlock = 6;
 
-function processAnonymousMemory(pids, group) {
+function anonymousMappingBytes(smaps) {
+  const bytes = {};
+  let label;
+  for (const line of smaps.split("\n")) {
+    const header =
+      /^[a-f\d]+-[a-f\d]+\s+\S+\s+[a-f\d]+\s+[a-f\d]+:[a-f\d]+\s+\d+(?:\s+(.*))?$/u.exec(
+        line,
+      );
+    if (header) {
+      const name = header[1] ?? "";
+      if (!name) label = "unnamed";
+      else if (name === "[heap]") label = "heap";
+      else if (name === "[stack]") label = "stack";
+      else if (/^\[anon(?:_shmem)?:/u.test(name)) label = name;
+      else label = "other";
+      continue;
+    }
+    const anonymous = /^Anonymous:\s+(\d+) kB$/u.exec(line);
+    if (anonymous && label !== undefined)
+      bytes[label] = (bytes[label] ?? 0) + Number(anonymous[1]) * 1024;
+  }
+  return Object.keys(bytes).length ? bytes : null;
+}
+
+const missingProcess = (error) =>
+  ["ENOENT", "ESRCH", "EACCES", "EPERM"].includes(error.code);
+
+function processAnonymousMemory(pids, group, mappings) {
   const roles = {};
   let unavailable = 0;
   for (const pid of pids) {
@@ -42,9 +69,29 @@ function processAnonymousMemory(pids, group) {
       });
       aggregate.processes++;
       aggregate.rssAnonymousBytes += Number(rss[1]) * 1024;
+      if (mappings && ["qt-host", "renderer"].includes(role)) {
+        const inventory = (aggregate.mappings ??= {
+          observed: 0,
+          unavailable: 0,
+          anonymousBytes: {},
+        });
+        let bytes;
+        try {
+          bytes = anonymousMappingBytes(read("smaps"));
+        } catch (error) {
+          if (!missingProcess(error)) throw error;
+        }
+        if (!bytes) {
+          inventory.unavailable++;
+          continue;
+        }
+        inventory.observed++;
+        for (const [label, amount] of Object.entries(bytes))
+          inventory.anonymousBytes[label] =
+            (inventory.anonymousBytes[label] ?? 0) + amount;
+      }
     } catch (error) {
-      if (!["ENOENT", "ESRCH", "EACCES", "EPERM"].includes(error.code))
-        throw error;
+      if (!missingProcess(error)) throw error;
       unavailable++;
     }
   }
@@ -52,7 +99,10 @@ function processAnonymousMemory(pids, group) {
 }
 
 /** Sample the complete task-owned Linux unit established before launching a host. */
-export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
+export function lifecycleUnitSampler(
+  unit,
+  { processMemory = false, anonymousMappings = false } = {},
+) {
   if (!unit) return undefined;
   const group = readFileSync("/proc/self/cgroup", "utf8")
     .split("\n")
@@ -93,7 +143,7 @@ export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
   };
   return {
     limits,
-    sample() {
+    sample({ afterCollection = false } = {}) {
       const memory = statistics("memory.stat");
       const events = statistics("memory.events");
       return {
@@ -114,6 +164,7 @@ export function lifecycleUnitSampler(unit, { processMemory = false } = {}) {
           processAnonymousMemory: processAnonymousMemory(
             read("cgroup.procs").split("\n").map(natural),
             group,
+            anonymousMappings && afterCollection,
           ),
         }),
       };
@@ -143,7 +194,7 @@ export async function collectRendererLifetime(send, unit) {
   const unitBeforeCollection = unit?.sample();
   await send("HeapProfiler.collectGarbage");
   const afterCollection = await readRendererCounters(send);
-  const unitAfterCollection = unit?.sample();
+  const unitAfterCollection = unit?.sample({ afterCollection: true });
   return {
     beforeCollection,
     afterCollection,

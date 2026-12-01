@@ -12,8 +12,11 @@ const reading = '[data-reading-pane="primary"]';
 const closeMode = process.env.MOLSYSSKETCHER_LINKED_CLOSE ?? "normal";
 const measureClosePhases =
   process.env.MOLSYSSKETCHER_LINKED_CLOSE_PHASES === "1";
+const measureAnonymousMappings =
+  process.env.MOLSYSSKETCHER_LINKED_ANONYMOUS_MAPPINGS === "1";
 const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
   processMemory: measureClosePhases,
+  anonymousMappings: measureAnonymousMappings,
 });
 const legacyReload = closeMode === "held-reload-legacy";
 const heldReload = closeMode === "held-reload" || legacyReload;
@@ -24,6 +27,10 @@ assert.ok(["normal", "observe", "dispose"].includes(closeMode) || heldReload);
 assert.ok(
   !measureClosePhases || closeMode === "normal",
   "Close-phase measurements use the uninstrumented native close.",
+);
+assert.ok(
+  !measureAnonymousMappings || (measureClosePhases && unit),
+  "Anonymous mappings require close phases and a dedicated service.",
 );
 assert.ok(
   Number.isInteger(measuredCycles) &&

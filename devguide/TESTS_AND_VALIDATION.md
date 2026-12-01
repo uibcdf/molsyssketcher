@@ -1579,6 +1579,46 @@ attribution and the installed route with the updated handoff open.
 [Executed phase receipt](evidence/installed_linked_close_phases_20261130.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Anonymous mappings after returning to the Deck
+
+Add `MOLSYSSKETCHER_LINKED_ANONYMOUS_MAPPINGS=1` to the close-phase
+selector in its dedicated Linux service. After each collection, the
+receiver reads the `Anonymous` count for each virtual memory mapping of the
+Qt host group and renderer. It groups named mappings, the main heap and
+stack, unnamed mappings, and anonymous pages in other mappings. The receipt
+reports unreadable processes separately. It retains independent cgroup
+and per-process RSS observations.
+[Linux proc memory accounting](https://docs.kernel.org/filesystems/proc.html)
+
+Use the original admitted site and installed wheel from the phase trial.
+For the source-only control, open the exact 1BRS Card, wait 3.2 seconds,
+open and return from the retained source, confirm that the linked preview
+stayed closed, and return to the Deck. The two conditions ran twice in
+preview, source, source, preview order. Each launch used two warmups and
+one measured cycle, the same original Deck and the same Card.
+
+| Measured Deck return | Unit anonymous change | Qt host group, unnamed mappings | Renderer, `partition_alloc` mappings | Renderer anonymous RSS change |
+| --- | ---: | ---: | ---: | ---: |
+| Preview, first launch | +33.53 MiB | +7.64 MiB | +15.68 MiB | +17.29 MiB |
+| Preview, second launch | +32.14 MiB | +6.74 MiB | +15.83 MiB | +16.67 MiB |
+| Source only, first launch | +1.39 MiB | +0.01 MiB | +0.23 MiB | +0.61 MiB |
+| Source only, second launch | −0.32 MiB | <+0.01 MiB | +0.25 MiB | +0.66 MiB |
+
+Both preview runs returned to the original document, node and listener
+counts. The renderer's used JavaScript heap grew by 0.04 MiB after
+collection in each measured run. The Node receiver's anonymous RSS
+increased by 8.57 and 8.71 MiB, so the whole-unit delta includes the
+measurement process. The map names localize most of the renderer delta
+to PartitionAlloc regions. The Qt host group includes the Python reading
+service. The unnamed regions leave its allocation sites undetermined.
+A third preview run with mapping readback disabled recovered the same
+DOM counters and recorded +40.10 MiB of unit anonymous memory.
+Anonymous RSS changed by +21.82 MiB for the Qt host group, +19.60 MiB
+for the renderer and −1.13 MiB for the Node receiver. Keep the mapping
+and ordinary phase receipts with their respective sampling conditions
+when comparing measured budgets.
+[Mapping receipt](evidence/installed_linked_anonymous_mappings_20261130.json)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies

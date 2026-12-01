@@ -1,0 +1,1787 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceBase": "5df0381466eb996d7d7953d64776c641e76dbb0b",
+  "scope": "Qt installed 1BRS preview and source-only control, with Linux anonymous-mapping observations after collection.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "originalPhaseReceiptSha256": "9455783c9f01722cb37446edfe438dde0ca2048c9650db50cd109b18e88d258d",
+  "ownerDriverSha256": "907de00869ed2d8ec5a36fedc9c9ac922f17d719304c2948b2bd45aca41c6368",
+  "sourceOnlyControlSha256": "3594deed252388c16b9a02fa03d236c1e07f03c08438114afe100480882ec940",
+  "modesInExecutionOrder": [
+    "preview-a",
+    "source-a",
+    "source-b",
+    "preview-b",
+    "preview-plain"
+  ],
+  "selectorSha256": {
+    "devtools/frame-latency/lifecycle.mjs": "773b8d01dce685445a78dcd636937361df1934843152d8b9eaa575f323208eac",
+    "devtools/receive-installed-linked-lifetime.mjs": "9b4150c730a34b8d9d6c07be65a86dc85adfcf98bda7a13e62b4254da9b2cd75"
+  },
+  "unitLimits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 65,
+    "concurrency": 1
+  },
+  "runs": {
+    "preview-a": {
+      "mode": "complete",
+      "anonymousMappingReadback": true,
+      "wallSeconds": 38.74,
+      "unitPeakAtSamplesBytes": 911810560,
+      "unitPeakTasks": 73,
+      "memoryReceiptSha256": "0f0eb3415e3968293ce8f26aaed6dce169256164c569736dd85ca5c78e4a603f",
+      "ownerReceiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeCaptureSha256": "c2414c9a0989eb38b773a6ff44e6a9a674775a0f47252d0755d23936a5741495",
+      "cycles": [
+        {
+          "number": 1,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 317255680,
+            "rendererJsHeapUsedBytes": 842684,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 28569600
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 231464960,
+                "mappingAnonymousBytes": {
+                  "heap": 45056,
+                  "unnamed": 231419904
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 57163776,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 18022400,
+                  "[anon:v8]": 1871872,
+                  "heap": 9076736,
+                  "other": 4096,
+                  "unnamed": 28188672
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 63373312,
+            "rendererJsHeapUsedBytes": -57460,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 12869632
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 21827584,
+                "mappingAnonymousBytes": {
+                  "heap": 28672,
+                  "unnamed": 21798912
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 28663808,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 16617472,
+                  "[anon:v8]": 679936,
+                  "heap": 1925120,
+                  "unnamed": 9441280
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "warmup": false,
+          "phases": [
+            {
+              "phase": "deckBeforeOpen",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3283356,
+              "unitAnonymousBytes": 718123008,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65937408
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 516268032,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 366092288,
+                      "heap": 125628416,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 112779264,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 47423488,
+                      "[anon:v8]": 5062656,
+                      "[anon:partition_alloc]": 36421632,
+                      "other": 9302016,
+                      "heap": 14413824,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardBeforePreview",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3344596,
+              "unitAnonymousBytes": 720375808,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65945600
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 516268032,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 366092288,
+                      "heap": 125628416,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 113590272,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 47439872,
+                      "[anon:v8]": 5898240,
+                      "[anon:partition_alloc]": 36380672,
+                      "other": 9302016,
+                      "heap": 14413824,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "previewAfterSourceReturn",
+              "dom": {
+                "documents": 3,
+                "nodes": 3801,
+                "jsEventListeners": 1395
+              },
+              "rendererJsHeapUsedBytes": 34455656,
+              "unitAnonymousBytes": 782327808,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 64352256
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 522272768,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 372072448,
+                      "heap": 125652992,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 172584960,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 76492800,
+                      "[anon:v8]": 14999552,
+                      "[anon:partition_alloc]": 57221120,
+                      "other": 9302016,
+                      "heap": 14413824,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardAfterNativeClose",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3364716,
+              "unitAnonymousBytes": 746201088,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 66531328
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 524300288,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 374099968,
+                      "heap": 125652992,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 132227072,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48566272,
+                      "[anon:v8]": 6533120,
+                      "[anon:partition_alloc]": 53256192,
+                      "other": 9302016,
+                      "heap": 14413824,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "deckAfterReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3324492,
+              "unitAnonymousBytes": 753278976,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 74928128
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 524300288,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 374099968,
+                      "heap": 125652992,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 130908160,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48508928,
+                      "[anon:v8]": 5668864,
+                      "[anon:partition_alloc]": 52858880,
+                      "other": 9302016,
+                      "heap": 14413824,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 35155968,
+            "rendererJsHeapUsedBytes": 41136,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 8990720
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 8032256,
+                "mappingAnonymousBytes": {
+                  "heap": 24576,
+                  "unnamed": 8007680
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 18128896,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 16437248,
+                  "[anon:v8]": 606208,
+                  "unnamed": 1085440
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source-a": {
+      "mode": "source-only",
+      "anonymousMappingReadback": true,
+      "wallSeconds": 28.882,
+      "unitPeakAtSamplesBytes": 429510656,
+      "unitPeakTasks": 64,
+      "memoryReceiptSha256": "c0f8a9aaf15c43e2579b0e8cad19dbaa00bcc5fa8fda45712b19e35c88ed8c68",
+      "ownerReceiptSha256": "bc82237662e8d32005f56bd919152a71b01c100c7eeb131012dc8c74c588f202",
+      "nativeCaptureSha256": "c727d8087ec09149fa1e027948df39db6c00565ee604e07826eca8fdd42fe10f",
+      "cycles": [
+        {
+          "number": 1,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 27570176,
+            "rendererJsHeapUsedBytes": 586108,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 21180416
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 1232896,
+                "mappingAnonymousBytes": {
+                  "heap": 12288,
+                  "unnamed": 1220608
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 5111808,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 798720,
+                  "[anon:v8]": 1085440,
+                  "heap": 745472,
+                  "unnamed": 2482176
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 18161664,
+            "rendererJsHeapUsedBytes": 71664,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 17342464
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 40960,
+                "mappingAnonymousBytes": {
+                  "unnamed": 40960
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 778240,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 335872,
+                  "[anon:v8]": 397312,
+                  "heap": 28672,
+                  "unnamed": 16384
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "warmup": false,
+          "phases": [
+            {
+              "phase": "deckBeforeOpen",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3150536,
+              "unitAnonymousBytes": 384413696,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65970176
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12394496
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263053312,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 114094080,
+                      "heap": 124411904,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20418560
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 32247808,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12218368,
+                      "[anon:v8]": 3559424,
+                      "[anon:partition_alloc]": 2912256,
+                      "other": 9297920,
+                      "heap": 4108288,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 135168
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardBeforePreview",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3216536,
+              "unitAnonymousBytes": 386531328,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 66043904
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12394496
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263065600,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 114102272,
+                      "heap": 124416000,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20418560
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 33165312,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12251136,
+                      "[anon:v8]": 4366336,
+                      "[anon:partition_alloc]": 2985984,
+                      "other": 9297920,
+                      "heap": 4112384,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 135168
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardAfterSourceOnlyReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3260576,
+              "unitAnonymousBytes": 381542400,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 61898752
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12394496
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263065600,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 114102272,
+                      "heap": 124416000,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20418560
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 33427456,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12283904,
+                      "[anon:v8]": 4452352,
+                      "[anon:partition_alloc]": 3112960,
+                      "other": 9297920,
+                      "heap": 4128768,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 135168
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "deckAfterReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3198992,
+              "unitAnonymousBytes": 385875968,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 66768896
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12394496
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263065600,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 114102272,
+                      "heap": 124416000,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20418560
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 32890880,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12226560,
+                      "[anon:v8]": 3932160,
+                      "[anon:partition_alloc]": 3149824,
+                      "other": 9297920,
+                      "heap": 4132864,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 135168
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 1462272,
+            "rendererJsHeapUsedBytes": 48456,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 798720
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 12288,
+                "mappingAnonymousBytes": {
+                  "heap": 4096,
+                  "unnamed": 8192
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 643072,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 237568,
+                  "[anon:v8]": 372736,
+                  "heap": 24576,
+                  "unnamed": 8192
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source-b": {
+      "mode": "source-only",
+      "anonymousMappingReadback": true,
+      "wallSeconds": 29.003,
+      "unitPeakAtSamplesBytes": 428847104,
+      "unitPeakTasks": 63,
+      "memoryReceiptSha256": "13376f9c9f7f6006c91d7df74b2c2493dc34209c62bf1cf912ad9e1f41b29cf9",
+      "ownerReceiptSha256": "bc82237662e8d32005f56bd919152a71b01c100c7eeb131012dc8c74c588f202",
+      "nativeCaptureSha256": "c727d8087ec09149fa1e027948df39db6c00565ee604e07826eca8fdd42fe10f",
+      "cycles": [
+        {
+          "number": 1,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 26808320,
+            "rendererJsHeapUsedBytes": 586120,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 20525056
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 1216512,
+                "mappingAnonymousBytes": {
+                  "heap": 12288,
+                  "unnamed": 1204224
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 5001216,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 827392,
+                  "[anon:v8]": 1024000,
+                  "heap": 733184,
+                  "unnamed": 2416640
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 19492864,
+            "rendererJsHeapUsedBytes": 71668,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 18722816
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 16384,
+                "mappingAnonymousBytes": {
+                  "heap": 4096,
+                  "unnamed": 12288
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 757760,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 286720,
+                  "[anon:v8]": 401408,
+                  "heap": 45056,
+                  "unnamed": 24576
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "warmup": false,
+          "phases": [
+            {
+              "phase": "deckBeforeOpen",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3150556,
+              "unitAnonymousBytes": 385662976,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 67043328
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263303168,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 113741824,
+                      "heap": 125009920,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 344064
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 32186368,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12201984,
+                      "[anon:v8]": 3518464,
+                      "[anon:partition_alloc]": 2891776,
+                      "other": 9297920,
+                      "heap": 4120576,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardBeforePreview",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3216540,
+              "unitAnonymousBytes": 383877120,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 63119360
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263307264,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 113745920,
+                      "heap": 125009920,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 344064
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 33148928,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12230656,
+                      "[anon:v8]": 4374528,
+                      "[anon:partition_alloc]": 2965504,
+                      "other": 9297920,
+                      "heap": 4124672,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardAfterSourceOnlyReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3260636,
+              "unitAnonymousBytes": 385851392,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65998848
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263307264,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 113745920,
+                      "heap": 125009920,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 344064
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 33406976,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12263424,
+                      "[anon:v8]": 4427776,
+                      "[anon:partition_alloc]": 3129344,
+                      "other": 9297920,
+                      "heap": 4132864,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "deckAfterReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3198996,
+              "unitAnonymousBytes": 385331200,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 66007040
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 263307264,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 113745920,
+                      "heap": 125009920,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 344064
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 32878592,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 12206080,
+                      "[anon:v8]": 3891200,
+                      "[anon:partition_alloc]": 3158016,
+                      "other": 9297920,
+                      "heap": 4169728,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "deckReturnDelta": {
+            "unitAnonymousBytes": -331776,
+            "rendererJsHeapUsedBytes": 48440,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": -1036288
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 4096,
+                "mappingAnonymousBytes": {
+                  "unnamed": 4096
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 692224,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 266240,
+                  "[anon:v8]": 372736,
+                  "heap": 49152,
+                  "unnamed": 4096
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "preview-b": {
+      "mode": "complete",
+      "anonymousMappingReadback": true,
+      "wallSeconds": 38.489,
+      "unitPeakAtSamplesBytes": 900161536,
+      "unitPeakTasks": 74,
+      "memoryReceiptSha256": "27dd0a2553fa2130592df6d1a26f1db58aa32cef6dc7499b3d2d0d1ba0788b9b",
+      "ownerReceiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeCaptureSha256": "3c5952df54cf022a4cfa5ac5b1b9517571e08745c7da9e5c9562f4484da53f5f",
+      "cycles": [
+        {
+          "number": 1,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 310243328,
+            "rendererJsHeapUsedBytes": 842684,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 28348416
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 224481280,
+                "mappingAnonymousBytes": {
+                  "heap": 45056,
+                  "unnamed": 224436224
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 57360384,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 17928192,
+                  "[anon:v8]": 1835008,
+                  "heap": 9142272,
+                  "other": 4096,
+                  "unnamed": 28450816
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 66322432,
+            "rendererJsHeapUsedBytes": -57460,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 12337152
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 25219072,
+                "mappingAnonymousBytes": {
+                  "heap": 32768,
+                  "unnamed": 25186304
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 28729344,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 16453632,
+                  "[anon:v8]": 614400,
+                  "heap": 1966080,
+                  "unnamed": 9695232
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "warmup": false,
+          "phases": [
+            {
+              "phase": "deckBeforeOpen",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3283360,
+              "unitAnonymousBytes": 714674176,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65970176
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 512450560,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 362729472,
+                      "heap": 125173760,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 113115136,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48037888,
+                      "[anon:v8]": 4972544,
+                      "[anon:partition_alloc]": 36167680,
+                      "other": 9302016,
+                      "heap": 14479360,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardBeforePreview",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3344600,
+              "unitAnonymousBytes": 715567104,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 65970176
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 512450560,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 362729472,
+                      "heap": 125173760,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 114003968,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48082944,
+                      "[anon:v8]": 5775360,
+                      "[anon:partition_alloc]": 36208640,
+                      "other": 9302016,
+                      "heap": 14479360,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "previewAfterSourceReturn",
+              "dom": {
+                "documents": 3,
+                "nodes": 3801,
+                "jsEventListeners": 1395
+              },
+              "rendererJsHeapUsedBytes": 34314996,
+              "unitAnonymousBytes": 779354112,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 64409600
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 519434240,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 369688576,
+                      "heap": 125198336,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 172748800,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 76492800,
+                      "[anon:v8]": 14950400,
+                      "[anon:partition_alloc]": 57368576,
+                      "other": 9302016,
+                      "heap": 14479360,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "cardAfterNativeClose",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3364936,
+              "unitAnonymousBytes": 741183488,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 66629632
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 519544832,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 369799168,
+                      "heap": 125198336,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 131866624,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48427008,
+                      "[anon:v8]": 6447104,
+                      "[anon:partition_alloc]": 53055488,
+                      "other": 9302016,
+                      "heap": 14479360,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "phase": "deckAfterReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3324496,
+              "unitAnonymousBytes": 748380160,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 75100160
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 519544832,
+                  "mappings": {
+                    "observed": 2,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "other": 24190976,
+                      "unnamed": 369799168,
+                      "heap": 125198336,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 339968
+                    }
+                  }
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20406272
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 130592768,
+                  "mappings": {
+                    "observed": 1,
+                    "unavailable": 0,
+                    "anonymousBytes": {
+                      "unnamed": 48308224,
+                      "[anon:v8]": 5582848,
+                      "[anon:partition_alloc]": 52764672,
+                      "other": 9302016,
+                      "heap": 14479360,
+                      "[anon:tls-mmap-allocator]": 16384,
+                      "stack": 139264
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 33705984,
+            "rendererJsHeapUsedBytes": 41136,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 9129984
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 7094272,
+                "mappingAnonymousBytes": {
+                  "heap": 24576,
+                  "unnamed": 7069696
+                }
+              },
+              "renderer": {
+                "rssAnonymousBytes": 17477632,
+                "mappingAnonymousBytes": {
+                  "[anon:partition_alloc]": 16596992,
+                  "[anon:v8]": 610304,
+                  "unnamed": 270336
+                }
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "preview-plain": {
+      "mode": "complete",
+      "anonymousMappingReadback": false,
+      "wallSeconds": 36.326,
+      "unitPeakAtSamplesBytes": 846225408,
+      "unitPeakTasks": 74,
+      "memoryReceiptSha256": "83dfb48ed923279db2d9abbc73590180363b6206a397777bc60665da4638d0dc",
+      "ownerReceiptSha256": "86b17bc175ea19b4b37b24ce01ae163a00faa1d4098a2e37e1de26cd7e018a79",
+      "nativeCaptureSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+      "cycles": [
+        {
+          "number": 1,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 291713024,
+            "rendererJsHeapUsedBytes": 839320,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 4493312
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 229163008
+              },
+              "renderer": {
+                "rssAnonymousBytes": 58179584
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 2,
+          "warmup": true,
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 40972288,
+            "rendererJsHeapUsedBytes": -54672,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": 114688
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 11202560
+              },
+              "renderer": {
+                "rssAnonymousBytes": 28508160
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        },
+        {
+          "number": 3,
+          "warmup": false,
+          "phases": [
+            {
+              "phase": "deckBeforeOpen",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3286148,
+              "unitAnonymousBytes": 669761536,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 30834688
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 502284288
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 113295360
+                }
+              }
+            },
+            {
+              "phase": "cardBeforePreview",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3345552,
+              "unitAnonymousBytes": 670507008,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 30838784
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 502284288
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 114229248
+                }
+              }
+            },
+            {
+              "phase": "previewAfterSourceReturn",
+              "dom": {
+                "documents": 3,
+                "nodes": 3801,
+                "jsEventListeners": 1395
+              },
+              "rendererJsHeapUsedBytes": 34588416,
+              "unitAnonymousBytes": 778682368,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 29642752
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 549842944
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 176128000
+                }
+              }
+            },
+            {
+              "phase": "cardAfterNativeClose",
+              "dom": {
+                "documents": 1,
+                "nodes": 837,
+                "jsEventListeners": 662
+              },
+              "rendererJsHeapUsedBytes": 3365864,
+              "unitAnonymousBytes": 713318400,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 29646848
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 525164544
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 135352320
+                }
+              }
+            },
+            {
+              "phase": "deckAfterReturn",
+              "dom": {
+                "documents": 1,
+                "nodes": 327,
+                "jsEventListeners": 582
+              },
+              "rendererJsHeapUsedBytes": 3325424,
+              "unitAnonymousBytes": 711811072,
+              "processesWithoutRssObservation": 0,
+              "processesByRole": {
+                "node": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 29646848
+                },
+                "xvfb": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 12390400
+                },
+                "qt-host": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 525164544
+                },
+                "zygote": {
+                  "processes": 2,
+                  "rssAnonymousBytes": 20414464
+                },
+                "renderer": {
+                  "processes": 1,
+                  "rssAnonymousBytes": 133844992
+                }
+              }
+            }
+          ],
+          "deckReturnDelta": {
+            "unitAnonymousBytes": 42049536,
+            "rendererJsHeapUsedBytes": 39276,
+            "processesByRole": {
+              "node": {
+                "rssAnonymousBytes": -1187840
+              },
+              "qt-host": {
+                "rssAnonymousBytes": 22880256
+              },
+              "renderer": {
+                "rssAnonymousBytes": 20549632
+              },
+              "xvfb": {
+                "rssAnonymousBytes": 0
+              },
+              "zygote": {
+                "rssAnonymousBytes": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
