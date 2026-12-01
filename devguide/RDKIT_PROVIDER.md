@@ -390,16 +390,19 @@ indices for each control.
 Record which cases and host were inspected, whether the exact IDs and
 values can be followed after reopening, and any unresolved drawing or
 interpretation defect. Report the independent result in
-[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
+[Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
 
-The [remote review packet](https://git.uibcdf.org/attachments/f3b1b98f-f1d7-4536-924f-69ab0b12afe6)
-contains the prepared Molecular and Interaction View examples for this
-review. Node 24 serves them on loopback with no Python provider. The
-Molecular selector has 55 cases. The interaction selector has the
-1BRS ionic reference, all eight historical windows, 1IEP directed and
-evaluated-empty references, both 4G0C modes and the peptide controls.
-The earlier 1IEP compound aromatic profile remains linked separately in
-the instructions. [Integrity and executed receipt](evidence/remote_review_and_worker_20261129.json)
+The [remote review packet](evidence/scientific_review_20261130.zip) serves
+both prepared views on loopback with Node 24. Its `REVIEW.md` gives separate
+review routes for P2.2, I5.1 and I5.2. The molecular selector contains 59
+cases, including the four recent controls for lowercase bond CIP and
+enhanced OR stereo. The interaction selector has the 1BRS ionic reference,
+all eight historical windows, the directed and evaluated-empty 1IEP
+references, both 4G0C modes and the peptide controls. The instructions link
+the earlier 1IEP compound aromatic profile separately. The archive also
+contains the two native OR representative MOL files, saved diagrams,
+complete figures and the preparation refusal archive.
+[Integrity and executed receipt](evidence/scientific_review_20261130.json)
 
 #### Visible preparation refusals
 
