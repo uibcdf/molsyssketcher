@@ -315,6 +315,26 @@ The voice tests ran on private virtual desktops with development packages.
 [Integration contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
 [Executed receipt](evidence/host_inspector_announcements_20261129.json)
 
+#### Letter case in accessible CIP selection
+
+The Molecular and Interaction View selection descriptions say “lowercase”
+before an `e`, `z`, `r` or `s` descriptor. The inspector's status uses the same
+description. The saved chemistry retains the exact descriptor character.
+Chromium and Sabueso Qt receive five trusted selections through the built
+module. They check uppercase `E` in both views, molecular `e`, a nested
+`z` double bond and a molecular `r` tetrahedral center. The status,
+the SVG's linked selection description and the saved descriptor agree.
+
+On Chromium with a private X11 display, Orca 50.3 sends all five exact
+selection statuses to Speech Dispatcher once each when the driver waits
+2.8 s after a document switch. PCM grows during each selection. In the
+first run, Orca reads the molecular `e` selection only in the focused SVG
+description.
+The runs reach the 128-task limit and record four and three rejected task
+creations, respectively. The speech receipt covers Chromium, and the Qt
+receipt covers the DOM status and accessible description on the development
+host. [Executed receipt](evidence/cip_selection_speech_20261130.json)
+
 #### Host callback refresh and disposal
 
 The public inspector selector exercises both views with a host callback that

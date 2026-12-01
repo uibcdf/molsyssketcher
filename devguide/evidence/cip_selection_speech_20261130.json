@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Accessible CIP letter case on trusted selections in Chromium and Qt, and Orca speech on Chromium.",
+  "baseRevision": "bfd6901bd0995336fc1091d11259b0e6371f0b9f",
+  "manifestSha256": "49e8885f5356aa81449f4582f12b4ce65ef1264163eea62f3ac922408219cec8",
+  "fixturesSha256": "27830e3112b67c15b93375f82f0c2312cb4a19d45dfd8847ab41c209cf0b121b",
+  "developmentHostReceiving": {
+    "chromium": {
+      "runtime": "158.0.8127.36",
+      "hostHead": null,
+      "checksPassed": 5,
+      "receiptSha256": "7c7789668cf6fd1eff83a3e6a14699836107a0cd645c45aeee14f17ea5d4a3af",
+      "inputsAndResults": [
+        {
+          "message": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry",
+          "description": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry.",
+          "assignment": "E"
+        },
+        {
+          "message": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry",
+          "description": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry.",
+          "assignment": "E"
+        },
+        {
+          "message": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry",
+          "description": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry.",
+          "assignment": "e"
+        },
+        {
+          "message": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry",
+          "description": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry.",
+          "assignment": "z"
+        },
+        {
+          "message": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens",
+          "description": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens.",
+          "assignment": "r"
+        }
+      ]
+    },
+    "qt": {
+      "runtime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "hostHead": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+      "checksPassed": 11,
+      "receiptSha256": "7107c2a2756f809ec749229398287aa014d194e212f4d79c1144a93d3bd3c146",
+      "inputsAndResults": [
+        {
+          "message": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry",
+          "description": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry.",
+          "assignment": "E"
+        },
+        {
+          "message": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry",
+          "description": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry.",
+          "assignment": "E"
+        },
+        {
+          "message": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry",
+          "description": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry.",
+          "assignment": "e"
+        },
+        {
+          "message": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry",
+          "description": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry.",
+          "assignment": "z"
+        },
+        {
+          "message": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens",
+          "description": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens.",
+          "assignment": "r"
+        }
+      ]
+    }
+  },
+  "focusedNodeTestsPassed": 43,
+  "speechEnvironment": {
+    "renderer": "Chromium on private X11",
+    "reader": "Orca 50.3 with Speech Dispatcher and eSpeak NG",
+    "tasksMax": 128,
+    "memoryMaxMiB": 2048
+  },
+  "chromiumSpeech": {
+    "initial": {
+      "exitCode": 1,
+      "phasesSha256": "8a6e31f663c8986946199bb193818d6b57d9b448604a18547897118fd48ad8b1",
+      "speechDispatcherUtterancesSha256": "1356e4185daf2e958506d184951bd14fc0551b0b01822af217b65aed9512d4fe",
+      "x11PointerEventRecordsSha256": "923dd81627eee07aaa457fd44db31a857fd84790c5a9243368f68df396c8f6f8",
+      "peakTasks": 128,
+      "taskLimitEvents": 4,
+      "selections": [
+        {
+          "panel": "molecular",
+          "status": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 1,
+          "pcmChangeBytes": 687218
+        },
+        {
+          "panel": "interaction",
+          "status": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 1,
+          "pcmChangeBytes": 673046
+        },
+        {
+          "panel": "molecular",
+          "status": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry",
+          "exactStandaloneUtterances": 0,
+          "utterancesContainingStatus": 1,
+          "pcmChangeBytes": 757496
+        },
+        {
+          "panel": "interaction",
+          "status": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 2,
+          "pcmChangeBytes": 215228
+        },
+        {
+          "panel": "molecular",
+          "status": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 2,
+          "pcmChangeBytes": 2265762
+        }
+      ]
+    },
+    "spacedSelections": {
+      "exitCode": 0,
+      "phasesSha256": "461643d18f6b653f8ad434761beaee38af42e16582b924627b62f8d8b87994f2",
+      "speechDispatcherUtterancesSha256": "78bc0fdb691a721837efc0cb254dc3ba923fbea95ffb78a5a717521b361d812d",
+      "x11PointerEventRecordsSha256": "923dd81627eee07aaa457fd44db31a857fd84790c5a9243368f68df396c8f6f8",
+      "peakTasks": 128,
+      "taskLimitEvents": 3,
+      "selections": [
+        {
+          "panel": "molecular",
+          "status": "Selected bond bond:3, double, between atom:3 and atom:4, assigned E stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 1,
+          "pcmChangeBytes": 687218
+        },
+        {
+          "panel": "interaction",
+          "status": "Selected Fumaric acid, bond bond:3, 0 visible native roles, assigned E stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 1,
+          "pcmChangeBytes": 672064
+        },
+        {
+          "panel": "molecular",
+          "status": "Selected bond bond:2, double, between atom:1 and atom:3, assigned lowercase e stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 2,
+          "pcmChangeBytes": 223310
+        },
+        {
+          "panel": "interaction",
+          "status": "Selected Pseudoasymmetric double bond, bond bond:2, 0 visible native roles, assigned lowercase z stereochemistry",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 2,
+          "pcmChangeBytes": 1720590
+        },
+        {
+          "panel": "molecular",
+          "status": "Selected atom atom:1, C, assigned tetrahedral CIP lowercase r, 1 attached hydrogens",
+          "exactStandaloneUtterances": 1,
+          "utterancesContainingStatus": 2,
+          "pcmChangeBytes": 51916
+        }
+      ]
+    }
+  }
+}

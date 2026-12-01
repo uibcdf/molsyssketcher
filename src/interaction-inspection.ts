@@ -13,6 +13,7 @@ import type { InteractionAtomLayers } from "./interaction-atom-layers.js";
 import { describePeptideAtom } from "./interaction-peptide.js";
 import { describeCovalentContinuation } from "./covalent-continuations.js";
 import {
+  describeCipDescriptor,
   describeDativeBond,
   describeEnhancedStereo,
   describeRadicalElectrons,
@@ -66,7 +67,7 @@ export function describeInteractionTarget(
       if (bond?.unknownTetrahedralAtoms)
         return `${parentLabel}, ${describeUnknownTetrahedralStereo(bond.semanticId, bond.unknownTetrahedralAtoms)}, ${pick.visibleMemberships.length} visible native roles`;
       if (bond?.assignedDoubleStereo)
-        label += `, assigned ${bond.assignedDoubleStereo} stereochemistry`;
+        label += `, assigned ${describeCipDescriptor(bond.assignedDoubleStereo)} stereochemistry`;
       return label;
     }
     const atom = fragment?.scene?.atoms.find(
@@ -77,7 +78,7 @@ export function describeInteractionTarget(
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom?.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
     if (atom?.assignedTetrahedralStereo)
-      label += `, assigned tetrahedral CIP ${atom.assignedTetrahedralStereo}`;
+      label += `, assigned tetrahedral CIP ${describeCipDescriptor(atom.assignedTetrahedralStereo)}`;
     const stereoGroup = fragment?.scene?.stereoGroups?.find(({ atomIds }) =>
       atomIds.includes(pick.molecular.semanticId),
     );

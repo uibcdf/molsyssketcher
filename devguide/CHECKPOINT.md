@@ -48,6 +48,13 @@ Sabueso Qt verify both roles and their complete figure glyphs after
 reopening each composition mode.
 [Isotope role descriptions](evidence/4g0c_isotope_role_descriptions_20261130.json)
 
+Both views identify lowercase CIP descriptors in their accessible selection
+text while preserving the original character in saved chemistry. Chromium
+and Sabueso Qt verify the same inspector status and linked SVG description.
+Orca receives the five exact statuses on a private Chromium desktop with
+the document switches spaced apart from selection.
+[CIP selection receiving](TESTS_AND_VALIDATION.md#letter-case-in-accessible-cip-selection)
+
 The versioned Conda recipe already produced a private archive with independently
 installed visual profiles in both hosts. Sabueso main adopted the bounded
 prepared 1BRS Card/Deck link alongside the original BTS asset. Development

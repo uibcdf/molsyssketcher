@@ -16,6 +16,7 @@ import {
 } from "./documents.js";
 import {
   buildMolecularScene,
+  describeCipDescriptor,
   describeDativeBond,
   describeEnhancedStereo,
   describeRadicalElectrons,
@@ -425,7 +426,7 @@ export class MolecularSvgView {
       return (
         `bond ${info.semantic.id}, ${style}, between ${info.semantic.atoms.join(" and ")}` +
         (info.semantic.assignedDoubleStereo
-          ? `, assigned ${info.semantic.assignedDoubleStereo} stereochemistry`
+          ? `, assigned ${describeCipDescriptor(info.semantic.assignedDoubleStereo)} stereochemistry`
           : "") +
         (origin ? `, directed from ${origin}` : "")
       );
@@ -438,7 +439,7 @@ export class MolecularSvgView {
       label += `, ${describeRadicalElectrons(atom.radicalElectrons)}`;
     if (atom.atomMapNumber) label += `, atom map ${atom.atomMapNumber}`;
     if (atom.assignedTetrahedralStereo)
-      label += `, assigned tetrahedral CIP ${atom.assignedTetrahedralStereo}`;
+      label += `, assigned tetrahedral CIP ${describeCipDescriptor(atom.assignedTetrahedralStereo)}`;
     if (info.stereoGroup)
       label += `, ${describeEnhancedStereo(info.stereoGroup)}`;
     if (atom.hydrogenCount !== null)

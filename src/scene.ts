@@ -773,6 +773,15 @@ export function describeUnknownDoubleStereo(id: string): string {
   return `double bond ${id}, explicitly unknown E/Z stereochemistry`;
 }
 
+export function describeCipDescriptor(
+  value: NonNullable<
+    | SemanticAtom["assignedTetrahedralStereo"]
+    | SemanticBond["assignedDoubleStereo"]
+  >,
+): string {
+  return value === value.toLowerCase() ? `lowercase ${value}` : value;
+}
+
 export function describeRadicalElectrons(count: 1 | 2): string {
   return `${count} unpaired ${count === 1 ? "electron" : "electrons"}`;
 }

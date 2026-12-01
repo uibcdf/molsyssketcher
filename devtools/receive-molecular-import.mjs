@@ -1326,13 +1326,14 @@ async function receive({ page, check, output, receipt }, send) {
       description: "explicitly unknown E/Z stereochemistry",
       referenceSmiles: "FC=CCl",
     });
-  for (const { input, caseId, name, bondId, assignment } of [
+  for (const { input, caseId, name, bondId, assignment, description } of [
     {
       input: assignedStereoInterface,
       caseId: "mol-v3000-fumaric-acid",
       name: "assigned-double-stereo",
       bondId: "bond:3",
       assignment: "E",
+      description: "assigned E stereochemistry",
     },
     {
       input: pseudoasymmetricStereoInterface,
@@ -1340,6 +1341,7 @@ async function receive({ page, check, output, receipt }, send) {
       name: "pseudoasymmetric-double-stereo",
       bondId: "bond:2",
       assignment: "z",
+      description: "assigned lowercase z stereochemistry",
     },
   ]) {
     if (!input) continue;
@@ -1348,7 +1350,7 @@ async function receive({ page, check, output, receipt }, send) {
       style: "double",
       bondId,
       assignment,
-      description: `assigned ${assignment} stereochemistry`,
+      description,
       legend: "chemical provider's bond assignments",
       referenceSmiles: controls.find(({ id }) => id === caseId).referenceSmiles,
     });
