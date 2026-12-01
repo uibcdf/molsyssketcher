@@ -2653,16 +2653,26 @@ sha256sum -c SHA256SUMS
 node site/server.mjs
 ```
 
-The initial BTS has all 17 reference masses and the original three
-annotations. **Missing mass demonstration** opens the same depiction and
+The left drawing on initial open is BTS. In the **Molecular inspector** below
+it, type `Atom atom:0` in **Search targets**, choose **Atom atom:0, C**, and
+press **Select target**. The inspector shows 12.011 dalton and the drawing
+highlights the carbon. The initial BTS has all 17 reference masses and the
+original three annotations. After **Save workspace** and **Open workspace**,
+look for the **Reading anchor** label, an arrow and an outlined region.
+**Missing mass demonstration** opens the same depiction and
 source with all 17 rows declared missing and no quantity record. The
 inspector explains the deliberately absent values. After Save/Open, the
 downloaded Molecular SVG shows all 17 dashed marks and a single dashed
 swatch labeled “No values available for the depicted atoms”. SVG metadata
 preserves the original layer declaration, including the declared scale.
-The native 1IEP file includes occurrence 3 and its three roles. The ionic
-1BRS file opens both charged roles, the exact distance and the four peptide
-continuations.
+Open `cases/1iep-directed.workspace.json` with **Open workspace**. In the
+**Interaction inspector**, search `occurrence 3` for the three role rows.
+Clear the search to select **Hydrogen bond · 3** under **Observations** and
+read its distances and angles. The ionic 1BRS file opens both charged roles,
+the exact distance and the four peptide continuations. The continuations are
+short strokes with a transverse cap, one at the backbone N and one at the
+backbone C of each fragment. The ionic SVG lists them under **Open covalent
+link**, with deposited source bonds 621, 633, 2947 and 2963.
 **1BRS · source summaries** opens the historical result with its own
 2 visible, 2 retained and 16 original query counts. The inspector retains
 those three counts after Save/Open.
@@ -2678,6 +2688,26 @@ Both case files and the site samples match the original archive byte for
 byte. The independent reviewer records the two view outcomes separately
 on the connected display. [Original packet and receipt](evidence/workspace_visual_review_20261130.json) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
+##### Maintainer walkthrough on Nauta
+
+Diego opened the verified 94-member packet in the local Wayland session
+on Nauta. Both connected outputs were at 1920 × 1080, 60 Hz and scale 1.
+He selected BTS atom 0 and read 12.011 dalton. Reopen preserved the source,
+three annotations and figure mass legend. In the missing-mass sample he
+recognized the dashed mark and the explanation, and recovered the explicit
+missing-values legend in the SVG after reopening.
+
+In 1IEP he followed all three roles of occurrence 3, read the units after
+Save/Open, and found the schematic-length note in the SVG. In the ionic
+1BRS case he followed both roles and read the distance. He distinguished
+the four continuation marks after an explanation of their shape and
+location. The historical 1BRS window kept the 2 visible, 2 retained and
+16 original counts after reopening. The instructions above incorporate
+the guidance needed to locate the BTS carbon and the 1BRS marks. The two
+findings are maintainer evidence for P4.5 and I5.5. Independent acceptance
+remains open for both views.
+[Nauta human review record](evidence/nauta_maintainer_visual_review_20261201.json)
 
 ### Captured replacement frames for classified 1IEP
 

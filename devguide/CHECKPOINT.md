@@ -12,6 +12,15 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+Diego completed the maintainer walkthrough for both views on Nauta's
+connected Wayland desktop. The BTS carbon and its mass are readable, and
+the source, annotations and mass legend survive reopening. The missing-mass
+variant retains its mark, reason and exported legend. The 1IEP and 1BRS
+journeys receive the exact roles, measures, four continuations and historical
+counts. The guide now identifies the BTS picker and continuation marks.
+Independent acceptance remains open for P4.5 and I5.5.
+[Nauta walkthrough](TESTS_AND_VALIDATION.md#maintainer-walkthrough-on-nauta)
+
 In standalone Qt with Network recording off, a minimal WebGL 2 canvas
 adds 9.44–9.48 MiB of application anonymous RSS after twelve cycles. The
 empty viewer with the same 616 × 480 drawing buffer and context attributes

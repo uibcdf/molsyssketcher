@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Maintainer walkthrough on a connected display. The individual visual findings were reported through the live review session.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/46",
+  "reviewer": {
+    "name": "Diego",
+    "role": "maintainer"
+  },
+  "setup": {
+    "workstation": "Nauta",
+    "desktopProtocol": "Wayland",
+    "localSession": true,
+    "connectedOutputs": [
+      {
+        "connector": "DP-5",
+        "width": 1920,
+        "height": 1080,
+        "refreshHz": 60,
+        "scale": 1,
+        "primary": false
+      },
+      {
+        "connector": "DP-6",
+        "width": 1920,
+        "height": 1080,
+        "refreshHz": 60,
+        "scale": 1,
+        "primary": true
+      }
+    ],
+    "installedChrome": "158.0.8127.36",
+    "siteNode": "24.11.1",
+    "reviewArchiveSha256": "0c139ba5c26b09fd4eef3841cd7db9253c48683f99fddde4956a4d9ae552cb37",
+    "verifiedArchiveMembers": 94
+  },
+  "P4.5": {
+    "kind": "molecular-view",
+    "findings": {
+      "btsCarbonHighlightedWithMass12Point011Dalton": true,
+      "btsAnnotationsSourceAndFigureMassLegendSurvivedSaveOpen": true,
+      "missingMassMarkerAndExplanationReadable": true,
+      "missingMassSvgLegendSurvivedSaveOpen": true
+    },
+    "observedDifficulty": "The reviewer needed guidance to identify the initial BTS drawing and locate atom:0. The guide now gives the exact inspector search, row and selection control.",
+    "independentAcceptance": "pending"
+  },
+  "I5.5": {
+    "kind": "interaction-view",
+    "findings": {
+      "directed1iepOccurrence3RolesReadable": true,
+      "directed1iepUnitsReadAndRetainedAfterReopening": true,
+      "directed1iepSchematicFigureNoteReadable": true,
+      "ionic1brsRolesReadable": true,
+      "ionic1brsDistanceReadable": true,
+      "historical1brsCountsSurvivedSaveOpen": true,
+      "ionic1brsFourContinuationMarksDistinguished": true
+    },
+    "independentAcceptance": "pending",
+    "observedDifficulty": "The markings for the four peptide continuations needed an explanation. The guide now describes the transverse caps, their positions on the two backbones, and the four corresponding records in the SVG legend. The reviewer distinguished all four marks after receiving that guidance."
+  }
+}
