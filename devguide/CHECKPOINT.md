@@ -12,6 +12,15 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+With DevTools Network recording disabled, two installed Qt 1BRS launches
+retain 63.20 and 71.12 MiB of additional unit anonymous memory after twelve
+linked preview cycles. The same Card and exact source return with the viewer
+closed retain 5.99 and 6.13 MiB. Most preview growth is in the renderer and
+Qt application. The larger increase occurs in different halves of the two
+launches and persists through ten seconds of idle time. P5.2 retains the
+supported Card/Deck lifecycle, accepted budgets and physical-display work.
+[Repeated Deck returns](TESTS_AND_VALIDATION.md#residual-anonymous-memory-across-repeated-deck-returns)
+
 The Qt lifetime selectors now disable DevTools Network recording by
 default. In the original installed 1BRS journey, the source-sized
 15,659,008-byte map appears only while Network records the requests.

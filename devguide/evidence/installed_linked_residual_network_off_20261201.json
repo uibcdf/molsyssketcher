@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Installed Qt 1BRS Card and source-only memory growth after disabling DevTools Network recording.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceRevision": "fec4fb5f12b197705cb936da74c12d26dce3bf5f",
+  "previousNetworkControlSha256": "a94b79e16a72482571b17a2ce71ae294cd247e245322feb594370a8780a0e1de",
+  "artifacts": {
+    "python": "3.14.10",
+    "pyside": "6.11.2",
+    "qt": "6.11.2",
+    "installedSources": {
+      "sabueso/explorer/_linked_sketcher.py": "e17e17542bd7978e10ddacbf7246fd2e6fdefef1844856059218b72d683183b3",
+      "sabueso/explorer/_service.py": "96d1a72842728d138f270b3bffeedc652e1928022ded9ae79dbff459c1aaa7af",
+      "sabueso/explorer/_qt.py": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+      "sabueso/explorer/_assets/app.js": "797e4359831dd9ef332a6835bdad1e9c989408a0a4c8a06a0ae8335618955f06"
+    },
+    "manifest": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+    "manifestMembers": 67,
+    "wheel": "4cdc8743b46875a3cdee90f49c7137275f46f68cb3372d6b3e7e28e7b8c445c8",
+    "deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "btsHandoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5"
+  },
+  "instrumentation": {
+    "receive_linked_sketcher.mjs": "f97161eacad54dbd5efbc01f3c94dd83a065b4a9f4a6045accfd0a4735e83cf6",
+    "receive_source_only.mjs": "a03a3d6f9773955c687c98522d94015a966d9dda5c4149f80afc00718162ece5"
+  },
+  "settings": {
+    "networkRecording": false,
+    "warmups": 2,
+    "measuredCycles": 12,
+    "idleWindowSeconds": 10,
+    "sourceOnlyWaitPerCycleMs": 3200,
+    "unit": {
+      "allowedCpus": "2,3",
+      "cpuQuotaPercent": 200,
+      "memoryHighMiB": 2048,
+      "memoryMaxMiB": 3072,
+      "swapMaxMiB": 0,
+      "pidsMax": 128,
+      "runtimeMaxSeconds": 160,
+      "concurrency": 1
+    }
+  },
+  "order": [
+    "preview-a",
+    "source-a",
+    "source-b",
+    "preview-b"
+  ],
+  "runs": {
+    "preview-a": {
+      "mode": "preview",
+      "wallSeconds": 96.419,
+      "lifetimeReceiptSha256": "0c7fc888892dea051e95faaeb7e75dd8cf6f475eb4847cebc08a4acb1181bb15",
+      "pssReceiptSha256": "00ec9a3ba758801241d9ee87be50e7674bd63a37cb3d0ecaf8a70ba95620da38",
+      "hostReceiptSha256": "eace462bf97d016d99a3f35f74db09491254bce731965a3d6f69f8f1253d8900",
+      "nativeCaptureSha256": "3c5952df54cf022a4cfa5ac5b1b9517571e08745c7da9e5c9562f4484da53f5f",
+      "samples": [
+        {
+          "phase": "afterWarmups",
+          "unitAnonymousBytes": 636731392,
+          "unitMemoryBytes": 680980480,
+          "peakUnitBytes": 974671872,
+          "peakTasks": 72,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3412876,
+          "roleAnonymousPssBytes": {
+            "receiver": 29081600,
+            "xvfb": 12390400,
+            "qtApplication": 430198784,
+            "readingService": 71118848,
+            "zygote": 15585280,
+            "renderer": 78344192
+          }
+        },
+        {
+          "phase": "afterSix",
+          "unitAnonymousBytes": 642121728,
+          "unitMemoryBytes": 685379584,
+          "peakUnitBytes": 974671872,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3356764,
+          "roleAnonymousPssBytes": {
+            "receiver": 30851072,
+            "xvfb": 12390400,
+            "qtApplication": 426229760,
+            "readingService": 71208960,
+            "zygote": 15585280,
+            "renderer": 85843968
+          }
+        },
+        {
+          "phase": "afterTwelve",
+          "unitAnonymousBytes": 711311360,
+          "unitMemoryBytes": 754950144,
+          "peakUnitBytes": 974671872,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3431892,
+          "roleAnonymousPssBytes": {
+            "receiver": 31035392,
+            "xvfb": 12390400,
+            "qtApplication": 460390400,
+            "readingService": 71249920,
+            "zygote": 15585280,
+            "renderer": 120659968
+          }
+        },
+        {
+          "phase": "afterTenSecondsIdle",
+          "unitAnonymousBytes": 711282688,
+          "unitMemoryBytes": 743211008,
+          "peakUnitBytes": 974671872,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3431892,
+          "roleAnonymousPssBytes": {
+            "receiver": 31039488,
+            "xvfb": 12390400,
+            "qtApplication": 460390400,
+            "readingService": 71249920,
+            "zygote": 15585280,
+            "renderer": 120627200
+          }
+        }
+      ],
+      "deltas": {
+        "firstSix": {
+          "unitAnonymousBytes": 5390336,
+          "roleAnonymousPssBytes": {
+            "qtApplication": -3969024,
+            "readingService": 90112,
+            "receiver": 1769472,
+            "renderer": 7499776,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": -56112
+        },
+        "lastSix": {
+          "unitAnonymousBytes": 69189632,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 34160640,
+            "readingService": 40960,
+            "receiver": 184320,
+            "renderer": 34816000,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 75128
+        },
+        "allTwelve": {
+          "unitAnonymousBytes": 74579968,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 30191616,
+            "readingService": 131072,
+            "receiver": 1953792,
+            "renderer": 42315776,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 19016
+        },
+        "idleWindow": {
+          "unitAnonymousBytes": -28672,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 0,
+            "readingService": 0,
+            "receiver": 4096,
+            "renderer": -32768,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 0
+        }
+      },
+      "sourceReturnMedianMs": 852.6273185000009
+    },
+    "source-a": {
+      "mode": "source-only",
+      "wallSeconds": 81.42099999999999,
+      "lifetimeReceiptSha256": "216ca516c1b89469a24e8a7d28162d6558b2bbd513247c343cb6fc10200b39b4",
+      "pssReceiptSha256": "685e4eb7b579b566f1bb26f2f69cc85e33757d166791ba7b8cdb2f4cb3909b84",
+      "hostReceiptSha256": "4ff9ebdc448266c91bee5314899e5c8cd758ef435bf029443b8fb5e2b63642f9",
+      "nativeCaptureSha256": "c727d8087ec09149fa1e027948df39db6c00565ee604e07826eca8fdd42fe10f",
+      "samples": [
+        {
+          "phase": "afterWarmups",
+          "unitAnonymousBytes": 349790208,
+          "unitMemoryBytes": 388132864,
+          "peakUnitBytes": 403902464,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3118992,
+          "roleAnonymousPssBytes": {
+            "receiver": 27193344,
+            "xvfb": 12394496,
+            "qtApplication": 196468736,
+            "readingService": 71237632,
+            "zygote": 15577088,
+            "renderer": 26857472
+          }
+        },
+        {
+          "phase": "afterSix",
+          "unitAnonymousBytes": 354750464,
+          "unitMemoryBytes": 393691136,
+          "peakUnitBytes": 434937856,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3236824,
+          "roleAnonymousPssBytes": {
+            "receiver": 29417472,
+            "xvfb": 12394496,
+            "qtApplication": 196513792,
+            "readingService": 71249920,
+            "zygote": 15577088,
+            "renderer": 29589504
+          }
+        },
+        {
+          "phase": "afterTwelve",
+          "unitAnonymousBytes": 356220928,
+          "unitMemoryBytes": 394067968,
+          "peakUnitBytes": 434937856,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3282540,
+          "roleAnonymousPssBytes": {
+            "receiver": 30441472,
+            "xvfb": 12394496,
+            "qtApplication": 196534272,
+            "readingService": 71258112,
+            "zygote": 15577088,
+            "renderer": 30015488
+          }
+        },
+        {
+          "phase": "afterTenSecondsIdle",
+          "unitAnonymousBytes": 356220928,
+          "unitMemoryBytes": 384274432,
+          "peakUnitBytes": 434937856,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3282540,
+          "roleAnonymousPssBytes": {
+            "receiver": 30441472,
+            "xvfb": 12394496,
+            "qtApplication": 196534272,
+            "readingService": 71258112,
+            "zygote": 15577088,
+            "renderer": 30007296
+          }
+        }
+      ],
+      "deltas": {
+        "firstSix": {
+          "unitAnonymousBytes": 4960256,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 45056,
+            "readingService": 12288,
+            "receiver": 2224128,
+            "renderer": 2732032,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 117832
+        },
+        "lastSix": {
+          "unitAnonymousBytes": 1470464,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 20480,
+            "readingService": 8192,
+            "receiver": 1024000,
+            "renderer": 425984,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 45716
+        },
+        "allTwelve": {
+          "unitAnonymousBytes": 6430720,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 65536,
+            "readingService": 20480,
+            "receiver": 3248128,
+            "renderer": 3158016,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 163548
+        },
+        "idleWindow": {
+          "unitAnonymousBytes": 0,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 0,
+            "readingService": 0,
+            "receiver": 0,
+            "renderer": -8192,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 0
+        }
+      },
+      "sourceReturnMedianMs": 390.0295255000001
+    },
+    "source-b": {
+      "mode": "source-only",
+      "wallSeconds": 81.85900000000001,
+      "lifetimeReceiptSha256": "711e9058bf2dccda1896734909498ea99459e674c098cdf68721e2649e357e7a",
+      "pssReceiptSha256": "638cb8b47cb361e45d16438cb057aaf69d2bc2fb9c32b7d3fc9a8422e47737e9",
+      "hostReceiptSha256": "4ff9ebdc448266c91bee5314899e5c8cd758ef435bf029443b8fb5e2b63642f9",
+      "nativeCaptureSha256": "c727d8087ec09149fa1e027948df39db6c00565ee604e07826eca8fdd42fe10f",
+      "samples": [
+        {
+          "phase": "afterWarmups",
+          "unitAnonymousBytes": 347734016,
+          "unitMemoryBytes": 384872448,
+          "peakUnitBytes": 399933440,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3119140,
+          "roleAnonymousPssBytes": {
+            "receiver": 28549120,
+            "xvfb": 12390400,
+            "qtApplication": 192856064,
+            "readingService": 71245824,
+            "zygote": 15575040,
+            "renderer": 27101184
+          }
+        },
+        {
+          "phase": "afterSix",
+          "unitAnonymousBytes": 351068160,
+          "unitMemoryBytes": 388186112,
+          "peakUnitBytes": 429740032,
+          "peakTasks": 63,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3233716,
+          "roleAnonymousPssBytes": {
+            "receiver": 29200384,
+            "xvfb": 12390400,
+            "qtApplication": 192880640,
+            "readingService": 71258112,
+            "zygote": 15575040,
+            "renderer": 29759488
+          }
+        },
+        {
+          "phase": "afterTwelve",
+          "unitAnonymousBytes": 354017280,
+          "unitMemoryBytes": 391127040,
+          "peakUnitBytes": 431755264,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3279336,
+          "roleAnonymousPssBytes": {
+            "receiver": 31158272,
+            "xvfb": 12390400,
+            "qtApplication": 192905216,
+            "readingService": 71282688,
+            "zygote": 15575040,
+            "renderer": 30705664
+          }
+        },
+        {
+          "phase": "afterTenSecondsIdle",
+          "unitAnonymousBytes": 354017280,
+          "unitMemoryBytes": 381857792,
+          "peakUnitBytes": 431755264,
+          "peakTasks": 64,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3279336,
+          "roleAnonymousPssBytes": {
+            "receiver": 31162368,
+            "xvfb": 12390400,
+            "qtApplication": 192905216,
+            "readingService": 71282688,
+            "zygote": 15575040,
+            "renderer": 30726144
+          }
+        }
+      ],
+      "deltas": {
+        "firstSix": {
+          "unitAnonymousBytes": 3334144,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 24576,
+            "readingService": 12288,
+            "receiver": 651264,
+            "renderer": 2658304,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 114576
+        },
+        "lastSix": {
+          "unitAnonymousBytes": 2949120,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 24576,
+            "readingService": 24576,
+            "receiver": 1957888,
+            "renderer": 946176,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 45620
+        },
+        "allTwelve": {
+          "unitAnonymousBytes": 6283264,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 49152,
+            "readingService": 36864,
+            "receiver": 2609152,
+            "renderer": 3604480,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 160196
+        },
+        "idleWindow": {
+          "unitAnonymousBytes": 0,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 0,
+            "readingService": 0,
+            "receiver": 4096,
+            "renderer": 20480,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 0
+        }
+      },
+      "sourceReturnMedianMs": 386.7397224999986
+    },
+    "preview-b": {
+      "mode": "preview",
+      "wallSeconds": 99.35499999999999,
+      "lifetimeReceiptSha256": "d7f6fe36bdc5071eb395a2b751488b332a858aa338e07929ebcd698d95da30d1",
+      "pssReceiptSha256": "bd402358a0795623b8b577983992a39ea34be97caebf2eedd2c2a2667e2434c7",
+      "hostReceiptSha256": "eace462bf97d016d99a3f35f74db09491254bce731965a3d6f69f8f1253d8900",
+      "nativeCaptureSha256": "2d024a36e6c6bd4300c842eec429b50545d9690af4bd47c341012a618fba811e",
+      "samples": [
+        {
+          "phase": "afterWarmups",
+          "unitAnonymousBytes": 622538752,
+          "unitMemoryBytes": 664100864,
+          "peakUnitBytes": 983527424,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3412864,
+          "roleAnonymousPssBytes": {
+            "receiver": 28962816,
+            "xvfb": 12390400,
+            "qtApplication": 422641664,
+            "readingService": 71323648,
+            "zygote": 15595520,
+            "renderer": 71612416
+          }
+        },
+        {
+          "phase": "afterSix",
+          "unitAnonymousBytes": 689631232,
+          "unitMemoryBytes": 731230208,
+          "peakUnitBytes": 983527424,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3360208,
+          "roleAnonymousPssBytes": {
+            "receiver": 30724096,
+            "xvfb": 12390400,
+            "qtApplication": 447250432,
+            "readingService": 71409664,
+            "zygote": 15595520,
+            "renderer": 112240640
+          }
+        },
+        {
+          "phase": "afterTwelve",
+          "unitAnonymousBytes": 688812032,
+          "unitMemoryBytes": 729665536,
+          "peakUnitBytes": 983527424,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3433144,
+          "roleAnonymousPssBytes": {
+            "receiver": 30892032,
+            "xvfb": 12390400,
+            "qtApplication": 436609024,
+            "readingService": 71475200,
+            "zygote": 15595520,
+            "renderer": 121849856
+          }
+        },
+        {
+          "phase": "afterTenSecondsIdle",
+          "unitAnonymousBytes": 688648192,
+          "unitMemoryBytes": 718462976,
+          "peakUnitBytes": 983527424,
+          "peakTasks": 73,
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererJsHeapUsedBytes": 3433144,
+          "roleAnonymousPssBytes": {
+            "receiver": 30900224,
+            "xvfb": 12390400,
+            "qtApplication": 436609024,
+            "readingService": 71475200,
+            "zygote": 15595520,
+            "renderer": 121677824
+          }
+        }
+      ],
+      "deltas": {
+        "firstSix": {
+          "unitAnonymousBytes": 67092480,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 24608768,
+            "readingService": 86016,
+            "receiver": 1761280,
+            "renderer": 40628224,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": -52656
+        },
+        "lastSix": {
+          "unitAnonymousBytes": -819200,
+          "roleAnonymousPssBytes": {
+            "qtApplication": -10641408,
+            "readingService": 65536,
+            "receiver": 167936,
+            "renderer": 9609216,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 72936
+        },
+        "allTwelve": {
+          "unitAnonymousBytes": 66273280,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 13967360,
+            "readingService": 151552,
+            "receiver": 1929216,
+            "renderer": 50237440,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 20280
+        },
+        "idleWindow": {
+          "unitAnonymousBytes": -163840,
+          "roleAnonymousPssBytes": {
+            "qtApplication": 0,
+            "readingService": 0,
+            "receiver": 8192,
+            "renderer": -172032,
+            "xvfb": 0,
+            "zygote": 0
+          },
+          "rendererJsHeapUsedBytes": 0
+        }
+      },
+      "sourceReturnMedianMs": 869.981276999999
+    }
+  }
+}

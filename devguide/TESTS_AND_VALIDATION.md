@@ -1749,6 +1749,47 @@ instrumented configuration. The supported installed lifecycle, residual
 memory and physical-display budgets remain open.
 [Executed Network comparison](evidence/qt_devtools_network_buffers_20261201.json)
 
+#### Residual anonymous memory across repeated Deck returns
+
+Use the original installed 1BRS Card and admitted viewer with the corrected
+Qt receiver. Keep Network recording disabled and take post-collection samples
+after two warmups, six measured cycles and twelve measured cycles. After the
+last Deck return, leave the preview closed for ten seconds and sample again.
+
+The source-only control follows the same Card and retained reference and
+returns to the Deck. It leaves the viewer closed and waits 3.2 seconds per
+cycle before visiting the source. Two launches per condition run in preview,
+source, source, preview order. The process readback distinguishes the Qt
+application, its Python reading service and the Qt WebEngine renderer by
+their task-owned process arguments. It reads anonymous proportional set
+size from Linux `smaps_rollup`. Whole-unit anonymous memory is a separate
+cgroup measurement.
+[Linux proc memory accounting](https://docs.kernel.org/filesystems/proc.html)
+
+All four launches preserve the exact source return and the original Deck DOM
+counters. In the preview condition, each cycle also verifies native Close and
+retirement of the linked viewer after selecting the mapped atom. Each launch
+finishes with a native capture and zero memory-high, out-of-memory or task-limit
+events. The following changes use the post-warmup sample as the baseline for
+the first six and all twelve cycles. The last six use the six-cycle sample.
+
+| Launch | First six, MiB | Last six, MiB | All twelve, MiB | Ten seconds idle, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Linked preview A | +5.14 | +65.98 | +71.12 | −0.03 |
+| Source only A | +4.73 | +1.40 | +6.13 | 0.00 |
+| Source only B | +3.18 | +2.81 | +5.99 | 0.00 |
+| Linked preview B | +63.98 | −0.78 | +63.20 | −0.16 |
+
+After twelve cycles with the preview, the Qt application gains 13.32–28.79 MiB
+of anonymous proportional set size and the renderer gains 40.36–47.91 MiB.
+The reading service gains 0.12–0.14 MiB, and the renderer's used JavaScript
+heap increases by 0.02 MiB in both launches. The source-only launches gain
+0.05–0.06 MiB in the Qt application and 3.01–3.44 MiB in the renderer.
+The large increase occurs in different halves of the two preview runs and
+persists through the sampled idle interval. Longer-run behavior, supported
+Card/Deck receiving and accepted resource budgets remain open under P5.2.
+[Executed residual memory comparison](evidence/installed_linked_residual_network_off_20261201.json)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies
