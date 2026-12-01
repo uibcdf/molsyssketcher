@@ -21,6 +21,14 @@ throws and retains the five native announcements on the working path. Conda
 staging verifies its own output and allows retry after a refused prefix.
 [Executed controls](evidence/remote_acceptance_controls_20261130.json)
 
+A headless Chromium diagnostic crosses scene replacement and scene reuse
+with both compositor modes in 128 exact BTS and 1BRS clicks. The click
+handlers take at most 1.10 ms. The dense 1BRS default compositor retains
+roughly 670 ms median PNG delivery in both scene lifetimes. The separate
+capture timestamp and one task-limited repeat are recorded in the receipt.
+P0.6 and I5.4 retain their budget and physical-display receiving work.
+[Scene and compositor comparison](TESTS_AND_VALIDATION.md#scene-lifetime-and-compositor-timing-for-the-same-pointer-input)
+
 The preceding dense-interface baseline is
 [`6cba09b`](https://git.uibcdf.org/MolI/molsyssketcher/commit/6cba09b2967720dde10f0f691e19f24dcf9539e3).
 Both Chromium and Sabueso Qt received the two eight-observation 1BRS windows

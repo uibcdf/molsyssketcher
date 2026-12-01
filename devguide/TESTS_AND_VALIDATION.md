@@ -2796,6 +2796,56 @@ headless Chromium measurements. Physical display and budget approval
 remain open.
 [Compositing receipts](evidence/chromium_compositing_20261130.json)
 
+#### Scene lifetime and compositor timing for the same pointer input
+
+Use the staged BTS atom and native eight-observation 1BRS column from
+the previous controls. For each target, run the receiver with
+`--operations pointer-select --samples 8 --timing-breakdown --pointer-event-trace`.
+Cross the default and `--software-compositing` configurations with and
+without `--retain-pointer-scene`. Use a fresh output directory and a dedicated
+bounded service for each launch. Reverse the launch order for the repeat.
+
+Both scene lifetimes use the same trusted target, manifest and viewport
+within each example. The receiver requires the selected semantic object,
+a changed SVG crop and a change in the pointer neighborhood on every click.
+The document event duration, application DOM commitment, compositor commit
+finish, capture timestamp and PNG delivery are separate clocks or milestones.
+Record differences between milestones from the same click.
+
+Chromium 158.0.8127.36 on Ixtlilton received 128 selections in 16 headless
+launches. Each cell below contains 16 measured clicks. The table gives
+median PNG delivery and the maximum captured-frame timestamp interval.
+The nearest-rank p95 is the maximum for these cells.
+
+| Target and accepted scene | PNG receipt median, default / software | Capture timestamp p95, default / software |
+| --- | ---: | ---: |
+| BTS, replaced between clicks | 121.38 / 36.35 ms | 19.92 / 30.29 ms |
+| BTS, retained | 179.42 / 34.40 ms | 20.41 / 29.67 ms |
+| Dense 1BRS, replaced between clicks | 667.43 / 38.41 ms | 71.13 / 26.60 ms |
+| Dense 1BRS, retained | 678.75 / 37.85 ms | 66.10 / 27.61 ms |
+
+Click processing was at most 1.10 ms in this run. Median input to the
+application DOM milestone was 1.25–1.50 ms across the eight cells. The
+51.30 ms DOM observation in the replaced 1BRS default-compositor cell
+includes 50.50 ms before click processing began. The same cell's median
+interval from the DOM milestone to PNG delivery was 641.03 ms.
+The historical BTS capture-timestamp excursion was absent in this repeat.
+Its PNG delivery still varied with the compositor. For dense 1BRS,
+retaining the scene left a large delivery interval with the default
+compositor in both launches.
+
+The dedicated unit recorded 21 task-limit events in the second retained
+1BRS default-compositor launch. PNG receipt medians were 688.93 ms in the
+first launch with zero rejections and 669.86 ms in the affected repeat.
+All other launches recorded zero task rejections and all units exited
+successfully. The replaced BTS software-compositor condition produced two
+selected-crop hashes in its second launch. Every click still selected
+`atom:0` and changed the pointer neighborhood. This bounded run measures
+the headless rendering and capture path. Physical-display receiving and
+numerical budget acceptance are separate steps.
+[Executed receipt](evidence/chromium_scene_compositing_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Connector picking on retained interaction diagrams
 
 The picker transforms each vertex once per query and skips projections

@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "sourceRevision": "8a602281b132f7a91aadd5cdb7235344b8c75df6",
+  "scope": "Headless Chromium diagnostic crossing accepted scene reuse with compositor mode for the same trusted pointer targets.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "workstation": "Ixtlilton",
+  "warmupsPerLaunch": 1,
+  "launchesPerCondition": 2,
+  "measuredPerLaunch": 8,
+  "limits": {
+    "cpuMax": "200000 100000",
+    "allowedCpus": "2,3",
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "memorySwapMaxMiB": 0,
+    "pidsMax": 128,
+    "runtimeMaxSecondsPerLaunch": 45,
+    "nativeThreadCaps": {
+      "OMP": 1,
+      "OpenBLAS": 1,
+      "MKL": 1,
+      "llvmpipe": 1
+    }
+  },
+  "conditions": [
+    {
+      "target": "bts",
+      "scene": "rebuild",
+      "compositor": "default",
+      "launches": [
+        "bts-rebuild-default",
+        "bts-rebuild-default-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.8,
+          "p95": 1,
+          "min": 0.5,
+          "max": 1
+        },
+        "clickProcessing": {
+          "median": 0.7,
+          "p95": 0.9,
+          "min": 0.4,
+          "max": 0.9
+        },
+        "inputToDomCommit": {
+          "median": 1.5,
+          "p95": 1.7,
+          "min": 0.8999,
+          "max": 1.7
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.061,
+          "p95": 3.37,
+          "min": 1.916,
+          "max": 3.37
+        },
+        "inputToFrameTimestamp": {
+          "median": 14.6941,
+          "p95": 19.9243,
+          "min": 4.939,
+          "max": 19.9243
+        },
+        "inputToPngReceipt": {
+          "median": 121.3817,
+          "p95": 183.1418,
+          "min": 88.7148,
+          "max": 183.1418
+        },
+        "inputToPngDecode": {
+          "median": 148.769,
+          "p95": 198.2458,
+          "min": 98.1948,
+          "max": 198.2458
+        },
+        "inputToEventTimingEnd": {
+          "median": 110.8095,
+          "p95": 172.828,
+          "min": 78.414,
+          "max": 172.828
+        },
+        "domCommitToPngReceipt": {
+          "median": 119.7817,
+          "p95": 181.6418,
+          "min": 87.0148,
+          "max": 181.6418
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 10.4202,
+          "p95": 11.7784,
+          "min": 7.0289,
+          "max": 11.7784
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "bts",
+      "scene": "rebuild",
+      "compositor": "software",
+      "launches": [
+        "bts-rebuild-software",
+        "bts-rebuild-software-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.7,
+          "p95": 0.9,
+          "min": 0.4,
+          "max": 0.9
+        },
+        "clickProcessing": {
+          "median": 0.65,
+          "p95": 0.9,
+          "min": 0.5,
+          "max": 0.9
+        },
+        "inputToDomCommit": {
+          "median": 1.3,
+          "p95": 1.7,
+          "min": 0.8999,
+          "max": 1.7
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 5.532,
+          "p95": 14.876,
+          "min": 2.638,
+          "max": 14.876
+        },
+        "inputToFrameTimestamp": {
+          "median": 21.0191,
+          "p95": 30.293,
+          "min": 10.0171,
+          "max": 30.293
+        },
+        "inputToPngReceipt": {
+          "median": 36.3468,
+          "p95": 41.8604,
+          "min": 29.0564,
+          "max": 41.8604
+        },
+        "inputToPngDecode": {
+          "median": 49.035,
+          "p95": 53.8047,
+          "min": 36.4482,
+          "max": 53.8047
+        },
+        "inputToEventTimingEnd": {
+          "median": 27.172,
+          "p95": 32.311,
+          "min": 21.027,
+          "max": 32.311
+        },
+        "domCommitToPngReceipt": {
+          "median": 34.9753,
+          "p95": 40.4605,
+          "min": 28.1565,
+          "max": 40.4605
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 9.2625,
+          "p95": 11.8714,
+          "min": 7.4884,
+          "max": 11.8714
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": false
+    },
+    {
+      "target": "bts",
+      "scene": "retain",
+      "compositor": "default",
+      "launches": [
+        "bts-retain-default",
+        "bts-retain-default-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.75,
+          "p95": 0.9,
+          "min": 0.6,
+          "max": 0.9
+        },
+        "clickProcessing": {
+          "median": 0.8,
+          "p95": 1.1,
+          "min": 0.6,
+          "max": 1.1
+        },
+        "inputToDomCommit": {
+          "median": 1.4499,
+          "p95": 1.8,
+          "min": 1.1001,
+          "max": 1.8
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.024,
+          "p95": 3.475,
+          "min": 2.47,
+          "max": 3.475
+        },
+        "inputToFrameTimestamp": {
+          "median": 9.3521,
+          "p95": 20.4092,
+          "min": 4.6631,
+          "max": 20.4092
+        },
+        "inputToPngReceipt": {
+          "median": 179.4207,
+          "p95": 188.6196,
+          "min": 98.3994,
+          "max": 188.6196
+        },
+        "inputToPngDecode": {
+          "median": 190.55,
+          "p95": 203.9004,
+          "min": 112.0029,
+          "max": 203.9004
+        },
+        "inputToEventTimingEnd": {
+          "median": 169.1185,
+          "p95": 174.125,
+          "min": 88.125,
+          "max": 174.125
+        },
+        "domCommitToPngReceipt": {
+          "median": 177.8955,
+          "p95": 186.8196,
+          "min": 97.1994,
+          "max": 186.8196
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 10.6008,
+          "p95": 15.4806,
+          "min": 6.7391,
+          "max": 15.4806
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "bts",
+      "scene": "retain",
+      "compositor": "software",
+      "launches": [
+        "bts-retain-software",
+        "bts-retain-software-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.7,
+          "p95": 0.9,
+          "min": 0.6,
+          "max": 0.9
+        },
+        "clickProcessing": {
+          "median": 0.7,
+          "p95": 1,
+          "min": 0.5,
+          "max": 1
+        },
+        "inputToDomCommit": {
+          "median": 1.35,
+          "p95": 1.8,
+          "min": 1,
+          "max": 1.8
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.0225,
+          "p95": 14.326,
+          "min": 2.233,
+          "max": 14.326
+        },
+        "inputToFrameTimestamp": {
+          "median": 16.4472,
+          "p95": 29.6672,
+          "min": 9.2412,
+          "max": 29.6672
+        },
+        "inputToPngReceipt": {
+          "median": 34.401,
+          "p95": 46.8286,
+          "min": 32.199,
+          "max": 46.8286
+        },
+        "inputToPngDecode": {
+          "median": 46.7213,
+          "p95": 59.592,
+          "min": 40.5886,
+          "max": 59.592
+        },
+        "inputToEventTimingEnd": {
+          "median": 25.071,
+          "p95": 37.208,
+          "min": 22.791,
+          "max": 37.208
+        },
+        "domCommitToPngReceipt": {
+          "median": 33.0485,
+          "p95": 45.1284,
+          "min": 30.499,
+          "max": 45.1284
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 9.3379,
+          "p95": 9.6206,
+          "min": 8.9154,
+          "max": 9.6206
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "1brs",
+      "scene": "rebuild",
+      "compositor": "default",
+      "launches": [
+        "1brs-rebuild-default",
+        "1brs-rebuild-default-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.7,
+          "p95": 50.5,
+          "min": 0.5,
+          "max": 50.5
+        },
+        "clickProcessing": {
+          "median": 0.8,
+          "p95": 1,
+          "min": 0.6,
+          "max": 1
+        },
+        "inputToDomCommit": {
+          "median": 1.35,
+          "p95": 51.3,
+          "min": 1,
+          "max": 51.3
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.468,
+          "p95": 53.219,
+          "min": 2.918,
+          "max": 53.219
+        },
+        "inputToFrameTimestamp": {
+          "median": 15.4004,
+          "p95": 71.1311,
+          "min": 6.4519,
+          "max": 71.1311
+        },
+        "inputToPngReceipt": {
+          "median": 667.4298,
+          "p95": 773.1497,
+          "min": 475.7725,
+          "max": 773.1497
+        },
+        "inputToPngDecode": {
+          "median": 681.5797,
+          "p95": 803.0151,
+          "min": 491.7695,
+          "max": 803.0151
+        },
+        "inputToEventTimingEnd": {
+          "median": 655.9565,
+          "p95": 761.302,
+          "min": 465.598,
+          "max": 761.302
+        },
+        "domCommitToPngReceipt": {
+          "median": 641.0298,
+          "p95": 771.6497,
+          "min": 474.4725,
+          "max": 771.6497
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 10.744,
+          "p95": 13.2282,
+          "min": 8.4639,
+          "max": 13.2282
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "1brs",
+      "scene": "rebuild",
+      "compositor": "software",
+      "launches": [
+        "1brs-rebuild-software",
+        "1brs-rebuild-software-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.65,
+          "p95": 0.8,
+          "min": 0.5,
+          "max": 0.8
+        },
+        "clickProcessing": {
+          "median": 0.8,
+          "p95": 1,
+          "min": 0.6,
+          "max": 1
+        },
+        "inputToDomCommit": {
+          "median": 1.3999,
+          "p95": 1.6001,
+          "min": 1.0999,
+          "max": 1.6001
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 4.0205,
+          "p95": 11.285,
+          "min": 3.149,
+          "max": 11.285
+        },
+        "inputToFrameTimestamp": {
+          "median": 19.45,
+          "p95": 26.5969,
+          "min": 10.2061,
+          "max": 26.5969
+        },
+        "inputToPngReceipt": {
+          "median": 38.4097,
+          "p95": 44.9553,
+          "min": 36.04,
+          "max": 44.9553
+        },
+        "inputToPngDecode": {
+          "median": 50.9062,
+          "p95": 58.9758,
+          "min": 48.1663,
+          "max": 58.9758
+        },
+        "inputToEventTimingEnd": {
+          "median": 28.278,
+          "p95": 35.065,
+          "min": 26.401,
+          "max": 35.065
+        },
+        "domCommitToPngReceipt": {
+          "median": 37.162,
+          "p95": 43.7553,
+          "min": 34.74,
+          "max": 43.7553
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 10.1147,
+          "p95": 10.4643,
+          "min": 9.4929,
+          "max": 10.4643
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "1brs",
+      "scene": "retain",
+      "compositor": "default",
+      "launches": [
+        "1brs-retain-default",
+        "1brs-retain-default-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.7,
+          "p95": 0.8,
+          "min": 0.4,
+          "max": 0.8
+        },
+        "clickProcessing": {
+          "median": 0.8,
+          "p95": 0.9,
+          "min": 0.5,
+          "max": 0.9
+        },
+        "inputToDomCommit": {
+          "median": 1.4,
+          "p95": 1.6001,
+          "min": 0.8999,
+          "max": 1.6001
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.461,
+          "p95": 3.811,
+          "min": 2.158,
+          "max": 3.811
+        },
+        "inputToFrameTimestamp": {
+          "median": 13.1478,
+          "p95": 66.1011,
+          "min": 4.4128,
+          "max": 66.1011
+        },
+        "inputToPngReceipt": {
+          "median": 678.752,
+          "p95": 717.2634,
+          "min": 583.5972,
+          "max": 717.2634
+        },
+        "inputToPngDecode": {
+          "median": 691.3912,
+          "p95": 761.1001,
+          "min": 598.7258,
+          "max": 761.1001
+        },
+        "inputToEventTimingEnd": {
+          "median": 666.474,
+          "p95": 705.891,
+          "min": 576.477,
+          "max": 705.891
+        },
+        "domCommitToPngReceipt": {
+          "median": 677.402,
+          "p95": 715.8633,
+          "min": 582.2974,
+          "max": 715.8633
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 11.3414,
+          "p95": 12.4633,
+          "min": 7.1202,
+          "max": 12.4633
+        }
+      },
+      "taskLimitEvents": 21,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    },
+    {
+      "target": "1brs",
+      "scene": "retain",
+      "compositor": "software",
+      "launches": [
+        "1brs-retain-software",
+        "1brs-retain-software-b"
+      ],
+      "sampleCount": 16,
+      "statisticsMs": {
+        "inputDelay": {
+          "median": 0.6,
+          "p95": 0.8,
+          "min": 0.3,
+          "max": 0.8
+        },
+        "clickProcessing": {
+          "median": 0.7,
+          "p95": 1,
+          "min": 0.4,
+          "max": 1
+        },
+        "inputToDomCommit": {
+          "median": 1.2501,
+          "p95": 1.5999,
+          "min": 0.8,
+          "max": 1.5999
+        },
+        "inputToBrowserCommitFinish": {
+          "median": 3.552,
+          "p95": 12.028,
+          "min": 1.962,
+          "max": 12.028
+        },
+        "inputToFrameTimestamp": {
+          "median": 18.3864,
+          "p95": 27.6072,
+          "min": 7.3669,
+          "max": 27.6072
+        },
+        "inputToPngReceipt": {
+          "median": 37.8533,
+          "p95": 46.196,
+          "min": 21.8682,
+          "max": 46.196
+        },
+        "inputToPngDecode": {
+          "median": 49.6668,
+          "p95": 54.855,
+          "min": 34.8208,
+          "max": 54.855
+        },
+        "inputToEventTimingEnd": {
+          "median": 27.668,
+          "p95": 35.947,
+          "min": 16.093,
+          "max": 35.947
+        },
+        "domCommitToPngReceipt": {
+          "median": 36.5143,
+          "p95": 44.5961,
+          "min": 21.0682,
+          "max": 44.5961
+        },
+        "eventTimingEndToPngReceipt": {
+          "median": 10.0553,
+          "p95": 10.8915,
+          "min": 5.7752,
+          "max": 10.8915
+        }
+      },
+      "taskLimitEvents": 0,
+      "selectedCropHashesAgreeAcrossLaunches": true
+    }
+  ],
+  "sourceFixtureSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+  "stagedInputsSha256": {
+    "bts": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+    "1brs": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae"
+  },
+  "measurementFieldOrder": [
+    "inputDelay",
+    "clickProcessing",
+    "inputToDomCommit",
+    "inputToBrowserCommitFinish",
+    "inputToFrameTimestamp",
+    "inputToPngReceipt",
+    "inputToPngDecode",
+    "inputToEventTimingEnd"
+  ],
+  "unitEvents": {
+    "successfulExits": 16,
+    "memoryHighEvents": 0,
+    "taskLimitEvents": {
+      "1brs-retain-default-b": 21
+    }
+  },
+  "sessions": [
+    {
+      "name": "bts-rebuild-default",
+      "pass": 1,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "2d57a98ff91c59043e170891ddf8368c03f5b6ac83215bdea5b3a7feff39e16f",
+      "receiverReceiptSha256": "560fcb73fcfbec37643c45727d6168d385cfbdc42ef32a8bfd1757fb61a3db19",
+      "traceSha256": "8636921cd74801348522703ba9c63b2e375f75af71fccd5388b184c534f92e08",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 299618304
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.9, 0.9, 1.7, 3.335, 8.4409, 167.5264, 182.8767, 155.748],
+        [0.9, 0.8, 1.7, 3.37, 19.769, 122.3325, 134.0708, 111.944],
+        [0.9, 0.9, 1.7, 3.295, 6.103, 88.7148, 98.1948, 78.898],
+        [0.7, 0.7, 1.3999, 2.9, 13.0708, 99.491, 181.3, 89.217],
+        [0.9, 0.7, 1.5, 3.167, 18.168, 120.4309, 130.8245, 109.675],
+        [0.7, 0.7, 1.3999, 3.059, 9.5991, 97.5378, 109.8867, 86.813],
+        [0.5, 0.4, 0.8999, 1.916, 16.8962, 112.7944, 123.4949, 101.98],
+        [0.9, 0.6, 1.5, 3.063, 12.2271, 100.4326, 112.8171, 89.494]
+      ]
+    },
+    {
+      "name": "1brs-retain-software",
+      "pass": 1,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "5186b701b008aeb8d345689b5f9e74d9aa38402179a693b5289e306e7456e9c9",
+      "receiverReceiptSha256": "adc5fd92dfeb73e62051cd83211f144a95f35ed1fd12000e21220d9e7384b206",
+      "traceSha256": "4ee31c80b6c521577a4a7bb8fa681e881aa868bcf80143ea2ac18e5026924376",
+      "resources": {
+        "pidsPeak": 123,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 241115136
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "0e1350317bdaaeafebb02ecc04851edbb5817c145d82dfbef8f10c667a4c5cd1"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 1, 1.5999, 11.589, 26.595, 46.196, 54.855, 35.947],
+        [0.6, 0.9, 1.5, 3.523, 13.9229, 38.1616, 49.4871, 27.686],
+        [0.6, 0.7, 1.2, 5.965, 21.2168, 37.9036, 49.0583, 28.24],
+        [0.7, 0.7, 1.3999, 3.335, 17.4436, 34.467, 44.3633, 24.521],
+        [0.6, 0.7, 1.2, 7.113, 22.0388, 40.8835, 51.6333, 30.781],
+        [0.8, 0.6, 1.3999, 3.256, 7.3669, 37.9255, 51.5049, 27.65],
+        [0.6, 0.8, 1.3, 6.16, 21.3269, 39.615, 51.6738, 29.607],
+        [0.8, 0.8, 1.5999, 3.581, 7.5549, 38.2278, 51.9919, 27.789]
+      ]
+    },
+    {
+      "name": "bts-retain-software",
+      "pass": 1,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "27bbe819195145a22764e16b1462e984437d17ce8c8aa723253c5988d5673478",
+      "receiverReceiptSha256": "a0b83d0d1cce4697f479aad36cdf25dc314bd0845a1520ec8990484d727a3a29",
+      "traceSha256": "418f5847e0f08e000951b03d859baace9346e63c09a20dff6a0b6cdaf4bdb16e",
+      "resources": {
+        "pidsPeak": 124,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 239312896
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "3729cba0afa0cd8a369269cd4bf686c67571350a0af9c260c7108a1e4d433e1c"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.8, 1, 1.7002, 14.326, 29.6672, 46.8286, 59.592, 37.208],
+        [0.8, 1, 1.7002, 3.308, 12.6609, 35.3042, 48.9167, 26.032],
+        [0.6, 0.9, 1.4001, 3.003, 9.655, 32.3467, 45.1875, 23.017],
+        [0.8, 0.8, 1.5, 3.118, 13.3489, 35.1135, 49.8274, 25.844],
+        [0.7, 0.7, 1.2998, 2.89, 17.6089, 34.4971, 47.3115, 24.931],
+        [0.7, 0.7, 1.3, 4.809, 20.2029, 37.021, 51.146, 27.433],
+        [0.6, 0.7, 1.2, 2.755, 12.4971, 34.3767, 48.2515, 25.325],
+        [0.7, 0.6, 1.3, 2.736, 9.3909, 33.4243, 43.5425, 24.461]
+      ]
+    },
+    {
+      "name": "1brs-rebuild-default",
+      "pass": 1,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "07ad247f1f471b7b49820ba138c1422b7d54d58fec8d6441c5f6d755a6920b5f",
+      "receiverReceiptSha256": "4868423f92db25e57e96940983e09642904539aad5e9566cb19f60c73e691d9f",
+      "traceSha256": "0ffa72aec756cb11c355d6f47f10f65fcf5936c1b5ac59c34dffffd7ccfe9f56",
+      "resources": {
+        "pidsPeak": 126,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 316878848
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "2cd3f373aa0a7b53ebfd1e1e1cf9f11f7ca9be4381b7652d63a7693faa55a1be"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.5, 0.8, 1.2998, 3.18, 14.3547, 587.1875, 600.1714, 577.873],
+        [0.7, 1, 1.5, 3.555, 6.4519, 667.573, 681.5183, 655.646],
+        [50.5, 0.8, 51.3, 53.219, 61.783, 667.2866, 681.6411, 656.267],
+        [0.5, 0.8, 1.2, 3.351, 16.9167, 674.0173, 685.2798, 662.305],
+        [0.7, 0.8, 1.5, 3.412, 21.5527, 676.3721, 690.3992, 666.233],
+        [0.7, 0.8, 1.4001, 3.475, 10.2148, 590.0378, 600.6538, 578.598],
+        [0.5, 0.7, 1.1001, 3.163, 8.7109, 747.0762, 803.0151, 733.848],
+        [0.6, 0.7, 1.3, 3.548, 21.3318, 686.3015, 700.9587, 675.747]
+      ]
+    },
+    {
+      "name": "bts-rebuild-software",
+      "pass": 1,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "5a413fa012cb6a6169500fa8d99a613d1ff99b4d9901f0ecc2c258b3f440bd34",
+      "receiverReceiptSha256": "ec1e9e28f85f912b375e5a225e9cd2f81c6968b22369f56c91a694d1592ab115",
+      "traceSha256": "ea4ff5ee3862aa25a2531201bb2faf3ad449f600ec63a0c9040a945b81392622",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 246972416
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "dfb50c9fc350fc5df49c3861c94aaa53af07c5ca7fb8565afe5e7c26d70f30b4"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 0.8, 1.5, 2.996, 18.6489, 34.2681, 43.2051, 25.502],
+        [0.9, 0.9, 1.7, 7.511, 22.9749, 37.4927, 50.2371, 28.149],
+        [0.9, 0.9, 1.7, 3.33, 15.4678, 35.7773, 46.3325, 26.102],
+        [0.7, 0.8, 1.5, 3.113, 16.6628, 34.8545, 49.8713, 25.22],
+        [0.7, 0.6, 1.2998, 2.638, 17.823, 37.2937, 50.3022, 27.731],
+        [0.4, 0.5, 0.8999, 6.698, 22.616, 29.0564, 36.4482, 21.568],
+        [0.7, 0.6, 1.3, 9.825, 25.345, 38.1387, 48.7585, 28.704],
+        [0.7, 0.5, 1.2, 9.964, 25.439, 41.5505, 53.8047, 32.311]
+      ]
+    },
+    {
+      "name": "1brs-retain-default",
+      "pass": 1,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "e16cd1920ae96869866caa37be7bce5b8fd1eff6c3434267afcb66890909fd95",
+      "receiverReceiptSha256": "dcdfeeda290c006c76b154f843790658f4bb2a7068820b3a7e76658c8c9b5f86",
+      "traceSha256": "ddaab2526eb255ae3bca55cf2a28f042c8913ca706a9033e97c07a7435bcf896",
+      "resources": {
+        "pidsPeak": 126,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 305750016
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "2cd3f373aa0a7b53ebfd1e1e1cf9f11f7ca9be4381b7652d63a7693faa55a1be"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 0.9, 1.5, 3.58, 9.635, 676.8687, 691.5947, 664.776],
+        [0.8, 0.8, 1.6001, 3.811, 7.0891, 693.9009, 708.8386, 682.03],
+        [0.4, 0.5, 0.8999, 2.158, 4.4128, 592.2295, 607.3147, 580.348],
+        [0.7, 0.8, 1.5, 3.591, 16.7068, 690.2583, 704.1702, 678.948],
+        [0.7, 0.7, 1.2998, 3.477, 20.6309, 611.1367, 672.5801, 599.655],
+        [0.8, 0.7, 1.5, 3.527, 13.5588, 687.6028, 761.1001, 676.212],
+        [0.6, 0.8, 1.3, 3.254, 9.7429, 705.5225, 718.3823, 695.718],
+        [0.7, 0.8, 1.3999, 3.52, 20.198, 691.9314, 706.491, 680.415]
+      ]
+    },
+    {
+      "name": "bts-retain-default",
+      "pass": 1,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "3388f294b9242d820af02cfd20fec0a02ee97ed5be16556ad92b63b102d12ea2",
+      "receiverReceiptSha256": "5d359a9c31e00f927385754f1bfe43f7be05028badd98d9c82a9196ac22457d9",
+      "traceSha256": "a6a07adc84ff04da250fc34e9cd42edafcfa517acbf9e87e70e707836efd6d72",
+      "resources": {
+        "pidsPeak": 123,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 293949440
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.9, 0.9, 1.7002, 3.419, 5.0952, 185.0798, 198.446, 174.125],
+        [0.8, 0.9, 1.5999, 3.344, 4.6631, 178.9011, 187.7102, 172.162],
+        [0.9, 1, 1.8, 3.475, 5.1389, 188.6196, 203.9004, 173.139],
+        [0.9, 0.8, 1.5999, 3.287, 13.481, 182.6873, 193.2915, 171.867],
+        [0.7, 0.7, 1.3, 2.944, 18.2532, 179.9402, 193.2527, 169.009],
+        [0.8, 0.7, 1.3999, 2.983, 8.8931, 114.1873, 127.9319, 103.128],
+        [0.7, 0.6, 1.2, 2.878, 10.0352, 98.7632, 112.0679, 88.215],
+        [0.6, 0.6, 1.2, 2.711, 9.811, 98.3994, 112.0029, 88.125]
+      ]
+    },
+    {
+      "name": "1brs-rebuild-software",
+      "pass": 1,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "46f4bc01e108553a8dd1b2a6b76f21298119ee9e3350ee9fb6d9f42c53080c34",
+      "receiverReceiptSha256": "19c9755715948e07bd2afde1d4bbf69cf2109570c5deb96417ddbe06db9bf03f",
+      "traceSha256": "e5b8abe1f81915e0e9af6dcce23e43752d7049e960ff5199b57bf0fdf9e62223",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 257761280
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "0e1350317bdaaeafebb02ecc04851edbb5817c145d82dfbef8f10c667a4c5cd1"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 0.9, 1.5999, 4.298, 19.281, 38.8926, 50.3977, 28.503],
+        [0.7, 1, 1.6001, 3.743, 10.2061, 39.2515, 51.5671, 29.136],
+        [0.7, 0.8, 1.4001, 3.27, 15.5332, 38.4407, 53.9065, 28.144],
+        [0.7, 0.8, 1.5, 4.773, 19.959, 39.9016, 52.4851, 29.536],
+        [0.8, 0.8, 1.5, 4.562, 19.6189, 37.5933, 51.4795, 27.129],
+        [0.6, 0.7, 1.2002, 3.331, 16.645, 36.1455, 48.7534, 26.454],
+        [0.7, 0.8, 1.4001, 3.525, 15.6711, 38.5962, 51.1729, 28.43],
+        [0.7, 0.8, 1.3999, 3.57, 16.197, 37.7729, 49.5095, 28.28]
+      ]
+    },
+    {
+      "name": "1brs-rebuild-software-b",
+      "pass": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "b8ab7b34d041fde210f4d0f2b2ccdec2acc0853809db0c6b8a42de6088a36385",
+      "receiverReceiptSha256": "f3366ae0a3860b4c84da4ea4881950c6d159abd0134862c395248a13438d7c45",
+      "traceSha256": "30800e060b2b3eb7d06423735b3adc47571bc089f2e50ca1d6456274e1d2c128",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 258990080
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "0e1350317bdaaeafebb02ecc04851edbb5817c145d82dfbef8f10c667a4c5cd1"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.5, 1, 1.3999, 3.53, 22.781, 38.1648, 48.1663, 28.154],
+        [0.6, 0.8, 1.3999, 3.282, 12.0071, 37.7104, 48.6855, 27.541],
+        [0.6, 0.8, 1.3, 3.149, 18.1331, 36.04, 49.8181, 26.401],
+        [0.5, 0.6, 1.0999, 8.048, 23.459, 41.7922, 54.0371, 31.752],
+        [0.7, 0.6, 1.2, 4.522, 19.918, 38.3787, 48.7693, 28.276],
+        [0.5, 0.7, 1.2, 5.314, 20.5439, 39.5269, 51.8635, 29.413],
+        [0.5, 0.6, 1.1001, 4.546, 19.8711, 38.2454, 50.6396, 28.1],
+        [0.6, 0.6, 1.2, 11.285, 26.5969, 44.9553, 58.9758, 35.065]
+      ]
+    },
+    {
+      "name": "bts-retain-default-b",
+      "pass": 2,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "974185abaf15ff594400ec20cec90cc1a26e553b17e91c31d8ace4cd65ef60a2",
+      "receiverReceiptSha256": "2e09c65c49d7980350cb509c0f7cc2984777292366a286cd51f93ea65904bb0c",
+      "traceSha256": "2717885490dba7acbe5a661b7d5de2a88ec18d458454eabbf6827b6074c26c75",
+      "resources": {
+        "pidsPeak": 124,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 296919040
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.8, 1.1, 1.8, 3.401, 7.895, 182.2141, 195.999, 171.736],
+        [0.7, 0.9, 1.5, 3.236, 17.6328, 179.9897, 191.2583, 169.228],
+        [0.8, 0.9, 1.6001, 3.065, 18.3091, 178.1384, 189.8418, 167.537],
+        [0.9, 0.8, 1.5999, 3.257, 6.3831, 124.29, 139.6455, 113.715],
+        [0.6, 0.8, 1.3, 2.913, 4.6909, 174.0208, 188.9302, 163.542],
+        [0.6, 0.6, 1.1001, 2.47, 5.0671, 183.1423, 197.4551, 172.389],
+        [0.7, 0.6, 1.3, 2.723, 20.4092, 183.1511, 197.9924, 172.551],
+        [0.6, 0.8, 1.2998, 2.835, 13.4849, 174.2051, 186.1008, 164.452]
+      ]
+    },
+    {
+      "name": "1brs-retain-default-b",
+      "pass": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "ade6db98022b0f25d455b454cc2f23ea34553b130f0dcfa6ef11243dbdb154cc",
+      "receiverReceiptSha256": "66b6589c8493f9839a29e11d75e2b056ace0fadd77a2f9537a7b00d66a874b73",
+      "traceSha256": "8e98fbe9628e4d54d76fbf82ff50014a00656a55840623406f731b2ebd4f60b0",
+      "resources": {
+        "pidsPeak": 128,
+        "taskLimitEvents": 21,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 302268416
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "2cd3f373aa0a7b53ebfd1e1e1cf9f11f7ca9be4381b7652d63a7693faa55a1be"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.5, 0.9, 1.2998, 3.302, 11.9358, 583.5972, 598.7258, 576.477],
+        [0.7, 0.9, 1.5, 3.445, 15.0691, 588.7444, 603.1775, 578.286],
+        [0.6, 0.7, 1.3, 3.198, 15.7009, 592.3079, 602.5432, 581.514],
+        [0.7, 0.9, 1.5, 3.544, 66.1011, 666.1665, 679.8394, 656.364],
+        [0.7, 0.6, 1.2, 3.212, 9.1648, 673.5479, 685.9907, 662.299],
+        [0.7, 0.5, 1.2, 3.004, 5.689, 680.6353, 691.1877, 668.172],
+        [0.8, 0.7, 1.4001, 3.359, 14.5769, 717.2634, 730.0691, 705.891],
+        [0.7, 0.8, 1.5, 3.697, 12.7368, 684.2654, 699.6013, 673.552]
+      ]
+    },
+    {
+      "name": "bts-rebuild-software-b",
+      "pass": 2,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "7c154fed2369d325caf2bdd31d1dee1637b6a955c0da102c448575fae40a05ed",
+      "receiverReceiptSha256": "85513f60264cddeff78ba180ca2269701427d4ec524fb83407b0d16f1f58cb58",
+      "traceSha256": "3311739647999e5cb34d64038397acac971e29f103217237cdb08d3df84a4627",
+      "resources": {
+        "pidsPeak": 124,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 239067136
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "3729cba0afa0cd8a369269cd4bf686c67571350a0af9c260c7108a1e4d433e1c"
+          ],
+          "samples": 1
+        },
+        {
+          "hashes": [
+            "dfb50c9fc350fc5df49c3861c94aaa53af07c5ca7fb8565afe5e7c26d70f30b4"
+          ],
+          "samples": 7
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 0.8, 1.3999, 14.876, 30.293, 41.8604, 52.439, 29.989],
+        [0.8, 0.9, 1.6001, 3.68, 19.186, 30.5024, 43.8782, 21.027],
+        [0.7, 0.7, 1.3, 5.611, 21.1812, 36.9163, 49.2876, 28.076],
+        [0.8, 0.6, 1.3999, 8.057, 23.575, 38.2307, 50.6987, 29.302],
+        [0.6, 0.6, 1.2, 10.171, 25.5691, 40.5908, 53.0881, 31.719],
+        [0.7, 0.5, 1.2, 4.926, 20.4629, 35.5342, 48.7825, 26.613],
+        [0.7, 0.5, 1.2, 5.453, 20.8569, 32.5581, 46.9907, 23.338],
+        [0.6, 0.7, 1.3, 2.657, 10.0171, 32.5305, 42.5269, 23.245]
+      ]
+    },
+    {
+      "name": "1brs-rebuild-default-b",
+      "pass": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "rebuild",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "ce4bf707fc9898dcd7731eb4d7503f03e4b48fad7102fb2b3334e27ab43227a7",
+      "receiverReceiptSha256": "708deface41d3fba7be7b35b14328d17dc2a1eaf516e5633bc42a9527004c2a9",
+      "traceSha256": "53293ef50d6dc0e61d3a93a37e9771cba81eb6886b0ecd6ec17ad6ff5fb0e4c5",
+      "resources": {
+        "pidsPeak": 126,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 315822080
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "2cd3f373aa0a7b53ebfd1e1e1cf9f11f7ca9be4381b7652d63a7693faa55a1be"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.7, 0.9, 1.5, 3.675, 71.1311, 773.1497, 785.9546, 761.302],
+        [1.6, 0.9, 2.5, 7.589, 22.323, 554.9302, 569.8298, 544.3],
+        [0.6, 0.8, 1.3, 3.486, 9.835, 475.7725, 491.7695, 465.598],
+        [0.5, 0.9, 1.4001, 3.461, 16.0791, 599.731, 669.6516, 588.964],
+        [0.7, 0.7, 1.3, 3.171, 8.7231, 489.1519, 500.062, 480.688],
+        [0.5, 0.6, 1, 3.094, 16.4631, 592.4141, 605.7781, 581.693],
+        [0.7, 0.6, 1.2, 2.918, 10.0981, 674.0457, 684.532, 665.211],
+        [0.8, 0.8, 1.5999, 3.758, 14.7217, 693.1631, 704.9072, 681.43]
+      ]
+    },
+    {
+      "name": "bts-retain-software-b",
+      "pass": 2,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "retain",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "2b5b79952a96d210821f0f5479ff386b30fbb9f60fa2e8df35c321941e2921f3",
+      "receiverReceiptSha256": "13fc2a9ac0864e6cb915b90d89499afe9dc58c6fb7bc637136d9619d4db328b0",
+      "traceSha256": "999ea868ee5fe4b67f60defecdffaa4573c38f6e218779b2033c89a3bb9079db",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 244711424
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "3729cba0afa0cd8a369269cd4bf686c67571350a0af9c260c7108a1e4d433e1c"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.8, 1, 1.7, 2.971, 18.2051, 32.199, 40.5886, 22.791],
+        [0.9, 0.9, 1.8, 4.874, 20.2651, 34.4253, 46.1311, 24.914],
+        [0.8, 0.7, 1.4001, 3.042, 16.7593, 35.592, 50.3826, 25.99],
+        [0.7, 0.7, 1.4001, 2.917, 13.7532, 34.3203, 48.9185, 25.211],
+        [0.7, 0.6, 1.3, 4.838, 20.3123, 35.4282, 45.3499, 26.101],
+        [0.7, 0.6, 1.2, 2.632, 9.2412, 32.6543, 43.3708, 23.186],
+        [0.6, 0.5, 1, 2.233, 16.135, 32.2312, 43.2678, 22.885],
+        [0.6, 0.5, 1, 8.963, 24.4619, 32.2124, 44.9194, 23.297]
+      ]
+    },
+    {
+      "name": "1brs-retain-software-b",
+      "pass": 2,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "scene": "retain",
+      "scenario": "interaction",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "software",
+        "gpuCompositing": "disabled_software",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "e130adca8ce1d2e42d8d412225de3834a4d45db293fbaf27a6a3e3109ebc9535",
+      "timingFileSha256": "5e6c381116d1c62a70b4ef3418a9084e250be1f43278476c70d80f57f06ec3ac",
+      "receiverReceiptSha256": "228b4e325c9cca9e8adfdd84a2b92c91601101880539d6fc10a9bd400c3587d6",
+      "traceSha256": "9e958d73188be0310585548286b44d883f479730c58e1cc27d98c298820b9d70",
+      "resources": {
+        "pidsPeak": 124,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 241471488
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "0e1350317bdaaeafebb02ecc04851edbb5817c145d82dfbef8f10c667a4c5cd1"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.4, 0.8, 1.2002, 2.874, 13.113, 35.3677, 48.3718, 25.58],
+        [0.5, 0.8, 1.3, 4.91, 20.0071, 37.803, 49.8464, 27.853],
+        [0.5, 0.7, 1.1001, 2.893, 13.4353, 35.4053, 49.0706, 25.666],
+        [0.7, 0.7, 1.3999, 4.137, 19.3291, 37.6057, 50.6606, 27.354],
+        [0.6, 0.5, 1.1001, 3.027, 12.6572, 28.6265, 34.8208, 17.735],
+        [0.6, 0.6, 1.1001, 3.01, 19.9512, 29.0374, 42.5391, 18.716],
+        [0.3, 0.5, 0.8, 1.962, 9.2791, 21.8682, 35.9966, 16.093],
+        [0.5, 0.4, 0.9001, 12.028, 27.6072, 39.6384, 52.7043, 30.615]
+      ]
+    },
+    {
+      "name": "bts-rebuild-default-b",
+      "pass": 2,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "scene": "rebuild",
+      "scenario": "molecular",
+      "browser": "158.0.8127.36",
+      "compositing": {
+        "requested": "default",
+        "gpuCompositing": "enabled",
+        "rasterization": "enabled",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+      },
+      "viewport": {
+        "width": 1240,
+        "height": 850
+      },
+      "manifestSha256": "f674de30327cc9cd09b732011e6a71b6752732c5fd2a502f3bd62370589945eb",
+      "timingFileSha256": "98960223d8ad834a033b539081569e0f363561382092afb4a3cf4cfbb1a6df94",
+      "receiverReceiptSha256": "b81c298dc5a2d8541a8f9c850337f6c7fa3ae2b57719f4bbac35a510994e798c",
+      "traceSha256": "24800f7d22061374c7d39f4a9dc2cfda06634e1068667cbf866c0a7b2fe388cb",
+      "resources": {
+        "pidsPeak": 125,
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "memoryPeakBytes": 299954176
+      },
+      "changedCropCounts": [
+        {
+          "hashes": [
+            "7ed12756c5abd5ff83e7b254cf5f70fe9c5d24fab6566813297d6773e757efe8"
+          ],
+          "samples": 8
+        }
+      ],
+      "measurementsMs": [
+        [0.8, 0.7, 1.5, 3.015, 17.865, 176.5164, 187.6382, 168.135],
+        [0.8, 0.9, 1.6001, 3.112, 19.9243, 176.3809, 186.8943, 169.352],
+        [0.8, 0.7, 1.5, 2.925, 7.5312, 183.1418, 198.2458, 172.828],
+        [0.8, 0.8, 1.5999, 3.133, 18.4688, 179.282, 191.366, 168.707],
+        [1, 0.7, 1.7, 3.16, 4.939, 122.469, 133.2876, 112.017],
+        [0.8, 0.7, 1.5, 2.952, 15.8091, 180.8455, 194.7844, 170.458],
+        [0.7, 0.5, 1.2002, 2.798, 19.573, 89.0291, 163.4673, 78.414],
+        [0.7, 0.7, 1.3, 2.77, 13.5791, 97.2764, 109.3838, 87.321]
+      ]
+    }
+  ]
+}
