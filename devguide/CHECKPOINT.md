@@ -21,8 +21,9 @@ their own acceptance. [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acc
 The supervised scientific review has begun with 1BRS. Diego confirmed the
 carrier and deposited indices for OD1 in the guided workspace. Chromium and
 Qt retain the original signed measurements for all eight historical windows
-when the producer text is supplied. The restored 1IEP aromatic control also
-passes reopen and exact figure receiving in both hosts. The historical
+when the producer text is supplied. The gallery and printed SVG legends
+show each analysis's declared chemical state. The restored 1IEP aromatic
+control also passes reopen and exact figure receiving in both hosts. The historical
 reading and the distinct I5.1 scientific acceptance remain active.
 [Scientific review receiving](TESTS_AND_VALIDATION.md#scientific-review-receiving-under-maintainer-supervision)
 

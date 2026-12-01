@@ -2831,6 +2831,15 @@ across eight windows from each host. The receiving passed 59 checks in
 Chromium 158.0.8127.88 and 65 in Sabueso QtWebEngine 6.11.2 at `7be8e899`.
 The older archive remains usable for the standalone visual walkthrough.
 
+In the updated gallery, expand **Figure legend and source context** below
+the diagram. The declared chemical state appears there and in the printed
+SVG legend. The historical windows show
+`barnase-barstar-legacy-covalent-control@1`. The ionic case uses
+`owner-prepared-state-0`. The text uses the analysis parents' declarations.
+Chromium and Qt check the visible state in the gallery and in the complete
+figure for each of the eight windows. The updated runs pass 67 and 73 checks
+respectively, with the same independent PyUnitWizard readback.
+
 The 1IEP aromatic reference was recovered from the owner's archive and
 verified against both pinned SHA-256 values. The ligand gallery passed
 21 Chromium and 27 Qt checks, including exact reopen and complete figure

@@ -4,6 +4,7 @@ import type {
 } from "./interaction-scene.js";
 import { interactionTypeLabel } from "./interaction-scene.js";
 import {
+  describeInteractionChemicalStates,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
 } from "./interaction-page.js";
@@ -260,6 +261,7 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     legend: [
       `Showing ${visibleIndices.length} of ${scene.topology.observations.length} retained native observations; display filtering does not change source coverage.`,
       `Source: ${scene.topology.coverage}${scene.topology.partial ? "; partial page" : ""}; frame ${page.structureIndex}; method ${native.method}.`,
+      describeInteractionChemicalStates(page),
       "Each observation retains its complete ordered native participants; rows identify roles and constituent atom counts.",
       "Fragment summaries and participant groups are visual presentations; original atom bindings remain retained. Source summaries declare unavailable chemical detail and cannot be expanded without an actual prepared depiction.",
       "Connection lengths are nonphysical. Numeric columns use the native units. Sealed physical records are retained opaquely.",

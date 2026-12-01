@@ -26,6 +26,7 @@ import {
   getInteractionPageStatus,
   describeBakerHubbardCriteria,
   describeAromaticContactCriteria,
+  describeInteractionChemicalStates,
 } from "./interaction-page.js";
 import type { TextMeasurer } from "./scene.js";
 import {
@@ -691,6 +692,7 @@ export function renderInteractionFigure(
   const details = [
     `${display.visibleCount} shown of ${display.retainedCount} retained · ${pagination.total} in native query · frame ${structureIndex} · ${coverage}`,
     `Method: ${method}`,
+    describeInteractionChemicalStates(scene.document.page),
     "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
     ...describeInteractionPeptides(scene.document),
     ...physical,

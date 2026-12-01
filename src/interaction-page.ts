@@ -124,6 +124,16 @@ export function describeInteractionWindowCounts(
   return `${visibleCount} visible of ${page.occurrence_indices.length} retained observations · ${page.total_count} in the original query.`;
 }
 
+/** List the declared chemical states of the native analysis parents. */
+export function describeInteractionChemicalStates(
+  page: InteractionPage,
+): string {
+  const states = new Set(
+    page.document.parents.map(({ chemicalState }) => chemicalState),
+  );
+  return `Declared chemical ${states.size === 1 ? "state" : "states"} · ${[...states].join(" · ")}`;
+}
+
 /** Describe the admitted Baker–Hubbard criterion using its declared field units. */
 export function describeBakerHubbardCriteria(
   page: InteractionPage,

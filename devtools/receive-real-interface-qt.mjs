@@ -15,6 +15,7 @@ async function receive(
   await page.waitForFunction(
     () => window.interactionExample?.view?.state.accepted,
   );
+  await page.locator("details > summary").click();
   await page.evaluate((id) => {
     const node = document.querySelector("#case");
     node.value = id;
@@ -197,56 +198,75 @@ async function receive(
           interactionExample.view.state.accepted.scene.incidences.length === 3,
       ),
     );
-    const result = await page.evaluate(async () => {
-      const v = interactionExample.view,
-        saved = v.exportSnapshot(),
-        info = v.inspect();
-      if (
-        saved.schemaVersion !== 3 ||
-        (await v.replace(saved)).status !== "accepted"
-      )
-        throw Error("Real-interface snapshot reopen failed");
-      if (JSON.stringify(v.exportSnapshot()) !== JSON.stringify(saved))
-        throw Error("Native source/filter changed");
-      v.zoomBy(1.5);
-      v.panBy(20, -10);
-      const accepted = v.state.accepted,
-        selection = v.state.selection,
-        camera = JSON.stringify(v.state.viewport),
-        root = document.querySelector("#diagram > svg");
-      const bad = structuredClone(accepted.document);
-      bad.parents[0].summary.atomIds.pop();
-      if (
-        (await v.replace(bad)).status !== "failed" ||
-        v.state.accepted !== accepted ||
-        v.state.selection !== selection ||
-        JSON.stringify(v.state.viewport) !== camera ||
-        document.querySelector("#diagram > svg") !== root
-      )
-        throw Error("Failed replacement changed real source");
-      const svg = v.exportSvg(),
-        context = v.inspect(),
-        metadata = JSON.parse(
-          new DOMParser()
-            .parseFromString(svg, "image/svg+xml")
-            .querySelector("metadata").textContent,
-        );
-      if (JSON.stringify(metadata.inspection) !== JSON.stringify(context))
-        throw Error("Context/export differs");
-      return {
-        context,
-        svg,
-        figure: v.exportFigureSvg(),
-        snapshot: saved,
-        partial: info.partial,
-        originalDocument:
-          JSON.stringify(saved.document) ===
-          JSON.stringify(v.state.accepted.document),
-      };
-    });
+    const { legend, galleryLegend, ...result } = await page.evaluate(
+      async () => {
+        const v = interactionExample.view,
+          saved = v.exportSnapshot(),
+          info = v.inspect();
+        if (
+          saved.schemaVersion !== 3 ||
+          (await v.replace(saved)).status !== "accepted"
+        )
+          throw Error("Real-interface snapshot reopen failed");
+        if (JSON.stringify(v.exportSnapshot()) !== JSON.stringify(saved))
+          throw Error("Native source/filter changed");
+        v.zoomBy(1.5);
+        v.panBy(20, -10);
+        const accepted = v.state.accepted,
+          selection = v.state.selection,
+          camera = JSON.stringify(v.state.viewport),
+          root = document.querySelector("#diagram > svg");
+        const bad = structuredClone(accepted.document);
+        bad.parents[0].summary.atomIds.pop();
+        if (
+          (await v.replace(bad)).status !== "failed" ||
+          v.state.accepted !== accepted ||
+          v.state.selection !== selection ||
+          JSON.stringify(v.state.viewport) !== camera ||
+          document.querySelector("#diagram > svg") !== root
+        )
+          throw Error("Failed replacement changed real source");
+        const svg = v.exportSvg(),
+          figure = v.exportFigureSvg(),
+          context = v.inspect(),
+          metadata = JSON.parse(
+            new DOMParser()
+              .parseFromString(svg, "image/svg+xml")
+              .querySelector("metadata").textContent,
+          );
+        if (JSON.stringify(metadata.inspection) !== JSON.stringify(context))
+          throw Error("Context/export differs");
+        const legend = new DOMParser()
+          .parseFromString(figure, "image/svg+xml")
+          .querySelector('[data-layer="figure-legend"]');
+        return {
+          context,
+          svg,
+          figure,
+          legend: legend.textContent,
+          galleryLegend:
+            document.querySelector("details[open] #figure-legend")
+              ?.textContent ?? "",
+          snapshot: saved,
+          partial: info.partial,
+          originalDocument:
+            JSON.stringify(saved.document) ===
+            JSON.stringify(v.state.accepted.document),
+        };
+      },
+    );
     check(
       `${c.id}/schema3_refusal_export_and_source_lifetime`,
       result.originalDocument && result.partial,
+    );
+    const states = new Set(
+      c.input.page.document.parents.map(({ chemicalState }) => chemicalState),
+    );
+    check(
+      `${c.id}/visible_source_chemical_state`,
+      [...states].every(
+        (state) => legend.includes(state) && galleryLegend.includes(state),
+      ),
     );
     if (summaryLanes)
       check(

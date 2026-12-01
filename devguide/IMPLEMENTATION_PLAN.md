@@ -105,7 +105,8 @@ maintainer acceptance for their two connected-display journeys under D44.
 [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
 The supervised scientific review has received the ionic OD1 mapping on Nauta.
 Both hosts retain the sealed historical measurements and the native 1IEP
-aromatic result in the bounded replay. I5.1 and I5.2 remain partial pending
+aromatic result in the bounded replay. The gallery and SVG legend show the
+owner-declared chemical state. I5.1 and I5.2 remain partial pending
 their full scientific reading and acceptance.
 [Scientific review receiving](TESTS_AND_VALIDATION.md#scientific-review-receiving-under-maintainer-supervision)
 P1.2 can close separately once the actual Sabueso Card job and installed
