@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current as of 2026-11-28.** Development continues on Forgejo. The
+**Current as of 2026-12-01.** Development continues on Forgejo. The
 [checkpoint](CHECKPOINT.md#restart-from-here) records the next work and the
 indefinite postponement of the full Ixtlilton validation and packaging turn.
 
@@ -16,7 +16,7 @@ Interaction View. Staged delivery reflects dependencies and finite profiles.
 | M2-I — Native observation projection | I1 | Exact multi-participant visual document and coverage-aware native results | partial: native finite families, exact compound topology and supplied two-mode diagram bundles received; production/full scientific scope pending |
 | M3-M — Molecular exploration | P3 | Scientific layers and nonmutating interactive inspection | finite P3 scope received in both development hosts, including exact inspection, calibrated layers and annotations; broader accessibility remains in P5 |
 | M3-I — Interaction diagrams | I2 | Ligand-centered and interface-centered modes with usable constrained layout | partial: both finite SVG modes, native inspection, obstacle routes and panel pins received locally; dense/full scientific/host scope pending |
-| M4 — Linked baseline | I3.1, I3.4-I3.6, P4 | Reproducible minimum investigation and actual consumer/3D coordination | partial: both host workspaces and bounded Sabueso Card/Deck with live 2D/3D are received; independent reviewer result remains P4.5 |
+| M4 — Linked baseline | I3.1, I3.4-I3.6, P4 | Reproducible minimum investigation and actual consumer/3D coordination | done for the finite baseline. Both host workspaces, bounded Sabueso Card/Deck with live 2D/3D and the maintainer-approved visual journey are received. [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys) |
 | M5 — Joint exploration qualification | I5, P5; G-J | Both finite minimum profiles received with actual linked host/artifact evidence | partial: private installed profiles and scoped scientific and host checks received; broader reference, human, accessibility, performance and exact-candidate evidence remain open |
 | M5-D — Full exploration expansion | I3.2/I3.3, I4; G-R | Temporal/comparison breadth and actual quantitative/domain profiles | partial: native comparison and the six declared domain profiles are received; owner temporal aggregation and the prerequisite delivery gates remain open |
 | M6 — Production chemical editor | P6 | Chemical drafts, validation/history and explicit workflow handoff preserving diagram validity | todo |

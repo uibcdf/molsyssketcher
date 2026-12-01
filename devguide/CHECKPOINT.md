@@ -6,11 +6,17 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
-(73.9%)**, with 11 partial and 7 todo. Continue the remaining steps toward
+The [living plan](IMPLEMENTATION_PLAN.md) records **53 of 69 steps complete
+(76.8%)**, with 9 partial and 7 todo. Continue the remaining steps toward
 69/69 as their acceptance evidence becomes available. Both primary views
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
+
+Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
+visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
+the guided follow-up and the existing BindingMT and development-host evidence.
+Scientific review, accessibility, performance and candidate qualification keep
+their own acceptance. [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
@@ -28,7 +34,7 @@ file refusal and native Save/Open. The owner gallery also receives ordinary
 1BRS atom descriptions with the exact deposited mapping and the declared
 4G0C isotopes remain readable. Diego opened the refreshed archive on Nauta
 and confirmed the BTS heading and the matching highlights from the 1BRS
-boundary controls. P4.5 and I5.5 still require independent review.
+boundary controls.
 [Guided review workspace](TESTS_AND_VALIDATION.md#guided-review-workspace)
 
 Diego completed the maintainer walkthrough for both views on Nauta's
@@ -37,7 +43,6 @@ the source, annotations and mass legend survive reopening. The missing-mass
 variant retains its mark, reason and exported legend. The 1IEP and 1BRS
 journeys receive the exact roles, measures, four continuations and historical
 counts. The guide now identifies the BTS picker and continuation marks.
-Independent acceptance remains open for P4.5 and I5.5.
 [Nauta walkthrough](TESTS_AND_VALIDATION.md#maintainer-walkthrough-on-nauta)
 
 In standalone Qt with Network recording off, a minimal WebGL 2 canvas
@@ -440,7 +445,7 @@ dependencies offline.
 | Next work | What would move it forward |
 | --- | --- |
 | Review the declared chemical representations | The verified remote archive serves 59 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt receive both sites and all six saved diagrams from the extracted archive. Reviewers can record independent findings for P2.2, I5.1 and I5.2 on the same issue. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote archive](evidence/scientific_review_20261130.zip) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) |
-| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Physical-display review remains open for P4.5/I5.5. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
+| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
 | Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS cycles, 48 linked 1BRS cycles and exact saved-file reopen. The linked runs grow unit anonymous memory with stable DOM counters. Agree workload budgets and receive matched captures on a connected workstation. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
@@ -616,7 +621,7 @@ archive passes installed resource validation and both prepared consumers.
 Whole-product and public-candidate qualification continue under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 51 done, 11 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 53 done, 9 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -868,7 +873,7 @@ batches at 1440 × 900 pass on both engines, and mixing a 1600 × 1000
 display is refused. Both engines record the workstation and display
 endpoint in a private Xvfb rehearsal. The strict desktop comparison also
 refuses two workstations or two endpoints with identical screen geometry.
-Physical-display review and the performance budgets remain open.
+Connected-display timing and the performance budgets remain open.
 [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
 
 The connected-display review workspace is available as one verified archive.
@@ -878,8 +883,8 @@ of the missing mass mark, and portable workspaces retaining the directed
 exact role selections, complete figures and Save/Open. The historical 1BRS
 inspector preserves the 2/2/16 counts after Save/Open. The updated packet
 also receives a native SVG download with an explicit all-missing legend for
-the 17 BTS atoms and the exact layer declaration in metadata. Independent
-findings remain open under P4.5 and I5.5.
+the 17 BTS atoms and the exact layer declaration in metadata. Both visual
+steps later received maintainer acceptance under D44.
 [Workspace review packet](TESTS_AND_VALIDATION.md#workspace-prepared-for-the-connected-display-review)
 
 The pointer receiver records task-limit events alongside each workload.
@@ -1393,8 +1398,8 @@ checks real title, artwork, legend bounds and retained records on Chromium and
 Sabueso Qt. The classified 1IEP and deposited 1BRS files retain their native
 units, criteria and source axes under independent readback. The verified packet
 in [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) includes
-actual molecular and interaction figures plus reopenable files. P4.5 and I5.5
-are partial pending the independent human review.
+actual molecular and interaction figures plus reopenable files. At this
+checkpoint, P4.5 and I5.5 awaited human review.
 
 The captured-frame matrix now receives a separate classified 1IEP workload.
 It measures the 69-atom molecular replacement, a native Baker–Hubbard page

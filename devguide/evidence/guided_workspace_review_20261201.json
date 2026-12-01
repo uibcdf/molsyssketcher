@@ -146,5 +146,14 @@
     "visibleMoleculeIdentifier": "BTS",
     "ionicBoundarySelectionsHighlightTheirCorrespondingAtoms": true
   },
-  "independentPhysicalReview": "pending"
+  "independentPhysicalReview": "not-recorded",
+  "maintainerAcceptance": {
+    "date": "2026-12-01",
+    "decision": "D44",
+    "maintainer": "Diego",
+    "scope": "The bounded visual review of the Molecular and Interaction Views on Nauta under the maintainer's supervision and confirmation.",
+    "workstation": "Nauta",
+    "physicalWalkthrough": "nauta_maintainer_visual_review_20261201.json",
+    "acceptedSteps": ["P4.5", "I5.5"]
+  }
 }

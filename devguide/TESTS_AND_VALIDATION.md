@@ -2686,8 +2686,8 @@ All 17 BTS atoms have a mass value, so this case shows filled marks. In the
 Interaction inspector, the historical 1BRS window now reads 2 visible of 2
 retained observations and 16 in the original query. Filtering changes only
 the visible count. The validation includes 2/2/16 before and after a filter
-and 1/2/16 while the filter is active. The independent physical-display review
-remains open. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+and 1/2/16 while the filter is active. The later connected-display walkthrough
+is recorded below. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Workspace prepared for the connected-display review
 
@@ -2738,8 +2738,8 @@ The extracted archive passed 14 and 20 exact-case checks, respectively.
 Python independently read both native case figures from each host and
 verified the supplied quantities, BTS source and three annotations.
 Both case files and the site samples match the original archive byte for
-byte. The independent reviewer records the two view outcomes separately
-on the connected display. [Original packet and receipt](evidence/workspace_visual_review_20261130.json) ·
+byte. The review protocol records both view outcomes on the connected
+display. [Original packet and receipt](evidence/workspace_visual_review_20261130.json) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 ##### Maintainer walkthrough on Nauta
@@ -2758,8 +2758,7 @@ the four continuation marks after an explanation of their shape and
 location. The historical 1BRS window kept the 2 visible, 2 retained and
 16 original counts after reopening. The instructions above incorporate
 the guidance needed to locate the BTS carbon and the 1BRS marks. The two
-findings are maintainer evidence for P4.5 and I5.5. Independent acceptance
-remains open for both views.
+findings are maintainer evidence for P4.5 and I5.5.
 [Nauta human review record](evidence/nauta_maintainer_visual_review_20261201.json)
 
 ##### Guided review workspace
@@ -2790,14 +2789,27 @@ The owner gallery retains both mapped ionic roles and its keyboard boundary
 route with 25 Chromium and 31 Sabueso Qt checks. The role descriptions omit
 the placeholder isotope value on ordinary
 atoms and retain `element H, isotope 2` on the two 4G0C roles in both
-composition modes. These checks receive the updated review route for
-independent P4.5 and I5.5 review.
+composition modes. These checks receive the updated route for both visual
+journeys.
 
 Diego opened the refreshed archive on Nauta's connected desktop. He confirmed
 that the left pane identifies BTS and that the 1BRS boundary controls
 highlight their corresponding atoms in the drawing. The receipt records
 these two maintainer observations alongside the development-host checks.
 [Executed guided workspace receipt](evidence/guided_workspace_review_20261201.json)
+
+##### Maintainer acceptance of the visual journeys
+
+On 2026-12-01, Diego directed P4.5 and I5.5 to proceed under his supervision
+and confirmation. Decision D44 accepts his review of both journeys on Nauta's
+connected display, supported by the guided follow-up, BindingMT's earlier
+walkthrough and the two development hosts' native file and figure checks.
+The ledger marks P4.5 and I5.5 complete for their bounded visual scope.
+Scientific reviews P2.2, I5.1 and I5.2 retain their own findings and acceptance.
+Accessibility, performance and delivery retain their own checks.
+[Decision record](DECISIONS.md) · [Nauta walkthrough](evidence/nauta_maintainer_visual_review_20261201.json) ·
+[Guided follow-up and acceptance](evidence/guided_workspace_review_20261201.json) ·
+[Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 ### Captured replacement frames for classified 1IEP
 
