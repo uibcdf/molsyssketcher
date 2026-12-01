@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Qt WebEngine native allocator data in the installed 1BRS preview and matched source-only control.",
+  "sourceRevision": "db12f9054ff898ebe4836515912841771f9162dc",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "runtime": {
+    "sabueso": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtWebEngine": "6.11.2"
+  },
+  "installedSiteManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+  "previousMappingReceiptSha256": "57f175bd7888482313c9bf82891cd51eb1139e0aef40a36110eb40108632b69c",
+  "trace": {
+    "category": "disabled-by-default-memory-infra",
+    "detail": "light",
+    "transport": "ReturnAsStream",
+    "collectionOrder": "One explicit dump per fresh trace after phase garbage collection.",
+    "match": "Unique allocator-bearing event from the same owned renderer PID in that trace.",
+    "instrumentationSha256": {
+      "trace_phase.mjs": "84c57a0c4fbe7a4e1489e477d38cc285ba84173f462e971863afd08b0fd07fd5",
+      "receive_linked_sketcher.mjs": "9408714509fc85319f25b13f4d40b8ab18a5254bfcba5c21872f5933456e300e",
+      "receive_source_only.mjs": "fd0443a07d22f2ff95574fcb1820cdd201a55ed6c9df328a45ccc5f9dcc99260"
+    },
+    "excludedContinuousEventStreamSha256": "8bed16a10f4159a40bbf4305fea2fc055ddbeba79ce3d62fab1a39a9afcd0ead",
+    "excludedContinuousEventStreamReason": "Continuous trace failed the data-loss or output-bound check."
+  },
+  "runLimits": {
+    "cpuQuotaPercent": 200,
+    "allowedCpus": "2,3",
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "taskLimit": 128,
+    "runtimeMaxSeconds": 65,
+    "concurrency": 1
+  },
+  "order": [
+    "preview-b",
+    "source-a",
+    "source-b",
+    "preview-c"
+  ],
+  "runs": {
+    "preview-b": {
+      "mode": "complete",
+      "wallSeconds": 37.238,
+      "memoryReceiptSha256": "ead389c931c35dc8fc68e6149ad7a2a35b7d331339bd378434666f1482873b3b",
+      "traceReceiptSha256": "0335c9fb642cce7b4595d80d6cc5a14b7933f24fb4e71dea6b8d0dae45b41cfb",
+      "hostReceiptSha256": "00e9dd73f23adc48d365e3202f01c0511255d981cfa03f1bf90260596b9ab282",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "requestGuid": "0x1",
+          "traceEventId": "0x0",
+          "traceBytes": 457820,
+          "traceEvents": 1203,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 113397760,
+          "partitionAlloc": {
+            "residentBytes": 36409344,
+            "allocatedObjectsBytes": 34686968
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 4096,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 35733504,
+              "allocatedObjectsBytes": 34457928
+            },
+            "fast_malloc": {
+              "residentBytes": 671744,
+              "allocatedObjectsBytes": 229040
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "previewAfterSourceReturn",
+          "requestGuid": "0x2",
+          "traceEventId": "0x0",
+          "traceBytes": 844735,
+          "traceEvents": 3217,
+          "domAfterCollection": {
+            "documents": 3,
+            "nodes": 3802,
+            "jsEventListeners": 1395
+          },
+          "rendererRssAnonymousBytes": 173371392,
+          "partitionAlloc": {
+            "residentBytes": 58372096,
+            "allocatedObjectsBytes": 56562950
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 917504,
+              "allocatedObjectsBytes": 639056
+            },
+            "buffer": {
+              "residentBytes": 56770560,
+              "allocatedObjectsBytes": 55548198
+            },
+            "fast_malloc": {
+              "residentBytes": 684032,
+              "allocatedObjectsBytes": 375696
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "cardAfterNativeClose",
+          "requestGuid": "0x3",
+          "traceEventId": "0x0",
+          "traceBytes": 526763,
+          "traceEvents": 1540,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 837,
+            "jsEventListeners": 662
+          },
+          "rendererRssAnonymousBytes": 132820992,
+          "partitionAlloc": {
+            "residentBytes": 53399552,
+            "allocatedObjectsBytes": 51117416
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 45056,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 52670464,
+              "allocatedObjectsBytes": 50837384
+            },
+            "fast_malloc": {
+              "residentBytes": 684032,
+              "allocatedObjectsBytes": 280032
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "deckAfterReturn",
+          "requestGuid": "0x4",
+          "traceEventId": "0x0",
+          "traceBytes": 524702,
+          "traceEvents": 1580,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 131461120,
+          "partitionAlloc": {
+            "residentBytes": 52891648,
+            "allocatedObjectsBytes": 51075176
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 45056,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 52162560,
+              "allocatedObjectsBytes": 50840200
+            },
+            "fast_malloc": {
+              "residentBytes": 684032,
+              "allocatedObjectsBytes": 234976
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        }
+      ],
+      "deckReturnDelta": {
+        "rendererRssAnonymousBytes": 18063360,
+        "partitionAlloc": {
+          "residentBytes": 16482304,
+          "allocatedObjectsBytes": 16388208
+        },
+        "partitions": {
+          "array_buffer": {
+            "residentBytes": 40960,
+            "allocatedObjectsBytes": 0
+          },
+          "buffer": {
+            "residentBytes": 16429056,
+            "allocatedObjectsBytes": 16382272
+          },
+          "fast_malloc": {
+            "residentBytes": 12288,
+            "allocatedObjectsBytes": 5936
+          }
+        }
+      }
+    },
+    "source-a": {
+      "mode": "source-only",
+      "wallSeconds": 28.769,
+      "memoryReceiptSha256": "2ea0cac613047f15a84126f7e171d2071cb3cfedd3ed7dc031d06df8a0d9b23f",
+      "traceReceiptSha256": "a2e1c5d282cbae2c75c51d33d2c98bc6544aea891ed857ccbc6c537a99db0234",
+      "hostReceiptSha256": "97924253f5ec751975e9ae543ebec33df6fbb6741911c13f49b2071d483d3292",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "requestGuid": "0x1",
+          "traceEventId": "0x0",
+          "traceBytes": 439021,
+          "traceEvents": 1190,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 32796672,
+          "partitionAlloc": {
+            "residentBytes": 2908160,
+            "allocatedObjectsBytes": 2102208
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 0,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 2592768,
+              "allocatedObjectsBytes": 1929712
+            },
+            "fast_malloc": {
+              "residentBytes": 315392,
+              "allocatedObjectsBytes": 172496
+            }
+          },
+          "zeroResidentSizeOmittedFor": [
+            "array_buffer"
+          ]
+        },
+        {
+          "phase": "deckAfterReturn",
+          "requestGuid": "0x2",
+          "traceEventId": "0x0",
+          "traceBytes": 497870,
+          "traceEvents": 1510,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 33550336,
+          "partitionAlloc": {
+            "residentBytes": 3231744,
+            "allocatedObjectsBytes": 2323568
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 0,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 2846720,
+              "allocatedObjectsBytes": 2149648
+            },
+            "fast_malloc": {
+              "residentBytes": 385024,
+              "allocatedObjectsBytes": 173920
+            }
+          },
+          "zeroResidentSizeOmittedFor": [
+            "array_buffer"
+          ]
+        }
+      ],
+      "deckReturnDelta": {
+        "rendererRssAnonymousBytes": 753664,
+        "partitionAlloc": {
+          "residentBytes": 323584,
+          "allocatedObjectsBytes": 221360
+        },
+        "partitions": {
+          "array_buffer": {
+            "residentBytes": 0,
+            "allocatedObjectsBytes": 0
+          },
+          "buffer": {
+            "residentBytes": 253952,
+            "allocatedObjectsBytes": 219936
+          },
+          "fast_malloc": {
+            "residentBytes": 69632,
+            "allocatedObjectsBytes": 1424
+          }
+        }
+      }
+    },
+    "source-b": {
+      "mode": "source-only",
+      "wallSeconds": 28.803,
+      "memoryReceiptSha256": "c16beb62aaa5482e3b9ef45c037126edade04cbbfbe923d8b9666aa369786f51",
+      "traceReceiptSha256": "e45bf4f736badc095f396da2265ce6ae6f73d813757e2e14d8d916bde6221d03",
+      "hostReceiptSha256": "97924253f5ec751975e9ae543ebec33df6fbb6741911c13f49b2071d483d3292",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "requestGuid": "0x1",
+          "traceEventId": "0x0",
+          "traceBytes": 461806,
+          "traceEvents": 1314,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 32985088,
+          "partitionAlloc": {
+            "residentBytes": 2998272,
+            "allocatedObjectsBytes": 2103952
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 0,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 2617344,
+              "allocatedObjectsBytes": 1929920
+            },
+            "fast_malloc": {
+              "residentBytes": 380928,
+              "allocatedObjectsBytes": 174032
+            }
+          },
+          "zeroResidentSizeOmittedFor": [
+            "array_buffer"
+          ]
+        },
+        {
+          "phase": "deckAfterReturn",
+          "requestGuid": "0x2",
+          "traceEventId": "0x0",
+          "traceBytes": 504429,
+          "traceEvents": 1544,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 33628160,
+          "partitionAlloc": {
+            "residentBytes": 3244032,
+            "allocatedObjectsBytes": 2325152
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 0,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 2846720,
+              "allocatedObjectsBytes": 2149696
+            },
+            "fast_malloc": {
+              "residentBytes": 397312,
+              "allocatedObjectsBytes": 175456
+            }
+          },
+          "zeroResidentSizeOmittedFor": [
+            "array_buffer"
+          ]
+        }
+      ],
+      "deckReturnDelta": {
+        "rendererRssAnonymousBytes": 643072,
+        "partitionAlloc": {
+          "residentBytes": 245760,
+          "allocatedObjectsBytes": 221200
+        },
+        "partitions": {
+          "array_buffer": {
+            "residentBytes": 0,
+            "allocatedObjectsBytes": 0
+          },
+          "buffer": {
+            "residentBytes": 229376,
+            "allocatedObjectsBytes": 219776
+          },
+          "fast_malloc": {
+            "residentBytes": 16384,
+            "allocatedObjectsBytes": 1424
+          }
+        }
+      }
+    },
+    "preview-c": {
+      "mode": "complete",
+      "wallSeconds": 37.666,
+      "memoryReceiptSha256": "21a1af4d44a420662e4c1b757dfbd226fae79d6ba277fbba567bc31496f3686a",
+      "traceReceiptSha256": "f7244028a50a557c212a45c1a086ffdfcf356e95bd1c505fdf70baa25ca793df",
+      "hostReceiptSha256": "00e9dd73f23adc48d365e3202f01c0511255d981cfa03f1bf90260596b9ab282",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "requestGuid": "0x1",
+          "traceEventId": "0x0",
+          "traceBytes": 496333,
+          "traceEvents": 1414,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 113610752,
+          "partitionAlloc": {
+            "residentBytes": 36208640,
+            "allocatedObjectsBytes": 34690128
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 4096,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 35610624,
+              "allocatedObjectsBytes": 34456560
+            },
+            "fast_malloc": {
+              "residentBytes": 593920,
+              "allocatedObjectsBytes": 233568
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "previewAfterSourceReturn",
+          "requestGuid": "0x2",
+          "traceEventId": "0x0",
+          "traceBytes": 756987,
+          "traceEvents": 2705,
+          "domAfterCollection": {
+            "documents": 3,
+            "nodes": 3802,
+            "jsEventListeners": 1395
+          },
+          "rendererRssAnonymousBytes": 175480832,
+          "partitionAlloc": {
+            "residentBytes": 58695680,
+            "allocatedObjectsBytes": 56565182
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 917504,
+              "allocatedObjectsBytes": 639056
+            },
+            "buffer": {
+              "residentBytes": 57102336,
+              "allocatedObjectsBytes": 55547214
+            },
+            "fast_malloc": {
+              "residentBytes": 675840,
+              "allocatedObjectsBytes": 378912
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "cardAfterNativeClose",
+          "requestGuid": "0x3",
+          "traceEventId": "0x0",
+          "traceBytes": 557628,
+          "traceEvents": 1735,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 837,
+            "jsEventListeners": 662
+          },
+          "rendererRssAnonymousBytes": 134623232,
+          "partitionAlloc": {
+            "residentBytes": 53256192,
+            "allocatedObjectsBytes": 51121984
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 8192,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 52572160,
+              "allocatedObjectsBytes": 50836656
+            },
+            "fast_malloc": {
+              "residentBytes": 675840,
+              "allocatedObjectsBytes": 285328
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        },
+        {
+          "phase": "deckAfterReturn",
+          "requestGuid": "0x4",
+          "traceEventId": "0x0",
+          "traceBytes": 518231,
+          "traceEvents": 1549,
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          },
+          "rendererRssAnonymousBytes": 133210112,
+          "partitionAlloc": {
+            "residentBytes": 52838400,
+            "allocatedObjectsBytes": 51074176
+          },
+          "partitions": {
+            "array_buffer": {
+              "residentBytes": 8192,
+              "allocatedObjectsBytes": 0
+            },
+            "buffer": {
+              "residentBytes": 52154368,
+              "allocatedObjectsBytes": 50839344
+            },
+            "fast_malloc": {
+              "residentBytes": 675840,
+              "allocatedObjectsBytes": 234832
+            }
+          },
+          "zeroResidentSizeOmittedFor": []
+        }
+      ],
+      "deckReturnDelta": {
+        "rendererRssAnonymousBytes": 19599360,
+        "partitionAlloc": {
+          "residentBytes": 16629760,
+          "allocatedObjectsBytes": 16384048
+        },
+        "partitions": {
+          "array_buffer": {
+            "residentBytes": 4096,
+            "allocatedObjectsBytes": 0
+          },
+          "buffer": {
+            "residentBytes": 16543744,
+            "allocatedObjectsBytes": 16382784
+          },
+          "fast_malloc": {
+            "residentBytes": 81920,
+            "allocatedObjectsBytes": 1264
+          }
+        }
+      }
+    }
+  },
+  "detailedBufferTrace": {
+    "mode": "preview",
+    "wallSeconds": 38.312,
+    "traceReceiptSha256": "a159fc93461921cf49e15c93b5412662a27fbe1a86ea0513ca71c47995c9b5f2",
+    "hostReceiptSha256": "00e9dd73f23adc48d365e3202f01c0511255d981cfa03f1bf90260596b9ab282",
+    "phaseReceiptSha256": "7178cfdfcf51ab28ecd481eac487fe501bd17e824b4a8672a8ac4766a62091a6",
+    "instrumentationSha256": {
+      "trace_phase.mjs": "808f47d56c13b8efe3b1c82d5f18207c55231d761ae203c06c4180f71805f9e7",
+      "receive_linked_sketcher.mjs": "73d13eb5059a0e7b49369a5cf87d31c97fd9cf8b85d4c576c18f1185a636a979"
+    },
+    "deckDomAfterCollection": {
+      "documents": 1,
+      "nodes": 327,
+      "jsEventListeners": 582
+    },
+    "phases": [
+      {
+        "phase": "deckBeforeOpen",
+        "requestGuid": "0x1",
+        "traceEventId": "0x0",
+        "traceBytes": 712307,
+        "bufferAllocatedBytes": 34456528,
+        "directMapAllocatedBytesEach": [
+          15659008,
+          15659008
+        ],
+        "ordinaryBucketAllocatedBytes": 3138512,
+        "ordinaryBucketCount": 58
+      },
+      {
+        "phase": "deckAfterReturn",
+        "requestGuid": "0x2",
+        "traceEventId": "0x0",
+        "traceBytes": 760466,
+        "bufferAllocatedBytes": 50839312,
+        "directMapAllocatedBytesEach": [
+          15659008,
+          15659008,
+          15659008
+        ],
+        "ordinaryBucketAllocatedBytes": 3862288,
+        "ordinaryBucketCount": 58
+      }
+    ],
+    "deckReturnDelta": {
+      "bufferAllocatedBytes": 16382784,
+      "directMapAllocatedBytes": 15659008,
+      "ordinaryBucketAllocatedBytes": 723776,
+      "directMapSharePercent": 95.5821
+    }
+  }
+}

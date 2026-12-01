@@ -1619,6 +1619,48 @@ and ordinary phase receipts with their respective sampling conditions
 when comparing measured budgets.
 [Mapping receipt](evidence/installed_linked_anonymous_mappings_20261130.json)
 
+#### Live allocations in the Qt renderer after native Close
+
+The installed 1BRS journey was repeated with Qt WebEngine MemoryInfra after
+the two warmups. The probe requested one light dump per short trace after
+collection. It used `Tracing.requestMemoryDump` with `deterministic: false`
+and read each completed JSON stream before continuing to the next phase.
+It matched the one allocator-bearing event to the task-owned renderer PID
+and checked that the PID stayed the same. This Qt trace exporter recorded
+event ID zero for these dumps. The isolated request and the renderer PID
+provide the correspondence. The initial continuous event-delivery trial
+failed the completeness check and was excluded.
+[Chromium MemoryInfra](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/memory-infra/README.md)
+
+The comparison reads the provider's PartitionAlloc resident total and the
+size of its allocated objects. The three child partitions reproduce both
+totals at each phase. An omitted resident size is counted as zero only
+when the same row also reports zero virtual size and zero allocated
+objects and the children still reproduce the total.
+
+| Measured Deck return | PartitionAlloc resident change | Allocated objects change | Buffer partition allocated objects change |
+| --- | ---: | ---: | ---: |
+| Preview, first launch | +15.72 MiB | +15.63 MiB | +15.62 MiB |
+| Preview, second launch | +15.86 MiB | +15.63 MiB | +15.62 MiB |
+| Source only, first launch | +0.31 MiB | +0.21 MiB | +0.21 MiB |
+| Source only, second launch | +0.23 MiB | +0.21 MiB | +0.21 MiB |
+
+The native Close and Deck return recover the expected DOM counters in
+both preview launches. Most of the renderer's additional PartitionAlloc
+residency still consists of allocated objects in the buffer partition.
+The control reopens the same Card and follows the same retained reference
+with the linked preview closed. Allocation ownership within the renderer
+and the separate unnamed Qt host mappings remain open.
+
+One additional launch requested detailed dumps at the two Deck phases.
+Every buffer bucket and direct mapping summed to the reported buffer
+total. The count of direct mappings with 15,659,008 allocated bytes
+increased from two to three after the preview closed. The extra direct
+mapping accounts for 95.58% of the buffer increase in that launch. The
+ordinary buckets account for the remaining 723,776 bytes. The comparison
+uses the multiset of sizes because direct-map IDs belong to each dump.
+[Allocator trace receipt](evidence/installed_linked_allocator_trace_20261130.json)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies

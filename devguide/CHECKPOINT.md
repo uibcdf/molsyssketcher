@@ -20,6 +20,13 @@ recover their Deck DOM counters. P5.2 retains the supported installed
 lifecycle, resource budgets and physical-display receiving.
 [Installed memory mapping comparison](TESTS_AND_VALIDATION.md#anonymous-mappings-after-returning-to-the-deck)
 
+The corresponding Qt WebEngine allocator trace attributes 15.62 MiB to
+allocated objects in the renderer buffer partition after the same Deck
+return. The source-only comparison adds 0.21 MiB. One detailed run finds
+an additional direct map of 15,659,008 allocated bytes, accounting for
+95.58% of that run's buffer increase. Allocation ownership remains open.
+[Installed allocator trace](TESTS_AND_VALIDATION.md#live-allocations-in-the-qt-renderer-after-native-close)
+
 The six locally actionable steps have new scoped evidence. Budget replay
 requires matching workload order and sample counts. Both development hosts
 receive relative stereo without deriving absolute bond labels from OR
