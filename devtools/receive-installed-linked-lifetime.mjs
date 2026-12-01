@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   collectRendererLifetime,
+  configureQtLifetimeNetwork,
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
@@ -47,6 +48,8 @@ export async function receiveLinkedSketcher(
   { linked, scoped, model, absent },
 ) {
   assert.ok(linked && !absent, "Use the admitted linked handoff");
+  const send = (method) => page.send(method);
+  const networkRecording = await configureQtLifetimeNetwork(send);
   const binding = JSON.parse(readFileSync(linked));
   const state = () =>
     page.evaluate(async () => (await fetch("/api/panel")).json());
@@ -89,7 +92,6 @@ export async function receiveLinkedSketcher(
   const row = `${reading} [data-item-ref="${entry.ref}"] [data-reading-control="open"]`;
   const timings = [];
   const closePhases = [];
-  const send = (method) => page.send(method);
   const recordPhase = async (phase) => {
     closePhases.push({
       cycle: timings.length + 1,
@@ -338,6 +340,7 @@ export async function receiveLinkedSketcher(
       {
         schemaVersion: 1,
         mode: scoped ? "prepared" : "complete",
+        networkRecording,
         ...(closeMode !== "normal" && { closeMode }),
         independentModel: Boolean(model),
         measuredCycles,

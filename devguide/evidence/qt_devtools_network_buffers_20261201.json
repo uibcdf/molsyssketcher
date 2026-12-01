@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "sourceBase": "8a46c64d78fa91b93f994ca4fee915a82432b2db",
+  "scope": "Attribution of the large Qt viewer-source buffer to DevTools Network recording.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "runtime": {
+    "sabueso": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "qtWebEngine": "6.11.2"
+  },
+  "viewerSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+  "sourceSizedMapBytes": 15659008,
+  "admittedInstalledManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+  "instrumentationSha256": {
+    "devtools/frame-latency/lifecycle.mjs": "6380c51dcc87c8d0fd06406f43694d05c4e919cf7b6086e5adba0064f7a498ce",
+    "devtools/frame-latency/qt-viewer-buffers.mjs": "7897489a86ef175ee5bef1e95194f7e851d07fe67be7f6c13da4455ed06b9147",
+    "devtools/receive-linked-isolation.mjs": "8cf435a158c3daae3a86c0b8f606b8e7b860367569090279504399660eb59c13",
+    "devtools/receive-installed-linked-lifetime.mjs": "aa28a300ab4472b2b76c0fc012c6900a67078fc597806423ee8bfed676e63d9a"
+  },
+  "correctedIsolatedSelector": {
+    "networkRecording": false,
+    "mode": "viewer",
+    "checks": 7,
+    "hostReceiptSha256": "f0aece1669dccf6945c98533aab4d02b081c21eb6721b430454c43019dbdb0ce",
+    "lifetimeReceiptSha256": "cc6847de6d1c5ed8a5b3f42005b6edbf72d28ca190fb5c6ea5491fb811067a1c",
+    "buffers": [
+      {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 515984,
+        "requestGuid": "0x1"
+      },
+      {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 536464,
+        "requestGuid": "0x2"
+      }
+    ]
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "swapMaxMiB": 0,
+    "pidsMax": 128,
+    "runtimeMaxSeconds": 65,
+    "concurrency": 1
+  },
+  "order": [
+    "network-a",
+    "attached-a",
+    "detached-a",
+    "detached-b",
+    "attached-b",
+    "network-b"
+  ],
+  "isolated": {
+    "network-a": {
+      "mode": "network",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.781,
+      "nativeReceiptSha256": "e64027e09a467a2e820dce6a03a0b55a871164f19dba302799b7fce066e897f7",
+      "before": {
+        "sourceSizedMapCount": 1,
+        "rawDirectMapSizesBytes": [
+          15659008
+        ],
+        "bufferBytes": 16006784,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 2,
+        "rawDirectMapSizesBytes": [
+          15659008,
+          15659008
+        ],
+        "bufferBytes": 31667008,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        }
+      ]
+    },
+    "attached-a": {
+      "mode": "attached",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.685,
+      "nativeReceiptSha256": "febd3d8a0f87d112372323b66d5a758a621666bd09f1d4892d97ee336f7bc079",
+      "before": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 344976,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 344976,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        }
+      ]
+    },
+    "detached-a": {
+      "mode": "detached",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.485,
+      "nativeReceiptSha256": "471cf0de98691a762c7819fc65e8af39cd6abbb2585dc8d774ff9ff83a6283b2",
+      "before": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 345104,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 345104,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ],
+          "cycleStartAfterDisconnectMs": 1295,
+          "cycleEndBeforeReconnectMs": 3767
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ],
+          "cycleStartAfterDisconnectMs": 1294,
+          "cycleEndBeforeReconnectMs": 4610
+        }
+      ]
+    },
+    "detached-b": {
+      "mode": "detached",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.68,
+      "nativeReceiptSha256": "a0e3688dbdaacd7f591f0358718c5e02f7617eb323e53d5b7143b986f8e20cde",
+      "before": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 345104,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 345104,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ],
+          "cycleStartAfterDisconnectMs": 1297,
+          "cycleEndBeforeReconnectMs": 3675
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ],
+          "cycleStartAfterDisconnectMs": 1290,
+          "cycleEndBeforeReconnectMs": 4511
+        }
+      ]
+    },
+    "attached-b": {
+      "mode": "attached",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.45,
+      "nativeReceiptSha256": "0f69e3ee37272d919a02ddd757d87d5640542fc5f8611932f67ab83c1d50a54d",
+      "before": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 344976,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 0,
+        "rawDirectMapSizesBytes": [],
+        "bufferBytes": 344976,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        }
+      ]
+    },
+    "network-b": {
+      "mode": "network",
+      "hostReceiptSha256": "bff75687d3eec1930b5519511386c2ce004672cff280e404f7c68fd79b0bbf78",
+      "checks": 8,
+      "wallSeconds": 23.526,
+      "nativeReceiptSha256": "da2774133faf99618f7da53156d47696653fc29d243d663335ec2801176e2c0d",
+      "before": {
+        "sourceSizedMapCount": 1,
+        "rawDirectMapSizesBytes": [
+          15659008
+        ],
+        "bufferBytes": 16006784,
+        "requestGuid": "0x1"
+      },
+      "after": {
+        "sourceSizedMapCount": 2,
+        "rawDirectMapSizesBytes": [
+          15659008,
+          15659008
+        ],
+        "bufferBytes": 31667008,
+        "requestGuid": "0x2"
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 9,
+        "jsEventListeners": 0
+      },
+      "blocks": [
+        {
+          "name": "warmup",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            },
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        },
+        {
+          "name": "measured",
+          "rows": [
+            {
+              "ok": true,
+              "canvas": 0,
+              "resources": 1,
+              "decodedBodySize": 7830833,
+              "transferSize": 7831133
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "installed": {
+    "installed-default": {
+      "networkRecording": false,
+      "hostReceiptSha256": "550bd8a1ff99d3db43d74140588ee4a10a72dd0bcf57399a6e7871b7f4ade0c1",
+      "checks": 5,
+      "wallSeconds": 36.472,
+      "nativeBufferReceiptSha256": "e094439f26d5ee460e4f2ac23c061a407a79fe76c5f9508e437e072590581745",
+      "installedLifetimeReceiptSha256": "61329ce4a7bf25cb1eafd28332fb57c343eb962a4430f42d413dba4febb1d7a4",
+      "sourceSizeSamples": [
+        {
+          "phase": "deckBeforeOpen",
+          "sourceSizedMapCount": 0,
+          "rawDirectMapSizesBytes": [],
+          "bufferBytes": 1686672,
+          "requestGuid": "0x1"
+        },
+        {
+          "phase": "deckAfterReturn",
+          "sourceSizedMapCount": 0,
+          "rawDirectMapSizesBytes": [],
+          "bufferBytes": 1713712,
+          "requestGuid": "0x2"
+        }
+      ],
+      "deckDom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "deckUnitAnonymousChangeBytes": 21975040,
+      "rendererAnonymousChangeBytes": 9486336
+    },
+    "installed-enabled": {
+      "networkRecording": true,
+      "hostReceiptSha256": "550bd8a1ff99d3db43d74140588ee4a10a72dd0bcf57399a6e7871b7f4ade0c1",
+      "checks": 5,
+      "wallSeconds": 37.446,
+      "nativeBufferReceiptSha256": "31e6c2e927aa068a899f913eb7d7222138db4745405fbb7f730e6ffec324a16e",
+      "installedLifetimeReceiptSha256": "9798f717b4af43e793b0f3f66febc483cd7dd5032f7b9342fa1782fe7ebe2875",
+      "sourceSizeSamples": [
+        {
+          "phase": "deckBeforeOpen",
+          "sourceSizedMapCount": 2,
+          "rawDirectMapSizesBytes": [
+            15659008,
+            15659008
+          ],
+          "bufferBytes": 34456528,
+          "requestGuid": "0x1"
+        },
+        {
+          "phase": "deckAfterReturn",
+          "sourceSizedMapCount": 3,
+          "rawDirectMapSizesBytes": [
+            15659008,
+            15659008,
+            15659008
+          ],
+          "bufferBytes": 50839312,
+          "requestGuid": "0x2"
+        },
+        {
+          "phase": "afterNetworkDisable",
+          "sourceSizedMapCount": 0,
+          "rawDirectMapSizesBytes": [],
+          "bufferBytes": 1713840,
+          "requestGuid": "0x3",
+          "dom": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          }
+        }
+      ],
+      "deckDom": {
+        "documents": 1,
+        "nodes": 327,
+        "jsEventListeners": 582
+      },
+      "deckUnitAnonymousChangeBytes": 34557952,
+      "rendererAnonymousChangeBytes": 19841024
+    }
+  }
+}

@@ -1621,6 +1621,10 @@ when comparing measured budgets.
 
 #### Live allocations in the Qt renderer after native Close
 
+These allocator traces used the default Network recording of the pinned
+automation driver. The later [Network control](#devtools-network-recording-in-the-qt-lifetime-receiver)
+attributes the source-sized maps to that instrumentation.
+
 The installed 1BRS journey was repeated with Qt WebEngine MemoryInfra after
 the two warmups. The probe requested one light dump per short trace after
 collection. It used `Tracing.requestMemoryDump` with `deterministic: false`
@@ -1698,10 +1702,52 @@ emits identical code for both inputs with whitespace minification, legal
 comments omitted and ASCII output. The diagnostic copy reduces the large
 allocation to 7.47 MiB in the import control. It also passes the linked Qt
 receiver with the original 1BRS model, exact mapped selection and disposal.
-The normalized bundle is a private diagnostic input. Bundle ownership and
-the lifetime of decoded source text remain with the viewer and renderer.
+The normalized bundle is a private diagnostic input. The following
+Network control identifies the debugger resource records as the owner
+of the measured source-sized maps.
 [Executed buffer provenance](evidence/viewer_source_buffer_20261201.json) ·
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
+#### DevTools Network recording in the Qt lifetime receiver
+
+The pinned Sabueso automation driver enables DevTools `Network` on connection.
+The Qt import receiver used the original module in three conditions. It kept
+`Network` enabled, disabled `Network` while keeping the page connection, or
+closed the WebSocket before the complete import and retirement interval.
+The detached control records positive intervals from disconnection to
+cycle start and from cycle end to reconnection. All six launches use the
+same original bytes, two warmups, one measured import and identical DOM
+checks. The two snapshots per launch use the same allocator inventory.
+
+| Qt receiver condition | Source-sized direct maps after warmups and after the measured import | Buffer increase |
+| --- | --- | --- |
+| `Network` enabled | 1 to 2 in both launches | 15,660,224 bytes |
+| `Network` disabled with DevTools attached | 0 to 0 in both launches | 0 bytes |
+| DevTools detached for the lifecycle intervals | 0 to 0 in both launches | 0 bytes |
+
+The `Network` agent clears its resource records when disabled. The two
+Qt lifetime selectors now disable it before warmups and record the
+`networkRecording` setting in the receipt. Set
+`MOLSYSSKETCHER_LIFETIME_RECORD_NETWORK=1` to repeat the earlier instrumented
+condition with the pinned driver. Resource Timing and DOM checks continue
+to work through the page.
+[Chromium Network agent](https://chromium.googlesource.com/chromium/src/+/202450827155ff3c67b14243d13aca104ca632b2/third_party/blink/renderer/core/inspector/inspector_network_agent.cc)
+
+The complete installed 1BRS journey confirms the isolated result. With the
+new default, the measured Deck before open and after return has zero
+source-sized maps. With Network enabled that count goes from two to
+three. Disabling Network after the second run returns it to zero while the
+Deck's one document, 327 nodes and 582 listeners stay the same. Allocated
+buffer bytes in that renderer fall from 50,839,312 to 1,713,840.
+
+The two installed runs both finish native Close, exact source return and
+Deck return. The corrected run retains +20.96 MiB of whole-unit anonymous
+memory and +9.05 MiB of renderer anonymous RSS after the Deck return.
+These are single measured cycles after two warmups. The earlier
+source-buffer, comment normalization and reuse traces retain their
+instrumented configuration. The supported installed lifecycle, residual
+memory and physical-display budgets remain open.
+[Executed Network comparison](evidence/qt_devtools_network_buffers_20261201.json)
 
 #### Updated teardown handoff for installed receiving
 
@@ -2032,6 +2078,11 @@ measurements before this can qualify the product lifecycle.
 [Comparison receipt](evidence/viewer_document_reuse_20261130.json)
 
 #### Qt viewer buffers with a retained document
+
+The recorded comparison below enabled Network recording. Use
+`MOLSYSSKETCHER_LIFETIME_RECORD_NETWORK=1` to reproduce that configuration.
+The [Network control](#devtools-network-recording-in-the-qt-lifetime-receiver)
+checks the source-sized maps with the corrected default.
 
 Run the same staged 1BRS site in the three lifetime modes above. In each
 dedicated Qt unit, set `MOLSYSSKETCHER_LIFETIME_QT_VIEWER_BUFFERS=1`

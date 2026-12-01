@@ -9,6 +9,7 @@ import {
 } from "./browser-example.mjs";
 import {
   collectRendererLifetime,
+  configureQtLifetimeNetwork,
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
@@ -235,6 +236,8 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     "Viewer buffer tracing requires an isolated Qt viewer run in a dedicated unit.",
   );
   const exercise = async ({ page, check, send }) => {
+    const networkRecording =
+      host === "qt" ? await configureQtLifetimeNetwork(send) : undefined;
     const times = [];
     const closeTimes = [];
     const viewerTransfers = [];
@@ -458,6 +461,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         {
           schemaVersion: 1,
           mode,
+          ...(host === "qt" && { networkRecording }),
           cycles,
           ...(settleMs && { settleMs }),
           ...measurement,

@@ -12,6 +12,16 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+The Qt lifetime selectors now disable DevTools Network recording by
+default. In the original installed 1BRS journey, the source-sized
+15,659,008-byte map appears only while Network records the requests.
+Turning Network off after native Close clears all three copies in the
+instrumented run. The corrected run retains +20.96 MiB of whole-unit
+anonymous memory after Deck return. The earlier source-buffer
+measurements describe the instrumented profile. P5.2 retains the
+residual-memory, supported-host and physical-display work.
+[DevTools Network comparison](TESTS_AND_VALIDATION.md#devtools-network-recording-in-the-qt-lifetime-receiver)
+
 The installed 1BRS close diagnostic localizes 15.68–15.83 MiB of the
 renderer increase to PartitionAlloc mappings and 6.74–7.64 MiB of the Qt
 host group increase to unnamed mappings. The matched source-only route

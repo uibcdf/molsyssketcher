@@ -5,6 +5,12 @@ import { basename, join } from "node:path";
 const warmupCycles = 2;
 const cyclesPerBlock = 6;
 
+export async function configureQtLifetimeNetwork(send) {
+  const recording = process.env.MOLSYSSKETCHER_LIFETIME_RECORD_NETWORK === "1";
+  if (!recording) await send("Network.disable");
+  return recording;
+}
+
 function anonymousMappingBytes(smaps) {
   const bytes = {};
   let label;
