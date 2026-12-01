@@ -12,6 +12,15 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+With Network recording off, the standalone Qt receiver completes 72 cycles
+comparing module import, an empty controller and full 1BRS replay. After
+twelve cycles, the empty controller adds 80.20–82.53 MiB of unit anonymous
+memory, compared with 31.39–31.42 MiB for import and 69.00–82.90 MiB for full
+replay. Qt application growth with a controller is in unnamed mappings.
+P5.2 retains allocation attribution within that stage and supported
+Card/Deck and physical-display receiving.
+[Qt viewer stages](TESTS_AND_VALIDATION.md#qt-viewer-stages-with-network-recording-disabled)
+
 With DevTools Network recording disabled, two installed Qt 1BRS launches
 retain 63.20 and 71.12 MiB of additional unit anonymous memory after twelve
 linked preview cycles. The same Card and exact source return with the viewer

@@ -225,8 +225,16 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       ({ op }) => op,
     );
   }
-  const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
+  const unitName = process.env.MOLSYSSKETCHER_LIFETIME_UNIT;
+  const anonymousMappings =
+    process.env.MOLSYSSKETCHER_LIFETIME_VIEWER_MAPPINGS === "1";
+  assert.ok(
+    !anonymousMappings || unitName,
+    "Viewer memory mappings require a dedicated Linux unit.",
+  );
+  const unit = lifecycleUnitSampler(unitName, {
     processMemory: true,
+    anonymousMappings,
   });
   const traceQtViewerBuffers =
     process.env.MOLSYSSKETCHER_LIFETIME_QT_VIEWER_BUFFERS === "1";

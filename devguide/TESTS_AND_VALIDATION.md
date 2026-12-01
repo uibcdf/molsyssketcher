@@ -1790,6 +1790,64 @@ persists through the sampled idle interval. Longer-run behavior, supported
 Card/Deck receiving and accepted resource budgets remain open under P5.2.
 [Executed residual memory comparison](evidence/installed_linked_residual_network_off_20261201.json)
 
+#### Qt viewer stages with Network recording disabled
+
+The standalone Qt receiver compares the same nested frame layout at three
+stages. `viewer-import` imports the exact MolSysViewer module and checks that
+no canvas was created. `viewer-empty` creates the controller and its canvas
+and verifies the absence of a structure. `viewer` loads the original 48-atom
+1BRS structure with its 22 prepared messages and checks selection of atom 29.
+Every cycle disposes its owned surface and removes the frame.
+
+The baseline profile was reconstructed from the pinned MolSysSketcher source,
+the checksum-bound recovered input and the original MolSysViewer bundle. All
+67 entries and the full manifest match the admitted profile byte for byte.
+The isolated receiver stages those bytes in its standalone Qt window using
+the unchanged Sabueso host at `7be8e899` and a private Xvfb display. Each
+unit performs two warmups and twelve measured cycles with a 250 ms pause
+after each close. Launch the import, empty controller and full model in
+that order, then reverse the order. DevTools Network recording is off
+throughout.
+
+Set `MOLSYSSKETCHER_LIFETIME_VIEWER_MAPPINGS=1` together with the named
+`MOLSYSSKETCHER_LIFETIME_UNIT` for `receive-linked-isolation.mjs`. The
+receiver adds anonymous mapping totals from Linux `smaps` for the owned Qt
+application and renderer at the post-collection samples. Per-process
+anonymous RSS may include shared pages. The cgroup records whole-unit
+anonymous memory independently.
+
+Stage the verified profile once, then run the second command from inside
+each dedicated unit with a fresh output directory and the appropriate mode.
+
+```bash
+node devtools/receive-linked-isolation.mjs stage PROFILE SITE
+MOLSYSSKETCHER_LIFETIME_UNIT="$unit" MOLSYSSKETCHER_LIFETIME_RECORD_NETWORK=0 \
+  MOLSYSSKETCHER_LIFETIME_VIEWER_MAPPINGS=1 \
+  node devtools/receive-linked-isolation.mjs qt SITE SABUESO OUTPUT viewer-empty 12 250
+```
+
+All 72 measured cycles pass. Every post-collection checkpoint restores the
+shell's one document, 14 nodes and zero listeners. No run reports a
+memory-high, out-of-memory or task-limit event. The table gives the change
+from the post-warmup sample to the twelve-cycle sample for both launches.
+
+| Stage | Whole-unit anonymous memory, MiB | Qt application anonymous RSS, MiB | Renderer anonymous RSS, MiB |
+| --- | ---: | ---: | ---: |
+| Import only | +31.42 / +31.39 | +0.28 / +0.30 | +15.06 / +15.27 |
+| Empty controller | +80.20 / +82.53 | +28.50 / +33.37 | +35.39 / +33.30 |
+| Controller with full 1BRS | +69.00 / +82.90 | +20.91 / +46.66 | +34.92 / +19.78 |
+
+The empty controller reproduces the larger whole-unit increase and Qt
+application growth before any molecular model or scene replay. The Qt
+application increase is in unnamed mappings. Unnamed mappings also account
+for most renderer growth in all six launches. The measured Node receiver
+and local serving processes together gain 13.16–16.42 MiB of anonymous RSS.
+Used renderer JavaScript heap changes by at most 6.52 KiB. This comparison
+locates the larger increase at the controller-and-canvas stage in this
+standalone software-rendering profile. Allocation ownership within that
+stage and the supported installed Card/Deck budget remain open.
+[Executed stage comparison](evidence/qt_viewer_stages_network_off_20261201.json)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies
