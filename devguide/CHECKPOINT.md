@@ -202,6 +202,13 @@ diagnostics, including native 1BRS and the scattered fallback. The
 matched Chromium and Qt capture run awaits an operator-confirmed turn.
 [Route queue comparison](TESTS_AND_VALIDATION.md#four-child-route-queue)
 
+The coordinated router marks blocked grid steps from the expanded panel
+bounds. Node receives 240 identical grids and 13 identical scenes. The
+matrix reports the grid-construction and full-routing costs separately.
+Chromium and Sabueso Qt match paths and rendered pixels across all 16
+trusted 1BRS rail replacements in a scoped development run.
+[Obstacle grid comparison](TESTS_AND_VALIDATION.md#marking-blocked-steps-in-the-obstacle-grid)
+
 Both HTML inspectors keep selection and disposal current after a host
 inspection listener throws. Chromium and Qt also receive the error through
 the browser. Chromium retains the five exact direct native announcements

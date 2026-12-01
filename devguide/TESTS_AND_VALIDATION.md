@@ -798,6 +798,34 @@ operator-confirmed test turn, and physical-display budgets remain open.
 [Comparison and resource receipt](evidence/route_queue_20261130.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Marking blocked steps in the obstacle grid
+
+The coordinated router initializes the edge lengths once per grid. It uses each
+expanded panel's indexed bounds to mark blocked horizontal and vertical spans.
+Only steps through open panel interiors are blocked. The search can still
+follow clearance boundaries. In Node, 240 generated grids compare all 292,286
+edge slots per axis, including fractional coordinates, overlapping panels and
+zero-width or zero-height rectangles. All 13 complete scene comparisons also
+match their original routes, native memberships and diagnostics.
+
+The Node comparison alternates eight CPU timing blocks per build. Grid blocks
+contain 100 constructions and full-routing blocks contain four route sets.
+
+| Workload | Grid construction, before / after | Full routing, before / after |
+| --- | ---: | ---: |
+| Native 1BRS, eight observations | 0.217 / 0.089 ms | 18.005 / 13.987 ms |
+| Synthetic dense, 48 roles | 0.536 / 0.129 ms | 87.197 / 89.599 ms |
+| Synthetic scattered, 48 roles | 0.575 / 0.119 ms | 111.546 / 110.100 ms |
+
+Chromium 158 and Sabueso QtWebEngine 6.11.2 each receive four trusted native
+1BRS replacements per build using the rail and a fresh view for every trial.
+Only the routing module and its resource manifest differ between the staged
+sites. All 16 replacements match paired path and pixel fingerprints within
+each host. The complete samples are recorded for this development control.
+The supported budgets and physical-display measurements remain open.
+[Executed grids, timings and frame receipts](evidence/obstacle_grid_spans_20261130.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Route planning and layout reuse
 
 The coordinated solver indexes every open state once in a stable priority

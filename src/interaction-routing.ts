@@ -258,36 +258,33 @@ function gridFor(
     ].sort((a, b) => a - b);
   const size = xs.length * ys.length;
   if (size > DIAGRAM_ROUTING.maxGridNodes) return null;
+  const xAxis = prepareGridAxis(xs),
+    yAxis = prepareGridAxis(ys),
+    width = xs.length;
   const horizontal = new Float64Array(size),
     vertical = new Float64Array(size);
-  const blocks = (a: Point, b: Point) =>
-    obstacles.some((r) =>
-      a.y === b.y
-        ? a.y > r.y &&
-          a.y < r.y + r.height &&
-          Math.max(a.x, b.x) > r.x &&
-          Math.min(a.x, b.x) < r.x + r.width
-        : a.x > r.x &&
-          a.x < r.x + r.width &&
-          Math.max(a.y, b.y) > r.y &&
-          Math.min(a.y, b.y) < r.y + r.height,
-    );
-  for (let y = 0; y < ys.length; y++)
-    for (let x = 0; x < xs.length; x++) {
-      const id = y * xs.length + x,
-        a = { x: xs[x]!, y: ys[y]! };
-      if (x + 1 < xs.length)
-        horizontal[id] = blocks(a, { x: xs[x + 1]!, y: a.y })
-          ? Infinity
-          : xs[x + 1]! - a.x;
-      if (y + 1 < ys.length)
-        vertical[id] = blocks(a, { x: a.x, y: ys[y + 1]! })
-          ? Infinity
-          : ys[y + 1]! - a.y;
-    }
+  const stepsX = xs.slice(1).map((end, x) => end - xs[x]!);
+  for (let y = 0; y < ys.length; y++) {
+    const row = y * width;
+    horizontal.set(stepsX, row);
+    if (y + 1 < ys.length) vertical.fill(ys[y + 1]! - ys[y]!, row, row + width);
+  }
+  // Each obstacle edge is already a grid axis. Only steps inside the open
+  // panel interior are blocked, so paths may follow the clearance boundary.
+  for (const rect of obstacles) {
+    const left = xAxis.indices.get(rect.x)!,
+      right = xAxis.indices.get(rect.x + rect.width)!,
+      top = yAxis.indices.get(rect.y)!,
+      bottom = yAxis.indices.get(rect.y + rect.height)!;
+    if (left >= right || top >= bottom) continue;
+    for (let y = top + 1; y < bottom; y++)
+      horizontal.fill(Infinity, y * width + left, y * width + right);
+    for (let y = top; y < bottom; y++)
+      vertical.fill(Infinity, y * width + left + 1, y * width + right);
+  }
   return {
-    xAxis: prepareGridAxis(xs),
-    yAxis: prepareGridAxis(ys),
+    xAxis,
+    yAxis,
     horizontal,
     vertical,
     costH: new Float64Array(size),
