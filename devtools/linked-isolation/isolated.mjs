@@ -98,11 +98,16 @@ if (["viewer-reuse-document", "viewer-reuse-controller"].includes(mode)) {
     if (mode === "viewer") {
       await send({ op: "clear_all", awaiting_structure: true });
       for (const message of data.messages) await send(message);
+      const { atomCount, structureIndex } = data.binding.target;
       if (
-        viewer.getStructureData()?.elementCount !==
-        data.binding.target.atomCount
+        viewer.getStructureData()?.elementCount !== atomCount ||
+        viewer.trajectory.getTrajectoryState().currentFrame !==
+          structureIndex ||
+        viewer.currentActiveSelection?.atom_indices?.length
       )
-        throw Error("The viewer loaded a different atom axis.");
+        throw Error(
+          "The viewer did not open the original atom axis and frame.",
+        );
     }
     window.isolated = {
       async check() {

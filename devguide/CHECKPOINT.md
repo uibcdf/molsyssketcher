@@ -12,6 +12,14 @@ The [living plan](IMPLEMENTATION_PLAN.md) records **51 of 69 steps complete
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
+With Network recording disabled, the standalone Qt 1BRS control completes 72
+cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
+median open plus close compared with 1.94–2.05 s for fresh frames. Ten seconds
+after final removal the two reuse-controller units read 616.47–628.02 MiB
+of anonymous memory, and fresh frames read 697.29–697.62 MiB. All runs recover
+the shell DOM counters. P5.2 retains supported Card/Deck receiving and budgets.
+[Qt reuse and retirement](TESTS_AND_VALIDATION.md#qt-reuse-with-network-recording-disabled-and-terminal-retirement)
+
 The updated review workspace names the accepted molecule above its drawing
 and includes four selectable deposited boundaries for the ionic 1BRS case.
 The exact cases and samples from Nauta are retained in the refreshed ZIP.

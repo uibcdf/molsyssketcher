@@ -2214,6 +2214,56 @@ an installed Card/Deck control and connected-display
 measurements before this can qualify the product lifecycle.
 [Comparison receipt](evidence/viewer_document_reuse_20261130.json)
 
+#### Qt reuse with Network recording disabled and terminal retirement
+
+Stage the original manifest-verified 1BRS profile. Use the same standalone
+Qt window and the three lifetime modes above, with twelve measured cycles
+after two warmups. Run the modes in fresh-frame, retained-document and
+retained-controller order, then reverse that order. Keep DevTools Network
+recording off and give each close the same 250 ms settle interval.
+
+Set `MOLSYSSKETCHER_LIFETIME_TERMINAL_IDLE_MS=10000` and the dedicated
+`MOLSYSSKETCHER_LIFETIME_UNIT`. The receiver samples the empty page before
+any viewer opens and samples again after removing both frames. After another
+ten seconds with the page empty it collects and reads the same counters.
+The ordinary warmup, six-cycle and twelve-cycle samples remain in the
+receipt. In the reuse modes the twelve-cycle sample includes both hidden
+frames. Anonymous memory at that point covers the current process family.
+The final empty-page samples measure the result of terminal removal.
+
+```bash
+MOLSYSSKETCHER_LIFETIME_UNIT="$unit" MOLSYSSKETCHER_LIFETIME_RECORD_NETWORK=0 \
+  MOLSYSSKETCHER_LIFETIME_TERMINAL_IDLE_MS=10000 \
+  node devtools/receive-linked-isolation.mjs qt SITE SABUESO OUTPUT viewer-reuse-controller 12 250
+```
+
+All 72 cycles receive the exact 48-atom 1BRS axis, frame 0 and selection
+of atom 29. The preview starts each reopen with an empty selection. Both
+reuse modes import the viewer once per launch. Document reuse creates 14
+controllers including warmups, and controller reuse creates one. The table
+gives results for the first and reflected-order launch of each mode.
+
+| Preview lifetime | Open plus close median, s | Anonymous growth since warmups, MiB | Anonymous memory after twelve closes, MiB | Anonymous memory ten seconds after final removal, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Fresh frames and controller | 2.05 / 1.94 | +108.73 / +70.05 | 697.52 / 697.31 | 697.62 / 697.29 |
+| Retained document, fresh controller | 1.42 / 1.66 | +73.27 / +74.45 | 718.54 / 717.99 | 664.82 / 665.87 |
+| Retained document and controller | 0.80 / 0.71 | +21.36 / +16.69 | 678.35 / 677.12 | 628.02 / 616.47 |
+
+The retained controller keeps three documents, 2,826 nodes and 692 listeners
+while hidden, with identical values at the three measured-cycle checkpoints
+in both launches. Recreating the controller within the retained document
+adds twelve nodes and twelve listeners after warmups. Final retirement
+restores one document, fourteen nodes and zero listeners in all six launches.
+The two reuse modes reduce renderer anonymous RSS by 52.70–54.58 MiB at the
+removal sample. All six units remain 335.34–416.68 MiB above their pre-viewer
+anonymous memory after the ten-second idle interval.
+
+These measurements use the original admitted viewer in standalone Qt on
+Xvfb with software rendering. They support testing controller reuse for one
+Card with empty selection and model on each close and full frame removal on
+Deck return. Supported Card/Deck receiving and its resource budgets remain
+open under P5.2. [Executed terminal comparison](evidence/qt_viewer_reuse_terminal_20261201.json)
+
 #### Qt viewer buffers with a retained document
 
 The recorded comparison below enabled Network recording. Use

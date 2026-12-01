@@ -237,6 +237,16 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
     processMemory: true,
     anonymousMappings,
   });
+  const terminalIdleMs = Number(
+    process.env.MOLSYSSKETCHER_LIFETIME_TERMINAL_IDLE_MS ?? 0,
+  );
+  assert.ok(
+    Number.isInteger(terminalIdleMs) &&
+      terminalIdleMs >= 0 &&
+      terminalIdleMs <= 30_000 &&
+      (terminalIdleMs === 0 || unit),
+    "Terminal idle sampling requires a dedicated unit and a wait of at most 30 seconds.",
+  );
   const traceQtViewerBuffers =
     process.env.MOLSYSSKETCHER_LIFETIME_QT_VIEWER_BUFFERS === "1";
   assert.ok(
@@ -258,6 +268,15 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         detached: await inspectDetachedDom(send),
       };
     };
+    let initialEmpty;
+    if (terminalIdleMs) {
+      await page.waitForFunction(
+        () =>
+          document.readyState === "complete" &&
+          document.querySelector("main")?.childElementCount === 0,
+      );
+      initialEmpty = await collectRendererLifetime(send, unit);
+    }
     if (inspection) await recordTeardown("beforeFirstOpen");
     const measurement = await measureRendererLifetime({
       send,
@@ -473,6 +492,17 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
         viewerResourceEntries: 1,
       });
     }
+    let terminal;
+    if (initialEmpty) {
+      const framesRemoved = await collectRendererLifetime(send, unit);
+      await delay(terminalIdleMs);
+      terminal = {
+        idleMs: terminalIdleMs,
+        initialEmpty,
+        framesRemoved,
+        afterIdle: await collectRendererLifetime(send, unit),
+      };
+    }
     check(
       ["idle", "empty"].includes(inspection)
         ? "empty_controller_each_cycle"
@@ -505,6 +535,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           }),
           ...(measureViewerTransfer && { viewerTransfers }),
           ...(canvasProfiles.length && { canvasProfiles }),
+          ...(terminal && { terminal }),
         },
         null,
         2,
