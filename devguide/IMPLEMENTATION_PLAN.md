@@ -106,7 +106,9 @@ maintainer acceptance for their two connected-display journeys under D44.
 Diego accepted I5.2 under D45 for the ionic and historical 1BRS controls.
 Both hosts retain the sealed historical measurements and the native 1IEP
 aromatic result in the bounded replay. The gallery and SVG legend show the
-owner-declared chemical state. I5.1 retains its separate scientific review.
+owner-declared chemical state. Diego confirmed the evaluated-empty 1IEP
+status and the ligand-centered 4G0C isotope labels on Nauta. I5.1 continues
+with the interface-centered 4G0C and aromatic control reviews.
 [1BRS scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1brs-controls)
 P1.2 can close separately once the actual Sabueso Card job and installed
 companion are received.

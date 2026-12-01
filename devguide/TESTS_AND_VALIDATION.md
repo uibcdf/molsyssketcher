@@ -2845,7 +2845,13 @@ verified against both pinned SHA-256 values. The ligand gallery passed
 export. Separate Python readback verified the two ring roles, eight native
 quantities and analysis scope. The scientific review also has guided
 workspace inputs for the 1IEP evaluated-empty result and both 4G0C
-compositions. The I5.1 scientific review continues separately.
+compositions. Diego reopened the 1IEP file on Nauta and read the inspector's
+evaluated-without-observations status. The guided Chromium control received
+the same status. It also selected both mapped H isotope-2 roles in each
+4G0C composition, found all six native roles and ten numerical measures,
+and linked both water-oxygen roles to source atom 4392. Diego confirmed the
+six roles and both isotope labels in the ligand-centered composition.
+The interface-centered and compound aromatic reviews continue under I5.1.
 [Historical preparation](REAL_INTERFACE_PROFILE.md#real-source-and-declared-control) ·
 [Aromatic reference](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)

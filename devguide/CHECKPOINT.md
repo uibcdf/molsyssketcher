@@ -23,7 +23,9 @@ the carrier and deposited indices for OD1 and distinguished the historical
 state from the ionic state in the gallery. Chromium and Qt retain the original
 signed measurements for all eight historical windows with the producer text.
 The restored 1IEP aromatic control also passes reopen and exact figure
-receiving in both hosts. The scientific review for I5.1 continues separately.
+receiving in both hosts. Diego read the evaluated-empty 1IEP status and
+both ligand-centered 4G0C isotope labels on Nauta. I5.1 continues with
+the interface-centered 4G0C and 1IEP aromatic controls.
 [1BRS scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1brs-controls)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
