@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import {
   cpSync,
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   renameSync,
@@ -70,6 +71,46 @@ try {
     cwd: temporary,
     stdio: "inherit",
   });
+  const installedNamespace = join(temporary, "node_modules", "@uibcdf");
+  mkdirSync(installedNamespace, { recursive: true });
+  symlinkSync(
+    join(relocated, "share", "molsyssketcher"),
+    join(installedNamespace, "molsyssketcher"),
+    "junction",
+  );
+  writeFileSync(
+    join(temporary, "consumer.mts"),
+    `import {
+  createSketcherWorkspace,
+  type PreparedMolecule,
+  type SketcherWorkspaceSnapshot,
+} from "@uibcdf/molsyssketcher";
+
+export function reopen(host: HTMLDivElement, snapshot: SketcherWorkspaceSnapshot) {
+  return createSketcherWorkspace(host, { instanceId: "installed-types" }).replace(snapshot);
+}
+
+export function source(molecule: PreparedMolecule) {
+  // @ts-expect-error The source declaration is immutable.
+  molecule.original.data = "replacement";
+  return molecule.original.source;
+}
+`,
+  );
+  execFileSync(
+    process.execPath,
+    [
+      join(root, "node_modules", "typescript", "bin", "tsc"),
+      "--strict",
+      "--module",
+      "NodeNext",
+      "--target",
+      "ES2022",
+      "--noEmit",
+      "consumer.mts",
+    ],
+    { cwd: temporary, stdio: "inherit" },
+  );
   const inventory =
     /The asset manifest must list the complete installed payload once/;
   checkRefusal(
@@ -129,6 +170,36 @@ try {
   );
   checkRefusal(
     relocated,
+    "unpaired-declaration",
+    (path, manifest) => {
+      const missing = "dist/workspace.d.ts";
+      rmSync(join(path, missing));
+      manifest.files = manifest.files.filter(({ path }) => path !== missing);
+    },
+    /Missing installed dist\/workspace\.d\.ts for dist\/workspace\.js/,
+  );
+  checkRefusal(
+    relocated,
+    "unpaired-module",
+    (path, manifest) => {
+      const missing = "dist/workspace.js";
+      rmSync(join(path, missing));
+      manifest.files = manifest.files.filter(({ path }) => path !== missing);
+    },
+    /Missing installed dist\/workspace\.js for dist\/workspace\.d\.ts/,
+  );
+  checkRefusal(
+    relocated,
+    "missing-public-types",
+    (path, manifest) => {
+      const missing = new Set(["dist/types.js", "dist/types.d.ts"]);
+      for (const member of missing) rmSync(join(path, member));
+      manifest.files = manifest.files.filter(({ path }) => !missing.has(path));
+    },
+    /Missing installed dist\/types\.d\.ts/,
+  );
+  checkRefusal(
+    relocated,
     "wrong-export",
     (path, manifest) => {
       const metadataPath = join(path, "package.json");
@@ -142,7 +213,7 @@ try {
     /dist\/documents\.js/,
   );
   console.log(
-    "Conda prefix-layout/relocation checks passed; no Conda archive was built or installed.",
+    "Conda staged prefix, relocation and TypeScript consumer checks passed.",
   );
 } finally {
   rmSync(temporary, { recursive: true, force: true });

@@ -43,6 +43,23 @@ archive. Its entry point predates the workspace API required by the current
 recipe. The current check exercised the layout without creating an archive.
 [Inventory and compatibility receipt](../../devguide/evidence/conda_recipe_inventory_20261130.json)
 
+### TypeScript declarations in the relocated prefix
+
+Removing `dist/types.d.ts` and its manifest entry let both JavaScript
+receivers accept the staged prefix. An independent TypeScript 5.9.3 consumer
+could no longer import `PreparedMolecule` through the package name. The shared
+reader now requires the public types module and checks each JavaScript module
+against its declaration counterpart. The recipe test, prepared receiver and
+visual staging reject all three new omission cases, including a removed pair
+for the public types module. All ten refusal cases pass across the three
+readers.
+
+The layout check compiles a separate TypeScript consumer against the relocated
+prefix with NodeNext resolution. It imports the prepared molecule and workspace
+snapshot types, exercises the workspace factory's signature and checks that the
+original source declaration is typed as immutable. The prepared Node receiver
+also accepts the intact historical private prefix and the current staged layout.
+
 ## Build and test the private recipe
 
 The recipe requires an explicit `MOLSYSSKETCHER_VERSION` in canonical

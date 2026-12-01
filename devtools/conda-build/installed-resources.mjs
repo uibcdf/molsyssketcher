@@ -74,6 +74,21 @@ export function readInstalledResources(
     payload.sort(),
     "The asset manifest must list the complete installed payload once.",
   );
+  const moduleNames = new Set(modules.map(({ name }) => name));
+  // The public declarations re-export a module reached only by TypeScript.
+  assert.ok(
+    moduleNames.has("types.d.ts"),
+    "Missing installed dist/types.d.ts.",
+  );
+  for (const name of moduleNames) {
+    const counterpart = name.endsWith(".js")
+      ? name.replace(/\.js$/u, ".d.ts")
+      : name.replace(/\.d\.ts$/u, ".js");
+    assert.ok(
+      moduleNames.has(counterpart),
+      `Missing installed dist/${counterpart} for dist/${name}.`,
+    );
+  }
   const files = new Map();
   for (const { path, sha256 } of manifest.files) {
     const bytes = regularBytes(join(directory, path), maxResourceBytes);

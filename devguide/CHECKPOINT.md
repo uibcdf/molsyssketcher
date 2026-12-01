@@ -298,6 +298,13 @@ It refuses a missing README or changed declaration, and its receipt records
 the exact manifest of each admitted prefix.
 [Prepared inventory receipt](evidence/conda_prepared_inventory_20261130.json)
 
+The relocated current prefix now receives an independent TypeScript consumer
+through the installed package name. The shared reader refuses omitted module
+or declaration counterparts and a missing public types module even when the
+manifest repeats the omission. The original private prefix still receives the
+prepared BTS and 1BRS journey.
+[Declaration receiving](../devtools/conda-build/README.md#typescript-declarations-in-the-relocated-prefix)
+
 The Conda builder starts from 122 verified archives in a fresh offline prefix.
 Its bounded local channel receives libmamba dry runs for both recipe prefixes
 using the 29 verified dependency archives. The npm cache installs the locked
