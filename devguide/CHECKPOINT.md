@@ -6,8 +6,8 @@ indefinitely. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **53 of 69 steps complete
-(76.8%)**, with 9 partial and 7 todo. Continue the remaining steps toward
+The [living plan](IMPLEMENTATION_PLAN.md) records **54 of 69 steps complete
+(78.3%)**, with 8 partial and 7 todo. Continue the remaining steps toward
 69/69 as their acceptance evidence becomes available. Both primary views
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
@@ -18,14 +18,13 @@ the guided follow-up and the existing BindingMT and development-host evidence.
 Scientific review, accessibility, performance and candidate qualification keep
 their own acceptance. [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
 
-The supervised scientific review has begun with 1BRS. Diego confirmed the
-carrier and deposited indices for OD1 in the guided workspace. Chromium and
-Qt retain the original signed measurements for all eight historical windows
-when the producer text is supplied. The gallery and printed SVG legends
-show each analysis's declared chemical state. The restored 1IEP aromatic
-control also passes reopen and exact figure receiving in both hosts. The historical
-reading and the distinct I5.1 scientific acceptance remain active.
-[Scientific review receiving](TESTS_AND_VALIDATION.md#scientific-review-receiving-under-maintainer-supervision)
+Diego accepted I5.2 for the two bounded 1BRS controls under D45. He confirmed
+the carrier and deposited indices for OD1 and distinguished the historical
+state from the ionic state in the gallery. Chromium and Qt retain the original
+signed measurements for all eight historical windows with the producer text.
+The restored 1IEP aromatic control also passes reopen and exact figure
+receiving in both hosts. The scientific review for I5.1 continues separately.
+[1BRS scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1brs-controls)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
@@ -453,10 +452,10 @@ dependencies offline.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Review the declared chemical representations | The verified remote archive serves 59 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt receive both sites and all six saved diagrams from the extracted archive. Reviewers can record independent findings for P2.2, I5.1 and I5.2 on the same issue. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote archive](evidence/scientific_review_20261130.zip) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) |
+| Review the declared chemical representations | The verified remote archive serves 59 prepared molecular cases and 15 interaction cases or windows with Node 24. Chromium and Qt receive both sites and all six saved diagrams from the extracted archive. P2.2 and I5.1 have separate scientific reviews on the same issue. [Review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Remote archive](evidence/scientific_review_20261130.zip) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
 | Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS cycles, 48 linked 1BRS cycles and exact saved-file reopen. The linked runs grow unit anonymous memory with stable DOM counters. Agree workload budgets and receive matched captures on a connected workstation. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
-| Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. The open 1BRS ionic drawings and their four deposited boundaries are available for independent review under I5.2. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
+| Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. Independent scientific review remains for I5.1. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. WebKitGTK receives both profiles from the same original Conda archive with 19 checks and receives native Save/Open and both SVGs from the separate relocated development layout. [WebKitGTK native files](INTERACTION_SNAPSHOT_PROFILE.md#webkitgtk-native-downloads-and-reopen) Firefox ESR also receives both original installed profiles with 19 checks and the relocated resource layout with ten native Save/Open checks. All four hosts save the same missing-mass JSON. [Firefox ESR native files](INTERACTION_SNAPSHOT_PROFILE.md#firefox-esr-native-downloads-and-reopen) · [Firefox ESR receiving](LINKED_VIEW_PROFILE.md#firefox-esr-receiving-of-the-private-conda-archive) · [WebKitGTK receiving](LINKED_VIEW_PROFILE.md#webkitgtk-receiving-of-the-private-conda-archive) [Deferred validation](RESUMING.md#deferred-candidate-validation) |
@@ -630,7 +629,7 @@ archive passes installed resource validation and both prepared consumers.
 Whole-product and public-candidate qualification continue under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 53 done, 9 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 54 done, 8 partial and 7 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -641,13 +640,13 @@ P3.2, P3.3 and I4.1 receive annotations and a shared calibrated layer in both
 views. P5.1 receives the native HTML inspectors and trusted keyboard paths in
 Chromium and Sabueso Qt. P5.2
 and I5.4 have captured-frame, Qt dense CPU and finite renderer-lifetime evidence.
-I5.2 retains the declared real-interface source journey. P4.1 and P4.2
+I5.2 has maintainer acceptance for both 1BRS controls. P4.1 and P4.2
 receive the complete reference workspace. P4.3, P4.4 and I5.3 receive the
 consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
 Completed items are P0.1/P0.2/P0.3/P0.4/P0.5/P0.7/P0.8, P1.1/P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
 P2.1/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
 I1.1/I1.2/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
-I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.3 and P4.1/P4.2/P4.3/P4.4.
+I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.2/I5.3/I5.5 and P4.1/P4.2/P4.3/P4.4/P4.5.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |

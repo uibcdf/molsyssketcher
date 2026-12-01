@@ -2818,8 +2818,7 @@ role of ASP D39. He confirmed that OD1 is identified as carrier atom 17
 and deposited atom 2896. The ionic reference retains both mapped roles,
 four deposited source bonds and the signed native charges and distance.
 The historical Baker–Hubbard query has its own prepared state and 16
-occurrences across eight windows. Its scientific reading and acceptance
-are tracked separately under I5.2.
+occurrences across eight windows.
 
 The original historical fixture retained structured quantity records. The
 browser-saved file in the review ZIP omitted producer text, so PyUnitWizard
@@ -2846,10 +2845,22 @@ verified against both pinned SHA-256 values. The ligand gallery passed
 export. Separate Python readback verified the two ring roles, eight native
 quantities and analysis scope. The scientific review also has guided
 workspace inputs for the 1IEP evaluated-empty result and both 4G0C
-compositions. I5.1 has its own scientific acceptance.
+compositions. The I5.1 scientific review continues separately.
 [Historical preparation](REAL_INTERFACE_PROFILE.md#real-source-and-declared-control) ·
 [Aromatic reference](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
+##### Maintainer acceptance of the 1BRS controls
+
+On 2026-12-01, Diego read the declared historical state in the first and
+last two-occurrence windows on Nauta and distinguished it from the ionic
+state in the same gallery. He had verified the ionic roles, distance, four
+deposited continuations and OD1 mapping, and the historical visible,
+retained and original counts after reopen. He explicitly accepted I5.2
+for the two 1BRS controls under his supervision as maintainer. The full
+historical query has eight windows in the host evidence. D45 records his
+bounded acceptance and the exact declared scope of each control.
+[Decision record](DECISIONS.md) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 ### Captured replacement frames for classified 1IEP
 
