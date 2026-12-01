@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Isolated Qt 1BRS preview reuse and task-owned native renderer buffer measurements.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceBase": "8922419f9bf2b64f36e23a13150dbe9887b7a043",
+  "previousSourceBufferReceiptSha256": "0de4817957539a161f6e714935f2ba6fb8162f11f47fb798d01d384c4206b060",
+  "originalViewerSha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+  "siteManifestSha256": "eeef061e2b6351df0cf378b8adc5b642fad0876f86e576e3136ebe8bc26f0a0b",
+  "pageBytes": 4096,
+  "viewerSizedDirectMapBytes": 15659008,
+  "moduleLocator": "/viewer.js",
+  "sourceHashes": {
+    "devtools/frame-latency/qt-viewer-buffers.mjs": "7897489a86ef175ee5bef1e95194f7e851d07fe67be7f6c13da4455ed06b9147",
+    "devtools/receive-linked-isolation.mjs": "e9f2675d86db81e1c56b2b03cab51ee3d8932bb71d56d925ba009d142bc4fef4",
+    "devtools/linked-isolation/retained-viewer.mjs": "e4657101649cdbcd0cde5cb58e04f0670a764629a3a4f44ac37d87a087b46088"
+  },
+  "limits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "swapMaxMiB": 0,
+    "pidsMax": 128,
+    "runtimeMaxSeconds": 75,
+    "concurrency": 1
+  },
+  "order": [
+    "fresh-a",
+    "document-a",
+    "controller-a",
+    "controller-b",
+    "document-b",
+    "fresh-b"
+  ],
+  "runs": {
+    "fresh-a": {
+      "mode": "viewer",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 44.768,
+      "hostReceiptSha256": "f0aece1669dccf6945c98533aab4d02b081c21eb6721b430454c43019dbdb0ce",
+      "nativeReceiptSha256": "27b7a7faf48f839a4224cd85d1f60ddd535adeb28478a5e944e0b27a6e8cefce",
+      "before": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16542448,
+        "otherBucketBytes": 883440,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 33226640,
+        "otherBucketBytes": 1908624,
+        "viewerSizedDirectMaps": 2,
+        "directMapBytesEach": [
+          15659008,
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 64626688,
+      "openAndCloseMedianMs": 3358.495909000001,
+      "viewerSizedMapChange": 1
+    },
+    "document-a": {
+      "mode": "viewer-reuse-document",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 38.691,
+      "hostReceiptSha256": "a56b2c1539c7bc44d1e75ceeaa3a119bfccc41781576e8bd96c65960113820b8",
+      "nativeReceiptSha256": "00e67c8443f299f55415da3cd279c531b9394995868ae8711c9ed52fe7f48813",
+      "before": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2827,
+          "jsEventListeners": 659
+        },
+        "bufferBytes": 18037040,
+        "otherBucketBytes": 2378032,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2833,
+          "jsEventListeners": 665
+        },
+        "bufferBytes": 18121184,
+        "otherBucketBytes": 2462176,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 62398464,
+      "openAndCloseMedianMs": 2566.2578765000017,
+      "retainedViewer": {
+        "controllerCreations": 8,
+        "viewerResourceEntries": 1
+      },
+      "afterFinalRetirement": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16408656,
+        "otherBucketBytes": 749648,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x3"
+      },
+      "viewerSizedMapChange": 0
+    },
+    "controller-a": {
+      "mode": "viewer-reuse-controller",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 33.47,
+      "hostReceiptSha256": "73781c6a509b771e91b2314e1248aaa32745b05ac58e746ca9348359feb7ac7c",
+      "nativeReceiptSha256": "194cf6854d926d1830db968d46328e06e472ed14aaeca67ea4ca36e6d2b783f9",
+      "before": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2826,
+          "jsEventListeners": 692
+        },
+        "bufferBytes": 20842918,
+        "otherBucketBytes": 5183910,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2826,
+          "jsEventListeners": 692
+        },
+        "bufferBytes": 20902518,
+        "otherBucketBytes": 5243510,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 33570816,
+      "openAndCloseMedianMs": 1877.8797539999996,
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "afterFinalRetirement": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16410144,
+        "otherBucketBytes": 751136,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x3"
+      },
+      "viewerSizedMapChange": 0
+    },
+    "controller-b": {
+      "mode": "viewer-reuse-controller",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 31.175,
+      "hostReceiptSha256": "73781c6a509b771e91b2314e1248aaa32745b05ac58e746ca9348359feb7ac7c",
+      "nativeReceiptSha256": "7b8a37c4a995406fc9eeb9bc834793fa60a14b7de97e4e9abb904c5c7c233402",
+      "before": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2826,
+          "jsEventListeners": 692
+        },
+        "bufferBytes": 20834998,
+        "otherBucketBytes": 5175990,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2826,
+          "jsEventListeners": 692
+        },
+        "bufferBytes": 20902630,
+        "otherBucketBytes": 5243622,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 51503104,
+      "openAndCloseMedianMs": 1467.5219939999997,
+      "retainedViewer": {
+        "controllerCreations": 1,
+        "viewerResourceEntries": 1
+      },
+      "afterFinalRetirement": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16410144,
+        "otherBucketBytes": 751136,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x3"
+      },
+      "viewerSizedMapChange": 0
+    },
+    "document-b": {
+      "mode": "viewer-reuse-document",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 37.755,
+      "hostReceiptSha256": "a56b2c1539c7bc44d1e75ceeaa3a119bfccc41781576e8bd96c65960113820b8",
+      "nativeReceiptSha256": "47f508985cc34bcb09d88db1d2d392e5822f44fac60b0cbf0ab0d3a6f2bc7071",
+      "before": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2827,
+          "jsEventListeners": 659
+        },
+        "bufferBytes": 18037232,
+        "otherBucketBytes": 2378224,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 3,
+          "nodes": 2833,
+          "jsEventListeners": 665
+        },
+        "bufferBytes": 18121424,
+        "otherBucketBytes": 2462416,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 53395456,
+      "openAndCloseMedianMs": 2488.6299560000007,
+      "retainedViewer": {
+        "controllerCreations": 8,
+        "viewerResourceEntries": 1
+      },
+      "afterFinalRetirement": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16408608,
+        "otherBucketBytes": 749600,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x3"
+      },
+      "viewerSizedMapChange": 0
+    },
+    "fresh-b": {
+      "mode": "viewer",
+      "qtRuntime": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "wallSeconds": 44.477,
+      "hostReceiptSha256": "f0aece1669dccf6945c98533aab4d02b081c21eb6721b430454c43019dbdb0ce",
+      "nativeReceiptSha256": "7d1978f5a0f51076bcd1137b485ce3984f2814b02fa1eef2f4d3192d88bdd0ce",
+      "before": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 16542448,
+        "otherBucketBytes": 883440,
+        "viewerSizedDirectMaps": 1,
+        "directMapBytesEach": [
+          15659008
+        ],
+        "requestGuid": "0x1"
+      },
+      "afterSix": {
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 14,
+          "jsEventListeners": 0
+        },
+        "bufferBytes": 33226688,
+        "otherBucketBytes": 1908672,
+        "viewerSizedDirectMaps": 2,
+        "directMapBytesEach": [
+          15659008,
+          15659008
+        ],
+        "requestGuid": "0x2"
+      },
+      "unitAnonymousChangeBytes": 87986176,
+      "openAndCloseMedianMs": 3461.740630000002,
+      "viewerSizedMapChange": 1
+    }
+  }
+}

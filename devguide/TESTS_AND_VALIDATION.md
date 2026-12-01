@@ -2031,6 +2031,50 @@ an installed Card/Deck control and connected-display
 measurements before this can qualify the product lifecycle.
 [Comparison receipt](evidence/viewer_document_reuse_20261130.json)
 
+#### Qt viewer buffers with a retained document
+
+Run the same staged 1BRS site in the three lifetime modes above. In each
+dedicated Qt unit, set `MOLSYSSKETCHER_LIFETIME_QT_VIEWER_BUFFERS=1`
+alongside `MOLSYSSKETCHER_LIFETIME_UNIT`. For example, from that unit:
+
+```bash
+node devtools/receive-linked-isolation.mjs qt SITE SABUESO OUTPUT viewer-reuse-document 6 250
+```
+
+The selector reads a separate detailed renderer dump at the post-warmup
+and measured checkpoints. Both reuse modes also capture after terminal
+frame retirement. The receiver verifies the same owned renderer within
+each dump, one buffer inventory and exact accounting from bucket and
+direct-map totals. The report tracks the 15,659,008-byte size established
+by the original viewer-source controls.
+[Viewer source buffer](#viewer-source-text-after-frame-retirement)
+
+Six launches used the original admitted viewer bytes and the same 48-atom
+1BRS replay. Each completed two warmups and six measured reopens, in
+fresh-frame, retained-document, retained-controller order and then in
+reverse. Both reuse modes checked frame 0 and an empty initial selection.
+Each run selected atom 29 and completed the declared close. The reuse
+launches recorded one resource entry for `viewer.js` apiece.
+
+| Preview lifetime | Viewer-sized direct maps, after warmup to after six | Total renderer buffer increase, first / second | Open plus close median, first / second |
+| --- | ---: | ---: | ---: |
+| Fresh frame and controller | 1 to 2 in both runs | +15.91 / +15.91 MiB | 3.36 / 3.46 s |
+| Retained document, fresh controller | 1 to 1 in both runs | +0.08 / +0.08 MiB | 2.57 / 2.49 s |
+| Retained document and controller | 1 to 1 in both runs | +0.06 / +0.06 MiB | 1.88 / 1.47 s |
+
+The retained controller keeps its DOM counts stable while closed. The
+retained document with a fresh controller adds six nodes and six
+listeners in each run. Terminal retirement recovers one document,
+14 nodes and zero listeners in all four reuse launches. One
+viewer-sized direct map remains at that checkpoint. Whole-unit
+anonymous memory increases by 61.63–83.91 MiB with fresh frames,
+50.92–59.51 MiB with a retained document and 32.02–49.12 MiB with a
+retained controller. This is the isolated Qt profile with virtual X.
+Installed Card/Deck behavior and accepted physical-display budgets
+remain P5.2 work.
+[Native buffer receipt](evidence/qt_viewer_buffer_reuse_20261201.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 #### Inspecting the closed retained viewer in Chromium
 
 Set `MOLSYSSKETCHER_LIFETIME_VIEWER_INSPECTION` when running

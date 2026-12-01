@@ -12,6 +12,7 @@ import {
   lifecycleUnitSampler,
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
+import { receiveQtViewerBuffers } from "./frame-latency/qt-viewer-buffers.mjs";
 import { selectModelReplay } from "./linked-isolation/replay-operations.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
 import { stageExample } from "./staged-example.mjs";
@@ -226,6 +227,13 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
   const unit = lifecycleUnitSampler(process.env.MOLSYSSKETCHER_LIFETIME_UNIT, {
     processMemory: true,
   });
+  const traceQtViewerBuffers =
+    process.env.MOLSYSSKETCHER_LIFETIME_QT_VIEWER_BUFFERS === "1";
+  assert.ok(
+    !traceQtViewerBuffers ||
+      (host === "qt" && unit && (mode === "viewer" || retainViewer)),
+    "Viewer buffer tracing requires an isolated Qt viewer run in a dedicated unit.",
+  );
   const exercise = async ({ page, check, send }) => {
     const times = [];
     const closeTimes = [];
@@ -250,6 +258,11 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
             captureCreationStacks && completed === cycles,
             !inspectFinalOnly || completed === cycles,
           ),
+      }),
+      ...(traceQtViewerBuffers && {
+        inspect: async () => ({
+          viewerBuffers: await receiveQtViewerBuffers(page),
+        }),
       }),
       async exercise(count) {
         for (let i = 0; i < count; i++) {
@@ -386,6 +399,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
       },
     });
     let retainedViewer;
+    let viewerBuffersAfterRetirement;
     if (retainViewer) {
       const retired = await page.evaluate(() => {
         const frame = document.querySelector("main iframe");
@@ -408,6 +422,14 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           await delay(settleMs);
           await recordTeardown("afterSettle");
         }
+      }
+      if (traceQtViewerBuffers) {
+        if (settleMs) await delay(settleMs);
+        const { afterCollection } = await collectRendererLifetime(send);
+        viewerBuffersAfterRetirement = {
+          afterCollection,
+          viewerBuffers: await receiveQtViewerBuffers(page),
+        };
       }
       retainedViewer = retired.statistics;
       if (expectedViewerOperations)
@@ -442,6 +464,7 @@ async function receive(host, site, output, mode, cycles, settleMs, sabueso) {
           openToReadyMs: times.slice(measurement.warmupCycles),
           closeToRetiredMs: closeTimes.slice(measurement.warmupCycles),
           ...(retainedViewer && { retainedViewer }),
+          ...(viewerBuffersAfterRetirement && { viewerBuffersAfterRetirement }),
           ...(inspection && { viewerInspection: inspection }),
           ...(inspection && { teardown }),
           ...(inspectFinalOnly && { detachedDomQuery: "final only" }),

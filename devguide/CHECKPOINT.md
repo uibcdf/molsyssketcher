@@ -34,6 +34,14 @@ Escaping wide characters in comments reduces the diagnostic module map
 to 7,835,648 bytes and receives the linked Qt selector with exact 1BRS
 selection and disposal. [Source buffer and comment control](TESTS_AND_VALIDATION.md#viewer-source-text-after-frame-retirement)
 
+Two six-reopen Qt launches per mode confirm that the native source-buffer
+count rises from one to two with fresh frames and stays at one across
+both reuse modes. All four terminal retirements recover the original
+DOM counts and leave one source-sized map. The isolated selector can now
+record these allocator counts directly. The supported Card/Deck receiving
+and memory limits remain open.
+[Qt buffer reuse](TESTS_AND_VALIDATION.md#qt-viewer-buffers-with-a-retained-document)
+
 The six locally actionable steps have new scoped evidence. Budget replay
 requires matching workload order and sample counts. Both development hosts
 receive relative stereo without deriving absolute bond labels from OR
