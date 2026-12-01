@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "sourceRevision": "839f624e494644912e508d73c827ed55efd0df6d",
+  "scope": "Attribution and reduction of the viewer source-text direct mapping at installed 1BRS Preview close.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "previousAllocatorReceiptSha256": "a4a4ddf76b9f56cab8b009df2f0c452eddff4d9cbc1fca63e5b1d7e8cf4dc6a0",
+  "admittedViewerManifestSha256": "ff797e2591fb5905398ff1767f890b409ea047591d0e58b93894d1ef11e4fc53",
+  "renderer": {
+    "qtWebEngine": "6.11.2",
+    "sabueso": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+  },
+  "allocationPageBytes": 4096,
+  "unitLimits": {
+    "allowedCpus": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "pidsMax": 128,
+    "concurrency": 1,
+    "installedRuntimeMaxSeconds": 65,
+    "isolatedRuntimeMaxSeconds": 60
+  },
+  "trace": {
+    "transport": "ReturnAsStream",
+    "detail": "detailed",
+    "match": "One requested dump per trace and one allocator-bearing event for its unchanged task-owned renderer PID.",
+    "selectorSha256": {
+      "stage.mjs": "d4ac735ac257c9d968b86dede465856cf6c02642f2588f78778a659284e545f5",
+      "receive.mjs": "7866d6990c264f207fc60ade294d1a2930a0e030e1e87d6f954ffbdf2a5a1e46",
+      "trace-phase.mjs": "808f47d56c13b8efe3b1c82d5f18207c55231d761ae203c06c4180f71805f9e7",
+      "stage-ascii.mjs": "a18ef5bcfb727e2af346b4891115a32be1c2520d7c16b9888e4f996cc2947c72",
+      "stage-normalized.mjs": "e8674f949868ae91da390c6d3063c3f83776784b575e43583cbaab453505ff55"
+    }
+  },
+  "warmupCycles": 2,
+  "measuredCyclesPerTrial": 1,
+  "profiles": {
+    "original": {
+      "sha256": "6d252c5b8c244cc4027b80373b8d07e25818c3ce4a95fff35558a2b631b93dbd",
+      "utf8Bytes": 7830833,
+      "utf16CodeUnits": 7829269,
+      "expectedDirectMapBytes": 15659008,
+      "containsNonLatin1": true
+    },
+    "padded": {
+      "sha256": "2b0fd4857a703016a7aedab9958242c2bed66d1e6035c7c6671919159d9be08a",
+      "utf8Bytes": 8092977,
+      "utf16CodeUnits": 8091413,
+      "expectedDirectMapBytes": 16183296,
+      "containsNonLatin1": true
+    },
+    "ascii": {
+      "sha256": "c694bb1d830e587ded47d3e85b2ab78b52d97226339a8a04946ff8b5dd8c110a",
+      "utf8Bytes": 7829269,
+      "utf16CodeUnits": 7829269,
+      "expectedDirectMapBytes": 7831552,
+      "containsNonLatin1": false,
+      "textOnly": true
+    },
+    "one-wide": {
+      "sha256": "c5db2b0b7d951c75018df5564450862047f531b26ef73286d6e67aa320885278",
+      "utf8Bytes": 7829270,
+      "utf16CodeUnits": 7829269,
+      "expectedDirectMapBytes": 15659008,
+      "containsNonLatin1": true,
+      "textOnly": true
+    },
+    "normalized": {
+      "sha256": "003115ebe8bc189b2b1e6f81b04072e595a5fa973d4925eb01eb0a9db49d4904",
+      "utf8Bytes": 7834813,
+      "utf16CodeUnits": 7834813,
+      "expectedDirectMapBytes": 7835648,
+      "containsNonLatin1": false,
+      "changedCommentLines": 69
+    }
+  },
+  "installedSimpleClose": {
+    "open-a": {
+      "hostReceiptSha256": "b975dc596b0137e27aa99f54be55df33ef998122cd12e7db652d0ba295ed124a",
+      "checks": 5,
+      "wallSeconds": 33.192,
+      "traceSha256": "875759b8317bff32df66483a1a83cf435a597834d9872eb25b38268504951cda",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "bufferAllocatedBytes": 34142256,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          }
+        },
+        {
+          "phase": "deckAfterReturn",
+          "bufferAllocatedBytes": 50399648,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 16257392,
+        "addedDirectMapsAllocatedBytesEach": [
+          15659008
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "open-b": {
+      "hostReceiptSha256": "b975dc596b0137e27aa99f54be55df33ef998122cd12e7db652d0ba295ed124a",
+      "checks": 5,
+      "wallSeconds": 32.577,
+      "traceSha256": "a704e2d9aa416530d4bb11d21270b81a9de159eb11e99fb8502aebd97fa07032",
+      "phases": [
+        {
+          "phase": "deckBeforeOpen",
+          "bufferAllocatedBytes": 34162960,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          }
+        },
+        {
+          "phase": "deckAfterReturn",
+          "bufferAllocatedBytes": 50420352,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 327,
+            "jsEventListeners": 582
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 16257392,
+        "addedDirectMapsAllocatedBytesEach": [
+          15659008
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    }
+  },
+  "isolatedControls": {
+    "import-original": {
+      "profile": "original",
+      "operation": "import",
+      "hostReceiptSha256": "f339d5a1a01fd992b4f0212d5b3b0dfe4830a00910400918d424b5de497f9c72",
+      "checks": 8,
+      "wallSeconds": 13.098,
+      "traceSha256": "852720b1e837873cd3cdf1a45377fe6a9b399425d17972aea10fe54120768448",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 16006304,
+          "directMapsAllocatedBytesEach": [
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 31666528,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 15660224,
+        "addedDirectMapsAllocatedBytesEach": [
+          15659008
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "import-padded": {
+      "profile": "padded",
+      "operation": "import",
+      "hostReceiptSha256": "2d8f79b8fa369defc02c4f63b79f6a194ae456d3b7a86edaee85f4e6f5c265ef",
+      "checks": 8,
+      "wallSeconds": 12.981,
+      "traceSha256": "0ad309b220775b17be0f6d6f81b65c9ca2e9c679feb9236a77c0fbf0a9d1f77c",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 16530592,
+          "directMapsAllocatedBytesEach": [
+            16183296
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 32715104,
+          "directMapsAllocatedBytesEach": [
+            16183296,
+            16183296
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 16184512,
+        "addedDirectMapsAllocatedBytesEach": [
+          16183296
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "stream-original": {
+      "profile": "original",
+      "operation": "stream",
+      "hostReceiptSha256": "f339d5a1a01fd992b4f0212d5b3b0dfe4830a00910400918d424b5de497f9c72",
+      "checks": 8,
+      "wallSeconds": 10.938,
+      "traceSha256": "035593df94a0e38456a691d869b2c404573a04fafe86c2e5bf3240a9277ae9fa",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 16449056,
+          "directMapsAllocatedBytesEach": [
+            1118208,
+            1118208,
+            1376256,
+            1376256,
+            1445888,
+            1540096,
+            1572864
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 24380720,
+          "directMapsAllocatedBytesEach": [
+            1118208,
+            1118208,
+            1376256,
+            1376256,
+            1441792,
+            1441792,
+            1445888,
+            1540096,
+            1572864,
+            2097152
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 7931664,
+        "addedDirectMapsAllocatedBytesEach": [
+          1441792,
+          1441792,
+          2097152
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "text-original": {
+      "profile": "original",
+      "operation": "text",
+      "hostReceiptSha256": "f339d5a1a01fd992b4f0212d5b3b0dfe4830a00910400918d424b5de497f9c72",
+      "checks": 8,
+      "wallSeconds": 11.694,
+      "traceSha256": "6efe8f48e7bc7fb6d35d6fd0cfed7fb2cf098235be98e070ee5dd64b8b0821b6",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 31665488,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 47326176,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 15660688,
+        "addedDirectMapsAllocatedBytesEach": [
+          15659008
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "text-ascii": {
+      "profile": "ascii",
+      "operation": "text",
+      "hostReceiptSha256": "123cb790df6facafc155877f74f129eae481d01283ce6191b690b84f4dea1cee",
+      "checks": 8,
+      "wallSeconds": 11.188,
+      "traceSha256": "60478e94f0b6e018262a16bb83d67aa0ea57ec4b5a5d59b2d9c93e04c72d0ef4",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 16010608,
+          "directMapsAllocatedBytesEach": [
+            7831552,
+            7831552
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 23843792,
+          "directMapsAllocatedBytesEach": [
+            7831552,
+            7831552,
+            7831552
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 7833184,
+        "addedDirectMapsAllocatedBytesEach": [
+          7831552
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "text-one-wide": {
+      "profile": "one-wide",
+      "operation": "text",
+      "hostReceiptSha256": "f5e9c11fcb52825033760c003936bdc5a936c69cfe6c39b705a95236f736ae97",
+      "checks": 8,
+      "wallSeconds": 11.467,
+      "traceSha256": "88919273f0b7ee758f4e3c4e227e253ff080a52049ebfe97a8a8409477fb8cf7",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 31665520,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 47326208,
+          "directMapsAllocatedBytesEach": [
+            15659008,
+            15659008,
+            15659008
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 15660688,
+        "addedDirectMapsAllocatedBytesEach": [
+          15659008
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    },
+    "import-normalized": {
+      "profile": "normalized",
+      "operation": "import",
+      "hostReceiptSha256": "2e4e48a2714eea50b85f24dc695d070c327d372ba14e403e28e37ecec4d942ba",
+      "checks": 8,
+      "wallSeconds": 12.896,
+      "traceSha256": "114e2c189a90b53a0801f15b8fc23d4ce2b8c917a0d65d6dacd0ea02aec73a75",
+      "phases": [
+        {
+          "phase": "afterTwoWarmups",
+          "bufferAllocatedBytes": 8182944,
+          "directMapsAllocatedBytesEach": [
+            7835648
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        },
+        {
+          "phase": "afterOneMeasuredCycle",
+          "bufferAllocatedBytes": 16019808,
+          "directMapsAllocatedBytesEach": [
+            7835648,
+            7835648
+          ],
+          "domAfterCollection": {
+            "documents": 1,
+            "nodes": 9,
+            "jsEventListeners": 0
+          }
+        }
+      ],
+      "delta": {
+        "bufferAllocatedBytes": 7836864,
+        "addedDirectMapsAllocatedBytesEach": [
+          7835648
+        ],
+        "removedDirectMapsAllocatedBytesEach": []
+      }
+    }
+  },
+  "commentNormalizationControl": {
+    "esbuildVersion": "0.27.0",
+    "identicalExecutableTransformSha256": "225535d5b45ec7a131874ca6ca1f188604b2e99f5ebb0abff8edbed535ac350e",
+    "functionalLinkedReceiving": {
+      "hostReceiptSha256": "0411122cbb17d2d756ac2a6e8ca7e915028e1ee4ff790d87dcd96b5fe2b01686",
+      "checks": 7,
+      "wallSeconds": 24.011,
+      "siteManifestSha256": "a2765f44207efd7068a4c6de9999712fad1416fef87d60e9eee4f71ae8e38a9b",
+      "viewerSha256": "003115ebe8bc189b2b1e6f81b04072e595a5fa973d4925eb01eb0a9db49d4904"
+    }
+  }
+}

@@ -1661,6 +1661,48 @@ ordinary buckets account for the remaining 723,776 bytes. The comparison
 uses the multiset of sizes because direct-map IDs belong to each dump.
 [Allocator trace receipt](evidence/installed_linked_allocator_trace_20261130.json)
 
+#### Viewer source text after frame retirement
+
+Two installed 1BRS journeys open the 48-atom preview, close it and return
+to the Deck without selecting an atom or visiting the retained reference.
+The original admitted viewer and model reproduce the additional
+15,659,008-byte allocation in both launches.
+
+The Qt isolation receiver opens a fresh iframe for each trial and retires
+it before collection. Its viewer resource contains 7,830,833 UTF-8 bytes
+and decodes to 7,829,269 UTF-16 code units. Doubling the code-unit count and
+rounding up to a 4,096-byte page gives 15,659,008 bytes. Both the original
+module import and a response decoded with `Response.text()` produce this
+additional direct map in the buffer partition. The module control checks
+the viewer factory and keeps the canvas count at zero.
+
+| Measured isolated operation | Additional direct mappings in the buffer partition |
+| --- | --- |
+| Import the original module | 15,659,008 bytes |
+| Append a 262,144-byte ASCII comment and import the module | 16,183,296 bytes |
+| Stream the original resource as bytes | 1,441,792 bytes twice and 2,097,152 bytes |
+| Decode the original resource as text | 15,659,008 bytes |
+| Decode same-length ASCII text | 7,831,552 bytes |
+| Replace one ASCII character with `U+03A9` and decode as text | 15,659,008 bytes |
+| Escape the wide characters in the original module comments and import | 7,835,648 bytes |
+
+The padded module adds exactly 524,288 bytes to the direct map. The two
+synthetic text controls have the same code-unit count and differ by one
+UTF-8 byte. Their direct maps differ by a factor of approximately two.
+The measurements account for all buffer buckets and direct maps and retain
+the restored DOM counts.
+
+The original bundle has non-Latin-1 characters on 69 comment lines. A
+diagnostic copy escapes those characters in the comments. esbuild 0.27.0
+emits identical code for both inputs with whitespace minification, legal
+comments omitted and ASCII output. The diagnostic copy reduces the large
+allocation to 7.47 MiB in the import control. It also passes the linked Qt
+receiver with the original 1BRS model, exact mapped selection and disposal.
+The normalized bundle is a private diagnostic input. Bundle ownership and
+the lifetime of decoded source text remain with the viewer and renderer.
+[Executed buffer provenance](evidence/viewer_source_buffer_20261201.json) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386)
+
 #### Updated teardown handoff for installed receiving
 
 The [teardown overlay](evidence/linked_teardown_overlay_20261130.zip) applies

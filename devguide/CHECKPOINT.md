@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-11-30**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-01**, America/Mexico_City. Product work continues on Forgejo.
 The maintainer postponed the full Ixtlilton validation and packaging turn
 indefinitely. GitHub access and mirroring remain paused.
 
@@ -26,6 +26,13 @@ return. The source-only comparison adds 0.21 MiB. One detailed run finds
 an additional direct map of 15,659,008 allocated bytes, accounting for
 95.58% of that run's buffer increase. Allocation ownership remains open.
 [Installed allocator trace](TESTS_AND_VALIDATION.md#live-allocations-in-the-qt-renderer-after-native-close)
+
+The original viewer source decodes to the observed 15,659,008-byte
+direct map after page rounding. Import-only, text-only and padded module
+controls reproduce or shift the allocation by the predicted amounts.
+Escaping wide characters in comments reduces the diagnostic module map
+to 7,835,648 bytes and receives the linked Qt selector with exact 1BRS
+selection and disposal. [Source buffer and comment control](TESTS_AND_VALIDATION.md#viewer-source-text-after-frame-retirement)
 
 The six locally actionable steps have new scoped evidence. Budget replay
 requires matching workload order and sample counts. Both development hosts
