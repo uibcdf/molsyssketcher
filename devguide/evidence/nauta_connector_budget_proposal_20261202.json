@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "state": "proposed-before-repeat",
+  "workload": {
+    "scenario": "interaction",
+    "operation": "pointer-select",
+    "sceneLifetime": "retained",
+    "layout": "column",
+    "target": {
+      "kind": "participant",
+      "role": "acceptor",
+      "occurrenceIndex": 0,
+      "surface": "connector"
+    },
+    "endpoint": "frame-timestamp",
+    "warmupsPerLaunch": 1,
+    "measuredPerLaunch": 24,
+    "launchOrder": ["chromium", "qt", "qt", "chromium"]
+  },
+  "display": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [1920, 1080],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "siteManifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+  "previousFixedRepeatSha256": "0e5c3b7044bc24f8429df3489cb644d23b7a74ba4e64e045c8db7beb297e887a",
+  "qtReferenceSummarySha256": {
+    "connector-1": "0a24fae6eb72b15c824f4d0a815bf638593cf1a142c7c0c1d6a202e197c23cb6",
+    "connector-2": "5953b8d6e84a8d7e69a85f2fd8a49c2178d932d78845c28c80f461c41d4612d9"
+  },
+  "referenceCaptureP95Ms": {
+    "chromiumPriorRepeat": 31.4941,
+    "connector-1": 27.7729,
+    "connector-2": 25.9951
+  },
+  "method": "Use the largest observed p95, add 20 percent and round up to 5 ms.",
+  "proposedP95Ms": 40
+}

@@ -120,9 +120,9 @@ Qt selection misses and the two long replacement captures.
 [Nauta Qt frames](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
 [Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance)
 
-For P0.6 on Nauta, the independent repeat meets the proposed 800 ms
-workspace opening limit in both hosts (40 launches) and the proposed
-170 ms limit for synthetic 48-role replacement (48 captures). The direct
+For P0.6 on Nauta, Diego adopts the 800 ms workspace opening and 170 ms
+synthetic 48-role replacement p95 limits under D51. Both hosts meet the
+limits across 40 launches and 48 replacement captures. The direct
 1BRS connector reference receives 48 exact acceptor picks. The repeat
 reports a 31.49 ms changed-frame p95 in Chrome against the proposed
 25 ms. In Qt, the receiver stops when a click at the expected point leaves
@@ -132,6 +132,13 @@ The frame receiver now writes the live geometric hit, event modifiers and SVG
 state into a failed assertion. Normal clicks and deliberate Shift-clicks in
 Chrome and Qt verify the diagnostic.
 [Nauta load proposal and repeat](TESTS_AND_VALIDATION.md#independent-repeat-of-the-nauta-load-proposal)
+
+The Qt pointer follow-up receives 192 exact selections. Four fresh
+connector launches receive 96 further selections. All four p95 values
+meet the 40 ms proposal, with 27.44 ms as the highest Chrome value and
+11.66 ms as the highest Qt value. Performance #23 tracks the earlier
+intermittent miss.
+[Connector limit repeat](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s

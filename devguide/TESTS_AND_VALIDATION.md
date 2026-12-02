@@ -1553,8 +1553,8 @@ coordinates and the selection stayed empty. The receiver stopped and
 retained the failure. Two Qt diagnostic sessions on the same retained scene
 then selected the correct target in all 96 captures. They recorded DOM
 pointer events and whether navigation consumed a click. The cause of the
-intermittent Qt miss remains open. The opening and replacement limits
-remain proposed.
+intermittent Qt miss remains open. Diego adopts the 800 ms opening and
+170 ms replacement p95 limits for Nauta under D51.
 [Independent repeat receipt](evidence/nauta_p06_budget_repeat_20261202.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
@@ -1573,12 +1573,42 @@ The finite feature matrix receives the admitted molecular inputs and visible
 refusals under D47. The owner-native 1IEP, 4G0C and 1BRS controls cover the
 ligand and interface diagram modes, including evaluation without observations.
 The workspace receives exact reopening and refusal with both views retained.
-The invalid draft case runs in the bounded editing experiment.
+The provider boundary receives bounded intake, retirement of obsolete
+results and recovery. The invalid draft case runs in the bounded editing
+experiment.
 [Molecular matrix](RDKIT_PROVIDER.md#maintainer-acceptance-of-the-finite-representation-profile) ·
 [1IEP and 4G0C](#maintainer-acceptance-of-the-1iep-and-4g0c-controls) ·
 [1BRS](#maintainer-acceptance-of-the-1brs-controls) ·
 [Joint workspace](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files) ·
+[Preparation and recovery](RDKIT_PROVIDER.md#molecular-source-import-and-export) ·
 [Draft experiment](EDITOR.md#saved-drafts-in-the-internal-experiment)
+
+#### Direct connector limit repeat on Nauta
+
+Four Qt follow-up launches receive 192 exact selections across the direct
+1BRS acceptor connector, the sparse 1BRS donor and the BTS carbon. Both
+48-sample connector launches exceed the initial 25 ms proposal at p95.
+The revised proposal uses the largest complete Chrome or Qt reference,
+31.49 ms, adds 20 percent and rounds up to 40 ms before a fresh repeat.
+[Fixed connector proposal](evidence/nauta_connector_budget_proposal_20261202.json)
+
+The repeat clicks the acceptor connector of 1BRS occurrence 0 in the
+same retained observation-column diagram. Each fresh launch records one
+warm-up and 24 exact selections on Nauta's connected Wayland display.
+
+| Launch | Click to changed frame p95 | Longest capture |
+| --- | ---: | ---: |
+| Chrome 158, first launch | 27.44 ms | 31.84 ms |
+| Qt WebEngine 6.11.2, first launch | 10.10 ms | 10.25 ms |
+| Qt WebEngine 6.11.2, second launch | 11.66 ms | 11.97 ms |
+| Chrome 158, second launch | 17.43 ms | 18.78 ms |
+
+Strict replay binds the 96 changed captures to their receipts and
+reproduces all four passing outcomes against 40 ms. The earlier
+intermittent Qt miss stays in the performance follow-up with its incomplete
+receipt and failure diagnostics.
+[Executed receipt](evidence/nauta_connector_budget_repeat_20261202.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ### Installed BTS Card/Deck lifetime
 

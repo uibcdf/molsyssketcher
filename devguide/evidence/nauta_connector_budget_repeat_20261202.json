@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Qt pointer follow-up and a frozen connector capture budget repeat on Nauta's connected display.",
+  "sourceBase": "1eb1b13e183986148bdb54df0c1d9371a650ad0c",
+  "diagnosticAppSha256": "4d09ef306aac4e8d2d7d2e86094af1adf8050e8ae3e568b39168ccc4238398a6",
+  "proposalSha256": "1951a9ded5df5cd873a59f4af007c85dadda7026af1360d92215afffbb753e34",
+  "display": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [
+      1920,
+      1080
+    ],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "frameReceiverSha256": "9dbb9e6deae1b5c72420aafe44fbe708d23fdc88de655297b5fad1aa16a41b8c",
+  "limits": {
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 95
+  },
+  "qtFollowUp": {
+    "run": "qt-pointer-followup.ZkHqRU",
+    "validClicks": 192,
+    "selectionMissesInFollowUp": 0,
+    "launches": [
+      {
+        "launch": "connector-1",
+        "host": "qt",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 48,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 12.6726,
+          "p95": 27.7729,
+          "min": 7.6663,
+          "max": 29.5842
+        },
+        "domCommitMs": {
+          "median": 1.3999,
+          "p95": 1.7998,
+          "min": 0.7,
+          "max": 1.8
+        },
+        "peakTasks": 93,
+        "receiptSha256": "92a44bb74291f7515be9525e7988a07c439db20db9ea15c70f292fb7aac0ee91",
+        "timingSha256": "59db485b1f1d73adbe796a4a46ef50896049b0b3c2073213fba66b6f47f0a335",
+        "strictSummarySha256": "0a24fae6eb72b15c824f4d0a815bf638593cf1a142c7c0c1d6a202e197c23cb6"
+      },
+      {
+        "launch": "connector-2",
+        "host": "qt",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 48,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 13.2476,
+          "p95": 25.9951,
+          "min": 6.854,
+          "max": 27.4861
+        },
+        "domCommitMs": {
+          "median": 1.3999,
+          "p95": 1.7,
+          "min": 0.7002,
+          "max": 3.6001
+        },
+        "peakTasks": 93,
+        "receiptSha256": "fafd4f25c51f49d610a28b49df1fa61880ea3fdaad29eb1b4499390eebeb4dba",
+        "timingSha256": "c9a6c2fa41fecab14b6dc8ab1cc0c0610756464744e38d1a9930d7361d68dbc5",
+        "strictSummarySha256": "5953b8d6e84a8d7e69a85f2fd8a49c2178d932d78845c28c80f461c41d4612d9"
+      },
+      {
+        "launch": "sparse-donor",
+        "host": "qt",
+        "manifestSha256": "593a44ccb6a2621e5ea9cda9aafb88ff10ce39442f33568062f8f055821c87cd",
+        "target": {
+          "kind": "participant",
+          "role": "donor",
+          "occurrenceIndex": 0
+        },
+        "samples": 48,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 10.476,
+          "p95": 22.1438,
+          "min": 6.415,
+          "max": 25.374
+        },
+        "domCommitMs": {
+          "median": 1.0999,
+          "p95": 1.5,
+          "min": 0.7,
+          "max": 1.8
+        },
+        "peakTasks": 91,
+        "receiptSha256": "72998c6eea97e7c460d847a372d266f95b2cbfec79b700156cc3609ea0c71e89",
+        "timingSha256": "227c68b68edfad08b71e16f66bc604e776935e95fe997bac927cba238ad574ea",
+        "strictSummarySha256": "faccc9e3b903a2e1c613e9d0da8638ea1a405cb9c21a9f1af5a7e5d73939cdc1"
+      },
+      {
+        "launch": "bts-click",
+        "host": "qt",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "atom",
+          "semanticId": "atom:0"
+        },
+        "samples": 48,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 6.9867,
+          "p95": 21.6802,
+          "min": 5.9661,
+          "max": 36.4829
+        },
+        "domCommitMs": {
+          "median": 0.8,
+          "p95": 1.3,
+          "min": 0.5999,
+          "max": 1.7998
+        },
+        "peakTasks": 91,
+        "receiptSha256": "41245c08be97ffffa8892ad9b3c8951bffdd24bcdff688c97f437cc4039c6192",
+        "timingSha256": "0e3d48e6dcd2bbb2e9c421153aae81076eaa8d7601280bd1778db5271a9b332a",
+        "strictSummarySha256": "2549d715ebfd51a8b66bf24ccc357fdb1450c0c11b4af5ddce53e7ca0fab3a79"
+      }
+    ]
+  },
+  "connectorBudgetRepeat": {
+    "run": "connector-budget-40.7ucPP2",
+    "proposedP95Ms": 40,
+    "validClicks": 96,
+    "withinLimitInAllFourLaunches": true,
+    "launches": [
+      {
+        "launch": "01-chromium",
+        "host": "chromium",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 24,
+        "viewportCssPixels": {
+          "width": 1256,
+          "height": 788
+        },
+        "captureMs": {
+          "median": 12.7158,
+          "p95": 27.4429,
+          "min": 5.6411,
+          "max": 31.835
+        },
+        "domCommitMs": {
+          "median": 0.65,
+          "p95": 0.9001,
+          "min": 0.4001,
+          "max": 1.3
+        },
+        "peakTasks": 116,
+        "receiptSha256": "4fc3d36f40b2dafbfe79447fe74ee5d2fd99666b7f13bfc11812c12ffdbd2d46",
+        "timingSha256": "422f7cf345b9cf4864081898b29a9dbf19a005ba265f5ec3a9a9c0662f4295bc",
+        "strictSummarySha256": "686c3f31fcc8cf3436b7aca491ca9df6ca70322fe20e94bc4a20b94604b91f01",
+        "withinFixedP95Limit": true
+      },
+      {
+        "launch": "02-qt",
+        "host": "qt",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 24,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 7.9944,
+          "p95": 10.1028,
+          "min": 6.845,
+          "max": 10.2461
+        },
+        "domCommitMs": {
+          "median": 0.8999,
+          "p95": 1.5,
+          "min": 0.7,
+          "max": 1.5
+        },
+        "peakTasks": 91,
+        "receiptSha256": "7776036b212ab8a3a540734a18d76f403cf6967742d13f0fdd0cdcd8d9fcc6c2",
+        "timingSha256": "a05686c383eece86e3a3b1ac13aa3d214e259ee5fbeff7f1e70f865779ed7733",
+        "strictSummarySha256": "9db7f425790b2a68a1c78dd60bcafddddd9e2e62db8b0d894f5b1aed482a5818",
+        "withinFixedP95Limit": true
+      },
+      {
+        "launch": "03-qt",
+        "host": "qt",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 24,
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 8.245,
+          "p95": 11.6619,
+          "min": 7.1809,
+          "max": 11.97
+        },
+        "domCommitMs": {
+          "median": 1.0,
+          "p95": 1.4001,
+          "min": 0.7,
+          "max": 1.8
+        },
+        "peakTasks": 93,
+        "receiptSha256": "9ad1ac618904e47f7b734ef5f3e25d23c94d122da6e8ae0bbe95590ebd64f7b7",
+        "timingSha256": "311de85c94c870479129dc565beba556de798149c2be80641ec1b94c023114dc",
+        "strictSummarySha256": "b61b4b059dbbbee7311b3d9b18f64fbde4819842ac69c8cb5123bb46a737f6cf",
+        "withinFixedP95Limit": true
+      },
+      {
+        "launch": "04-chromium",
+        "host": "chromium",
+        "manifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+        "target": {
+          "kind": "participant",
+          "role": "acceptor",
+          "occurrenceIndex": 0,
+          "surface": "connector"
+        },
+        "samples": 24,
+        "viewportCssPixels": {
+          "width": 1256,
+          "height": 788
+        },
+        "captureMs": {
+          "median": 15.469,
+          "p95": 17.4331,
+          "min": 8.5271,
+          "max": 18.7849
+        },
+        "domCommitMs": {
+          "median": 0.6001,
+          "p95": 0.8999,
+          "min": 0.3999,
+          "max": 0.9001
+        },
+        "peakTasks": 116,
+        "receiptSha256": "531c4807ae69f55b0b86d04424c91dd2309af70b76aebced1577a62a041aeb7c",
+        "timingSha256": "982e7bd22bbf6228f0fc0df4b69ad183ae864449956df9e1ba1228800661a925",
+        "strictSummarySha256": "7c695e2a3eb902c8ef7fefbd900c8b3b15636fcc557405bcc7b729e7451b8ce0",
+        "withinFixedP95Limit": true
+      }
+    ]
+  },
+  "previousMiss": {
+    "source": "nauta_p06_budget_repeat_20261202.json",
+    "cause": "The original Qt receipt remains incomplete. The new follow-up and budget repeat did not reproduce the missed selection."
+  }
+}
