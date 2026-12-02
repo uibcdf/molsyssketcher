@@ -183,6 +183,19 @@ and the installed Card/Deck run using the agreed digest remain P1.2 work.
 [Companion admission receipt](evidence/rdkit_worker_admission_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+On 2026-12-02 Sabueso supplied a noneditable Linux diagnostic wheel. The
+consumer verified the clean build checkout at
+`4043ff26681e300a44bb59bbddebf5a59508bdf9`, tree
+`a3602238799a0b13de5c78d79aef670fa7fb5448`. The wheel admits the updated BTS
+worker and has SHA-256
+`0f420b3132e3f23fbe32d2b406cc0c23db12ecdfc0fa036f71331ac6e2c36307`.
+The consumer read back that digest, the repeated Deck and companion digests,
+and the owner's 28 passing Qt controls for the linked 1BRS artifact
+`1brs-native-controls@1`. The controls include exact reopen, preview close
+and Deck return. The supported installation depends on Sabueso 0.16.0
+qualification and supported delivery of the companion.
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

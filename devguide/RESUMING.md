@@ -197,12 +197,13 @@ file inside the review session and stop the server when the session ends.
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
-Use the isolated Qt installation on Nauta to review the installed workspace
-and run the connected-display pointer and paired 1BRS replacement controls.
-The staged manifests match the corresponding Chrome runs. Record actual Qt
-display geometry and replay the timing receipts before assessing budgets.
+Use the isolated Qt installation on Nauta to review the installed workspace.
+The connected-display pointer and paired 1BRS replacement controls have run
+in Qt. Repeat the workloads against the recorded timing proposal before
+maintainer budget review. Reuse the matching manifests and preserve each
+host's observed geometry and timing endpoint.
 [Nauta installation receipt](evidence/nauta_qt_runtime_preflight_20261202.json) ·
-[Display controls](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
+[Nauta timings](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.

@@ -54,8 +54,7 @@ Nauta has an isolated installation of the wheel with drawing locks at
 `af8ba6a9`. PySide6 and Qt WebEngine 6.11.2 import, all 90 packaged resources
 verify, and the WebEngine executable and Wayland plugin resolve their native
 libraries. The four staged performance manifests match the connected-display
-Chrome controls. The installed app review and Qt timings require the local
-graphical session. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
+Chrome controls. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
 The installed Qt GUI library includes the Linux AT-SPI bridge. The inspector
 receiver queries an isolated registry successfully and the exact inspector
@@ -86,9 +85,16 @@ isolated across all three Chrome blocks.
 Chrome on the same connected Nauta display also receives all four pointer
 controls. Across 96 measured inputs, the four capture p95 values range from
 17.51 to 19.91 ms and the longest capture takes 32.24 ms. The three selection
-controls commit at p95 of 0.80–0.90 ms. Matched Qt and numerical budget
-acceptance remain pending.
+controls commit at p95 of 0.80–0.90 ms.
 [Nauta pointer timings](TESTS_AND_VALIDATION.md#nauta-pointer-timings)
+
+Qt on Nauta receives 96 pointer captures and 48 dense 1BRS replacements
+with the exact four Chrome manifest identities. Qt pointer capture p95 runs
+from 7.59 to 23.71 ms. Replacement capture p95 is 50.61 ms for column and
+62.41 ms for rail. The display modes match the Chrome sessions and each host
+retains its measured viewport and color depth. A fresh repeat and maintainer
+approval are pending for the proposed numerical budgets.
+[Nauta Qt frames](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s

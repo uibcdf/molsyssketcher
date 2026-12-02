@@ -3690,9 +3690,46 @@ target and the changed pixels near the pointer for each capture.
 The strict offline replay reproduces all four summaries byte for byte.
 All 96 captures finish within 33 ms from input. The Event Timing field
 records 72 unreported clicks. The measured endpoint is the first changed
-frame captured by DevTools. The matched connected-display Qt controls
-and numerical budget acceptance remain open under P0.6, I5.4 and P5.2.
+frame captured by DevTools. The matching input profiles have since been
+received on [Nauta in Qt](#nauta-qt-frame-receiving).
 [Executed receipt](evidence/nauta_pointer_frames_20261201.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+#### Nauta Qt frame receiving
+
+The isolated Qt WebEngine 6.11.2 installation received the four pointer
+workloads and both fresh-layout variants on Nauta's connected 1920 × 1080,
+60 Hz Wayland desktop. The Sabueso host module at `7be8e899` and all four
+site manifests matched their recorded inputs. Chromium used a 1256 × 788
+viewport and 24-bit color. Qt used 1280 × 900 and reported 32-bit color.
+The physical output modes and scale matched the Chromium recording.
+
+| Qt workload | Captures | DOM commit p95 | Changed frame p95 | Longest changed frame |
+| --- | ---: | ---: | ---: | ---: |
+| BTS `atom:0` click | 24 | 1.10 ms | 7.59 ms | 8.11 ms |
+| BTS `atom:0` hover | 24 | 4.80 ms | 10.77 ms | 11.40 ms |
+| 1BRS donor, two observations | 24 | 1.90 ms | 21.44 ms | 23.14 ms |
+| 1BRS donor, eight observations | 24 | 1.40 ms | 23.71 ms | 28.07 ms |
+| Dense 1BRS rail replacement | 24 | 43.10 ms | 62.41 ms | 67.00 ms |
+| Dense 1BRS column replacement | 24 | 32.60 ms | 50.61 ms | 58.05 ms |
+
+The replacement order was rail, column, column and rail, with 12 measured
+captures after one warm-up in each launch. The column was lower at p95
+through DOM commit and the first changed capture. The summary replays all
+four pointer receipts and the paired replacement receipt byte for byte.
+Each receipt identifies the exact timing file and staged manifest. The
+initial pilot exited at PNG decoding because the environment lacked Pillow.
+The pilot and measured sessions passed after installing verified Pillow
+12.1.1.
+
+The receipt freezes proposed p95 ceilings before a fresh repeat. They use
+the larger first connected-display p95 from Chromium and Qt plus 20 percent,
+rounded upward to 5 ms for pointer input and 10 ms for replacement. The
+pointer proposals are 25 ms for BTS hover and click and 30 ms for both
+1BRS selections. The replacement proposals are 80 ms for rail and 70 ms
+for column. They refer to the first changed frame timestamp in DevTools.
+Maintainer acceptance and the supported Card/Deck lifecycle are pending.
+[Executed receipt and budget proposal](evidence/nauta_qt_frame_receiving_20261202.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ### General checks
