@@ -37,7 +37,8 @@ and the crossed double bond with explicitly unknown stereochemistry on Nauta.
 Diego also confirmed the isotope, radical and atom-map readings. The gallery
 lists its 59 cases alphabetically, opens on BTS and locates mapped atoms
 through an exact inspector selection. Diego confirmed both the capped and
-cyclic peptide controls.
+cyclic peptide controls, the methanol hydroxyl, benzene bond alternation and
+a formal charge of 1 in the charged branches.
 [Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls) ·
 [Peptide walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-peptide-controls)
 

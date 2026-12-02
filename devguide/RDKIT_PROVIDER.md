@@ -433,6 +433,11 @@ In `smiles-isotope-radical` and `mol-v2000-two-electrons`, Diego read isotope
 read number 1234 on the hydroxyl oxygen after inspecting the two oxygen
 atoms. In the updated gallery he selected 1234 in **Atom map** and confirmed
 that the same hydroxyl oxygen was highlighted and described.
+
+In the basic controls Diego confirmed the oxygen and its attached hydrogen
+in `native-methanol`, the alternating single and double bonds of the
+six-membered `native-benzene` ring, and formal charge 1 on a nitrogen in
+`charged-branches`.
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Maintainer walkthrough of the peptide controls
