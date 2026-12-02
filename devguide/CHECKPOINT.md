@@ -84,8 +84,13 @@ silent, and the new ligand selection is spoken. The supported Sabueso
 explorer and independent researcher review remain under P5.1.
 Accessibility #22 now provides a keyboard and speech walkthrough for an
 independent researcher using the guided workspace.
+The installed Nauta wheel also speaks all six statuses when Orca is active
+before launch. The private review ZIP includes that wheel, the 1BRS
+workspace and the walkthrough. A fresh offline installation verifies
+the launcher and the complete site for the reviewer.
 [Native accessibility receiving](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Installed Orca receiving](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
+[Private review ZIP](evidence/orca_independent_review_20261202.zip) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 The wheel with native inspector announcements passes 16 file checks in
@@ -173,6 +178,14 @@ P1.2 and P5.2 retain the supported installed route and P5.2 retains workload
 budget acceptance.
 [Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
 [Connected-display measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build)
+
+The optional BTS worker requires capabilities absent from the original
+Sabueso minimum SMonitor 0.17.0 and DepDigest 0.11.0. Dedicated Linux
+worker specs pin the received RDKit and released SDK builds. The verified
+ArgDigest, DepDigest and SMonitor archives pass both worker controls and
+the eight preliminary Conda Card checks on Nauta. P1.2 retains the full
+solve and receiving the supported owner installation.
+[Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s

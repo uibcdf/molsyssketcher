@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/sabueso/issues/149",
+  "scope": "SDK compatibility for the admitted BTS zipapp and preliminary Sabueso Explorer.",
+  "workerSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+  "requestSha256": "4efaf08febfbd7005d957445ad408fd27023228011054dce01a31365363f4535",
+  "optionalSpecsSha256": "bbf1a327f6221e6c2f88b8f920ae95da500ff1d3c40f04cfc9efe60f7697a624",
+  "optionalSpecs": [
+    "python=3.14",
+    "conda-forge::rdkit=2026.09.2=py314hd4f27b0_0",
+    "uibcdf::argdigest=0.17.1=py_0",
+    "uibcdf::depdigest=0.15.2=py_0",
+    "uibcdf::smonitor=0.23.0=py_0"
+  ],
+  "ownerMinimumSdkArchives": {
+    "argdigest": {
+      "version": "0.13.0",
+      "build": "py_1",
+      "archive": "argdigest-0.13.0-py_1.tar.bz2",
+      "sha256": "273ae5053d0aaa2d207ec9a2c684588fe3da539219b1d91cdea3b1f8dd265007"
+    },
+    "depdigest": {
+      "version": "0.11.0",
+      "build": "py_2",
+      "archive": "depdigest-0.11.0-py_2.tar.bz2",
+      "sha256": "b6ba665d9125f49506b7e4231e6065f164d3b643117a22288b44baafceff270f"
+    },
+    "smonitor": {
+      "version": "0.17.0",
+      "build": "py_0",
+      "archive": "smonitor-0.17.0-py_0.tar.bz2",
+      "sha256": "44cbba98544dc1da6244b81a87b3f7f06f53e781c1eeaecec83ddf04f7bddfd1"
+    }
+  },
+  "minimumComparison": {
+    "host": "Ixtlilton",
+    "python": "3.14.10",
+    "rdkit": "2026.9.2",
+    "setup": "Task-owned venvs use the checked SDK members from the installed preliminary Sabueso writer.",
+    "unit": {
+      "logSha256": "bdcf3d77cd2779f00b6a6b22f0636558536658236cd23eca9eaa00e9fc7633fe",
+      "wallSeconds": 3.716,
+      "peakMemoryMiB": 41.8
+    },
+    "cases": {
+      "development": {
+        "versions": {
+          "rdkit": "2026.9.2",
+          "argdigest": "0.17.1+10.g39e10ff",
+          "depdigest": "0.15.2+7.g60179c1",
+          "smonitor": "0.23.0+7.g0319f65"
+        },
+        "lowerPackageFilesVerified": {},
+        "responses": {
+          "valid": {
+            "exit": 0,
+            "stdoutSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+            "atoms": 17,
+            "bonds": 18,
+            "sourceAndContextExact": true,
+            "matchesReference": true
+          },
+          "malformed": {
+            "exit": 2,
+            "stdoutSha256": "7007f373b03e072636456f59c3e82187dafbe7b72952edc5710fd7801e104a7f",
+            "reportedCode": "MSS-RDKIT-ARGUMENT"
+          }
+        }
+      },
+      "all-owner-minimum": {
+        "versions": {
+          "rdkit": "2026.9.2",
+          "argdigest": "0.13.0",
+          "depdigest": "0.11.0",
+          "smonitor": "0.17.0"
+        },
+        "lowerPackageFilesVerified": {
+          "argdigest": 46,
+          "depdigest": 25,
+          "smonitor": 46
+        },
+        "responses": {
+          "valid": {
+            "exit": 1,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "matchesReference": false,
+            "failure": "ImportError: cannot import name 'METADATA_ONLY' from 'smonitor'"
+          },
+          "malformed": {
+            "exit": 1,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "failure": "ImportError: cannot import name 'METADATA_ONLY' from 'smonitor'"
+          }
+        }
+      },
+      "argdigest-owner-minimum": {
+        "versions": {
+          "rdkit": "2026.9.2",
+          "argdigest": "0.13.0",
+          "depdigest": "0.15.2+7.g60179c1",
+          "smonitor": "0.23.0+7.g0319f65"
+        },
+        "lowerPackageFilesVerified": {
+          "argdigest": 46
+        },
+        "responses": {
+          "valid": {
+            "exit": 0,
+            "stdoutSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+            "atoms": 17,
+            "bonds": 18,
+            "sourceAndContextExact": true,
+            "matchesReference": true,
+            "warnings": [
+              "WARNING: Diagnostic details omitted by capture policy."
+            ]
+          },
+          "malformed": {
+            "exit": 2,
+            "stdoutSha256": "7007f373b03e072636456f59c3e82187dafbe7b72952edc5710fd7801e104a7f",
+            "reportedCode": "MSS-RDKIT-ARGUMENT"
+          }
+        }
+      },
+      "depdigest-owner-minimum": {
+        "versions": {
+          "rdkit": "2026.9.2",
+          "argdigest": "0.17.1+10.g39e10ff",
+          "depdigest": "0.11.0",
+          "smonitor": "0.23.0+7.g0319f65"
+        },
+        "lowerPackageFilesVerified": {
+          "depdigest": 25
+        },
+        "responses": {
+          "valid": {
+            "exit": 1,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "matchesReference": false,
+            "failure": "TypeError: check_dependency() got an unexpected keyword argument 'conda_name'"
+          },
+          "malformed": {
+            "exit": 2,
+            "stdoutSha256": "7007f373b03e072636456f59c3e82187dafbe7b72952edc5710fd7801e104a7f",
+            "reportedCode": "MSS-RDKIT-ARGUMENT"
+          }
+        }
+      },
+      "smonitor-owner-minimum": {
+        "versions": {
+          "rdkit": "2026.9.2",
+          "argdigest": "0.17.1+10.g39e10ff",
+          "depdigest": "0.15.2+7.g60179c1",
+          "smonitor": "0.17.0"
+        },
+        "lowerPackageFilesVerified": {
+          "smonitor": 46
+        },
+        "responses": {
+          "valid": {
+            "exit": 1,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "matchesReference": false,
+            "failure": "ImportError: cannot import name 'METADATA_ONLY' from 'smonitor'"
+          },
+          "malformed": {
+            "exit": 1,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "failure": "ImportError: cannot import name 'METADATA_ONLY' from 'smonitor'"
+          }
+        }
+      }
+    }
+  },
+  "releasedSdkReceiving": {
+    "host": "Nauta",
+    "qtWebEngine": "6.11.2",
+    "python": "3.14.4",
+    "rdkitCondaDistribution": {
+      "archive": "rdkit-2026.09.2-py314hd4f27b0_0",
+      "archiveSha256": "85c7e0703ab53e9deb7bb896e8915035712697a4fa6d2108bbd7a39578d8f0c3",
+      "version": "2026.9.2"
+    },
+    "sdkArchives": {
+      "argdigest": {
+        "version": "0.17.1",
+        "build": "py_0",
+        "archive": "argdigest-0.17.1-py_0.tar.bz2",
+        "sha256": "5af09e12b0c3d344337f2a2d90ac8b5fcea5be8a8467694c41e3daac018c3899",
+        "dependencies": [
+          "depdigest >=0.11.0",
+          "python >=3.11,<3.15",
+          "smonitor >=0.16.0"
+        ],
+        "memberCount": 48,
+        "publicArchive": "https://conda.anaconda.org/uibcdf/noarch/argdigest-0.17.1-py_0.tar.bz2"
+      },
+      "depdigest": {
+        "version": "0.15.2",
+        "build": "py_0",
+        "archive": "depdigest-0.15.2-py_0.tar.bz2",
+        "sha256": "1da96487be3c1eb870701ee53b97a6341e30a6700a75c6eef5468e9f14dc579c",
+        "dependencies": [
+          "python >=3.11,<3.15",
+          "smonitor >=0.13.0"
+        ],
+        "memberCount": 26,
+        "publicArchive": "https://conda.anaconda.org/uibcdf/noarch/depdigest-0.15.2-py_0.tar.bz2"
+      },
+      "smonitor": {
+        "version": "0.23.0",
+        "build": "py_0",
+        "archive": "smonitor-0.23.0-py_0.tar.bz2",
+        "sha256": "32f6bff5056a2af967caf676840b4b65ba0e9d370879637cfd60579681755e35",
+        "dependencies": [
+          "python >=3.11,<3.15"
+        ],
+        "memberCount": 53,
+        "publicArchive": "https://conda.anaconda.org/uibcdf/noarch/smonitor-0.23.0-py_0.tar.bz2"
+      }
+    },
+    "sdkMembersVerified": 127,
+    "sdkMembersManifestSha256": "e0520a91c299225de97c257cabccd887392466ade480bbae52c84d82ff711a53",
+    "setup": "The checked Python members of the public noarch Conda files take precedence in a fresh venv. The already received native libraries and Qt runtime supply the other dependencies.",
+    "worker": {
+      "validExitCode": 0,
+      "validOutputSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+      "originalResponseMatches": true,
+      "atoms": 17,
+      "bonds": 18,
+      "malformedExitCode": 2,
+      "malformedErrorCode": "MSS-RDKIT-ARGUMENT",
+      "logSha256": "fdfaaf59a01282b3109e81c80d1d97aa41585b6d7e711cafa185801151e8b4c3",
+      "wallSeconds": 0.69,
+      "peakMemoryMiB": 29.5
+    },
+    "preliminarySabueso": {
+      "source": "463df2cbb28123a9cc077a64e147a781a20fd231",
+      "archive": "sabueso-0.16.0-py314_0.conda",
+      "sha256": "1dd3c95ec924b7701d836ccc14a7ff6d49cde46df9372587e5e06c6554a778cb",
+      "btsDeckSha256": "0a484069ab9bb420abf5a69874c15a3bfe760bfa7b37549eba72b1a7b84384d0",
+      "displayConfigurationSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89",
+      "cardReceiptSha256": "6e011d2fb3eb4c12f480f24a3126089245d98616a4054d1dd012ba1a3f9df9e6",
+      "cardChecks": {
+        "cancel_reaps_provider_and_keeps_reading_and_drawing": true,
+        "timeout_reaps_provider_and_keeps_selection_and_camera": true,
+        "leaving_first_occurrence_retires_its_preparation": true,
+        "retried_preparation_draws_exact_bts_in_the_repeated_occurrence": true,
+        "independent_molecular_dock_stays_live": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      },
+      "logSha256": "c52b5abb2ad0669d1862a8e2b41de53429b659c411f43b61f1ea6f77e89092ab",
+      "wallSeconds": 41.178,
+      "peakMemoryMiB": 915.9
+    }
+  },
+  "qualification": "The released SDK set and the preliminary Explorer run on the connected display. The full Conda solve and receiving the supported Sabueso release remain separate."
+}

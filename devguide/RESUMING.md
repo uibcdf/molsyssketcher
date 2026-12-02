@@ -229,11 +229,16 @@ reading modes and adopt workload budgets.
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
 The preliminary Conda build already passes the live two-occurrence BTS job.
+Use the optional Linux worker specs to provision the same interpreter as
+Explorer. The exact released SDK set passes the Card rehearsal.
 Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
-control. The walkthrough in #22 is ready for the independent researcher.
+control with Orca active at startup. The private review ZIP has the
+tested wheel and the walkthrough for the independent researcher.
 [Preliminary BTS receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
+[Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer) ·
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
-[Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
+[Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
+[Private review ZIP](evidence/orca_independent_review_20261202.zip)
 The exact-source CI and installed Conda checks follow the
 [Ixtlilton candidate scope](#exact-candidate-validation-on-ixtlilton).
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·

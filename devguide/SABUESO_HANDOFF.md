@@ -217,6 +217,48 @@ delivery still require receiving for P1.2.
 [1BRS measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+### Optional RDKit worker runtime for Explorer
+
+Sabueso runs `--sketcher-preparer` with its own Python via `-I -B`. Use
+the [Linux/Python 3.14 worker specs](../devtools/conda-envs/rdkit-worker-linux-py314.txt)
+when provisioning a dedicated Explorer prefix that offers **Prepare drawing**.
+The file adds the verified RDKit, ArgDigest, DepDigest and SMonitor builds
+to the Explorer installation. Pass it with `conda create --file` when
+creating the prefix from the channel containing the selected Sabueso build
+and the host's Qt dependencies. Resolve the worker packages from
+`conda-forge` and `uibcdf`. The specs describe one received worker runtime.
+
+Sabueso's preliminary installed writer uses SMonitor 0.17.0 and DepDigest
+0.11.0. With RDKit present, the current worker exits during import with
+SMonitor 0.17.0 because it needs `METADATA_ONLY`. With the other SDKs
+held at their development revisions, DepDigest 0.11.0 fails to accept the
+`conda_name` argument. These checks concern the optional preparation
+worker. Sabueso's base writer has its own installed receipt.
+
+Verify the worker ZIP checksum from the [admission receipt](evidence/rdkit_worker_admission_20261130.json).
+Extract the bundle into a private directory and verify its `SHA256SUMS`.
+Before selecting the worker in Explorer, run the included request using
+the same interpreter that will launch Sabueso.
+
+```bash
+(cd "$worker_dir" && sha256sum -c SHA256SUMS)
+"$sabueso_prefix/bin/python" -I -B "$worker_dir/molsyssketcher-preparer.pyz" --stdio \
+  < "$worker_dir/bts-request.json" > "$worker_dir/bts-prepared.json"
+printf '%s  %s\n' \
+  a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260 \
+  "$worker_dir/bts-prepared.json" | sha256sum -c -
+```
+
+Pass the verified worker path to `--sketcher-preparer` when launching
+Explorer. In the Nauta rehearsal, the official SDK archive members replace
+the development SDKs in the isolated runtime. The worker returns the exact
+BTS response and the malformed JSON control returns `MSS-RDKIT-ARGUMENT`
+with exit 2. The preliminary installed Explorer passes all eight actual
+Card checks with those SDK bytes. The full environment solve and receiving
+against the supported Sabueso release remain under P1.2.
+[Runtime compatibility receipt](evidence/sabueso_rdkit_worker_runtime_20261202.json) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

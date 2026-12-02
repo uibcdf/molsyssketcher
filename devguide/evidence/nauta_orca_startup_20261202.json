@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Installed desktop development wheel on Nauta with Orca already speaking before the app opens.",
+  "wheelSha256": "6055b26ebc31b2bc28f594c348089d2825e602135dd27c6437228857d89741df",
+  "desktopSource": "1eb1b13e183986148bdb54df0c1d9371a650ad0c",
+  "originalBuildBase": "0ed374b53077beee374c5943e6b1eff8a9f46160",
+  "workspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+  "siteManifestSha256": "6836edb07161a565c2d44767657aa2cefcaea67e4c351be57f1a5588b31b31a7",
+  "runtime": {
+    "workstation": "Nauta",
+    "session": "physical Wayland",
+    "pySideAndQtWebEngine": "6.11.2",
+    "orca": "50.3",
+    "atspi": "2.60.4",
+    "speechDispatcher": "0.12.1",
+    "audio": "Private Speech Dispatcher socket, eSpeak NG, ALSA file sink",
+    "allowedSessionBusActivation": [
+      "org.a11y.Bus"
+    ],
+    "environment": "Task-owned XDG directories and memory settings backend before the private bus starts.",
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 150,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128
+  },
+  "startup": {
+    "readerEnabledBeforeApp": true,
+    "preLaunchSpeechLeadMs": 65.652,
+    "pcmBeforeAppBytes": 188138,
+    "speechControlBeforeOrcaBytes": 137040,
+    "cdpAccessibilityCommands": 0,
+    "scriptWorldHiddenFromDocument": true,
+    "receiptSha256": "b65dc53ec7bcda994979e5b609d495f8034d28c0981186c7f1132754b4d8f98f",
+    "nativeTraceSha256": "7ff09f5a001e5984782bc69c875579359df99d99d81cc6891d411d3475b6d256",
+    "speechTraceSha256": "5010fedaa6f659e587ed452c28b7d131a2be2ee2707a4dee27caea9a472ea7b5",
+    "pcmSha256": "a3d4eb4805aead13eb2462815fbfe27910c911cad6b89b2799540262f2322e09",
+    "pcmBytes": 7951418,
+    "innerScriptSha256": "a00cd5fb98f7bd8e4e66f39824d76f98317bb7f5b9453b3f8810abffccb9d72e",
+    "driverSha256": "bdc222608a6652672f2f1f7a5802f52b012897adc5662f726bd90efc5367fe3f",
+    "peakTasks": 120,
+    "peakMemoryBytes": 400068608,
+    "taskLimitEvents": 0,
+    "unitLogSha256": "3a7f3a1efc6c2d4cd7bf3c2e4746bd3770b519e484c661f93fdb3edd7cbd8f9a",
+    "actions": [
+      {
+        "action": "BTS atom",
+        "target": "Atom atom:0, C",
+        "status": "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 2146538
+      },
+      {
+        "action": "Clear BTS",
+        "target": null,
+        "status": "No selection.",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 49872
+      },
+      {
+        "action": "1BRS participant",
+        "target": "positive, occurrence 0, participant 0",
+        "status": "Selected positive, occurrence 0, Barnase \u00b7 ARG A:83 NE (carrier atom 7 \u2192 deposited atom 621, ID 622), Barnase \u00b7 ARG A:83 CZ (carrier atom 8 \u2192 deposited atom 622, ID 623), Barnase \u00b7 ARG A:83 NH1 (carrier atom 9 \u2192 deposited atom 623, ID 624), Barnase \u00b7 ARG A:83 NH2 (carrier atom 10 \u2192 deposited atom 624, ID 625)",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 1931710
+      },
+      {
+        "action": "Clear 1BRS",
+        "target": null,
+        "status": "No selection.",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 49892
+      },
+      {
+        "action": "1BRS before replacement",
+        "target": "positive, occurrence 0, participant 0",
+        "status": "Selected positive, occurrence 0, Barnase \u00b7 ARG A:83 NE (carrier atom 7 \u2192 deposited atom 621, ID 622), Barnase \u00b7 ARG A:83 CZ (carrier atom 8 \u2192 deposited atom 622, ID 623), Barnase \u00b7 ARG A:83 NH1 (carrier atom 9 \u2192 deposited atom 623, ID 624), Barnase \u00b7 ARG A:83 NH2 (carrier atom 10 \u2192 deposited atom 624, ID 625)",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 1548432
+      },
+      {
+        "action": "Replace with ligand diagram",
+        "target": null,
+        "status": "No selection.",
+        "exactOrcaUtterances": 0,
+        "nativePoliteAnnouncements": 0,
+        "pcmBytes": 0
+      },
+      {
+        "action": "Select in replacement",
+        "target": "ring a, occurrence 0, participant 0",
+        "status": "Selected ring a, occurrence 0, Benzene A atom:0, Benzene A atom:1, Benzene A atom:2, Benzene A atom:3, Benzene A atom:4, Benzene A atom:5",
+        "exactOrcaUtterances": 1,
+        "nativePoliteAnnouncements": 1,
+        "pcmBytes": 529656
+      }
+    ]
+  },
+  "firstAttempt": {
+    "unitLogSha256": "2ed82378fc4a5465df98ae369ee9235a460ef5a8544eb8bdefefaf23fe759502",
+    "result": "The debug-log startup barrier expired before the app launched. The repeat synchronizes on synthesized PCM and verifies the exact startup phrase by timestamp."
+  },
+  "reviewKit": {
+    "archive": "orca_independent_review_20261202.zip",
+    "sha256": "c1778c9141f0e5cbd59b16b7eb849ba682773d8b538c09c8f51b42335ea20076",
+    "bytes": 235796,
+    "members": {
+      "REVIEW.md": "c1c005d51c2d771952bdfa715ff37d371977bf3b6c98be1477e96c125e093f62",
+      "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+      "molsyssketcher_desktop-0.0.0-py3-none-any.whl": "6055b26ebc31b2bc28f594c348089d2825e602135dd27c6437228857d89741df"
+    },
+    "offlineInstallLogSha256": "66b2ec5d219edbdc3770464effb456f13f869d6c09b309c7c96af0885a59b6a0",
+    "launcherHelpPassed": true,
+    "installedSiteMembersVerified": 90,
+    "identicalBuilds": true
+  },
+  "qualification": "The automated local reception covers both startup orders. Independent researcher review and the supported Sabueso endpoint remain separate."
+}

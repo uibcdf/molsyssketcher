@@ -76,6 +76,12 @@ Replacing the workspace retires the old inspector messages. The next
 selection announces the current diagram.
 [Orca receiving](../devguide/TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
 
+The private [Orca review ZIP](../devguide/evidence/orca_independent_review_20261202.zip)
+includes the tested wheel and exact 1BRS workspace. Use its `REVIEW.md`
+from a provisioned Linux desktop, with Orca started before launching the app.
+The offline installation check verifies the launcher and the complete
+90-member site. [Startup and ZIP verification](../devguide/evidence/nauta_orca_startup_20261202.json)
+
 ### File regression with native inspector announcements
 
 The same installed wheel receives 16 checks in two fresh Qt processes on

@@ -369,6 +369,17 @@ under P5.1.
 [Installed Orca receipt](evidence/nauta_desktop_orca_20261202.json) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+The same wheel also passes on the connected display with Orca already
+active at startup. Orca begins speaking before the app launch. The driver
+issues zero DevTools accessibility commands. All six statuses match one
+polite AT-SPI announcement and one exact utterance, with PCM captured in
+each action window. Replacing the workspace stays silent and the next
+action speaks the current ring. The private review ZIP contains that wheel,
+the exact 1BRS workspace and the keyboard walkthrough. Its offline install
+verifies all 90 site members and the launcher help outside the checkout.
+[Startup and archive receipt](evidence/nauta_orca_startup_20261202.json) ·
+[Private review ZIP](evidence/orca_independent_review_20261202.zip)
+
 #### Host announcement callback
 
 Both Chromium and Qt receive the public inspector option for host

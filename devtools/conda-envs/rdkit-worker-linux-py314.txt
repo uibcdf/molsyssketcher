@@ -1,0 +1,6 @@
+# Optional BTS preparation dependencies for a dedicated Linux x86-64 Explorer prefix.
+python=3.14
+conda-forge::rdkit=2026.09.2=py314hd4f27b0_0
+uibcdf::argdigest=0.17.1=py_0
+uibcdf::depdigest=0.15.2=py_0
+uibcdf::smonitor=0.23.0=py_0
