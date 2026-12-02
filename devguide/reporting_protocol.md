@@ -81,6 +81,12 @@ The paired figure readback uses `python -m devtools.check_owner_exports workspac
 on the actual host downloads.
 [Workspace receiving](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
+The independent Linux launcher is received from the installed wheel outside
+the checkout. Its file controls cover native dialogs, retained selection on
+refusal, byte-exact workspace save and reopen, both SVGs and window close.
+[Desktop receiving procedure](../desktop/README.md#check-an-installed-build) ·
+[Installed receiving](evidence/linux_desktop_workspace_20261201.json)
+
 The whole-observation filter/figure-context selector is
 `tests/interaction-filter.test.mjs`. Its browser/native/Qt and installed-asset
 receiving is recorded in [the inspection profile](INTERACTION_INSPECTION_PROFILE.md);

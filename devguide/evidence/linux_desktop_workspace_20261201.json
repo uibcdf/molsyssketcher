@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/58",
+  "decision": "D48",
+  "scope": "Standalone private Linux Qt development wheel and the shared browser workspace regression.",
+  "sourceCommit": "4d661434096109053ad195e13257a27a58e3b35a",
+  "artifact": {
+    "filename": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "sha256": "872cc2761bb693056fb71838c7876e181733edb35c2f4f5aaaf1e617f573055f",
+    "repeatedBuildByteIdentical": true,
+    "sourceDateEpoch": 1796119200,
+    "siteManifestSha256": "649de8dc5c68651b5df242604f3b341ca1b00c3496290f2aa66e2ed4f0dc3d10",
+    "verifiedManifestFiles": 90,
+    "bundlesHttpServer": false,
+    "guidedArchiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "preparedSamplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "platform": "Linux x86_64",
+    "display": "Xvfb, 1440x900x24, Qt xcb",
+    "pythonPrefix": "MolI_dev@3.14, isolated venv with provisioned Qt and support libraries",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pySide": "6.11.2",
+    "qtWebEngine": "6.11.2",
+    "qtChromium": "140.0.7339.225",
+    "depDigest": "0.15.2+7.g60179c1",
+    "sMonitor": "0.23.0+7.g0319f65",
+    "pip": "26.2.2",
+    "build": "1.6.1",
+    "setuptools": "84.2.1"
+  },
+  "bounds": {
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "wheelAndCheckUnitSeconds": 54.874,
+    "nativeReceivingUnitSeconds": 17.037,
+    "browserAndNormalLaunchUnitSeconds": 5.809
+  },
+  "repositoryChecks": {
+    "npm ci": 0,
+    "npm run check": {
+      "exitCode": 0,
+      "publicModuleTests": 148,
+      "editorExperimentTests": 8
+    },
+    "npm run pack:check": {
+      "exitCode": 0,
+      "packedFiles": 85
+    }
+  },
+  "nativeReceiving": {
+    "launcher": "molsyssketcher",
+    "fromOutsideSourceCheckout": true,
+    "inputs": {
+      "ionicWorkspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+      "refusedVariant": "Same prepared workspace with schemaVersion 999."
+    },
+    "driver": "Qt page inspection and pointer input through the loopback debugging port. The native dialogs and close used X11 input.",
+    "firstProcess": {
+      "mode": "main",
+      "origin": "molsyssketcher://workspace",
+      "checks": {
+        "private_origin": true,
+        "native_window": true,
+        "both_views_from_installed_workspace": true,
+        "owner_ionic_measure_through_native_file_dialog": true,
+        "select_atom_0_in_accepted_workspace": true,
+        "refusal_retains_both_views_exactly_and_previous_selection": true,
+        "canceled_dialog_leaves_directory_and_selection": true,
+        "native_workspace_save_matches_workspace_bytes": true,
+        "native_figure_exports_match_after_normalizing_transient_svg_ids": true,
+        "all_expected_outputs_written": true,
+        "same_window_reopen_restores_the_exact_scientific_workspace": true,
+        "no_renderer_errors_or_external_page_requests": true,
+        "native_window_close_retires_the_installed_process": true
+      },
+      "digests": {
+        "#save": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+        "#molecular-svg": "8cd604375338e14c072ba8f52aa4974bceec5cd22767cb6e512884463c5e2288",
+        "#interaction-svg": "be8fb77d57221375c1c747f18bf69105e5efce346b69b4d5046a6ae255ce53e7"
+      },
+      "errors": []
+    },
+    "freshProcess": {
+      "mode": "restart",
+      "origin": "molsyssketcher://workspace",
+      "checks": {
+        "private_origin": true,
+        "native_window": true,
+        "both_views_from_installed_workspace": true,
+        "saved_workspace_round_trips_after_new_process": true,
+        "no_renderer_errors_or_external_page_requests": true,
+        "native_window_close_retires_the_installed_process": true
+      },
+      "digests": {},
+      "errors": []
+    },
+    "damageControl": {
+      "modifiedFile": "site/app.mjs",
+      "exitCode": 1,
+      "diagnostic": "molsyssketcher: The installed MolSysSketcher workspace is incomplete or damaged."
+    },
+    "normalLaunchControl": {
+      "remoteDebugging": false,
+      "runtimePathContainsOnlyInstalledVenv": true,
+      "launcherHadTcpListener": false,
+      "closeExitCode": 0
+    }
+  },
+  "sharedBrowserRegression": {
+    "state": "passed",
+    "manifestSha256": "6cfbdf162e4865bc9428b45e57df6996f7d1ebb6c8f17f98b63384e57a06640b",
+    "checks": {
+      "initial_heading_names_bts_and_empty_boundaries_are_hidden": true,
+      "ionic_file_shows_four_deposited_boundaries_beside_bts": true,
+      "boundary_621_selects_its_exact_retained_atom": true,
+      "boundary_633_selects_its_exact_retained_atom": true,
+      "boundary_2947_selects_its_exact_retained_atom": true,
+      "boundary_2963_selects_its_exact_retained_atom": true,
+      "ionic_workspace_save_keeps_the_exact_scientific_snapshot": true,
+      "refusal_preserves_the_molecular_heading_and_boundaries": true,
+      "undo_clears_the_retired_boundary_list": true,
+      "file_reopen_recovers_the_exact_four_boundaries": true,
+      "heading_uses_the_newly_accepted_molecule_identity": true
+    },
+    "errors": [],
+    "browser": "158.0.8127.88"
+  },
+  "limits": [
+    "The desktop route validates workspace structure and preserves scientific payloads. Trusted scientific seal verification uses the separately supported provider route.",
+    "Physical-display desktop review and public Conda artifact and platform qualification are pending."
+  ]
+}

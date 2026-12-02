@@ -39,6 +39,17 @@ and comparison with the native RDKit references. P2 is complete for its
 representation and staged editing-feasibility scope.
 [Finite representation acceptance](RDKIT_PROVIDER.md#maintainer-acceptance-of-the-finite-representation-profile)
 
+D48 adds a `molsyssketcher` launcher for the two-view workspace. An exact
+private wheel opens its own Qt window on Linux, uses native file dialogs and
+reopens the reviewed 1BRS workspace byte-for-byte from a fresh process.
+Both SVG exports, refusal with selection retained and window close pass.
+The shared Chrome workspace also passes its 1BRS regression.
+The desktop result advances P5.3 within the development profile. Physical
+desktop review and public Conda qualification remain pending.
+[Desktop launcher](../desktop/README.md) ·
+[Installed receiving](evidence/linux_desktop_workspace_20261201.json) ·
+[Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
+
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
 median open plus close compared with 1.94–2.05 s for fresh frames. Ten seconds

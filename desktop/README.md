@@ -23,8 +23,8 @@ matching PySide6 6.11.2 and Qt WebEngine, DepDigest, SMonitor, pip, build and
 setuptools. `MolI_dev@3.14` supplied those Python components for development
 receiving on Ixtlilton. The runtime needs a graphical session.
 
-From the checkout root, build a wheel and install it into a separate
-environment that can see the provisioned Qt stack:
+Build from the checkout root and install into a separate environment with
+access to the provisioned Qt stack.
 
 ```bash
 npm ci
@@ -52,6 +52,12 @@ the original drawing, interaction and selected atom are still available.
 Cancel a save, then save the workspace and both SVGs to a new directory.
 Close the window, relaunch and open the saved JSON to check the retained
 drawings and measures.
+
+Linux Qt receiving on Ixtlilton used a private Xvfb display and an installed
+wheel outside the checkout. It covered native dialogs, exact JSON readback,
+both SVG exports, reopening in a fresh process and normal window close.
+Two builds with the recorded `SOURCE_DATE_EPOCH` produced the same wheel.
+[Installed receiving](../devguide/evidence/linux_desktop_workspace_20261201.json)
 
 This is a private Linux development wheel. The
 [implementation plan](../devguide/IMPLEMENTATION_PLAN.md#p5--joint-exploration-qualification-and-delivery-partial)
