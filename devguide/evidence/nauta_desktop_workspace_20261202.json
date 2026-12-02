@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "scope": "Maintainer walkthrough of the installed standalone Linux Qt app on Nauta.",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/58",
+  "sourceCommit": "af8ba6a9a3546bf35e405413fdb5d4e3257df1ae",
+  "wheelSha256": "b73b1ffa634f25e8b4d95c77ade5caed6b3718542be8a6098542b89d92392921",
+  "siteManifestSha256": "fcc2cd58f637cd776cacb0cb3ae9bce5da599d6db186a96ca027142d8d312ca0",
+  "host": {
+    "workstation": "Nauta",
+    "QtWebEngine": "6.11.2",
+    "display": "Connected Wayland desktop",
+    "observedQpaPlugin": "libqwayland.so"
+  },
+  "inputs": {
+    "1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "1brs-unsupported-schema.workspace.json": "a47cdeb4cdae434c582d06dc56993c6b52997e468d23b44fae8f7b2e641c294d"
+  },
+  "maintainer": {
+    "name": "Diego",
+    "validOpenShowedMolecularBTSAndIonic1BRS": true,
+    "invalidSchemaRefusedWithCarbonHighlightAndBothViewsRetained": true,
+    "nativeSaveAndBothSvgExports": true
+  },
+  "firstLaunch": {
+    "sessionCutoffSeconds": 900,
+    "outcome": "The fixed window expired after the maintainer confirmed the valid open."
+  },
+  "artifacts": {
+    "workspace.json": {
+      "sha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+      "bytes": 80009
+    },
+    "molecular.svg": {
+      "sha256": "0af1e119cbbc84d016e009c2b9fa3c38732472a3fa10558c93bf22e04f7a8fbc",
+      "bytes": 29541
+    },
+    "interaction.svg": {
+      "sha256": "8b677aea79e2fcda1045e0cabdcc17aad2b0c6a649767df426616cbd76331025",
+      "bytes": 77120
+    }
+  },
+  "fileVerification": {
+    "workspaceMatchesAdmittedInputByteForByte": true,
+    "bothCompleteFigureScopes": true,
+    "molecularSourceAnnotationsAndMassLayerExact": true,
+    "ionicAnalysisAndDepositedSourceMapExact": true,
+    "depositedCovalentBoundaries": 4
+  },
+  "quantityRecordVerification": {
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "sourceCommit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd",
+    "distanceNm": 0.24972514891376116,
+    "ionicSVGAndWorkspaceSameSealedRecords": true,
+    "molecularAtomicMassesSealPassed": true
+  },
+  "freshReopenPending": true
+}

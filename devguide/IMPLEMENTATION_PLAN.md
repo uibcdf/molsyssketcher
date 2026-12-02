@@ -121,6 +121,10 @@ Supported Sabueso announcements and independent researcher review remain open
 for P5.1.
 [Timing receipt](evidence/nauta_qt_frame_receiving_20261202.json) ·
 [Native inspector receipt](evidence/nauta_qt_inspectors_20261202.json)
+The installed app's connected-display walkthrough receives valid opening,
+unsupported-file refusal with retained selection, exact save and both SVGs.
+Fresh-process reopen on Nauta and public Conda receiving remain for P5.3.
+[Nauta desktop review](evidence/nauta_desktop_workspace_20261202.json)
 
 ## Tracks and dependencies
 

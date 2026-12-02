@@ -44,8 +44,8 @@ private wheel opens its own Qt window on Linux, uses native file dialogs and
 reopens the reviewed 1BRS workspace byte-for-byte from a fresh process.
 Both SVG exports, refusal with selection retained and window close pass.
 The shared Chrome workspace also passes its 1BRS regression.
-The desktop result advances P5.3 within the development profile. Physical
-desktop review and public Conda qualification remain pending.
+The desktop result advances P5.3 within the development profile. Public
+Conda qualification remains pending.
 [Desktop launcher](../desktop/README.md) ·
 [Installed receiving](evidence/linux_desktop_workspace_20261201.json) ·
 [Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
@@ -55,6 +55,14 @@ Nauta has an isolated installation of the wheel with drawing locks at
 verify, and the WebEngine executable and Wayland plugin resolve their native
 libraries. The four staged performance manifests match the connected-display
 Chrome controls. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
+
+In the installed app on Nauta, Diego confirms that opening the ionic workspace
+shows BTS and the 1BRS contact. The unsupported schema control preserves both
+views and the selected carbon. The saved JSON matches the admitted input byte
+for byte. Both exported figures retain their complete scope, and PyUnitWizard
+verifies the sealed ionic distance and molecular mass record. The fresh-process
+reopen remains pending for the connected-display walkthrough.
+[Nauta desktop review](evidence/nauta_desktop_workspace_20261202.json)
 
 Nauta's Qt 6.11.2 receives 46 inspector checks on Wayland, including the
 native AT-SPI roles and exact text for an atom, an interaction observation

@@ -61,6 +61,13 @@ both SVG exports, reopening in a fresh process and normal window close.
 Two builds with the recorded `SOURCE_DATE_EPOCH` produced the same wheel.
 [Installed receiving](../devguide/evidence/linux_desktop_workspace_20261201.json)
 
+The connected-display walkthrough on Nauta receives native opening, schema
+refusal with retained selection and both figures. The saved workspace matches
+the 1BRS input byte for byte. PyUnitWizard reads the preserved ionic distance
+and molecular mass records from the files. Fresh-process reopen on Nauta is
+the remaining walkthrough check.
+[Nauta desktop review](../devguide/evidence/nauta_desktop_workspace_20261202.json)
+
 This is a private Linux development wheel. The
 [implementation plan](../devguide/IMPLEMENTATION_PLAN.md#p5--joint-exploration-qualification-and-delivery-partial)
 tracks qualification of the public artifact and platform coverage.
