@@ -319,6 +319,13 @@ task remains partial. P4.1/P4.2 complete only when both surfaces pass. A missing
 3D runtime does not invalidate standalone G-M/G-I, but it cannot satisfy G-J.
 A G-J delivery does not complete G-R or the full roadmap.
 
+D48 places the independent Linux desktop entry point under P5.3. Receive the
+installed launcher outside the source checkout and exercise both prepared
+views, native Open and Save, rejected replacement with retained selection,
+both SVG exports, reopen and close. The browser workspace remains an entry
+point for the same two views. [Desktop launcher](../desktop/README.md)
+· [Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
+
 P4.1/P4.2 provide the host foundation before I3.1/I5.3 exercise linked actions.
 P4.4 consumes those actual mapping results; it is not a prerequisite that
 requires itself indirectly. Richer I3.2/I3.3 and I4 work is not a hidden

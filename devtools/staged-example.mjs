@@ -37,6 +37,7 @@ export function stageExample(
     kind,
     files,
     installedPrefix = process.env.MOLSYSSKETCHER_INSTALLED_PREFIX,
+    includeServer = true,
   },
 ) {
   const root = resolve(import.meta.dirname, ".."),
@@ -92,16 +93,17 @@ export function stageExample(
     }
     for (const [name, data] of Object.entries(files))
       writeFileSync(join(destination, name), data);
-    writeFileSync(
-      join(destination, "server.mjs"),
-      readFileSync(join(root, "devtools/serve-staged-example.mjs")),
-    );
+    if (includeServer)
+      writeFileSync(
+        join(destination, "server.mjs"),
+        readFileSync(join(root, "devtools/serve-staged-example.mjs")),
+      );
     const assets = JSON.parse(
       readFileSync(join(destination, assetsRoot, "asset-manifest.json")),
     );
     const paths = [
       ...Object.keys(files),
-      "server.mjs",
+      ...(includeServer ? ["server.mjs"] : []),
       `${assetsRoot}/asset-manifest.json`,
       ...assets.files.map((f) => `${assetsRoot}/${f.path}`),
     ];

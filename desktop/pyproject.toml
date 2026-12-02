@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molsyssketcher-desktop"
+version = "0.0.0"
+description = "Linux development launcher for the MolSysSketcher workspace"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["depdigest>=0.12", "smonitor>=0.19", "PySide6>=6.11.2,<6.12"]
+
+[project.scripts]
+molsyssketcher = "molsyssketcher_desktop:main"
+
+[tool.setuptools]
+packages = ["molsyssketcher_desktop"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+molsyssketcher_desktop = [
+  "site/*",
+  "site/assets/share/molsyssketcher/*",
+  "site/assets/share/molsyssketcher/dist/*",
+]

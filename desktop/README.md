@@ -1,0 +1,59 @@
+# MolSysSketcher desktop development app
+
+Run `molsyssketcher` to open MolSysSketcher in its own Linux window. It shows
+the Molecular View and Interaction View with the same controls as the browser
+workspace. The launcher uses PySide6 and Qt WebEngine to load the packaged UI
+and examples locally. The app can run independently of Sabueso, MolSysViewer,
+an external browser, Node.js and a running scientific provider.
+
+- Choose a prepared example or use **Open workspace** to open a saved workspace
+  JSON file. A refused file leaves the current workspace and selection available.
+- Use **Save workspace** to choose a JSON file. Use **Export molecular SVG**
+  or **Export interaction SVG** to save either two-dimensional figure.
+- Close the MolSysSketcher window to end the session.
+
+The app preserves scientific records in prepared workspaces. This profile
+provides workspace schema validation. Scientific result verification and
+preparation of new sources use their separately supported provider routes.
+
+## Build and install locally
+
+Use the checkout's pinned Node and npm and a Python 3.14 Linux environment with
+matching PySide6 6.11.2 and Qt WebEngine, DepDigest, SMonitor, pip, build and
+setuptools. `MolI_dev@3.14` supplied those Python components for development
+receiving on Ixtlilton. The runtime needs a graphical session.
+
+From the checkout root, build a wheel and install it into a separate
+environment that can see the provisioned Qt stack:
+
+```bash
+npm ci
+npm run build
+desktop_work=$(mktemp -d)
+python desktop/build.py "$desktop_work/wheel"
+python -m venv --system-site-packages --without-pip "$desktop_work/runtime"
+python -m pip --python "$desktop_work/runtime/bin/python" install --no-index --no-deps \
+  "$desktop_work"/wheel/*.whl
+"$desktop_work/runtime/bin/molsyssketcher"
+```
+
+The build stages the current workspace and compiled ESM resources. It verifies
+and copies the exact prepared sample bytes from the
+[guided review archive](../devguide/evidence/workspace_visual_review_guided_20261201.zip).
+The launcher checks the resulting resource manifest before it displays the window.
+
+## Check an installed build
+
+Launch from outside the checkout. Open `cases/1brs-ionic.workspace.json` from
+the guided review archive. The Interaction View shows an ionic contact and four
+deposited peptide boundaries. Select `atom:0` in the Molecular View and try
+opening a copy of the file with an unsupported `schemaVersion`. Check that
+the original drawing, interaction and selected atom are still available.
+Cancel a save, then save the workspace and both SVGs to a new directory.
+Close the window, relaunch and open the saved JSON to check the retained
+drawings and measures.
+
+This is a private Linux development wheel. The
+[implementation plan](../devguide/IMPLEMENTATION_PLAN.md#p5--joint-exploration-qualification-and-delivery-partial)
+tracks qualification of the public artifact and platform coverage.
+[Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)

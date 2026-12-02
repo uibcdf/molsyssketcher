@@ -50,6 +50,10 @@ Start with the [developer guide](devguide/README.md), the
 [current checkpoint](devguide/CHECKPOINT.md) and the
 [implementation plan](devguide/IMPLEMENTATION_PLAN.md).
 
+The [Linux desktop development app](desktop/README.md) opens the same two-view
+workspace in its own Qt window. Use `molsyssketcher` after installing the
+local development wheel to open or save workspace files and export both figures.
+
 Develop with Node **24.22.1** and npm **11.19.1**:
 
 ```bash

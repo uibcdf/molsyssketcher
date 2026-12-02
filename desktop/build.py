@@ -1,0 +1,69 @@
+"""Build the private desktop wheel from the current workspace and reviewed data."""
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parent.parent
+REVIEW_DIRECTORY = ROOT / "devguide" / "evidence"
+REVIEW_ARCHIVE = REVIEW_DIRECTORY / "workspace_visual_review_guided_20261201.zip"
+REVIEW_RECEIPT = REVIEW_DIRECTORY / "guided_workspace_review_20261201.json"
+SAMPLES = "site/samples.json"
+
+
+def build_wheel(destination):
+    with TemporaryDirectory(prefix="molsyssketcher-desktop-build-") as temporary:
+        stage = Path(temporary)
+        receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
+        if sha256(REVIEW_ARCHIVE.read_bytes()).hexdigest() != receipt["sha256"]:
+            raise ValueError("The reviewed workspace archive has changed.")
+        with ZipFile(REVIEW_ARCHIVE) as archive:
+            samples = archive.read(SAMPLES)
+        if sha256(samples).hexdigest() != receipt["retainedScientificInputs"][SAMPLES]:
+            raise ValueError("The reviewed workspace samples have changed.")
+
+        project = stage / "project"
+        package = project / "molsyssketcher_desktop"
+        shutil.copytree(
+            ROOT / "desktop" / package.name,
+            package,
+            ignore=shutil.ignore_patterns("__pycache__"),
+        )
+        shutil.copyfile(ROOT / "desktop" / "pyproject.toml", project / "pyproject.toml")
+        shutil.copyfile(ROOT / "LICENSE", project / "LICENSE")
+        samples_file = stage / "samples.json"
+        samples_file.write_bytes(samples)
+        subprocess.run(
+            [
+                "node",
+                str(ROOT / "devtools" / "stage-workspace.mjs"),
+                str(package / "site"),
+                "--snapshots",
+                str(samples_file),
+            ],
+            check=True,
+        )
+        wheels = stage / "wheels"
+        subprocess.run(
+            [sys.executable, "-m", "build", "--no-isolation", "--wheel", "--outdir", str(wheels)],
+            cwd=project,
+            check=True,
+        )
+        (wheel,) = wheels.glob("*.whl")
+        destination.mkdir(parents=True)
+        return shutil.copyfile(wheel, destination / wheel.name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="New directory for the development wheel.")
+    options = parser.parse_args()
+    if options.output.exists():
+        parser.error("Supply a new output directory.")
+    print(build_wheel(options.output))
