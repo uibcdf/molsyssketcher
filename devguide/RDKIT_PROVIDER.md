@@ -404,6 +404,11 @@ contains the two native OR representative MOL files, saved diagrams,
 complete figures and the preparation refusal archive.
 [Integrity and executed receipt](evidence/scientific_review_20261130.json)
 
+The updated Nauta gallery lists the same 59 molecular cases alphabetically
+by label. BTS remains the opening case. Only the gallery module differs from
+the staged review archive. The ordering and opening case passed the molecular
+reading selectors in Chromium and Qt with 14 and 20 checks respectively.
+
 #### Maintainer walkthrough of the double-bond controls
 
 On 2026-12-01 Diego used the checksum-verified Molecular gallery on Nauta.

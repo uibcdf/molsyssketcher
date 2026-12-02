@@ -9,12 +9,15 @@ const view = createMolecularSvgView(element("drawing"), {
   fontSize: 32,
   labelLayout: "fit",
 });
-for (const item of cases) {
+for (const item of cases.toSorted((left, right) =>
+  left.label.localeCompare(right.label, "en"),
+)) {
   const option = document.createElement("option");
   option.value = item.id;
   option.textContent = item.label;
   selector.append(option);
 }
+selector.value = cases[0].id;
 const describe = (pick) =>
   pick ? view.describeSelection(pick) : "Choose an atom or bond.";
 view.subscribeInteraction((event) => {

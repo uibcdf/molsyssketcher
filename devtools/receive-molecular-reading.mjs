@@ -6,6 +6,23 @@ import { captureMolecularDrawing } from "./svg-drawing.mjs";
 
 async function receive({ page, output, check }, send) {
   await page.waitForFunction(() => !!window.molecularReading);
+  check(
+    "molecule_menu_is_alphabetical_and_preserves_the_starting_case",
+    await page.evaluate(() => {
+      const selector = document.querySelector("#molecule");
+      const labels = Array.from(selector.options, (option) => option.text);
+      const { cases, view } = molecularReading;
+      return (
+        labels.length === cases.length &&
+        labels.every(
+          (label, index) =>
+            index === 0 || labels[index - 1].localeCompare(label, "en") <= 0,
+        ) &&
+        selector.value === cases[0].id &&
+        view.state.accepted.document.id === cases[0].document.id
+      );
+    }),
+  );
   await send("Accessibility.enable");
   async function ax(selector) {
     const { root } = await send("DOM.getDocument");
