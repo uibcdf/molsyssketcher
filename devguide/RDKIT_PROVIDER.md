@@ -383,7 +383,7 @@ indices for each control.
 | Representation | Finite review evidence |
 | --- | --- |
 | Ordinary acyclic, aromatic and disconnected charged compounds | Methanol, benzene, aromatic `[nH]`, fused rings, a macrocycle and the charged branches/polyphosphate controls. Check element, H count, charge and bond order and follow the exact atom and bond picks. [Native corpus](#finite-matrix-and-native-evidence) · [Label fitting](MOLECULAR_SVG_PROFILE.md) |
-| Isotopes, explicit H, atom maps and radicals | Check distinct isotope and atom-map labels on the mapped source atoms and the declared one- and two-electron marks. [Import and export](#molecular-source-import-and-export) · [Radicals](#mapped-radical-atoms) |
+| Isotopes, explicit H, atom maps and radicals | Check the isotope labels, explicit H, and one- and two-electron marks. Use **Atom map** to locate a mapped atom by its number and semantic ID. [Import and export](#molecular-source-import-and-export) · [Radicals](#mapped-radical-atoms) |
 | Direction and stereochemistry | Compare assigned E/Z and R/S or r/s, explicitly unknown crossed and wavy bonds, numbered enhanced groups and dative arrows with the owner reference. Check directed endpoints and the documented axis/reflection outcome. [Assigned CIP](#assigned-tetrahedral-cip-descriptors) · [Enhanced stereo](#enhanced-tetrahedral-stereo-groups) · [Depiction contract](DEPICTION_CONTRACT.md#stereo-and-transforms) |
 | Native carried chemistry and supported limits | Inspect the open 1BRS ionic residues, the four recorded continuations and the capped and cyclic peptide controls. Verify the visible unsupported outcome for the original out-of-scope chemistry controls in the source import profile. [1BRS](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) · [Peptides](PEPTIDE_INTERFACE_PROFILE.md) |
 
@@ -405,9 +405,12 @@ complete figures and the preparation refusal archive.
 [Integrity and executed receipt](evidence/scientific_review_20261130.json)
 
 The updated Nauta gallery lists the same 59 molecular cases alphabetically
-by label. BTS remains the opening case. Only the gallery module differs from
-the staged review archive. The ordering and opening case passed the molecular
-reading selectors in Chromium and Qt with 14 and 20 checks respectively.
+by label. BTS remains the opening case. The **Atom map** picker appears in
+the inspector when the active molecule contains mapped atoms. Select a number
+and semantic ID to highlight its exact atom in the drawing. Repeated map
+numbers have distinct choices. The same prepared cases and installed modules
+are used. The updated molecular reading selectors passed 15 checks in
+Chromium and 21 in Qt.
 
 #### Maintainer walkthrough of the double-bond controls
 
@@ -424,6 +427,12 @@ Diego also confirmed the N-to-Zn arrow and the directed bond description
 in `smiles-dative-zinc-reversed`. In `mol-v3000-unknown-alkene` he confirmed
 the crossed double bond and its explicitly unknown E/Z description. These
 findings record the inspected subset of the representation matrix.
+
+In `smiles-isotope-radical` and `mol-v2000-two-electrons`, Diego read isotope
+13 and the declared one- and two-electron counts. In `smiles-atom-maps`, he
+read number 1234 on the hydroxyl oxygen after inspecting the two oxygen
+atoms. In the updated gallery he selected 1234 in **Atom map** and confirmed
+that the same hydroxyl oxygen was highlighted and described.
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Visible preparation refusals

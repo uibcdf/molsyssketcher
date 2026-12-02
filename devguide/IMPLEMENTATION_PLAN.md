@@ -105,7 +105,9 @@ maintainer acceptance for their two connected-display journeys under D44.
 [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
 The P2.2 walkthrough has received the lowercase and relative double-bond
 controls, the N-to-Zn dative direction and the crossed unknown-E/Z control
-on Nauta. The review gallery lists the same 59 cases alphabetically.
+on Nauta, along with the isotope, radical and atom-map readings. The review
+gallery lists the same 59 cases alphabetically and selects mapped atoms by
+their number and semantic ID.
 [Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls)
 Diego accepted I5.2 under D45 for the two 1BRS controls and I5.1 under D46
 for the declared 1IEP and 4G0C controls. Chromium and Qt receiving and

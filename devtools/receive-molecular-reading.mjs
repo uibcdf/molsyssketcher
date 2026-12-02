@@ -23,6 +23,41 @@ async function receive({ page, output, check }, send) {
       );
     }),
   );
+  check(
+    "atom_map_picker_selects_exact_atoms_and_retires_with_the_case",
+    await page.evaluate(async () => {
+      const { cases, choose, view } = molecularReading;
+      const control = document.querySelector("#atom-map-control");
+      const picker = document.querySelector("#atom-map");
+      const mapped = cases.find(({ document }) =>
+        document.atoms.some((atom) => atom.atomMapNumber !== undefined),
+      );
+      if (!mapped) return control.hidden;
+      await choose(mapped.id);
+      const atoms = mapped.document.atoms.filter(
+        (atom) => atom.atomMapNumber !== undefined,
+      );
+      const options = Array.from(picker.options).slice(1);
+      const selected = atoms.every(({ id, element, atomMapNumber }, index) => {
+        if (options[index]?.text !== `${atomMapNumber} · ${element} · ${id}`)
+          return false;
+        picker.value = id;
+        picker.dispatchEvent(new Event("change"));
+        return (
+          view.state.selection?.semanticId === id &&
+          document
+            .querySelector("#selection")
+            .textContent.includes(`atom map ${atomMapNumber}`) &&
+          !!document.querySelector('#drawing [data-layer="selection"] > *')
+        );
+      });
+      const allMappedAtoms = !control.hidden && options.length === atoms.length;
+      await choose(cases[0].id);
+      return (
+        allMappedAtoms && selected && control.hidden && picker.value === ""
+      );
+    }),
+  );
   await send("Accessibility.enable");
   async function ax(selector) {
     const { root } = await send("DOM.getDocument");

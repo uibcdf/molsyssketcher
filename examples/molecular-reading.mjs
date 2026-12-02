@@ -3,6 +3,8 @@ import { createMolecularSvgView } from "./assets/share/molsyssketcher/dist/index
 const { cases } = await (await fetch("./inputs.json")).json();
 const element = (id) => document.getElementById(id);
 const selector = element("molecule");
+const mapControl = element("atom-map-control");
+const atomMap = element("atom-map");
 const view = createMolecularSvgView(element("drawing"), {
   instanceId: "molecular-reading",
   fontFamily: "MolSys Reading Serif",
@@ -26,7 +28,10 @@ view.subscribeInteraction((event) => {
       ? `Focused ${describe(event.pick)}`
       : "Keyboard target cleared.";
   else if (event.kind === "selection" || event.kind === "atom-layer") {
-    const label = describe(view.state.selection);
+    const selection = view.state.selection;
+    const label = describe(selection);
+    atomMap.value = selection?.kind === "atom" ? selection.semanticId : "";
+    if (atomMap.selectedIndex < 0) atomMap.selectedIndex = 0;
     element("selection").textContent = label;
     if (event.kind === "selection")
       element("announcement").textContent = event.pick
@@ -38,6 +43,17 @@ view.subscribeInteraction((event) => {
       );
   } else if (event.kind === "scene") {
     const { document, scene } = event.accepted;
+    const mappedAtoms = document.atoms.filter(
+      (atom) => atom.atomMapNumber !== undefined,
+    );
+    atomMap.replaceChildren(
+      new Option("Choose a mapped atom", ""),
+      ...mappedAtoms.map(
+        ({ id, element, atomMapNumber }) =>
+          new Option(`${atomMapNumber} · ${element} · ${id}`, id),
+      ),
+    );
+    mapControl.hidden = mappedAtoms.length === 0;
     element("selection").textContent = describe(null);
     element("source").textContent = JSON.stringify(
       {
@@ -66,6 +82,11 @@ async function choose(id) {
   return result;
 }
 selector.onchange = () => choose(selector.value);
+atomMap.onchange = () =>
+  view.setSelection(
+    atomMap.value ? { kind: "atom", semanticId: atomMap.value } : null,
+    view.state.accepted.scene.generation,
+  );
 if ((await choose(selector.value)).status !== "accepted")
   throw Error("The molecular reading profile did not load.");
 window.molecularReading = { view, cases, choose };
