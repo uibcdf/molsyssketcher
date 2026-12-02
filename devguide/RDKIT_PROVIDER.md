@@ -413,8 +413,12 @@ assignments `e` and `z` in the inspector. In
 `mol-v3000-relative-alkene-e` and `mol-v3000-relative-alkene-z`, he confirmed
 the changed Br and I positions and the bond description without a CIP
 assignment. The retained native declarations and exact round trips remain
-in the Chromium and Qt evidence. The walkthrough records the inspected
-subset of the representation matrix.
+in the Chromium and Qt evidence.
+
+Diego also confirmed the N-to-Zn arrow and the directed bond description
+in `smiles-dative-zinc-reversed`. In `mol-v3000-unknown-alkene` he confirmed
+the crossed double bond and its explicitly unknown E/Z description. These
+findings record the inspected subset of the representation matrix.
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Visible preparation refusals

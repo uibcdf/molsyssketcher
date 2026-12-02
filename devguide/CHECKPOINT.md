@@ -32,7 +32,8 @@ ligand-centered 4G0C composition. P2.2 retains its representation review.
 [1IEP and 4G0C scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1iep-and-4g0c-controls)
 
 The P2.2 maintainer walkthrough has received the two lowercase assignments
-on the exact double bond and the two relative MOL drawings on Nauta.
+on the exact double bond, both relative MOL drawings, the N-to-Zn arrow
+and the crossed double bond with explicitly unknown stereochemistry on Nauta.
 [Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
