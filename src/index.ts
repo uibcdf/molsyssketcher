@@ -75,6 +75,7 @@ export {
   VIEWPORT_LIMITS,
 } from "./viewport.js";
 export type { ViewportState } from "./viewport.js";
+export type { PointerNavigationMode } from "./svg-navigation.js";
 export {
   prepareInteractionPage,
   inspectInteractionPage,

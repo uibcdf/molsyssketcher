@@ -36,6 +36,7 @@
     }
     [data-workspace-panel] {
       display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-content: start;
       gap: 10px;
       min-width: 0;
@@ -44,14 +45,66 @@
       border-radius: 8px;
       background: white;
     }
+    [data-workspace-panel] > :not(h2, [data-drawing-navigation]) {
+      grid-column: 1 / -1;
+    }
     [data-workspace-panel] > svg {
       width: 100%;
       height: 340px;
+    }
+    [data-drawing-navigation] {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.35em 0.65em;
+      border: 1px solid #b9cccc;
+      border-radius: 6px;
+      color: inherit;
+      background: #f2f6f6;
+      cursor: pointer;
+    }
+    [data-drawing-navigation][aria-pressed="true"] {
+      border-color: #397568;
+      background: #e5f1ed;
+    }
+    .drawing-lock {
+      position: relative;
+      box-sizing: border-box;
+      width: 0.78em;
+      height: 0.56em;
+      margin-top: 0.37em;
+      border: 1px solid currentColor;
+      border-radius: 0.12em;
+    }
+    .drawing-lock::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 0.43em;
+      height: 0.34em;
+      border: 1px solid currentColor;
+      border-bottom: 0;
+      border-radius: 0.27em 0.27em 0 0;
+      transform: translateX(-50%);
+    }
+    [aria-pressed="true"] .drawing-lock::before {
+      transform: translateX(-50%) rotate(40deg);
+      transform-origin: right bottom;
     }
     [data-workspace-panel] h2 {
       margin: 0;
       font-size: 1.05rem;
       overflow-wrap: anywhere;
+    }
+    [data-workspace-panel] > h2 {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
     }
     [data-deposited-boundaries] li + li {
       margin-top: 0.4rem;

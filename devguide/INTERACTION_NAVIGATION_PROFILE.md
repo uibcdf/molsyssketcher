@@ -41,6 +41,21 @@ native observation/role/summary focus and selection. Modified application/browse
 shortcuts remain untouched; Shift is accepted only for `+`. Pinch/multitouch and
 broader accessible navigation remain pending.
 
+On an accepted view, `setPointerNavigation("disabled")` leaves wheel and touch
+scrolling to the host and keeps the camera fixed during pointer drags.
+`"primary"` supplies the default wheel zoom and primary-button panning.
+`"primary-and-secondary"` also assigns the right mouse button to panning and
+reserves its unmodified context gesture over that drawing. The mode belongs
+to the view and carries across its scene replacements. It controls pointer
+gestures independently of picking, keyboard navigation and the camera API.
+
+The two-view workspace opens each figure with its **Explore drawing** toggle
+closed. The wheel scrolls the page in this state. Open a figure's lock to
+zoom with the wheel and pan by dragging. Closing it keeps that figure's
+camera and selection. A refused file preserves both toggles. An accepted
+workspace or Undo opens its figures with their locks closed.
+[Forgejo #59](https://git.uibcdf.org/MolI/molsyssketcher/issues/59)
+
 Camera changes preserve the accepted scientific document, prepared chemistry,
 complete native roles, pins/detail, selection and document/scene generations.
 They change only the root viewBox and ephemeral camera. Failed replacement

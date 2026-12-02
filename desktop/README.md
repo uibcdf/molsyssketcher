@@ -8,6 +8,8 @@ an external browser, Node.js and a running scientific provider.
 
 - Choose a prepared example or use **Open workspace** to open a saved workspace
   JSON file. A refused file leaves the current workspace and selection available.
+- Use the wheel to scroll the workspace. Select **Explore drawing** in a figure
+  to use its wheel zoom and right-button drag.
 - Use **Save workspace** to choose a JSON file. Use **Export molecular SVG**
   or **Export interaction SVG** to save either two-dimensional figure.
 - Close the MolSysSketcher window to end the session.

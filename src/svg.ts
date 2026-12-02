@@ -317,7 +317,7 @@ export function renderMolecularSvg(
   const title = create("title", { id: `${prefix}-title` });
   title.textContent = `Molecule ${scene.documentId}: ${scene.atoms.length} atoms, ${scene.bonds.length} bonds.`;
   const description = create("desc", { id: `${prefix}-description` });
-  description.textContent = `Read-only molecular drawing. Drag to pan; wheel to zoom at the cursor. Arrow keys move between atoms and bonds; Enter selects; Escape clears selection. W/A/S/D pan; +/- zoom; Home fits the molecule. Preparation: ${scene.coverage.status}. ${scene.coverage.missing.join("; ")}`;
+  description.textContent = `Read-only molecular drawing. When pointer navigation is enabled, drag to pan and wheel to zoom at the cursor. Arrow keys move between atoms and bonds; Enter selects; Escape clears selection. W/A/S/D pan; +/- zoom; Home fits the molecule. Preparation: ${scene.coverage.status}. ${scene.coverage.missing.join("; ")}`;
   if (scene.warnings.includes("overlapping-labels"))
     description.textContent +=
       " Some labels overlap. Use the keyboard to inspect exact atoms.";

@@ -61,6 +61,7 @@ import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
+import type { PointerNavigationMode } from "./svg-navigation.js";
 import { InspectionUpdates, notifyObserver } from "./inspection-updates.js";
 
 export type MolecularSvgViewOptions = Omit<SceneOptions, "generation"> & {
@@ -168,6 +169,7 @@ export class MolecularSvgView {
   #selection: ScenePick | null = null;
   #hover: ScenePick | null = null;
   #navigation: SvgNavigation | null = null;
+  #pointerNavigation: PointerNavigationMode = "primary";
   #focus: ScenePick | null = null;
   #intent = 0;
   #disposed = false;
@@ -479,8 +481,9 @@ export class MolecularSvgView {
         candidate.svg,
         candidate.scene.bounds,
         {
+          pointerNavigation: this.#pointerNavigation,
           hover: (event) => this.#setHover(event ? this.#pick(event) : null),
-          cursor: () => (this.#hover ? "pointer" : "grab"),
+          cursor: () => (this.#hover ? "pointer" : undefined),
         },
       );
       const previous = this.#svg;
@@ -506,6 +509,7 @@ export class MolecularSvgView {
       this.#hover = null;
       this.#focus = null;
       this.#navigation = navigation;
+      navigation.updateCursor();
       this.#wire(this.#svg, true);
       this.#operation = Object.freeze({ status: "accepted", error: null });
       this.#inspectionUpdates.notify();
@@ -665,6 +669,12 @@ export class MolecularSvgView {
         object,
       ),
     );
+  }
+
+  /** Set wheel and drag handling for this view's live and future drawings. */
+  setPointerNavigation(mode: PointerNavigationMode): void {
+    this.#liveNavigation().setPointerNavigation(mode);
+    this.#pointerNavigation = mode;
   }
 
   fit(): void {
@@ -974,12 +984,7 @@ export class MolecularSvgView {
       return;
     this.#hover = pick;
     this.#drawIndicator(pick, "hover");
-    if (this.#svg)
-      this.#svg.style.cursor = this.#navigation?.dragging
-        ? "grabbing"
-        : pick
-          ? "pointer"
-          : "grab";
+    this.#navigation?.updateCursor();
     this.#emitInteraction({ kind: "hover", pick });
   }
 

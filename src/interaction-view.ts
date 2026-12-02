@@ -57,6 +57,7 @@ import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 
 import { SvgNavigation } from "./svg-navigation.js";
+import type { PointerNavigationMode } from "./svg-navigation.js";
 import { InspectionUpdates, notifyObserver } from "./inspection-updates.js";
 import type { Point } from "./geometry.js";
 import { requireAdjacentInteractionPage } from "./interaction-page.js";
@@ -134,6 +135,7 @@ export class InteractionSvgView {
   #pharmacophore: InteractionPharmacophore | null = null;
   #selection: InteractionDiagramPick | null = null;
   #navigation: SvgNavigation | null = null;
+  #pointerNavigation: PointerNavigationMode = "primary";
   #focus: string | null = null;
   #intent = 0;
   #sceneGeneration = 0;
@@ -454,6 +456,11 @@ export class InteractionSvgView {
       this.#svg.style.height = `${height}px`;
     }
     this.#navigation?.cancel();
+  }
+  /** Set wheel and drag handling for this view's live and future drawings. */
+  setPointerNavigation(mode: PointerNavigationMode): void {
+    this.#liveNavigation().setPointerNavigation(mode);
+    this.#pointerNavigation = mode;
   }
   fit(): void {
     this.#liveNavigation().fit();
@@ -800,7 +807,9 @@ export class InteractionSvgView {
       svg.style.width = `${this.#viewport.width}px`;
       svg.style.height = `${this.#viewport.height}px`;
     }
-    const navigation = new SvgNavigation(svg, scene.bounds);
+    const navigation = new SvgNavigation(svg, scene.bounds, {
+      pointerNavigation: this.#pointerNavigation,
+    });
     const old = this.#svg;
     const owner = svg.ownerDocument;
     const hadFocus = old !== null && owner.activeElement === old;

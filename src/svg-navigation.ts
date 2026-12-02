@@ -8,9 +8,15 @@ import {
 } from "./viewport.js";
 import type { ViewportState } from "./viewport.js";
 
-interface NavigationHooks {
+export type PointerNavigationMode =
+  | "disabled"
+  | "primary"
+  | "primary-and-secondary";
+
+interface NavigationOptions {
+  readonly pointerNavigation?: PointerNavigationMode;
   readonly hover?: (event: PointerEvent | null) => void;
-  readonly cursor?: () => string;
+  readonly cursor?: () => string | undefined;
 }
 
 /** Private shared SVG input/lifetime adapter over the public pure viewport tools.
@@ -18,9 +24,10 @@ interface NavigationHooks {
 export class SvgNavigation {
   readonly #svg: SVGSVGElement;
   readonly #bounds: Rect;
-  readonly #hooks: NavigationHooks;
+  readonly #hooks: NavigationOptions;
   readonly #observer: ResizeObserver;
   #observed: { width: number; height: number } | null = null;
+  #pointerNavigation: PointerNavigationMode;
   #state: ViewportState;
   #disposed = false;
   #suppressClick = false;
@@ -31,7 +38,11 @@ export class SvgNavigation {
     dragging: boolean;
   } | null = null;
 
-  constructor(svg: SVGSVGElement, bounds: Rect, hooks: NavigationHooks = {}) {
+  constructor(
+    svg: SVGSVGElement,
+    bounds: Rect,
+    options: NavigationOptions = {},
+  ) {
     const Observer = svg.ownerDocument.defaultView?.ResizeObserver;
     if (!Observer)
       throw new SketcherError(
@@ -40,11 +51,11 @@ export class SvgNavigation {
       );
     this.#svg = svg;
     this.#bounds = bounds;
-    this.#hooks = hooks;
+    this.#hooks = options;
+    this.#pointerNavigation = options.pointerNavigation ?? "primary";
     this.#state = fitViewport(bounds);
-    svg.style.touchAction = "none";
     svg.style.userSelect = "none";
-    svg.style.cursor = "grab";
+    this.#syncPointerStyle();
     this.#observer = new Observer((entries) => {
       const entry = entries.find((entry) => entry.target === svg);
       if (!entry || this.#disposed) return;
@@ -59,9 +70,6 @@ export class SvgNavigation {
   }
   get state(): ViewportState {
     return this.#state;
-  }
-  get dragging(): boolean {
-    return this.#gesture?.dragging ?? false;
   }
   #live(): void {
     if (this.#disposed)
@@ -95,6 +103,34 @@ export class SvgNavigation {
       );
     this.#cancelGesture();
     this.#pan(dx, dy);
+  }
+  setPointerNavigation(mode: PointerNavigationMode): void {
+    this.#live();
+    if (
+      mode !== "disabled" &&
+      mode !== "primary" &&
+      mode !== "primary-and-secondary"
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Invalid pointer navigation mode.",
+      );
+    if (mode === this.#pointerNavigation) return;
+    this.#pointerNavigation = mode;
+    this.#cancelGesture();
+    this.#syncPointerStyle();
+  }
+  updateCursor(): void {
+    const enabled = this.#pointerNavigation !== "disabled";
+    this.#svg.style.cursor =
+      enabled && this.#gesture?.dragging
+        ? "grabbing"
+        : (this.#hooks.cursor?.() ?? (enabled ? "grab" : "default"));
+  }
+  #syncPointerStyle(): void {
+    this.#svg.style.touchAction =
+      this.#pointerNavigation === "disabled" ? "auto" : "none";
+    this.updateCursor();
   }
   /** Cancel input on explicit/observed resize without changing the camera. */
   cancel(): void {
@@ -184,7 +220,7 @@ export class SvgNavigation {
     this.#suppressClick = true;
     if (this.#svg.hasPointerCapture(gesture.pointerId))
       this.#svg.releasePointerCapture(gesture.pointerId);
-    this.#svg.style.cursor = this.#hooks.cursor?.() ?? "grab";
+    this.updateCursor();
   }
   #wire(attach: boolean): void {
     const listeners: Record<string, EventListener> = {
@@ -196,6 +232,7 @@ export class SvgNavigation {
       pointerleave: this.#leave as EventListener,
       blur: this.#blur as EventListener,
       wheel: this.#wheel as EventListener,
+      contextmenu: this.#contextMenu as EventListener,
     };
     for (const [name, listener] of Object.entries(listeners))
       if (attach)
@@ -207,7 +244,9 @@ export class SvgNavigation {
       this.#disposed ||
       event.currentTarget !== this.#svg ||
       !event.isPrimary ||
-      event.button !== 0 ||
+      (event.button !== 0 &&
+        (event.button !== 2 ||
+          this.#pointerNavigation !== "primary-and-secondary")) ||
       event.altKey ||
       event.ctrlKey ||
       event.metaKey ||
@@ -221,7 +260,8 @@ export class SvgNavigation {
       last: { x: event.clientX, y: event.clientY },
       dragging: false,
     };
-    this.#svg.setPointerCapture(event.pointerId);
+    if (this.#pointerNavigation !== "disabled")
+      this.#svg.setPointerCapture(event.pointerId);
     this.#svg.focus({ preventScroll: true });
   };
   readonly #move = (event: PointerEvent): void => {
@@ -230,7 +270,8 @@ export class SvgNavigation {
     const gesture = this.#gesture;
     if (gesture) {
       if (event.pointerId !== gesture.pointerId) return;
-      if (!this.#svg.hasPointerCapture(gesture.pointerId)) {
+      const enabled = this.#pointerNavigation !== "disabled";
+      if (enabled && !this.#svg.hasPointerCapture(gesture.pointerId)) {
         this.cancel();
         return;
       }
@@ -244,8 +285,9 @@ export class SvgNavigation {
         return;
       const previous = gesture.dragging ? gesture.last : gesture.start;
       gesture.dragging = true;
+      if (!enabled) return;
       gesture.last = { x: event.clientX, y: event.clientY };
-      this.#svg.style.cursor = "grabbing";
+      this.updateCursor();
       event.preventDefault();
       this.#pan(event.clientX - previous.x, event.clientY - previous.y);
     } else if (event.pointerType !== "touch" && event.buttons === 0)
@@ -272,8 +314,9 @@ export class SvgNavigation {
       this.cancel();
   };
   readonly #leave = (event: PointerEvent): void => {
-    if (!this.#disposed && event.currentTarget === this.#svg)
-      this.#hooks.hover?.(null);
+    if (this.#disposed || event.currentTarget !== this.#svg) return;
+    if (this.#pointerNavigation === "disabled") this.#cancelGesture();
+    this.#hooks.hover?.(null);
   };
   readonly #blur = (): void => {
     this.cancel();
@@ -281,6 +324,7 @@ export class SvgNavigation {
   readonly #wheel = (event: WheelEvent): void => {
     if (
       this.#disposed ||
+      this.#pointerNavigation === "disabled" ||
       event.currentTarget !== this.#svg ||
       !event.deltaY ||
       event.ctrlKey ||
@@ -302,5 +346,17 @@ export class SvgNavigation {
       x: event.clientX,
       y: event.clientY,
     });
+  };
+  readonly #contextMenu = (event: MouseEvent): void => {
+    if (
+      !this.#disposed &&
+      this.#pointerNavigation === "primary-and-secondary" &&
+      event.button === 2 &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey
+    )
+      event.preventDefault();
   };
 }

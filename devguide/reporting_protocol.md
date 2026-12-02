@@ -81,6 +81,13 @@ The paired figure readback uses `python -m devtools.check_owner_exports workspac
 on the actual host downloads.
 [Workspace receiving](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
+The per-figure navigation lock uses
+`devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks
+page scrolling, wheel zoom, both mouse buttons, trusted picking, keyboard
+operation, file refusal and a successful replacement through the staged workspace.
+[Navigation contract](INTERACTION_NAVIGATION_PROFILE.md#input-and-ownership) ·
+[Forgejo #59](https://git.uibcdf.org/MolI/molsyssketcher/issues/59)
+
 The independent Linux launcher is received from the installed wheel outside
 the checkout. Its file controls cover native dialogs, retained selection on
 refusal, byte-exact workspace save and reopen, both SVGs and window close.

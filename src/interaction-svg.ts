@@ -274,7 +274,7 @@ export function renderInteractionDiagramSvg(
   if (scene.topology.partial)
     title.textContent += ` ${scene.document.page.native.page.total_count} in the original query.`;
   const description = create("desc", { id: `${prefix}-description` });
-  description.textContent = `Read-only schematic interaction diagram. Drag to pan; wheel zooms at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter or Space selects; Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Native measurement columns retain their units. Method: ${scene.document.page.native.page.method}.`;
+  description.textContent = `Read-only schematic interaction diagram. When pointer navigation is enabled, drag to pan and wheel to zoom at the cursor. W/A/S/D pan, +/- zoom, Home fits. Arrow keys choose native observations, roles and fragment summaries; Enter or Space selects; Escape clears. Displayed observations retain every participant; lengths are nonphysical. Coverage: ${scene.topology.coverage}${scene.topology.partial ? ", partial page" : ""}. Native measurement columns retain their units. Method: ${scene.document.page.native.page.method}.`;
   if (scene.routeQuality.status !== "clear")
     description.textContent +=
       " Connections may overlap or cross. Use the role rows to inspect each complete connection.";

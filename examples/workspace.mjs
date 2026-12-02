@@ -23,6 +23,29 @@ if (samples["missing-mass"])
 let controls = [];
 let intent = 0;
 
+function mountDrawingNavigation(panel, view, viewName) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.drawingNavigation = "";
+  button.textContent = "Explore drawing";
+  button.setAttribute("aria-label", `Explore drawing in ${viewName}`);
+  const lock = document.createElement("span");
+  lock.className = "drawing-lock";
+  lock.setAttribute("aria-hidden", "true");
+  button.prepend(lock);
+  function setExploring(exploring) {
+    view.setPointerNavigation(exploring ? "primary-and-secondary" : "disabled");
+    button.setAttribute("aria-pressed", String(exploring));
+    button.title = exploring
+      ? "Lock wheel zoom and dragging for this drawing."
+      : "Enable wheel zoom and dragging for this drawing.";
+  }
+  setExploring(false);
+  button.onclick = () =>
+    setExploring(button.getAttribute("aria-pressed") !== "true");
+  panel.querySelector(":scope > svg").before(button);
+}
+
 async function open(input) {
   const request = ++intent;
   workspace.cancel();
@@ -47,6 +70,8 @@ async function open(input) {
     const title = document.createElement("h2");
     title.textContent = `Molecular View · ${molecule.id}`;
     molecularPanel.prepend(title);
+    mountDrawingNavigation(molecularPanel, molecular, "Molecular View");
+    mountDrawingNavigation(interactionPanel, interaction, "Interaction View");
 
     const boundaries = document.createElement("section");
     boundaries.dataset.depositedBoundaries = "";
