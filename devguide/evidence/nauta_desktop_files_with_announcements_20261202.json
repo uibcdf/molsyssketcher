@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/58",
+  "scope": "File workflow on the installed private Qt development wheel with the native inspector announcement endpoint active.",
+  "desktopSource": "1eb1b13e183986148bdb54df0c1d9371a650ad0c",
+  "wheelSha256": "6055b26ebc31b2bc28f594c348089d2825e602135dd27c6437228857d89741df",
+  "desktopSiteManifestSha256": "6836edb07161a565c2d44767657aa2cefcaea67e4c351be57f1a5588b31b31a7",
+  "windowModuleSha256": "64bad110aa34a633d03a313bb3da882cbce370a54689c24c735a9ed291c6cb3b",
+  "nativeSpeechReferenceSha256": "ec143a0769c985d0ce8ebf1a3bcb8407de20737c78da12c2d42deacd7a4c68ad",
+  "previousAcceptedFileReceiptSha256": "fdea7acfec59ee8e722edc8d528283d6910e7fabe9404df1efc8425c812e06c7",
+  "knownInputs": {
+    "1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "1brs-unsupported-schema.workspace.json": "a47cdeb4cdae434c582d06dc56993c6b52997e468d23b44fae8f7b2e641c294d"
+  },
+  "runtime": {
+    "workstation": "Nauta",
+    "session": "Connected Wayland",
+    "qtWebEngine": "6.11.2",
+    "nativeAccessibility": true,
+    "busActivation": [
+      "org.a11y.Bus"
+    ],
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 150,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "peakTasks": 116,
+    "taskLimitEvents": 0,
+    "memoryPeakBytes": 280178688,
+    "serviceRuntimeSeconds": 10.798
+  },
+  "driverManifestSha256": "fda80e13f221a4829c2a58940cc4b4b3cad6962f8775fc81613b27943d04211a",
+  "driverScope": {
+    "open": "The renderer protocol supplies the reviewed JSON path through the actual HTML file input.",
+    "saveAndExport": "The installed host receives actual QFileDialog results controlled inside the isolated test process. The test verifies each absolute destination before returning acceptance.",
+    "close": "Each installed Qt window closes through its own event loop and exits zero."
+  },
+  "result": {
+    "run": "current-desktop-files.mQ9PQM",
+    "receiptSha256": "d1dc42b0e86fb4e1d4968b196ff6c021d6c5fe5c8f342c18966545ebe05ae705",
+    "nativeAnnouncementTraceSha256": "06cf73cfff7122b26a63fed56d5b1b6da4698b9aaec9e63c65994e9999910099",
+    "nativeSelectionText": "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+    "initialProcessChecks": {
+      "installed_workspace_origin": true,
+      "private_webchannel": true,
+      "1brs_opens_with_bts_and_exact_snapshot": true,
+      "carbon_selection_reports_mass": true,
+      "refusal_retains_both_drawings_and_selection": true,
+      "native_selection_announcement": true,
+      "cancel_keeps_selection_and_leaves_no_output": true,
+      "four_expected_host_file_dialogs": true,
+      "saved_workspace_is_byte_exact": true,
+      "renderer_healthy": true,
+      "native_window_close_returns_zero": true
+    },
+    "freshProcessChecks": {
+      "installed_workspace_origin": true,
+      "private_webchannel": true,
+      "fresh_reopen_recovers_exact_1brs_and_bts": true,
+      "renderer_healthy": true,
+      "native_window_close_returns_zero": true
+    },
+    "artifactsMatchPriorMaintainerReviewByteForByte": {
+      "workspace.json": {
+        "sha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+        "bytes": 80009
+      },
+      "molecular.svg": {
+        "sha256": "0af1e119cbbc84d016e009c2b9fa3c38732472a3fa10558c93bf22e04f7a8fbc",
+        "bytes": 29541
+      },
+      "interaction.svg": {
+        "sha256": "8b677aea79e2fcda1045e0cabdcc17aad2b0c6a649767df426616cbd76331025",
+        "bytes": 77120
+      }
+    },
+    "ownerReadback": {
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "ionicDistanceNm": 0.24972514891376116,
+      "verifiedIonicRecords": [
+        "distance",
+        "negative_charge",
+        "positive_charge"
+      ],
+      "molecularMassSealVerified": true,
+      "exactSourceAnnotationsAndBothCompleteFigureScopes": true
+    }
+  },
+  "firstAttempt": {
+    "run": "current-desktop-files.gX2Lyk",
+    "receiptSha256": "8b8ec0b3838c7ee9311a6e1f59aac2e3902f459e91855da52945f6e9e524d3de",
+    "outcome": "The automated dialog accepted the prior save directory. It wrote a new test workspace under the home directory and did not produce the expected task-path output. Its creation time, ownership and exact fixture digest were verified. The artifact was moved intact into the test directory without overwriting a file.",
+    "correction": "The rerun sets the task directory before opening the dialog and checks the returned absolute path before passing acceptance to the installed app."
+  }
+}

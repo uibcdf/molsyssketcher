@@ -76,6 +76,21 @@ Replacing the workspace retires the old inspector messages. The next
 selection announces the current diagram.
 [Orca receiving](../devguide/TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
 
+### File regression with native inspector announcements
+
+The same installed wheel receives 16 checks in two fresh Qt processes on
+Nauta. It opens the reviewed 1BRS file, announces the selected BTS carbon,
+preserves both drawings and that selection after refusal, and completes a
+save cancellation, the JSON save and both SVG exports. A fresh window
+reopens the saved workspace. Both windows close through Qt with exit 0.
+The receiver checks each save destination before accepting its dialog.
+
+The renderer protocol supplies the file path through the actual workspace
+input. The installed Qt host handles the save and export dialog results.
+All three files match the earlier maintainer review byte for byte, and
+PyUnitWizard verifies the sealed masses and ionic measurements.
+[Executed file receipt](../devguide/evidence/nauta_desktop_files_with_announcements_20261202.json)
+
 This is a private Linux development wheel. The
 [implementation plan](../devguide/IMPLEMENTATION_PLAN.md#p5--joint-exploration-qualification-and-delivery-partial)
 tracks qualification of the public artifact and platform coverage.

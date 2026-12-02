@@ -83,6 +83,13 @@ explorer and independent researcher review remain under P5.1.
 [Installed Orca receiving](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+The wheel with native inspector announcements passes 16 file checks in
+two installed Qt processes on Nauta. Opening and refusal preserve the BTS
+and ionic 1BRS scope. The JSON and both SVGs match Diego's earlier files
+byte for byte, PyUnitWizard verifies their records, and both windows close
+with exit 0 after the file workflow and fresh reopen.
+[Installed file regression](../desktop/README.md#file-regression-with-native-inspector-announcements)
+
 Each figure in the workspace opens with its **Explore drawing** lock closed,
 so the wheel scrolls the page. Chrome receives independent locks, right-button
 panning in exploration, exact picking and both accepted and refused opening.
