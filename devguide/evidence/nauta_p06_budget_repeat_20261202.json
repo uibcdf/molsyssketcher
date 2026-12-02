@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Connected-display reference and fixed-budget repeat of three P0.6 controls on Nauta.",
+  "receiverSource": "ec9b48bc6d36ac0e8d0978ce83972b7492fed47e",
+  "proposalSha256": "c3fc0c009e517e2c6a5a5590a42517523b4aa83fad4496f09ba49a3e31e88d2e",
+  "openingAndReplacementReference": "nauta_p06_load_baseline_20261202.json",
+  "repeatRun": "p06-budget-repeat.9qa8mF",
+  "runtime": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [
+      1920,
+      1080
+    ],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "openingResourceLimits": {
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1024,
+    "memoryMaxMiB": 2048,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 55
+  },
+  "frameResourceLimits": {
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 95
+  },
+  "openingReceiptListFormat": "Position-host, a space and the lowercase receipt SHA-256 followed by LF, in launch order within each host.",
+  "opening": {
+    "chromium": {
+      "sampleCount": 20,
+      "viewportCssPixels": [
+        1256,
+        788
+      ],
+      "launchesByPosition": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40
+      ],
+      "navigationToReadyInLaunchOrderMs": [
+        379.6,
+        418.7,
+        398.8,
+        319.2,
+        383.8,
+        385.5,
+        416.4,
+        421.9,
+        443.1,
+        390.5,
+        422.3,
+        455.3,
+        440.2,
+        448.1,
+        402.9,
+        409.8,
+        465.6,
+        472,
+        353.5,
+        454.6
+      ],
+      "navigationToReadyMs": {
+        "median": 417.55,
+        "p95": 465.6,
+        "min": 319.2,
+        "max": 472
+      },
+      "withinProposedLimit": true,
+      "systemdPeakMiB": 278.4,
+      "orderedReceiptListSha256": "804b534cf3d79209a59456a2693abf14706a429cc026285e8f1cd7907689da55"
+    },
+    "qt": {
+      "sampleCount": 20,
+      "viewportCssPixels": [
+        1280,
+        900
+      ],
+      "launchesByPosition": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27,
+        30,
+        31,
+        34,
+        35,
+        38,
+        39
+      ],
+      "navigationToReadyInLaunchOrderMs": [
+        601.2,
+        561.2,
+        609.1,
+        582,
+        596.6,
+        558,
+        719.3,
+        543.8,
+        564,
+        624.2,
+        615.5,
+        596.2,
+        611.5,
+        594.4,
+        634.7,
+        569.3,
+        618.5,
+        543.9,
+        673.1,
+        628.8
+      ],
+      "navigationToReadyMs": {
+        "median": 598.9,
+        "p95": 673.1,
+        "min": 543.8,
+        "max": 719.3
+      },
+      "withinProposedLimit": true,
+      "systemdPeakMiB": 275.3,
+      "orderedReceiptListSha256": "f48cb9c905a0980222e89d58193281d26909edb39f8ad3c620876484db6fc355"
+    }
+  },
+  "replacement": {
+    "chromium": {
+      "sampleCount": 24,
+      "receiptSha256": "302bf3199c27dcd2490d1011d0296d698fc9a4784190598ef3544b29cf725637",
+      "timingSha256": "66ab56b2b73cce93fe18531679b5ea8c45d2aadcaeaca2c1b6078431cdc17e71",
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "captureMs": {
+        "median": 91.0082,
+        "p95": 102.1318,
+        "min": 78.144,
+        "max": 105.6902
+      },
+      "commitMs": {
+        "median": 70.4501,
+        "p95": 84.7,
+        "min": 68,
+        "max": 87.4001
+      },
+      "strictReplaySha256": "d630cddad055e12dd9bfd7b103c9665a37935f281f01e17146118cd53e9fa25c",
+      "withinProposedLimit": true,
+      "individualCapturesAboveLimit": 0
+    },
+    "qt": {
+      "sampleCount": 24,
+      "receiptSha256": "1ae67b787245ecc5ce25ff3a93f04d5f8e97faf7b4436d228c85455a25cd5c67",
+      "timingSha256": "71a022d426cc0c97bfd67f3e55d1fe426e7d021e793ad94da72a16012e307e59",
+      "viewportCssPixels": {
+        "width": 1280,
+        "height": 900
+      },
+      "captureMs": {
+        "median": 129.0815,
+        "p95": 140.8452,
+        "min": 115.76,
+        "max": 143.7209
+      },
+      "commitMs": {
+        "median": 105.15,
+        "p95": 113.5,
+        "min": 95.8,
+        "max": 116.8999
+      },
+      "strictReplaySha256": "30614b795181507ead54784eed082625790a63647691e44a1ff2775e89feb093",
+      "withinProposedLimit": true,
+      "individualCapturesAboveLimit": 0
+    }
+  },
+  "connector": {
+    "chromium": {
+      "sampleCount": 24,
+      "receiptSha256": "c0c96f3719e5ea70ff5f314b0a3eafeea70c106b4a756998e238fbe2e03d98e3",
+      "timingSha256": "2a85127be8a0ceb6e16b2c8cc64e2d24800ed888172c1b0d1ebd81837005e068",
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "captureMs": {
+        "median": 15.554,
+        "p95": 31.4941,
+        "min": 4.2517,
+        "max": 32.9971
+      },
+      "commitMs": {
+        "median": 0.7,
+        "p95": 0.8999,
+        "min": 0.3999,
+        "max": 0.8999
+      },
+      "strictReplaySha256": "8de6cf9084479abd3e080cc6d428afec872f393e61e1579f56c6b5d1678c1cfd",
+      "withinProposedLimit": false,
+      "individualCapturesAboveLimit": 5,
+      "twoLongestCapturesMs": [
+        {
+          "inputToFrame": 31.4941,
+          "inputToCommit": 0.4001
+        },
+        {
+          "inputToFrame": 32.9971,
+          "inputToCommit": 0.7002
+        }
+      ]
+    },
+    "qt": {
+      "state": "incomplete",
+      "reason": "The trusted click at the expected CSS coordinates left the accepted drawing unselected.",
+      "sealedTimingSamples": 0,
+      "receiptSha256": "2486f357ed940434eb0ccca1b8de13d5e589c1ea4927cd7938cc082ee4ad2219",
+      "errors": [
+        "Error: Error: Expected pointer [\"latency-interaction\",1,\"molsyssketcher-real-interface-control\",\"1BRS-prepared/between-proteins/baker-hubbard\",\"90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43\",0,\"observation\",0]:participant:2 at 273,136; selected none at 273,136\n    at svg.addEventListener.once ([owned-origin]/app.mjs:236:15)",
+        "Error: Page condition timed out"
+      ]
+    }
+  },
+  "connectorReference": {
+    "run": "connector-physical.QLS6s8",
+    "target": {
+      "kind": "participant",
+      "role": "acceptor",
+      "occurrenceIndex": 0,
+      "surface": "connector"
+    },
+    "layout": "column",
+    "sceneLifetime": "retained",
+    "hosts": {
+      "chromium": {
+        "sampleCount": 24,
+        "receiptSha256": "bb33cfd25400c291d1b6ca566009bd6957087cf1341296594b5b767e27214d7e",
+        "timingSha256": "fe9da9201239b15fdf631fa79f2574ad8edfb926d03e17211a166ac3cf247af6",
+        "viewportCssPixels": {
+          "width": 1256,
+          "height": 788
+        },
+        "captureMs": {
+          "median": 14.4498,
+          "p95": 18.147,
+          "min": 4.864,
+          "max": 18.5049
+        },
+        "commitMs": {
+          "median": 0.65,
+          "p95": 0.8999,
+          "min": 0.5,
+          "max": 1.0999
+        },
+        "strictReplaySha256": "6892be77cd0817ff641e7649318fd2bdbfb4746e011418fb245b03f86be2fcec"
+      },
+      "qt": {
+        "sampleCount": 24,
+        "receiptSha256": "8d8218ee60591566dc1d3301a98417bfb9ffb05b15ebe199f1b6ed304cd92d0d",
+        "timingSha256": "e91c996a15fc817ce485d1007c59817e90c047eeb9efb5f47a8d46918bfe9d77",
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "captureMs": {
+          "median": 8.0151,
+          "p95": 9.9561,
+          "min": 7.1462,
+          "max": 10.3281
+        },
+        "commitMs": {
+          "median": 1.0,
+          "p95": 1.4001,
+          "min": 0.7,
+          "max": 1.4001
+        },
+        "strictReplaySha256": "ee98d0cffb1641f7ec4d6da0e9c9341891550212c2355e0fdeda4a02e14eea21"
+      }
+    },
+    "startupFailure": {
+      "run": "connector-physical.n95lEu",
+      "receiptSha256": "b23526a99e9e40b1cff1ccae22f11a60cf7506d36e7a237c2203e07a9d024f8c",
+      "errors": [
+        "page.goto: Navigation to \"http://sketcher.example/\" is interrupted by another navigation to \"about:blank\"\nCall log:\n  - navigating to \"http://sketcher.example/\", waiting until \"load\"\n"
+      ]
+    }
+  },
+  "qtConnectorDiagnostic": {
+    "run": "connector-trace.Wn2Z7s",
+    "driverSha256": "532d6aed194603756eb9312bbd905801dede54e51870998d8f25d51569e7b51c",
+    "scope": "Same installed scene with a bounded DOM event buffer and a readback of whether navigation consumed the click.",
+    "measuredCorrectSelections": 96,
+    "missReproduced": false,
+    "attempts": [
+      {
+        "sampleCount": 48,
+        "receiptSha256": "97332dd04208a9c90098bc8bd118abd2f2938f0b71372468a64b13c81ecff5da",
+        "timingSha256": "b075d6ed2a11d9f3bc7c1fe0d6441f83e99221c5501e4b6b92e083b2efafec0a",
+        "attempt": 1,
+        "eventTraceSha256": "3da5f7e04fd67f6f19513eed01a9373a4bd73e6d29285892d1c663922585b7e1"
+      },
+      {
+        "sampleCount": 48,
+        "receiptSha256": "4f9fcee7eb9e05c5890d52f66565595cc7b74209998001e9ed4cc4e18ba11d01",
+        "timingSha256": "5be2bce64a16653690658e40edc4a43d173cefbeb44dea2f6d68f7a96f4308a6",
+        "attempt": 2,
+        "eventTraceSha256": "12da651c88871d300a125c9ea41ede64a19650e2bccbfacb1db2e0eae52a4660"
+      }
+    ]
+  }
+}

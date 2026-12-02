@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "status": "proposed-before-independent-repeat",
+  "loadReferenceSha256": "0114b56c3f7b76e07316804aa80ce5172bb56c4b30c395b526680f927cdc7c50",
+  "connectorReferenceSummarySha256": {
+    "chromium": "6892be77cd0817ff641e7649318fd2bdbfb4746e011418fb245b03f86be2fcec",
+    "qt": "ee98d0cffb1641f7ec4d6da0e9c9341891550212c2355e0fdeda4a02e14eea21"
+  },
+  "display": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [1920, 1080],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "hostEngines": {
+    "chromium": "Chrome 158.0.8127.107",
+    "qt": "Sabueso Qt WebEngine 6.11.2"
+  },
+  "rule": "Use the larger reference across hosts, add 20 percent, then round up. Workspace opening uses the maximum of each five-process baseline. Captured-frame controls use nearest-rank p95.",
+  "workloads": {
+    "workspace-opening": {
+      "endpoint": "document-navigation-to-workspace-ready",
+      "manifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+      "repeatSamplesPerHost": 20,
+      "referenceMs": {
+        "chromium": 440.4,
+        "qt": 645.1
+      },
+      "roundUpToMs": 50,
+      "proposedP95Ms": 800
+    },
+    "synthetic-48-role-replacement": {
+      "endpoint": "frame-timestamp",
+      "manifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9",
+      "repeatSamplesPerHost": 24,
+      "referenceMs": {
+        "chromium": 106.5691,
+        "qt": 136.3499
+      },
+      "roundUpToMs": 10,
+      "proposedP95Ms": 170
+    },
+    "direct-1brs-connector": {
+      "endpoint": "frame-timestamp",
+      "manifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+      "repeatSamplesPerHost": 24,
+      "referenceMs": {
+        "chromium": 18.147,
+        "qt": 9.9561
+      },
+      "roundUpToMs": 5,
+      "proposedP95Ms": 25,
+      "target": {
+        "kind": "participant",
+        "role": "acceptor",
+        "occurrenceIndex": 0,
+        "surface": "connector"
+      }
+    }
+  }
+}

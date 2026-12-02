@@ -116,12 +116,15 @@ Qt selection misses and the two long replacement captures.
 [Nauta Qt frames](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
 [Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance)
 
-For P0.6, five fresh openings per host on the connected Nauta display
-reach workspace readiness at median 427.9 ms in Chrome and 589.0 ms in Qt.
-The same two engine versions each receive 24 replacements into the
-synthetic 48-role extent, at changed-frame p95 of 106.57 and 136.35 ms.
-These two workloads still need agreed limits and an acceptance repeat.
-[Nauta opening and replacement](TESTS_AND_VALIDATION.md#nauta-opening-and-synthetic-replacement)
+For P0.6 on Nauta, the independent repeat meets the proposed 800 ms
+workspace opening limit in both hosts (40 launches) and the proposed
+170 ms limit for synthetic 48-role replacement (48 captures). The direct
+1BRS connector reference receives 48 exact acceptor picks. The repeat
+reports a 31.49 ms changed-frame p95 in Chrome against the proposed
+25 ms. In Qt, the receiver stops when a click at the expected point leaves
+the selection empty. Two instrumented sessions make 96 correct Qt selections
+and leave the cause of the intermittent miss unresolved.
+[Nauta load proposal and repeat](TESTS_AND_VALIDATION.md#independent-repeat-of-the-nauta-load-proposal)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s

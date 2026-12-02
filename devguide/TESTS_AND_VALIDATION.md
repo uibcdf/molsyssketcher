@@ -1481,10 +1481,54 @@ The first Chromium block used Playwright Chromium 143 and recorded
 version as workspace opening, selected with
 `MOLSYSSKETCHER_BROWSER_EXECUTABLE`. The record retains the separate
 Chromium 143 block and the prelaunch I/O pressure in each session. The
-results establish a connected-display baseline for both workloads. Limits
-for these workloads and receiving for the wider P0.6 matrix remain pending.
+results establish a connected-display baseline for both workloads.
 [Nauta load receipt](evidence/nauta_p06_load_baseline_20261202.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+#### Independent repeat of the Nauta load proposal
+
+The proposal uses the larger reference value across Chrome and Qt, adds
+20 percent and rounds up. Workspace opening uses the maximum of the five
+reference openings per host and rounds up to 50 ms. The captured-frame
+controls use the reference p95 and round up to 10 ms for replacement and
+5 ms for connector selection. The proposal was fixed before the repeat.
+[Fixed proposal](evidence/nauta_p06_budget_proposal_20261202.json)
+
+The opening repeat started twenty fresh processes per host in interleaved
+order. Both captured-frame controls use the same pinned manifests and
+host engines as their reference runs and aim for 24 captures per host.
+
+| Workload and endpoint | Proposed limit | Chrome p95 | Sabueso Qt p95 |
+| --- | ---: | ---: | ---: |
+| Workspace opening, navigation to both views ready | 800 ms | 465.60 ms | 673.10 ms |
+| Synthetic 48-role replacement, click to changed frame | 170 ms | 102.13 ms | 140.85 ms |
+| Direct 1BRS connector selection, click to changed frame | 25 ms | 31.49 ms | Incomplete |
+
+All 40 cold openings passed their readiness checks. The longest opening
+took 472.00 ms in Chrome and 719.30 ms in Qt. All 48 synthetic replacements
+passed the changed-frame checks. For the direct connector, Chrome completed
+all 24 selections and reached DOM commit at p95 of 0.90 ms. Its two longest
+frame timestamps were 31.49 and 33.00 ms, following commits at 0.40 and
+0.70 ms. In the Qt connector repeat a trusted click reached the expected
+coordinates and the selection stayed empty. The receiver stopped and
+retained the failure. Two Qt diagnostic sessions on the same retained scene
+then selected the correct target in all 96 captures. They recorded DOM
+pointer events and whether navigation consumed a click. The cause of the
+intermittent Qt miss remains open. The opening and replacement limits
+remain proposed.
+[Independent repeat receipt](evidence/nauta_p06_budget_repeat_20261202.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+The finite feature matrix receives the admitted molecular inputs and visible
+refusals under D47. The owner-native 1IEP, 4G0C and 1BRS controls cover the
+ligand and interface diagram modes, including evaluation without observations.
+The workspace receives exact reopening and refusal with both views retained.
+The invalid draft case runs in the bounded editing experiment.
+[Molecular matrix](RDKIT_PROVIDER.md#maintainer-acceptance-of-the-finite-representation-profile) ·
+[1IEP and 4G0C](#maintainer-acceptance-of-the-1iep-and-4g0c-controls) ·
+[1BRS](#maintainer-acceptance-of-the-1brs-controls) ·
+[Joint workspace](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files) ·
+[Draft experiment](EDITOR.md#saved-drafts-in-the-internal-experiment)
 
 ### Installed BTS Card/Deck lifetime
 
@@ -3505,10 +3549,19 @@ pointer. Chromium and Sabueso Qt each receive eight trusted clicks on the
 acceptor connector of occurrence 0 in the same retained eight-observation
 window. Each sample changes the pixels near the pointer. Connector captures
 have their own target identity in each receipt. The isolated timings measure
-lookup work. Physical-display captures and an accepted limit for direct
-connector picking remain open under P0.6.
+lookup work.
 [Picking receipt](evidence/interaction_connector_picking_20261130.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+On Nauta's connected display, Chrome 158 and Qt WebEngine 6.11.2 each
+completed 24 direct selections of the same acceptor, with the observation
+column and the same SVG retained between clicks. All 48 clicks changed
+pixels near the pointer. The reference changed-frame p95 values were
+18.15 ms in Chrome and 9.96 ms in Qt. The first Chrome launch stopped on
+an interrupted page navigation before it measured input. The subsequent
+budget repeat detected a capture limit miss in Chrome and a missed
+selection in Qt.
+[Independent repeat](#independent-repeat-of-the-nauta-load-proposal)
 
 ### Captured replacement frames for the 1BRS observation column
 
