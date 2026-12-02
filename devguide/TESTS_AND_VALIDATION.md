@@ -2851,7 +2851,6 @@ the same status. It also selected both mapped H isotope-2 roles in each
 4G0C composition, found all six native roles and ten numerical measures,
 and linked both water-oxygen roles to source atom 4392. Diego confirmed the
 six roles and both isotope labels in the ligand-centered composition.
-The interface-centered and compound aromatic reviews continue under I5.1.
 [Historical preparation](REAL_INTERFACE_PROFILE.md#real-source-and-declared-control) ·
 [Aromatic reference](PUBLIC_LIGAND_CONTACT_PROFILE.md#native-aromatic-contact) ·
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
@@ -2866,6 +2865,20 @@ retained and original counts after reopen. He explicitly accepted I5.2
 for the two 1BRS controls under his supervision as maintainer. The full
 historical query has eight windows in the host evidence. D45 records his
 bounded acceptance and the exact declared scope of each control.
+[Decision record](DECISIONS.md) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
+##### Maintainer acceptance of the 1IEP and 4G0C controls
+
+On 2026-12-01, Diego confirmed the remaining checks for I5.1 on Nauta.
+The interface-centered 4G0C view shows both deuteriums as element H,
+isotope 2, and the observation detail shows ten measurements in nm and
+radians. In the separate 1IEP aromatic reference he distinguished the
+STI and TYR 253 rings. The review builds on his earlier 1IEP directed
+role and unit walkthrough, the evaluated-empty cation–π status and
+the 4G0C ligand-centered role and isotope checks. D46 records his
+acceptance as maintainer of these declared scientific controls. Chromium
+and Qt receiving and the Python readback supply the exact mappings,
+quantities and coverage evidence for both compositions and the 1IEP cases.
 [Decision record](DECISIONS.md) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 ### Captured replacement frames for classified 1IEP

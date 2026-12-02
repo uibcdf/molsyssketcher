@@ -153,8 +153,9 @@ explicit units and the native quantity text. File Open restores the exact
 window, and the figure prints the criterion. Independent verification
 compares the owner quantities against the original coordinate vectors,
 rereads the two exported records and reconstructs the explicit-hydrogen
-ligand from the painted complete figure. Wider chemistry and scientific
-review remain part of I5.1.
+ligand from the painted complete figure. D46 accepts the declared 1IEP
+controls under maintainer review.
+[Scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1iep-and-4g0c-controls)
 
 ## Native aromatic contact
 
@@ -226,9 +227,10 @@ Molecular View reopens and selects both mapped isotope labels. The complete
 figures and snapshots retain the source report and PyUnitWizard seals made
 by the Python receiver from the delivered measurements. RDKit depicts the
 retained AZM and DOD graphs. Pro201 uses a mapped source summary with the
-recorded peptide boundaries. Independent scientific review remains open
-for I5.1.
-[4G0C receiving evidence](evidence/4g0c_owner_20261129.json)
+recorded peptide boundaries. D46 accepts the declared 4G0C control in both
+compositions under maintainer review.
+[4G0C receiving evidence](evidence/4g0c_owner_20261129.json) ·
+[Scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1iep-and-4g0c-controls)
 
 The [independent review ZIP](https://git.uibcdf.org/attachments/13a9fb54-7473-44b4-8ad8-593c7a73b33c)
 contains the executed gallery assets, both reopenable diagrams and their SVG
@@ -236,7 +238,7 @@ figures. Its SHA-256 is
 `158d2c14449ed8796d21968458cab0d35757a1fa6a1cdaa15c398a786715b365`.
 Verify the 97 listed members with `sha256sum -c SHA256SUMS`. The guide
 lists the exact deuterium and shared-oxygen indices, native readings and
-source boundaries for the independent review in
+source boundaries for the review in
 [Forgejo #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46).
 
 ### 4G0C role markers and isotope labels
