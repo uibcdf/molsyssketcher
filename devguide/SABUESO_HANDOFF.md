@@ -196,6 +196,27 @@ and Deck return. The supported installation depends on Sabueso 0.16.0
 qualification and supported delivery of the companion.
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
+### Preliminary Conda receiving on Nauta
+
+Sabueso supplied the preliminary Linux/Python 3.14 archive
+`sabueso-0.16.0-py314_0.conda` from `463df2cb` with SHA-256
+`1dd3c95ec924b7701d836ccc14a7ff6d49cde46df9372587e5e06c6554a778cb`.
+The receiving run installs the original archive offline into a task-owned
+prefix and checks all 1,940 member hashes. Sabueso imports from that prefix
+in the separate Qt 6.11.2 runtime on Nauta.
+
+The verified `3c57a3bb` worker produces the same bytes as the archived
+BTS request response with RDKit 2026.9.2. The actual Card passes eight
+checks with that worker and an independent 1TCD model. Cancellation and
+timeout reap the owned process and preserve selection and camera. Leaving
+the first Deck occurrence retires its job. Preparing in the second
+occurrence reproduces the exact drawing with 18 bonds and keeps the
+original independent dock live. The supported Sabueso and companion
+delivery still require receiving for P1.2.
+[Installed rehearsal](evidence/nauta_sabueso_conda_rehearsal_20261202.json) ·
+[1BRS measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
 ## Exact input and caller context
 
 The input preserves all 511 bytes of Sabueso's retained

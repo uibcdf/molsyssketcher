@@ -3,8 +3,9 @@
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
 [restart commands](RESUMING.md) and [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
-The full Ixtlilton validation and packaging turn is postponed indefinitely.
-Scoped implementation continues. GitHub access and mirroring remain paused.
+D49 resumes Ixtlilton validation for the frozen source and the private Conda
+candidate. The required offline inputs are prepared and the execution window
+awaits site confirmation. GitHub access and mirroring remain paused.
 
 [Project](PROJECT.md) defines two equally important views for molecular
 exploration and interaction diagrams. The [living plan](IMPLEMENTATION_PLAN.md)

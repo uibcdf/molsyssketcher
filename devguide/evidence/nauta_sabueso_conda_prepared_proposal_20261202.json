@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Prepared reading with the independent 1TCD dock. Preliminary Sabueso Conda build on the connected Nauta display.",
+  "status": "diagnostic-proposal-before-repeat",
+  "sabuesoArchiveSha256": "1dd3c95ec924b7701d836ccc14a7ff6d49cde46df9372587e5e06c6554a778cb",
+  "providerRuntimeInputsSha256": "449cb98afac91dc3ef1b60fe32c2b59918e0bcdba4d6f9c012e3319cf7627c6c",
+  "referenceLifetimeSha256": "762d4195cfcc49d4f1df40c95bd82f915ac0edc9a049f7a8a2abfc25a26e3e3d",
+  "referenceReceiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+  "displayConfigurationSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89",
+  "warmupCycles": 2,
+  "measuredCycles": 24,
+  "independentDock": true,
+  "networkRecording": false,
+  "endpoint": "Wall time from preview open to ready, source and Back, and native close to preview retirement.",
+  "method": "Nearest-rank p95. Add 20 percent to the reference p95 and round upward to the declared interval.",
+  "metrics": {
+    "openToReadyMs": {
+      "referenceP95Ms": 1641.3863,
+      "roundingMs": 100,
+      "proposedP95Ms": 2000
+    },
+    "sourceBackMs": {
+      "referenceP95Ms": 233.145,
+      "roundingMs": 50,
+      "proposedP95Ms": 300
+    },
+    "closeMs": {
+      "referenceP95Ms": 56.3617,
+      "roundingMs": 5,
+      "proposedP95Ms": 70
+    }
+  }
+}

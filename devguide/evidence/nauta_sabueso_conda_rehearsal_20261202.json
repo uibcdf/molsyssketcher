@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/sabueso/issues/149",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "scope": "Nauta connected-display rehearsals of the exact preliminary Sabueso Conda build on an isolated Linux/Python 3.14 runtime.",
+  "sabueso": {
+    "sourceAsSupplied": "463df2cb",
+    "archive": "sabueso-0.16.0-py314_0.conda",
+    "sha256": "1dd3c95ec924b7701d836ccc14a7ff6d49cde46df9372587e5e06c6554a778cb",
+    "md5": "6fe8877530e77bdb7c1650427924dfdb",
+    "installer": "micromamba 2.4.0, offline with a local explicit archive",
+    "installerSha256": "7534c680778ca4df6262e161578218c3cfbaa37513600e700b1513a80e7c8f16",
+    "installedMetadataSha256": "262572e33b909d48428857412b3722b363c398099187a57459c7529457376875",
+    "verifiedInstalledFiles": 1940,
+    "installUnitLogSha256": "8c66d48f334fd41e5da3f03499f3340c39ec95d646dea385dbf2b41181439b92"
+  },
+  "runtime": {
+    "host": "Nauta",
+    "display": "existing-wayland-desktop",
+    "python": "3.14.4",
+    "qtWebEngine": "6.11.2",
+    "node": "24.11.1",
+    "displayConfigurationSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89",
+    "preparedProviderWheels": {
+      "molsysmt": {
+        "filename": "molsysmt-0.23.0+1104.ga176729c1-cp311-abi3-linux_x86_64.whl",
+        "sha256": "aa358564743ccf271aba027549245ec16abdca63ec7f5d62955ad41c19302e08",
+        "version": "0.23.0+1104.ga176729c1"
+      },
+      "molsysviewer": {
+        "filename": "molsysviewer-0.24.0+567.gacf2edd2.dirty-py3-none-any.whl",
+        "sha256": "53392c5b0df080f34e82f3e6e4ecbd65dafd50d20ba2f94555f93818ddac17e4",
+        "version": "0.24.0+567.gacf2edd2.dirty"
+      }
+    },
+    "openmmArchiveSha256": "896b3bb0e786c6eaeb36c68e52f78ce65f432fa7a882a800139b806f90c280dc",
+    "openmm": "8.6.1",
+    "overlayCondaDistributions": 44,
+    "overlayCondaNativeLibraries": 31,
+    "runtimeInputsSha256": "449cb98afac91dc3ef1b60fe32c2b59918e0bcdba4d6f9c012e3319cf7627c6c",
+    "runtimeManifestSha256": "542165466b1857f45946d1a6fa1b1c71f7a325f024f8cf8d4773fa610d0cc194",
+    "rdkitCondaDistribution": {
+      "archive": "rdkit-2026.09.2-py314hd4f27b0_0",
+      "archiveSha256": "85c7e0703ab53e9deb7bb896e8915035712697a4fa6d2108bbd7a39578d8f0c3",
+      "version": "2026.9.2"
+    },
+    "rdkitRuntimeInputsSha256": "ade8ec1a175762994cf25e6b9b6e8cecb8313b4b9d8c6593cd3d12eaf9f99ce9",
+    "rdkitRuntimeManifestSha256": "6ce1102ca851d8cacacc5ce2f205fcef51a461da06d68a108007dfe7807b63a6",
+    "previousHttpOverlay": {
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "aiohappyeyeballs": "2.7.1",
+      "attrs": "26.1.0",
+      "frozenlist": "1.8.0",
+      "multidict": "7.2.1",
+      "propcache": "0.5.4",
+      "yarl": "1.25.1",
+      "idna": "3.20"
+    }
+  },
+  "sourceInputs": {
+    "bts_handoff_20261124.zip": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "linked-1brs-deck.jsonl": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "1tcd.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+    "linked/handoff-manifest.json": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+    "linked/sabueso-link.json": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+    "handoff": "1brs-native-controls@1",
+    "btsRepeatedDeckSha256": "0a484069ab9bb420abf5a69874c15a3bfe760bfa7b37549eba72b1a7b84384d0",
+    "workerSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+    "workerZipSha256": "bad68f66352582b40319a19a72dbf1aba9afcad076de09a26057676bfcf5ba9d",
+    "workerRequestSha256": "4efaf08febfbd7005d957445ad408fd27023228011054dce01a31365363f4535",
+    "runnerSha256": "4bbc383aa5ddfbc7bc4ba0a9c0cc0c5d022c8b97d314f1185af9313e215ecc22",
+    "linkedFunctionalSelectorSha256": "3c959a3104e697c3665686fcc75703be112c185edb5c53e65c62daaa8b1e6a95",
+    "btsJobSelectorSha256": "b956dd122401049f99a6183b7da3db6e37349f8c6032ba44002eec991af0c9fd",
+    "lifetimeSelectorSha256": "aa28a300ab4472b2b76c0fc012c6900a67078fc597806423ee8bfed676e63d9a"
+  },
+  "unitBounds": {
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 200,
+    "memoryHighGiB": 2,
+    "memoryMaxGiB": 3,
+    "swapMaxBytes": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 240
+  },
+  "independentDockPreflight": {
+    "loadedExpectedModel": true,
+    "infererAvailable": true,
+    "unitLogSha256": "292d51a4e60cf3617d19ca7fe58c0863d866bb603759b99191454f0c64babeca",
+    "unitRuntime": "7.568s",
+    "recoveries": [
+      "The first overlay omitted HDF5 libraries. Normalize the native dependency paths and verify the relocated libraries.",
+      "The next overlay loaded the file with the explicit-edge fallback. Add the verified OpenMM runtime and check that the fallback warning is absent."
+    ]
+  },
+  "bts": {
+    "directResponseSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+    "matchesArchivedRequestResponse": true,
+    "directUnitLogSha256": "5b860976b9bdaf58f1d4493a4af51404a1f2d85ff9a19e3ffdeda8d99d98517e",
+    "workerRuntime": "Isolated Python with task-owned, checked dependency paths in the venv.",
+    "actualCard": {
+      "state": "passed",
+      "checks": [
+        "cancel_reaps_provider_and_keeps_reading_and_drawing",
+        "timeout_reaps_provider_and_keeps_selection_and_camera",
+        "leaving_first_occurrence_retires_its_preparation",
+        "retried_preparation_draws_exact_bts_in_the_repeated_occurrence",
+        "independent_molecular_dock_stays_live",
+        "actual_native_capture",
+        "input_unchanged",
+        "no_script_errors"
+      ],
+      "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+      "receiptSha256": "6e011d2fb3eb4c12f480f24a3126089245d98616a4054d1dd012ba1a3f9df9e6",
+      "unitLogSha256": "5f5e6e679ab22e154903f7c350df2a78c39b28af8239a596b8a1f07146624cc4",
+      "unitRuntime": "38.619s"
+    }
+  },
+  "linked1brs": {
+    "preparedFunctional": {
+      "state": "passed",
+      "checks": [
+        "no_link_at_deck_root",
+        "bts_uses_original_zip_module",
+        "exact_original_binding",
+        "preview_waits_for_user",
+        "preview_uses_the_workspace_width_and_keeps_save_accessible",
+        "linked_uses_verified_installed_module",
+        "native_2d_pointer_maps_source_atom_431",
+        "original_assertion_opens",
+        "source_back_retains_model_and_selection",
+        "focus_moves_camera_and_preserves_selection",
+        "native_viewer_controls_reveal_in_the_top_right",
+        "canvas_uses_original_host_without_a_studio_bar",
+        "shared_studio_with_visible_canvas",
+        "expanded_studio_toggle_fits_inside_3d_view",
+        "native_3d_pointer_selects_original_role",
+        "native_pointer_can_collapse_studio_and_keep_the_link",
+        "frame_retires_2d_selection",
+        "independent_3d_dock_keeps_unbound_model",
+        "preview_close_unmounts_only_its_frame",
+        "preview_close_restores_focus_to_the_card",
+        "preview_restart_has_fresh_state",
+        "workspace_picker_reopen_binds_exact_occurrence",
+        "workspace_reopen_retires_preview",
+        "reopened_assertion_remains_exact",
+        "return_to_deck_releases_the_open_preview",
+        "repeat_occurrence_declines_link",
+        "actual_native_capture",
+        "input_unchanged",
+        "no_script_errors"
+      ],
+      "scope": "Actual Linux Qt Card/Deck with the installed 1BRS profile and the independent BTS handoff",
+      "receiptSha256": "e30d8867b1dc0596e42e131369c91efd7c50c2d28b815018e5f4b2b9cd52d7d4",
+      "unitLogSha256": "123b1a52efcb5a2a896d886ce504d71b7309d36fedf52857fad74b5a8cfdabee",
+      "unitRuntime": "44.453s"
+    },
+    "warmupCyclesPerLaunch": 2,
+    "measuredCyclesPerLaunch": 24,
+    "checkpointCycles": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "networkRecording": false,
+    "preparedProposalSha256": "d3f7bd9c83942ca7d00cc40d87a6d0c40e72fabd1ce77bff093e91c9d659f013",
+    "runs": {
+      "complete": {
+        "state": "passed",
+        "checks": [
+          "linked_preview_retires_after_each_source_return",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "receiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+        "unitLogSha256": "dda3a43ee00ae37ccec8f7166e785cf00bb395ed720612ef5cdc63786a65d973",
+        "unitRuntime": "59.411s",
+        "lifetimeSha256": "6244db9d7811f64d7ae9c0cf8f6e0b6663c7e8ef9ae3feccfd9b312d02743fd7",
+        "readingMode": "complete",
+        "independentDock": false,
+        "timing": {
+          "openToReadyMs": {
+            "medianMs": 1118.4592,
+            "p95Ms": 1760.8458,
+            "maxMs": 1786.9458,
+            "samplesMs": [
+              1749.767641,
+              1055.836099,
+              1201.009251,
+              1027.059143,
+              1044.971483,
+              1153.430575,
+              1760.845848,
+              1043.447495,
+              1231.000273,
+              1100.267442,
+              1055.789484,
+              1233.336986,
+              1786.945838,
+              1088.966675,
+              1273.187399,
+              1025.927066,
+              1060.421769,
+              1230.679381,
+              1726.345982,
+              1098.089267,
+              1210.202192,
+              1055.1171,
+              1037.136796,
+              1136.650936
+            ]
+          },
+          "sourceBackMs": {
+            "medianMs": 188.2631,
+            "p95Ms": 290.7853,
+            "maxMs": 292.0969,
+            "samplesMs": [
+              170.496225,
+              208.193452,
+              176.138591,
+              276.166435,
+              221.074403,
+              292.096856,
+              169.550939,
+              187.763481,
+              178.754112,
+              172.151643,
+              183.460183,
+              196.329884,
+              175.824937,
+              188.762671,
+              161.818193,
+              279.054224,
+              290.785296,
+              176.759634,
+              154.456895,
+              205.471443,
+              209.133063,
+              205.298269,
+              174.286054,
+              211.741138
+            ]
+          },
+          "closeMs": {
+            "medianMs": 43.805,
+            "p95Ms": 56.0609,
+            "maxMs": 149.6282,
+            "samplesMs": [
+              56.060855,
+              47.985055,
+              36.641669,
+              49.31135,
+              33.65666,
+              52.418664,
+              42.208023,
+              45.305451,
+              51.273454,
+              35.39518,
+              41.652895,
+              43.09654,
+              40.379085,
+              42.424047,
+              39.974266,
+              54.753379,
+              47.542322,
+              51.664897,
+              38.475397,
+              50.086911,
+              44.069863,
+              149.628249,
+              37.895166,
+              43.540132
+            ]
+          }
+        },
+        "postCollectionDom": {
+          "documents": 1,
+          "nodes": 335,
+          "listeners": 726
+        },
+        "unitAnonymousBytesAfterCollection": [
+          388907008,
+          422125568,
+          426344448,
+          440868864,
+          443576320
+        ],
+        "unitAnonymousDeltaMiB": 52.1367,
+        "unitAnonymousDeltaLast12MiB": 16.4336,
+        "unitPeakMemoryMiB": 675.6328,
+        "peakUnitTasks": 84,
+        "swapBytes": 0,
+        "unitLimitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "prepared": {
+        "state": "passed",
+        "checks": [
+          "linked_preview_retires_after_each_source_return",
+          "independent_model_survives_every_linked_close",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "receiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+        "unitLogSha256": "7d0a40f43b6813d3b974c17babf084c411ea7bb59b738dce01bef9b7ba2f28bb",
+        "unitRuntime": "1min 8.327s",
+        "lifetimeSha256": "762d4195cfcc49d4f1df40c95bd82f915ac0edc9a049f7a8a2abfc25a26e3e3d",
+        "readingMode": "prepared",
+        "independentDock": true,
+        "timing": {
+          "openToReadyMs": {
+            "medianMs": 1167.4117,
+            "p95Ms": 1641.3863,
+            "maxMs": 1846.6627,
+            "samplesMs": [
+              1606.855073,
+              1137.260895,
+              1226.838178,
+              1032.500782,
+              1250.966222,
+              998.486834,
+              1641.386289,
+              1121.804083,
+              1174.246144,
+              1061.240771,
+              1182.370403,
+              1036.213164,
+              1594.89622,
+              1132.653978,
+              1214.873823,
+              1053.9757,
+              1199.065719,
+              999.422869,
+              1846.662653,
+              1160.577313,
+              1235.693138,
+              1117.94288,
+              1282.850064,
+              1117.912553
+            ],
+            "withinProposedLimit": true
+          },
+          "sourceBackMs": {
+            "medianMs": 201.5643,
+            "p95Ms": 233.145,
+            "maxMs": 244.9285,
+            "samplesMs": [
+              230.465388,
+              180.59009,
+              185.967075,
+              230.943929,
+              216.811599,
+              244.928549,
+              179.298997,
+              222.266042,
+              180.66823,
+              183.023242,
+              207.280576,
+              207.133295,
+              175.298399,
+              195.177155,
+              211.23043,
+              195.551123,
+              178.082468,
+              204.690716,
+              185.93282,
+              227.624622,
+              189.406208,
+              233.145004,
+              198.437903,
+              208.759126
+            ],
+            "withinProposedLimit": true
+          },
+          "closeMs": {
+            "medianMs": 50.364,
+            "p95Ms": 56.3617,
+            "maxMs": 61.0377,
+            "samplesMs": [
+              52.43984,
+              44.961757,
+              47.067065,
+              45.155466,
+              41.349754,
+              52.336748,
+              53.753122,
+              51.232175,
+              53.31826,
+              45.767277,
+              56.361703,
+              50.013957,
+              61.037696,
+              55.431782,
+              47.980484,
+              49.382142,
+              50.438104,
+              50.289944,
+              56.204243,
+              45.940931,
+              50.007897,
+              54.546579,
+              40.956538,
+              51.810329
+            ],
+            "withinProposedLimit": true
+          }
+        },
+        "postCollectionDom": {
+          "documents": 2,
+          "nodes": 6533,
+          "listeners": 5572
+        },
+        "unitAnonymousBytesAfterCollection": [
+          706695168,
+          746168320,
+          748347392,
+          748961792,
+          755195904
+        ],
+        "unitAnonymousDeltaMiB": 46.2539,
+        "unitAnonymousDeltaLast12MiB": 6.5312,
+        "unitPeakMemoryMiB": 1051.6016,
+        "peakUnitTasks": 84,
+        "swapBytes": 0,
+        "unitLimitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      },
+      "prepared-repeat": {
+        "state": "passed",
+        "checks": [
+          "linked_preview_retires_after_each_source_return",
+          "independent_model_survives_every_linked_close",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "receiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+        "unitLogSha256": "3949ed6aa19fd75234eac40b82c5f0b52552929260c4986709b7f9207defa049",
+        "unitRuntime": "1min 8.578s",
+        "lifetimeSha256": "ee6768f0f033c4aef9c133e797f141572f4848f9128d2761098f847e95fb934d",
+        "readingMode": "prepared",
+        "independentDock": true,
+        "timing": {
+          "openToReadyMs": {
+            "medianMs": 1176.4548,
+            "p95Ms": 1751.2926,
+            "maxMs": 1756.7364,
+            "samplesMs": [
+              1751.292593,
+              1050.450022,
+              1260.478686,
+              1051.087355,
+              1192.402562,
+              1038.794912,
+              1733.557594,
+              1121.210855,
+              1208.096257,
+              1062.132432,
+              1235.794935,
+              1089.649609,
+              1756.736376,
+              1151.88676,
+              1247.052264,
+              1069.878754,
+              1199.308559,
+              1054.85007,
+              1740.741903,
+              1160.507014,
+              1256.274249,
+              1061.910135,
+              1238.425839,
+              1051.839209
+            ],
+            "withinProposedLimit": true
+          },
+          "sourceBackMs": {
+            "medianMs": 201.003,
+            "p95Ms": 232.3414,
+            "maxMs": 258.1549,
+            "samplesMs": [
+              258.154884,
+              212.242842,
+              195.01533,
+              212.49689,
+              215.770947,
+              213.160893,
+              175.949732,
+              209.593124,
+              212.729125,
+              232.341398,
+              167.170438,
+              181.429603,
+              184.526148,
+              177.753957,
+              161.670259,
+              178.714506,
+              215.797112,
+              169.945745,
+              156.420683,
+              218.490523,
+              228.173458,
+              183.601988,
+              176.003653,
+              206.990681
+            ],
+            "withinProposedLimit": true
+          },
+          "closeMs": {
+            "medianMs": 44.9786,
+            "p95Ms": 54.4784,
+            "maxMs": 59.8364,
+            "samplesMs": [
+              59.836442,
+              42.4142,
+              50.09354,
+              43.014887,
+              39.636001,
+              52.448202,
+              54.478446,
+              51.359406,
+              37.855948,
+              44.201833,
+              44.328599,
+              49.010032,
+              50.044926,
+              48.799709,
+              40.847848,
+              45.628608,
+              52.835621,
+              50.066952,
+              40.180953,
+              41.787763,
+              34.987769,
+              53.738443,
+              36.372077,
+              43.420494
+            ],
+            "withinProposedLimit": true
+          }
+        },
+        "postCollectionDom": {
+          "documents": 2,
+          "nodes": 6533,
+          "listeners": 5572
+        },
+        "unitAnonymousBytesAfterCollection": [
+          718663680,
+          731287552,
+          731287552,
+          732188672,
+          734011392
+        ],
+        "unitAnonymousDeltaMiB": 14.6367,
+        "unitAnonymousDeltaLast12MiB": 2.5977,
+        "unitPeakMemoryMiB": 1039.2969,
+        "peakUnitTasks": 83,
+        "swapBytes": 0,
+        "unitLimitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        }
+      }
+    }
+  },
+  "qualification": "These are private development receipts for the preliminary Conda file. Release receiving and adopted workload budgets remain open."
+}

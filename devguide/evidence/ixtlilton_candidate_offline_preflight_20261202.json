@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "siteQueue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+  "scope": "Offline builder staging and dry-run readback for the D49 source candidate.",
+  "turnState": "requested",
+  "sourceCommit": "baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42",
+  "sourceTarSha256": "d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e",
+  "preparedWorkspace": "/fast_data/home/diego/molsyssketcher-validation/ixtlilton-baf92f5.LQTkYu/execution-preflight.m0Rcug",
+  "builder": {
+    "conda": "25.11.1",
+    "condaBuild": "25.11.1",
+    "condaIndex": "0.5.0",
+    "archiveCount": 122,
+    "archiveSpecSha256": "92c5dfc3689de34908c6d588b3d6c48deb7d3a5a3c798a66970550c9bc73e385"
+  },
+  "runtimeChannel": {
+    "archiveCount": 29,
+    "indexSha256": {
+      "linux-64": "7f61f5d28c16b628d97897990d4b70d265737dd43cf3dbf45662abc663fe0b5b",
+      "noarch": "74ea7efc3fdf35a1434f794c7d4b564cbc52f4ea6f349433cdb66c6276882daf"
+    },
+    "dryRuns": {
+      "build": {
+        "packages": 29,
+        "nodejs": "24.22.1",
+        "python": "3.14.9",
+        "sha256": "40cd10e652de69eb1b2416e582fdd641bd2de56a6210cff482826add9a461eb4"
+      },
+      "test": {
+        "packages": 15,
+        "nodejs": "24.22.1",
+        "python": null,
+        "sha256": "1e698763d48127a4896099d50aba1754332f7a68af88341bb031d3eb4a5fd325"
+      }
+    }
+  },
+  "boundedPreparation": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 1280,
+    "swapMaxMiB": 0,
+    "tasksMax": 32,
+    "runtimeMaxSeconds": 90,
+    "observedSeconds": 24.363,
+    "unitLogSha256": "4edb11b8e698f61fbc24ead1dafd1904a42affcc371f3fe15d35511bf7e60f5e",
+    "readbackCorrection": "Both solves succeeded. The first readback used FETCH keys on LINK rows. The corrected readback matches both row sets, local indexes and archive hashes."
+  },
+  "buildAndFullSuite": "Await the admitted Ixtlilton window."
+}

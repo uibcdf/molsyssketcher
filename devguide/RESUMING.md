@@ -120,13 +120,15 @@ using the private cache. The intake receipt gives the local path and the
 output digests.
 [Candidate intake](evidence/ixtlilton_candidate_request_20261202.json)
 
-An offline install from an exact-source export verifies the pinned npm
-dependencies. The Linux archive inventory covers the recipe’s Node and Python
-dependencies and records the npm version read from the original Node archive.
-The builder has started from its verified offline archive inventory. Libmamba
-resolved both recipe dependency sets in dry runs using the bounded file channel.
-Seed the local index when starting with an empty cache, as shown in the
-[recipe procedure](../devtools/conda-build/README.md#build-and-test-the-private-recipe).
+The offline preflight restores Conda and conda-build 25.11.1 in a task-owned
+`builder` prefix, indexes all 29 recipe archives under `channel` and seeds
+`recipe-cache`. Libmamba resolves Node 24.22.1 and Python 3.14.9 for the build
+and Node 24.22.1 for the recipe test. The resulting 29- and 15-package
+plans match the local archive hashes. Reuse the three paths under
+`preparedWorkspace` from the receipt when the site admits the turn. The
+recipe procedure documents the build and separate original-archive test.
+[Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
+[Recipe procedure](../devtools/conda-build/README.md#build-and-test-the-private-recipe) ·
 [Builder preflight](evidence/conda_builder_preflight_20261130.json) ·
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
@@ -217,17 +219,19 @@ the 40 ms direct 1BRS connector limit on Nauta.
 [Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance) ·
 [P0.6 acceptance](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
 
-P5.2 receives the installed diagnostic Sabueso Card/Deck on Nauta in
-complete reading. The second launch passes all three proposed p95 limits.
-Receive the supported Sabueso artifact in both reading modes and adopt
-workload budgets. The prepared test on Nauta needs MolSysViewer for the
-independent dock.
-[Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel)
+P5.2 receives the preliminary Sabueso Conda build on Nauta in complete
+and prepared reading. The checked MolSysViewer, MolSysMT and OpenMM runtime
+keeps the independent dock in both prepared runs. The repeat meets the
+prepared timing proposal. Receive the supported Sabueso artifact in both
+reading modes and adopt workload budgets.
+[Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build)
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
+The preliminary Conda build already passes the live two-occurrence BTS job.
 Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
 control. The walkthrough in #22 is ready for the independent researcher.
+[Preliminary BTS receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
 The exact-source CI and installed Conda checks follow the

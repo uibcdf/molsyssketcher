@@ -1743,6 +1743,40 @@ receiving and workload budget acceptance.
 [Frozen proposal](evidence/nauta_installed_1brs_lifetime_proposal_20261202.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Prepared reading in the preliminary Sabueso Conda build
+
+The preliminary Sabueso Conda build from `463df2cb` passes 29 functional
+1BRS controls on Nauta, including exact workspace reopen and the independent
+1TCD dock. Micromamba installs the supplied archive offline in a task-owned
+prefix. All 1,940 installed package members match the Conda hashes.
+The isolated Qt runtime adds verified MolSysViewer and MolSysMT wheels and
+OpenMM 8.6.1. The 1TCD preflight confirms the original PDB hash and completes
+without the explicit-edge fallback warning.
+
+One complete and two prepared launches each finish two warm-ups and 24
+measured cycles on the same connected display. Every cycle opens the exact
+Card, picks the mapped 1BRS participant, follows the original source and Back,
+closes the preview and returns to the Deck. Both prepared launches keep the
+independent 1TCD iframe. Network recording is disabled for all three launches.
+
+| Wall-time endpoint | Complete p95 | Prepared reference p95 | Prepared repeat p95 | Prepared proposed limit |
+| --- | ---: | ---: | ---: | ---: |
+| Open preview to ready | 1,760.85 ms | 1,641.39 ms | 1,751.29 ms | 2,000 ms |
+| Original source and Back | 290.79 ms | 233.15 ms | 232.34 ms | 300 ms |
+| Close the preview and retire its frame | 56.06 ms | 56.36 ms | 54.48 ms | 70 ms |
+
+The repeat passes all three prepared proposals fixed before its launch.
+Each profile restores the same document, node and listener counts after
+collection at every checkpoint. Whole-unit anonymous memory ends 52.14 MiB
+above baseline in complete reading, and 46.25 and 14.64 MiB above baseline in
+the prepared launches. The final 12 cycles add 16.43, 6.53 and 2.60 MiB,
+respectively. The three peak memory values are 675.63, 1,051.60 and 1,039.30
+MiB. All launches have zero swap and zero task, high-memory or OOM events.
+Supported release receiving and resource budget acceptance remain open.
+[Installed receipt](evidence/nauta_sabueso_conda_rehearsal_20261202.json) ·
+[Frozen prepared proposal](evidence/nauta_sabueso_conda_prepared_proposal_20261202.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed

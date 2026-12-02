@@ -13,10 +13,13 @@ retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
 The frozen validation source is `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`.
-Its source archive and locked npm inputs verify. The site queue carries the
-sequential source checks, private Conda build and fresh installed-resource
-receiving for P5.3/P5.4.
+Its source archive and locked npm inputs verify. The pinned offline Conda
+builder is now installed in the candidate's scratch space. The local
+channel supplies all 29 build inputs and all 15 test inputs in dry runs.
+The site queue carries the sequential source checks, private Conda build
+and fresh installed-resource receiving for P5.3/P5.4.
 [Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) ·
+[Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
 [Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
@@ -159,6 +162,17 @@ ends 37.68 and 55.40 MiB above the respective starting samples. Prepared
 reading with the independent dock requires MolSysViewer in the Nauta runtime.
 P5.2 retains supported receiving and adopted resource budgets.
 [Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel)
+
+On Nauta, the separately installed preliminary Sabueso Conda build passes
+29 prepared 1BRS controls with the independent 1TCD dock. The actual BTS
+Card receives the pinned RDKit companion across two occurrences, including
+cancellation, timeout and exact recovery. Two prepared runs and one complete
+run each finish 24 measured 1BRS cycles. The prepared repeat meets all three
+diagnostic p95 limits and the independent dock survives every linked close.
+P1.2 and P5.2 retain the supported installed route and P5.2 retains workload
+budget acceptance.
+[Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
+[Connected-display measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
@@ -587,9 +601,9 @@ dependencies offline.
 | Next work | What would move it forward |
 | --- | --- |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
-| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the installed diagnostic Sabueso wheel passes 28 linked 1BRS controls and both complete-reading lifetime launches. Receive the supported installed Card/Deck in complete and prepared modes and agree its timing and memory budgets. [Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the preliminary Sabueso Conda build passes 29 prepared functional controls and 72 measured 1BRS cycles across both reading modes. Receive the supported installed Card/Deck and agree its timing and memory budgets. [Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
-| Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
+| Receive production preparation in Sabueso | Both the owner working snapshot and the preliminary Conda build pass the actual BTS job. The Conda build receives the updated worker, cancellation, timeout and exact redrawing in the second Deck occurrence on Nauta. P1.2 awaits the published source and its supported installed route. [Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 | Qualify the frozen candidate | D49 has queued the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4. The site operator confirms the start and stop. Existing WebKitGTK and Firefox ESR receipts cover the original private Conda archive and the separate relocated layout. [Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) · [WebKitGTK receiving](LINKED_VIEW_PROFILE.md#webkitgtk-receiving-of-the-private-conda-archive) · [Firefox ESR receiving](LINKED_VIEW_PROFILE.md#firefox-esr-receiving-of-the-private-conda-archive) |
 
