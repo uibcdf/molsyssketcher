@@ -160,6 +160,39 @@ Historical run 43799616525 attempt 2 at `a769a74` and the source-policy adoption
 receipt retain their original scope. Hosted validation and public delivery of
 the merged source remain separate from successful local receiving.
 
+## Browser workspace for remote review
+
+Open the shared workspace in the browser for interactive remote reviews.
+Run the Qt launcher in the local graphical session of the workstation.
+[Desktop launcher](../desktop/README.md)
+
+The guided review archive includes the browser site, its prepared workspaces
+and the file checksums. Start its loopback server from the checkout root.
+
+```bash
+browser_work=$(mktemp -d)
+browser_archive=devguide/evidence/workspace_visual_review_guided_20261201.zip
+printf '%s  %s\n' 40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80 \
+  "$browser_archive" | sha256sum -c &&
+  unzip -q "$browser_archive" -d "$browser_work" &&
+  (cd "$browser_work" && sha256sum -c SHA256SUMS) &&
+  node "$browser_work/site/server.mjs"
+```
+
+Read the `url` field from the private access file named in the server output.
+When the browser runs on another workstation, forward that port over SSH from
+the browser workstation. Set `workspace_host` to the SSH host and
+`workspace_port` to the port in the access URL. The same port at both ends
+preserves the host and port expected by the server.
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes \
+  -L "127.0.0.1:${workspace_port}:127.0.0.1:${workspace_port}" "$workspace_host"
+```
+
+Open the access URL in the browser while the tunnel is active. Keep the access
+file inside the review session and stop the server when the session ends.
+
 ## Next implementation slice
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and

@@ -53,6 +53,8 @@ Start with the [developer guide](devguide/README.md), the
 The [Linux desktop development app](desktop/README.md) opens the same two-view
 workspace in its own Qt window. Use `molsyssketcher` after installing the
 local development wheel to open or save workspace files and export both figures.
+Use the [browser workspace](devguide/RESUMING.md#browser-workspace-for-remote-review)
+for interactive remote reviews.
 
 Develop with Node **24.22.1** and npm **11.19.1**:
 
