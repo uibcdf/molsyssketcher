@@ -107,8 +107,10 @@ The P2.2 walkthrough has received the lowercase and relative double-bond
 controls, the N-to-Zn dative direction and the crossed unknown-E/Z control
 on Nauta, along with the isotope, radical and atom-map readings. The review
 gallery lists the same 59 cases alphabetically and selects mapped atoms by
-their number and semantic ID.
-[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls)
+their number and semantic ID. The capped and cyclic peptide controls have
+maintainer confirmation.
+[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls) ·
+[Peptide walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-peptide-controls)
 Diego accepted I5.2 under D45 for the two 1BRS controls and I5.1 under D46
 for the declared 1IEP and 4G0C controls. Chromium and Qt receiving and
 Python readback preserve the owner-declared chemical scopes and quantities.

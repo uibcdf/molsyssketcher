@@ -435,6 +435,16 @@ atoms. In the updated gallery he selected 1234 in **Atom map** and confirmed
 that the same hydroxyl oxygen was highlighted and described.
 [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
+#### Maintainer walkthrough of the peptide controls
+
+On 2026-12-01 Diego confirmed the capped Ace–Pro–NME and cyclic Gly–Gly
+representations in the staged Nauta gallery. The modeled pair identifies
+both caps and the closed backbone. The repeated receiving passed 10 Chromium
+checks and 16 Sabueso Qt checks. Python reread both the modeled and historical
+reports and their sealed distances from the saved diagrams and SVG figures.
+RDKit reconstructed the prepared peptide drawings from the painted SVGs.
+[Peptide profile](PEPTIDE_INTERFACE_PROFILE.md) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
 #### Visible preparation refusals
 
 The [refusal review files](evidence/molecular_refusal_review_20261130.zip)

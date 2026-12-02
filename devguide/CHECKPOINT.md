@@ -36,8 +36,10 @@ on the exact double bond, both relative MOL drawings, the N-to-Zn arrow
 and the crossed double bond with explicitly unknown stereochemistry on Nauta.
 Diego also confirmed the isotope, radical and atom-map readings. The gallery
 lists its 59 cases alphabetically, opens on BTS and locates mapped atoms
-through an exact inspector selection.
-[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls)
+through an exact inspector selection. Diego confirmed both the capped and
+cyclic peptide controls.
+[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls) ·
+[Peptide walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-peptide-controls)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
