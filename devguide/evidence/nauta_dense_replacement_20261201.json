@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Dense native 1BRS Interaction View replacement through a captured changed compositor frame on a connected Nauta display.",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceCommit": "3bd29050d66293096a69905797dbda2ba0064509",
+  "inputs": {
+    "preparedNativeWindowsSha256": "cd9b9adc0549b11b541ab8b4192ad11d6a600d15e5202604086fb6e362cc3105",
+    "stagedInputsWithoutLayoutSha256": "5ef1528808823d513156ba1942215bde412d46a3e77d2b976535de841ec3bb80",
+    "desktopInputArchiveSha256": "143b0da1e431d2274b8c3ac411cf6c86462fc86e70317fa913e8fa714bcfbdb0"
+  },
+  "environment": {
+    "browser": "158.0.8127.36",
+    "node": "24.11.1",
+    "desktopContext": {
+      "platform": "linux",
+      "workstation": "nauta",
+      "sessionType": "wayland",
+      "displayEndpoints": {
+        "x11": ":0",
+        "wayland": "wayland-0"
+      },
+      "screenCssPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "colorDepth": 24,
+      "devicePixelRatio": 1,
+      "visualViewportScale": 1
+    },
+    "activeMonitorConfiguration": {
+      "drmConnected": [
+        "DP-5",
+        "DP-6"
+      ],
+      "activeOutputs": {
+        "DP-5": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        },
+        "DP-6": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        }
+      },
+      "logicalMonitors": [
+        {
+          "x": 0,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": true,
+          "outputs": [
+            "DP-6"
+          ]
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": false,
+          "outputs": [
+            "DP-5"
+          ]
+        }
+      ]
+    },
+    "workloadViewportCssPixels": {
+      "width": 1256,
+      "height": 788
+    }
+  },
+  "design": {
+    "selector": "devtools/receive-frame-latency.mjs",
+    "settings": "--desktop --timing-breakdown --scenario interaction --operations replace --samples 12 --dense-profile control --fresh-layout",
+    "launchOrder": [
+      "rail-1",
+      "column-1",
+      "column-2",
+      "rail-2"
+    ],
+    "warmupsPerLaunch": 1,
+    "samplesPerLaunch": 12,
+    "totalMeasured": 48,
+    "p95": "nearest rank",
+    "diagnosticSpikeThresholdMs": 100
+  },
+  "offlineReplay": {
+    "selector": "devtools/frame-latency/summarize.py",
+    "requiredBoundReceipts": true,
+    "requiredDesktopContext": true,
+    "matchesOriginalSummaryByteForByte": true,
+    "summarySha256": "fc7213a57016c394cdea1ed649ad20c2bd4dca46f7a1200d5fcf6cf0acdeab29"
+  },
+  "comparison": {
+    "rail": {
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 43.2001,
+        "p95": 47.3999,
+        "min": 39.2,
+        "max": 49.2
+      },
+      "inputToFrameMs": {
+        "median": 63.0385,
+        "p95": 64.239,
+        "min": 46.6399,
+        "max": 65.2488
+      },
+      "overSpikeCount": 0
+    },
+    "column": {
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 25.6998,
+        "p95": 28.5,
+        "min": 17.3,
+        "max": 30.5
+      },
+      "inputToFrameMs": {
+        "median": 46.3917,
+        "p95": 49.9219,
+        "min": 29.8821,
+        "max": 304.0681
+      },
+      "overSpikeCount": 1
+    }
+  },
+  "slowestCapture": {
+    "session": "column-2",
+    "measuredSample": 7,
+    "inputToCommitMs": 28,
+    "inputToFrameMs": 304.068115234375,
+    "commitToCaptureMs": 276.068115234375,
+    "timingBreakdownMs": {
+      "commitToAnimationCallbackMs": 4.39990234375,
+      "frameTimestampToListenerMs": 12.523681640625,
+      "listenerToDecodedMs": 11.569091796875
+    },
+    "receivedPathsSha256": "5641c40531922b2203e547b8478f776349b5bd74acbe0bb68cb18bce9956d932"
+  },
+  "launches": [
+    {
+      "name": "rail-1",
+      "layout": "rail",
+      "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+      "receiptSha256": "ea9871a271a681e76b6d256287e49a3edb17d9f76a0f1ebc946e50c9216a4169",
+      "frameLatencySha256": "74001c35e1aa67f3d0d7e5f82dac770358f4845f7f03a61ffb17af922a2ece2b",
+      "inputToCommitMs": [
+        47.39990234375,
+        45.900146484375,
+        41.60009765625,
+        43.89990234375,
+        46.800048828125,
+        47.10009765625,
+        43.10009765625,
+        43.699951171875,
+        43.699951171875,
+        41.39990234375,
+        44.800048828125,
+        41.5
+      ],
+      "inputToFrameMs": [
+        63.0927734375,
+        62.98193359375,
+        62.841064453125,
+        62.19775390625,
+        62.35693359375,
+        63.080078125,
+        62.739013671875,
+        62.996826171875,
+        64.15478515625,
+        62.846923828125,
+        64.239013671875,
+        47.06494140625
+      ]
+    },
+    {
+      "name": "column-1",
+      "layout": "column",
+      "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+      "receiptSha256": "ca7d3cc0f27306212ec6b9a9f1d998d270eb08a3bc1ff0e6afee7d6b4c90def4",
+      "frameLatencySha256": "65de081931f5119c18c02cc07f0933171b22b31da11fd06e5c9e71814b3114ea",
+      "inputToCommitMs": [
+        17.300048828125,
+        26.400146484375,
+        27.199951171875,
+        25.599853515625,
+        25.7998046875,
+        24.60009765625,
+        24.800048828125,
+        25.099853515625,
+        24.5,
+        25.5,
+        28.5,
+        27.60009765625
+      ],
+      "inputToFrameMs": [
+        37.961181640625,
+        46.421142578125,
+        44.846923828125,
+        46.372802734375,
+        47.032958984375,
+        46.558349609375,
+        46.418212890625,
+        46.47900390625,
+        46.43896484375,
+        46.398193359375,
+        46.4580078125,
+        46.38525390625
+      ]
+    },
+    {
+      "name": "column-2",
+      "layout": "column",
+      "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+      "receiptSha256": "ff846de58567a65e2a664def82c0f7d2b822e42fe13c4c013e616fbc79ea2206",
+      "frameLatencySha256": "3a5c927a8f51db3bcfab70c896d5a8ad34a304a4f33e8fddfb67e326b32b6187",
+      "inputToCommitMs": [
+        30.5,
+        27.7998046875,
+        22.199951171875,
+        26,
+        25.7998046875,
+        25.10009765625,
+        28,
+        25.599853515625,
+        25.800048828125,
+        25.599853515625,
+        28.300048828125,
+        18.800048828125
+      ],
+      "inputToFrameMs": [
+        43.451904296875,
+        49.921875,
+        29.882080078125,
+        46.108154296875,
+        46.06787109375,
+        46.1279296875,
+        304.068115234375,
+        47.41796875,
+        47.64794921875,
+        46.2080078125,
+        46.26708984375,
+        37.662109375
+      ]
+    },
+    {
+      "name": "rail-2",
+      "layout": "rail",
+      "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+      "receiptSha256": "97e09c2ac68b8c5d20677531a441f36b99d5e20ca79e1eb8a7a2365598e3eec8",
+      "frameLatencySha256": "4efc9b10c9bf89452e9e1a8913ab4f8fde16cdb1f7df628ae135a79164d2ea8e",
+      "inputToCommitMs": [
+        49.199951171875,
+        43.300048828125,
+        43.39990234375,
+        43,
+        46.5,
+        42,
+        42.800048828125,
+        42.5,
+        42.900146484375,
+        43.10009765625,
+        40.699951171875,
+        39.199951171875
+      ],
+      "inputToFrameMs": [
+        62.89990234375,
+        50.358154296875,
+        63.281982421875,
+        63.139892578125,
+        63.098876953125,
+        63.35693359375,
+        65.248779296875,
+        63.240966796875,
+        63.330078125,
+        51.45703125,
+        63.21484375,
+        46.639892578125
+      ]
+    }
+  ],
+  "limits": [
+    "This receipt covers one Chrome workload. Equivalent physical-display Qt runs and numerical budget acceptance are pending."
+  ]
+}

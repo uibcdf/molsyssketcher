@@ -3612,6 +3612,27 @@ node "$desktop_work/inspectors/server.mjs"
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+#### Nauta dense 1BRS replacement
+
+Chrome 158.0.8127.36 on Nauta used the connected 1920 × 1080, 60 Hz Wayland
+desktop with a 1256 × 788 CSS-pixel viewport. Four launches in rail, column,
+column, rail order measured twelve replacements each after one warm-up. The
+staged inputs matched across layouts. The strict offline replay reproduced the
+original summary byte for byte and bound all four frame receipts to their sites.
+
+| Layout | Samples | Click to DOM commit p95 | Click to changed capture p95 | Longest capture |
+| --- | ---: | ---: | ---: | ---: |
+| Rail | 24 | 47.40 ms | 64.24 ms | 65.25 ms |
+| Column | 24 | 28.50 ms | 49.92 ms | 304.07 ms |
+
+The slowest column sample committed in 28.00 ms. The changed capture arrived
+276.07 ms after commit. It was the only capture above 100 ms. The comparison
+receives the connected-display Chrome workload and leaves the cause of the
+long interval open. Repeat the same workload to check recurrence and receive
+the matched Qt workload before settling the connected-display budget.
+[Executed receipt](evidence/nauta_dense_replacement_20261201.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### General checks
 
 Documentation-only changes need applicable link/status/whitespace checks.

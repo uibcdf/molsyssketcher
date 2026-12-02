@@ -50,6 +50,13 @@ desktop review and public Conda qualification remain pending.
 [Installed receiving](evidence/linux_desktop_workspace_20261201.json) ·
 [Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
 
+Chrome on Nauta received 48 native dense 1BRS replacements on the connected
+display. The column and rail capture p95 values are 49.92 and 64.24 ms.
+A single column capture took 304.07 ms, with 28.00 ms through DOM commit.
+The strict replay reproduces the comparison and binds all four receipts.
+P0.6 and I5.4 retain matched Qt and pointer measurements and numerical
+budget acceptance. [Nauta replacement study](TESTS_AND_VALIDATION.md#nauta-dense-1brs-replacement)
+
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
 median open plus close compared with 1.94–2.05 s for fresh frames. Ten seconds
