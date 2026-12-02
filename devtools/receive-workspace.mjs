@@ -16,6 +16,7 @@ import { receiveQtExample } from "./qt-example.mjs";
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    desktop: { type: "boolean" },
     "initial-open": { type: "boolean" },
     "inspector-announcements": { type: "boolean" },
     "ionic-review": { type: "string" },
@@ -1624,6 +1625,7 @@ if (mode === "qt")
     output,
     sabueso,
     scope: kind,
+    desktop: values.desktop,
     receive: (args) => receive(args, args.page.send.bind(args.page)),
   });
 else
@@ -1633,6 +1635,7 @@ else
       output: resolve(output),
       kind,
       loopbackUrl,
+      desktop: values.desktop,
       receive: async (args) => {
         const channel = await args.page.context().newCDPSession(args.page);
         await receive(args, channel.send.bind(channel));

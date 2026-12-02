@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Connected-display performance baseline for workspace opening and synthetic 48-role replacement under P0.6.",
+  "status": "executed-baseline",
+  "sources": {
+    "receiverBase": "81bba30a6f7f4b7d277e2dabce6bbf9175274cb3",
+    "desktopWorkspaceSource": "af8ba6a9a3546bf35e405413fdb5d4e3257df1ae",
+    "sabuesoQtCheckout": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+  },
+  "display": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [
+      1920,
+      1080
+    ],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "opening": {
+    "run": "workspace-cold-baseline.R9Ru3P",
+    "selector": "devtools/receive-workspace.mjs --initial-open --desktop",
+    "receiverSha256": "bac3a980e8374755436b3bf106658ca1255524bd19abb61f016a46e50489e689",
+    "desktopManifestSha256": "fcc2cd58f637cd776cacb0cb3ae9bce5da599d6db186a96ca027142d8d312ca0",
+    "preservedManifestFiles": 90,
+    "additionalStagedFile": "server.mjs",
+    "manifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+    "samplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "readyCondition": "BTS with 17 atoms, one interaction observation, visible drawing bounds, both inspectors and Save.",
+    "endpoint": "Document navigation to enabled controls and both drawings. Browser process startup and captured physical presentation have separate endpoints.",
+    "resourceLimits": {
+      "cpuAffinity": [
+        2,
+        3
+      ],
+      "cpuQuotaPercent": 200,
+      "tasksMax": 128,
+      "killMode": "control-group",
+      "memoryHighMiB": 1024,
+      "memoryMaxMiB": 2048,
+      "runtimeMaxSeconds": 55
+    },
+    "launchOrder": [
+      "chromium",
+      "qt",
+      "qt",
+      "chromium",
+      "chromium",
+      "qt",
+      "qt",
+      "chromium",
+      "chromium",
+      "qt"
+    ],
+    "hosts": {
+      "chromium": {
+        "engineVersion": "158.0.8127.107",
+        "viewportCssPixels": [
+          1256,
+          788
+        ],
+        "navigationToReadyMs": {
+          "median": 427.9,
+          "min": 405.8,
+          "max": 440.4
+        },
+        "documentResponseEndToReadyMedianMs": 402.6,
+        "launches": [
+          {
+            "position": 1,
+            "receiptSha256": "8b60d975b4c07e4896d6a0a6771fcfcde256fc2e145cfc330f880ba18eb8d538",
+            "navigationToReadyMs": 424.9,
+            "documentResponseEndToReadyMs": 402.6,
+            "runtimeSeconds": 1.898,
+            "peakMemoryMiB": 286.3
+          },
+          {
+            "position": 4,
+            "receiptSha256": "fc381c0b943508454b331603aefd6c6a32f5eba5355f7346e744650686182e9d",
+            "navigationToReadyMs": 440.4,
+            "documentResponseEndToReadyMs": 423.1,
+            "runtimeSeconds": 2.058,
+            "peakMemoryMiB": 258.6
+          },
+          {
+            "position": 5,
+            "receiptSha256": "f10de65a9017e8f194e2c050bfbb530f4b4a6369833299de14345579c948e048",
+            "navigationToReadyMs": 428.6,
+            "documentResponseEndToReadyMs": 403.8,
+            "runtimeSeconds": 1.841,
+            "peakMemoryMiB": 258.7
+          },
+          {
+            "position": 8,
+            "receiptSha256": "24f53c3e38c25788f7929ab3b7c251e7bcbc434bf97feebe5864485752968072",
+            "navigationToReadyMs": 405.8,
+            "documentResponseEndToReadyMs": 384.2,
+            "runtimeSeconds": 1.846,
+            "peakMemoryMiB": 278.6
+          },
+          {
+            "position": 9,
+            "receiptSha256": "95653082452260c4e899dd5149e44bf91f73689f3164312d4e3fb0b66ef8226e",
+            "navigationToReadyMs": 427.9,
+            "documentResponseEndToReadyMs": 396.1,
+            "runtimeSeconds": 1.995,
+            "peakMemoryMiB": 260.1
+          }
+        ]
+      },
+      "qt": {
+        "engineVersion": "6.11.2",
+        "viewportCssPixels": [
+          1280,
+          900
+        ],
+        "navigationToReadyMs": {
+          "median": 589,
+          "min": 551.6,
+          "max": 645.1
+        },
+        "documentResponseEndToReadyMedianMs": 403.3,
+        "launches": [
+          {
+            "position": 2,
+            "receiptSha256": "dc36ccb3734adfc634fca76a935350e8d4414c2071e3340b0e4ace2f7d7014ae",
+            "navigationToReadyMs": 589,
+            "documentResponseEndToReadyMs": 403.3,
+            "runtimeSeconds": 7.611,
+            "peakMemoryMiB": 262.8
+          },
+          {
+            "position": 3,
+            "receiptSha256": "03e1ed6fae9721b039a92dc83d27a08b9c0fcbfe99d47c4728d250e6ba3ff2bc",
+            "navigationToReadyMs": 556.1,
+            "documentResponseEndToReadyMs": 494,
+            "runtimeSeconds": 7.552,
+            "peakMemoryMiB": 265.5
+          },
+          {
+            "position": 6,
+            "receiptSha256": "f4283a6e885c7ddc6a0db534634c43d7b215ffa36198330558b346d6e20c545a",
+            "navigationToReadyMs": 634.8,
+            "documentResponseEndToReadyMs": 393.3,
+            "runtimeSeconds": 7.537,
+            "peakMemoryMiB": 261.6
+          },
+          {
+            "position": 7,
+            "receiptSha256": "e316ec67838d577937b28bebb281e718003fa92fddf3e75879ca68a793cb681b",
+            "navigationToReadyMs": 645.1,
+            "documentResponseEndToReadyMs": 459.7,
+            "runtimeSeconds": 7.836,
+            "peakMemoryMiB": 262.7
+          },
+          {
+            "position": 10,
+            "receiptSha256": "d09600caec08a8b01ae91a7b67e5d7c8621c228a48197ec035dd28a444b3f7a5",
+            "navigationToReadyMs": 551.6,
+            "documentResponseEndToReadyMs": 388.5,
+            "runtimeSeconds": 7.518,
+            "peakMemoryMiB": 261.2
+          }
+        ]
+      }
+    }
+  },
+  "replacement": {
+    "selector": "devtools/receive-frame-latency.mjs --scenario interaction --operations replace --samples 24 --dense-profile control --fresh-layout --desktop --timing-breakdown",
+    "receiverNodeVersion": "24.11.1",
+    "receiverSha256": "9dbb9e6deae1b5c72420aafe44fbe708d23fdc88de655297b5fad1aa16a41b8c",
+    "manifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9",
+    "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+    "initialNative1brs": {
+      "observationCount": 2,
+      "roleCount": 6
+    },
+    "replacementSynthetic": {
+      "observationCount": 8,
+      "roleCount": 48
+    },
+    "endpoint": "Trusted input through the first captured PNG compositor frame with changed SVG pixels.",
+    "resourceLimits": {
+      "cpuAffinity": [
+        2,
+        3
+      ],
+      "cpuQuotaPercent": 200,
+      "tasksMax": 128,
+      "killMode": "control-group",
+      "memoryHighMiB": 2048,
+      "memoryMaxMiB": 3072,
+      "runtimeMaxSeconds": 95
+    },
+    "hosts": {
+      "chromium": {
+        "run": "synthetic-load-chrome158.B6R6xo",
+        "engineVersion": "158.0.8127.107",
+        "viewportCssPixels": {
+          "width": 1256,
+          "height": 788
+        },
+        "sampleCount": 24,
+        "clickToDomCommitMs": {
+          "median": 74.85,
+          "p95": 85.8999,
+          "min": 69.5999,
+          "max": 87.8
+        },
+        "clickToChangedFrameMs": {
+          "median": 91.02,
+          "p95": 106.5691,
+          "min": 78.1851,
+          "max": 114.6199
+        },
+        "prelaunchIoSomeAvg60Percent": 2.72,
+        "peakMeasuredTasks": 116,
+        "runtimeSeconds": 6.564,
+        "peakMemoryMiB": 409.3,
+        "publishedConnectorPathsSha256": "0a437aac770ce8ec25efde20235a5e3c9b3a6a79774aa61112cc14ad6b9dfa68",
+        "receiptSha256": "e6828b3e6dba2806b342c3b5ca4ebba33a18cc85856bfa3b8c4ea7d0c18dcf80",
+        "timingSha256": "90ebe6a53ebf2dc38b783e677b4bf2164385fff3f8da47abd78ca2b2aead69d3",
+        "strictReplaySha256": "7a2b52639ff4fcf8a5430330939a798044474ec5c9b265c37a49ec1ee104b244"
+      },
+      "qt": {
+        "run": "synthetic-load-physical.qe7GNm",
+        "engineVersion": "6.11.2",
+        "viewportCssPixels": {
+          "width": 1280,
+          "height": 900
+        },
+        "sampleCount": 24,
+        "clickToDomCommitMs": {
+          "median": 104.5,
+          "p95": 116.5999,
+          "min": 97.8,
+          "max": 122.9001
+        },
+        "clickToChangedFrameMs": {
+          "median": 128.996,
+          "p95": 136.3499,
+          "min": 117.6572,
+          "max": 142.686
+        },
+        "prelaunchIoSomeAvg60Percent": 15.22,
+        "peakMeasuredTasks": 89,
+        "runtimeSeconds": 12.855,
+        "peakMemoryMiB": 748.9,
+        "publishedConnectorPathsSha256": "d7f9f017015eccc1f5489959d39834916193ec879d2235f42888535f5669c6b8",
+        "receiptSha256": "d51b1a2821603501be80d9e460e795dcb6f6ab2bc399cd66bd7ccc616cdb0898",
+        "timingSha256": "a0164493b4fe1941f8b73b15b2d61ee09bc48dd9f28898192288188ecafacb6a",
+        "strictReplaySha256": "369f9589be52a0519558506274941cc2572b0ce57c9d0411b02bc13b00a2ae4d"
+      }
+    },
+    "initialPlaywrightChromium": {
+      "run": "synthetic-load-physical.qe7GNm",
+      "engineVersion": "143.0.7499.4",
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "sampleCount": 24,
+      "clickToDomCommitMs": {
+        "median": 97.7001,
+        "p95": 135.1001,
+        "min": 84.3999,
+        "max": 178.5
+      },
+      "clickToChangedFrameMs": {
+        "median": 129.6566,
+        "p95": 170.8311,
+        "min": 107.1301,
+        "max": 203.634
+      },
+      "prelaunchIoSomeAvg60Percent": 0.34,
+      "peakMeasuredTasks": 83,
+      "runtimeSeconds": 26.946,
+      "peakMemoryMiB": 545.3,
+      "publishedConnectorPathsSha256": "0a437aac770ce8ec25efde20235a5e3c9b3a6a79774aa61112cc14ad6b9dfa68",
+      "receiptSha256": "e5b12dce6447085bc2cc7366caf53a8f070aa3a2fdc40fa3934b7db9676f2da9",
+      "timingSha256": "fd79b1b5a3bd64fa0c82f4e6fe12f92247a511dd3a3da2ddaf82c5f000f91012",
+      "strictReplaySha256": "27866ce72224e26fa812d687eb81608dbdff3e38c37e9a30ee6099711ae45179"
+    }
+  }
+}

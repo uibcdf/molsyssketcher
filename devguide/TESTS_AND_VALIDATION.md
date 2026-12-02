@@ -1452,6 +1452,40 @@ the individual navigation timings and viewport in its receipt.
 [Executed receipt](evidence/workspace_history_and_initial_open_20261129.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Nauta opening and synthetic replacement
+
+Use `--initial-open --desktop` with the workspace receiver in an active
+graphical session. The Nauta staging preserves all 90 files from the
+verified desktop wheel's workspace manifest. It adds the developer loopback
+server for browser and Sabueso Qt receiving. Five fresh processes per host
+opened the same workspace on Nauta's connected Wayland display.
+
+| Host | Viewport | Navigation to ready median | Range | Document response end to ready median |
+| --- | --- | ---: | ---: | ---: |
+| Chrome 158.0.8127.107 | 1256 × 788 | 427.9 ms | 405.8–440.4 ms | 402.6 ms |
+| Sabueso Qt WebEngine 6.11.2 | 1280 × 900 | 589.0 ms | 551.6–645.1 ms | 403.3 ms |
+
+The interaction frame receiver also replaces a two-observation native
+1BRS page with a synthetic page of eight observations and 48 roles. Use
+`--scenario interaction --operations replace --samples 24 --dense-profile control --fresh-layout --desktop --timing-breakdown`.
+Each host receives 24 trusted clicks and 24 changed drawing captures. The
+strict receipt summary reproduces these results.
+
+| Host | Click to DOM commit p95 | Click to changed frame p95 | Longest capture |
+| --- | ---: | ---: | ---: |
+| Chrome 158.0.8127.107 | 85.90 ms | 106.57 ms | 114.62 ms |
+| Sabueso Qt WebEngine 6.11.2 | 116.60 ms | 136.35 ms | 142.69 ms |
+
+The first Chromium block used Playwright Chromium 143 and recorded
+170.83 ms capture p95. The table uses the repeat with the same Chrome
+version as workspace opening, selected with
+`MOLSYSSKETCHER_BROWSER_EXECUTABLE`. The record retains the separate
+Chromium 143 block and the prelaunch I/O pressure in each session. The
+results establish a connected-display baseline for both workloads. Limits
+for these workloads and receiving for the wider P0.6 matrix remain pending.
+[Nauta load receipt](evidence/nauta_p06_load_baseline_20261202.json) ·
+[Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### Installed BTS Card/Deck lifetime
 
 Two fresh Qt explorer processes imported a verified noneditable Sabueso
@@ -3471,8 +3505,8 @@ pointer. Chromium and Sabueso Qt each receive eight trusted clicks on the
 acceptor connector of occurrence 0 in the same retained eight-observation
 window. Each sample changes the pixels near the pointer. Connector captures
 have their own target identity in each receipt. The isolated timings measure
-lookup work. Physical-display captures and
-accepted budgets remain open under P0.6 and I5.4.
+lookup work. Physical-display captures and an accepted limit for direct
+connector picking remain open under P0.6.
 [Picking receipt](evidence/interaction_connector_picking_20261130.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
