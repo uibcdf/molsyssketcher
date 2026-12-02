@@ -473,9 +473,26 @@ Append `--review-refusals` to either `receive-molecular-import.mjs` command
 above to run this path alone. The selector uses the current form and native
 loopback preparation, and collects the file payload from the actual Save
 and Figure controls. It exercises a fresh reopen through the file input.
-The result supplies technical evidence for P2.2 and the independent review
-records its own observations under [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
+The technical receiving is tracked under
+[Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57).
 [Executed receipt](evidence/molecular_refusal_review_20261130.json)
+
+#### Maintainer acceptance of the finite representation profile
+
+On 2026-12-01 Diego reviewed the three Chromium refusal captures on Nauta.
+He distinguished the malformed SMILES message from the out-of-profile
+messages for the dummy atom and the two-record SDF. He confirmed that the
+same isotopic carbon remained selected in all three captures. The Chromium
+and Sabueso Qt receiving verifies the live refusal, the accepted snapshot
+and reopening, and the exact assignment in the exported figure.
+
+Diego explicitly accepted P2.2 for the defined chemical profile. D47 uses
+his representative Nauta walkthrough, his earlier mapped 1BRS review,
+and the Chromium, Qt and native RDKit evidence for the complete finite
+matrix. The technical evidence covers exact endpoint and axis handling,
+explicit stereo and atom declarations, round trips and visible refusals.
+The review applies to the chemical representations listed in this matrix.
+[Decision D47](DECISIONS.md) · [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
 
 #### Explicit SMILES stereo declarations
 

@@ -88,9 +88,9 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 55 done, 7 partial and 7 todo**. Five completed steps
+There are **69 microsteps: 56 done, 6 partial and 7 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **79.7%**. The goal is to
+These unweighted counts put step completion at **81.2%**. The goal is to
 receive all 69 steps. The remaining scope and required evidence for each
 step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
@@ -100,18 +100,12 @@ The two foundation closures are recorded in the
 P0.4 receives the published suite foundation and the original installed private
 resource profile. [Suite foundation audit](CHECKPOINT.md#suite-admission-and-generic-resource-foundation--2026-11-30)
 Use each remaining step's specific acceptance requirement to select new work.
-P2.2 requires a separate scientific representation review. P4.5 and I5.5 received
-maintainer acceptance for their two connected-display journeys under D44.
+P4.5 and I5.5 received maintainer acceptance for their two connected-display
+journeys under D44.
 [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
-The P2.2 walkthrough has received the lowercase and relative double-bond
-controls, the N-to-Zn dative direction and the crossed unknown-E/Z control
-on Nauta, along with the isotope, radical and atom-map readings. The review
-gallery lists the same 59 cases alphabetically and selects mapped atoms by
-their number and semantic ID. The capped and cyclic peptide controls have
-maintainer confirmation, alongside the basic methanol, benzene and formal
-charge controls.
-[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls) ·
-[Peptide walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-peptide-controls)
+Diego accepted P2.2 under D47 for the finite chemical representation profile
+after the Nauta walkthrough and the complete Chromium, Qt and native RDKit checks.
+[Finite representation acceptance](RDKIT_PROVIDER.md#maintainer-acceptance-of-the-finite-representation-profile)
 Diego accepted I5.2 under D45 for the two 1BRS controls and I5.1 under D46
 for the declared 1IEP and 4G0C controls. Chromium and Qt receiving and
 Python readback preserve the owner-declared chemical scopes and quantities.
@@ -169,12 +163,12 @@ receiving remain in the later qualification stages.
 Gate: admitted molecular input can enter the depiction path, and referenced
 molecular/analysis contexts can be composed without implicit identity changes.
 
-## P2 — Molecular View: representation (partial)
+## P2 — Molecular View: representation (done)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
 | P2.1 | done | The measured SVG grammar receives mapped primitives, glyphs, masks and exact accessible picks. The real 1IEP classified journey receives a separate full explicit-hydrogen ligand beside the prior heavy-atom drawing. |
-| P2.2 | partial | Both hosts receive the finite chemical and stereo matrix with exact RDKit reference comparison, including figures and reopen. The live import form distinguishes malformed SMILES from out-of-scope dummy atoms and multiple SDF records while retaining the previous drawing and selection. Its review files include the accepted source, visible refusals and reopened result. SMILES intake checks atom and directional declarations. MOL and SDF intake checks restored wedges and crossed double bonds against their exact native sites. Both hosts refuse declarations outside the admitted assignments and retain the accepted view. Both hosts retain lowercase `e` and `z` on the exact pseudoasymmetric double bond, including trusted selection and reopen of the nested `z` case. [Lowercase double-bond descriptors](RDKIT_PROVIDER.md#pseudoasymmetric-double-bonds) An independent reviewer still needs to sign off the declared representations, endpoint/axis correctness and visible unsupported outcomes. [Scientific review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Refusal evidence](RDKIT_PROVIDER.md#visible-preparation-refusals) · [Explicit SMILES stereo](RDKIT_PROVIDER.md#explicit-smiles-stereo-declarations) · [MOL and SDF bond stereo](RDKIT_PROVIDER.md#explicit-mol-and-sdf-bond-stereo) · [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57) Both development hosts receive the two native OR7 controls without promoting the representative double-bond labels to absolute assignments. [Scoped controls](evidence/remote_acceptance_controls_20261130.json) The remote review archive includes the 59 cases, their references, both OR7 representatives and the preparation refusal controls. [Remote review receipt](evidence/scientific_review_20261130.json) |
+| P2.2 | done | Both hosts receive the finite chemical and stereo matrix with exact RDKit reference comparison, including figures and reopen. The live import form distinguishes malformed SMILES from out-of-scope dummy atoms and multiple SDF records while retaining the previous drawing and selection. Its review files include the accepted source, visible refusals and reopened result. SMILES intake checks atom and directional declarations. MOL and SDF intake checks restored wedges and crossed double bonds against their exact native sites. Both hosts refuse declarations outside the admitted assignments and retain the accepted view. Both hosts retain lowercase `e` and `z` on the exact pseudoasymmetric double bond, including trusted selection and reopen of the nested `z` case. [Lowercase double-bond descriptors](RDKIT_PROVIDER.md#pseudoasymmetric-double-bonds) D47 records Diego's acceptance of the declared representations, exact endpoints and axes, and visible import limits using the Nauta walkthrough and the complete native and host checks. [Finite representation acceptance](RDKIT_PROVIDER.md#maintainer-acceptance-of-the-finite-representation-profile) [Scientific review matrix](RDKIT_PROVIDER.md#scientific-review-of-the-finite-matrix) · [Refusal evidence](RDKIT_PROVIDER.md#visible-preparation-refusals) · [Explicit SMILES stereo](RDKIT_PROVIDER.md#explicit-smiles-stereo-declarations) · [MOL and SDF bond stereo](RDKIT_PROVIDER.md#explicit-mol-and-sdf-bond-stereo) · [Forgejo #57](https://git.uibcdf.org/MolI/molsyssketcher/issues/57) Both development hosts receive the two native OR7 controls without promoting the representative double-bond labels to absolute assignments. [Scoped controls](evidence/remote_acceptance_controls_20261130.json) The remote review archive includes the 59 cases, their references, both OR7 representatives and the preparation refusal controls. [Remote review receipt](evidence/scientific_review_20261130.json) |
 | P2.3 | done | Host-declared font measurement and opt-in bounded label fitting share the rendered glyphs and masks. Actual Chromium and Qt controls receive crowded charged branches, polyphosphate and a ring, with an explicit warning for unresolved overlaps and native checks for retained chemical geometry |
 | P2.4 | done | The declared Molecular View receives pan, zoom, fit, resize, viewport and complete SVG, file replacement and owned disposal in Chromium and Qt. The complete figure and saved file also keep the RDKit mass record readable in Python. |
 | P2.5 | done | Unshipped typed edit/history experiment receives all seven EDITOR.md checks using native RDKit controls, real-browser graph/selection/depiction restoration and controlled stale/reverse deliveries; production editing remains P6 |
