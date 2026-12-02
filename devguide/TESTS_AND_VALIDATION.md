@@ -82,6 +82,25 @@ old roles even with a matching search. The saved workspace and complete figures
 remain reproducible with their original scientific records. Spoken screen-reader
 review remains open. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+### Workspace keyboard and pointer controls
+
+In the remote browser workspace, Diego followed the guided selection of BTS
+`atom:0` in **Missing mass demonstration** and confirmed the highlighted
+carbon and the visible explanation for unavailable mass. This records a
+maintainer observation of the two visible outcomes. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+The updated workspace shows an independent **Explore drawing** toggle with a
+lock for each figure. Chrome passed 20 controls using trusted wheel, pointer
+and keyboard input. The closed figures pass wheel scrolling to the page.
+Exploring enables wheel zoom and right-button panning for the selected figure.
+Picking works with the lock closed and closing the lock retains the camera
+and selection. File refusal retains the active workspace and its locks.
+Successful replacement and Undo open the figures locked. The 11 ionic 1BRS
+workspace controls and 16 existing view tests also pass. All 90 packaged
+desktop assets match the tested site's corresponding files.
+[Executed receipt](evidence/workspace_navigation_lock_20261201.json) ·
+[Forgejo #59](https://git.uibcdf.org/MolI/molsyssketcher/issues/59)
+
 ### Native accessibility receiving
 
 Molecular targets use the accepted semantic and depiction correspondence.

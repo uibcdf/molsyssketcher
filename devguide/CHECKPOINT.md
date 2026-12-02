@@ -50,6 +50,14 @@ desktop review and public Conda qualification remain pending.
 [Installed receiving](evidence/linux_desktop_workspace_20261201.json) ·
 [Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
 
+Each figure in the workspace opens with its **Explore drawing** lock closed,
+so the wheel scrolls the page. Chrome receives independent locks, right-button
+panning in exploration, exact picking and both accepted and refused opening.
+The development desktop wheel contains the same verified workspace assets.
+Diego also confirmed the BTS carbon highlight and missing-mass explanation
+in the remote browser walkthrough. [Workspace review](TESTS_AND_VALIDATION.md#workspace-keyboard-and-pointer-controls) ·
+[Forgejo #59](https://git.uibcdf.org/MolI/molsyssketcher/issues/59)
+
 Chrome on Nauta received 48 native dense 1BRS replacements on the connected
 display. The column and rail capture p95 values are 49.92 and 64.24 ms.
 A single column capture took 304.07 ms, with 28.00 ms through DOM commit.

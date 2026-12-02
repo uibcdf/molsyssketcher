@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Independent Explore drawing toggles in the staged workspace and packaged desktop assets.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/59",
+  "sourceCommit": "af8ba6a9a3546bf35e405413fdb5d4e3257df1ae",
+  "preparedSamplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+  "environment": {
+    "host": "Ixtlilton",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "browser": "158.0.8127.88"
+  },
+  "browserNavigation": {
+    "state": "passed",
+    "manifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+    "checks": {
+      "both_figures_start_locked": true,
+      "molecular_locked_wheel_scrolls_page_without_zoom": true,
+      "molecular_locked_drags_do_not_move_or_select": true,
+      "molecular_locked_primary_click_selects_the_exact_target": true,
+      "molecular_keyboard_zoom_is_available_while_locked": true,
+      "molecular_explore_toggle_is_independent_and_keyboard_operable": true,
+      "molecular_exploring_wheel_zooms_without_page_scroll": true,
+      "molecular_exploring_right_drag_pans_and_retains_selection": true,
+      "molecular_relocking_preserves_the_camera_and_selection": true,
+      "interaction_locked_wheel_scrolls_page_without_zoom": true,
+      "interaction_locked_drags_do_not_move_or_select": true,
+      "interaction_locked_primary_click_selects_the_exact_target": true,
+      "interaction_keyboard_zoom_is_available_while_locked": true,
+      "interaction_explore_toggle_is_independent_and_keyboard_operable": true,
+      "interaction_exploring_wheel_zooms_without_page_scroll": true,
+      "interaction_exploring_right_drag_pans_and_retains_selection": true,
+      "interaction_relocking_preserves_the_camera_and_selection": true,
+      "refusal_preserves_lock_state_camera_and_selection": true,
+      "accepted_replacement_opens_both_figures_locked": true,
+      "undo_restores_the_workspace_with_both_figures_locked": true
+    },
+    "errors": [],
+    "browser": "158.0.8127.88"
+  },
+  "browserIonicWorkspaceRegression": {
+    "state": "passed",
+    "manifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+    "checks": {
+      "initial_heading_names_bts_and_empty_boundaries_are_hidden": true,
+      "ionic_file_shows_four_deposited_boundaries_beside_bts": true,
+      "boundary_621_selects_its_exact_retained_atom": true,
+      "boundary_633_selects_its_exact_retained_atom": true,
+      "boundary_2947_selects_its_exact_retained_atom": true,
+      "boundary_2963_selects_its_exact_retained_atom": true,
+      "ionic_workspace_save_keeps_the_exact_scientific_snapshot": true,
+      "refusal_preserves_the_molecular_heading_and_boundaries": true,
+      "undo_clears_the_retired_boundary_list": true,
+      "file_reopen_recovers_the_exact_four_boundaries": true,
+      "heading_uses_the_newly_accepted_molecule_identity": true
+    },
+    "errors": [],
+    "browser": "158.0.8127.88"
+  },
+  "existingViewBrowserTests": {
+    "selectedBy": "wheel|drag|camera|keyboard|focus",
+    "passed": 16
+  },
+  "repositoryChecks": {
+    "npm ci": 0,
+    "npm run check": {
+      "exitCode": 0,
+      "publicModuleTests": 148,
+      "editorExperimentTests": 8
+    },
+    "npm run pack:check": {
+      "exitCode": 0,
+      "packedFiles": 85
+    }
+  },
+  "desktopArtifact": {
+    "filename": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "sha256": "b73b1ffa634f25e8b4d95c77ade5caed6b3718542be8a6098542b89d92392921",
+    "siteManifestSha256": "fcc2cd58f637cd776cacb0cb3ae9bce5da599d6db186a96ca027142d8d312ca0",
+    "identicalToBrowserSiteFiles": 90,
+    "verification": "All packaged workspace files matched the served browser site's bytes."
+  },
+  "maintainerBrowserReview": {
+    "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+    "reviewer": "Diego",
+    "workspaceManifestSha256": "6cfbdf162e4865bc9428b45e57df6996f7d1ebb6c8f17f98b63384e57a06640b",
+    "example": "Missing mass demonstration",
+    "selectedTarget": "BTS atom:0",
+    "highlightVisible": true,
+    "missingMassExplanationVisible": true,
+    "context": "Remote browser confirmation following the guided keyboard selection instructions."
+  }
+}
