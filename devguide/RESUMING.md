@@ -1,8 +1,8 @@
 # Resuming development on Forgejo
 
 Status on **2026-12-02**. Product implementation continues in the Forgejo
-workspace and `MolI_dev@3.14`. The full Ixtlilton validation and packaging
-turn is postponed indefinitely. Start with the
+workspace and `MolI_dev@3.14`. D49 resumes exact-source qualification in
+Ixtlilton and requests an operator-confirmed window. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
 Do not contact GitHub or mirror there. Dated pause evidence remains historical.
@@ -101,14 +101,24 @@ with task-owned output locations. The build replaces `dist/`, so run it
 sequentially with any Node, Python or host check that reads that directory.
 P2.5 uses its separate `.experiment/` build output.
 
-### Deferred candidate validation
+### Exact candidate validation on Ixtlilton
 
-The maintainer postponed the full turn indefinitely on 2026-11-28. The
-[site coordination record](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153)
-withdraws the old request. When the maintainer resumes this work, submit the
-then-current source SHA and bounded workload to the site operator for a new
-confirmed turn. Use the documented resource limits and run the applicable
-candidate checks sequentially.
+D42 withdrew the prior request on 2026-11-28. Under D49, the frozen source
+`baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42` has a verified tar SHA-256 of
+`d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e`.
+The current request proposes up to three hours after the already registered
+turns. Confirm the exact window and current site headroom before execution.
+Use a single bounded service for the sequential source suite, private
+`0.0.0` Conda build, exact archive test and fresh installation.
+[Prior withdrawal](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) ·
+[Current site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+
+The December candidate's task-owned directory holds the verified source
+export, 122 verified builder archives and all 29 runtime archive entries.
+Pinned Node and npm restore the four locked Linux dependencies offline
+using the private cache. The intake receipt gives the local path and the
+output digests.
+[Candidate intake](evidence/ixtlilton_candidate_request_20261202.json)
 
 An offline install from an exact-source export verifies the pinned npm
 dependencies. The Linux archive inventory covers the recipe’s Node and Python
@@ -197,21 +207,22 @@ file inside the review session and stop the server when the session ends.
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
-Use the isolated Qt installation on Nauta to review the installed workspace.
-The connected-display pointer and paired 1BRS replacement controls have run
-in Qt. Repeat the workloads against the recorded timing proposal before
-maintainer budget review. Reuse the matching manifests and preserve each
-host's observed geometry and timing endpoint.
+The installed workspace on Nauta receives the complete file walkthrough,
+including a fresh-process reopen and normal close.
+Chromium and Qt pass the connected-display timing repeat, and D50 accepts
+I5.4 for the Nauta profile. The broader P0.6 performance matrix and supported
+Card/Deck lifecycle under P5.2 remain open.
 [Nauta installation receipt](evidence/nauta_qt_runtime_preflight_20261202.json) ·
-[Nauta timings](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
+[Nauta file walkthrough](evidence/nauta_desktop_workspace_20261202.json) ·
+[Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance)
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
 Nauta's installed Qt passes native AT-SPI inspector readback. Use a separate
 local session for Orca receiving with the supported Sabueso endpoint.
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display)
-The exact Conda candidate and CI qualification follow the
-[candidate resumption conditions](#deferred-candidate-validation).
+The exact-source CI and installed Conda checks follow the
+[Ixtlilton candidate scope](#exact-candidate-validation-on-ixtlilton).
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Qt announcements #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Researcher review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)

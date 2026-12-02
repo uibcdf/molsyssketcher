@@ -3746,8 +3746,37 @@ rounded upward to 5 ms for pointer input and 10 ms for replacement. The
 pointer proposals are 25 ms for BTS hover and click and 30 ms for both
 1BRS selections. The replacement proposals are 80 ms for rail and 70 ms
 for column. They refer to the first changed frame timestamp in DevTools.
-Maintainer acceptance and the supported Card/Deck lifecycle are pending.
 [Executed receipt and budget proposal](evidence/nauta_qt_frame_receiving_20261202.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+#### Nauta timing acceptance
+
+The fresh physical repeat receives 288 valid captures from Chromium
+158.0.8127.107 and Qt WebEngine 6.11.2. The staged manifests, exact target
+identities, one warm-up per launch and capture endpoint are bound to the
+original proposal. Each host retains its observed viewport. Every completed
+workload passes its proposed p95 ceiling after strict replay.
+
+| Workload | Chromium p95 | Qt p95 | Accepted p95 limit |
+| --- | ---: | ---: | ---: |
+| BTS hover | 19.76 ms | 10.81 ms | 25 ms |
+| BTS click | 19.81 ms | 19.52 ms | 25 ms |
+| 1BRS donor, two observations | 20.38 ms | 23.98 ms | 30 ms |
+| 1BRS donor, eight observations | 19.11 ms | 24.23 ms | 30 ms |
+| Dense 1BRS column replacement | 38.74 ms | 55.43 ms | 70 ms |
+| Dense 1BRS rail replacement | 47.76 ms | 66.07 ms | 80 ms |
+
+Two Qt pointer attempts ended when a trusted click left the expected target
+unselected. The complete ordinary reruns and 120 separately instrumented
+diagnostic clicks selected the expected targets. The cause of the intermittent
+misses remains open. A Qt rail capture reached 310.60 ms after a 36.90 ms
+DOM commit. A Chromium column capture reached 283.22 ms after a 13.50 ms
+commit. The first changed-frame timestamp accounts for the long interval.
+
+Diego adopted the p95 limits and accepted I5.4 for the reviewed 1BRS profile
+under D50. The wider P0.6 matrix and the supported Card/Deck lifecycle under
+P5.2 retain their own receiving work.
+[Exact repeat and retained failures](evidence/nauta_frame_budget_repeat_20261202.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ### General checks

@@ -64,8 +64,8 @@ Two builds with the recorded `SOURCE_DATE_EPOCH` produced the same wheel.
 The connected-display walkthrough on Nauta receives native opening, schema
 refusal with retained selection and both figures. The saved workspace matches
 the 1BRS input byte for byte. PyUnitWizard reads the preserved ionic distance
-and molecular mass records from the files. Fresh-process reopen on Nauta is
-the remaining walkthrough check.
+and molecular mass records from the files. Diego also reopened the saved
+workspace in a new process and closed the window normally.
 [Nauta desktop review](../devguide/evidence/nauta_desktop_workspace_20261202.json)
 
 This is a private Linux development wheel. The

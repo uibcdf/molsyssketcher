@@ -54,5 +54,13 @@
     "ionicSVGAndWorkspaceSameSealedRecords": true,
     "molecularAtomicMassesSealPassed": true
   },
-  "freshReopenPending": true
+  "freshReopen": {
+    "launchedNewStandaloneProcess": true,
+    "savedWorkspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "maintainerConfirmedMolecularBTSAndIonic1BRS": true,
+    "maintainerClosedWindow": true,
+    "nativeExitCode": 0,
+    "serviceRuntimeSeconds": 381.227,
+    "servicePeakMemoryMiB": 201.7
+  }
 }

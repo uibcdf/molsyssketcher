@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "decision": "D49",
+  "scope": "Exact-source preparation for the resumed private validation turn.",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "siteQueue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+  "siteRequestMarker": "manual-validation:molsyssketcher-baf92f5-20261202:requested",
+  "turnState": "requested",
+  "candidate": {
+    "sourceCommit": "baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42",
+    "sourceTarSha256": "d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e",
+    "sourceTarBytes": 21616640,
+    "scratchPath": "/fast_data/home/diego/molsyssketcher-validation/ixtlilton-baf92f5.LQTkYu",
+    "npmLockMatchesOfflineInputReceipt": true
+  },
+  "verifiedCondaInputs": {
+    "builderArchiveEntries": 122,
+    "runtimeArchiveEntries": 29,
+    "inventoryReceiptSha256": "19aff0e13dfca2063a33ac4908786bbc5d6a0efa504e190509fba21d6c642a7b"
+  },
+  "verifiedNpmInputs": {
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "linuxX64Packages": 4,
+    "restoredOfflineFromPrivateCache": true,
+    "packageLockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "receiptSha256": "3e5a48fa2fa217b7a7a4bb101898aa98773279cf1216f1ebdea573a667ad5d77"
+  },
+  "requestedLimit": {
+    "hours": 3,
+    "cpuEquivalents": 4,
+    "numericThreadsPerProcess": 1,
+    "memoryHighGiB": 10,
+    "memoryMaxGiB": 12,
+    "swapMaxGiB": 0,
+    "tasks": 128,
+    "estimatedScratchGiB": 12
+  },
+  "preparedCondaProfile": {
+    "version": "0.0.0",
+    "kind": "noarch-generic"
+  }
+}

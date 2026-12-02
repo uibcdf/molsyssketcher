@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Fresh repeat on the connected Nauta display against the existing proposed p95 limits.",
+  "previousFixedProposalSha256": "4d965bc65fa61059a9df6140b1114c3fc05931fac8c28192c86f6c162346b731",
+  "receiverCommit": "5a32a5e7f8b97b4b9f1437e26f0e64158930262c",
+  "launchOrder": "Qt pointer, Chromium pointer, Qt replacement, Chromium replacement and Qt pointer retry. followed by a separate ordinary Qt sparse retry.",
+  "chromeVersions": {
+    "reference": "158.0.8127.36",
+    "fresh": "158.0.8127.107"
+  },
+  "resourceLimits": {
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 95
+  },
+  "totalValidMeasuredCaptures": 288,
+  "validWithinProposedLimitWorkloadCells": 12,
+  "incompleteWorkloadCells": 0,
+  "hosts": {
+    "chromium": {
+      "pointer": {
+        "bts-click": {
+          "p95LimitMs": 25,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 16.2639,
+            "p95": 19.8118,
+            "min": 12.5339,
+            "max": 20.9761
+          },
+          "commitMs": {
+            "median": 0.6,
+            "p95": 0.8,
+            "min": 0.3999,
+            "max": 0.9001
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "79dee4f628fb68395495abb4e27460a6ea086d9294ec0dbf572ac9fb59c64008",
+              "timingSha256": "1040b8d6f690f1cb5f679fb6f0cb5fbe801d1b8378ca2163cdcb5127a07350f6",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": "158.0.8127.107",
+              "sampleCount": 24,
+              "peakTasks": 117,
+              "peakMemoryBytes": 345952256
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "a46d6a4955f20f06a309f20863796aba89086cdbd47fbfb3fcd597ba72cec614"
+        },
+        "dense-1brs-donor-click": {
+          "p95LimitMs": 30,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 12.115,
+            "p95": 19.1091,
+            "min": 4.821,
+            "max": 20.123
+          },
+          "commitMs": {
+            "median": 0.7,
+            "p95": 0.9001,
+            "min": 0.3999,
+            "max": 1
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "29424f385ac9fb9b0c90be1364c66cb691f541e363124ee65666b8a6b6563dea",
+              "timingSha256": "3ab392fb89144c40f2515a39ef35710dda344617fec809ccfb98ef9d87691ac6",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": "158.0.8127.107",
+              "sampleCount": 24,
+              "peakTasks": 115,
+              "peakMemoryBytes": 372117504
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "4b9e2e313b3b5580f6e993ed5f72f76df6b96632026a582a0f664ee2402d0e03"
+        },
+        "bts-hover": {
+          "p95LimitMs": 25,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 17.2759,
+            "p95": 19.762,
+            "min": 11.926,
+            "max": 19.946
+          },
+          "commitMs": {
+            "median": 0.7501,
+            "p95": 3.8,
+            "min": 0.3999,
+            "max": 4
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "f0f65aa6647f08b2968d4df1acc9fda7e8c47217035e939411c764e1e0070af9",
+              "timingSha256": "6c11311c26cf1eaa391d1cc753a240ca5a10bb1cad09cc630326945b0037d5ec",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": "158.0.8127.107",
+              "sampleCount": 24,
+              "peakTasks": 118,
+              "peakMemoryBytes": 308772864
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "55cbe9a54e3f6a7a21f7eb33fe4628266adf17b746e9e2dcb9e5203a794edd89"
+        },
+        "sparse-1brs-donor-click": {
+          "p95LimitMs": 30,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 10.3682,
+            "p95": 20.3782,
+            "min": 5.103,
+            "max": 29.3931
+          },
+          "commitMs": {
+            "median": 0.8,
+            "p95": 1,
+            "min": 0.5,
+            "max": 1
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "a60cdbf9ee131fa42003a090918880961468f48fa83af578903f93c67ae20685",
+              "timingSha256": "1997aabd0f9536cd15d06284a08f7bf92fa55781bdc7e70979da5275944725a6",
+              "siteManifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9",
+              "browser": "158.0.8127.107",
+              "sampleCount": 24,
+              "peakTasks": 118,
+              "peakMemoryBytes": 358084608
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "e077f8f2d4e0f9c34225494648e9e6faf60e5938097e66591ccc0338edf55aef"
+        }
+      },
+      "replacement": {
+        "rail": {
+          "p95LimitMs": 80,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 33.8687,
+            "p95": 47.7632,
+            "min": 22.9111,
+            "max": 48.6531
+          },
+          "commitMs": {
+            "median": 20.9001,
+            "p95": 28.7,
+            "min": 18.3,
+            "max": 31.8999
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "3972f1e9e3425cc47fd97c16637b3aa016db10142cdc2085ddc28ca2aa74e19e",
+              "timingSha256": "21332f3c26a95abd2d05e8092042a680222489788e8316e2e58746f354e04fef",
+              "siteManifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+              "browser": "158.0.8127.107",
+              "sampleCount": 12,
+              "peakTasks": 117,
+              "peakMemoryBytes": 324304896
+            },
+            {
+              "receiptSha256": "a5c06174ab481a96869cc6ae40b78e8451c9afc845ec6ceef48608456215d4c4",
+              "timingSha256": "8ef693d14ab72cc71365c50082eda6456e62940354fa2d6c166a916b13b4a5ec",
+              "siteManifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+              "browser": "158.0.8127.107",
+              "sampleCount": 12,
+              "peakTasks": 115,
+              "peakMemoryBytes": 341495808
+            }
+          ],
+          "capturesAbove100Ms": []
+        },
+        "column": {
+          "p95LimitMs": 70,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 28.6603,
+            "p95": 38.738,
+            "min": 16.6038,
+            "max": 283.2161
+          },
+          "commitMs": {
+            "median": 12.95,
+            "p95": 18.7,
+            "min": 10.7,
+            "max": 19.0999
+          },
+          "viewportCssPixels": {
+            "width": 1256,
+            "height": 788
+          },
+          "sessions": [
+            {
+              "receiptSha256": "832a21b9e4aaa792c52ab4176fe86808f567f94b1e7d02f99662bd2cf9048bf4",
+              "timingSha256": "33fc85616a88bd02e0f686371099b510b066068b337b94a878f031a97bc8c359",
+              "siteManifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+              "browser": "158.0.8127.107",
+              "sampleCount": 12,
+              "peakTasks": 116,
+              "peakMemoryBytes": 315105280
+            },
+            {
+              "receiptSha256": "4b3d5e1c9bf11121d499bf1dc7bae664a23f63f3c4ed55688c6a35585f051d3a",
+              "timingSha256": "aa232b72757cd5b9c3e6f3d36b7af6656c9a552c66920e054187d7bce3cc968e",
+              "siteManifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+              "browser": "158.0.8127.107",
+              "sampleCount": 12,
+              "peakTasks": 122,
+              "peakMemoryBytes": 300400640
+            }
+          ],
+          "capturesAbove100Ms": [
+            {
+              "launch": "column-1",
+              "measuredSampleIndex": 10,
+              "inputToChangedFrameMs": 283.216064453125,
+              "inputToCommitMs": 13.5,
+              "commitToAnimationCallbackMs": 2.300048828125,
+              "frameTimestampToListenerMs": 12.54541015625,
+              "listenerToDecodedMs": 12.284423828125
+            }
+          ]
+        }
+      },
+      "strictPairedReplaySha256": "b51fd99c8093bbc7fd8fce782c7c223e1e6348bf2f35b4638873db5d3f65fbf7"
+    },
+    "qt": {
+      "pointer": {
+        "bts-click": {
+          "p95LimitMs": 25,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 6.792,
+            "p95": 19.5161,
+            "min": 5.6531,
+            "max": 23.927
+          },
+          "commitMs": {
+            "median": 0.9001,
+            "p95": 1.8999,
+            "min": 0.5999,
+            "max": 3.8
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "0c59ad9bc119d3de9947dbc717777fea9f94f776bc660bb72bfb98f797d463f2",
+              "timingSha256": "9c76fec98e800c66ece74c61616b0e4bce09997508928da344364a341236d299",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 24,
+              "peakTasks": 92,
+              "peakMemoryBytes": 305238016
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "9b6aee501c2e8ec29d8d096ad028da347a00f857ef2157afaf18d59ad456bd28"
+        },
+        "dense-1brs-donor-click": {
+          "p95LimitMs": 30,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 8.4645,
+            "p95": 24.2251,
+            "min": 6.9351,
+            "max": 26.3108
+          },
+          "commitMs": {
+            "median": 0.9001,
+            "p95": 1.2002,
+            "min": 0.5999,
+            "max": 1.2998
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "10965353392b8b4e3e4d5de25751c4c71ffc05a079ce17400af489be5cb483fc",
+              "timingSha256": "0ccd440b2c81aaf1b91d62c213559f3485100ee272d46df195e4a8e391c56e92",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 24,
+              "peakTasks": 93,
+              "peakMemoryBytes": 414285824
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "0163f1798ff3eb882289d5f52719d97dcfa5352dc986e1715586894d42ceffa0"
+        },
+        "bts-hover": {
+          "p95LimitMs": 25,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 7.7765,
+            "p95": 10.8088,
+            "min": 6.198,
+            "max": 27.1709
+          },
+          "commitMs": {
+            "median": 1.15,
+            "p95": 3,
+            "min": 0.5,
+            "max": 17.8
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "b509679e21a6025f355119d8fe050638505d547c87a89ac2eb7a3f009380e59c",
+              "timingSha256": "a558eeb5311f1e0cd68411aa6053585e1fbcdac7601289b5733185aa3be71ab7",
+              "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 24,
+              "peakTasks": 94,
+              "peakMemoryBytes": 304726016
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "0e84b89712fc24f894f491089ce6811a3d9e0d827bd4d4831557f2ae3862cf38"
+        },
+        "sparse-1brs-donor-click": {
+          "p95LimitMs": 30,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 9.469,
+            "p95": 23.9841,
+            "min": 6.5938,
+            "max": 24.332
+          },
+          "commitMs": {
+            "median": 1.1,
+            "p95": 1.5,
+            "min": 0.7,
+            "max": 1.5
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "dfdbec89ea19e0a26899228f9509b735697142e844a0b92d624faa8dd2abde7f",
+              "timingSha256": "2f6c606af94b6867f9bf376e73cfda731e6029639316a8d49cab1d9f65496805",
+              "siteManifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 24,
+              "peakTasks": 91,
+              "peakMemoryBytes": 431656960
+            }
+          ],
+          "capturesAbove100Ms": [],
+          "strictReplaySha256": "8d078edd664116bbcd62d62c806680c338ff8877dde2b9901c0bbb86c46d66ea"
+        }
+      },
+      "replacement": {
+        "rail": {
+          "p95LimitMs": 80,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 47.9308,
+            "p95": 66.0691,
+            "min": 42.3528,
+            "max": 310.6008
+          },
+          "commitMs": {
+            "median": 33.95,
+            "p95": 40.7,
+            "min": 29.3999,
+            "max": 49.7
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "02d19816a8c4f0767cc41df144eac5ac091be77468d8a699d2f760270d11e7a6",
+              "timingSha256": "341cde3b557e693ecc5e3a84abacc08724662ff05739d5ce96b2aa42b07a3114",
+              "siteManifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 12,
+              "peakTasks": 91,
+              "peakMemoryBytes": 491802624
+            },
+            {
+              "receiptSha256": "a3ee48b3b0bc66198eeef44c5c129d15b7163a3ab3656c2cdefd02e9881bc838",
+              "timingSha256": "8109a61b8410a0b5ab9e2a780be64ecbdd07db4ac28158becb95142ae037d22f",
+              "siteManifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 12,
+              "peakTasks": 91,
+              "peakMemoryBytes": 491593728
+            }
+          ],
+          "capturesAbove100Ms": [
+            {
+              "launch": "rail-1",
+              "measuredSampleIndex": 6,
+              "inputToChangedFrameMs": 310.600830078125,
+              "inputToCommitMs": 36.89990234375,
+              "commitToAnimationCallbackMs": 4.10009765625,
+              "frameTimestampToListenerMs": 10.40185546875,
+              "listenerToDecodedMs": 9.405517578125
+            }
+          ]
+        },
+        "column": {
+          "p95LimitMs": 70,
+          "measuredSamples": 24,
+          "completed": true,
+          "withinLimit": true,
+          "captureMs": {
+            "median": 36.8495,
+            "p95": 55.426,
+            "min": 29.594,
+            "max": 56.0801
+          },
+          "commitMs": {
+            "median": 24.9,
+            "p95": 38.7998,
+            "min": 19.3999,
+            "max": 39.3999
+          },
+          "viewportCssPixels": {
+            "width": 1280,
+            "height": 900
+          },
+          "sessions": [
+            {
+              "receiptSha256": "7a970e7b7538760cd3021cc29bca03989c85878c1b35efc0367e6bd13803e173",
+              "timingSha256": "b98428f1c2423859b715ef5601c97efba53718f028ce8c97b2597e6d83955645",
+              "siteManifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 12,
+              "peakTasks": 91,
+              "peakMemoryBytes": 416600064
+            },
+            {
+              "receiptSha256": "39da4a3dd1aba77e15732b18191ec5d38ba39c29a612db58375d3b1ffbf57532",
+              "timingSha256": "1be185237fc2f9e4b265b542a127bb791422f7f880f85865c831c5f4a8d5ad30",
+              "siteManifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+              "browser": {
+                "protocolVersion": "1.3",
+                "product": "Sabueso/",
+                "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+                "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+                "jsVersion": "14.0.365.10"
+              },
+              "sampleCount": 12,
+              "peakTasks": 92,
+              "peakMemoryBytes": 416567296
+            }
+          ],
+          "capturesAbove100Ms": []
+        }
+      },
+      "strictPairedReplaySha256": "4463f6f4c2df1cc80377782b1f95d47c647fc78c31760ff1ed82444a087cf85f"
+    }
+  },
+  "failedQtPointerAttempts": {
+    "firstBtsClickAttempt": {
+      "receiptSha256": "c4f1de93dcbca1f47610986cb7cd1aeb4943ff366c912a85d0db4d4af9bb6786",
+      "errors": [
+        "Error: Error: Expected pointer atom:0 at 434.9520839547403,240.81313891593717; selected none at 434,240\n    at svg.addEventListener.once ([owned-origin]/app.mjs:236:15)",
+        "Error: Page condition timed out"
+      ],
+      "checksPassed": 4,
+      "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48"
+    },
+    "sparseDonorRetry": {
+      "receiptSha256": "f4bb4dd28d5fd4981023dfbf73f2f596eacc4ed89c3dad662c4acb0b7338758c",
+      "errors": [
+        "Error: Error: Expected pointer [\"latency-interaction\",21,\"molsyssketcher-real-interface-control\",\"1BRS-prepared/between-proteins/baker-hubbard\",\"90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43\",0,\"observation\",0]:participant:0 at 159.47147524293834,309.7214315744048; selected none at 159,309\n    at svg.addEventListener.once ([owned-origin]/app.mjs:236:15)",
+        "Error: Page condition timed out"
+      ],
+      "checksPassed": 4,
+      "siteManifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9"
+    }
+  },
+  "instrumentedDiagnostic": {
+    "changes": "The receiver added a bounded DOM event trace while the staged site and Qt host stayed unchanged.",
+    "samples": 120,
+    "selectionFailureReproduced": false,
+    "cause": "unresolved",
+    "receipts": {
+      "bts-click": {
+        "receiptSha256": "c7457082f963007430d78126d69312e7bde6a75c424f36fa48529f9d5c4d44e2",
+        "traceSha256": "1b4ccd8f09a10dde0d19438528e8b2de2e401243c21025dd3edf55788e12a71b",
+        "timingSha256": "501c1521e63494481c52c78f0b2cdb8d1a97ae14d010aabe6fb6528822fa796d"
+      },
+      "sparse-1brs-donor-click": {
+        "receiptSha256": "d6cc90df90ae3c82e384e3b7b00ee0ad1bcf8c287f19398a4191a1235732ea6b",
+        "traceSha256": "4f29c9e3174a1ecf45856ba99b20c8430966e9b2a45b1011bd14d3fda8e7f962",
+        "timingSha256": "ad9d7f2c4f803d682c3631aefc53bc335bf49d9d9dadf0deda9be5f4aaa31a79"
+      }
+    }
+  },
+  "maintainerAcceptance": {
+    "maintainer": "Diego",
+    "date": "2026-12-02",
+    "decision": "D50",
+    "adoptedNautaP95Limits": true,
+    "acceptedI5.4ForReviewedInteractionProfile": true,
+    "recordedQtPointerMisses": 2,
+    "recordedReplacementCapturesAbove100Ms": 2
+  }
+}

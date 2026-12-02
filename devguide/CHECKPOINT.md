@@ -1,16 +1,23 @@
 # Current checkpoint
 
 Updated: **2026-12-02**, America/Mexico_City. Product work continues on Forgejo.
-The maintainer postponed the full Ixtlilton validation and packaging turn
-indefinitely. GitHub access and mirroring remain paused.
+D49 resumes exact-source Ixtlilton validation and private Conda qualification.
+The request awaits a confirmed site window. GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **56 of 69 steps complete
-(81.2%)**, with 6 partial and 7 todo. Continue the remaining steps toward
+The [living plan](IMPLEMENTATION_PLAN.md) records **57 of 69 steps complete
+(82.6%)**, with 6 partial and 6 todo. Continue the remaining steps toward
 69/69 as their acceptance evidence becomes available. Both primary views
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
+
+The frozen validation source is `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`.
+Its source archive and locked npm inputs verify. The site queue carries the
+sequential source checks, private Conda build and fresh installed-resource
+receiving for P5.3/P5.4.
+[Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) ·
+[Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
@@ -60,8 +67,8 @@ In the installed app on Nauta, Diego confirms that opening the ionic workspace
 shows BTS and the 1BRS contact. The unsupported schema control preserves both
 views and the selected carbon. The saved JSON matches the admitted input byte
 for byte. Both exported figures retain their complete scope, and PyUnitWizard
-verifies the sealed ionic distance and molecular mass record. The fresh-process
-reopen remains pending for the connected-display walkthrough.
+verifies the sealed ionic distance and molecular mass record. Diego reopened
+the saved workspace in a new process and closed the window with exit 0.
 [Nauta desktop review](evidence/nauta_desktop_workspace_20261202.json)
 
 Nauta's Qt 6.11.2 receives 46 inspector checks on Wayland, including the
@@ -102,9 +109,12 @@ Qt on Nauta receives 96 pointer captures and 48 dense 1BRS replacements
 with the exact four Chrome manifest identities. Qt pointer capture p95 runs
 from 7.59 to 23.71 ms. Replacement capture p95 is 50.61 ms for column and
 62.41 ms for rail. The display modes match the Chrome sessions and each host
-retains its measured viewport and color depth. A fresh repeat and maintainer
-approval are pending for the proposed numerical budgets.
+retains its measured viewport and color depth. The 288-capture repeat meets
+all 12 p95 limits. Diego accepts the Nauta budgets and the reviewed native
+1BRS performance profile for I5.4 under D50. The receipt preserves the two
+Qt selection misses and the two long replacement captures.
 [Nauta Qt frames](TESTS_AND_VALIDATION.md#nauta-qt-frame-receiving)
+[Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
@@ -537,7 +547,7 @@ dependencies offline.
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
-| Qualify a future candidate when resumed | Complete the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4 after an explicit maintainer restart and a fresh operator-confirmed turn. WebKitGTK receives both profiles from the same original Conda archive with 19 checks and receives native Save/Open and both SVGs from the separate relocated development layout. [WebKitGTK native files](INTERACTION_SNAPSHOT_PROFILE.md#webkitgtk-native-downloads-and-reopen) Firefox ESR also receives both original installed profiles with 19 checks and the relocated resource layout with ten native Save/Open checks. All four hosts save the same missing-mass JSON. [Firefox ESR native files](INTERACTION_SNAPSHOT_PROFILE.md#firefox-esr-native-downloads-and-reopen) · [Firefox ESR receiving](LINKED_VIEW_PROFILE.md#firefox-esr-receiving-of-the-private-conda-archive) · [WebKitGTK receiving](LINKED_VIEW_PROFILE.md#webkitgtk-receiving-of-the-private-conda-archive) [Deferred validation](RESUMING.md#deferred-candidate-validation) |
+| Qualify the frozen candidate | D49 has queued the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4. The site operator confirms the start and stop. Existing WebKitGTK and Firefox ESR receipts cover the original private Conda archive and the separate relocated layout. [Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) · [WebKitGTK receiving](LINKED_VIEW_PROFILE.md#webkitgtk-receiving-of-the-private-conda-archive) · [Firefox ESR receiving](LINKED_VIEW_PROFILE.md#firefox-esr-receiving-of-the-private-conda-archive) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
 queue on 2026-11-28. That turn never started. Scoped implementation and
@@ -708,7 +718,7 @@ archive passes installed resource validation and both prepared consumers.
 Whole-product and public-candidate qualification continue under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 56 done, 6 partial and 7 todo**. I3.1 receives
+The ledger has **69 microsteps: 57 done, 6 partial and 6 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete
@@ -725,7 +735,7 @@ consumer-owned BTS and bidirectional 1BRS Card/Deck profile.
 Completed items are P0.1/P0.2/P0.3/P0.4/P0.5/P0.7/P0.8, P1.1/P1.3/P1.4/P1.5/P1.6/P1.7/P1.8,
 P2.1/P2.2/P2.3/P2.4, the bounded P2.5 experiment, P3.1/P3.2/P3.3/P3.4,
 I1.1/I1.2/I1.3/I1.4/I1.5/I1.6, I2.1/I2.2/I2.4/I2.6, I3.1/I3.2/I3.3/I3.4/I3.5/I3.6,
-I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.1/I5.2/I5.3/I5.5 and P4.1/P4.2/P4.3/P4.4/P4.5.
+I4.1/I4.2/I4.3/I4.4/I4.5/I4.6, I5.1/I5.2/I5.3/I5.4/I5.5 and P4.1/P4.2/P4.3/P4.4/P4.5.
 No G-M/G-I/G-J/G-R/G-E delivery gate is complete.
 
 | Area | Implemented finite scope | Remaining acceptance |
