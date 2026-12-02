@@ -1,6 +1,8 @@
 import {
   createInteractionSvgView,
   createMolecularSvgView,
+  hitTestInteractionDiagramScene,
+  hitTestMolecularScene,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
 const inputs = await (await fetch("./inputs.json")).json();
@@ -201,6 +203,54 @@ function connectorTarget(scene, svg) {
   throw Error("Expected an isolated, visible native connector target");
 }
 
+function pointerFailureContext(event, kind, svg, armedScene, state, pick) {
+  const { scene } = state.accepted ?? {};
+  const matrix = svg.getScreenCTM();
+  let geometricHit = null;
+  let hitTestError = null;
+  if (scene && matrix) {
+    const hitTest =
+      kind === "molecular"
+        ? hitTestMolecularScene
+        : hitTestInteractionDiagramScene;
+    try {
+      const hit = hitTest(
+        scene,
+        { x: event.clientX, y: event.clientY },
+        matrix,
+      );
+      geometricHit = hit?.semanticId ?? hit?.visualId ?? hit?.kind ?? null;
+    } catch (error) {
+      hitTestError = String(error);
+    }
+  }
+  return {
+    trusted: event.isTrusted,
+    button: event.button,
+    modifiers: {
+      alt: event.altKey,
+      control: event.ctrlKey,
+      meta: event.metaKey,
+      shift: event.shiftKey,
+    },
+    focused: svg.ownerDocument.activeElement === svg,
+    svgBounds: bounds(svg),
+    screenTransform: matrix && [
+      matrix.a,
+      matrix.b,
+      matrix.c,
+      matrix.d,
+      matrix.e,
+      matrix.f,
+    ],
+    armedGeneration: armedScene.generation,
+    activeGeneration: scene?.generation ?? null,
+    selectedGeneration: pick?.sceneGeneration ?? null,
+    geometricHit,
+    hitTestError,
+  };
+}
+
 function pointerTarget(
   operation,
   { kind, view },
@@ -224,18 +274,28 @@ function pointerTarget(
   svg.addEventListener(
     hover ? "pointermove" : "click",
     (event) => {
-      const pick = hover ? view.state.hover : view.state.selection;
+      const state = view.state;
+      const pick = hover ? state.hover : state.selection;
       if (
         !event.isTrusted ||
         pick?.sceneGeneration !== scene.generation ||
         (atom
           ? pick.semanticId !== atom.semanticId
           : pick.visualId !== role.id) ||
-        (hover && view.state.selection)
-      )
-        throw Error(
-          `Expected pointer ${atom?.semanticId ?? role.id} at ${position.x},${position.y}; selected ${pick?.semanticId ?? pick?.visualId ?? pick?.kind ?? "none"} at ${event.clientX},${event.clientY}`,
+        (hover && state.selection)
+      ) {
+        const context = pointerFailureContext(
+          event,
+          kind,
+          svg,
+          scene,
+          state,
+          pick,
         );
+        throw Error(
+          `Expected pointer ${atom?.semanticId ?? role.id} at ${position.x},${position.y}; selected ${pick?.semanticId ?? pick?.visualId ?? pick?.kind ?? "none"} at ${event.clientX},${event.clientY}\nPointer context ${JSON.stringify(context)}`,
+        );
+      }
       complete(event, timingBreakdown);
     },
     { once: true },

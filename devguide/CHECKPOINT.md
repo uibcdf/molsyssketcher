@@ -124,6 +124,9 @@ reports a 31.49 ms changed-frame p95 in Chrome against the proposed
 25 ms. In Qt, the receiver stops when a click at the expected point leaves
 the selection empty. Two instrumented sessions make 96 correct Qt selections
 and leave the cause of the intermittent miss unresolved.
+The frame receiver now writes the live geometric hit, event modifiers and SVG
+state into a failed assertion. Normal clicks and deliberate Shift-clicks in
+Chrome and Qt verify the diagnostic.
 [Nauta load proposal and repeat](TESTS_AND_VALIDATION.md#independent-repeat-of-the-nauta-load-proposal)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72

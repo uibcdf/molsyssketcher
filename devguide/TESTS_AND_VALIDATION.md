@@ -1519,6 +1519,17 @@ remain proposed.
 [Independent repeat receipt](evidence/nauta_p06_budget_repeat_20261202.json) ·
 [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+After a pointer assertion fails, the frame receiver records the delivered
+modifiers, focus, drawing bounds, screen transform and scene generations.
+It also repeats the public hit test at the received coordinates and reports
+the geometric result. The additional probe runs on failure.
+
+The updated receiver completed 12 ordinary connector selections in Chrome
+and 48 in Qt on Nauta. Two deliberate Shift-click controls left selection
+empty and recorded the expected geometric hit, `atom:0` in Chrome and the
+1BRS acceptor connector in Qt. The intermittent Qt miss remains open.
+[Pointer failure diagnostics](evidence/nauta_pointer_failure_context_20261202.json)
+
 The finite feature matrix receives the admitted molecular inputs and visible
 refusals under D47. The owner-native 1IEP, 4G0C and 1BRS controls cover the
 ligand and interface diagram modes, including evaluation without observations.

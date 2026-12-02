@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Failure-only pointer diagnostics in the development frame receiver.",
+  "baseRevision": "2e92fe87c1b1a599966503a68a869a27ea9696e0",
+  "run": "pointer-context.BhYUYv",
+  "display": {
+    "workstation": "Nauta",
+    "sessionType": "wayland",
+    "profile": "existing-desktop",
+    "screenCssPixels": [
+      1920,
+      1080
+    ],
+    "devicePixelRatio": 1,
+    "mutterDisplayStateSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89"
+  },
+  "ordinaryDriverSha256": "9dbb9e6deae1b5c72420aafe44fbe708d23fdc88de655297b5fad1aa16a41b8c",
+  "shiftControlDriverSha256": "28dbbcf7cb93c67da47d05533dd25e717cd7c9ff598dd46f9d7ca39b88c7ccbb",
+  "installedSiteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+  "testedSiteManifestSha256": "a19a7a4d20ba5c7f30498b8229245bb5be7f5386a76da07242b837780775d73e",
+  "onlyChangedStagedFile": "app.mjs",
+  "changedStagedFileSha256": "4d09ef306aac4e8d2d7d2e86094af1adf8050e8ae3e568b39168ccc4238398a6",
+  "controls": {
+    "normalPointerInput": {
+      "chromium": {
+        "connectorSelections": 12,
+        "receiptSha256": "710c016ae7ba04b9455b07abc478362499aee5b8792b8a116ee17c3fe9baa7a4",
+        "timingSha256": "0977bc5ddbeda5d8f450e4a295ef06b02537cd094d8fb716dbed44611679014b",
+        "strictSummarySha256": "e160457149a713970d6ac3bad2646f0e3a4b2577cb5cd97f746823aa249a3acb"
+      },
+      "qt": {
+        "connectorSelections": 48,
+        "receiptSha256": "f152c4410904bd28cbf6ff96e0b7537a5db43607d2eadad20e49dd673de2f515",
+        "timingSha256": "3135b67f928ff683ad605e3617d5836773b9107b38b9870f11be641f1da6fcec",
+        "strictSummarySha256": "50690efd62c4bef642d46bb44866ce0f7bc6296c32276f76d2c039b624f3b2bc"
+      }
+    },
+    "trustedShiftClick": {
+      "chromium": {
+        "probe": "BTS atom:0",
+        "retainedSelection": null,
+        "receiptSha256": "483dd6ff9f970ba571cd27f8442c386599b70c7d40a65e42510e675492003c3e",
+        "errorContext": {
+          "trusted": true,
+          "button": 0,
+          "modifiers": {
+            "alt": false,
+            "control": false,
+            "meta": false,
+            "shift": true
+          },
+          "focused": true,
+          "svgBounds": {
+            "x": 12,
+            "y": 85,
+            "width": 440,
+            "height": 300
+          },
+          "screenTransform": [
+            0.9478546861938,
+            0,
+            0,
+            0.9478546861938,
+            253.7957258603384,
+            236.38832884494673
+          ],
+          "armedGeneration": 1,
+          "activeGeneration": 1,
+          "selectedGeneration": null,
+          "geometricHit": "atom:0",
+          "hitTestError": null
+        }
+      },
+      "qt": {
+        "probe": "1BRS occurrence 0 acceptor connector",
+        "retainedSelection": null,
+        "receiptSha256": "37c227a69e50b9524d3581ff4a8a384cc53d531ed1808ffbd7af92f60daeff8d",
+        "errorContext": {
+          "trusted": true,
+          "button": 0,
+          "modifiers": {
+            "alt": false,
+            "control": false,
+            "meta": false,
+            "shift": true
+          },
+          "focused": true,
+          "svgBounds": {
+            "x": 12,
+            "y": 87,
+            "width": 440,
+            "height": 300
+          },
+          "screenTransform": [
+            0.22658610271903323,
+            0,
+            0,
+            0.22658610271903323,
+            233.5553039366385,
+            247.8761329305136
+          ],
+          "armedGeneration": 1,
+          "activeGeneration": 1,
+          "selectedGeneration": null,
+          "geometricHit": "[\"latency-interaction\",1,\"molsyssketcher-real-interface-control\",\"1BRS-prepared/between-proteins/baker-hubbard\",\"90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43\",0,\"observation\",0]:participant:2",
+          "hitTestError": null
+        }
+      }
+    }
+  },
+  "intermittentQtSelectionMiss": "The ordinary diagnostic run completed without reproducing the earlier miss."
+}
