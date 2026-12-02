@@ -116,10 +116,11 @@ companion are received.
 Nauta's isolated Qt 6.11.2 installation receives 96 pointer and 48 dense
 1BRS replacement captures on the connected display. The proposed P0.6,
 I5.4 and P5.2 timing ceilings are recorded for a fresh repeat and review.
-The same runtime has the AT-SPI bridge and an available isolated registry
-for the P5.1 inspector control.
+The same runtime passes 46 inspector checks including native AT-SPI readback.
+Supported Sabueso announcements and independent researcher review remain open
+for P5.1.
 [Timing receipt](evidence/nauta_qt_frame_receiving_20261202.json) ·
-[Installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
+[Native inspector receipt](evidence/nauta_qt_inspectors_20261202.json)
 
 ## Tracks and dependencies
 

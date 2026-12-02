@@ -207,8 +207,9 @@ host's observed geometry and timing endpoint.
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
-Nauta's installed Qt includes the native AT-SPI bridge and has the inspector
-site staged for local readback. Run accessibility and timing controls separately.
+Nauta's installed Qt passes native AT-SPI inspector readback. Use a separate
+local session for Orca receiving with the supported Sabueso endpoint.
+[Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display)
 The exact Conda candidate and CI qualification follow the
 [candidate resumption conditions](#deferred-candidate-validation).
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·

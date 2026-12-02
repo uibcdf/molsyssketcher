@@ -312,6 +312,24 @@ path and independent researcher review.
 [Executed receipt](evidence/orca_selection_and_ubuntu_qt_20261129.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+#### Qt inspector readback on Nauta's connected display
+
+Qt WebEngine 6.11.2 and the exact Sabueso host at `7be8e899` pass 46 inspector
+checks on Nauta's Wayland desktop. The native AT-SPI tree exposes both
+inspector panels, their target pickers and the precise labels for a selected
+1BRS atom, an analytical interaction observation and a water-path role.
+Trusted input also receives clearing, document replacement and disposal.
+
+The first launch under the default isolated session bus activated desktop
+portal and GVfs helpers. Qt exited when its thread creation hit the bounded
+unit. The retry used a private socket and a session bus whose available
+service activation was limited to `org.a11y.Bus`. It peaked at 106 tasks
+with zero task limit events under the same 128-task ceiling. The native
+inspector receipt identifies the unchanged site and host bytes. The spoken
+statuses and the production Sabueso announcement connection remain open.
+[Nauta inspector receipt](evidence/nauta_qt_inspectors_20261202.json) ·
+[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
+
 #### Host announcement callback
 
 Both Chromium and Qt receive the public inspector option for host

@@ -56,10 +56,12 @@ verify, and the WebEngine executable and Wayland plugin resolve their native
 libraries. The four staged performance manifests match the connected-display
 Chrome controls. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
-The installed Qt GUI library includes the Linux AT-SPI bridge. The inspector
-receiver queries an isolated registry successfully and the exact inspector
-site is staged. Native inspector readback and Orca speech need the graphical
-session. [Accessibility preflight](evidence/nauta_qt_runtime_preflight_20261202.json) ·
+Nauta's Qt 6.11.2 receives 46 inspector checks on Wayland, including the
+native AT-SPI roles and exact text for an atom, an interaction observation
+and a participant. Restricting the private session bus to AT-SPI activation
+keeps the retry below its process limit. Supported Sabueso announcements,
+Orca receiving and independent researcher review remain under P5.1.
+[Native accessibility receiving](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 Each figure in the workspace opens with its **Explore drawing** lock closed,
