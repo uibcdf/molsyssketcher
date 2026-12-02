@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "scope": "Installed standalone Qt workspace and Orca on Nauta's connected Wayland desktop.",
+  "sourceBase": "0ed374b53077beee374c5943e6b1eff8a9f46160",
+  "wheelSha256": "6055b26ebc31b2bc28f594c348089d2825e602135dd27c6437228857d89741df",
+  "windowModuleSha256": "64bad110aa34a633d03a313bb3da882cbce370a54689c24c735a9ed291c6cb3b",
+  "desktopSiteManifestSha256": "6836edb07161a565c2d44767657aa2cefcaea67e4c351be57f1a5588b31b31a7",
+  "workspaceAppSha256": "c108936d81da041bc60b733af0430b4a8f999f0d8b484159b056f23b320a8247",
+  "ionicWorkspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+  "preservedSiteMembers": 89,
+  "runtime": {
+    "workstation": "Nauta",
+    "session": "physical Wayland",
+    "pySideAndQtWebEngine": "6.11.2",
+    "orca": "50.3",
+    "atspi": "2.60.4",
+    "speechDispatcher": "0.12.1",
+    "audio": "Private Speech Dispatcher socket, eSpeak NG, ALSA file sink",
+    "allowedSessionBusActivation": [
+      "org.a11y.Bus"
+    ],
+    "environment": "Task-owned XDG directories and memory settings backend before the private bus starts.",
+    "cpuAffinity": [
+      2,
+      3
+    ],
+    "cpuQuotaPercent": 150,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128
+  },
+  "selectors": {
+    "workspaceActionsSha256": "d9bce315cc363f326ac4cb3ba0365f1f83ab59c140df0846baa1dfa7199d2b7d",
+    "privateLauncherSha256": "6cd5562519d037c5448e70dcdc88a711ec14b39066a029bd9fb65e9d9e3454df",
+    "nativeObserverSha256": "5e08def779cbb4e679081196feb25e383d81bae5a0cf08ee0ee6a315e955d11e"
+  },
+  "originalWheel": {
+    "run": "orca-workspace-baseline-recheck.FHdhXV",
+    "receiptSha256": "f4663044e7458e10c83a8465f04591ee7c625b0f8c2aac1a0b4ecd0598f9b38c",
+    "nativeTraceSha256": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+    "speechTraceSha256": "ea3c9d3e9a1a2cd8a21c977cb5f88a637ece06927334a0e9b9c9b0b136f2f054",
+    "audioPcmSha256": "62658ce4f5fcb4bffea6ba7453d8de1f6c5544ec121df73184045b35f0b25a47",
+    "audioPcmBytes": 2915994,
+    "peakTasks": 123,
+    "taskLimitEvents": 0,
+    "peakMemoryBytes": 396521472,
+    "siteManifestSha256": "fcc2cd58f637cd776cacb0cb3ae9bce5da599d6db186a96ca027142d8d312ca0",
+    "domActions": 7,
+    "standaloneSelectionAndClearUtterances": 0,
+    "nativeSelectionAndClearAnnouncements": 0
+  },
+  "isolatedActivationPilot": {
+    "run": "orca-workspace-activation.0RFz9w",
+    "failure": "The memory settings backend was scoped to the launcher after the private bus had started. Bus activation used dconf and ScreenReaderEnabled stayed false.",
+    "receiptSha256": "292c3648b4b87f3b8640daf20513780a175b370d13cb05298180646f22875e7e"
+  },
+  "nativeDesktop": {
+    "run": "orca-workspace-activation.xd4I5P",
+    "receiptSha256": "e200acd92911b4aeafb45ce90b5dc1a37f0392ee8657bfc3c92b3f0f00b14db6",
+    "nativeTraceSha256": "7ff09f5a001e5984782bc69c875579359df99d99d81cc6891d411d3475b6d256",
+    "speechTraceSha256": "d469e4a26c5cc1c487ec899cdfcf83b3fbe9c8ed16753b9b3a7c21090ee74e89",
+    "audioPcmSha256": "9977be4140d3ec0ccd199ac05693e4d19b5db1a1a5e95ea7d565ea72536c7f5b",
+    "audioPcmBytes": 7300314,
+    "peakTasks": 122,
+    "taskLimitEvents": 0,
+    "peakMemoryBytes": 403435520,
+    "screenReaderEnabledBefore": false,
+    "screenReaderEnabledAfter": true,
+    "qtAlwaysOnOverride": false,
+    "webChannelTransportHiddenFromPage": true,
+    "actions": [
+      {
+        "action": "BTS atom",
+        "target": "Atom atom:0, C",
+        "domStatus": "Selected atom atom:0, C, 1 attached hydrogens, Reference atomic mass 12.01100 dalton",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 2146538
+      },
+      {
+        "action": "Clear BTS",
+        "target": null,
+        "domStatus": "No selection.",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 406992
+      },
+      {
+        "action": "1BRS participant",
+        "target": "positive, occurrence 0, participant 0",
+        "domStatus": "Selected positive, occurrence 0, Barnase · ARG A:83 NE (carrier atom 7 → deposited atom 621, ID 622), Barnase · ARG A:83 CZ (carrier atom 8 → deposited atom 622, ID 623), Barnase · ARG A:83 NH1 (carrier atom 9 → deposited atom 623, ID 624), Barnase · ARG A:83 NH2 (carrier atom 10 → deposited atom 624, ID 625)",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 1548438
+      },
+      {
+        "action": "Clear 1BRS",
+        "target": null,
+        "domStatus": "No selection.",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 49880
+      },
+      {
+        "action": "1BRS before replacement",
+        "target": "positive, occurrence 0, participant 0",
+        "domStatus": "Selected positive, occurrence 0, Barnase · ARG A:83 NE (carrier atom 7 → deposited atom 621, ID 622), Barnase · ARG A:83 CZ (carrier atom 8 → deposited atom 622, ID 623), Barnase · ARG A:83 NH1 (carrier atom 9 → deposited atom 623, ID 624), Barnase · ARG A:83 NH2 (carrier atom 10 → deposited atom 624, ID 625)",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 1548442
+      },
+      {
+        "action": "Replace with ligand diagram",
+        "target": null,
+        "domStatus": "No selection.",
+        "nativePoliteAnnouncements": 0,
+        "exactOrcaUtterances": 0,
+        "pcmBytesInActionWindow": 0
+      },
+      {
+        "action": "Select in replacement",
+        "target": "ring a, occurrence 0, participant 0",
+        "domStatus": "Selected ring a, occurrence 0, Benzene A atom:0, Benzene A atom:1, Benzene A atom:2, Benzene A atom:3, Benzene A atom:4, Benzene A atom:5",
+        "nativePoliteAnnouncements": 1,
+        "exactOrcaUtterances": 1,
+        "pcmBytesInActionWindow": 529654
+      }
+    ]
+  },
+  "httpChromium": {
+    "run": "orca-browser-fallback.gho6fc",
+    "browser": "158.0.8127.107",
+    "siteManifestSha256": "979f24b940e855879c031f73ae1ffd2aae07d6f3633cde1e53fa2810751f58a7",
+    "onlyExtraSiteFileSha256": "a7795063be6263e7f7504861c525e33fb7f06a2a65df906b75ca18aa5790fd81",
+    "receiptSha256": "edb52aed438a1ff5dfe7de5aa14a1ade66d29b534b8db91216fcea0cdd7093f2",
+    "checks": {
+      "molecular_selection_in_browser": true,
+      "molecular_clear_in_browser": true,
+      "interaction_selection_in_browser": true,
+      "interaction_clear_in_browser": true,
+      "browser_uses_its_own_inspector_announcements": true
+    }
+  }
+}

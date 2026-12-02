@@ -12,6 +12,8 @@ an external browser, Node.js and a running scientific provider.
   to use its wheel zoom and right-button drag.
 - Use **Save workspace** to choose a JSON file. Use **Export molecular SVG**
   or **Export interaction SVG** to save either two-dimensional figure.
+- With desktop accessibility active, both inspectors send selection and
+  clear messages to the system screen reader.
 - Close the MolSysSketcher window to end the session.
 
 The app preserves scientific records in prepared workspaces. This profile
@@ -67,6 +69,12 @@ the 1BRS input byte for byte. PyUnitWizard reads the preserved ionic distance
 and molecular mass records from the files. Diego also reopened the saved
 workspace in a new process and closed the window normally.
 [Nauta desktop review](../devguide/evidence/nauta_desktop_workspace_20261202.json)
+
+On Nauta, Orca receives the exact selection and clear messages after
+desktop accessibility is activated with the workspace already open.
+Replacing the workspace retires the old inspector messages. The next
+selection announces the current diagram.
+[Orca receiving](../devguide/TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
 
 This is a private Linux development wheel. The
 [implementation plan](../devguide/IMPLEMENTATION_PLAN.md#p5--joint-exploration-qualification-and-delivery-partial)

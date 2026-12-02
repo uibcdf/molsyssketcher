@@ -74,9 +74,13 @@ the saved workspace in a new process and closed the window with exit 0.
 Nauta's Qt 6.11.2 receives 46 inspector checks on Wayland, including the
 native AT-SPI roles and exact text for an atom, an interaction observation
 and a participant. Restricting the private session bus to AT-SPI activation
-keeps the retry below its process limit. Supported Sabueso announcements,
-Orca receiving and independent researcher review remain under P5.1.
+keeps the retry below its process limit. The standalone development wheel
+receives six exact Orca utterances after accessibility is activated with the
+app open. Replacing a selected 1BRS diagram leaves the retired inspector
+silent, and the new ligand selection is spoken. The supported Sabueso
+explorer and independent researcher review remain under P5.1.
 [Native accessibility receiving](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
+[Installed Orca receiving](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 Each figure in the workspace opens with its **Explore drawing** lock closed,

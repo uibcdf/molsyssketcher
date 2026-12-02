@@ -330,6 +330,45 @@ statuses and the production Sabueso announcement connection remain open.
 [Nauta inspector receipt](evidence/nauta_qt_inspectors_20261202.json) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
+#### Orca in the installed desktop workspace on Nauta
+
+The standalone Qt app connects both inspectors to
+`QAccessibleAnnouncementEvent` over a WebChannel in the application
+script world. The owned workspace dispatches the exact changed status.
+The endpoint accepts status text for the visible workspace while Qt
+accessibility is active. The browser HTTP route uses the inspector's
+browser notification.
+
+The original installed wheel updates the seven expected DOM statuses.
+Orca reads the Qt window title and delivers zero standalone selection
+utterances in the matched control. The private development wheel with the
+native endpoint delivers the following polite AT-SPI announcements and
+exact standalone Orca utterances on Nauta's connected Wayland display.
+
+| Action | AT-SPI announcements | Orca utterances |
+| --- | ---: | ---: |
+| Select and clear the BTS carbon `atom:0` | 2 | 2 |
+| Select and clear the 1BRS positive participant, then select it again | 3 | 3 |
+| Replace the workspace with the ligand diagram | 0 | 0 |
+| Select a ring in the current ligand diagram | 1 | 1 |
+
+The test activates the screen reader on a private AT-SPI bus after the
+window opens. The PySide6 and Qt WebEngine runtime is 6.11.2. Orca 50.3
+submits each expected string once and sends synthesized PCM to a
+task-owned file for each of the six announcements. The test checks the
+script world's isolation from the document and preserves the published
+scientific input and ESM bytes. Chrome 158 receives five HTTP controls
+for both inspectors and their browser notification path.
+
+For connected-display receiving, configure the temporary XDG profile and
+memory settings backend before starting the private D-Bus session.
+Limit activation to `org.a11y.Bus`. Match the exact DOM statuses to the
+native announcements and Orca's submitted speech in each action window.
+The supported Sabueso explorer and independent researcher review remain
+under P5.1.
+[Installed Orca receipt](evidence/nauta_desktop_orca_20261202.json) ·
+[Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 #### Host announcement callback
 
 Both Chromium and Qt receive the public inspector option for host
