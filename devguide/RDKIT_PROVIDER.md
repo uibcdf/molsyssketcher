@@ -404,6 +404,19 @@ contains the two native OR representative MOL files, saved diagrams,
 complete figures and the preparation refusal archive.
 [Integrity and executed receipt](evidence/scientific_review_20261130.json)
 
+#### Maintainer walkthrough of the double-bond controls
+
+On 2026-12-01 Diego used the checksum-verified Molecular gallery on Nauta.
+In `smiles-pseudoasymmetric-e` and `sdf-v3000-pseudoasymmetric-z`, he selected
+the double bond `bond:2` between `atom:1` and `atom:3` and read the lowercase
+assignments `e` and `z` in the inspector. In
+`mol-v3000-relative-alkene-e` and `mol-v3000-relative-alkene-z`, he confirmed
+the changed Br and I positions and the bond description without a CIP
+assignment. The retained native declarations and exact round trips remain
+in the Chromium and Qt evidence. The walkthrough records the inspected
+subset of the representation matrix.
+[Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46)
+
 #### Visible preparation refusals
 
 The [refusal review files](evidence/molecular_refusal_review_20261130.zip)

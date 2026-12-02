@@ -31,6 +31,10 @@ review covered the directed and evaluated-empty 1IEP cases and the
 ligand-centered 4G0C composition. P2.2 retains its representation review.
 [1IEP and 4G0C scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1iep-and-4g0c-controls)
 
+The P2.2 maintainer walkthrough has received the two lowercase assignments
+on the exact double bond and the two relative MOL drawings on Nauta.
+[Double-bond walkthrough](RDKIT_PROVIDER.md#maintainer-walkthrough-of-the-double-bond-controls)
+
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
 median open plus close compared with 1.94–2.05 s for fresh frames. Ten seconds
