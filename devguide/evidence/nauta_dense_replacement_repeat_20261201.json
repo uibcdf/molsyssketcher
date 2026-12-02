@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Two matched repeats of the native dense 1BRS replacement on Chrome and the connected Nauta display.",
+  "sourceCommit": "3bd29050d66293096a69905797dbda2ba0064509",
+  "originalComparisonSha256": "e1a09d9e19a07836c35608167c71ed8fa8246c01bb3fe465b984517ffb04d0c2",
+  "inputsWithoutLayoutSha256": "5ef1528808823d513156ba1942215bde412d46a3e77d2b976535de841ec3bb80",
+  "environment": {
+    "browser": "158.0.8127.36",
+    "node": "24.11.1",
+    "desktopContext": {
+      "platform": "linux",
+      "workstation": "nauta",
+      "sessionType": "wayland",
+      "displayEndpoints": {
+        "x11": ":0",
+        "wayland": "wayland-0"
+      },
+      "screenCssPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "colorDepth": 24,
+      "devicePixelRatio": 1,
+      "visualViewportScale": 1
+    },
+    "monitorConfiguration": {
+      "drmConnected": [
+        "DP-5",
+        "DP-6"
+      ],
+      "activeOutputs": {
+        "DP-5": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        },
+        "DP-6": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        }
+      },
+      "logicalMonitors": [
+        {
+          "x": 0,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": true,
+          "outputs": [
+            "DP-6"
+          ]
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": false,
+          "outputs": [
+            "DP-5"
+          ]
+        }
+      ]
+    },
+    "displayConfigurationSha256": "a4bd1235687a7fb5b029fd1f525f640ebc572463cef32d6cf5d9f567e9eaaac5",
+    "viewportCssPixels": {
+      "width": 1256,
+      "height": 788
+    }
+  },
+  "limits": {
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 95,
+    "observedServiceSeconds": 26.41
+  },
+  "design": {
+    "selector": "devtools/receive-frame-latency.mjs",
+    "settings": "--desktop --timing-breakdown --scenario interaction --operations replace --samples 12 --dense-profile control --fresh-layout",
+    "blocks": 2,
+    "launchOrderPerBlock": [
+      "rail-1",
+      "column-1",
+      "column-2",
+      "rail-2"
+    ],
+    "warmupsPerLaunch": 1,
+    "samplesPerLaunch": 12,
+    "totalMeasured": 96,
+    "p95": "nearest rank",
+    "diagnosticSpikeThresholdMs": 100
+  },
+  "offlineReplay": "The strict paired-layout summary for each block reproduced byte for byte.",
+  "blocks": [
+    {
+      "name": "block-1",
+      "summarySha256": "e944b0c386a86f1677ecc63b6f9a61e1bc557c2e389ff9517f258def73a6d60b",
+      "layouts": {
+        "rail": {
+          "sampleCount": 24,
+          "inputToCommitMs": {
+            "median": 21.05,
+            "p95": 38.0999,
+            "min": 18.5999,
+            "max": 38.3999
+          },
+          "inputToFrameMs": {
+            "median": 33.983,
+            "p95": 48.0881,
+            "min": 24.1682,
+            "max": 51.1628
+          },
+          "commitToCaptureMs": {
+            "median": 11.631,
+            "p95": 20.9551,
+            "min": 5.2729,
+            "max": 23.1819
+          },
+          "overSpikeCount": 0
+        },
+        "column": {
+          "sampleCount": 24,
+          "inputToCommitMs": {
+            "median": 12.05,
+            "p95": 16.3999,
+            "min": 10.5,
+            "max": 16.5999
+          },
+          "inputToFrameMs": {
+            "median": 28.9821,
+            "p95": 32.8262,
+            "min": 17.9441,
+            "max": 37.51
+          },
+          "commitToCaptureMs": {
+            "median": 16.2655,
+            "p95": 20.626,
+            "min": 3.9441,
+            "max": 20.9102
+          },
+          "overSpikeCount": 0
+        }
+      },
+      "launches": [
+        {
+          "name": "rail-1",
+          "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+          "receiptSha256": "362a7986f97539cfef882011ac00e69609120d573e6514e053b0a580ff0a1557",
+          "frameLatencySha256": "161515c00fb7be7bafa3d0787fbf8108104c573e575bfe88df3144df57dddf18",
+          "sampleInputToCommitMs": [
+            23.900146484375,
+            20.5,
+            21.60009765625,
+            21.60009765625,
+            21,
+            24.300048828125,
+            21,
+            24.2001953125,
+            21.10009765625,
+            38.099853515625,
+            38.39990234375,
+            22.10009765625
+          ],
+          "sampleInputToCaptureMs": [
+            31.0751953125,
+            40.802978515625,
+            32.399169921875,
+            30.727294921875,
+            41.955078125,
+            47.48193359375,
+            36.7451171875,
+            36.707275390625,
+            30.53515625,
+            51.162841796875,
+            48.088134765625,
+            28.683349609375
+          ]
+        },
+        {
+          "name": "column-1",
+          "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+          "receiptSha256": "e98eea98cc1b901aba240616e1325f932ce9a9d752f10968e5c2258c4d4e2127",
+          "frameLatencySha256": "282afcab27c0c79c0600916d7a6dafc484798349d18b4e7d74ed2650bd79fe35",
+          "sampleInputToCommitMs": [
+            14.099853515625,
+            12,
+            14,
+            12,
+            11.900146484375,
+            13.099853515625,
+            10.699951171875,
+            14.10009765625,
+            11,
+            12.39990234375,
+            12.89990234375,
+            16.599853515625
+          ],
+          "sampleInputToCaptureMs": [
+            31.218994140625,
+            21.114990234375,
+            17.944091796875,
+            20.740234375,
+            30.937255859375,
+            31.1669921875,
+            30.996826171875,
+            26.227294921875,
+            30.55615234375,
+            25.48583984375,
+            30.848876953125,
+            37.510009765625
+          ]
+        },
+        {
+          "name": "column-2",
+          "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+          "receiptSha256": "52f9640a809167380ab58d8d065833f52d195425f5d9f6b9d110411f8e9943e8",
+          "frameLatencySha256": "7665bd1b03ef41a942fbfb344a476b2aab7f0d66bd2f10196e180375a5d8cfca",
+          "sampleInputToCommitMs": [
+            16.39990234375,
+            15.39990234375,
+            11.89990234375,
+            11.699951171875,
+            12.699951171875,
+            10.5,
+            11,
+            11.7001953125,
+            12.10009765625,
+            11.300048828125,
+            11.199951171875,
+            12.2001953125
+          ],
+          "sampleInputToCaptureMs": [
+            30.3330078125,
+            32.794921875,
+            31.424072265625,
+            26.755126953125,
+            31.251220703125,
+            18.881103515625,
+            23.31103515625,
+            26.34130859375,
+            25.37109375,
+            27.39990234375,
+            27.631103515625,
+            32.826171875
+          ]
+        },
+        {
+          "name": "rail-2",
+          "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+          "receiptSha256": "be15bea0a8a3e67d37dfdd15375ba2966cf547ed95d5cd385d054e3eee088fb4",
+          "frameLatencySha256": "4ff62a8a220915b43a770308af5b3b00f570d0452a9d22c60107ca80e3d237c1",
+          "sampleInputToCommitMs": [
+            22.5,
+            20.199951171875,
+            18.7001953125,
+            21.199951171875,
+            21.89990234375,
+            19.400146484375,
+            20.60009765625,
+            20,
+            20.300048828125,
+            20.599853515625,
+            18.599853515625,
+            19
+          ],
+          "sampleInputToCaptureMs": [
+            39.44482421875,
+            25.472900390625,
+            24.168212890625,
+            31.096923828125,
+            27.593017578125,
+            38.855224609375,
+            31.550048828125,
+            32.31201171875,
+            40.375,
+            26.90380859375,
+            35.56689453125,
+            37.863037109375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "block-2",
+      "summarySha256": "fedd8e5fa43bba1903e9118bceea85459ea88fb5cc66b85e4343dbb1d8a633b7",
+      "layouts": {
+        "rail": {
+          "sampleCount": 24,
+          "inputToCommitMs": {
+            "median": 21.4,
+            "p95": 27.5,
+            "min": 18.8999,
+            "max": 29
+          },
+          "inputToFrameMs": {
+            "median": 34.4821,
+            "p95": 46.9241,
+            "min": 27.7839,
+            "max": 47.5022
+          },
+          "commitToCaptureMs": {
+            "median": 12.8385,
+            "p95": 19.9939,
+            "min": 5.4519,
+            "max": 20.0022
+          },
+          "overSpikeCount": 0
+        },
+        "column": {
+          "sampleCount": 24,
+          "inputToCommitMs": {
+            "median": 12.2,
+            "p95": 15.2,
+            "min": 10.8999,
+            "max": 15.7
+          },
+          "inputToFrameMs": {
+            "median": 25.1819,
+            "p95": 32.1421,
+            "min": 17.9529,
+            "max": 37.24
+          },
+          "commitToCaptureMs": {
+            "median": 13.509,
+            "p95": 19.634,
+            "min": 4.238,
+            "max": 22.04
+          },
+          "overSpikeCount": 0
+        }
+      },
+      "launches": [
+        {
+          "name": "rail-1",
+          "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+          "receiptSha256": "c584b6d17872eb1a9193875b46f0b06e97cb83a83a749abd2f1efe1f764e6a36",
+          "frameLatencySha256": "294ee9a2a6f977ed4ab5c20bae97cadc7dbd6695e9753690b6fd067c3916be82",
+          "sampleInputToCommitMs": [
+            25.699951171875,
+            22.199951171875,
+            22.199951171875,
+            21,
+            29,
+            25.099853515625,
+            21.60009765625,
+            25.39990234375,
+            21.300048828125,
+            20.099853515625,
+            21.10009765625,
+            21.5
+          ],
+          "sampleInputToCaptureMs": [
+            38.14501953125,
+            31.0400390625,
+            30.968017578125,
+            34.2958984375,
+            46.924072265625,
+            30.5517578125,
+            37.27978515625,
+            36.641845703125,
+            30.27001953125,
+            33.331787109375,
+            41.093994140625,
+            31.15576171875
+          ]
+        },
+        {
+          "name": "column-1",
+          "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+          "receiptSha256": "92fc69dc86afcedd4882a3d0389caf8dfb59438e947694b82f57fa2861394078",
+          "frameLatencySha256": "c8619c52d201964dcc6203975fe6e14b48e52273ecbd44093ca4067d6592f141",
+          "sampleInputToCommitMs": [
+            15.199951171875,
+            11.89990234375,
+            12.89990234375,
+            11,
+            12.10009765625,
+            11.800048828125,
+            12.5,
+            11.800048828125,
+            10.89990234375,
+            13,
+            14.699951171875,
+            14
+          ],
+          "sampleInputToCaptureMs": [
+            37.239990234375,
+            31.001953125,
+            26.73095703125,
+            30.1279296875,
+            30.45703125,
+            22.287109375,
+            25.7177734375,
+            24.947998046875,
+            24.876953125,
+            23.806884765625,
+            18.93798828125,
+            21.1328125
+          ]
+        },
+        {
+          "name": "column-2",
+          "manifestSha256": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+          "receiptSha256": "f7aeca8f8dec41e7e6db93cb3046aebf79265c4df4f415d6d9aa38533bbf12ff",
+          "frameLatencySha256": "d15e48f3f6fe77f81bf71ec12d6a88ce93bf2ff820de400019f02c495e30031d",
+          "sampleInputToCommitMs": [
+            13.60009765625,
+            11.699951171875,
+            12.300048828125,
+            11.599853515625,
+            11.39990234375,
+            15.699951171875,
+            13.5,
+            11.099853515625,
+            11.800048828125,
+            12.2998046875,
+            11.099853515625,
+            12.699951171875
+          ],
+          "sampleInputToCaptureMs": [
+            19.327880859375,
+            26.58984375,
+            19.518798828125,
+            25.415771484375,
+            20.5458984375,
+            32.14208984375,
+            24.871826171875,
+            30.73388671875,
+            26.962890625,
+            25.893798828125,
+            24.52392578125,
+            17.952880859375
+          ]
+        },
+        {
+          "name": "rail-2",
+          "manifestSha256": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+          "receiptSha256": "b1eee38063e696a10a0544dc4fd15f896963fe3ddaf55998f4ee0afa9e028de2",
+          "frameLatencySha256": "cd57b009b38542e366430551efb3aa194cfd75e3874494297e2098f263478793",
+          "sampleInputToCommitMs": [
+            24.10009765625,
+            21.199951171875,
+            21.300048828125,
+            18.89990234375,
+            20.900146484375,
+            19.800048828125,
+            21.800048828125,
+            21.199951171875,
+            20.60009765625,
+            20.300048828125,
+            23.300048828125,
+            27.5
+          ],
+          "sampleInputToCaptureMs": [
+            34.4560546875,
+            27.783935546875,
+            38.24609375,
+            34.508056640625,
+            31.404052734375,
+            35.865966796875,
+            30.72802734375,
+            35.7890625,
+            38.35107421875,
+            34.9130859375,
+            30.94189453125,
+            47.502197265625
+          ]
+        }
+      ]
+    }
+  ],
+  "combinedByLayout": {
+    "rail": {
+      "sampleCount": 48,
+      "inputToCommitMs": {
+        "median": 21.25,
+        "p95": 29,
+        "min": 18.5999,
+        "max": 38.3999
+      },
+      "inputToFrameMs": {
+        "median": 34.4821,
+        "p95": 47.5022,
+        "min": 24.1682,
+        "max": 51.1628
+      },
+      "commitToCaptureMs": {
+        "median": 12.3785,
+        "p95": 20.303,
+        "min": 5.2729,
+        "max": 23.1819
+      },
+      "overSpikeCount": 0
+    },
+    "column": {
+      "sampleCount": 48,
+      "inputToCommitMs": {
+        "median": 12.1001,
+        "p95": 15.7,
+        "min": 10.5,
+        "max": 16.5999
+      },
+      "inputToFrameMs": {
+        "median": 26.4656,
+        "p95": 32.8262,
+        "min": 17.9441,
+        "max": 37.51
+      },
+      "commitToCaptureMs": {
+        "median": 13.9551,
+        "p95": 20.626,
+        "min": 3.9441,
+        "max": 22.04
+      },
+      "overSpikeCount": 0
+    }
+  }
+}

@@ -3647,9 +3647,27 @@ original summary byte for byte and bound all four frame receipts to their sites.
 The slowest column sample committed in 28.00 ms. The changed capture arrived
 276.07 ms after commit. It was the only capture above 100 ms. The comparison
 receives the connected-display Chrome workload and leaves the cause of the
-long interval open. Repeat the same workload to check recurrence and receive
-the matched Qt workload before settling the connected-display budget.
+long interval open.
 [Executed receipt](evidence/nauta_dense_replacement_20261201.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+##### Repeat of the Nauta replacement
+
+Two more rail, column, column, rail blocks receive the same workload on the
+same Chrome, display configuration, viewport and staged manifests. Each of
+the eight fresh launches measures twelve replacements after one warm-up.
+The strict paired comparison for each block reproduces byte for byte.
+
+| Layout | Samples across both repeats | Click to DOM commit p95 | Click to changed capture p95 | Longest capture |
+| --- | ---: | ---: | ---: | ---: |
+| Rail | 48 | 29.00 ms | 47.50 ms | 51.16 ms |
+| Column | 48 | 15.70 ms | 32.83 ms | 37.51 ms |
+
+The column capture p95 is lower in both repeat blocks. All 96 new captures
+finish within 52 ms. The original 304.07 ms capture remains the isolated
+tail observation across the three connected-display blocks. The matched
+connected-display Qt workload and budget approval remain open.
+[Repeat receipt](evidence/nauta_dense_replacement_repeat_20261201.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 #### Nauta pointer timings

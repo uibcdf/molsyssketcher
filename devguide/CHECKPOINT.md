@@ -64,11 +64,17 @@ A single column capture took 304.07 ms, with 28.00 ms through DOM commit.
 The strict replay reproduces the comparison and binds all four receipts.
 [Nauta replacement study](TESTS_AND_VALIDATION.md#nauta-dense-1brs-replacement)
 
+Two repeats with the same manifests and display record 96 more replacements.
+The column and rail capture p95 values are 32.83 and 47.50 ms. The longest
+capture in the repeats takes 51.16 ms. The 304.07 ms observation remains
+isolated across all three Chrome blocks.
+[Matched repeats](TESTS_AND_VALIDATION.md#repeat-of-the-nauta-replacement)
+
 Chrome on the same connected Nauta display also receives all four pointer
 controls. Across 96 measured inputs, the four capture p95 values range from
 17.51 to 19.91 ms and the longest capture takes 32.24 ms. The three selection
-controls commit at p95 of 0.80–0.90 ms. Matched Qt, follow-up of the dense
-replacement tail and numerical budget acceptance remain pending.
+controls commit at p95 of 0.80–0.90 ms. Matched Qt and numerical budget
+acceptance remain pending.
 [Nauta pointer timings](TESTS_AND_VALIDATION.md#nauta-pointer-timings)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
