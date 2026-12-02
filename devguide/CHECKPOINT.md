@@ -6,8 +6,8 @@ The request awaits a confirmed site window. GitHub access and mirroring remain p
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **57 of 69 steps complete
-(82.6%)**, with 6 partial and 6 todo. Continue the remaining steps toward
+The [living plan](IMPLEMENTATION_PLAN.md) records **58 of 69 steps complete
+(84.1%)**, with 5 partial and 6 todo. Continue the remaining steps toward
 69/69 as their acceptance evidence becomes available. Both primary views
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
@@ -134,10 +134,11 @@ Chrome and Qt verify the diagnostic.
 [Nauta load proposal and repeat](TESTS_AND_VALIDATION.md#independent-repeat-of-the-nauta-load-proposal)
 
 The Qt pointer follow-up receives 192 exact selections. Four fresh
-connector launches receive 96 further selections. All four p95 values
-meet the 40 ms proposal, with 27.44 ms as the highest Chrome value and
-11.66 ms as the highest Qt value. Performance #23 tracks the earlier
-intermittent miss.
+connector launches receive 96 further selections. The highest p95 is
+27.44 ms in Chrome and 11.66 ms in Qt. Diego adopts the 40 ms limit for
+direct 1BRS connector selection on Nauta and accepts P0.6 for the documented
+finite feature and load matrix under D52. Performance #23 tracks the
+earlier intermittent Qt miss.
 [Connector limit repeat](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
@@ -742,7 +743,7 @@ archive passes installed resource validation and both prepared consumers.
 Whole-product and public-candidate qualification continue under
 [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
 
-The ledger has **69 microsteps: 57 done, 6 partial and 6 todo**. I3.1 receives
+The ledger has **69 microsteps: 58 done, 5 partial and 6 todo**. I3.1 receives
 bidirectional native selection and explicit 3D focus. I1.4, I2.4
 and I2.6 receive native query scope, observation symbols and exact interaction
 exploration. I3.4 and I3.5 advance through layer-preserving files and complete

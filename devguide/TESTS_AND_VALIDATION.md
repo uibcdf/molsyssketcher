@@ -1604,7 +1604,9 @@ warm-up and 24 exact selections on Nauta's connected Wayland display.
 | Chrome 158, second launch | 17.43 ms | 18.78 ms |
 
 Strict replay binds the 96 changed captures to their receipts and
-reproduces all four passing outcomes against 40 ms. The earlier
+reproduces all four passing outcomes against 40 ms. Diego adopts that
+limit for Nauta and accepts P0.6 for the finite feature and load matrix
+under D52. The earlier
 intermittent Qt miss stays in the performance follow-up with its incomplete
 receipt and failure diagnostics.
 [Executed receipt](evidence/nauta_connector_budget_repeat_20261202.json) ·
