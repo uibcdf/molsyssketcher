@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/58",
   "performanceIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
-  "scope": "Isolated Nauta Qt development installation and staged connected-display controls.",
+  "scope": "Isolated Nauta Qt development installation, native accessibility preflight and staged connected-display controls.",
   "artifact": {
     "file": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
     "sha256": "b73b1ffa634f25e8b4d95c77ade5caed6b3718542be8a6098542b89d92392921",
@@ -178,6 +178,23 @@
       "pointer-column": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
       "pointer-sparse": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9"
     }
+  },
+  "accessibilityPreflight": {
+    "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+    "qtGuiHasQSpiAccessibleBridge": true,
+    "qtGuiHasNotifyAccessibilityUpdate": true,
+    "qtGuiHasLinuxAccessibilityOptIn": true,
+    "privateRegistryQueryPassed": true,
+    "observedGraphicalApplicationsOnPrivateBus": 0,
+    "systemPackages": {
+      "at-spi2-core": "2.60.4-0ubuntu0.1",
+      "orca": "50.3-0ubuntu0.1",
+      "speech-dispatcher": "0.12.1-2ubuntu1"
+    },
+    "inspectorFixtureSha256": "1ab333b0c8dc50b4e0ddc9bc533d7f263da5beb073d1a9e7de81de19623a87ca",
+    "stagedManifestSha256": "c1e6595365de1aa3d954c7d84fc16a403c9b30d28fe933eed49ddeb0d5fa93da",
+    "localReceiverSha256": "106b39dc91a3b030b530e3d42065c443450de71e96fd5bb20dc45f21dd6ae3f1",
+    "nativeInspectorAndSpeechReceiving": "pending"
   },
   "manualControls": {
     "preparedIonicWorkspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",

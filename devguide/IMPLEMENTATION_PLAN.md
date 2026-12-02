@@ -116,6 +116,8 @@ companion are received.
 Nauta's isolated Qt 6.11.2 installation verifies the installed workspace and
 the exact inputs for the remaining connected-display Qt controls. This prepares
 P0.6, I5.4, P5.2 and P5.3 for the local graphical session.
+The same runtime has the AT-SPI bridge and an available isolated registry
+for the P5.1 inspector control.
 [Installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
 ## Tracks and dependencies

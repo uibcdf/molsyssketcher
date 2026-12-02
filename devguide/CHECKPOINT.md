@@ -57,6 +57,12 @@ libraries. The four staged performance manifests match the connected-display
 Chrome controls. The installed app review and Qt timings require the local
 graphical session. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
+The installed Qt GUI library includes the Linux AT-SPI bridge. The inspector
+receiver queries an isolated registry successfully and the exact inspector
+site is staged. Native inspector readback and Orca speech need the graphical
+session. [Accessibility preflight](evidence/nauta_qt_runtime_preflight_20261202.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 Each figure in the workspace opens with its **Explore drawing** lock closed,
 so the wheel scrolls the page. Chrome receives independent locks, right-button
 panning in exploration, exact picking and both accepted and refused opening.
