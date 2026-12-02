@@ -113,6 +113,10 @@ Python readback preserve the owner-declared chemical scopes and quantities.
 [1IEP and 4G0C scientific acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-1iep-and-4g0c-controls)
 P1.2 can close separately once the actual Sabueso Card job and installed
 companion are received.
+Nauta's isolated Qt 6.11.2 installation verifies the installed workspace and
+the exact inputs for the remaining connected-display Qt controls. This prepares
+P0.6, I5.4, P5.2 and P5.3 for the local graphical session.
+[Installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
 ## Tracks and dependencies
 

@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-12-01**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-02**, America/Mexico_City. Product work continues on Forgejo.
 The maintainer postponed the full Ixtlilton validation and packaging turn
 indefinitely. GitHub access and mirroring remain paused.
 
@@ -49,6 +49,13 @@ desktop review and public Conda qualification remain pending.
 [Desktop launcher](../desktop/README.md) ·
 [Installed receiving](evidence/linux_desktop_workspace_20261201.json) ·
 [Forgejo #58](https://git.uibcdf.org/MolI/molsyssketcher/issues/58)
+
+Nauta has an isolated installation of the wheel with drawing locks at
+`af8ba6a9`. PySide6 and Qt WebEngine 6.11.2 import, all 90 packaged resources
+verify, and the WebEngine executable and Wayland plugin resolve their native
+libraries. The four staged performance manifests match the connected-display
+Chrome controls. The installed app review and Qt timings require the local
+graphical session. [Nauta installation and input receipt](evidence/nauta_qt_runtime_preflight_20261202.json)
 
 Each figure in the workspace opens with its **Explore drawing** lock closed,
 so the wheel scrolls the page. Chrome receives independent locks, right-button

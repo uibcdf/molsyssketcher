@@ -1,6 +1,6 @@
 # Resuming development on Forgejo
 
-Status on **2026-11-28**. Product implementation continues in the Forgejo
+Status on **2026-12-02**. Product implementation continues in the Forgejo
 workspace and `MolI_dev@3.14`. The full Ixtlilton validation and packaging
 turn is postponed indefinitely. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
@@ -193,21 +193,31 @@ ssh -N -o ExitOnForwardFailure=yes \
 Open the access URL in the browser while the tunnel is active. Keep the access
 file inside the review session and stop the server when the session ends.
 
-## Next implementation slice
+## Next acceptance checks
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
-Choose a bounded P2.2 chemistry case or a measurable I2.3/I2.5 routing/detail
-case while the provider contracts and independent reviews are pending.
-Use the latest two eight-observation 1BRS windows for the dense control.
-[Source and host evidence](REAL_INTERFACE_PROFILE.md#two-sided-pages-of-eight-native-observations)
+Use the isolated Qt installation on Nauta to review the installed workspace
+and run the connected-display pointer and paired 1BRS replacement controls.
+The staged manifests match the corresponding Chrome runs. Record actual Qt
+display geometry and replay the timing receipts before assessing budgets.
+[Nauta installation receipt](evidence/nauta_qt_runtime_preflight_20261202.json) ·
+[Display controls](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika)
+
+Receive the supported Sabueso installation of the BTS worker for P1.2 and
+the supported Qt announcement path and independent researcher review for P5.1.
+The exact Conda candidate and CI qualification follow the
+[candidate resumption conditions](#deferred-candidate-validation).
+[BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
+[Qt announcements #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
+[Researcher review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ## Focused validation examples
 
 The finite I2.3/I2.5 dense-detail increment is received under
 [Forgejo #14](https://git.uibcdf.org/MolI/molsyssketcher/issues/14): reversible
-parent summaries, complete role inspection and bounded route refinement. Both
-steps remain partial; see the [layout profile](INTERACTION_LAYOUT_PROFILE.md).
+parent summaries, complete role inspection and bounded route refinement. The
+[layout profile](INTERACTION_LAYOUT_PROFILE.md) records the completed scope.
 
 The [Sabueso molecular development handoff](SABUESO_HANDOFF.md) under
 [Forgejo #4](https://git.uibcdf.org/MolI/molsyssketcher/issues/4) now includes the

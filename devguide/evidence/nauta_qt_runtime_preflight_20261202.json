@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/58",
+  "performanceIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Isolated Nauta Qt development installation and staged connected-display controls.",
+  "artifact": {
+    "file": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "sha256": "b73b1ffa634f25e8b4d95c77ade5caed6b3718542be8a6098542b89d92392921",
+    "sourceCommit": "af8ba6a9a3546bf35e405413fdb5d4e3257df1ae",
+    "sourceDateEpoch": 1796181508,
+    "recoveryMatchedPreviousWheelSha256": true
+  },
+  "runtimePreflight": {
+    "profile": "Nauta isolated Linux development installation",
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "qt": "6.11.2",
+    "qtWebEngine": "6.11.2",
+    "qtChromium": "140.0.7339.225",
+    "distributions": {
+      "molsyssketcher-desktop": "0.0.0",
+      "PySide6": "6.11.2",
+      "Sabueso": "0.16.0+55.g7be8e899",
+      "DepDigest": "0.15.2+7.g60179c1",
+      "SMonitor": "0.23.0+7.g0319f65"
+    },
+    "verifiedSiteEntries": 90,
+    "siteManifestSha256": "fcc2cd58f637cd776cacb0cb3ae9bce5da599d6db186a96ca027142d8d312ca0",
+    "preparedSamplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "installedSabuesoHostSha256": "c19c9ebdb5677e7ff4427db08f8e794691082eb13e868ee13e5d7c69b6151662",
+    "nativeMissingLibraries": {
+      "libexec/QtWebEngineProcess": [],
+      "plugins/platforms/libqxcb.so": [
+        "libxcb-icccm.so.4 => not found",
+        "libxcb-keysyms.so.1 => not found",
+        "libxcb-icccm.so.4 => not found",
+        "libxcb-keysyms.so.1 => not found"
+      ],
+      "plugins/platforms/libqwayland.so": []
+    },
+    "graphicalWindowOpened": false
+  },
+  "install": {
+    "bundledWheelVerification": "The transferred wheelhouse and kit passed their SHA-256 list before offline installation.",
+    "pipCheckPassed": true,
+    "launcherHelpPassed": true,
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 150,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 100,
+    "observedSeconds": 23.021,
+    "memoryPeakMiB": 882.3
+  },
+  "pythonPackageReferences": [
+    {
+      "name": "flexcache",
+      "version": "0.3",
+      "file": "flexcache-0.3-py3-none-any.whl",
+      "sha256": "d43c9fea82336af6e0115e308d9d33a185390b8346a017564611f1466dcd2e32",
+      "reference": "https://pypi.org/pypi/flexcache/0.3/json"
+    },
+    {
+      "name": "flexparser",
+      "version": "0.4",
+      "file": "flexparser-0.4-py3-none-any.whl",
+      "sha256": "3738b456192dcb3e15620f324c447721023c0293f6af9955b481e91d00179846",
+      "reference": "https://pypi.org/pypi/flexparser/0.4/json"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "file": "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe",
+      "reference": "https://pypi.org/pypi/numpy/2.5.5/json"
+    },
+    {
+      "name": "pint",
+      "version": "0.26.2",
+      "file": "pint-0.26.2-py3-none-any.whl",
+      "sha256": "c94124cdb19baa1a84bb65c8bb9a620a9636b9b9cd80f32f30ad7ff795ea2eb8",
+      "reference": "https://pypi.org/pypi/pint/0.26.2/json"
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.14.7",
+      "file": "platformdirs-4.14.7-py3-none-any.whl",
+      "sha256": "391513b74707c42335fff3ea17eaac657a7ee9ffcadd809634d34ea594d0122c",
+      "reference": "https://pypi.org/pypi/platformdirs/4.14.7/json"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "file": "pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+      "reference": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "file": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "reference": "https://pypi.org/pypi/typing_extensions/4.16.0/json"
+    },
+    {
+      "name": "pyside6",
+      "version": "6.11.2",
+      "file": "pyside6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "dc6d03990489a5085842770718392ef5de36352d8f608d9a9fe03e60af4d7b66",
+      "reference": "https://pypi.org/pypi/pyside6/6.11.2/json"
+    },
+    {
+      "name": "pyside6_addons",
+      "version": "6.11.2",
+      "file": "pyside6_addons-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "a8b00956925fbdeffc7052cf933506391289f35ac4f3f71a0a167ec195cd47b4",
+      "reference": "https://pypi.org/pypi/pyside6_addons/6.11.2/json"
+    },
+    {
+      "name": "pyside6_essentials",
+      "version": "6.11.2",
+      "file": "pyside6_essentials-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "aaf9f25f0f324874085fa5b26a610318db8a8e243cf85bb3e5400595191c7778",
+      "reference": "https://pypi.org/pypi/pyside6_essentials/6.11.2/json"
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.11.2",
+      "file": "shiboken6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "7a7a0a72a9ed26c9bf77d42246b1c736486befb8f31aa2fb29957ea4cdd1c1c2",
+      "reference": "https://pypi.org/pypi/shiboken6/6.11.2/json"
+    }
+  ],
+  "suiteDevelopmentWheels": [
+    {
+      "file": "ackredit-0.12.2+6.g7b4814d-py3-none-any.whl",
+      "sha256": "70d6c20c8ea79377441d54697747c2b4dedced90ca248f81d1d307882ec14668",
+      "sourceCommit": "7b4814d2811a1e8e084db0dcd43056cc933617d3"
+    },
+    {
+      "file": "argdigest-0.17.1+10.g39e10ff-py3-none-any.whl",
+      "sha256": "2f575a2f5eb0fe19a8d84cc66fc949f97608b441a08a1cf050ad65e1a98e3e0f",
+      "sourceCommit": "39e10ff11b7f688fb675496d4d378f4e534ac068"
+    },
+    {
+      "file": "depdigest-0.15.2+7.g60179c1-py3-none-any.whl",
+      "sha256": "7363afdac74690c35da8a8dd9cb7ab0db5296519d34f0d3a0849cf53f9bcf8a3",
+      "sourceCommit": "60179c1f94c81045902557d1ca9599d4827160b8"
+    },
+    {
+      "file": "pyunitwizard-0.29.5+5.g4b68ca4-py3-none-any.whl",
+      "sha256": "669c975db6a1e5235520e5ccbac72d7a716a082b7c5471bd299145a60b5f3bff",
+      "sourceCommit": "4b68ca4e2ed2457903f9f8f78fe73694b262f2bd"
+    },
+    {
+      "file": "sabueso-0.16.0+55.g7be8e899-py3-none-any.whl",
+      "sha256": "e3e08182264e8b31a72eeacb61ee15ffd841456ae0221778172f97923ae7a071",
+      "sourceCommit": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36"
+    },
+    {
+      "file": "smonitor-0.23.0+7.g0319f65-py3-none-any.whl",
+      "sha256": "540e315efaafec0469c7bf5fc44aa520890255cd0bc711a8fefc6a478defba61",
+      "sourceCommit": "0319f6539f03987ebec13c3f01bf59de63f2719a"
+    }
+  ],
+  "performanceControls": {
+    "replacementSourceCommit": "3bd29050d66293096a69905797dbda2ba0064509",
+    "receiverCommit": "5a32a5e7f8b97b4b9f1437e26f0e64158930262c",
+    "manifestsMatchPriorNautaChromiumControls": {
+      "replacement-rail": "213bb4ba22c8500973f3e379bd90ab80c17784cc193dd3c2eafdeb89afecf028",
+      "replacement-column": "3e420576c7b79d3e61ff067cb2cdf7c86c318b4c62c4f2ce2f6dc446216354f3",
+      "pointer-column": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+      "pointer-sparse": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9"
+    }
+  },
+  "manualControls": {
+    "preparedIonicWorkspaceSha256": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "unsupportedSchemaControlSha256": "a47cdeb4cdae434c582d06dc56993c6b52997e468d23b44fae8f7b2e641c294d"
+  }
+}
