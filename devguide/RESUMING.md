@@ -210,17 +210,26 @@ Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 The installed workspace on Nauta receives the complete file walkthrough,
 including a fresh-process reopen and normal close.
 Chromium and Qt pass the connected-display timing repeat, and D50 accepts
-I5.4 for the Nauta profile. The broader P0.6 performance matrix and supported
-Card/Deck lifecycle under P5.2 remain open.
+I5.4 for the Nauta profile. D52 accepts the finite P0.6 matrix, including
+the 40 ms direct 1BRS connector limit on Nauta.
 [Nauta installation receipt](evidence/nauta_qt_runtime_preflight_20261202.json) ·
 [Nauta file walkthrough](evidence/nauta_desktop_workspace_20261202.json) ·
-[Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance)
+[Nauta timing acceptance](TESTS_AND_VALIDATION.md#nauta-timing-acceptance) ·
+[P0.6 acceptance](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
+
+P5.2 receives the installed diagnostic Sabueso Card/Deck on Nauta in
+complete reading. The second launch passes all three proposed p95 limits.
+Receive the supported Sabueso artifact in both reading modes and adopt
+workload budgets. The prepared test on Nauta needs MolSysViewer for the
+independent dock.
+[Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel)
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
-Nauta's installed Qt passes native AT-SPI inspector readback. Use a separate
-local session for Orca receiving with the supported Sabueso endpoint.
-[Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display)
+Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
+control. The walkthrough in #22 is ready for the independent researcher.
+[Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
+[Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
 The exact-source CI and installed Conda checks follow the
 [Ixtlilton candidate scope](#exact-candidate-validation-on-ixtlilton).
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·

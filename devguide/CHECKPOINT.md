@@ -79,6 +79,8 @@ receives six exact Orca utterances after accessibility is activated with the
 app open. Replacing a selected 1BRS diagram leaves the retired inspector
 silent, and the new ligand selection is spoken. The supported Sabueso
 explorer and independent researcher review remain under P5.1.
+Accessibility #22 now provides a keyboard and speech walkthrough for an
+independent researcher using the guided workspace.
 [Native accessibility receiving](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Installed Orca receiving](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
@@ -147,6 +149,16 @@ direct 1BRS connector selection on Nauta and accepts P0.6 for the documented
 finite feature and load matrix under D52. Performance #23 tracks the
 earlier intermittent Qt miss.
 [Connector limit repeat](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
+
+The installed Sabueso diagnostic wheel at `4043ff26` passes all 28 linked
+1BRS functional controls on Nauta. Two connected-display complete-reading
+launches receive 24 measured cycles each. The repeat passes the frozen
+diagnostic p95 proposals for preview opening, Source/Back and close.
+Both recover the same Deck DOM counters after collection. Anonymous memory
+ends 37.68 and 55.40 MiB above the respective starting samples. Prepared
+reading with the independent dock requires MolSysViewer in the Nauta runtime.
+P5.2 retains supported receiving and adopted resource budgets.
+[Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s
@@ -575,7 +587,7 @@ dependencies offline.
 | Next work | What would move it forward |
 | --- | --- |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
-| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. The noneditable Sabueso wheel receives 48 BTS cycles, 48 linked 1BRS cycles and exact saved-file reopen. The linked runs grow unit anonymous memory with stable DOM counters. Agree workload budgets and receive matched captures on a connected workstation. [Installed linked lifetime](TESTS_AND_VALIDATION.md#installed-linked-1brs-carddeck-lifetime) · [Desktop receiving](TESTS_AND_VALIDATION.md#receiving-on-nauta-or-spika) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the installed diagnostic Sabueso wheel passes 28 linked 1BRS controls and both complete-reading lifetime launches. Receive the supported installed Card/Deck in complete and prepared modes and agree its timing and memory budgets. [Nauta Card/Deck lifetime](TESTS_AND_VALIDATION.md#connected-display-repeat-in-the-installed-diagnostic-wheel) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | A noneditable wheel of the owner working snapshot passes the actual BTS job, cancellation, timeout, exact occurrence retirement and an unavailable companion. P1.2 awaits the published source and its supported installed route. [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |

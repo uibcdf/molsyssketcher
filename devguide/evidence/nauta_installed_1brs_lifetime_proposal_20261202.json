@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Linked 1BRS Card/Deck, complete reading in the diagnostic Sabueso Qt wheel on Nauta's connected Wayland display.",
+  "status": "diagnostic-proposal-before-repeat",
+  "referenceLifetimeSha256": "bf4064e7fb4033ae2095368a4c731cd29016349403ab49caa1aebd7695a5d48f",
+  "referenceReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+  "displayConfigurationSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89",
+  "artifactIdentitiesSha256": "18e22d70c5f6b78571e36be82ee7fdce14cad9baf5a5a36cda3774a04c8a0723",
+  "warmupCycles": 2,
+  "measuredCycles": 24,
+  "independentDock": false,
+  "networkRecording": false,
+  "endpoint": "Wall time from preview open to ready, source and Back, and native close to preview retirement.",
+  "method": "Nearest-rank p95. Add 20 percent to the reference p95 and round upward to the declared interval.",
+  "metrics": {
+    "openToReadyMs": {
+      "referenceP95Ms": 1753.4042,
+      "roundingMs": 100,
+      "proposedP95Ms": 2200
+    },
+    "sourceBackMs": {
+      "referenceP95Ms": 373.7785,
+      "roundingMs": 50,
+      "proposedP95Ms": 450
+    },
+    "closeMs": {
+      "referenceP95Ms": 51.8208,
+      "roundingMs": 5,
+      "proposedP95Ms": 65
+    }
+  }
+}

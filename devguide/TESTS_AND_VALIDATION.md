@@ -1700,11 +1700,48 @@ unit's anonymous memory rose from 607.32 to 691.50 MiB and read 691.44 MiB
 after another 30 seconds with the linked preview closed.
 
 The pinned viewer also reproduced the known camera revision warning on each
-open. The readback keeps the required historical runtime. Workload budget
-acceptance and connected-display receiving remain pending.
+open. The readback keeps the required historical runtime.
 [Executed receipt](evidence/installed_linked_lifetime_20261130.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) ·
 [Camera replay #373](https://git.uibcdf.org/MolI/molsysviewer/issues/373)
+
+#### Connected-display repeat in the installed diagnostic wheel
+
+The noneditable Sabueso wheel at `4043ff26` receives `1brs-native-controls@1`
+in Qt WebEngine 6.11.2 on Nauta's connected Wayland display. The wheel and
+handoff hashes match the owner delivery. The task-owned HTTP dependencies
+verify against their Conda installation records. The connected functional
+run passes all 28 owner checks, including native viewer controls, exact
+workspace reopen and retirement when returning to the Deck.
+
+The lifetime runs use a task-owned copy of the owner runner on the active
+Wayland session. The first attempt starts sampling after launching the host
+and trips the dedicated service guard. Importing the lifetime selector
+before launching the host satisfies the guard. The reference and fresh
+repeat use complete reading with two warm-ups and 24 measured cycles each.
+Both disable Network recording and start without an independent model dock.
+The three p95 proposals were fixed before the repeat.
+
+| Wall-time endpoint | Reference p95 | Repeat p95 | Proposed p95 limit |
+| --- | ---: | ---: | ---: |
+| Open preview to ready | 1,753.40 ms | 1,726.38 ms | 2,200 ms |
+| Open the original source and return with Back | 373.78 ms | 294.35 ms | 450 ms |
+| Close the preview and retire its frame | 51.82 ms | 52.70 ms | 65 ms |
+
+After collection, every checkpoint in both launches returns to one
+document, 335 DOM nodes and 726 listeners. Whole-unit anonymous memory
+ends 37.68 and 55.40 MiB above the respective starting samples. It falls
+5.16 MiB in the final 12 cycles of the reference and rises 10.82 MiB in
+the repeat. Peak unit memory is 714.68 and 702.14 MiB, with zero swap and
+no task, high-memory or OOM events. These runs leave the memory budget open.
+
+The prepared-mode attempt stops before measurement when the independent
+`1tcd.pdb` dock needs the `molsysviewer` package, which is absent from the
+isolated Nauta runtime. P5.2 retains the prepared journey, supported installed
+receiving and workload budget acceptance.
+[Executed receipt](evidence/nauta_installed_1brs_lifetime_20261202.json) ·
+[Frozen proposal](evidence/nauta_installed_1brs_lifetime_proposal_20261202.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 #### Viewer teardown in the installed preview
 
@@ -3943,9 +3980,10 @@ DOM commit. A Chromium column capture reached 283.22 ms after a 13.50 ms
 commit. The first changed-frame timestamp accounts for the long interval.
 
 Diego adopted the p95 limits and accepted I5.4 for the reviewed 1BRS profile
-under D50. The wider P0.6 matrix and the supported Card/Deck lifecycle under
-P5.2 retain their own receiving work.
+under D50. D52 later accepts the finite P0.6 matrix. The supported Card/Deck
+lifecycle retains its own receiving work under P5.2.
 [Exact repeat and retained failures](evidence/nauta_frame_budget_repeat_20261202.json) ·
+[P0.6 acceptance](#direct-connector-limit-repeat-on-nauta) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ### General checks
