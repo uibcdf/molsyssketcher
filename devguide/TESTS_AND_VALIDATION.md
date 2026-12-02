@@ -3652,6 +3652,31 @@ the matched Qt workload before settling the connected-display budget.
 [Executed receipt](evidence/nauta_dense_replacement_20261201.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Nauta pointer timings
+
+Four separate Chrome launches on Nauta's connected 1920 × 1080, 60 Hz
+Wayland desktop completed the browser pointer controls. Each used a
+1256 × 788 CSS-pixel viewport and measured 24 samples after one warm-up.
+The document for BTS and the eight-observation 1BRS window match the
+prepared two-view workspace used for review. The two-observation control
+uses the retained native reference. The receiver validates the selected
+target and the changed pixels near the pointer for each capture.
+
+| Target and operation | Input to DOM commit p95 | Input to changed capture p95 | Longest capture |
+| --- | ---: | ---: | ---: |
+| BTS `atom:0` hover | 3.50 ms | 19.49 ms | 19.95 ms |
+| BTS `atom:0` click | 0.90 ms | 19.91 ms | 32.24 ms |
+| 1BRS donor of occurrence 0, two observations, click | 0.80 ms | 17.51 ms | 17.96 ms |
+| 1BRS donor of occurrence 0, eight observations, click | 0.90 ms | 17.73 ms | 18.66 ms |
+
+The strict offline replay reproduces all four summaries byte for byte.
+All 96 captures finish within 33 ms from input. The Event Timing field
+records 72 unreported clicks. The measured endpoint is the first changed
+frame captured by DevTools. The matched connected-display Qt controls
+and numerical budget acceptance remain open under P0.6, I5.4 and P5.2.
+[Executed receipt](evidence/nauta_pointer_frames_20261201.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ### General checks
 
 Documentation-only changes need applicable link/status/whitespace checks.

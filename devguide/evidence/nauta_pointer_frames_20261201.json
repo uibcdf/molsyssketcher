@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "scope": "Direct browser pointer captures on the connected Nauta workstation",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceCommit": "253fdc6f0f927b7bd3c3bbdd60d9df5d40c86340",
+  "runtimeSourceCommit": "af8ba6a9a3546bf35e405413fdb5d4e3257df1ae",
+  "preparedWorkspaceSha256": "342a8248f0ec851aabcf52148388e3e535662165b58d98fb0771a12bd99bc3f0",
+  "environment": {
+    "node": "24.11.1",
+    "browser": "158.0.8127.36",
+    "desktopContext": {
+      "platform": "linux",
+      "workstation": "nauta",
+      "sessionType": "wayland",
+      "displayEndpoints": {
+        "x11": ":0",
+        "wayland": "wayland-0"
+      },
+      "screenCssPixels": {
+        "width": 1920,
+        "height": 1080
+      },
+      "colorDepth": 24,
+      "devicePixelRatio": 1,
+      "visualViewportScale": 1
+    },
+    "monitorConfiguration": {
+      "drmConnected": [
+        "DP-5",
+        "DP-6"
+      ],
+      "activeOutputs": {
+        "DP-5": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        },
+        "DP-6": {
+          "width": 1920,
+          "height": 1080,
+          "refreshHz": 60.0
+        }
+      },
+      "logicalMonitors": [
+        {
+          "x": 0,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": true,
+          "outputs": [
+            "DP-6"
+          ]
+        },
+        {
+          "x": 1920,
+          "y": 0,
+          "scale": 1.0,
+          "transform": 0,
+          "primary": false,
+          "outputs": [
+            "DP-5"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": {
+    "cpuAffinity": "2,3",
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 2048,
+    "memoryMaxMiB": 3072,
+    "tasksMax": 128,
+    "maximumUnitSeconds": 90
+  },
+  "design": {
+    "selector": "devtools/receive-frame-latency.mjs",
+    "flags": "--desktop --timing-breakdown --samples 24",
+    "warmupsPerLaunch": 1,
+    "workstationLaunchOrder": [
+      "bts-click",
+      "dense-1brs-donor-click",
+      "bts-hover",
+      "sparse-1brs-donor-click"
+    ],
+    "totalMeasured": 96,
+    "captureEvidence": "changed-drawing-and-pointer-neighborhood@1",
+    "p95": "nearest rank"
+  },
+  "offlineReplay": "The bound summary for each launch reproduced byte for byte.",
+  "workloads": [
+    {
+      "case": "bts-click",
+      "scenario": "molecular",
+      "operation": "pointer-select",
+      "layout": null,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+      "inputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "frameLatencySha256": "6799ba6d1da5d98f1dcdc2ccdfac598b507321ce9572b5c612d82af4ed761711",
+      "summarySha256": "866e379d5ea78afd5f8eaf3e3a5e4bcc0bc480358d0c866b4cfe9f75a1d41403",
+      "receiptSha256": "a90e18c5522f11e49c5aac3477bf7ba54c60515b512f624a97c82dc55e80e460",
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 0.6001,
+        "p95": 0.9001,
+        "min": 0.3999,
+        "max": 1
+      },
+      "inputToChangedCaptureMs": {
+        "median": 16.7246,
+        "p95": 19.907,
+        "min": 13.0132,
+        "max": 32.2361
+      },
+      "commitToCaptureMs": {
+        "median": 16.0565,
+        "p95": 19.207,
+        "min": 12.4131,
+        "max": 31.436
+      },
+      "eventTiming": {
+        "statusCounts": {
+          "unreported": 24
+        }
+      },
+      "capturesAbove100Ms": 0,
+      "slowestSample": {
+        "number": 8,
+        "toCommitMs": 0.800048828125,
+        "toCaptureMs": 32.236083984375
+      },
+      "sampleInputToCommitMs": [
+        0.699951171875,
+        1,
+        0.60009765625,
+        0.900146484375,
+        0.60009765625,
+        0.7998046875,
+        0.60009765625,
+        0.800048828125,
+        0.60009765625,
+        0.5,
+        0.5,
+        0.5,
+        0.400146484375,
+        0.5,
+        0.89990234375,
+        0.60009765625,
+        0.800048828125,
+        0.699951171875,
+        0.60009765625,
+        0.699951171875,
+        0.599853515625,
+        0.5,
+        0.800048828125,
+        0.39990234375
+      ],
+      "sampleInputToCaptureMs": [
+        13.66015625,
+        15.489990234375,
+        17.853271484375,
+        17.05029296875,
+        13.01318359375,
+        17.64404296875,
+        16.073974609375,
+        32.236083984375,
+        15.199951171875,
+        15.263916015625,
+        14.728271484375,
+        15.39208984375,
+        14.822265625,
+        17.0859375,
+        15.433837890625,
+        16.713134765625,
+        16.876953125,
+        19.906982421875,
+        15.97216796875,
+        16.736083984375,
+        18.89990234375,
+        19.363037109375,
+        17.69384765625,
+        18.424072265625
+      ]
+    },
+    {
+      "case": "dense-1brs-donor-click",
+      "scenario": "interaction",
+      "operation": "pointer-select",
+      "layout": "column",
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+      "inputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "frameLatencySha256": "cba26a7c0243db31e9f13538672e934b76b8038a3e7cd669d15b17f211157198",
+      "summarySha256": "bad0973c48185526f4c11e9cac705da0acd59c8557fbcfd0b0b07c89bec9b9eb",
+      "receiptSha256": "83428e06b949a27155857d88e7e451edfe98a0c6110729243c899c2df7511f52",
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 0.6,
+        "p95": 0.8999,
+        "min": 0.3999,
+        "max": 1
+      },
+      "inputToChangedCaptureMs": {
+        "median": 13.9995,
+        "p95": 17.728,
+        "min": 7.3301,
+        "max": 18.658
+      },
+      "commitToCaptureMs": {
+        "median": 13.5494,
+        "p95": 17.0281,
+        "min": 6.6301,
+        "max": 18.158
+      },
+      "eventTiming": {
+        "statusCounts": {
+          "unreported": 24
+        }
+      },
+      "capturesAbove100Ms": 0,
+      "slowestSample": {
+        "number": 6,
+        "toCommitMs": 0.5,
+        "toCaptureMs": 18.657958984375
+      },
+      "sampleInputToCommitMs": [
+        0.60009765625,
+        0.60009765625,
+        1,
+        0.699951171875,
+        0.699951171875,
+        0.5,
+        0.60009765625,
+        0.89990234375,
+        0.89990234375,
+        0.599853515625,
+        0.60009765625,
+        0.39990234375,
+        0.5,
+        0.5,
+        0.599853515625,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.89990234375,
+        0.699951171875,
+        0.400146484375,
+        0.60009765625
+      ],
+      "sampleInputToCaptureMs": [
+        9.80908203125,
+        15.006103515625,
+        15.23583984375,
+        13.666015625,
+        17.72802734375,
+        18.657958984375,
+        11.287109375,
+        16.18310546875,
+        12.2138671875,
+        7.8759765625,
+        13.837890625,
+        13.366943359375,
+        16.09814453125,
+        14.227783203125,
+        9.68994140625,
+        17.35107421875,
+        15.046875,
+        14.278076171875,
+        14.10791015625,
+        14.338134765625,
+        10.867919921875,
+        7.330078125,
+        13.89111328125,
+        8.922119140625
+      ]
+    },
+    {
+      "case": "bts-hover",
+      "scenario": "molecular",
+      "operation": "hover",
+      "layout": null,
+      "target": {
+        "kind": "atom",
+        "semanticId": "atom:0"
+      },
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "siteManifestSha256": "a68b6a93b2440a8392234b7e7ed2cfbfc79e8492f64985e944da37e02eb57d48",
+      "inputsSha256": "714b325627eec21e5c3c74784a57fef4375cc1440a4baa7e0ad1c21d101c55ae",
+      "frameLatencySha256": "ae8be65ab34c9d0eb4d70f5edc51b93f6c3f109e103d3638cdcd0f2a6a26a25e",
+      "summarySha256": "2d44110d0471fdd9c27f6a30184079406557ba67c7da30fab667d27177a0bac1",
+      "receiptSha256": "c3cb57659b9605a9398b3167b913b7d6a0ef94ea8fe5de6e194dfdc480baa270",
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 0.7001,
+        "p95": 3.5,
+        "min": 0.3999,
+        "max": 3.8
+      },
+      "inputToChangedCaptureMs": {
+        "median": 14.574,
+        "p95": 19.4919,
+        "min": 4.6638,
+        "max": 19.9517
+      },
+      "commitToCaptureMs": {
+        "median": 14.0814,
+        "p95": 16.1516,
+        "min": 3.7639,
+        "max": 16.208
+      },
+      "eventTiming": null,
+      "capturesAbove100Ms": 0,
+      "slowestSample": {
+        "number": 18,
+        "toCommitMs": 3.800048828125,
+        "toCaptureMs": 19.95166015625
+      },
+      "sampleInputToCommitMs": [
+        0.89990234375,
+        0.7001953125,
+        3.5,
+        1.60009765625,
+        0.5,
+        0.5,
+        0.7001953125,
+        0.699951171875,
+        1.599853515625,
+        0.60009765625,
+        0.400146484375,
+        0.60009765625,
+        0.800048828125,
+        1.60009765625,
+        3,
+        0.5,
+        0.5,
+        3.800048828125,
+        0.39990234375,
+        0.39990234375,
+        0.5,
+        1.300048828125,
+        0.900146484375,
+        0.5
+      ],
+      "sampleInputToCaptureMs": [
+        4.663818359375,
+        14.22802734375,
+        19.491943359375,
+        17.555908203125,
+        14.718994140625,
+        13.683837890625,
+        13.546875,
+        12.0107421875,
+        17.6748046875,
+        13.93994140625,
+        14.7041015625,
+        15.76708984375,
+        16.1318359375,
+        17.595947265625,
+        18.859130859375,
+        13.82373046875,
+        13.98779296875,
+        19.95166015625,
+        14.315673828125,
+        12.080078125,
+        14.44384765625,
+        17.508056640625,
+        16.672119140625,
+        14.035888671875
+      ]
+    },
+    {
+      "case": "sparse-1brs-donor-click",
+      "scenario": "interaction",
+      "operation": "pointer-select",
+      "layout": null,
+      "target": {
+        "kind": "participant",
+        "role": "donor",
+        "occurrenceIndex": 0
+      },
+      "viewportCssPixels": {
+        "width": 1256,
+        "height": 788
+      },
+      "siteManifestSha256": "2b787eefeb8a886b239ed137d96ecf98ea2db3fb2a2cd4f03ac5b3d7c00d9cf9",
+      "inputsSha256": "e7c1e60733664ebbf93117df75196d43b42c2bca2a086b6c5152315ff0cb9fee",
+      "frameLatencySha256": "61826084c527334f3a0ac52baa8aabf920aa2111e1923f74bc62ba81474837df",
+      "summarySha256": "68b7a340a411c03f778430dd5af110ce218e3cf911c243292306b6c5188850ec",
+      "receiptSha256": "e9078374b13048b981151f2544bc13acdf8b848b10f972c04b75260ebf8b561a",
+      "sampleCount": 24,
+      "inputToCommitMs": {
+        "median": 0.6,
+        "p95": 0.7998,
+        "min": 0.3,
+        "max": 2.2002
+      },
+      "inputToChangedCaptureMs": {
+        "median": 15.66,
+        "p95": 17.51,
+        "min": 7.2651,
+        "max": 17.9563
+      },
+      "commitToCaptureMs": {
+        "median": 14.6791,
+        "p95": 17.01,
+        "min": 6.7651,
+        "max": 17.5562
+      },
+      "eventTiming": {
+        "statusCounts": {
+          "unreported": 24
+        }
+      },
+      "capturesAbove100Ms": 0,
+      "slowestSample": {
+        "number": 18,
+        "toCommitMs": 0.400146484375,
+        "toCaptureMs": 17.956298828125
+      },
+      "sampleInputToCommitMs": [
+        0.7998046875,
+        0.699951171875,
+        0.599853515625,
+        0.60009765625,
+        0.60009765625,
+        0.5,
+        0.5,
+        0.699951171875,
+        0.699951171875,
+        0.7001953125,
+        0.300048828125,
+        0.5,
+        2.2001953125,
+        0.699951171875,
+        0.60009765625,
+        0.599853515625,
+        0.5,
+        0.400146484375,
+        0.5,
+        0.699951171875,
+        0.599853515625,
+        0.400146484375,
+        0.699951171875,
+        0.5
+      ],
+      "sampleInputToCaptureMs": [
+        15.983154296875,
+        15.580078125,
+        16.610107421875,
+        15.739990234375,
+        15.8701171875,
+        7.26513671875,
+        11.828125,
+        17.090087890625,
+        16.919921875,
+        14.650390625,
+        13.480224609375,
+        17.510009765625,
+        16.140380859375,
+        16.5361328125,
+        16.96630859375,
+        16.595947265625,
+        7.3251953125,
+        17.956298828125,
+        13.7861328125,
+        10.316162109375,
+        15.077880859375,
+        13.940185546875,
+        10.368896484375,
+        12.33203125
+      ]
+    }
+  ]
+}
