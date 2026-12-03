@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-12-02**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-03**, America/Mexico_City. Product work continues on Forgejo.
 D49 resumes exact-source Ixtlilton validation and private Conda qualification.
 The request awaits a confirmed site window. GitHub access and mirroring remain paused.
 
@@ -18,6 +18,9 @@ builder is now installed in the candidate's scratch space. The local
 channel supplies all 29 build inputs and all 15 test inputs in dry runs.
 The site queue carries the sequential source checks, private Conda build
 and fresh installed-resource receiving for P5.3/P5.4.
+The requested December 3 morning window passed without confirmation.
+The request is renewed with the measured 15.6 GiB free on `/fast_data`
+and the original 12 GiB scratch estimate.
 [Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) ·
 [Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
 [Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
@@ -183,9 +186,20 @@ The optional BTS worker requires capabilities absent from the original
 Sabueso minimum SMonitor 0.17.0 and DepDigest 0.11.0. Dedicated Linux
 worker specs pin the received RDKit and released SDK builds. The verified
 ArgDigest, DepDigest and SMonitor archives pass both worker controls and
-the eight preliminary Conda Card checks on Nauta. P1.2 retains the full
-solve and receiving the supported owner installation.
+the eight preliminary Conda Card checks on Nauta. The exact published
+Sabueso `0.16.0` source now receives the worker in a separate Conda
+prefix with 137 solved packages. Seven native Card checks pass on repeat
+and the altered worker is refused. The supported Sabueso Conda artifact
+remains P1.2 work.
 [Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer)
+[Tagged source receiving](SABUESO_HANDOFF.md#tagged-sabueso-0160-diagnostic-installation)
+
+On the tagged build, the linked 1BRS functional repeat passes all 28
+checks. Two 24-cycle launches keep their baseline DOM counts, and the
+prepared launch retains the independent 1TCD dock. The first functional
+attempt stops on a visibility hit test in the native Viewer controls.
+P5.2 retains the qualified Sabueso Conda archive and workload budgets.
+[Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
 cycles across three preview lifetimes. Controller reuse gives 0.71–0.80 s

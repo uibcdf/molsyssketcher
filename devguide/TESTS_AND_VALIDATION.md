@@ -1788,6 +1788,36 @@ Supported release receiving and resource budget acceptance remain open.
 [Frozen prepared proposal](evidence/nauta_sabueso_conda_prepared_proposal_20261202.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Linked Qt receiving with the Sabueso 0.16.0 source tag
+
+The local diagnostic wheel built from the exact Sabueso `0.16.0` tag
+opens the linked 1BRS workspace on Nauta's connected Wayland display.
+The first functional run passes 12 checks and stops at a native **Panel mode**
+button that fails the visibility hit test. The repeat adds failure readback
+to the receiver and passes all 28 original checks. Those include the
+native controls, exact reopen, Source/Back and return to the Deck.
+
+The fresh Conda runtime receives two warm-ups and 24 measured cycles in
+each reading mode. The prepared run adds the verified independent
+MolSysViewer, MolSysMT and OpenMM runtime. It loads the exact 1TCD PDB
+and retains that dock in every linked close. Both runs disable Network
+recording and restore their original post-collection DOM counters.
+
+| Measurement | Complete | Prepared |
+| --- | ---: | ---: |
+| Open preview to ready, p95 | 1,783.72 ms | 1,728.05 ms |
+| Original source and Back, p95 | 309.84 ms | 314.44 ms |
+| Close and retire the preview, p95 | 54.31 ms | 54.75 ms |
+| Whole-unit anonymous memory change | +31.93 MiB | +22.39 MiB |
+| Whole-unit peak memory at checkpoints | 838.34 MiB | 1,147.40 MiB |
+
+The prepared source-return p95 is above 300 ms, the proposal for the
+earlier preliminary Conda profile. The receipts retain each runtime and
+profile identity. P5.2 still requires the qualified Sabueso Conda archive
+and workload budget adoption.
+[Tagged installation and Qt receipt](evidence/sabueso_0160_tag_receiving_20261203.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed

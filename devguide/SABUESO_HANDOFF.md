@@ -254,10 +254,40 @@ Explorer. In the Nauta rehearsal, the official SDK archive members replace
 the development SDKs in the isolated runtime. The worker returns the exact
 BTS response and the malformed JSON control returns `MSS-RDKIT-ARGUMENT`
 with exit 2. The preliminary installed Explorer passes all eight actual
-Card checks with those SDK bytes. The full environment solve and receiving
-against the supported Sabueso release remain under P1.2.
+Card checks with those SDK bytes. The exact source release now also receives
+the worker in a fresh Conda-resolved prefix.
 [Runtime compatibility receipt](evidence/sabueso_rdkit_worker_runtime_20261202.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
+### Tagged Sabueso 0.16.0 diagnostic installation
+
+Forgejo tag `0.16.0` resolves to `9d12db2bf03131a98eda47d03cb5ef5551863626`.
+The released source receives the current BTS worker and 1BRS handoff. The
+bounded source control runs the actual worker through the service, including
+the 15-second timeout and retirement on Deck occurrence change. It also
+opens the exact 1BRS source and verifies the link is scoped to its Deck
+occurrence.
+
+On Nauta, a fresh Conda solve installs all 137 dependencies, including the
+five optional worker specs, and four verified PySide6 wheels supply Qt WebEngine
+6.11.2. The local noneditable `sabueso-0.16.0-py3-none-any.whl` produced from
+the exact tag has SHA-256
+`9a97d8132e6cca6d75fa560dcc637a0c842f7ba6f02035d6b188b88695020e11`.
+The Sabueso wheel guard passes. All 974 installed package members match the
+wheel, and the five shipped Explorer assets match the tag. The same prefix's
+Python produces the exact BTS response and the typed malformed-input refusal.
+
+Outside the checkout, the Qt repetition passes all seven BTS Card controls
+with the admitted worker. An altered worker is refused and the accepted
+drawing, selection and source stay available. The first valid attempt
+stopped at a Deck navigation wait. The repeat adds failure diagnostics
+and retains the original Qt assertions. Sabueso classifies this wheel as
+installed diagnostic receiving. P1.2 retains the recheck with Sabueso's
+qualified original Conda archive.
+[Exact installation receipt](evidence/sabueso_0160_tag_receiving_20261203.json) ·
+[Sabueso local wheel policy](https://git.uibcdf.org/MolI/sabueso/src/tag/0.16.0/devtools/conda-build/README.md#local-diagnostic-wheels) ·
+[Source qualification #124](https://git.uibcdf.org/MolI/sabueso/issues/124) ·
+[Worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
 ## Exact input and caller context
 

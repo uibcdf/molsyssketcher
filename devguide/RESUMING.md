@@ -108,6 +108,9 @@ D42 withdrew the prior request on 2026-11-28. Under D49, the frozen source
 `d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e`.
 The current request proposes up to three hours after the already registered
 turns. Confirm the exact window and current site headroom before execution.
+The proposed December 3 morning window passed without confirmation. The
+renewed request records 15.6 GiB free on `/fast_data` and seeks a window
+with headroom for the 12 GiB task scratch estimate.
 Use a single bounded service for the sequential source suite, private
 `0.0.0` Conda build, exact archive test and fresh installation.
 [Prior withdrawal](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) ·
@@ -222,20 +225,26 @@ the 40 ms direct 1BRS connector limit on Nauta.
 P5.2 receives the preliminary Sabueso Conda build on Nauta in complete
 and prepared reading. The checked MolSysViewer, MolSysMT and OpenMM runtime
 keeps the independent dock in both prepared runs. The repeat meets the
-prepared timing proposal. Receive the supported Sabueso artifact in both
-reading modes and adopt workload budgets.
-[Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build)
+prepared timing proposal. The wheel built from the exact source tag
+subsequently passes the linked functional repeat and both lifetime modes.
+Receive the qualified Sabueso Conda archive in both reading modes and adopt
+workload budgets.
+[Nauta preliminary Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
+[Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag)
 
 Receive the supported Sabueso installation of the BTS worker for P1.2 and
 the supported Qt announcement path and independent researcher review for P5.1.
 The preliminary Conda build already passes the live two-occurrence BTS job.
 Use the optional Linux worker specs to provision the same interpreter as
-Explorer. The exact released SDK set passes the Card rehearsal.
+Explorer. The wheel built from the exact Sabueso `0.16.0` tag passes
+both BTS worker controls and the actual Card in the fresh Conda prefix.
+Receive the qualified Sabueso Conda artifact through the same route.
 Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
 control with Orca active at startup. The private review ZIP has the
 tested wheel and the walkthrough for the independent researcher.
 [Preliminary BTS receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
 [Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer) ·
+[Tagged source receiving](SABUESO_HANDOFF.md#tagged-sabueso-0160-diagnostic-installation) ·
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Private review ZIP](evidence/orca_independent_review_20261202.zip)

@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/sabueso/issues/149",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "scope": "Exact Sabueso 0.16.0 source and noneditable local wheel in a fresh Conda prefix on Nauta.",
+  "sourceRelease": {
+    "tag": "0.16.0",
+    "tagObject": "0ba8175ba2d2a662b3e28da932a307476b8b8fb9",
+    "sourceCommit": "9d12db2bf03131a98eda47d03cb5ef5551863626",
+    "tree": "e71af22cfa81a39bc5089a69ea462c56cbdee31e",
+    "ownerSourceQualificationSha256": "54b07dc3dd55d1dc1f501b382d35fc5aa19e0c9d2bd6ec8ffe9d4e6110ab8228"
+  },
+  "sourceServiceControl": {
+    "schemaVersion": 1,
+    "source": "9d12db2bf03131a98eda47d03cb5ef5551863626",
+    "tagObject": "0ba8175ba2d2a662b3e28da932a307476b8b8fb9",
+    "sourceArchiveSha256": "057feb5a6ff4c0897bb6cb80fcceeef8a74f7f0a8dbbb162d160b6f19e9030af",
+    "scope": "Exact tagged Explorer Python source in a separate work directory, actual worker process, prepared files and navigation service.",
+    "runtimeVersions": {
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1",
+      "depdigest": "0.15.2",
+      "smonitor": "0.23.0"
+    },
+    "python": "3.14.10",
+    "workerSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+    "inputs": {
+      "BTS Deck": "0a484069ab9bb420abf5a69874c15a3bfe760bfa7b37549eba72b1a7b84384d0",
+      "1BRS Deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "BTS handoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+      "1BRS binding": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+      "1BRS handoff": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+      "Worker bundle": "bad68f66352582b40319a19a72dbf1aba9afcad076de09a26057676bfcf5ba9d"
+    },
+    "checks": {
+      "bts_first_occurrence_real_worker": true,
+      "bts_cancel_reaps_worker_and_preserves_drawing": true,
+      "bts_timeout_reaps_worker_and_preserves_drawing": true,
+      "bts_changing_deck_occurrence_retires_owned_worker": true,
+      "bts_second_occurrence_reproduces_exact_drawing": true,
+      "bts_original_source_and_back": true,
+      "linked_handoff_and_exact_deck_occurrence_admitted": true,
+      "1brs_original_source_back_and_deck_return": true,
+      "1brs_link_absent_at_other_occurrences": true
+    },
+    "bts": {
+      "preparedAtoms": 17,
+      "preparedBonds": 18,
+      "normalTimeoutSeconds": 15,
+      "observedTimeoutSeconds": 15.002,
+      "sourceAssertionId": "SA_PDB CCD_BTS_b88f545bd55bbf61",
+      "childReapedAfterCancellationTimeoutAndRetirement": true
+    },
+    "linked1brs": {
+      "sourceAssertionId": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee",
+      "otherOccurrencesChecked": 2,
+      "admittedAssetCount": 34
+    },
+    "receiptSha256": "8c8bdbeba26f0af709270c10a973754b5b796bff566a36e3fc3733e0166e10d0",
+    "logSha256": "112084e22877d34b62080b372b5160594ffde7f9cacfdac24d6c9677e903f298",
+    "serviceRuntime": "18.173s",
+    "peakMemory": "86.3M",
+    "firstAttempt": "The in-shell test stopped observing the child after its wait budget. The dedicated transient unit received the exact child and source controls."
+  },
+  "freshInstall": {
+    "host": "Nauta",
+    "python": "3.14.10",
+    "sabuesoWheel": "sabueso-0.16.0-py3-none-any.whl",
+    "sabuesoWheelSha256": "9a97d8132e6cca6d75fa560dcc637a0c842f7ba6f02035d6b188b88695020e11",
+    "condaResolvedPackages": 137,
+    "condaSolveSha256": "792e9691abcc1a9c663e55261e5f9b7b0ca00ff41b576c174c039c84311aa3aa",
+    "condaSpecsSha256": "bbf1a327f6221e6c2f88b8f920ae95da500ff1d3c40f04cfc9efe60f7697a624",
+    "requestedAdditionalPackages": [
+      "python=3.14.10",
+      "pip",
+      "setuptools>=68",
+      "wheel",
+      "conda-forge::versioningit=3.*",
+      "conda-forge::aiohttp=3.14.5",
+      "uibcdf::ackredit=0.9.0",
+      "uibcdf::pyunitwizard=0.29.5"
+    ],
+    "micromamba": "2.4.0",
+    "micromambaSha256": "7534c680778ca4df6262e161578218c3cfbaa37513600e700b1513a80e7c8f16",
+    "ownerWheelCheckSha256": "863df7169c48597342e579beaa3e5ffb4d5e14cc3f8e54fa563b2bfb032ee818",
+    "verifiedWheelMembers": 974,
+    "verifiedExplorerAssets": 5,
+    "verifiedCondaRecords": {
+      "python": {
+        "version": "3.14.10",
+        "build": "heae1dce_101_cp314",
+        "fn": "python-3.14.10-heae1dce_101_cp314.conda",
+        "sha256": "23bd4c9b8ccef66bd147ed4a8dcfb8e837049d27c3e78469f1de70a196c946f4",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.14.10-heae1dce_101_cp314.conda"
+      },
+      "numpy": {
+        "version": "2.5.5",
+        "build": "py314hd3a7d6b_1",
+        "fn": "numpy-2.5.5-py314hd3a7d6b_1.conda",
+        "sha256": "aeedf461b8ca064170c9577d458e755e27ec72ae344cb5e7b3d96d862dac3f77",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-2.5.5-py314hd3a7d6b_1.conda"
+      },
+      "depdigest": {
+        "version": "0.15.2",
+        "build": "py_0",
+        "fn": "depdigest-0.15.2-py_0.tar.bz2",
+        "sha256": "1da96487be3c1eb870701ee53b97a6341e30a6700a75c6eef5468e9f14dc579c",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/depdigest-0.15.2-py_0.tar.bz2"
+      },
+      "argdigest": {
+        "version": "0.17.1",
+        "build": "py_0",
+        "fn": "argdigest-0.17.1-py_0.tar.bz2",
+        "sha256": "5af09e12b0c3d344337f2a2d90ac8b5fcea5be8a8467694c41e3daac018c3899",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/argdigest-0.17.1-py_0.tar.bz2"
+      },
+      "wheel": {
+        "version": "0.48.0",
+        "build": "pyhd8ed1ab_0",
+        "fn": "wheel-0.48.0-pyhd8ed1ab_0.conda",
+        "sha256": "ba64b29b6d418024cb565081a1799262cb2780d2534ff4c14f76aa858c4286cd",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda"
+      },
+      "ackredit": {
+        "version": "0.9.0",
+        "build": "py_0",
+        "fn": "ackredit-0.9.0-py_0.tar.bz2",
+        "sha256": "37661090f6ad19a74b8155d8a4d4b4a068c9099f4ceba0743b3abfe887e97fe1",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/ackredit-0.9.0-py_0.tar.bz2"
+      },
+      "aiohttp": {
+        "version": "3.14.5",
+        "build": "py314h93e9acf_1",
+        "fn": "aiohttp-3.14.5-py314h93e9acf_1.conda",
+        "sha256": "66e002b37141d49d267fb4374aea43f7188aad19874acda6debb2bcb0570dbd9",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/aiohttp-3.14.5-py314h93e9acf_1.conda"
+      },
+      "rdkit": {
+        "version": "2026.09.2",
+        "build": "py314hd4f27b0_0",
+        "fn": "rdkit-2026.09.2-py314hd4f27b0_0.conda",
+        "sha256": "85c7e0703ab53e9deb7bb896e8915035712697a4fa6d2108bbd7a39578d8f0c3",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/rdkit-2026.09.2-py314hd4f27b0_0.conda"
+      },
+      "pip": {
+        "version": "26.3",
+        "build": "pyh145f28c_0",
+        "fn": "pip-26.3-pyh145f28c_0.conda",
+        "sha256": "96a4419bf80e9db7d4062c176b38a6b53c934af6c5df9c00208a4d5309271f02",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/pip-26.3-pyh145f28c_0.conda"
+      },
+      "pyunitwizard": {
+        "version": "0.29.5",
+        "build": "py_0",
+        "fn": "pyunitwizard-0.29.5-py_0.tar.bz2",
+        "sha256": "4f348207721f7f57400d697506c9149e9a6733e4ff010ce82b915731b00ecac7",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/pyunitwizard-0.29.5-py_0.tar.bz2"
+      },
+      "versioningit": {
+        "version": "3.3.0",
+        "build": "pyhd8ed1ab_0",
+        "fn": "versioningit-3.3.0-pyhd8ed1ab_0.conda",
+        "sha256": "4b9a3f6738ab6e241b12b2fe9258f7e051678b911ca0f0ab042becc29096ff51",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/versioningit-3.3.0-pyhd8ed1ab_0.conda"
+      },
+      "smonitor": {
+        "version": "0.23.0",
+        "build": "py_0",
+        "fn": "smonitor-0.23.0-py_0.tar.bz2",
+        "sha256": "32f6bff5056a2af967caf676840b4b65ba0e9d370879637cfd60579681755e35",
+        "url": "https://conda.anaconda.org/uibcdf/noarch/smonitor-0.23.0-py_0.tar.bz2"
+      },
+      "setuptools": {
+        "version": "84.2.1",
+        "build": "pyhe730653_0",
+        "fn": "setuptools-84.2.1-pyhe730653_0.conda",
+        "sha256": "17add609d1a31c874e39a03935072be59bcafb06d42383eceabea746d12e6025",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda"
+      }
+    },
+    "pipCheckPassed": true,
+    "freshInstallUnit": {
+      "logSha256": "8a04d44e03555902a73425a1438c83859807bfd18259d422fbad74b3811e1088",
+      "serviceRuntime": "2min 1.122s",
+      "peakMemory": "2.9G"
+    },
+    "qtAndWorkerProbeUnit": {
+      "logSha256": "6dda31572d9d62c09bf0df293bf1c8af6b256f18f7ed7210c3f29d8609fdd63b",
+      "serviceRuntime": "14.311s",
+      "peakMemory": "721.8M"
+    },
+    "workerSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+    "validWorkerResponseSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+    "malformedWorkerExitCode": 2,
+    "malformedWorkerError": "MSS-RDKIT-ARGUMENT",
+    "qtWebEngine": "6.11.2",
+    "qtWheelSha256": {
+      "pyside6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl": "dc6d03990489a5085842770718392ef5de36352d8f608d9a9fe03e60af4d7b66",
+      "pyside6_addons-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl": "a8b00956925fbdeffc7052cf933506391289f35ac4f3f71a0a167ec195cd47b4",
+      "pyside6_essentials-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl": "aaf9f25f0f324874085fa5b26a610318db8a8e243cf85bb3e5400595191c7778",
+      "shiboken6-6.11.2-cp310-abi3-manylinux_2_34_x86_64.whl": "7a7a0a72a9ed26c9bf77d42246b1c736486befb8f31aa2fb29957ea4cdd1c1c2"
+    }
+  },
+  "qtConnectedDisplay": {
+    "displayConfigurationSha256": "3e4f5b796ef400262bc37859e1cd9e8762d478a7347192cf1b2ad83f40398a89",
+    "diagnosticReceiverHashes": {
+      "deck_explorer_diagnostic.mjs": "a9a0335c3a17e95deac155c5c1cb2bf78ef74eea99720c28bf9b9794b62764e7",
+      "receive_linked_sketcher_diagnostic.mjs": "45aa72564d2558706a70ba63f530d47f02ff7f8821ea5e7efe4ef43409ce056e",
+      "receive_sketcher_jobs_diagnostic.mjs": "0e6455cc158f7f5845e31499c5d5b39b054816ba4bdad148caef52939e9faf90"
+    },
+    "retries": "The task-owned receivers add failure readback. Trusted input, owner selectors and assertions are retained.",
+    "runs": {
+      "btsFirstAttempt": {
+        "state": "failed",
+        "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+        "checks": [],
+        "errors": [
+          "Error: Page condition timed out"
+        ],
+        "receiptSha256": "7dd8003c1eba7ff9e402ab87d01560d9c6d37958c8a48b4410c902c5e1dcb901",
+        "logSha256": "6c1eb7ade4ce19bf1a270cd53f0d61aaad602a3f8d9bd0f189dcbef06b1031cf",
+        "serviceRuntime": "44.066s",
+        "peakMemory": "331.6M"
+      },
+      "btsRepeat": {
+        "state": "passed",
+        "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+        "checks": [
+          "cancel_reaps_provider_and_keeps_reading_and_drawing",
+          "timeout_reaps_provider_and_keeps_selection_and_camera",
+          "leaving_first_occurrence_retires_its_preparation",
+          "retried_preparation_draws_exact_bts_in_the_repeated_occurrence",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "errors": [],
+        "receiptSha256": "333543aae9011c796631bae8402a53ef2cac8bef2f194de0765fe8e60282be48",
+        "logSha256": "b4ccd433d285fcf24c3d129299754f54c08592ad6aee2531bcfacdddc23cb6b1",
+        "serviceRuntime": "30.623s",
+        "peakMemory": "312.5M"
+      },
+      "btsAlteredWorker": {
+        "state": "passed",
+        "scope": "Linux Qt product: supervised MolSysSketcher preparation for retained BTS",
+        "checks": [
+          "unapproved_companion_preserves_the_drawing_and_source",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "errors": [],
+        "receiptSha256": "6f0117f623f3b43a53207c28bbd81fea2c832a72eb280542b10ca4a7527ae9d4",
+        "logSha256": "d7b677173511eb7a47fd55d7e6fa257146a480b7d61de694771db6fc17287255",
+        "serviceRuntime": "14.214s",
+        "peakMemory": "281.3M"
+      },
+      "linkedFirstAttempt": {
+        "state": "failed",
+        "scope": "Actual Linux Qt Card/Deck with the installed 1BRS profile and the independent BTS handoff",
+        "checks": [
+          "no_link_at_deck_root",
+          "bts_uses_original_zip_module",
+          "exact_original_binding",
+          "preview_waits_for_user",
+          "preview_uses_the_workspace_width_and_keeps_save_accessible",
+          "linked_uses_verified_installed_module",
+          "native_2d_pointer_maps_source_atom_431",
+          "original_assertion_opens",
+          "source_back_retains_model_and_selection",
+          "focus_moves_camera_and_preserves_selection",
+          "native_viewer_controls_reveal_in_the_top_right",
+          "canvas_uses_original_host_without_a_studio_bar"
+        ],
+        "errors": [
+          "AssertionError [ERR_ASSERTION]: Native target is obscured: .molsysviewer-controls button[title=\"Panel mode (N / W)\"]"
+        ],
+        "receiptSha256": "beace6968f2ce21c8bfe0bae80bfc0a8d34faad1ee090a537251fce9aed0bb31",
+        "logSha256": "fc29ac46c981efb62f53ddadadda9289a5ca3fc7507a0fea8184449d5279fae2",
+        "serviceRuntime": "24.528s",
+        "peakMemory": "665.8M"
+      },
+      "linkedFunctionalRepeat": {
+        "state": "passed",
+        "scope": "Actual Linux Qt Card/Deck with the installed 1BRS profile and the independent BTS handoff",
+        "checks": [
+          "no_link_at_deck_root",
+          "bts_uses_original_zip_module",
+          "exact_original_binding",
+          "preview_waits_for_user",
+          "preview_uses_the_workspace_width_and_keeps_save_accessible",
+          "linked_uses_verified_installed_module",
+          "native_2d_pointer_maps_source_atom_431",
+          "original_assertion_opens",
+          "source_back_retains_model_and_selection",
+          "focus_moves_camera_and_preserves_selection",
+          "native_viewer_controls_reveal_in_the_top_right",
+          "canvas_uses_original_host_without_a_studio_bar",
+          "shared_studio_with_visible_canvas",
+          "expanded_studio_toggle_fits_inside_3d_view",
+          "native_3d_pointer_selects_original_role",
+          "native_pointer_can_collapse_studio_and_keep_the_link",
+          "frame_retires_2d_selection",
+          "preview_close_unmounts_only_its_frame",
+          "preview_close_restores_focus_to_the_card",
+          "preview_restart_has_fresh_state",
+          "workspace_picker_reopen_binds_exact_occurrence",
+          "workspace_reopen_retires_preview",
+          "reopened_assertion_remains_exact",
+          "return_to_deck_releases_the_open_preview",
+          "repeat_occurrence_declines_link",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "errors": [],
+        "receiptSha256": "bda7f6a3cacc61d13f9bfbcc0d64c2edf06e4b078640c153de2dcf1f815c0a83",
+        "logSha256": "4945a05ca9eff29e74f6286cd54c9f6f4ae9185a1574445f4edc9c9e59b82b0a",
+        "serviceRuntime": "38.372s",
+        "peakMemory": "1G"
+      },
+      "linkedCompleteLifetime": {
+        "state": "passed",
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "checks": [
+          "linked_preview_retires_after_each_source_return",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "errors": [],
+        "receiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+        "logSha256": "4181a2df2a13bf2643263ea16786eae078be3020efb30ae5c57aefffa3a07f6b",
+        "serviceRuntime": "1min 1.464s",
+        "peakMemory": "838.3M",
+        "lifetimeSha256": "5d2751e1f91ece0767f1fdbc14b3dfc549cd66f4db18f2ce9e2e6b64474b7654",
+        "readingMode": "complete",
+        "independentDock": false,
+        "warmupCycles": 2,
+        "measuredCycles": 24,
+        "networkRecording": false,
+        "metrics": {
+          "openToReadyMs": {
+            "p95Ms": 1783.7229,
+            "samplesMs": [
+              1743.020579,
+              1092.615226,
+              1233.99275,
+              1116.747907,
+              1047.583514,
+              1141.10063,
+              1796.666447,
+              1102.704319,
+              1198.890917,
+              1265.641663,
+              1083.624758,
+              1265.782041,
+              1783.722882,
+              1210.565495,
+              1158.1476,
+              1020.193875,
+              1140.181819,
+              1203.705094,
+              1703.768863,
+              1063.924377,
+              1214.898435,
+              1146.365796,
+              1142.21911,
+              1129.87976
+            ]
+          },
+          "sourceBackMs": {
+            "p95Ms": 309.8443,
+            "samplesMs": [
+              177.706848,
+              195.31343,
+              220.688018,
+              309.844305,
+              187.095829,
+              225.49235,
+              172.199605,
+              228.907425,
+              179.27247,
+              174.623545,
+              282.120108,
+              223.242212,
+              202.63364,
+              299.537488,
+              196.772858,
+              167.073447,
+              157.103262,
+              199.654428,
+              165.752534,
+              539.756321,
+              250.618671,
+              175.615995,
+              257.713108,
+              166.019588
+            ]
+          },
+          "closeMs": {
+            "p95Ms": 54.3073,
+            "samplesMs": [
+              54.307322,
+              54.215773,
+              37.152168,
+              51.493752,
+              39.845362,
+              38.832146,
+              55.655265,
+              37.644149,
+              42.334151,
+              36.137282,
+              44.455015,
+              43.153736,
+              52.206762,
+              42.246594,
+              37.80724,
+              53.550703,
+              51.293969,
+              38.409816,
+              43.825608,
+              49.12087,
+              38.643099,
+              35.417719,
+              40.736012,
+              38.741412
+            ]
+          }
+        },
+        "domAfterCollection": {
+          "documents": 1,
+          "nodes": 335,
+          "listeners": 726
+        },
+        "anonymousBytesAfterCollection": [
+          415465472,
+          440238080,
+          442720256,
+          445296640,
+          448942080
+        ],
+        "anonymousDeltaMiB": 31.9258,
+        "anonymousDeltaLast12MiB": 5.9336,
+        "peakMemoryAtCheckpointsMiB": 838.3438,
+        "peakTasks": 83,
+        "limitEvents": 0,
+        "swapBytes": 0
+      },
+      "linkedPreparedLifetime": {
+        "state": "passed",
+        "scope": "Installed Sabueso 1BRS linked preview and repeated exact source return",
+        "checks": [
+          "linked_preview_retires_after_each_source_return",
+          "independent_model_survives_every_linked_close",
+          "actual_native_capture",
+          "input_unchanged",
+          "no_script_errors"
+        ],
+        "errors": [],
+        "receiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+        "logSha256": "1e2d04d3b6706c1b245d6c78194118eb2d650a2f200470f3121c59b16a4cdaa5",
+        "serviceRuntime": "1min 12.172s",
+        "peakMemory": "1.1G",
+        "lifetimeSha256": "2bf9a9fe135fdfd01f17caa4f97c4940ca8870c5782d31b70d1f442ff8f236bc",
+        "readingMode": "prepared",
+        "independentDock": true,
+        "warmupCycles": 2,
+        "measuredCycles": 24,
+        "networkRecording": false,
+        "metrics": {
+          "openToReadyMs": {
+            "p95Ms": 1728.0524,
+            "samplesMs": [
+              1691.832432,
+              1121.329345,
+              1291.547054,
+              1098.676876,
+              1173.241752,
+              1044.62894,
+              1745.156944,
+              1141.199225,
+              1225.516216,
+              1022.014666,
+              1187.244689,
+              1003.978465,
+              1716.530114,
+              1174.770934,
+              1179.148171,
+              1036.426478,
+              1173.04074,
+              1031.883144,
+              1728.052445,
+              1114.553101,
+              1250.77702,
+              1201.927761,
+              1172.840416,
+              1221.037324
+            ]
+          },
+          "sourceBackMs": {
+            "p95Ms": 314.442,
+            "samplesMs": [
+              213.083217,
+              212.236426,
+              188.131162,
+              192.672876,
+              224.033882,
+              231.309419,
+              175.113609,
+              322.014862,
+              314.441951,
+              198.897609,
+              217.751234,
+              204.085447,
+              200.461662,
+              224.270871,
+              175.431727,
+              173.971884,
+              175.442853,
+              206.59929,
+              216.793193,
+              209.725195,
+              291.559452,
+              182.742047,
+              170.129552,
+              222.757471
+            ]
+          },
+          "closeMs": {
+            "p95Ms": 54.7478,
+            "samplesMs": [
+              40.610873,
+              47.591121,
+              48.308016,
+              42.170789,
+              47.489076,
+              44.850288,
+              41.408849,
+              52.605016,
+              38.292842,
+              47.803235,
+              51.99603,
+              34.349754,
+              39.05181,
+              43.472288,
+              38.479137,
+              52.241161,
+              54.74785,
+              35.720189,
+              42.483362,
+              51.881454,
+              55.029354,
+              43.329641,
+              34.312395,
+              42.142705
+            ]
+          }
+        },
+        "domAfterCollection": {
+          "documents": 2,
+          "nodes": 6533,
+          "listeners": 5572
+        },
+        "anonymousBytesAfterCollection": [
+          809693184,
+          824213504,
+          825978880,
+          826929152,
+          833171456
+        ],
+        "anonymousDeltaMiB": 22.3906,
+        "anonymousDeltaLast12MiB": 6.8594,
+        "peakMemoryAtCheckpointsMiB": 1147.3984,
+        "peakTasks": 83,
+        "limitEvents": 0,
+        "swapBytes": 0,
+        "independentDockProviderEvidence": {
+          "isolatedProviderRuntimeInputsSha256": "449cb98afac91dc3ef1b60fe32c2b59918e0bcdba4d6f9c012e3319cf7627c6c",
+          "1tcdPdbSha256": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+          "logSha256": "2753c0cade847b00983615e0c565643bb8a211469fc4a1830c9a667a9630db96",
+          "serviceRuntime": "7.878s",
+          "peakMemory": "233.5M"
+        }
+      }
+    }
+  },
+  "ixtlilton": {
+    "state": "renewal-requested",
+    "diskAvailableBytesAtRequest": 16751583232,
+    "taskScratchEstimateGiB": 12,
+    "siteQueue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "marker": "manual-validation:molsyssketcher-baf92f5-20261202:renewal-requested"
+  },
+  "qualification": "The wheel is a source-tag diagnostic. Sabueso requires the production receiving run on its qualified Conda archive. Resource budget adoption remains open."
+}
