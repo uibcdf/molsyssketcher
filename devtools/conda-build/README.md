@@ -123,8 +123,10 @@ directory picked up unrelated `@types/node` declarations. The same source and
 recipe completed in isolated scratch.
 [Exact archive rehearsal](../../devguide/evidence/nauta_exact_conda_rehearsal_20261203.json)
 
-The private receipt identifies the exact source, archive, installed controls and
-selected Linux browser/Qt profiles. The public staging/promotion plan, installed
+The D49 turn verifies the private archive from the frozen source on Ixtlilton.
+Installation of that exact archive passes the prepared Node consumer and the
+Chromium and Qt file journeys on Nauta. The public staging/promotion plan, installed
 checks for the exact public candidate, and selected release scope remain pending.
 Public tags and release titles use exactly `X.Y.Z`.
+[D49 qualification](../../devguide/evidence/ixtlilton_candidate_qualification_20261203.json) ·
 [Versioned recipe receiving](../../devguide/evidence/conda_recipe_20261124.json)

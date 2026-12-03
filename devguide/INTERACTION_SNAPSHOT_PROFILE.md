@@ -194,14 +194,17 @@ the inspector in the panel and the earlier selector clicked that lock.
 Chromium passes 41 checks and Sabueso Qt passes 47. The saved missing-mass
 JSON is byte-identical across hosts, and each host reopens its edited pin
 coordinates exactly. PyUnitWizard verifies the scientific records in both
-sets of files.
-[Original Conda archive rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
+sets of files. The original Ixtlilton archive was installed in a new Nauta
+prefix and passed those same 41 Chromium and 47 Qt checks. Both receipts
+verify the same installed resource manifest.
+[Original Conda archive rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json) ·
+[Qualified Ixtlilton archive](evidence/ixtlilton_candidate_qualification_20261203.json)
 
 The recipe's installed test also requires the snapshot export and
 replacement methods on both views and on their joint workspace. Its
 current relocated resources pass. The historical private archive stops at
-the missing workspace factory, before its file data could be received. The
-exact Conda candidate and its host qualifications remain under P5.3.
+the missing workspace factory, before its file data could be received. D49
+qualifies the later archive for the declared Chromium and Qt profile.
 [Executed receipt](evidence/installed_workspace_files_20261130.json)
 
 #### WebKitGTK native downloads and reopen

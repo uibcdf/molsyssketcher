@@ -1,39 +1,37 @@
 # Current checkpoint
 
 Updated: **2026-12-03**, America/Mexico_City. Product work continues on Forgejo.
-D49 resumes exact-source Ixtlilton validation and private Conda qualification.
-The request awaits a confirmed site window. GitHub access and mirroring remain paused.
+D49's exact-source Ixtlilton validation and private Conda qualification passed.
+GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **58 of 69 steps complete
-(84.1%)**, with 5 partial and 6 todo. Continue the remaining steps toward
+The [living plan](IMPLEMENTATION_PLAN.md) records **60 of 69 steps complete
+(87.0%)**, with 3 partial and 6 todo. Continue the remaining steps toward
 69/69 as their acceptance evidence becomes available. Both primary views
 retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
-The frozen validation source is `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`.
-Its source archive and locked npm inputs verify. The pinned offline Conda
-builder is now installed in the candidate's scratch space. The local
-channel supplies all 29 build inputs and all 15 test inputs in dry runs.
-The site queue carries the sequential source checks, private Conda build
-and fresh installed-resource receiving for P5.3/P5.4.
-The requested December 3 morning window passed without confirmation.
-The request is renewed with the measured 15.6 GiB free on `/fast_data`
-and the original 12 GiB scratch estimate.
-[Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) ·
-[Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
+P5.3 and P5.4 are complete for D49's private Linux candidate at
+`baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,
+provider, Chromium, SVG readback and local policy checks. Supplying the
+frozen historical and owner inputs brought the native retry to 73 passing
+tests without skips. Ixtlilton built, tested and installed the exact private
+Conda archive. Its fresh Nauta installation passed 41 Chromium and 47
+Sabueso Qt checks, including native Save, Open, both SVGs and PyUnitWizard
+readback. Both Ixtlilton units exited before the turn was released.
+[Executed qualification](evidence/ixtlilton_candidate_qualification_20261203.json) ·
+[Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json) ·
 [Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
-An isolated Nauta rehearsal built and tested the original private Conda
-archive from the frozen recipe. A fresh offline installation matches all
-86 resource files, including its manifest. The installed Node and
-TypeScript consumers pass. On the connected display, Chromium passes 41
-checks and Sabueso Qt passes 47 with native Save, Open and both SVG exports.
-PyUnitWizard verifies the sealed records in each host's downloads. The
-recipe procedure now seeds the output channel and uses isolated build
-scratch. The full D49 validation retains its Ixtlilton window requirement.
-[Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
+P1.2 and P5.2 await the qualified Sabueso installation and its preparation
+companion. Sabueso has deferred the Conda qualification under its temporary
+delivery profile. P5.1 awaits the development integration of both inspectors'
+native announcements and the independent Orca review. P5.2 also retains its
+resource budget acceptance.
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
+[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
+[Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
@@ -642,7 +640,6 @@ dependencies offline.
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Receive production preparation in Sabueso | Both the owner working snapshot and the preliminary Conda build pass the actual BTS job. The Conda build receives the updated worker, cancellation, timeout and exact redrawing in the second Deck occurrence on Nauta. P1.2 awaits the published source and its supported installed route. [Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
-| Qualify the frozen candidate | D49 has queued the exact Linux/Python 3.14 candidate checks and installed Conda profile for P5.3/P5.4. The site operator confirms the start and stop. Existing WebKitGTK and Firefox ESR receipts cover the original private Conda archive and the separate relocated layout. [Candidate scope](RESUMING.md#exact-candidate-validation-on-ixtlilton) · [WebKitGTK receiving](LINKED_VIEW_PROFILE.md#webkitgtk-receiving-of-the-private-conda-archive) · [Firefox ESR receiving](LINKED_VIEW_PROFILE.md#firefox-esr-receiving-of-the-private-conda-archive) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
 queue on 2026-11-28. That turn never started. Scoped implementation and

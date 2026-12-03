@@ -103,16 +103,16 @@ P2.5 uses its separate `.experiment/` build output.
 
 ### Exact candidate validation on Ixtlilton
 
-D42 withdrew the prior request on 2026-11-28. Under D49, the frozen source
-`baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42` has a verified tar SHA-256 of
+D49 qualified the frozen source `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`
+on December 3. Its tar SHA-256 is
 `d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e`.
-The current request proposes up to three hours after the already registered
-turns. Confirm the exact window and current site headroom before execution.
-The proposed December 3 morning window passed without confirmation. The
-renewed request records 15.6 GiB free on `/fast_data` and seeks a window
-with headroom for the 12 GiB task scratch estimate.
-Use a single bounded service for the sequential source suite, private
-`0.0.0` Conda build, exact archive test and fresh installation.
+Diego authorized the turn at 14:42 local time and it was released at 14:49.
+The bounded source and package controls ran on the alternate disk. The
+native retry passed all 73 tests with the frozen provider inputs. The exact
+Ixtlilton archive passed installed file receiving on Nauta in Chromium and
+Sabueso Qt. These results complete P5.3 and P5.4 within the private Linux
+scope. Confirm site headroom and an operator window for subsequent full runs.
+[Executed qualification](evidence/ixtlilton_candidate_qualification_20261203.json) ·
 [Prior withdrawal](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1#issuecomment-12153) ·
 [Current site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
@@ -135,11 +135,13 @@ recipe procedure documents the build and separate original-archive test.
 [Builder preflight](evidence/conda_builder_preflight_20261130.json) ·
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
-The private rehearsal on Nauta built the frozen recipe, tested the original
-archive and received a fresh installation from the file in both visual
-hosts. Apply the verified recipe procedure in the Ixtlilton turn. It seeds
-the input and output channels before offline solving and uses scratch
-outside any unrelated TypeScript dependency trees.
+The private rehearsal on Nauta verified the recipe procedure. It seeds the
+input and output channels before offline solving and uses scratch outside
+unrelated TypeScript dependency trees. For the native source suite, provide
+`MOLSYSSKETCHER_HISTORICAL_1BRS`, `MOLSYSSKETCHER_TEST_LEGACY_PROLINE` and
+`MOLSYSSKETCHER_1BRS_ARCHIVE` from the checksummed inputs in the qualification
+receipt. In an isolated source export, provide the two pinned BindingMT
+1IEP files and four-ion model at the recorded relative paths.
 [Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
 
 ```bash

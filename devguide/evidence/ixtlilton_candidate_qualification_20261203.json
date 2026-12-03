@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "D49 exact-source manual Linux qualification on Ixtlilton and installed private generic-resource receiving on Nauta. Public publication remains deferred.",
+  "sourceCommit": "baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42",
+  "source": {
+    "sourceArchiveSha256": "d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e",
+    "npmLockSha256": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "buildEntryPointSha256": "1ab554eb8f1c626e16461d76580a3b94f5871556802f7495b621188457b62c6d",
+    "condaEntryPointSha256": "7cef7da800cb6b913d07960baa1da0707d304247a6c2296f960cb732e1d4e59e",
+    "nativeRetryEntryPointSha256": "eaaccc2a775a21a93953eb290ac6ca53af925adae3055c36191791c5ca3f10b2"
+  },
+  "turn": {
+    "issue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "host": "ixtlilton",
+    "authorizedBy": "Diego",
+    "admittedAt": "2026-12-03T14:42:07-06:00",
+    "approvedStop": "2026-12-03T17:42:07-06:00",
+    "releasedAt": "2026-12-03T14:49:15-06:00",
+    "privateWorkDirectory": "/fast_data_2/scratch/diego/sketcher-d49-baf92f5.egUuhb",
+    "siteProcedureRevision": "1abd05f015bb1a6be9a2b837041c2fa8d69b84e8",
+    "cgroup": {
+      "cpuEquivalents": 4,
+      "memoryHighMiB": 10240,
+      "memoryMaxMiB": 12288,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    },
+    "limitReadbackSha256": "ea60dbaf55adde923b5ea58b2673405b285b6d5829378a04ca728f25e0577d1f",
+    "units": [
+      {
+        "name": "sketcher-d49-baf92f5-20261203.service",
+        "exitCode": 1,
+        "seconds": 225.964,
+        "peakMemory": "1.5 GiB",
+        "result": "The native interaction step reported fixture errors. Source checks and independent package work completed.",
+        "logSha256": "b1695f3c5d0f56e14a0a948178c02dac665b74b10492f221612ae7bed52b7817"
+      },
+      {
+        "name": "sketcher-d49-native-retry-20261203.service",
+        "exitCode": 0,
+        "seconds": 36.749,
+        "peakMemory": "505.9 MiB",
+        "result": "All 73 native interaction tests passed after supplying the exact inputs.",
+        "logSha256": "562efa3c2b473afff0a50933887e831c564e58c77caaf4ce0676c4302f943f8e"
+      }
+    ],
+    "bothCgroupsRetiredBeforeRelease": true
+  },
+  "sourceSuite": {
+    "system": "Ubuntu 26.04.1 LTS Linux x86-64",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "sourceBrowser": "Google Chrome 158.0.8127.88",
+    "environment": "MolI_dev@3.14",
+    "providerOriginsSha256": "d443a6ed9da7845b00c697f29e5043ce6a7581c17c5f5411d76b83bc8091eadf",
+    "checks": {
+      "corePassed": 148,
+      "experimentPassed": 8,
+      "providerPassed": 131,
+      "nativeInteractionPassed": 73,
+      "browserPassed": 56
+    },
+    "initialSteps": {
+      "inputs": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:42:07-06:00",
+        "finishedAt": "2026-12-03T14:42:08-06:00",
+        "logSha256": "0075ee4568c432c55d6a65beff386d4cad3a25c6a6059db39370112d2bc3d5c3"
+      },
+      "node-tools": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:42:08-06:00",
+        "finishedAt": "2026-12-03T14:42:17-06:00",
+        "logSha256": "73982d556309a269eb257101b1ad5508190318d77d7350848ccb22b5637e77e6"
+      },
+      "npm-install": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:42:18-06:00",
+        "finishedAt": "2026-12-03T14:42:19-06:00",
+        "logSha256": "24b1c182ff3c37ab3a92d1e68c8cc141892a2c97f121f1970581577075b4f4d6"
+      },
+      "npm-check": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:42:19-06:00",
+        "finishedAt": "2026-12-03T14:42:55-06:00",
+        "logSha256": "fa4cba7c738678a7677ca4c67e90733e6f2d1d1df8f0536b02a1f00709929fbf"
+      },
+      "pack": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:42:55-06:00",
+        "finishedAt": "2026-12-03T14:43:05-06:00",
+        "logSha256": "2f6ef3c0eb3b1bae75a27c4baceb2b3c4cbe64f60a0abdb05fcee66161ddfa12"
+      },
+      "pack-conda": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:05-06:00",
+        "finishedAt": "2026-12-03T14:43:17-06:00",
+        "logSha256": "f602f3af5ec080f3f4d2652b257b32788e5880ab3594d4d7136413438069470b"
+      },
+      "examples": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:17-06:00",
+        "finishedAt": "2026-12-03T14:43:23-06:00",
+        "logSha256": "af3ffcf7d29117037a24c6560470d6e257049c0b928c430e34281ec145e7a27f"
+      },
+      "pytest-provider": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:23-06:00",
+        "finishedAt": "2026-12-03T14:43:38-06:00",
+        "logSha256": "eba15db25ca203b1206c784f68a6e53dd4524379b38cf74d2e108f815c90710e"
+      },
+      "pytest-interactions": {
+        "exitCode": 1,
+        "startedAt": "2026-12-03T14:43:38-06:00",
+        "finishedAt": "2026-12-03T14:43:55-06:00",
+        "logSha256": "c261a4ac205153ef84a24982624165e40a8bc42bafec801eddaf2107c55e853a"
+      },
+      "rdkit-corpus": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:55-06:00",
+        "finishedAt": "2026-12-03T14:43:55-06:00",
+        "logSha256": "72d300194ad51367ffd3b904854dfb8e2b93c6a1d0c37f6b495245ab09d86ff4"
+      },
+      "experiment-corpus": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:55-06:00",
+        "finishedAt": "2026-12-03T14:43:56-06:00",
+        "logSha256": "619b6555f73263674cfa7a413d7deea6ee665e6e8ae80fde445792ae8cc11e08"
+      },
+      "browser": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:43:56-06:00",
+        "finishedAt": "2026-12-03T14:44:52-06:00",
+        "logSha256": "3fd2582605419b45a7fce930cced9bae1afbc917dbdc7bff4e7e41a02406db16"
+      },
+      "browser-molecular-readback": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:44:52-06:00",
+        "finishedAt": "2026-12-03T14:44:52-06:00",
+        "logSha256": "502f264c013d2ccf61d2c98f9c0f1a37326a5eb7fad526df4d237722a8d3f79b"
+      },
+      "browser-interaction-readback": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:44:52-06:00",
+        "finishedAt": "2026-12-03T14:44:52-06:00",
+        "logSha256": "efb211319a2ed65d897e4ab33bdc34135cf0d765c8eacb4d0fdb2017673eb7f0"
+      },
+      "conda-build": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:44:52-06:00",
+        "finishedAt": "2026-12-03T14:45:45-06:00",
+        "logSha256": "15f5fb9313f164511120a5dae12ed5c4c956667e2eb8a324a333bd092b5c26f5"
+      },
+      "conda-test": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:45:45-06:00",
+        "finishedAt": "2026-12-03T14:45:51-06:00",
+        "logSha256": "0218bb43d65b864ac945e59e3cb5abae4ed89c49182ad890b307aae5d06fef83"
+      },
+      "conda-install": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:45:51-06:00",
+        "finishedAt": "2026-12-03T14:45:52-06:00",
+        "logSha256": "b3417335ee227ec2b869de11e0a07e8d323eaf128f8edfdaacf9c1b068d1da48"
+      },
+      "installed-api": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:45:52-06:00",
+        "finishedAt": "2026-12-03T14:45:53-06:00",
+        "logSha256": "06e0cc58645d97a7fcb5dba4b84c6fbdcdb294b1357003d896a2bfceb518b319"
+      },
+      "installed-prepared": {
+        "exitCode": 0,
+        "startedAt": "2026-12-03T14:45:53-06:00",
+        "finishedAt": "2026-12-03T14:45:53-06:00",
+        "logSha256": "0bf45de4c0d5e172d4fa84534563412d9eb086f2548ef5f1036e241cbaba16b7"
+      }
+    },
+    "sourceBrowserEvidenceSha256": {
+      "molecular": "8c03fac9ab23531f6bf751e2dc73ab2f0495e14389f6224066777d5ba6f1308f",
+      "interactions": "d45ea90d41be6e50454e7e7ade419e7a0c790f701f6a8f63b7d487f16986d582",
+      "molecularScientificReadback": "502f264c013d2ccf61d2c98f9c0f1a37326a5eb7fad526df4d237722a8d3f79b",
+      "interactionScientificReadback": "efb211319a2ed65d897e4ab33bdc34135cf0d765c8eacb4d0fdb2017673eb7f0"
+    },
+    "nativeRetry": {
+      "originalOutcome": {
+        "passed": 54,
+        "failures": 3,
+        "setupErrors": 3,
+        "skipped": 13,
+        "exitCode": 1
+      },
+      "correction": "Supply the admitted H5MSM 0.4 fixtures, copy the pinned BindingMT files to the fixture paths in the isolated tree, and verify the owner ZIP.",
+      "finalOutcome": {
+        "passed": 73,
+        "failures": 0,
+        "skipped": 0,
+        "exitCode": 0
+      },
+      "warnings": {
+        "category": "LegacyH5MSMWarning",
+        "count": 4
+      },
+      "inputsSha256": {
+        "inputs/owner/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+        "inputs/owner/proline_dipeptide.h5msm": "c2c8ae1b6b5324185a94c16dfebb588d7abf6c7df08e4b111af7fa53cc69c03f",
+        "bindingmt/tests/data/vina_torsions/1iep_ligand.sdf": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38",
+        "bindingmt/tests/data/vina_torsions/1iep_receptorH.pdb": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7",
+        "bindingmt/examples/site_interface/source.h5msm": "eb3174c05f4a9ab0a562eeb1fb151e3ca17c4e149af49ceb74de965613babe4d",
+        "inputs/owner/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7"
+      },
+      "historicalProlineGitSource": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "molsysmtCheckoutHead": "0853f211408c12ed1bbd59092fb4cd2f82e853af",
+      "molsysmtCheckoutStatus": " M devguide/development_plan_0_24_0.md\n",
+      "molsysmtRuntimeVersion": "0.23.0+1045.gbe9aadc06",
+      "molsysmtNativeBinarySha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+      "molsysmtOriginReceiptSha256": "edc0c8a9cae26b8f02c5231c0b178da060b4fe1f2cdfd97e1ba9f8c9c8256364",
+      "pyunitwizard": "0.29.5+5.g4b68ca4"
+    },
+    "policy": {
+      "tag": "policy-v1.6.0",
+      "sourceCommit": "698fbdfd4b0a53b6b7cc49815e1102cd9c117749",
+      "structuralCheck": "passed locally",
+      "logSha256": "fd158e57c195bf4bc90911639d99645510917d149d27071eee70df444555a126"
+    }
+  },
+  "conda": {
+    "artifact": "/fast_data_2/scratch/diego/sketcher-d49-baf92f5.egUuhb/output/noarch/molsyssketcher-0.0.0-res_0.tar.bz2",
+    "archiveSha256": "cfdeb5ec2b4eb13f5ee6e80316d36fac1501c30dda91d53627b8cb8f173a6d71",
+    "archiveBytes": 107842,
+    "artifactIdentity": {
+      "name": "molsyssketcher",
+      "version": "0.0.0",
+      "build": "res_0",
+      "build_number": 0,
+      "subdir": "noarch",
+      "noarch": "generic",
+      "depends": []
+    },
+    "installedFilesMatchOriginalArchive": true,
+    "inventoryFiles": 86,
+    "manifestSha256": "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9",
+    "nautaRehearsalManifestMatches": true,
+    "condaRecordMatchesArchive": true,
+    "suiteInventorySchema": "molsyssuite.generic-resources@1",
+    "builder": {
+      "conda": "25.11.1",
+      "condaBuild": "25.11.1",
+      "condaIndex": "0.5.0",
+      "verifiedToolArchives": 122,
+      "verifiedRecipeChannelArchives": 29
+    },
+    "recipeBuildPython": "3.14.9",
+    "recipeTestsPass": true,
+    "preparedNodeConsumer": {
+      "state": "passed",
+      "molecularAtoms": 17,
+      "nativeObservations": 2,
+      "participantRows": 6,
+      "sourceIndices": [
+        431
+      ],
+      "viewerIndices": [
+        29
+      ],
+      "viewerAtoms": 48,
+      "frameGuard": "stale",
+      "nodeVersion": "24.22.1",
+      "installedVersion": "0.0.0",
+      "installedResourceFiles": 85,
+      "resourceManifestSha256": "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9"
+    },
+    "sameArchiveReceivedOnNauta": true,
+    "nautaWorkDirectory": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/ixt-d49-baf92f5.pjqQ2W"
+  },
+  "exactArchiveHostReceiving": {
+    "state": "passed",
+    "target": "Nauta connected desktop, Qt 6.11.2 on Wayland",
+    "workspaceSelectorCommit": "0b07ad730b8b4bd4248c81770fb5ba4666869586",
+    "workspaceSelectorSha256": "d3e78ac93ca8ed15caabbaad1d6c6b8061b9ff42154485a0b28be9ced1e9f68f",
+    "stagedSiteManifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+    "preparedWorkspaceSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "chromium": {
+      "state": "passed",
+      "browser": "158.0.8127.107",
+      "checksPassed": 41,
+      "receiptSha256": "fb8f39270135d44ee8fe943abbe9c1c79100ce6e51418b7758baea1e24981b67",
+      "downloadsSha256": {
+        "workspace.json": "eadf99a0b35b1770e9926553ef1d403147a5ac40dc41ce7bc45c8635972821bc",
+        "molecular.svg": "f270439f342bc045cddb582ffb826accc843045761641d19271cf8e24dba4f39",
+        "interaction.svg": "35337d26633f776247c0a4e19a11a833b72f491ec48c1c9a0406ae6977f17244",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+        "owner-readback.log": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+      }
+    },
+    "sabuesoQt": {
+      "state": "passed",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "checksPassed": 47,
+      "receiptSha256": "13c136ac039b63be9c1f095a230c9300d8f30c684bcb8a7eb2feeff9ea84e2f8",
+      "downloadsSha256": {
+        "workspace.json": "c44cdebd617ff98a18842ab99eaee01981cbe63206acbd68f4c608fd435729df",
+        "molecular.svg": "36e461356de179bf59758c64331df1ce9fafb933b85d59c1427a39a67903a555",
+        "interaction.svg": "bea7566ac4df49714c95ee5d01c85af6042df5356203bbc484ea6c5682608a68",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+        "owner-readback.log": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+      },
+      "sabuesoHostHead": "9d12db2bf03131a98eda47d03cb5ef5551863626",
+      "sabuesoHostModuleSha256": "3ad4878988a8b01c368ad0bf01fbec79ab36135121a33643efe73d9909abdf78"
+    },
+    "sameMissingMassWorkspace": true,
+    "eachHostRestoredItsOwnLayoutDerivedPin": true,
+    "bothHostDownloadsPassSealedOwnerReadback": true,
+    "unitLogSha256": "6ae0bd7664d8a5f6168275eb99d3d095d4d1e6e34caa2574e03319bb1b91ae55",
+    "observedSeconds": 18.228,
+    "peakMemoryMiB": 530.4
+  },
+  "completion": {
+    "closed": [
+      "P5.3",
+      "P5.4"
+    ],
+    "complete": 60,
+    "partial": 3,
+    "todo": 6,
+    "hostedCI": "paused",
+    "publicCondaPublication": "deferred"
+  }
+}
