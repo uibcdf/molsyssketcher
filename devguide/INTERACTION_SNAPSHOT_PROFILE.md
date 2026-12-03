@@ -187,6 +187,16 @@ missing-mass workspaces are byte-identical. The edited workspaces differ
 only in the coordinates of a pin derived from their respective diagram
 bounds. Each host restores its own coordinates exactly.
 
+The frozen `baf92f5` Conda archive also passes from a fresh installation on
+Nauta's connected display. The receiver now scopes its selection and disabled
+button checks to the inspector fieldset. The drawing navigation lock precedes
+the inspector in the panel and the earlier selector clicked that lock.
+Chromium passes 41 checks and Sabueso Qt passes 47. The saved missing-mass
+JSON is byte-identical across hosts, and each host reopens its edited pin
+coordinates exactly. PyUnitWizard verifies the scientific records in both
+sets of files.
+[Original Conda archive rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
+
 The recipe's installed test also requires the snapshot export and
 replacement methods on both views and on their joint workspace. Its
 current relocated resources pass. The historical private archive stops at

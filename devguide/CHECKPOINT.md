@@ -25,6 +25,16 @@ and the original 12 GiB scratch estimate.
 [Prepared offline builder](evidence/ixtlilton_candidate_offline_preflight_20261202.json) ·
 [Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
+An isolated Nauta rehearsal built and tested the original private Conda
+archive from the frozen recipe. A fresh offline installation matches all
+86 resource files, including its manifest. The installed Node and
+TypeScript consumers pass. On the connected display, Chromium passes 41
+checks and Sabueso Qt passes 47 with native Save, Open and both SVG exports.
+PyUnitWizard verifies the sealed records in each host's downloads. The
+recipe procedure now seeds the output channel and uses isolated build
+scratch. The full D49 validation retains its Ixtlilton window requirement.
+[Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
+
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
 the guided follow-up and the existing BindingMT and development-host evidence.

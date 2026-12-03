@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/1",
+  "scope": "Private exact-source Conda build and two-host installation rehearsal on Nauta. The formal D49 Ixtlilton turn and public publication are pending.",
+  "source": {
+    "commit": "baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42",
+    "tarSha256": "d6edc9e7c6e0a877918e33ecf4fef9b59b20df63abd31de0af86401853f6816e",
+    "filesSha256": {
+      "devtools/conda-build/meta.yaml": "40cf1d21c20988947d1b8b2d56f19035b391e8dae0e93485b5b14d765b5ac31c",
+      "devtools/conda-build/build.sh": "07263ff29cd4428d8ee91d422ff3f0ce41bed084c26c6f180b3f1c05bbec8f53",
+      "devtools/conda-build/run_test.mjs": "d2fbde9453420e71cd5f5629af7f8b79785007515abeb92487ee7b463bc10189",
+      "devtools/conda-build/receive-prepared.mjs": "1a2a7a3e60bb160f126e3342972e19579c03600f0cf1568ea61e4605b14ec897",
+      "examples/workspace.mjs": "62686b4625ba9486d5d0df8a36ca2a7448ab37139ea19fa7431e86b0cc9b0098",
+      "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455"
+    }
+  },
+  "producer": {
+    "host": "nauta",
+    "platform": "linux-64",
+    "builderArchives": 122,
+    "recipeChannelArchives": 29,
+    "transferredInputManifestSha256": "952450435770dcb6ae1a015c6e50c27fc788f4d4b4cfc0178b9f8b9be3d15a3f",
+    "builderPython": "3.12.2",
+    "conda": "25.11.1",
+    "condaBuild": "25.11.1",
+    "condaIndex": "0.5.0",
+    "solver": "libmamba",
+    "recipePython": "3.14.9",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "offline": "The recipe build, recipe test, install and npm ran offline. Index cache seeding refreshed only the two local file channels.",
+    "recipeCheck": {
+      "corePassed": 148,
+      "experimentPassed": 8,
+      "failures": 0,
+      "buildLogSha256": "1ccd0d30c93a28058c6dc33fc721a093eb32f6e0dafdcea9d20bda66b98cdca1"
+    },
+    "recipeArchiveTest": {
+      "state": "passed",
+      "archiveSha256Unchanged": true,
+      "logSha256": "b4abf6f4b8b37eb1c8a2f04e303f9ab70b16c3abe8a3b34631a716d811adab38"
+    },
+    "installationLogSha256": "3e8bf70750948440c484601a3bbf83041432d7d6e86e3d62115ef94dfb2d878c",
+    "unitLogSha256": "c0f4be0fbb2dbbae62af44e264fc03a1f474adc13ff64b8051a0285c60fe72a3",
+    "recovery": [
+      {
+        "finding": "The unseeded local output channel triggered libmamba's remove_repo(None) while conda-build reloaded it. The classical build retry failed on platform virtual packages.",
+        "correction": "Use libmamba with both local channels indexed and seeded, then refresh the output cache before testing the original archive.",
+        "logsSha256": [
+          "17633c3b1d98f78864edad0de7b1cf61b4f0e3a8596f1ece74f893b3d26d64c1",
+          "ee61e0143d6c54041184c09f8a2d53e3d8e01dec4bc75cdc83237a1f0b06a493"
+        ]
+      },
+      {
+        "finding": "The build work directory under the login home inherited unrelated @types/node declarations.",
+        "correction": "Place the build and recipe test in task-owned scratch without an ancestor node_modules directory.",
+        "logSha256": "d412e548dc11c2663632166e63d12462a8e09b886dcd4f30084038b0372fb83d"
+      }
+    ]
+  },
+  "artifact": {
+    "identity": {
+      "name": "molsyssketcher",
+      "version": "0.0.0",
+      "build": "res_0",
+      "build_number": 0,
+      "subdir": "noarch",
+      "noarch": "generic",
+      "depends": []
+    },
+    "filename": "molsyssketcher-0.0.0-res_0.tar.bz2",
+    "sha256": "f3d51ff9b2f350ad6a196bb709207ad05646a1fcb90fd781477004a896b21dcb",
+    "sizeBytes": 107863,
+    "manifestedFiles": 85,
+    "totalAssetFiles": 86,
+    "resourceManifestSha256": "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9",
+    "esmSha256": "15f6d064f364c97accd279ea4e08d3455caf8d2546fd3be4b9d40e6521593013",
+    "declarationSha256": "ac557b24f8a4cf4ed596cff7c1426b6cfa98393b93e7e347d33a9bd65b1205a4",
+    "installedFilesMatchOriginalArchive": true,
+    "condaRecordMatchesExactArchive": true,
+    "suiteInventorySchema": "molsyssuite.generic-resources@1",
+    "pathOnNauta": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/private-conda-baf92f5.EcOOPT/output/noarch/molsyssketcher-0.0.0-res_0.tar.bz2"
+  },
+  "independentInstall": {
+    "inventoryToolSource": "e0685579f48ba90cfea17d23f1df297fd62957cc",
+    "inventoryToolSha256": "6b2290d9330937ff4a3672f1ea8c854a6b316513bf78edbdf07999ff83d0b7ae",
+    "resourceImport": "passed",
+    "externalTypeScriptConsumer": {
+      "state": "passed",
+      "typescript": "5.9.3"
+    },
+    "preparedNodeConsumer": {
+      "state": "passed",
+      "molecularAtoms": 17,
+      "nativeObservations": 2,
+      "participantRows": 6,
+      "sourceIndices": [
+        431
+      ],
+      "viewerIndices": [
+        29
+      ],
+      "viewerAtoms": 48,
+      "frameGuard": "stale",
+      "nodeVersion": "24.22.1",
+      "installedVersion": "0.0.0",
+      "installedResourceFiles": 85,
+      "resourceManifestSha256": "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9"
+    },
+    "preparedInputsSha256": {
+      "bts.json": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+      "linked.json": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32"
+    }
+  },
+  "visualReceiving": {
+    "display": "Nauta connected desktop with a Wayland session",
+    "qt": {
+      "state": "passed",
+      "checksPassed": 47,
+      "errors": [],
+      "displayProfile": "existing-desktop",
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "sabuesoSource": "9d12db2bf03131a98eda47d03cb5ef5551863626",
+      "hostModuleSha256": "3ad4878988a8b01c368ad0bf01fbec79ab36135121a33643efe73d9909abdf78",
+      "receiptSha256": "13c136ac039b63be9c1f095a230c9300d8f30c684bcb8a7eb2feeff9ea84e2f8",
+      "artifactSha256": {
+        "workspace.json": "c44cdebd617ff98a18842ab99eaee01981cbe63206acbd68f4c608fd435729df",
+        "molecular.svg": "36e461356de179bf59758c64331df1ce9fafb933b85d59c1427a39a67903a555",
+        "interaction.svg": "bea7566ac4df49714c95ee5d01c85af6042df5356203bbc484ea6c5682608a68",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+        "owner-readback.log": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+      }
+    },
+    "chromium": {
+      "state": "passed",
+      "checksPassed": 41,
+      "errors": [],
+      "displayProfile": "existing-desktop",
+      "browser": "158.0.8127.107",
+      "receiptSha256": "fb8f39270135d44ee8fe943abbe9c1c79100ce6e51418b7758baea1e24981b67",
+      "artifactSha256": {
+        "workspace.json": "eadf99a0b35b1770e9926553ef1d403147a5ac40dc41ce7bc45c8635972821bc",
+        "molecular.svg": "f270439f342bc045cddb582ffb826accc843045761641d19271cf8e24dba4f39",
+        "interaction.svg": "35337d26633f776247c0a4e19a11a833b72f491ec48c1c9a0406ae6977f17244",
+        "missing-mass/workspace.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+        "owner-readback.log": "a79528bb734aa48fda311502dd8213ce345facfbe9cc8c105e59d8cca6455948"
+      }
+    },
+    "stage": {
+      "manifestSha256": "ac4ccb89ee3089228d79c34b7177bdac2050ab5f52491d096a9b65fadb96ec8a",
+      "manifestFiles": 91,
+      "installedFilesMatched": 86,
+      "samplesSha256": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+    },
+    "selector": {
+      "sha256": "d3e78ac93ca8ed15caabbaad1d6c6b8061b9ff42154485a0b28be9ced1e9f68f",
+      "baseCommit": "c7c04c2a03c0679c89994b43c3bbf583157dfa7f",
+      "desktopOption": "The later receiving selector supplies the connected-display option. Staged example files and resources come from the frozen source and installed archive.",
+      "frozenSelectorRefusalLogSha256": "977efa6c31bf9823e6ba2d7bbbefe1ed3f0b17fd524e7f15cd8a54bd5ed2aa07",
+      "baselineSelectorSha256": "bac3a980e8374755436b3bf106658ca1255524bd19abb61f016a46e50489e689",
+      "baselineReceiptSha256": "feba0d9701ca40ebbd39a9d940628e1a3050315bc56281c98fab7e0c1eebce4f",
+      "regression": "The first button in the panel became the drawing navigation lock.",
+      "correction": "Bind selection and disabled-state checks to buttons within the inspector fieldset."
+    },
+    "readback": {
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "missingMassWorkspaceByteIdentical": true,
+      "onlyEditedWorkspaceDifference": "Each host's layout-derived position for one pin.",
+      "ownPinsRestoredExactly": true,
+      "sealedOwnerRecordsVerifiedFromBothHosts": true
+    },
+    "unitLogSha256": "c3719bebad24a900f7dcf44fd2ddfbbd7aea5926c80e32766d2c161f0d401a01"
+  },
+  "resourceLimits": {
+    "admission": "Task-owned nonoverlapping Nauta services. No Ixtlilton execution turn was used.",
+    "buildAndInstall": {
+      "cpuEquivalents": 2,
+      "memoryMaxMiB": 5120,
+      "swapMaxMiB": 0,
+      "tasksMax": 128,
+      "runtimeMaxSeconds": 600,
+      "observedSeconds": 64.193,
+      "memoryPeakMiB": 985.5
+    },
+    "visualReceiving": {
+      "cpuEquivalents": 2,
+      "memoryMaxMiB": 6144,
+      "swapMaxMiB": 0,
+      "tasksMax": 224,
+      "runtimeMaxSeconds": 360,
+      "observedSeconds": 17.541,
+      "memoryPeakMiB": 529.3
+    }
+  }
+}

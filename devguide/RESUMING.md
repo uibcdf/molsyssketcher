@@ -135,6 +135,13 @@ recipe procedure documents the build and separate original-archive test.
 [Builder preflight](evidence/conda_builder_preflight_20261130.json) ·
 [Offline input receipt](evidence/conda_candidate_inputs_20261130.json)
 
+The private rehearsal on Nauta built the frozen recipe, tested the original
+archive and received a fresh installation from the file in both visual
+hosts. Apply the verified recipe procedure in the Ixtlilton turn. It seeds
+the input and output channels before offline solving and uses scratch
+outside any unrelated TypeScript dependency trees.
+[Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json)
+
 ```bash
 npm run check
 npm run pack:check

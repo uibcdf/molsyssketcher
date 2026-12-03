@@ -79,23 +79,33 @@ exports from becoming installed runtime dependencies.
 The private check uses Conda and conda-build 25.11.1 with libmamba. Provide an
 exact source export at `$RECIPE_SOURCE`, a bounded channel with the declared
 build and test inputs at the local file URI `$RECIPE_CHANNEL`, and task-owned
-output paths. The offline builder and both dependency plans pass with the
-verified inventories. Provide the locked npm dependencies in a task-owned
-cache. Seed the task-owned Conda cache from the file channel before running
-libmamba offline. Keep inherited remote indices out of the tool cache.
+output paths. Place the build and test work directories outside any ancestor
+`node_modules` that could supply undeclared ambient TypeScript types. Provide
+the locked npm dependencies in a task-owned cache. Conda-build adds its own
+output directory as a channel, so seed both local channels before running
+libmamba offline. Refresh the output index cache after the archive is written.
 [Builder preflight](../../devguide/evidence/conda_builder_preflight_20261130.json)
 
 ```bash
 export MOLSYSSKETCHER_VERSION=0.0.0
 export MOLSYSSKETCHER_NPM_CACHE="$RECIPE_NPM_CACHE"
 export CONDA_PKGS_DIRS="$RECIPE_CONDA_CACHE"
-CONDA_OFFLINE=false CONDA_NO_PLUGINS=true conda search \
-  --override-channels -c "$RECIPE_CHANNEL" --repodata-fn repodata.json "nodejs=24.22.1"
+recipe_output_channel="file://$RECIPE_OUTPUT"
+export CONDA_CHANNELS="$recipe_output_channel,$RECIPE_CHANNEL"
+export CONDA_REPODATA_FNS=repodata.json CONDA_LOCAL_REPODATA_TTL=0
+mkdir -p "$RECIPE_OUTPUT"/{linux-64,noarch}
+conda index "$RECIPE_OUTPUT"
+CONDA_OFFLINE=false CONDA_NO_PLUGINS=true CONDA_SOLVER=classic conda search \
+  --override-channels -c "$recipe_output_channel" -c "$RECIPE_CHANNEL" \
+  --repodata-fn repodata.json "nodejs=24.22.1"
 export npm_config_offline=true CONDA_OFFLINE=true CONDA_SOLVER=libmamba
 conda-build "$RECIPE_SOURCE/devtools/conda-build" \
   --override-channels -c "$RECIPE_CHANNEL" --croot "$RECIPE_WORK" \
   --output-folder "$RECIPE_OUTPUT" --package-format .tar.bz2 \
   --no-anaconda-upload --no-test
+CONDA_OFFLINE=false CONDA_NO_PLUGINS=true CONDA_SOLVER=classic conda search \
+  --override-channels -c "$recipe_output_channel" -c "$RECIPE_CHANNEL" \
+  --repodata-fn repodata.json "molsyssketcher=0.0.0"
 conda-build --test "$RECIPE_OUTPUT/noarch/molsyssketcher-0.0.0-res_0.tar.bz2" \
   --override-channels -c "$RECIPE_CHANNEL" --croot "$RECIPE_TEST_WORK" \
   --output-folder "$RECIPE_OUTPUT" --no-anaconda-upload
@@ -105,6 +115,13 @@ Compare the original archive's SHA-256 before and after testing. Inspect its
 generic resource payload with MolSysSuite, install the original archive in a
 fresh prefix, and run the separate Node and visual consumers on that prefix.
 [Conda-build command reference](https://docs.conda.io/projects/conda-build/en/latest/resources/commands/conda-build.html)
+
+The Nauta rehearsal uses this sequence with the frozen `baf92f5` recipe. The
+builder with only the input channel seeded failed while libmamba reloaded the
+output channel. After seeding both channels, the first build under the home
+directory picked up unrelated `@types/node` declarations. The same source and
+recipe completed in isolated scratch.
+[Exact archive rehearsal](../../devguide/evidence/nauta_exact_conda_rehearsal_20261203.json)
 
 The private receipt identifies the exact source, archive, installed controls and
 selected Linux browser/Qt profiles. The public staging/promotion plan, installed

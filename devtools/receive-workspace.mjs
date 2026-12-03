@@ -706,7 +706,9 @@ async function receive({ page, check, output, receipt }, send) {
       );
     }),
   );
-  await click("[data-workspace-panel=interaction] button:first-of-type");
+  await click(
+    "[data-workspace-panel=interaction] fieldset button:first-of-type",
+  );
   check(
     "trusted_observation_inspection_exposes_native_method_values_and_exact_analysis_reference",
     await page.evaluate(() => {
@@ -811,7 +813,7 @@ async function receive({ page, check, output, receipt }, send) {
       const { workspace } = workspaceExample;
       return (
         panel.querySelector("select").disabled &&
-        panel.querySelector("button").disabled &&
+        panel.querySelector("fieldset button").disabled &&
         panel.textContent.includes("No targets match this search.") &&
         workspace.views.interaction.state.selection === selected &&
         workspace.views.interaction.state.accepted === interaction &&
@@ -1073,7 +1075,9 @@ async function receive({ page, check, output, receipt }, send) {
       );
     }),
   );
-  await click("[data-workspace-panel=interaction] button:first-of-type");
+  await click(
+    "[data-workspace-panel=interaction] fieldset button:first-of-type",
+  );
   check(
     "ligand_open_retains_independent_analysis_parent_state_and_complete_ring_roles",
     await page.evaluate(() => {
