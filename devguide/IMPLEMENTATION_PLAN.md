@@ -27,7 +27,10 @@ announcements and Orca speaks the five selection statuses. The Sabueso
 window receives the native tree on Ubuntu's AT-SPI-enabled Qt 6.10.2.
 Both inspectors support a host announcement callback. A QWebChannel trial
 receives exact Qt speech via the native announcement API.
-Supported Qt host integration and independent researcher review remain P5.1 work.
+The Sabueso development explorer delivers both inspectors' exact statuses to
+Orca on Nauta. Supported delivery receiving and independent researcher review
+remain P5.1 work.
+[Connected Explorer receiving](evidence/sabueso_linked_inspector_orca_20261203.json)
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual

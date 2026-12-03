@@ -382,11 +382,48 @@ current page and dispatched the exact text on the accessible view with
 `QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(view, message))`.
 The handler submitted plain text through Qt with polite priority. Ubuntu
 PySide/Qt WebEngine 6.10.2 with an enabled AT-SPI bridge received this path.
-The supported Sabueso installation still needs the native endpoint wired into
-its actual explorer and a Qt build with that bridge enabled.
+The supported Sabueso installation still needs receiving with the native
+endpoint and an AT-SPI-enabled Qt build.
 [Qt WebChannel](https://doc.qt.io/qt-6/qtwebchannel-javascript.html) ·
 [Native announcement API](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QAccessibleAnnouncementEvent.html) ·
 [Receiving evidence](evidence/host_inspector_announcements_20261129.json)
+
+### Linked 1BRS development inspector
+
+Build `1brs-inspector-announcements@1` from the admitted
+`1brs-native-controls@1` site and the installed D49 resource prefix.
+The stage verifies the admitted manifest and Card/Deck binding. It carries
+the exact prepared model, Viewer, structure frame and source assertion into
+the new site. The binding records the new manifest SHA-256. The preview
+mounts the interaction inspector after the diagram is ready and retires it
+before the diagram is disposed.
+
+The inspector dispatches `molsyssketcher-inspector-announcement` on its
+own document with a string `detail`. A host that consumes the cancelable
+event calls `preventDefault()`. When the event proceeds normally, the
+inspector uses its browser announcement path. Sabueso's development
+explorer receives the current frame's events under #152.
+
+```bash
+node devtools/stage-linked-inspector-handoff.mjs \
+  "$admitted_site" "$d49_prefix" "$review_site"
+node devtools/receive-linked-inspector.mjs chromium "$review_site" "$chromium_receipt"
+PYTHONPATH="$sabueso" node devtools/receive-linked-inspector.mjs \
+  qt "$review_site" "$qt_receipt" "$sabueso" --desktop
+```
+
+The standalone handoff passes nine Chromium and fifteen Qt checks, including
+exact selection, a browser-available clear, diagram replacement and silence
+after disposal. Sabueso's Forgejo development revision `52c51e8e` accepts the
+handoff. Qt 6.11.2 on Nauta sends the six exact selection, clear and replacement
+statuses through AT-SPI and Orca 50.3. Closing, reopening and returning to the
+Deck yield no additional status. The private speech capture and stage receipt
+identify the tested files and settings. Independent researcher review remains
+under MolSysSketcher #22.
+
+[Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
+[D49 resource identity](evidence/ixtlilton_candidate_qualification_20261203.json) ·
+[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
 ## Executed receiving and remaining consumer work
 

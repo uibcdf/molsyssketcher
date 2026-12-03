@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/sabueso/issues/152",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/22"
+  ],
+  "scope": "Development 1BRS handoff and real connected-display receiving in the Sabueso Qt explorer. Independent researcher review and receiving in a supported delivery remain P5.1 work.",
+  "handoff": {
+    "handoff": "1brs-inspector-announcements@1",
+    "site": "/fast_data_2/scratch/diego/sketcher-1brs-inspector.S2JWXy/site",
+    "baseManifestSha256": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+    "manifestSha256": "886bf28b17be3e0382a5f2ce7c7b7e59495dcb178d37150dcbb58605f353927b",
+    "modelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+    "viewerSha256": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+    "originalBindingSha256": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+    "bindingSha256": "8393b705738cfa00a97888722725455ff7542dd77b7872cc2afc5bba2f5af5c8",
+    "retainedBinding": {
+      "preparedSourceSha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+      "cardRef": "sabueso:protein:uniprot:P00648@sha256:077f917d025281bd3c67440fb26c4392264e15006af0d60938b7855aafb6b6b1",
+      "deckOccurrence": "DM_80c06b317b051a5e32cbb1348c95531a084a8152fdef7f2a696f1f95dac71bfd",
+      "sourceAssertionId": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee",
+      "sourceAssertionSha256": "b142606b5e20c1f0f0c0e1b5df4d063a61575eec4d26b5068e304677af59370a"
+    },
+    "retainedFileSha256": {
+      "index.html": "804e2b4b51a521aef01382e6748d79a2186108ac5b9cd2843b01ce7f27aaaa0e",
+      "linked.json": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+      "viewer.js": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+      "structure.html": "da88228e201f7d98939e1fbec3046316a8b7048bf4eefaf5cad56b3143ed368c",
+      "structure.mjs": "d59d9807f577b80a194b6a5a47879728eedfaacad71b92cba1967286e5852941",
+      "server.mjs": "a7795063be6263e7f7504861c525e33fb7f06a2a65df906b75ca18aa5790fd81"
+    },
+    "modulePrefixArchiveSha256": "cfdeb5ec2b4eb13f5ee6e80316d36fac1501c30dda91d53627b8cb8f173a6d71",
+    "modulePrefixManifestSha256": "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9",
+    "declaredFiles": 93,
+    "declaredBytes": 8542494,
+    "twoStagesByteIdentical": true,
+    "stagerRefusedChangedModelWithoutLeavingOutput": true,
+    "stagerSha256": "404f80942e1460ac13365a463f10ac5ebf0b03b729db63ad3e7d51e95e456b4c",
+    "receiverSha256": "14b7d420c4dbd56a50ae3e1b35ac754fb144ed6e909bf50883cc461c05ced42a"
+  },
+  "directReceiving": {
+    "checks": {
+      "chromium": {
+        "checksPassed": 9,
+        "receiptSha256": "2fbf12279ba488b0b48ede5210b7a6ae8206f19e4c1cc8b055dc3cefb33fa356",
+        "browser": "158.0.8127.107",
+        "announcement": {
+          "selection": {
+            "text": "Selected donor, occurrence 0, BARNASE · LYS 27 · group 26 source-atom:431",
+            "cancelable": true,
+            "accepted": true,
+            "fromDocument": true
+          },
+          "clear": {
+            "text": "No selection.",
+            "cancelable": true,
+            "accepted": false,
+            "fromDocument": true
+          },
+          "replacement": {
+            "text": "No selection.",
+            "cancelable": true,
+            "accepted": false,
+            "fromDocument": true
+          },
+          "additionalAfterClose": 0
+        },
+        "closedWhileReloading": {
+          "disposed": 1,
+          "retiredDiagram": true,
+          "retiredFrame": true,
+          "retiredTarget": true,
+          "parentReleasedViewer": true,
+          "frameReleasedReady": true,
+          "statusUnchanged": true,
+          "operationsAfterDispose": []
+        }
+      },
+      "qt": {
+        "checksPassed": 15,
+        "receiptSha256": "4e566b03df7645899b1176ffac574638ab5801a90a6063f2a4c52620c0e4dd68",
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "announcement": {
+          "selection": {
+            "text": "Selected donor, occurrence 0, BARNASE · LYS 27 · group 26 source-atom:431",
+            "cancelable": true,
+            "accepted": true,
+            "fromDocument": true
+          },
+          "clear": {
+            "text": "No selection.",
+            "cancelable": true,
+            "accepted": false,
+            "fromDocument": true
+          },
+          "replacement": {
+            "text": "No selection.",
+            "cancelable": true,
+            "accepted": false,
+            "fromDocument": true
+          },
+          "additionalAfterClose": 0
+        },
+        "closedWhileReloading": {
+          "disposed": 1,
+          "retiredDiagram": true,
+          "retiredFrame": true,
+          "retiredTarget": true,
+          "parentReleasedViewer": true,
+          "frameReleasedReady": true,
+          "statusUnchanged": true,
+          "operationsAfterDispose": []
+        }
+      }
+    },
+    "unitLogSha256": "055024f39f49b820f68f43fd13f4efa96af1c91b3d6dd2cca65419f4cbfa60a2",
+    "firstGenericProbe": {
+      "verifiedInspectorSelectionClearAndNoDuplicate": true,
+      "reportedAnUnavailableViewerControlBeforeTheClosureTest": true,
+      "receiptSha256": "9664762593ee2166cdb22dd1d2a6422b45002c124080fc8894f341122068e336"
+    }
+  },
+  "sabueso": {
+    "sourceRevision": "52c51e8ec70e55b246347820838c095af09dda56",
+    "sourceTree": "b72731e5eb7a2a069f59af3b7c707322e9cc0ea2",
+    "branch": "work/explorer-0170-on-0160",
+    "ownerReceiptSha256": "28f53e525c03748d63990f3b0ba1815bf9bce76a4013e3a80a2d16a1fd705b7d",
+    "ownerOfflineChecksPassed": 35,
+    "ownerOffscreenChecks": "Exact Qt announcement events and browser fallback with controlled accessibility availability.",
+    "inputsSha256": {
+      "deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "bts_handoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+      "worker": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+      "renderer_manifest": "7778057968f2f475a248f96042018096bbc2de313530337f0fcfb33385f25831",
+      "linked_binding": "8393b705738cfa00a97888722725455ff7542dd77b7872cc2afc5bba2f5af5c8",
+      "linked_manifest": "886bf28b17be3e0382a5f2ce7c7b7e59495dcb178d37150dcbb58605f353927b",
+      "viewer": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838"
+    }
+  },
+  "connectedExplorer": {
+    "host": "Nauta connected Wayland display",
+    "python": "3.14.10",
+    "qt": "6.11.2 6.11.2",
+    "orca": "50.3-0ubuntu0.1",
+    "realQtAccessibilityActive": true,
+    "activation": "Private AT-SPI session and Orca active before launching Sabueso. The Qt observer forwards every event to the original implementation.",
+    "checks": {
+      "molecular_initial_render_quiet_and_qt_bridge_isolated": true,
+      "molecular_exact_select_clear_no_duplicate_and_keyboard_focus": true,
+      "interaction_exact_select_clear_and_target_change_without_duplicate": true,
+      "replacing_diagram_announces_exact_clear_once": true,
+      "retired_frame_cannot_announce": true,
+      "reopening_linked_preview_starts_quiet": true,
+      "deck_return_is_quiet": true,
+      "actual_qt_and_atspi_deliver_six_exact_announcements": true
+    },
+    "announcementSequence": [
+      "BTS select",
+      "BTS clear",
+      "1BRS select",
+      "1BRS clear",
+      "1BRS second target",
+      "Diagram replacement clear"
+    ],
+    "qtMessages": [
+      {
+        "message": "Selected atom atom:0, C, 1 attached hydrogens",
+        "politeness": "Polite"
+      },
+      {
+        "message": "No selection.",
+        "politeness": "Polite"
+      },
+      {
+        "message": "Selected Hydrogen bond, occurrence 0, 3 roles, donor hydrogen distance 0.10100012901610979 nm, donor acceptor distance 0.2899809981274056 nm, hydrogen acceptor distance 0.1900169573029878 nm, dha angle 2.9642562930054854 radians, hda angle 0.11585476469171535 radians",
+        "politeness": "Polite"
+      },
+      {
+        "message": "No selection.",
+        "politeness": "Polite"
+      },
+      {
+        "message": "Selected Hydrogen bond, occurrence 1, 3 roles, donor hydrogen distance 0.10100034678187272 nm, donor acceptor distance 0.2736385377941639 nm, hydrogen acceptor distance 0.17709086449414768 nm, dha angle 2.7688308185634134 radians, hda angle 0.23793104734034998 radians",
+        "politeness": "Polite"
+      },
+      {
+        "message": "No selection.",
+        "politeness": "Polite"
+      }
+    ],
+    "atspiMessagesAndPrioritiesMatched": true,
+    "orcaExactSpeechMatched": true,
+    "silentCloseReopenAndDeckReturn": true,
+    "retiredFrameCannotAnnounce": true,
+    "audioSha256": "923bbb0d025fac4e29f93105a1eb3cd388c8f896a8a383de0f483b066b56ec1b",
+    "audioBytesBeforeApplication": 188138,
+    "audioBytesAfterApplication": 5347088,
+    "unitLogSha256": "ab9b5ecae2d9800622da82284102d6f20aa02dbbb8915c2623fb7a83524a860d",
+    "ownerProbeReceiptSha256": "7975b9829a685d13f646864250a9157e4b5ceadd2b32517232221285df6da73b",
+    "qtEventsSha256": "2664664bea85d663880f122573852e5ed58de533bb3e25e01d25c45196f2b4a6",
+    "atspiTraceSha256": "6a18d7310c5c4994bc454fe847abbf479fda12941a6f6234c563dd2dd30af791",
+    "orcaSpeechReceiptSha256": "413a3cdaeeb41ef20809d397068c13a8c33dfea25238940f5b603aa3b5505cd1",
+    "orcaTraceSha256": "73fca3ddab382c9da96366fe07312bad53f5e7f03c4c8fe840ad23cfd1857929",
+    "retainedDirectoryOnNauta": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/sabueso-152-orca.ZnN4hk",
+    "probeFilesSha256": {
+      "check-speech.py": "038da4f35c17ba6e709d9b3ee82d567c4a80246884d1407e5233779350f32198",
+      "observe-qt-announcements.py": "02632a79a663a4d4ee9efb6e6abab4046256403fce0731a46514c46e27ddd7fb",
+      "orca-explorer.sh": "c4828bd62b6a130dae2ac366ea3b34d373379aba94c132019f031259e56e59f0",
+      "receive-announcements.mjs": "7962564c418738c59cdf6ab08909de7859e3d8f19d6b81664b5ecce288e56914",
+      "run.sh": "f6a3d6f1d18c7e4e93c945f0ef7d0c66cc416ad41ee190ad230eeb8b4d80d6a6"
+    },
+    "firstAttempts": [
+      {
+        "finding": "AT-SPI's private service initially inherited the default settings backend.",
+        "correction": "Select the isolated memory settings backend before starting the session bus.",
+        "logSha256": "abbb56477eb0c041292239a4db49fd6e9552a74105a3df906123b87cbef97e75"
+      },
+      {
+        "finding": "Orca spoke the first two statuses and the second arrived in its flushed trace. The synchronous trace check timed out before that flush.",
+        "correction": "Pace the actions while observing native Qt and check the Orca trace after the reader exits.",
+        "logSha256": "119b810badfebb0a8f788358229eae8003f01c604a8573b7ce774823ef0c3d28"
+      }
+    ],
+    "observedSeconds": 32.348,
+    "peakMemoryMiB": 985.9,
+    "limits": {
+      "cpuEquivalents": 2,
+      "memoryMaxMiB": 6144,
+      "swapMaxMiB": 0,
+      "tasksMax": 224
+    }
+  }
+}

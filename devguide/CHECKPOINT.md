@@ -26,9 +26,12 @@ readback. Both Ixtlilton units exited before the turn was released.
 
 P1.2 and P5.2 await the qualified Sabueso installation and its preparation
 companion. Sabueso has deferred the Conda qualification under its temporary
-delivery profile. P5.1 awaits the development integration of both inspectors'
-native announcements and the independent Orca review. P5.2 also retains its
-resource budget acceptance.
+delivery profile. The Sabueso development explorer at `52c51e8e` delivers six
+exact statuses from both inspectors through Qt, AT-SPI and Orca on Nauta.
+Closing, reopening and returning to the Deck leave the retired inspector
+silent. P5.1 retains supported delivery receiving and the independent Orca
+review. P5.2 also retains its resource budget acceptance.
+[Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
