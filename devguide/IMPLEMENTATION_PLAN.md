@@ -89,9 +89,9 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 58 done, 5 partial and 6 todo**. Five completed steps
+There are **69 microsteps: 60 done, 3 partial and 6 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **84.1%**. The goal is to
+These unweighted counts put step completion at **87.0%**. The goal is to
 receive all 69 steps. The remaining scope and required evidence for each
 step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).

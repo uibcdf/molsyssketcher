@@ -6,10 +6,10 @@ GitHub access and mirroring remain paused.
 
 ## Restart from here
 
-The [living plan](IMPLEMENTATION_PLAN.md) records **60 of 69 steps complete
-(87.0%)**, with 3 partial and 6 todo. Continue the remaining steps toward
-69/69 as their acceptance evidence becomes available. Both primary views
-retain independent acceptance.
+The [living plan](IMPLEMENTATION_PLAN.md) records
+**69 microsteps: 60 done, 3 partial and 6 todo**. This is **87.0% complete**. Continue the remaining
+steps toward 69/69 as their acceptance evidence becomes available. Both
+primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
