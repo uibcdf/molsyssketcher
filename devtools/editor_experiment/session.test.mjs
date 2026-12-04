@@ -182,6 +182,54 @@ test("a native page for the same molecule in a different exact context enters as
   }
 });
 
+test("only a current native validation can export an immutable draft snapshot", () => {
+  const session = create();
+  const validation = fixture.cases["remove-terminal-carbon"].validation;
+  const refused = () =>
+    assert.throws(() => session.exportValidatedDraft(), {
+      code: "invalid-input",
+    });
+  refused();
+  session.apply(invalid);
+  session.receiveValidation(
+    session.request("validation"),
+    fixture.cases["invalid-oxygen"].validation,
+  );
+  refused();
+  session.undo();
+  session.apply(remove);
+  session.receiveValidation(session.request("validation"), validation);
+
+  const snapshot = session.exportValidatedDraft();
+  assert.equal(snapshot.schemaVersion, 1);
+  assert.deepEqual(snapshot.revision, {
+    instanceId: "editor-control",
+    generation: 4,
+  });
+  assert.deepEqual(snapshot.source, {
+    original: session.source.original,
+    context: session.source.context,
+  });
+  assert.deepEqual(snapshot.validation, validation);
+  assert.equal(Object.isFrozen(snapshot.validation.graph.atoms[0]), true);
+  const exported = JSON.stringify(snapshot);
+  const saved = session.saveDraft();
+
+  const pending = session.request("validation");
+  refused();
+  session.undo();
+  session.redo();
+  assert.equal(session.receiveValidation(pending, validation), "stale");
+  refused();
+
+  session.receiveValidation(session.request("validation"), validation);
+  session.openDraft(saved);
+  refused();
+  assert.equal(JSON.stringify(snapshot), exported);
+  session.dispose();
+  assert.throws(() => session.exportValidatedDraft(), { code: "disposed" });
+});
+
 test("saved invalid draft reopens without a current layout, history or previous receipts", () => {
   const session = create();
   session.apply(invalid);

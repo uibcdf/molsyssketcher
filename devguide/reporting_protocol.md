@@ -310,11 +310,14 @@ the provisioned native RDKit environment. Browser evidence, the native chemical
 oracle and graphical review have different scopes; none qualifies Qt or the
 complete primary views. See [the profile](MOLECULAR_SVG_PROFILE.md).
 
-The P2.5 internal selector is `devtools/editor_experiment/session.test.mjs`,
+The internal editor selector is `devtools/editor_experiment/session.test.mjs`,
 compiled/type-checked and run by `npm run test:experiment`. `npm run check`
 includes that runner. Native controls live in `devtools/tests/test_editor_experiment.py`
 and use pytest-receptor; browser receiving stays in `tests/browser/svg.browser.mjs`.
-These selectors receive a developer experiment, not a shipped editing API.
+The P6.5 topology handoff also uses
+`devtools/molsysmt_adapter/tests/test_validated_draft.py` with pytest-receptor.
+These selectors exercise the developer experiment tracked in
+[Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11).
 
 The first MolSysMT source-provider selector is
 `devtools/molsysmt_adapter/tests/test_projection.py`, using pytest-receptor via

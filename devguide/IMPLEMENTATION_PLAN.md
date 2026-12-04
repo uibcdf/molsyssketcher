@@ -342,6 +342,9 @@ supplies a topology control for P6.1 through P6.3.
 The native ethanol control also exercises affected-page retirement and retained
 owner quantities through edit history and reopen in the internal model.
 [Native editor context](EDITOR.md#native-interaction-context-in-the-internal-editor)
+An explicit export from the internal editor carries a validated draft revision
+to MolSysMT as a topology with stable draft labels and zero structures.
+[P6.5 topology control](EDITOR.md#validated-draft-handoff-in-the-internal-editor)
 
 ## Delivery gates and dependencies
 

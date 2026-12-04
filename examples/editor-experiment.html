@@ -49,6 +49,7 @@
       ><button id="undo">Undo</button><button id="redo">Redo</button
       ><button id="readonly">Attempt read-only edit</button>
       <button id="save-draft">Save draft</button>
+      <button id="export-validated-draft">Export validated draft</button>
       <label for="open-draft">Open draft</label>
       <input id="open-draft" type="file" accept=".json,application/json" />
     </div>
@@ -69,7 +70,7 @@
         await fetch("/tests/data/editor-experiment.json")
       ).json();
       const session = new EditExperiment({
-        instanceId: "editable-control",
+        instanceId: crypto.getRandomValues(new Uint32Array(4)).join("-"),
         editable: true,
         source: fixture.source,
         graph: fixture.initialGraph,
@@ -128,7 +129,7 @@
         session.select(pick ? { kind: pick.kind, id: pick.semanticId } : null);
         show();
       });
-      const bind = (id, action) =>
+      const bind = (id, action, { redraw = true } = {}) =>
         document.querySelector(id).addEventListener("click", async () => {
           try {
             action();
@@ -136,7 +137,7 @@
             document.querySelector("#status").textContent = error.message;
             return;
           }
-          await render();
+          if (redraw) await render();
         });
       bind("#double", () =>
         session.apply({ kind: "set-bond-order", bondId: "bond:0", order: 2 }),
@@ -149,16 +150,30 @@
       );
       bind("#undo", () => session.undo());
       bind("#redo", () => session.redo());
-      document.querySelector("#save-draft").addEventListener("click", () => {
+      const downloadJson = (text, filename) => {
         const url = URL.createObjectURL(
-          new Blob([session.saveDraft()], { type: "application/json" }),
+          new Blob([text], { type: "application/json" }),
         );
         const link = document.createElement("a");
         link.href = url;
-        link.download = "ethanol-draft.json";
+        link.download = filename;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 0);
-      });
+      };
+      bind(
+        "#save-draft",
+        () => downloadJson(session.saveDraft(), "ethanol-draft.json"),
+        { redraw: false },
+      );
+      bind(
+        "#export-validated-draft",
+        () =>
+          downloadJson(
+            JSON.stringify(session.exportValidatedDraft()),
+            "validated-ethanol-draft.json",
+          ),
+        { redraw: false },
+      );
       let openIntent = 0;
       document
         .querySelector("#open-draft")

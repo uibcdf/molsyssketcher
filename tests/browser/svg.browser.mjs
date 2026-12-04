@@ -1229,6 +1229,55 @@ test("internal terminal carbon removal preserves the selected oxygen through nat
     );
   }));
 
+test("internal validated draft exports the current graph for MolSysMT and refuses a restored draft", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/editor-experiment.html`);
+    await page.waitForFunction(() => window.ready);
+    let downloads = 0;
+    page.on("download", () => ++downloads);
+    const exportDraft = page.locator("#export-validated-draft");
+    const expectRefusal = async () => {
+      await exportDraft.click();
+      await page.waitForFunction(() =>
+        document
+          .querySelector("#status")
+          .textContent.includes("Receive a valid native report"),
+      );
+    };
+    await expectRefusal();
+    await page.locator("#remove-terminal-carbon").click();
+    await page.locator("#validate").click();
+    await page.waitForFunction(
+      () => experiment.session.state.validation.status === "valid",
+    );
+
+    const ready = page.waitForEvent("download");
+    await exportDraft.click();
+    const downloaded = await ready;
+    const bytes = readFileSync(await downloaded.path());
+    assert.equal(
+      downloaded.suggestedFilename(),
+      "validated-ethanol-draft.json",
+    );
+    const snapshot = JSON.parse(bytes);
+    assert.equal(snapshot.kind, "validated-ethanol-draft-experiment");
+    assert.equal(snapshot.revision.generation, 2);
+    assert.deepEqual(
+      snapshot.validation,
+      await page.evaluate(
+        () => experiment.fixture.cases["remove-terminal-carbon"].validation,
+      ),
+    );
+    assert.equal(snapshot.source.original.data, "CCO\n");
+    assert.equal(snapshot.source.context.structure, "no-physical-structure");
+
+    await page.locator("#undo").click();
+    await page.waitForFunction(() => window.renderedGeneration === 3);
+    await expectRefusal();
+    assert.equal(downloads, 1);
+    writeFileSync(join(evidence, "validated-ethanol-draft.json"), bytes);
+  }));
+
 test("internal controlled deliveries retire old validation after undo and accept only newest same-graph layout", async () =>
   withPage(async (page) => {
     await page.goto(`${server.url}/examples/editor-experiment.html`);

@@ -81,6 +81,12 @@ native page while an unrelated ionic page stays current. Undo, redo
 and draft reopen preserve the original records and their historical status.
 [Native editor context](EDITOR.md#native-interaction-context-in-the-internal-editor)
 
+The internal editor exports an exact validated draft revision to MolSysMT.
+The terminal-carbon control keeps both atom labels and the surviving bond
+label in the returned topology, which has zero structures. It prepares the
+production handoff under P6.5.
+[Validated draft handoff](EDITOR.md#validated-draft-handoff-in-the-internal-editor)
+
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
 the guided follow-up and the existing BindingMT and development-host evidence.

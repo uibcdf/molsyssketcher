@@ -229,6 +229,49 @@ npm run test:experiment
 [Lifecycle tests](../devtools/editor_experiment/session.test.mjs) ·
 [Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
 
+## Validated draft handoff in the internal editor
+
+**Export validated draft** writes the experiment's version 1 snapshot from a
+current RDKit validation. The file carries the editor instance and generation,
+the exact original declaration and context, and the validated graph with its
+draft IDs. Editing, undo, redo or opening a saved draft calls for another
+validation. A pending or refused validation prevents export. The exported
+revision remains available after the editor moves on.
+
+The development receiver sanitizes the submitted graph with RDKit and checks
+its isomeric SMILES against the submitted validation. It creates a fresh
+MolSysMT topology and checks the readback before assigning the original draft
+IDs as native atom and bond labels. For the terminal-carbon control,
+`atom:1` and `atom:2` occupy native indices 0 and 1, and `bond:1` occupies native
+index 0. The new system has zero structures. The handoff runs topology
+conversion and readback.
+The receipt records the input file's SHA-256 and identifies the submitted
+revision and both native runtimes.
+
+On 2026-12-03 Ixtlilton passed the four internal Chromium tests on
+158.0.8127.88. The new test downloaded the file after validating generation 2
+and received the expected refusal before validation and after undo. RDKit
+2026.09.2 and MolSysMT `0.23.0+1045.gbe9aadc06` from editable source
+`0853f211408c12ed1bbd59092fb4cd2f82e853af` received those exact bytes
+and returned the same revision. Eleven native tests, thirteen editor tests
+and the npm clean-consumer check passed. The download SHA-256 was
+`01a9c6b7d73297e9805dfb114db857ff52fd7de35301c2212b39a2cee68c9b0f`.
+
+Run the Chromium selector and feed its exact downloaded file to the receiver
+from the development checkout.
+
+```bash
+npm run build:experiment
+export MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR="$(mktemp -d /tmp/sketcher-handoff.XXXXXX)"
+node --test --test-isolation=none --test-name-pattern='internal validated draft' tests/browser/svg.browser.mjs
+python -m devtools.editor_experiment.receive_validated_draft "$MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR/validated-ethanol-draft.json"
+python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_validated_draft.py
+```
+
+This topology control advances the internal P6.5 experiment. The production
+workflow and its reviewed editing journeys remain open.
+[Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
+
 ## Production editing capabilities
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment

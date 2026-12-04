@@ -390,6 +390,32 @@ export class EditExperiment {
     return text;
   }
 
+  exportValidatedDraft() {
+    this.#live();
+    const validation = this.#validation;
+    if (
+      validation.status !== "valid" ||
+      validation.provider.name !== "RDKit" ||
+      validation.provider.operation !== "SanitizeMol" ||
+      !validation.provider.version.trim() ||
+      !validation.isomericSmiles?.trim()
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "Receive a valid native report for the current draft before exporting.",
+      );
+    return owned({
+      schemaVersion: 1,
+      kind: "validated-ethanol-draft-experiment",
+      revision: { instanceId: this.#instanceId, generation: this.#generation },
+      source: {
+        original: this.#source.original,
+        context: this.#source.context,
+      },
+      validation,
+    } as const);
+  }
+
   /** Start from a received draft at a fresh revision against the exact source. */
   openDraft(text: string): void {
     this.#write();
