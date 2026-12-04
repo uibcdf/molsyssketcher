@@ -44,6 +44,12 @@ twelve adjacent comparisons. The connected Qt comparison and budget acceptance
 remain open.
 [Source navigation timing](TESTS_AND_VALIDATION.md#timing-source-navigation-at-the-browser-dom-commit)
 
+The unshipped editor experiment now removes a terminal carbon from ethanol.
+RDKit's surviving indices 0 and 1 map to draft IDs `atom:1` and `atom:2`.
+The control covers the existing file schema, the reduced-draft schema and
+the exact selection across graph history. Production editing remains under P6.
+[Terminal carbon control](EDITOR.md#terminal-carbon-removal-in-the-internal-experiment)
+
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
 the guided follow-up and the existing BindingMT and development-host evidence.

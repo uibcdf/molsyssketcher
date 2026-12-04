@@ -151,6 +151,45 @@ node devtools/receive-editor-draft.mjs chromium "$draft_work/site" "$draft_work/
 node devtools/receive-editor-draft.mjs qt "$draft_work/site" "$draft_work/qt" ../sabueso
 ```
 
+## Terminal carbon removal in the internal experiment
+
+**Remove terminal carbon** deletes the initial ethanol `atom:0` and its
+incident `bond:0` in one edit. The surviving carbon and oxygen keep
+`atom:1` and `atom:2`; their bond keeps `bond:1`. The experiment retains
+the exact original `CCO\n` preparation. A removed selection clears,
+and the oxygen remains selected when it survives the edit. Undo and redo
+restore the matching draft graph, drawing and selection in fresh generations.
+
+The RDKit control removes the atom on a native molecule and sanitizes the
+result. Temporary atom-map numbers 2 and 3 survive the provider MOL
+round trip and bind native indices 0 and 1 back to the surviving draft
+IDs. The exported structure reads back as `CO` after clearing those
+identity markers. The stored prepared drawing retains the native provider
+indices and binds its semantic and depiction references to the draft IDs.
+The layout receiver rejects a result that substitutes the provider's renumbered
+IDs for the surviving draft identities.
+
+The reduced draft writes file schema 2. Opening it checks the one-carbon
+removal against the exact initial graph, holds the remaining selection, and
+starts a new revision with fresh preparation required. Fixed-topology
+files continue to use schema 1. The experiment can reopen either file
+shape into a session currently showing the other one.
+
+The [native fixture](../tests/data/editor-experiment.json) is regenerated and
+checked through the same RDKit adapter as the original controls. The
+[experiment tests](../devtools/editor_experiment/session.test.mjs) exercise
+history, file round trips and refusal with the accepted state retained.
+The [Chromium selector](../tests/browser/svg.browser.mjs) drives the real
+editor experiment, Save and Open controls and the resulting SVG selection.
+On 2026-12-03, RDKit 2026.09.2 on Python 3.14.10 reproduced the fixture and
+passed all five native tests. Node passed 148 library and ten experiment
+tests. Chromium 158 passed all three internal editing journeys, including
+reopening the downloaded schema 2 file and restoring the selected oxygen.
+The packed public module passed its clean-consumer check with the
+experiment excluded. This prepares the first topology case for P6.1
+through P6.3.
+[Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
+
 ## Production editing capabilities
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment

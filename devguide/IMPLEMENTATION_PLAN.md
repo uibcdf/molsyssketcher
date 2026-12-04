@@ -326,6 +326,11 @@ readiness alone. A limited milestone names its delivered profile explicitly.
 Advanced editor tools and particular downstream methods can have later
 increments. P6.5 does not implement docking, conformer generation or free energy.
 
+The unshipped ethanol experiment exercises terminal carbon removal with
+exact draft IDs across RDKit renumbering, Save/Open and undo/redo. It
+supplies a topology control for P6.1 through P6.3.
+[Terminal carbon control](EDITOR.md#terminal-carbon-removal-in-the-internal-experiment)
+
 ## Delivery gates and dependencies
 
 P0.6 fixes finite feature matrices and numerical budgets. Shared P0/P1

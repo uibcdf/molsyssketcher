@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { chromium } from "playwright";
 import { startBrowserServer } from "../../devtools/browser-server.mjs";
@@ -1158,6 +1158,75 @@ test("internal native draft journey restores graph, IDs, selection and actual dr
     await page.locator("#readonly").click();
     assert.equal(await page.evaluate(() => window.readonlyRejected), true);
     assert.equal(await page.locator("#source").textContent(), "CCO\n");
+  }));
+
+test("internal terminal carbon removal preserves the selected oxygen through native layout, undo and file reopen", async () =>
+  withPage(async (page) => {
+    await page.goto(`${server.url}/examples/editor-experiment.html`);
+    await page.waitForFunction(() => window.ready);
+    await page.evaluate(() => {
+      const { view } = experiment;
+      view.setSelection(
+        { kind: "atom", semanticId: "atom:2" },
+        view.state.accepted.scene.generation,
+      );
+    });
+
+    await page.locator("#remove-terminal-carbon").click();
+    await page.waitForFunction(() => window.renderedGeneration === 2);
+    assert.equal(await page.locator("#drawing").isVisible(), false);
+
+    const receiveEditedLayout = async () => {
+      await page.locator("#validate").click();
+      await page.waitForFunction(() => {
+        const { session, view } = experiment;
+        return (
+          session.state.validation.status === "valid" &&
+          view.state.accepted.document.atoms.length === 2 &&
+          view.state.selection?.semanticId === "atom:2" &&
+          document.querySelector('#drawing [data-layer="selection"] > *') !==
+            null
+        );
+      });
+      assert.deepEqual(
+        await page.evaluate(() =>
+          experiment.view.state.accepted.document.atoms.map(
+            ({ id, providerIndex }) => [id, providerIndex],
+          ),
+        ),
+        [
+          ["atom:1", 0],
+          ["atom:2", 1],
+        ],
+      );
+    };
+    await receiveEditedLayout();
+
+    const ready = page.waitForEvent("download");
+    await page.locator("#save-draft").click();
+    const saved = readFileSync(await (await ready).path());
+    assert.equal(JSON.parse(saved).schemaVersion, 2);
+
+    await page.locator("#undo").click();
+    await page.waitForFunction(
+      () =>
+        window.renderedGeneration === 3 &&
+        experiment.view.state.accepted.document.atoms.length === 3,
+    );
+    assert.equal(await page.locator("#source").textContent(), "CCO\n");
+
+    await page.locator("#open-draft").setInputFiles({
+      name: "ethanol-draft.json",
+      mimeType: "application/json",
+      buffer: saved,
+    });
+    await page.waitForFunction(() => window.renderedGeneration === 4);
+    assert.equal(await page.locator("#drawing").isVisible(), false);
+    await receiveEditedLayout();
+    assert.equal(
+      await page.evaluate(() => experiment.session.saveDraft()),
+      saved.toString(),
+    );
   }));
 
 test("internal controlled deliveries retire old validation after undo and accept only newest same-graph layout", async () =>

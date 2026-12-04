@@ -1,4 +1,4 @@
-"""Native engine evidence for the fixed internal P2.5 corpus, not production editing."""
+"""Native engine evidence for the fixed internal ethanol draft corpus."""
 
 import json
 
@@ -32,10 +32,11 @@ def test_invalid_native_draft_is_retained_without_a_fabricated_preparation():
     assert case["layouts"] == []
 
 
-def test_all_six_native_layouts_keep_chemistry_and_stable_correspondence():
+def test_six_bond_order_layouts_keep_chemistry_and_stable_correspondence():
     corpus = generate()
     count = 0
-    for case in corpus["cases"].values():
+    for name in ("single", "double", "carbonyl"):
+        case = corpus["cases"][name]
         for record in case["layouts"]:
             molecule = Chem.MolFromMolBlock(record["reference"]["molBlock"], removeHs=False)
             assert graph(molecule) == case["graph"]
@@ -48,3 +49,30 @@ def test_all_six_native_layouts_keep_chemistry_and_stable_correspondence():
             }
             count += 1
     assert count == 6
+
+
+def test_terminal_carbon_deletion_keeps_surviving_ids_after_native_renumbering():
+    corpus = generate()
+    case = corpus["cases"]["remove-terminal-carbon"]
+    assert corpus["source"]["original"]["data"] == "CCO\n"
+    assert case["validation"]["isomericSmiles"] == "CO"
+    assert [atom["id"] for atom in case["graph"]["atoms"]] == ["atom:1", "atom:2"]
+    assert case["graph"]["bonds"] == [{"id": "bond:1", "atoms": ["atom:1", "atom:2"], "order": 1}]
+
+    [layout] = case["layouts"]
+    assert layout["preparedToDraft"] == {
+        "atoms": {"atom:0": "atom:1", "atom:1": "atom:2"},
+        "bonds": {"bond:0": "bond:1"},
+    }
+    native = Chem.MolFromMolBlock(layout["reference"]["molBlock"], removeHs=False)
+    assert [(a.GetIdx(), a.GetAtomMapNum(), a.GetTotalNumHs()) for a in native.GetAtoms()] == [
+        (0, 2, 3),
+        (1, 3, 1),
+    ]
+    assert [(a["id"], a["providerIndex"], a["atomMapNumber"]) for a in layout["document"]["atoms"]] == [
+        ("atom:1", 0, 2),
+        ("atom:2", 1, 3),
+    ]
+    assert layout["document"]["bonds"] == [
+        {"id": "bond:1", "providerIndex": 0, "atoms": ["atom:1", "atom:2"]}
+    ]

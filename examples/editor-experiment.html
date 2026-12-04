@@ -39,11 +39,12 @@
     </p>
     <p>
       The original declaration is retained separately. A draft without a current
-      preparation stays visible as explicit bond orders below.
+      preparation stays visible as explicit atoms and bonds below.
     </p>
     <div>
       <button id="double">Set C–C double</button
       ><button id="invalid">Set C–O triple</button
+      ><button id="remove-terminal-carbon">Remove terminal carbon</button
       ><button id="validate">Receive native validation</button
       ><button id="undo">Undo</button><button id="redo">Redo</button
       ><button id="readonly">Attempt read-only edit</button>
@@ -129,7 +130,12 @@
       });
       const bind = (id, action) =>
         document.querySelector(id).addEventListener("click", async () => {
-          action();
+          try {
+            action();
+          } catch (error) {
+            document.querySelector("#status").textContent = error.message;
+            return;
+          }
           await render();
         });
       bind("#double", () =>
@@ -137,6 +143,9 @@
       );
       bind("#invalid", () =>
         session.apply({ kind: "set-bond-order", bondId: "bond:1", order: 3 }),
+      );
+      bind("#remove-terminal-carbon", () =>
+        session.apply({ kind: "remove-terminal-carbon", atomId: "atom:0" }),
       );
       bind("#undo", () => session.undo());
       bind("#redo", () => session.redo());

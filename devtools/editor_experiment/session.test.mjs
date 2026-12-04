@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { prepareSuppliedMolecule } from "../../dist/index.js";
 import fixture from "../../tests/data/editor-experiment.json" with { type: "json" };
 import { EditExperiment } from "../../.experiment/editor_experiment/session.js";
 
@@ -12,6 +13,7 @@ const create = (editable = true) =>
   });
 const change = { kind: "set-bond-order", bondId: "bond:0", order: 2 };
 const invalid = { kind: "set-bond-order", bondId: "bond:1", order: 3 };
+const remove = { kind: "remove-terminal-carbon", atomId: "atom:0" };
 const layout = (name, index = 0) => ({
   graph: fixture.cases[name].graph,
   document: fixture.cases[name].layouts[index].document,
@@ -133,6 +135,100 @@ test("saved invalid draft reopens without a current layout, history or previous 
   assert.equal(reopened.state.validation.status, "invalid");
 });
 
+test("terminal carbon removal retires the deleted selection and keeps exact surviving IDs through history and reopen", () => {
+  const session = create();
+  const name = "remove-terminal-carbon";
+  const survivor = { kind: "atom", id: "atom:2" };
+  const removedSelection = { kind: "bond", id: "bond:0" };
+  session.select(removedSelection);
+  const original = session.saveDraft();
+  const outstanding = session.request("layout");
+
+  session.apply(remove);
+  assert.equal(session.state.selection, null);
+  assert.equal(session.state.layout, null);
+  assert.deepEqual(session.state.graph, fixture.cases[name].graph);
+  assert.equal(session.receiveLayout(outstanding, layout("single")), "stale");
+  session.select(survivor);
+  assert.equal(
+    session.receiveLayout(session.request("layout"), layout(name)),
+    "accepted",
+  );
+  assert.deepEqual(
+    session.state.layout.document.atoms.map(({ id, providerIndex }) => [
+      id,
+      providerIndex,
+    ]),
+    [
+      ["atom:1", 0],
+      ["atom:2", 1],
+    ],
+  );
+  const saved = session.saveDraft();
+  assert.equal(JSON.parse(original).schemaVersion, 1);
+  assert.equal(JSON.parse(saved).schemaVersion, 2);
+  assert.equal(JSON.parse(saved).sourceText, JSON.parse(original).sourceText);
+
+  assert.equal(session.undo(), true);
+  assert.equal(session.saveDraft(), original);
+  assert.equal(session.redo(), true);
+  assert.equal(session.saveDraft(), saved);
+  assert.equal(session.state.layout.origin, "history");
+  session.openDraft(original);
+  assert.equal(session.saveDraft(), original);
+  session.openDraft(saved);
+  assert.equal(session.saveDraft(), saved);
+  assert.deepEqual(session.state.selection, survivor);
+  assert.equal(session.state.layout, null);
+  assert.equal(session.state.validation.status, "unvalidated");
+  assert.equal(session.undo(), false);
+  assert.equal(session.redo(), false);
+});
+
+test("terminal carbon removal refuses other deletions, raw provider numbering and malformed reduced drafts atomically", () => {
+  const session = create();
+  for (const atomId of ["atom:1", "atom:2", "atom:99"])
+    assert.throws(() => session.apply({ ...remove, atomId }), {
+      code: "unsupported-feature",
+    });
+  assert.equal(session.state.generation, 1);
+  assert.throws(() => create(false).apply(remove), {
+    code: "unsupported-feature",
+  });
+  session.apply(remove);
+  const name = "remove-terminal-carbon";
+  const report = structuredClone(layout(name));
+  const raw = report.document;
+  raw.atoms[0].id = "atom:0";
+  raw.atoms[1].id = "atom:1";
+  raw.bonds[0].id = "bond:0";
+  raw.bonds[0].atoms = ["atom:0", "atom:1"];
+  raw.depiction.atoms[0].atomId = "atom:0";
+  raw.depiction.atoms[1].atomId = "atom:1";
+  raw.depiction.bonds[0].bondId = "bond:0";
+  assert.doesNotThrow(() => prepareSuppliedMolecule(raw));
+  assert.equal(
+    session.receiveLayout(session.request("layout"), report),
+    "rejected",
+  );
+  assert.equal(session.state.layout, null);
+  session.receiveLayout(session.request("layout"), layout(name));
+  const before = session.state;
+  assert.throws(() => session.apply(remove), { code: "unsupported-feature" });
+  const saved = session.saveDraft();
+  for (const modify of [
+    (record) => (record.schemaVersion = 1),
+    (record) => (record.graph.atoms[0].id = "atom:0"),
+    (record) => (record.graph.bonds[0].id = "bond:0"),
+    (record) => (record.selection = { kind: "atom", id: "atom:0" }),
+  ]) {
+    const record = JSON.parse(saved);
+    modify(record);
+    assert.throws(() => session.openDraft(JSON.stringify(record)));
+  }
+  assert.deepEqual(session.state, before);
+});
+
 test("corrupt, mismatched or read-only draft intake keeps the accepted state", () => {
   const session = create();
   session.apply(change);
@@ -141,7 +237,7 @@ test("corrupt, mismatched or read-only draft intake keeps the accepted state", (
   const saved = session.saveDraft();
   const before = session.state;
   const mutations = [
-    (record) => (record.schemaVersion = 2),
+    (record) => (record.schemaVersion = 3),
     (record) => (record.sourceText = record.sourceText.replace("CCO", "CCN")),
     (record) => (record.graph.atoms[0].element = "N"),
     (record) => (record.graph.bonds[0].atoms[1] = "atom:2"),

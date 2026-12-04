@@ -15,11 +15,16 @@ export interface DraftGraph {
     readonly order: 1 | 2 | 3;
   }[];
 }
-export type EditOperation = {
-  readonly kind: "set-bond-order";
-  readonly bondId: string;
-  readonly order: 1 | 2 | 3;
-};
+export type EditOperation =
+  | {
+      readonly kind: "set-bond-order";
+      readonly bondId: string;
+      readonly order: 1 | 2 | 3;
+    }
+  | {
+      readonly kind: "remove-terminal-carbon";
+      readonly atomId: string;
+    };
 export interface ReceiptTicket {
   readonly instanceId: string;
   readonly generation: number;
@@ -78,7 +83,13 @@ function admitsSelection(selection: Selection, graph: DraftGraph): boolean {
   return false;
 }
 
-function checkGraph(graph: DraftGraph, document: PreparedMolecule): void {
+function checkGraph(
+  graph: DraftGraph,
+  document: {
+    readonly atoms: DraftGraph["atoms"];
+    readonly bonds: readonly Omit<DraftGraph["bonds"][number], "order">[];
+  },
+): void {
   if (
     !graph ||
     Object.keys(graph).length !== 2 ||
@@ -141,8 +152,27 @@ function checkLayout(graph: DraftGraph, document: PreparedMolecule): void {
   }
 }
 
+function removeTerminalCarbon(graph: DraftGraph, atomId: string): DraftGraph {
+  const atom = graph.atoms.find(({ id }) => id === atomId);
+  const incident = graph.bonds.filter(({ atoms }) => atoms.includes(atomId));
+  if (
+    graph.atoms.length !== 3 ||
+    atom?.element !== "C" ||
+    incident.length !== 1
+  )
+    throw new SketcherError(
+      "unsupported-feature",
+      "The experiment can remove one terminal carbon from the ethanol draft.",
+    );
+  return {
+    atoms: graph.atoms.filter(({ id }) => id !== atomId),
+    bonds: graph.bonds.filter((bond) => bond !== incident[0]),
+  };
+}
+
 export class EditExperiment {
   readonly #source: PreparedMolecule;
+  readonly #sourceGraph: DraftGraph;
   readonly #instanceId: string;
   readonly #editable: boolean;
   #generation = 1;
@@ -177,8 +207,9 @@ export class EditExperiment {
         "unsupported-feature",
         "This experiment receives only the declared implicit-H ethanol controls.",
       );
+    this.#sourceGraph = owned(options.graph);
     this.#content = owned({
-      graph: options.graph,
+      graph: this.#sourceGraph,
       selection: null,
       layout: {
         document: this.source,
@@ -239,8 +270,25 @@ export class EditExperiment {
     });
   }
 
+  #applyGraph(graph: DraftGraph): void {
+    this.#undo.push(this.#content);
+    if (this.#undo.length > HISTORY_LIMIT) this.#undo.shift();
+    this.#redo = [];
+    const selection = this.#content.selection;
+    this.#advance({
+      graph,
+      layout: null,
+      selection: admitsSelection(selection, graph) ? selection : null,
+    });
+  }
+
   apply(operation: EditOperation): boolean {
     this.#write();
+    const { graph } = this.#content;
+    if (operation?.kind === "remove-terminal-carbon") {
+      this.#applyGraph(removeTerminalCarbon(graph, operation.atomId));
+      return true;
+    }
     if (
       operation?.kind !== "set-bond-order" ||
       ![1, 2, 3].includes(operation.order)
@@ -249,22 +297,16 @@ export class EditExperiment {
         "invalid-input",
         "Unsupported typed draft operation.",
       );
-    const bond = this.#content.graph.bonds.find(
-      (b) => b.id === operation.bondId,
-    );
+    const bond = graph.bonds.find((b) => b.id === operation.bondId);
     if (!bond)
       throw new SketcherError("invalid-input", "Unknown semantic bond.");
     if (bond.order === operation.order) return false;
-    this.#undo.push(this.#content);
-    if (this.#undo.length > HISTORY_LIMIT) this.#undo.shift();
-    this.#redo = [];
-    const graph = {
-      ...this.#content.graph,
-      bonds: this.#content.graph.bonds.map((b) =>
+    this.#applyGraph({
+      ...graph,
+      bonds: graph.bonds.map((b) =>
         b.id === bond.id ? { ...b, order: operation.order } : b,
       ),
-    };
-    this.#advance({ graph, layout: null, selection: this.#content.selection });
+    });
     return true;
   }
 
@@ -295,7 +337,10 @@ export class EditExperiment {
   saveDraft(): string {
     this.#live();
     const text = JSON.stringify({
-      schemaVersion: 1,
+      schemaVersion:
+        this.#content.graph.atoms.length === this.#sourceGraph.atoms.length
+          ? 1
+          : 2,
       kind: "ethanol-draft-experiment",
       sourceText: JSON.stringify(this.#source),
       graph: this.#content.graph,
@@ -326,7 +371,7 @@ export class EditExperiment {
         "invalid-input",
         "Expected an ethanol draft file.",
       );
-    if (saved.schemaVersion !== 1)
+    if (saved.schemaVersion !== 1 && saved.schemaVersion !== 2)
       throw new SketcherError(
         "unsupported-feature",
         "Unsupported draft file version.",
@@ -340,7 +385,19 @@ export class EditExperiment {
         "The draft does not match the exact source.",
       );
     const { graph, selection } = saved;
-    checkGraph(graph, this.#source);
+    let reference = this.#sourceGraph;
+    if (saved.schemaVersion === 2) {
+      if (!Array.isArray(graph?.atoms))
+        throw new SketcherError("invalid-input", "Expected a reduced draft.");
+      const removed = reference.atoms.find(
+        ({ id }) =>
+          !graph.atoms.some((atom: { id?: unknown } | null) => atom?.id === id),
+      );
+      if (!removed)
+        throw new SketcherError("invalid-input", "Expected a reduced draft.");
+      reference = removeTerminalCarbon(reference, removed.id);
+    }
+    checkGraph(graph, reference);
     if (!admitsSelection(selection, graph))
       throw new SketcherError(
         "invalid-input",
@@ -348,8 +405,8 @@ export class EditExperiment {
       );
 
     const draft = {
-      atoms: this.#content.graph.atoms,
-      bonds: this.#content.graph.bonds.map((bond, index) => ({
+      atoms: reference.atoms,
+      bonds: reference.bonds.map((bond, index) => ({
         ...bond,
         order: graph.bonds[index]!.order,
       })),

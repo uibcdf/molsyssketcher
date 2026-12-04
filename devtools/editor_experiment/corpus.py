@@ -1,11 +1,11 @@
-"""Generate native RDKit receipts for the internal ethanol bond-order experiment."""
+"""Generate native RDKit receipts for the internal ethanol draft experiment."""
 
 import argparse
 import json
 from copy import deepcopy
 from pathlib import Path
 
-from devtools.rdkit_adapter import prepare_smiles
+from devtools.rdkit_adapter import prepare_smiles, prepare_source
 
 OUTPUT = Path(__file__).resolve().parents[2] / "tests/data/editor-experiment.json"
 
@@ -76,6 +76,86 @@ def rotated(record, Chem):
     return result
 
 
+def terminal_carbon_case(original, Chem, rdBase):
+    """Project real RDKit output onto the surviving immutable draft IDs."""
+    edited = Chem.RWMol(original)
+    for atom in edited.GetAtoms():
+        atom.SetAtomMapNum(atom.GetIdx() + 1)
+    edited.RemoveAtom(0)
+    candidate = edited.GetMol()
+    Chem.SanitizeMol(candidate)
+
+    source_graph = graph(original)
+    projection = {
+        "atoms": [atom for atom in source_graph["atoms"] if atom["id"] != "atom:0"],
+        "bonds": [bond for bond in source_graph["bonds"] if "atom:0" not in bond["atoms"]],
+    }
+    state = "remove-terminal-carbon"
+    scope = request("", state)
+    prepared = prepare_source(
+        {
+            "schemaVersion": 1,
+            "kind": "molecular-preparation-request",
+            "documentId": scope["documentId"],
+            "original": {
+                "format": "mol",
+                "data": Chem.MolToMolBlock(candidate),
+                "source": scope["source"],
+            },
+            "context": scope["context"],
+        }
+    )
+    document = prepared["document"]
+    draft_atoms_by_map = {2: "atom:1", 3: "atom:2"}
+    assert sorted(atom["atomMapNumber"] for atom in document["atoms"]) == [2, 3]
+    atoms = {
+        atom["id"]: draft_atoms_by_map[atom["atomMapNumber"]] for atom in document["atoms"]
+    }
+    draft_bonds_by_endpoints = {
+        frozenset(bond["atoms"]): bond["id"] for bond in projection["bonds"]
+    }
+    bonds = {
+        bond["id"]: draft_bonds_by_endpoints[
+            frozenset(atoms[prepared_id] for prepared_id in bond["atoms"])
+        ]
+        for bond in document["bonds"]
+    }
+    for atom in document["atoms"]:
+        atom["id"] = atoms[atom["id"]]
+    for bond in document["bonds"]:
+        bond["id"] = bonds[bond["id"]]
+        bond["atoms"] = [atoms[prepared_id] for prepared_id in bond["atoms"]]
+    for atom in document["depiction"]["atoms"]:
+        atom["atomId"] = atoms[atom["atomId"]]
+    for bond in document["depiction"]["bonds"]:
+        bond["bondId"] = bonds[bond["bondId"]]
+
+    native = Chem.MolFromMolBlock(prepared["exports"]["mol"], removeHs=False)
+    assert [atom.GetAtomMapNum() for atom in native.GetAtoms()] == [2, 3]
+    for atom in native.GetAtoms():
+        atom.SetAtomMapNum(0)
+    assert Chem.MolToSmiles(native) == "CO"
+    return {
+        "graph": projection,
+        "validation": {
+            "status": "valid",
+            "graph": projection,
+            "provider": {"name": "RDKit", "version": rdBase.rdkitVersion, "operation": "SanitizeMol"},
+            "isomericSmiles": Chem.MolToSmiles(native),
+        },
+        "layouts": [
+            {
+                "document": document,
+                "reference": {
+                    "molBlock": prepared["exports"]["mol"],
+                    "isomericSmiles": prepared["exports"]["smiles"],
+                },
+                "preparedToDraft": {"atoms": atoms, "bonds": bonds},
+            }
+        ],
+    }
+
+
 def generate():
     source = prepare_smiles(request("CCO\n", "original"))
     # prepare_smiles owns lazy dependency checks and the support-library boundary.
@@ -132,9 +212,10 @@ def generate():
             },
             "layouts": [prepared, rotated(prepared, Chem)],
         }
+    cases["remove-terminal-carbon"] = terminal_carbon_case(original, Chem, rdBase)
     return {
         "schemaVersion": 1,
-        "scope": "fixed implicit-H ethanol developer experiment; native receipts, no live editing transport",
+        "scope": "fixed implicit-H ethanol draft controls; native bond-order and terminal-carbon removal receipts",
         "source": source["document"],
         "initialGraph": graph(original),
         "cases": cases,
@@ -151,10 +232,10 @@ def main():
             raise SystemExit(
                 "The internal editor native corpus differs; inspect before regenerating."
             )
-        print("Editor experiment matches four native validation states and six prepared layouts.")
+        print("Editor experiment matches five native validation states and seven prepared layouts.")
     else:
         OUTPUT.write_text(serialized)
-        print("Prepared four native editor validation controls and six attributed layouts.")
+        print("Prepared five native editor validation controls and seven attributed layouts.")
 
 
 if __name__ == "__main__":

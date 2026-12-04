@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "fixed implicit-H ethanol developer experiment; native receipts, no live editing transport",
+  "scope": "fixed implicit-H ethanol draft controls; native bond-order and terminal-carbon removal receipts",
   "source": {
     "schemaVersion": 1,
     "kind": "prepared-molecule",
@@ -1648,6 +1648,222 @@
         "reason": "AtomValenceException"
       },
       "layouts": []
+    },
+    "remove-terminal-carbon": {
+      "graph": {
+        "atoms": [
+          {
+            "id": "atom:1",
+            "element": "C",
+            "isotope": null,
+            "formalCharge": 0
+          },
+          {
+            "id": "atom:2",
+            "element": "O",
+            "isotope": null,
+            "formalCharge": 0
+          }
+        ],
+        "bonds": [
+          {
+            "id": "bond:1",
+            "atoms": [
+              "atom:1",
+              "atom:2"
+            ],
+            "order": 1
+          }
+        ]
+      },
+      "validation": {
+        "status": "valid",
+        "graph": {
+          "atoms": [
+            {
+              "id": "atom:1",
+              "element": "C",
+              "isotope": null,
+              "formalCharge": 0
+            },
+            {
+              "id": "atom:2",
+              "element": "O",
+              "isotope": null,
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "id": "bond:1",
+              "atoms": [
+                "atom:1",
+                "atom:2"
+              ],
+              "order": 1
+            }
+          ]
+        },
+        "provider": {
+          "name": "RDKit",
+          "version": "2026.09.2",
+          "operation": "SanitizeMol"
+        },
+        "isomericSmiles": "CO"
+      },
+      "layouts": [
+        {
+          "document": {
+            "schemaVersion": 1,
+            "kind": "prepared-molecule",
+            "id": "ethanol-draft",
+            "original": {
+              "format": "mol",
+              "data": "\n     RDKit          2D\n\n  2  1  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  2  0  0\n    1.2990    0.7500    0.0000 O   0  0  0  0  0  0  0  0  0  3  0  0\n  1  2  1  0\nM  END\n",
+              "source": {
+                "owner": "molsyssketcher-edit-experiment",
+                "id": "ethanol-draft",
+                "generation": "remove-terminal-carbon"
+              }
+            },
+            "context": {
+              "molecule": {
+                "owner": "molsyssketcher-edit-experiment",
+                "id": "ethanol-draft",
+                "generation": "remove-terminal-carbon"
+              },
+              "chemicalState": "remove-terminal-carbon",
+              "structure": "no-physical-structure",
+              "preparation": {
+                "owner": "molsyssketcher-edit-experiment",
+                "id": "native-layout",
+                "generation": "remove-terminal-carbon"
+              }
+            },
+            "provider": {
+              "name": "RDKit",
+              "version": "2026.09.2",
+              "build": "Linux|7.0.0-1019-azure|UNIX|GNU|64-bit",
+              "route": "python-rdkit-source",
+              "options": {
+                "parser": {
+                  "sanitize": true,
+                  "removeHs": false,
+                  "strictParsing": true
+                },
+                "layout": {
+                  "canonOrient": true,
+                  "clearConfs": true,
+                  "nFlipsPerSample": 0,
+                  "nSample": 0,
+                  "sampleSeed": 0,
+                  "permuteDeg4Nodes": false,
+                  "bondLength": -1.0,
+                  "forceRDKit": true,
+                  "useRingTemplates": false,
+                  "usePathAngleExpansion": true
+                },
+                "preparation": {
+                  "kekulize": true,
+                  "addChiralHs": false,
+                  "wedgeBonds": true,
+                  "forceCoords": false,
+                  "wavyBonds": false
+                },
+                "drawingCoordinates": "nonphysical",
+                "verification": "sanitized-owned-drawing-copy",
+                "molBlockExport": {
+                  "basis": "sanitized-owned-drawing-copy",
+                  "kekulize": true
+                },
+                "maxAtoms": 256
+              }
+            },
+            "atoms": [
+              {
+                "id": "atom:1",
+                "providerIndex": 0,
+                "element": "C",
+                "isotope": null,
+                "formalCharge": 0,
+                "hydrogenCount": 3,
+                "atomMapNumber": 2
+              },
+              {
+                "id": "atom:2",
+                "providerIndex": 1,
+                "element": "O",
+                "isotope": null,
+                "formalCharge": 0,
+                "hydrogenCount": 1,
+                "atomMapNumber": 3
+              }
+            ],
+            "bonds": [
+              {
+                "id": "bond:1",
+                "providerIndex": 0,
+                "atoms": [
+                  "atom:1",
+                  "atom:2"
+                ]
+              }
+            ],
+            "depiction": {
+              "generation": "remove-terminal-carbon",
+              "profile": "supplied-bijective@1",
+              "coordinates": "drawing",
+              "axes": "x-right-y-up",
+              "atoms": [
+                {
+                  "id": "display-atom:0",
+                  "atomId": "atom:1",
+                  "origin": "mapped",
+                  "x": -0.75,
+                  "y": 5.551115123125783e-17,
+                  "label": ""
+                },
+                {
+                  "id": "display-atom:1",
+                  "atomId": "atom:2",
+                  "origin": "mapped",
+                  "x": 0.75,
+                  "y": -5.551115123125783e-17,
+                  "label": "OH"
+                }
+              ],
+              "bonds": [
+                {
+                  "id": "display-bond:0",
+                  "bondId": "bond:1",
+                  "atoms": [
+                    "display-atom:0",
+                    "display-atom:1"
+                  ],
+                  "style": "single"
+                }
+              ],
+              "coverage": {
+                "status": "complete",
+                "missing": []
+              }
+            }
+          },
+          "reference": {
+            "molBlock": "\n     RDKit          2D\n\n  2  1  0  0  0  0  0  0  0  0999 V2000\n   -0.7500    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  2  0  0\n    0.7500   -0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  3  0  0\n  1  2  1  0\nM  END\n",
+            "isomericSmiles": "[CH3:2][OH:3]"
+          },
+          "preparedToDraft": {
+            "atoms": {
+              "atom:0": "atom:1",
+              "atom:1": "atom:2"
+            },
+            "bonds": {
+              "bond:0": "bond:1"
+            }
+          }
+        }
+      ]
     }
   }
 }
