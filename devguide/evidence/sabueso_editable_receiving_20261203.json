@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "scope": "Real Explorer service and supervised worker in the shared Linux development environment.",
+  "host": "Ixtlilton",
+  "sabueso": {
+    "editable": true,
+    "metadataVersion": "0.16.0+55.g7be8e899",
+    "head": "7be8e89927526bd082dcacbb2dc1a2b701c1ed36",
+    "source": "/fast_data/home/diego/repos@MolI/sabueso",
+    "workingTreeFilesSha256": {
+      "sabueso/explorer/_service.py": "32174db6bda31b383cc6e6517eb93358fe48566379e2933228803f9c736a7859",
+      "sabueso/explorer/_session.py": "ce7b4e2b6574a95deb24b5bd65b48d7c7630886e71e31d6939c69d9a1cb82f35",
+      "sabueso/explorer/_presentation.py": "89fd4cf3484b8fa250ccef52c6c1ecc891de0642222ae033939f23fc12864e17",
+      "sabueso/explorer/_sketcher.py": "74086b74e2c61fc4446a4aead4f1b3da37b7c4bbae01a374e016583a0279bd0f",
+      "sabueso/explorer/_sketcher_preparation.py": "6b557da7cf6ba35716f515f12189a8008d04e929ead41cb05d753c2fbc752ac5",
+      "sabueso/explorer/_linked_sketcher.py": "d227cc9c4659d9a25e3fbd58b2f84ff0c9aff40100b2b43d219b60808da17fb7",
+      "sabueso/explorer/_qt.py": "3ad4878988a8b01c368ad0bf01fbec79ab36135121a33643efe73d9909abdf78",
+      "sabueso/explorer/_assets/app.js": "fa0fa1249e17b1d5948d148717a188d031b20b7bd03306efcc2b810f85ab6fc5",
+      "sabueso/explorer/_assets/app.css": "6fce37350b3778898510180c3a17e6307bb379cebba9e65fbe5c3bf3fb1ec4a8"
+    }
+  },
+  "prefix": "/fast_data/home/diego/miniconda3/envs/MolI_dev@3.14",
+  "python": "3.14.10",
+  "runtimeVersions": {
+    "rdkit": "2026.9.2",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "depdigest": "0.15.2+7.g60179c1",
+    "smonitor": "0.23.0+7.g0319f65"
+  },
+  "workerSha256": "3c57a3bb795cb5f0024b411efc884a80ee32d1969752040d4ec59be78b8774d3",
+  "btsOutputSha256": "a114744a70e3f9629f97c7a20fb55e4d9ee27bd21ed5f03a8e2f52bdcac24260",
+  "inputs": {
+    "BTS Deck": "0a484069ab9bb420abf5a69874c15a3bfe760bfa7b37549eba72b1a7b84384d0",
+    "1BRS Deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "BTS handoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "1BRS binding": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+    "1BRS handoff": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+    "Worker bundle": "bad68f66352582b40319a19a72dbf1aba9afcad076de09a26057676bfcf5ba9d"
+  },
+  "checks": {
+    "shared_interpreter_exact_bts_response_and_typed_refusal": true,
+    "bts_first_occurrence_real_worker": true,
+    "bts_cancel_reaps_worker_and_preserves_drawing": true,
+    "bts_timeout_reaps_worker_and_preserves_drawing": true,
+    "bts_changing_deck_occurrence_retires_owned_worker": true,
+    "bts_second_occurrence_reproduces_exact_drawing": true,
+    "bts_original_source_and_back": true,
+    "altered_worker_refused_with_exact_drawing_and_source_retained": true,
+    "linked_handoff_and_exact_deck_occurrence_admitted": true,
+    "1brs_original_source_back_and_deck_return": true,
+    "1brs_link_absent_at_other_occurrences": true
+  },
+  "bts": {
+    "preparedAtoms": 17,
+    "preparedBonds": 18,
+    "normalTimeoutSeconds": 15,
+    "observedTimeoutSeconds": 15.017,
+    "sourceAssertionId": "SA_PDB CCD_BTS_b88f545bd55bbf61",
+    "childReapedAfterCancellationTimeoutAndRetirement": true
+  },
+  "linked1brs": {
+    "sourceAssertionId": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee",
+    "otherOccurrencesChecked": 2,
+    "admittedAssetCount": 34
+  },
+  "decision": "D53",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/sabueso/issues/149",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "limits": {
+    "cpuQuotaPercent": 100,
+    "memoryHighMiB": 320,
+    "memoryMaxMiB": 512,
+    "memorySwapMaxMiB": 0,
+    "tasksMax": 40,
+    "wallSeconds": 55
+  },
+  "observed": {
+    "elapsedSeconds": 17.874,
+    "cpuSeconds": 2.808,
+    "peakMemoryMiB": 83,
+    "exitCode": 0,
+    "sceneRun": "The real Explorer service and worker ran without opening a GUI.",
+    "pairedQtReceipt": "sabueso_0160_tag_receiving_20261203.json"
+  },
+  "evidenceSha256": {
+    "runner": "1180be719e6f769ee1779c2eb1daf20e6acd8fdf644a071b5bca76aadc2f3451",
+    "serviceLog": "2c7dc256f08865668859cd5c0d12b089796a55c0c3a028390c06e248ec4ff250"
+  },
+  "localEvidenceOnIxtlilton": "/tmp/sketcher-editable-bts.ESH7HY"
+}

@@ -7,7 +7,7 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 60 done, 3 partial and 6 todo**. This is **87.0% complete**. Continue the remaining
+**69 microsteps: 61 done, 2 partial and 6 todo**. This is **88.4% complete**. Continue the remaining
 steps toward 69/69 as their acceptance evidence becomes available. Both
 primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
@@ -24,13 +24,24 @@ readback. Both Ixtlilton units exited before the turn was released.
 [Nauta rehearsal](evidence/nauta_exact_conda_rehearsal_20261203.json) ·
 [Site queue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
-P1.2 and P5.2 await the qualified Sabueso installation and its preparation
-companion. Sabueso has deferred the Conda qualification under its temporary
-delivery profile. The Sabueso development explorer at `52c51e8e` delivers six
-exact statuses from both inspectors through Qt, AT-SPI and Orca on Nauta.
+D53 continues development and Forgejo source tags in the shared Linux
+`MolI_dev@3.14` environment with Sabueso installed via `pip --editable`.
+New Conda package builds and publication, and macOS and Windows CI, are
+deferred during the temporary operating period.
+
+P1.2 is complete for this development profile. Eleven worker and Explorer
+service checks pass in the shared editable environment, including exact
+BTS redrawing at both Deck occurrences, cleanup on cancel and timeout,
+and refusal of a modified worker with the old drawing retained. Prior
+Chromium and connected Qt Card checks receive the visual host path.
+[Shared development receiving](SABUESO_HANDOFF.md#shared-editable-sabueso-receiving)
+
+The Sabueso development explorer at `52c51e8e` delivers six exact
+statuses from both inspectors through Qt, AT-SPI and Orca on Nauta.
 Closing, reopening and returning to the Deck leave the retired inspector
-silent. P5.1 retains supported delivery receiving and the independent Orca
-review. P5.2 also retains its resource budget acceptance.
+silent. P5.1 retains the independent Orca review with the announcement-enabled
+editable Explorer. P5.2 requires connected Qt measurements and resource
+budget acceptance in the editable profile.
 [Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
@@ -202,8 +213,8 @@ Card receives the pinned RDKit companion across two occurrences, including
 cancellation, timeout and exact recovery. Two prepared runs and one complete
 run each finish 24 measured 1BRS cycles. The prepared repeat meets all three
 diagnostic p95 limits and the independent dock survives every linked close.
-P1.2 and P5.2 retain the supported installed route and P5.2 retains workload
-budget acceptance.
+D53 receives P1.2 on the later editable profile. P5.2 retains connected
+display receiving and workload budget acceptance.
 [Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
 [Connected-display measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build)
 
@@ -214,8 +225,8 @@ ArgDigest, DepDigest and SMonitor archives pass both worker controls and
 the eight preliminary Conda Card checks on Nauta. The exact published
 Sabueso `0.16.0` source now receives the worker in a separate Conda
 prefix with 137 solved packages. Seven native Card checks pass on repeat
-and the altered worker is refused. The supported Sabueso Conda artifact
-remains P1.2 work.
+and the altered worker is refused. The subsequent shared editable
+receiving completes the development step under D53.
 [Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer)
 [Tagged source receiving](SABUESO_HANDOFF.md#tagged-sabueso-0160-diagnostic-installation)
 
@@ -223,7 +234,7 @@ On the tagged build, the linked 1BRS functional repeat passes all 28
 checks. Two 24-cycle launches keep their baseline DOM counts, and the
 prepared launch retains the independent 1TCD dock. The first functional
 attempt stops on a visibility hit test in the native Viewer controls.
-P5.2 retains the qualified Sabueso Conda archive and workload budgets.
+P5.2 retains the connected Qt comparison in the editable Explorer and workload budgets.
 [Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag)
 
 With Network recording disabled, the standalone Qt 1BRS control completes 72
@@ -409,8 +420,8 @@ replacement, Undo and closure.
 The updated BTS preparation worker is packaged with its exact checksums
 and a public BTS request for Sabueso admission. Both provisioned interpreters
 produce the same BTS response from the extracted zipapp. The previous
-noneditable wheel admits the earlier digest. P1.2 awaits the published
-revision and supported Card/Deck receiving with the updated companion.
+noneditable wheel admits the earlier digest. The later D53 run receives
+the updated companion in the editable Explorer.
 [Current BTS companion](SABUESO_HANDOFF.md#current-worker-for-sabueso-admission)
 
 The linked 1BRS example clears the parent's viewer handle and the
@@ -584,8 +595,7 @@ encodings and incomplete Unicode in references before preparing a result.
 Both development hosts receive the typed refusal and then recover the valid
 BTS response. The private Sabueso wheel accepts the original worker digest
 and refuses the new one while preserving the selected drawing and source
-route. A published Sabueso revision and supported worker installation
-remain P1.2 work.
+route. The shared editable receiving uses the updated digest.
 [Worker envelope receiving](SABUESO_HANDOFF.md#json-request-encoding-and-exact-references)
 
 Chromium creation traces locate detached 1BRS viewer nodes in the catalog
@@ -653,9 +663,8 @@ dependencies offline.
 | Next work | What would move it forward |
 | --- | --- |
 | Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
-| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the preliminary Sabueso Conda build passes 29 prepared functional controls and 72 measured 1BRS cycles across both reading modes. Receive the supported installed Card/Deck and agree its timing and memory budgets. [Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the preliminary Sabueso Conda build passes 29 prepared functional controls and 72 measured 1BRS cycles across both reading modes. Receive the Card/Deck lifetime in the editable Explorer on Nauta and agree its timing and memory budgets. [Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
-| Receive production preparation in Sabueso | Both the owner working snapshot and the preliminary Conda build pass the actual BTS job. The Conda build receives the updated worker, cancellation, timeout and exact redrawing in the second Deck occurrence on Nauta. P1.2 awaits the published source and its supported installed route. [Preliminary Conda receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) · [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 
 The Ixtlilton request and candidate update were withdrawn from the active
@@ -875,8 +884,8 @@ Independent review remains in P2.2/I5.1/I5.2.
 The private RDKit zipapp preserves the existing UTF-8 stdio contract. Its
 output for the retained BTS source matched the checkout output byte for
 byte from an empty working directory. Chromium and Qt exercised this
-archive through the development HTTP route. Sabueso receives the worker
-for its actual Card/Deck trial. P1.2 retains that next gate.
+archive through the development HTTP route. That worker was passed to
+Sabueso for its subsequent Card/Deck trial.
 [Combined receipt](evidence/remote_review_and_worker_20261129.json)
 
 ## Foundation acceptance audit — 2026-11-29
@@ -1222,8 +1231,8 @@ digest and the ten files bound by the owner development receipt match. The
 installed app reaps cancelled and timed-out processes, keeps the accepted
 camera and selection, and binds a successful retry to the second exact Deck
 occurrence. The independent model stays live. A separate process receives the
-unavailable-companion fallback. P1.2 awaits the owner's published revision
-and supported installed configuration.
+unavailable-companion fallback. The published revision and editable
+receiving are recorded in the current P1.2 evidence.
 [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json)
 
 The current worker also receives the JSON decoder's integer-limit refusal as a

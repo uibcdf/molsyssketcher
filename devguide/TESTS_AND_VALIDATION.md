@@ -1813,8 +1813,8 @@ recording and restore their original post-collection DOM counters.
 
 The prepared source-return p95 is above 300 ms, the proposal for the
 earlier preliminary Conda profile. The receipts retain each runtime and
-profile identity. P5.2 still requires the qualified Sabueso Conda archive
-and workload budget adoption.
+profile identity. D53 uses the editable Linux Explorer for the connected
+P5.2 repeat and workload budget adoption.
 [Tagged installation and Qt receipt](evidence/sabueso_0160_tag_receiving_20261203.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
@@ -1848,9 +1848,9 @@ restored the post-collection document, node and listener counts.
 The nearest-rank p95 is the maximum of the 12 samples for each interval.
 The 20 ms interval was faster in two of 12 adjacent comparisons of full
 verification. The renderer measurement ends at the DOM change. P5.2
-retains the connected Qt display repeat, the qualified Sabueso
-installation and workload budget acceptance, including the earlier
-300 ms Source/Back proposal.
+retains the connected Qt display repeat in the editable Linux Explorer
+and workload budget acceptance, including the earlier 300 ms Source/Back
+proposal.
 [Comparison receipt](evidence/linked_source_navigation_timing_20261203.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 

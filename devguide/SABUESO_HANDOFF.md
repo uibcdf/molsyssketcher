@@ -117,8 +117,7 @@ closed or timed out the exact child process, preserved selection and camera,
 retired the old occurrence's job, and drew exact BTS from the second
 occurrence. The independent 1TCD dock stayed live. A separate run with the
 companion path unavailable preserved the existing drawing and exact source.
-P1.2 awaits receiving the published Sabueso revision and supported install
-configuration.
+The later shared editable receiving records the development closure of P1.2.
 [Installed working-copy receipt](evidence/installed_bts_worker_trial_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
@@ -155,9 +154,8 @@ bounded loopback route. They verify the typed HTTP refusal and subsequent
 valid intake. The installed private Sabueso wheel pins the original worker
 digest. Its BTS Card refuses the updated archive and preserves the drawing,
 selection, camera and original source route. The same installation receives
-the original worker through the full supervised job. P1.2 requires a
-published Sabueso revision and a supported installation that agree on the
-worker digest.
+the original worker through the full supervised job. The later shared
+editable Explorer admits the updated worker digest.
 [Executed receipt](evidence/rdkit_worker_envelope_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
@@ -178,8 +176,8 @@ The selected development interpreter and the interpreter used for the earlier
 noneditable Sabueso wheel both return the same exact BTS response with 17 atoms
 and 18 bonds. Both return `MSS-RDKIT-ARGUMENT` with exit 2 for malformed JSON.
 The wheel's direct loader stages the original admitted worker and refuses
-the updated digest. The published Sabueso revision with preparation support
-and the installed Card/Deck run using the agreed digest remain P1.2 work.
+the updated digest. The published source tag and later shared editable
+receiving use the agreed updated digest.
 [Companion admission receipt](evidence/rdkit_worker_admission_20261130.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
@@ -192,8 +190,8 @@ worker and has SHA-256
 The consumer read back that digest, the repeated Deck and companion digests,
 and the owner's 28 passing Qt controls for the linked 1BRS artifact
 `1brs-native-controls@1`. The controls include exact reopen, preview close
-and Deck return. The supported installation depends on Sabueso 0.16.0
-qualification and supported delivery of the companion.
+and Deck return. The subsequent source tag and local checks record which
+Sabueso host and companion bytes were received.
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
 ### Preliminary Conda receiving on Nauta
@@ -211,8 +209,8 @@ checks with that worker and an independent 1TCD model. Cancellation and
 timeout reap the owned process and preserve selection and camera. Leaving
 the first Deck occurrence retires its job. Preparing in the second
 occurrence reproduces the exact drawing with 18 bonds and keeps the
-original independent dock live. The supported Sabueso and companion
-delivery still require receiving for P1.2.
+original independent dock live. The later D53 run receives the BTS job
+directly in the shared development environment.
 [Installed rehearsal](evidence/nauta_sabueso_conda_rehearsal_20261202.json) ·
 [1BRS measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
@@ -282,12 +280,38 @@ with the admitted worker. An altered worker is refused and the accepted
 drawing, selection and source stay available. The first valid attempt
 stopped at a Deck navigation wait. The repeat adds failure diagnostics
 and retains the original Qt assertions. Sabueso classifies this wheel as
-installed diagnostic receiving. P1.2 retains the recheck with Sabueso's
-qualified original Conda archive.
+installed diagnostic receiving.
 [Exact installation receipt](evidence/sabueso_0160_tag_receiving_20261203.json) ·
 [Sabueso local wheel policy](https://git.uibcdf.org/MolI/sabueso/src/tag/0.16.0/devtools/conda-build/README.md#local-diagnostic-wheels) ·
 [Source qualification #124](https://git.uibcdf.org/MolI/sabueso/issues/124) ·
 [Worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
+
+### Shared editable Sabueso receiving
+
+D53 uses the existing shared `MolI_dev@3.14` Linux environment and
+Sabueso's editable installation for development receiving and local
+Forgejo tag validation. On Ixtlilton the imported Sabueso package resolved
+to the working tree based on `7be8e899`. The receipt fingerprints the
+Explorer files present during the run. The same Python 3.14.10 used by
+Explorer executed the admitted worker under `-I -B`.
+
+The direct worker check returns byte-identical BTS and the typed
+`MSS-RDKIT-ARGUMENT` refusal. The real Explorer service supervises the
+pinned worker and reproduces the 17-atom, 18-bond drawing in both exact
+Deck occurrences. Cancellation, the normal 15 s timeout and changing
+occurrence reap the owned worker. An altered archive is refused while
+the accepted drawing and its original source stay available. The linked
+1BRS Card retains its exact handoff and Source/Back route and leaves the
+other occurrences outside that link.
+
+These 11 service and worker controls, together with the prior Chromium and
+connected Qt Card checks, complete P1.2 for the temporary development
+profile. P5.1 retains the independent Orca walkthrough with the
+announcement-enabled Explorer. P5.2 retains the connected Qt measurements
+and workload budgets. Future package distribution follows its release gates.
+[Executed receipt](evidence/sabueso_editable_receiving_20261203.json) ·
+[Tagged Qt Card receiving](#tagged-sabueso-0160-diagnostic-installation) ·
+[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
 
 ## Exact input and caller context
 
@@ -382,8 +406,8 @@ current page and dispatched the exact text on the accessible view with
 `QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(view, message))`.
 The handler submitted plain text through Qt with polite priority. Ubuntu
 PySide/Qt WebEngine 6.10.2 with an enabled AT-SPI bridge received this path.
-The supported Sabueso installation still needs receiving with the native
-endpoint and an AT-SPI-enabled Qt build.
+The later connected Sabueso development trial uses the native endpoint
+and an AT-SPI-enabled Qt build for both inspectors.
 [Qt WebChannel](https://doc.qt.io/qt-6/qtwebchannel-javascript.html) ·
 [Native announcement API](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QAccessibleAnnouncementEvent.html) ·
 [Receiving evidence](evidence/host_inspector_announcements_20261129.json)

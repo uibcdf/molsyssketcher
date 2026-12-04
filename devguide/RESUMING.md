@@ -1,8 +1,9 @@
 # Resuming development on Forgejo
 
-Status on **2026-12-02**. Product implementation continues in the Forgejo
-workspace and `MolI_dev@3.14`. D49 resumes exact-source qualification in
-Ixtlilton and requests an operator-confirmed window. Start with the
+Status on **2026-12-03**. Product implementation continues in the Forgejo
+workspace and `MolI_dev@3.14`. D49 receives its private candidate and D53
+continues development and source tags with the shared editable Sabueso
+installation. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
 Do not contact GitHub or mirror there. Dated pause evidence remains historical.
@@ -236,29 +237,30 @@ and prepared reading. The checked MolSysViewer, MolSysMT and OpenMM runtime
 keeps the independent dock in both prepared runs. The repeat meets the
 prepared timing proposal. The wheel built from the exact source tag
 subsequently passes the linked functional repeat and both lifetime modes.
-Receive the qualified Sabueso Conda archive in both reading modes and adopt
-workload budgets.
+For P5.2 repeat the linked checks and measure both reading modes on
+Nauta's connected Qt display using the editable Sabueso development
+profile. Adopt the scoped workload budgets.
 [Nauta preliminary Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
 [Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag)
 
-Receive the supported Sabueso installation of the BTS worker for P1.2 and
-the supported Qt announcement path and independent researcher review for P5.1.
-The preliminary Conda build already passes the live two-occurrence BTS job.
-Use the optional Linux worker specs to provision the same interpreter as
-Explorer. The wheel built from the exact Sabueso `0.16.0` tag passes
-both BTS worker controls and the actual Card in the fresh Conda prefix.
-Receive the qualified Sabueso Conda artifact through the same route.
+P1.2 receives the BTS worker using the same Python as the editable
+Sabueso Explorer in `MolI_dev@3.14`. The earlier diagnostic installation
+of the exact `0.16.0` tag supplies the connected Qt Card evidence.
+For P5.1 use the development revision with the Qt announcement connection
+and finish the independent researcher walkthrough with the current
+inspectors.
 Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
 control with Orca active at startup. The private review ZIP has the
 tested wheel and the walkthrough for the independent researcher.
-[Preliminary BTS receiving](SABUESO_HANDOFF.md#preliminary-conda-receiving-on-nauta) ·
+[Shared development receiving](SABUESO_HANDOFF.md#shared-editable-sabueso-receiving) ·
 [Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer) ·
 [Tagged source receiving](SABUESO_HANDOFF.md#tagged-sabueso-0160-diagnostic-installation) ·
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Private review ZIP](evidence/orca_independent_review_20261202.zip)
-The exact-source CI and installed Conda checks follow the
-[Ixtlilton candidate scope](#exact-candidate-validation-on-ixtlilton).
+Forgejo source tags follow the applicable exact-source Linux checks.
+D53 defers new Conda package builds and publication and macOS and Windows CI.
+[Development decision D53](DECISIONS.md)
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Qt announcements #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Researcher review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
