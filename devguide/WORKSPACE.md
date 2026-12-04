@@ -29,6 +29,70 @@ the pause handoff. Inspect actual local state before a new experiment after
 resumption; do not change siblings/shared environments for checkpoint upkeep.
 No third-party implementation was copied into this first increment.
 
+## Shared development data on Ixtlilton
+
+The MolSysSketcher data directory is
+`/fast_data_2/MolI/molsyssketcher/local_data/`. The local alias
+`/storage/ssd-work/MolI/molsyssketcher/local_data/` reaches the same directory.
+On another authorized mount, set `MOLI_DEV_DATA_ROOT` to the shared root
+above `molsyssketcher/`. The repository and data directories use group
+`moli-users` with setgid mode `2770`. Use `umask 0007` for collaborative
+creation. The pinned files have group access with mode `0660`.
+[MolI convention](https://git.uibcdf.org/MolI/MolI/issues/73) ·
+[Ixtlilton permissions and mount](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/2)
+
+The paths in the table are relative to `local_data/`. Git records their exact
+SHA-256 values in the [input manifest](shared-development-inputs.sha256).
+The D49 qualification records their identities and historical inputs.
+[D49 source and native inputs](evidence/ixtlilton_candidate_qualification_20261203.json)
+
+| Artifact | Relative path | Bytes | Consumer and provenance |
+| --- | --- | ---: | --- |
+| Historical barnase and barstar | `native/d49-20261203/barnase_barstar.h5msm` | 421,861 | `MOLSYSSKETCHER_HISTORICAL_1BRS`. The exact H5MSM 0.4 source kept for the historical 1BRS interface. |
+| Historical proline | `native/d49-20261203/proline_dipeptide.h5msm` | 96,624 | `MOLSYSSKETCHER_TEST_LEGACY_PROLINE`. MolSysMT source `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. |
+| Deposited 1BRS fragments | `native/d49-20261203/662-fragments.zip` | 89,867 | `MOLSYSSKETCHER_1BRS_ARCHIVE`. The exact owner archive used for the deposited boundary controls. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) |
+| Offline builder archives | `conda/preflight-20261130/builder/` | 96,497,133 | 122 pinned archives grouped by original channel and subdirectory. [Builder receipt](evidence/conda_builder_preflight_20261130.json) |
+| Offline recipe channel | `conda/preflight-20261130/runtime-channel/` | 91,654,441 in archives | 29 inputs and two exact `repodata.json` files for the earlier preflight. [Archive receipt](evidence/conda_candidate_inputs_20261130.json) |
+
+The catalog has 156 paths with 146 distinct payloads. Byte-identical builder
+and channel archives share storage. The offline Conda inputs document the
+preflight under its historical scope. D53 governs current package activity.
+The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT
+at `be8858c66b12ebcaa19e73aa3187256e10ebc42b`. The D49 record gives their
+paths and digests for verification against the owner checkout.
+
+For an authorized checkout with the pinned toolchain, verify the native
+subset before passing the paths to the existing test entry points.
+
+```bash
+npm ci
+npm run build
+(
+  set -euo pipefail
+  checkout=$(git rev-parse --show-toplevel)
+  data_root="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+  shared_data="$data_root/molsyssketcher/local_data"
+  (
+    cd "$shared_data"
+    awk '$2 ~ /^native\//' "$checkout/devguide/shared-development-inputs.sha256" |
+      sha256sum --check --strict --quiet
+  )
+  native_data="$shared_data/native/d49-20261203"
+  export MOLSYSSKETCHER_HISTORICAL_1BRS="$native_data/barnase_barstar.h5msm"
+  export MOLSYSSKETCHER_TEST_LEGACY_PROLINE="$native_data/proline_dipeptide.h5msm"
+  export MOLSYSSKETCHER_1BRS_ARCHIVE="$native_data/662-fragments.zip"
+  python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_open_fragments.py
+)
+```
+
+Integrity checks can also use the full manifest from the base of `local_data/`.
+Keep generated build trees and extracted caches in task-owned scratch. Use
+per-run copies for any test that changes a fixture or indexes a package channel.
+On 2026-12-04, an isolated clone verified all 156 paths and passed four native
+checks using the three shared scientific inputs. Removing the verified old
+preflight cache recovered 669 MiB in the clone.
+[Ixtlilton transfer and validation receipt](evidence/shared_development_inputs_20261204.json)
+
 ## Required support boundaries
 
 The maintainer requires using the supported libraries where their boundary

@@ -49,6 +49,16 @@ The maintainer resumed implementation after the verified 2026-11-20 checkpoint
 and legacy-clone retirement. Continue from `devguide/CHECKPOINT.md` and the living
 plan. The separate GitHub access/mirroring pause remains in force.
 
+## Shared development inputs
+
+Store reusable untracked test, benchmark and qualification inputs under
+`/fast_data_2/MolI/molsyssketcher/local_data/` on Ixtlilton. Use
+`MOLI_DEV_DATA_ROOT` for the shared root on another authorized mount. Follow
+[the workspace data register](devguide/WORKSPACE.md#shared-development-data-on-ixtlilton)
+for pinned inputs and their consuming commands. Keep version, provenance,
+size and SHA-256 in Git. Create per-run copies for operations that modify
+inputs and use task-owned scratch for generated environments and caches.
+
 ## Implementation and checks
 
 Use the pinned Node/npm tools, `npm ci`, `npm run check` and `npm run pack:check`.

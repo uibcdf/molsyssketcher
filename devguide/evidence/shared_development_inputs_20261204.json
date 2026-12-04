@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "site": "Ixtlilton",
+  "repository": "molsyssketcher",
+  "sitePolicy": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/2",
+  "dataPolicy": "https://git.uibcdf.org/MolI/MolI/issues/73",
+  "sharedDirectory": "/fast_data_2/MolI/molsyssketcher/local_data",
+  "verifiedAlias": "/storage/ssd-work/MolI/molsyssketcher/local_data",
+  "directoryGroup": "moli-users",
+  "directoryMode": "2770",
+  "fixtureMode": "0660",
+  "creatorAccountGroupInheritanceAndWriteTest": true,
+  "manifest": "shared-development-inputs.sha256",
+  "manifestSha256": "d482c2104c0356aef75b004bc4cd130bfaf8462befce971601b4f15b7687224b",
+  "pinnedFileCount": 156,
+  "distinctFileContents": 146,
+  "logicalBytes": 188772158,
+  "uniqueBytes": 164847943,
+  "nativeFixtures": [
+    {
+      "path": "native/d49-20261203/barnase_barstar.h5msm",
+      "bytes": 421861,
+      "sha256": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43"
+    },
+    {
+      "path": "native/d49-20261203/proline_dipeptide.h5msm",
+      "bytes": 96624,
+      "sha256": "c2c8ae1b6b5324185a94c16dfebb588d7abf6c7df08e4b111af7fa53cc69c03f"
+    },
+    {
+      "path": "native/d49-20261203/662-fragments.zip",
+      "bytes": 89867,
+      "sha256": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7"
+    }
+  ],
+  "freshCheckout": {
+    "sourceCommit": "05ba5c457fc4a38fff14d51527eaa4415e788b13",
+    "sharedInputFilesVerified": 156,
+    "nativeTestsPassed": 4,
+    "legacyH5MSMWarnings": 2,
+    "selectors": [
+      "devtools/molsysmt_adapter/tests/test_open_fragments.py",
+      "devtools/molsysmt_adapter/tests/test_real_interface.py::test_fresh_real_interface_retains_declared_source_chemistry_limits_and_matches_native_geometry[8]",
+      "devtools/molsysmt_adapter/tests/test_peptide_interface.py::test_historical_fallback_keeps_atom_inventory_separate_from_heavy_atom_query"
+    ]
+  },
+  "localCleanup": {
+    "removed": ".experiment/builder-preflight.U1tp36",
+    "removedWorktreeBytes": 701337600,
+    "availableBytesBefore": 19337289728,
+    "availableBytesAfter": 20038627328,
+    "privatePreflightRecordsRetained": 9
+  }
+}

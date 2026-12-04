@@ -19,6 +19,11 @@ Keep repository prose in English. Preserve the distinction between agreed
 direction, proposed contracts, implementation and executed validation.
 Update the task ledger and checkpoint together when progress changes.
 
+Record reusable external benchmark and test inputs in the
+[shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton).
+Record the exact instance used in an executed receipt and identify missing or
+mismatched inputs when a check depends on them.
+
 Put technical decisions and findings in the maintained technical documents and
 their owning issues. Use DECISIONS.md for decisions and
 RISKS_AND_OPEN_QUESTIONS.md for unresolved questions. Do not convert every
