@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "sourceRuntimeEvidence": "nauta_sabueso_0170_connected_lifetime_20261204.json",
+  "repeat": {
+    "nautaRun": "complete.wXgwDY",
+    "hostReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+    "timingSha256": "276a66db13d960d5f652b15ff402fd66252821492201d6f3482ec4b70cbc8134",
+    "timingReceiptBound": false,
+    "independentDock": false,
+    "timingsMs": {
+      "openToReadyMs": {
+        "median": 1554.3254,
+        "p95": 2279.0427,
+        "min": 1318.6761,
+        "max": 2455.5944
+      },
+      "sourceBackMs": {
+        "median": 250.0973,
+        "p95": 331.3669,
+        "min": 217.6883,
+        "max": 361.8293
+      },
+      "closeMs": {
+        "median": 69.9121,
+        "p95": 79.5532,
+        "min": 55.9099,
+        "max": 80.3318
+      },
+      "openSourceClickToCommitMs": {
+        "median": 45.4,
+        "p95": 62.7,
+        "min": 41.5,
+        "max": 65
+      },
+      "backClickToCommitMs": {
+        "median": 51.7,
+        "p95": 58.7,
+        "min": 46.1,
+        "max": 58.7
+      },
+      "sourceBackCommitsMs": {
+        "median": 98.25,
+        "p95": 114.5,
+        "min": 91.4,
+        "max": 115.5
+      }
+    },
+    "resources": {
+      "samples": [
+        {
+          "completedCycles": 0,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 425955328
+        },
+        {
+          "completedCycles": 6,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 454369280
+        },
+        {
+          "completedCycles": 12,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 459673600
+        },
+        {
+          "completedCycles": 18,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 460394496
+        },
+        {
+          "completedCycles": 24,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 442376192
+        }
+      ],
+      "postCollectionDomRestored": true,
+      "anonymousChangeBytes": 16420864,
+      "peakMemoryBytes": 747012096,
+      "peakTasks": 85,
+      "unitEvents": {
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "anonymousChangeLast12CyclesBytes": -17297408
+    },
+    "timingProposal": {
+      "proposalSha256": "02145fc837e4b8a3e65cfdf206123009d468d3f51ff8ca4390c48d2dee647f9f",
+      "metrics": {
+        "openToReadyMs": {
+          "measuredP95Ms": 2279.0426579999985,
+          "proposedP95Ms": 2200,
+          "withinProposal": false
+        },
+        "sourceBackMs": {
+          "measuredP95Ms": 331.36693000000014,
+          "proposedP95Ms": 450,
+          "withinProposal": true
+        },
+        "closeMs": {
+          "measuredP95Ms": 79.55315300000075,
+          "proposedP95Ms": 65,
+          "withinProposal": false
+        }
+      }
+    }
+  },
+  "trace": {
+    "nautaRun": "retention.1sKEJl",
+    "warmupCycles": 2,
+    "measuredCycles": 12,
+    "scopedToCompleteReading": true,
+    "sourceTraceArchive": "nauta_sabueso_0170_retention_20261204.json.gz",
+    "sourceTraceArchiveSha256": "fbf8dc23668de44e23881e0884a80eac406ffab8f02afa0c8b47c7b6ee5605aa",
+    "excludesDiagnosticPhaseTimingsFromBudgetComparison": true,
+    "anonymousRssChangesByProcessRoleBytes": {
+      "node": 35024896,
+      "qt-host": 20328448,
+      "zygote": 0,
+      "renderer": 16035840
+    },
+    "phaseSampleCount": 70,
+    "hostReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+    "timingSha256": "c7b125677e3875398548e8a69027de5d61cd40123c9ec0f766ec25a08d25edb4",
+    "resources": {
+      "samples": [
+        {
+          "completedCycles": 0,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 446386176
+        },
+        {
+          "completedCycles": 6,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 498884608
+        },
+        {
+          "completedCycles": 12,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 517771264
+        }
+      ],
+      "postCollectionDomRestored": true,
+      "anonymousChangeBytes": 71385088,
+      "peakMemoryBytes": 663375872,
+      "peakTasks": 91,
+      "unitEvents": {
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "anonymousChangeLast12CyclesBytes": 71385088
+    }
+  }
+}

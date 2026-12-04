@@ -1925,6 +1925,22 @@ acceptance.
 [MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+A matched second complete-reading run restores the post-collection DOM
+counters and ends 15.66 MiB above the initial anonymous memory. It recovers
+16.50 MiB over the last twelve cycles. The repeat p95 values are 2,279.04 ms
+for preview readiness, 331.37 ms for full Source/Back and 79.55 ms for close.
+
+A separate instrumented run uses the same runtime, 1BRS model and Viewer.
+It samples 70 lifecycle phases over two warm-ups and twelve measured cycles.
+At the final Deck checkpoint the unit has 68.08 MiB more anonymous memory
+than after warm-up. Process RSS grows by 33.40 MiB in the Node receiver,
+19.38 MiB across the two Python Qt and service processes, and 15.29 MiB in
+the renderer. DOM counters recover at each Deck checkpoint. The sampling
+changes the workload and supplies process-level evidence for #23. Allocation
+ownership within the Qt processes and renderer remains open.
+[Repeat and trace receipt](evidence/nauta_sabueso_0170_retention_20261204.json) ·
+[Exact 70-phase capture](evidence/nauta_sabueso_0170_retention_20261204.json.gz)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed
