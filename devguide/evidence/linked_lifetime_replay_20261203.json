@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Ixtlilton replay of four archived Nauta connected Qt runs using the existing diagnostic timing proposals.",
+  "baseCommit": "d7143540b1b37b28cc778d3896aff0ba9535f984",
+  "replaySelectorSha256": "7a770e837cdb64ce266c903a40d4de740a08690ca18215aadfb0c57de738fc1d",
+  "lifetimeReceiverSha256": "ef5c0d22597a3e9aaec7b55de41352da9c4014e677d37eca59174c9a71fcb4d1",
+  "proposals": {
+    "nauta_installed_1brs_lifetime_proposal_20261202.json": "02145fc837e4b8a3e65cfdf206123009d468d3f51ff8ca4390c48d2dee647f9f",
+    "nauta_sabueso_conda_prepared_proposal_20261202.json": "d3f7bd9c83942ca7d00cc40d87a6d0c40e72fabd1ce77bff093e91c9d659f013"
+  },
+  "passedPythonChecks": 26,
+  "replays": {
+    "tagged": {
+      "originalEvidence": "sabueso_0160_tag_receiving_20261203.json",
+      "summarySha256": "8705f6acba183ded5e69d86f450bfa071f0c7bd118b2a51d50a4a0451da99de3",
+      "cliExit": 1,
+      "runs": {
+        "complete": {
+          "recordingDirectory": "/tmp/sketcher-sabueso-0160.0ZSgzl/observed/linked-complete",
+          "hostReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+          "timingSha256": "5d2751e1f91ece0767f1fdbc14b3dfc549cd66f4db18f2ce9e2e6b64474b7654",
+          "p95Ms": {
+            "openToReadyMs": 1783.7229,
+            "sourceBackMs": 309.8443,
+            "closeMs": 54.3073
+          },
+          "proposalExceeded": [],
+          "postCollectionDomRestored": true,
+          "anonymousChangeBytes": 33476608,
+          "anonymousChangeLast12CyclesBytes": 6221824,
+          "peakMemoryBytes": 879067136
+        },
+        "prepared": {
+          "recordingDirectory": "/tmp/sketcher-sabueso-0160.0ZSgzl/observed/linked-prepared",
+          "hostReceiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+          "timingSha256": "2bf9a9fe135fdfd01f17caa4f97c4940ca8870c5782d31b70d1f442ff8f236bc",
+          "p95Ms": {
+            "openToReadyMs": 1728.0524,
+            "sourceBackMs": 314.442,
+            "closeMs": 54.7478
+          },
+          "proposalExceeded": [
+            "sourceBackMs"
+          ],
+          "postCollectionDomRestored": true,
+          "anonymousChangeBytes": 23478272,
+          "anonymousChangeLast12CyclesBytes": 7192576,
+          "peakMemoryBytes": 1203134464
+        }
+      }
+    },
+    "preliminary": {
+      "originalEvidence": "nauta_sabueso_conda_rehearsal_20261202.json",
+      "summarySha256": "d8dbd6d81160d6f81e2edfd55f5047a8946655f205aeccee8dd3d0bd892a2758",
+      "cliExit": 0,
+      "runs": {
+        "complete": {
+          "recordingDirectory": "/tmp/sketcher-prepared-nauta.zCNvOC/observed/sabueso-conda-receiving.c4hH7N/complete",
+          "hostReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+          "timingSha256": "6244db9d7811f64d7ae9c0cf8f6e0b6663c7e8ef9ae3feccfd9b312d02743fd7",
+          "p95Ms": {
+            "openToReadyMs": 1760.8458,
+            "sourceBackMs": 290.7853,
+            "closeMs": 56.0609
+          },
+          "proposalExceeded": [],
+          "postCollectionDomRestored": true,
+          "anonymousChangeBytes": 54669312,
+          "anonymousChangeLast12CyclesBytes": 17231872,
+          "peakMemoryBytes": 708452352
+        },
+        "prepared": {
+          "recordingDirectory": "/tmp/sketcher-prepared-nauta.zCNvOC/observed/sabueso-conda-receiving.c4hH7N/prepared-repeat",
+          "hostReceiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+          "timingSha256": "ee6768f0f033c4aef9c133e797f141572f4848f9128d2761098f847e95fb934d",
+          "p95Ms": {
+            "openToReadyMs": 1751.2926,
+            "sourceBackMs": 232.3414,
+            "closeMs": 54.4784
+          },
+          "proposalExceeded": [],
+          "postCollectionDomRestored": true,
+          "anonymousChangeBytes": 15347712,
+          "anonymousChangeLast12CyclesBytes": 2723840,
+          "peakMemoryBytes": 1089781760
+        }
+      }
+    }
+  },
+  "legacyFinding": "For each reading mode the two host receipts have identical bytes while their timing files differ. The original evidence binds each historical run to its timing digest.",
+  "pending": "Connected Qt repeat in the current editable development profile and adopted workload budgets."
+}

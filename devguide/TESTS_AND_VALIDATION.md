@@ -1854,6 +1854,40 @@ proposal.
 [Comparison receipt](evidence/linked_source_navigation_timing_20261203.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Offline replay of the linked Qt lifetime runs
+
+Given the two connected Wayland run directories, the replay verifies the
+native capture receipt, exact Deck and matched measurement profile. It
+recomputes the three wall-time p95 values and any captured Source/Back DOM
+timings. It reports post-collection DOM restoration, whole-service
+anonymous memory change, peak memory and the recorded cgroup events.
+
+```bash
+python devtools/frame-latency/summarize-linked-lifetime.py \
+  "$complete/receipt" "$prepared/receipt" --proposals \
+  devguide/evidence/nauta_installed_1brs_lifetime_proposal_20261202.json \
+  devguide/evidence/nauta_sabueso_conda_prepared_proposal_20261202.json
+```
+
+The two proposals are optional. When supplied, a p95 above a proposed limit
+produces a JSON result and exits with status 1. An invalid input exits with
+status 2. The updated lifetime receiver records the SHA-256 of its exact
+timing file and the linked binding. Use `--require-bound-receipts` to
+require that link. The staged Nauta launcher predates the digest field.
+Its receipts use the default replay path, as do the earlier captures
+identified by their enclosing evidence records.
+
+Ixtlilton replayed four archived runs from Nauta and matched the timing
+file hashes and recorded p95 values. The preliminary complete and prepared
+repeat pass the supplied diagnostic timing limits. For the 0.16.0 tag
+wheel, only the prepared Source/Back p95 exceeds its comparison limit,
+at 314.44 ms against 300 ms. Both tagged runs recover the post-collection
+DOM counts and end 31.93 and 22.39 MiB above their respective anonymous
+memory baselines. Current connected-display measurements and budget
+adoption remain under P5.2.
+[Executed replay](evidence/linked_lifetime_replay_20261203.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed

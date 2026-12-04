@@ -40,6 +40,9 @@ P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual
 application prototype, remaining owner adoption and public artifact gates.
+The P5.2 offline replay reproduces the four archived Qt runs and checks
+their diagnostic timing proposals and memory checkpoints.
+[Lifetime replay](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs)
 P3.2, P3.3 and I4.1 receive anchored presentation marks and a shared
 quantitative atom-layer surface in Chromium and Sabueso Qt.
 I3.3 and I3.6 receive native frame comparison and revision-bound history.

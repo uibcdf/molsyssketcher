@@ -62,6 +62,13 @@ twelve adjacent comparisons. The connected Qt comparison and budget acceptance
 remain open.
 [Source navigation timing](TESTS_AND_VALIDATION.md#timing-source-navigation-at-the-browser-dom-commit)
 
+Ixtlilton replayed four archived connected Qt runs for P5.2. The replay
+matches the recorded timings and shows the prepared 0.16.0 Source/Back p95
+at 314.44 ms against the earlier 300 ms diagnostic proposal. The receiver
+now writes the timing file digest and exact linked binding to its host
+receipt for future captures.
+[Offline lifetime replay](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs)
+
 The unshipped editor experiment now removes a terminal carbon from ethanol.
 RDKit's surviving indices 0 and 1 map to draft IDs `atom:1` and `atom:2`.
 The control covers the existing file schema, the reduced-draft schema and

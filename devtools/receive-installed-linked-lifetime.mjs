@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -105,7 +106,8 @@ export async function receiveLinkedSketcher(
   assert.ok(linked && !absent, "Use the admitted linked handoff");
   const send = (method) => page.send(method);
   const networkRecording = await configureQtLifetimeNetwork(send);
-  const binding = JSON.parse(readFileSync(linked));
+  const bindingBytes = readFileSync(linked);
+  const binding = JSON.parse(bindingBytes.toString("utf8"));
   const state = () =>
     page.evaluate(async () => (await fetch("/api/panel")).json());
   const button = (name) =>
@@ -412,29 +414,34 @@ export async function receiveLinkedSketcher(
 
   const samples = timings.slice(measurement.warmupCycles);
   assert.equal(samples.length, measuredCycles);
-  writeFileSync(
-    join(output, "installed-linked-memory.json"),
-    `${JSON.stringify(
-      {
-        schemaVersion: 1,
-        mode: scoped ? "prepared" : "complete",
-        networkRecording,
-        ...(closeMode !== "normal" && { closeMode }),
-        independentModel: Boolean(model),
-        measuredCycles,
-        ...(measureSourceNavigation && {
-          sourceNavigationEndpoint:
-            "Trusted click to primary reading view reference commit",
-        }),
-        ...measurement,
-        timingsMs: samples,
-        ...(measureClosePhases && { closePhases }),
-      },
-      null,
-      2,
-    )}\n`,
-    { flag: "wx" },
-  );
+  const lifetime = `${JSON.stringify(
+    {
+      schemaVersion: 1,
+      mode: scoped ? "prepared" : "complete",
+      networkRecording,
+      ...(closeMode !== "normal" && { closeMode }),
+      independentModel: Boolean(model),
+      measuredCycles,
+      ...(measureSourceNavigation && {
+        sourceNavigationEndpoint:
+          "Trusted click to primary reading view reference commit",
+      }),
+      ...measurement,
+      timingsMs: samples,
+      ...(measureClosePhases && { closePhases }),
+    },
+    null,
+    2,
+  )}\n`;
+  writeFileSync(join(output, "installed-linked-memory.json"), lifetime, {
+    flag: "wx",
+  });
+  result.linkedLifetimeSha256 = createHash("sha256")
+    .update(lifetime)
+    .digest("hex");
+  result.linkedBindingSha256 = createHash("sha256")
+    .update(bindingBytes)
+    .digest("hex");
   result.scope =
     "Installed Sabueso 1BRS linked preview and repeated exact source return";
   result.checks.linked_preview_retires_after_each_source_return = true;
