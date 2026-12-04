@@ -40,8 +40,7 @@ The Sabueso development explorer at `52c51e8e` delivers six exact
 statuses from both inspectors through Qt, AT-SPI and Orca on Nauta.
 Closing, reopening and returning to the Deck leave the retired inspector
 silent. P5.1 retains the independent Orca review with the announcement-enabled
-editable Explorer. P5.2 requires connected Qt measurements and resource
-budget acceptance in the editable profile.
+editable Explorer.
 [Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
@@ -51,8 +50,8 @@ Nauta's staged Orca walkthrough and Qt timing runs use Sabueso `0.17.0`
 source `0dda8844`. Ixtlilton verified the published tag against the staged
 Explorer bytes and repeated the linked 1BRS HTTP journey and Deck return with
 both handoffs. The prior Nauta preflight also received the independent 1TCD
-model in the prepared profile. The staged graphical launches wait for
-an active Nauta Wayland session.
+model in the prepared profile. The 2026-12-04 connected pair exercises
+both modes on Nauta.
 [Tag receiving](evidence/sabueso_0170_source_receiving_20261204.json) ·
 [Staged review and preflight](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 
@@ -60,8 +59,7 @@ The P5.2 receiver records both browser DOM commits in the 1BRS Source/Back
 journey alongside the full verification time. A retained preview on Nauta
 passed all 24 headless Chromium pairs with the original source assertion and
 the mapped 1BRS selection. The 20 ms readiness poll took longer in ten of
-twelve adjacent comparisons. The connected Qt comparison and budget acceptance
-remain open.
+twelve adjacent comparisons.
 [Source navigation timing](TESTS_AND_VALIDATION.md#timing-source-navigation-at-the-browser-dom-commit)
 
 Ixtlilton replayed four archived connected Qt runs for P5.2. The replay
@@ -70,6 +68,14 @@ at 314.44 ms against the earlier 300 ms diagnostic proposal. The receiver
 now writes the timing file digest and exact linked binding to its host
 receipt for future captures.
 [Offline lifetime replay](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs)
+
+The connected Qt pair at Sabueso 0.17.0 completes 24 cycles per mode and
+restores every measured post-collection DOM counter. Five of six wall-time
+p95 values exceed their diagnostic proposals. Whole-service anonymous memory
+ends 50.23 MiB above baseline in complete reading and 30.21 MiB in prepared
+reading. P5.2 retains timing diagnostics, memory attribution and resource
+budget acceptance under #23.
+[Connected 0.17.0 evidence](TESTS_AND_VALIDATION.md#connected-sabueso-0170-card-and-deck-lifetime-on-nauta)
 
 The unshipped editor experiment now removes a terminal carbon from ethanol.
 RDKit's surviving indices 0 and 1 map to draft IDs `atom:1` and `atom:2`.

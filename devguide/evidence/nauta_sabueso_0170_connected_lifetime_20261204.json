@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "relatedViewerIssue": "https://git.uibcdf.org/MolI/molsysviewer/issues/386",
+  "scope": "Matched connected Wayland Qt Card and Deck lifetime runs on Nauta using Sabueso 0.17.0 source and the admitted linked 1BRS handoff.",
+  "sourceReceiving": "sabueso_0170_source_receiving_20261204.json",
+  "stagingRecordSha256": "bef9ff97a6db843cec80ae83fb20b7941681f9307969904a4ad41c0fa5d329f9",
+  "runtime": {
+    "host": "nauta",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "pythonExecutable": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/sabueso-0160-source-receiving.hltv8I/conda/bin/python",
+    "sabuesoSource": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+    "sabuesoModuleOrigin": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j/source/sabueso/__init__.py",
+    "node": "v24.22.1",
+    "distributions": {
+      "sabueso": "0.16.0",
+      "PySide6": "6.11.2",
+      "shiboken6": "6.11.2",
+      "molsysmt": "0.23.0+1104.ga176729c1",
+      "molsysviewer": "0.24.0+567.gacf2edd2.dirty",
+      "OpenMM": "8.6.1"
+    },
+    "fileSha256": {
+      "launcher": "fd097eb4d3f0acbad1c3bdab36b4bae8bd0734cb06b321122744ecbeb7ae947b",
+      "service": "43bf99355f3dde875957feb62f52eb2991509903c4c38afba263c5462fabcbe3",
+      "nativeHost": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "browserBundle": "34eae4d749d72c145aa4b1205c615d68b2986de39e5df535740e1240b7187a06",
+      "deckRunner": "21510c5d9f2e6d5c5adb3fc604497528a26dcf8ccb00058c1cc318cdd7349fb9",
+      "lifetimeReceiver": "946eba31b0404d29921e624c25f9e2555f04c0d39fcb3f1dd74350e74b8e519c",
+      "rendererLifetime": "6380c51dcc87c8d0fd06406f43694d05c4e919cf7b6086e5adba0064f7a498ce",
+      "deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "performanceBinding": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+      "performanceViewer": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+      "independent1TCD": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "orcaBinding": "8393b705738cfa00a97888722725455ff7542dd77b7872cc2afc5bba2f5af5c8",
+      "qtWebEngineProcess": "19b5dec31a95d9baf5f8594bafab4c8f611db9125bb19caf07844ff8a234277b",
+      "qtWebEngineCore": "615f07d656fcecde98b967bdb09f5eacab4f3ae7e59a1a400919c7d2c43d3f49"
+    }
+  },
+  "profile": {
+    "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "displayProfile": "existing-wayland-desktop",
+    "warmupCycles": 2,
+    "measuredCycles": 24,
+    "unitLimits": {
+      "cpuMax": "200000 100000",
+      "memoryHigh": "2147483648",
+      "memoryMax": "4294967296",
+      "pidsMax": "192"
+    },
+    "sourceNavigationEndpoint": "Trusted click to primary reading view reference commit"
+  },
+  "runs": {
+    "complete": {
+      "hostReceiptSha256": "260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75",
+      "timingSha256": "f3f8c3b2cdd5038df1287b4d5732a28f3556cf93acdfe80763c10b4ee805c458",
+      "timingReceiptBound": false,
+      "independentDock": false,
+      "timingsMs": {
+        "openToReadyMs": {
+          "median": 1610.2449,
+          "p95": 2141.6166,
+          "min": 1401.8894,
+          "max": 2234.6107
+        },
+        "sourceBackMs": {
+          "median": 332.6173,
+          "p95": 465.5402,
+          "min": 272.7705,
+          "max": 473.3666
+        },
+        "closeMs": {
+          "median": 89.4232,
+          "p95": 107.2157,
+          "min": 75.1516,
+          "max": 112.5044
+        },
+        "openSourceClickToCommitMs": {
+          "median": 51.05,
+          "p95": 62.8,
+          "min": 42.8,
+          "max": 65.5
+        },
+        "backClickToCommitMs": {
+          "median": 57.85,
+          "p95": 63.5,
+          "min": 49.5,
+          "max": 77.1
+        },
+        "sourceBackCommitsMs": {
+          "median": 111.2,
+          "p95": 122.5,
+          "min": 92.3,
+          "max": 137.7
+        }
+      },
+      "resources": {
+        "samples": [
+          {
+            "completedCycles": 0,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 430862336
+          },
+          {
+            "completedCycles": 6,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 445976576
+          },
+          {
+            "completedCycles": 12,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 453902336
+          },
+          {
+            "completedCycles": 18,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 485076992
+          },
+          {
+            "completedCycles": 24,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 483532800
+          }
+        ],
+        "postCollectionDomRestored": true,
+        "anonymousChangeBytes": 52670464,
+        "peakMemoryBytes": 793247744,
+        "peakTasks": 87,
+        "unitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "anonymousChangeLast12CyclesBytes": 29630464
+      },
+      "timingProposal": {
+        "proposalSha256": "02145fc837e4b8a3e65cfdf206123009d468d3f51ff8ca4390c48d2dee647f9f",
+        "metrics": {
+          "openToReadyMs": {
+            "measuredP95Ms": 2141.61664,
+            "proposedP95Ms": 2200,
+            "withinProposal": true
+          },
+          "sourceBackMs": {
+            "measuredP95Ms": 465.54022099999565,
+            "proposedP95Ms": 450,
+            "withinProposal": false
+          },
+          "closeMs": {
+            "measuredP95Ms": 107.21570900000006,
+            "proposedP95Ms": 65,
+            "withinProposal": false
+          }
+        }
+      },
+      "nautaReceiptDirectory": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j/complete.jvu7zc/receipt",
+      "passingHostChecks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      }
+    },
+    "prepared": {
+      "hostReceiptSha256": "b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e",
+      "timingSha256": "a8c6839d9c9df0da2ca87ae692f5e03c37900ea0f48ae08376954b6f92d54159",
+      "timingReceiptBound": false,
+      "independentDock": true,
+      "timingsMs": {
+        "openToReadyMs": {
+          "median": 1634.3252,
+          "p95": 2218.393,
+          "min": 1408.7342,
+          "max": 2331.6643
+        },
+        "sourceBackMs": {
+          "median": 323.0318,
+          "p95": 377.2051,
+          "min": 296.7906,
+          "max": 424.1642
+        },
+        "closeMs": {
+          "median": 87.7287,
+          "p95": 95.0754,
+          "min": 75.6207,
+          "max": 95.726
+        },
+        "openSourceClickToCommitMs": {
+          "median": 47.8,
+          "p95": 64.4,
+          "min": 41.3,
+          "max": 64.7
+        },
+        "backClickToCommitMs": {
+          "median": 55.05,
+          "p95": 60.6,
+          "min": 47.2,
+          "max": 62.5
+        },
+        "sourceBackCommitsMs": {
+          "median": 104.25,
+          "p95": 123.7,
+          "min": 89.7,
+          "max": 126.9
+        }
+      },
+      "resources": {
+        "samples": [
+          {
+            "completedCycles": 0,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 850608128
+          },
+          {
+            "completedCycles": 6,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 876367872
+          },
+          {
+            "completedCycles": 12,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 878682112
+          },
+          {
+            "completedCycles": 18,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 881352704
+          },
+          {
+            "completedCycles": 24,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 882282496
+          }
+        ],
+        "postCollectionDomRestored": true,
+        "anonymousChangeBytes": 31674368,
+        "peakMemoryBytes": 1265225728,
+        "peakTasks": 87,
+        "unitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "anonymousChangeLast12CyclesBytes": 3600384
+      },
+      "timingProposal": {
+        "proposalSha256": "d3f7bd9c83942ca7d00cc40d87a6d0c40e72fabd1ce77bff093e91c9d659f013",
+        "metrics": {
+          "openToReadyMs": {
+            "measuredP95Ms": 2218.3929510000016,
+            "proposedP95Ms": 2000,
+            "withinProposal": false
+          },
+          "sourceBackMs": {
+            "measuredP95Ms": 377.20513099999516,
+            "proposedP95Ms": 300,
+            "withinProposal": false
+          },
+          "closeMs": {
+            "measuredP95Ms": 95.07540100000188,
+            "proposedP95Ms": 70,
+            "withinProposal": false
+          }
+        }
+      },
+      "nautaReceiptDirectory": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j/prepared.y8BfIb/receipt",
+      "passingHostChecks": {
+        "linked_preview_retires_after_each_source_return": true,
+        "independent_model_survives_every_linked_close": true,
+        "actual_native_capture": true,
+        "input_unchanged": true,
+        "no_script_errors": true
+      }
+    }
+  },
+  "diagnosticProposalComparisonExit": 1,
+  "installedHostAcceptance": "Both profiles passed their functional checks. Five timing limits were exceeded. P5.2 remains open for repeat diagnostics and budget acceptance."
+}

@@ -512,9 +512,11 @@ interval and both primary-view DOM commit intervals.
 Each run writes `installed-linked-memory.json` under its own
 `receipt/` directory. Each measured cycle checks the exact mapped
 selection and source references. Each prepared cycle also checks the
-independent dock. Nauta's locked
-session rejected all three graphical launches during the preflight.
-The connected timing runs and budget acceptance remain under P5.2.
+independent dock. Nauta's locked session rejected all three graphical launches
+during the preflight. On 2026-12-04 both connected lifetime runs passed the
+functional checks and exceeded five diagnostic timing proposals. P5.2 retains
+timing diagnostics, memory attribution and budget acceptance.
+[Connected 0.17.0 evidence](TESTS_AND_VALIDATION.md#connected-sabueso-0170-card-and-deck-lifetime-on-nauta) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
 ## Executed receiving and remaining consumer work

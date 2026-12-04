@@ -1888,6 +1888,43 @@ adoption remain under P5.2.
 [Executed replay](evidence/linked_lifetime_replay_20261203.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Connected Sabueso 0.17.0 Card and Deck lifetime on Nauta
+
+On 2026-12-04, the staged Sabueso 0.17.0 source ran in Qt WebEngine 6.11.2
+on Nauta's active Wayland display. Each mode completed two warm-ups and
+24 measured cycles with DevTools Network recording disabled. Both modes
+verified the original Deck, mapped 1BRS selection, original Source/Back
+references and preview retirement. The prepared mode kept the independent
+1TCD dock through every close. The receipt records the exact Qt binaries,
+Viewer, input digests and measuring scripts. The Python prefix reports
+Sabueso 0.16.0 distribution metadata and imports Explorer from the verified
+0.17.0 source directory.
+
+| Mode | Preview ready p95 | Full Source/Back p95 | Preview close p95 | Sum of Source/Back DOM commits p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Complete | 2,141.62 ms / 2,200 ms | 465.54 ms / 450 ms | 107.22 ms / 65 ms | 122.50 ms |
+| Prepared with 1TCD | 2,218.39 ms / 2,000 ms | 377.21 ms / 300 ms | 95.08 ms / 70 ms | 123.70 ms |
+
+The paired figures give the measured p95 and the earlier diagnostic proposal
+for each wall-time endpoint. The DOM figures describe the two trusted clicks
+through their primary reading commits. Five of the six wall-time comparisons
+exceed their proposals.
+
+Post-collection document, node and listener counts match the baseline at
+every checkpoint. Complete reading ends 50.23 MiB above its initial unit
+anonymous memory, with an increase of 28.26 MiB over the last twelve cycles.
+Prepared reading ends 30.21 MiB above its baseline, with an increase of
+3.43 MiB over the last twelve cycles. Unit peak memory is 756.50 and
+1,206.61 MiB respectively. Both runs report zero task-limit, memory-high and
+OOM events. The earlier Chromium detached-tree replay in MolSysViewer #386
+closed after correcting the inspector's own retention. The native memory
+observations here fall under the installed Card and Deck workload in #23.
+P5.2 remains open for timing diagnostics, memory attribution and budget
+acceptance.
+[Exact runtime and executed receipts](evidence/nauta_sabueso_0170_connected_lifetime_20261204.json) ·
+[MolSysViewer #386](https://git.uibcdf.org/MolI/molsysviewer/issues/386) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed

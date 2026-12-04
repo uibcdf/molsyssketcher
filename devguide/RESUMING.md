@@ -237,11 +237,12 @@ and prepared reading. The checked MolSysViewer, MolSysMT and OpenMM runtime
 keeps the independent dock in both prepared runs. The repeat meets the
 prepared timing proposal. The wheel built from the exact source tag
 subsequently passes the linked functional repeat and both lifetime modes.
-For P5.2 repeat the linked checks and measure both reading modes on
-Nauta's connected Qt display using the editable Sabueso development
-profile. Adopt the scoped workload budgets.
+The connected Sabueso 0.17.0 pair completes both reading modes on Nauta.
+P5.2 retains diagnostic repeats for the five timing overruns and the
+remaining anonymous memory, followed by scoped workload budget acceptance.
 [Nauta preliminary Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) ·
-[Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag)
+[Tagged linked Qt receiving](TESTS_AND_VALIDATION.md#linked-qt-receiving-with-the-sabueso-0160-source-tag) ·
+[Connected 0.17.0 evidence](TESTS_AND_VALIDATION.md#connected-sabueso-0170-card-and-deck-lifetime-on-nauta)
 
 P1.2 receives the BTS worker using the same Python as the editable
 Sabueso Explorer in `MolI_dev@3.14`. The earlier diagnostic installation
