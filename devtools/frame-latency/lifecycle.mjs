@@ -38,7 +38,31 @@ function anonymousMappingBytes(smaps) {
 const missingProcess = (error) =>
   ["ENOENT", "ESRCH", "EACCES", "EPERM"].includes(error.code);
 
-function processAnonymousMemory(pids, group, mappings) {
+function processRole(command, name) {
+  const engineRole = command.match(
+    /(?:^|[\0 ])--type=(renderer|gpu-process|utility|zygote)(?=[\0 ]|$)/u,
+  )?.[1];
+  if (engineRole) return engineRole;
+  if (/^python[\d.]*$/u.test(name ?? "")) {
+    return /(?:^|\0)-m\0sabueso\.explorer\._service(?:\0|$)/u.test(command)
+      ? "sabueso-service"
+      : "qt-host";
+  }
+  if (name === "Xvfb") return "xvfb";
+  const executable = basename(command.split(/[\0 ]/u, 1)[0]);
+  return name === "node" || executable === "node" ? "node" : "other";
+}
+
+function readProcessMemory(read, name) {
+  try {
+    return read(name);
+  } catch (error) {
+    if (!missingProcess(error)) throw error;
+    return "";
+  }
+}
+
+function processAnonymousMemory(pids, group, afterCollection, mappings) {
   const roles = {};
   let unavailable = 0;
   for (const pid of pids) {
@@ -55,38 +79,37 @@ function processAnonymousMemory(pids, group, mappings) {
         continue;
       }
       const command = read("cmdline");
-      const engineRole = command.match(
-        /(?:^|[\0 ])--type=(renderer|gpu-process|utility|zygote)(?=[\0 ]|$)/u,
-      )?.[1];
-      const executable = basename(command.split(/[\0 ]/u, 1)[0]);
       const name = status.match(/^Name:\s+([^\n]+)$/m)?.[1];
-      const role =
-        engineRole ??
-        (/^python[\d.]*$/u.test(name ?? "")
-          ? "qt-host"
-          : name === "Xvfb"
-            ? "xvfb"
-            : name === "node" || executable === "node"
-              ? "node"
-              : "other");
+      const role = processRole(command, name);
       const aggregate = (roles[role] ??= {
         processes: 0,
         rssAnonymousBytes: 0,
       });
       aggregate.processes++;
       aggregate.rssAnonymousBytes += Number(rss[1]) * 1024;
-      if (mappings && ["qt-host", "renderer"].includes(role)) {
+      if (afterCollection) {
+        const proportional = (aggregate.proportional ??= {
+          observed: 0,
+          unavailable: 0,
+          anonymousBytes: 0,
+        });
+        const rollup = readProcessMemory(read, "smaps_rollup");
+        const pss = rollup.match(/^Pss_Anon:\s+(\d+) kB$/m);
+        if (pss) {
+          proportional.observed++;
+          proportional.anonymousBytes += Number(pss[1]) * 1024;
+        } else proportional.unavailable++;
+      }
+      if (
+        mappings &&
+        ["qt-host", "sabueso-service", "renderer"].includes(role)
+      ) {
         const inventory = (aggregate.mappings ??= {
           observed: 0,
           unavailable: 0,
           anonymousBytes: {},
         });
-        let bytes;
-        try {
-          bytes = anonymousMappingBytes(read("smaps"));
-        } catch (error) {
-          if (!missingProcess(error)) throw error;
-        }
+        const bytes = anonymousMappingBytes(readProcessMemory(read, "smaps"));
         if (!bytes) {
           inventory.unavailable++;
           continue;
@@ -101,7 +124,18 @@ function processAnonymousMemory(pids, group, mappings) {
       unavailable++;
     }
   }
-  return { roles, unavailable };
+  const sample = { roles, unavailable };
+  if (afterCollection) {
+    const { heapUsed, heapTotal, external, arrayBuffers } =
+      process.memoryUsage();
+    sample.receiverHeap = {
+      usedBytes: heapUsed,
+      totalBytes: heapTotal,
+      externalBytes: external,
+      arrayBufferBytes: arrayBuffers,
+    };
+  }
+  return sample;
 }
 
 /** Sample the complete task-owned Linux unit established before launching a host. */
@@ -170,6 +204,7 @@ export function lifecycleUnitSampler(
           processAnonymousMemory: processAnonymousMemory(
             read("cgroup.procs").split("\n").map(natural),
             group,
+            afterCollection,
             anonymousMappings && afterCollection,
           ),
         }),

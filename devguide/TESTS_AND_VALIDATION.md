@@ -2032,11 +2032,35 @@ attribution and the installed route with the updated handoff open.
 Add `MOLSYSSKETCHER_LINKED_ANONYMOUS_MAPPINGS=1` to the close-phase
 selector in its dedicated Linux service. After each collection, the
 receiver reads the `Anonymous` count for each virtual memory mapping of the
-Qt host group and renderer. It groups named mappings, the main heap and
-stack, unnamed mappings, and anonymous pages in other mappings. The receipt
-reports unreadable processes separately. It retains independent cgroup
-and per-process RSS observations.
+Qt host, Sabueso reading service and renderer. It groups named mappings, the
+main heap and stack, unnamed mappings, and anonymous pages in other mappings.
+The receipt reports unreadable processes separately. It retains independent
+cgroup and per-process RSS observations.
 [Linux proc memory accounting](https://docs.kernel.org/filesystems/proc.html)
+
+The close-phase selector identifies the `sabueso.explorer._service` Python
+process separately from the Qt host. At each post-collection checkpoint, it
+also reports per-role anonymous PSS from `smaps_rollup` and counts processes
+without a PSS observation. For the whole workload use the cgroup `anon`
+counter. Use PSS to inspect how shared pages contribute across process roles.
+The receiver records its own Node heap usage, external memory and array
+buffers at the same checkpoint. The collection request runs in the renderer.
+The selector also reports PSS and receiver heap usage when the full mapping
+inventory is disabled.
+
+The archived 70-phase Nauta trace puts 19.39 MiB of growth in unnamed mappings
+of the combined Qt host and service group. The renderer gains 12.36 MiB in
+unnamed mappings and 2.08 MiB in named V8 mappings. The legacy trace aggregates
+both Python processes, so their individual contributions require a new capture.
+
+Ixtlilton checked the new sampler with the linked 1BRS Deck and the exact
+Sabueso 0.17.0 reading service. Chromium opened the Card, visited its original
+source and returned to the exact Deck with the preview closed. All five
+checkpoints reported RSS and anonymous PSS for Node, the Sabueso service and
+the renderer. The Node heap fields and optional service mapping inventory
+were present. The preview loops reached their time limits in the one-core
+headless service. Performance acceptance still uses Nauta's connected Qt
+profile. [Process memory receipt](evidence/linked_process_memory_20261204.json)
 
 Use the original admitted site and installed wheel from the phase trial.
 For the source-only control, open the exact 1BRS Card, wait 3.2 seconds,

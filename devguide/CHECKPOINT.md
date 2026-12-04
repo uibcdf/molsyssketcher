@@ -76,6 +76,14 @@ reading. P5.2 retains timing diagnostics, memory attribution and resource
 budget acceptance under #23.
 [Connected 0.17.0 evidence](TESTS_AND_VALIDATION.md#connected-sabueso-0170-card-and-deck-lifetime-on-nauta)
 
+The P5.2 diagnostic now samples the Sabueso reading service separately from
+the Qt host and records anonymous PSS by role and the receiver's own Node
+heap. Ixtlilton verified these observations in five checkpoints of the exact
+Deck, Card and Source/Back journey in Chromium with the preview closed.
+The two linked preview trials reached their headless time limits. The updated
+sampler still needs receiving in the connected Qt profile for budget acceptance.
+[Process memory receipt](evidence/linked_process_memory_20261204.json)
+
 The unshipped editor experiment now removes a terminal carbon from ethanol.
 RDKit's surviving indices 0 and 1 map to draft IDs `atom:1` and `atom:2`.
 The control covers the existing file schema, the reduced-draft schema and

@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Process memory attribution for the linked Card and Deck diagnostic.",
+  "samplerSha256": "eb9ca3f5eaea947cd591390522017633252eb67c85ab63d4ccaef13dd44ddf5d",
+  "archivedNautaTrace": {
+    "record": "nauta_sabueso_0170_retention_20261204.json.gz",
+    "sha256": "fbf8dc23668de44e23881e0884a80eac406ffab8f02afa0c8b47c7b6ee5605aa",
+    "anonymousRssChangeByRoleBytes": {
+      "node": 35024896,
+      "qt-host": 20328448,
+      "zygote": 0,
+      "renderer": 16035840
+    },
+    "anonymousMappingChangesByRoleBytes": {
+      "qt-host": {
+        "[anon:tls-mmap-allocator]": 0,
+        "heap": 0,
+        "other": 0,
+        "stack": 0,
+        "unnamed": 20328448
+      },
+      "renderer": {
+        "[anon:absl]": 0,
+        "[anon:partition_alloc]": -155648,
+        "[anon:tls-mmap-allocator]": 0,
+        "[anon:v8]": 2183168,
+        "heap": 1048576,
+        "other": 0,
+        "stack": 0,
+        "unnamed": 12959744
+      }
+    },
+    "qtHostRoleIncludesReadingService": true
+  },
+  "ixtlilton": {
+    "browser": "158.0.8127.88",
+    "displayProfile": "headless-chromium",
+    "node": "v24.22.1",
+    "python": "3.14.10",
+    "sabuesoSource": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+    "serviceSha256": "43bf99355f3dde875957feb62f52eb2991509903c4c38afba263c5462fabcbe3",
+    "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "linkedBindingSha256": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+    "unitLimits": {
+      "cpuMax": "100000 100000",
+      "memoryHigh": "1073741824",
+      "memoryMax": "2147483648",
+      "pidsMax": "128"
+    },
+    "sourceOnlyControl": {
+      "state": "passed",
+      "exactDeckCardSourceAndReturn": true,
+      "linkedPreviewOpened": false,
+      "rawReceiptSha256": "e2aefc646886355e189e82d2ab0013f1094aa2a85b3bbbf91903e2ba80ef44eb",
+      "measurements": [
+        {
+          "phase": "deckBeforeOpen",
+          "documentsAfterCollection": 1,
+          "roles": {
+            "node": {
+              "rssAnonymousBytes": 47878144,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 47878144
+              }
+            },
+            "sabueso-service": {
+              "rssAnonymousBytes": 74436608,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 74436608
+              }
+            },
+            "renderer": {
+              "rssAnonymousBytes": 88850432,
+              "proportional": {
+                "observed": 3,
+                "unavailable": 0,
+                "anonymousBytes": 51378176
+              }
+            }
+          },
+          "receiverHeap": {
+            "usedBytes": 25121680,
+            "totalBytes": 56070144,
+            "externalBytes": 3215510,
+            "arrayBufferBytes": 147720
+          }
+        },
+        {
+          "phase": "card",
+          "documentsAfterCollection": 1,
+          "roles": {
+            "node": {
+              "rssAnonymousBytes": 51949568,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 51949568
+              }
+            },
+            "sabueso-service": {
+              "rssAnonymousBytes": 77168640,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 77168640
+              }
+            },
+            "renderer": {
+              "rssAnonymousBytes": 92397568,
+              "proportional": {
+                "observed": 3,
+                "unavailable": 0,
+                "anonymousBytes": 54925312
+              }
+            }
+          },
+          "receiverHeap": {
+            "usedBytes": 22631776,
+            "totalBytes": 55898112,
+            "externalBytes": 3333140,
+            "arrayBufferBytes": 221886
+          }
+        },
+        {
+          "phase": "source",
+          "documentsAfterCollection": 1,
+          "roles": {
+            "node": {
+              "rssAnonymousBytes": 61829120,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 61833216
+              }
+            },
+            "sabueso-service": {
+              "rssAnonymousBytes": 77168640,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 77168640
+              }
+            },
+            "renderer": {
+              "rssAnonymousBytes": 94044160,
+              "proportional": {
+                "observed": 3,
+                "unavailable": 0,
+                "anonymousBytes": 56571904
+              }
+            }
+          },
+          "receiverHeap": {
+            "usedBytes": 22868976,
+            "totalBytes": 56553472,
+            "externalBytes": 3349678,
+            "arrayBufferBytes": 221887
+          }
+        },
+        {
+          "phase": "cardAfterReturn",
+          "documentsAfterCollection": 1,
+          "roles": {
+            "node": {
+              "rssAnonymousBytes": 70782976,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 70782976
+              }
+            },
+            "sabueso-service": {
+              "rssAnonymousBytes": 77168640,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 77168640
+              }
+            },
+            "renderer": {
+              "rssAnonymousBytes": 94650368,
+              "proportional": {
+                "observed": 3,
+                "unavailable": 0,
+                "anonymousBytes": 57178112
+              }
+            }
+          },
+          "receiverHeap": {
+            "usedBytes": 23426904,
+            "totalBytes": 57204736,
+            "externalBytes": 3415084,
+            "arrayBufferBytes": 350537
+          }
+        },
+        {
+          "phase": "deckAfterReturn",
+          "documentsAfterCollection": 1,
+          "roles": {
+            "node": {
+              "rssAnonymousBytes": 71229440,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 71229440
+              }
+            },
+            "sabueso-service": {
+              "rssAnonymousBytes": 77168640,
+              "proportional": {
+                "observed": 1,
+                "unavailable": 0,
+                "anonymousBytes": 77168640
+              }
+            },
+            "renderer": {
+              "rssAnonymousBytes": 94441472,
+              "proportional": {
+                "observed": 3,
+                "unavailable": 0,
+                "anonymousBytes": 56969216
+              }
+            }
+          },
+          "receiverHeap": {
+            "usedBytes": 39828760,
+            "totalBytes": 59125760,
+            "externalBytes": 3406059,
+            "arrayBufferBytes": 341512
+          }
+        }
+      ]
+    },
+    "linkedPreviewAttempts": [
+      {
+        "state": "unit-timeout",
+        "warmups": 2,
+        "plannedMeasuredCycles": 4,
+        "fullMappingInventory": true,
+        "sourceNavigationTrace": true,
+        "runtimeLimitSeconds": 75,
+        "lastPhase": "Warm-up Source/Back trace"
+      },
+      {
+        "state": "unit-timeout",
+        "warmups": 2,
+        "plannedMeasuredCycles": 1,
+        "fullMappingInventory": false,
+        "sourceNavigationTrace": false,
+        "runtimeLimitSeconds": 50,
+        "lastPhase": "Measured-cycle Back click"
+      }
+    ]
+  },
+  "linkedLifetimeReplayTestsPassed": 7
+}
