@@ -1856,19 +1856,35 @@ proposal.
 
 #### Offline replay of the linked Qt lifetime runs
 
-Given the two connected Wayland run directories, the replay verifies the
-native capture receipt, exact Deck and matched measurement profile. It
+The [shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton)
+provides the original complete and prepared captures for the tagged and
+preliminary Sabueso 0.16.0 profiles. The replay verifies the native capture
+receipt, exact Deck and matched measurement profile. It
 recomputes the three wall-time p95 values and any captured Source/Back DOM
 timings. It reports post-collection DOM restoration, whole-service
 anonymous memory change, peak memory and the recorded cgroup events.
 
 ```bash
-python devtools/frame-latency/summarize-linked-lifetime.py \
-  "$complete/receipt" "$prepared/receipt" --proposals \
-  devguide/evidence/nauta_installed_1brs_lifetime_proposal_20261202.json \
-  devguide/evidence/nauta_sabueso_conda_prepared_proposal_20261202.json
+(
+  set -euo pipefail
+  checkout=$(git rev-parse --show-toplevel)
+  data_root="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+  shared_data="$data_root/molsyssketcher/local_data"
+  (
+    cd "$shared_data"
+    awk '$2 ~ /^benchmark\/linked-qt-lifetime-20261203\//' \
+      "$checkout/devguide/shared-development-inputs.sha256" |
+      sha256sum --check --strict --quiet
+  )
+  pair="$shared_data/benchmark/linked-qt-lifetime-20261203/tagged"
+  python devtools/frame-latency/summarize-linked-lifetime.py \
+    "$pair/complete" "$pair/prepared" --proposals \
+    devguide/evidence/nauta_installed_1brs_lifetime_proposal_20261202.json \
+    devguide/evidence/nauta_sabueso_conda_prepared_proposal_20261202.json
+)
 ```
 
+Use `preliminary` in place of `tagged` to replay the other pair.
 The two proposals are optional. When supplied, a p95 above a proposed limit
 produces a JSON result and exits with status 1. An invalid input exits with
 status 2. The updated lifetime receiver records the SHA-256 of its exact

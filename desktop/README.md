@@ -28,17 +28,25 @@ setuptools. `MolI_dev@3.14` supplied those Python components for development
 receiving on Ixtlilton. The runtime needs a graphical session.
 
 Build from the checkout root and install into a separate environment with
-access to the provisioned Qt stack.
+access to the provisioned Qt stack. The disposable install and its build
+files are removed when the launcher exits. Save workspaces and SVG figures
+outside its temporary directory.
 
 ```bash
-npm ci
-npm run build
-desktop_work=$(mktemp -d)
-python desktop/build.py "$desktop_work/wheel"
-python -m venv --system-site-packages --without-pip "$desktop_work/runtime"
-python -m pip --python "$desktop_work/runtime/bin/python" install --no-index --no-deps \
-  "$desktop_work"/wheel/*.whl
-"$desktop_work/runtime/bin/molsyssketcher"
+(
+  set -eu
+  desktop_work=$(mktemp -d "${TMPDIR:-/tmp}/molsyssketcher-desktop.XXXXXX")
+  trap 'rm -rf -- "$desktop_work" || exit 1' EXIT
+  export TMPDIR="$desktop_work"
+  npm ci
+  npm run build
+  python desktop/build.py "$desktop_work/wheel"
+  python -m venv --system-site-packages --without-pip "$desktop_work/runtime"
+  python -m pip --python "$desktop_work/runtime/bin/python" install \
+    --no-cache-dir --no-index --no-deps "$desktop_work"/wheel/*.whl
+  cd "$desktop_work"
+  "$desktop_work/runtime/bin/molsyssketcher"
+)
 ```
 
 The build stages the current workspace and compiled ESM resources. It verifies
@@ -55,7 +63,8 @@ opening a copy of the file with an unsupported `schemaVersion`. Check that
 the original drawing, interaction and selected atom are still available.
 Cancel a save, then save the workspace and both SVGs to a new directory.
 Close the window, relaunch and open the saved JSON to check the retained
-drawings and measures.
+drawings and measures. To repeat the launch with the same temporary install,
+add a second launcher command inside the subshell before it exits.
 
 Linux Qt receiving on Ixtlilton used a private Xvfb display and an installed
 wheel outside the checkout. It covered native dialogs, exact JSON readback,

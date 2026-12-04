@@ -1,3 +1,11 @@
+6244db9d7811f64d7ae9c0cf8f6e0b6663c7e8ef9ae3feccfd9b312d02743fd7  benchmark/linked-qt-lifetime-20261203/preliminary/complete/installed-linked-memory.json
+260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75  benchmark/linked-qt-lifetime-20261203/preliminary/complete/receipt.json
+ee6768f0f033c4aef9c133e797f141572f4848f9128d2761098f847e95fb934d  benchmark/linked-qt-lifetime-20261203/preliminary/prepared/installed-linked-memory.json
+b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e  benchmark/linked-qt-lifetime-20261203/preliminary/prepared/receipt.json
+5d2751e1f91ece0767f1fdbc14b3dfc549cd66f4db18f2ce9e2e6b64474b7654  benchmark/linked-qt-lifetime-20261203/tagged/complete/installed-linked-memory.json
+260fa6e514aeff411fcf850a53c0f23efada280882b1c8195402215d176b5f75  benchmark/linked-qt-lifetime-20261203/tagged/complete/receipt.json
+2bf9a9fe135fdfd01f17caa4f97c4940ca8870c5782d31b70d1f442ff8f236bc  benchmark/linked-qt-lifetime-20261203/tagged/prepared/installed-linked-memory.json
+b0bea26574a007da64297758401e5edf6f4a366e9ca06c9103305ff4d4bf637e  benchmark/linked-qt-lifetime-20261203/tagged/prepared/receipt.json
 f3d597ccd76e058a040520432c699dc338d46968621a083418f0e985c110d060  conda/preflight-20261130/builder/conda-forge/linux-64/backports.zstd-1.8.0-py312hf114f2f_1.conda
 bd95dd25b80b5c4faf5349542377bf89b2794e23d0f7aa7f1c431e4f3b633f3c  conda/preflight-20261130/builder/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda
 4e4b0a5452c6e40b89810231d2c9ff508cc0205c772fb0ee2f66b597b365e75c  conda/preflight-20261130/builder/conda-forge/linux-64/conda-25.11.1-py312h7900ff3_0.conda

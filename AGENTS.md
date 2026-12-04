@@ -49,15 +49,20 @@ The maintainer resumed implementation after the verified 2026-11-20 checkpoint
 and legacy-clone retirement. Continue from `devguide/CHECKPOINT.md` and the living
 plan. The separate GitHub access/mirroring pause remains in force.
 
-## Shared development inputs
+## Development files and cleanup
 
-Store reusable untracked test, benchmark and qualification inputs under
+Keep files meant for a Forgejo branch in the checkout. Store reusable test,
+benchmark and qualification inputs that live outside Git under
 `/fast_data_2/MolI/molsyssketcher/local_data/` on Ixtlilton. Use
 `MOLI_DEV_DATA_ROOT` for the shared root on another authorized mount. Follow
 [the workspace data register](devguide/WORKSPACE.md#shared-development-data-on-ixtlilton)
-for pinned inputs and their consuming commands. Keep version, provenance,
-size and SHA-256 in Git. Create per-run copies for operations that modify
-inputs and use task-owned scratch for generated environments and caches.
+for provenance, hashes and consuming commands. Copy inputs into a run that
+needs to modify them.
+
+Keep regenerable, checkout-specific output only while useful. Use task-owned
+scratch and managed cleanup for disposable environments and caches. Review
+retained resources at the end of each task and remove them after their last
+use. Follow the [cleanup procedure](devguide/WORKSPACE.md#temporary-development-resources).
 
 ## Implementation and checks
 

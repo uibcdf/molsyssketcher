@@ -29,6 +29,44 @@ the pause handoff. Inspect actual local state before a new experiment after
 resumption; do not change siblings/shared environments for checkpoint upkeep.
 No third-party implementation was copied into this first increment.
 
+## Where development files belong
+
+Keep source, tests, documentation and other files intended for version
+control in the checkout. Commit them to the applicable Forgejo branch,
+including temporary branches used for review. Put reusable out-of-Git test
+data, benchmark inputs and qualification artifacts in the shared data
+directory. Record their provenance, version, size and SHA-256 in Git so a
+different developer can retrieve and verify the same input.
+
+### Temporary development resources
+
+Regenerable files can stay in the checkout while they serve local work.
+`node_modules/` is the installed development dependency tree. Restore it
+with the pinned Node/npm and `npm ci`. Regenerate `dist/` and `.experiment/`
+with `npm run build` and `npm run build:experiment`. Python bytecode and
+pytest and Ruff caches can be discarded once their runs have finished.
+Avoid sharing these generated trees between checkouts.
+
+Use a task-owned directory for disposable installs, package downloads,
+browser profiles and build trees. For large runs use disk-backed scratch
+approved by the site operator. Point `TMPDIR` and any private package cache
+at the run directory. For example, use `npm ci --cache "$run/npm-cache"`
+in a disposable checkout, and put any temporary Python prefix and its
+cache under the same run directory. Reuse the provisioned `MolI_dev@3.14`
+environment for normal development.
+
+Use managed cleanup on success and failure. Before removing an older run,
+check that it belongs to your task, its processes have stopped and its
+essential artifacts and receipts are available at their recorded paths.
+Preserve the exact binary when a qualification needs it. Remove the
+extracted installation, build tree and task cache after the final check.
+Keep a retained run only for a named follow-up and record its owner,
+purpose and cleanup condition. Review retained runs at task closeout.
+Keep shared environments and other developers' files under their owners'
+existing lifecycle. Report cleanup errors along with any retained path.
+[Suite resource rules](../MOLSYSSUITE_GUIDE.md#temporary-development-resources) ·
+[Desktop example](../desktop/README.md#build-and-install-locally)
+
 ## Shared development data on Ixtlilton
 
 The MolSysSketcher data directory is
@@ -53,9 +91,10 @@ The D49 qualification records their identities and historical inputs.
 | Deposited 1BRS fragments | `native/d49-20261203/662-fragments.zip` | 89,867 | `MOLSYSSKETCHER_1BRS_ARCHIVE`. The exact owner archive used for the deposited boundary controls. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) |
 | Offline builder archives | `conda/preflight-20261130/builder/` | 96,497,133 | 122 pinned archives grouped by original channel and subdirectory. [Builder receipt](evidence/conda_builder_preflight_20261130.json) |
 | Offline recipe channel | `conda/preflight-20261130/runtime-channel/` | 91,654,441 in archives | 29 inputs and two exact `repodata.json` files for the earlier preflight. [Archive receipt](evidence/conda_candidate_inputs_20261130.json) |
+| Nauta linked Qt lifetime captures | `benchmark/linked-qt-lifetime-20261203/` | 42,538 | Four complete and prepared run directories for the two Sabueso 0.16.0 profiles. [Replay command](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs) · [Original captures](evidence/linked_lifetime_replay_20261203.json) |
 
-The catalog has 156 paths with 146 distinct payloads. Byte-identical builder
-and channel archives share storage. The offline Conda inputs document the
+The catalog has 164 paths with 152 distinct payloads. Byte-identical archives
+and capture receipts share storage. The offline Conda inputs document the
 preflight under its historical scope. D53 governs current package activity.
 The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT
 at `be8858c66b12ebcaa19e73aa3187256e10ebc42b`. The D49 record gives their

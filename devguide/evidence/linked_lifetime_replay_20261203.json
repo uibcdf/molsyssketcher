@@ -30,7 +30,8 @@
           "postCollectionDomRestored": true,
           "anonymousChangeBytes": 33476608,
           "anonymousChangeLast12CyclesBytes": 6221824,
-          "peakMemoryBytes": 879067136
+          "peakMemoryBytes": 879067136,
+          "sharedInputDirectory": "benchmark/linked-qt-lifetime-20261203/tagged/complete"
         },
         "prepared": {
           "recordingDirectory": "/tmp/sketcher-sabueso-0160.0ZSgzl/observed/linked-prepared",
@@ -47,7 +48,8 @@
           "postCollectionDomRestored": true,
           "anonymousChangeBytes": 23478272,
           "anonymousChangeLast12CyclesBytes": 7192576,
-          "peakMemoryBytes": 1203134464
+          "peakMemoryBytes": 1203134464,
+          "sharedInputDirectory": "benchmark/linked-qt-lifetime-20261203/tagged/prepared"
         }
       }
     },
@@ -69,7 +71,8 @@
           "postCollectionDomRestored": true,
           "anonymousChangeBytes": 54669312,
           "anonymousChangeLast12CyclesBytes": 17231872,
-          "peakMemoryBytes": 708452352
+          "peakMemoryBytes": 708452352,
+          "sharedInputDirectory": "benchmark/linked-qt-lifetime-20261203/preliminary/complete"
         },
         "prepared": {
           "recordingDirectory": "/tmp/sketcher-prepared-nauta.zCNvOC/observed/sabueso-conda-receiving.c4hH7N/prepared-repeat",
@@ -84,7 +87,8 @@
           "postCollectionDomRestored": true,
           "anonymousChangeBytes": 15347712,
           "anonymousChangeLast12CyclesBytes": 2723840,
-          "peakMemoryBytes": 1089781760
+          "peakMemoryBytes": 1089781760,
+          "sharedInputDirectory": "benchmark/linked-qt-lifetime-20261203/preliminary/prepared"
         }
       }
     }
