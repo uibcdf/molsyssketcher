@@ -449,15 +449,26 @@ under MolSysSketcher #22.
 [D49 resource identity](evidence/ixtlilton_candidate_qualification_20261203.json) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
-### Nauta review of the Sabueso 0.17.0 candidate
+<a id="nauta-review-of-the-sabueso-0170-candidate"></a>
 
-The exact development candidate `0dda8844` has the same Explorer source as
-the connected Orca run at `52c51e8e`. Nauta loads the candidate checkout
-with its existing Python 3.14.10 and Qt 6.11.2. The local HTTP preflight
-loads the three launch profiles, receives the exact 1BRS model and
-original source, and returns to the Deck in each. The Orca profile loads
-the original BTS drawing. The prepared performance profile opens 1TCD
-at its exact input file digest.
+### Nauta review of the Sabueso 0.17.0 source tag
+
+Sabueso published `0.17.0` on Forgejo on 2026-12-04. The annotated tag
+resolves to `0dda8844`, the commit staged on Nauta. Its Explorer tree
+matches the connected Orca run at `52c51e8e`. Ixtlilton matched the service,
+Qt host and browser bundle byte for byte against the Nauta staging receipt.
+It also verified the BTS drawing, linked 1BRS bytes, original source and
+Deck return over loopback HTTP with both staged handoff variants. The second
+occurrence of the same protein stayed outside the linked binding. Thirteen
+focused Sabueso offline tests passed on the tagged source.
+[Forgejo source tag](https://git.uibcdf.org/MolI/sabueso/src/tag/0.17.0) ·
+[Executed source receipt](evidence/sabueso_0170_source_receiving_20261204.json)
+
+Nauta loads the staged source with its existing Python 3.14.10 and Qt 6.11.2.
+The local HTTP preflight loaded the three launch profiles, received the exact
+1BRS model and original source, and returned to the Deck in each. The Orca
+profile loaded the original BTS drawing. The prepared performance profile
+opened 1TCD at its exact input file digest.
 [Executed preflight and staged files](evidence/nauta_connected_review_preflight_20261203.json)
 
 For the independent screen-reader review, start Orca in Nauta's active

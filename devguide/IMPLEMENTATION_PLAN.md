@@ -1,6 +1,6 @@
 # Living implementation plan
 
-Updated: 2026-12-03. The versioned Conda recipe builds the private archive
+Updated: 2026-12-04. The versioned Conda recipe builds the private archive
 received by both visual profiles in Chromium and Qt. The annotated Forgejo
 tag `0.1.0` records the development checkpoint. Release creation and Conda
 publication are deferred under D33. D49's exact-source Ixtlilton validation
@@ -29,13 +29,13 @@ announcements and Orca speaks the five selection statuses. The Sabueso
 window receives the native tree on Ubuntu's AT-SPI-enabled Qt 6.10.2.
 Both inspectors support a host announcement callback. A QWebChannel trial
 receives exact Qt speech via the native announcement API.
-The Sabueso development explorer delivers both inspectors' exact statuses to
-Orca on Nauta. Supported delivery receiving and independent researcher review
-remain P5.1 work.
+The Sabueso development Explorer delivers both inspectors' exact statuses to
+Orca on Nauta. P5.1 awaits the independent researcher review in that host.
 [Connected Explorer receiving](evidence/sabueso_linked_inspector_orca_20261203.json)
-The exact Sabueso 0.17.0 development candidate passes the local HTTP
-preflight for the independent Orca review and both connected Qt timing
-launches. [Nauta review staging](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-candidate)
+The published Sabueso 0.17.0 source matches the Nauta staging for the
+independent Orca review and both connected Qt timing launches. Ixtlilton
+verified both linked handoff variants over loopback HTTP.
+[Nauta review staging](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "scope": "Exact-source receipt for the staged Nauta review and local linked HTTP regression on Ixtlilton.",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "forgejo": {
+    "tag": "0.17.0",
+    "tagUrl": "https://git.uibcdf.org/MolI/sabueso/src/tag/0.17.0",
+    "announcement": "https://git.uibcdf.org/MolI/MolI/issues/87",
+    "annotatedTagObject": "59a6dadec94b2d9ac8ebd1f309f0edc1ab03db14",
+    "commit": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+    "tree": "d26b29849ff2d1941c2a1dbcbd532aaa574c9779",
+    "explorerTree": "526c4ab30fe4a3e422113c09be65cc15f147f052",
+    "explorerTreeMatches": "52c51e8ec70e55b246347820838c095af09dda56"
+  },
+  "nautaStaging": {
+    "reviewCommit": "d7143540b1b37b28cc778d3896aff0ba9535f984",
+    "record": "nauta_connected_review_preflight_20261203.json",
+    "recordSha256": "bef9ff97a6db843cec80ae83fb20b7941681f9307969904a4ad41c0fa5d329f9",
+    "matchedSabuesoFilesSha256": {
+      "sabueso/explorer/_service.py": "43bf99355f3dde875957feb62f52eb2991509903c4c38afba263c5462fabcbe3",
+      "sabueso/explorer/_qt.py": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "sabueso/explorer/_assets/app.js": "34eae4d749d72c145aa4b1205c615d68b2986de39e5df535740e1240b7187a06"
+    }
+  },
+  "ixtlilton": {
+    "runtime": {
+      "python": "3.14.10",
+      "system": "Linux",
+      "machine": "x86_64"
+    },
+    "http": {
+      "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "profiles": [
+        {
+          "profile": "orca",
+          "manifestSha256": "886bf28b17be3e0382a5f2ce7c7b7e59495dcb178d37150dcbb58605f353927b",
+          "modelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+          "viewerSha256": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+          "bindingSha256": "8393b705738cfa00a97888722725455ff7542dd77b7872cc2afc5bba2f5af5c8",
+          "exactSourceBackAndDeckReturn": true,
+          "repeatedOccurrenceDoesNotServeTheLinkedModel": true,
+          "btsAtoms": 17,
+          "btsBonds": 18
+        },
+        {
+          "profile": "complete",
+          "manifestSha256": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+          "modelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+          "viewerSha256": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+          "bindingSha256": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+          "exactSourceBackAndDeckReturn": true,
+          "repeatedOccurrenceDoesNotServeTheLinkedModel": true,
+          "btsAtoms": 17,
+          "btsBonds": 18
+        }
+      ]
+    },
+    "offline": {
+      "passed": 13,
+      "selectors": [
+        "tests/explorer/test_linked_sketcher_offline.py",
+        "tests/explorer/test_molecular_lifetime_offline.py"
+      ]
+    }
+  }
+}

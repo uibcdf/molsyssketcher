@@ -258,8 +258,9 @@ tested wheel and the walkthrough for the independent researcher.
 [Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Private review ZIP](evidence/orca_independent_review_20261202.zip)
-The 0.17.0 candidate and the launchers for both remaining checks are
-staged on Nauta. [Connected review commands](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-candidate)
+The launchers for both remaining checks are staged on Nauta with the
+verified Sabueso 0.17.0 source tag.
+[Connected review commands](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 Forgejo source tags follow the applicable exact-source Linux checks.
 D53 defers new Conda package builds and publication and macOS and Windows CI.
 [Development decision D53](DECISIONS.md)

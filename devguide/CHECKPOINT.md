@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated: **2026-12-03**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-04**, America/Mexico_City. Product work continues on Forgejo.
 D49's exact-source Ixtlilton validation and private Conda qualification passed.
 GitHub access and mirroring remain paused.
 
@@ -47,12 +47,14 @@ budget acceptance in the editable profile.
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
-Nauta has the exact Sabueso `0dda8844` development candidate and the
-launchers for the Orca walkthrough and both Qt timing runs. All three
-local HTTP preflights preserve the linked 1BRS model, source and Deck.
-The prepared performance profile also receives the independent 1TCD
-model. Nauta's Wayland display was locked at the check.
-[Staged review and preflight](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-candidate)
+Nauta's staged Orca walkthrough and Qt timing runs use Sabueso `0.17.0`
+source `0dda8844`. Ixtlilton verified the published tag against the staged
+Explorer bytes and repeated the linked 1BRS HTTP journey and Deck return with
+both handoffs. The prior Nauta preflight also received the independent 1TCD
+model in the prepared profile. The staged graphical launches wait for
+an active Nauta Wayland session.
+[Tag receiving](evidence/sabueso_0170_source_receiving_20261204.json) ·
+[Staged review and preflight](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 
 The P5.2 receiver records both browser DOM commits in the 1BRS Source/Back
 journey alongside the full verification time. A retained preview on Nauta
