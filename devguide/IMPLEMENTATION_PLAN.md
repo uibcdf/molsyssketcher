@@ -33,6 +33,9 @@ The Sabueso development explorer delivers both inspectors' exact statuses to
 Orca on Nauta. Supported delivery receiving and independent researcher review
 remain P5.1 work.
 [Connected Explorer receiving](evidence/sabueso_linked_inspector_orca_20261203.json)
+The exact Sabueso 0.17.0 development candidate passes the local HTTP
+preflight for the independent Orca review and both connected Qt timing
+launches. [Nauta review staging](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-candidate)
 P5.2 and I5.4 have captured-frame and renderer-lifetime evidence in Chromium
 and Sabueso's Qt development window, with dense replacement CPU sampling in Qt. The
 [checkpoint](CHECKPOINT.md) records the installed visual controls, actual

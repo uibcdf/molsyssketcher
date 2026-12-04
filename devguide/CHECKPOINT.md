@@ -47,6 +47,13 @@ budget acceptance in the editable profile.
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+Nauta has the exact Sabueso `0dda8844` development candidate and the
+launchers for the Orca walkthrough and both Qt timing runs. All three
+local HTTP preflights preserve the linked 1BRS model, source and Deck.
+The prepared performance profile also receives the independent 1TCD
+model. Nauta's Wayland display was locked at the check.
+[Staged review and preflight](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-candidate)
+
 The P5.2 receiver records both browser DOM commits in the 1BRS Source/Back
 journey alongside the full verification time. A retained preview on Nauta
 passed all 24 headless Chromium pairs with the original source assertion and

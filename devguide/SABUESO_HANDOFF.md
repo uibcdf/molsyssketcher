@@ -449,6 +449,63 @@ under MolSysSketcher #22.
 [D49 resource identity](evidence/ixtlilton_candidate_qualification_20261203.json) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
+### Nauta review of the Sabueso 0.17.0 candidate
+
+The exact development candidate `0dda8844` has the same Explorer source as
+the connected Orca run at `52c51e8e`. Nauta loads the candidate checkout
+with its existing Python 3.14.10 and Qt 6.11.2. The local HTTP preflight
+loads the three launch profiles, receives the exact 1BRS model and
+original source, and returns to the Deck in each. The Orca profile loads
+the original BTS drawing. The prepared performance profile opens 1TCD
+at its exact input file digest.
+[Executed preflight and staged files](evidence/nauta_connected_review_preflight_20261203.json)
+
+For the independent screen-reader review, start Orca in Nauta's active
+Wayland session and open the Sabueso Explorer using the staged launcher.
+
+```bash
+review=/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j
+"$review/handoff/run.sh" orca
+```
+
+1. Open the first Deck entry, the small molecule with InChIKey
+   `XBNHRNFODJOFRU-UHFFFAOYSA-N` (BTS). In **Molecular inspector**, choose
+   **Atom atom:0, C** and activate **Select target** from the keyboard.
+   Orca should report the selected carbon. Activating the same selection
+   again should leave the selection status quiet. **Clear selection**
+   should read “No selection.”
+2. Use **Return to Deck**, then open the first `P00648` entry, which is
+   the second row of the original Deck. Activate **Open interaction
+   preview**. In **Interaction inspector**, select the first hydrogen
+   bond observation. Orca should identify occurrence 0 and the three
+   roles. Clear it, choose observation 1 and check that Orca gives the
+   new occurrence. The inspector supplies the exact status text.
+3. Close the preview with a target selected, reopen it and return to the
+   Deck. Check for any unexpected selection status from the closed
+   preview. Record whether each action was accessible by keyboard and
+   whether the spoken status identified the intended target.
+
+[Independent review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
+Run the performance cases on the same connected display with the window
+in the foreground. The two launches use separate bounded services. Each
+receives two warm-ups and 24 timed Card/Deck cycles. The prepared run adds
+the independent 1TCD dock. The verifier records the full Source/Back
+interval and both primary-view DOM commit intervals.
+
+```bash
+"$review/handoff/run.sh" complete
+"$review/handoff/run.sh" prepared
+```
+
+Each run writes `installed-linked-memory.json` under its own
+`receipt/` directory. Each measured cycle checks the exact mapped
+selection and source references. Each prepared cycle also checks the
+independent dock. Nauta's locked
+session rejected all three graphical launches during the preflight.
+The connected timing runs and budget acceptance remain under P5.2.
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 ## Executed receiving and remaining consumer work
 
 The optional selector is:

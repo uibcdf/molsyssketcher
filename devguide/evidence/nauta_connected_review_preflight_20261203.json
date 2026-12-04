@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "scope": "Nauta staging and local HTTP preflight for the independent Orca walkthrough and connected Qt Card/Deck lifetime measurements.",
+  "owningIssues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/23"
+  ],
+  "source": {
+    "candidate": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+    "candidateTree": "d26b29849ff2d1941c2a1dbcbd532aaa574c9779",
+    "archiveSha256": "afa873093983f5dcc83873c671ddd988034079bca175e8475b5731ba1f0c6eeb",
+    "explorerCodeIdenticalToConnectedOrcaRevision": "52c51e8ec70e55b246347820838c095af09dda56",
+    "distribution": "The existing Nauta Python runtime imports the staged development source."
+  },
+  "inputOrder": [
+    "Small molecule XBNHRNFODJOFRU-UHFFFAOYSA-N (BTS)",
+    "First P00648 protein occurrence (1BRS enabled)",
+    "Second P00648 protein occurrence (link disabled)"
+  ],
+  "verifiedOnNauta": {
+    "preflight": {
+      "state": "passed",
+      "scope": "Local Sabueso HTTP service, with no Qt window and no timing measurement.",
+      "source": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+      "python": "3.14.10",
+      "pythonExecutable": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/sabueso-0160-source-receiving.hltv8I/conda/bin/python",
+      "qtLibrary": "6.11.2",
+      "profiles": [
+        {
+          "profile": "orca",
+          "manifestSha256": "886bf28b17be3e0382a5f2ce7c7b7e59495dcb178d37150dcbb58605f353927b",
+          "exact1brsSourceAndDeckReturned": true,
+          "linkedModelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+          "independentModel": null,
+          "btsAtoms": 17,
+          "btsBonds": 18
+        },
+        {
+          "profile": "complete",
+          "manifestSha256": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+          "exact1brsSourceAndDeckReturned": true,
+          "linkedModelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+          "independentModel": null
+        },
+        {
+          "profile": "prepared",
+          "manifestSha256": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+          "exact1brsSourceAndDeckReturned": true,
+          "linkedModelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+          "independentModel": "sha256:6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d"
+        }
+      ]
+    },
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 640,
+      "memoryMaxMiB": 1024,
+      "swapMaxMiB": 0,
+      "tasksMax": 72,
+      "wallSeconds": 135
+    },
+    "elapsedSeconds": 12.616,
+    "peakMemoryMiB": 292.4,
+    "lockGuardExitCodes": {
+      "orca": 2,
+      "complete": 2,
+      "prepared": 2
+    },
+    "firstAttempt": "The prepared service returned the original model digest with its declared sha256: prefix. The first checker compared it against a bare digest. The corrected check passes all three profiles."
+  },
+  "staging": {
+    "host": "Nauta",
+    "directory": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j",
+    "launcher": "handoff/run.sh",
+    "profiles": [
+      "verify",
+      "orca",
+      "complete",
+      "prepared"
+    ],
+    "stagedSha256": {
+      "source/sabueso/explorer/_service.py": "43bf99355f3dde875957feb62f52eb2991509903c4c38afba263c5462fabcbe3",
+      "source/sabueso/explorer/_qt.py": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "source/sabueso/explorer/_assets/app.js": "34eae4d749d72c145aa4b1205c615d68b2986de39e5df535740e1240b7187a06",
+      "source/devtools/deck-lifetime-wayland.mjs": "21510c5d9f2e6d5c5adb3fc604497528a26dcf8ccb00058c1cc318cdd7349fb9",
+      "source/devtools/receive-installed-linked-lifetime.mjs": "946eba31b0404d29921e624c25f9e2555f04c0d39fcb3f1dd74350e74b8e519c",
+      "source/devtools/frame-latency/lifecycle.mjs": "6380c51dcc87c8d0fd06406f43694d05c4e919cf7b6086e5adba0064f7a498ce",
+      "handoff/run.sh": "fd097eb4d3f0acbad1c3bdab36b4bae8bd0734cb06b321122744ecbeb7ae947b",
+      "handoff/preflight.py": "dd992cf3af31cc0560b7367a389359654f42137bf9093deec3836c31a63b139a"
+    },
+    "preflightReceipt": "preflight.2u90y8/receipt.json",
+    "preflightReceiptSha256": "2f2659f7b874015b7c415bad635c634119748e8148f4cfd4c23a87cd4ae02b42",
+    "serviceLogSha256": "532c482591fb77d1ae0fcc41061c85a0ad5f8497038e591d0de9a707f7b0fd54",
+    "firstAttemptLogSha256": "3193747f122b5de0c29e6f57d5cc50666af5d5fa2ee5888c16d2b5afa9193655",
+    "lockGuardLogsSha256": {
+      "orca": "58a5efd8e2e52830ab960d7e92bd3269b2443555a5669339f132bc778a79aaaa",
+      "complete": "58a5efd8e2e52830ab960d7e92bd3269b2443555a5669339f132bc778a79aaaa",
+      "prepared": "58a5efd8e2e52830ab960d7e92bd3269b2443555a5669339f132bc778a79aaaa"
+    }
+  },
+  "remaining": {
+    "P5.1": "Independent spoken Orca review of both inspectors in the connected Explorer.",
+    "P5.2": "Both connected Qt lifetime runs and acceptance of the workload budgets."
+  }
+}
