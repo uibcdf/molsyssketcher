@@ -18,7 +18,6 @@ const { positionals, values } = parseArgs({
   options: {
     desktop: { type: "boolean" },
     "initial-open": { type: "boolean" },
-    "inspector-announcements": { type: "boolean" },
     "ionic-review": { type: "string" },
     "native-downloads": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
@@ -36,7 +35,6 @@ const ionicReview = values["ionic-review"];
 assert.ok(
   !ionicReview ||
     (!values["initial-open"] &&
-      !values["inspector-announcements"] &&
       !values["native-downloads"] &&
       lifecycleCycles === undefined),
   "Select the ionic review or a general workspace profile.",
@@ -58,15 +56,8 @@ assert.ok(
 );
 assert.ok(
   !values["native-downloads"] ||
-    (!values["initial-open"] &&
-      !values["inspector-announcements"] &&
-      lifecycleCycles === undefined),
-  "Native downloads require the complete workspace selector",
-);
-assert.ok(
-  !values["inspector-announcements"] ||
     (!values["initial-open"] && lifecycleCycles === undefined),
-  "Select announcement receiving, initial opening or lifetime measurements",
+  "Native downloads require the complete workspace selector",
 );
 const lifetimeUnit = lifecycleUnitSampler(values["lifecycle-unit"]);
 const exportControls = [
@@ -225,33 +216,27 @@ async function receiveFigureCaptions(page, check, output) {
   );
 }
 
-async function receiveInspectorAnnouncements(page, check, receipt) {
+async function receiveInspectorLifecycle(page, check, receipt) {
   const result = await page.evaluate(async () => {
     const { samples } = workspaceExample;
     const api = await import("./assets/share/molsyssketcher/dist/index.js");
     const host = document.createElement("div");
     document.body.append(host);
     const workspace = api.createSketcherWorkspace(host, {
-      instanceId: "workspace-announcement-control",
+      instanceId: "workspace-inspector-lifecycle",
       rememberPrevious: true,
     });
     const inspectors = [];
-    const messages = [];
     function observeCurrent() {
       return [
         ["molecular", api.createMolecularInspector],
         ["interaction", api.createInteractionInspector],
       ].map(([name, createInspector]) => {
         const panel = host.querySelector(`[data-workspace-panel="${name}"]`);
-        const inspector = createInspector(panel, workspace.views[name], {
-          announceSelection(message) {
-            messages.push({ name, message, connected: panel.isConnected });
-            return true;
-          },
-        });
+        const inspector = createInspector(panel, workspace.views[name]);
         inspectors.push(inspector);
         const select = panel.querySelector("button");
-        const status = panel.querySelector("[role=status]");
+        const status = panel.querySelector("[data-inspector-status]");
         select.click();
         return { panel, status };
       });
@@ -291,8 +276,7 @@ async function receiveInspectorAnnouncements(page, check, receipt) {
       workspace.dispose();
       await Promise.resolve();
       return {
-        messages,
-        expected: [...selectedBefore, ...selectedAfter, ...selectedFinal],
+        selectionTexts: [...selectedBefore, ...selectedAfter, ...selectedFinal],
         preserved,
         restored,
         retired: [before, after, final].every(disconnected),
@@ -304,17 +288,11 @@ async function receiveInspectorAnnouncements(page, check, receipt) {
       host.remove();
     }
   });
-  receipt.workspaceInspectorAnnouncements = result;
+  receipt.workspaceInspectorLifecycle = result;
   check(
-    "both_workspace_inspectors_announce_only_while_mounted",
-    result.messages.length === result.expected.length &&
-      result.messages.every(
-        ({ name, message, connected }, i) =>
-          connected &&
-          name === (i % 2 ? "interaction" : "molecular") &&
-          message.startsWith("Selected ") &&
-          message === result.expected[i],
-      ),
+    "both_workspace_inspectors_display_the_current_selection",
+    result.selectionTexts.length === 6 &&
+      result.selectionTexts.every((text) => text.startsWith("Selected ")),
   );
   check(
     "workspace_refusal_undo_and_disposal_preserve_the_expected_mounts",
@@ -545,10 +523,6 @@ async function receive({ page, check, output, receipt }, send) {
     );
     return;
   }
-  if (values["inspector-announcements"]) {
-    await receiveInspectorAnnouncements(page, check, receipt);
-    return;
-  }
   if (values["initial-open"]) {
     const initial = await page.evaluate(() => {
       const navigation = performance.getEntriesByType("navigation")[0];
@@ -687,7 +661,7 @@ async function receive({ page, check, output, receipt }, send) {
     return;
   }
   await receiveFigureCaptions(page, check, output);
-  await receiveInspectorAnnouncements(page, check, receipt);
+  await receiveInspectorLifecycle(page, check, receipt);
   check(
     "independent_prepared_molecular_and_interface_panels_are_visible",
     await page.evaluate(() => {
@@ -719,7 +693,7 @@ async function receive({ page, check, output, receipt }, send) {
       const native = samples.interface.interaction.document.page;
       const row = observations[0];
       const name = document.querySelector(
-        "[data-workspace-panel=interaction] [role=status]",
+        "[data-workspace-panel=interaction] [data-inspector-status]",
       ).textContent;
       return (
         interaction.state.selection?.kind === "observation" &&
@@ -1198,7 +1172,7 @@ async function receive({ page, check, output, receipt }, send) {
           marks.length === scene.atoms.length &&
           molecular.state.selection?.semanticId === "atom:0" &&
           panel
-            .querySelector("[role=status]")
+            .querySelector("[data-inspector-status]")
             .textContent.includes(
               "Mass values are intentionally absent in this demonstration.",
             ) &&

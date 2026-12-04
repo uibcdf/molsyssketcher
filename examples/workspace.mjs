@@ -23,16 +23,6 @@ if (samples["missing-mass"])
 let controls = [];
 let intent = 0;
 
-function announceSelection(message) {
-  if (location.protocol !== "molsyssketcher:") return false;
-  return !document.dispatchEvent(
-    new CustomEvent("molsyssketcher-inspector-announcement", {
-      detail: message,
-      cancelable: true,
-    }),
-  );
-}
-
 function mountDrawingNavigation(panel, view, viewName) {
   const button = document.createElement("button");
   button.type = "button";
@@ -93,7 +83,7 @@ async function open(input) {
     const list = document.createElement("ul");
     boundaries.append(heading, hint, list);
     interactionPanel.append(boundaries);
-    const inspectorOptions = { search: true, announceSelection };
+    const inspectorOptions = { search: true };
     controls = [
       createMolecularInspector(molecularPanel, molecular, inspectorOptions),
       mountDepositedBoundaries(boundaries, list, interaction),

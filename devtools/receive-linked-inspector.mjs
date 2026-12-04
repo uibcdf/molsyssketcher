@@ -19,7 +19,7 @@ assert.ok(
   "Supply a host, staged site, evidence directory and Qt checkout if applicable.",
 );
 const site = resolve(siteArg);
-const scope = "Linked 1BRS development inspector and cancelable announcements";
+const scope = "Linked 1BRS inspector and mapped selection lifecycle";
 
 async function receive({ page, check, receipt }) {
   const data = JSON.parse(readFileSync(join(site, "linked.json")));
@@ -37,12 +37,10 @@ async function receive({ page, check, receipt }) {
   const snapshot = () =>
     page.evaluate(() => {
       const status = document.querySelector(
-        "#interaction-inspector [role=status]",
+        "#interaction-inspector [data-inspector-status]",
       );
       return {
-        messages: linkedInspectorProbe.messages,
         status: status?.textContent,
-        live: status?.getAttribute("aria-live"),
         applied: linkedExample.applied,
       };
     });
@@ -55,56 +53,31 @@ async function receive({ page, check, receipt }) {
       picker.dispatchEvent(new Event("change", { bubbles: true }));
     });
 
-  await page.evaluate(() => {
-    window.linkedInspectorProbe = { consume: true, messages: [] };
-    document.addEventListener(
-      "molsyssketcher-inspector-announcement",
-      (event) => {
-        if (linkedInspectorProbe.consume) event.preventDefault();
-        linkedInspectorProbe.messages.push({
-          text: event.detail,
-          cancelable: event.cancelable,
-          accepted: event.defaultPrevented,
-          fromDocument: event.target === document,
-        });
-      },
-    );
-  });
   await chooseFirstRole();
   await click(select);
   await ready();
   const selected = await snapshot();
   check(
-    "inspector_emits_exact_cancelable_selection_and_maps_the_native_atom",
-    selected.messages.length === 1 &&
-      selected.messages[0].text === selected.status &&
-      selected.status.startsWith("Selected ") &&
-      selected.messages[0].cancelable &&
-      selected.messages[0].accepted &&
-      selected.messages[0].fromDocument &&
-      selected.live === "off" &&
+    "inspector_displays_the_exact_role_and_maps_the_native_atom",
+    selected.status.startsWith("Selected ") &&
       selected.applied.length === 1 &&
       selected.applied[0] === 29,
   );
   await click(select);
   await ready();
+  const repeated = await snapshot();
   check(
-    "same_selection_sends_no_duplicate_announcement",
-    (await snapshot()).messages.length === 1,
+    "selecting_the_same_target_preserves_the_display_and_mapping",
+    repeated.status === selected.status &&
+      repeated.applied.length === 1 &&
+      repeated.applied[0] === 29,
   );
-  await page.evaluate(() => {
-    linkedInspectorProbe.consume = false;
-  });
   await click(clear);
   await ready();
   const cleared = await snapshot();
   check(
-    "uncanceled_clear_preserves_the_browser_status_and_clears_the_linked_pick",
-    cleared.messages.length === 2 &&
-      cleared.messages[1].text === "No selection." &&
-      !cleared.messages[1].accepted &&
-      cleared.status === cleared.messages[1].text &&
-      cleared.applied.length === 0,
+    "clear_updates_the_text_and_clears_the_linked_pick",
+    cleared.status === "No selection." && cleared.applied.length === 0,
   );
 
   await chooseFirstRole();
@@ -113,7 +86,6 @@ async function receive({ page, check, receipt }) {
   await page.evaluate(() => {
     window.inspectorProbeModel = linkedExample.viewer.getStructureData();
   });
-  const beforeReplace = (await snapshot()).messages.length;
   assert.equal(
     await page.evaluate(async (diagramDocument) => {
       return (await linkedExample.diagram.replace(diagramDocument)).status;
@@ -123,10 +95,8 @@ async function receive({ page, check, receipt }) {
   await ready();
   const replaced = await snapshot();
   check(
-    "diagram_replacement_emits_one_current_clear",
-    replaced.messages.length === beforeReplace + 1 &&
-      replaced.messages.at(-1).text === "No selection." &&
-      replaced.status === "No selection.",
+    "diagram_replacement_clears_the_current_selection",
+    replaced.status === "No selection.",
   );
   check(
     "diagram_replacement_keeps_the_exact_viewer_model",
@@ -140,20 +110,18 @@ async function receive({ page, check, receipt }) {
   await chooseFirstRole();
   await click(select);
   await ready();
-  const beforeClose = await snapshot();
   await page.evaluate(() => window.scrollTo(0, 0));
   await checkLinkedTeardown({ page, check, receipt });
   const closed = await snapshot();
   check(
-    "closing_the_preview_retires_its_inspector_silently",
-    closed.status === undefined &&
-      closed.messages.length === beforeClose.messages.length,
+    "closing_the_preview_retires_its_inspector",
+    closed.status === undefined,
   );
-  receipt.inspectorAnnouncements = {
-    selection: selected.messages[0],
-    clear: cleared.messages[1],
-    replacement: replaced.messages.at(-1),
-    additionalAfterClose: closed.messages.length - beforeClose.messages.length,
+  receipt.inspector = {
+    selection: selected.status,
+    mappedAtom: selected.applied[0],
+    clear: cleared.status,
+    replacement: replaced.status,
   };
 }
 

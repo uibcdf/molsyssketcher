@@ -2,14 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { resourceRoot } from "./conda-build/installed-resources.mjs";
 import { stageExample } from "./staged-example.mjs";
 
-const [admittedSite, resourcePrefix, destination, ...extra] =
-  process.argv.slice(2);
+const [admittedSite, destination, ...extra] = process.argv.slice(2);
 assert.ok(
-  admittedSite && resourcePrefix && destination && !extra.length,
-  "Supply the admitted 1BRS site, qualified resource prefix and new site path.",
+  admittedSite && destination && !extra.length,
+  "Supply the admitted 1BRS site and a new site path.",
 );
 
 const admittedDigest =
@@ -34,12 +32,6 @@ assert.equal(
 );
 const binding = JSON.parse(bindingBytes);
 assert.equal(binding.handoffSha256, admittedDigest);
-assert.equal(
-  sha(readFileSync(join(resourcePrefix, resourceRoot, "asset-manifest.json"))),
-  "6c4c842fb7b679f28b67064d91cb938539993baae17ab7c8e5e8d9a9a5d985a9",
-  "Use the qualified D49 resource prefix with the native inspector.",
-);
-
 const retainedFiles = [
   "index.html",
   "structure.html",
@@ -82,14 +74,6 @@ const diagram = createInteractionSvgView(diagramHost, {`,
     "  unlock();\n  bindButton.click();",
     `  inspector = createInteractionInspector(inspectorHost, diagram, {
     search: true,
-    announceSelection(message) {
-      return !document.dispatchEvent(
-        new CustomEvent("molsyssketcher-inspector-announcement", {
-          detail: message,
-          cancelable: true,
-        }),
-      );
-    },
   });
   unlock();
   bindButton.click();`,
@@ -112,7 +96,6 @@ files["linked.mjs"] = app;
 const site = resolve(destination);
 stageExample(site, {
   kind: browserManifest.kind,
-  installedPrefix: resourcePrefix,
   files,
 });
 try {
@@ -123,7 +106,7 @@ try {
   );
   console.log(
     JSON.stringify({
-      handoff: "1brs-inspector-announcements@1",
+      handoff: "1brs-inspector@1",
       site,
       baseManifestSha256: admittedDigest,
       manifestSha256: handoffSha256,

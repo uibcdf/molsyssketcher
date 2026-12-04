@@ -306,9 +306,9 @@ other occurrences outside that link.
 
 These 11 service and worker controls, together with the prior Chromium and
 connected Qt Card checks, complete P1.2 for the temporary development
-profile. P5.1 retains the independent Orca walkthrough with the
-announcement-enabled Explorer. P5.2 retains the connected Qt measurements
-and workload budgets. Future package distribution follows its release gates.
+profile. P5.1 receives keyboard inspection under D54. P5.2 retains the
+connected Qt diagnostics and workload budgets. Future package distribution
+follows its release gates.
 [Executed receipt](evidence/sabueso_editable_receiving_20261203.json) ·
 [Tagged Qt Card receiving](#tagged-sabueso-0160-diagnostic-installation) ·
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149)
@@ -369,85 +369,29 @@ cover the correction; the inspector keeps its strict correspondence checks.
 
 ## Native inspector announcements
 
-Both HTML inspector factories accept `ViewInspectorOptions.announceSelection`.
-The synchronous callback receives the exact changed status text, including
-clear actions and a new diagram clearing its previous selection. Initial
-rendering and unchanged text are quiet. A callback that accepts the message
-returns `true`, which makes the host responsible for that announcement.
-When it returns `false` or throws, the inspector uses the browser's
-`ariaNotify()` or its polite live region. The status text, focus and
-selection remain available in either mode.
-
-The inspector submits each pending status once even if the callback refreshes
-its picker synchronously. If the callback changes the current status or
-disposes the inspector, the inspector drops the pending browser announcement.
-The view's next update handles any new status.
-An inspector whose status has left the document stays silent during the
-view's final update. A workspace may retire the outgoing pair before the
-host has disposed its inspector handles.
-[Workspace receiving](TESTS_AND_VALIDATION.md#announcements-from-the-current-workspace)
-
-```js
-const inspectorOptions = {
-  announceSelection(message) {
-    if (!announcementEndpoint) return false;
-    announcementEndpoint.announce(message);
-    return true;
-  },
-};
-
-createMolecularInspector(molecularControls, molecular, inspectorOptions);
-createInteractionInspector(interactionControls, interaction, inspectorOptions);
-```
-
-The Qt trial supplied `announcementEndpoint` through QWebChannel after
-initialization on the owned loopback document. Its native slot checked the
-current page and dispatched the exact text on the accessible view with
-`QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(view, message))`.
-The handler submitted plain text through Qt with polite priority. Ubuntu
-PySide/Qt WebEngine 6.10.2 with an enabled AT-SPI bridge received this path.
-The later connected Sabueso development trial uses the native endpoint
-and an AT-SPI-enabled Qt build for both inspectors.
-[Qt WebChannel](https://doc.qt.io/qt-6/qtwebchannel-javascript.html) ·
-[Native announcement API](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QAccessibleAnnouncementEvent.html) ·
-[Receiving evidence](evidence/host_inspector_announcements_20261129.json)
+The December 3 development result covered an earlier host announcement
+experiment. Its source, handoff manifest and native receiving are preserved
+in the executed record. D54 withdrew spoken selection from the current
+implementation and roadmap.
+[Historical Explorer receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
+[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
 ### Linked 1BRS development inspector
 
-Build `1brs-inspector-announcements@1` from the admitted
-`1brs-native-controls@1` site and the installed D49 resource prefix.
-The stage verifies the admitted manifest and Card/Deck binding. It carries
-the exact prepared model, Viewer, structure frame and source assertion into
-the new site. The binding records the new manifest SHA-256. The preview
-mounts the interaction inspector after the diagram is ready and retires it
-before the diagram is disposed.
-
-The inspector dispatches `molsyssketcher-inspector-announcement` on its
-own document with a string `detail`. A host that consumes the cancelable
-event calls `preventDefault()`. When the event proceeds normally, the
-inspector uses its browser announcement path. Sabueso's development
-explorer receives the current frame's events under #152.
+Stage the linked inspector from the admitted `1brs-native-controls@1` site
+and the current built modules. The stager checks the admitted Card/Deck
+binding and retains the prepared model, Viewer, structure frame and source
+assertion. It writes the new site and exact binding as `1brs-inspector@1`.
+The inspector shows the mapped selection and clears its visible status on
+diagram replacement. Closing the preview removes its inspector.
 
 ```bash
-node devtools/stage-linked-inspector-handoff.mjs \
-  "$admitted_site" "$d49_prefix" "$review_site"
+npm run build
+node devtools/stage-linked-inspector-handoff.mjs "$admitted_site" "$review_site"
 node devtools/receive-linked-inspector.mjs chromium "$review_site" "$chromium_receipt"
 PYTHONPATH="$sabueso" node devtools/receive-linked-inspector.mjs \
   qt "$review_site" "$qt_receipt" "$sabueso" --desktop
 ```
-
-The standalone handoff passes nine Chromium and fifteen Qt checks, including
-exact selection, a browser-available clear, diagram replacement and silence
-after disposal. Sabueso's Forgejo development revision `52c51e8e` accepts the
-handoff. Qt 6.11.2 on Nauta sends the six exact selection, clear and replacement
-statuses through AT-SPI and Orca 50.3. Closing, reopening and returning to the
-Deck yield no additional status. The private speech capture and stage receipt
-identify the tested files and settings. Independent researcher review remains
-under MolSysSketcher #22.
-
-[Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
-[D49 resource identity](evidence/ixtlilton_candidate_qualification_20261203.json) ·
-[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
 <a id="nauta-review-of-the-sabueso-0170-candidate"></a>
 
@@ -455,8 +399,8 @@ under MolSysSketcher #22.
 
 Sabueso published `0.17.0` on Forgejo on 2026-12-04. The annotated tag
 resolves to `0dda8844`, the commit staged on Nauta. Its Explorer tree
-matches the connected Orca run at `52c51e8e`. Ixtlilton matched the service,
-Qt host and browser bundle byte for byte against the Nauta staging receipt.
+matches the December 3 connected Explorer run at `52c51e8e`. Ixtlilton matched
+the service, Qt host and browser bundle byte for byte against the Nauta staging receipt.
 It also verified the BTS drawing, linked 1BRS bytes, original source and
 Deck return over loopback HTTP with both staged handoff variants. The second
 occurrence of the same protein stayed outside the linked binding. Thirteen
@@ -471,33 +415,6 @@ profile loaded the original BTS drawing. The prepared performance profile
 opened 1TCD at its exact input file digest.
 [Executed preflight and staged files](evidence/nauta_connected_review_preflight_20261203.json)
 
-For the independent screen-reader review, start Orca in Nauta's active
-Wayland session and open the Sabueso Explorer using the staged launcher.
-
-```bash
-review=/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j
-"$review/handoff/run.sh" orca
-```
-
-1. Open the first Deck entry, the small molecule with InChIKey
-   `XBNHRNFODJOFRU-UHFFFAOYSA-N` (BTS). In **Molecular inspector**, choose
-   **Atom atom:0, C** and activate **Select target** from the keyboard.
-   Orca should report the selected carbon. Activating the same selection
-   again should leave the selection status quiet. **Clear selection**
-   should read “No selection.”
-2. Use **Return to Deck**, then open the first `P00648` entry, which is
-   the second row of the original Deck. Activate **Open interaction
-   preview**. In **Interaction inspector**, select the first hydrogen
-   bond observation. Orca should identify occurrence 0 and the three
-   roles. Clear it, choose observation 1 and check that Orca gives the
-   new occurrence. The inspector supplies the exact status text.
-3. Close the preview with a target selected, reopen it and return to the
-   Deck. Check for any unexpected selection status from the closed
-   preview. Record whether each action was accessible by keyboard and
-   whether the spoken status identified the intended target.
-
-[Independent review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
-
 Run the performance cases on the same connected display with the window
 in the foreground. The two launches use separate bounded services. Each
 receives two warm-ups and 24 timed Card/Deck cycles. The prepared run adds
@@ -505,6 +422,7 @@ the independent 1TCD dock. The verifier records the full Source/Back
 interval and both primary-view DOM commit intervals.
 
 ```bash
+review=/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/0170-connected-review.FGSd4j
 "$review/handoff/run.sh" complete
 "$review/handoff/run.sh" prepared
 ```

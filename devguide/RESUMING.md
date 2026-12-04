@@ -247,27 +247,19 @@ remaining anonymous memory, followed by scoped workload budget acceptance.
 P1.2 receives the BTS worker using the same Python as the editable
 Sabueso Explorer in `MolI_dev@3.14`. The earlier diagnostic installation
 of the exact `0.16.0` tag supplies the connected Qt Card evidence.
-For P5.1 use the development revision with the Qt announcement connection
-and finish the independent researcher walkthrough with the current
-inspectors.
-Nauta's standalone Qt app passes native AT-SPI readback and the Orca speech
-control with Orca active at startup. The private review ZIP has the
-tested wheel and the walkthrough for the independent researcher.
+P5.1 is complete for keyboard operation and inspection in both views under D54.
 [Shared development receiving](SABUESO_HANDOFF.md#shared-editable-sabueso-receiving) ·
 [Optional worker runtime](SABUESO_HANDOFF.md#optional-rdkit-worker-runtime-for-explorer) ·
 [Tagged source receiving](SABUESO_HANDOFF.md#tagged-sabueso-0160-diagnostic-installation) ·
-[Inspector result](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
-[Standalone speech result](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
-[Private review ZIP](evidence/orca_independent_review_20261202.zip)
-The launchers for both remaining checks are staged on Nauta with the
-verified Sabueso 0.17.0 source tag.
-[Connected review commands](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
+[Keyboard and inspector receiving](TESTS_AND_VALIDATION.md#native-accessibility-receiving)
+The connected Qt performance launchers use the verified Sabueso 0.17.0
+source tag on Nauta.
+[Performance commands](SABUESO_HANDOFF.md#nauta-review-of-the-sabueso-0170-source-tag)
 Forgejo source tags follow the applicable exact-source Linux checks.
 D53 defers new Conda package builds and publication and macOS and Windows CI.
 [Development decision D53](DECISIONS.md)
 [BTS worker #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
-[Qt announcements #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
-[Researcher review #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+[Inspector accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ## Focused validation examples
 

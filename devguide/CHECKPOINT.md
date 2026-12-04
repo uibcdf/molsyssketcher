@@ -7,7 +7,7 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 61 done, 2 partial and 6 todo**. This is **88.4% complete**. Continue the remaining
+**69 microsteps: 62 done, 1 partial and 6 todo**. This is **89.9% complete**. Continue the remaining
 steps toward 69/69 as their acceptance evidence becomes available. Both
 primary views retain independent acceptance.
 Production chemical editing is the final stage, P6.
@@ -36,17 +36,16 @@ and refusal of a modified worker with the old drawing retained. Prior
 Chromium and connected Qt Card checks receive the visual host path.
 [Shared development receiving](SABUESO_HANDOFF.md#shared-editable-sabueso-receiving)
 
-The Sabueso development explorer at `52c51e8e` delivers six exact
-statuses from both inspectors through Qt, AT-SPI and Orca on Nauta.
-Closing, reopening and returning to the Deck leave the retired inspector
-silent. P5.1 retains the independent Orca review with the announcement-enabled
-editable Explorer.
-[Nauta Explorer and Orca receiving](evidence/sabueso_linked_inspector_orca_20261203.json) ·
-[Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
-[Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
+P5.1 is complete under D54. Both views retain keyboard operation and
+display selection, scope and source detail in text. Chromium verifies
+mapped search, workspace refusal and Undo, and the linked 1BRS inspector.
+The installed standalone Qt app on Nauta verifies selection and clearing
+with the keyboard in both views. D54 removed spoken selection from the
+browser inspectors, linked preview, Qt host and roadmap.
+[Executed keyboard checks](evidence/keyboard_inspectors_20261204.json) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
-Nauta's staged Orca walkthrough and Qt timing runs use Sabueso `0.17.0`
+Nauta's staged Qt timing runs use Sabueso `0.17.0`
 source `0dda8844`. Ixtlilton verified the published tag against the staged
 Explorer bytes and repeated the linked 1BRS HTTP journey and Deck return with
 both handoffs. The prior Nauta preflight also received the independent 1TCD
@@ -147,20 +146,11 @@ verifies the sealed ionic distance and molecular mass record. Diego reopened
 the saved workspace in a new process and closed the window with exit 0.
 [Nauta desktop review](evidence/nauta_desktop_workspace_20261202.json)
 
-Nauta's Qt 6.11.2 receives 46 inspector checks on Wayland, including the
+Nauta's Qt 6.11.2 received 46 inspector checks on Wayland, including the
 native AT-SPI roles and exact text for an atom, an interaction observation
 and a participant. Restricting the private session bus to AT-SPI activation
-keeps the retry below its process limit. The standalone development wheel
-receives six exact Orca utterances after accessibility is activated with the
-app open. Replacing a selected 1BRS diagram leaves the retired inspector
-silent, and the new ligand selection is spoken. The supported Sabueso
-explorer and independent researcher review remain under P5.1.
-Accessibility #22 now provides a keyboard and speech walkthrough for an
-independent researcher using the guided workspace.
-The installed Nauta wheel also speaks all six statuses when Orca is active
-before launch. The private review ZIP includes that wheel, the 1BRS
-workspace and the walkthrough. A fresh offline installation verifies
-the launcher and the complete site for the reviewer.
+kept the run below its process limit. The December 2 spoken-selection
+receipts document an earlier build covered by the scope change in D54.
 [Native accessibility receiving](TESTS_AND_VALIDATION.md#qt-inspector-readback-on-nautas-connected-display) ·
 [Installed Orca receiving](TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta) ·
 [Private review ZIP](evidence/orca_independent_review_20261202.zip) ·
@@ -696,7 +686,6 @@ dependencies offline.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Review and accessibility in parallel | BindingMT received both review journeys in Chromium on a virtual display. The mass-mark explanation and three source counts address its findings. Diego accepted both connected-display journeys under D44. Chromium and a Qt QWebChannel trial receive exact Orca speech. The supported explorer integration is tracked in Sabueso #152. Independent researcher review remains P5.1 work. [Review #46](https://git.uibcdf.org/MolI/molsyssketcher/issues/46) · [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22) · [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) |
 | Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the preliminary Sabueso Conda build passes 29 prepared functional controls and 72 measured 1BRS cycles across both reading modes. Receive the Card/Deck lifetime in the editable Explorer on Nauta and agree its timing and memory budgets. [Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |

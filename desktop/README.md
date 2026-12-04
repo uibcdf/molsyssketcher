@@ -12,8 +12,8 @@ an external browser, Node.js and a running scientific provider.
   to use its wheel zoom and right-button drag.
 - Use **Save workspace** to choose a JSON file. Use **Export molecular SVG**
   or **Export interaction SVG** to save either two-dimensional figure.
-- With desktop accessibility active, both inspectors send selection and
-  clear messages to the system screen reader.
+- Use Tab to reach each inspector. Choose a target, then activate
+  **Select target** or **Clear selection** to update the visible details.
 - Close the MolSysSketcher window to end the session.
 
 The app preserves scientific records in prepared workspaces. This profile
@@ -70,25 +70,13 @@ and molecular mass records from the files. Diego also reopened the saved
 workspace in a new process and closed the window normally.
 [Nauta desktop review](../devguide/evidence/nauta_desktop_workspace_20261202.json)
 
-On Nauta, Orca receives the exact selection and clear messages after
-desktop accessibility is activated with the workspace already open.
-Replacing the workspace retires the old inspector messages. The next
-selection announces the current diagram.
-[Orca receiving](../devguide/TESTS_AND_VALIDATION.md#orca-in-the-installed-desktop-workspace-on-nauta)
-
-The private [Orca review ZIP](../devguide/evidence/orca_independent_review_20261202.zip)
-includes the tested wheel and exact 1BRS workspace. Use its `REVIEW.md`
-from a provisioned Linux desktop, with Orca started before launching the app.
-The offline installation check verifies the launcher and the complete
-90-member site. [Startup and ZIP verification](../devguide/evidence/nauta_orca_startup_20261202.json)
-
 ### File regression with native inspector announcements
 
-The same installed wheel receives 16 checks in two fresh Qt processes on
-Nauta. It opens the reviewed 1BRS file, announces the selected BTS carbon,
-preserves both drawings and that selection after refusal, and completes a
+The 2026-12-02 installed wheel received 16 checks in two fresh Qt processes
+on Nauta. It opened the reviewed 1BRS file, selected the BTS carbon,
+preserved both drawings and that selection after refusal, and completed a
 save cancellation, the JSON save and both SVG exports. A fresh window
-reopens the saved workspace. Both windows close through Qt with exit 0.
+reopened the saved workspace. Both windows close through Qt with exit 0.
 The receiver checks each save destination before accepting its dialog.
 
 The renderer protocol supplies the file path through the actual workspace

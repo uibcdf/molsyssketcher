@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "decision": "D54",
+  "trackingIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/22",
+  "testedSourceBase": "05ba5c457fc4a38fff14d51527eaa4415e788b13",
+  "testedChangedCodeSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "b8b8598bf32b2e9798d3de2225fc4ae745bdb2fe2c1a585da8a186d346abdcc7",
+    "devtools/browser-example.mjs": "70dd4c250a92c29ac32fd187ba1fd828ed01d7f9d97471fb10f9f3c4ad04dfb5",
+    "devtools/receive-inspector-atspi.py": "30c3f9e1e708c337e216286f6632d91325fb35207162751e968858e47f2abc79",
+    "devtools/receive-inspectors.mjs": "db84cbb0654749489ad8deacc935a23614b274ea3faa1d3ea035306fcfc0d947",
+    "devtools/receive-linked-inspector.mjs": "162604e5d20ec57dec8a81f9a93d2d79f80804e079c62c49aeed7cb9ca514fe2",
+    "devtools/receive-workspace.mjs": "b256191536a605290e94dd06c37a6c9789a20819f822b6ae861ede1b415bacfe",
+    "devtools/stage-linked-inspector-handoff.mjs": "56ce12f2df359f7af5d4ac41e5d7dde21c1b618ced7044cd7305eb34730aabfc",
+    "examples/workspace.mjs": "bdd0ab7f5f62668ff838e2a4f6c5e2cae3df0aed33d844b4a33cf3ae8970cd61",
+    "src/inspectors.ts": "2f9e11c2bfab2283cf49e5b838f28a27dc280293b11a29e9a740aa4c65282b83"
+  },
+  "sourceChecks": {
+    "site": "Ixtlilton",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "npmCi": "passed",
+    "npmRunCheck": "passed",
+    "coreTestsPassed": 148,
+    "editorExperimentTestsPassed": 13,
+    "npmRunPackCheck": "passed",
+    "packedFiles": 85
+  },
+  "chromium": {
+    "site": "Ixtlilton",
+    "version": "158.0.8127.88",
+    "runs": [
+      {
+        "selector": "devtools/receive-inspectors.mjs",
+        "manifestSha256": "9c22a0f283cbdc50b26451684474a925f88d24e2cd5356d88c903ae8f0f880a8",
+        "receiptSha256": "a7e374dfce84f276f1a0a482253f8ae6ad23f611b21f9bffd1cdf5fb0f1a40ea",
+        "checksPassed": 35,
+        "selectedChecks": {
+          "both_inspectors_display_selection_in_plain_text": true,
+          "trusted_tab_and_space_select_the_search_result_through_the_existing_view": true,
+          "clear_selection_keeps_keyboard_position_and_clears_svg_indicator": true,
+          "view_and_inspector_disposal_end_owned_updates_and_controls": true
+        }
+      },
+      {
+        "selector": "devtools/receive-workspace.mjs",
+        "manifestSha256": "e6dd0e3c1ddde36b5ffdf81784d5c961fdd683c8fab9089e3e8a5d148b3e4a7f",
+        "receiptSha256": "cdaf296be7259ed806fd08b0d1512f6e84502804f9934855cf3965bbbca10485",
+        "checksPassed": 41,
+        "selectedChecks": {
+          "both_workspace_inspectors_display_the_current_selection": true,
+          "workspace_refusal_undo_and_disposal_preserve_the_expected_mounts": true,
+          "reopened_molecular_list_exposes_scope_and_keyboard_target_in_ax_description": true,
+          "reopened_interaction_list_exposes_scope_and_keyboard_target_in_ax_description": true
+        }
+      },
+      {
+        "selector": "devtools/receive-linked-inspector.mjs",
+        "manifestSha256": "1340edcaba0a270b56ef6dc1f7fb9c063d09a70697a88bfe2de194160d5bebec",
+        "receiptSha256": "ea1d467df0f91f89f4908e37d0a121d702bddb05db94c57644b763abe28457ea",
+        "checksPassed": 9,
+        "selectedChecks": {
+          "inspector_displays_the_exact_role_and_maps_the_native_atom": true,
+          "diagram_replacement_keeps_the_exact_viewer_model": true,
+          "closing_the_preview_retires_its_inspector": true
+        }
+      }
+    ]
+  },
+  "linked1brs": {
+    "handoff": "1brs-inspector@1",
+    "baseManifestSha256": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+    "manifestSha256": "1340edcaba0a270b56ef6dc1f7fb9c063d09a70697a88bfe2de194160d5bebec",
+    "modelSha256": "1c37ba5b8659fc9440d707d525180a7ede949eeb7b0dd646317e836fd622fb32",
+    "viewerSha256": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838",
+    "mappedSourceAtom": 431,
+    "viewerAtom": 29
+  },
+  "standaloneQt": {
+    "site": "Nauta",
+    "display": "connected Wayland session",
+    "python": "3.14.10",
+    "pyside6": "6.11.2",
+    "qtWebEngine": "6.11.2",
+    "wheel": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "wheelSha256": "8b0b8e4fc06c361340857287207cbed7cbd7325a9bf35238508fe55532a5e66f",
+    "receiptSha256": "3f83bcec0ec5b4e67a6344c4db59cd2a1c70eca93653a761935c233cf48a8f53",
+    "checksPassed": 10,
+    "checks": {
+      "installed_qt_workspace_origin": true,
+      "molecular_keyboard_reaches_select": true,
+      "molecular_selection_updates_the_view_and_visible_text": true,
+      "molecular_keyboard_reaches_clear": true,
+      "molecular_clear_resets_selection_and_retains_focus": true,
+      "interaction_keyboard_reaches_select": true,
+      "interaction_selection_updates_the_view_and_visible_text": true,
+      "interaction_keyboard_reaches_clear": true,
+      "interaction_clear_resets_selection_and_retains_focus": true,
+      "both_installed_inspectors_render_passive_text": true
+    }
+  },
+  "scope": [
+    "Keyboard focus and inspection in the two visual profiles under D54.",
+    "The linked 1BRS development staging check uses Chromium. The Qt run uses the standalone installed desktop workspace."
+  ]
+}

@@ -39,7 +39,6 @@ export async function receiveBrowserExample({
   receive,
   loopbackUrl,
   nativeAccessibility = false,
-  nativeWindow = false,
   desktop = false,
   backForwardCache = false,
   softwareCompositing = false,
@@ -67,7 +66,7 @@ export async function receiveBrowserExample({
       : undefined,
     executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
     args: [
-      ...(nativeWindow || desktop
+      ...(desktop
         ? []
         : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
       ...(softwareCompositing ? ["--disable-gpu-compositing"] : []),
@@ -75,22 +74,11 @@ export async function receiveBrowserExample({
       ...(desktop && !nativeAccessibility ? ["--window-size=1280,900"] : []),
       ...(nativeAccessibility
         ? [
-            nativeWindow
-              ? "--force-renderer-accessibility=complete"
-              : "--force-renderer-accessibility",
+            "--force-renderer-accessibility",
             "--disable-gpu",
-            ...(nativeWindow
-              ? [
-                  "--renderer-process-limit=1",
-                  "--in-process-gpu",
-                  "--ozone-platform=x11",
-                  "--js-flags=--single-threaded",
-                ]
-              : [
-                  "--disable-software-rasterizer",
-                  "--disable-threaded-compositing",
-                  "--single-process",
-                ]),
+            "--disable-software-rasterizer",
+            "--disable-threaded-compositing",
+            "--single-process",
           ]
         : []),
     ],
@@ -138,7 +126,7 @@ export async function receiveBrowserExample({
         });
       });
     await page.goto(loopbackUrl ?? origin);
-    if (nativeWindow || desktop) await page.bringToFront();
+    if (desktop) await page.bringToFront();
     const check = (name, value) => {
       receipt.checks[name] = value;
       assert.equal(value, true, name);

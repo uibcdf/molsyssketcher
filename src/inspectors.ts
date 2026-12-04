@@ -19,12 +19,6 @@ export interface ViewInspector {
 export interface ViewInspectorOptions {
   /** Add a search field that filters the inspector's native list. */
   readonly search?: boolean;
-  /**
-   * Return true after accepting a changed selection status from the mounted
-   * inspector for announcement.
-   * A false return or a thrown error leaves announcement to the browser.
-   */
-  readonly announceSelection?: (message: string) => boolean;
 }
 
 interface Target {
@@ -95,23 +89,7 @@ function mountInspector(
   clear.type = "button";
   clear.textContent = "Clear selection";
   const status = doc.createElement("p");
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-atomic", "true");
-  const statusText = doc.createTextNode("");
-  status.append(statusText);
-  const notify = (
-    status as HTMLParagraphElement & {
-      ariaNotify?: (message: string) => void;
-    }
-  ).ariaNotify;
-  const policy = (
-    doc as Document & {
-      featurePolicy?: { allowsFeature(feature: string): boolean };
-    }
-  ).featurePolicy;
-  let directStatus =
-    typeof notify === "function" &&
-    policy?.allowsFeature("aria-notify") === true;
+  status.setAttribute("data-inspector-status", "");
   fieldset.append(legend, scope);
   const search = options.search === true ? doc.createElement("input") : null;
   const matches = search ? doc.createElement("p") : null;
@@ -121,8 +99,6 @@ function mountInspector(
     search.autocomplete = "off";
     const searchLabel = doc.createElement("label");
     searchLabel.append("Search targets ", search);
-    matches.setAttribute("aria-live", "polite");
-    matches.setAttribute("aria-atomic", "true");
     matches.setAttribute("data-inspector-matches", "");
     fieldset.append(searchLabel, matches);
   }
@@ -130,7 +106,6 @@ function mountInspector(
 
   let generation: number | null | undefined;
   let selectionKey: string | null | undefined;
-  let submittingSelection = false;
   let query = "";
   let groups: readonly TargetGroup[] = [];
   const indexedText = new Map<string, string>();
@@ -206,33 +181,7 @@ function mountInspector(
           ? "No targets match this search."
           : "No inspectable targets."),
     );
-    const message = selectionStatus(current);
-    const previous = statusText.data;
-    if (message === previous || submittingSelection) return;
-    let acceptedByHost = false;
-    if (previous && status.isConnected && options.announceSelection) {
-      submittingSelection = true;
-      try {
-        acceptedByHost = options.announceSelection(message) === true;
-      } catch {
-        // A failed host submission leaves browser announcements available.
-      } finally {
-        submittingSelection = false;
-      }
-      // Re-read after host code that may have changed or retired this status.
-      if (unsubscribe === null || selectionStatus(source.read()) !== message)
-        return;
-    }
-    if (directStatus && previous && !acceptedByHost && status.isConnected) {
-      try {
-        notify!.call(status, message);
-      } catch {
-        directStatus = false;
-      }
-    }
-    if (acceptedByHost || directStatus) status.setAttribute("aria-live", "off");
-    else status.removeAttribute("aria-live");
-    statusText.data = message;
+    showText(status, selectionStatus(current));
   }
 
   function currentGeneration(): number | null {

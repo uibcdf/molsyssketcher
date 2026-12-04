@@ -103,6 +103,22 @@ desktop assets match the tested site's corresponding files.
 
 ### Native accessibility receiving
 
+D54 completes P5.1 for keyboard operation in both views. The inspectors show
+selection, search results and scope in the panel. Their labeled controls and
+picker descriptions remain available. The current implementation removes
+automatic selection reading from the browser, linked preview and Qt host.
+
+On Ixtlilton, Chromium 158 passed 35 inspector checks, 41 workspace checks and
+nine linked 1BRS checks. These exercise mapped selection and search, file
+refusal and Undo, picker descriptions on reopen, replacement and disposal.
+The linked handoff maps source atom 431 to Viewer atom 29 and keeps its exact
+prepared model and Viewer. On Nauta's Wayland display, the installed standalone
+workspace passed ten checks in Qt WebEngine 6.11.2. Tab and Space select and
+clear in both views, the panel shows the current text and clearing preserves
+focus. The receipt records each host and the artifacts exercised.
+[Executed D54 checks](evidence/keyboard_inspectors_20261204.json) ·
+[Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+
 Molecular targets use the accepted semantic and depiction correspondence.
 Interaction targets use the visible observation cards, complete role
 incidences, groups and parent summaries. Nested SVG molecular picks also update
@@ -112,9 +128,10 @@ an unevaluated frame, an empty retained window and a visible subset.
 The receiving selector uses the deposited 1BRS open-fragment input, the fixed
 ligand and water-path controls, and the recorded MolSysMT 1BRS interface page
 with source summaries. It imports the staged public build and dispatches
-trusted Tab, Shift+Tab, End, arrow and Space input through the host. An
-AT-SPI-enabled Chromium run uses a task-owned X11 display and D-Bus session.
-It exposes the molecular inspector group, list box and exact selected atom
+trusted Tab, Shift+Tab, End, arrow and Space input through the host.
+
+An earlier AT-SPI-enabled Chromium run used a task-owned X11 display and D-Bus
+session. It exposed the molecular inspector group, list box and exact selected atom
 with its covalent continuation through the native status role. The follow-up
 reads the current computed status node before sampling native AT-SPI. Both
 the ligand-centered observation with all eight values and units and the
@@ -123,7 +140,7 @@ the native `statusbar` role. Without the computed query the native sample
 retained stale names. The result applies to the explicitly queried Chromium
 profile. Qt receives the keyboard journey and computed accessibility tree
 with a 6.11.2 build that declares `accessibility_atspi_bridge` disabled.
-Spoken screen-reader output and researcher review remain open.
+The current acceptance scope is recorded in D54.
 [Initial receipt](evidence/html_inspectors_20261126.json) ·
 [Native status follow-up](evidence/inspector_native_status_20261126.json)
 
@@ -142,6 +159,9 @@ owned desktop session with `org.a11y.Status.IsEnabled` enabled.
 
 ### Orca receiving on the development host
 
+The speech experiments below record earlier revisions. D54 supersedes their
+spoken acceptance criteria.
+
 The development rerun passed 34 Chromium checks, including the three exact
 AT-SPI status readbacks, and 37 Sabueso Qt keyboard and computed-tree checks.
 The staged inputs and controls match the kept public-module inspection profile.
@@ -156,13 +176,11 @@ Molecular and Interaction inspector names, list controls and a double-bond
 option. Five selection actions and the clear action updated the exact DOM
 statuses. The trace omitted those status announcements and the update in an
 independent plain ARIA live-region control. The combined trial reached the
-site thread limit. Spoken selection receiving remains incomplete on this host.
+site thread limit. The trial did not verify spoken selection on this host.
 
-Set the disposable XDG profile and settings backend before starting the
-session bus. Pass the owned X11 display to its activation environment before
-activating AT-SPI. Record the reader's actual utterances alongside observed DOM
-and AT-SPI status. This keeps a successful platform query distinct from spoken
-receiving. [Orca modes](https://help.gnome.org/orca/commands_reading.html) ·
+The run used a disposable XDG profile and passed the owned X11 display to
+the activation environment. The receipt distinguishes the platform query
+from the reader's utterances. [Orca modes](https://help.gnome.org/orca/commands_reading.html) ·
 [Trial and regression receipt](evidence/orca_inspectors_20261128.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
@@ -240,12 +258,11 @@ reader and stop at the preflight budget for Orca and its synthesizer.
 
 #### Native selection announcements
 
-Both HTML inspectors keep a persistent `role="status"` for selection text.
-When the browser exposes `ariaNotify()` and the document permits `aria-notify`,
-the inspector sends an announcement and sets `aria-live="off"` to avoid a
-second announcement from the same update. The initial status stays quiet.
-The implicit polite live region remains active when the API is unavailable or
-the document denies permission. [WAI-ARIA `ariaNotify()`](https://www.w3.org/TR/wai-aria-1.3/#dom-arianotifymixin-arianotify) ·
+Both HTML inspectors used a persistent `role="status"` at this revision.
+When the browser exposed `ariaNotify()` and the document permitted
+`aria-notify`, the inspector sent an announcement and set `aria-live="off"`.
+The initial status stayed quiet. The implicit polite live region supplied
+fallback when the API or permission was unavailable. [WAI-ARIA `ariaNotify()`](https://www.w3.org/TR/wai-aria-1.3/#dom-arianotifymixin-arianotify) ·
 [Linux platform mapping](https://www.w3.org/TR/2026/CRD-core-aam-1.2-20260604/)
 
 A listener subscribed to `object:announcement` on a private AT-SPI bus. It
@@ -260,11 +277,6 @@ Two repetitions reached the thread limit during the separate native tree read.
 Sabueso Qt passed 37 keyboard and computed-tree checks using the live region.
 The received Qt WebEngine build has its native AT-SPI bridge disabled.
 
-For the native selector, start `receive-inspector-atspi.py --announcements`
-in the private X11 and AT-SPI session and redirect its output to a fresh log.
-After it emits `READY`, run `receive-inspectors.mjs chromium` in that session
-with `MOLSYSSKETCHER_ATSPI_CHECK=1` and
-`MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG` set to the log path.
 [Receiving evidence](evidence/inspector_announcements_20261129.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
@@ -325,19 +337,17 @@ portal and GVfs helpers. Qt exited when its thread creation hit the bounded
 unit. The retry used a private socket and a session bus whose available
 service activation was limited to `org.a11y.Bus`. It peaked at 106 tasks
 with zero task limit events under the same 128-task ceiling. The native
-inspector receipt identifies the unchanged site and host bytes. The spoken
-statuses and the production Sabueso announcement connection remain open.
+inspector receipt identifies the unchanged site and host bytes from that run.
 [Nauta inspector receipt](evidence/nauta_qt_inspectors_20261202.json) ·
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152)
 
 #### Orca in the installed desktop workspace on Nauta
 
-The standalone Qt app connects both inspectors to
+The December 2 standalone Qt app connected both inspectors to
 `QAccessibleAnnouncementEvent` over a WebChannel in the application
-script world. The owned workspace dispatches the exact changed status.
-The endpoint accepts status text for the visible workspace while Qt
-accessibility is active. The browser HTTP route uses the inspector's
-browser notification.
+script world. The workspace dispatched the exact changed status. The
+endpoint accepted text from the visible workspace while Qt accessibility
+was active. The browser HTTP route used the browser notification.
 
 The original installed wheel updates the seven expected DOM statuses.
 Orca reads the Qt window title and delivers zero standalone selection
@@ -360,12 +370,9 @@ script world's isolation from the document and preserves the published
 scientific input and ESM bytes. Chrome 158 receives five HTTP controls
 for both inspectors and their browser notification path.
 
-For connected-display receiving, configure the temporary XDG profile and
-memory settings backend before starting the private D-Bus session.
-Limit activation to `org.a11y.Bus`. Match the exact DOM statuses to the
-native announcements and Orca's submitted speech in each action window.
-The supported Sabueso explorer and independent researcher review remain
-under P5.1.
+The run used a temporary XDG profile and an in-memory settings backend. The
+private bus limited service activation to `org.a11y.Bus`. The receipt matches
+the DOM statuses, native events and speech for each action window.
 [Installed Orca receipt](evidence/nauta_desktop_orca_20261202.json) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
@@ -382,11 +389,11 @@ verifies all 90 site members and the launcher help outside the checkout.
 
 #### Host announcement callback
 
-Both Chromium and Qt receive the public inspector option for host
-announcements. The selector checks exact text, quiet initial rendering,
+Both Chromium and Qt received the former public inspector option for host
+announcements. The selector checked exact text, quiet initial rendering,
 suppression of repeated statuses, focus retention, fallback after a false
-return or an exception, and disposal. The live status remains available to
-the accessibility tree when the host accepts the announcement.
+return or an exception, and disposal. The accessibility tree retained the
+status when the host accepted the announcement.
 
 The Qt speech control used the public callback in both inspectors and sent
 the text over QWebChannel to Qt's native announcement API. The owned
@@ -399,7 +406,7 @@ run declined all host submissions and delivered the same seven messages
 through the browser's direct announcements. The automatic Chromium native
 tree read reached the process ceiling after receiving the first event.
 The voice tests ran on private virtual desktops with development packages.
-[Integration contract](SABUESO_HANDOFF.md#native-inspector-announcements) ·
+[Historical integration](SABUESO_HANDOFF.md#native-inspector-announcements) ·
 [Executed receipt](evidence/host_inspector_announcements_20261129.json)
 
 #### Letter case in accessible CIP selection
@@ -443,13 +450,10 @@ untouched, including when the callback would otherwise trigger fallback.
 Chromium passes 35 inspector checks and Sabueso Qt passes 40. The checks
 include the existing trusted keyboard journey and callback fallback.
 
-With a private AT-SPI session, set `MOLSYSSKETCHER_ATSPI_CHECK=1` and
-`MOLSYSSKETCHER_ATSPI_ANNOUNCEMENTS_LOG` as above. Add
-`--announcements-only` to the Chromium selector to read native announcement
-events without launching the separate platform-tree queries. This run passes
-40 checks and receives the exact text once for each of five trusted actions,
-all with polite priority. Two combined attempts reach the task ceiling when
-the tree helper is launched after the first event.
+The earlier Chromium run observed native events separately from the tree
+queries. It passed 40 checks and received the exact text once for each of
+five trusted actions, all with polite priority. Two combined attempts reached
+the task ceiling when the tree helper launched after the first event.
 
 The Qt speech rerun stops before painting because the earlier isolated
 Ubuntu Qt prefix has been retired. The Sabueso Qt checks above use the
@@ -459,11 +463,11 @@ executed speech evidence.
 
 #### Announcements from the current workspace
 
-The workspace receiver mounts both inspectors with the native host callback
-contract. It selects the BTS carbon and the active observation, refuses an
-invalid workspace, opens the ligand workspace, restores the prior workspace
-with Undo and closes the pair. In the initial Chromium build, the host
-callback receives six extra `No selection.` messages from already detached
+The earlier workspace receiver mounted both inspectors with the native host
+callback. It selected the BTS carbon and the active observation, refused an
+invalid workspace, opened the ligand workspace, restored the prior workspace
+with Undo and closed the pair. In the initial Chromium build, the host
+callback received six extra `No selection.` messages from already detached
 panels, twice each during replacement, Undo and disposal.
 
 Chromium and the Sabueso Qt development window receive the six exact
@@ -476,9 +480,6 @@ to the host callback. A separate Chromium AT-SPI run receives the five exact
 native selection announcements with polite priority. The connected inspector
 receivers also exercise browser fallback and an explicit selection clear.
 [Workspace announcement receipt](evidence/workspace_inspector_announcements_20261130.json)
-
-To repeat just the announcement sequence, use `--inspector-announcements`
-with the [workspace receiver](../devtools/receive-workspace.mjs).
 
 #### Inspection subscriber failure
 
@@ -522,8 +523,7 @@ selection empty.
 
 Both hosts reproduce the missing description before the change. With the
 same workspace inputs, Chromium passes 32 checks and Sabueso Qt passes 38.
-This receipt covers the computed browser tree. Native Qt speech in the
-supported Sabueso host and independent researcher review remain P5.1 work.
+This receipt covers the computed browser tree and the current keyboard scope.
 [ARIA description](https://www.w3.org/TR/wai-aria-1.2/#aria-describedby) ·
 [Reopening receipt](evidence/inspector_picker_descriptions_20261130.json) ·
 [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
@@ -4033,14 +4033,9 @@ directories for each host and target. Compare capture and Event Timing as
 distinct endpoints.
 [Pointer measurement](#browser-reported-next-paint-for-trusted-pointer-selection)
 
-Use the same existing desktop for keyboard and computed-accessibility controls.
-Run Orca separately from frame timing. Open the inspector example from its
-loopback access file in Chromium. Select an atom, clear the selection, select
-an interaction observation and select a role. Record the actual utterance for
-each action. Run the equivalent spoken control in Qt when the installed
-Qt/PySide build provides AT-SPI accessibility.
-[Native announcement observer](#native-selection-announcements) ·
-[Qt accessibility requirements](https://doc.qt.io/qtwebengine/qtwebengine-platform-notes.html#accessibility-and-performance)
+Use the same existing desktop for keyboard and computed-accessibility
+controls. Verify both views' focus, selection text and clearing through the
+labeled inspector controls.
 
 ```bash
 node devtools/receive-inspectors.mjs chromium "$desktop_work/inspectors" \
