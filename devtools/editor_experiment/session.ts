@@ -1,6 +1,11 @@
 /** Unshipped P2.5 model. It issues receipt tickets, never starts provider work. */
-import { prepareSuppliedMolecule, SketcherError } from "../../dist/index.js";
-import type { PreparedMolecule } from "../../dist/index.js";
+import {
+  prepareInteractionPage,
+  prepareSuppliedMolecule,
+  sameMolecularContext,
+  SketcherError,
+} from "../../dist/index.js";
+import type { InteractionPage, PreparedMolecule } from "../../dist/index.js";
 
 export interface DraftGraph {
   readonly atoms: readonly {
@@ -173,6 +178,11 @@ function removeTerminalCarbon(graph: DraftGraph, atomId: string): DraftGraph {
 export class EditExperiment {
   readonly #source: PreparedMolecule;
   readonly #sourceGraph: DraftGraph;
+  readonly #interactionPages: readonly {
+    readonly page: InteractionPage;
+    readonly dependsOnDraft: boolean;
+    readonly matchesSourceContext: boolean;
+  }[];
   readonly #instanceId: string;
   readonly #editable: boolean;
   #generation = 1;
@@ -189,6 +199,7 @@ export class EditExperiment {
     editable: boolean;
     source: unknown;
     graph: DraftGraph;
+    interactionPages?: readonly unknown[];
   }) {
     if (!options.instanceId?.trim() || typeof options.editable !== "boolean")
       throw new SketcherError(
@@ -207,6 +218,22 @@ export class EditExperiment {
         "unsupported-feature",
         "This experiment receives only the declared implicit-H ethanol controls.",
       );
+    const context = this.#source.context;
+    this.#interactionPages = (options.interactionPages ?? []).map((input) => {
+      const page = prepareInteractionPage(input);
+      const parents = page.document.parents.filter(
+        ({ molecule }) =>
+          molecule.owner === context.molecule.owner &&
+          molecule.id === context.molecule.id,
+      );
+      return {
+        page,
+        dependsOnDraft: parents.length > 0,
+        matchesSourceContext: parents.every((parent) =>
+          sameMolecularContext(parent, context),
+        ),
+      };
+    });
     this.#sourceGraph = owned(options.graph);
     this.#content = owned({
       graph: this.#sourceGraph,
@@ -236,7 +263,19 @@ export class EditExperiment {
       undo: this.#undo.length,
       redo: this.#redo.length,
       outstanding: this.#tickets.size,
-      // A declared reference only; this does not receive a native observation.
+      interactionPages: Object.freeze(
+        this.#interactionPages.map(
+          ({ page, dependsOnDraft, matchesSourceContext }) =>
+            Object.freeze({
+              page,
+              current:
+                !this.#disposed &&
+                (!dependsOnDraft ||
+                  (matchesSourceContext && this.#generation === 1)),
+            }),
+        ),
+      ),
+      // The synthetic reference used by the original bond-order controls.
       attachedObservation: Object.freeze({
         label: "synthetic-reference-only",
         basisGeneration: 1,

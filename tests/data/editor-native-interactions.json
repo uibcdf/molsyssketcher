@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native ethanol-to-water hydrogen bond in a declared test geometry.",
+  "source": {
+    "schemaVersion": 1,
+    "kind": "prepared-molecule",
+    "id": "ethanol-draft",
+    "original": {
+      "format": "smiles",
+      "data": "CCO\n",
+      "source": {
+        "owner": "molsyssketcher-edit-experiment",
+        "id": "ethanol-draft",
+        "generation": "original"
+      }
+    },
+    "context": {
+      "molecule": {
+        "owner": "molsyssketcher-edit-experiment",
+        "id": "ethanol-draft",
+        "generation": "original"
+      },
+      "chemicalState": "original",
+      "structure": "frame-0",
+      "preparation": {
+        "owner": "molsyssketcher-edit-experiment",
+        "id": "native-layout",
+        "generation": "original"
+      }
+    },
+    "provider": {
+      "name": "RDKit",
+      "version": "2026.09.2",
+      "build": "Linux|7.0.0-1019-azure|UNIX|GNU|64-bit",
+      "route": "python-rdkit-source",
+      "options": {
+        "parser": {
+          "sanitize": true,
+          "removeHs": false,
+          "parseName": false,
+          "allowCXSMILES": false
+        },
+        "layout": {
+          "canonOrient": true,
+          "clearConfs": true,
+          "nFlipsPerSample": 0,
+          "nSample": 0,
+          "sampleSeed": 0,
+          "permuteDeg4Nodes": false,
+          "bondLength": -1.0,
+          "forceRDKit": true,
+          "useRingTemplates": false,
+          "usePathAngleExpansion": true
+        },
+        "preparation": {
+          "kekulize": true,
+          "addChiralHs": false,
+          "wedgeBonds": true,
+          "forceCoords": false,
+          "wavyBonds": false
+        },
+        "drawingCoordinates": "nonphysical",
+        "verification": "sanitized-owned-drawing-copy",
+        "molBlockExport": {
+          "basis": "sanitized-owned-drawing-copy",
+          "kekulize": true
+        },
+        "maxAtoms": 256
+      }
+    },
+    "atoms": [
+      {
+        "id": "atom:0",
+        "providerIndex": 0,
+        "element": "C",
+        "isotope": null,
+        "formalCharge": 0,
+        "hydrogenCount": 3
+      },
+      {
+        "id": "atom:1",
+        "providerIndex": 1,
+        "element": "C",
+        "isotope": null,
+        "formalCharge": 0,
+        "hydrogenCount": 2
+      },
+      {
+        "id": "atom:2",
+        "providerIndex": 2,
+        "element": "O",
+        "isotope": null,
+        "formalCharge": 0,
+        "hydrogenCount": 1
+      }
+    ],
+    "bonds": [
+      {
+        "id": "bond:0",
+        "providerIndex": 0,
+        "atoms": [
+          "atom:0",
+          "atom:1"
+        ]
+      },
+      {
+        "id": "bond:1",
+        "providerIndex": 1,
+        "atoms": [
+          "atom:1",
+          "atom:2"
+        ]
+      }
+    ],
+    "depiction": {
+      "generation": "original",
+      "profile": "supplied-bijective@1",
+      "coordinates": "drawing",
+      "axes": "x-right-y-up",
+      "atoms": [
+        {
+          "id": "display-atom:0",
+          "atomId": "atom:0",
+          "origin": "mapped",
+          "x": -1.299038105676658,
+          "y": -0.2499999999999997,
+          "label": ""
+        },
+        {
+          "id": "display-atom:1",
+          "atomId": "atom:1",
+          "origin": "mapped",
+          "x": 0.0,
+          "y": 0.5000000000000001,
+          "label": ""
+        },
+        {
+          "id": "display-atom:2",
+          "atomId": "atom:2",
+          "origin": "mapped",
+          "x": 1.299038105676658,
+          "y": -0.25000000000000033,
+          "label": "OH"
+        }
+      ],
+      "bonds": [
+        {
+          "id": "display-bond:0",
+          "bondId": "bond:0",
+          "atoms": [
+            "display-atom:0",
+            "display-atom:1"
+          ],
+          "style": "single"
+        },
+        {
+          "id": "display-bond:1",
+          "bondId": "bond:1",
+          "atoms": [
+            "display-atom:1",
+            "display-atom:2"
+          ],
+          "style": "single"
+        }
+      ],
+      "coverage": {
+        "status": "complete",
+        "missing": []
+      }
+    }
+  },
+  "page": {
+    "schemaVersion": 1,
+    "kind": "interaction-page",
+    "document": {
+      "schemaVersion": 1,
+      "kind": "interaction-document",
+      "id": "ethanol-water-editor",
+      "mode": "interface-centered",
+      "parents": [
+        {
+          "molecule": {
+            "owner": "molsyssketcher-edit-experiment",
+            "id": "ethanol-draft",
+            "generation": "original"
+          },
+          "chemicalState": "original",
+          "structure": "frame-0",
+          "preparation": {
+            "owner": "molsyssketcher-edit-experiment",
+            "id": "native-layout",
+            "generation": "original"
+          }
+        },
+        {
+          "molecule": {
+            "owner": "analytical-participant-fixture",
+            "id": "ethanol-water-editor-fragment-1",
+            "generation": "1"
+          },
+          "chemicalState": "rdkit-declared",
+          "structure": "frame-0",
+          "preparation": {
+            "owner": "analytical-participant-fixture",
+            "id": "ethanol-water-editor-preparation",
+            "generation": "1"
+          }
+        }
+      ],
+      "analyses": [
+        {
+          "result": {
+            "owner": "analytical-participant-fixture",
+            "id": "ethanol-water-editor-analysis",
+            "generation": "1"
+          },
+          "parents": [
+            {
+              "molecule": {
+                "owner": "molsyssketcher-edit-experiment",
+                "id": "ethanol-draft",
+                "generation": "original"
+              },
+              "chemicalState": "original",
+              "structure": "frame-0",
+              "preparation": {
+                "owner": "molsyssketcher-edit-experiment",
+                "id": "native-layout",
+                "generation": "original"
+              }
+            },
+            {
+              "molecule": {
+                "owner": "analytical-participant-fixture",
+                "id": "ethanol-water-editor-fragment-1",
+                "generation": "1"
+              },
+              "chemicalState": "rdkit-declared",
+              "structure": "frame-0",
+              "preparation": {
+                "owner": "analytical-participant-fixture",
+                "id": "ethanol-water-editor-preparation",
+                "generation": "1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "owner": "analytical-participant-fixture",
+      "id": "ethanol-water-editor-analysis",
+      "generation": "1"
+    },
+    "structureIndex": 0,
+    "correspondence": {
+      "authority": "caller-declared@1",
+      "atoms": [
+        {
+          "index": 0,
+          "sourceIndex": 0,
+          "parentIndex": 0,
+          "atomId": "C0"
+        },
+        {
+          "index": 1,
+          "sourceIndex": 1,
+          "parentIndex": 0,
+          "atomId": "C1"
+        },
+        {
+          "index": 2,
+          "sourceIndex": 2,
+          "parentIndex": 0,
+          "atomId": "O2"
+        },
+        {
+          "index": 3,
+          "sourceIndex": 3,
+          "parentIndex": 1,
+          "atomId": "O3"
+        },
+        {
+          "index": 4,
+          "sourceIndex": 4,
+          "parentIndex": 0,
+          "atomId": "H4"
+        },
+        {
+          "index": 5,
+          "sourceIndex": 5,
+          "parentIndex": 0,
+          "atomId": "H5"
+        },
+        {
+          "index": 6,
+          "sourceIndex": 6,
+          "parentIndex": 0,
+          "atomId": "H6"
+        },
+        {
+          "index": 7,
+          "sourceIndex": 7,
+          "parentIndex": 0,
+          "atomId": "H7"
+        },
+        {
+          "index": 8,
+          "sourceIndex": 8,
+          "parentIndex": 0,
+          "atomId": "H8"
+        },
+        {
+          "index": 9,
+          "sourceIndex": 9,
+          "parentIndex": 0,
+          "atomId": "H9"
+        },
+        {
+          "index": 10,
+          "sourceIndex": 10,
+          "parentIndex": 1,
+          "atomId": "H10"
+        },
+        {
+          "index": 11,
+          "sourceIndex": 11,
+          "parentIndex": 1,
+          "atomId": "H11"
+        }
+      ],
+      "frames": [
+        {
+          "parentIndex": 0,
+          "index": 0,
+          "sourceIndex": 0,
+          "structure": "frame-0"
+        },
+        {
+          "parentIndex": 1,
+          "index": 0,
+          "sourceIndex": 0,
+          "structure": "frame-0"
+        }
+      ]
+    },
+    "native": {
+      "page": {
+        "n_atoms": 12,
+        "n_structures": 1,
+        "source_n_atoms": 12,
+        "source_n_structures": 1,
+        "source_id": null,
+        "software": {
+          "molsysmt": "0.23.0+1045.gbe9aadc06"
+        },
+        "execution_records": [
+          {
+            "structure_indices": [
+              0
+            ],
+            "details": {
+              "memory_policy": "numeric_working_estimates@1",
+              "execution": "eager",
+              "execution_chunks": 1
+            }
+          }
+        ],
+        "evaluated_structure_indices": [
+          0
+        ],
+        "occurrence_indices": [
+          0
+        ],
+        "structure_indices": [
+          0
+        ],
+        "relation_indices": [
+          0
+        ],
+        "evidence": [
+          "baker_hubbard_hbond_geometry"
+        ],
+        "measurements": {
+          "donor_hydrogen_distance": [
+            0.1
+          ],
+          "donor_acceptor_distance": [
+            0.3
+          ],
+          "hydrogen_acceptor_distance": [
+            0.19999999999999998
+          ],
+          "dha_angle": [
+            3.141592653589793
+          ],
+          "hda_angle": [
+            0.0
+          ]
+        },
+        "measure_units": {
+          "donor_hydrogen_distance": "nm",
+          "donor_acceptor_distance": "nm",
+          "hydrogen_acceptor_distance": "nm",
+          "dha_angle": "radians",
+          "hda_angle": "radians"
+        },
+        "image_offsets": null,
+        "image_vectors": null,
+        "relation_catalog_indices": [
+          0
+        ],
+        "relation_types": [
+          "hbond"
+        ],
+        "relation_participant_offsets": [
+          0,
+          3
+        ],
+        "participant_roles": [
+          "donor",
+          "hydrogen",
+          "acceptor"
+        ],
+        "participant_atom_offsets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "participant_atoms": [
+          2,
+          9,
+          3
+        ],
+        "schema": "molsysmt.interactions.page@1",
+        "total_count": 1,
+        "offset": 0,
+        "limit": 50,
+        "next_offset": null,
+        "method": "molsysmt.interactions.hbonds.get_hbonds",
+        "parameters": {
+          "method": "baker_hubbard",
+          "method_reference": {
+            "software": "MDTraj",
+            "commit": "80f7cf2ddb43dd0d32905e490464f2d8765329df",
+            "pi_pi": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/pi_stacking.py",
+            "hbonds": "https://github.com/mdtraj/mdtraj/blob/80f7cf2ddb43dd0d32905e490464f2d8765329df/mdtraj/geometry/hbond.py",
+            "paper": "https://doi.org/10.1016/j.bpj.2015.08.015",
+            "hydrogen_bond_definitions": {
+              "baker_hubbard": "https://doi.org/10.1016/0079-6107(84)90007-5",
+              "wernet_nilsson": "https://doi.org/10.1126/science.1096205"
+            }
+          },
+          "geometry_rule_version": "baker_hubbard_hbond@1",
+          "site_definition": "elemental_nitrogen_oxygen",
+          "chemistry_evidence": "declared_elements_and_covalent_bonds",
+          "smarts_patterns": null,
+          "max_matches": 100000,
+          "distance_threshold": {
+            "value": 0.25,
+            "unit": "nm"
+          },
+          "angle_threshold": {
+            "value": 2.0943951023931953,
+            "unit": "radians"
+          },
+          "curve_coefficient_nm_per_degree_squared": null,
+          "lower_da_distance_nm": null,
+          "distance_reference": "hydrogen_acceptor",
+          "angle_reference": "donor_hydrogen_acceptor",
+          "comparisons": "strict",
+          "chemical_state_index": 0,
+          "assume_complete_connectivity": false,
+          "recognition_scope": "full_source_chemical_state",
+          "pbc": false,
+          "pbc_policy": "mic_when_box_available",
+          "hydrogen_policy": "indexed_atoms_only",
+          "image_policy": "donor_hydrogen_then_hydrogen_acceptor_mic",
+          "periodic_triangle_policy": "reject_inconsistent_independent_da_image",
+          "water_policy": "included",
+          "occupancy_policy": "individual_frame_observations",
+          "adaptation": "single_source_sparse_scopes_no_residue_solvent_frequency_pruning",
+          "profile": "nitrogen_oxygen",
+          "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
+          "attribution": {
+            "schema": "molsysmt.scientific_attribution@1",
+            "target": "molsysmt.interactions.hbonds.get_hbonds",
+            "items": [
+              {
+                "id": "doi:10.1016/0079-6107(84)90007-5",
+                "type": "article",
+                "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                "doi": "10.1016/0079-6107(84)90007-5",
+                "title": "Hydrogen bonding in globular proteins",
+                "authors": [
+                  "Baker, E. N.",
+                  "Hubbard, R. E."
+                ],
+                "year": 1984,
+                "journal": "Progress in Biophysics and Molecular Biology",
+                "volume": "44",
+                "pages": "97-179",
+                "roles": [
+                  "scientific_criterion"
+                ]
+              },
+              {
+                "id": "doi:10.1016/j.bpj.2015.08.015",
+                "type": "article",
+                "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                "doi": "10.1016/j.bpj.2015.08.015",
+                "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                "authors": [
+                  "McGibbon, Robert T.",
+                  "Beauchamp, Kyle A.",
+                  "Harrigan, Matthew P.",
+                  "Klein, Christoph",
+                  "Swails, Jason M.",
+                  "Hern\u00e1ndez, Carlos X.",
+                  "Schwantes, Christian R.",
+                  "Wang, Lee-Ping",
+                  "Lane, Thomas J.",
+                  "Pande, Vijay S."
+                ],
+                "year": 2015,
+                "journal": "Biophysical Journal",
+                "volume": "109",
+                "pages": "1528-1532",
+                "roles": [
+                  "reference_implementation"
+                ]
+              },
+              {
+                "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                "type": "software",
+                "title": "MolSysMT",
+                "authors": [
+                  "Prada-Gracia, Diego",
+                  "Moreno-Vargas, Liliana M."
+                ],
+                "doi": "10.5281/zenodo.1298752",
+                "url": "https://github.com/uibcdf/molsysmt",
+                "version": "0.23.0+1045.gbe9aadc06",
+                "roles": [
+                  "executed_software"
+                ]
+              }
+            ],
+            "portable": {
+              "schema": "ackredit.attribution@1",
+              "name": "molsysmt.interactions.hbonds.get_hbonds",
+              "context": {
+                "attribution_scope": "result_bibliography",
+                "software": {
+                  "molsysmt": "0.23.0+1045.gbe9aadc06"
+                },
+                "method": "baker_hubbard",
+                "profile": "nitrogen_oxygen",
+                "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+              },
+              "items": [
+                {
+                  "id": "doi:10.1016/0079-6107(84)90007-5",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/0079-6107(84)90007-5",
+                  "doi": "10.1016/0079-6107(84)90007-5",
+                  "title": "Hydrogen bonding in globular proteins",
+                  "authors": [
+                    "Baker, E. N.",
+                    "Hubbard, R. E."
+                  ],
+                  "year": 1984,
+                  "journal": "Progress in Biophysics and Molecular Biology",
+                  "volume": "44",
+                  "pages": "97-179"
+                },
+                {
+                  "id": "doi:10.1016/j.bpj.2015.08.015",
+                  "type": "article",
+                  "url": "https://doi.org/10.1016/j.bpj.2015.08.015",
+                  "doi": "10.1016/j.bpj.2015.08.015",
+                  "title": "MDTraj: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories",
+                  "authors": [
+                    "McGibbon, Robert T.",
+                    "Beauchamp, Kyle A.",
+                    "Harrigan, Matthew P.",
+                    "Klein, Christoph",
+                    "Swails, Jason M.",
+                    "Hern\u00e1ndez, Carlos X.",
+                    "Schwantes, Christian R.",
+                    "Wang, Lee-Ping",
+                    "Lane, Thomas J.",
+                    "Pande, Vijay S."
+                  ],
+                  "year": 2015,
+                  "journal": "Biophysical Journal",
+                  "volume": "109",
+                  "pages": "1528-1532"
+                },
+                {
+                  "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "type": "software",
+                  "title": "MolSysMT",
+                  "authors": [
+                    "Prada-Gracia, Diego",
+                    "Moreno-Vargas, Liliana M."
+                  ],
+                  "doi": "10.5281/zenodo.1298752",
+                  "url": "https://github.com/uibcdf/molsysmt",
+                  "version": "0.23.0+1045.gbe9aadc06"
+                }
+              ],
+              "uses": [
+                {
+                  "item_id": "doi:10.1016/0079-6107(84)90007-5",
+                  "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                  "roles": [
+                    "scientific_criterion"
+                  ],
+                  "context": {
+                    "relationship": [
+                      "scientific_criterion"
+                    ],
+                    "version": null,
+                    "attribution_scope": "result_bibliography",
+                    "software": {
+                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                    },
+                    "method": "baker_hubbard",
+                    "profile": "nitrogen_oxygen",
+                    "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                  }
+                },
+                {
+                  "item_id": "doi:10.1016/j.bpj.2015.08.015",
+                  "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                  "roles": [
+                    "reference_implementation"
+                  ],
+                  "context": {
+                    "relationship": [
+                      "reference_implementation"
+                    ],
+                    "version": null,
+                    "attribution_scope": "result_bibliography",
+                    "software": {
+                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                    },
+                    "method": "baker_hubbard",
+                    "profile": "nitrogen_oxygen",
+                    "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                  }
+                },
+                {
+                  "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                  "used_by": "molsysmt.interactions.hbonds.get_hbonds",
+                  "roles": [
+                    "executed_software"
+                  ],
+                  "context": {
+                    "relationship": [
+                      "executed_software"
+                    ],
+                    "version": "0.23.0+1045.gbe9aadc06",
+                    "attribution_scope": "result_bibliography",
+                    "software": {
+                      "molsysmt": "0.23.0+1045.gbe9aadc06"
+                    },
+                    "method": "baker_hubbard",
+                    "profile": "nitrogen_oxygen",
+                    "method_definition": "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1"
+                  }
+                }
+              ],
+              "usage_tree": {
+                "molsysmt.interactions.hbonds.get_hbonds": {
+                  "items": [
+                    "doi:10.1016/0079-6107(84)90007-5",
+                    "doi:10.1016/j.bpj.2015.08.015",
+                    "software:molsysmt:0.23.0+1045.gbe9aadc06"
+                  ],
+                  "children": []
+                }
+              }
+            }
+          }
+        },
+        "atom_source_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "structure_source_indices": [
+          0
+        ]
+      },
+      "evaluationScope": {
+        "mode": "between",
+        "atom_indices": [
+          2,
+          9
+        ],
+        "atom_indices_b": [
+          3,
+          10,
+          11
+        ],
+        "universe_indices": [
+          2,
+          3,
+          9,
+          10,
+          11
+        ]
+      },
+      "quantityRecords": {
+        "donor_hydrogen_distance": {
+          "manifest": {
+            "format": "qrec/0.3",
+            "field": "donor_hydrogen_distance",
+            "unit": "nanometer",
+            "si": {
+              "factor": 1e-09,
+              "offset": 0.0,
+              "exponents": {
+                "m": 1
+              }
+            },
+            "dtype": "float64",
+            "shape": [
+              1
+            ],
+            "blocks": [
+              1
+            ]
+          },
+          "values": [
+            0.1
+          ],
+          "block_digests": [
+            "blake2b-128:53c70a9dfe509d48607f7c3626fbbb39"
+          ],
+          "digest": "blake2b-128:5bbdfa903da69b628fb96a7a85597781"
+        },
+        "donor_acceptor_distance": {
+          "manifest": {
+            "format": "qrec/0.3",
+            "field": "donor_acceptor_distance",
+            "unit": "nanometer",
+            "si": {
+              "factor": 1e-09,
+              "offset": 0.0,
+              "exponents": {
+                "m": 1
+              }
+            },
+            "dtype": "float64",
+            "shape": [
+              1
+            ],
+            "blocks": [
+              1
+            ]
+          },
+          "values": [
+            0.3
+          ],
+          "block_digests": [
+            "blake2b-128:8d9080b5200472c82276854f33ca94f0"
+          ],
+          "digest": "blake2b-128:cbf49293d3f212fb4a6c8ee01c2d9c26"
+        },
+        "hydrogen_acceptor_distance": {
+          "manifest": {
+            "format": "qrec/0.3",
+            "field": "hydrogen_acceptor_distance",
+            "unit": "nanometer",
+            "si": {
+              "factor": 1e-09,
+              "offset": 0.0,
+              "exponents": {
+                "m": 1
+              }
+            },
+            "dtype": "float64",
+            "shape": [
+              1
+            ],
+            "blocks": [
+              1
+            ]
+          },
+          "values": [
+            0.19999999999999998
+          ],
+          "block_digests": [
+            "blake2b-128:ba639543a9e60ea29e38bb1c41308995"
+          ],
+          "digest": "blake2b-128:7403f55345f3ea57e0c0a0f38d48b8f7"
+        },
+        "dha_angle": {
+          "manifest": {
+            "format": "qrec/0.3",
+            "field": "dha_angle",
+            "unit": "radian",
+            "si": {
+              "factor": 1.0,
+              "offset": 0.0,
+              "exponents": {}
+            },
+            "dtype": "float64",
+            "shape": [
+              1
+            ],
+            "blocks": [
+              1
+            ]
+          },
+          "values": [
+            3.141592653589793
+          ],
+          "block_digests": [
+            "blake2b-128:d4ed56cd459f47cd7761e95a4d2b955c"
+          ],
+          "digest": "blake2b-128:976b8cf6c6665028a9ee2b00fde32595"
+        },
+        "hda_angle": {
+          "manifest": {
+            "format": "qrec/0.3",
+            "field": "hda_angle",
+            "unit": "radian",
+            "si": {
+              "factor": 1.0,
+              "offset": 0.0,
+              "exponents": {}
+            },
+            "dtype": "float64",
+            "shape": [
+              1
+            ],
+            "blocks": [
+              1
+            ]
+          },
+          "values": [
+            0.0
+          ],
+          "block_digests": [
+            "blake2b-128:589e43d024eb1b4ba623f81a50564bc8"
+          ],
+          "digest": "blake2b-128:a78e5a7bdad613e8593f4096c180ea65"
+        }
+      },
+      "quantityRecordsText": "{\"donor_hydrogen_distance\":{\"manifest\":{\"format\":\"qrec/0.3\",\"field\":\"donor_hydrogen_distance\",\"unit\":\"nanometer\",\"si\":{\"factor\":1e-09,\"offset\":0.0,\"exponents\":{\"m\":1}},\"dtype\":\"float64\",\"shape\":[1],\"blocks\":[1]},\"values\":[0.1],\"block_digests\":[\"blake2b-128:53c70a9dfe509d48607f7c3626fbbb39\"],\"digest\":\"blake2b-128:5bbdfa903da69b628fb96a7a85597781\"},\"donor_acceptor_distance\":{\"manifest\":{\"format\":\"qrec/0.3\",\"field\":\"donor_acceptor_distance\",\"unit\":\"nanometer\",\"si\":{\"factor\":1e-09,\"offset\":0.0,\"exponents\":{\"m\":1}},\"dtype\":\"float64\",\"shape\":[1],\"blocks\":[1]},\"values\":[0.3],\"block_digests\":[\"blake2b-128:8d9080b5200472c82276854f33ca94f0\"],\"digest\":\"blake2b-128:cbf49293d3f212fb4a6c8ee01c2d9c26\"},\"hydrogen_acceptor_distance\":{\"manifest\":{\"format\":\"qrec/0.3\",\"field\":\"hydrogen_acceptor_distance\",\"unit\":\"nanometer\",\"si\":{\"factor\":1e-09,\"offset\":0.0,\"exponents\":{\"m\":1}},\"dtype\":\"float64\",\"shape\":[1],\"blocks\":[1]},\"values\":[0.19999999999999998],\"block_digests\":[\"blake2b-128:ba639543a9e60ea29e38bb1c41308995\"],\"digest\":\"blake2b-128:7403f55345f3ea57e0c0a0f38d48b8f7\"},\"dha_angle\":{\"manifest\":{\"format\":\"qrec/0.3\",\"field\":\"dha_angle\",\"unit\":\"radian\",\"si\":{\"factor\":1.0,\"offset\":0.0,\"exponents\":{}},\"dtype\":\"float64\",\"shape\":[1],\"blocks\":[1]},\"values\":[3.141592653589793],\"block_digests\":[\"blake2b-128:d4ed56cd459f47cd7761e95a4d2b955c\"],\"digest\":\"blake2b-128:976b8cf6c6665028a9ee2b00fde32595\"},\"hda_angle\":{\"manifest\":{\"format\":\"qrec/0.3\",\"field\":\"hda_angle\",\"unit\":\"radian\",\"si\":{\"factor\":1.0,\"offset\":0.0,\"exponents\":{}},\"dtype\":\"float64\",\"shape\":[1],\"blocks\":[1]},\"values\":[0.0],\"block_digests\":[\"blake2b-128:589e43d024eb1b4ba623f81a50564bc8\"],\"digest\":\"blake2b-128:a78e5a7bdad613e8593f4096c180ea65\"}}"
+    },
+    "reader": {
+      "name": "MolSysMT",
+      "version": "0.23.0+1045.gbe9aadc06",
+      "quantityVerification": "python-only"
+    }
+  }
+}

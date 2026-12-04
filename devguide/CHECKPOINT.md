@@ -75,6 +75,12 @@ The control covers the existing file schema, the reduced-draft schema and
 the exact selection across graph history. Production editing remains under P6.
 [Terminal carbon control](EDITOR.md#terminal-carbon-removal-in-the-internal-experiment)
 
+Ixtlilton receives a live MolSysMT hydrogen-bond calculation in the
+unshipped editor's test geometry. Editing ethanol retires the dependent
+native page while an unrelated ionic page stays current. Undo, redo
+and draft reopen preserve the original records and their historical status.
+[Native editor context](EDITOR.md#native-interaction-context-in-the-internal-editor)
+
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
 the guided follow-up and the existing BindingMT and development-host evidence.

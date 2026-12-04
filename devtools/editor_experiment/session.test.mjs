@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { prepareSuppliedMolecule } from "../../dist/index.js";
 import fixture from "../../tests/data/editor-experiment.json" with { type: "json" };
+import nativeFixture from "../../tests/data/editor-native-interactions.json" with { type: "json" };
+import ionicFixture from "../../tests/data/molsysmt-interactions.json" with { type: "json" };
 import { EditExperiment } from "../../.experiment/editor_experiment/session.js";
 
 const create = (editable = true) =>
@@ -85,6 +87,99 @@ test("validation delivered after edit/undo cannot become current, even when grap
     "accepted",
   );
   assert.equal(session.state.validation.status, "valid");
+});
+
+test("chemical edits retire the dependent native page and retain its exact observations through undo and reopen", () => {
+  const unrelated = ionicFixture.cases.find(
+    ({ id }) => id === "observed",
+  ).projection;
+  const options = {
+    instanceId: "native-editor-control",
+    editable: true,
+    source: nativeFixture.source,
+    graph: fixture.initialGraph,
+    interactionPages: [nativeFixture.page, unrelated],
+  };
+  const session = new EditExperiment(options);
+  const current = () =>
+    session.state.interactionPages.map(({ current }) => current);
+  const [dependent, independent] = session.state.interactionPages.map(
+    ({ page }) => page,
+  );
+  assert.deepEqual(current(), [true, true]);
+  assert.deepEqual(dependent, nativeFixture.page);
+  assert.deepEqual(independent, unrelated);
+
+  session.select({ kind: "atom", id: "atom:2" });
+  assert.equal(session.apply({ ...change, order: 1 }), false);
+  assert.deepEqual(current(), [true, true]);
+  const original = session.saveDraft();
+  const pending = session.request("validation");
+
+  session.apply(remove);
+  const edited = session.saveDraft();
+  assert.deepEqual(current(), [false, true]);
+  assert.equal(session.undo(), true);
+  assert.equal(session.saveDraft(), original);
+  assert.deepEqual(current(), [false, true]);
+  assert.equal(
+    session.receiveValidation(pending, fixture.cases.single.validation),
+    "stale",
+  );
+  assert.equal(session.redo(), true);
+  assert.equal(session.saveDraft(), edited);
+  assert.deepEqual(current(), [false, true]);
+
+  session.openDraft(original);
+  assert.deepEqual(current(), [false, true]);
+  const [historical, retained] = session.state.interactionPages;
+  assert.equal(historical.page, dependent);
+  assert.equal(retained.page, independent);
+  assert.deepEqual(
+    dependent.native.quantityRecords,
+    nativeFixture.page.native.quantityRecords,
+  );
+  assert.equal(
+    dependent.native.quantityRecordsText,
+    nativeFixture.page.native.quantityRecordsText,
+  );
+  assert.deepEqual(dependent.native.page.participant_roles, [
+    "donor",
+    "hydrogen",
+    "acceptor",
+  ]);
+  const reopened = new EditExperiment(options);
+  reopened.openDraft(edited);
+  assert.equal(reopened.saveDraft(), edited);
+  assert.deepEqual(
+    reopened.state.interactionPages.map(({ current }) => current),
+    [false, true],
+  );
+  session.dispose();
+  assert.deepEqual(current(), [false, false]);
+});
+
+test("a native page for the same molecule in a different exact context enters as historical", () => {
+  for (const transform of [
+    (context) => (context.structure = "another-frame"),
+    (context) => (context.molecule.generation = "another-molecule-revision"),
+    (context) => (context.preparation.generation = "another-preparation"),
+  ]) {
+    const source = structuredClone(nativeFixture.source);
+    transform(source.context);
+    const session = new EditExperiment({
+      instanceId: "native-context-control",
+      editable: true,
+      source,
+      graph: fixture.initialGraph,
+      interactionPages: [nativeFixture.page],
+    });
+    assert.equal(session.state.interactionPages[0].current, false);
+    assert.deepEqual(
+      session.state.interactionPages[0].page,
+      nativeFixture.page,
+    );
+  }
 });
 
 test("saved invalid draft reopens without a current layout, history or previous receipts", () => {

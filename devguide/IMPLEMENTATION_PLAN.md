@@ -339,6 +339,9 @@ The unshipped ethanol experiment exercises terminal carbon removal with
 exact draft IDs across RDKit renumbering, Save/Open and undo/redo. It
 supplies a topology control for P6.1 through P6.3.
 [Terminal carbon control](EDITOR.md#terminal-carbon-removal-in-the-internal-experiment)
+The native ethanol control also exercises affected-page retirement and retained
+owner quantities through edit history and reopen in the internal model.
+[Native editor context](EDITOR.md#native-interaction-context-in-the-internal-editor)
 
 ## Delivery gates and dependencies
 

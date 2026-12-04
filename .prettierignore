@@ -5,6 +5,7 @@ package-lock.json
 tests/data/rdkit-prepared.json
 devguide/
 tests/data/editor-experiment.json
+tests/data/editor-native-interactions.json
 tests/data/molsysmt-interactions.json
 tests/data/molsysmt-participants.json
 tests/data/interaction-diagrams.json

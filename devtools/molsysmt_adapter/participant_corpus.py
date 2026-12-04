@@ -135,6 +135,41 @@ def hydrogen_bonds():
     return analysis, _request("two-donors", molecule, fragments)
 
 
+def ethanol_water_hydrogen_bond():
+    """Receive one directed ethanol-to-water bond in a declared test frame."""
+    import molsysmt as msm
+    import numpy as np
+    import pyunitwizard as puw
+
+    molecule, source, fragments = _prepare("CCO.O")
+    carbon, middle, donor = fragments[0][:3]
+    acceptor = fragments[1][0]
+    heavy_atoms = (carbon, middle, donor, acceptor)
+    xyz = np.zeros((molecule.GetNumAtoms(), 3))
+    xyz[list(heavy_atoms)] = [[-0.28, 0, 0], [-0.14, 0, 0], [0, 0, 0], [0.3, 0, 0]]
+    for index in heavy_atoms:
+        hydrogens = [
+            atom.GetIdx()
+            for atom in molecule.GetAtomWithIdx(index).GetNeighbors()
+            if atom.GetSymbol() == "H"
+        ]
+        for hydrogen, offset in zip(hydrogens, [(0, 0.1, 0), (0, -0.1, 0), (0, 0, 0.1)]):
+            xyz[hydrogen] = xyz[index] + offset
+        if index == donor:
+            [hydrogen] = hydrogens
+            xyz[hydrogen] = xyz[donor] + [0.1, 0, 0]
+    source.structures.append(coordinates=puw.quantity(xyz[None], "nm"))
+    analysis = msm.interactions.hbonds.get_hbonds(
+        source,
+        selection=list(fragments[0]),
+        selection_2=list(fragments[1]),
+        selection_mode="between",
+        method="baker_hubbard",
+        pbc=False,
+    )
+    return analysis, _request("ethanol-water-editor", molecule, fragments)
+
+
 def cation_pi():
     import molsysmt as msm
     import numpy as np

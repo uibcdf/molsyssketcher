@@ -190,6 +190,45 @@ experiment excluded. This prepares the first topology case for P6.1
 through P6.3.
 [Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
 
+## Native interaction context in the internal editor
+
+The editor's original ethanol context and a water partner share a declared
+test frame. RDKit supplies the explicit covalent connectivity and
+MolSysMT's Baker–Hubbard calculation produces one ethanol-to-water
+hydrogen bond. The native donor, hydrogen and acceptor are O2, H9 and O3.
+The donor–acceptor distance is 0.3 nm and the donor–hydrogen–acceptor angle
+is π radians.
+The native test verifies all retained quantity records through PyUnitWizard.
+
+The internal editor receives the owner page through the public interaction
+reader. An accepted page matching the ethanol context starts current.
+Selection and a no-op edit preserve that status. Removing the terminal
+carbon makes the dependent page historical. Undo, redo and opening the
+saved draft keep the original page and its quantity records intact. An
+independent native ionic page stays current during those transitions.
+A page for the same molecule in a different structure, preparation or
+resource generation enters as historical.
+
+The interaction pages are attached by the caller. The current draft file
+continues to hold the graph, original molecule and semantic selection.
+The scope is the internal lifecycle of real native records in a test
+geometry. Recomputing contacts and receiving the production editing
+journey retain their own P6 work.
+
+On 2026-12-03 Ixtlilton reproduced the control with RDKit 2026.09.2 and
+MolSysMT `0.23.0+1045.gbe9aadc06`. Six native tests and twelve Node editor
+tests passed, including reopen in a fresh editor session.
+
+```bash
+python -m devtools.editor_experiment.native_interactions --check
+python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_editor_context.py
+npm run test:experiment
+```
+
+[Native control](../tests/data/editor-native-interactions.json) ·
+[Lifecycle tests](../devtools/editor_experiment/session.test.mjs) ·
+[Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
+
 ## Production editing capabilities
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
@@ -252,6 +291,5 @@ advances live generations and cannot revive a stale interaction callback.
 Recomputing preparation, a pose or contacts is a separate scientific-owner
 action.
 
-The early P2.5 experiment can use a declared attached observation reference.
-Actual native multi-view invalidation and user journeys still need I3/P6
-receiving; a mock does not qualify that integration.
+The internal editor receives the native ethanol context control above.
+P6 receives the user-facing integration and its editing journeys.
