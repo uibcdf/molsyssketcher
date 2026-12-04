@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "scope": "Prepared 1BRS Original source and Back timing inside one retained preview in headless Chromium on Nauta. The installed Sabueso Explorer ran its actual HTTP service.",
+  "profile": {
+    "host": "Nauta",
+    "browser": "Chrome/158.0.8127.107",
+    "browserJavaScriptEngine": "15.8.62.84",
+    "webgl": "ANGLE SwiftShader",
+    "windowSize": [
+      1440,
+      1000
+    ],
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "sabueso": "0.16.0",
+    "sabuesoSource": "9d12db2bf03131a98eda47d03cb5ef5551863626",
+    "sabuesoDiagnosticWheelSha256": "9a97d8132e6cca6d75fa560dcc637a0c842f7ba6f02035d6b188b88695020e11",
+    "molsysviewer": "0.24.0+567.gacf2edd2.dirty",
+    "molsysmt": "0.23.0+1104.ga176729c1",
+    "openmm": "8.6.1",
+    "networkRecording": false,
+    "unitLimits": {
+      "cpuMax": "200000 100000",
+      "memoryHigh": "3221225472",
+      "memoryMax": "5368709120",
+      "pidsMax": "192"
+    },
+    "unitRuntimeLimitSeconds": 260,
+    "receiverCdpCommandTimeoutSeconds": 30
+  },
+  "inputsSha256": {
+    "Deck": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "BTS handoff": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+    "1BRS handoff": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+    "1BRS binding": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0"
+  },
+  "checks": {
+    "warmupOpensAndDeckReturns": 2,
+    "measuredRetainedPreviews": 1,
+    "measuredSourceAndBackPairs": 24,
+    "sourceAssertionId": "SA_RCSB PDB_1BRS_44f2679e45d7b9ee",
+    "cardViewRef": "XV_8309e0897819b220542c8ded97853cad1cc5977c35be5bae2ce4c4ef02e8a0ea",
+    "sourceViewRef": "XV_9affc35e8fa8eb07ae1f8afcab96fee074abe96530d7e4d454708f2863f84db0",
+    "selectedSourceIndex": 431,
+    "selectedViewerAtomIndex": 29,
+    "matchedBothViewReferencesAndRetainedPreviewAndSelectionInEveryPair": true,
+    "independent1tcdDockMounted": false,
+    "exactDeckReturnedAfterClose": true
+  },
+  "measurement": {
+    "orderRepeatedSixTimesMs": [
+      100,
+      20,
+      20,
+      100
+    ],
+    "wall": "Original receiver timer across both actions, including CDP and HTTP readback and recognition polls.",
+    "sumOfCommits": "Sum of two renderer measurements, from each trusted click to the next primary view reference in the DOM.",
+    "statistics": "Milliseconds; nearest-rank p95 is the maximum for twelve samples.",
+    "byRoutePollMs": {
+      "100": {
+        "wall": {
+          "median": 3293.493,
+          "p95NearestRank": 10098.798,
+          "maximum": 10098.798
+        },
+        "openSource": {
+          "median": 298.15,
+          "p95NearestRank": 403.5,
+          "maximum": 403.5
+        },
+        "back": {
+          "median": 248.55,
+          "p95NearestRank": 2584.2,
+          "maximum": 2584.2
+        },
+        "sumOfCommits": {
+          "median": 559.3,
+          "p95NearestRank": 2884.9,
+          "maximum": 2884.9
+        }
+      },
+      "20": {
+        "wall": {
+          "median": 6547.262,
+          "p95NearestRank": 9596.04,
+          "maximum": 9596.04
+        },
+        "openSource": {
+          "median": 247.1,
+          "p95NearestRank": 386,
+          "maximum": 386
+        },
+        "back": {
+          "median": 589.8,
+          "p95NearestRank": 4103.7,
+          "maximum": 4103.7
+        },
+        "sumOfCommits": {
+          "median": 780.75,
+          "p95NearestRank": 4313.4,
+          "maximum": 4313.4
+        }
+      }
+    },
+    "adjacentComparisons": {
+      "medianWallSavingsAt20Ms": -1448.931,
+      "count20MsFaster": 2,
+      "count": 12
+    },
+    "samplesMsInOrder": [
+      {
+        "routePollMs": 100,
+        "wall": 5178.072,
+        "openSource": 303.9,
+        "back": 304.3,
+        "sumOfCommits": 608.2
+      },
+      {
+        "routePollMs": 20,
+        "wall": 9398.248,
+        "openSource": 70.8,
+        "back": 496.3,
+        "sumOfCommits": 567.1
+      },
+      {
+        "routePollMs": 20,
+        "wall": 6695.858,
+        "openSource": 386,
+        "back": 2412.6,
+        "sumOfCommits": 2798.6
+      },
+      {
+        "routePollMs": 100,
+        "wall": 3399.589,
+        "openSource": 294.6,
+        "back": 194.9,
+        "sumOfCommits": 489.5
+      },
+      {
+        "routePollMs": 100,
+        "wall": 2290.064,
+        "openSource": 199.1,
+        "back": 200.8,
+        "sumOfCommits": 399.9
+      },
+      {
+        "routePollMs": 20,
+        "wall": 9596.04,
+        "openSource": 99.9,
+        "back": 683.3,
+        "sumOfCommits": 783.2
+      },
+      {
+        "routePollMs": 20,
+        "wall": 3304.913,
+        "openSource": 307.6,
+        "back": 299.5,
+        "sumOfCommits": 607.1
+      },
+      {
+        "routePollMs": 100,
+        "wall": 1991.435,
+        "openSource": 107,
+        "back": 200.2,
+        "sumOfCommits": 307.2
+      },
+      {
+        "routePollMs": 100,
+        "wall": 9615.982,
+        "openSource": 288.1,
+        "back": 395.8,
+        "sumOfCommits": 683.9
+      },
+      {
+        "routePollMs": 20,
+        "wall": 3100.714,
+        "openSource": 307.2,
+        "back": 282.7,
+        "sumOfCommits": 589.9
+      },
+      {
+        "routePollMs": 20,
+        "wall": 7106.838,
+        "openSource": 209.7,
+        "back": 4103.7,
+        "sumOfCommits": 4313.4
+      },
+      {
+        "routePollMs": 100,
+        "wall": 3187.396,
+        "openSource": 403.5,
+        "back": 288.4,
+        "sumOfCommits": 691.9
+      },
+      {
+        "routePollMs": 100,
+        "wall": 2096.497,
+        "openSource": 209.6,
+        "back": 301.2,
+        "sumOfCommits": 510.8
+      },
+      {
+        "routePollMs": 20,
+        "wall": 3208.969,
+        "openSource": 200.2,
+        "back": 115.2,
+        "sumOfCommits": 315.4
+      },
+      {
+        "routePollMs": 20,
+        "wall": 8381.779,
+        "openSource": 296.1,
+        "back": 207.3,
+        "sumOfCommits": 503.4
+      },
+      {
+        "routePollMs": 100,
+        "wall": 6797.395,
+        "openSource": 308.4,
+        "back": 2311.4,
+        "sumOfCommits": 2619.8
+      },
+      {
+        "routePollMs": 100,
+        "wall": 2806.257,
+        "openSource": 399.1,
+        "back": 208.7,
+        "sumOfCommits": 607.8
+      },
+      {
+        "routePollMs": 20,
+        "wall": 5498.68,
+        "openSource": 209.7,
+        "back": 3703.7,
+        "sumOfCommits": 3913.4
+      },
+      {
+        "routePollMs": 20,
+        "wall": 2893.561,
+        "openSource": 383.5,
+        "back": 394.8,
+        "sumOfCommits": 778.3
+      },
+      {
+        "routePollMs": 100,
+        "wall": 2398.163,
+        "openSource": 300.3,
+        "back": 199.9,
+        "sumOfCommits": 500.2
+      },
+      {
+        "routePollMs": 100,
+        "wall": 10098.798,
+        "openSource": 296,
+        "back": 200,
+        "sumOfCommits": 496
+      },
+      {
+        "routePollMs": 20,
+        "wall": 6403.546,
+        "openSource": 283.6,
+        "back": 2605.6,
+        "sumOfCommits": 2889.2
+      },
+      {
+        "routePollMs": 20,
+        "wall": 6690.977,
+        "openSource": 210.6,
+        "back": 2506.5,
+        "sumOfCommits": 2717.1
+      },
+      {
+        "routePollMs": 100,
+        "wall": 6603.475,
+        "openSource": 300.7,
+        "back": 2584.2,
+        "sumOfCommits": 2884.9
+      }
+    ]
+  },
+  "artifacts": {
+    "host": "Nauta",
+    "root": "/home/diego/.local/share/molsyssketcher/nauta-qt-6.11.2.5aDSoX/source-navigation.f1sK3X",
+    "selectorBaseCommit": "a01fd4a054eb996e710559b511c255bfbbf9b28c",
+    "selectorWithSourceNavigationTraceSha256": "946eba31b0404d29921e624c25f9e2555f04c0d39fcb3f1dd74350e74b8e519c",
+    "taggedDriverSha256": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+    "filesSha256": {
+      "unit.log": "2d0a758285df4a34edcbe4937d615f1c38cf7f64ea72d94599730e88544b260e",
+      "unit-100-retry.log": "49573082f61e0afd7ce3da90c56f0e6e3c4d0f74ef1982ad9231ca84c12eddcc",
+      "balanced/unit.log": "e934aecc9ff9c28e9c2a6a35a7faedc376d1040347ef8f1ba6bc077b659e1f8a",
+      "balanced/prepared-balanced/receipt.json": "3ec2fe050f0c5a2213e10a11f789f8f4e8d7357ae628cb72f66c882821fe32a1",
+      "single-preview/cdp_driver_balanced.mjs": "c7aec84ced4b29bd5193b0a2e11d510614698eb8b7e171cf5bb4c86ea42a1c27",
+      "single-preview/devtools/receive-installed-linked-lifetime.mjs": "fdc5346b097cdde577f4fba272f279040ae2a0ea708f6ac9ebbcf0a566eda3a8",
+      "single-preview/devtools/frame-latency/lifecycle.mjs": "6380c51dcc87c8d0fd06406f43694d05c4e919cf7b6086e5adba0064f7a498ce",
+      "single-preview/probe-balanced.mjs": "f0f4162813700636dbc22802fc84defbd8862fd69fe8b1715bcdb0936e67711c",
+      "single-preview/run-balanced.sh": "64dce6c1b9688bdb864fc45fc14bbda9a21129b6dde3e8a72f2225b0e3b690c5",
+      "single-preview/unit.log": "24cf43cc53fdbf35461c4eabb4b68f5c332be9d740ff65df9b99c97bcea4034b",
+      "single-preview/prepared-balanced/receipt.json": "e4dad7d7ba64ddd975e837b5ce69ea844d964a428083cdcb2f522adb4aaa4bfd",
+      "single-preview/prepared-balanced/installed-linked-memory.json": "fe252e54f1ee236f660ea947c7dfdb2f2abd74fdf1065deff7c32cb797e706cd"
+    }
+  },
+  "limits": [
+    "The attempted 24-cycle run reached its 260 s cap. The shorter repeated-open run was stopped after seven checked returns when the open/close cadence made it unsuitable for a controlled source-only comparison.",
+    "The alternating attempt with the independent 1TCD dock reached a CDP evaluation timeout. The successful replay removes that independent dock and keeps the linked 1BRS viewer.",
+    "The measured profile covers browser DOM commits and verification time for one retained preview in headless Chromium. Paint timing and the connected Qt display measurements and resource budgets, including the proposed 300 ms Source/Back threshold, remain under P5.2."
+  ]
+}

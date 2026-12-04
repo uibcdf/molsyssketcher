@@ -10,7 +10,10 @@ import {
 
 const frame = ".linked-drawing > iframe";
 const reading = '[data-reading-pane="primary"]';
+const openSourceLabel = "Open retained 1BRS reference";
 const closeMode = process.env.MOLSYSSKETCHER_LINKED_CLOSE ?? "normal";
+const measureSourceNavigation =
+  process.env.MOLSYSSKETCHER_LINKED_SOURCE_NAVIGATION === "1";
 const measureClosePhases =
   process.env.MOLSYSSKETCHER_LINKED_CLOSE_PHASES === "1";
 const measureAnonymousMappings =
@@ -38,6 +41,58 @@ assert.ok(
     measuredCycles > 0 &&
     measuredCycles <= 96,
 );
+
+async function startSourceNavigationTrace(page) {
+  await page.evaluate(
+    ({ reading, labels }) => {
+      if (window.receivedSourceNavigation)
+        throw Error("The source navigation trace is already active.");
+      const currentView = () =>
+        document.querySelector(reading)?.dataset.viewRef;
+      const controller = new AbortController();
+      const hops = [];
+      let pending;
+      const observer = new MutationObserver(() => {
+        const to = currentView();
+        if (!pending || !to || to === pending.from) return;
+        const { button, from, clickedAt } = pending;
+        hops.push({
+          button,
+          from,
+          to,
+          clickToCommitMs: performance.now() - clickedAt,
+        });
+        pending = undefined;
+      });
+      observer.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ["data-view-ref"],
+      });
+      document.addEventListener(
+        "click",
+        (event) => {
+          if (!event.isTrusted || !(event.target instanceof Element)) return;
+          const button = event.target.closest("button")?.textContent.trim();
+          if (!labels.includes(button)) return;
+          pending = {
+            button,
+            from: currentView(),
+            clickedAt: performance.now(),
+          };
+        },
+        { capture: true, signal: controller.signal },
+      );
+      window.receivedSourceNavigation = () => {
+        controller.abort();
+        observer.disconnect();
+        delete window.receivedSourceNavigation;
+        return hops;
+      };
+    },
+    { reading, labels: [openSourceLabel, "Back"] },
+  );
+}
 
 // This selector plugs into the pinned Sabueso Deck runner. That runner owns the
 // actual Qt application, local transport, native capture and process cleanup.
@@ -166,23 +221,40 @@ export async function receiveLinkedSketcher(
           );
         }, frame);
 
+        if (measureSourceNavigation) await startSourceNavigationTrace(page);
         const sourceStarted = performance.now();
-        const source = await navigate(() =>
-          button("Open retained 1BRS reference"),
-        );
-        assert.ok(source.text.includes(binding.sourceAssertionId));
-        const back = await navigate(() => button("Back"));
-        assert.equal(back.view_ref, card.view_ref);
-        assert.ok(
-          await page.evaluate((frame) => {
-            const outer = document.querySelector(frame);
-            return (
-              outer?.dataset.receivedCycle === "current" &&
-              outer.contentWindow.linkedExample.applied[0] === 29
+        let source, back, sourceBackMs, sourceNavigation;
+        try {
+          source = await navigate(() => button(openSourceLabel));
+          assert.ok(source.text.includes(binding.sourceAssertionId));
+          back = await navigate(() => button("Back"));
+          assert.equal(back.view_ref, card.view_ref);
+          assert.ok(
+            await page.evaluate((frame) => {
+              const outer = document.querySelector(frame);
+              return (
+                outer?.dataset.receivedCycle === "current" &&
+                outer.contentWindow.linkedExample.applied[0] === 29
+              );
+            }, frame),
+          );
+          sourceBackMs = performance.now() - sourceStarted;
+        } finally {
+          if (measureSourceNavigation)
+            sourceNavigation = await page.evaluate(() =>
+              window.receivedSourceNavigation(),
             );
-          }, frame),
-        );
-        const sourceBackMs = performance.now() - sourceStarted;
+        }
+        if (sourceNavigation) {
+          assert.deepEqual(
+            sourceNavigation.map(({ button, from, to }) => [button, from, to]),
+            [
+              [openSourceLabel, card.view_ref, source.view_ref],
+              ["Back", source.view_ref, back.view_ref],
+            ],
+            "The trace must follow the exact two verified view references.",
+          );
+        }
 
         if (measureClosePhases) await recordPhase("previewAfterSourceReturn");
         const closing = performance.now();
@@ -327,7 +399,13 @@ export async function receiveLinkedSketcher(
           assert.equal(teardown.viewerDisposeCalls, 1);
           assert.equal(teardown.viewerDisposeCompleted, 1);
         }
-        timings.push({ openToReadyMs, sourceBackMs, closeMs, teardown });
+        timings.push({
+          openToReadyMs,
+          sourceBackMs,
+          sourceNavigation,
+          closeMs,
+          teardown,
+        });
       }
     },
   });
@@ -344,6 +422,10 @@ export async function receiveLinkedSketcher(
         ...(closeMode !== "normal" && { closeMode }),
         independentModel: Boolean(model),
         measuredCycles,
+        ...(measureSourceNavigation && {
+          sourceNavigationEndpoint:
+            "Trusted click to primary reading view reference commit",
+        }),
         ...measurement,
         timingsMs: samples,
         ...(measureClosePhases && { closePhases }),

@@ -1818,6 +1818,42 @@ and workload budget adoption.
 [Tagged installation and Qt receipt](evidence/sabueso_0160_tag_receiving_20261203.json) ·
 [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
 
+#### Timing source navigation at the browser DOM commit
+
+Set `MOLSYSSKETCHER_LINKED_SOURCE_NAVIGATION=1` in the linked lifetime
+receiver to record each trusted click on **Open retained 1BRS reference**
+and **Back** through the primary reading view's reference change in the
+DOM. The `sourceBackMs` field measures the complete verification,
+including the driver, HTTP readback and selected participant check. The
+receiver asserts both exact view references in order and removes its click
+listener and observer after the two hops.
+
+The 24-reopen headless Chromium run on Nauta reached its 260 s service
+limit. A shorter attempt checked seven Deck returns before it was stopped.
+An alternating comparison with the independent 1TCD dock reached a CDP
+evaluation timeout. The completed comparison kept the prepared linked
+1BRS preview and its own viewer in headless Chromium with SwiftShader,
+with the independent dock omitted. After two warm-up opens and returns to
+the Deck, it ran 24 measured Source/Back pairs in one retained preview.
+It alternated the two readiness intervals in repeated groups of 100, 20,
+20 and 100 ms. Every pair kept the exact source assertion and the selected
+1BRS participant. Closing the preview returned to the original Deck and
+restored the post-collection document, node and listener counts.
+
+| Route readiness poll | Full verification median | Full verification p95 | Sum of two DOM commits median | Sum of two DOM commits p95 |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 ms | 3,293.49 ms | 10,098.80 ms | 559.30 ms | 2,884.90 ms |
+| 20 ms | 6,547.26 ms | 9,596.04 ms | 780.75 ms | 4,313.40 ms |
+
+The nearest-rank p95 is the maximum of the 12 samples for each interval.
+The 20 ms interval was faster in two of 12 adjacent comparisons of full
+verification. The renderer measurement ends at the DOM change. P5.2
+retains the connected Qt display repeat, the qualified Sabueso
+installation and workload budget acceptance, including the earlier
+300 ms Source/Back proposal.
+[Comparison receipt](evidence/linked_source_navigation_timing_20261203.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed

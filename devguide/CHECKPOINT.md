@@ -36,6 +36,14 @@ review. P5.2 also retains its resource budget acceptance.
 [Sabueso #152](https://git.uibcdf.org/MolI/sabueso/issues/152) ·
 [Accessibility #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
+The P5.2 receiver records both browser DOM commits in the 1BRS Source/Back
+journey alongside the full verification time. A retained preview on Nauta
+passed all 24 headless Chromium pairs with the original source assertion and
+the mapped 1BRS selection. The 20 ms readiness poll took longer in ten of
+twelve adjacent comparisons. The connected Qt comparison and budget acceptance
+remain open.
+[Source navigation timing](TESTS_AND_VALIDATION.md#timing-source-navigation-at-the-browser-dom-commit)
+
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
 the guided follow-up and the existing BindingMT and development-host evidence.
