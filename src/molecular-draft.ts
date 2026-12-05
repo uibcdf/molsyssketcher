@@ -1,0 +1,195 @@
+import { SketcherError } from "./diagnostics.js";
+import { INPUT_LIMITS, snapshotJson } from "./json.js";
+import type { JsonValue } from "./types.js";
+
+export interface MolecularDraftAtom {
+  readonly id: string;
+  readonly element: string;
+  readonly isotope: number | null;
+  readonly formalCharge: number;
+}
+
+export interface MolecularDraftBond {
+  readonly id: string;
+  readonly atoms: readonly [string, string];
+  readonly order: 1 | 2 | 3;
+}
+
+export interface MolecularDraftGraph {
+  readonly atoms: readonly MolecularDraftAtom[];
+  readonly bonds: readonly MolecularDraftBond[];
+}
+
+export type MolecularDraftEdit =
+  | { readonly kind: "add-atom"; readonly atom: MolecularDraftAtom }
+  | { readonly kind: "remove-atom"; readonly atomId: string }
+  | { readonly kind: "add-bond"; readonly bond: MolecularDraftBond }
+  | { readonly kind: "remove-bond"; readonly bondId: string }
+  | {
+      readonly kind: "set-bond-order";
+      readonly bondId: string;
+      readonly order: MolecularDraftBond["order"];
+    };
+
+type RecordValue = { readonly [key: string]: JsonValue };
+
+function invalid(path: string, message: string): never {
+  throw new SketcherError("invalid-input", message, path);
+}
+
+function record(value: JsonValue | undefined, path: string): RecordValue {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    invalid(path, "Expected a draft object.");
+  return value as RecordValue;
+}
+
+function fields(item: RecordValue, expected: string[], path: string): void {
+  if (
+    Object.keys(item).length !== expected.length ||
+    expected.some((name) => !Object.hasOwn(item, name))
+  )
+    invalid(path, "Unexpected draft fields.");
+}
+
+function id(value: JsonValue | undefined, path: string): string {
+  if (typeof value !== "string" || !value.trim())
+    invalid(path, "Expected a draft identifier.");
+  return value;
+}
+
+function order(
+  value: JsonValue | undefined,
+  path: string,
+): MolecularDraftBond["order"] {
+  if (value !== 1 && value !== 2 && value !== 3)
+    invalid(path, "Expected a declared single, double or triple bond.");
+  return value;
+}
+
+/** Own a draft graph and verify its shape, identities and endpoint references. */
+export function prepareMolecularDraftGraph(
+  input: unknown,
+): MolecularDraftGraph {
+  const graph = record(snapshotJson(input), "$");
+  fields(graph, ["atoms", "bonds"], "$");
+  const { atoms, bonds } = graph;
+  if (!Array.isArray(atoms) || !Array.isArray(bonds))
+    invalid("$", "Expected ordered draft atom and bond arrays.");
+  if (
+    atoms.length > INPUT_LIMITS.maxAtoms ||
+    bonds.length > INPUT_LIMITS.maxBonds
+  )
+    throw new SketcherError("input-limit", "Draft graph extent exceeded.");
+
+  const atomIds = new Set<string>();
+  for (const [index, value] of atoms.entries()) {
+    const path = `$.atoms[${index}]`;
+    const atom = record(value, path);
+    fields(atom, ["id", "element", "isotope", "formalCharge"], path);
+    const label = id(atom.id, `${path}.id`);
+    if (atomIds.has(label)) invalid(`${path}.id`, "Duplicate draft atom.");
+    if (
+      typeof atom.element !== "string" ||
+      !/^[A-Z][a-z]?$/u.test(atom.element)
+    )
+      invalid(`${path}.element`, "Expected a declared element symbol.");
+    if (
+      atom.isotope !== null &&
+      (!Number.isSafeInteger(atom.isotope) || Number(atom.isotope) < 1)
+    )
+      invalid(`${path}.isotope`, "Expected a positive isotope number or null.");
+    if (!Number.isSafeInteger(atom.formalCharge))
+      invalid(`${path}.formalCharge`, "Expected an integer formal charge.");
+    atomIds.add(label);
+  }
+  const bondIds = new Set<string>();
+  const pairs = new Set<string>();
+  for (const [index, value] of bonds.entries()) {
+    const path = `$.bonds[${index}]`;
+    const bond = record(value, path);
+    fields(bond, ["id", "atoms", "order"], path);
+    const label = id(bond.id, `${path}.id`);
+    if (bondIds.has(label)) invalid(`${path}.id`, "Duplicate draft bond.");
+    if (!Array.isArray(bond.atoms) || bond.atoms.length !== 2)
+      invalid(`${path}.atoms`, "Expected two draft bond endpoints.");
+    const first = id(bond.atoms[0], `${path}.atoms[0]`);
+    const second = id(bond.atoms[1], `${path}.atoms[1]`);
+    if (first === second || !atomIds.has(first) || !atomIds.has(second))
+      invalid(
+        `${path}.atoms`,
+        "Draft bond endpoints must be distinct existing atoms.",
+      );
+    const pair = JSON.stringify([first, second].sort());
+    if (pairs.has(pair))
+      invalid(`${path}.atoms`, "Duplicate draft bond endpoints.");
+    order(bond.order, `${path}.order`);
+    bondIds.add(label);
+    pairs.add(pair);
+  }
+  return graph as unknown as MolecularDraftGraph;
+}
+
+/** Apply one declared edit. Chemical interpretation belongs to the host provider. */
+export function applyMolecularDraftEdit(
+  input: MolecularDraftGraph,
+  operation: MolecularDraftEdit,
+): MolecularDraftGraph {
+  const graph = prepareMolecularDraftGraph(input);
+  const edit = record(snapshotJson(operation), "$.edit");
+  const { atoms, bonds } = graph;
+  switch (edit.kind) {
+    case "add-atom":
+      fields(edit, ["kind", "atom"], "$.edit");
+      return prepareMolecularDraftGraph({
+        atoms: [...atoms, edit.atom],
+        bonds,
+      });
+    case "remove-atom": {
+      fields(edit, ["kind", "atomId"], "$.edit");
+      const target = id(edit.atomId, "$.edit.atomId");
+      if (!atoms.some((atom) => atom.id === target))
+        invalid("$.edit.atomId", "Unknown draft atom.");
+      return prepareMolecularDraftGraph({
+        atoms: atoms.filter((atom) => atom.id !== target),
+        bonds: bonds.filter((bond) => !bond.atoms.includes(target)),
+      });
+    }
+    case "add-bond":
+      fields(edit, ["kind", "bond"], "$.edit");
+      return prepareMolecularDraftGraph({
+        atoms,
+        bonds: [...bonds, edit.bond],
+      });
+    case "remove-bond":
+    case "set-bond-order": {
+      const remove = edit.kind === "remove-bond";
+      fields(
+        edit,
+        remove ? ["kind", "bondId"] : ["kind", "bondId", "order"],
+        "$.edit",
+      );
+      const target = id(edit.bondId, "$.edit.bondId");
+      const bond = bonds.find((item) => item.id === target);
+      if (!bond) invalid("$.edit.bondId", "Unknown draft bond.");
+      if (remove)
+        return prepareMolecularDraftGraph({
+          atoms,
+          bonds: bonds.filter((item) => item !== bond),
+        });
+      const declared = order(edit.order, "$.edit.order");
+      if (bond.order === declared) return graph;
+      return prepareMolecularDraftGraph({
+        atoms,
+        bonds: bonds.map((item) =>
+          item === bond ? { ...item, order: declared } : item,
+        ),
+      });
+    }
+    default:
+      throw new SketcherError(
+        "unsupported-feature",
+        "Unsupported draft edit.",
+        "$.edit.kind",
+      );
+  }
+}

@@ -95,7 +95,7 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 63 done, 0 partial and 6 todo**. Five completed steps
+There are **69 microsteps: 63 done, 1 partial and 5 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
 These unweighted counts put step completion at **91.3%**. The goal is to
 receive all 69 steps. The remaining scope and required evidence for each
@@ -317,11 +317,11 @@ Gate: both primary minimum profiles and the shared host/artifact boundary are
 received. Never declare the joint exploration baseline complete from molecular
 readiness alone. A limited milestone names its delivered profile explicitly.
 
-## P6 — Production chemical editor (todo; final stage)
+## P6 — Production chemical editor (partial; final stage)
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P6.1 | todo | Explicit basic atom/bond editing tools with declared chemical scope |
+| P6.1 | partial | The draft graph core adds and removes atoms and bonds and changes a declared bond order. The internal ethanol controls reuse its operations. Production controls and live native receiving remain open. [Draft graph core](EDITOR.md#draft-graph-editing-core) |
 | P6.2 | todo | Preserved drafts, revision-bound validation and invalidation of affected interaction contexts |
 | P6.3 | todo | Transactional undo/redo with coherent graph/layout/selection and no revived stale diagram/provider events |
 | P6.4 | todo | Stereo-sensitive edits and supported chemical exports preserve meaning or report unsupported operations |

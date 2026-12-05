@@ -1,25 +1,18 @@
 /** Unshipped P2.5 model. It issues receipt tickets, never starts provider work. */
 import {
+  applyMolecularDraftEdit,
   prepareInteractionPage,
   prepareSuppliedMolecule,
   sameMolecularContext,
   SketcherError,
 } from "../../dist/index.js";
-import type { InteractionPage, PreparedMolecule } from "../../dist/index.js";
+import type {
+  InteractionPage,
+  MolecularDraftGraph as DraftGraph,
+  PreparedMolecule,
+} from "../../dist/index.js";
 
-export interface DraftGraph {
-  readonly atoms: readonly {
-    readonly id: string;
-    readonly element: string;
-    readonly isotope: number | null;
-    readonly formalCharge: number;
-  }[];
-  readonly bonds: readonly {
-    readonly id: string;
-    readonly atoms: readonly [string, string];
-    readonly order: 1 | 2 | 3;
-  }[];
-}
+export type { MolecularDraftGraph as DraftGraph } from "../../dist/index.js";
 export type EditOperation =
   | {
       readonly kind: "set-bond-order";
@@ -169,10 +162,7 @@ function removeTerminalCarbon(graph: DraftGraph, atomId: string): DraftGraph {
       "unsupported-feature",
       "The experiment can remove one terminal carbon from the ethanol draft.",
     );
-  return {
-    atoms: graph.atoms.filter(({ id }) => id !== atomId),
-    bonds: graph.bonds.filter((bond) => bond !== incident[0]),
-  };
+  return applyMolecularDraftEdit(graph, { kind: "remove-atom", atomId });
 }
 
 export class EditExperiment {
@@ -340,12 +330,7 @@ export class EditExperiment {
     if (!bond)
       throw new SketcherError("invalid-input", "Unknown semantic bond.");
     if (bond.order === operation.order) return false;
-    this.#applyGraph({
-      ...graph,
-      bonds: graph.bonds.map((b) =>
-        b.id === bond.id ? { ...b, order: operation.order } : b,
-      ),
-    });
+    this.#applyGraph(applyMolecularDraftEdit(graph, operation));
     return true;
   }
 

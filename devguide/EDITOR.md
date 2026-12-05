@@ -280,6 +280,27 @@ This topology control advances the internal P6.5 experiment. The production
 workflow and its reviewed editing journeys remain open.
 [Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
 
+## Draft graph editing core
+
+The P6.1 development branch accepts a molecular draft as an ordered atom and
+bond graph with stable IDs. `prepareMolecularDraftGraph` owns the declarations
+and checks the exact endpoints. `applyMolecularDraftEdit` adds and removes
+atoms and bonds and sets a declared single, double or triple bond. Removing
+an atom removes its incident bonds in the same edit. An incomplete draft can
+retain isolated atoms while the owner prepares or validates the chemistry.
+
+The internal ethanol tools use these same graph operations for terminal
+carbon deletion and changing bond order. The public-module test covers added
+atoms, bond endpoints, failure without mutation and preservation of the
+surviving identities. The production controls and native validation workflow
+remain under P6.
+[Draft graph controls](../tests/molecular-draft.test.mjs)
+
+Ixtlilton passed 151 library and 14 experiment tests, four Chromium
+draft Save/Open and receipt lifecycle controls, and the offline clean
+consumer of the 87-file npm archive. The browser controls exercise the
+existing ethanol editor with the shared graph operations.
+
 ## Production editing capabilities
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment

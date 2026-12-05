@@ -7,9 +7,11 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 63 done, 0 partial and 6 todo**. This is **91.3% complete**.
+**69 microsteps: 63 done, 1 partial and 5 todo**. This is **91.3% complete**.
 Both primary views retain independent acceptance. Continue with production
-editing under P6.
+editing under P6. The P6.1 development branch receives the typed atom and
+bond operations and keeps the visible workspace review under the production
+editor gate. [Draft graph core](EDITOR.md#draft-graph-editing-core)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,

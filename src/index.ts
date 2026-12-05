@@ -25,6 +25,16 @@ export {
 export { SketcherError } from "./diagnostics.js";
 export type { DiagnosticCode } from "./diagnostics.js";
 export { INPUT_LIMITS } from "./json.js";
+export {
+  applyMolecularDraftEdit,
+  prepareMolecularDraftGraph,
+} from "./molecular-draft.js";
+export type {
+  MolecularDraftAtom,
+  MolecularDraftBond,
+  MolecularDraftEdit,
+  MolecularDraftGraph,
+} from "./molecular-draft.js";
 export { buildMolecularScene, hitTestMolecularScene } from "./scene.js";
 export type {
   MolecularScene,
