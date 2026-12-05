@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/63",
+  "sourceBase": "658dc744cf7bd73af715c5191cdaefaa2a6caa2f",
+  "sourceFilesSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "79efdadeaeb948ee844a500986523d5a97e82affa793a500ede90ad0da8b070c",
+    "devtools/rdkit_adapter/_private/smonitor/__init__.py": "94a89b0b5a5e08a70564c54528ee78b9cf15fb2fdafc7187800f1310d303bea3",
+    "devtools/rdkit_adapter/_private/smonitor/catalog.py": "092b015fd84242dae46b23de014e0b8364c046d3d8639f35a2bad6d41c2d0659",
+    "devtools/rdkit_adapter/draft.py": "8acc1b0b374794a0c67a7e36aa0f4d2c08e848f162746d9eaf2a3aecfb7b1cd3",
+    "devtools/receive-desktop-draft.mjs": "29cb624d9d6b67744a61f5014ae2153e30b63cd02c4c06026dbe1e398e342990",
+    "devtools/receive-workspace-draft.mjs": "735d5f88eb13d8c34ba5a1227fbe55e384ce4a66e76962429e79913deba79beb",
+    "devtools/source-preparation-route.mjs": "4d332bcb9ddc94f25af981a508b3dac4f72aa3324f7bc363775a588a87f91226",
+    "devtools/stage-workspace.mjs": "c11541e82550b77eb87d03bdcae89e6b71c8dc76c2230e1353980926d72c00d5",
+    "devtools/tests/test_draft_chemical_export.py": "d6224b15a9b7c0c8d0c8f902305b94fcdb635f4670680d5365c105406577fa96",
+    "devtools/tests/test_rdkit_diagnostics.py": "40dd82a8ad763100070e18f904120e68838f7e7695e060abb6b12786242a5a7f",
+    "examples/workspace-draft.mjs": "2c3cac24c624e72c564242867e194864c2bdd122adbc779c852164d79f162983",
+    "examples/workspace.mjs": "49a6b46c49878a94874a7461acf9a26cb859a47b212c991df7d5b327ee014515",
+    "src/documents.ts": "d3526db8e82086856b0bc45326fc9e9bf21acd629f8ef459f10507ef09e217ec",
+    "src/index.ts": "734c706301a16050859da9230980d6d0ff4ebf7b518ba24adc643acb4a2d09c3",
+    "src/molecular-draft.ts": "696e049b47ff1350f43ecc441d2c8301d0d11078e63f35cd14b087c62e766d55"
+  },
+  "runtime": {
+    "host": "Ixtlilton",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "qt": "6.11.2"
+  },
+  "scope": {
+    "nativeDraft": "Neutral implicit-H C/N/O without declared or potential stereo.",
+    "refusal": "MSS-RDKIT-DRAFT-STEREO",
+    "contestedSource": "CC=CC",
+    "stereoControls": [
+      "tetra-a",
+      "alkene-a"
+    ]
+  },
+  "runs": {
+    "chromium": {
+      "receiptSha256": "2c49215ebd144d72587baa85fe6fa2ae7b83a5a89cd6131d664091722fdaf2d6",
+      "state": "passed",
+      "manifestSha256": "5a721049d29d6f1c030b699e7145c4c53cc8d433e615d36c72dc918f63be2aee",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "the_held_history_response_validates_the_edited_graph": true,
+        "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true,
+        "chemical_export_requires_a_current_native_validation": true,
+        "chemical_exports_contain_the_validated_methanol_draft": true,
+        "the_restored_drawing_has_no_current_chemical_exports": true,
+        "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+        "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+        "the_original_stereo_declaration_downloads_byte_for_byte": true,
+        "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true
+      },
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "provider": "Draft validated by RDKit 2026.09.2."
+    },
+    "sabuesoQt": {
+      "receiptSha256": "02a91dd6c25f5a888258557a35cdbe98666ec9acd16d96a8b1e1018c546b1218",
+      "schemaVersion": 1,
+      "scope": {
+        "kind": "molecular-draft",
+        "nativeProvider": "RDKit"
+      },
+      "displayProfile": "qt-offscreen",
+      "hostHead": "a6b7b626904de56aba257af24b29414d2b259d16",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "preservedConsumerWork": [],
+      "manifestSha256": "5a721049d29d6f1c030b699e7145c4c53cc8d433e615d36c72dc918f63be2aee",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "the_held_history_response_validates_the_edited_graph": true,
+        "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true,
+        "chemical_export_requires_a_current_native_validation": true,
+        "chemical_exports_contain_the_validated_methanol_draft": true,
+        "the_restored_drawing_has_no_current_chemical_exports": true,
+        "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+        "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+        "the_original_stereo_declaration_downloads_byte_for_byte": true,
+        "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2.",
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "standaloneQt": {
+      "receiptSha256": "189b806ce44c05a65d3748000147d81b0f3ed4817f8da4d61e06a915ebb33060",
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "manifestSha256": "5a721049d29d6f1c030b699e7145c4c53cc8d433e615d36c72dc918f63be2aee",
+      "workerSha256": "e15cf699da503ee5288e32b621ab507833846c504ddc1623478b6f2c8da26a43",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "chemical_export_requires_a_current_native_validation": true,
+        "chemical_exports_contain_the_validated_methanol_draft": true,
+        "the_restored_drawing_has_no_current_chemical_exports": true,
+        "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+        "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+        "the_original_stereo_declaration_downloads_byte_for_byte": true,
+        "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true,
+        "native_save_dialogs_are_accepted": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2."
+    }
+  },
+  "nativeReadback": {
+    "chromium": {
+      "smilesSha256": "764a55fa7362737c63ace650c811cbdb1529ed9dfdbfd97c22318848280d4611",
+      "molSha256": "f03a0b0a02648ea5e24d2771d2e6dc7fb5114ac591a0d1cb9096aa9a5eb1c506",
+      "originalSmilesSha256": "cdd493ae9792059ac4e23090a7f5528a7b1315bea3ab6d199f7e9aefa120e10d",
+      "methanolCanonicalSmiles": "CO",
+      "sourceTetrahedralAssignments": [
+        [
+          1,
+          "S"
+        ]
+      ]
+    },
+    "qt": {
+      "smilesSha256": "764a55fa7362737c63ace650c811cbdb1529ed9dfdbfd97c22318848280d4611",
+      "molSha256": "f03a0b0a02648ea5e24d2771d2e6dc7fb5114ac591a0d1cb9096aa9a5eb1c506",
+      "originalSmilesSha256": "cdd493ae9792059ac4e23090a7f5528a7b1315bea3ab6d199f7e9aefa120e10d",
+      "methanolCanonicalSmiles": "CO",
+      "sourceTetrahedralAssignments": [
+        [
+          1,
+          "S"
+        ]
+      ]
+    },
+    "desktop": {
+      "smilesSha256": "764a55fa7362737c63ace650c811cbdb1529ed9dfdbfd97c22318848280d4611",
+      "molSha256": "f03a0b0a02648ea5e24d2771d2e6dc7fb5114ac591a0d1cb9096aa9a5eb1c506",
+      "originalSmilesSha256": "cdd493ae9792059ac4e23090a7f5528a7b1315bea3ab6d199f7e9aefa120e10d",
+      "methanolCanonicalSmiles": "CO",
+      "sourceTetrahedralAssignments": [
+        [
+          1,
+          "S"
+        ]
+      ]
+    }
+  },
+  "privateEditorWheelSha256": "0c13fc8438a15386509fa7e4ae10381a62c9d0df78feff72ba880c37161d85ce",
+  "stagedSamplesSha256": "b4f6e7b0eeceed4dc3c87240c398be506273dec68991ba694505ba1b0a5465b8",
+  "regressionChecks": {
+    "npmRunCheck": {
+      "libraryPassed": 156,
+      "experimentPassed": 14
+    },
+    "npmRunPackCheck": "Clean consumer passed: uibcdf-molsyssketcher-0.0.0.tgz; 91 files; integrity sha512-mH+g6NrRqLRkSS/AFBYC7Q2B7zWPPvHZ9I6dau6ecF5M281Ao5tmqAkWaWY/9noFoJTCJxGsdzOmNkeZPfzHhA==",
+    "pytestReceptor": {
+      "passed": 53
+    }
+  },
+  "configuredUnitLimits": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2304,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "maxRuntimeSeconds": 300
+  }
+}

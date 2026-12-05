@@ -48,7 +48,13 @@ from PySide6.QtWidgets import QFileDialog
 
 launcher, destination = sys.argv[1:]
 exec_dialog = QFileDialog.exec
-expected = {"molecular-draft.json": "Save draft", "interaction.svg": "Export interaction SVG"}
+expected = {
+    "molecular-draft.json": "Save draft",
+    "interaction.svg": "Export interaction SVG",
+    "molecular-draft.mol": "Export draft MOL",
+    "molecular-draft.smi": "Export draft SMILES",
+    "molecular-source.smi": "Export original SMILES",
+}
 
 def save_to_test_directory(dialog):
     name = Path(dialog.selectedFiles()[0]).name
@@ -125,12 +131,13 @@ try {
     (method, params) => page.send(method, params),
   );
   check(
-    "both_native_save_dialogs_are_accepted",
+    "native_save_dialogs_are_accepted",
     readFileSync(join(output, "native-save-dialogs.txt"), "utf8")
       .trim()
       .split("\n")
       .sort()
-      .join(",") === "interaction.svg,molecular-draft.json",
+      .join(",") ===
+      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi",
   );
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";

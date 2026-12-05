@@ -13,6 +13,7 @@ from devtools.rdkit_adapter._private.smonitor import (
     MalformedInputError,
     MissingEngineError,
     PreparationError,
+    UnsupportedDraftStereoError,
     UnsupportedFeatureError,
 )
 from devtools.rdkit_adapter._private.smonitor.catalog import CATALOG, CODES, PACKAGE_ROOT
@@ -59,6 +60,7 @@ for code in CODES:
         ArgumentError,
         MalformedInputError,
         UnsupportedFeatureError,
+        UnsupportedDraftStereoError,
         PreparationError,
         MissingEngineError,
     ],

@@ -7,7 +7,7 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 66 done, 0 partial and 3 todo**. This is **95.7% complete**.
+**69 microsteps: 67 done, 0 partial and 2 todo**. This is **97.1% complete**.
 Both primary views retain independent acceptance. P6.1 receives basic
 atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
 Sabueso Qt and the installed local Qt editor. The native journey covers
@@ -27,10 +27,17 @@ native reply cannot validate the reopened revision.
 P6.3 restores the exact draft graph, drawing geometry and atom selection
 across removal, Undo and Redo in Chromium and both Qt hosts. Undo retires
 a pending RDKit reply and leaves dependent native interactions historical
-even when the original graph is restored. Continue with the stereo-sensitive
-editing and chemical export profile under P6.4.
+even when the original graph is restored.
 [Draft history](EDITOR.md#undo-and-redo-a-draft-edit) ·
 [Executed receiving](evidence/workspace_draft_history_20261205.json)
+
+P6.4 receives current-revision SMILES and MOL in Chromium and both Qt hosts.
+RDKit reads the identical downloads as methanol. Assigned tetrahedral and
+alkene sources retain their declarations, and a draft with potential stereo
+receives an explicit refusal. Continue with the validated owner handoff
+under P6.5 and the reviewed editing journeys under P6.6.
+[Chemical export profile](EDITOR.md#stereo-scope-and-chemical-exports) ·
+[Executed receiving](evidence/workspace_draft_chemical_export_20261205.json)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,

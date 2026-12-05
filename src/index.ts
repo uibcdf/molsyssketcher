@@ -15,6 +15,7 @@ export {
 export {
   prepareSuppliedMolecule,
   prepareMolecularSourceRequest,
+  prepareMolecularOwnerExports,
   prepareMolecularViewSnapshot,
   receiveMolecularPreparation,
   prepareMolecularAtomLayer,
@@ -27,6 +28,7 @@ export type { DiagnosticCode } from "./diagnostics.js";
 export { INPUT_LIMITS } from "./json.js";
 export {
   applyMolecularDraftEdit,
+  hasDeclaredMolecularStereo,
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,
   molecularDraftMatchesPreparation,

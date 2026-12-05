@@ -386,6 +386,31 @@ Use **Validate with RDKit** for current validation. Interactions retired by
 an edit remain historical even when Undo restores the original graph.
 [Executed receiving](evidence/workspace_draft_history_20261205.json) · [Forgejo #62](https://git.uibcdf.org/MolI/molsyssketcher/issues/62)
 
+### Stereo scope and chemical exports
+
+**Export draft SMILES** and **Export draft MOL** become available after RDKit
+validates the current draft. Both files come from that preparation. RDKit
+reopens its isomeric SMILES and checks its MOL round trip before the workspace
+receives the files. Edits, Undo, Redo and Open draft require fresh validation
+for export. The separate workspace file retains the original declaration,
+source references and interaction records.
+
+The initial editor supports graphs whose meaning does not require a stereo
+assignment. A prepared source with declared tetrahedral or double-bond stereo
+shows a read-only notice. Its inspection details remain available and
+**Export original SMILES**, **Export original MOL** or **Export original SDF**
+writes the retained declaration when that format is available. RDKit also
+checks for potential stereo when opening a source and validating an edit.
+For example, an edit that produces `CC=CC` makes a geometric assignment
+possible and receives an unsupported-stereo result. The draft stays editable.
+
+The staged tests open assigned tetrahedral and alkene controls, verify the
+stereo refusal, and download both chemical files after removing a terminal
+carbon from ethanol. The actual exports reopen as methanol. The installed
+Linux editor saves them through native file dialogs.
+[Executed receiving](evidence/workspace_draft_chemical_export_20261205.json) ·
+[Forgejo #63](https://git.uibcdf.org/MolI/molsyssketcher/issues/63)
+
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
 placement and coordinate manipulation. Extend rings/templates and advanced
 features after the initial supported scope is validated.

@@ -11,6 +11,7 @@ import type {
   MolecularAnnotations,
   MolecularAtomLayer,
   MolecularContext,
+  MolecularOwnerExports,
   MolecularPreparationRequest,
   MolecularPreparationResult,
   MolecularViewSnapshot,
@@ -247,7 +248,20 @@ export function receiveMolecularPreparation(
       "$.document",
       "The preparation result does not match the exact source request.",
     );
-  const exports = record(value.exports, "$.exports");
+  const exports = prepareMolecularOwnerExports(value.exports, document);
+  return Object.freeze({
+    ...value,
+    document,
+    exports,
+  }) as unknown as MolecularPreparationResult;
+}
+
+/** Admit owner-supplied chemical files for a received preparation. */
+export function prepareMolecularOwnerExports(
+  input: unknown,
+  document: PreparedMolecule,
+): MolecularOwnerExports {
+  const exports = record(snapshotJson(input), "$.exports");
   fields(exports, ["smiles", "mol"], [], "$.exports");
   const needsMol =
     !!document.stereoGroups ||
@@ -274,10 +288,7 @@ export function receiveMolecularPreparation(
     if (data.includes("\0"))
       fail(`$.exports.${format}`, "Chemical export text cannot contain NUL.");
   }
-  return Object.freeze({
-    ...value,
-    document,
-  }) as unknown as MolecularPreparationResult;
+  return exports as unknown as MolecularOwnerExports;
 }
 
 /** Receive a saved molecular view with exact document, layer and annotation scope. */

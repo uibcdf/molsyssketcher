@@ -4,7 +4,12 @@ from argdigest import arg_digest
 from smonitor import METADATA_ONLY, signal
 
 from ._private.arguments import DRAFT_ELEMENTS, MAX_DRAFT_ATOMS, MAX_DRAFT_BONDS
-from ._private.smonitor import MalformedInputError, PreparationError, UnsupportedFeatureError
+from ._private.smonitor import (
+    MalformedInputError,
+    PreparationError,
+    UnsupportedDraftStereoError,
+    UnsupportedFeatureError,
+)
 from .preparation import _prepare, _read_molecule, _require_rdkit
 
 
@@ -14,9 +19,20 @@ def _orders(Chem):
 
 def _native_graph(molecule, Chem, atom_ids, bond_ids):
     if (
+        molecule.GetStereoGroups()
+        or Chem.FindPotentialStereo(molecule, cleanIt=False, flagPossible=True)
+        or any(
+            atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for atom in molecule.GetAtoms()
+        )
+        or any(
+            bond.GetStereo() != Chem.BondStereo.STEREONONE or bond.GetBondDir() != Chem.BondDir.NONE
+            for bond in molecule.GetBonds()
+        )
+    ):
+        raise UnsupportedDraftStereoError()
+    if (
         not 0 < molecule.GetNumAtoms() <= MAX_DRAFT_ATOMS
         or molecule.GetNumBonds() > MAX_DRAFT_BONDS
-        or molecule.GetStereoGroups()
     ):
         raise UnsupportedFeatureError(reason="the initial molecular draft scope")
     atoms = []
@@ -30,7 +46,6 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids):
             or atom.GetNumExplicitHs()
             or atom.GetNoImplicit()
             or atom.GetIsAromatic()
-            or atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
         ):
             raise UnsupportedFeatureError(
                 reason="atoms outside the neutral implicit-H C/N/O profile"
@@ -42,12 +57,7 @@ def _native_graph(molecule, Chem, atom_ids, bond_ids):
     bonds = []
     for index, bond in enumerate(molecule.GetBonds()):
         order = orders.get(bond.GetBondType())
-        if (
-            order is None
-            or bond.GetIsAromatic()
-            or bond.GetStereo() != Chem.BondStereo.STEREONONE
-            or bond.GetBondDir() != Chem.BondDir.NONE
-        ):
+        if order is None or bond.GetIsAromatic():
             raise UnsupportedFeatureError(
                 reason="bonds outside the nonaromatic, unspecified-stereo profile"
             )
@@ -89,12 +99,13 @@ def _prepare_graph(graph, revision, Chem, rdBase):
         "structure": "no-physical-structure",
         "preparation": ref,
     }
-    prepared = _prepare(
+    result = _prepare(
         {"documentId": "molecular-draft", "context": context},
         original,
         include_svg=False,
         interpreted=molecule,
-    )["document"]
+    )
+    prepared = result["document"]
     prepared["provider"]["route"] = "python-rdkit-draft"
     atoms = {atom["id"]: atom_ids[atom["providerIndex"]] for atom in prepared["atoms"]}
     bonds = {bond["id"]: bond_ids[bond["providerIndex"]] for bond in prepared["bonds"]}
@@ -116,7 +127,17 @@ def _prepare_graph(graph, revision, Chem, rdBase):
             )
     for bond in prepared["depiction"]["bonds"]:
         bond["bondId"] = bonds[bond["bondId"]]
-    return prepared
+    smiles = result["reference"]["isomericSmiles"]
+    if not isinstance(smiles, str):
+        raise UnsupportedDraftStereoError()
+    with rdBase.BlockLogs():
+        reread, _ = _read_molecule("smiles", smiles, Chem)
+    if reread is None or Chem.MolToSmiles(reread, isomericSmiles=True) != smiles:
+        raise PreparationError(stage="draft SMILES export verification")
+    return prepared, {
+        "smiles": smiles,
+        "mol": result["reference"]["molBlock"],
+    }
 
 
 @signal(tags=["molsyssketcher", "rdkit", "draft"], capture_policy=METADATA_ONLY)
@@ -146,6 +167,7 @@ def prepare_draft(request):
         [f"bond:{i}" for i in range(molecule.GetNumBonds())],
     )
     document = None
+    exports = None
     if graph is not None:
         source_atoms = {atom["id"]: atom for atom in source_graph["atoms"]}
         source_bonds = {bond["id"]: set(bond["atoms"]) for bond in source_graph["bonds"]}
@@ -154,7 +176,7 @@ def prepare_draft(request):
             for bond in graph["bonds"]
         ):
             raise UnsupportedFeatureError(reason="reassigning a retained source identity")
-        document = _prepare_graph(graph, revision, Chem, rdBase)
+        document, exports = _prepare_graph(graph, revision, Chem, rdBase)
     return {
         "schemaVersion": 1,
         "kind": "molecular-draft-result",
@@ -162,4 +184,5 @@ def prepare_draft(request):
         "provider": {"name": "RDKit", "version": rdBase.rdkitVersion},
         "graph": source_graph if graph is None else graph,
         "document": document,
+        "exports": exports,
     }

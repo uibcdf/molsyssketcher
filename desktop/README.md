@@ -72,6 +72,11 @@ source workspace. **Open draft** restores the file from a native file picker.
 Use **Validate with RDKit** to prepare a drawing for the reopened revision.
 [Draft format and interaction scope](../devguide/EDITOR.md#saved-workspace-drafts-and-interaction-scope)
 
+After RDKit validates the current draft, use **Export draft SMILES** or
+**Export draft MOL** to save its chemical files. An edit or a history
+restoration calls for another validation.
+[Stereo scope and chemical exports](../devguide/EDITOR.md#stereo-scope-and-chemical-exports)
+
 ## Check an installed build
 
 Launch from outside the checkout. Open `cases/1brs-ionic.workspace.json` from

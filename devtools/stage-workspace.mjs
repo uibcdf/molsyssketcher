@@ -104,6 +104,16 @@ if (editor) {
       annotations: null,
     },
   });
+  const { cases: stereoControls } = JSON.parse(
+    readFileSync(new URL("../tests/data/rdkit-prepared.json", import.meta.url)),
+  );
+  for (const id of ["tetra-a", "alkene-a"]) {
+    const { document } = stereoControls.find((entry) => entry.id === id);
+    samples[id] = prepareSketcherWorkspaceSnapshot({
+      ...samples.ethanol,
+      molecular: { ...samples.ethanol.molecular, document },
+    });
+  }
   const { source, page } = JSON.parse(
     readFileSync(
       new URL("../tests/data/editor-native-interactions.json", import.meta.url),

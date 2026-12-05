@@ -11,6 +11,11 @@ START_URL = ORIGIN + "/index.html"
 OUTPUTS = {
     "workspace.json": ("Save workspace", "Workspace (*.json)"),
     "molecular-draft.json": ("Save draft", "Molecular draft (*.json)"),
+    "molecular-draft.smi": ("Export draft SMILES", "SMILES (*.smi)"),
+    "molecular-draft.mol": ("Export draft MOL", "MOL (*.mol)"),
+    "molecular-source.smi": ("Export original SMILES", "SMILES (*.smi)"),
+    "molecular-source.mol": ("Export original MOL", "MOL (*.mol)"),
+    "molecular-source.sdf": ("Export original SDF", "SDF (*.sdf)"),
     "molecular.svg": ("Export molecular SVG", "SVG figure (*.svg)"),
     "interaction.svg": ("Export interaction SVG", "SVG figure (*.svg)"),
 }

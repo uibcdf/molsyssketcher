@@ -33,6 +33,26 @@ export const MOLECULAR_DRAFT_PROFILE = Object.freeze({
 
 const draftBondStyle = ["", "single", "double", "triple"] as const;
 
+/** Stereo declarations attributed to the owner, never inferred from layout. */
+export function hasDeclaredMolecularStereo(source: PreparedMolecule): boolean {
+  return (
+    !!source.stereoGroups?.length ||
+    source.atoms.some(
+      ({ assignedTetrahedralStereo }) => !!assignedTetrahedralStereo,
+    ) ||
+    source.bonds.some(
+      ({
+        assignedDoubleStereo,
+        unknownDoubleStereo,
+        unknownTetrahedralAtoms,
+      }) =>
+        !!assignedDoubleStereo ||
+        !!unknownDoubleStereo ||
+        !!unknownTetrahedralAtoms?.length,
+    )
+  );
+}
+
 /** Bound to the source-preparation lane that supplies the exact native axis. */
 export function supportsMolecularDraftSource(
   source: PreparedMolecule,
@@ -40,7 +60,8 @@ export function supportsMolecularDraftSource(
   return (
     source.original.format === "smiles" &&
     source.provider.route === "python-rdkit-source" &&
-    !source.depiction.covalentContinuations
+    !source.depiction.covalentContinuations &&
+    !hasDeclaredMolecularStereo(source)
   );
 }
 

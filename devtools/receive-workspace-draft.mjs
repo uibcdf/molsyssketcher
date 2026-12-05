@@ -544,6 +544,118 @@ export async function receiveWorkspaceDraft(
         )),
     );
   }
+
+  await click("#draft-discard");
+  await click("#draft-start");
+  await status("Draft opened from the original source.");
+  const exportsDisabled = () =>
+    page.evaluate(
+      () =>
+        document.querySelector("#draft-export-smiles").disabled &&
+        document.querySelector("#draft-export-mol").disabled,
+    );
+  check(
+    "chemical_export_requires_a_current_native_validation",
+    await exportsDisabled(),
+  );
+  await validate();
+  await choose("#draft-atom", "atom:0");
+  await click("#draft-remove-atom");
+  await validate();
+  const draftSmiles = readFileSync(
+    await download("#draft-export-smiles", "molecular-draft.smi"),
+    "utf8",
+  );
+  const draftMol = readFileSync(
+    await download("#draft-export-mol", "molecular-draft.mol"),
+    "utf8",
+  );
+  check(
+    "chemical_exports_contain_the_validated_methanol_draft",
+    draftSmiles === "CO\n" &&
+      draftMol.includes("M  END") &&
+      (await workspaceText()) === sourceWorkspace,
+  );
+
+  await historyDrawing("#draft-undo", undoMessage);
+  check(
+    "the_restored_drawing_has_no_current_chemical_exports",
+    await exportsDisabled(),
+  );
+  await choose("#draft-atom", "atom:2");
+  await click("#draft-remove-atom");
+  await click("#draft-add-atom");
+  await choose("#draft-partner", "atom:1");
+  await choose("#draft-order", "2");
+  await click("#draft-add-bond");
+  await click("#draft-add-atom");
+  await choose("#draft-partner", "draft-atom:1");
+  await choose("#draft-order", "1");
+  await click("#draft-add-bond");
+  await click("#draft-validate");
+  await status("Stereo-sensitive editing is unavailable");
+  check(
+    "a_new_potential_stereo_center_keeps_the_draft_available_without_exports",
+    (await exportsDisabled()) &&
+      (await page.evaluate(
+        () => document.querySelector("#draft-atom").options.length === 5,
+      )) &&
+      (await workspaceText()) === sourceWorkspace,
+  );
+
+  for (const [sample, feature] of [
+    ["tetra-a", "tetrahedral"],
+    ["alkene-a", "double-bond"],
+  ]) {
+    await choose("#sample", sample);
+    await click("#open-example");
+    await page.waitForFunction(
+      (sample) =>
+        window.workspaceExample.workspace.views.molecular.state.accepted
+          .document.id ===
+        window.workspaceExample.samples[sample].molecular.document.id,
+      sample,
+    );
+    check(
+      `declared_${feature}_stereochemistry_is_retained_in_read_only_mode`,
+      await page.evaluate(
+        ({ sample, feature }) => {
+          const { workspace, samples } = window.workspaceExample;
+          const { document: source } = workspace.views.molecular.state.accepted;
+          return (
+            (feature === "tetrahedral"
+              ? source.atoms.some((atom) => !!atom.assignedTetrahedralStereo)
+              : source.bonds.some((bond) => !!bond.assignedDoubleStereo)) &&
+            JSON.stringify(source) ===
+              JSON.stringify(samples[sample].molecular.document) &&
+            document
+              .querySelector("[data-draft-stereo-scope]")
+              ?.textContent.includes(
+                "Stereo-sensitive editing is unavailable",
+              ) &&
+            !document.querySelector("#draft-start")
+          );
+        },
+        { sample, feature },
+      ),
+    );
+    if (sample === "tetra-a") {
+      const original = readFileSync(
+        await download("#draft-source-declaration", "molecular-source.smi"),
+        "utf8",
+      );
+      check(
+        "the_original_stereo_declaration_downloads_byte_for_byte",
+        await page.evaluate(
+          (text) =>
+            text ===
+            window.workspaceExample.samples["tetra-a"].molecular.document
+              .original.data,
+          original,
+        ),
+      );
+    }
+  }
 }
 
 if (import.meta.main) {

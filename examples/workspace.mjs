@@ -28,6 +28,8 @@ if (draftEditor) {
   element("sample").append(
     new Option("Ethanol · chemical editing", "ethanol"),
     new Option("Ethanol · water hydrogen bond", "ethanol-water"),
+    new Option("Tetrahedral stereo · source review", "tetra-a"),
+    new Option("Alkene stereo · source review", "alkene-a"),
   );
   element("open-draft-label").hidden = false;
 }
@@ -142,6 +144,7 @@ async function open(input, kind = "workspace") {
       mountedDraft = draftEditor(molecularPanel, molecular, {
         restored: restoredDraft,
         save: saveDraft,
+        download,
         onSourceEdited(edited) {
           sourceEdited = edited;
           reviseInteractionScope();

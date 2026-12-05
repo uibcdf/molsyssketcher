@@ -23,6 +23,12 @@ CATALOG = {
         "category": "capability",
         "level": "ERROR",
     },
+    "draft_stereo": {
+        "code": "MSS-RDKIT-DRAFT-STEREO",
+        "source": "molsyssketcher.rdkit",
+        "category": "capability",
+        "level": "ERROR",
+    },
     "execution": {
         "code": "MSS-RDKIT-EXECUTION",
         "source": "molsyssketcher.rdkit",
@@ -49,6 +55,10 @@ CODES = {
         "message": "The selected drawing profile does not support {reason}.",
         "hint": "Retain the original input and choose an explicitly supported profile.",
     },
+    "MSS-RDKIT-DRAFT-STEREO": {
+        "message": "Editing a graph with declared or potential stereochemistry is outside this draft profile.",
+        "hint": "Use the prepared source for stereo inspection and chemical export.",
+    },
     "MSS-RDKIT-EXECUTION": {
         "message": "RDKit preparation failed during {stage}.",
         "hint": "Inspect the provider failure cause; no fallback method was selected.",
@@ -64,6 +74,7 @@ _METADATA_MESSAGES = {
     "MSS-RDKIT-ARGUMENT": "Invalid bounded RDKit preparation request.",
     "MSS-RDKIT-MALFORMED": "RDKit could not interpret the submitted input.",
     "MSS-RDKIT-UNSUPPORTED": "Input is outside the selected RDKit drawing profile.",
+    "MSS-RDKIT-DRAFT-STEREO": "Declared or potential stereochemistry is outside the editor profile.",
     "MSS-RDKIT-EXECUTION": "The selected RDKit preparation operation failed.",
     "MSS-RDKIT-MISSING": "The explicitly requested RDKit engine is unavailable.",
 }

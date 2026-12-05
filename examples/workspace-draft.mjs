@@ -1,11 +1,13 @@
 import {
   applyMolecularDraftEdit,
   createMolecularSvgView,
+  hasDeclaredMolecularStereo,
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,
   MolecularDraftHistory,
   molecularDraftMatchesPreparation,
   prepareMolecularDraftGraph,
+  prepareMolecularOwnerExports,
   prepareSuppliedMolecule,
   sameMolecularDraftGraph,
   supportsMolecularDraftSource,
@@ -28,6 +30,8 @@ function refusal(code) {
       return "RDKit could not validate this draft.";
     case "MSS-RDKIT-UNSUPPORTED":
       return "This molecule is outside the neutral C/N/O profile with implicit hydrogens.";
+    case "MSS-RDKIT-DRAFT-STEREO":
+      return "Stereo-sensitive editing is unavailable for this graph.";
     case "MSS-RDKIT-MISSING":
       return "The RDKit provider is unavailable in the current Python environment.";
     case "provider-busy":
@@ -86,13 +90,42 @@ async function requestDraft(payload, signal) {
   });
 }
 
+function mountStereoNotice(panel, source, download) {
+  if (!hasDeclaredMolecularStereo(source)) return null;
+  const notice = document.createElement("section");
+  notice.dataset.molecularDraft = "";
+  const status = document.createElement("p");
+  status.dataset.draftStereoScope = "";
+  status.textContent =
+    "Stereo-sensitive editing is unavailable for this source.";
+  notice.append(status);
+  const { format, data } = source.original;
+  if (["smiles", "mol", "sdf"].includes(format)) {
+    const extension = format === "smiles" ? "smi" : format;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "draft-source-declaration";
+    button.textContent = `Export original ${format.toUpperCase()}`;
+    button.onclick = () =>
+      download(
+        data,
+        `molecular-source.${extension}`,
+        "text/plain;charset=utf-8",
+      );
+    notice.append(button);
+  }
+  panel.querySelector(":scope > svg").after(notice);
+  return { snapshot: () => null, dispose: () => notice.remove() };
+}
+
 export function mountMolecularDraftEditor(
   panel,
   originalView,
-  { restored, save, onSourceEdited },
+  { restored, save, download, onSourceEdited },
 ) {
   const source = originalView.state.accepted.document;
-  if (!supportsMolecularDraftSource(source)) return null;
+  if (!supportsMolecularDraftSource(source))
+    return mountStereoNotice(panel, source, download);
 
   const section = document.createElement("section");
   section.dataset.molecularDraft = "";
@@ -119,6 +152,8 @@ export function mountMolecularDraftEditor(
       <label>Bond partner <select id="draft-partner"></select></label>
       <button type="button" id="draft-add-bond">Add bond</button>
       <button type="button" id="draft-validate">Validate with RDKit</button>
+      <button type="button" id="draft-export-smiles">Export draft SMILES</button>
+      <button type="button" id="draft-export-mol">Export draft MOL</button>
       <button type="button" id="draft-save">Save draft</button>
       <button type="button" id="draft-undo">Undo edit</button>
       <button type="button" id="draft-redo">Redo edit</button>
@@ -147,6 +182,7 @@ export function mountMolecularDraftEditor(
   let active = null;
   let revision = 0;
   let layout = null;
+  let currentExports = null;
   const history = new MolecularDraftHistory();
   let nextAtom = restored?.nextAtom ?? 1;
   let nextBond = restored?.nextBond ?? 1;
@@ -175,6 +211,8 @@ export function mountMolecularDraftEditor(
           atoms.includes(atom.value) && atoms.includes(partner.value),
       );
     byId("validate").disabled = !graph || !!active;
+    byId("export-smiles").disabled = !currentExports?.smiles;
+    byId("export-mol").disabled = !currentExports?.mol;
     byId("save").disabled = !graph;
     byId("undo").disabled = !history.undoCount;
     byId("redo").disabled = !history.redoCount;
@@ -281,6 +319,7 @@ export function mountMolecularDraftEditor(
     history.record(historyEntry());
     graph = next;
     layout = null;
+    currentExports = null;
     ++revision;
     if (!hasMolecularDraftSelection(graph, selection)) selection = null;
     if (selectedAtom) selection = { kind: "atom", semanticId: selectedAtom };
@@ -298,6 +337,7 @@ export function mountMolecularDraftEditor(
     const generation = ++revision;
     const current = () => revision === generation;
     ({ graph, selection, layout } = entry);
+    currentExports = null;
     clearPreview();
     atom.value = "";
     bond.value = "";
@@ -360,6 +400,7 @@ export function mountMolecularDraftEditor(
     const token = crypto.randomUUID();
     const request = new AbortController();
     active = request;
+    currentExports = null;
     const current = () => active === request && revision === generation;
     controls();
     showStatus(
@@ -412,9 +453,16 @@ export function mountMolecularDraftEditor(
         !molecularDraftMatchesPreparation(received, prepared)
       )
         throw Error("Prepared draft mismatch");
+      const exports =
+        result.exports == null
+          ? null
+          : prepareMolecularOwnerExports(result.exports, prepared);
       if (!(await drawDraft(prepared, current)) || !current()) return;
+      currentExports = exports;
       layout = prepared;
-      showStatus(`Draft validated by RDKit ${result.provider.version}.`);
+      showStatus(
+        `Draft validated by RDKit ${result.provider.version}.${currentExports ? "" : " Chemical files are unavailable from this provider."}`,
+      );
     } catch {
       if (current())
         showStatus(
@@ -438,6 +486,7 @@ export function mountMolecularDraftEditor(
     graph = null;
     selection = null;
     layout = null;
+    currentExports = null;
     history.clear();
     sourceEdited = false;
     nextAtom = 1;
@@ -456,6 +505,22 @@ export function mountMolecularDraftEditor(
     void prepare(null);
   };
   byId("validate").onclick = () => void prepare(graph);
+  byId("export-smiles").onclick = () => {
+    if (currentExports?.smiles)
+      download(
+        currentExports.smiles + "\n",
+        "molecular-draft.smi",
+        "text/plain;charset=utf-8",
+      );
+  };
+  byId("export-mol").onclick = () => {
+    if (currentExports?.mol)
+      download(
+        currentExports.mol,
+        "molecular-draft.mol",
+        "text/plain;charset=utf-8",
+      );
+  };
   byId("discard").onclick = discard;
   byId("undo").onclick = () =>
     void restoreEdit(history.undo(historyEntry()), "Edit undone.");

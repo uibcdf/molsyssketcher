@@ -31,6 +31,10 @@ class UnsupportedFeatureError(AdapterError):
     catalog_key = "unsupported"
 
 
+class UnsupportedDraftStereoError(UnsupportedFeatureError):
+    catalog_key = "draft_stereo"
+
+
 class PreparationError(AdapterError):
     catalog_key = "execution"
 

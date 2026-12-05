@@ -10,6 +10,7 @@ const errors = new Map([
   ["MSS-RDKIT-ARGUMENT", 400],
   ["MSS-RDKIT-MALFORMED", 422],
   ["MSS-RDKIT-UNSUPPORTED", 422],
+  ["MSS-RDKIT-DRAFT-STEREO", 422],
   ["MSS-RDKIT-MISSING", 503],
   ["MSS-RDKIT-EXECUTION", 500],
   ["quantity-verification-failed", 422],
