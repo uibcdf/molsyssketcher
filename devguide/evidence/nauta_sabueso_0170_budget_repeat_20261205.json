@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "owningIssue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/23",
+  "runtime": [
+    "2026-12-05T13:27:59-06:00",
+    "Linux 7.0.0-44-generic",
+    "Python 3.14.10",
+    "v24.22.1",
+    "6.11.2 6.11.2"
+  ],
+  "samplerRevision": "b911f730a140ea046552c9d71f0912288e6807f5",
+  "runnerFilesSha256": {
+    "devtools/receive-installed-linked-lifetime.mjs": "ef5c0d22597a3e9aaec7b55de41352da9c4014e677d37eca59174c9a71fcb4d1",
+    "devtools/frame-latency/lifecycle.mjs": "eb9ca3f5eaea947cd591390522017633252eb67c85ab63d4ccaef13dd44ddf5d",
+    "devtools/deck-lifetime-wayland.mjs": "21510c5d9f2e6d5c5adb3fc604497528a26dcf8ccb00058c1cc318cdd7349fb9"
+  },
+  "profile": {
+    "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+    "displayProfile": "existing-wayland-desktop",
+    "warmupCycles": 2,
+    "measuredCycles": 24,
+    "unitLimits": {
+      "cpuMax": "200000 100000",
+      "memoryHigh": "2147483648",
+      "memoryMax": "4294967296",
+      "pidsMax": "192"
+    },
+    "linkedBindingSha256": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+    "sourceNavigationEndpoint": "Trusted click to primary reading view reference commit"
+  },
+  "workingProposal": {
+    "recordedBeforeInspectingNewTimingsAt": "2026-12-05T13:29:26-06:00",
+    "state": "working-proposal",
+    "profile": "Nauta connected Wayland, Qt WebEngine 6.11.2, Sabueso 0.17.0 and admitted 1BRS",
+    "priorEvidence": [
+      "devguide/evidence/nauta_sabueso_0170_connected_lifetime_20261204.json",
+      "devguide/evidence/nauta_sabueso_0170_retention_20261204.json"
+    ],
+    "timingP95Ms": {
+      "openToReadyMs": 2500,
+      "sourceBackMs": 500,
+      "closeMs": 125,
+      "sourceBackCommitsMs": 150
+    },
+    "resourcesMiB": {
+      "peakMemory": 1536,
+      "anonymousChange": 64,
+      "anonymousChangeLast12Cycles": 32
+    },
+    "requiredControls": [
+      "Exact Deck, source and mapped 1BRS selection",
+      "Independent 1TCD dock survives in prepared reading",
+      "Post-collection Deck DOM restored at every checkpoint",
+      "Zero memory-high, task-limit or OOM events"
+    ]
+  },
+  "runs": {
+    "complete": {
+      "hostReceiptSha256": "0d625b530418db5518c055a771adde52b6a52b52d6f19e3299ee340ece04ded1",
+      "timingSha256": "aa9e0494f0e2c36b91944f281a7f023961d6dde6f770c88aab91b17c5c7e5df4",
+      "timingReceiptBound": true,
+      "independentDock": false,
+      "timingsMs": {
+        "openToReadyMs": {
+          "median": 1563.1513,
+          "p95": 2088.5122,
+          "min": 1357.813,
+          "max": 2169.3225
+        },
+        "sourceBackMs": {
+          "median": 296.1605,
+          "p95": 335.2434,
+          "min": 251.3223,
+          "max": 479.9231
+        },
+        "closeMs": {
+          "median": 73.5946,
+          "p95": 81.0742,
+          "min": 42.3514,
+          "max": 81.5543
+        },
+        "openSourceClickToCommitMs": {
+          "median": 48.4,
+          "p95": 61,
+          "min": 40.3,
+          "max": 61.7
+        },
+        "backClickToCommitMs": {
+          "median": 51.55,
+          "p95": 55.9,
+          "min": 43,
+          "max": 239.7
+        },
+        "sourceBackCommitsMs": {
+          "median": 99.65,
+          "p95": 114.3,
+          "min": 91.4,
+          "max": 300.7
+        }
+      },
+      "resources": {
+        "samples": [
+          {
+            "completedCycles": 0,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 420868096
+          },
+          {
+            "completedCycles": 6,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 436842496
+          },
+          {
+            "completedCycles": 12,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 435744768
+          },
+          {
+            "completedCycles": 18,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 439132160
+          },
+          {
+            "completedCycles": 24,
+            "postCollectionDom": {
+              "documents": 1,
+              "nodes": 335,
+              "jsEventListeners": 727
+            },
+            "anonymousBytes": 448724992
+          }
+        ],
+        "postCollectionDomRestored": true,
+        "anonymousChangeBytes": 27856896,
+        "peakMemoryBytes": 713715712,
+        "peakTasks": 87,
+        "unitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "anonymousChangeLast12CyclesBytes": 12980224
+      },
+      "previousProposal": {
+        "proposalSha256": "02145fc837e4b8a3e65cfdf206123009d468d3f51ff8ca4390c48d2dee647f9f",
+        "metrics": {
+          "openToReadyMs": {
+            "measuredP95Ms": 2088.5121500000023,
+            "proposedP95Ms": 2200,
+            "withinProposal": true
+          },
+          "sourceBackMs": {
+            "measuredP95Ms": 335.2433999999994,
+            "proposedP95Ms": 450,
+            "withinProposal": true
+          },
+          "closeMs": {
+            "measuredP95Ms": 81.07424499999979,
+            "proposedP95Ms": 65,
+            "withinProposal": false
+          }
+        }
+      },
+      "workingProposalWithinLimits": {
+        "openToReadyMs": true,
+        "sourceBackMs": true,
+        "closeMs": true,
+        "sourceBackCommitsMs": true,
+        "peakMemory": true,
+        "anonymousChange": true,
+        "anonymousChangeLast12Cycles": true,
+        "postCollectionDomRestored": true,
+        "noUnitLimitEvents": true
+      }
+    },
+    "prepared": {
+      "hostReceiptSha256": "9f6b4687116a9cb4eb024df2684870f50bb5aa2e731ba64fc164d6241373a63f",
+      "timingSha256": "1e8cd61013b783138661807b6d3e3f737c62681bf83c15ad3bff68bce49930f0",
+      "timingReceiptBound": true,
+      "independentDock": true,
+      "timingsMs": {
+        "openToReadyMs": {
+          "median": 1574.3426,
+          "p95": 2179.227,
+          "min": 1326.3378,
+          "max": 2265.5824
+        },
+        "sourceBackMs": {
+          "median": 286.0028,
+          "p95": 332.3216,
+          "min": 256.0933,
+          "max": 339.1688
+        },
+        "closeMs": {
+          "median": 77.0217,
+          "p95": 84.18,
+          "min": 57.3314,
+          "max": 86.9327
+        },
+        "openSourceClickToCommitMs": {
+          "median": 52.65,
+          "p95": 65.3,
+          "min": 43.6,
+          "max": 68.9
+        },
+        "backClickToCommitMs": {
+          "median": 53.85,
+          "p95": 62.2,
+          "min": 50.5,
+          "max": 62.3
+        },
+        "sourceBackCommitsMs": {
+          "median": 106.65,
+          "p95": 121.2,
+          "min": 96.5,
+          "max": 122.6
+        }
+      },
+      "resources": {
+        "samples": [
+          {
+            "completedCycles": 0,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 689180672
+          },
+          {
+            "completedCycles": 6,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 668000256
+          },
+          {
+            "completedCycles": 12,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 732131328
+          },
+          {
+            "completedCycles": 18,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 738062336
+          },
+          {
+            "completedCycles": 24,
+            "postCollectionDom": {
+              "documents": 2,
+              "nodes": 6533,
+              "jsEventListeners": 5573
+            },
+            "anonymousBytes": 695398400
+          }
+        ],
+        "postCollectionDomRestored": true,
+        "anonymousChangeBytes": 6217728,
+        "peakMemoryBytes": 1106010112,
+        "peakTasks": 88,
+        "unitEvents": {
+          "taskLimitEvents": 0,
+          "memoryHighEvents": 0,
+          "outOfMemoryEvents": 0,
+          "outOfMemoryKills": 0
+        },
+        "anonymousChangeLast12CyclesBytes": -36732928
+      },
+      "previousProposal": {
+        "proposalSha256": "d3f7bd9c83942ca7d00cc40d87a6d0c40e72fabd1ce77bff093e91c9d659f013",
+        "metrics": {
+          "openToReadyMs": {
+            "measuredP95Ms": 2179.226993000004,
+            "proposedP95Ms": 2000,
+            "withinProposal": false
+          },
+          "sourceBackMs": {
+            "measuredP95Ms": 332.3216179999981,
+            "proposedP95Ms": 300,
+            "withinProposal": false
+          },
+          "closeMs": {
+            "measuredP95Ms": 84.17998200000147,
+            "proposedP95Ms": 70,
+            "withinProposal": false
+          }
+        }
+      },
+      "workingProposalWithinLimits": {
+        "openToReadyMs": true,
+        "sourceBackMs": true,
+        "closeMs": true,
+        "sourceBackCommitsMs": true,
+        "peakMemory": true,
+        "anonymousChange": true,
+        "anonymousChangeLast12Cycles": true,
+        "postCollectionDomRestored": true,
+        "noUnitLimitEvents": true
+      }
+    }
+  },
+  "trace": {
+    "profile": {
+      "deckSha256": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "displayProfile": "existing-wayland-desktop",
+      "warmupCycles": 2,
+      "measuredCycles": 12,
+      "unitLimits": {
+        "cpuMax": "200000 100000",
+        "memoryHigh": "2147483648",
+        "memoryMax": "4294967296",
+        "pidsMax": "192"
+      },
+      "linkedBindingSha256": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+      "sourceNavigationEndpoint": "Trusted click to primary reading view reference commit"
+    },
+    "hostReceiptSha256": "51720c5e86a997238ab10f73a5018ac806f46f733fd1dd15a347229e811ae2ed",
+    "timingSha256": "9b500032eaabb7e0cd8bc35bee1478f2d31ea7e9d767c43b259496e15a217633",
+    "resources": {
+      "samples": [
+        {
+          "completedCycles": 0,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 385826816
+        },
+        {
+          "completedCycles": 6,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 430166016
+        },
+        {
+          "completedCycles": 12,
+          "postCollectionDom": {
+            "documents": 1,
+            "nodes": 335,
+            "jsEventListeners": 727
+          },
+          "anonymousBytes": 446947328
+        }
+      ],
+      "postCollectionDomRestored": true,
+      "anonymousChangeBytes": 61120512,
+      "peakMemoryBytes": 593080320,
+      "peakTasks": 92,
+      "unitEvents": {
+        "taskLimitEvents": 0,
+        "memoryHighEvents": 0,
+        "outOfMemoryEvents": 0,
+        "outOfMemoryKills": 0
+      },
+      "anonymousChangeLast12CyclesBytes": 61120512
+    },
+    "phases": 70,
+    "processRoles": {
+      "node": {
+        "processCounts": [
+          1,
+          1,
+          1
+        ],
+        "anonymousRssChangeBytes": 1908736,
+        "anonymousPssChangeBytes": 1908736,
+        "allPssAvailable": true
+      },
+      "qt-host": {
+        "processCounts": [
+          1,
+          1,
+          1
+        ],
+        "anonymousRssChangeBytes": 21622784,
+        "anonymousPssChangeBytes": 21622784,
+        "allPssAvailable": true
+      },
+      "sabueso-service": {
+        "processCounts": [
+          1,
+          1,
+          1
+        ],
+        "anonymousRssChangeBytes": 0,
+        "anonymousPssChangeBytes": 0,
+        "allPssAvailable": true
+      },
+      "renderer": {
+        "processCounts": [
+          1,
+          1,
+          1
+        ],
+        "anonymousRssChangeBytes": 37580800,
+        "anonymousPssChangeBytes": 37580800,
+        "allPssAvailable": true
+      }
+    },
+    "receiverHeapBefore": {
+      "usedBytes": 11788368,
+      "totalBytes": 14581760,
+      "externalBytes": 4588659,
+      "arrayBufferBytes": 405743
+    },
+    "receiverHeapAfter": {
+      "usedBytes": 12676272,
+      "totalBytes": 15630336,
+      "externalBytes": 4719664,
+      "arrayBufferBytes": 536748
+    }
+  },
+  "sharedInputRoot": "benchmark/linked-qt-lifetime-20261205",
+  "sabuesoSource": "0dda8844083c562672e57715aa226ee21d1ba7dc",
+  "sourceEvidence": "nauta_sabueso_0170_connected_lifetime_20261204.json",
+  "operations": {
+    "ordinary": "Two warmups and 24 measured cycles per mode, with Source/Back DOM timing and Network recording off.",
+    "trace": "Separate complete-reading launch with two warmups, 12 measured cycles and 70 checkpoints. Anonymous PSS sampled after renderer collection."
+  },
+  "acceptance": {
+    "decision": "D55",
+    "maintainer": "Diego",
+    "status": "accepted",
+    "scope": "The recorded Nauta Qt 6.11.2 and Sabueso 0.17.0 complete and prepared Card/Deck workload.",
+    "limits": {
+      "timingP95Ms": {
+        "openToReadyMs": 2500,
+        "sourceBackMs": 500,
+        "closeMs": 125,
+        "sourceBackCommitsMs": 150
+      },
+      "resourcesMiB": {
+        "peakMemory": 1536,
+        "anonymousChange": 64,
+        "anonymousChangeLast12Cycles": 32
+      }
+    },
+    "nextPriority": "Deliver the functional editor before further time and memory optimization."
+  }
+}

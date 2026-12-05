@@ -92,8 +92,9 @@ The D49 qualification records their identities and historical inputs.
 | Offline builder archives | `conda/preflight-20261130/builder/` | 96,497,133 | 122 pinned archives grouped by original channel and subdirectory. [Builder receipt](evidence/conda_builder_preflight_20261130.json) |
 | Offline recipe channel | `conda/preflight-20261130/runtime-channel/` | 91,654,441 in archives | 29 inputs and two exact `repodata.json` files for the earlier preflight. [Archive receipt](evidence/conda_candidate_inputs_20261130.json) |
 | Nauta linked Qt lifetime captures | `benchmark/linked-qt-lifetime-20261203/` | 42,538 | Four complete and prepared run directories for the two Sabueso 0.16.0 profiles. [Replay command](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs) · [Original captures](evidence/linked_lifetime_replay_20261203.json) |
+| Nauta linked Qt repeat and process trace | `benchmark/linked-qt-lifetime-20261205/` | 329,267 | Complete and prepared Sabueso 0.17.0 runs and a separate 70-phase process-memory trace. [Repeat and replay](TESTS_AND_VALIDATION.md#connected-qt-repeat-and-separated-process-memory) |
 
-The catalog has 164 paths with 152 distinct payloads. Byte-identical archives
+The catalog has 170 paths with 158 distinct payloads. Byte-identical archives
 and capture receipts share storage. The offline Conda inputs document the
 preflight under its historical scope. D53 governs current package activity.
 The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT

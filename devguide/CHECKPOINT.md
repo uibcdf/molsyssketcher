@@ -1,16 +1,15 @@
 # Current checkpoint
 
-Updated: **2026-12-04**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-05**, America/Mexico_City. Product work continues on Forgejo.
 D49's exact-source Ixtlilton validation and private Conda qualification passed.
 GitHub access and mirroring remain paused.
 
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 62 done, 1 partial and 6 todo**. This is **89.9% complete**. Continue the remaining
-steps toward 69/69 as their acceptance evidence becomes available. Both
-primary views retain independent acceptance.
-Production chemical editing is the final stage, P6.
+**69 microsteps: 63 done, 0 partial and 6 todo**. This is **91.3% complete**.
+Both primary views retain independent acceptance. Continue with production
+editing under P6.
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,
@@ -68,21 +67,21 @@ now writes the timing file digest and exact linked binding to its host
 receipt for future captures.
 [Offline lifetime replay](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs)
 
-The connected Qt pair at Sabueso 0.17.0 completes 24 cycles per mode and
+The December 4 connected Qt pair at Sabueso 0.17.0 completes 24 cycles per mode and
 restores every measured post-collection DOM counter. Five of six wall-time
 p95 values exceed their diagnostic proposals. Whole-service anonymous memory
 ends 50.23 MiB above baseline in complete reading and 30.21 MiB in prepared
-reading. P5.2 retains timing diagnostics, memory attribution and resource
-budget acceptance under #23.
+reading. The newer repeat and D55 record the P5.2 acceptance.
 [Connected 0.17.0 evidence](TESTS_AND_VALIDATION.md#connected-sabueso-0170-card-and-deck-lifetime-on-nauta)
 
-The P5.2 diagnostic now samples the Sabueso reading service separately from
-the Qt host and records anonymous PSS by role and the receiver's own Node
-heap. Ixtlilton verified these observations in five checkpoints of the exact
-Deck, Card and Source/Back journey in Chromium with the preview closed.
-The two linked preview trials reached their headless time limits. The updated
-sampler still needs receiving in the connected Qt profile for budget acceptance.
-[Process memory receipt](evidence/linked_process_memory_20261204.json)
+The December 5 Nauta repeat passes 24 cycles per reading mode with Sabueso
+0.17.0 and Qt WebEngine 6.11.2. The ordinary runs meet the proposed limits
+for both modes and restore their Deck counters. A separate 70-phase trace
+attributes 35.84 MiB of anonymous PSS growth to the renderer, 20.62 MiB to
+the Qt host and 1.82 MiB to the measuring Node process. Sabueso's reading
+service remains level. Diego adopted the timing and memory limits and closed
+P5.2 under D55. Continue feature work before further optimization.
+[Connected repeat and process trace](evidence/nauta_sabueso_0170_budget_repeat_20261205.json)
 
 The unshipped editor experiment now removes a terminal carbon from ethanol.
 RDKit's surviving indices 0 and 1 map to draft IDs `atom:1` and `atom:2`.
@@ -101,6 +100,12 @@ The terminal-carbon control keeps both atom labels and the surviving bond
 label in the returned topology, which has zero structures. It prepares the
 production handoff under P6.5.
 [Validated draft handoff](EDITOR.md#validated-draft-handoff-in-the-internal-editor)
+
+The internal editor retires malformed owner receipts and preserves the
+accepted draft, drawing and selection. A newer native response can still
+validate and export the draft. The exact regression joins the 14 editor
+controls and prepares the P6.2 provider boundary.
+[Draft and validation controls](EDITOR.md#saved-drafts-in-the-internal-experiment)
 
 Diego accepted P4.5 and I5.5 under his supervision and confirmation of both
 visual journeys on Nauta. The acceptance uses his connected-display walkthrough,
@@ -694,7 +699,7 @@ dependencies offline.
 
 | Next work | What would move it forward |
 | --- | --- |
-| Performance and budgets | Chromium and Qt receive initial opening, 192 workspace file cycles and 256 direct SVG pointer captures. On Nauta the preliminary Sabueso Conda build passes 29 prepared functional controls and 72 measured 1BRS cycles across both reading modes. Receive the Card/Deck lifetime in the editable Explorer on Nauta and agree its timing and memory budgets. [Nauta Conda measurements](TESTS_AND_VALIDATION.md#prepared-reading-in-the-preliminary-sabueso-conda-build) · [Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23) |
+| Production editor | Integrate explicit atom and bond edits, native draft validation, transactional history and validated submission to an owner. Use the internal controls for source preservation and interaction validity. [Editor requirements](EDITOR.md#production-editing-capabilities) |
 | Extend the received owner profiles | Chromium and Qt received the H5MSM positive 4G0C water bridge, including exact isotope selection and reopen. D46 records I5.1 acceptance for the declared 1IEP and 4G0C controls. D45 accepts I5.2 for the mapped 1BRS ionic drawing and the separate historical control under maintainer review. [4G0C receiving](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) · [Current provider status](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28) |
 | Carry suite qualification forward | P0.4 receives admission, engineering and both prepared consumers using an original private archive reinstalled offline with 59 verified resource hashes. Continue broader resource, product and candidate qualification under component #1 and suite #110. [Foundation receipt](evidence/suite_foundation_20261130.json) · [Suite #110](https://git.uibcdf.org/MolI/MolSysSuite/issues/110) |
 

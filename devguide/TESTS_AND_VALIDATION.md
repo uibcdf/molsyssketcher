@@ -1957,6 +1957,50 @@ ownership within the Qt processes and renderer remains open.
 [Repeat and trace receipt](evidence/nauta_sabueso_0170_retention_20261204.json) ·
 [Exact 70-phase capture](evidence/nauta_sabueso_0170_retention_20261204.json.gz)
 
+#### Connected Qt repeat and separated process memory
+
+On 2026-12-05, both Sabueso 0.17.0 reading modes passed two warmups and 24
+measured cycles on Nauta with Qt WebEngine 6.11.2. The exact Deck, source
+assertion and mapped 1BRS selection passed. Prepared reading kept the
+independent 1TCD dock. Both modes restored the Deck's post-collection DOM
+counters at every checkpoint and recorded zero task-limit, memory-high and
+OOM events. The latest receipts bind the exact timing files and linked input.
+
+| Metric | Complete | Prepared | Limit adopted in D55 |
+| --- | ---: | ---: | ---: |
+| Preview ready, p95 | 2,088.51 ms | 2,179.23 ms | 2,500 ms |
+| Full Source/Back, p95 | 335.24 ms | 332.32 ms | 500 ms |
+| Preview close, p95 | 81.07 ms | 84.18 ms | 125 ms |
+| Sum of Source/Back DOM commits, p95 | 114.30 ms | 121.20 ms | 150 ms |
+| Whole-unit peak | 680.65 MiB | 1,054.77 MiB | 1,536 MiB |
+| Anonymous change after 24 cycles | +26.57 MiB | +5.93 MiB | +64 MiB |
+| Anonymous change over the last 12 cycles | +12.38 MiB | −35.03 MiB | +32 MiB |
+
+Four results exceed the earlier Sabueso 0.16.0 diagnostic proposals. The
+0.17.0 limits were proposed from the earlier Nauta evidence before inspecting
+these new timings. The two ordinary captures meet them. Diego adopted the
+limits for this profile and accepted P5.2 under D55. Further time and memory
+optimization follows functional completion of the editor.
+
+The separate 12-cycle complete-reading trace records 70 phases with the
+updated sampler. Anonymous PSS grows by 35.84 MiB in the renderer, 20.62 MiB
+in the Qt host and 1.82 MiB in the measuring Node process. It stays level in
+the Sabueso reading service. Whole-unit anonymous memory grows by 58.29 MiB.
+The trace restores the Deck's DOM counters. The ordinary runs supply the
+timing and resource comparisons in the table.
+[Executed receipt](evidence/nauta_sabueso_0170_budget_repeat_20261205.json) ·
+[Performance #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23)
+
+Verify the six files against the shared manifest and replay the two ordinary
+captures from the checkout.
+
+```bash
+data_root="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+repeat="$data_root/molsyssketcher/local_data/benchmark/linked-qt-lifetime-20261205"
+python devtools/frame-latency/summarize-linked-lifetime.py \
+  "$repeat/complete" "$repeat/prepared" --require-bound-receipts
+```
+
 #### Viewer teardown in the installed preview
 
 Use `MOLSYSSKETCHER_LINKED_CLOSE=observe` to count `pagehide` in the installed
