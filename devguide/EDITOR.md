@@ -4,9 +4,9 @@ This document concerns chemical editing. Presentation editing of interaction
 diagrams—pins, node placement, filters and annotations—is part of the core
 exploration capability and does not wait for P6.
 
-Status: the bounded internal P2.5 experiment is received under
-[component #5](https://github.com/uibcdf/molsyssketcher/issues/5).
-Production editing remains the final planned stage, P6.
+The [P6 editor](#production-editing-capabilities) is accepted for the finite
+Linux development profile under D56. The earlier P2.5 experiment is recorded
+under [component #5](https://github.com/uibcdf/molsyssketcher/issues/5).
 
 ## Why defer editing
 
@@ -506,13 +506,15 @@ Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
 1. Open the example. Check the ethanol source in Molecular View and the
    ethanol–water hydrogen bond in Interaction View. In the inspector select
    the observation and read its donor–acceptor distance of 0.3 nm.
-2. Choose **Edit molecule**, select `atom:0` under **Atom**, and choose
-   **Remove atom** and **Validate with RDKit**. Check the two-atom draft and
-   the retained ethanol source. The right panel displays
+2. Choose **Edit molecule**, select `C · atom:0` under **Atom**, and choose
+   **Remove atom** and **Validate with RDKit**. The original ethanol figure
+   stays above the editor, and the two-atom draft appears below its controls.
+   The right panel displays
    **Historical interactions · original molecular context** with the same
    observation and distance.
-3. Choose **Save draft** and open that file with **Open draft**. Check the
-   two remaining atom IDs, retained source, and historical observation.
+3. Choose **Save draft** and select its JSON file with **Open draft** in
+   the workspace header beside **Open workspace**. Check the two remaining
+   atom IDs, retained source, and historical observation.
    **Export for MolSysMT** becomes available after another validation.
    **Discard draft** returns to the original source workspace.
 4. Open **Tetrahedral stereo · source review**. Check the notice about
@@ -522,6 +524,11 @@ Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
 Record the reviewed source revision, host, observations, and the maintainer's
 acceptance or issues to address in
 [Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65).
+
+Diego completed these controls in Chromium on Nauta on 2026-12-05 and accepted
+P6.6 under D56. The automated replay and native readback verify the separate
+quantity and topology checks for the reviewed profile.
+[Review receipt](evidence/workspace_draft_maintainer_review_20261205.json)
 
 ## Consequences for the interaction pillar
 

@@ -3,14 +3,14 @@
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
 [restart commands](RESUMING.md) and [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
-D49 resumes Ixtlilton validation for the frozen source and the private Conda
-candidate. The required offline inputs are prepared and the execution window
-awaits site confirmation. GitHub access and mirroring remain paused.
+D49 records the frozen-source Ixtlilton validation and private Conda
+qualification. D53 describes the current shared Linux development profile.
+GitHub access and mirroring remain paused.
 
 [Project](PROJECT.md) defines two equally important views for molecular
 exploration and interaction diagrams. The [living plan](IMPLEMENTATION_PLAN.md)
-tracks their independent acceptance, common delivery gates and the final
-production editing stage. The [retained evidence](evidence/pause_20261115/README.md)
+records their independent acceptance, common delivery gates and the
+completed editor review. The [retained evidence](evidence/pause_20261115/README.md)
 preserves the pre-migration controls and source identities.
 
 ## Guide map
@@ -27,7 +27,7 @@ preserves the pre-migration controls and source identities.
 | [Rendering and interaction](RENDERING_AND_INTERACTION.md) | How should the viewer look and behave? |
 | [Integration](INTEGRATION.md) | How do web, desktop, notebook and suite consumers connect? |
 | [Interaction diagrams](INTERACTION_DIAGRAMS.md) | What does the second primary pillar do, and how is its scientific/visual scope received? |
-| [Editor](EDITOR.md) | How do we preserve a later editing path without building it first? |
+| [Editor](EDITOR.md) | How do validated drafts preserve the source and its interaction records? |
 | [Implementation plan](IMPLEMENTATION_PLAN.md) | Which stages and microsteps are done or pending? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
 | [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |

@@ -7,7 +7,8 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 68 done, 0 partial and 1 todo**. This is **98.6% complete**.
+**69 microsteps: 69 done, 0 partial and 0 todo**. This is **100% complete**
+for the documented development profiles.
 Both primary views retain independent acceptance. P6.1 receives basic
 atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
 Sabueso Qt and the installed local Qt editor. The native journey covers
@@ -42,11 +43,19 @@ P6.5 receives **Export for MolSysMT** in Chromium and both Qt hosts. The
 explicit action saves the current validation, exact source and draft IDs.
 The receiver revalidates the submitted chemistry and reads back each H5MSM
 1.0 topology with the surviving labels and zero structures. The historical
-ethanol–water page stays attributed to its original context. Continue with
-the [maintainer's editing journey review](EDITOR.md#review-source-preservation-and-interaction-validity)
-under P6.6.
+ethanol–water page stays attributed to its original context.
 [Owner handoff](EDITOR.md#hand-a-validated-draft-to-molsysmt) ·
 [Executed receiving](evidence/workspace_draft_handoff_20261205.json)
+
+Diego accepted P6.6 under D56 after running the editor in Chromium on Nauta.
+He confirmed the validated methanol draft, the original ethanol retained during
+editing, the historical bridge after reopening, renewed validation for the
+handoff and export of the original tetrahedral declaration. Separate
+technical receiving verified the five sealed quantities and the fresh topology
+with zero structures.
+[Editor review](EDITOR.md#review-source-preservation-and-interaction-validity) ·
+[Review receipt](evidence/workspace_draft_maintainer_review_20261205.json) ·
+[Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,

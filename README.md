@@ -14,9 +14,9 @@ workspace. The verified redundant legacy project directory has been removed.
 Product work continues from the
 [checkpoint](devguide/CHECKPOINT.md), which records preservation and restart details.
 
-An extensible scientific 2D component with two primary capabilities:
-molecular representation/exploration and molecular interaction diagrams.
-Chemical editing follows in a later stage.
+An extensible scientific 2D component for molecular exploration and
+molecular interaction diagrams. The workspace also provides a chemical
+editor for a scoped set of molecular drafts.
 
 The project direction is a framework-independent TypeScript component with its
 own scene and interaction layer. RDKit and supported MolSysMT operations provide
@@ -26,21 +26,21 @@ their code or select their licenses for this repository.
 
 Both primary views share scene primitives and scientific boundaries, and have
 their own functional acceptance. Interaction diagrams include ligand-centered
-and two-sided interface views. Production chemical editing comes last, with
-an early feasibility check to protect that path.
+and two-sided interface views. The editor retains the source workspace
+while a separate draft is edited and validated.
 
-**Current status:** an experimental TypeScript document/transaction foundation
-accepts supplied prepared molecular data and exact interaction-result references.
-An experimental read-only molecular SVG surface now renders prepared documents,
-with measured labels, semantic selection/hover, pan/zoom, fit/resize and graphical export.
-Both views receive calibrated scientific atom layers, and the Molecular View
-also accepts anchored labels, arrows and regions. [Shared scientific gallery](devguide/MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
-The first supplied interaction SVG surface now composes both diagram modes;
-production provider/host adapters and full view qualification remain pending.
-An explicit [RDKit source-development route](devguide/RDKIT_PROVIDER.md) now
-prepares a finite real-provider corpus for this foundation; it is separate from
-the shipped web runtime and the future production host adapter.
-There is no published package, selected release version or qualified platform.
+The [69-step plan](devguide/IMPLEMENTATION_PLAN.md) is complete for the
+documented development profiles. Chromium and Qt receive the workspace,
+scientific figures and exact interaction records. Both views support
+calibrated atom layers, and Molecular View accepts anchored labels, arrows
+and regions. [Shared scientific gallery](devguide/MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
+
+The reviewed editor supports neutral C, N and O drafts with implicit
+hydrogens, RDKit validation, saved drafts, undo and redo, chemical exports,
+and explicit topology handoff to MolSysMT. Sources with declared stereo stay
+available for inspection and original-file export.
+[Editor review](devguide/EDITOR.md#review-source-preservation-and-interaction-validity)
+
 Published policy-v1.6.0 registers MolSysSketcher as an incubating TypeScript-first
 scientific component. [Component #8](https://github.com/uibcdf/molsyssketcher/issues/8)
 tracks engineering adoption and the remaining original artifact/profile receiving;
@@ -140,8 +140,7 @@ successful opening and restore the previous scientific inputs and presentation.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
-actual browser restoration. `npm run demo` links to it. Experimental tooling is
-excluded from distribution; production editing remains the final stage.
+actual browser restoration. `npm run demo` links to this development experiment.
 
 The [first native interaction profile](devguide/MOLSYSMT_INTERACTIONS_PROFILE.md)
 receives bounded MolSysMT pages with exact declared parent mappings,

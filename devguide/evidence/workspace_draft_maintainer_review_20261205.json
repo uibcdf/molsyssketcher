@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/65",
+  "decision": "D56",
+  "reviewedRevision": "4a7eedb6f8598a207c3a333b7c1d12eca701df30",
+  "siteManifestSha256": "91bd34041ffe0148da520698c3cad5d80162c100c0c866b5bf75c9bb0a1315a9",
+  "profile": "Finite neutral C/N/O draft editor with implicit hydrogens in the Linux development workspace.",
+  "maintainerReview": {
+    "reviewer": "Diego",
+    "host": "Nauta",
+    "browser": "Chromium",
+    "scope": "Reviewed user-facing workspace controls and accepted P6.6 for this profile.",
+    "checked": [
+      "The original ethanol and the ethanol–water hydrogen bond opened together.",
+      "Terminal-carbon removal produced a validated methanol draft while the original ethanol remained available.",
+      "The interaction was marked historical after editing and after reopening the saved draft.",
+      "A new RDKit validation enabled the MolSysMT export after reopening, and the draft could be discarded.",
+      "The tetrahedral source remained visible with the stereo-editing notice, and its original SMILES could be downloaded."
+    ],
+    "accepted": true
+  },
+  "technicalVerification": {
+    "hostEvidence": "workspace_draft_handoff_20261205.json",
+    "savedDraftAndHistoricalFigureReadback": {
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "hosts": {
+        "chromium": {
+          "savedDraftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+          "historicalFigureSha256": "e280914527d1ad1c9ea7071e516af2245057a3456eaa2287db33ee015d3d48c3",
+          "distanceNm": 0.3,
+          "angleRadians": 3.141592653589793,
+          "sealedFieldsVerifiedInBothFiles": 5,
+          "historicFigure": true,
+          "nativePageMatchesArchivedSource": true
+        },
+        "qt": {
+          "savedDraftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+          "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741",
+          "distanceNm": 0.3,
+          "angleRadians": 3.141592653589793,
+          "sealedFieldsVerifiedInBothFiles": 5,
+          "historicFigure": true,
+          "nativePageMatchesArchivedSource": true
+        },
+        "desktop": {
+          "savedDraftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+          "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741",
+          "distanceNm": 0.3,
+          "angleRadians": 3.141592653589793,
+          "sealedFieldsVerifiedInBothFiles": 5,
+          "historicFigure": true,
+          "nativePageMatchesArchivedSource": true
+        }
+      }
+    },
+    "validDraftReplay": {
+      "sourceRevision": "4a7eedb6f8598a207c3a333b7c1d12eca701df30",
+      "chromium": "Chrome/158.0.8127.88",
+      "display": "headless on Ixtlilton",
+      "manifestSha256": "91bd34041ffe0148da520698c3cad5d80162c100c0c866b5bf75c9bb0a1315a9",
+      "draftSha256": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+      "ownerSnapshotSha256": "7553671ad4deea6d09f7ace93b99bcd1a569f4fedcf2e58b9d73ff9ae0fcead5",
+      "stereoSourceSha256": "cdd493ae9792059ac4e23090a7f5528a7b1315bea3ab6d199f7e9aefa120e10d",
+      "donorAcceptorDistanceNm": 0.3,
+      "checked": [
+        "saved a validated two-atom draft",
+        "reopened its original workspace and historical page verbatim",
+        "revalidated before handoff",
+        "returned to the original scope",
+        "downloaded the exact declared tetrahedral source"
+      ],
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "sealedFields": 5,
+      "topology": {
+        "format": "h5msm/1.0",
+        "sha256": "d287b3f1325b999a26a0edfc1cfc1704dd9ef03a589a3f4e733a26459c28cacf"
+      },
+      "structures": 0
+    }
+  }
+}
