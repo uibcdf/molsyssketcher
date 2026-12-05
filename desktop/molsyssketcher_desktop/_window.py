@@ -13,6 +13,7 @@ OUTPUTS = {
     "molecular-draft.json": ("Save draft", "Molecular draft (*.json)"),
     "molecular-draft.smi": ("Export draft SMILES", "SMILES (*.smi)"),
     "molecular-draft.mol": ("Export draft MOL", "MOL (*.mol)"),
+    "validated-molecular-draft.json": ("Export for MolSysMT", "Validated molecular draft (*.json)"),
     "molecular-source.smi": ("Export original SMILES", "SMILES (*.smi)"),
     "molecular-source.mol": ("Export original MOL", "MOL (*.mol)"),
     "molecular-source.sdf": ("Export original SDF", "SDF (*.sdf)"),

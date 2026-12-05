@@ -186,3 +186,29 @@ def prepare_draft(request):
         "document": document,
         "exports": exports,
     }
+
+
+@signal(tags=["molsyssketcher", "rdkit", "draft"], capture_policy=METADATA_ONLY)
+def receive_draft_molecule(request, exports):
+    """Recheck the submitted draft chemistry and return its conformer-free molecule."""
+    validation = prepare_draft(request)
+    if not validation["exports"] or exports["smiles"] != validation["exports"]["smiles"]:
+        raise PreparationError(stage="submitted draft SMILES correspondence")
+
+    from rdkit import Chem, rdBase
+
+    with rdBase.BlockLogs():
+        molecule, _ = _read_molecule("mol", exports["mol"], Chem)
+    graph = validation["graph"]
+    atom_ids = [atom["id"] for atom in graph["atoms"]]
+    bond_ids = [bond["id"] for bond in graph["bonds"]]
+    if (
+        molecule is None
+        or molecule.GetNumAtoms() != len(atom_ids)
+        or molecule.GetNumBonds() != len(bond_ids)
+        or Chem.MolToSmiles(molecule, isomericSmiles=True) != exports["smiles"]
+        or _native_graph(molecule, Chem, atom_ids, bond_ids) != graph
+    ):
+        raise PreparationError(stage="submitted draft MOL correspondence")
+    molecule.RemoveAllConformers()
+    return molecule, validation["provider"]

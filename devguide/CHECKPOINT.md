@@ -7,7 +7,7 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 67 done, 0 partial and 2 todo**. This is **97.1% complete**.
+**69 microsteps: 68 done, 0 partial and 1 todo**. This is **98.6% complete**.
 Both primary views retain independent acceptance. P6.1 receives basic
 atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
 Sabueso Qt and the installed local Qt editor. The native journey covers
@@ -34,10 +34,19 @@ even when the original graph is restored.
 P6.4 receives current-revision SMILES and MOL in Chromium and both Qt hosts.
 RDKit reads the identical downloads as methanol. Assigned tetrahedral and
 alkene sources retain their declarations, and a draft with potential stereo
-receives an explicit refusal. Continue with the validated owner handoff
-under P6.5 and the reviewed editing journeys under P6.6.
+receives an explicit refusal.
 [Chemical export profile](EDITOR.md#stereo-scope-and-chemical-exports) ·
 [Executed receiving](evidence/workspace_draft_chemical_export_20261205.json)
+
+P6.5 receives **Export for MolSysMT** in Chromium and both Qt hosts. The
+explicit action saves the current validation, exact source and draft IDs.
+The receiver revalidates the submitted chemistry and reads back each H5MSM
+1.0 topology with the surviving labels and zero structures. The historical
+ethanol–water page stays attributed to its original context. Continue with
+the [maintainer's editing journey review](EDITOR.md#review-source-preservation-and-interaction-validity)
+under P6.6.
+[Owner handoff](EDITOR.md#hand-a-validated-draft-to-molsysmt) ·
+[Executed receiving](evidence/workspace_draft_handoff_20261205.json)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,
@@ -125,7 +134,7 @@ and draft reopen preserve the original records and their historical status.
 
 The internal editor exports an exact validated draft revision to MolSysMT.
 The terminal-carbon control keeps both atom labels and the surviving bond
-label in the returned topology, which has zero structures. It prepares the
+label in the returned topology, which has zero structures. It preceded the
 production handoff under P6.5.
 [Validated draft handoff](EDITOR.md#validated-draft-handoff-in-the-internal-editor)
 

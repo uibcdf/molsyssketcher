@@ -154,6 +154,7 @@ export function mountMolecularDraftEditor(
       <button type="button" id="draft-validate">Validate with RDKit</button>
       <button type="button" id="draft-export-smiles">Export draft SMILES</button>
       <button type="button" id="draft-export-mol">Export draft MOL</button>
+      <button type="button" id="draft-export-owner">Export for MolSysMT</button>
       <button type="button" id="draft-save">Save draft</button>
       <button type="button" id="draft-undo">Undo edit</button>
       <button type="button" id="draft-redo">Redo edit</button>
@@ -182,7 +183,7 @@ export function mountMolecularDraftEditor(
   let active = null;
   let revision = 0;
   let layout = null;
-  let currentExports = null;
+  let validatedSnapshot = null;
   const history = new MolecularDraftHistory();
   let nextAtom = restored?.nextAtom ?? 1;
   let nextBond = restored?.nextBond ?? 1;
@@ -211,8 +212,9 @@ export function mountMolecularDraftEditor(
           atoms.includes(atom.value) && atoms.includes(partner.value),
       );
     byId("validate").disabled = !graph || !!active;
-    byId("export-smiles").disabled = !currentExports?.smiles;
-    byId("export-mol").disabled = !currentExports?.mol;
+    byId("export-smiles").disabled = !validatedSnapshot;
+    byId("export-mol").disabled = !validatedSnapshot;
+    byId("export-owner").disabled = !validatedSnapshot;
     byId("save").disabled = !graph;
     byId("undo").disabled = !history.undoCount;
     byId("redo").disabled = !history.redoCount;
@@ -319,7 +321,7 @@ export function mountMolecularDraftEditor(
     history.record(historyEntry());
     graph = next;
     layout = null;
-    currentExports = null;
+    validatedSnapshot = null;
     ++revision;
     if (!hasMolecularDraftSelection(graph, selection)) selection = null;
     if (selectedAtom) selection = { kind: "atom", semanticId: selectedAtom };
@@ -337,7 +339,7 @@ export function mountMolecularDraftEditor(
     const generation = ++revision;
     const current = () => revision === generation;
     ({ graph, selection, layout } = entry);
-    currentExports = null;
+    validatedSnapshot = null;
     clearPreview();
     atom.value = "";
     bond.value = "";
@@ -400,7 +402,7 @@ export function mountMolecularDraftEditor(
     const token = crypto.randomUUID();
     const request = new AbortController();
     active = request;
-    currentExports = null;
+    validatedSnapshot = null;
     const current = () => active === request && revision === generation;
     controls();
     showStatus(
@@ -458,10 +460,20 @@ export function mountMolecularDraftEditor(
           ? null
           : prepareMolecularOwnerExports(result.exports, prepared);
       if (!(await drawDraft(prepared, current)) || !current()) return;
-      currentExports = exports;
+      if (exports?.smiles && exports.mol) {
+        validatedSnapshot = {
+          schemaVersion: 1,
+          kind: "validated-molecular-draft",
+          revision: token,
+          source: draftSource,
+          graph: received,
+          provider: { name: "RDKit", version: result.provider.version },
+          exports,
+        };
+      }
       layout = prepared;
       showStatus(
-        `Draft validated by RDKit ${result.provider.version}.${currentExports ? "" : " Chemical files are unavailable from this provider."}`,
+        `Draft validated by RDKit ${result.provider.version}.${validatedSnapshot ? "" : " Chemical files are unavailable from this provider."}`,
       );
     } catch {
       if (current())
@@ -486,7 +498,7 @@ export function mountMolecularDraftEditor(
     graph = null;
     selection = null;
     layout = null;
-    currentExports = null;
+    validatedSnapshot = null;
     history.clear();
     sourceEdited = false;
     nextAtom = 1;
@@ -506,19 +518,27 @@ export function mountMolecularDraftEditor(
   };
   byId("validate").onclick = () => void prepare(graph);
   byId("export-smiles").onclick = () => {
-    if (currentExports?.smiles)
+    if (validatedSnapshot)
       download(
-        currentExports.smiles + "\n",
+        validatedSnapshot.exports.smiles + "\n",
         "molecular-draft.smi",
         "text/plain;charset=utf-8",
       );
   };
   byId("export-mol").onclick = () => {
-    if (currentExports?.mol)
+    if (validatedSnapshot)
       download(
-        currentExports.mol,
+        validatedSnapshot.exports.mol,
         "molecular-draft.mol",
         "text/plain;charset=utf-8",
+      );
+  };
+  byId("export-owner").onclick = () => {
+    if (validatedSnapshot)
+      download(
+        JSON.stringify(validatedSnapshot, null, 2) + "\n",
+        "validated-molecular-draft.json",
+        "application/json",
       );
   };
   byId("discard").onclick = discard;

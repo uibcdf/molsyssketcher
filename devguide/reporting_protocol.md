@@ -312,10 +312,20 @@ The internal editor selector is `devtools/editor_experiment/session.test.mjs`,
 compiled/type-checked and run by `npm run test:experiment`. `npm run check`
 includes that runner. Native controls live in `devtools/tests/test_editor_experiment.py`
 and use pytest-receptor; browser receiving stays in `tests/browser/svg.browser.mjs`.
-The P6.5 topology handoff also uses
+The internal topology handoff uses
 `devtools/molsysmt_adapter/tests/test_validated_draft.py` with pytest-receptor.
 These selectors exercise the developer experiment tracked in
 [Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11).
+
+The production draft handoff uses the Chromium and Qt workspace draft
+receivers and the installed desktop draft receiver. Pass their downloaded
+`validated-molecular-draft.json` to
+`python -m devtools.molsysmt_adapter.receive_draft` with a fresh H5MSM path.
+The native selector
+`devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py` checks
+source and graph correspondence, chemical refusal, native labels, zero
+structures and preservation of an existing output.
+[Production handoff](EDITOR.md#hand-a-validated-draft-to-molsysmt)
 
 The first MolSysMT source-provider selector is
 `devtools/molsysmt_adapter/tests/test_projection.py`, using pytest-receptor via

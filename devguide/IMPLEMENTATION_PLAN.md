@@ -95,9 +95,9 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 67 done, 0 partial and 2 todo**. Five completed steps
+There are **69 microsteps: 68 done, 0 partial and 1 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **97.1%**. The goal is to
+These unweighted counts put step completion at **98.6%**. The goal is to
 receive all 69 steps. The remaining scope and required evidence for each
 step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
@@ -325,8 +325,8 @@ readiness alone. A limited milestone names its delivered profile explicitly.
 | P6.2 | done | Chromium and both Qt hosts save and reopen identical source-bound draft bytes with graph and selection intact. Reopening starts a fresh validation revision. The dependent native ethanol–water page and its SVG carry historical status, while independent pages retain their scope. [Saved draft profile](EDITOR.md#saved-workspace-drafts-and-interaction-scope) · [Executed receiving](evidence/workspace_draft_context_20261205.json) · [Forgejo #61](https://git.uibcdf.org/MolI/molsyssketcher/issues/61) |
 | P6.3 | done | The draft editor restores the exact graph, drawing and selection together in an eight-state history. Chromium and both Qt hosts receive Undo and Redo after terminal-carbon removal. A retired drawing and a delayed native reply cannot alter the restored revision. Dependent interactions stay historical. [Draft history](EDITOR.md#undo-and-redo-a-draft-edit) · [Executed receiving](evidence/workspace_draft_history_20261205.json) · [Forgejo #62](https://git.uibcdf.org/MolI/molsyssketcher/issues/62) |
 | P6.4 | done | Chromium and both Qt hosts receive RDKit-validated SMILES and MOL downloads for the current draft. RDKit reopens both as methanol in the terminal-carbon control. Assigned tetrahedral and double-bond sources stay inspectable, the original declaration is exportable, and an edit that requires stereo semantics receives a typed refusal. [Chemical export profile](EDITOR.md#stereo-scope-and-chemical-exports) · [Executed receiving](evidence/workspace_draft_chemical_export_20261205.json) · [Forgejo #63](https://git.uibcdf.org/MolI/molsyssketcher/issues/63) |
-| P6.5 | todo | Explicit validated-snapshot handoff to an owner workflow, without silently updating poses or recalculating contacts |
-| P6.6 | todo | Editing journeys reviewed against both source-preservation and interaction-validity contracts |
+| P6.5 | done | The three development hosts explicitly export the current validated draft. MolSysMT rechecks the graph, source declaration and chemical exports and reopens its H5MSM 1.0 topology with exact labels and zero structures. The source interaction records retain their historical context. [Owner handoff](EDITOR.md#hand-a-validated-draft-to-molsysmt) · [Executed receiving](evidence/workspace_draft_handoff_20261205.json) · [Forgejo #64](https://git.uibcdf.org/MolI/molsyssketcher/issues/64) |
+| P6.6 | todo | Editing journeys reviewed against source preservation and interaction validity. The [review procedure](EDITOR.md#review-source-preservation-and-interaction-validity) uses the ethanol–water and tetrahedral controls. [Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65) |
 
 Advanced editor tools and particular downstream methods can have later
 increments. P6.5 does not implement docking, conformer generation or free energy.

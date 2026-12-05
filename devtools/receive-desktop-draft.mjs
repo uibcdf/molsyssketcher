@@ -54,6 +54,7 @@ expected = {
     "molecular-draft.mol": "Export draft MOL",
     "molecular-draft.smi": "Export draft SMILES",
     "molecular-source.smi": "Export original SMILES",
+    "validated-molecular-draft.json": "Export for MolSysMT",
 }
 
 def save_to_test_directory(dialog):
@@ -137,7 +138,7 @@ try {
       .split("\n")
       .sort()
       .join(",") ===
-      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi",
+      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi,validated-molecular-draft.json",
   );
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";

@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/64",
+  "sourceBase": "a753c3329661fd80e2a1c157241fa02d4c5953bd",
+  "sourceFilesSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "94e3969e8f90c59d2094f4c024687104b81ed445ff8877d8b839e295c5461c08",
+    "devtools/editor_experiment/receive_validated_draft.py": "c99d20ff496ead25b39f6f9bf14ef163a3ce0e39204bfbaf714c92a1063e210a",
+    "devtools/molsysmt_adapter/_private/arguments.py": "8d75a81d9750e1a44347081b7dae2c5249e065ef61cc2bb6b71dd2cb2ad52797",
+    "devtools/molsysmt_adapter/_private/smonitor/__init__.py": "d3e8929ec11292ad964d6690ec68256801c9a031cc52940651119e709a2d3760",
+    "devtools/molsysmt_adapter/_private/smonitor/catalog.py": "918c3b5fbd2f8d413346a6b0bc51a42debe15ac3fc0914b9a2e12d7fd3246614",
+    "devtools/molsysmt_adapter/receive_draft.py": "140377500518b3355796c5008565af9c363b0af0847e4f926d2ba4be90ad4564",
+    "devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py": "82f5abba813bdf34d33e6862f526a4fcc8208213ab9dd792e160ef88582a42cf",
+    "devtools/rdkit_adapter/draft.py": "d9d270c7025aa0656df2cdf00a8104c3a310f5ac9be740f8eae7b37f32b5964b",
+    "devtools/receive-desktop-draft.mjs": "85247ae62439fe058a0395a0b3ce10e8af2bfc172246e8f672b9a83bbd57c5a7",
+    "devtools/receive-workspace-draft.mjs": "bb97f704bd713e2ce6a95bf1d63cb5cef2499d6cb3afea327e213b2195d8af5b",
+    "examples/workspace-draft.mjs": "4ba7a4fb2bfe89c00488e44d5c6d183bb35fe71558246f7dce607c3a12072a5a"
+  },
+  "runtime": {
+    "host": "Ixtlilton",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "environment": "MolI_dev@3.14",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "qt": "6.11.2",
+    "molSysMTInstalledVersion": "0.24.0+8.g50406ff99",
+    "molSysMTEditableSource": "1fc0497e97b3995a206c7fab6a416b84784938eb"
+  },
+  "scope": {
+    "handoff": "Explicit export of the current native validation.",
+    "chemistry": "Neutral implicit-H C/N/O without declared or potential stereo.",
+    "sourceContext": "Original ethanol–water observation remains historical in the edited workspace.",
+    "nativeOutput": "Separate MolSysMT topology with zero structures."
+  },
+  "runs": {
+    "chromium": {
+      "hostReceiptSha256": "f239d507ab6122b45629208d0119be2ac59f92230b8cbd0babcba91e3ceeee82",
+      "host": {
+        "state": "passed",
+        "manifestSha256": "91bd34041ffe0148da520698c3cad5d80162c100c0c866b5bf75c9bb0a1315a9",
+        "checks": {
+          "source_rdkit_graph_is_available_in_the_workspace": true,
+          "changing_bond_order_draws_the_native_double_bond": true,
+          "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+          "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+          "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+          "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+          "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+          "discard_preserves_source_and_interaction_workspace": true,
+          "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+          "editing_retires_the_exact_native_context_without_altering_its_records": true,
+          "the_exported_figure_carries_the_historical_status": true,
+          "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+          "undo_of_workspace_opening_restores_its_draft_context": true,
+          "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+          "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+          "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+          "restored_draft_requires_a_fresh_native_validation": true,
+          "late_response_contains_a_real_native_preparation": true,
+          "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+          "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+          "a_retired_drawing_cannot_change_the_restored_selection": true,
+          "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+          "a_noop_edit_preserves_the_redo_branch": true,
+          "a_new_chemical_edit_discards_the_redo_branch": true,
+          "the_held_history_response_validates_the_edited_graph": true,
+          "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true,
+          "chemical_export_requires_a_current_native_validation": true,
+          "editing_withdraws_the_validated_snapshot": true,
+          "chemical_exports_contain_the_validated_methanol_draft": true,
+          "the_explicit_owner_file_binds_the_validated_graph_and_original_workspace": true,
+          "a_pending_native_revalidation_withdraws_the_previous_owner_snapshot": true,
+          "the_restored_drawing_has_no_current_chemical_exports": true,
+          "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+          "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+          "the_original_stereo_declaration_downloads_byte_for_byte": true,
+          "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true
+        },
+        "errors": [],
+        "browser": "158.0.8127.88",
+        "provider": "Draft validated by RDKit 2026.09.2."
+      },
+      "ownerReceiptSha256": "5e7d05520f9e0da78973d58ef19e2ad0e4b9e1d7bb2a5d530e971c4e4eb58738",
+      "owner": {
+        "schemaVersion": 1,
+        "kind": "molsysmt-validated-draft-receipt",
+        "inputSha256": "a10620e86045de6ffafec221fa8fc3dedcb55c1143ac4329fac1d21c9d69276f",
+        "revision": "cd8e5a26-ead4-44bd-a962-18beeed92365",
+        "source": {
+          "schemaVersion": 1,
+          "kind": "molecular-preparation-request",
+          "documentId": "ethanol-draft",
+          "original": {
+            "format": "smiles",
+            "data": "CCO\n",
+            "source": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            }
+          },
+          "context": {
+            "molecule": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            },
+            "chemicalState": "original",
+            "structure": "frame-0",
+            "preparation": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "native-layout",
+              "generation": "original"
+            }
+          }
+        },
+        "validationProvider": {
+          "name": "RDKit",
+          "version": "2026.09.2"
+        },
+        "isomericSmiles": "CO",
+        "receiver": {
+          "molsysmt": "0.24.0+8.g50406ff99",
+          "rdkit": "2026.09.2"
+        },
+        "atomIndices": {
+          "atom:1": 0,
+          "atom:2": 1
+        },
+        "bondIndices": {
+          "bond:1": 0
+        },
+        "nStructures": 0,
+        "topologyFile": {
+          "format": "h5msm/1.0",
+          "sha256": "3770c9bba68b6227e60bfac2439a95c945ea49e7727ed0d2f67bc61c3091a46b"
+        }
+      }
+    },
+    "sabuesoQt": {
+      "hostReceiptSha256": "5e9c12058392c6996edac5060882009a166826525462403364b340caed0d763f",
+      "host": {
+        "schemaVersion": 1,
+        "scope": {
+          "kind": "molecular-draft",
+          "nativeProvider": "RDKit"
+        },
+        "displayProfile": "qt-offscreen",
+        "hostHead": "a6b7b626904de56aba257af24b29414d2b259d16",
+        "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+        "preservedConsumerWork": [
+          " M sabueso/core/errors.py",
+          " M sabueso/tools/db/_archive.py",
+          " M sabueso/tools/db/_http.py",
+          " M tests/core/test_http_offline.py"
+        ],
+        "manifestSha256": "91bd34041ffe0148da520698c3cad5d80162c100c0c866b5bf75c9bb0a1315a9",
+        "checks": {
+          "unauthenticated_origin_refuses": true,
+          "foreign_origin_refuses": true,
+          "write_methods_refuse": true,
+          "owned_frame_verified": true,
+          "source_rdkit_graph_is_available_in_the_workspace": true,
+          "changing_bond_order_draws_the_native_double_bond": true,
+          "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+          "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+          "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+          "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+          "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+          "discard_preserves_source_and_interaction_workspace": true,
+          "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+          "editing_retires_the_exact_native_context_without_altering_its_records": true,
+          "the_exported_figure_carries_the_historical_status": true,
+          "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+          "undo_of_workspace_opening_restores_its_draft_context": true,
+          "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+          "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+          "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+          "restored_draft_requires_a_fresh_native_validation": true,
+          "late_response_contains_a_real_native_preparation": true,
+          "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+          "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+          "a_retired_drawing_cannot_change_the_restored_selection": true,
+          "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+          "a_noop_edit_preserves_the_redo_branch": true,
+          "a_new_chemical_edit_discards_the_redo_branch": true,
+          "the_held_history_response_validates_the_edited_graph": true,
+          "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true,
+          "chemical_export_requires_a_current_native_validation": true,
+          "editing_withdraws_the_validated_snapshot": true,
+          "chemical_exports_contain_the_validated_methanol_draft": true,
+          "the_explicit_owner_file_binds_the_validated_graph_and_original_workspace": true,
+          "a_pending_native_revalidation_withdraws_the_previous_owner_snapshot": true,
+          "the_restored_drawing_has_no_current_chemical_exports": true,
+          "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+          "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+          "the_original_stereo_declaration_downloads_byte_for_byte": true,
+          "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true,
+          "example_assets_and_host_module_unchanged": true,
+          "no_page_script_errors": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Sabueso/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "provider": "Draft validated by RDKit 2026.09.2.",
+        "state": "passed",
+        "ownedProcessesTerminated": true
+      },
+      "ownerReceiptSha256": "07ddd46c6bd7a31b82625634ec358eacdf075e01b89413d0560da87a1dc5f109",
+      "owner": {
+        "schemaVersion": 1,
+        "kind": "molsysmt-validated-draft-receipt",
+        "inputSha256": "8bcbac50242e7bb6fc9ce80f4ea345e63d5a223a45455f10ff6e75a1ff53d247",
+        "revision": "8235c603-8392-411b-a295-a1b099986cd3",
+        "source": {
+          "schemaVersion": 1,
+          "kind": "molecular-preparation-request",
+          "documentId": "ethanol-draft",
+          "original": {
+            "format": "smiles",
+            "data": "CCO\n",
+            "source": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            }
+          },
+          "context": {
+            "molecule": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            },
+            "chemicalState": "original",
+            "structure": "frame-0",
+            "preparation": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "native-layout",
+              "generation": "original"
+            }
+          }
+        },
+        "validationProvider": {
+          "name": "RDKit",
+          "version": "2026.09.2"
+        },
+        "isomericSmiles": "CO",
+        "receiver": {
+          "molsysmt": "0.24.0+8.g50406ff99",
+          "rdkit": "2026.09.2"
+        },
+        "atomIndices": {
+          "atom:1": 0,
+          "atom:2": 1
+        },
+        "bondIndices": {
+          "bond:1": 0
+        },
+        "nStructures": 0,
+        "topologyFile": {
+          "format": "h5msm/1.0",
+          "sha256": "53de7c55ae6ce8019f792a6ce6937150ab3fb3f1f261e4018863707b8eada078"
+        }
+      }
+    },
+    "standaloneQt": {
+      "hostReceiptSha256": "827138007a8ac43c26a30e79a74c32a4a2505b9144d3f1dabc581bc7cfd43e0b",
+      "host": {
+        "state": "passed",
+        "displayProfile": "qt-offscreen",
+        "manifestSha256": "91bd34041ffe0148da520698c3cad5d80162c100c0c866b5bf75c9bb0a1315a9",
+        "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+        "checks": {
+          "source_rdkit_graph_is_available_in_the_workspace": true,
+          "changing_bond_order_draws_the_native_double_bond": true,
+          "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+          "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+          "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+          "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+          "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+          "discard_preserves_source_and_interaction_workspace": true,
+          "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+          "editing_retires_the_exact_native_context_without_altering_its_records": true,
+          "the_exported_figure_carries_the_historical_status": true,
+          "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+          "undo_of_workspace_opening_restores_its_draft_context": true,
+          "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+          "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+          "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+          "restored_draft_requires_a_fresh_native_validation": true,
+          "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+          "a_retired_drawing_cannot_change_the_restored_selection": true,
+          "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+          "a_noop_edit_preserves_the_redo_branch": true,
+          "a_new_chemical_edit_discards_the_redo_branch": true,
+          "chemical_export_requires_a_current_native_validation": true,
+          "editing_withdraws_the_validated_snapshot": true,
+          "chemical_exports_contain_the_validated_methanol_draft": true,
+          "the_explicit_owner_file_binds_the_validated_graph_and_original_workspace": true,
+          "the_restored_drawing_has_no_current_chemical_exports": true,
+          "a_new_potential_stereo_center_keeps_the_draft_available_without_exports": true,
+          "declared_tetrahedral_stereochemistry_is_retained_in_read_only_mode": true,
+          "the_original_stereo_declaration_downloads_byte_for_byte": true,
+          "declared_double-bond_stereochemistry_is_retained_in_read_only_mode": true,
+          "native_save_dialogs_are_accepted": true
+        },
+        "errors": [],
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "MolSysSketcher/",
+          "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "jsVersion": "14.0.365.10"
+        },
+        "provider": "Draft validated by RDKit 2026.09.2."
+      },
+      "ownerReceiptSha256": "482db355dbee30b7c7d04ec9a8f995982bec5eeaa95ccbe2da4a8c155dedcdec",
+      "owner": {
+        "schemaVersion": 1,
+        "kind": "molsysmt-validated-draft-receipt",
+        "inputSha256": "2335cf0aab3926d466bae007707ad365ed4240669fa983bc98c78b1723e78e97",
+        "revision": "edc62bb8-a6ed-43c9-a41a-176cdc510116",
+        "source": {
+          "schemaVersion": 1,
+          "kind": "molecular-preparation-request",
+          "documentId": "ethanol-draft",
+          "original": {
+            "format": "smiles",
+            "data": "CCO\n",
+            "source": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            }
+          },
+          "context": {
+            "molecule": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "ethanol-draft",
+              "generation": "original"
+            },
+            "chemicalState": "original",
+            "structure": "frame-0",
+            "preparation": {
+              "owner": "molsyssketcher-edit-experiment",
+              "id": "native-layout",
+              "generation": "original"
+            }
+          }
+        },
+        "validationProvider": {
+          "name": "RDKit",
+          "version": "2026.09.2"
+        },
+        "isomericSmiles": "CO",
+        "receiver": {
+          "molsysmt": "0.24.0+8.g50406ff99",
+          "rdkit": "2026.09.2"
+        },
+        "atomIndices": {
+          "atom:1": 0,
+          "atom:2": 1
+        },
+        "bondIndices": {
+          "bond:1": 0
+        },
+        "nStructures": 0,
+        "topologyFile": {
+          "format": "h5msm/1.0",
+          "sha256": "904ad18067899aac863308349b938772128e59c6234344022853dffae8d86db0"
+        }
+      }
+    }
+  },
+  "matchingGraphSourceAndExportsAcrossThreeDistinctRevisions": true,
+  "privateEditorWheelSha256": "2577e7485f387590abe656e0aa77182d6246fddce76a7b76a649e69ad73cbff4",
+  "stagedSamplesSha256": "b4f6e7b0eeceed4dc3c87240c398be506273dec68991ba694505ba1b0a5465b8",
+  "regressionChecks": {
+    "npmRunCheck": {
+      "libraryPassed": 156,
+      "experimentPassed": 14
+    },
+    "npmRunPackCheck": "Clean consumer passed: uibcdf-molsyssketcher-0.0.0.tgz; 91 files; integrity sha512-mH+g6NrRqLRkSS/AFBYC7Q2B7zWPPvHZ9I6dau6ecF5M281Ao5tmqAkWaWY/9noFoJTCJxGsdzOmNkeZPfzHhA==",
+    "pytestReceptor": {
+      "passed": 64
+    }
+  },
+  "configuredUnitLimits": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2304,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "maxRuntimeSeconds": 300
+  }
+}

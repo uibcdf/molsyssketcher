@@ -16,6 +16,8 @@ CATALOG = {
         "missing": "dependency",
         "unsupported": "capability",
         "correspondence": "identity",
+        "draft": "argument",
+        "draft-topology": "identity",
         "quantity": "unit",
         "execution": "provider",
     }.items()
@@ -36,6 +38,14 @@ CODES = {
     "MSS-MSM-CORRESPONDENCE": {
         "message": "The declared native correspondence does not match the page.",
         "hint": "Supply exact parent/analysis generations and explicit atom/frame links.",
+    },
+    "MSS-MSM-DRAFT": {
+        "message": "Invalid validated draft: {reason}.",
+        "hint": "Export the current draft after an accepted RDKit validation.",
+    },
+    "MSS-MSM-DRAFT-TOPOLOGY": {
+        "message": "The MolSysMT topology differs from the validated draft.",
+        "hint": "Check the native atom and bond labels, topology and zero-structure scope.",
     },
     "MSS-MSM-QUANTITY": {
         "message": "Native physical columns failed the declared unit/record handshake.",

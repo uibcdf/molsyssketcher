@@ -1,10 +1,15 @@
+import json
 from copy import deepcopy
+from hashlib import sha256
 
 from argdigest import register_pipeline
 
-from .smonitor import ArgumentError
+from devtools.rdkit_adapter._private.arguments import MAX_BLOCK_LENGTH, MAX_SMILES_LENGTH
+
+from .smonitor import ArgumentError, DraftSnapshotError
 
 NATIVE_ATOM_LIMIT = 8192
+VALIDATED_DRAFT_FILE_LIMIT = 256 * 1024
 
 
 def identifier(value):
@@ -34,6 +39,53 @@ def context(value):
     )
 
 
+def _unique_json_members(pairs):
+    members = dict(pairs)
+    if len(members) != len(pairs):
+        raise ValueError("repeated JSON member")
+    return members
+
+
+@register_pipeline(kind="molsyssketcher_molsysmt", name="validated_draft_file")
+def validate_draft_file(value, ctx):
+    if type(value) is not bytes or not 0 < len(value) <= VALIDATED_DRAFT_FILE_LIMIT:
+        raise DraftSnapshotError(reason="expected a bounded UTF-8 file")
+    try:
+        snapshot = json.loads(value.decode("utf-8"), object_pairs_hook=_unique_json_members)
+    except (ValueError, RecursionError) as error:
+        raise DraftSnapshotError(reason="malformed draft JSON") from error
+    if (
+        type(snapshot) is not dict
+        or set(snapshot)
+        != {"schemaVersion", "kind", "revision", "source", "graph", "provider", "exports"}
+        or type(snapshot["schemaVersion"]) is not int
+        or snapshot["schemaVersion"] != 1
+        or snapshot["kind"] != "validated-molecular-draft"
+        or type(snapshot["graph"]) is not dict
+    ):
+        raise DraftSnapshotError(reason="expected a version 1 validated molecular draft")
+    provider = snapshot["provider"]
+    if (
+        type(provider) is not dict
+        or set(provider) != {"name", "version"}
+        or provider["name"] != "RDKit"
+        or not identifier(provider["version"])
+    ):
+        raise DraftSnapshotError(reason="expected a named RDKit validation")
+    exports = snapshot["exports"]
+    if type(exports) is not dict or set(exports) != {"smiles", "mol"}:
+        raise DraftSnapshotError(reason="expected both native chemical exports")
+    for field, limit in (("smiles", MAX_SMILES_LENGTH), ("mol", MAX_BLOCK_LENGTH)):
+        text = exports[field]
+        if not isinstance(text, str) or not text.strip() or len(text) > limit or "\0" in text:
+            raise DraftSnapshotError(reason="invalid native chemical export text")
+        try:
+            text.encode("utf-8")
+        except UnicodeEncodeError as error:
+            raise DraftSnapshotError(reason="invalid native chemical export text") from error
+    return snapshot, sha256(value).hexdigest()
+
+
 @register_pipeline(kind="molsyssketcher_molsysmt", name="request")
 def validate_request(value, ctx):
     def invalid():
@@ -55,7 +107,9 @@ def validate_request(value, ctx):
         if type(query) is not dict or set(query) != {"mode", "atomIndices"}:
             invalid()
         if query["mode"] not in (
-            "involving_selection", "within_selection", "across_selection_boundary"
+            "involving_selection",
+            "within_selection",
+            "across_selection_boundary",
         ):
             invalid()
         atoms = query["atomIndices"]

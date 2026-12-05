@@ -453,6 +453,7 @@ export async function receiveWorkspaceDraft(
               .querySelector("#draft-status")
               .textContent.startsWith("Draft restored.") &&
             document.querySelector("#draft-order").value === "3" &&
+            document.querySelector("#draft-export-owner").disabled &&
             document.querySelector("[data-draft-preview]").hidden,
         )),
     );
@@ -540,7 +541,8 @@ export async function receiveWorkspaceDraft(
             document.querySelector("#draft-bond").value === "bond:0" &&
             document
               .querySelector("#draft-status")
-              .textContent.startsWith("Edit undone."),
+              .textContent.startsWith("Edit undone.") &&
+            document.querySelector("#draft-export-owner").disabled,
         )),
     );
   }
@@ -552,7 +554,8 @@ export async function receiveWorkspaceDraft(
     page.evaluate(
       () =>
         document.querySelector("#draft-export-smiles").disabled &&
-        document.querySelector("#draft-export-mol").disabled,
+        document.querySelector("#draft-export-mol").disabled &&
+        document.querySelector("#draft-export-owner").disabled,
     );
   check(
     "chemical_export_requires_a_current_native_validation",
@@ -561,6 +564,7 @@ export async function receiveWorkspaceDraft(
   await validate();
   await choose("#draft-atom", "atom:0");
   await click("#draft-remove-atom");
+  check("editing_withdraws_the_validated_snapshot", await exportsDisabled());
   await validate();
   const draftSmiles = readFileSync(
     await download("#draft-export-smiles", "molecular-draft.smi"),
@@ -576,6 +580,54 @@ export async function receiveWorkspaceDraft(
       draftMol.includes("M  END") &&
       (await workspaceText()) === sourceWorkspace,
   );
+  const ownerDraft = JSON.parse(
+    readFileSync(
+      await download("#draft-export-owner", "validated-molecular-draft.json"),
+      "utf8",
+    ),
+  );
+  const source = JSON.parse(sourceWorkspace).molecular.document;
+  check(
+    "the_explicit_owner_file_binds_the_validated_graph_and_original_workspace",
+    ownerDraft.kind === "validated-molecular-draft" &&
+      ownerDraft.schemaVersion === 1 &&
+      typeof ownerDraft.revision === "string" &&
+      ownerDraft.revision.length === 36 &&
+      ownerDraft.provider.name === "RDKit" &&
+      JSON.stringify(ownerDraft.source) ===
+        JSON.stringify({
+          schemaVersion: 1,
+          kind: "molecular-preparation-request",
+          documentId: source.id,
+          original: source.original,
+          context: source.context,
+        }) &&
+      ownerDraft.graph.atoms.map((atom) => atom.id).join(",") ===
+        "atom:1,atom:2" &&
+      JSON.stringify(ownerDraft.graph.bonds) ===
+        JSON.stringify([
+          { id: "bond:1", atoms: ["atom:1", "atom:2"], order: 1 },
+        ]) &&
+      ownerDraft.exports.smiles + "\n" === draftSmiles &&
+      ownerDraft.exports.mol === draftMol &&
+      (await isHistorical()) &&
+      (await workspaceText()) === sourceWorkspace,
+  );
+  if (httpProvider) {
+    await holdNextDraftReply();
+    await click("#draft-validate");
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    check(
+      "a_pending_native_revalidation_withdraws_the_previous_owner_snapshot",
+      (await exportsDisabled()) &&
+        (await page.evaluate(
+          () =>
+            !!window.heldDraftReply.exports && !!window.heldDraftReply.document,
+        )),
+    );
+    await releaseDraftReply();
+    await status("Draft validated by RDKit");
+  }
 
   await historyDrawing("#draft-undo", undoMessage);
   check(

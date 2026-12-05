@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from devtools.molsysmt_adapter.receive_draft import _convert_draft_topology
+
 from .corpus import graph, request
 
 FILE_LIMIT = 256 * 1024
@@ -98,33 +100,7 @@ def receive(payload):
 
     import molsysmt as msm
 
-    system = msm.convert(molecule, to_form="molsysmt.MolSys")
-    atom_ids = [atom["id"] for atom in draft["atoms"]]
-    bond_ids = [bond["id"] for bond in draft["bonds"]]
-    indices = {atom_id: index for index, atom_id in enumerate(atom_ids)}
-    native_ids, elements = msm.get(system, element="atom", atom_id=True, atom_type=True)
-    native_bonds, endpoints, orders = msm.get(
-        system, element="bond", bond_id=True, bonded_atom_pairs=True, bond_order=True
-    )
-    structures = int(msm.get(system, n_structures=True))
-    if (
-        native_ids != [str(index) for index in range(len(atom_ids))]
-        or elements != [atom["element"] for atom in draft["atoms"]]
-        or native_bonds != [str(index) for index in range(len(bond_ids))]
-        or [sorted(pair) for pair in endpoints]
-        != [sorted(indices[atom] for atom in bond["atoms"]) for bond in draft["bonds"]]
-        or list(orders) != [bond["order"] for bond in draft["bonds"]]
-        or structures != 0
-    ):
-        raise ValueError("MolSysMT returned a different topology or unexpected structures.")
-    msm.set(system, element="atom", atom_id=atom_ids)
-    msm.set(system, element="bond", bond_id=bond_ids)
-    if (
-        msm.get(system, element="atom", atom_id=True) != atom_ids
-        or msm.get(system, element="bond", bond_id=True) != bond_ids
-    ):
-        raise ValueError("MolSysMT did not retain the exact draft labels.")
-
+    system, atom_indices, bond_indices = _convert_draft_topology(molecule, draft, msm)
     return system, {
         "schemaVersion": 1,
         "kind": "molsysmt-validated-ethanol-draft-receipt",
@@ -134,9 +110,9 @@ def receive(payload):
         "validationProvider": provider,
         "isomericSmiles": smiles,
         "receiver": {"molsysmt": msm.__version__, "rdkit": rdBase.rdkitVersion},
-        "atomIndices": indices,
-        "bondIndices": {bond_id: index for index, bond_id in enumerate(bond_ids)},
-        "nStructures": structures,
+        "atomIndices": atom_indices,
+        "bondIndices": bond_indices,
+        "nStructures": 0,
     }
 
 

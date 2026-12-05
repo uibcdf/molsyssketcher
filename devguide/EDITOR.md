@@ -276,8 +276,8 @@ python -m devtools.editor_experiment.receive_validated_draft "$MOLSYSSKETCHER_BR
 python -m pytest --receptor=llm devtools/molsysmt_adapter/tests/test_validated_draft.py
 ```
 
-This topology control advances the internal P6.5 experiment. The production
-workflow and its reviewed editing journeys remain open.
+This topology control preceded the
+[production handoff](#hand-a-validated-draft-to-molsysmt).
 [Forgejo #11](https://git.uibcdf.org/MolI/molsyssketcher/issues/11)
 
 ## Draft graph editing core
@@ -411,6 +411,42 @@ Linux editor saves them through native file dialogs.
 [Executed receiving](evidence/workspace_draft_chemical_export_20261205.json) ·
 [Forgejo #63](https://git.uibcdf.org/MolI/molsyssketcher/issues/63)
 
+### Hand a validated draft to MolSysMT
+
+**Export for MolSysMT** saves `validated-molecular-draft.json` from the
+current RDKit validation. The version 1 file holds the revision, retained
+source declaration and context, the edited graph and its semantic IDs, the
+validation provider, and the native SMILES and MOL. The button becomes
+available again after a successful validation following an edit, Undo, Redo
+or Open draft. The owner file represents that submitted revision.
+
+From the development checkout, use the Linux Python environment with RDKit
+and MolSysMT's H5MSM 1.0 writer. The second argument selects a new local
+topology file. With only the draft argument the command prints the receipt
+after native conversion.
+
+```bash
+python -m devtools.molsysmt_adapter.receive_draft \
+  "$draft_directory/validated-molecular-draft.json" "$draft_directory/topology.h5msm"
+```
+
+The receiver revalidates the draft against its retained source. It compares
+the SMILES and the ordered atom and bond graph read from the MOL. It removes
+drawing coordinates before converting and checks the native topology and
+labels. H5MSM publication follows a successful native readback and uses a
+new path. The receipt binds the input digest, source and validation revision
+to the received runtime, atom and bond indices, and output digest.
+For in-memory work, `receive_validated_draft(file_bytes)` returns the
+MolSysMT system and receipt.
+
+The terminal-carbon control produces methanol with `atom:1`, `atom:2` and
+`bond:1` and zero structures in all three hosts. The ethanol–water
+observation remains attributed to its historical source workspace. Pose
+preparation and interaction calculation are separate owner workflows.
+
+[Executed receiving](evidence/workspace_draft_handoff_20261205.json) ·
+[Forgejo #64](https://git.uibcdf.org/MolI/molsyssketcher/issues/64)
+
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
 placement and coordinate manipulation. Extend rings/templates and advanced
 features after the initial supported scope is validated.
@@ -462,6 +498,30 @@ Qualify the supported chemical scope, draft preservation, undo/redo,
 revision-safe validation, source immutability and import/export round trips.
 Have a maintainer/researcher review actual editing journeys before calling the
 editor ready. Exploration can ship under its own scope beforehand.
+
+### Review source preservation and interaction validity
+
+Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
+
+1. Open the example. Check the ethanol source in Molecular View and the
+   ethanol–water hydrogen bond in Interaction View. In the inspector select
+   the observation and read its donor–acceptor distance of 0.3 nm.
+2. Choose **Edit molecule**, select `atom:0` under **Atom**, and choose
+   **Remove atom** and **Validate with RDKit**. Check the two-atom draft and
+   the retained ethanol source. The right panel displays
+   **Historical interactions · original molecular context** with the same
+   observation and distance.
+3. Choose **Save draft** and open that file with **Open draft**. Check the
+   two remaining atom IDs, retained source, and historical observation.
+   **Export for MolSysMT** becomes available after another validation.
+   **Discard draft** returns to the original source workspace.
+4. Open **Tetrahedral stereo · source review**. Check the notice about
+   stereo-sensitive editing and use **Export original SMILES** to save the
+   inspectable source declaration.
+
+Record the reviewed source revision, host, observations, and the maintainer's
+acceptance or issues to address in
+[Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65).
 
 ## Consequences for the interaction pillar
 

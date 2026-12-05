@@ -26,6 +26,14 @@ class CorrespondenceError(AdapterError, ValueError):
     catalog_key = "correspondence"
 
 
+class DraftSnapshotError(AdapterError, ValueError):
+    catalog_key = "draft"
+
+
+class DraftTopologyError(AdapterError, ValueError):
+    catalog_key = "draft-topology"
+
+
 class QuantityError(AdapterError, ValueError):
     catalog_key = "quantity"
 

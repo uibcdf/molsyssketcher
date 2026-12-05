@@ -77,6 +77,9 @@ After RDKit validates the current draft, use **Export draft SMILES** or
 restoration calls for another validation.
 [Stereo scope and chemical exports](../devguide/EDITOR.md#stereo-scope-and-chemical-exports)
 
+**Export for MolSysMT** saves the validated draft for the separate owner
+workflow. [MolSysMT handoff](../devguide/EDITOR.md#hand-a-validated-draft-to-molsysmt)
+
 ## Check an installed build
 
 Launch from outside the checkout. Open `cases/1brs-ionic.workspace.json` from
