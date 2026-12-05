@@ -510,7 +510,7 @@ export class EditExperiment {
     destination: ReceiptTicket["destination"],
   ): "current" | "stale" | "disposed" {
     if (this.#disposed) return "disposed";
-    if (ticket.destination !== destination || !this.#tickets.has(ticket))
+    if (!this.#tickets.has(ticket) || ticket.destination !== destination)
       return "stale";
     const graph = this.#tickets.get(ticket);
     this.#tickets.delete(ticket);
@@ -528,24 +528,35 @@ export class EditExperiment {
   ): "accepted" | "stale" | "disposed" | "rejected" {
     const status = this.#receive(ticket, "validation");
     if (status !== "current") return status;
-    if (
-      !["valid", "invalid", "unsupported", "failed"].includes(report.status) ||
-      key(report.graph) !== key(this.#content.graph)
-    ) {
-      this.#validation = owned({
-        status: "failed",
-        graph: this.#content.graph,
-        provider: {
-          name: "receipt-guard",
-          version: "1",
-          operation: "correspondence",
-        },
-        reason: "Mismatched native validation response",
-      });
-      return "rejected";
+    try {
+      const received = owned(report);
+      const { status, graph, provider, reason, isomericSmiles } = received;
+      if (
+        ["valid", "invalid", "unsupported", "failed"].includes(status) &&
+        key(graph) === key(this.#content.graph) &&
+        [provider.name, provider.version, provider.operation].every(
+          (part) => typeof part === "string" && part.trim().length > 0,
+        ) &&
+        (reason === undefined || typeof reason === "string") &&
+        (isomericSmiles === undefined || typeof isomericSmiles === "string")
+      ) {
+        this.#validation = received;
+        return "accepted";
+      }
+    } catch {
+      // Malformed provider data uses the same explicit failure as a mismatch.
     }
-    this.#validation = owned(report);
-    return "accepted";
+    this.#validation = owned({
+      status: "failed",
+      graph: this.#content.graph,
+      provider: {
+        name: "receipt-guard",
+        version: "1",
+        operation: "correspondence",
+      },
+      reason: "Mismatched native validation response",
+    });
+    return "rejected";
   }
 
   receiveLayout(
@@ -554,8 +565,8 @@ export class EditExperiment {
   ): "accepted" | "stale" | "disposed" | "rejected" {
     const status = this.#receive(ticket, "layout");
     if (status !== "current") return status;
-    if (key(report.graph) !== key(this.#content.graph)) return "rejected";
     try {
+      if (key(report.graph) !== key(this.#content.graph)) return "rejected";
       const document = prepareSuppliedMolecule(report.document);
       checkLayout(report.graph, document);
       this.#content = owned({

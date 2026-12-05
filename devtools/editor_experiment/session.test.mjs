@@ -503,6 +503,40 @@ test("invalid drafts and unsupported/execution-failed validation stay distinct w
   assert.equal(session.state.layout.document.original.data, "CCO\n");
 });
 
+test("malformed owner receipts retire their tickets and leave the accepted draft usable", () => {
+  const session = create();
+  session.apply(change);
+  session.receiveLayout(session.request("layout"), layout("double"));
+  session.select({ kind: "bond", id: change.bondId });
+  const previous = session.state;
+  const valid = fixture.cases.double.validation;
+  for (const report of [null, { ...valid, provider: { name: "RDKit" } }]) {
+    const ticket = session.request("validation");
+    assert.equal(session.receiveValidation(ticket, report), "rejected");
+    assert.equal(session.state.validation.status, "failed");
+    assert.equal(session.state.outstanding, 0);
+    assert.equal(session.receiveValidation(ticket, valid), "stale");
+  }
+  assert.equal(
+    session.receiveLayout(session.request("layout"), null),
+    "rejected",
+  );
+  assert.equal(session.state.outstanding, 0);
+  assert.equal(session.state.generation, previous.generation);
+  assert.equal(session.state.graph, previous.graph);
+  assert.equal(session.state.selection, previous.selection);
+  assert.equal(session.state.layout, previous.layout);
+  const retired = session.request("validation");
+  const latest = session.request("validation");
+  assert.equal(session.receiveValidation(retired, null), "stale");
+  assert.equal(session.state.validation.status, "pending");
+  assert.equal(session.receiveValidation(latest, valid), "accepted");
+  assert.equal(
+    session.exportValidatedDraft().validation.isomericSmiles,
+    "C=CO",
+  );
+});
+
 test("bounded history, honest outstanding receipts, branching and disposal retain no live late result", () => {
   const session = create(),
     a = session.request("validation"),

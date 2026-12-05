@@ -137,6 +137,14 @@ not accompany the draft. The reopened draft requires a fresh native receipt.
 Old tickets cannot publish, and continue to count as outstanding until
 delivered. Corrupt, incompatible and read-only intake keep the accepted state.
 
+An empty validation receipt and an incomplete provider identity both settle
+the current request as failed. A malformed layout result retires its request
+and retains the accepted drawing. The draft, selection and revision stay
+available, and a later valid native response can produce an export. The
+internal editor test reproduces the former exception and checks recovery,
+including a malformed receipt that arrives after a newer request.
+[Owner receipt control](../devtools/editor_experiment/session.test.mjs)
+
 Chromium and Sabueso Qt drove the page's Save control and file input.
 Both hosts produced identical saved bytes, preserved an accepted drawing
 and selection on mismatched-source Open, and replayed the native invalidity
