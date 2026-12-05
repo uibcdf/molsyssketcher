@@ -110,6 +110,53 @@ export async function receiveWorkspaceDraft(
     page.evaluate(() =>
       JSON.stringify(window.workspaceExample.workspace.exportSnapshot()),
     );
+  async function holdNextDraftReply() {
+    await page.evaluate(() => {
+      delete window.releaseDraftReply;
+      delete window.heldDraftReply;
+      const original = window.fetch.bind(window);
+      window.fetch = async (url, options) => {
+        const reply = await original(url, options);
+        if (url !== "./prepare-draft" || !JSON.parse(options.body).graph)
+          return reply;
+        window.fetch = original;
+        const payload = await reply.text();
+        window.heldDraftReply = JSON.parse(payload);
+        return new Promise((done) => {
+          window.releaseDraftReply = () =>
+            done(new Response(payload, { status: reply.status }));
+        });
+      };
+    });
+  }
+  const releaseDraftReply = () =>
+    page.evaluate(async () => {
+      window.releaseDraftReply();
+      await new Promise((done) => setTimeout(done, 20));
+    });
+  const draftDrawing = (includeAtomTarget = true) =>
+    page.evaluate((includeAtomTarget) => {
+      const svg = document.querySelector(
+        "[data-draft-preview]:not([hidden]) svg",
+      );
+      if (!svg) return null;
+      return {
+        atoms: Array.from(svg.querySelectorAll("[data-atom-id]"), (atom) => ({
+          id: atom.dataset.atomId,
+          geometry: atom.outerHTML,
+        })),
+        bonds: svg.querySelector('[data-layer="chemical-bonds"]').innerHTML,
+        selection: svg.querySelector('[data-layer="selection"]').innerHTML,
+        ...(includeAtomTarget && {
+          targetedAtom: document.querySelector("#draft-atom").value,
+        }),
+      };
+    }, includeAtomTarget);
+  async function historyDrawing(action, message) {
+    await click(action);
+    await status(message);
+    return draftDrawing();
+  }
 
   await page.waitForFunction(() => !!window.workspaceExample);
   await choose("#sample", "ethanol");
@@ -377,22 +424,11 @@ export async function receiveWorkspaceDraft(
     await isHistorical(),
   );
 
-  if (!(await page.evaluate(() => !!window.molsyssketcherDraftChannel))) {
-    await page.evaluate(() => {
-      const original = window.fetch.bind(window);
-      window.fetch = async (url, options) => {
-        const reply = await original(url, options);
-        if (url !== "./prepare-draft" || !JSON.parse(options.body).graph)
-          return reply;
-        window.fetch = original;
-        const payload = await reply.text();
-        window.heldDraftReply = JSON.parse(payload);
-        return new Promise((done) => {
-          window.releaseDraftReply = () =>
-            done(new Response(payload, { status: reply.status }));
-        });
-      };
-    });
+  const httpProvider = !(await page.evaluate(
+    () => !!window.molsyssketcherDraftChannel,
+  ));
+  if (httpProvider) {
+    await holdNextDraftReply();
     await choose("#draft-bond", "bond:1");
     await choose("#draft-order", "1");
     await click("#draft-change-bond");
@@ -407,10 +443,7 @@ export async function receiveWorkspaceDraft(
       ),
     );
     await openDraft(path);
-    await page.evaluate(async () => {
-      window.releaseDraftReply();
-      await new Promise((done) => setTimeout(done, 20));
-    });
+    await releaseDraftReply();
     check(
       "a_late_provider_reply_cannot_validate_the_reopened_draft",
       (await isHistorical()) &&
@@ -421,6 +454,93 @@ export async function receiveWorkspaceDraft(
               .textContent.startsWith("Draft restored.") &&
             document.querySelector("#draft-order").value === "3" &&
             document.querySelector("[data-draft-preview]").hidden,
+        )),
+    );
+  }
+
+  await click("#draft-discard");
+  await click("#draft-start");
+  await status("Draft opened from the original source.");
+  await choose("#draft-atom", "atom:0");
+  await validate();
+  const beforeRemoval = await draftDrawing();
+  assert(beforeRemoval?.selection && beforeRemoval.targetedAtom === "atom:0");
+  await click("#draft-remove-atom");
+  await choose("#draft-atom", "atom:2");
+  await validate();
+  const afterRemoval = await draftDrawing();
+  assert(afterRemoval?.selection && afterRemoval.targetedAtom === "atom:2");
+  await page.evaluate(() => {
+    window.retiredDraftSvg = document.querySelector("[data-draft-preview] svg");
+  });
+
+  const undoMessage = "Edit undone. Previous drawing restored.";
+  const redoMessage = "Edit redone. Previous drawing restored.";
+  const undone = await historyDrawing("#draft-undo", undoMessage);
+  check(
+    "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection",
+    JSON.stringify(undone) === JSON.stringify(beforeRemoval) &&
+      (await isHistorical()),
+  );
+  await page.evaluate(() => {
+    for (const key of ["ArrowRight", "Enter"])
+      window.retiredDraftSvg.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true }),
+      );
+  });
+  check(
+    "a_retired_drawing_cannot_change_the_restored_selection",
+    (await page.evaluate(() => !window.retiredDraftSvg.isConnected)) &&
+      JSON.stringify(await draftDrawing()) === JSON.stringify(beforeRemoval),
+  );
+  const redone = await historyDrawing("#draft-redo", redoMessage);
+  check(
+    "redo_restores_the_matching_reduced_drawing_and_oxygen_selection",
+    JSON.stringify(redone) === JSON.stringify(afterRemoval) &&
+      (await isHistorical()),
+  );
+
+  await historyDrawing("#draft-undo", undoMessage);
+  await choose("#draft-bond", "bond:0");
+  await click("#draft-change-bond");
+  check(
+    "a_noop_edit_preserves_the_redo_branch",
+    await page.evaluate(() => !document.querySelector("#draft-redo").disabled),
+  );
+  const beforeBranch = await draftDrawing(false);
+  await choose("#draft-order", "2");
+  await click("#draft-change-bond");
+  check(
+    "a_new_chemical_edit_discards_the_redo_branch",
+    await page.evaluate(() => document.querySelector("#draft-redo").disabled),
+  );
+
+  if (httpProvider) {
+    await holdNextDraftReply();
+    await click("#draft-validate");
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    check(
+      "the_held_history_response_validates_the_edited_graph",
+      await page.evaluate(() =>
+        window.heldDraftReply.graph.bonds.some(
+          (bond) => bond.id === "bond:0" && bond.order === 2,
+        ),
+      ),
+    );
+    await historyDrawing("#draft-undo", undoMessage);
+    await releaseDraftReply();
+    check(
+      "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing",
+      (await isHistorical()) &&
+        (await style("bond:0")) === "single" &&
+        JSON.stringify(await draftDrawing(false)) ===
+          JSON.stringify(beforeBranch) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-bond").value === "bond:0" &&
+            document
+              .querySelector("#draft-status")
+              .textContent.startsWith("Edit undone."),
         )),
     );
   }

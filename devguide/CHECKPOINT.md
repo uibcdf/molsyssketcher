@@ -7,7 +7,7 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 65 done, 0 partial and 4 todo**. This is **94.2% complete**.
+**69 microsteps: 66 done, 0 partial and 3 todo**. This is **95.7% complete**.
 Both primary views retain independent acceptance. P6.1 receives basic
 atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
 Sabueso Qt and the installed local Qt editor. The native journey covers
@@ -20,10 +20,17 @@ P6.2 saves and reopens the exact source workspace, draft graph and selection
 in Chromium, Sabueso Qt and the installed local Qt editor. All three hosts
 save identical draft bytes. Dependent ethanol–water interactions become
 historical and retain their owner records in the workspace and SVG. An older
-native reply cannot validate the reopened revision. Continue with transactional
-draft undo and redo under P6.3.
+native reply cannot validate the reopened revision.
 [Saved draft profile](EDITOR.md#saved-workspace-drafts-and-interaction-scope) ·
 [Executed receiving](evidence/workspace_draft_context_20261205.json)
+
+P6.3 restores the exact draft graph, drawing geometry and atom selection
+across removal, Undo and Redo in Chromium and both Qt hosts. Undo retires
+a pending RDKit reply and leaves dependent native interactions historical
+even when the original graph is restored. Continue with the stereo-sensitive
+editing and chemical export profile under P6.4.
+[Draft history](EDITOR.md#undo-and-redo-a-draft-edit) ·
+[Executed receiving](evidence/workspace_draft_history_20261205.json)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,

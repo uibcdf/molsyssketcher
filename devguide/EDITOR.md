@@ -372,6 +372,20 @@ The browser and Sabueso Qt receivers hold an actual RDKit reply across Open
 and verify that the reply cannot validate the new revision. The three hosts
 save identical draft bytes. [Executed receiving](evidence/workspace_draft_context_20261205.json) · [Forgejo #61](https://git.uibcdf.org/MolI/molsyssketcher/issues/61)
 
+### Undo and redo a draft edit
+
+**Undo edit** and **Redo edit** restore the matching graph, prepared drawing
+and semantic selection. The editor retains up to eight edit states. A new
+chemical edit after Undo discards the redo branch. Atom and bond identity
+counters advance across the history so newly added objects have fresh IDs.
+Opening a draft file starts a new edit history from its saved declarations.
+
+Restoration advances the live revision and retires previous drawing events
+and provider replies. It can display the retained drawing for that graph.
+Use **Validate with RDKit** for current validation. Interactions retired by
+an edit remain historical even when Undo restores the original graph.
+[Executed receiving](evidence/workspace_draft_history_20261205.json) · [Forgejo #62](https://git.uibcdf.org/MolI/molsyssketcher/issues/62)
+
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
 placement and coordinate manipulation. Extend rings/templates and advanced
 features after the initial supported scope is validated.

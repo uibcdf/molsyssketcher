@@ -34,6 +34,7 @@ export {
   sameMolecularDraftGraph,
   supportsMolecularDraftSource,
 } from "./molecular-draft.js";
+export { MolecularDraftHistory } from "./molecular-draft-history.js";
 export type {
   MolecularDraftAtom,
   MolecularDraftBond,

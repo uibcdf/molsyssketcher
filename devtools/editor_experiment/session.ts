@@ -1,6 +1,7 @@
 /** Unshipped P2.5 model. It issues receipt tickets, never starts provider work. */
 import {
   applyMolecularDraftEdit,
+  MolecularDraftHistory,
   prepareInteractionPage,
   prepareSuppliedMolecule,
   sameMolecularContext,
@@ -57,7 +58,6 @@ type Validation =
   | ValidationReport;
 
 export const DRAFT_FILE_LIMIT = 256 * 1024;
-const HISTORY_LIMIT = 8;
 function owned<T>(input: T): T {
   const clone = structuredClone(input);
   const freeze = (item: unknown): void => {
@@ -178,8 +178,7 @@ export class EditExperiment {
   #generation = 1;
   #content: Content;
   #validation: Validation = Object.freeze({ status: "unvalidated" });
-  #undo: Content[] = [];
-  #redo: Content[] = [];
+  readonly #history = new MolecularDraftHistory<Content>();
   #intent = { validation: 0, layout: 0 };
   #tickets = new Map<ReceiptTicket, string>();
   #disposed = false;
@@ -250,8 +249,8 @@ export class EditExperiment {
       layout: this.#content.layout,
       selection: this.#content.selection,
       validation: this.#validation,
-      undo: this.#undo.length,
-      redo: this.#redo.length,
+      undo: this.#history.undoCount,
+      redo: this.#history.redoCount,
       outstanding: this.#tickets.size,
       interactionPages: Object.freeze(
         this.#interactionPages.map(
@@ -300,9 +299,7 @@ export class EditExperiment {
   }
 
   #applyGraph(graph: DraftGraph): void {
-    this.#undo.push(this.#content);
-    if (this.#undo.length > HISTORY_LIMIT) this.#undo.shift();
-    this.#redo = [];
+    this.#history.record(this.#content);
     const selection = this.#content.selection;
     this.#advance({
       graph,
@@ -336,17 +333,15 @@ export class EditExperiment {
 
   undo(): boolean {
     this.#write();
-    const previous = this.#undo.pop();
+    const previous = this.#history.undo(this.#content);
     if (!previous) return false;
-    this.#redo.push(this.#content);
     this.#advance(previous);
     return true;
   }
   redo(): boolean {
     this.#write();
-    const next = this.#redo.pop();
+    const next = this.#history.redo(this.#content);
     if (!next) return false;
-    this.#undo.push(this.#content);
     this.#advance(next);
     return true;
   }
@@ -462,8 +457,7 @@ export class EditExperiment {
       })),
     };
     this.#advance({ graph: draft, selection, layout: null });
-    this.#undo = [];
-    this.#redo = [];
+    this.#history.clear();
   }
 
   request(destination: ReceiptTicket["destination"]): ReceiptTicket {
@@ -574,8 +568,7 @@ export class EditExperiment {
     this.#disposed = true;
     ++this.#generation;
     this.#tickets.clear();
-    this.#undo = [];
-    this.#redo = [];
+    this.#history.clear();
     this.#content = owned({ ...this.#content, layout: null, selection: null });
     this.#validation = Object.freeze({ status: "unvalidated" });
   }

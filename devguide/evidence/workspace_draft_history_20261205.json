@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/62",
+  "sourceBase": "7960afc40ca5261e0e928ad3660001a60a367ac7",
+  "sourceFilesSha256": {
+    "devtools/editor_experiment/session.ts": "ea3023084be04e8567516de0200a5f28c3ccd3876b76aa97a0ef2896613a4f88",
+    "devtools/receive-workspace-draft.mjs": "67f6347855c70edc63cfada1371dfc73ab2b845b5246169dfc2ead5faca6d90d",
+    "examples/workspace-draft.mjs": "c3e2ae194b04db34cca1134a195be8ab462d2e9dff2bd8fde0b2d885d7a00b5c",
+    "src/index.ts": "0970e4e17baa3af8aa6efbf883dd19f098dad3a8179fcfb3d87a40e4b7c54804",
+    "src/molecular-draft-history.ts": "a684317e8cafdcd68e1b8fcab2b78bde4d9111a53d608a194237be035289c449",
+    "tests/workspace-draft.test.mjs": "425ae8b42bd3047b875fa0c94419463c01333df7d0199d29c56738d8288e9715"
+  },
+  "runtime": {
+    "host": "Ixtlilton",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "rdkit": "2026.09.2",
+    "qt": "6.11.2"
+  },
+  "history": {
+    "maxEntries": 8,
+    "capturedContent": [
+      "graph",
+      "prepared layout",
+      "semantic selection"
+    ],
+    "confirmation": "A retained drawing keeps its original provenance. Undo and redo advance the live draft revision.",
+    "lateNativeReply": "The held reply was a real RDKit preparation for the edited graph. The two HTTP hosts release it after undo and keep the restored graph and drawing."
+  },
+  "runs": {
+    "chromium": {
+      "receiptSha256": "2cfc10c7073e08d6b14ea67b6cd953668c0e057977f9a83000076a3af09e0bb6",
+      "state": "passed",
+      "manifestSha256": "b01f6576ff08766202425cc5e540c05b419a56ac2bfbe3729008ef504bd642b3",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "the_held_history_response_validates_the_edited_graph": true,
+        "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true
+      },
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "provider": "Draft validated by RDKit 2026.09.2."
+    },
+    "sabuesoQt": {
+      "receiptSha256": "9ff70cfc11258456f97f08e3cb02ddfaf16853f7feee1d8bc6b91a13c5e9aabb",
+      "schemaVersion": 1,
+      "scope": {
+        "kind": "molecular-draft",
+        "nativeProvider": "RDKit"
+      },
+      "displayProfile": "qt-offscreen",
+      "hostHead": "a6b7b626904de56aba257af24b29414d2b259d16",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "preservedConsumerWork": [],
+      "manifestSha256": "b01f6576ff08766202425cc5e540c05b419a56ac2bfbe3729008ef504bd642b3",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "the_held_history_response_validates_the_edited_graph": true,
+        "undo_retires_the_pending_native_revision_and_keeps_the_restored_drawing": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2.",
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "standaloneQt": {
+      "receiptSha256": "ceccdda1b654e280df6aac19b27b8d0608916401dd1c32e14454abe3726c600f",
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "manifestSha256": "b01f6576ff08766202425cc5e540c05b419a56ac2bfbe3729008ef504bd642b3",
+      "workerSha256": "b76bbab6b9bf981a167829a62efdbbef2f5e762c4231ee5ca4036c294dd7a544",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "undo_restores_the_graph_exact_drawing_geometry_and_atom_selection": true,
+        "a_retired_drawing_cannot_change_the_restored_selection": true,
+        "redo_restores_the_matching_reduced_drawing_and_oxygen_selection": true,
+        "a_noop_edit_preserves_the_redo_branch": true,
+        "a_new_chemical_edit_discards_the_redo_branch": true,
+        "both_native_save_dialogs_are_accepted": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2."
+    }
+  },
+  "privateEditorWheelSha256": "11aa7b33c8fa86b7294a8d36e174389dede5467965550ffff9de4168274aa7be",
+  "regressionChecks": {
+    "npmRunCheck": {
+      "libraryPassed": 156,
+      "experimentPassed": 14
+    },
+    "npmRunPackCheck": "Clean consumer passed: uibcdf-molsyssketcher-0.0.0.tgz; 91 files; integrity sha512-UxLNL41ZOM9Hk0QvPaHcDtuzrE0Ukz5bVFBnxqJM5aDntD2Svt11qCTcyFKsbgB6FytEwTp+Ml/IJbN6n7FWkA==",
+    "pytestReceptor": {
+      "passed": 49,
+      "lockedMolSysMT": "0.23.0+1045.gbe9aadc06"
+    }
+  },
+  "configuredUnitLimits": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2304,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "maxRuntimeSeconds": 175
+  }
+}

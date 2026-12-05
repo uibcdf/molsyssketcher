@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   applyMolecularDraftEdit,
   isDraftInteractionHistorical,
+  MolecularDraftHistory,
   prepareSketcherWorkspaceDraftSnapshot,
 } from "../dist/index.js";
 import ethanol from "./data/editor-experiment.json" with { type: "json" };
@@ -141,4 +142,26 @@ test("historic status targets the exact native owner context and preserves indep
     isDraftInteractionHistorical(context, interfaces.cases[0].input.page, true),
     false,
   );
+});
+
+test("draft history is bounded and a new edit discards the redo branch", () => {
+  const history = new MolecularDraftHistory();
+  const states = Array.from({ length: 12 }, (_, index) =>
+    Object.freeze({ index }),
+  );
+  for (const state of states.slice(0, -1)) history.record(state);
+  assert.equal(history.undoCount, 8);
+  let current = states.at(-1);
+  for (let index = 10; index >= 3; index--) {
+    current = history.undo(current);
+    assert.equal(current, states[index]);
+  }
+  assert.equal(history.undo(current), undefined);
+  current = history.redo(current);
+  assert.equal(current, states[4]);
+  assert.equal(history.redoCount, 7);
+  history.record(current);
+  assert.equal(history.redoCount, 0);
+  history.clear();
+  assert.equal(history.undoCount, 0);
 });

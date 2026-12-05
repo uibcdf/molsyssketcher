@@ -3,6 +3,7 @@ import {
   createMolecularSvgView,
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,
+  MolecularDraftHistory,
   molecularDraftMatchesPreparation,
   prepareMolecularDraftGraph,
   prepareSuppliedMolecule,
@@ -119,6 +120,8 @@ export function mountMolecularDraftEditor(
       <button type="button" id="draft-add-bond">Add bond</button>
       <button type="button" id="draft-validate">Validate with RDKit</button>
       <button type="button" id="draft-save">Save draft</button>
+      <button type="button" id="draft-undo">Undo edit</button>
+      <button type="button" id="draft-redo">Redo edit</button>
     </fieldset>
     <div data-draft-preview aria-label="Validated draft drawing" hidden></div>`;
   panel.querySelector(":scope > svg").after(section);
@@ -143,6 +146,8 @@ export function mountMolecularDraftEditor(
   let view = null;
   let active = null;
   let revision = 0;
+  let layout = null;
+  const history = new MolecularDraftHistory();
   let nextAtom = restored?.nextAtom ?? 1;
   let nextBond = restored?.nextBond ?? 1;
 
@@ -171,6 +176,8 @@ export function mountMolecularDraftEditor(
       );
     byId("validate").disabled = !graph || !!active;
     byId("save").disabled = !graph;
+    byId("undo").disabled = !history.undoCount;
+    byId("redo").disabled = !history.redoCount;
   }
 
   function updateTargets() {
@@ -227,13 +234,53 @@ export function mountMolecularDraftEditor(
     view = null;
   }
 
+  const historyEntry = () => Object.freeze({ graph, selection, layout });
+
+  async function drawDraft(prepared, current) {
+    clearPreview();
+    const candidate = createMolecularSvgView(preview, {
+      instanceId: "workspace-draft",
+      labelLayout: "fit",
+    });
+    view = candidate;
+    const drawnRevision = revision;
+    const replacement = await candidate.replace(prepared);
+    if (!current()) return false;
+    if (replacement.status !== "accepted") {
+      clearPreview();
+      throw Error("Prepared draft refused");
+    }
+    preview.hidden = false;
+    candidate.setPointerNavigation("disabled");
+    candidate.fit();
+    candidate.subscribeInteraction((event) => {
+      if (
+        view !== candidate ||
+        revision !== drawnRevision ||
+        event.kind !== "selection"
+      )
+        return;
+      selection = event.pick
+        ? { kind: event.pick.kind, semanticId: event.pick.semanticId }
+        : null;
+      reflectTargetSelection();
+      controls();
+    });
+    reflectPreviewSelection();
+    return true;
+  }
+
   function edit(operation, selectedAtom) {
+    let next;
     try {
-      graph = applyMolecularDraftEdit(graph, operation);
+      next = applyMolecularDraftEdit(graph, operation);
     } catch {
       showStatus("The edit was refused. The draft is unchanged.");
       return;
     }
+    history.record(historyEntry());
+    graph = next;
+    layout = null;
     ++revision;
     if (!hasMolecularDraftSelection(graph, selection)) selection = null;
     if (selectedAtom) selection = { kind: "atom", semanticId: selectedAtom };
@@ -244,6 +291,32 @@ export function mountMolecularDraftEditor(
     reflectTargetSelection();
     controls();
     showStatus("Draft changed. Validate to update its drawing.");
+  }
+
+  async function restoreEdit(entry, message) {
+    if (!entry) return;
+    const generation = ++revision;
+    const current = () => revision === generation;
+    ({ graph, selection, layout } = entry);
+    clearPreview();
+    atom.value = "";
+    bond.value = "";
+    partner.value = "";
+    order.value = "1";
+    updateTargets();
+    reflectTargetSelection();
+    controls();
+    showStatus(`${message} Validate to prepare a current drawing.`);
+    if (!layout) return;
+    try {
+      if ((await drawDraft(layout, current)) && current())
+        showStatus(
+          `${message} Previous drawing restored. Validate to refresh the RDKit result.`,
+        );
+    } catch {
+      if (current())
+        showStatus(`${message} Validate to prepare a new drawing.`);
+    }
   }
 
   byId("add-atom").onclick = () => {
@@ -339,30 +412,8 @@ export function mountMolecularDraftEditor(
         !molecularDraftMatchesPreparation(received, prepared)
       )
         throw Error("Prepared draft mismatch");
-      clearPreview();
-      const candidate = createMolecularSvgView(preview, {
-        instanceId: "workspace-draft",
-        labelLayout: "fit",
-      });
-      view = candidate;
-      const replacement = await candidate.replace(prepared);
-      if (!current()) return;
-      if (replacement.status !== "accepted") {
-        clearPreview();
-        throw Error("Prepared draft refused");
-      }
-      preview.hidden = false;
-      candidate.setPointerNavigation("disabled");
-      candidate.fit();
-      candidate.subscribeInteraction((event) => {
-        if (event.kind !== "selection") return;
-        selection = event.pick
-          ? { kind: event.pick.kind, semanticId: event.pick.semanticId }
-          : null;
-        reflectTargetSelection();
-        controls();
-      });
-      reflectPreviewSelection();
+      if (!(await drawDraft(prepared, current)) || !current()) return;
+      layout = prepared;
       showStatus(`Draft validated by RDKit ${result.provider.version}.`);
     } catch {
       if (current())
@@ -386,6 +437,8 @@ export function mountMolecularDraftEditor(
     active = null;
     graph = null;
     selection = null;
+    layout = null;
+    history.clear();
     sourceEdited = false;
     nextAtom = 1;
     nextBond = 1;
@@ -404,6 +457,10 @@ export function mountMolecularDraftEditor(
   };
   byId("validate").onclick = () => void prepare(graph);
   byId("discard").onclick = discard;
+  byId("undo").onclick = () =>
+    void restoreEdit(history.undo(historyEntry()), "Edit undone.");
+  byId("redo").onclick = () =>
+    void restoreEdit(history.redo(historyEntry()), "Edit redone.");
   const snapshot = () =>
     graph && { graph, selection, sourceEdited, nextAtom, nextBond };
   byId("save").onclick = () => {
