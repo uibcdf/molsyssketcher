@@ -95,9 +95,9 @@ results, owning issue and limits in CHECKPOINT.md or a linked receipt. A source
 description, a closed upstream issue or an unavailable-provider test is not
 executed integration evidence.
 
-There are **69 microsteps: 63 done, 1 partial and 5 todo**. Five completed steps
+There are **69 microsteps: 64 done, 0 partial and 5 todo**. Five completed steps
 are documentation/source review; P0.5 supplies the tested toolchain and license.
-These unweighted counts put step completion at **91.3%**. The goal is to
+These unweighted counts put step completion at **92.8%**. The goal is to
 receive all 69 steps. The remaining scope and required evidence for each
 step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
@@ -321,7 +321,7 @@ readiness alone. A limited milestone names its delivered profile explicitly.
 
 | ID | Status | Required result / completion evidence |
 | --- | --- | --- |
-| P6.1 | partial | The draft graph core adds and removes atoms and bonds and changes a declared bond order. The internal ethanol controls reuse its operations. Production controls and live native receiving remain open. [Draft graph core](EDITOR.md#draft-graph-editing-core) |
+| P6.1 | done | Explicit workspace tools add and remove atoms and bonds and change declared bond order for neutral C/N/O SMILES with implicit hydrogens. Chromium, Sabueso Qt and the installed local Qt editor receive live RDKit validation, stable draft identities and the retained original views. [Editing profile](EDITOR.md#basic-molecular-editing-in-the-workspace) · [Executed receiving](evidence/workspace_draft_editing_20261205.json) · [Forgejo #60](https://git.uibcdf.org/MolI/molsyssketcher/issues/60) |
 | P6.2 | todo | Preserved drafts, revision-bound validation and invalidation of affected interaction contexts |
 | P6.3 | todo | Transactional undo/redo with coherent graph/layout/selection and no revived stale diagram/provider events |
 | P6.4 | todo | Stereo-sensitive edits and supported chemical exports preserve meaning or report unsupported operations |

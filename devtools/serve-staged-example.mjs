@@ -64,6 +64,7 @@ for (const entry of manifest.files) {
 }
 let preparation;
 let verification;
+let draftPreparation;
 if (manifest.kind === "molecular-import-example") {
   if (!files.has("provider-route.mjs")) throw Error("Missing local provider.");
   const { createPreparationEndpoint } = await import("./provider-route.mjs");
@@ -77,6 +78,14 @@ if (
     "./provider-route.mjs"
   );
   verification = createQuantityVerificationEndpoint();
+}
+if (manifest.kind === "workspace-example" && files.has("draft-editor.mjs")) {
+  if (!files.has("provider-route.mjs"))
+    throw Error("Missing local draft provider.");
+  const { createDraftPreparationEndpoint } = await import(
+    "./provider-route.mjs"
+  );
+  draftPreparation = createDraftPreparationEndpoint();
 }
 const token = randomBytes(24).toString("hex"),
   prefix = `/${token}/`;
@@ -103,6 +112,10 @@ const server = createServer((request, response) => {
   if (path === "verify-quantities" && verification)
     return request.method === "POST"
       ? void verification.handle(request, response)
+      : reject(405);
+  if (path === "prepare-draft" && draftPreparation)
+    return request.method === "POST"
+      ? void draftPreparation.handle(request, response)
       : reject(405);
   if (!["GET", "HEAD"].includes(request.method)) return reject(405);
   const data = files.get(path);
@@ -153,7 +166,7 @@ let stopping = false;
 const stop = () => {
   if (stopping) return;
   stopping = true;
-  const native = (preparation ?? verification)?.stop();
+  const native = (preparation ?? verification ?? draftPreparation)?.stop();
   const listener = new Promise((done) => server.close(done));
   server.closeAllConnections();
   void Promise.all([listener, native]).then(() => {

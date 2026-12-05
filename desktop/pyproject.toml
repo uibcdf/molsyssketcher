@@ -20,6 +20,7 @@ include-package-data = false
 
 [tool.setuptools.package-data]
 molsyssketcher_desktop = [
+  "draft-preparer.pyz",
   "site/*",
   "site/assets/share/molsyssketcher/*",
   "site/assets/share/molsyssketcher/dist/*",

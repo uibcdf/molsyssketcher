@@ -20,16 +20,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path, nargs="?")
     parser.add_argument("output", type=Path, nargs="?")
-    parser.add_argument(
-        "--stdio", action="store_true", help="receive one source request from stdin"
+    route = parser.add_mutually_exclusive_group()
+    route.add_argument("--stdio", action="store_true", help="receive one source request from stdin")
+    route.add_argument(
+        "--draft-stdio", action="store_true", help="receive one molecular draft request from stdin"
     )
     options = parser.parse_args()
-    if (options.stdio and (options.request or options.output)) or (
-        not options.stdio and (not options.request or not options.output)
+    stdio = options.stdio or options.draft_stdio
+    if (stdio and (options.request or options.output)) or (
+        not stdio and (not options.request or not options.output)
     ):
-        parser.error("supply either --stdio or both file paths")
+        parser.error("supply a stdio route or both file paths")
     try:
-        if options.stdio:
+        if stdio:
             raw = sys.stdin.buffer.read(1_000_001)
         else:
             with options.request.open("rb") as stream:
@@ -40,14 +43,18 @@ def main():
             request = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique_members)
         except (ValueError, RecursionError) as error:
             raise ArgumentError(reason="malformed request JSON") from error
-        if options.stdio or (
+        if options.draft_stdio:
+            from .draft import prepare_draft
+
+            result = prepare_draft(request)
+        elif options.stdio or (
             isinstance(request, dict) and request.get("kind") == "molecular-preparation-request"
         ):
             result = prepare_source(request)
         else:
             result = prepare_smiles(request)
     except (AdapterError, RecursionError) as error:
-        if options.stdio:
+        if stdio:
             print(
                 json.dumps(
                     {"status": "failed", "code": getattr(error, "code", "MSS-RDKIT-ARGUMENT")}
@@ -67,7 +74,7 @@ def main():
             file=sys.stderr,
         )
         return 2
-    if options.stdio:
+    if stdio:
         print(json.dumps(result, ensure_ascii=True, allow_nan=False))
         return 0
     # Exclusive creation preserves an existing artifact on failed/repeated work.

@@ -171,3 +171,10 @@ export function createQuantityVerificationEndpoint() {
     "interaction-page-verification",
   );
 }
+
+export function createDraftPreparationEndpoint() {
+  return createEndpoint(
+    ["-B", "-m", "devtools.rdkit_adapter", "--draft-stdio"],
+    "molecular-draft-result",
+  );
+}

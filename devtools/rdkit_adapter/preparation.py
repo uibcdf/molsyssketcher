@@ -457,26 +457,35 @@ def _read_molecule(format_name, data, Chem):
     return next(supplier, None), {**BLOCK_OPTIONS, "processPropertyLists": False}
 
 
-def _prepare(request, original, *, include_svg):
+def _require_rdkit(caller):
     check_dependency(
         "rdkit",
-        caller="molsyssketcher.rdkit.prepare_smiles"
-        if include_svg
-        else "molsyssketcher.rdkit.prepare_source",
+        caller=caller,
         conda_name="rdkit",
         conda_channel="conda-forge",
         exception_class=MissingEngineError,
+    )
+
+
+def _prepare(request, original, *, include_svg, interpreted=None):
+    _require_rdkit(
+        "molsyssketcher.rdkit.prepare_smiles"
+        if include_svg
+        else "molsyssketcher.rdkit.prepare_source"
     )
     # The selected engine is loaded only for this operation. Broken imports propagate.
     from rdkit import Chem, rdBase
     from rdkit.Chem import rdCIPLabeler, rdDepictor
     from rdkit.Chem.Draw import rdMolDraw2D
 
-    # Scoped RDKit logs avoid leaking original text in native parser diagnostics.
-    with rdBase.BlockLogs():
-        interpreted, parser = _read_molecule(original["format"], original["data"], Chem)
     if interpreted is None:
-        raise MalformedInputError()
+        # Scoped RDKit logs keep the declared source out of native diagnostics.
+        with rdBase.BlockLogs():
+            interpreted, parser = _read_molecule(original["format"], original["data"], Chem)
+        if interpreted is None:
+            raise MalformedInputError()
+    else:
+        parser = {"input": "native-draft-graph"}
     unknown_double, unknown_single = _admit_molecule(interpreted, Chem)
     assigned_double = _assigned_double_stereo(interpreted, Chem, rdCIPLabeler)
     assigned_tetrahedral = _assigned_tetrahedral_stereo(interpreted, Chem, rdCIPLabeler)

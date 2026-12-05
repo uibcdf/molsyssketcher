@@ -303,6 +303,49 @@ existing ethanol editor with the shared graph operations.
 
 ## Production editing capabilities
 
+### Basic molecular editing in the workspace
+
+P6.1 opens an explicit draft of a supported RDKit-prepared SMILES source.
+The initial profile covers neutral C, N and O, implicit hydrogens, and
+single, double and triple bonds with unspecified stereo. It receives up to
+32 atoms and 64 bonds. RDKit checks the source graph before tools become
+available and evaluates the submitted graph when the user asks to validate.
+
+In **Ethanol · chemical editing**, choose **Edit molecule**. The controls add
+or remove atoms and bonds and change bond order. Removing an atom removes
+its incident bonds in the same operation. The draft lists retain the stable
+identifiers of surviving objects. **Validate with RDKit** prepares a separate
+drawing for the current revision. A rejected validation leaves the draft
+available for correction. **Discard draft** returns to exploration of the
+retained source and interaction workspace. Draft persistence and invalidation
+of dependent interaction contexts are P6.2.
+
+Stage the browser workspace with `--editor` and the reviewed
+`site/samples.json` from the [guided review archive](evidence/workspace_visual_review_guided_20261201.zip).
+Start `node <site>/server.mjs` in the development checkout with the selected
+Python environment. The server reports its private access file. Use the
+[desktop editor profile](../desktop/README.md#enable-molecular-draft-editing)
+for the standalone Qt window.
+
+```bash
+node devtools/stage-workspace.mjs "$site" --snapshots --editor "$samples"
+node devtools/receive-workspace-draft.mjs chromium "$site" "$chromium_receipt"
+node devtools/receive-workspace-draft.mjs qt "$site" "$qt_receipt" ../sabueso
+node devtools/receive-desktop-draft.mjs "$desktop_install" "$desktop_receipt" ../sabueso
+```
+
+The browser and Qt workspace receivers exercise the HTTP route. The local
+desktop receiver invokes the executable from a private wheel installation
+and exercises the Qt WebChannel route. Both routes use the same versioned
+request and bound native reply. [P6.1](https://git.uibcdf.org/MolI/molsyssketcher/issues/60)
+
+The December 5 receiving passes seven editing checks in Chromium 158 and the
+installed Qt 6.11.2 editor, and thirteen including host controls in Sabueso
+Qt 6.11.2. The checks prepare ethanol, change a bond order, reject the neutral
+oxygen triple bond, remove a terminal carbon, add an atom and bond, remove a
+bond, and discard the draft. Every host uses RDKit 2026.09.2.
+[Executed receiving](evidence/workspace_draft_editing_20261205.json)
+
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
 placement and coordinate manipulation. Extend rings/templates and advanced
 features after the initial supported scope is validated.

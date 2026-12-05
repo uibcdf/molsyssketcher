@@ -9,6 +9,9 @@ from .smonitor import ArgumentError
 MAX_SMILES_LENGTH = 4096
 MAX_BLOCK_LENGTH = 131072
 MAX_ATOMS = 256
+MAX_DRAFT_ATOMS = 32
+MAX_DRAFT_BONDS = 64
+DRAFT_ELEMENTS = ("C", "N", "O")
 
 
 def _unicode_text(value):
@@ -80,6 +83,71 @@ def validate_source_request(value, ctx):
     if format_name == "smiles" and len(data.split()) != 1:
         raise ArgumentError(reason="expected one nonempty SMILES token within the size limit")
     _validate_scope(value["documentId"], original["source"], value["context"])
+    return deepcopy(value)
+
+
+@register_pipeline(kind="molsyssketcher_rdkit", name="draft_request")
+def validate_draft_request(value, ctx):
+    if (
+        type(value) is not dict
+        or set(value) != {"schemaVersion", "kind", "revision", "source", "graph"}
+        or type(value["schemaVersion"]) is not int
+        or value["schemaVersion"] != 1
+        or value["kind"] != "molecular-draft-request"
+        or not _identifier(value["revision"])
+        or len(value["revision"]) > 64
+    ):
+        raise ArgumentError(reason="expected a versioned molecular draft request")
+    validate_source_request(value["source"], ctx)
+    graph = value["graph"]
+    if graph is None:
+        return deepcopy(value)
+    if (
+        type(graph) is not dict
+        or set(graph) != {"atoms", "bonds"}
+        or not isinstance(graph["atoms"], list)
+        or not isinstance(graph["bonds"], list)
+        or len(graph["atoms"]) > MAX_DRAFT_ATOMS
+        or len(graph["bonds"]) > MAX_DRAFT_BONDS
+    ):
+        raise ArgumentError(reason="expected a bounded draft atom and bond graph")
+    atoms = set()
+    for atom in graph["atoms"]:
+        if (
+            type(atom) is not dict
+            or set(atom) != {"id", "element", "isotope", "formalCharge"}
+            or not _identifier(atom["id"])
+            or atom["id"] in atoms
+            or atom["element"] not in DRAFT_ELEMENTS
+            or atom["isotope"] is not None
+            or type(atom["formalCharge"]) is not int
+            or atom["formalCharge"] != 0
+        ):
+            raise ArgumentError(reason="expected uniquely identified neutral draft atoms")
+        atoms.add(atom["id"])
+    bonds = set()
+    endpoints = set()
+    for bond in graph["bonds"]:
+        if (
+            type(bond) is not dict
+            or set(bond) != {"id", "atoms", "order"}
+            or not _identifier(bond["id"])
+            or bond["id"] in bonds
+            or type(bond["atoms"]) is not list
+            or len(bond["atoms"]) != 2
+            or not all(_identifier(atom) and atom in atoms for atom in bond["atoms"])
+            or bond["atoms"][0] == bond["atoms"][1]
+            or type(bond["order"]) is not int
+            or bond["order"] not in (1, 2, 3)
+        ):
+            raise ArgumentError(
+                reason="expected uniquely identified draft bonds with exact endpoints"
+            )
+        pair = frozenset(bond["atoms"])
+        if pair in endpoints:
+            raise ArgumentError(reason="draft bond endpoints must be unique")
+        bonds.add(bond["id"])
+        endpoints.add(pair)
     return deepcopy(value)
 
 

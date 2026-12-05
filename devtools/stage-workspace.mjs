@@ -1,15 +1,19 @@
 import { readFileSync, statSync } from "node:fs";
+import { parseArgs } from "node:util";
 import { prepareSketcherWorkspaceSnapshot } from "../dist/index.js";
 import { DIAGRAM_ROUTING } from "../dist/interaction-layout.js";
 import { stageExample } from "./staged-example.mjs";
 
-const [site, input, snapshotFile, ...extra] = process.argv.slice(2);
-const snapshots = input === "--snapshots";
-const prepared = snapshots ? snapshotFile : input;
+const {
+  positionals: [site, prepared, ...extra],
+  values: { snapshots, editor },
+} = parseArgs({
+  allowPositionals: true,
+  options: { snapshots: { type: "boolean" }, editor: { type: "boolean" } },
+});
 if (
   !site ||
   !prepared ||
-  (!snapshots && snapshotFile) ||
   extra.length ||
   !statSync(prepared).isFile() ||
   statSync(prepared).size > 1_000_000
@@ -84,21 +88,51 @@ if (snapshots) {
   if (Object.hasOwn(source, "missing-mass"))
     prepareSketcherWorkspaceSnapshot(source["missing-mass"]);
 }
+const samples = snapshots ? source : samplesFromLayers(source);
+if (editor) {
+  const { source: ethanol } = JSON.parse(
+    readFileSync(
+      new URL("../tests/data/editor-experiment.json", import.meta.url),
+    ),
+  );
+  samples.ethanol = prepareSketcherWorkspaceSnapshot({
+    ...samples.interface,
+    molecular: {
+      ...samples.interface.molecular,
+      document: ethanol,
+      atomLayer: null,
+      annotations: null,
+    },
+  });
+}
+const html = readFileSync(
+  new URL("../examples/workspace.html", import.meta.url),
+  "utf8",
+);
 stageExample(site, {
   kind: "workspace-example",
-  includeServer: !snapshots,
+  includeServer: !snapshots || editor,
   files: {
-    "index.html": readFileSync(
-      new URL("../examples/workspace.html", import.meta.url),
-    ),
+    "index.html": editor
+      ? html.replace(
+          "<title>",
+          '<meta name="molecular-draft-provider" content="rdkit" />\n  <title>',
+        )
+      : html,
     "app.mjs": readFileSync(
       new URL("../examples/workspace.mjs", import.meta.url),
     ),
     "deposited-boundaries.mjs": readFileSync(
       new URL("../examples/deposited-boundaries.mjs", import.meta.url),
     ),
-    "samples.json": snapshots
-      ? raw
-      : JSON.stringify(samplesFromLayers(source)) + "\n",
+    "samples.json": snapshots && !editor ? raw : JSON.stringify(samples) + "\n",
+    ...(editor && {
+      "draft-editor.mjs": readFileSync(
+        new URL("../examples/workspace-draft.mjs", import.meta.url),
+      ),
+      "provider-route.mjs": readFileSync(
+        new URL("./source-preparation-route.mjs", import.meta.url),
+      ),
+    }),
   },
 });

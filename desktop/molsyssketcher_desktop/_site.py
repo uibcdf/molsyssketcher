@@ -12,6 +12,8 @@ from ._smonitor import WorkspaceInstallationError
 SITE = Path(__file__).with_name("site")
 DIST = "assets/share/molsyssketcher/dist/"
 MODULE = DIST + "index.js"
+DRAFT_EDITOR = "draft-editor.mjs"
+DRAFT_WORKER = SITE.with_name("draft-preparer.pyz")
 ENTRY_MIME_TYPES = {
     "index.html": b"text/html",
     "app.mjs": b"application/javascript",
@@ -62,6 +64,8 @@ def _read_site(root):
         if sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError("Workspace asset digest mismatch.")
         mime = ENTRY_MIME_TYPES.get(name)
+        if name == DRAFT_EDITOR:
+            mime = b"application/javascript"
         if name.startswith(DIST) and name.endswith(".js"):
             mime = b"application/javascript"
         if mime:

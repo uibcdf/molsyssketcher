@@ -7,11 +7,15 @@ GitHub access and mirroring remain paused.
 ## Restart from here
 
 The [living plan](IMPLEMENTATION_PLAN.md) records
-**69 microsteps: 63 done, 1 partial and 5 todo**. This is **91.3% complete**.
-Both primary views retain independent acceptance. Continue with production
-editing under P6. The P6.1 development branch receives the typed atom and
-bond operations and keeps the visible workspace review under the production
-editor gate. [Draft graph core](EDITOR.md#draft-graph-editing-core)
+**69 microsteps: 64 done, 0 partial and 5 todo**. This is **92.8% complete**.
+Both primary views retain independent acceptance. P6.1 receives basic
+atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
+Sabueso Qt and the installed local Qt editor. The native journey covers
+stable draft IDs, refusal of invalid valence and return to the retained
+source and interaction workspace. Continue with P6.2 draft persistence,
+revision-bound validation and invalidation of dependent interaction contexts.
+[Editing profile](EDITOR.md#basic-molecular-editing-in-the-workspace) ·
+[Executed receiving](evidence/workspace_draft_editing_20261205.json)
 
 P5.3 and P5.4 are complete for D49's private Linux candidate at
 `baf92f532f4bb44c1f9d29f3db37a4c7f1fb8e42`. Ixtlilton passed the source,

@@ -16,6 +16,13 @@ const workspace = createSketcherWorkspace(host, {
 const response = await fetch("./samples.json");
 if (!response.ok) throw Error("The prepared examples are unavailable.");
 const samples = await response.json();
+const draftEditor = document.querySelector(
+  'meta[name="molecular-draft-provider"]',
+)
+  ? (await import("./draft-editor.mjs")).mountMolecularDraftEditor
+  : null;
+if (draftEditor)
+  element("sample").append(new Option("Ethanol · chemical editing", "ethanol"));
 if (samples["missing-mass"])
   element("sample").append(
     new Option("Missing mass demonstration", "missing-mass"),
@@ -93,6 +100,8 @@ async function open(input) {
         inspectorOptions,
       ),
     ];
+    const editor = draftEditor?.(molecularPanel, molecular);
+    if (editor) controls.push(editor);
     for (const id of ["save", "molecular-svg", "interaction-svg"])
       element(id).disabled = false;
     status.textContent = input

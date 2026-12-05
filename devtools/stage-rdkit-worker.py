@@ -33,7 +33,7 @@ ENTRY = """import sys
 try:
     from devtools.rdkit_adapter.__main__ import main
 except ModuleNotFoundError as error:
-    if error.name not in {"argdigest", "depdigest", "smonitor"} or sys.argv[1:] != ["--stdio"]:
+    if error.name not in {"argdigest", "depdigest", "smonitor"} or sys.argv[1:] not in (["--stdio"], ["--draft-stdio"]):
         raise
     print('{"status":"failed","code":"MSS-RDKIT-MISSING"}')
     raise SystemExit(2) from None
@@ -45,8 +45,10 @@ raise SystemExit(main())
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="New .pyz path")
+    parser.add_argument("--draft", action="store_true", help="include the molecular draft route")
     args = parser.parse_args()
-    files = {name: (ROOT / name).read_bytes() for name in PAYLOAD}
+    payload = (*PAYLOAD, f"{ADAPTER}/draft.py") if args.draft else PAYLOAD
+    files = {name: (ROOT / name).read_bytes() for name in payload}
     files["__main__.py"] = ENTRY.encode("utf-8")
     parents = {
         parent.as_posix() + "/"

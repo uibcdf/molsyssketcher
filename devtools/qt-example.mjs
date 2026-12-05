@@ -15,6 +15,7 @@ export async function receiveQtExample({
   scope,
   receive,
   desktop = false,
+  offscreen = false,
 }) {
   if (!siteArg || !sabuesoArg || !outputArg)
     throw Error("Supply site, Sabueso checkout and a new evidence directory.");
@@ -43,6 +44,7 @@ export async function receiveQtExample({
     schemaVersion: 1,
     scope,
     ...(desktop && { displayProfile: "existing-desktop" }),
+    ...(offscreen && { displayProfile: "qt-offscreen" }),
     hostHead: execFileSync("git", ["rev-parse", "HEAD"], {
       cwd: sabueso,
       encoding: "utf8",
@@ -119,10 +121,12 @@ export async function receiveQtExample({
       Object.assign(env, {
         LIBGL_ALWAYS_SOFTWARE: "1",
         LIBGL_DRIVERS_PATH: "/usr/lib/x86_64-linux-gnu/dri",
-        QT_QPA_PLATFORM: "xcb",
+        QT_QPA_PLATFORM: offscreen ? "offscreen" : "xcb",
         QTWEBENGINE_CHROMIUM_FLAGS:
           "--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-gpu-compositing --num-raster-threads=1",
       });
+    }
+    if (!desktop && !offscreen) {
       const xvfb = launch(
         "Xvfb",
         ["-displayfd", "3", "-screen", "0", "1280x900x24", "-nolisten", "tcp"],

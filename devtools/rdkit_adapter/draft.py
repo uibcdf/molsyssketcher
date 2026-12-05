@@ -1,0 +1,159 @@
+"""Read a source graph and prepare an explicit draft through native RDKit."""
+
+from argdigest import arg_digest
+from smonitor import METADATA_ONLY, signal
+
+from ._private.arguments import DRAFT_ELEMENTS, MAX_DRAFT_ATOMS, MAX_DRAFT_BONDS
+from ._private.smonitor import MalformedInputError, PreparationError, UnsupportedFeatureError
+from .preparation import _prepare, _read_molecule, _require_rdkit
+
+
+def _orders(Chem):
+    return {1: Chem.BondType.SINGLE, 2: Chem.BondType.DOUBLE, 3: Chem.BondType.TRIPLE}
+
+
+def _native_graph(molecule, Chem, atom_ids, bond_ids):
+    if (
+        not 0 < molecule.GetNumAtoms() <= MAX_DRAFT_ATOMS
+        or molecule.GetNumBonds() > MAX_DRAFT_BONDS
+        or molecule.GetStereoGroups()
+    ):
+        raise UnsupportedFeatureError(reason="the initial molecular draft scope")
+    atoms = []
+    for index, atom in enumerate(molecule.GetAtoms()):
+        if (
+            atom.GetSymbol() not in DRAFT_ELEMENTS
+            or atom.GetIsotope()
+            or atom.GetFormalCharge()
+            or atom.GetAtomMapNum()
+            or atom.GetNumRadicalElectrons()
+            or atom.GetNumExplicitHs()
+            or atom.GetNoImplicit()
+            or atom.GetIsAromatic()
+            or atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+        ):
+            raise UnsupportedFeatureError(
+                reason="atoms outside the neutral implicit-H C/N/O profile"
+            )
+        atoms.append(
+            {"id": atom_ids[index], "element": atom.GetSymbol(), "isotope": None, "formalCharge": 0}
+        )
+    orders = {kind: order for order, kind in _orders(Chem).items()}
+    bonds = []
+    for index, bond in enumerate(molecule.GetBonds()):
+        order = orders.get(bond.GetBondType())
+        if (
+            order is None
+            or bond.GetIsAromatic()
+            or bond.GetStereo() != Chem.BondStereo.STEREONONE
+            or bond.GetBondDir() != Chem.BondDir.NONE
+        ):
+            raise UnsupportedFeatureError(
+                reason="bonds outside the nonaromatic, unspecified-stereo profile"
+            )
+        bonds.append(
+            {
+                "id": bond_ids[index],
+                "atoms": [atom_ids[bond.GetBeginAtomIdx()], atom_ids[bond.GetEndAtomIdx()]],
+                "order": order,
+            }
+        )
+    return {"atoms": atoms, "bonds": bonds}
+
+
+def _prepare_graph(graph, revision, Chem, rdBase):
+    if not graph["atoms"]:
+        raise MalformedInputError()
+    native = Chem.RWMol()
+    indices = {atom["id"]: native.AddAtom(Chem.Atom(atom["element"])) for atom in graph["atoms"]}
+    orders = _orders(Chem)
+    for bond in graph["bonds"]:
+        first, second = (indices[atom] for atom in bond["atoms"])
+        native.AddBond(first, second, orders[bond["order"]])
+    molecule = native.GetMol()
+    with rdBase.BlockLogs():
+        try:
+            Chem.SanitizeMol(molecule)
+        except Chem.MolSanitizeException as error:
+            raise MalformedInputError() from error
+    atom_ids = list(indices)
+    bond_ids = [bond["id"] for bond in graph["bonds"]]
+    if _native_graph(molecule, Chem, atom_ids, bond_ids) != graph:
+        raise PreparationError(stage="draft graph correspondence")
+
+    ref = {"owner": "molsyssketcher", "id": "molecular-draft", "generation": revision}
+    original = {"format": "mol", "data": Chem.MolToMolBlock(molecule), "source": ref}
+    context = {
+        "molecule": ref,
+        "chemicalState": revision,
+        "structure": "no-physical-structure",
+        "preparation": ref,
+    }
+    prepared = _prepare(
+        {"documentId": "molecular-draft", "context": context},
+        original,
+        include_svg=False,
+        interpreted=molecule,
+    )["document"]
+    prepared["provider"]["route"] = "python-rdkit-draft"
+    atoms = {atom["id"]: atom_ids[atom["providerIndex"]] for atom in prepared["atoms"]}
+    bonds = {bond["id"]: bond_ids[bond["providerIndex"]] for bond in prepared["bonds"]}
+    for atom in prepared["atoms"]:
+        atom["id"] = atoms[atom["id"]]
+    for bond in prepared["bonds"]:
+        bond["id"] = bonds[bond["id"]]
+        bond["atoms"] = [atoms[atom] for atom in bond["atoms"]]
+    native_atoms = {
+        atom_id: molecule.GetAtomWithIdx(index) for index, atom_id in enumerate(atom_ids)
+    }
+    for atom in prepared["depiction"]["atoms"]:
+        atom["atomId"] = atoms[atom["atomId"]]
+        native_atom = native_atoms[atom["atomId"]]
+        if not atom["label"] and native_atom.GetDegree() == 0:
+            count = native_atom.GetTotalNumHs()
+            atom["label"] = (
+                f"{native_atom.GetSymbol()}H{count}" if count else native_atom.GetSymbol()
+            )
+    for bond in prepared["depiction"]["bonds"]:
+        bond["bondId"] = bonds[bond["bondId"]]
+    return prepared
+
+
+@signal(tags=["molsyssketcher", "rdkit", "draft"], capture_policy=METADATA_ONLY)
+@arg_digest(
+    config="devtools.rdkit_adapter._argdigest",
+    capture_policy=METADATA_ONLY,
+    map={"request": {"kind": "molsyssketcher_rdkit", "rules": ["draft_request"]}},
+)
+def prepare_draft(request):
+    """Read the retained source or validate and depict the exact submitted draft."""
+    _require_rdkit("molsyssketcher.rdkit.prepare_draft")
+    from rdkit import Chem, rdBase
+
+    original = request["source"]["original"]
+    if original["format"] != "smiles":
+        raise UnsupportedFeatureError(reason="drafts from sources other than SMILES")
+    graph = request["graph"]
+    revision = request["revision"]
+    document = None
+    if graph is None:
+        with rdBase.BlockLogs():
+            molecule, _ = _read_molecule("smiles", original["data"], Chem)
+        if molecule is None:
+            raise MalformedInputError()
+        graph = _native_graph(
+            molecule,
+            Chem,
+            [f"atom:{i}" for i in range(molecule.GetNumAtoms())],
+            [f"bond:{i}" for i in range(molecule.GetNumBonds())],
+        )
+    else:
+        document = _prepare_graph(graph, revision, Chem, rdBase)
+    return {
+        "schemaVersion": 1,
+        "kind": "molecular-draft-result",
+        "revision": revision,
+        "provider": {"name": "RDKit", "version": rdBase.rdkitVersion},
+        "graph": graph,
+        "document": document,
+    }

@@ -10,11 +10,15 @@ def main(argv=None):
     )
     parser.parse_args(argv)
 
-    from ._site import read_workspace_site
+    from ._site import DRAFT_EDITOR, DRAFT_WORKER, read_workspace_site
     from ._smonitor import WorkspaceInstallationError
     from ._window import open_window
 
     try:
-        return open_window(read_workspace_site())
+        site = read_workspace_site()
+        worker = DRAFT_WORKER if DRAFT_EDITOR in site else None
+        if worker is not None and not worker.is_file():
+            raise WorkspaceInstallationError()
+        return open_window(site, draft_worker=worker)
     except WorkspaceInstallationError as error:
         parser.exit(1, f"{parser.prog}: {error}\n")

@@ -16,7 +16,7 @@ OUTPUTS = {
 
 
 @dep_digest("PySide6")
-def open_window(site):
+def open_window(site, *, draft_worker=None):
     from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QIODevice, QUrl
     from PySide6.QtWebEngineCore import (
         QWebEngineDownloadRequest,
@@ -85,6 +85,11 @@ def open_window(site):
     window.resize(1360, 880)
     view = QWebEngineView(window)
     page = WorkspacePage(profile, view)
+    provider = None
+    if draft_worker is not None:
+        from ._draft_provider import install_draft_provider
+
+        provider = install_draft_provider(page, draft_worker)
     view.setPage(page)
     window.setCentralWidget(view)
     output_directory = Path.home()
@@ -133,5 +138,7 @@ def open_window(site):
     try:
         return application.exec()
     finally:
+        if provider is not None:
+            provider.stop()
         window.deleteLater()
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)

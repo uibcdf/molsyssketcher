@@ -17,7 +17,7 @@ REVIEW_RECEIPT = REVIEW_DIRECTORY / "guided_workspace_review_20261201.json"
 SAMPLES = "site/samples.json"
 
 
-def build_wheel(destination):
+def build_wheel(destination, *, editor=False):
     with TemporaryDirectory(prefix="molsyssketcher-desktop-build-") as temporary:
         stage = Path(temporary)
         receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
@@ -46,9 +46,20 @@ def build_wheel(destination):
                 str(package / "site"),
                 "--snapshots",
                 str(samples_file),
+                *(["--editor"] if editor else []),
             ],
             check=True,
         )
+        if editor:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "devtools" / "stage-rdkit-worker.py"),
+                    "--draft",
+                    str(package / "draft-preparer.pyz"),
+                ],
+                check=True,
+            )
         wheels = stage / "wheels"
         subprocess.run(
             [sys.executable, "-m", "build", "--no-isolation", "--wheel", "--outdir", str(wheels)],
@@ -63,7 +74,8 @@ def build_wheel(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for the development wheel.")
+    parser.add_argument("--editor", action="store_true", help="include the optional RDKit editor")
     options = parser.parse_args()
     if options.output.exists():
         parser.error("Supply a new output directory.")
-    print(build_wheel(options.output))
+    print(build_wheel(options.output, editor=options.editor))

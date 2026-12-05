@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/60",
+  "sourceBase": "88a77f4367bdd833c57e6ca920b52b74de085c35",
+  "sourceFilesSha256": {
+    "desktop/build.py": "8441399e13e4dcd73aee0450e87caa2d3d12458d645afed3d358284b10c4a700",
+    "desktop/molsyssketcher_desktop/__init__.py": "b58299ef0860a83db20cb6884be41ca24c0d345d3f203891e9d0425041c5ea4c",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "8d2798e6f76676b7756b6ceebf0ee5c9175c9ea0389ab09b66daf11474de4657",
+    "desktop/molsyssketcher_desktop/_site.py": "319908a5de868a11f4017f6983f17cf8de6e0e2ad0ff7313db7c476e918c2725",
+    "desktop/molsyssketcher_desktop/_window.py": "4528985004ab8b280732f8d7aadfc647ff066db55ac5fd92e60d2d8a2b6c6932",
+    "desktop/pyproject.toml": "1cd149e9dbf519508903aa06deb03ea5dc8795601474e1a39df9c73b99391711",
+    "devtools/qt-example.mjs": "128e6f39784ec57c33d3b209eafa5fd872c43d7dc716db8972997a5c0f332f4c",
+    "devtools/rdkit_adapter/__main__.py": "32ad9b44ed54e8ddacedd479ca2319c26ae6f2e84309c9deeffa8bb6890db52f",
+    "devtools/rdkit_adapter/_private/arguments.py": "3c88264754f2401eeba7a34c6570d51759dafd44a141c2c7aa4b66c1c81e32aa",
+    "devtools/rdkit_adapter/draft.py": "a9a640ffe192612642d7c00753ea2e05a7ea6e963a87077d48879ebdea11256c",
+    "devtools/rdkit_adapter/preparation.py": "a2cc14065ed464579aa0626a147ab9d2c4dcba9f085fa05225ff408f12346642",
+    "devtools/receive-desktop-draft.mjs": "ce81172083085c27c2632b44b64b326b84ef4801741656cf1bcde77bfe781158",
+    "devtools/receive-workspace-draft.mjs": "300432c2a7d7ea587a644ed488c5e697181b9649bda918fb17a13aac1bfb0702",
+    "devtools/serve-staged-example.mjs": "12efa6b14fe8cc11934c7c130893163f923dbd48136f55440f71f72ff91f4395",
+    "devtools/source-preparation-route.mjs": "a02aa044d7ec3f4ea902fc5703631fe8d7642c81f5c735e3b581f631efc169ab",
+    "devtools/stage-rdkit-worker.py": "15b5a456729f226bf0e1db54c1c0f793938e77ccd575b556ed5bd034db00a33f",
+    "devtools/stage-workspace.mjs": "378f61ef3be74410750d04ac4dd00adf88c527d8a005d7199e07f13d59a2f294",
+    "examples/workspace-draft.mjs": "e6630643479ffd2001a358d875755f49595df2746e3981fe354afa7d7f9a04c6",
+    "examples/workspace.html": "35ff05793e7e55924cfa512e6e2f05c7538a3698aee680bf1e80568e810b9a69",
+    "examples/workspace.mjs": "be8e0b54036498d87926ff456328091185fe0bd8ca2e06095727645d9cc5f61c"
+  },
+  "scope": {
+    "source": "RDKit-prepared SMILES",
+    "elements": [
+      "C",
+      "N",
+      "O"
+    ],
+    "charge": "neutral",
+    "hydrogens": "implicit",
+    "stereo": "unspecified",
+    "bondOrders": [
+      1,
+      2,
+      3
+    ],
+    "maxAtoms": 32,
+    "maxBonds": 64,
+    "editorProfile": "explicit local draft, separate prepared figure"
+  },
+  "runtime": {
+    "host": "Ixtlilton",
+    "kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "qt": "6.11.2",
+    "rdkit": "2026.09.2"
+  },
+  "configuredUnitLimits": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2304,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "maxRuntimeSeconds": 155,
+    "serialHosts": true
+  },
+  "retainedInputsSha256": {
+    "samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24"
+  },
+  "runs": {
+    "chromium": {
+      "receiptSha256": "9e44a35cdf42befa420385745d587f6e578663d3b9c3109ddf59855012857dfc",
+      "state": "passed",
+      "manifestSha256": "dcad454ca6923e41188aab4104da136824a4043449ba0792b905d466dbe59d21",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "discard_preserves_source_and_interaction_workspace": true
+      },
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "provider": "Draft validated by RDKit 2026.09.2."
+    },
+    "sabuesoQt": {
+      "receiptSha256": "0728bb05498a00aa85a884e85f0c40f78cb54e3a9af8af5de0bc50dd555fde7d",
+      "schemaVersion": 1,
+      "scope": {
+        "kind": "molecular-draft",
+        "nativeProvider": "RDKit"
+      },
+      "displayProfile": "qt-offscreen",
+      "hostHead": "d7fde6c9e30e53a5d0f7372b7e66cf5fb60eb68a",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "preservedConsumerWork": [
+        " M devguide/ARGUMENT_CONTRACTS.md",
+        " M devguide/CHECKPOINT.md",
+        " M devguide/PUBLIC_API.md",
+        " M devguide/pending_proposals/openplbind_source_assessment.md",
+        " M devguide/sources/registry.yaml",
+        " M docs/content/user/data_sources.md",
+        " M docs/content/user/source_capabilities.md",
+        " M sabueso/resolver/source_catalog.json",
+        " M sabueso/resolver/source_terms.json",
+        "?? sabueso/mappings/openplbind.py",
+        "?? sabueso/tools/db/openplbind.py",
+        "?? tests/tools/test_openplbind_offline.py"
+      ],
+      "manifestSha256": "dcad454ca6923e41188aab4104da136824a4043449ba0792b905d466dbe59d21",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2.",
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "standaloneQt": {
+      "receiptSha256": "598150c7ef3867fcab7ef03ed14a77e94c205028d8f4730ee5521c7be2f641e2",
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "manifestSha256": "dcad454ca6923e41188aab4104da136824a4043449ba0792b905d466dbe59d21",
+      "workerSha256": "3ec1c784fd921a10524f4dd494ef59136905f90532bc26b07ebb7db253cff883",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "discard_preserves_source_and_interaction_workspace": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2."
+    }
+  },
+  "privateEditorWheelSha256": "48fe04fa90258c951895b8edb58218882a7e4a4dc5371dc1154821a4a694f1dc",
+  "regressionChecks": {
+    "npmRunCheck": {
+      "libraryPassed": 151,
+      "experimentPassed": 14
+    },
+    "npmRunPackCheck": "Clean consumer passed: uibcdf-molsyssketcher-0.0.0.tgz; 87 files; integrity sha512-aD+dPvgh0CCw0yLZNIu1VZ8ftd/RP4TByHrOIyES1uA3gJKcov09BQFxU5TvHk0s6bp8INh5DpzyOs38l8k7Ag==",
+    "pytestReceptor": {
+      "passed": 48,
+      "selectors": [
+        "test_rdkit_adapter.py",
+        "test_rdkit_diagnostics.py",
+        "test_rdkit_worker_archive.py",
+        "test_editor_experiment.py"
+      ]
+    }
+  },
+  "desktopTransport": {
+    "initialCustomSchemePost": "The local Qt page stopped responding when the draft POST began.",
+    "receivedTransport": "Qt WebChannel with a supervised worker from the private editor wheel."
+  }
+}

@@ -54,6 +54,19 @@ and copies the exact prepared sample bytes from the
 [guided review archive](../devguide/evidence/workspace_visual_review_guided_20261201.zip).
 The launcher checks the resulting resource manifest before it displays the window.
 
+### Enable molecular draft editing
+
+Pass `--editor` to `python desktop/build.py` to include the editor and its
+RDKit worker in the private wheel. Launch it with the Python environment that
+provides RDKit, ArgDigest, DepDigest and SMonitor. The launcher uses Qt
+WebChannel to send an explicit validation request to a supervised local
+Python process.
+
+Open **Ethanol · chemical editing** and choose **Edit molecule** in the
+Molecular View. Edit the atoms or bonds and choose **Validate with RDKit**
+to update the draft drawing. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
+describes the supported chemistry.
+
 ## Check an installed build
 
 Launch from outside the checkout. Open `cases/1brs-ionic.workspace.json` from
