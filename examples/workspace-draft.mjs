@@ -1,36 +1,16 @@
 import {
   applyMolecularDraftEdit,
   createMolecularSvgView,
+  hasMolecularDraftSelection,
+  MOLECULAR_DRAFT_PROFILE,
+  molecularDraftMatchesPreparation,
   prepareMolecularDraftGraph,
   prepareSuppliedMolecule,
+  sameMolecularDraftGraph,
+  supportsMolecularDraftSource,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
 const bondStyle = ["", "single", "double", "triple"];
-
-function matchesMolecule(graph, molecule) {
-  const atoms = new Map(molecule.atoms.map((atom) => [atom.id, atom]));
-  const bonds = new Map(molecule.bonds.map((bond) => [bond.id, bond]));
-  const styles = new Map(
-    molecule.depiction.bonds.map(({ bondId, style }) => [bondId, style]),
-  );
-  return (
-    atoms.size === graph.atoms.length &&
-    bonds.size === graph.bonds.length &&
-    graph.atoms.every(({ id, element, isotope, formalCharge }) => {
-      const atom = atoms.get(id);
-      return (
-        atom?.element === element &&
-        atom.isotope === isotope &&
-        atom.formalCharge === formalCharge
-      );
-    }) &&
-    graph.bonds.every(
-      ({ id, atoms, order }) =>
-        bonds.get(id)?.atoms.every((atom) => atoms.includes(atom)) &&
-        styles.get(id) === bondStyle[order],
-    )
-  );
-}
 
 function options(select, rows, prompt) {
   const previous = select.value;
@@ -105,14 +85,13 @@ async function requestDraft(payload, signal) {
   });
 }
 
-export function mountMolecularDraftEditor(panel, originalView) {
+export function mountMolecularDraftEditor(
+  panel,
+  originalView,
+  { restored, save, onSourceEdited },
+) {
   const source = originalView.state.accepted.document;
-  if (
-    source.original.format !== "smiles" ||
-    source.provider.route !== "python-rdkit-source" ||
-    source.depiction.covalentContinuations
-  )
-    return null;
+  if (!supportsMolecularDraftSource(source)) return null;
 
   const section = document.createElement("section");
   section.dataset.molecularDraft = "";
@@ -139,6 +118,7 @@ export function mountMolecularDraftEditor(panel, originalView) {
       <label>Bond partner <select id="draft-partner"></select></label>
       <button type="button" id="draft-add-bond">Add bond</button>
       <button type="button" id="draft-validate">Validate with RDKit</button>
+      <button type="button" id="draft-save">Save draft</button>
     </fieldset>
     <div data-draft-preview aria-label="Validated draft drawing" hidden></div>`;
   panel.querySelector(":scope > svg").after(section);
@@ -157,12 +137,14 @@ export function mountMolecularDraftEditor(panel, originalView) {
     original: source.original,
     context: source.context,
   };
-  let graph = null;
+  let graph = restored?.graph ?? null;
+  let selection = restored?.selection ?? null;
+  let sourceEdited = restored?.sourceEdited ?? false;
   let view = null;
   let active = null;
   let revision = 0;
-  let nextAtom = 1;
-  let nextBond = 1;
+  let nextAtom = restored?.nextAtom ?? 1;
+  let nextBond = restored?.nextBond ?? 1;
 
   const showStatus = (message) => {
     status.textContent = message;
@@ -174,17 +156,21 @@ export function mountMolecularDraftEditor(panel, originalView) {
     byId("remove-atom").disabled = !atom.value;
     byId("change-bond").disabled = !bond.value;
     byId("remove-bond").disabled = !bond.value;
-    byId("add-atom").disabled = (graph?.atoms.length ?? 0) >= 32;
+    byId("add-atom").disabled =
+      (graph?.atoms.length ?? 0) >= MOLECULAR_DRAFT_PROFILE.maxAtoms ||
+      nextAtom === Number.MAX_SAFE_INTEGER;
     byId("add-bond").disabled =
       !atom.value ||
       !partner.value ||
       atom.value === partner.value ||
-      graph?.bonds.length >= 64 ||
+      graph?.bonds.length >= MOLECULAR_DRAFT_PROFILE.maxBonds ||
+      nextBond === Number.MAX_SAFE_INTEGER ||
       graph?.bonds.some(
         ({ atoms }) =>
           atoms.includes(atom.value) && atoms.includes(partner.value),
       );
     byId("validate").disabled = !graph || !!active;
+    byId("save").disabled = !graph;
   }
 
   function updateTargets() {
@@ -206,22 +192,31 @@ export function mountMolecularDraftEditor(panel, originalView) {
     controls();
   }
 
-  function selectPreview(kind, semanticId) {
+  function reflectPreviewSelection() {
     if (preview.hidden) return;
-    view.setSelection(
-      semanticId ? { kind, semanticId } : null,
-      view.state.accepted.scene.generation,
-    );
+    view.setSelection(selection, view.state.accepted.scene.generation);
+  }
+
+  function reflectTargetSelection() {
+    if (selection?.kind === "atom") atom.value = selection.semanticId;
+    if (selection?.kind === "bond") {
+      bond.value = selection.semanticId;
+      order.value = String(
+        graph.bonds.find(({ id }) => id === bond.value).order,
+      );
+    }
   }
 
   atom.onchange = () => {
-    selectPreview("atom", atom.value);
+    selection = atom.value ? { kind: "atom", semanticId: atom.value } : null;
+    reflectPreviewSelection();
     controls();
   };
   bond.onchange = () => {
     const selected = graph?.bonds.find(({ id }) => id === bond.value);
     if (selected) order.value = String(selected.order);
-    selectPreview("bond", bond.value);
+    selection = bond.value ? { kind: "bond", semanticId: bond.value } : null;
+    reflectPreviewSelection();
     controls();
   };
   partner.onchange = controls;
@@ -240,9 +235,13 @@ export function mountMolecularDraftEditor(panel, originalView) {
       return;
     }
     ++revision;
+    if (!hasMolecularDraftSelection(graph, selection)) selection = null;
+    if (selectedAtom) selection = { kind: "atom", semanticId: selectedAtom };
+    sourceEdited = true;
+    onSourceEdited(true);
     clearPreview();
     updateTargets();
-    if (selectedAtom) atom.value = selectedAtom;
+    reflectTargetSelection();
     controls();
     showStatus("Draft changed. Validate to update its drawing.");
   }
@@ -320,7 +319,10 @@ export function mountMolecularDraftEditor(panel, originalView) {
         throw Error("Unbound draft receipt");
       const received = prepareMolecularDraftGraph(result.graph);
       if (!submitted) {
-        if (result.document !== null || !matchesMolecule(received, source))
+        if (
+          result.document !== null ||
+          !molecularDraftMatchesPreparation(received, source)
+        )
           throw Error("Source graph mismatch");
         graph = received;
         updateTargets();
@@ -329,12 +331,12 @@ export function mountMolecularDraftEditor(panel, originalView) {
       }
       const prepared = prepareSuppliedMolecule(result.document);
       if (
-        JSON.stringify(received) !== JSON.stringify(submitted) ||
+        !sameMolecularDraftGraph(received, submitted) ||
         prepared.context.preparation.generation !== token ||
         prepared.context.molecule.generation !== token ||
         prepared.provider.route !== "python-rdkit-draft" ||
         prepared.provider.version !== result.provider.version ||
-        !matchesMolecule(received, prepared)
+        !molecularDraftMatchesPreparation(received, prepared)
       )
         throw Error("Prepared draft mismatch");
       clearPreview();
@@ -353,16 +355,14 @@ export function mountMolecularDraftEditor(panel, originalView) {
       candidate.setPointerNavigation("disabled");
       candidate.fit();
       candidate.subscribeInteraction((event) => {
-        if (event.kind !== "selection" || !event.pick) return;
-        const target = event.pick.kind === "atom" ? atom : bond;
-        target.value = event.pick.semanticId;
-        if (target === bond)
-          order.value = String(
-            graph.bonds.find(({ id }) => id === bond.value).order,
-          );
+        if (event.kind !== "selection") return;
+        selection = event.pick
+          ? { kind: event.pick.kind, semanticId: event.pick.semanticId }
+          : null;
+        reflectTargetSelection();
         controls();
       });
-      if (atom.value) selectPreview("atom", atom.value);
+      reflectPreviewSelection();
       showStatus(`Draft validated by RDKit ${result.provider.version}.`);
     } catch {
       if (current())
@@ -385,6 +385,11 @@ export function mountMolecularDraftEditor(panel, originalView) {
     active?.abort();
     active = null;
     graph = null;
+    selection = null;
+    sourceEdited = false;
+    nextAtom = 1;
+    nextBond = 1;
+    onSourceEdited(false);
     clearPreview();
     controls();
     byId("start").hidden = false;
@@ -399,7 +404,26 @@ export function mountMolecularDraftEditor(panel, originalView) {
   };
   byId("validate").onclick = () => void prepare(graph);
   byId("discard").onclick = discard;
+  const snapshot = () =>
+    graph && { graph, selection, sourceEdited, nextAtom, nextBond };
+  byId("save").onclick = () => {
+    try {
+      save(snapshot());
+    } catch {
+      showStatus("The draft could not be saved.");
+    }
+  };
+  if (restored) {
+    byId("start").hidden = true;
+    byId("discard").hidden = false;
+    updateTargets();
+    reflectTargetSelection();
+    controls();
+    onSourceEdited(sourceEdited);
+    showStatus("Draft restored. Validate to prepare its drawing.");
+  }
   return {
+    snapshot,
     dispose() {
       discard();
       section.remove();

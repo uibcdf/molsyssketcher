@@ -318,7 +318,8 @@ identifiers of surviving objects. **Validate with RDKit** prepares a separate
 drawing for the current revision. A rejected validation leaves the draft
 available for correction. **Discard draft** returns to exploration of the
 retained source and interaction workspace. Draft persistence and invalidation
-of dependent interaction contexts are P6.2.
+of dependent interaction contexts follow the
+[saved draft profile](#saved-workspace-drafts-and-interaction-scope).
 
 Stage the browser workspace with `--editor` and the reviewed
 `site/samples.json` from the [guided review archive](evidence/workspace_visual_review_guided_20261201.zip).
@@ -345,6 +346,31 @@ Qt 6.11.2. The checks prepare ethanol, change a bond order, reject the neutral
 oxygen triple bond, remove a terminal carbon, add an atom and bond, remove a
 bond, and discard the draft. Every host uses RDKit 2026.09.2.
 [Executed receiving](evidence/workspace_draft_editing_20261205.json)
+
+### Saved workspace drafts and interaction scope
+
+**Save draft** writes a `sketcher-workspace-draft` schema 1 JSON file. It holds
+the exact source workspace, declared graph, semantic selection and identity
+counters. Drafts that fail chemical validation can be saved. **Open draft**
+checks the whole file before replacing the workspace and restores the draft at
+a fresh revision. The draft drawing becomes available after explicit RDKit
+validation. **Undo opening** restores the previous workspace and its draft
+declarations. **Save workspace** captures the two source views.
+
+An accepted chemical edit retires interaction contexts whose exact owner
+parent matches the edited source. The Interaction View and its exported SVG
+label those results historical. The original owner observations, quantities
+and mappings remain inspectable. The saved draft records the retirement,
+including when the graph returns to its original declarations. Pages that refer
+to another structure, preparation or source generation keep their own scope.
+
+The **Ethanol · water hydrogen bond** example uses the retained Baker–Hubbard
+page from MolSysMT. The native control verifies the 0.3 nm distance, the
+donor, hydrogen and acceptor roles, and the complete quantity records through
+PyUnitWizard. The workspace restores those exact records alongside the draft.
+The browser and Sabueso Qt receivers hold an actual RDKit reply across Open
+and verify that the reply cannot validate the new revision. The three hosts
+save identical draft bytes. [Executed receiving](evidence/workspace_draft_context_20261205.json) · [Forgejo #61](https://git.uibcdf.org/MolI/molsyssketcher/issues/61)
 
 Introduce explicit edit tools for atoms and bonds, selection/deletion, fragment
 placement and coordinate manipulation. Extend rings/templates and advanced

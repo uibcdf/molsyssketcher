@@ -611,6 +611,7 @@ export function renderInteractionFigure(
   measure: TextMeasurer,
   atomLayers: InteractionAtomLayers | null,
   pharmacophore: InteractionPharmacophore | null,
+  draftContext?: "historical",
 ): SVGSVGElement {
   const create = svgElements(document);
   const { width, height } = scene.bounds;
@@ -634,6 +635,10 @@ export function renderInteractionFigure(
     });
   }
   line(title.textContent, 24, 19);
+  if (draftContext === "historical") {
+    y += 16;
+    line("Historical interactions · original molecular context", 24, 14);
+  }
   const drawingTop = y + 16;
   const diagram = renderInteractionDiagramSvg(scene, document);
   if (atomLayers) showInteractionAtomLayers(diagram, scene, atomLayers);
@@ -659,7 +664,11 @@ export function renderInteractionFigure(
     ...JSON.parse(metadata.textContent!),
     ...(atomLayers && { atomLayers }),
     ...(pharmacophore && { pharmacophore }),
-    figure: { scope: "complete-visible-diagram", bounds: scene.bounds },
+    figure: {
+      scope: "complete-visible-diagram",
+      bounds: scene.bounds,
+      ...(draftContext === "historical" && { draftContext }),
+    },
   });
   const projection = renderInteractionProjectionSvg(
     scene.document,

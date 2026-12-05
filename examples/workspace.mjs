@@ -2,6 +2,9 @@ import {
   createInteractionInspector,
   createMolecularInspector,
   createSketcherWorkspace,
+  isDraftInteractionHistorical,
+  prepareSketcherWorkspaceDraftSnapshot,
+  WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
 
@@ -21,14 +24,22 @@ const draftEditor = document.querySelector(
 )
   ? (await import("./draft-editor.mjs")).mountMolecularDraftEditor
   : null;
-if (draftEditor)
-  element("sample").append(new Option("Ethanol · chemical editing", "ethanol"));
+if (draftEditor) {
+  element("sample").append(
+    new Option("Ethanol · chemical editing", "ethanol"),
+    new Option("Ethanol · water hydrogen bond", "ethanol-water"),
+  );
+  element("open-draft-label").hidden = false;
+}
 if (samples["missing-mass"])
   element("sample").append(
     new Option("Missing mass demonstration", "missing-mass"),
   );
 let controls = [];
 let intent = 0;
+let draftInteractionContext;
+let mountedDraft;
+let draftBeforeOpening;
 
 function mountDrawingNavigation(panel, view, viewName) {
   const button = document.createElement("button");
@@ -53,21 +64,28 @@ function mountDrawingNavigation(panel, view, viewName) {
   panel.querySelector(":scope > svg").before(button);
 }
 
-async function open(input) {
+async function open(input, kind = "workspace") {
   const request = ++intent;
   workspace.cancel();
   element("cancel").disabled = false;
   element("undo").disabled = true;
-  status.textContent = "Opening workspace…";
+  status.textContent =
+    kind === "draft" ? "Opening draft…" : "Opening workspace…";
   try {
-    const snapshot = input && (await input());
+    const supplied = input && (await input());
     if (request !== intent) return;
+    const draftFile =
+      kind === "draft" ? prepareSketcherWorkspaceDraftSnapshot(supplied) : null;
+    const restoredDraft = input ? draftFile?.draft : draftBeforeOpening;
     const result = await (input
-      ? workspace.replace(snapshot)
+      ? workspace.replace(draftFile?.workspace ?? supplied)
       : workspace.undo());
     if (request !== intent) return;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
+    draftBeforeOpening =
+      input && workspace.canUndo ? mountedDraft?.snapshot() : undefined;
     for (const control of controls) control.dispose();
+    mountedDraft = undefined;
     const { molecular, interaction } = workspace.views;
     const mount = (kind) =>
       host.querySelector(`[data-workspace-panel="${kind}"]`);
@@ -100,16 +118,55 @@ async function open(input) {
         inspectorOptions,
       ),
     ];
-    const editor = draftEditor?.(molecularPanel, molecular);
-    if (editor) controls.push(editor);
+    draftInteractionContext = undefined;
+    if (draftEditor) {
+      const note = document.createElement("p");
+      note.dataset.draftContextNote = "";
+      note.hidden = true;
+      note.setAttribute("role", "status");
+      note.textContent = "Historical interactions · original molecular context";
+      interactionPanel.querySelector(":scope > svg").before(note);
+      let sourceEdited = false;
+      const reviseInteractionScope = () => {
+        if (!interaction.state.accepted) return;
+        const historical = isDraftInteractionHistorical(
+          molecular.state.accepted.document.context,
+          interaction.state.accepted.document.page,
+          sourceEdited,
+        );
+        draftInteractionContext = historical ? "historical" : undefined;
+        note.hidden = !historical;
+        if (historical) interactionPanel.dataset.draftContext = "historical";
+        else delete interactionPanel.dataset.draftContext;
+      };
+      mountedDraft = draftEditor(molecularPanel, molecular, {
+        restored: restoredDraft,
+        save: saveDraft,
+        onSourceEdited(edited) {
+          sourceEdited = edited;
+          reviseInteractionScope();
+        },
+      });
+      if (mountedDraft) {
+        const unsubscribe = interaction.subscribeInspection(
+          reviseInteractionScope,
+        );
+        controls.push(mountedDraft, { dispose: unsubscribe });
+      }
+    }
     for (const id of ["save", "molecular-svg", "interaction-svg"])
       element(id).disabled = false;
-    status.textContent = input
-      ? "Workspace opened."
-      : "Previous workspace restored.";
+    status.textContent = draftFile
+      ? "Draft opened."
+      : input
+        ? "Workspace opened."
+        : "Previous workspace restored.";
   } catch {
     if (request === intent)
-      status.textContent = "The workspace could not be opened.";
+      status.textContent =
+        kind === "draft"
+          ? "The draft could not be opened."
+          : "The workspace could not be opened.";
   } finally {
     if (request === intent) {
       element("cancel").disabled = true;
@@ -130,19 +187,24 @@ element("cancel").onclick = () => {
   status.textContent = "Opening canceled.";
 };
 element("undo").onclick = () => void open(null);
-element("open-file").onchange = (event) => {
+function openFile(event, kind, limit) {
   const input = event.currentTarget;
   const file = input.files[0];
   input.value = "";
   if (!file) return;
   void open(async () => {
-    if (file.size > 6_500_000) throw Error("Workspace file exceeds the limit.");
+    if (file.size > limit) throw Error("File exceeds the size limit.");
     const text = new TextDecoder("utf-8", { fatal: true }).decode(
       await file.arrayBuffer(),
     );
     return JSON.parse(text);
-  });
-};
+  }, kind);
+}
+element("open-file").onchange = (event) =>
+  openFile(event, "workspace", 6_500_000);
+if (draftEditor)
+  element("open-draft-file").onchange = (event) =>
+    openFile(event, "draft", WORKSPACE_DRAFT_FILE_LIMIT);
 
 function download(text, filename, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -151,6 +213,20 @@ function download(text, filename, type) {
   link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function saveDraft(draft) {
+  const text =
+    JSON.stringify(
+      prepareSketcherWorkspaceDraftSnapshot({
+        schemaVersion: 1,
+        kind: "sketcher-workspace-draft",
+        workspace: workspace.exportSnapshot(),
+        draft,
+      }),
+    ) + "\n";
+  if (new TextEncoder().encode(text).byteLength > WORKSPACE_DRAFT_FILE_LIMIT)
+    throw Error("Draft file exceeds the size limit.");
+  download(text, "molecular-draft.json", "application/json");
 }
 element("save").onclick = () =>
   download(
@@ -166,7 +242,9 @@ element("molecular-svg").onclick = () =>
   );
 element("interaction-svg").onclick = () =>
   download(
-    workspace.views.interaction.exportFigureSvg(),
+    workspace.views.interaction.exportFigureSvg({
+      draftContext: draftInteractionContext,
+    }),
     "interaction.svg",
     "image/svg+xml",
   );

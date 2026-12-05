@@ -701,7 +701,7 @@ export class InteractionSvgView {
     return new XMLSerializer().serializeToString(copy);
   }
   /** Export the complete visible diagram with a printed source legend. */
-  exportFigureSvg(): string {
+  exportFigureSvg(options?: { readonly draftContext?: "historical" }): string {
     if (this.#disposed)
       throw new SketcherError("disposed", "The diagram has been disposed.");
     if (!this.#accepted)
@@ -715,6 +715,7 @@ export class InteractionSvgView {
       this.#measurer.measure,
       this.#atomLayers,
       this.#pharmacophore,
+      options?.draftContext,
     );
     return new XMLSerializer().serializeToString(figure);
   }

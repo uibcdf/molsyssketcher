@@ -10,6 +10,7 @@ ORIGIN = f"{SCHEME}://{HOST}"
 START_URL = ORIGIN + "/index.html"
 OUTPUTS = {
     "workspace.json": ("Save workspace", "Workspace (*.json)"),
+    "molecular-draft.json": ("Save draft", "Molecular draft (*.json)"),
     "molecular.svg": ("Export molecular SVG", "SVG figure (*.svg)"),
     "interaction.svg": ("Export interaction SVG", "SVG figure (*.svg)"),
 }

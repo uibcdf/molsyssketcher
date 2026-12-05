@@ -1,0 +1,144 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  applyMolecularDraftEdit,
+  isDraftInteractionHistorical,
+  prepareSketcherWorkspaceDraftSnapshot,
+} from "../dist/index.js";
+import ethanol from "./data/editor-experiment.json" with { type: "json" };
+import native from "./data/editor-native-interactions.json" with { type: "json" };
+import interfaces from "./data/real-interface.json" with { type: "json" };
+
+function snapshot(graph = ethanol.initialGraph, sourceEdited = false) {
+  return {
+    schemaVersion: 1,
+    kind: "sketcher-workspace-draft",
+    workspace: {
+      schemaVersion: 1,
+      kind: "sketcher-workspace-snapshot",
+      molecular: {
+        schemaVersion: 1,
+        kind: "molecular-view-snapshot",
+        coordinateSystem: "nonphysical-drawing-units",
+        document: native.source,
+        atomLayer: null,
+        annotations: null,
+      },
+      interaction: {
+        schemaVersion: 3,
+        kind: "interaction-diagram-snapshot",
+        coordinateSystem: "nonphysical-drawing-units",
+        routingAlgorithm: "rectilinear-congestion@2",
+        document: interfaces.cases[0].input,
+        pins: [],
+        presentation: { collapsedParents: [] },
+        filter: { occurrenceIndices: null },
+      },
+    },
+    draft: { graph, sourceEdited, nextAtom: 1, nextBond: 1, selection: null },
+  };
+}
+
+test("a saved unvalidated graph owns its source, selection and retired identities", () => {
+  const graph = applyMolecularDraftEdit(ethanol.initialGraph, {
+    kind: "set-bond-order",
+    bondId: "bond:1",
+    order: 3,
+  });
+  const file = snapshot(graph, true);
+  file.draft.selection = { kind: "bond", semanticId: "bond:1" };
+  file.draft.nextAtom = 3;
+  const saved = prepareSketcherWorkspaceDraftSnapshot(
+    JSON.parse(JSON.stringify(file)),
+  );
+  file.draft.selection.semanticId = "bond:0";
+  assert.equal(saved.draft.selection.semanticId, "bond:1");
+  assert.equal(saved.draft.graph.bonds[1].order, 3);
+  assert.equal(saved.draft.nextAtom, 3);
+  assert.equal(saved.draft.sourceEdited, true);
+  assert.equal(saved.workspace.molecular.document.original.data, "CCO\n");
+  assert(Object.isFrozen(saved.draft.graph));
+});
+
+test("a changed or retired draft cannot claim the original interaction context is current", () => {
+  const changed = applyMolecularDraftEdit(ethanol.initialGraph, {
+    kind: "remove-atom",
+    atomId: "atom:0",
+  });
+  assert.throws(
+    () => prepareSketcherWorkspaceDraftSnapshot(snapshot(changed)),
+    /retired source context/u,
+  );
+  const backToOriginal = prepareSketcherWorkspaceDraftSnapshot(
+    snapshot(ethanol.initialGraph, true),
+  );
+  assert.equal(backToOriginal.draft.sourceEdited, true);
+  assert.equal(
+    isDraftInteractionHistorical(
+      native.source.context,
+      native.page,
+      backToOriginal.draft.sourceEdited,
+    ),
+    true,
+  );
+});
+
+test("draft files refuse reassigned identities, unavailable selections and rewound counters", () => {
+  const file = structuredClone(snapshot());
+  file.draft.sourceEdited = true;
+  file.draft.graph.atoms[0].element = "N";
+  assert.throws(
+    () => prepareSketcherWorkspaceDraftSnapshot(file),
+    /identity scope/u,
+  );
+  file.draft.graph.atoms[0].element = "C";
+  file.draft.selection = { kind: "atom", semanticId: "lost" };
+  assert.throws(
+    () => prepareSketcherWorkspaceDraftSnapshot(file),
+    /selection is unavailable/u,
+  );
+  file.draft.selection = null;
+  file.draft.graph.atoms.push({
+    id: "draft-atom:1",
+    element: "C",
+    isotope: null,
+    formalCharge: 0,
+  });
+  assert.throws(
+    () => prepareSketcherWorkspaceDraftSnapshot(file),
+    /identity scope/u,
+  );
+  file.draft.nextAtom = 2;
+  assert.equal(
+    prepareSketcherWorkspaceDraftSnapshot(file).draft.graph.atoms.length,
+    4,
+  );
+});
+
+test("historic status targets the exact native owner context and preserves independent results", () => {
+  const { context } = native.source;
+  assert.equal(
+    isDraftInteractionHistorical(context, native.page, false),
+    false,
+  );
+  assert.equal(isDraftInteractionHistorical(context, native.page, true), true);
+  assert.equal(
+    isDraftInteractionHistorical(ethanol.source.context, native.page, true),
+    false,
+  );
+  assert.equal(
+    isDraftInteractionHistorical(
+      {
+        ...context,
+        preparation: { ...context.preparation, generation: "other" },
+      },
+      native.page,
+      true,
+    ),
+    false,
+  );
+  assert.equal(
+    isDraftInteractionHistorical(context, interfaces.cases[0].input.page, true),
+    false,
+  );
+});

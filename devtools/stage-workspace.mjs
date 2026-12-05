@@ -104,6 +104,50 @@ if (editor) {
       annotations: null,
     },
   });
+  const { source, page } = JSON.parse(
+    readFileSync(
+      new URL("../tests/data/editor-native-interactions.json", import.meta.url),
+    ),
+  );
+  samples["ethanol-water"] = prepareSketcherWorkspaceSnapshot({
+    ...samples.ethanol,
+    molecular: { ...samples.ethanol.molecular, document: source },
+    interaction: {
+      schemaVersion: 3,
+      kind: "interaction-diagram-snapshot",
+      coordinateSystem: "nonphysical-drawing-units",
+      routingAlgorithm: DIAGRAM_ROUTING.algorithm,
+      pins: [],
+      filter: { occurrenceIndices: null },
+      presentation: { collapsedParents: [] },
+      document: {
+        schemaVersion: 2,
+        kind: "interaction-diagram",
+        id: page.document.id,
+        page,
+        parents: ["Ethanol", "Water"].map((label, parentIndex) => ({
+          parentIndex,
+          label,
+          summary: {
+            kind: "source-summary",
+            atomIds: page.correspondence.atoms
+              .filter((atom) => atom.parentIndex === parentIndex)
+              .map((atom) => atom.atomId),
+            reason:
+              "Native participant identities in the ethanol–water test geometry.",
+            provenance: { analysis: page.analysis },
+          },
+        })),
+        composition: {
+          mode: "interface-centered",
+          left: [0],
+          right: [1],
+          mediators: [],
+        },
+        groups: [],
+      },
+    },
+  });
 }
 const html = readFileSync(
   new URL("../examples/workspace.html", import.meta.url),

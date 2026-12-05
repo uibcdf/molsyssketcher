@@ -1,6 +1,6 @@
 import { SketcherError } from "./diagnostics.js";
-import { INPUT_LIMITS, snapshotJson } from "./json.js";
-import type { JsonValue } from "./types.js";
+import { INPUT_LIMITS, sameJson, snapshotJson } from "./json.js";
+import type { JsonValue, PreparedMolecule } from "./types.js";
 
 export interface MolecularDraftAtom {
   readonly id: string;
@@ -18,6 +18,78 @@ export interface MolecularDraftBond {
 export interface MolecularDraftGraph {
   readonly atoms: readonly MolecularDraftAtom[];
   readonly bonds: readonly MolecularDraftBond[];
+}
+
+export type MolecularDraftSelection = {
+  readonly kind: "atom" | "bond";
+  readonly semanticId: string;
+} | null;
+
+export const MOLECULAR_DRAFT_PROFILE = Object.freeze({
+  elements: Object.freeze(["C", "N", "O"]),
+  maxAtoms: 32,
+  maxBonds: 64,
+});
+
+const draftBondStyle = ["", "single", "double", "triple"] as const;
+
+/** Bound to the source-preparation lane that supplies the exact native axis. */
+export function supportsMolecularDraftSource(
+  source: PreparedMolecule,
+): boolean {
+  return (
+    source.original.format === "smiles" &&
+    source.provider.route === "python-rdkit-source" &&
+    !source.depiction.covalentContinuations
+  );
+}
+
+/** Compare an owner-declared graph with the prepared identity and display axes. */
+export function molecularDraftMatchesPreparation(
+  graph: MolecularDraftGraph,
+  molecule: PreparedMolecule,
+): boolean {
+  if (
+    molecule.atoms.length !== graph.atoms.length ||
+    molecule.bonds.length !== graph.bonds.length
+  )
+    return false;
+  const atoms = new Map(molecule.atoms.map((atom) => [atom.id, atom]));
+  const bonds = new Map(molecule.bonds.map((bond) => [bond.id, bond]));
+  const styles = new Map(
+    molecule.depiction.bonds.map(({ bondId, style }) => [bondId, style]),
+  );
+  return (
+    graph.atoms.every(({ id, element, isotope, formalCharge }) => {
+      const atom = atoms.get(id);
+      return (
+        atom?.element === element &&
+        atom.isotope === isotope &&
+        atom.formalCharge === formalCharge
+      );
+    }) &&
+    graph.bonds.every(
+      ({ id, atoms: endpoints, order }) =>
+        bonds.get(id)?.atoms.every((atom) => endpoints.includes(atom)) &&
+        styles.get(id) === draftBondStyle[order],
+    )
+  );
+}
+
+export function hasMolecularDraftSelection(
+  graph: MolecularDraftGraph,
+  selection: MolecularDraftSelection,
+): boolean {
+  if (selection === null) return true;
+  const objects = selection.kind === "atom" ? graph.atoms : graph.bonds;
+  return objects.some(({ id }) => id === selection.semanticId);
+}
+
+export function sameMolecularDraftGraph(
+  left: MolecularDraftGraph,
+  right: MolecularDraftGraph,
+): boolean {
+  return sameJson(left, right);
 }
 
 export type MolecularDraftEdit =

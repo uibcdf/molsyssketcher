@@ -135,25 +135,31 @@ def prepare_draft(request):
         raise UnsupportedFeatureError(reason="drafts from sources other than SMILES")
     graph = request["graph"]
     revision = request["revision"]
+    with rdBase.BlockLogs():
+        molecule, _ = _read_molecule("smiles", original["data"], Chem)
+    if molecule is None:
+        raise MalformedInputError()
+    source_graph = _native_graph(
+        molecule,
+        Chem,
+        [f"atom:{i}" for i in range(molecule.GetNumAtoms())],
+        [f"bond:{i}" for i in range(molecule.GetNumBonds())],
+    )
     document = None
-    if graph is None:
-        with rdBase.BlockLogs():
-            molecule, _ = _read_molecule("smiles", original["data"], Chem)
-        if molecule is None:
-            raise MalformedInputError()
-        graph = _native_graph(
-            molecule,
-            Chem,
-            [f"atom:{i}" for i in range(molecule.GetNumAtoms())],
-            [f"bond:{i}" for i in range(molecule.GetNumBonds())],
-        )
-    else:
+    if graph is not None:
+        source_atoms = {atom["id"]: atom for atom in source_graph["atoms"]}
+        source_bonds = {bond["id"]: set(bond["atoms"]) for bond in source_graph["bonds"]}
+        if any(source_atoms.get(atom["id"], atom) != atom for atom in graph["atoms"]) or any(
+            bond["id"] in source_bonds and source_bonds[bond["id"]] != set(bond["atoms"])
+            for bond in graph["bonds"]
+        ):
+            raise UnsupportedFeatureError(reason="reassigning a retained source identity")
         document = _prepare_graph(graph, revision, Chem, rdBase)
     return {
         "schemaVersion": 1,
         "kind": "molecular-draft-result",
         "revision": revision,
         "provider": {"name": "RDKit", "version": rdBase.rdkitVersion},
-        "graph": graph,
+        "graph": source_graph if graph is None else graph,
         "document": document,
     }

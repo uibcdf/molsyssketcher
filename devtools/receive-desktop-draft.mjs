@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -39,6 +39,38 @@ const check = (name, value) => {
   receipt.checks[name] = value === true;
   assert.equal(value, true, name);
 };
+const chooseSaveTarget = `
+import runpy
+import sys
+from pathlib import Path
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QFileDialog
+
+launcher, destination = sys.argv[1:]
+exec_dialog = QFileDialog.exec
+expected = {"molecular-draft.json": "Save draft", "interaction.svg": "Export interaction SVG"}
+
+def save_to_test_directory(dialog):
+    name = Path(dialog.selectedFiles()[0]).name
+    assert dialog.windowTitle() == expected[name]
+
+    def accept():
+        dialog.setDirectory(destination)
+        dialog.selectFile(name)
+        dialog.accept()
+
+    dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
+    QTimer.singleShot(0, accept)
+    result = exec_dialog(dialog)
+    if result:
+        with (Path(destination) / "native-save-dialogs.txt").open("a") as log:
+            log.write(f"{name}\\n")
+    return result
+
+QFileDialog.exec = save_to_test_directory
+sys.argv = [launcher]
+runpy.run_path(launcher, run_name="__main__")
+`;
 mkdirSync(output, { mode: 0o700 });
 const reservation = createServer();
 await new Promise((done) => reservation.listen(0, "127.0.0.1", done));
@@ -46,7 +78,7 @@ const port = reservation.address().port;
 await new Promise((done) => reservation.close(done));
 const { child, assertRunning, closeLog } = launchOwned(
   "python",
-  [join(installed, "bin", "molsyssketcher")],
+  ["-c", chooseSaveTarget, join(installed, "bin", "molsyssketcher"), output],
   {
     name: "standalone MolSysSketcher",
     logPath: join(output, "desktop.log"),
@@ -82,9 +114,23 @@ try {
     () => location.href === "molsyssketcher://workspace/index.html",
   );
   receipt.browser = await page.send("Browser.getVersion");
+  const receiveDownload = async (activate, path) => {
+    await activate();
+    const deadline = Date.now() + 10_000;
+    while (!existsSync(path) && Date.now() < deadline) await delay(50);
+    assert(existsSync(path), "The Qt save dialog did not deliver the file.");
+  };
   await receiveWorkspaceDraft(
-    { page, check, receipt, output },
+    { page, check, receipt, output, receiveDownload },
     (method, params) => page.send(method, params),
+  );
+  check(
+    "both_native_save_dialogs_are_accepted",
+    readFileSync(join(output, "native-save-dialogs.txt"), "utf8")
+      .trim()
+      .split("\n")
+      .sort()
+      .join(",") === "interaction.svg,molecular-draft.json",
   );
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";

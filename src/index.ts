@@ -27,13 +27,19 @@ export type { DiagnosticCode } from "./diagnostics.js";
 export { INPUT_LIMITS } from "./json.js";
 export {
   applyMolecularDraftEdit,
+  hasMolecularDraftSelection,
+  MOLECULAR_DRAFT_PROFILE,
+  molecularDraftMatchesPreparation,
   prepareMolecularDraftGraph,
+  sameMolecularDraftGraph,
+  supportsMolecularDraftSource,
 } from "./molecular-draft.js";
 export type {
   MolecularDraftAtom,
   MolecularDraftBond,
   MolecularDraftEdit,
   MolecularDraftGraph,
+  MolecularDraftSelection,
 } from "./molecular-draft.js";
 export { buildMolecularScene, hitTestMolecularScene } from "./scene.js";
 export type {
@@ -61,6 +67,15 @@ export {
   createSketcherWorkspace,
   prepareSketcherWorkspaceSnapshot,
 } from "./workspace.js";
+export {
+  isDraftInteractionHistorical,
+  prepareSketcherWorkspaceDraftSnapshot,
+  WORKSPACE_DRAFT_FILE_LIMIT,
+} from "./workspace-draft.js";
+export type {
+  SketcherWorkspaceDraftSnapshot,
+  WorkspaceMolecularDraft,
+} from "./workspace-draft.js";
 export type {
   SketcherWorkspaceSnapshot,
   SketcherWorkspaceOptions,

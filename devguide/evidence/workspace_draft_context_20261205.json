@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/61",
+  "sourceBase": "2261e5de2025e4a3d322a8c552b9bdd0adf060f4",
+  "sourceFilesSha256": {
+    "desktop/molsyssketcher_desktop/_window.py": "6ea92f13a6baab307b8605b253e2e052acee97d00a8617bed02bdb67f5043660",
+    "devtools/rdkit_adapter/draft.py": "f58620a0410d6e4156b2a8d4713c9f0cd25e28c1343d56a83e6a6da65a1a873e",
+    "devtools/receive-desktop-draft.mjs": "c6d220cfb2a8365fe51ae4e73d1d67eba9d1ec4dda4b21d7005ac23b50fdfdbd",
+    "devtools/receive-workspace-draft.mjs": "126292993e52894cf6d6e2c1a4e972d4ba575154035b418e7d24ce362e480a0f",
+    "devtools/stage-workspace.mjs": "031381c39fee3293db5bdd1c83cc6aa14951adbc846d7feee2ec9833e607130c",
+    "examples/workspace-draft.mjs": "5ca6d393d89a7e2af60846b5d50691903a5734f1d8b9434c06c6b8feb3ea7e1e",
+    "examples/workspace.html": "347f3fb3a67639e92bcef2afe302f2d561b779143c2f9aa4e182a6617581616e",
+    "examples/workspace.mjs": "b0dd123c861296630e49bf23a55b568408dc9fb64472d2de7ecf42e14265ed05",
+    "src/index.ts": "c45adb6d8f6010d68b1eff22d00189ae5757b5a1e552ab93942e8e2e1a39c88c",
+    "src/interaction-svg.ts": "c1b09f73d652477f35d758dd61cda500befe5366a9576d852ac6cb1722bb2b22",
+    "src/interaction-view.ts": "80ba370f2a97abc8e87349beb03d58bdf1bfec5cd77959e30316029915dbc49e",
+    "src/molecular-draft.ts": "58b256ccb4661679a7a79c50cda675e9150b22d369eb53dae7965cae11c965c4",
+    "src/workspace-draft.ts": "8627ee3a961cfd870008b84fa183f0d3bd2f69b991c038dd69f000c02f9e1416",
+    "tests/workspace-draft.test.mjs": "53fd67fd630b07c8601b1ad1f2d5d41786efbafb0386b90b9299379ed2e2f16a"
+  },
+  "runtime": {
+    "host": "Ixtlilton",
+    "architecture": "x86_64",
+    "python": "3.14.10",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "qt": "6.11.2",
+    "rdkit": "2026.09.2"
+  },
+  "configuredUnitLimits": {
+    "cpuQuotaPercent": 200,
+    "memoryHighMiB": 1536,
+    "memoryMaxMiB": 2304,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "maxRuntimeSeconds": 150
+  },
+  "retainedInputsSha256": {
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24",
+    "tests/data/editor-native-interactions.json": "727ee67d6905a890a97f4183870826a52dd2d687973d974e5442c032997bff75"
+  },
+  "runs": {
+    "chromium": {
+      "receiptSha256": "dab1d064abe764dd62963f3ac4d8b545186d866bd534b7a1d1783f3aae89d8a5",
+      "draftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+      "historicalFigureSha256": "e280914527d1ad1c9ea7071e516af2245057a3456eaa2287db33ee015d3d48c3",
+      "state": "passed",
+      "manifestSha256": "00d7616c0e29145b91ee628413e19b3dc0027b1755273c25f2820fd00e0600fe",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true
+      },
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "provider": "Draft validated by RDKit 2026.09.2."
+    },
+    "sabuesoQt": {
+      "receiptSha256": "62d5f34c7a33cadd9b6ed0005d092047f8002dfe8b30fa2f34a2e2311df92ad9",
+      "draftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+      "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741",
+      "schemaVersion": 1,
+      "scope": {
+        "kind": "molecular-draft",
+        "nativeProvider": "RDKit"
+      },
+      "displayProfile": "qt-offscreen",
+      "hostHead": "a6b7b626904de56aba257af24b29414d2b259d16",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "preservedConsumerWork": [],
+      "manifestSha256": "00d7616c0e29145b91ee628413e19b3dc0027b1755273c25f2820fd00e0600fe",
+      "checks": {
+        "unauthenticated_origin_refuses": true,
+        "foreign_origin_refuses": true,
+        "write_methods_refuse": true,
+        "owned_frame_verified": true,
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "late_response_contains_a_real_native_preparation": true,
+        "a_late_provider_reply_cannot_validate_the_reopened_draft": true,
+        "example_assets_and_host_module_unchanged": true,
+        "no_page_script_errors": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Sabueso/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2.",
+      "state": "passed",
+      "ownedProcessesTerminated": true
+    },
+    "standaloneQt": {
+      "receiptSha256": "930356c000a609b7eb1339eee09a73bf13fc0949c8db12927750c67f8d06c67a",
+      "draftSha256": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+      "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741",
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "manifestSha256": "00d7616c0e29145b91ee628413e19b3dc0027b1755273c25f2820fd00e0600fe",
+      "workerSha256": "b76bbab6b9bf981a167829a62efdbbef2f5e762c4231ee5ca4036c294dd7a544",
+      "checks": {
+        "source_rdkit_graph_is_available_in_the_workspace": true,
+        "changing_bond_order_draws_the_native_double_bond": true,
+        "a_native_valence_refusal_keeps_the_draft_and_original_selection": true,
+        "terminal_atom_removal_keeps_surviving_atom_and_bond_identifiers": true,
+        "adding_an_atom_and_bond_prepares_the_new_identifiers": true,
+        "removing_a_bond_keeps_its_atoms_in_the_draft": true,
+        "editing_an_independent_molecule_leaves_the_interaction_scope_current": true,
+        "discard_preserves_source_and_interaction_workspace": true,
+        "opening_an_unedited_draft_leaves_its_exact_source_page_current": true,
+        "editing_retires_the_exact_native_context_without_altering_its_records": true,
+        "the_exported_figure_carries_the_historical_status": true,
+        "native_download_saves_invalid_bond_selection_and_exact_workspace": true,
+        "undo_of_workspace_opening_restores_its_draft_context": true,
+        "reopening_a_draft_keeps_exact_source_selection_and_retirement": true,
+        "a_refused_draft_file_leaves_the_active_draft_and_views_intact": true,
+        "reopened_drafts_never_reuse_retired_atom_identifiers": true,
+        "restored_draft_requires_a_fresh_native_validation": true,
+        "both_native_save_dialogs_are_accepted": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "provider": "Draft validated by RDKit 2026.09.2."
+    }
+  },
+  "privateEditorWheelSha256": "e4019c584a78b326c168f504d2e1357f677f4fc5198ba4ca90cc5a4eba78b598",
+  "nativeControl": {
+    "lockedMolSysMT": "0.23.0+1045.gbe9aadc06",
+    "lockedSource": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "sharedDevelopmentMolSysMT": "0.24.0+8.g50406ff99",
+    "sharedRunOutcome": "The byte-exact fixture assertion differed in 13 MolSysMT version attribution fields.",
+    "lockedRunPassed": 49,
+    "bothVersionsVerifiedWithPyUnitWizard": true,
+    "method": "baker_hubbard",
+    "donorAcceptorDistance": {
+      "value": 0.3,
+      "unit": "nm"
+    },
+    "roles": [
+      "donor",
+      "hydrogen",
+      "acceptor"
+    ]
+  },
+  "regressionChecks": {
+    "npmRunCheck": {
+      "libraryPassed": 155,
+      "experimentPassed": 14
+    },
+    "npmRunPackCheck": "Clean consumer passed: uibcdf-molsyssketcher-0.0.0.tgz; 89 files; integrity sha512-eJDbhHv2qGITdQIY9sef0LLazTdXh5RhfZftDo8/iZTMfgaXgmsEKa1+2Jize4MO8obD3F9DrbaMYuPA9OgOGw=="
+  }
+}

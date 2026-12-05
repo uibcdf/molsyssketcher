@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -8,7 +11,7 @@ import { receiveQtExample } from "./qt-example.mjs";
 const kind = "workspace-example";
 
 export async function receiveWorkspaceDraft(
-  { page, check, receipt, output },
+  { page, check, receipt, output, receiveDownload },
   send,
 ) {
   async function click(selector) {
@@ -65,6 +68,47 @@ export async function receiveWorkspaceDraft(
         document.querySelector(`[data-draft-preview] [data-bond-id="${id}"]`)
           ?.dataset.bondStyle ?? null,
       id,
+    );
+  async function download(selector, name) {
+    const path = resolve(output, name);
+    assert(!existsSync(path));
+    if (receiveDownload) {
+      await receiveDownload(() => click(selector), path, name);
+    } else {
+      await send("Page.setDownloadBehavior", {
+        behavior: "allow",
+        downloadPath: resolve(output),
+      });
+      await click(selector);
+      const stop = Date.now() + 10_000;
+      while (!existsSync(path) && Date.now() < stop) await delay(50);
+      assert(existsSync(path), `The host did not save ${name}.`);
+    }
+    return path;
+  }
+  async function openDraft(path, expected = "Draft opened.") {
+    const { root } = await send("DOM.getDocument", { depth: 1 });
+    const { nodeId } = await send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "#open-draft-file",
+    });
+    await send("DOM.setFileInputFiles", { nodeId, files: [path] });
+    await page.waitForFunction(
+      (message) => document.querySelector("#status").textContent === message,
+      expected,
+    );
+  }
+  const isHistorical = () =>
+    page.evaluate(() =>
+      Boolean(
+        document.querySelector(
+          '[data-draft-context="historical"] [data-draft-context-note]:not([hidden])',
+        ),
+      ),
+    );
+  const workspaceText = () =>
+    page.evaluate(() =>
+      JSON.stringify(window.workspaceExample.workspace.exportSnapshot()),
     );
 
   await page.waitForFunction(() => !!window.workspaceExample);
@@ -190,6 +234,10 @@ export async function receiveWorkspaceDraft(
       )),
   );
   await page.screenshot({ path: `${output}/molecular-draft.png` });
+  check(
+    "editing_an_independent_molecule_leaves_the_interaction_scope_current",
+    !(await isHistorical()),
+  );
 
   await click("#draft-discard");
   check(
@@ -204,6 +252,178 @@ export async function receiveWorkspaceDraft(
         original,
       )),
   );
+
+  await choose("#sample", "ethanol-water");
+  await click("#open-example");
+  await page.waitForFunction(
+    () =>
+      window.workspaceExample.workspace.views.interaction.state.accepted
+        .document.id === "ethanol-water-editor",
+  );
+  const sourceWorkspace = await workspaceText();
+  await click("#draft-start");
+  await status("Draft opened from the original source.");
+  check(
+    "opening_an_unedited_draft_leaves_its_exact_source_page_current",
+    !(await isHistorical()),
+  );
+
+  await click("#draft-add-atom");
+  await click("#draft-remove-atom");
+  await choose("#draft-bond", "bond:1");
+  await choose("#draft-order", "3");
+  await click("#draft-change-bond");
+  await click("#draft-validate");
+  await status("RDKit could not validate");
+  check(
+    "editing_retires_the_exact_native_context_without_altering_its_records",
+    (await isHistorical()) && (await workspaceText()) === sourceWorkspace,
+  );
+
+  const svg = readFileSync(
+    await download("#interaction-svg", "interaction.svg"),
+    "utf8",
+  );
+  check(
+    "the_exported_figure_carries_the_historical_status",
+    await page.evaluate((svg) => {
+      const figure = new DOMParser().parseFromString(svg, "image/svg+xml");
+      const meta = JSON.parse(figure.querySelector("metadata").textContent);
+      return (
+        meta.figure.draftContext === "historical" &&
+        figure
+          .querySelector('[data-layer="figure-legend"]')
+          .textContent.includes("Historical interactions")
+      );
+    }, svg),
+  );
+
+  const path = await download("#draft-save", "molecular-draft.json");
+  const written = JSON.parse(readFileSync(path, "utf8"));
+  const sourceData = JSON.parse(sourceWorkspace);
+  check(
+    "native_download_saves_invalid_bond_selection_and_exact_workspace",
+    written.kind === "sketcher-workspace-draft" &&
+      JSON.stringify(written.workspace) === JSON.stringify(sourceData) &&
+      written.draft.sourceEdited &&
+      written.draft.nextAtom === 2 &&
+      written.draft.graph.bonds.some(
+        (bond) => bond.id === "bond:1" && bond.order === 3,
+      ) &&
+      written.draft.selection.kind === "bond" &&
+      written.draft.selection.semanticId === "bond:1",
+  );
+
+  await choose("#sample", "interface");
+  await click("#open-example");
+  await page.waitForFunction(
+    () =>
+      window.workspaceExample.workspace.views.interaction.state.accepted
+        .document.id !== "ethanol-water-editor",
+  );
+  await click("#undo");
+  await status("Draft restored.");
+  check(
+    "undo_of_workspace_opening_restores_its_draft_context",
+    (await isHistorical()) && (await workspaceText()) === sourceWorkspace,
+  );
+
+  await choose("#sample", "interface");
+  await click("#open-example");
+  await page.waitForFunction(
+    () =>
+      window.workspaceExample.workspace.views.interaction.state.accepted
+        .document.id !== "ethanol-water-editor",
+  );
+  await openDraft(path);
+  await status("Draft restored.");
+  check(
+    "reopening_a_draft_keeps_exact_source_selection_and_retirement",
+    (await isHistorical()) &&
+      (await workspaceText()) === sourceWorkspace &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#draft-bond").value === "bond:1" &&
+          document.querySelector("#draft-order").value === "3" &&
+          document.querySelector("[data-draft-preview]").hidden,
+      )),
+  );
+
+  const corrupt = join(output, "unsupported-draft.json");
+  writeFileSync(corrupt, JSON.stringify({ ...written, schemaVersion: 99 }));
+  await openDraft(corrupt, "The draft could not be opened.");
+  check(
+    "a_refused_draft_file_leaves_the_active_draft_and_views_intact",
+    (await isHistorical()) &&
+      (await workspaceText()) === sourceWorkspace &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#draft-bond").value === "bond:1" &&
+          document.querySelector("#draft-order").value === "3",
+      )),
+  );
+  await click("#draft-add-atom");
+  check(
+    "reopened_drafts_never_reuse_retired_atom_identifiers",
+    await page.evaluate(
+      () => document.querySelector("#draft-atom").value === "draft-atom:2",
+    ),
+  );
+  await click("#draft-remove-atom");
+  await click("#draft-validate");
+  await status("RDKit could not validate");
+  check(
+    "restored_draft_requires_a_fresh_native_validation",
+    await isHistorical(),
+  );
+
+  if (!(await page.evaluate(() => !!window.molsyssketcherDraftChannel))) {
+    await page.evaluate(() => {
+      const original = window.fetch.bind(window);
+      window.fetch = async (url, options) => {
+        const reply = await original(url, options);
+        if (url !== "./prepare-draft" || !JSON.parse(options.body).graph)
+          return reply;
+        window.fetch = original;
+        const payload = await reply.text();
+        window.heldDraftReply = JSON.parse(payload);
+        return new Promise((done) => {
+          window.releaseDraftReply = () =>
+            done(new Response(payload, { status: reply.status }));
+        });
+      };
+    });
+    await choose("#draft-bond", "bond:1");
+    await choose("#draft-order", "1");
+    await click("#draft-change-bond");
+    await click("#draft-validate");
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    check(
+      "late_response_contains_a_real_native_preparation",
+      await page.evaluate(
+        () =>
+          window.heldDraftReply.kind === "molecular-draft-result" &&
+          !!window.heldDraftReply.document,
+      ),
+    );
+    await openDraft(path);
+    await page.evaluate(async () => {
+      window.releaseDraftReply();
+      await new Promise((done) => setTimeout(done, 20));
+    });
+    check(
+      "a_late_provider_reply_cannot_validate_the_reopened_draft",
+      (await isHistorical()) &&
+        (await page.evaluate(
+          () =>
+            document
+              .querySelector("#draft-status")
+              .textContent.startsWith("Draft restored.") &&
+            document.querySelector("#draft-order").value === "3" &&
+            document.querySelector("[data-draft-preview]").hidden,
+        )),
+    );
+  }
 }
 
 if (import.meta.main) {
@@ -221,8 +441,17 @@ if (import.meta.main) {
         loopbackUrl,
         receive: async (context) => {
           const cdp = await context.page.context().newCDPSession(context.page);
-          await receiveWorkspaceDraft(context, (method, params) =>
-            cdp.send(method, params),
+          const receiveDownload = async (activate, path, expectedName) => {
+            const [download] = await Promise.all([
+              context.page.waitForEvent("download"),
+              activate(),
+            ]);
+            assert.equal(download.suggestedFilename(), expectedName);
+            await download.saveAs(path);
+          };
+          await receiveWorkspaceDraft(
+            { ...context, receiveDownload },
+            (method, params) => cdp.send(method, params),
           );
         },
       }),

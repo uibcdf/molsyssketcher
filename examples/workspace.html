@@ -138,6 +138,12 @@
       width: 100%;
       height: 240px;
     }
+    [data-draft-context="historical"] [data-draft-context-note] {
+      margin: 0;
+      padding: 8px 12px;
+      border-inline-start: 3px solid #9a681c;
+      background: #fff5e3;
+    }
     @media (max-width: 740px) {
       [data-molsyssketcher-workspace] {
         grid-template-columns: minmax(0, 1fr);
@@ -158,6 +164,10 @@
     <label
       >Open workspace
       <input id="open-file" type="file" accept=".json,application/json" />
+    </label>
+    <label id="open-draft-label" hidden
+      >Open draft
+      <input id="open-draft-file" type="file" accept=".json,application/json" />
     </label>
     <button type="button" id="cancel" disabled>Cancel opening</button>
   </form>

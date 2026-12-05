@@ -67,6 +67,11 @@ Molecular View. Edit the atoms or bonds and choose **Validate with RDKit**
 to update the draft drawing. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
 
+Use **Save draft** to keep the draft, the selected atom or bond and its
+source workspace. **Open draft** restores the file from a native file picker.
+Use **Validate with RDKit** to prepare a drawing for the reopened revision.
+[Draft format and interaction scope](../devguide/EDITOR.md#saved-workspace-drafts-and-interaction-scope)
+
 ## Check an installed build
 
 Launch from outside the checkout. Open `cases/1brs-ionic.workspace.json` from
