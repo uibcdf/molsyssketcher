@@ -1,6 +1,7 @@
 # Current checkpoint
 
-Updated: **2026-12-05**, America/Mexico_City. Product work continues on Forgejo.
+Updated: **2026-12-10**, America/Mexico_City. Development pauses after the
+completed implementation plan.
 D49's exact-source Ixtlilton validation and private Conda qualification passed.
 GitHub access and mirroring remain paused.
 
@@ -9,6 +10,21 @@ GitHub access and mirroring remain paused.
 The [living plan](IMPLEMENTATION_PLAN.md) records
 **69 microsteps: 69 done, 0 partial and 0 todo**. This is **100% complete**
 for the documented development profiles.
+
+The annotated [Forgejo tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
+pins `e481cdfafa736b1ac73338589f8d84173c175b3c`, the completed development
+source milestone. D56 records the editor acceptance and
+[Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65) records
+the tag and the review. D53 supplies the local Linux and Python 3.14
+validation scope for the source milestone.
+
+Resume from Forgejo `main` with the [restart commands](RESUMING.md) and
+choose the next scope from the [open follow-ups](ISSUE_TRACKING.md#open-follow-ups-at-the-pause--2026-12-10).
+The [shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton)
+identifies the checksummed test and benchmark inputs outside the clone.
+The pause check verified all 170 entries on Ixtlilton and passed the
+documentation, report-index and package-version checks with the pinned tools.
+
 Both primary views retain independent acceptance. P6.1 receives basic
 atom and bond tools for the neutral implicit-H C/N/O profile in Chromium,
 Sabueso Qt and the installed local Qt editor. The native journey covers

@@ -1,7 +1,7 @@
 # MolSysSketcher developer guide
 
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
-[restart commands](RESUMING.md) and [owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
+[restart commands](RESUMING.md) and [open follow-ups](ISSUE_TRACKING.md#open-follow-ups-at-the-pause--2026-12-10).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
 D49 records the frozen-source Ixtlilton validation and private Conda
 qualification. D53 describes the current shared Linux development profile.

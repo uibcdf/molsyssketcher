@@ -1,9 +1,10 @@
 # Resuming development on Forgejo
 
-Status on **2026-12-03**. Product implementation continues in the Forgejo
-workspace and `MolI_dev@3.14`. D49 receives its private candidate and D53
-continues development and source tags with the shared editable Sabueso
-installation. Start with the
+Status on **2026-12-10**. The 69-step plan is complete for the documented
+profiles. The [annotated tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
+pins the accepted source milestone. Forgejo `main` carries the pause
+handoff, and D53 records the local Linux development profile with the
+shared editable Sabueso installation. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
 Do not contact GitHub or mirror there. Dated pause evidence remains historical.
@@ -14,12 +15,14 @@ Read root `AGENTS.md`, the guide's `AGENTS.md`, the repository README, this guid
 README, CHECKPOINT.md and IMPLEMENTATION_PLAN.md. Read INTERACTION_LAYOUT_PROFILE.md
 and its receipt before changing I2.3. The archived checkpoint is historical.
 
-Use local facts first:
+Check the local clone and its Forgejo references.
 
 ```bash
 git status --short --branch
+git remote get-url --push origin
+git rev-parse HEAD
+git ls-remote origin refs/heads/main 'refs/tags/0.2.0^{}'
 git log --oneline refs/remotes/origin/main..HEAD
-git diff --stat refs/remotes/origin/main..HEAD
 node --version
 npm --version
 python --version
@@ -40,26 +43,32 @@ is no longer used for development.
 
 ## Recover environment and evidence locally
 
-Activate the maintainer-selected environment explicitly if the launching tool
-still inherits the old prefix:
+Activate the maintainer-selected environment from the local Conda installation:
 
 ```bash
-source /fast_data/home/liliana/miniconda3/etc/profile.d/conda.sh
+sketcher_conda_base=$(conda info --base)
+source "$sketcher_conda_base/etc/profile.d/conda.sh"
 conda activate MolI_dev@3.14
 python --version
 node --version
 npm --version
 ```
 
-Use existing source editables in `repos@MolI`; do not modify the shared prefix or
-copy old environment binaries. MolSysSketcher is TypeScript/ESM, not a Python
-package. The new environment supplies Node 24.22.3/npm 11.19.1/Python 3.14.10;
-the source's declared Node 24.22.1 pin is preserved and local patch-version
-receiving is explicit in the migration receipt. The 705 verified local Node
-dependency entries match the same package-lock digest. If dependency restoration
-is needed later, use the standard pinned npm route with a task-owned cache, or
-its offline form when the required cache is populated. No dependency solve or
-shared installation was needed to reconcile this clone.
+Use the existing source editables in `repos@MolI` and preserve the shared
+prefix. The source milestone used Python 3.14.10, Node 24.22.1 and npm
+11.19.1. On 2026-12-10 the active shell reported Python 3.14.10, Node
+24.22.3 and npm 12.2.3. Check the versions before running gates and use a
+task-owned toolchain to match the project's Node and npm pins. The
+[shared-data manifest](shared-development-inputs.sha256) identifies
+`nodejs-24.22.1-h5bd7f29_0.conda`, which bundles both pinned tools. The
+[adoption receipt](evidence/typescript_adoption_20261116.json) records the
+upstream Node and npm archives and digests.
+
+Restore development dependencies with `npm ci` and a task-owned cache.
+Use its offline form when the cache is populated. The migration receipt's
+705 dependency entries describe the earlier recovered dependency tree.
+See [temporary development resources](WORKSPACE.md#temporary-development-resources)
+for regeneration and cleanup.
 
 The [retained evidence](evidence/pause_20261115/README.md) is self-contained in this
 clone. Verify ZIP and member SHA256 hashes against the manifest before extracting

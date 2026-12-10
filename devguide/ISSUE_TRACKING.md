@@ -6,7 +6,29 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Open follow-ups at the pause — 2026-12-10
+
+[Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65) is
+closed after the editor acceptance. The [checkpoint](CHECKPOINT.md#restart-from-here)
+links the `0.2.0` source milestone and the completed 69-step plan.
+Forgejo listed these open issue scopes on 2026-12-10:
+
+- [#1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1) tracks suite
+  admission and artifact qualification. D49 supplies the completed private
+  Linux qualification evidence.
+- [#6](https://git.uibcdf.org/MolI/molsyssketcher/issues/6) tracks
+  source-linked Molecular View integration fragments.
+- [#32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32),
+  [#33](https://git.uibcdf.org/MolI/molsyssketcher/issues/33),
+  [#34](https://git.uibcdf.org/MolI/molsyssketcher/issues/34) and
+  [#35](https://git.uibcdf.org/MolI/molsyssketcher/issues/35) hold the
+  interface burial, observed and hypothetical pharmacophore, and
+  nonbonded potential follow-ups.
+
 ## Current dependencies and review — 2026-11-28
+
+The following table records the November review snapshot. Use the pause
+follow-ups and linked receipts for the latest verified state.
 
 | Owner or scope | Latest verified status | Next evidence |
 | --- | --- | --- |

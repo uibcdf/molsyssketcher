@@ -1,13 +1,11 @@
 # Living implementation plan
 
-Updated: 2026-12-05. The versioned Conda recipe builds the private archive
-received by both visual profiles in Chromium and Qt. The annotated Forgejo
-tag `0.1.0` records the development checkpoint. Release creation and Conda
-publication are deferred under D33. D49's exact-source Ixtlilton validation
-and private archive receiving complete P5.3 and P5.4. D53 uses Sabueso's
-editable installation in the shared Linux development environment for
-development and source-tag receiving. D56 records the editor review and
-completes the 69-step plan for the documented profiles.
+Updated: 2026-12-10. D56 records the editor review and completes the 69-step
+plan for the documented profiles. The annotated
+[Forgejo tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
+pins that source milestone. D49 records the completed private Linux archive
+qualification for P5.3 and P5.4. D53 defines the current source-tag and
+validation scope in the shared Linux development environment.
 [Decisions](DECISIONS.md) · [Current priorities](CHECKPOINT.md#restart-from-here)
 [Linked profile](LINKED_VIEW_PROFILE.md) ·
 [Forgejo #21](https://git.uibcdf.org/MolI/molsyssketcher/issues/21) ·
@@ -109,7 +107,7 @@ resource profile. [Suite foundation audit](CHECKPOINT.md#suite-admission-and-gen
 Diego accepts the finite P0.6 feature and load matrix under D52, including the
 40 ms connector selection limit on Nauta.
 [P0.6 acceptance](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)
-Use each remaining step's specific acceptance requirement to select new work.
+Use the accepted profiles and their evidence when reviewing future changes.
 P4.5 and I5.5 received maintainer acceptance for their two connected-display
 journeys under D44.
 [Visual acceptance](TESTS_AND_VALIDATION.md#maintainer-acceptance-of-the-visual-journeys)
