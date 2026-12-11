@@ -106,6 +106,25 @@
       grid-row: 1;
       align-self: center;
     }
+    .workspace-source {
+      margin: 0;
+      padding: 0.35em 0.65em;
+      border-radius: 4px;
+      background: #eef3f6;
+      color: #304e61;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+    [data-workspace-relationship="participant"],
+    [data-workspace-relationship="source"] {
+      background: #e5f1ed;
+      color: #185744;
+    }
+    [data-workspace-relationship="conflict"],
+    [data-workspace-relationship="different-context"] {
+      background: #fff5e3;
+      color: #704613;
+    }
     [data-deposited-boundaries] li + li {
       margin-top: 0.4rem;
     }

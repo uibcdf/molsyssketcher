@@ -17,6 +17,41 @@ and the existing `molecular` and `interaction` view snapshots. Both
 source identities retain their own meaning. The pair can include one
 pinned molecular reference and a diagram from a different analysis.
 
+### Reading the two sources
+
+`inspectWorkspaceRelationship(molecularDocument, interactionDocument)`
+validates the prepared molecule and interaction diagram. Pass the two
+accepted documents, for example `snapshot.molecular.document` and
+`snapshot.interaction.document`. The returned value is immutable. Invalid
+documents still fail their normal input checks. The function compares the
+source pair, independently of selections, filtering and draft changes.
+
+| Returned kind | Meaning |
+| --- | --- |
+| `independent` | No matching molecular identity occurs on the native parent axis. |
+| `different-context` | The molecular ID occurs, but the owner, generation, state, structure or preparation differs. |
+| `summary-only` | A matching context has a source summary without a prepared drawing to compare. |
+| `conflict` | The context matches and the prepared documents differ. |
+| `source` | The prepared parent matches exactly. No retained occurrence uses an atom of this parent. |
+| `participant` | The prepared parent matches exactly and at least one retained role contains an atom bound to it. |
+
+Only `source` and `participant` include the native `parentIndex` and
+declared `label`. The index refers to the native axis even when panels
+are reordered. Participation follows the occurrences on the loaded page.
+A catalog entry alone cannot establish participation. A filtered-out
+observation still belongs to the retained page. Use the inspector for
+visibility, evaluation coverage and the original query count.
+
+The workspace example displays the molecule ID and relationship in the
+molecular panel, and the analysis ID and structure index in the interaction
+panel. A single retained family uses the same `interactionTypeLabel(type)`
+as the diagram. Headers follow accepted source replacements and Undo.
+No relationship claim is serialized in the workspace or inferred from a
+label. The historical draft warning refers to edits of the source and
+remains separate.
+
+### Opening and saving
+
 `workspace.replace(file)` prepares both views in a hidden, inert mount
 and publishes the pair together. Acquire the new `workspace.views`
 references after acceptance. Either preparation can refuse while leaving

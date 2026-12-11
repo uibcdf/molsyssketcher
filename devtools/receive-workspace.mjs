@@ -434,14 +434,30 @@ async function receive({ page, check, output, receipt }, send) {
   await status("Workspace opened.");
   if (participantReview) {
     const samples = JSON.parse(readFileSync(join(site, "samples.json")));
+    const independent = "Independent reference";
     const cases = [
-      ["1iep-bts", "BTS", 17],
-      ["1iep-sti", "STI/explicit-hydrogens", 69],
-      ["1brs-bts", "BTS", 17],
-      ["1brs-arg", "1brs-ionic/ARG-A83", 11],
-      ["1brs-asp", "1brs-ionic/ASP-D39", 8],
+      ["1iep-bts", "BTS", 17, independent],
+      [
+        "1iep-sti",
+        "STI/explicit-hydrogens",
+        69,
+        "Diagram participant · STI · 1IEP reference ligand",
+      ],
+      ["1brs-bts", "BTS", 17, independent],
+      [
+        "1brs-arg",
+        "1brs-ionic/ARG-A83",
+        11,
+        "Diagram participant · Barnase · ARG A:83",
+      ],
+      [
+        "1brs-asp",
+        "1brs-ionic/ASP-D39",
+        8,
+        "Diagram participant · Barstar · ASP D:39",
+      ],
     ];
-    async function expectPair([name, id, count]) {
+    async function expectPair([name, id, count, relationship]) {
       await page.waitForFunction(
         ({ id, diagram }) =>
           document.querySelector("[data-workspace-panel=molecular] > h2")
@@ -452,14 +468,26 @@ async function receive({ page, check, output, receipt }, send) {
       );
       const current = await page.evaluate(() => {
         const { workspace } = workspaceExample;
+        const text = (selector) => document.querySelector(selector).innerText;
         return {
           snapshot: workspace.exportSnapshot(),
+          relationship: text("[data-workspace-relationship]"),
+          heading: text("[data-workspace-panel=interaction] > h2"),
+          analysis: text("[data-workspace-analysis]"),
           atoms: workspace.views.molecular.state.accepted.scene.atoms.length,
           drawings: document.querySelectorAll("[data-workspace-panel] > svg")
             .length,
         };
       });
       assert.deepEqual(current.snapshot, samples[name]);
+      const type = name.startsWith("1iep") ? "Hydrogen bond" : "Ionic contact";
+      const source = samples[name].interaction.document.page;
+      assert.equal(current.heading, `Interaction View · ${type}`);
+      assert.equal(
+        current.analysis,
+        `${source.analysis.id} · Structure ${source.structureIndex}`,
+      );
+      assert.equal(current.relationship, relationship);
       return current.atoms === count && current.drawings === 2;
     }
     for (const entry of cases) {
@@ -482,6 +510,89 @@ async function receive({ page, check, output, receipt }, send) {
     check("undo_restores_arg_and_ionic_page", await expectPair(cases[3]));
     await chooseFile(join(output, "workspace.json"));
     check("reopen_recovers_asp_and_ionic_page", await expectPair(cases[4]));
+    const stale = JSON.parse(saved);
+    stale.molecular.document.context.preparation.generation = "different";
+    await openFile("stale-boundaries.json", JSON.stringify(stale));
+    await status("The workspace could not be opened.");
+    check(
+      "stale_continuations_refused_before_relabeling",
+      await expectPair(cases[4]),
+    );
+    for (const [kind, message, change] of [
+      [
+        "different-context",
+        "Independent reference · Different molecular context",
+        (source) => {
+          // The separate preparation must still agree with its own boundaries.
+          source.context.preparation.generation = "different";
+          source.depiction.generation = "different";
+          const target = source.depiction.covalentContinuations.target;
+          target.context = structuredClone(source.context);
+          target.depictionGeneration = source.depiction.generation;
+        },
+      ],
+      [
+        "conflict",
+        "Unconfirmed match · Prepared documents differ",
+        (source) => (source.original.source.generation = "other"),
+      ],
+    ]) {
+      const collision = JSON.parse(saved);
+      change(collision.molecular.document);
+      await openFile(`${kind}.json`, JSON.stringify(collision));
+      await status("Workspace opened.");
+      assert.deepEqual(
+        await page.evaluate(
+          () =>
+            document.querySelector("[data-workspace-relationship]").dataset
+              .workspaceRelationship,
+        ),
+        kind,
+      );
+      await openFile(`refused-${kind}.json`, '{"schemaVersion":2}');
+      await status("The workspace could not be opened.");
+      const retained = await page.evaluate(() => ({
+        snapshot: workspaceExample.workspace.exportSnapshot(),
+        label: document.querySelector("[data-workspace-relationship]")
+          .innerText,
+      }));
+      assert.deepEqual(retained.snapshot, collision);
+      check(`same_name_${kind}_survives_refusal`, retained.label === message);
+      await click("#undo");
+      await status("Previous workspace restored.");
+      check(`undo_${kind}_recovers_exact_match`, await expectPair(cases[4]));
+    }
+    check(
+      "independent_replacement_and_retirement_clear_the_match",
+      await page.evaluate(async () => {
+        const { workspace, samples } = workspaceExample;
+        const { molecular, interaction } = workspace.views;
+        const label = document.querySelector("[data-workspace-relationship]");
+        const replacement = await molecular.replace(
+          samples.interface.molecular.document,
+        );
+        if (
+          replacement.status !== "accepted" ||
+          label.innerText !== "Independent reference" ||
+          document.querySelector("[data-workspace-panel=molecular] > h2")
+            .innerText !== "Molecular View · BTS"
+        )
+          return false;
+        const { scene } = interaction.state.accepted;
+        interaction.invalidate({
+          kind: "parent",
+          parentIndex: 0,
+          instanceId: scene.instanceId,
+          sceneGeneration: scene.generation,
+        });
+        await Promise.resolve();
+        return (
+          label.dataset.workspaceRelationship === "unavailable" &&
+          document.querySelector("[data-workspace-analysis]").innerText ===
+            "No current diagram"
+        );
+      }),
+    );
     return;
   }
   if (ionicReview) {

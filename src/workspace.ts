@@ -1,7 +1,13 @@
 import { DocumentController } from "./controller.js";
 import type { ReplacementResult } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
-import { prepareMolecularViewSnapshot } from "./documents.js";
+import {
+  prepareMolecularViewSnapshot,
+  prepareSuppliedMolecule,
+  sameMolecularContext,
+} from "./documents.js";
+import { prepareInteractionDiagram } from "./interaction-diagram.js";
+import { inspectInteractionPage } from "./interaction-page.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import { createInteractionSvgView } from "./interaction-view.js";
@@ -10,7 +16,7 @@ import type {
   InteractionSvgView,
   InteractionSvgViewOptions,
 } from "./interaction-view.js";
-import { snapshotJson } from "./json.js";
+import { sameJson, snapshotJson } from "./json.js";
 import type { MolecularViewSnapshot } from "./types.js";
 import { createMolecularSvgView } from "./view.js";
 import type { MolecularSvgView, MolecularSvgViewOptions } from "./view.js";
@@ -40,6 +46,61 @@ export interface SketcherWorkspaceFigures {
   readonly snapshot: SketcherWorkspaceSnapshot;
   readonly molecularSvg: string;
   readonly interactionSvg: string;
+}
+
+/** Only an exact prepared document can expose a corresponding diagram parent. */
+export type WorkspaceRelationship =
+  | {
+      readonly kind:
+        | "independent"
+        | "different-context"
+        | "summary-only"
+        | "conflict";
+    }
+  | {
+      readonly kind: "participant" | "source";
+      readonly parentIndex: number;
+      readonly label: string;
+    };
+
+/** Compare the two source documents, independent of current display filters.
+ * Participation requires an atom in a retained native observation. */
+export function inspectWorkspaceRelationship(
+  molecularDocument: unknown,
+  interactionDocument: unknown,
+): WorkspaceRelationship {
+  const molecule = prepareSuppliedMolecule(molecularDocument);
+  const { page, parents } = prepareInteractionDiagram(interactionDocument);
+  // The diagram validator requires unique contexts and a complete atom map.
+  // Its presentation order may differ from the native parent axis.
+  const contexts = page.document.parents;
+  const index = contexts.findIndex((context) =>
+    sameMolecularContext(molecule.context, context),
+  );
+  if (index < 0) {
+    const sameId = contexts.some(
+      (context) => context.molecule.id === molecule.context.molecule.id,
+    );
+    return Object.freeze({
+      kind: sameId ? "different-context" : "independent",
+    });
+  }
+  const parent = parents.find(({ parentIndex }) => parentIndex === index)!;
+  if ("summary" in parent) return Object.freeze({ kind: "summary-only" });
+  if (!sameJson(molecule, parent.molecule))
+    return Object.freeze({ kind: "conflict" });
+
+  const involved = inspectInteractionPage(page).observations.some(
+    (observation) =>
+      observation.participants.some((participant) =>
+        participant.atoms.some((atom) => atom.parentIndex === index),
+      ),
+  );
+  return Object.freeze({
+    kind: involved ? "participant" : "source",
+    parentIndex: index,
+    label: parent.label,
+  });
 }
 
 export function prepareSketcherWorkspaceSnapshot(

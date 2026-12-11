@@ -95,8 +95,13 @@ cmp "$work/browser/workspace.json" "$work/qt/workspace.json"
 
 The comparison profile uses headless Chromium and offscreen Sabueso Qt
 by default. Use `--desktop` only in an available graphical session. Both
-receivers compare the full snapshots, atom counts and drawing roots,
-then save ASP, undo to ARG and reopen ASP. Capture results before the
+receivers compare source labels, full snapshots, atom counts and drawing
+roots, then save ASP, undo to ARG and reopen ASP. W02 also exercises a
+stale boundary target, distinct preparations, conflicting source records,
+file refusal, Undo, independent replacement and diagram retirement.
+The [matching rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
+have additional public-module controls in `tests/workspace.test.mjs`.
+Capture results before the
 temporary directory closes. Live role switching and the installed Qt app
 have separate acceptance steps.
 

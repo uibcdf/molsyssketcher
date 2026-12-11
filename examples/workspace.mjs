@@ -2,6 +2,8 @@ import {
   createInteractionInspector,
   createMolecularInspector,
   createSketcherWorkspace,
+  inspectWorkspaceRelationship,
+  interactionTypeLabel,
   isDraftInteractionHistorical,
   prepareSketcherWorkspaceDraftSnapshot,
   WORKSPACE_DRAFT_FILE_LIMIT,
@@ -42,6 +44,73 @@ let intent = 0;
 let draftInteractionContext;
 let mountedDraft;
 let draftBeforeOpening;
+
+function mountSourceLabels(
+  molecularPanel,
+  interactionPanel,
+  molecular,
+  interaction,
+) {
+  const moleculeTitle = document.createElement("h2");
+  const diagramTitle = document.createElement("h2");
+  const relationship = document.createElement("p");
+  const analysis = document.createElement("p");
+  relationship.className = analysis.className = "workspace-source";
+  analysis.dataset.workspaceAnalysis = "";
+  molecularPanel.prepend(moleculeTitle, relationship);
+  interactionPanel.prepend(diagramTitle, analysis);
+
+  let previousMolecule, previousDiagram;
+  function refresh() {
+    const molecule = molecular.state.accepted?.document;
+    const accepted = interaction.state.accepted;
+    const diagram = accepted?.document;
+    if (molecule === previousMolecule && diagram === previousDiagram) return;
+    previousMolecule = molecule;
+    previousDiagram = diagram;
+    moleculeTitle.textContent = molecule
+      ? `Molecular View · ${molecule.context.molecule.id}`
+      : "Molecular View";
+    const page = diagram?.page;
+    const families = new Set(
+      accepted?.scene.topology.observations.map((row) => row.interactionType),
+    );
+    diagramTitle.textContent =
+      families.size === 1
+        ? `Interaction View · ${interactionTypeLabel([...families][0])}`
+        : "Interaction View";
+    analysis.textContent = page
+      ? `${page.analysis.id} · Structure ${page.structureIndex}`
+      : "No current diagram";
+    if (!molecule || !diagram) {
+      relationship.dataset.workspaceRelationship = "unavailable";
+      relationship.textContent = molecule
+        ? "No current diagram"
+        : "No current molecule";
+      return;
+    }
+    const match = inspectWorkspaceRelationship(molecule, diagram);
+    relationship.dataset.workspaceRelationship = match.kind;
+    relationship.textContent = {
+      independent: "Independent reference",
+      "different-context":
+        "Independent reference · Different molecular context",
+      "summary-only": "Source summary only · No prepared drawing to compare",
+      conflict: "Unconfirmed match · Prepared documents differ",
+      participant: `Diagram participant · ${match.label}`,
+      source: `Diagram source · ${match.label} · No role on this page`,
+    }[match.kind];
+  }
+  const stopMolecular = molecular.subscribeInspection(refresh);
+  const stopInteraction = interaction.subscribeInspection(refresh);
+  refresh();
+  return {
+    dispose() {
+      stopMolecular();
+      stopInteraction();
+    },
+  };
+}
 
 function mountDrawingNavigation(panel, view, viewName) {
   const button = document.createElement("button");
@@ -93,10 +162,6 @@ async function open(input, kind = "workspace") {
       host.querySelector(`[data-workspace-panel="${kind}"]`);
     const molecularPanel = mount("molecular");
     const interactionPanel = mount("interaction");
-    const molecule = molecular.state.accepted.document.context.molecule;
-    const title = document.createElement("h2");
-    title.textContent = `Molecular View · ${molecule.id}`;
-    molecularPanel.prepend(title);
     mountDrawingNavigation(molecularPanel, molecular, "Molecular View");
     mountDrawingNavigation(interactionPanel, interaction, "Interaction View");
 
@@ -112,6 +177,12 @@ async function open(input, kind = "workspace") {
     interactionPanel.append(boundaries);
     const inspectorOptions = { search: true };
     controls = [
+      mountSourceLabels(
+        molecularPanel,
+        interactionPanel,
+        molecular,
+        interaction,
+      ),
       createMolecularInspector(molecularPanel, molecular, inspectorOptions),
       mountDepositedBoundaries(boundaries, list, interaction),
       createInteractionInspector(

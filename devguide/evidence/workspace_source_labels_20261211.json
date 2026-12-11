@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W02. Workspace headers and source relationship on the five prepared pairs. Independent panel changes, refusal and Undo. The comparison does not synchronize selections.",
+  "sourceBase": "c8c9725c5285509a778b9f9e3b82c4682e3b989a",
+  "sourceSha256": {
+    "README.md": "b13b58ecb45cba97bd218c18e5c8eed9c558a615faead69177b8114c628fed3c",
+    "src/workspace.ts": "51fbcae3b21966d387a3c90a1b14a6bf0730e174e3d8085f266d05dbf7d749ea",
+    "src/index.ts": "c917f9146929e3bc724d44a7e5b4abaaf624a9b450b4f345f4f0131d4434410c",
+    "examples/workspace.html": "1c89b30954fd806e14d192ec8fc62477fe40cf19c0d0de263ef89458ed63682f",
+    "examples/workspace.mjs": "73c8cbac4e15509f5b78695ef4da6250a9b7f5d17984d8158ac8efec4963c6a4",
+    "tests/workspace.test.mjs": "c1efc42a7a794858b4cabed719c57f67a8823f07817e3893c876d00c3477880c",
+    "devtools/receive-workspace.mjs": "0cd8813542ca936988f5876d63551ca00460b26e1f13194b5817dfbd9d3625e6"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline",
+  "procedure": "devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery and devguide/reporting_protocol.md",
+  "manifestSha256": "cf2be49f569c56cd6d45a91ef7b33f5b770e0691a19f421590778bfdd1bf9dbd",
+  "publicModule": "tests/workspace.test.mjs. Reordered parents, reordered keys, hidden observations, exact owner and preparation, conflicting declarations and atom maps, incomplete bindings, summary only and an empty page with an unused catalog entry.",
+  "checksInBothHosts": [
+    "Labels, drawings and complete saved state of 1IEP with independent BTS and matching STI, and 1BRS with BTS, ARG A83 and ASP D39.",
+    "Save ASP, undo to ARG and reopen the downloaded ASP file.",
+    "Reject a new preparation that still targets the old covalent continuations. Preserve the accepted ASP label and both views.",
+    "Open a coherent alternative preparation under the same ID as an independent reference. Open a changed source record in the same context as an unconfirmed match. Preserve both results on refusal and restore the exact participant on Undo.",
+    "Replace the molecular pane independently and then retire the diagram. Clear stale matches and source labels."
+  ],
+  "layout": "Chromium at widths 1240, 760 and 390 px. In both BTS with 1IEP and ASP with ionic 1BRS, all four heading and caption boxes fit horizontally above the drawings. Inspected the two wide captures.",
+  "priorAttempts": [
+    "The first different-context control timed out awaiting a label. The preparation change had invalidated its own covalent continuation target. The receiver now checks this refusal separately and supplies a coherent alternative preparation for comparison."
+  ],
+  "retention": "Summarized from temporary receipts. Local Linux checks only. No installed desktop or human acceptance, provider rerun or release.",
+  "chromium": {
+    "version": "158.0.8127.88",
+    "display": "headless",
+    "passed": 13,
+    "receiptSha256": "3be4eb61c0c10039b74be06a966e8af93b2e621ff01f0584dac0079c81de7ff3"
+  },
+  "qt": {
+    "version": "6.11.2",
+    "display": "qt-offscreen",
+    "sabuesoHead": "b92c6a029b9ee077bef98aa21c8b2987356656a4",
+    "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "passed": 19,
+    "includes": "13 common checks and six host, asset and script checks. Owned processes terminated.",
+    "receiptSha256": "890e0c7a6fc2a656d74af31b95f5a941f1699463a167fd724e0ac44f38dda173"
+  },
+  "savedWorkspaceSha256InBothHosts": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+  "chromiumNavigation": {
+    "passed": 20,
+    "receiptSha256": "d894160168a4cad5dafe3d66adf50f83d293a87737bafe70672d03de23368f44",
+    "selector": "devtools/receive-workspace-navigation.mjs"
+  },
+  "chromiumWorkspace": {
+    "passed": 41,
+    "receiptSha256": "2881d0f85bfd56cfd1a31531ee1e95418e3552980cb5f8fd84f0c6b69c82e3d9",
+    "selector": "devtools/receive-workspace.mjs chromium SITE OUTPUT --native-downloads"
+  },
+  "hostRun": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "runtimeMaxSeconds": 205,
+    "peakBytes": 618430464,
+    "peakTasks": 127,
+    "exitCode": 0
+  }
+}

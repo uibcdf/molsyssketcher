@@ -11,13 +11,15 @@ click or prior knowledge of BTS.
 
 The [0.2.0 contract](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 already permits both independent and matching documents. The review gallery
-below uses that contract. The controls, labels and transitions in the next
-sections are proposed behavior.
+below uses that contract. W02 implements the [source labels and matching
+rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). The live
+navigation, pinning and return controls below remain proposed behavior.
 
 ## A working session
 
-1. Open the directed 1IEP workspace. Read **Independent reference · BTS**
-   above the molecule and **1IEP · hydrogen bonds** above the diagram. Open
+1. Open the directed 1IEP workspace. Read **Molecular View · BTS** with
+   **Independent reference** above the molecule. The other pane shows
+   **Interaction View · Hydrogen bond** and **1IEP/baker-hubbard/0.25nm**. Open
    the occurrence 3 inspector. Its acceptor is a nitrogen in STI. Its donor
    and hydrogen belong to a receptor source summary.
 2. Choose **Show in Molecular View** on the acceptor. Keep the observation,
@@ -160,4 +162,5 @@ Read the private access file and use [loopback forwarding](RESUMING.md#browser-w
 if needed. In **Example**, choose each entry under **Compare prepared
 workspaces** and press **Open example**. Compare BTS with STI, then BTS
 with ARG and ASP. Save ASP, undo the opening and reopen the saved file.
-These are five preassembled pairs. Live role navigation starts in W02–W08.
+These are five preassembled pairs. Only the three matching pairs should
+show **Diagram participant**. Live role navigation belongs to W05–W08.

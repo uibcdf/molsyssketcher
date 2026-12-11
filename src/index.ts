@@ -68,6 +68,7 @@ export type { ViewInspector, ViewInspectorOptions } from "./inspectors.js";
 export {
   SketcherWorkspace,
   createSketcherWorkspace,
+  inspectWorkspaceRelationship,
   prepareSketcherWorkspaceSnapshot,
 } from "./workspace.js";
 export {
@@ -84,6 +85,7 @@ export type {
   SketcherWorkspaceOptions,
   SketcherWorkspaceViews,
   SketcherWorkspaceFigures,
+  WorkspaceRelationship,
 } from "./workspace.js";
 export type {
   MolecularSvgViewOptions,
@@ -135,6 +137,7 @@ export type {
 export {
   buildInteractionDiagramScene,
   hitTestInteractionDiagramScene,
+  interactionTypeLabel,
   inspectDiagramTarget,
 } from "./interaction-scene.js";
 export type {

@@ -135,7 +135,12 @@ successful opening and restore the previous scientific inputs and presentation.
 [Workspace file and host profile](devguide/INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
 The two panes can have different sources. In the guided 1IEP and 1BRS
-files BTS is an independent reference. The optional
+files the workspace labels BTS **Independent reference**. **Diagram
+participant** identifies an exact prepared molecule with a role in a
+retained observation. The interaction panel names the analysis and
+structure. [Source labels and matching rules](devguide/INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
+
+The optional
 [comparison gallery](devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
 also opens those diagrams with prepared participants. The proposed
 [0.3.0 plan](devguide/WORKSPACE_PLAN.md) covers switching from a role to

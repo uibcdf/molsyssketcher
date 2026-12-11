@@ -12,18 +12,20 @@ The [archived checkpoint](archive/checkpoint_020_20261210.md) retains the
 original progress notes, follow-ups and evidence.
 
 The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
-**14 steps: 1 done, 0 partial, 0 active, 0 blocked and 13 todo**.
+**14 steps: 2 done, 0 partial, 0 active, 0 blocked and 12 todo**.
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns this work.
 
 1. Read the [design](WORKSPACE_DESIGN.md) and [restart commands](RESUMING.md).
    Use the [current comparison gallery](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
    to compare the independent BTS reference with prepared STI, ARG and ASP.
-2. W01 passed in Chromium and the Sabueso Qt development window.
-   [Receipt and limits](evidence/workspace_participant_review_20261211.json).
-   The gallery opens preassembled pairs. The default workspace is unchanged.
-3. Implement W02 next. Identify the two sources on opening and Undo, including
-   independent BTS. Verify exact prepared documents and refuse false matches.
-   Then protect modified drafts in W04 before enabling live replacement.
+2. [W01](evidence/workspace_participant_review_20261211.json) established the
+   comparison. [W02](evidence/workspace_source_labels_20261211.json) added
+   source labels to the shared workspace. Chromium and Sabueso Qt distinguish
+   independent BTS, matching participants and conflicting records. Following
+   a role into the other pane still requires W05–W08.
+3. Continue with W04. Distinguish source and draft saves and protect modified
+   drafts on replacement, cancellation and failed writes. W03 (layout) and
+   W10 (verification scope) can also start independently.
 
 ## Accepted baseline and operating scope
 
