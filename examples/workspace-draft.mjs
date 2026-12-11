@@ -121,7 +121,7 @@ function mountStereoNotice(panel, source, download) {
 export function mountMolecularDraftEditor(
   panel,
   originalView,
-  { restored, save, download, onSourceEdited },
+  { restored, baseline, save, download, onSourceEdited, onDraftState },
 ) {
   const source = originalView.state.accepted.document;
   if (!supportsMolecularDraftSource(source))
@@ -132,6 +132,7 @@ export function mountMolecularDraftEditor(
   section.innerHTML = `
     <button type="button" id="draft-start">Edit molecule</button>
     <button type="button" id="draft-discard" hidden>Discard draft</button>
+    <p role="status" id="draft-save-state" hidden></p>
     <p role="status" id="draft-status" hidden></p>
     <fieldset id="draft-tools" hidden>
       <legend>Molecular draft</legend>
@@ -187,6 +188,61 @@ export function mountMolecularDraftEditor(
   const history = new MolecularDraftHistory();
   let nextAtom = restored?.nextAtom ?? 1;
   let nextBond = restored?.nextBond ?? 1;
+  const snapshot = () =>
+    graph && { graph, selection, sourceEdited, nextAtom, nextBond };
+  // The edit history and RDKit validation have separate lifetimes. Only
+  // compare the bounded fields that actually go into the draft file.
+  let saved = baseline ?? JSON.stringify(snapshot());
+  let saveJob;
+  let saveResult;
+  let disposed = false;
+  function fileState() {
+    const saving = !!saveJob;
+    const current = JSON.stringify(snapshot());
+    const dirty = !!graph && current !== saved;
+    const result = saveResult?.content === current ? saveResult.outcome : null;
+    const message = saving
+      ? "Saving draft…"
+      : ({
+          saved: "Draft saved.",
+          requested:
+            "Download requested. Check the saved file before continuing.",
+          canceled: "Save canceled. Your draft is still here.",
+          failed: "The draft could not be saved. Your changes are still here.",
+        }[result] ??
+        (dirty ? "Unsaved draft changes." : "No unsaved changes."));
+    return { dirty, saving, result, message };
+  }
+
+  function updateSaveState() {
+    const state = fileState();
+    byId("save").disabled = !graph || state.saving;
+    byId("save-state").hidden = !graph;
+    byId("save-state").textContent =
+      state.message +
+      " Save draft includes your edits and the original workspace.";
+    onDraftState(!!graph, state);
+  }
+
+  async function saveCurrent() {
+    if (disposed || !graph || saveJob) return;
+    const draft = snapshot();
+    const content = JSON.stringify(draft);
+    saveJob = draft;
+    updateSaveState();
+    let outcome;
+    try {
+      outcome = await save(draft);
+    } catch {
+      outcome = "failed";
+    }
+    if (saveJob !== draft) return;
+    saveJob = undefined;
+    if (outcome === "saved") saved = content;
+    saveResult = { content, outcome };
+    updateSaveState();
+    return content === JSON.stringify(snapshot()) ? outcome : undefined;
+  }
 
   const showStatus = (message) => {
     status.textContent = message;
@@ -215,7 +271,7 @@ export function mountMolecularDraftEditor(
     byId("export-smiles").disabled = !validatedSnapshot;
     byId("export-mol").disabled = !validatedSnapshot;
     byId("export-owner").disabled = !validatedSnapshot;
-    byId("save").disabled = !graph;
+    updateSaveState();
     byId("undo").disabled = !history.undoCount;
     byId("redo").disabled = !history.redoCount;
   }
@@ -441,6 +497,7 @@ export function mountMolecularDraftEditor(
         )
           throw Error("Source graph mismatch");
         graph = received;
+        saved = JSON.stringify(snapshot());
         updateTargets();
         showStatus("Draft opened from the original source.");
         return;
@@ -500,6 +557,8 @@ export function mountMolecularDraftEditor(
     layout = null;
     validatedSnapshot = null;
     history.clear();
+    saveJob = undefined;
+    saveResult = undefined;
     sourceEdited = false;
     nextAtom = 1;
     nextBond = 1;
@@ -546,15 +605,7 @@ export function mountMolecularDraftEditor(
     void restoreEdit(history.undo(historyEntry()), "Edit undone.");
   byId("redo").onclick = () =>
     void restoreEdit(history.redo(historyEntry()), "Edit redone.");
-  const snapshot = () =>
-    graph && { graph, selection, sourceEdited, nextAtom, nextBond };
-  byId("save").onclick = () => {
-    try {
-      save(snapshot());
-    } catch {
-      showStatus("The draft could not be saved.");
-    }
-  };
+  byId("save").onclick = saveCurrent;
   if (restored) {
     byId("start").hidden = true;
     byId("discard").hidden = false;
@@ -566,7 +617,16 @@ export function mountMolecularDraftEditor(
   }
   return {
     snapshot,
+    get baseline() {
+      return saved;
+    },
+    fileState,
+    save: saveCurrent,
+    setOpening(opening) {
+      section.inert = opening;
+    },
     dispose() {
+      disposed = true;
       discard();
       section.remove();
     },

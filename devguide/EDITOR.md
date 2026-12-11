@@ -372,6 +372,32 @@ The browser and Sabueso Qt receivers hold an actual RDKit reply across Open
 and verify that the reply cannot validate the new revision. The three hosts
 save identical draft bytes. [Executed receiving](evidence/workspace_draft_context_20261205.json) · [Forgejo #61](https://git.uibcdf.org/MolI/molsyssketcher/issues/61)
 
+### Protect a modified draft
+
+With a draft open, the header offers **Save workspace (sources only)** and
+**Save draft** side by side. The first saves the two original views to
+`workspace.json`. The second saves those views and the draft to
+`molecular-draft.json`, even when RDKit cannot validate the graph. The editor
+also offers **Save draft** below the drawing.
+
+**Open example**, **Open workspace**, **Open draft** and **Undo opening** ask
+before replacing a modified draft. **Cancel** or Escape keeps the editor,
+selection and edit history. **Discard and continue** releases them only when
+both new views are ready. An invalid file leaves the original pair in place.
+
+- In a browser or the HTTP workspace in Sabueso Qt, check that the draft file
+  arrived before choosing **I saved a copy, continue**. Requesting a download
+  leaves the draft marked as modified. If the download failed, retry or cancel.
+- In the standalone Qt editor, a completed save from the prompt continues
+  the opening. Canceling the file dialog or failing to write leaves the
+  draft available for another attempt.
+
+The comparison covers the draft graph, selection, identity counters and
+retirement of the original chemical context. A reopened file starts with
+no pending edits, even when its observations are historical. **Undo opening**
+restores the prior draft and its saved state. Save a copy before closing or
+reloading the application. The prompt covers replacements inside the workspace.
+
 ### Undo and redo a draft edit
 
 **Undo edit** and **Redo edit** restore the matching graph, prepared drawing
@@ -513,7 +539,8 @@ Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
    **Historical interactions · original molecular context** with the same
    observation and distance.
 3. Choose **Save draft** and select its JSON file with **Open draft** in
-   the workspace header beside **Open workspace**. Check the two remaining
+   the workspace header beside **Open workspace**. If prompted, verify the
+   download and choose **I saved a copy, continue**. Check the two remaining
    atom IDs, retained source, and historical observation.
    **Export for MolSysMT** becomes available after another validation.
    **Discard draft** returns to the original source workspace.

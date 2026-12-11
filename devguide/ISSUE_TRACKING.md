@@ -12,7 +12,8 @@ imported source text retain their GitHub meaning.
 tracks the [workspace design](WORKSPACE_DESIGN.md) and
 [new ledger](WORKSPACE_PLAN.md). W01 establishes the preassembled control.
 W02 adds [source and relationship labels](evidence/workspace_source_labels_20261211.json)
-to the live workspace. The broader admission scope in #1 and
+to the live workspace. W04 adds [draft protection on replacement](evidence/workspace_draft_protection_20261211.json).
+The broader admission scope in #1 and
 the imported integration record in #6 remain separate.
 
 The final common validation follow-up for the four November profiles

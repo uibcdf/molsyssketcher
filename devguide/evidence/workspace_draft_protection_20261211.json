@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W04. Protect modified molecular drafts in the editor during Open workspace, Open draft, Open example and Undo opening. Separate source-only saves from draft saves.",
+  "sourceBase": "2dda2672a88109c64ab9a0e451241e27d98ca79b",
+  "sourceSha256": {
+    "README.md": "b13b58ecb45cba97bd218c18e5c8eed9c558a615faead69177b8114c628fed3c",
+    "examples/workspace.html": "e491ac0cf516aebcb0065b7f12ced4e975e20268563a00ba4e696974ff7c0354",
+    "examples/workspace.mjs": "b293934a70311514d858daab983ba59d11ba35722be37e385cf6526f2b72b829",
+    "examples/workspace-draft.mjs": "7fbf9a781e6ab243a44a5c5bd9448f80388548410b500d1e24773d7a8d65cf53",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "f6da4a11217afc3a414c5a07d9f65dea15b73cd9b173036c5525bfbd32752fb4",
+    "desktop/molsyssketcher_desktop/_window.py": "25daa8b08b14ce1a2e5a4932ef03123dab0914a63cf6f479f3f52e1bff24678b",
+    "devtools/receive-workspace-draft.mjs": "339ace41d8e4fc15eeea2cc8d7685be8b373e46e02183bfa5495cfd7c96f87b5",
+    "devtools/receive-desktop-draft.mjs": "553f1bf9a755f9738e63dc1cff85eb7f6f4f08979b780571bac701b3c1cc8761"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24",
+    "tests/data/editor-native-interactions.json": "727ee67d6905a890a97f4183870826a52dd2d687973d974e5442c032997bff75",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline, RDKit 2026.09.2",
+  "procedure": "devguide/EDITOR.md#basic-molecular-editing-in-the-workspace and devguide/reporting_protocol.md#executable-selectors. Build the public module, then stage the editor from the checked guided samples. Use fresh output directories.",
+  "manifestSha256": "cadb058fca487b3788a20cfe1a314e72d11b765835ec83179130d462e65667d9",
+  "checksInAllHosts": [
+    "Edit ethanol with its water hydrogen bond. Retire one atom ID, select bond:1 and keep a triple bond refused by RDKit. Verify the original workspace, the historical diagram and the SVG legend.",
+    "Save the sources alone. Refuse that file in Open draft. Cancel Undo opening and Open workspace. Keep edits, selection, edit history, historical context and disabled chemical export.",
+    "Choose discard for an example and inject schema 99 at the controller boundary after the prompt. The actual controller refuses the candidate. Both original views and the draft survive.",
+    "Exercise save failure and retry. Read the saved workspace and draft, including selection and identity counters. Undo the opening, change selection, explicitly discard and reopen the saved draft. Historical observations survive independently of unsaved changes.",
+    "Repeat the editor controls for history, chemistry, export and stereo. Reopening requires fresh validation."
+  ],
+  "http": "In Chromium and Sabueso Qt, inject a single failure in download dispatch. Retry a real download, verify that the prompt stays open and explicitly confirm the copy. Undo restores the unconfirmed save boundary. Hold a real RDKit reply across a draft replacement and check that the reopened draft cannot inherit the validation.",
+  "chromium": {
+    "version": "158.0.8127.88",
+    "display": "headless",
+    "passed": 45,
+    "receiptSha256": "2f0cb23b89873d3e24aaecec092dca225aa4e0aecb39743f4e8595c520993e68",
+    "historicalFigureSha256": "e280914527d1ad1c9ea7071e516af2245057a3456eaa2287db33ee015d3d48c3"
+  },
+  "sabuesoQt": {
+    "version": "6.11.2",
+    "display": "qt-offscreen",
+    "sabuesoHead": "9996533a312aeef620099475605fde9d3c5f1230",
+    "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "passed": 51,
+    "includes": "45 shared checks and six host checks.",
+    "receiptSha256": "a510b8634eb7e77bdc810175f06d6cc5bec8297073528487466b3ca9c88b6ef0",
+    "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741"
+  },
+  "standaloneQt": {
+    "version": "6.11.2",
+    "display": "qt-offscreen",
+    "passed": 41,
+    "receiptSha256": "8d66fff4444cf42dca4a749307d64f9eb9bf5daf13b39fd722038ddffbf70015",
+    "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "stage": "Copy desktop/molsyssketcher_desktop and the staged site into a private prefix. Stage draft-preparer.pyz with devtools/stage-rdkit-worker.py --draft. Launch main from bin/molsyssketcher in the prefix using the standalone receiver and an isolated temporary home.",
+    "save": "Automate the Qt dialog. Reject it once, then direct a real download below workspace.json, an existing file. Qt cancels after acceptance when it cannot create that directory. The editor reports failure and keeps the draft. Retry succeeds and resumes the pending opening. Undo recovers a clean historical draft.",
+    "historicalFigureSha256": "88e1703aa5eb7321bce88aa9e4bdc45dc533d7e9ad026e4b876f294fe7183741"
+  },
+  "identicalFilesInAllHosts": {
+    "workspace.json": "cb8a373d4fa2d93bb5efd19f28186c795cb1cea049e994c87f3d30e417eefcbb",
+    "molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963"
+  },
+  "boundedRuns": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 192,
+    "http": {
+      "runtimeMaxSeconds": 300,
+      "peakBytes": 618758144,
+      "peakTasks": 135,
+      "exitCode": 0
+    },
+    "standalone": {
+      "runtimeMaxSeconds": 215,
+      "peakBytes": 527659008,
+      "peakTasks": 48,
+      "exitCode": 0
+    },
+    "additionalChromium": {
+      "runtimeMaxSeconds": 155,
+      "peakBytes": 519147520,
+      "peakTasks": 123,
+      "exitCode": 0
+    },
+    "repository": {
+      "runtimeMaxSeconds": 275,
+      "peakBytes": 577490944,
+      "peakTasks": 51,
+      "exitCode": 0
+    }
+  },
+  "priorAttempts": [
+    "The first Chromium run reached its 128-task ceiling and timed out during repeated preparation. The repeat allowed 192 tasks and had zero task-limit events.",
+    "The standalone run initially timed out expecting a failure alert because Qt reported DownloadCancelled for the failed destination. The app now distinguishes user rejection of the dialog from cancellation by Qt after acceptance."
+  ],
+  "limits": "Automated Linux development checks from temporary receipts. HTTP clients cannot attest to a completed disk write. The prompt covers in-app replacement. Tab reload, process exit, installed-package qualification and physical-screen review are outside this result.",
+  "regression": "In each host, the draft JSON and historical Interaction View SVG match the respective SHA-256 values in workspace_draft_context_20261205.json.",
+  "sharedTool": {
+    "path": "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda",
+    "sha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842"
+  },
+  "additionalChromiumCheck": {
+    "passed": 7,
+    "receiptSha256": "e0978a69eee6a06db3db33216b102c5d591ecb1e7e7a6e8b1af024692752ac63",
+    "procedure": "Temporary Playwright check on the same editor site. Remove atom:0 from the ethanol–water source. Download a two-atom draft from each Save draft button and compare bytes. Open another example, check initial Cancel focus and the copy acknowledgement, then press Escape. Check that Undo edit remains enabled. Change the selected atom, check that the previous acknowledgement is unavailable on the next prompt, cancel, discard and inspect the header."
+  },
+  "repositoryChecks": {
+    "npm run check": "Passed. Type checking, formatting, 160 module tests, 14 experiment tests, 58 documentation files, both ledgers and report indexes.",
+    "npm run pack:check": "Passed. Offline clean consumer, 91 files."
+  }
+}

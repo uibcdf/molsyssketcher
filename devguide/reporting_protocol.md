@@ -105,6 +105,14 @@ Capture results before the
 temporary directory closes. Live role switching and the installed Qt app
 have separate acceptance steps.
 
+For W04, run the [editor receivers](EDITOR.md#basic-molecular-editing-in-the-workspace)
+with the reviewed samples and compare both `workspace.json` and
+`molecular-draft.json` across hosts. The two HTTP receivers inject one
+download dispatch failure. The standalone receiver rejects the first
+draft dialog, sends the second write below an existing regular file and
+accepts the retry. Use a fresh private output directory for each host.
+Record whether the standalone code came from a source stage or a wheel.
+
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks
 page scrolling, wheel zoom, both mouse buttons, trusted picking, keyboard

@@ -47,6 +47,7 @@ def install_draft_provider(page, worker):
 
 class DraftProvider(QObject):
     prepared = Signal(str, str)
+    draftSaveFinished = Signal(str, str)
 
     def __init__(self, parent, worker):
         super().__init__(parent)

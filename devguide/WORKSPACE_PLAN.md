@@ -2,9 +2,9 @@
 
 Proposed development scope, 2026-12-11 · [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) · [Design and walkthrough](WORKSPACE_DESIGN.md)
 
-**14 steps: 2 done, 0 partial, 0 active, 0 blocked and 12 todo**.
-W01 establishes a reproducible comparison and W02 labels the sources
-in the application. The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
+**14 steps: 3 done, 0 partial, 0 active, 0 blocked and 11 todo**.
+W01 establishes a reproducible comparison, W02 labels the sources and
+W04 protects modified drafts. The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.
 
 ## What counts as done
@@ -22,7 +22,7 @@ a narrower issue is linked.
 | W01 | done | — | Reproduce the five prepared pairs, preserve each interaction snapshot, reject foreign overlays, save ASP, undo to ARG and reopen ASP in Chromium and Sabueso Qt. [Receipt](evidence/workspace_participant_review_20261211.json) |
 | W02 | done | W01 | Both views identify their sources on opening, replacement and Undo. Chromium and Sabueso Qt distinguish all five pairs, a different preparation and a conflicting document. [Receipt](evidence/workspace_source_labels_20261211.json) |
 | W03 | todo | W02 | Give both drawings space, support split, single and stacked layouts and a compact active inspector. Verify legibility, preserved cameras, keyboard focus and scroll with the navigation lock closed. |
-| W04 | todo | W02 | Distinguish source and draft saves and protect unsaved edits before any replacement. Exercise cancellation, failed write, refusal, successful save and explicit discard with ethanol–water. |
+| W04 | done | W02 | Separate source and draft saves. Chromium, Sabueso Qt and standalone Qt preserve ethanol–water edits on cancellation, failed save and refusal. Retry, explicit discard, Undo and reopen pass. [Receipt](evidence/workspace_draft_protection_20261211.json) |
 | W05 | todo | W04 | Pin BTS, temporarily inspect an exact prepared parent and return to BTS with the original camera, selection, layer and annotations. Preserve the right pane, filter and pins. Retire the return target on a new accepted workspace. |
 | W06 | todo | W05 | Show STI from the acceptors of 1IEP occurrences 3 and 4 and select the correct N and O with keyboard and pointer. Explain both receptor summaries without replacing the molecule. |
 | W07 | todo | W05 | Show both ionic 1BRS groups with every member. Inspect OD1 as 17 and 2896 in their own axes. Retain four continuations, the measured distance and the distinct legacy preparation. |
@@ -36,8 +36,9 @@ a narrower issue is linked.
 
 ## Work order
 
-Continue with draft protection in W04. Then take one 1IEP role through W05
-and W06 before generalizing to groups. W03 and W10 can proceed independently.
+Continue with a temporary visit to a prepared parent and return to BTS in W05.
+Then take one 1IEP role through W06 before generalizing to groups. W03, W09
+and W10 can proceed independently.
 No new provider data or installed package is needed for the
 first slice. Use the [comparison gallery](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
 as a control. A preassembled workspace cannot prove live navigation.

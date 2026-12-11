@@ -12,7 +12,7 @@ The [archived checkpoint](archive/checkpoint_020_20261210.md) retains the
 original progress notes, follow-ups and evidence.
 
 The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
-**14 steps: 2 done, 0 partial, 0 active, 0 blocked and 12 todo**.
+**14 steps: 3 done, 0 partial, 0 active, 0 blocked and 11 todo**.
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns this work.
 
 1. Read the [design](WORKSPACE_DESIGN.md) and [restart commands](RESUMING.md).
@@ -23,9 +23,14 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
    source labels to the shared workspace. Chromium and Sabueso Qt distinguish
    independent BTS, matching participants and conflicting records. Following
    a role into the other pane still requires W05–W08.
-3. Continue with W04. Distinguish source and draft saves and protect modified
-   drafts on replacement, cancellation and failed writes. W03 (layout) and
-   W10 (verification scope) can also start independently.
+3. [W04](evidence/workspace_draft_protection_20261211.json) protects
+   [modified drafts](EDITOR.md#protect-a-modified-draft) when opening files,
+   examples or undoing an opening. Chromium, Sabueso Qt and the standalone
+   Qt source stage produced identical workspace and draft files.
+4. Continue with W05. Pin BTS, visit a prepared parent and restore the
+   reference without changing the diagram. Keep the W04 protection in
+   that path. W03 (layout), W09 (import) and W10 (verification scope)
+   can also start independently.
 
 ## Accepted baseline and operating scope
 

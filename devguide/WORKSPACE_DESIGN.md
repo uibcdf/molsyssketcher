@@ -12,7 +12,8 @@ click or prior knowledge of BTS.
 The [0.2.0 contract](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 already permits both independent and matching documents. The review gallery
 below uses that contract. W02 implements the [source labels and matching
-rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). The live
+rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). W04 adds
+[draft protection](EDITOR.md#protect-a-modified-draft) to the editor. The live
 navigation, pinning and return controls below remain proposed behavior.
 
 ## A working session
@@ -120,12 +121,12 @@ coordinates is needed.
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
   original export. Require renewed validation after reopening a draft.
-- **Save workspace** explicitly covers the original source views.
+- **Save workspace (sources only)** keeps the original views.
   **Save draft** includes the source workspace, draft graph and selection.
-  Show both actions near a modified draft. Before replacing its source,
-  offer save, discard or cancel. Preserve edits on cancellation, refused
-  replacement or failed write. A browser download request alone cannot
-  establish a successful write.
+  Before replacing a modified draft the editor offers save, discard or
+  cancel. Cancellation, refusal and failed writes preserve the draft.
+  The standalone Qt app can confirm a completed write. A browser user
+  verifies the downloaded copy before continuing.
 - **Export** names the target pane and file type. Keep figure source,
   role, scope, units, missing values and historical warnings visible even
   when the figure is read without its companion.

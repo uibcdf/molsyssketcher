@@ -44,11 +44,15 @@ import runpy
 import sys
 from pathlib import Path
 from PySide6.QtCore import QTimer
+from PySide6.QtWebEngineCore import QWebEngineDownloadRequest
 from PySide6.QtWidgets import QFileDialog
 
 launcher, destination = sys.argv[1:]
 exec_dialog = QFileDialog.exec
+set_directory = QWebEngineDownloadRequest.setDownloadDirectory
+draft_attempt = 0
 expected = {
+    "workspace.json": "Save workspace",
     "molecular-draft.json": "Save draft",
     "interaction.svg": "Export interaction SVG",
     "molecular-draft.mol": "Export draft MOL",
@@ -57,9 +61,19 @@ expected = {
     "validated-molecular-draft.json": "Export for MolSysMT",
 }
 
+def select_directory(request, directory):
+    if request.suggestedFileName() == "molecular-draft.json" and draft_attempt == 2:
+        # The previously saved regular file cannot contain a download directory.
+        directory = str(Path(destination) / "workspace.json" / "unavailable")
+    set_directory(request, directory)
+
 def save_to_test_directory(dialog):
+    global draft_attempt
     name = Path(dialog.selectedFiles()[0]).name
     assert dialog.windowTitle() == expected[name]
+    draft = name == "molecular-draft.json"
+    if draft:
+        draft_attempt += 1
 
     def accept():
         dialog.setDirectory(destination)
@@ -67,14 +81,15 @@ def save_to_test_directory(dialog):
         dialog.accept()
 
     dialog.setOption(QFileDialog.Option.DontUseNativeDialog)
-    QTimer.singleShot(0, accept)
+    QTimer.singleShot(0, dialog.reject if draft and draft_attempt == 1 else accept)
     result = exec_dialog(dialog)
-    if result:
+    if result and not (draft and draft_attempt == 2):
         with (Path(destination) / "native-save-dialogs.txt").open("a") as log:
             log.write(f"{name}\\n")
     return result
 
 QFileDialog.exec = save_to_test_directory
+QWebEngineDownloadRequest.setDownloadDirectory = select_directory
 sys.argv = [launcher]
 runpy.run_path(launcher, run_name="__main__")
 `;
@@ -132,13 +147,13 @@ try {
     (method, params) => page.send(method, params),
   );
   check(
-    "native_save_dialogs_are_accepted",
+    "native_save_dialogs_deliver_the_expected_files",
     readFileSync(join(output, "native-save-dialogs.txt"), "utf8")
       .trim()
       .split("\n")
       .sort()
       .join(",") ===
-      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi,validated-molecular-draft.json",
+      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi,validated-molecular-draft.json,workspace.json",
   );
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";

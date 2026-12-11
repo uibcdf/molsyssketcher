@@ -29,6 +29,35 @@
       gap: 12px;
       margin-block: 12px;
     }
+    #draft-guard {
+      box-sizing: border-box;
+      max-width: min(30rem, 92vw);
+      padding: 1.25rem;
+      color: inherit;
+      border: 1px solid #b9cccc;
+      border-radius: 8px;
+    }
+    #draft-guard::backdrop {
+      background: #17323b66;
+    }
+    #draft-guard h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    #draft-guard button {
+      padding: 0.4rem 0.6rem;
+      margin-block: 0.2rem;
+    }
+    #draft-guard-save:enabled {
+      background: #185744;
+      color: white;
+      border: 1px solid #185744;
+      border-radius: 4px;
+    }
+    #draft-save-state {
+      margin-block: 0.5rem;
+      font-size: 0.92rem;
+    }
     [data-molsyssketcher-workspace] {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
@@ -193,10 +222,29 @@
   <div class="exports">
     <button id="undo" disabled>Undo opening</button>
     <button id="save" disabled>Save workspace</button>
+    <button id="save-active-draft" hidden>Save draft</button>
     <button id="molecular-svg" disabled>Export molecular SVG</button>
     <button id="interaction-svg" disabled>Export interaction SVG</button>
   </div>
   <p id="status" role="status" aria-atomic="true"></p>
+  <dialog
+    id="draft-guard"
+    aria-labelledby="draft-guard-title"
+    aria-describedby="draft-guard-description"
+  >
+    <h2 id="draft-guard-title">Keep your draft changes?</h2>
+    <p id="draft-guard-description">
+      Opening another document will replace this draft. Save draft includes your
+      edits and selection. Save workspace keeps only the original views.
+    </p>
+    <p id="draft-guard-status" role="status"></p>
+    <button type="button" id="draft-guard-save">Save draft</button>
+    <button type="button" id="draft-guard-confirm" hidden>
+      I saved a copy, continue
+    </button>
+    <button type="button" id="draft-guard-discard">Discard and continue</button>
+    <button type="button" id="draft-guard-cancel" autofocus>Cancel</button>
+  </dialog>
   <main id="workspace"></main>
   <script type="module" src="./app.mjs"></script>
 </html>

@@ -86,13 +86,30 @@ export async function receiveWorkspaceDraft(
     }
     return path;
   }
-  async function openDraft(path, expected = "Draft opened.") {
+  async function chooseFile(selector, path) {
     const { root } = await send("DOM.getDocument", { depth: 1 });
     const { nodeId } = await send("DOM.querySelector", {
       nodeId: root.nodeId,
-      selector: "#open-draft-file",
+      selector,
     });
     await send("DOM.setFileInputFiles", { nodeId, files: [path] });
+  }
+  const guard = () =>
+    page.waitForFunction(() => document.querySelector("#draft-guard").open);
+  const guardStatus = (message) =>
+    page.waitForFunction(
+      (message) =>
+        document
+          .querySelector("#draft-guard-status")
+          .textContent.startsWith(message),
+      message,
+    );
+  async function openDraft(path, expected = "Draft opened.", discard = false) {
+    await chooseFile("#open-draft-file", path);
+    if (discard) {
+      await guard();
+      await click("#draft-guard-discard");
+    }
     await page.waitForFunction(
       (message) => document.querySelector("#status").textContent === message,
       expected,
@@ -345,7 +362,110 @@ export async function receiveWorkspaceDraft(
     }, svg),
   );
 
-  const path = await download("#draft-save", "molecular-draft.json");
+  const httpProvider = !(await page.evaluate(
+    () => !!window.molsyssketcherDraftChannel,
+  ));
+  const unchangedDraft = async () =>
+    (await isHistorical()) &&
+    (await workspaceText()) === sourceWorkspace &&
+    (await page.evaluate(
+      () =>
+        document.querySelector("#draft-bond").value === "bond:1" &&
+        document.querySelector("#draft-order").value === "3" &&
+        !document.querySelector("#draft-undo").disabled &&
+        document.querySelector("#draft-export-owner").disabled,
+    ));
+  const originalFile = await download("#save", "workspace.json");
+  check(
+    "source_save_excludes_edits_and_leaves_the_draft_unsaved",
+    JSON.stringify(JSON.parse(readFileSync(originalFile, "utf8"))) ===
+      sourceWorkspace &&
+      (await page.evaluate(
+        () =>
+          document
+            .querySelector("#save")
+            .textContent.includes("sources only") &&
+          !document.querySelector("#save-active-draft").hidden &&
+          document
+            .querySelector("#draft-save-state")
+            .textContent.startsWith("Unsaved draft changes."),
+      )),
+  );
+  await openDraft(originalFile, "The draft could not be opened.");
+  check(
+    "refusing_a_source_file_as_a_draft_preserves_unsaved_edits",
+    (await unchangedDraft()) &&
+      (await page.evaluate(() => !document.querySelector("#draft-guard").open)),
+  );
+  for (const [name, start] of [
+    ["undo", () => click("#undo")],
+    ["workspace", () => chooseFile("#open-file", originalFile)],
+  ]) {
+    await start();
+    await guard();
+    await click("#draft-guard-cancel");
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent === "Opening canceled.",
+    );
+    check(
+      `cancel_${name}_keeps_edit_selection_history_and_interactions`,
+      await unchangedDraft(),
+    );
+  }
+  await choose("#sample", "interface");
+  await click("#open-example");
+  await guard();
+  // Invalidate the candidate after the prompt, at the real controller boundary.
+  await page.evaluate(() => {
+    const { workspace } = window.workspaceExample;
+    const replace = workspace.replace.bind(workspace);
+    workspace.replace = (input) => {
+      delete workspace.replace;
+      return replace({ ...input, schemaVersion: 99 });
+    };
+  });
+  await click("#draft-guard-discard");
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent ===
+      "The workspace could not be opened.",
+  );
+  check(
+    "discard_waits_for_both_views_to_accept_the_replacement",
+    await unchangedDraft(),
+  );
+
+  await click("#open-example");
+  await guard();
+  if (httpProvider) {
+    await page.evaluate(() => {
+      const original = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        HTMLAnchorElement.prototype.click = original;
+        throw Error("Injected download failure");
+      };
+    });
+  } else {
+    await click("#draft-guard-save");
+    await guardStatus("Save canceled.");
+    check(
+      "native_save_cancel_keeps_pending_open_and_draft",
+      await unchangedDraft(),
+    );
+  }
+  await click("#draft-guard-save");
+  await guardStatus("The draft could not be saved.");
+  check(
+    "failed_save_preserves_the_draft_for_retry",
+    (await unchangedDraft()) &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#draft-guard").open &&
+          document.querySelector("#draft-guard-confirm").hidden,
+      )),
+  );
+  const path = await download("#draft-guard-save", "molecular-draft.json");
   const written = JSON.parse(readFileSync(path, "utf8"));
   const sourceData = JSON.parse(sourceWorkspace);
   check(
@@ -361,8 +481,17 @@ export async function receiveWorkspaceDraft(
       written.draft.selection.semanticId === "bond:1",
   );
 
-  await choose("#sample", "interface");
-  await click("#open-example");
+  if (httpProvider) {
+    await guardStatus("Download requested.");
+    check(
+      "download_request_alone_cannot_replace_a_draft",
+      (await unchangedDraft()) &&
+        (await page.evaluate(
+          () => document.querySelector("#draft-guard").open,
+        )),
+    );
+    await click("#draft-guard-confirm");
+  }
   await page.waitForFunction(
     () =>
       window.workspaceExample.workspace.views.interaction.state.accepted
@@ -374,9 +503,24 @@ export async function receiveWorkspaceDraft(
     "undo_of_workspace_opening_restores_its_draft_context",
     (await isHistorical()) && (await workspaceText()) === sourceWorkspace,
   );
+  check(
+    "undo_restores_the_save_boundary_separately_from_historical_status",
+    await page.evaluate(
+      (http) =>
+        document
+          .querySelector("#draft-save-state")
+          .textContent.startsWith(
+            http ? "Unsaved draft changes." : "No unsaved changes.",
+          ),
+      httpProvider,
+    ),
+  );
 
+  await choose("#draft-atom", "atom:1");
   await choose("#sample", "interface");
   await click("#open-example");
+  await guard();
+  await click("#draft-guard-discard");
   await page.waitForFunction(
     () =>
       window.workspaceExample.workspace.views.interaction.state.accepted
@@ -384,6 +528,14 @@ export async function receiveWorkspaceDraft(
   );
   await openDraft(path);
   await status("Draft restored.");
+  check(
+    "reopened_historical_draft_starts_clean",
+    await page.evaluate(() =>
+      document
+        .querySelector("#draft-save-state")
+        .textContent.startsWith("No unsaved changes."),
+    ),
+  );
   check(
     "reopening_a_draft_keeps_exact_source_selection_and_retirement",
     (await isHistorical()) &&
@@ -424,9 +576,6 @@ export async function receiveWorkspaceDraft(
     await isHistorical(),
   );
 
-  const httpProvider = !(await page.evaluate(
-    () => !!window.molsyssketcherDraftChannel,
-  ));
   if (httpProvider) {
     await holdNextDraftReply();
     await choose("#draft-bond", "bond:1");
@@ -442,7 +591,7 @@ export async function receiveWorkspaceDraft(
           !!window.heldDraftReply.document,
       ),
     );
-    await openDraft(path);
+    await openDraft(path, "Draft opened.", true);
     await releaseDraftReply();
     check(
       "a_late_provider_reply_cannot_validate_the_reopened_draft",
@@ -661,6 +810,10 @@ export async function receiveWorkspaceDraft(
   ]) {
     await choose("#sample", sample);
     await click("#open-example");
+    if (sample === "tetra-a") {
+      await guard();
+      await click("#draft-guard-discard");
+    }
     await page.waitForFunction(
       (sample) =>
         window.workspaceExample.workspace.views.molecular.state.accepted

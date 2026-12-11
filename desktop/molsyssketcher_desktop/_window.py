@@ -108,6 +108,12 @@ def open_window(site, *, draft_worker=None):
         if download.page() != page or filename not in OUTPUTS:
             download.cancel()
             return
+        draft_url = download.url().toString() if filename == "molecular-draft.json" else None
+
+        def report_draft(outcome):
+            if provider is not None and draft_url is not None:
+                provider.draftSaveFinished.emit(draft_url, outcome)
+
         title, file_filter = OUTPUTS[filename]
         dialog = QFileDialog(window, title, str(output_directory), file_filter)
         dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
@@ -116,6 +122,7 @@ def open_window(site, *, draft_worker=None):
         dialog.selectFile(filename)
         if not dialog.exec():
             download.cancel()
+            report_draft("canceled")
             dialog.deleteLater()
             return
         target = Path(dialog.selectedFiles()[0])
@@ -126,8 +133,14 @@ def open_window(site, *, draft_worker=None):
         def show_result(state):
             if state == QWebEngineDownloadRequest.DownloadState.DownloadCompleted:
                 window.statusBar().showMessage(f"Saved {target.name}.", 5000)
-            if state == QWebEngineDownloadRequest.DownloadState.DownloadInterrupted:
+                report_draft("saved")
+            elif state in (
+                QWebEngineDownloadRequest.DownloadState.DownloadInterrupted,
+                # Qt can cancel after dialog acceptance if it cannot create the directory.
+                QWebEngineDownloadRequest.DownloadState.DownloadCancelled,
+            ):
                 window.statusBar().showMessage(f"Could not save {target.name}.", 5000)
+                report_draft("failed")
 
         download.stateChanged.connect(show_result)
         output_directory = target.parent

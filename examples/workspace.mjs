@@ -6,6 +6,7 @@ import {
   interactionTypeLabel,
   isDraftInteractionHistorical,
   prepareSketcherWorkspaceDraftSnapshot,
+  prepareSketcherWorkspaceSnapshot,
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
@@ -44,6 +45,50 @@ let intent = 0;
 let draftInteractionContext;
 let mountedDraft;
 let draftBeforeOpening;
+const guard = element("draft-guard");
+
+function updateDraftActions(active, state) {
+  element("save").textContent = active
+    ? "Save workspace (sources only)"
+    : "Save workspace";
+  element("save-active-draft").hidden = !active;
+  element("save-active-draft").disabled = state.saving;
+  if (!guard.open) return;
+  element("draft-guard-status").textContent = state.message;
+  element("draft-guard-save").disabled = state.saving;
+  element("draft-guard-confirm").hidden = state.result !== "requested";
+}
+
+// A browser download cannot confirm a write. Only a completed native save
+// or an explicit choice may release the pending opening.
+function confirmReplacement(editor) {
+  guard.showModal();
+  updateDraftActions(true, editor.fileState());
+  return new Promise((resolve) => {
+    let pending = true;
+    function finish(proceed) {
+      if (!pending) return;
+      pending = false;
+      guard.close();
+      guard.oncancel = null;
+      for (const button of guard.querySelectorAll("button"))
+        button.onclick = null;
+      resolve(proceed);
+    }
+    guard.oncancel = (event) => {
+      event.preventDefault();
+      finish(false);
+    };
+    element("draft-guard-cancel").onclick = () => finish(false);
+    element("draft-guard-discard").onclick = () => finish(true);
+    element("draft-guard-confirm").onclick = () => {
+      if (editor.fileState().result === "requested") finish(true);
+    };
+    element("draft-guard-save").onclick = async () => {
+      if ((await editor.save()) === "saved") finish(true);
+    };
+  });
+}
 
 function mountSourceLabels(
   molecularPanel,
@@ -136,8 +181,10 @@ function mountDrawingNavigation(panel, view, viewName) {
 }
 
 async function open(input, kind = "workspace") {
+  if (guard.open) return;
   const request = ++intent;
   workspace.cancel();
+  mountedDraft?.setOpening?.(true);
   element("cancel").disabled = false;
   element("undo").disabled = true;
   status.textContent =
@@ -147,14 +194,28 @@ async function open(input, kind = "workspace") {
     if (request !== intent) return;
     const draftFile =
       kind === "draft" ? prepareSketcherWorkspaceDraftSnapshot(supplied) : null;
-    const restoredDraft = input ? draftFile?.draft : draftBeforeOpening;
+    const restoredDraft = input ? draftFile : draftBeforeOpening;
+    if (mountedDraft?.fileState?.().dirty) {
+      if (input && !draftFile) prepareSketcherWorkspaceSnapshot(supplied);
+      const proceed = await confirmReplacement(mountedDraft);
+      if (request !== intent) return;
+      if (!proceed) {
+        status.textContent = "Opening canceled.";
+        return;
+      }
+    }
+    // Keep the current editor intact until both replacement panes commit.
+    const previous = mountedDraft?.snapshot();
+    const previousBaseline = mountedDraft?.baseline;
     const result = await (input
       ? workspace.replace(draftFile?.workspace ?? supplied)
       : workspace.undo());
     if (request !== intent) return;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
     draftBeforeOpening =
-      input && workspace.canUndo ? mountedDraft?.snapshot() : undefined;
+      input && workspace.canUndo && previous
+        ? { draft: previous, baseline: previousBaseline }
+        : undefined;
     for (const control of controls) control.dispose();
     mountedDraft = undefined;
     const { molecular, interaction } = workspace.views;
@@ -213,9 +274,11 @@ async function open(input, kind = "workspace") {
         else delete interactionPanel.dataset.draftContext;
       };
       mountedDraft = draftEditor(molecularPanel, molecular, {
-        restored: restoredDraft,
+        restored: restoredDraft?.draft,
+        baseline: restoredDraft?.baseline,
         save: saveDraft,
         download,
+        onDraftState: updateDraftActions,
         onSourceEdited(edited) {
           sourceEdited = edited;
           reviseInteractionScope();
@@ -243,6 +306,7 @@ async function open(input, kind = "workspace") {
           : "The workspace could not be opened.";
   } finally {
     if (request === intent) {
+      mountedDraft?.setOpening?.(false);
       element("cancel").disabled = true;
       element("undo").disabled = !workspace.canUndo;
     }
@@ -256,6 +320,7 @@ element("examples").onsubmit = (event) => {
 element("cancel").onclick = () => {
   ++intent;
   workspace.cancel();
+  mountedDraft?.setOpening?.(false);
   element("cancel").disabled = true;
   element("undo").disabled = !workspace.canUndo;
   status.textContent = "Opening canceled.";
@@ -282,13 +347,19 @@ if (draftEditor)
 
 function download(text, filename, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
+  startDownload(url, filename);
+}
+function startDownload(url, filename) {
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  try {
+    link.click();
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 }
-function saveDraft(draft) {
+async function saveDraft(draft) {
   const text =
     JSON.stringify(
       prepareSketcherWorkspaceDraftSnapshot({
@@ -300,8 +371,32 @@ function saveDraft(draft) {
     ) + "\n";
   if (new TextEncoder().encode(text).byteLength > WORKSPACE_DRAFT_FILE_LIMIT)
     throw Error("Draft file exceeds the size limit.");
-  download(text, "molecular-draft.json", "application/json");
+  const filename = "molecular-draft.json";
+  if (!window.molsyssketcherDraftChannel) {
+    download(text, filename, "application/json");
+    return "requested";
+  }
+  const bridge = await window.molsyssketcherDraftChannel;
+  const url = URL.createObjectURL(
+    new Blob([text], { type: "application/json" }),
+  );
+  return new Promise((resolve) => {
+    function receive(target, outcome) {
+      if (target !== url) return;
+      clearTimeout(timeout);
+      bridge.draftSaveFinished.disconnect(receive);
+      resolve(outcome);
+    }
+    const timeout = setTimeout(() => receive(url, "failed"), 120_000);
+    bridge.draftSaveFinished.connect(receive);
+    try {
+      startDownload(url, filename);
+    } catch {
+      receive(url, "failed");
+    }
+  });
 }
+element("save-active-draft").onclick = () => mountedDraft?.save?.();
 element("save").onclick = () =>
   download(
     JSON.stringify(workspace.exportSnapshot()) + "\n",

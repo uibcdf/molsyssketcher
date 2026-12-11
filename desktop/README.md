@@ -68,7 +68,12 @@ to update the draft drawing. The [editing profile](../devguide/EDITOR.md#basic-m
 describes the supported chemistry.
 
 Use **Save draft** to keep the draft, the selected atom or bond and its
-source workspace. **Open draft** restores the file from a native file picker.
+source workspace. **Save workspace (sources only)** saves the original pair
+and leaves pending edits in the editor. If you open another file or example
+with unsaved edits, choose **Save draft**, **Discard and continue** or
+**Cancel**. The app waits for a completed write when you choose to save.
+Canceling the file picker or a write failure lets you retry.
+**Open draft** restores the file from a native file picker.
 Use **Validate with RDKit** to prepare a drawing for the reopened revision.
 [Draft format and interaction scope](../devguide/EDITOR.md#saved-workspace-drafts-and-interaction-scope)
 
