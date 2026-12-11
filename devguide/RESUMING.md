@@ -1,9 +1,9 @@
 # Resuming development on Forgejo
 
-Status on **2026-12-10**. The 69-step plan is complete for the documented
+Status on **2026-12-11**. The 69-step plan is complete for the documented
 profiles. The [annotated tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
-pins the accepted source milestone. Forgejo `main` carries the pause
-handoff, and D53 records the local Linux development profile with the
+pins the accepted source milestone. Forgejo `main` carries the proposed
+[workspace plan](WORKSPACE_PLAN.md). D53 records the local Linux development profile with the
 shared editable Sabueso installation. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
@@ -12,8 +12,9 @@ Do not contact GitHub or mirror there. Dated pause evidence remains historical.
 ## Read and preserve the local state
 
 Read root `AGENTS.md`, the guide's `AGENTS.md`, the repository README, this guide's
-README, CHECKPOINT.md and IMPLEMENTATION_PLAN.md. Read INTERACTION_LAYOUT_PROFILE.md
-and its receipt before changing I2.3. The archived checkpoint is historical.
+README, CHECKPOINT.md and IMPLEMENTATION_PLAN.md. For the current cycle read
+[the design](WORKSPACE_DESIGN.md) and [its plan](WORKSPACE_PLAN.md).
+Read INTERACTION_LAYOUT_PROFILE.md and its receipt before changing I2.3.
 
 Check the local clone and its Forgejo references.
 
@@ -30,7 +31,8 @@ python --version
 
 The old project directory was verified redundant and removed. Do not require or
 recreate `~/repos@uibcdf/molsyssketcher` to restart; the active clone is independent.
-Read the retirement receipt from CHECKPOINT.md before interpreting old path references.
+Read the [retirement audit](evidence/legacy_clone_retirement_20261120.json)
+before interpreting old path references.
 
 The reconciled history preserves three legacy commits after `a769a74` and the
 newer suite policy/Forgejo mapping commits through `11e8ed3`. Preserve both sides
@@ -200,17 +202,23 @@ Open the shared workspace in the browser for interactive remote reviews.
 Run the Qt launcher in the local graphical session of the workstation.
 [Desktop launcher](../desktop/README.md)
 
-The guided review archive includes the browser site, its prepared workspaces
-and the file checksums. Start its loopback server from the checkout root.
+For current work, [stage the comparison gallery](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+with the current build. Use the forwarding instructions below once the
+server starts. The following alternative replays the historical December 1
+site only. Its JavaScript predates later workspace changes.
 
 ```bash
+(
+set -eu
 browser_work=$(mktemp -d)
+trap 'rm -rf -- "$browser_work"' EXIT
 browser_archive=devguide/evidence/workspace_visual_review_guided_20261201.zip
 printf '%s  %s\n' 40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80 \
   "$browser_archive" | sha256sum -c &&
   unzip -q "$browser_archive" -d "$browser_work" &&
   (cd "$browser_work" && sha256sum -c SHA256SUMS) &&
   node "$browser_work/site/server.mjs"
+)
 ```
 
 Read the `url` field from the private access file named in the server output.
@@ -230,7 +238,12 @@ file inside the review session and stop the server when the session ends.
 ## Next acceptance checks
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
-[owning issues](ISSUE_TRACKING.md#current-dependencies-and-review--2026-11-28).
+[owning issues](ISSUE_TRACKING.md#workspace-review--2026-12-11).
+Start with W02 in the [workspace ledger](WORKSPACE_PLAN.md) and use the
+[focused receiving selectors](reporting_protocol.md#executable-selectors).
+
+## Accepted 0.2.0 controls
+
 The installed workspace on Nauta receives the complete file walkthrough,
 including a fresh-process reopen and normal close.
 Chromium and Qt pass the connected-display timing repeat, and D50 accepts

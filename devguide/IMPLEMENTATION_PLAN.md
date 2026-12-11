@@ -1,4 +1,6 @@
-# Living implementation plan
+# Completed implementation plan for 0.2.0
+
+The [scientific workspace plan](WORKSPACE_PLAN.md) tracks the next cycle separately.
 
 Updated: 2026-12-10. D56 records the editor review and completes the 69-step
 plan for the documented profiles. The annotated
@@ -46,7 +48,7 @@ aggregate. P1.5 receives trusted Python host verification at intake and reopen.
 I2.2 receives the two eight-observation windows of the historical native 1BRS
 interface in both hosts. Exact owned snapshot reuse improves measured
 replacement latency on the separate 1IEP aromaticity profile.
-[Two-sided receiving](CHECKPOINT.md#two-sided-1brs-receiving-and-immutable-snapshot-reuse--2026-11-27)
+[Two-sided receiving](archive/checkpoint_020_20261210.md#two-sided-1brs-receiving-and-immutable-snapshot-reuse--2026-11-27)
 Under [Forgejo #23](https://git.uibcdf.org/MolI/molsyssketcher/issues/23),
 I2.3, I5.4 and P5.2 advance through measured route reuse, matched cold routes
 and a larger owner-native interface window.
@@ -101,9 +103,9 @@ and evidence for each step are in this ledger and the
 [checkpoint](CHECKPOINT.md#restart-from-here).
 
 The two foundation closures are recorded in the
-[acceptance audit](CHECKPOINT.md#foundation-acceptance-audit--2026-11-29).
+[acceptance audit](archive/checkpoint_020_20261210.md#foundation-acceptance-audit--2026-11-29).
 P0.4 receives the published suite foundation and the original installed private
-resource profile. [Suite foundation audit](CHECKPOINT.md#suite-admission-and-generic-resource-foundation--2026-11-30)
+resource profile. [Suite foundation audit](archive/checkpoint_020_20261210.md#suite-admission-and-generic-resource-foundation--2026-11-30)
 Diego accepts the finite P0.6 feature and load matrix under D52, including the
 40 ms connector selection limit on Nauta.
 [P0.6 acceptance](TESTS_AND_VALIDATION.md#direct-connector-limit-repeat-on-nauta)

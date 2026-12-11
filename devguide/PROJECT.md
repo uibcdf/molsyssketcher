@@ -17,6 +17,10 @@ implementation. Existing supported chemical tools supply interpretation,
 serialization, layout and calculations. Study SmilesDrawer, Ketcher and RDKit
 for design and implementation lessons; review licenses before adapting code.
 
+The [scientific workspace design](WORKSPACE_DESIGN.md) applies this direction
+to the proposed 0.3.0 cycle. Its first journey starts with two valid drawings
+from different sources and follows a role to its prepared parent.
+
 ## Users and journeys
 
 - A researcher opens a Sabueso molecule, inspects its 2D structure, selects an

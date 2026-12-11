@@ -19,6 +19,7 @@ const { positionals, values } = parseArgs({
     desktop: { type: "boolean" },
     "initial-open": { type: "boolean" },
     "ionic-review": { type: "string" },
+    "participant-review": { type: "boolean" },
     "native-downloads": { type: "boolean" },
     "lifecycle-cycles": { type: "string" },
     "lifecycle-unit": { type: "string" },
@@ -32,12 +33,14 @@ if (!["chromium", "qt"].includes(mode) || !site || !output)
 const kind = "workspace-example";
 const lifecycleCycles = values["lifecycle-cycles"];
 const ionicReview = values["ionic-review"];
+const participantReview = values["participant-review"];
+assert.ok(!participantReview || !ionicReview, "Select one review profile.");
 assert.ok(
-  !ionicReview ||
+  !(ionicReview || participantReview) ||
     (!values["initial-open"] &&
       !values["native-downloads"] &&
       lifecycleCycles === undefined),
-  "Select the ionic review or a general workspace profile.",
+  "Select a review or a general workspace profile.",
 );
 assert.ok(
   lifecycleCycles === undefined ||
@@ -429,6 +432,58 @@ async function receive({ page, check, output, receipt }, send) {
   }
 
   await status("Workspace opened.");
+  if (participantReview) {
+    const samples = JSON.parse(readFileSync(join(site, "samples.json")));
+    const cases = [
+      ["1iep-bts", "BTS", 17],
+      ["1iep-sti", "STI/explicit-hydrogens", 69],
+      ["1brs-bts", "BTS", 17],
+      ["1brs-arg", "1brs-ionic/ARG-A83", 11],
+      ["1brs-asp", "1brs-ionic/ASP-D39", 8],
+    ];
+    async function expectPair([name, id, count]) {
+      await page.waitForFunction(
+        ({ id, diagram }) =>
+          document.querySelector("[data-workspace-panel=molecular] > h2")
+            ?.textContent === `Molecular View · ${id}` &&
+          workspaceExample.workspace.views.interaction.state.accepted?.document
+            .id === diagram,
+        { id, diagram: samples[name].interaction.document.id },
+      );
+      const current = await page.evaluate(() => {
+        const { workspace } = workspaceExample;
+        return {
+          snapshot: workspace.exportSnapshot(),
+          atoms: workspace.views.molecular.state.accepted.scene.atoms.length,
+          drawings: document.querySelectorAll("[data-workspace-panel] > svg")
+            .length,
+        };
+      });
+      assert.deepEqual(current.snapshot, samples[name]);
+      return current.atoms === count && current.drawings === 2;
+    }
+    for (const entry of cases) {
+      await page.evaluate((key) => {
+        document.querySelector("#sample").value = key;
+      }, entry[0]);
+      await click("#open-example");
+      check(`paired_workspace_${entry[0]}`, await expectPair(entry));
+    }
+    const saved = await receiveNativeDownload(
+      page,
+      send,
+      click,
+      output,
+      exportControls[0],
+    );
+    assert.deepEqual(JSON.parse(saved), samples["1brs-asp"]);
+    await click("#undo");
+    await status("Previous workspace restored.");
+    check("undo_restores_arg_and_ionic_page", await expectPair(cases[3]));
+    await chooseFile(join(output, "workspace.json"));
+    check("reopen_recovers_asp_and_ionic_page", await expectPair(cases[4]));
+    return;
+  }
   if (ionicReview) {
     const titleSelector = "[data-workspace-panel=molecular] > h2";
     const boundaries = "[data-deposited-boundaries]";
@@ -1604,6 +1659,7 @@ if (mode === "qt")
     sabueso,
     scope: kind,
     desktop: values.desktop,
+    offscreen: participantReview && !values.desktop,
     receive: (args) => receive(args, args.page.send.bind(args.page)),
   });
 else

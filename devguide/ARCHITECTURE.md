@@ -1,13 +1,15 @@
 # Architecture
 
-Status: agreed separation of responsibilities with a bounded implemented subset.
-`src/` now includes immutable supplied documents/controllers, molecular SVG and
-both interaction SVG modes with native topology, obstacle routes and panel pins.
-Unshipped Python source-development adapters receive native RDKit/MolSysMT data.
-Broader scientific layers, production adapters, consumer/Qt/3D and the complete
-stack below remain target architecture. The [checkpoint](CHECKPOINT.md) and linked
-profiles distinguish actual APIs/receiving from design requirements and record
-the active maintainer-requested pause.
+The [0.2.0 source baseline](IMPLEMENTATION_PLAN.md) includes immutable
+documents, controllers, molecular SVG, both interaction modes, filters,
+saved workspaces, linked consumer journeys and the scoped draft editor.
+Python adapters receive owner-prepared RDKit and MolSysMT data. The layers
+below describe responsibilities beyond any single qualified profile.
+
+The [workspace proposal](WORKSPACE_DESIGN.md) places relationship checks
+and temporary reference changes in the workspace controller. The host
+supplies preparation, verification and file services. Independent views
+continue to accept their own documents without knowing about each other.
 
 ## Layers
 

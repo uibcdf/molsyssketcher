@@ -101,5 +101,5 @@ python -m devtools.check_owner_exports peptide "$peptide_work/inputs.json" "$pep
 python -m devtools.check_owner_exports peptide "$peptide_work/inputs.json" "$peptide_work/qt"
 ```
 
-The [checkpoint](CHECKPOINT.md#peptide-interface-receiving--2026-11-25) records
+The [checkpoint](archive/checkpoint_020_20261210.md#peptide-interface-receiving--2026-11-25) records
 the actual host, source and validation evidence.

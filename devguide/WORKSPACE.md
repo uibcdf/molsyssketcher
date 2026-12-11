@@ -156,7 +156,8 @@ controls. Drawing coordinates remain nonphysical and need no quantity conversion
 TypeScript retains physical records opaquely. The documented trusted Python host
 route verifies candidate pages on Open under PyUnitWizard #82. No manufactured Python distribution or extra web runtime
 dependency is introduced. Native Node/browser tests retain their selected tools.
-See the [checkpoint](CHECKPOINT.md) for exact source/runtime/native-build identities.
+The [0.2.0 checkpoint history](archive/checkpoint_020_20261210.md) records
+the original source, runtime and native build identities.
 
 Preserve sibling checkouts, shared environments and human work. Consult owning
 instructions and supported APIs before proposing a provider change. Record exact

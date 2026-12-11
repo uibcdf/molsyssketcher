@@ -10,8 +10,9 @@ guide, checkpoint and living plan for current scope.
 
 <!-- generated: devguide_index -->
 
-### Superseded (2)
+### Superseded (3)
 
+- [`checkpoint_020_20261210.md`](checkpoint_020_20261210.md) — [#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) — Completed 0.2.0 development checkpoint and original 69-step history. *(superseded, inspected)*
 - [`checkpoint_before_pause_20261115.md`](checkpoint_before_pause_20261115.md) — [#2](https://git.uibcdf.org/MolI/molsyssketcher/issues/2) — Historical checkpoint before the maintainer pause, retained during Forgejo integration. *(superseded, inspected)*
 - [`interaction_diagrams_inclusion_assessment_20261114.md`](interaction_diagrams_inclusion_assessment_20261114.md) — [#8](https://github.com/uibcdf/molsyssketcher/issues/8) — Historical optional interaction-diagram assessment superseded by equal-pillar direction. *(superseded, inspected)*
 

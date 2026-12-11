@@ -6,6 +6,29 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Workspace review — 2026-12-11
+
+[Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)
+tracks the [workspace design](WORKSPACE_DESIGN.md) and
+[new ledger](WORKSPACE_PLAN.md). W01 establishes the preassembled control.
+W02 begins the live interface work. The broader admission scope in #1 and
+the imported integration record in #6 remain separate.
+
+The final common validation follow-up for the four November profiles
+is covered by [D49](evidence/ixtlilton_candidate_qualification_20261203.json).
+Frozen source `baf92f53` includes all four revisions and the subsequent
+[owner quantity export correction](evidence/owner_quantity_json_20261125.json)
+at `169a3e55`. The native retry with the frozen fixtures passed. D49
+adds source and private package evidence. Each profile's own receipt
+establishes the specific scientific and two-host behavior.
+
+| Issue | Revision | Profile evidence |
+| --- | --- | --- |
+| [#32](https://git.uibcdf.org/MolI/molsyssketcher/issues/32) | `54e1adfe` | [BindingMT interface burial](evidence/interface_surface_20261125.json) |
+| [#33](https://git.uibcdf.org/MolI/molsyssketcher/issues/33) | `5ee1adfe` | [Observed STI features](evidence/observed_pharmacophore_20261125.json) |
+| [#34](https://git.uibcdf.org/MolI/molsyssketcher/issues/34) | `98d63708` | [Hypothesis and tolerances](evidence/reference_hypothesis_20261125.json) |
+| [#35](https://git.uibcdf.org/MolI/molsyssketcher/issues/35) | `37b74480` | [Cross-set energy and exclusions](evidence/nonbonded_energy_20261125.json) |
+
 ## Open follow-ups at the pause — 2026-12-10
 
 [Forgejo #65](https://git.uibcdf.org/MolI/molsyssketcher/issues/65) is
@@ -27,8 +50,8 @@ Forgejo listed these open issue scopes on 2026-12-10:
 
 ## Current dependencies and review — 2026-11-28
 
-The following table records the November review snapshot. Use the pause
-follow-ups and linked receipts for the latest verified state.
+The following table records the November review snapshot. Use the current
+workspace review and linked receipts for the latest verified state.
 
 | Owner or scope | Latest verified status | Next evidence |
 | --- | --- | --- |

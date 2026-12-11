@@ -11,18 +11,13 @@ Interaction View consumes original/native references and depiction fragments;
 it does not depend on an existing visible Molecular View. Selection retains
 exact source/model/analysis generation and participant membership.
 
-Status: finite host-neutral molecular/interaction SVG APIs and an independent
-offline packed-module consumer are received locally. The broader contracts below
-remain targets: actual Sabueso product journeys, current-model 3D pairs and public
-installed-artifact profiles await qualification. One retained BTS development
-example now executes in Sabueso's existing Qt window; see
-[the handoff](SABUESO_HANDOFF.md) and [CHECKPOINT.md](CHECKPOINT.md) for exact scope.
-
-Sabueso subsequently confirmed that exact BTS artifact in its actual React
-Card/Deck workspace at `94a90c84`, with original-source/Back and pinned-reference
-continuity. This bounded molecular product journey makes P4.3 partial; broader
-complex/interface and researcher receiving remains pending. New shared-camera
-source has separate provider receiving and does not upgrade that pinned artifact.
+The [0.2.0 plan](IMPLEMENTATION_PLAN.md) received the bounded BTS and
+1BRS Card/Deck journeys, including P4.3 and bidirectional mapped selection.
+The [Sabueso handoff](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
+distinguishes consumer adoption from the initial provider example.
+D55 records the [connected 0.17.0 repeat](evidence/nauta_sabueso_0170_budget_repeat_20261205.json).
+The [workspace proposal](WORKSPACE_DESIGN.md) addresses a separate problem,
+moving between the two 2D panes in a saved investigation.
 
 ## Host-neutral web surface
 
@@ -53,9 +48,9 @@ application history and any current-model correspondence.
 
 ## Sabueso
 
-Sabueso is the first concrete consumer. Its 0.16.0 direction uses a portable web
+Sabueso is the first concrete consumer. Explorer uses a portable web
 frontend in a thin PySide6/QWebEngine desktop host with a separate Python
-service. MolSysSketcher should embed in that frontend through its web contract.
+service. MolSysSketcher embeds through the web contract.
 
 The first journey opens a source-linked small molecule, renders it, selects
 atoms/bonds, inspects a declared layer and returns to the original source.
@@ -71,11 +66,11 @@ the immutable Card/source and exact reading occurrence as caller context and
 owns source/Back navigation. The example's fixture-derived Card binding is a
 provider control, not actual React Card/Deck product integration.
 
-Chemical editing later creates an explicit draft derived from a retained
+The workspace editor creates an explicit draft derived from a retained
 declaration. It must not overwrite the source Card or silently assert a new
 molecular identity.
 
-The consumer's internal plan remains
+The original consumer plan was
 [Sabueso #154](https://github.com/uibcdf/sabueso/issues/154). A sketcher milestone
 does not automatically complete Sabueso's release acceptance.
 
@@ -89,8 +84,9 @@ application. Sabueso owns adoption and supplies the reading identity.
 
 The [linked development example](LINKED_VIEW_PROFILE.md) uses exact native
 participant bindings in the live current model. The host serializes navigation
-and selections. The same development view is received in a temporary Card/Deck
-copy. Product adoption and reverse selection remain pending.
+and selections. The initial temporary Card/Deck copy was followed by
+[bidirectional consumer adoption](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
+for the exact 1BRS reference. New models require their own mapping checks.
 
 MolSysViewer owns the separate 3D representation. Its embedding/current-model
 contract is tracked under

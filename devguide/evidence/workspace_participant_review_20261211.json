@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W01. Preassembled pairs in a development site. Live participant navigation, installed desktop and human review remain separate.",
+  "sourceBase": "d3bc3056d01e0cece1bffae74b9862db59c237ac",
+  "sourceSha256": {
+    "devtools/participant-review.mjs": "82a3cef9bf4950f9efc8c53f49c324ebfa463d1283a02173d7f41c7d21b3a689",
+    "devtools/stage-workspace.mjs": "0768b032fe2673b7f1fc6fd0a3a59fc886c8616c81b3e0633c300ae9dd27ea6d",
+    "devtools/receive-workspace.mjs": "60e1a6aaf3eae0cf0accbd3ef930bac1a56c4e2f58588ab64caea8bb541e4558"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline",
+  "limits": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 160,
+    "runtimeMaxSeconds": 135
+  },
+  "procedure": "devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery and devguide/reporting_protocol.md",
+  "manifestSha256": "33ae7a02882cbee760448fcca7c1f28bef9bed1f52a7edf403247f1ec8ebb3f4",
+  "controls": [
+    "Verified ZIP and three members. Refused existing destination and altered 1BRS input before staging.",
+    "Verified both STI acceptors and both ionic groups. Refused BTS overlays with each replacement. Preserved the interaction snapshot through JSON."
+  ],
+  "checksInBothHosts": [
+    "1iep-bts (17 atoms)",
+    "1iep-sti (69 atoms)",
+    "1brs-bts (17 atoms)",
+    "1brs-arg (11 atoms)",
+    "1brs-asp (8 atoms)",
+    "Undo to ARG and unchanged ionic page",
+    "Open downloaded ASP workspace and compare the complete snapshot"
+  ],
+  "chromium": {
+    "version": "158.0.8127.88",
+    "display": "headless",
+    "passed": 7,
+    "receiptSha256": "032873d0b87280317883be7df9fe1681299c183f10ebb8969119ceda7de16908"
+  },
+  "qt": {
+    "version": "6.11.2",
+    "display": "qt-offscreen",
+    "sabuesoHead": "355c606822dc4a809c0d08e3346b3d0e1b7d7209",
+    "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "passed": 13,
+    "includes": "Seven shared checks, origin and method refusals, frame identity, unchanged assets and module, absence of script errors. Owned processes terminated.",
+    "receiptSha256": "3fe54d4702d51fea1e9f452a478f845c0b60f0d9241b17722ebdc406135f3ce2"
+  },
+  "savedWorkspaceSha256InBothHosts": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+  "priorAttempts": [
+    "Chrome refused an overlong temporary socket path. The repeat used a short private path under /tmp.",
+    "Xvfb was unavailable. The Qt comparison used the existing offscreen receiver."
+  ],
+  "retention": "Summarized from ephemeral host receipts. Temporary sites, browser profiles, downloads and isolated dependencies removed."
+}

@@ -1,14 +1,14 @@
 # MolSysSketcher developer guide
 
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
-[restart commands](RESUMING.md) and [open follow-ups](ISSUE_TRACKING.md#open-follow-ups-at-the-pause--2026-12-10).
+[restart commands](RESUMING.md) and [current work](ISSUE_TRACKING.md#workspace-review--2026-12-11).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
 D49 records the frozen-source Ixtlilton validation and private Conda
 qualification. D53 describes the current shared Linux development profile.
 GitHub access and mirroring remain paused.
 
 [Project](PROJECT.md) defines two equally important views for molecular
-exploration and interaction diagrams. The [living plan](IMPLEMENTATION_PLAN.md)
+exploration and interaction diagrams. The [0.2.0 plan](IMPLEMENTATION_PLAN.md)
 records their independent acceptance, common delivery gates and the
 completed editor review. The [retained evidence](evidence/pause_20261115/README.md)
 preserves the pre-migration controls and source identities.
@@ -28,7 +28,9 @@ preserves the pre-migration controls and source identities.
 | [Integration](INTEGRATION.md) | How do web, desktop, notebook and suite consumers connect? |
 | [Interaction diagrams](INTERACTION_DIAGRAMS.md) | What does the second primary pillar do, and how is its scientific/visual scope received? |
 | [Editor](EDITOR.md) | How do validated drafts preserve the source and its interaction records? |
-| [Implementation plan](IMPLEMENTATION_PLAN.md) | Which stages and microsteps are done or pending? |
+| [Workspace design](WORKSPACE_DESIGN.md) | How should a researcher move between a molecule and an observation? |
+| [Workspace plan](WORKSPACE_PLAN.md) | What is the proposed 0.3.0 scope and what has been demonstrated? |
+| [0.2.0 plan](IMPLEMENTATION_PLAN.md) | What did the original 69 steps establish? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
 | [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |
 | [Checkpoint](CHECKPOINT.md) | Where do we resume, and what has actually been verified? |
@@ -39,7 +41,7 @@ preserves the pre-migration controls and source identities.
 | [Engineering](ENGINEERING.md) | How will tooling, dependencies, qualification and distribution be introduced? |
 | [Supplied-input profile](SUPPLIED_INPUT_PROFILE.md) | What does the first executable foundation actually accept and guarantee? |
 | [RDKit preparation](RDKIT_PROVIDER.md) | Which real chemical preparation route and native controls have been executed? |
-| [Sabueso handoff](SABUESO_HANDOFF.md) | What does the first consumer need, what is already received, and what blocks source-linked BTS integration? |
+| [Sabueso handoff](SABUESO_HANDOFF.md) | Which BTS and 1BRS workflows has the consumer received and how can they be repeated? |
 | [Interaction layout](INTERACTION_LAYOUT_PROFILE.md) | Which bounded obstacle routes, panel pins and exact-context updates are received? |
 | [Interaction snapshots](INTERACTION_SNAPSHOT_PROFILE.md) | How are original/native diagram inputs and visual intent saved and atomically reopened without scientific recalculation? |
 | [Linked 2D/3D development example](LINKED_VIEW_PROFILE.md) | How does an exact native participant select atoms in a live MolSysViewer model? |

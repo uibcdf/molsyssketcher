@@ -6,11 +6,19 @@ import { stageExample } from "./staged-example.mjs";
 
 const {
   positionals: [site, prepared, ...extra],
-  values: { snapshots, editor },
+  values: { snapshots, editor, "participant-review": review },
 } = parseArgs({
   allowPositionals: true,
-  options: { snapshots: { type: "boolean" }, editor: { type: "boolean" } },
+  options: {
+    snapshots: { type: "boolean" },
+    editor: { type: "boolean" },
+    "participant-review": { type: "string" },
+  },
 });
+if (review !== undefined && (!review || !snapshots || editor))
+  throw Error(
+    "Use --participant-review CASES with --snapshots and without --editor.",
+  );
 if (
   !site ||
   !prepared ||
@@ -159,13 +167,28 @@ if (editor) {
     },
   });
 }
-const html = readFileSync(
+let html = readFileSync(
   new URL("../examples/workspace.html", import.meta.url),
   "utf8",
 );
+if (review) {
+  const { participantReview } = await import("./participant-review.mjs");
+  Object.assign(samples, participantReview(review));
+  html = html.replace(
+    /(<select id="sample">[\s\S]*?)<\/select>/u,
+    `$1<optgroup label="Compare prepared workspaces">
+          <option value="1iep-bts">1IEP · independent BTS</option>
+          <option value="1iep-sti">1IEP · ligand STI</option>
+          <option value="1brs-bts">1BRS · independent BTS</option>
+          <option value="1brs-arg">1BRS · barnase ARG A83</option>
+          <option value="1brs-asp">1BRS · barstar ASP D39</option>
+        </optgroup>
+      </select>`,
+  );
+}
 stageExample(site, {
   kind: "workspace-example",
-  includeServer: !snapshots || editor,
+  includeServer: !snapshots || editor || !!review,
   files: {
     "index.html": editor
       ? html.replace(
@@ -179,7 +202,8 @@ stageExample(site, {
     "deposited-boundaries.mjs": readFileSync(
       new URL("../examples/deposited-boundaries.mjs", import.meta.url),
     ),
-    "samples.json": snapshots && !editor ? raw : JSON.stringify(samples) + "\n",
+    "samples.json":
+      snapshots && !editor && !review ? raw : JSON.stringify(samples) + "\n",
     ...(editor && {
       "draft-editor.mjs": readFileSync(
         new URL("../examples/workspace-draft.mjs", import.meta.url),

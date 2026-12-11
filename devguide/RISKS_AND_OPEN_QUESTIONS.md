@@ -1,8 +1,22 @@
 # Risks and open questions
 
-All entries below are design risks or unresolved decisions, not observed
-library defects. The initial coordination owner is suite #199; component and
-provider issues should own concrete implementation work as it is opened.
+## Scientific workspace review
+
+[Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns
+the proposed [0.3.0 controls](WORKSPACE_PLAN.md).
+
+| Failure to prevent | Check |
+| --- | --- |
+| BTS appears to participate in 1IEP because both open together | Identify independent sources before selection. Test collisions across generations and preparations in W02. |
+| A visit to a participant loses work or carries an unrelated scientific layer | Keep edits recoverable. Test cancellation, restoration and late replies in W04–W05. |
+| A group is silently reduced to one member or vice versa | Test the full 1BRS groups and ambiguous reverse matches in W07–W08. |
+| A standalone reopen implies host verification | Recompute the verification status on Open and reject failed checks in W10. |
+| A technically correct pair is still confusing | Compare the guided controls with the working interface and interpret exported figures on a physical display in W14. |
+
+## Original design risks
+
+The table below records the questions that informed the original plan.
+Use its [final ledger](IMPLEMENTATION_PLAN.md) to check each outcome.
 
 | ID | Risk/question | Control or experiment | Next review |
 | --- | --- | --- | --- |
@@ -28,27 +42,16 @@ provider issues should own concrete implementation work as it is opened.
 | R20 | Molecular readiness may conceal an unfinished second pillar | Independent finite profiles and scientific/functional gates before joint completion | I5/P5 |
 | R21 | Equal centrality may be mistaken for unbounded installed methods or first-release scope | Declare finite profiles and pending advanced tasks; guard only selected scientific routes | P0.6/I4 |
 
-## Decisions still needed
+## Decisions and remaining scope
 
-- What exact chemical classes/features form the initial supported corpus?
-- Which operations can preserve each feature, and what explicit losses or
-  refusals apply to generated export or future editing?
-- The first source route is native Python RDKit (D22), and native MolSysMT
-  profiles now supply bounded observations. Which supported production host/
-  transport and operation matrix will extend those received routes?
-- Exact preparation/map fields are received for the finite corpus. Which broader
-  chemistry and generated/condensed object profiles can the provider supply?
-- Which additional browser/Qt/provider tools are required beyond the selected
-  Node/TypeScript/Prettier/native-test foundation?
-- Which third-party notices apply to future incorporated runtime assets beyond
-  the project's selected MIT license?
-- What controlled artifact will Sabueso first consume, and how will it verify
-  production module identity?
-- Which measured responsiveness, memory and graphical-quality budgets will
-  the maintainer accept for that corpus and host?
-
-Answer these through P0 and the relevant owner, rather than filling the guide
-with unsupported compatibility or performance claims.
+The [decision log](DECISIONS.md) records the finite source and feature
+matrix, host evidence, accepted timing and memory budgets and the editor
+boundary. D49 applies to a private frozen candidate, D50–D52 and D55 to
+the measured Nauta profiles, and D53–D54 to current operating and keyboard
+scope. D56 completes the editor review. Public artifact qualification
+remains under [Forgejo #1](https://git.uibcdf.org/MolI/molsyssketcher/issues/1).
+Any wider chemistry, platform or third-party asset needs a defined profile
+and evidence for that extension.
 
 ## Two-pillar review
 

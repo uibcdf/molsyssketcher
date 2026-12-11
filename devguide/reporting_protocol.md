@@ -81,6 +81,25 @@ The paired figure readback uses `python -m devtools.check_owner_exports workspac
 on the actual host downloads.
 [Workspace receiving](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
+For [#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66), use the
+[comparison gallery recipe](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery).
+In the same subshell, replace the server command with the following two
+receivers. Supply an absolute Sabueso checkout in `SABUESO` and select
+a local Chrome installation via `MOLSYSSKETCHER_BROWSER_EXECUTABLE`.
+
+```bash
+node devtools/receive-workspace.mjs chromium "$work/preview" "$work/browser" --participant-review
+node devtools/receive-workspace.mjs qt "$work/preview" "$work/qt" "$SABUESO" --participant-review
+cmp "$work/browser/workspace.json" "$work/qt/workspace.json"
+```
+
+The comparison profile uses headless Chromium and offscreen Sabueso Qt
+by default. Use `--desktop` only in an available graphical session. Both
+receivers compare the full snapshots, atom counts and drawing roots,
+then save ASP, undo to ARG and reopen ASP. Capture results before the
+temporary directory closes. Live role switching and the installed Qt app
+have separate acceptance steps.
+
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks
 page scrolling, wheel zoom, both mouse buttons, trusted picking, keyboard

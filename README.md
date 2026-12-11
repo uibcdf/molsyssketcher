@@ -4,15 +4,11 @@
 [![MolSysSuite policy](https://github.com/uibcdf/molsyssketcher/actions/workflows/molsyssuite-policy.yml/badge.svg?branch=main)](https://github.com/uibcdf/molsyssketcher/actions/workflows/molsyssuite-policy.yml)
 [![License](https://img.shields.io/github/license/uibcdf/molsyssketcher)](https://github.com/uibcdf/molsyssketcher/blob/main/LICENSE)
 
-**Development workspace:** [MolI/molsyssketcher on Forgejo](https://git.uibcdf.org/MolI/molsyssketcher)
-is the working origin. The maintainer resumed development in `MolI_dev@3.14` on
-2026-11-20. GitHub access and mirroring remain paused. See the
-[checkpoint](devguide/CHECKPOINT.md) and [workspace instructions](devguide/RESUMING.md).
-
-**Implementation resumed (2026-11-23):** the reconciled Forgejo clone is the sole active
-workspace. The verified redundant legacy project directory has been removed.
-Product work continues from the
-[checkpoint](devguide/CHECKPOINT.md), which records preservation and restart details.
+[Forgejo](https://git.uibcdf.org/MolI/molsyssketcher) is the working origin.
+The [0.2.0 source milestone](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
+completes both views and the scoped editor for the accepted development
+profiles. GitHub access, mirroring and new package publication remain paused.
+See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical
@@ -138,6 +134,13 @@ their complete figures together. Enable `rememberPrevious` to undo one
 successful opening and restore the previous scientific inputs and presentation.
 [Workspace file and host profile](devguide/INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 
+The two panes can have different sources. In the guided 1IEP and 1BRS
+files BTS is an independent reference. The optional
+[comparison gallery](devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+also opens those diagrams with prepared participants. The proposed
+[0.3.0 plan](devguide/WORKSPACE_PLAN.md) covers switching from a role to
+its molecule inside an open workspace.
+
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
 actual browser restoration. `npm run demo` links to this development experiment.
@@ -171,8 +174,8 @@ now avoid foreign panels, coordinate external routes and let users fix
 whole-fragment/card positions. Role selection highlights complete connections;
 crowded or limited layouts remain explicit and retain every native role.
 `npm run demo` links to its gallery with movement/reset controls. Explicit fragment summaries and bounded route refinement now support reversible
-chemical detail. Richer dense-interface, quantitative grammar and consumer/Qt
-receiving remain pending. [Versioned diagram snapshots](devguide/INTERACTION_SNAPSHOT_PROFILE.md)
+chemical detail. The [validation guide](devguide/TESTS_AND_VALIDATION.md)
+details the received host and scientific profiles. [Versioned diagram snapshots](devguide/INTERACTION_SNAPSHOT_PROFILE.md)
 now retain the original scientific bundle, pins and detail for atomic reopen;
 the interaction gallery supplies Save/Open controls.
 [Whole-observation filters and figure context](devguide/INTERACTION_INSPECTION_PROFILE.md)
@@ -180,8 +183,8 @@ now retain source coverage, complete roles and opaque native quantities while
 saving the displayed subset and exporting a matching SVG/JSON legend record.
 [Source-summary panels](devguide/REAL_INTERFACE_PROFILE.md) now receive bounded
 native pages from a declared prepared protein-interface control. MolSysMT computes
-the observations; missing chemical detail remains explicit. Full complex chemistry,
-scientific/researcher and actual consumer acceptance remain pending.
+the observations; missing chemical detail remains explicit. The [real-interface profile](devguide/REAL_INTERFACE_PROFILE.md)
+details the accepted preparations and their limits.
 
 The interaction gallery can traverse the eight pages of the barnase–barstar
 control and shows its loaded range alongside the native total and visible count.
@@ -190,8 +193,8 @@ See the [pagination profile](devguide/INTERACTION_PAGINATION_PROFILE.md).
 Both SVG surfaces now share bounded camera input; Interaction View supports
 pan/zoom/fit with exact native picking and viewport-aware export. The
 [navigation profile](devguide/INTERACTION_NAVIGATION_PROFILE.md) records current
-browser/Qt receiving. Sabueso has received the pinned BTS artifact in its actual
-Card/Deck workspace; broader consumer and primary-view qualification remains pending.
+browser/Qt receiving. Sabueso has received the BTS and 1BRS journeys in its
+[Card/Deck workspace](devguide/SABUESO_HANDOFF.md#bidirectional-consumer-adoption).
 
 The [linked development example](devguide/LINKED_VIEW_PROFILE.md) projects
 native interaction role selections into a live MolSysViewer model using exact
