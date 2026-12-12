@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W06. Follow the two 1IEP acceptors into STI. Keep receptor summaries local to the interaction inspector. Confirm the draft decision still belongs to the requested role.",
+  "sourceBase": "0cd8d7422ebaa62a99406aeae0ae2753c8be3f70",
+  "sourceSha256": {
+    "README.md": "8b19e11be84cdb4b07f6d61ac65bf064d2612f2d12ae28b6f655881cfd1dab2e",
+    "src/workspace.ts": "258c1fdcb2987becd3fef44b5032de36ba015422652f3b6f8becc2a96edfa141",
+    "src/index.ts": "c345a9fa8d40e292be2b3d361807efa88e6d5ef669cb0f397adee7d2fbf52f7a",
+    "examples/workspace.html": "d50717ceb3a89388e11a72b669eee9d867b33c4bb4881b9dd69b81a7bb7408eb",
+    "examples/workspace.mjs": "21980e1f2cd1c60aceff4ef42f7582b0b623bb3ddd4643b6bb4e5c01d811cc4b",
+    "devtools/receive-workspace.mjs": "862a66bac4a5bf95bbfff10ce96095085f8ede21ba09f7935836b88260075b88",
+    "devtools/receive-workspace-draft.mjs": "78d4116a75fd688421bd3f9b2e22dfae4cb03106806c60eaffeab53feb314b73"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24",
+    "tests/data/editor-native-interactions.json": "727ee67d6905a890a97f4183870826a52dd2d687973d974e5442c032997bff75",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf"
+  },
+  "sharedTool": {
+    "path": "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda",
+    "sha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline, RDKit 2026.09.2",
+  "procedure": "devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery and devguide/reporting_protocol.md#executable-selectors. Disposable source copies using npm ci --offline and the built public module. Stage --participant-review and --editor separately.",
+  "cases": [
+    "Pin the independent BTS reference. Click the occurrence 3 acceptor row using the SVG screen transform and follow it to N atom:4. Search for acceptor, use Tab, End and Enter to select occurrence 4, then Tab through Clear and press Enter to select O atom:35 on the same STI drawing.",
+    "Read the MET 318 and ASP 381 owner reasons for the donor and hydrogen of each occurrence. Keep the selected oxygen. Return to the BTS reference.",
+    "Unpin and repeat with Home and Enter for the first acceptor and a pointer click for the second. Inspect both exact current scene picks, element, selection outline, inspector text, keyboard focus and one selection signal per action. Confirm the diagram and camera persist and compare the snapshot to the prepared STI pair.",
+    "Retire actions immediately on Clear and filtering. Replay detached clicks. Refuse a conflicting STI declaration with the same context. Repeat the W01, W02 and W05 controls."
+  ],
+  "editorChecks": "With a modified ethanol draft selected, follow an ammonia donor. While the draft prompt is open, change the requested role to the first water acceptor. Both use atom:0 on distinct parents. Confirm discard and verify the draft, history and selected ethanol oxygen remain. Follow the donor again and confirm discard to inspect ammonia nitrogen, then return to the ethanol editor.",
+  "standaloneStage": "Copy the desktop source, staged editor and --draft worker into a private temporary prefix, then run main through bin/molsyssketcher with a private home. Use devtools/receive-desktop-draft.mjs and the existing Sabueso CDP driver.",
+  "editorReceiving": {
+    "manifestSha256": "3d6c2fca2d542c5a6ddbc434cc1113d9fd84ce0ca87fbbe7ab9749af93a2ca70",
+    "chromium": {
+      "version": "158.0.8127.88",
+      "display": "headless",
+      "passed": 50,
+      "receiptSha256": "28fe584d5e7bddc1c8a49f18610993eb7f94c0fc3ac95d83061f8c82f4bfa3bc"
+    },
+    "sabuesoQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "sabuesoHead": "37d1cbe07c31ae0ab1dd56d34e879aa454f2418e",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "passed": 56,
+      "receiptSha256": "153b659cde751648ed61e16b1ca115483ec23014b91544ab5638bc8cdaa7f381"
+    },
+    "standaloneQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+      "passed": 46,
+      "receiptSha256": "59b7aad6dc7e683001739516604fb8732f4bd570095c9a9f76c2b8e88d16228e"
+    },
+    "identicalFilesInAllHosts": {
+      "workspace.json": "cb8a373d4fa2d93bb5efd19f28186c795cb1cea049e994c87f3d30e417eefcbb",
+      "molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963"
+    }
+  },
+  "visualCheck": {
+    "procedure": "Additional Chromium automation measured the visible role control before and after following occurrence 3 and for the ASP donor summary at 1240, 760 and 390 CSS pixels. Pan a zoomed STI drawing away from the oxygen and follow occurrence 4. The view fits again. Inspect the wide and narrow screenshots before cleanup.",
+    "passed": 10,
+    "receiptSha256": "38c28a627e20ad1cfdda13533575d0b5a8c758e31b52ef8d9d3da55ad9ca0907",
+    "manifestSha256": "090a2847b33cb7a2b3e536e10e1c0c7e4cd5953f4c87c7d9921985fb0983ef55"
+  },
+  "developmentIterations": "Initial Chromium control and an instrumented repeat reached Select target but the simulated Enter omitted carriage return text and did not activate the button. Sending that text on key down activated the native button in both hosts. The focused repeat passed 15 Chromium checks and 21 Sabueso Qt checks before adding the changed-role message and editor test.",
+  "limits": "Automated local Linux checks. The standalone source stage covers editor and visit protection. Following the two 1IEP acceptors was checked in Chromium and Sabueso Qt. Multi-atom actions, reverse navigation, installed desktop, physical display and qualification remain separate.",
+  "boundedRuns": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "visualAndEditor": {
+      "peakBytes": 647401472,
+      "peakTasks": 117,
+      "runtimeMaxSeconds": 370,
+      "exitCode": 0
+    },
+    "projectAndParticipants": {
+      "peakBytes": 778231808,
+      "peakTasks": 119,
+      "runtimeMaxSeconds": 365,
+      "exitCode": 0
+    }
+  },
+  "nativeReadback": [
+    {
+      "occurrence": 3,
+      "role": "donor",
+      "index": 98,
+      "sourceIndex": 1584,
+      "parent": "MET 318 · chain A",
+      "atomId": "receptor-atom:1515"
+    },
+    {
+      "occurrence": 3,
+      "role": "hydrogen",
+      "index": 99,
+      "sourceIndex": 1585,
+      "parent": "MET 318 · chain A",
+      "atomId": "receptor-atom:1516"
+    },
+    {
+      "occurrence": 3,
+      "role": "acceptor",
+      "index": 4,
+      "sourceIndex": 4,
+      "parent": "STI · 1IEP reference ligand",
+      "atomId": "atom:4",
+      "element": "N"
+    },
+    {
+      "occurrence": 4,
+      "role": "donor",
+      "index": 134,
+      "sourceIndex": 2600,
+      "parent": "ASP 381 · chain A",
+      "atomId": "receptor-atom:2531"
+    },
+    {
+      "occurrence": 4,
+      "role": "hydrogen",
+      "index": 135,
+      "sourceIndex": 2601,
+      "parent": "ASP 381 · chain A",
+      "atomId": "receptor-atom:2532"
+    },
+    {
+      "occurrence": 4,
+      "role": "acceptor",
+      "index": 35,
+      "sourceIndex": 35,
+      "parent": "STI · 1IEP reference ligand",
+      "atomId": "atom:35",
+      "element": "O"
+    }
+  ],
+  "projectChecks": {
+    "npm ci --offline": 0,
+    "npm run check": 0,
+    "nodeTestsPassed": 160,
+    "editorExperimentPassed": 14,
+    "documentationFiles": 58,
+    "npm run pack:check": 0,
+    "packedFiles": 91,
+    "integrity": "sha512-bqeuaznM8FUmXiIA/C+IjeUZKo3YQsqF1icDSxYHRWkeooAwe4tNZUPbl7I2mapPyN5uke3nduf33D49GRVHEQ=="
+  },
+  "participantReceiving": {
+    "manifestSha256": "5a0194e550641897823c3342a092df6b37eec915ef841bd129a4984db45e3607",
+    "chromium": {
+      "version": "158.0.8127.88",
+      "display": "headless",
+      "passed": 36,
+      "receiptSha256": "586743e0958e6684247e4b8516ced914f0c6f88cef3d542c4d4faa9f4a4fc33f"
+    },
+    "sabuesoQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "sabuesoHead": "37d1cbe07c31ae0ab1dd56d34e879aa454f2418e",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "passed": 42,
+      "receiptSha256": "65e104f432d7355fb14cfc87419b5968688e8ab110b9d79c13c5bf11b13f2bc9"
+    },
+    "w05Repeat": "The saved ASP and temporary STI files in each host retain the hashes in workspace_reference_visits_20261211.json. Only the layout pin x position differs between hosts for STI."
+  },
+  "staging": "The additional visual check and editor runs precede the README walkthrough update. Their staged packages include the earlier README. The project and participant checks use the updated README and the same implementation.",
+  "additionalChromiumChecks": {
+    "navigationLock": {
+      "passed": 20,
+      "receiptSha256": "1f2c632218785901e3631d8a71a6e37915fdd218f517b129b5963315eef5057e"
+    },
+    "generalWorkspaceWithNativeDownloads": {
+      "passed": 41,
+      "receiptSha256": "7c14b0d865b41602313ff7a84975728862c9b6d4b661d174a7178f47ded68c41"
+    }
+  }
+}

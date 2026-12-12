@@ -83,6 +83,34 @@ reference, camera and selection. **Undo opening** restores the previous
 displayed pair with a new session. Refusing a new file keeps the current
 return point available.
 
+### Following a role to an atom
+
+`workspace.selectedRole` resolves the current participant selection in
+the visible interaction scene. It returns `null` for a cleared selection,
+a retired page or a selection of another kind. Read it again after any
+change to the scene or pick. The result retains the native `member`,
+including its occurrence, participant index, role and atom bindings.
+
+| Kind | Available information |
+| --- | --- |
+| `prepared` | The exact parent and all its participating semantic atoms in binding order. Resolve each by parent index and atom ID. |
+| `summary` | The supplied parent label, atom IDs, reason and provenance. No prepared molecule is available for this parent. |
+| `multiple-parents` | The bindings span sources. There is no single molecule to show. |
+
+Click a role row in the diagram or use **Select target** in the interaction
+inspector. This leaves the other pane unchanged. For a single prepared atom,
+the action below the inspector opens the parent and selects the atom in
+that drawing. **Inspect temporarily** respects the pinned reference and
+the draft prompt. If the role changes during that prompt, the prior decision
+expires. A conflicting document disables the action. Multi-atom roles
+remain available in the interaction inspector as complete groups.
+
+**Select atom in Molecular View** reuses an exact current drawing and its
+camera. If the atom is outside the viewport, the drawing fits again.
+The molecular inspector reports the selected element and ID. The role,
+filter, diagram camera and layout remain in place. Clearing or filtering
+out the role retires its action without changing the molecular selection.
+
 ### Opening and saving
 
 `workspace.replace(file)` prepares both views in a hidden, inert mount

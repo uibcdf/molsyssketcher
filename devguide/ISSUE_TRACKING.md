@@ -14,6 +14,7 @@ tracks the [workspace design](WORKSPACE_DESIGN.md) and
 W02 adds [source and relationship labels](evidence/workspace_source_labels_20261211.json)
 to the live workspace. W04 adds [draft protection on replacement](evidence/workspace_draft_protection_20261211.json).
 W05 adds [visits and return to the pinned reference](evidence/workspace_reference_visits_20261211.json).
+W06 adds [inspection of each 1IEP acceptor in STI](evidence/workspace_role_atoms_20261211.json).
 The broader admission scope in #1 and
 the imported integration record in #6 remain separate.
 

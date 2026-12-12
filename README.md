@@ -144,9 +144,15 @@ In the [comparison gallery](devguide/WORKSPACE_DESIGN.md#reproduce-the-compariso
 open **1IEP · independent BTS**. Choose **Pin reference**, then **Inspect
 temporarily** beside STI. **Return to BTS** restores the camera, selection,
 mass layer and annotations. Saving during a visit keeps the displayed pair.
-The return point lasts for the current session. The
-[0.3.0 plan](devguide/WORKSPACE_PLAN.md) also covers following individual
-roles to their atoms.
+The return point lasts for the current session.
+
+To [follow a role to its atom](devguide/INTERACTION_SNAPSHOT_PROFILE.md#following-a-role-to-an-atom),
+search for `acceptor` in the interaction inspector, choose occurrence 3
+and press **Select target**. Use the action below the inspector to highlight
+the nitrogen `atom:4` in STI. Repeat with occurrence 4 for the oxygen
+`atom:35`. The donor and hydrogen roles explain why their receptor drawings
+are unavailable. See the [0.3.0 plan](devguide/WORKSPACE_PLAN.md) for the
+remaining workspace steps.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and

@@ -337,11 +337,60 @@ export async function receiveWorkspaceDraft(
   await status("Draft opened from the original source.");
   await choose("#draft-atom", "atom:0");
   await click("#draft-remove-atom");
-  await click("[data-visit]");
+  // Change the selected role while the prompt is open. The earlier
+  // decision cannot authorize a different target or discard the draft.
+  async function selectRole(role) {
+    await page.evaluate((role) => {
+      const { interaction } = workspaceExample.workspace.views;
+      const { scene } = interaction.state.accepted;
+      const target = scene.incidences.find(
+        ({ member }) => member.role === role,
+      );
+      interaction.setSelection(target.id, scene.generation);
+    }, role);
+  }
+  await selectRole("leg_1_donor");
+  await click("[data-follow-role]");
+  await guard();
+  await selectRole("leg_1_acceptor");
+  await click("#draft-guard-discard");
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#status").textContent ===
+      "The target changed. Choose it again.",
+  );
+  check(
+    "a_changed_role_cannot_consume_the_draft_decision",
+    (await selectedOxygen()) &&
+      (await workspaceText()) === original &&
+      (await page.evaluate(
+        () =>
+          !document.querySelector("#draft-undo").disabled &&
+          !document.querySelector("#draft-tools").hidden &&
+          document.querySelector("[data-return]").hidden &&
+          workspaceExample.workspace.selectedRole.member.role ===
+            "leg_1_acceptor",
+      )),
+  );
+  await selectRole("leg_1_donor");
+  await click("[data-follow-role]");
   await guard();
   await click("#draft-guard-discard");
   await page.waitForFunction(
     () => !document.querySelector("[data-return]").hidden,
+  );
+  check(
+    "confirming_the_current_role_selects_ammonia_nitrogen_after_discard",
+    await page.evaluate(() => {
+      const { workspace } = workspaceExample;
+      const { molecular } = workspace.views;
+      const { selection } = molecular.state;
+      return (
+        workspace.selectedRole.parent.label === "Ammonia" &&
+        selection?.semanticId === "atom:0" &&
+        molecular.inspectSelection(selection).semantic.element === "N"
+      );
+    }),
   );
   await click("[data-return]");
   await page.waitForFunction(

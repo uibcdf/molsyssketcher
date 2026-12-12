@@ -106,8 +106,11 @@ Check the live SVG identity and position, selection and camera, then return
 to BTS. The second route visits both ionic parents before returning. Inspect
 `temporary/workspace.json` in each output directory. The receivers derive
 the layout pin from the host drawing bounds, so compare that position with
-its own source. Capture results before the temporary directory closes.
-Following individual roles and the installed Qt app have separate checks.
+its own source. W06 clicks both 1IEP acceptor rows and reaches both
+through the inspector keyboard controls. Check the selected atom, signal
+count, focus, drawing identity and summary reasons, then clear, filter
+and attempt a conflicting source. Capture results before the temporary
+directory closes. Installed Qt receiving remains separate.
 
 For W04, run the [editor receivers](EDITOR.md#basic-molecular-editing-in-the-workspace)
 with the reviewed samples and compare both `workspace.json` and
@@ -118,6 +121,8 @@ accepts the retry. Use a fresh private output directory for each host.
 Record whether the standalone code came from a source stage or a wheel.
 The same receivers exercise W05 with a modified ethanol draft, canceling
 the first visit and confirming discard before a later visit and return.
+W06 changes a selected role during the draft prompt. Verify the previous
+decision expires and a new action selects the ammonia nitrogen.
 
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks

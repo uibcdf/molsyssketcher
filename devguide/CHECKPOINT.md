@@ -12,7 +12,7 @@ The [archived checkpoint](archive/checkpoint_020_20261210.md) retains the
 original progress notes, follow-ups and evidence.
 
 The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
-**14 steps: 4 done, 0 partial, 0 active, 0 blocked and 10 todo**.
+**14 steps: 5 done, 0 partial, 0 active, 0 blocked and 9 todo**.
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns this work.
 
 1. Read the [design](WORKSPACE_DESIGN.md) and [restart commands](RESUMING.md).
@@ -30,10 +30,13 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
    [temporary visits](INTERACTION_SNAPSHOT_PROFILE.md#visiting-a-prepared-participant).
    The reference returns with its camera, selection and overlays. The
    diagram stays mounted. Saving keeps the displayed pair.
-5. Continue with W06. Resolve the acceptors in 1IEP occurrences 3 and 4
-   to STI atoms `atom:4` (N) and `atom:35` (O) with pointer and keyboard.
-   Explain both receptor summaries locally. W03 (layout), W07 (groups),
-   W09 (import) and W10 (verification scope) can also start independently.
+5. [W06](evidence/workspace_role_atoms_20261211.json) follows the acceptors
+   of 1IEP occurrences 3 and 4 to STI atoms `atom:4` (N) and `atom:35` (O)
+   by pointer or keyboard. Both receptor summaries keep STI intact.
+6. Continue with W07. Show every member of both ionic 1BRS groups. Check
+   OD1 at carrier index 17 and deposited index 2896, the four continuations
+   and the two preparations. W03 (layout), W09 (import) and W10 (verification
+   scope) can also start independently.
 
 ## Accepted baseline and operating scope
 

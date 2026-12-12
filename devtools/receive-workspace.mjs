@@ -313,13 +313,7 @@ async function receive({ page, check, output, receipt }, send) {
       (value) => document.querySelector("#status").textContent === value,
       value,
     );
-  async function click(selector) {
-    const point = await page.evaluate((selector) => {
-      const node = document.querySelector(selector);
-      node.scrollIntoView({ block: "center" });
-      const rect = node.getBoundingClientRect();
-      return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-    }, selector);
+  async function clickPoint(point) {
     for (const type of ["mousePressed", "mouseReleased"])
       await send("Input.dispatchMouseEvent", {
         ...point,
@@ -327,6 +321,27 @@ async function receive({ page, check, output, receipt }, send) {
         button: "left",
         buttons: type === "mousePressed" ? 1 : 0,
         clickCount: 1,
+      });
+  }
+  async function click(selector) {
+    await clickPoint(
+      await page.evaluate((selector) => {
+        const node = document.querySelector(selector);
+        node.scrollIntoView({ block: "center" });
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      }, selector),
+    );
+  }
+  async function key(name, number) {
+    for (const type of ["keyDown", "keyUp"])
+      await send("Input.dispatchKeyEvent", {
+        type,
+        key: name,
+        code: name,
+        ...(name === "Enter" && type === "keyDown" && { text: "\r" }),
+        windowsVirtualKeyCode: number,
+        nativeVirtualKeyCode: number,
       });
   }
   async function search(panel, text) {
@@ -372,16 +387,6 @@ async function receive({ page, check, output, receipt }, send) {
       nodeId: root.nodeId,
       selector,
     });
-    async function key(name, number) {
-      for (const type of ["keyDown", "keyUp"])
-        await send("Input.dispatchKeyEvent", {
-          type,
-          key: name,
-          code: name,
-          windowsVirtualKeyCode: number,
-          nativeVirtualKeyCode: number,
-        });
-    }
     async function inspect() {
       const view = await page.evaluate(
         ({ fieldset, selector, panel }) => {
@@ -849,6 +854,238 @@ async function receive({ page, check, output, receipt }, send) {
               .querySelector("[data-pin]")
               .getAttribute("aria-pressed") === "false",
         )),
+    );
+    // Use the visible role rows and the inspector, never the parent picker.
+    async function clickRole(occurrence, role) {
+      const point = await page.evaluate(
+        ({ occurrence, role }) => {
+          const { scene } =
+            workspaceExample.workspace.views.interaction.state.accepted;
+          const { row } = scene.incidences.find(
+            ({ member }) =>
+              member.occurrenceIndex === occurrence && member.role === role,
+          );
+          const svg = document.querySelector(
+            "[data-workspace-panel=interaction] > svg",
+          );
+          svg.scrollIntoView({ block: "center" });
+          const { x, y } = new DOMPoint(
+            row.x + row.width / 2,
+            row.y + row.height / 2,
+          ).matrixTransform(svg.getScreenCTM());
+          return { x, y };
+        },
+        { occurrence, role },
+      );
+      await clickPoint(point);
+    }
+
+    async function acceptor(occurrence, keyboard, reuse, pinned) {
+      const [id, element] =
+        occurrence === 3 ? ["atom:4", "N"] : ["atom:35", "O"];
+      await page.evaluate(() => {
+        const { molecular, interaction } = workspaceExample.workspace.views;
+        const before = molecular.state;
+        const diagram = interaction.state;
+        const root = document.querySelector(
+          "[data-workspace-panel=interaction] > svg",
+        );
+        let selections = 0;
+        const stop = molecular.subscribeSelection(() => selections++);
+        window.roleControl = {
+          passive: () =>
+            before.accepted === molecular.state.accepted &&
+            before.selection === molecular.state.selection &&
+            selections === 0,
+          check(reuse) {
+            stop();
+            return (
+              selections === 1 &&
+              diagram.accepted === interaction.state.accepted &&
+              diagram.viewport === interaction.state.viewport &&
+              document.querySelector(
+                "[data-workspace-panel=interaction] > svg",
+              ) === root &&
+              (reuse
+                ? before.accepted === molecular.state.accepted &&
+                  before.viewport === molecular.state.viewport
+                : before.accepted !== molecular.state.accepted)
+            );
+          },
+        };
+      });
+      if (keyboard) {
+        await search("interaction", "acceptor");
+        await key("Tab", 9);
+        if (occurrence === 3) await key("Home", 36);
+        else await key("End", 35);
+        await key("Tab", 9);
+        await key("Enter", 13);
+        await key("Tab", 9);
+        await key("Tab", 9);
+      } else await clickRole(occurrence, "acceptor");
+      const method = keyboard ? "keyboard" : "pointer";
+      const action = "[data-follow-role]";
+      check(
+        `${method}_acceptor_${occurrence}_maps_before_any_molecular_change`,
+        await page.evaluate(
+          ({ occurrence, id, element, action, keyboard, reuse, pinned }) => {
+            const role = workspaceExample.workspace.selectedRole;
+            const button = document.querySelector(action);
+            const label =
+              document.querySelector("[data-role-target]").innerText;
+            return (
+              window.roleControl.passive() &&
+              role?.kind === "prepared" &&
+              Object.isFrozen(role.atoms) &&
+              role.member.occurrenceIndex === occurrence &&
+              role.member.role === "acceptor" &&
+              role.parent.parentIndex === 0 &&
+              role.atoms.length === 1 &&
+              role.atoms[0].id === id &&
+              role.atoms[0].element === element &&
+              label.includes(`${element} ${id}`) &&
+              button?.innerText ===
+                (reuse
+                  ? "Select atom in Molecular View"
+                  : pinned
+                    ? "Inspect temporarily"
+                    : "Show in Molecular View") &&
+              (!keyboard || document.activeElement === button)
+            );
+          },
+          { occurrence, id, element, action, keyboard, reuse, pinned },
+        ),
+      );
+      if (keyboard) await key("Enter", 13);
+      else await click(action);
+      await status(`Selected ${element} ${id} in STI/explicit-hydrogens.`);
+      check(
+        `${method}_acceptor_${occurrence}_highlights_exact_sti_atom_once`,
+        await page.evaluate(
+          ({ id, element, occurrence, reuse }) => {
+            const { workspace } = workspaceExample;
+            const { molecular, interaction } = workspace.views;
+            const { selection, accepted } = molecular.state;
+            const svg = document.querySelector(
+              "[data-workspace-panel=molecular] > svg",
+            );
+            const detail = document.querySelector(
+              "[data-workspace-panel=molecular] [data-inspector-status]",
+            );
+            const stable = window.roleControl.check(reuse);
+            delete window.roleControl;
+            return (
+              stable &&
+              selection?.semanticId === id &&
+              selection.sceneGeneration === accepted.scene.generation &&
+              molecular.inspectSelection(selection).semantic.element ===
+                element &&
+              svg.querySelector('[data-layer="selection"]')
+                .childElementCount === 1 &&
+              svg === document.activeElement &&
+              detail.innerText.includes(`atom ${id}, ${element}`) &&
+              interaction.state.selection.member.occurrenceIndex ===
+                occurrence &&
+              workspace.selectedRole.member.role === "acceptor"
+            );
+          },
+          { id, element, occurrence, reuse },
+        ),
+      );
+      await expectPair(cases[1]);
+    }
+
+    await openReference(cases[0]);
+    await acceptor(3, false, false, true);
+    await acceptor(4, true, true, true);
+    for (const [occurrence, name] of [
+      [3, "MET 318 · chain A"],
+      [4, "ASP 381 · chain A"],
+    ]) {
+      for (const role of ["donor", "hydrogen"]) {
+        await clickRole(occurrence, role);
+        check(
+          `occurrence_${occurrence}_${role}_explains_summary_and_keeps_oxygen`,
+          await page.evaluate(
+            ({ occurrence, name, role }) => {
+              const { workspace } = workspaceExample;
+              const target = workspace.selectedRole;
+              const text =
+                document.querySelector("[data-role-target]").innerText;
+              return (
+                target?.kind === "summary" &&
+                target.parent.label === name &&
+                target.member.occurrenceIndex === occurrence &&
+                target.member.role === role &&
+                text.includes(name) &&
+                text.includes(target.parent.summary.reason) &&
+                !document.querySelector("[data-follow-role]") &&
+                workspace.views.molecular.state.selection?.semanticId ===
+                  "atom:35"
+              );
+            },
+            { occurrence, name, role },
+          ),
+        );
+      }
+    }
+    await click("[data-return]");
+    await status("Returned to BTS.");
+    check("role_visit_returns_to_bts", await expectPair(cases[0]));
+
+    await click("[data-pin]");
+    await acceptor(3, true, false, false);
+    await acceptor(4, false, true, false);
+    check(
+      "retired_role_buttons_cannot_select_after_clear_or_filter",
+      await page.evaluate(async () => {
+        const { workspace } = workspaceExample;
+        const { molecular, interaction } = workspace.views;
+        const scene = interaction.state.accepted.scene;
+        const selection = interaction.state.selection;
+        const button = () => document.querySelector("[data-follow-role]");
+        const first = button();
+        molecular.setSelection(null, molecular.state.accepted.scene.generation);
+        interaction.setSelection(null, scene.generation);
+        first.click();
+        await Promise.resolve();
+        if (workspace.selectedRole || button() || molecular.state.selection)
+          return false;
+        interaction.setSelection(selection.visualId, scene.generation);
+        await Promise.resolve();
+        const second = button();
+        interaction.setFilter({ occurrenceIndices: [3] }, scene.generation);
+        second.click();
+        await Promise.resolve();
+        first.click();
+        second.click();
+        return (
+          !workspace.selectedRole &&
+          !button() &&
+          !molecular.state.selection &&
+          document.querySelector("[data-return]").hidden
+        );
+      }),
+    );
+    const conflicting = structuredClone(samples["1iep-sti"]);
+    conflicting.molecular.document.original.source.generation = "different";
+    await openFile("conflicting-sti.json", JSON.stringify(conflicting));
+    await status("Workspace opened.");
+    await clickRole(3, "acceptor");
+    check(
+      "conflicting_sti_cannot_receive_a_role_pick",
+      await page.evaluate(() => {
+        const { workspace } = workspaceExample;
+        return (
+          workspace.selectedRole?.kind === "prepared" &&
+          document
+            .querySelector("[data-role-target]")
+            .innerText.includes("documents disagree") &&
+          !document.querySelector("[data-follow-role]") &&
+          !workspace.views.molecular.state.selection
+        );
+      }),
     );
     return;
   }

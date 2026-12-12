@@ -15,17 +15,18 @@ below uses that contract. W02 implements the [source labels and matching
 rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). W04 adds
 [draft protection](EDITOR.md#protect-a-modified-draft) to the editor. W05
 implements [temporary visits](INTERACTION_SNAPSHOT_PROFILE.md#visiting-a-prepared-participant)
-by molecule. Following individual roles and navigating back from atoms
-remain proposed behavior.
+by molecule. W06 [follows a single-atom role](INTERACTION_SNAPSHOT_PROFILE.md#following-a-role-to-an-atom)
+to its prepared drawing. Group inspection across views and navigating
+back from molecular atoms remain proposed behavior.
 
 ## A working session
 
 1. Open the directed 1IEP workspace. Read **Molecular View · BTS** with
    **Independent reference** above the molecule. The other pane shows
-   **Interaction View · Hydrogen bond** and **1IEP/baker-hubbard/0.25nm**. Open
-   the occurrence 3 inspector. Its acceptor is a nitrogen in STI. Its donor
-   and hydrogen belong to a receptor source summary.
-2. Choose **Show in Molecular View** on the acceptor. Keep the observation,
+   **Interaction View · Hydrogen bond** and **1IEP/baker-hubbard/0.25nm**.
+   Choose **Pin reference** and inspect occurrence 3. Its acceptor is a
+   nitrogen in STI. Its donor and hydrogen belong to a receptor source summary.
+2. Choose **Inspect temporarily** on the acceptor. Keep the observation,
    filter and layout in view. Identify the nitrogen both by highlight and by
    text. Choose occurrence 4 to inspect the oxygen. On the receptor side,
    show the supplied summary and the reason a drawing is unavailable.
@@ -176,3 +177,17 @@ temporarily** beside STI. Check that the left pane shows STI without the
 BTS mass layer. Choose **Return to BTS** and check the zoom, the selected
 carbon at 12.011 dalton and all three annotations. In **1BRS · independent
 BTS**, pin BTS and visit ARG and ASP in succession before returning to BTS.
+
+For the live atom check, open **1IEP · independent BTS** again. Click
+the acceptor row of hydrogen bond 3 in the diagram. Under **Interaction
+inspector**, check **N atom:4** and press **Show in Molecular View**.
+Check the highlighted nitrogen and the molecular inspector text.
+
+In **Search targets** on the interaction side, type `acceptor`. Use Tab
+to reach the list, End for occurrence 4 and Tab then Enter on **Select
+target**. Tab past **Clear selection** and press Enter on **Select atom
+in Molecular View**. The same STI drawing now highlights **O atom:35**.
+Clear the search and select the donor or hydrogen of each occurrence.
+Read the MET 318 and ASP 381 source summaries. STI keeps its oxygen
+selected. With **Pin reference** enabled before the first visit, the
+first action is **Inspect temporarily** and **Return to BTS** is available.

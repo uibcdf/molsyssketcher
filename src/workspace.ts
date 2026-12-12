@@ -7,7 +7,11 @@ import {
   sameMolecularContext,
 } from "./documents.js";
 import { prepareInteractionDiagram } from "./interaction-diagram.js";
-import type { ChemicalDiagramParent } from "./interaction-diagram.js";
+import type {
+  ChemicalDiagramParent,
+  SourceSummaryDiagramParent,
+} from "./interaction-diagram.js";
+import type { InteractionMembership } from "./interaction-topology.js";
 import { inspectInteractionPage } from "./interaction-page.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
@@ -18,7 +22,7 @@ import type {
   InteractionSvgViewOptions,
 } from "./interaction-view.js";
 import { sameJson, snapshotJson } from "./json.js";
-import type { MolecularViewSnapshot } from "./types.js";
+import type { MolecularViewSnapshot, SemanticAtom } from "./types.js";
 import { createMolecularSvgView } from "./view.js";
 import type { MolecularSvgView, MolecularSvgViewOptions } from "./view.js";
 
@@ -47,6 +51,29 @@ export interface SketcherWorkspaceFigures {
   readonly snapshot: SketcherWorkspaceSnapshot;
   readonly molecularSvg: string;
   readonly interactionSvg: string;
+}
+
+/** The selected native role, in binding order. A role can span parents. */
+export type WorkspaceRole =
+  | {
+      readonly kind: "multiple-parents";
+      readonly member: InteractionMembership;
+    }
+  | {
+      readonly kind: "summary";
+      readonly member: InteractionMembership;
+      readonly parent: SourceSummaryDiagramParent;
+    }
+  | {
+      readonly kind: "prepared";
+      readonly member: InteractionMembership;
+      readonly parent: ChemicalDiagramParent;
+      readonly atoms: readonly SemanticAtom[];
+    };
+
+function singleParentIndex({ atoms }: InteractionMembership) {
+  const index = atoms[0]?.parentIndex;
+  return atoms.every((atom) => atom.parentIndex === index) ? index : undefined;
 }
 
 /** Only an exact prepared document can expose a corresponding diagram parent. */
@@ -214,15 +241,9 @@ export class SketcherWorkspace {
     const diagram = this.views.interaction.state.accepted;
     if (!diagram) return Object.freeze([]);
     const visible = new Set<number>();
-    for (const {
-      member: { atoms },
-    } of diagram.scene.incidences) {
-      const index = atoms[0]?.parentIndex;
-      if (
-        index !== undefined &&
-        atoms.every((atom) => atom.parentIndex === index)
-      )
-        visible.add(index);
+    for (const { member } of diagram.scene.incidences) {
+      const index = singleParentIndex(member);
+      if (index !== undefined) visible.add(index);
     }
     return Object.freeze(
       diagram.document.parents.filter(
@@ -230,6 +251,36 @@ export class SketcherWorkspace {
           "molecule" in parent && visible.has(parent.parentIndex),
       ),
     );
+  }
+
+  /** Resolve only a selected role in the current visible scene. The validated
+   * diagram binds every native atom to its parent and semantic atom ID. */
+  get selectedRole(): WorkspaceRole | null {
+    this.#requireLive();
+    const { accepted, selection } = this.views.interaction.state;
+    if (
+      !accepted ||
+      selection?.kind !== "participant" ||
+      !selection.member ||
+      selection.sceneGeneration !== accepted.scene.generation
+    )
+      return null;
+    const { member } = selection;
+    const index = singleParentIndex(member);
+    if (index === undefined)
+      return Object.freeze({ kind: "multiple-parents", member });
+    const parent = accepted.document.parents.find(
+      ({ parentIndex }) => parentIndex === index,
+    )!;
+    if ("summary" in parent)
+      return Object.freeze({ kind: "summary", member, parent });
+    const byId = new Map(parent.molecule.atoms.map((atom) => [atom.id, atom]));
+    return Object.freeze({
+      kind: "prepared",
+      member,
+      parent,
+      atoms: Object.freeze(member.atoms.map(({ atomId }) => byId.get(atomId)!)),
+    });
   }
 
   replace(

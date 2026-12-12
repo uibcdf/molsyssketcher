@@ -239,7 +239,7 @@ file inside the review session and stop the server when the session ends.
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#workspace-review--2026-12-11).
-Start with W06 in the [workspace ledger](WORKSPACE_PLAN.md) and use the
+Start with W07 in the [workspace ledger](WORKSPACE_PLAN.md) and use the
 [focused receiving selectors](reporting_protocol.md#executable-selectors).
 
 ## Accepted 0.2.0 controls

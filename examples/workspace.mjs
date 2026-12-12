@@ -8,6 +8,7 @@ import {
   prepareSketcherWorkspaceDraftSnapshot,
   prepareSketcherWorkspaceSnapshot,
   sameMolecularContext,
+  viewportBounds,
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
@@ -183,7 +184,8 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
   const views = workspace.views;
   const { molecular, interaction } = views;
   const ui = element("reference-navigation").content.cloneNode(true);
-  const [reference, participants] = ui.children;
+  const [reference, participants, roleTools] = ui.children;
+  interactionPanel.append(roleTools);
   const pin = ui.querySelector("[data-pin]");
   const back = ui.querySelector("[data-return]");
   const hint = ui.querySelector("span");
@@ -198,7 +200,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
   );
   let pinned = false;
   let original;
-  let source, diagram, match;
+  let source, diagram, match, rolePick, pendingRole;
   let choices = [];
   let disposed = false;
   let disposeEditor;
@@ -251,14 +253,18 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
   }
 
   function refresh() {
-    if (disposed) return;
+    if (disposed || workspace.views !== views) return;
     const current = molecular.state.accepted;
-    const page = interaction.state.accepted;
+    const { accepted: page, selection } = interaction.state;
     if (switchingMolecule) {
-      if (page !== diagram) molecular.cancelPending();
+      if (page !== diagram || (pendingRole && selection !== pendingRole))
+        molecular.cancelPending();
       return;
     }
-    if (source === current && diagram === page) return;
+    if (source === current && diagram === page) {
+      if (selection !== rolePick) updateRole();
+      return;
+    }
     // An independent molecular replacement also retires the old editor.
     if (source !== current && source) {
       pinned = false;
@@ -311,6 +317,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       picker.value = "";
     }
     updateVisit();
+    updateRole();
   }
 
   function selectedParent() {
@@ -328,6 +335,92 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       : pinned
         ? "Inspect temporarily"
         : "Show in Molecular View";
+  }
+
+  // A role selection is passive. Only this explicit action can change the
+  // molecule. Retire the button with its pick, even within the same scene.
+  function updateRole() {
+    rolePick = interaction.state.selection;
+    const role = rolePick && workspace.selectedRole;
+    roleTools.replaceChildren();
+    roleTools.hidden = !role;
+    if (!role) return;
+    const label = document.createElement("span");
+    roleTools.append(label);
+    if (role.kind === "multiple-parents") {
+      label.textContent = "This role spans multiple molecular sources.";
+      return;
+    }
+    const { parent, member } = role;
+    if (role.kind === "summary") {
+      label.textContent = `${parent.label} · Source summary only. ${parent.summary.reason}`;
+      return;
+    }
+    if (role.atoms.length !== 1) {
+      label.textContent = `${parent.label} · This role contains ${role.atoms.length} atoms. See the full group in the interaction inspector.`;
+      return;
+    }
+    if (!source || match?.kind === "conflict") {
+      label.textContent = source
+        ? "The prepared documents disagree. Check the molecular source."
+        : "Molecular View is unavailable.";
+      return;
+    }
+    if (
+      original &&
+      sameMolecularContext(parent.molecule.context, original.context)
+    ) {
+      label.textContent = `Return to ${original.context.molecule.id} before selecting this atom.`;
+      return;
+    }
+    const [atom] = role.atoms;
+    label.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · ${parent.label} · ${atom.element} ${atom.id}`;
+    const current = match?.parentIndex === parent.parentIndex;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.followRole = "";
+    button.textContent = current
+      ? "Select atom in Molecular View"
+      : pinned
+        ? "Inspect temporarily"
+        : "Show in Molecular View";
+    const pick = rolePick;
+    button.onclick = () => {
+      if (
+        !button.isConnected ||
+        !ready() ||
+        interaction.state.selection !== pick
+      )
+        return;
+      if (current) selectAtom(atom);
+      else void switchMolecule(parent, atom);
+    };
+    roleTools.append(button);
+  }
+
+  function selectAtom(atom) {
+    const { accepted, viewport } = molecular.state;
+    const { scene } = accepted;
+    const { position } = scene.atoms.find(
+      (item) => item.semanticId === atom.id,
+    );
+    const box = viewportBounds(scene.bounds, viewport);
+    if (
+      position.x < box.x ||
+      position.x > box.x + box.width ||
+      position.y < box.y ||
+      position.y > box.y + box.height
+    )
+      molecular.fit();
+    molecular.setSelection(
+      { kind: "atom", semanticId: atom.id },
+      scene.generation,
+    );
+    if (disposed || molecular.state.accepted !== accepted) return;
+    status.textContent = `Selected ${atom.element} ${atom.id} in ${accepted.document.context.molecule.id}.`;
+    const drawing = molecularPanel.querySelector(":scope > svg");
+    drawing.focus({ preventScroll: true });
+    drawing.scrollIntoView({ block: "nearest" });
   }
 
   const ready = () =>
@@ -354,8 +447,9 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     if (ready() && original) void switchMolecule(null);
   };
 
-  async function switchMolecule(parent) {
+  async function switchMolecule(parent, atom) {
     switchingMolecule = true;
+    pendingRole = atom && rolePick;
     element("examples").inert = true;
     element("undo").disabled = true;
     mountedDraft?.setOpening?.(true);
@@ -367,13 +461,15 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
         status.textContent = "Opening canceled.";
         return;
       }
+      if (disposed || workspace.views !== views) return;
       if (
-        disposed ||
-        workspace.views !== views ||
         molecular.state.accepted !== source ||
-        interaction.state.accepted !== diagram
-      )
+        interaction.state.accepted !== diagram ||
+        (pendingRole && interaction.state.selection !== pendingRole)
+      ) {
+        status.textContent = "The target changed. Choose it again.";
         return;
+      }
       const returning = !parent;
       const saved =
         !returning && pinned && !original
@@ -405,11 +501,18 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
         ? `Returned to ${source.document.context.molecule.id}.`
         : `Showing ${parent.label} in Molecular View.`;
       updateActions();
-      if (returning) pin.focus({ preventScroll: true });
+      if (
+        pendingRole &&
+        interaction.state.selection === pendingRole &&
+        interaction.state.accepted === diagram
+      )
+        selectAtom(atom);
+      else if (returning) pin.focus({ preventScroll: true });
       else if (original) back.focus({ preventScroll: true });
     } catch {
       if (!disposed) status.textContent = "The molecule could not be opened.";
     } finally {
+      pendingRole = undefined;
       switchingMolecule = false;
       element("examples").inert = false;
       element("undo").disabled = !workspace.canUndo;
@@ -430,6 +533,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       disposeEditor?.();
       original = undefined;
       pin.onclick = picker.onchange = show.onclick = back.onclick = null;
+      roleTools.remove();
     },
   };
 }
