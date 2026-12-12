@@ -14,8 +14,9 @@ views in a connected HTML container. Use `workspace.views.molecular` and
 `workspace.views.interaction` to operate each view independently. The
 workspace file has `kind: "sketcher-workspace-snapshot"`, `schemaVersion: 1`
 and the existing `molecular` and `interaction` view snapshots. Both
-source identities retain their own meaning. The pair can include one
-pinned molecular reference and a diagram from a different analysis.
+source identities retain their own meaning. The pair can include a
+molecular reference and a diagram from a different analysis. Pinning
+the reference is a separate session action.
 
 ### Reading the two sources
 
@@ -49,6 +50,38 @@ as the diagram. Headers follow accepted source replacements and Undo.
 No relationship claim is serialized in the workspace or inferred from a
 label. The historical draft warning refers to edits of the source and
 remains separate.
+
+### Visiting a prepared participant
+
+`workspace.visibleParticipants` returns the prepared parents represented by
+at least one visible role whose atoms all map to that parent. It uses the
+validated parent index and atom bindings. The list follows diagram parent
+order, includes each qualifying parent once and excludes summaries. An empty
+filter or a retired diagram gives an empty list. Read the list again after
+a filter or diagram change. Use `inspectWorkspaceRelationship` for membership
+in the entire retained page.
+
+`molecular.createReturnPoint()` captures the accepted drawing in memory and
+returns a function bound to that view. Call it before the first visit. Keep
+the function while visiting other participants, then await its result to
+return. The usual replacement result reports success, refusal, supersession
+or disposal. The source, layer, annotations and any prepared chemical exports
+travel together. The camera uses the original nonphysical drawing units.
+The selection is rebound to the restored scene generation. The function
+cannot act on a later workspace. Drop it on return or retirement.
+
+The workspace UI uses this mechanism after **Pin reference**. A participant
+visit replaces only the molecule and starts with its own drawing, without
+the previous selection or overlays. The diagram keeps its live drawing,
+selected observation, camera, filter and layout pins. The
+[draft prompt](EDITOR.md#protect-a-modified-draft) applies before switching.
+Canceling leaves the editor intact. Explicit discard releases the draft on
+successful replacement. Returning to a saved draft requires fresh validation.
+
+**Save workspace** writes the displayed pair. The file omits the temporary
+reference, camera and selection. **Undo opening** restores the previous
+displayed pair with a new session. Refusing a new file keeps the current
+return point available.
 
 ### Opening and saving
 

@@ -7,6 +7,7 @@ import {
   sameMolecularContext,
 } from "./documents.js";
 import { prepareInteractionDiagram } from "./interaction-diagram.js";
+import type { ChemicalDiagramParent } from "./interaction-diagram.js";
 import { inspectInteractionPage } from "./interaction-page.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
@@ -204,6 +205,31 @@ export class SketcherWorkspace {
 
   get canUndo(): boolean {
     return this.#previous !== null;
+  }
+
+  /** Prepared parents of visible, single-parent roles. The accepted diagram
+   * has already checked the native context and full atom correspondence. */
+  get visibleParticipants(): readonly ChemicalDiagramParent[] {
+    this.#requireLive();
+    const diagram = this.views.interaction.state.accepted;
+    if (!diagram) return Object.freeze([]);
+    const visible = new Set<number>();
+    for (const {
+      member: { atoms },
+    } of diagram.scene.incidences) {
+      const index = atoms[0]?.parentIndex;
+      if (
+        index !== undefined &&
+        atoms.every((atom) => atom.parentIndex === index)
+      )
+        visible.add(index);
+    }
+    return Object.freeze(
+      diagram.document.parents.filter(
+        (parent): parent is ChemicalDiagramParent =>
+          "molecule" in parent && visible.has(parent.parentIndex),
+      ),
+    );
   }
 
   replace(

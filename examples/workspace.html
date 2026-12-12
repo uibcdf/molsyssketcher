@@ -144,6 +144,44 @@
       font-size: 0.9rem;
       overflow-wrap: anywhere;
     }
+    .reference-tools:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .reference-tools select {
+      min-width: 0;
+      max-width: 100%;
+      flex: 1 1 12em;
+      padding: 0.35em;
+    }
+    .reference-tools button {
+      color: #134f40;
+      background: #eff9f6;
+      border: 1px solid #397568;
+      border-radius: 6px;
+      padding: 0.4em 0.7em;
+      cursor: pointer;
+    }
+    .reference-tools [data-visit] {
+      inline-size: 13.5em;
+    }
+    .reference-tools button[aria-pressed="true"],
+    .reference-tools [data-return] {
+      color: white;
+      background: #185744;
+    }
+    .reference-tools button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .reference-tools span {
+      flex: 1 1 12em;
+      color: #304e61;
+      overflow-wrap: anywhere;
+    }
     [data-workspace-relationship="participant"],
     [data-workspace-relationship="source"] {
       background: #e5f1ed;
@@ -227,6 +265,17 @@
     <button id="interaction-svg" disabled>Export interaction SVG</button>
   </div>
   <p id="status" role="status" aria-atomic="true"></p>
+  <template id="reference-navigation">
+    <div class="reference-tools" hidden>
+      <button type="button" data-pin aria-pressed="false">Pin reference</button>
+      <button type="button" data-return hidden></button>
+      <span></span>
+    </div>
+    <div class="reference-tools" hidden>
+      <select data-participants aria-label="Prepared participant"></select>
+      <button type="button" data-visit>Show in Molecular View</button>
+    </div>
+  </template>
   <dialog
     id="draft-guard"
     aria-labelledby="draft-guard-title"

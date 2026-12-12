@@ -60,6 +60,7 @@ import type {
 import { snapshotJson } from "./json.js";
 import type { Point } from "./geometry.js";
 import { viewportBounds } from "./viewport.js";
+import type { ViewportState } from "./viewport.js";
 import { SvgNavigation } from "./svg-navigation.js";
 import type { PointerNavigationMode } from "./svg-navigation.js";
 import { InspectionUpdates, notifyObserver } from "./inspection-updates.js";
@@ -458,7 +459,30 @@ export class MolecularSvgView {
     return label;
   }
 
-  async replace(input: unknown): Promise<ViewReplacementResult> {
+  /** Capture this drawing for a temporary visit. Invoking the returned
+   * function reopens the exact source in this view with a fresh generation.
+   * The camera and selection stay local to the session. */
+  createReturnPoint(): () => Promise<ViewReplacementResult> {
+    const snapshot = this.exportSnapshot();
+    const viewport = this.#liveNavigation().state;
+    const selection = this.#selection;
+    const chemicalExports = this.#accepted!.chemicalExports;
+    return () =>
+      this.#replace(snapshot, { viewport, selection, chemicalExports });
+  }
+
+  replace(input: unknown): Promise<ViewReplacementResult> {
+    return this.#replace(input);
+  }
+
+  async #replace(
+    input: unknown,
+    restore?: {
+      viewport: ViewportState;
+      selection: ScenePick | null;
+      chemicalExports: MolecularOwnerExports | undefined;
+    },
+  ): Promise<ViewReplacementResult> {
     const intent = ++this.#intent;
     if (!this.#disposed)
       this.#operation = Object.freeze({ status: "pending", error: null });
@@ -482,6 +506,7 @@ export class MolecularSvgView {
         candidate.scene.bounds,
         {
           pointerNavigation: this.#pointerNavigation,
+          ...(restore && { initialViewport: restore.viewport }),
           hover: (event) => this.#setHover(event ? this.#pick(event) : null),
           cursor: () => (this.#hover ? "pointer" : undefined),
         },
@@ -494,23 +519,33 @@ export class MolecularSvgView {
         previous.before(candidate.svg);
       else this.#container.append(candidate.svg);
       this.#svg = candidate.svg;
+      const chemicalExports =
+        restore?.chemicalExports ?? candidate.chemicalExports;
       this.#accepted = Object.freeze({
         document: result.snapshot.document,
         documentGeneration: result.snapshot.generation,
         scene: candidate.scene,
-        ...(candidate.chemicalExports && {
-          chemicalExports: candidate.chemicalExports,
-        }),
+        ...(chemicalExports && { chemicalExports }),
       });
       this.#candidate = null;
       this.#atomLayer = candidate.atomLayer;
       this.#annotations = candidate.annotations;
-      this.#selection = null;
+      this.#selection = restore?.selection
+        ? createMolecularScenePick(
+            candidate.scene,
+            restore.selection.kind,
+            restore.selection,
+          )
+        : null;
       this.#hover = null;
       this.#focus = null;
       this.#navigation = navigation;
       navigation.updateCursor();
       this.#wire(this.#svg, true);
+      if (this.#selection) {
+        this.#drawIndicator(this.#selection, "selection");
+        this.#syncAccessibility();
+      }
       this.#operation = Object.freeze({ status: "accepted", error: null });
       this.#inspectionUpdates.notify();
       // Blur handlers can inspect the new drawing or close the view.

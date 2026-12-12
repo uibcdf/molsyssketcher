@@ -593,6 +593,263 @@ async function receive({ page, check, output, receipt }, send) {
         );
       }),
     );
+    // Start each visit from the independent pair. The prepared pairs above
+    // are comparison oracles only, never inputs to the live switch.
+    async function openReference(entry) {
+      await page.evaluate((key) => {
+        document.querySelector("#sample").value = key;
+      }, entry[0]);
+      await click("#open-example");
+      await status("Workspace opened.");
+      assert(await expectPair(entry));
+      await click("[data-pin]");
+      await page.waitForFunction(
+        () =>
+          document.querySelector("[data-pin]").getAttribute("aria-pressed") ===
+          "true",
+      );
+    }
+    async function visit(parentIndex, expected) {
+      await page.evaluate((index) => {
+        const picker = document.querySelector("[data-participants]");
+        picker.value = String(index);
+        if (!picker.value) throw Error("Missing prepared participant");
+        picker.dispatchEvent(new Event("change", { bubbles: true }));
+      }, parentIndex);
+      await click("[data-visit]");
+      await page.waitForFunction(
+        (id) =>
+          workspaceExample.workspace.views.molecular.state.accepted.document
+            .context.molecule.id === id &&
+          !document.querySelector("[data-return]").hidden,
+        expected[1],
+      );
+      assert.deepEqual(
+        await page.evaluate(() =>
+          workspaceExample.workspace.views.molecular.exportSnapshot(),
+        ),
+        samples[expected[0]].molecular,
+      );
+    }
+    await openReference(cases[0]);
+    check(
+      "visible_participants_exclude_source_summaries_and_filtered_roles",
+      await page.evaluate(() => {
+        const { workspace } = workspaceExample;
+        const { interaction } = workspace.views;
+        const filter = (occurrenceIndices) =>
+          interaction.setFilter(
+            { occurrenceIndices },
+            interaction.state.accepted.scene.generation,
+          );
+        filter([]);
+        const empty = workspace.visibleParticipants.length === 0;
+        filter([3]);
+        const parents = workspace.visibleParticipants;
+        return (
+          empty &&
+          Object.isFrozen(parents) &&
+          parents.length === 1 &&
+          parents[0].parentIndex === 0
+        );
+      }),
+    );
+    await page.evaluate(() => {
+      const { workspace } = workspaceExample;
+      const { molecular, interaction } = workspace.views;
+      const { scene } = interaction.state.accepted;
+      const fragment = scene.fragments.at(-1);
+      interaction.setLayoutPins(
+        [
+          {
+            kind: "parent",
+            parentIndex: fragment.parentIndex,
+            position: {
+              x: scene.bounds.x + scene.bounds.width + 100,
+              y: fragment.box.y,
+            },
+          },
+        ],
+        scene.generation,
+      );
+      const updated = interaction.state.accepted.scene;
+      interaction.setSelection(updated.observations[0].id, updated.generation);
+      interaction.zoomBy(1.35);
+      molecular.zoomBy(1.8);
+      molecular.panBy(24, -16);
+      molecular.setSelection(
+        { kind: "atom", semanticId: "atom:0" },
+        molecular.state.accepted.scene.generation,
+      );
+      const root = document.querySelector(
+        "[data-workspace-panel=interaction] > svg",
+      );
+      const position = () => {
+        const box = root.getBoundingClientRect();
+        return [box.x + scrollX, box.y + scrollY, box.width, box.height];
+      };
+      const initial = position();
+      const state = interaction.state;
+      const snapshot = workspace.exportSnapshot();
+      window.referenceControl = {
+        snapshot,
+        camera: molecular.state.viewport,
+        selection: molecular.state.selection,
+        first: document.querySelector("[data-workspace-panel=molecular] > svg"),
+        stable: () =>
+          position().every(
+            (value, index) => Math.abs(value - initial[index]) < 0.5,
+          ) &&
+          workspace.views.interaction === interaction &&
+          document.querySelector("[data-workspace-panel=interaction] > svg") ===
+            root &&
+          interaction.state.accepted === state.accepted &&
+          interaction.state.selection === state.selection &&
+          interaction.state.viewport === state.viewport &&
+          JSON.stringify(interaction.exportSnapshot()) ===
+            JSON.stringify(snapshot.interaction) &&
+          snapshot.interaction.pins.length === 1 &&
+          snapshot.interaction.filter.occurrenceIndices.join() === "3",
+      };
+    });
+    await visit(0, cases[1]);
+    check(
+      "temporary_sti_keeps_live_diagram_selection_filter_camera_and_pin",
+      await page.evaluate(
+        () =>
+          referenceControl.stable() &&
+          !referenceControl.first.isConnected &&
+          document.querySelector("[data-visit]").disabled &&
+          document.querySelector("[data-visit]").innerText ===
+            "In Molecular View" &&
+          !workspaceExample.workspace.views.molecular.state.selection &&
+          document.querySelector("[data-return]").innerText ===
+            "Return to BTS" &&
+          document
+            .querySelector("[data-return]")
+            .parentElement.innerText.includes("displayed pair"),
+      ),
+    );
+    const visitDirectory = join(output, "temporary");
+    mkdirSync(visitDirectory);
+    const recorded = JSON.parse(
+      await receiveNativeDownload(
+        page,
+        send,
+        click,
+        visitDirectory,
+        exportControls[0],
+      ),
+    );
+    assert.deepEqual(recorded.molecular, samples["1iep-sti"].molecular);
+    assert.deepEqual(
+      recorded,
+      await page.evaluate(() => workspaceExample.workspace.exportSnapshot()),
+    );
+    check(
+      "save_during_visit_contains_the_displayed_pair_only",
+      Object.keys(recorded).length === 4,
+    );
+    await openFile("bad-visit.json", '{"schemaVersion":99}');
+    await status("The workspace could not be opened.");
+    check(
+      "refusal_keeps_return_available",
+      await page.evaluate(
+        () =>
+          referenceControl.stable() &&
+          !document.querySelector("[data-return]").hidden,
+      ),
+    );
+    await click("[data-return]");
+    await status("Returned to BTS.");
+    check(
+      "return_restores_camera_rebinds_carbon_and_recovers_all_overlays",
+      await page.evaluate(() => {
+        const { workspace } = workspaceExample;
+        const { molecular } = workspace.views;
+        const { stable, snapshot, camera, selection, first } = referenceControl;
+        first.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+        );
+        const { state } = molecular;
+        delete window.referenceControl;
+        return (
+          stable() &&
+          JSON.stringify(workspace.exportSnapshot()) ===
+            JSON.stringify(snapshot) &&
+          JSON.stringify(state.viewport) === JSON.stringify(camera) &&
+          camera.zoom === 1.8 &&
+          state.selection.semanticId === selection.semanticId &&
+          state.selection.semanticId === "atom:0" &&
+          state.selection.sceneGeneration !== selection.sceneGeneration &&
+          state.selection.sceneGeneration === state.accepted.scene.generation &&
+          state.atomLayer.quantity.unit === "dalton" &&
+          state.annotations.marks.length === 3 &&
+          !!document.querySelector(
+            "[data-workspace-panel=molecular] [data-layer=selection] > *",
+          ) &&
+          document
+            .querySelector(
+              "[data-workspace-panel=molecular] [data-inspector-status]",
+            )
+            .textContent.includes("12.011")
+        );
+      }),
+    );
+    await openReference(cases[2]);
+    await visit(0, cases[3]);
+    await visit(1, cases[4]);
+    await click("[data-return]");
+    await status("Returned to BTS.");
+    check(
+      "multiple_visits_keep_the_first_reference",
+      await expectPair(cases[2]),
+    );
+    await visit(0, cases[3]);
+    await page.evaluate(() => {
+      window.retiredReturn = document.querySelector("[data-return]");
+      window.retiredRestore =
+        workspaceExample.workspace.views.molecular.createReturnPoint();
+    });
+    await chooseFile(join(visitDirectory, "workspace.json"));
+    await status("Workspace opened.");
+    check(
+      "new_workspace_retires_the_previous_return_action",
+      await page.evaluate(async () => {
+        const { workspace } = workspaceExample;
+        const { molecular } = workspace.views;
+        const before = molecular.state.accepted;
+        window.retiredReturn.click();
+        const detached = !window.retiredReturn.isConnected;
+        const retired = await window.retiredRestore();
+        delete window.retiredRestore;
+        delete window.retiredReturn;
+        await Promise.resolve();
+        return (
+          detached &&
+          retired.status === "disposed" &&
+          before.document.context.molecule.id === "STI/explicit-hydrogens" &&
+          before === molecular.state.accepted &&
+          !molecular.state.selection &&
+          document.querySelector("[data-return]").hidden &&
+          document.querySelector("[data-pin]").getAttribute("aria-pressed") ===
+            "false"
+        );
+      }),
+    );
+    await click("#undo");
+    await status("Previous workspace restored.");
+    check(
+      "undo_opening_recovers_the_displayed_pair_without_a_session_pin",
+      (await expectPair(cases[3])) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("[data-return]").hidden &&
+            document
+              .querySelector("[data-pin]")
+              .getAttribute("aria-pressed") === "false",
+        )),
+    );
     return;
   }
   if (ionicReview) {
@@ -842,7 +1099,8 @@ async function receive({ page, check, output, receipt }, send) {
         [...document.querySelectorAll("[data-workspace-panel] > svg")].every(
           (node) => node.getBoundingClientRect().height > 100,
         ) &&
-        document.querySelectorAll("[data-workspace-panel] select").length === 2
+        document.querySelectorAll("[data-workspace-panel] fieldset select")
+          .length === 2
       );
     }),
   );
@@ -885,7 +1143,7 @@ async function receive({ page, check, output, receipt }, send) {
     const panel = (kind) =>
       document.querySelector(`[data-workspace-panel=${kind}]`);
     const sizes = ["molecular", "interaction"].map(
-      (name) => panel(name).querySelector("select").options.length,
+      (name) => panel(name).querySelector("fieldset select").options.length,
     );
     window.workspaceSearchControl = {
       interaction: interaction.state.accepted,
@@ -909,7 +1167,7 @@ async function receive({ page, check, output, receipt }, send) {
       const panel = document.querySelector(
         "[data-workspace-panel=interaction]",
       );
-      const picker = panel.querySelector("select");
+      const picker = panel.querySelector("fieldset select");
       const count = picker.options.length;
       return (
         count > 0 &&
@@ -932,7 +1190,7 @@ async function receive({ page, check, output, receipt }, send) {
       const molecule = document.querySelector(
         "[data-workspace-panel=molecular]",
       );
-      const picker = molecule.querySelector("select");
+      const picker = molecule.querySelector("fieldset select");
       return (
         picker.options.length < workspaceSearchControl.sizes[0] &&
         [...picker.options].some((option) => option.value === molecularKey) &&
@@ -952,7 +1210,7 @@ async function receive({ page, check, output, receipt }, send) {
         workspaceSearchControl;
       const { workspace } = workspaceExample;
       return (
-        panel.querySelector("select").disabled &&
+        panel.querySelector("fieldset select").disabled &&
         panel.querySelector("fieldset button").disabled &&
         panel.textContent.includes("No targets match this search.") &&
         workspace.views.interaction.state.selection === selected &&
@@ -969,7 +1227,7 @@ async function receive({ page, check, output, receipt }, send) {
     await page.evaluate(() => {
       const { sizes, selected } = workspaceSearchControl;
       const lists = [
-        ...document.querySelectorAll("[data-workspace-panel] select"),
+        ...document.querySelectorAll("[data-workspace-panel] fieldset select"),
       ];
       delete window.workspaceSearchControl;
       return (

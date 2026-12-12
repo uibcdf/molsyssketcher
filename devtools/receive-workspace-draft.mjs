@@ -303,6 +303,22 @@ export async function receiveWorkspaceDraft(
     !(await isHistorical()),
   );
 
+  await click("[data-pin]");
+  await choose("[data-participants]", "0");
+  await click("[data-visit]");
+  await guard();
+  await click("#draft-guard-cancel");
+  check(
+    "canceling_a_visit_preserves_the_editor_history_and_oxygen_selection",
+    (await selectedOxygen()) &&
+      (await workspaceText()) === original &&
+      (await page.evaluate(
+        () =>
+          !document.querySelector("#draft-undo").disabled &&
+          !document.querySelector("#draft-tools").hidden &&
+          document.querySelector("[data-return]").hidden,
+      )),
+  );
   await click("#draft-discard");
   check(
     "discard_preserves_source_and_interaction_workspace",
@@ -314,6 +330,35 @@ export async function receiveWorkspaceDraft(
           JSON.stringify(window.workspaceExample.workspace.exportSnapshot()) ===
             before,
         original,
+      )),
+  );
+
+  await click("#draft-start");
+  await status("Draft opened from the original source.");
+  await choose("#draft-atom", "atom:0");
+  await click("#draft-remove-atom");
+  await click("[data-visit]");
+  await guard();
+  await click("#draft-guard-discard");
+  await page.waitForFunction(
+    () => !document.querySelector("[data-return]").hidden,
+  );
+  await click("[data-return]");
+  await page.waitForFunction(
+    () =>
+      !document.querySelector("#draft-start")?.hidden &&
+      document.querySelector("[data-return]").hidden,
+  );
+  check(
+    "discard_for_a_visit_returns_to_one_fresh_editor_for_the_original_molecule",
+    (await selectedOxygen()) &&
+      (await workspaceText()) === original &&
+      (await page.evaluate(
+        () =>
+          document.querySelectorAll("#draft-start").length === 1 &&
+          document.querySelectorAll("[data-draft-context-note]").length === 1 &&
+          document.querySelector("#draft-tools").hidden &&
+          document.querySelector("#save-active-draft").hidden,
       )),
   );
 
@@ -861,6 +906,44 @@ export async function receiveWorkspaceDraft(
       );
     }
   }
+
+  await choose("#sample", "ethanol");
+  await click("#open-example");
+  await page.waitForFunction(() => !!document.querySelector("#draft-start"));
+  await click("[data-pin]");
+  await choose("[data-participants]", "0");
+  await click("[data-visit]");
+  await page.waitForFunction(
+    () => !document.querySelector("[data-return]").hidden,
+  );
+  await page.evaluate(() => {
+    const { interaction } = workspaceExample.workspace.views;
+    const { instanceId, generation } = interaction.state.accepted.scene;
+    interaction.invalidate({
+      kind: "frame",
+      instanceId,
+      sceneGeneration: generation,
+    });
+  });
+  await click("[data-return]");
+  await page.waitForFunction(
+    () => document.querySelector("[data-return]").hidden,
+  );
+  check(
+    "return_restores_the_editor_without_reviving_a_retired_diagram",
+    await page.evaluate(() => {
+      const { workspace, samples } = workspaceExample;
+      return (
+        !workspace.views.interaction.state.accepted &&
+        workspace.visibleParticipants.length === 0 &&
+        JSON.stringify(workspace.views.molecular.exportSnapshot()) ===
+          JSON.stringify(samples.ethanol.molecular) &&
+        document.querySelectorAll("#draft-start").length === 1 &&
+        document.querySelector("[data-workspace-relationship]").textContent ===
+          "No current diagram"
+      );
+    }),
+  );
 }
 
 if (import.meta.main) {

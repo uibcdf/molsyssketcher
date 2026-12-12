@@ -13,8 +13,10 @@ The [0.2.0 contract](INTERACTION_SNAPSHOT_PROFILE.md#joint-workspace-files)
 already permits both independent and matching documents. The review gallery
 below uses that contract. W02 implements the [source labels and matching
 rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). W04 adds
-[draft protection](EDITOR.md#protect-a-modified-draft) to the editor. The live
-navigation, pinning and return controls below remain proposed behavior.
+[draft protection](EDITOR.md#protect-a-modified-draft) to the editor. W05
+implements [temporary visits](INTERACTION_SNAPSHOT_PROFILE.md#visiting-a-prepared-participant)
+by molecule. Following individual roles and navigating back from atoms
+remain proposed behavior.
 
 ## A working session
 
@@ -59,13 +61,14 @@ layout changes. The existing closed navigation lock lets the wheel scroll
 the page. Clicking to select works while locked. Keep focus visible and
 offer Tab, Enter and Clear selection for every participant action.
 
-A researcher can **Pin reference** to keep an independent comparison while
-browsing the right pane. Following a role requires an explicit action even
-when unpinned. While pinned, offer to inspect the participant temporarily,
-with the return target named. Repeated visits keep the first reference.
-A successful new workspace replaces that session. Saved files contain the
-displayed source pair. Explain that the temporary return target and focus
-are session state before saving.
+Choose **Pin reference** to keep an independent comparison while browsing
+the right pane. The participant list offers molecules with visible roles and
+prepared drawings. **Inspect temporarily** opens the chosen molecule.
+Repeated visits keep the first reference. **Return to BTS** restores the
+reference as it was when you left it. With the reference unpinned, **Show
+in Molecular View** changes the displayed molecule without keeping a return
+point. A successful new workspace replaces that session. Saved files contain
+the displayed source pair.
 
 ## Scientific identity and interaction
 
@@ -164,4 +167,12 @@ if needed. In **Example**, choose each entry under **Compare prepared
 workspaces** and press **Open example**. Compare BTS with STI, then BTS
 with ARG and ASP. Save ASP, undo the opening and reopen the saved file.
 These are five preassembled pairs. Only the three matching pairs should
-show **Diagram participant**. Live role navigation belongs to W05–W08.
+show **Diagram participant**.
+
+To test the live controls, open **1IEP · independent BTS**. Select
+`Atom atom:0, C` in the molecular inspector and press **Select target**.
+Zoom in and choose **Pin reference**. In the right pane, choose **Inspect
+temporarily** beside STI. Check that the left pane shows STI without the
+BTS mass layer. Choose **Return to BTS** and check the zoom, the selected
+carbon at 12.011 dalton and all three annotations. In **1BRS · independent
+BTS**, pin BTS and visit ARG and ASP in succession before returning to BTS.

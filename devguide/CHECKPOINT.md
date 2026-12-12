@@ -12,7 +12,7 @@ The [archived checkpoint](archive/checkpoint_020_20261210.md) retains the
 original progress notes, follow-ups and evidence.
 
 The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
-**14 steps: 3 done, 0 partial, 0 active, 0 blocked and 11 todo**.
+**14 steps: 4 done, 0 partial, 0 active, 0 blocked and 10 todo**.
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns this work.
 
 1. Read the [design](WORKSPACE_DESIGN.md) and [restart commands](RESUMING.md).
@@ -21,16 +21,19 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
 2. [W01](evidence/workspace_participant_review_20261211.json) established the
    comparison. [W02](evidence/workspace_source_labels_20261211.json) added
    source labels to the shared workspace. Chromium and Sabueso Qt distinguish
-   independent BTS, matching participants and conflicting records. Following
-   a role into the other pane still requires W05–W08.
+   independent BTS, matching participants and conflicting records.
 3. [W04](evidence/workspace_draft_protection_20261211.json) protects
    [modified drafts](EDITOR.md#protect-a-modified-draft) when opening files,
    examples or undoing an opening. Chromium, Sabueso Qt and the standalone
    Qt source stage produced identical workspace and draft files.
-4. Continue with W05. Pin BTS, visit a prepared parent and restore the
-   reference without changing the diagram. Keep the W04 protection in
-   that path. W03 (layout), W09 (import) and W10 (verification scope)
-   can also start independently.
+4. [W05](evidence/workspace_reference_visits_20261211.json) adds
+   [temporary visits](INTERACTION_SNAPSHOT_PROFILE.md#visiting-a-prepared-participant).
+   The reference returns with its camera, selection and overlays. The
+   diagram stays mounted. Saving keeps the displayed pair.
+5. Continue with W06. Resolve the acceptors in 1IEP occurrences 3 and 4
+   to STI atoms `atom:4` (N) and `atom:35` (O) with pointer and keyboard.
+   Explain both receptor summaries locally. W03 (layout), W07 (groups),
+   W09 (import) and W10 (verification scope) can also start independently.
 
 ## Accepted baseline and operating scope
 

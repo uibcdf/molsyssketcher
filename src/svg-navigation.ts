@@ -15,6 +15,7 @@ export type PointerNavigationMode =
 
 interface NavigationOptions {
   readonly pointerNavigation?: PointerNavigationMode;
+  readonly initialViewport?: ViewportState;
   readonly hover?: (event: PointerEvent | null) => void;
   readonly cursor?: () => string | undefined;
 }
@@ -53,7 +54,8 @@ export class SvgNavigation {
     this.#bounds = bounds;
     this.#hooks = options;
     this.#pointerNavigation = options.pointerNavigation ?? "primary";
-    this.#state = fitViewport(bounds);
+    this.#state = options.initialViewport ?? fitViewport(bounds);
+    if (options.initialViewport) this.#writeViewBox(this.#state);
     svg.style.userSelect = "none";
     this.#syncPointerStyle();
     this.#observer = new Observer((entries) => {
@@ -175,13 +177,16 @@ export class SvgNavigation {
     this.#wire(false);
   }
   #apply(state: ViewportState): void {
-    const box = viewportBounds(this.#bounds, state);
+    this.#writeViewBox(state);
     this.#state = state;
+    this.#hooks.hover?.(null);
+  }
+  #writeViewBox(state: ViewportState): void {
+    const box = viewportBounds(this.#bounds, state);
     this.#svg.setAttribute(
       "viewBox",
       `${box.x} ${box.y} ${box.width} ${box.height}`,
     );
-    this.#hooks.hover?.(null);
   }
   #clientPoint(point: Point): Point | null {
     if (![point.x, point.y].every(Number.isFinite))

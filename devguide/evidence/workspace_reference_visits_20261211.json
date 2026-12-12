@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W05. Use the live participant picker to visit a complete prepared molecule and return to a pinned reference. The five preassembled pairs provide comparison inputs.",
+  "sourceBase": "b7d3f1c73f559d751323c1276ca9bafdd7a8df56",
+  "sourceSha256": {
+    "README.md": "3f8532789c3deef09b3adbb6737c3f31c9e4ddd05186515a647afe1aa39e5a80",
+    "src/svg-navigation.ts": "02a9a8e6cefeb5c73860ce459b4331531767655c6adc155de706ff4c9e4ee58e",
+    "src/view.ts": "19f5fb6cb4e4998cee3b75f563b91c88b9a8a6bed911db157c380f8a23bbc077",
+    "src/workspace.ts": "59dc1dd705d0455fc7c16d029cbe4b837c9c3b978877f3846d47be297ac32d45",
+    "examples/workspace.html": "c33c8e030156e0557622ed7c5b77aea172e57a147ec93222ae565f6abc0eb0bc",
+    "examples/workspace.mjs": "2e566b33d853346f712b92e38335ac8276ec24fd40478b9742195e30307d3ee3",
+    "devtools/receive-workspace.mjs": "ef728c90108fe1dcd4641110f38327168dc2eb4c6dc94f00ca9dd949487c9230",
+    "devtools/receive-workspace-draft.mjs": "49cf906487803a512194c00ed21a18bb68ab33a75fee17cc25c61ee36f4447c4"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24",
+    "tests/data/editor-native-interactions.json": "727ee67d6905a890a97f4183870826a52dd2d687973d974e5442c032997bff75",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf"
+  },
+  "sharedTool": {
+    "path": "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda",
+    "sha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline, RDKit 2026.09.2",
+  "procedure": "devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery and devguide/reporting_protocol.md#executable-selectors. Each run used a disposable source copy, npm ci --offline and the built public module.",
+  "commonChecks": [
+    "Repeat the five pair checks, exact source matching, collision handling, refusal and retirement. A filter that hides every observation gives an empty list. With 1IEP occurrence 3 visible, only STI has a prepared drawing.",
+    "Pin BTS. Select atom:0, zoom to 1.8 and pan. Pin one diagram fragment, filter, select the observation and zoom the diagram to 1.35. Visit STI. Check the exact prepared snapshot against the reference pair, including absence of BTS annotations and mass layer.",
+    "Keep the same interaction SVG, placement within 0.5 CSS pixels, accepted scene, selection, viewport and complete filtered and pinned snapshot through the visit, a refused file and return.",
+    "Save the displayed STI pair during the visit. Return to BTS with exact camera and overlays and the carbon rebound to a fresh scene. Check 12.011 dalton in the inspector and three annotations. Dispatch a keyboard event on the retired drawing.",
+    "Visit ARG A83 and ASP D39 in sequence on ionic 1BRS and return to the first reference. Open the saved STI pair over another visit. The detached button and old restore callback cannot affect the new workspace. Undo restores ARG without restoring a session pin."
+  ],
+  "pinComparison": {
+    "case": "1IEP, occurrence 3, parent 2",
+    "method": "Position the pin relative to the measured diagram bounds. Compare each save with its exact displayed snapshot, then compare the two host files after removing only the pin position. All other fields match.",
+    "chromium": {
+      "x": 1097.7199359660372,
+      "y": -60.861044025827255
+    },
+    "sabuesoQt": {
+      "x": 1154.6867328410372,
+      "y": -60.861044025827255
+    }
+  },
+  "editorChecks": "Cancel a participant visit from a modified independent ethanol draft. Keep the edit history, source selection and workspace. Discard on a later visit and return to one fresh editor. Retire the interaction frame during a visit, then return to ethanol and its editor with the diagram still retired. Repeat the W04 save and refusal controls.",
+  "standaloneStage": "Copy the desktop source, staged editor and --draft worker into a private temporary prefix, then run main through bin/molsyssketcher with a private home. Use devtools/receive-desktop-draft.mjs and the existing Sabueso CDP driver.",
+  "developmentIterations": [
+    "The first layout hid the participant selector while showing STI. The right drawing moved by about 39 CSS pixels. The final layout keeps the selector and disables the current target.",
+    "An intermediate header refactor looked up a relationship label before the first render. Chromium timed out waiting for the first pair. Mounting the controls and headers together fixed startup.",
+    "Review found that the draft warning used the live diagram SVG as its mount point. It now follows the participant controls and can mount after the diagram retires."
+  ],
+  "limits": "Local automated Linux development receiving. Pin and return are temporary. Only the displayed pair is saved. Individual role and atom actions, installed desktop receiving, physical-screen review and release qualification remain separate.",
+  "boundedRuns": {
+    "cpuEquivalents": 1,
+    "memoryMaxMiB": 2048,
+    "swapMaxMiB": 0,
+    "tasksMax": 128,
+    "editor": {
+      "peakBytes": 634126336,
+      "peakTasks": 119,
+      "runtimeMaxSeconds": 345,
+      "exitCode": 0
+    },
+    "projectAndParticipants": {
+      "peakBytes": 699842560,
+      "peakTasks": 117,
+      "runtimeMaxSeconds": 350,
+      "exitCode": 0
+    }
+  },
+  "editorReceiving": {
+    "manifestSha256": "255c2f60b32a94517c9e1ba3953c02a1bb01d9e081f4b8df5b0f9f319eb8989b",
+    "chromium": {
+      "version": "158.0.8127.88",
+      "display": "headless",
+      "passed": 48,
+      "receiptSha256": "9bb90bb1d0b67796fce5907dca518550e86940cada22ddd5e315a2df2dd1bc92"
+    },
+    "sabuesoQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "sabuesoHead": "f971a552f88e22426a7bf51c7a11a3caa3a6f19e",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "passed": 54,
+      "receiptSha256": "d1a55d80a788e55de1623c593ab1de6111c5be8075def49238d73ba7d218f5ce"
+    },
+    "standaloneQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+      "passed": 44,
+      "receiptSha256": "4783241fecee44107822a2a9d149cb491cbc5b85449ada4de62d8d1aa6b96702"
+    },
+    "identicalFilesInAllHosts": {
+      "workspace.json": "cb8a373d4fa2d93bb5efd19f28186c795cb1cea049e994c87f3d30e417eefcbb",
+      "molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963"
+    }
+  },
+  "projectChecks": {
+    "npm ci --offline": 0,
+    "npm run check": 0,
+    "nodeTestsPassed": 160,
+    "editorExperimentPassed": 14,
+    "documentationFiles": 58,
+    "npm run pack:check": 0,
+    "packedFiles": 91,
+    "integrity": "sha512-WqMSOrQXSMMHjN8SHqbpVHDw1lK8SVK6JyTnpo5xDrV3q52RaAvzXa5RpEDwEefdWoo2ZgfH5mnfnDZWnNtHeA=="
+  },
+  "participantReceiving": {
+    "manifestSha256": "9004972b74660c22fbfdc26b59e162f0bc48ea0b09aa24d97e0469ea98d93af0",
+    "chromium": {
+      "version": "158.0.8127.88",
+      "display": "headless",
+      "passed": 21,
+      "receiptSha256": "75fea2369de5a372ea7e4a1986cbc229e2ee789303ec2dd20bd4c2e15a35b553",
+      "temporaryFileSha256": "6b34f27a670b6bc90039b790a62c49a19f7f52def597bc557ce4dfdef0c7252a"
+    },
+    "sabuesoQt": {
+      "version": "6.11.2",
+      "display": "qt-offscreen",
+      "sabuesoHead": "37d1cbe07c31ae0ab1dd56d34e879aa454f2418e",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+      "passed": 27,
+      "receiptSha256": "ca08a6473c2393d70dcf9b21f2122b4555ce7fc2d7df6fae521f680026e4a072",
+      "temporaryFileSha256": "6515ffad2aad9b7e0b5caede409f594333c309f7f690d06614c0f1b477ccbd6c"
+    },
+    "identicalAspFileSha256": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "additionalChromiumChecks": {
+      "adHocAutomation": {
+        "procedure": "In an ad hoc browser-example run on 1IEP, check the width of the visible reference controls at 1240, 760 and 390 CSS pixels before and during a visit. Use Enter to pin and visit, check focus on Return to BTS, return, unpin and show STI without a return action.",
+        "passed": 8,
+        "receiptSha256": "b503eba8fe167d1350cf9fbe4f4a5412dfaa4a5101ccf1902f5027fb4f12ff2b"
+      },
+      "navigationLock": {
+        "passed": 20,
+        "receiptSha256": "5a7e0e79ec5109feb96669a34151de139a161edc27cf7f0192ac55fd27e23c02"
+      },
+      "generalWorkspaceWithNativeDownloads": {
+        "passed": 41,
+        "receiptSha256": "d35ada5433915eef0e8f3b5b26606976b9e5742e85cfd61a86c543ad35dc27f7"
+      }
+    }
+  }
+}

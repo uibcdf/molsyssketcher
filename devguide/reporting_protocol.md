@@ -101,9 +101,13 @@ stale boundary target, distinct preparations, conflicting source records,
 file refusal, Undo, independent replacement and diagram retirement.
 The [matching rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
 have additional public-module controls in `tests/workspace.test.mjs`.
-Capture results before the
-temporary directory closes. Live role switching and the installed Qt app
-have separate acceptance steps.
+W05 pins BTS and visits STI with a filtered observation and layout pin.
+Check the live SVG identity and position, selection and camera, then return
+to BTS. The second route visits both ionic parents before returning. Inspect
+`temporary/workspace.json` in each output directory. The receivers derive
+the layout pin from the host drawing bounds, so compare that position with
+its own source. Capture results before the temporary directory closes.
+Following individual roles and the installed Qt app have separate checks.
 
 For W04, run the [editor receivers](EDITOR.md#basic-molecular-editing-in-the-workspace)
 with the reviewed samples and compare both `workspace.json` and
@@ -112,6 +116,8 @@ download dispatch failure. The standalone receiver rejects the first
 draft dialog, sends the second write below an existing regular file and
 accepts the retry. Use a fresh private output directory for each host.
 Record whether the standalone code came from a source stage or a wheel.
+The same receivers exercise W05 with a modified ethanol draft, canceling
+the first visit and confirming discard before a later visit and return.
 
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks

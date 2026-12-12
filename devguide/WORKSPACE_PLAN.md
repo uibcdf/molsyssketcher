@@ -2,9 +2,10 @@
 
 Proposed development scope, 2026-12-11 · [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) · [Design and walkthrough](WORKSPACE_DESIGN.md)
 
-**14 steps: 3 done, 0 partial, 0 active, 0 blocked and 11 todo**.
-W01 establishes a reproducible comparison, W02 labels the sources and
-W04 protects modified drafts. The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
+**14 steps: 4 done, 0 partial, 0 active, 0 blocked and 10 todo**.
+W01 establishes a reproducible comparison, W02 labels the sources,
+W04 protects modified drafts and W05 supports temporary participant
+visits. The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.
 
 ## What counts as done
@@ -23,7 +24,7 @@ a narrower issue is linked.
 | W02 | done | W01 | Both views identify their sources on opening, replacement and Undo. Chromium and Sabueso Qt distinguish all five pairs, a different preparation and a conflicting document. [Receipt](evidence/workspace_source_labels_20261211.json) |
 | W03 | todo | W02 | Give both drawings space, support split, single and stacked layouts and a compact active inspector. Verify legibility, preserved cameras, keyboard focus and scroll with the navigation lock closed. |
 | W04 | done | W02 | Separate source and draft saves. Chromium, Sabueso Qt and standalone Qt preserve ethanol–water edits on cancellation, failed save and refusal. Retry, explicit discard, Undo and reopen pass. [Receipt](evidence/workspace_draft_protection_20261211.json) |
-| W05 | todo | W04 | Pin BTS, temporarily inspect an exact prepared parent and return to BTS with the original camera, selection, layer and annotations. Preserve the right pane, filter and pins. Retire the return target on a new accepted workspace. |
+| W05 | done | W04 | Pin BTS, visit STI or both ionic 1BRS parents and recover the camera, selection, mass layer and annotations. Chromium and Sabueso Qt preserve the live diagram, filter and pin, then retire the return point on a new workspace. [Receipt](evidence/workspace_reference_visits_20261211.json) |
 | W06 | todo | W05 | Show STI from the acceptors of 1IEP occurrences 3 and 4 and select the correct N and O with keyboard and pointer. Explain both receptor summaries without replacing the molecule. |
 | W07 | todo | W05 | Show both ionic 1BRS groups with every member. Inspect OD1 as 17 and 2896 in their own axes. Retain four continuations, the measured distance and the distinct legacy preparation. |
 | W08 | todo | W06, W07 | Follow molecular picks back to roles. Exercise zero, one, multiple and filtered matches, Clear, delayed events and replacement. Verify one action per user choice with no selection loop. |
@@ -36,12 +37,10 @@ a narrower issue is linked.
 
 ## Work order
 
-Continue with a temporary visit to a prepared parent and return to BTS in W05.
-Then take one 1IEP role through W06 before generalizing to groups. W03, W09
-and W10 can proceed independently.
-No new provider data or installed package is needed for the
-first slice. Use the [comparison gallery](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
-as a control. A preassembled workspace cannot prove live navigation.
+Continue with the two 1IEP acceptors in W06 before generalizing to groups.
+Use the [comparison gallery](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+and the W05 visit as controls. W06 needs the atom resolved from each live
+role. W03, W09 and W10 can proceed independently.
 
 Retain the [local Linux profile](RESUMING.md), [test selectors](reporting_protocol.md)
 and independent acceptance of both primary views. Changes to data ownership,

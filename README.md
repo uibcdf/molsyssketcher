@@ -140,11 +140,13 @@ participant** identifies an exact prepared molecule with a role in a
 retained observation. The interaction panel names the analysis and
 structure. [Source labels and matching rules](devguide/INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
 
-The optional
-[comparison gallery](devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
-also opens those diagrams with prepared participants. The proposed
-[0.3.0 plan](devguide/WORKSPACE_PLAN.md) covers switching from a role to
-its molecule inside an open workspace.
+In the [comparison gallery](devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery),
+open **1IEP · independent BTS**. Choose **Pin reference**, then **Inspect
+temporarily** beside STI. **Return to BTS** restores the camera, selection,
+mass layer and annotations. Saving during a visit keeps the displayed pair.
+The return point lasts for the current session. The
+[0.3.0 plan](devguide/WORKSPACE_PLAN.md) also covers following individual
+roles to their atoms.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and
