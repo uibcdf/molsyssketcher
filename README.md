@@ -10,6 +10,12 @@ completes both views and the scoped editor for the accepted development
 profiles. GitHub access, mirroring and new package publication remain paused.
 See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
 
+The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
+systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)
+lists analyses saved in a trusted H5MSM file and distinguishes evaluated
+structures with no observations from structures outside the evaluation.
+Browser and desktop H5MSM import are planned separately.
+
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical
 editor for a scoped set of molecular drafts.

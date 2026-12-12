@@ -1,5 +1,19 @@
 # Risks and open questions
 
+## Prepared systems and structure navigation
+
+The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
+
+- A catalogue describes an analysis axis. It can be independent of the
+  topology and deposited source. S06 must test two equal-sized axes
+  without an association and a changed chemical state.
+- A small H5MSM file may require substantially more memory when decoded.
+  S08 must bound the provider process, clean up partial input and retain
+  the current session on refusal. The current CLI accepts trusted files.
+- Two observations can represent one presence. S03 checks the owner's
+  reduction. S11 must expose the denominator and keep original observations
+  available when the evaluated subset changes.
+
 ## Scientific workspace review
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns

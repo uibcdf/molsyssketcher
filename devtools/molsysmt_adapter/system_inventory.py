@@ -1,0 +1,184 @@
+"""List analyses or inspect coverage in one trusted local H5MSM file."""
+
+import argparse
+import json
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from argdigest import arg_digest
+from depdigest import check_dependency
+from smonitor import METADATA_ONLY, signal
+
+from ._private.arguments import (
+    H5MSM_FILE_LIMIT,
+    NATIVE_ATOM_LIMIT,
+    STRUCTURE_WINDOW_LIMIT,
+    identifier,
+)
+from ._private.smonitor import (
+    AdapterError,
+    ArgumentError,
+    CorrespondenceError,
+    MissingProviderError,
+    ProviderError,
+    UnsupportedProfileError,
+)
+from .projection import _json
+
+
+def _catalogue(reader, path, generation):
+    sizes = reader.read_axis_sizes(path)
+    names = {name for layer, name, _ in sizes if layer == "interactions"}
+    if len(names) > 64 or not all(identifier(name) for name in names):
+        raise UnsupportedProfileError(reason="interaction analysis inventory")
+    entries = []
+    for name in sorted(names):
+        entries.append(
+            {
+                "analysis": {"owner": "MolSysMT", "id": name, "generation": generation},
+                "nAtoms": sizes["interactions", name, "atom"],
+                "nStructures": sizes["interactions", name, "structure"],
+            }
+        )
+    state = "named"
+    if not entries:
+        # Neither an absent nor an explicitly empty layer declares an axis.
+        layer = reader.read_layers(path, layers="interactions")["interactions"]
+        if layer:
+            raise CorrespondenceError()
+        state = "absent" if layer is None else "empty"
+    return {
+        "schemaVersion": 1,
+        "kind": "h5msm-analysis-inventory",
+        "fileSha256": generation,
+        "interactionLayer": state,
+        "analyses": entries,
+    }
+
+
+def _window(reader, path, entries, request):
+    ref = request["analysis"]
+    entry = next((row for row in entries if row["analysis"] == ref), None)
+    if entry is None:
+        raise CorrespondenceError()
+    if not 0 < entry["nAtoms"] <= NATIVE_ATOM_LIMIT or entry["nStructures"] > 4096:
+        raise UnsupportedProfileError(reason="native axis extent")
+    start = request["offset"]
+    if start >= entry["nStructures"]:
+        raise ArgumentError(reason="structure window starts outside the named analysis")
+    stop = min(start + request["limit"], entry["nStructures"])
+    layer = reader.read_layers(path, layers="interactions", analysis_names=[ref["id"]])
+    native = layer["interactions"][ref["id"]]
+    if (native.n_atoms, native.n_structures) != (entry["nAtoms"], entry["nStructures"]):
+        raise CorrespondenceError()
+    structures = []
+    for index in range(start, stop):
+        page = native.query(structure_indices=[index]).to_page(limit=0)
+        if page["schema"] != "molsysmt.interactions.page@1":
+            raise UnsupportedProfileError(reason="native page schema")
+        evaluated = page["evaluated_structure_indices"].tolist()
+        count = page["total_count"]
+        if evaluated not in ([], [index]) or (count and not evaluated):
+            raise CorrespondenceError()
+        coverage = "evaluated" if count else "evaluated-empty" if evaluated else "unevaluated"
+        structures.append(
+            {
+                "index": index,
+                "sourceIndex": page["structure_source_indices"][index],
+                "coverage": coverage,
+                "occurrenceCount": count,
+            }
+        )
+    return {
+        "analysis": ref,
+        "sourceId": native.source_id,
+        "method": native.method,
+        "software": native.software,
+        "parameters": native.parameters,
+        "measureUnits": native.measure_units,
+        "evaluationScope": native.evaluation_scope,
+        "structures": structures,
+        "nextOffset": stop if stop < native.n_structures else None,
+    }
+
+
+@signal(tags=["molsyssketcher", "molsysmt", "inventory"], capture_policy=METADATA_ONLY)
+@arg_digest(
+    config="devtools.molsysmt_adapter._argdigest",
+    capture_policy=METADATA_ONLY,
+    map={
+        "payload": {"kind": "molsyssketcher_molsysmt", "rules": ["h5msm_file"]},
+        "request": {"kind": "molsyssketcher_molsysmt", "rules": ["structure_window"]},
+    },
+)
+def inspect_h5msm(payload, request):
+    """List named axes for {} or read a window for an exact catalogue reference.
+
+    Inputs are trusted local file bytes and a request containing analysis, offset
+    and limit. All structure indices belong to the selected analysis. Its source
+    indices do not imply a map to another layer, chemical state or 3D model.
+    """
+    generation = sha256(payload).hexdigest()
+    if request and generation != request["analysis"]["generation"]:
+        raise CorrespondenceError()
+    check_dependency(
+        "molsysmt",
+        caller="molsyssketcher.molsysmt.inspect_h5msm",
+        conda_name="molsysmt",
+        conda_channel="uibcdf",
+        exception_class=MissingProviderError,
+    )
+    import molsysmt as msm
+    import numpy as np
+
+    reader = msm.h5msm
+    if not callable(getattr(reader, "read_axis_sizes", None)):
+        raise UnsupportedProfileError(reason="MolSysMT H5MSM axis metadata reader")
+    try:
+        # Read the same immutable bytes for discovery and selection, even if
+        # the original file is replaced during an inspection.
+        with TemporaryDirectory(prefix="sketcher-inventory-") as directory:
+            path = Path(directory) / "source.h5msm"
+            path.write_bytes(payload)
+            result = _catalogue(reader, path, generation)
+            if request:
+                result["window"] = _window(reader, path, result["analyses"], request)
+        result["reader"] = {"name": "MolSysMT", "version": msm.__version__}
+        result = _json(result, np)
+        if len(json.dumps(result, allow_nan=False)) > 1_000_000:
+            raise UnsupportedProfileError(reason="serialized inventory extent")
+        return result
+    except AdapterError:
+        raise
+    except Exception as error:
+        raise ProviderError() from error
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--analysis", help="Exact analysis name from the inventory")
+    parser.add_argument("--sha256", help="File generation from the same inventory")
+    parser.add_argument("--offset", type=int)
+    parser.add_argument("--limit", type=int)
+    args = parser.parse_args()
+    request = {}
+    if any(v is not None for v in (args.analysis, args.sha256, args.offset, args.limit)):
+        if not args.analysis or not args.sha256:
+            parser.error("Provide --analysis and --sha256 together.")
+        request = {
+            "analysis": {"owner": "MolSysMT", "id": args.analysis, "generation": args.sha256},
+            "offset": 0 if args.offset is None else args.offset,
+            "limit": STRUCTURE_WINDOW_LIMIT if args.limit is None else args.limit,
+        }
+    try:
+        with args.file.open("rb") as stream:
+            result = inspect_h5msm(stream.read(H5MSM_FILE_LIMIT + 1), request)
+    except (AdapterError, OSError) as error:
+        parser.exit(1, f"Inventory refused. {error}\n")
+    print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

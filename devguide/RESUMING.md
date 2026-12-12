@@ -1,9 +1,10 @@
 # Resuming development on Forgejo
 
-Status on **2026-12-11**. The 69-step plan is complete for the documented
+Status on **2026-12-12**. The 69-step plan is complete for the documented
 profiles. The [annotated tag `0.2.0`](https://git.uibcdf.org/MolI/molsyssketcher/src/tag/0.2.0)
 pins the accepted source milestone. Forgejo `main` carries the proposed
-[workspace plan](WORKSPACE_PLAN.md). D53 records the local Linux development profile with the
+[workspace plan](WORKSPACE_PLAN.md) and [prepared systems plan](SYSTEMS_PLAN.md).
+D53 records the local Linux development profile with the
 shared editable Sabueso installation. Start with the
 [checkpoint priorities](CHECKPOINT.md#restart-from-here) and the
 [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md).
@@ -13,7 +14,9 @@ Do not contact GitHub or mirror there. Dated pause evidence remains historical.
 
 Read root `AGENTS.md`, the guide's `AGENTS.md`, the repository README, this guide's
 README, CHECKPOINT.md and IMPLEMENTATION_PLAN.md. For the current cycle read
-[the design](WORKSPACE_DESIGN.md) and [its plan](WORKSPACE_PLAN.md).
+[the system inventory](SYSTEMS_PROFILE.md) and [its plan](SYSTEMS_PLAN.md).
+For the pending 0.3.0 review read [the workspace design](WORKSPACE_DESIGN.md)
+and [the workspace plan](WORKSPACE_PLAN.md).
 Read INTERACTION_LAYOUT_PROFILE.md and its receipt before changing I2.3.
 
 Check the local clone and its Forgejo references.
@@ -238,9 +241,10 @@ file inside the review session and stop the server when the session ends.
 ## Next acceptance checks
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
-[owning issues](ISSUE_TRACKING.md#workspace-review--2026-12-11).
-Resume W14 with the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
-and the current `--editor --participant-review` stage. The
+[owning issues](ISSUE_TRACKING.md#prepared-systems--2026-12-12).
+For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally)
+and continue with S04 or S06. For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
+and the `--editor --participant-review` stage from `d1075f9`. The
 [workspace ledger](WORKSPACE_PLAN.md) and [focused receiving selectors](reporting_protocol.md#executable-selectors)
 record the preceding automated controls.
 

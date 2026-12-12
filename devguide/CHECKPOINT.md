@@ -1,8 +1,25 @@
 # Current checkpoint
 
-Updated **2026-12-11** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-12** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
+
+The proposed [0.4.0 prepared systems plan](SYSTEMS_PLAN.md) records
+**16 steps: 3 done, 0 partial, 0 active, 0 blocked and 13 todo**.
+[Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
+tracks this cycle. S01–S03 cover the [shared reference files](WORKSPACE.md#shared-development-data-on-ixtlilton),
+the [local Python inventory](SYSTEMS_PROFILE.md) and the [native temporal comparison](evidence/system_inventory_20261212.json).
+The inventory lists saved analyses and checks structure coverage.
+H5MSM import in the user interface remains ahead.
+
+- Remote work can continue with S04 (dirty drafts on close and reload)
+  or S06 (explicit layer and chemical-state associations). Reuse the
+  [restart commands](RESUMING.md) and [selectors](reporting_protocol.md#executable-selectors).
+- For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
+  and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
+  display review was performed during S01–S03.
+
+## Earlier milestones
 
 The [0.2.0 implementation plan](IMPLEMENTATION_PLAN.md) records
 **69 microsteps: 69 done, 0 partial and 0 todo**.
@@ -38,7 +55,7 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
    host verification and fresh-process readback. Chromium used direct
    and locally forwarded connections on Ixtlilton. Standalone Qt ran
    from source and a private wheel. Sabueso Qt ran separate checks.
-7. **Next is W14 on Nauta.** Diego deferred the physical screen review
+7. **W14 awaits Nauta.** Diego deferred the physical screen review
    while remote. Use the [combined walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
    to review 1IEP, 1BRS, draft recovery and exported figures. Record
    observations and acceptance in #66. The automated results cover
@@ -58,4 +75,4 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
 - Use the [shared data register](WORKSPACE.md#shared-development-data-on-ixtlilton),
   [cleanup procedure](WORKSPACE.md#temporary-development-resources) and
   [current follow-ups](ISSUE_TRACKING.md#workspace-review--2026-12-11).
-  Keep the two ledgers and their evidence separate.
+  Keep the three ledgers and their evidence separate.

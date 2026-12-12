@@ -1,0 +1,66 @@
+# Prepared systems and multiple structures for 0.4.0
+
+Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
+
+**16 steps: 3 done, 0 partial, 0 active, 0 blocked and 13 todo**.
+
+A researcher should be able to open a prepared system, choose an analysis,
+follow a contact through the structures that were actually examined, and
+send a collaborator a session that explains exactly what the figures show.
+The [0.3.0 review on Nauta](WORKSPACE_DESIGN.md#review-on-nauta) remains a
+separate decision about the workspace at `d1075f9`.
+
+## What counts as done
+
+Each row has an observable result and a check that can disprove it. Record
+the implementation, host, inputs and outcomes in #67 and a linked receipt.
+Use `active` for current work, `partial` for a supported subset and
+`blocked` for a named external dependency. Mark a step `done` only after
+its dependencies and controls pass. Keep this ledger and the
+[checkpoint](CHECKPOINT.md) aligned. The version and scope are proposals.
+
+| ID | State | Requires | Result and control |
+| --- | --- | --- | --- |
+| S01 | done | — | Recover both MolSysMT deliveries offline from shared storage. Check both archive hashes, all 14 member digests and the named analysis, atom and structure counts in all four H5MSM files. [Receipt](evidence/system_inventory_20261212.json) |
+| S02 | done | S01 | Use a local Python inventory to discover names and request structure windows from one analysis. Distinguish absent and empty layers. Check separate axes, pagination, changed bytes under the same name, invalid requests and missing provider. [Receipt](evidence/system_inventory_20261212.json) |
+| S03 | done | S02 | Compare the saved temporal report and original pages with MolSysMT's current presence query in two unit policies. Verify 1/2, 2/3, both parallel occurrences and the excluded unevaluated structure. [Receipt](evidence/system_inventory_20261212.json) |
+| S04 | todo | — | Protect a modified draft on normal close and reload. In Qt test cancel, failed write, retry and explicit discard. In Chromium exercise the native navigation prompt after user interaction, clean reload and recovery from a saved file. Record browser limits. |
+| S05 | todo | S04 | Start without an example. Open one molecule or one analysis before the other pane exists. Keep import, refusal and export usable for the populated view. A missing pane has no invented snapshot. Reopen older two-view files unchanged. |
+| S06 | todo | S02 | Resolve explicit layer associations, atom maps, structural frames and chemical states with MolSysMT. Refuse incompatible equal-sized axes, stale preparation and incomplete maps. Keep an unattached analysis inspectable with its own identity. |
+| S07 | todo | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. |
+| S08 | todo | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. |
+| S09 | todo | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. |
+| S10 | todo | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. |
+| S11 | todo | S03, S09 | Request the owner aggregate in the workspace. Expose the evaluated denominator, weights, excluded frames and source pages. Switch between the summary and its individual structures. Check zero denominator and different sampling orders. |
+| S12 | todo | S10 | Exercise all four sources through the UI. Preserve the 1IEP charge model, 1BRS map and 4G0C isotope identities. Page through a larger interface, check first and last occurrence and recover from a failed page request. Record time and memory. |
+| S13 | todo | S10 | Link a mapped target with MolSysViewer in both directions. Check whole groups, ambiguous roles, missing constituents, stale model and structure, and retirement on reload. Keep both 2D views usable without a 3D host. |
+| S14 | todo | S10, S11 | Save and reopen a versioned session with the selected analysis, structure, query, summary scope and presentation. Check fresh verification, source relocation, missing or changed bytes, old files, separate draft recovery and both SVGs. |
+| S15 | todo | S12, S13, S14 | Repeat in independent Chromium and standalone Qt processes, including file dialogs, failure recovery and disposal. Read the files and SVGs against the native inputs. Check the embedded Sabueso journeys separately. |
+| S16 | todo | S15 | Review the research workflow with the maintainer. Have the reviewer identify an evaluated absence, an unevaluated structure, a mapped participant and a weighted result from a reopened session. Record defects and the exact accepted scope. |
+
+## Work order
+
+S04 and S06 can start independently on Ixtlilton. S04 protects work
+before adding the new entry points in S05. S06 determines which links
+the UI can safely offer. Keep the accepted W14 candidate reproducible
+while these changes proceed. The first integration joins the catalogue
+to the empty workspace in S08. The independent view, editor, file and
+provider tests remain regression controls.
+
+Do not treat the synthetic three-structure case as a physical trajectory.
+Before claiming support for time-dependent dynamics, receive a system
+with an explicit physical time axis and a declared evaluation policy.
+An aggregate describes the supplied sample and method. It cannot prove
+simultaneous contacts, affinity or a binding probability.
+
+## Boundaries
+
+MolSysMT owns H5MSM decoding, selection, chemistry, interaction queries
+and aggregation. RDKit prepares supported 2D drawings. PyUnitWizard
+verifies physical records. MolSysViewer owns the live 3D model. The
+workspace presents those results and checks their correspondence. The
+first local reader establishes analysis coverage only.
+
+Broader editor chemistry, new interaction detectors, package publication,
+a source tag and a platform support matrix are separate decisions.
+Existing scientific checks and [D53](DECISIONS.md) remain in force.

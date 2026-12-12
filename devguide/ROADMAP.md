@@ -1,6 +1,6 @@
 # Roadmap
 
-**2026-12-11** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
+**2026-12-12** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
 
 ## Accepted source milestone
 
@@ -37,13 +37,20 @@ chemical context, return to a reference and save a reproducible result.
 [Design](WORKSPACE_DESIGN.md) · [Steps and acceptance](WORKSPACE_PLAN.md)
 The initial comparison uses existing owner inputs and both current views.
 
+## Prepared systems and multiple structures
+
+The [0.4.0 proposal](SYSTEMS_PLAN.md) builds on these views while the
+0.3.0 physical display review remains open. The [local inventory](SYSTEMS_PROFILE.md)
+can identify named H5MSM analyses and evaluation coverage. The planned
+journey connects prepared sources to structure navigation, larger
+interfaces, weighted summaries, mapped 3D targets and session recovery.
+
 ## Future scope
 
 These are possible priorities for discussion. The versions are provisional.
 
 | Horizon | Question to answer before expanding scope |
 | --- | --- |
-| 0.4.0 | Can an owner-prepared system or H5MSM source support larger interfaces, multiple structures and traceable links to 3D without losing identity or coverage? |
 | 0.5.0 | Which additional editing operations and chemical classes can RDKit and MolSysMT validate, export and reopen without silent loss? |
 | 0.6.0 | Which measured bottlenecks and installation problems affect the accepted journeys, and which profiles can be supported reproducibly? |
 
@@ -55,4 +62,5 @@ multi-molecule dashboards have no committed delivery date.
 
 The [delivery gates](IMPLEMENTATION_PLAN.md#delivery-gates-and-dependencies)
 define the 0.2.0 molecular, diagram, joint, exploration and editor scopes.
-Use the separate [workspace ledger](WORKSPACE_PLAN.md) for subsequent work.
+Use the [workspace ledger](WORKSPACE_PLAN.md) and [systems ledger](SYSTEMS_PLAN.md)
+for subsequent work.

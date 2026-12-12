@@ -1,7 +1,7 @@
 # MolSysSketcher developer guide
 
 Start with the [current checkpoint](CHECKPOINT.md#restart-from-here),
-[restart commands](RESUMING.md) and [current work](ISSUE_TRACKING.md#workspace-review--2026-12-11).
+[restart commands](RESUMING.md) and [current work](ISSUE_TRACKING.md#prepared-systems--2026-12-12).
 Forgejo is the working origin and `MolI_dev@3.14` the development environment.
 D49 records the frozen-source Ixtlilton validation and private Conda
 qualification. D53 describes the current shared Linux development profile.
@@ -30,6 +30,8 @@ preserves the pre-migration controls and source identities.
 | [Editor](EDITOR.md) | How do validated drafts preserve the source and its interaction records? |
 | [Workspace design](WORKSPACE_DESIGN.md) | How should a researcher move between a molecule and an observation? |
 | [Workspace plan](WORKSPACE_PLAN.md) | What is the proposed 0.3.0 scope and what has been demonstrated? |
+| [Prepared systems plan](SYSTEMS_PLAN.md) | How do we move from prepared H5MSM analyses to a multi-structure workspace in 0.4.0? |
+| [System inventory](SYSTEMS_PROFILE.md) | Which structures were evaluated and how can we inspect the original analysis offline? |
 | [0.2.0 plan](IMPLEMENTATION_PLAN.md) | What did the original 69 steps establish? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
 | [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |

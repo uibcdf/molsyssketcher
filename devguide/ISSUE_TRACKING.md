@@ -6,6 +6,15 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Prepared systems — 2026-12-12
+
+[Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
+tracks the [proposed 0.4.0 steps](SYSTEMS_PLAN.md). The [first receipt](evidence/system_inventory_20261212.json)
+checks two MolSysMT deliveries, four H5MSM inventories and native
+temporal presence in two unit policies. The reader runs locally in
+Python. Client file handling and attachment to the two views remain open.
+The separate acceptance record for the previous workspace stays in #66.
+
 ## Workspace review — 2026-12-11
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)

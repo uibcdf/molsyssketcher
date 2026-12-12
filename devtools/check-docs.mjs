@@ -83,44 +83,40 @@ console.log(
   `Documentation passed: ${files.length} files; 69 unique tasks; ${summary}.`,
 );
 
-const workspacePlan = readFileSync(
-  join(root, "devguide/WORKSPACE_PLAN.md"),
-  "utf8",
-);
-const steps = new Map();
-const states = ["done", "partial", "active", "blocked", "todo"];
-for (const row of workspacePlan
-  .split("\n")
-  .filter((line) => line.startsWith("| W"))) {
-  const [, id, state, prerequisites, result] = row
-    .split("|")
-    .map((cell) => cell.trim());
-  assert.equal(
-    id,
-    "W" + String(steps.size + 1).padStart(2, "0"),
-    "Workspace steps must be numbered in order.",
-  );
-  assert(states.includes(state) && result, `Invalid workspace row: ${row}`);
-  if (prerequisites !== "—") {
-    for (const parent of prerequisites.split(", ")) {
-      assert(steps.has(parent), `${id} requires an earlier step: ${parent}`);
-      if (state === "done")
-        assert.equal(steps.get(parent), "done", `${id} requires ${parent}`);
+function checkLedger(file, prefix, count, title) {
+  const plan = readFileSync(join(root, "devguide", file), "utf8");
+  const steps = new Map();
+  const states = ["done", "partial", "active", "blocked", "todo"];
+  for (const row of plan
+    .split("\n")
+    .filter((line) => line.startsWith("| " + prefix))) {
+    const [, id, state, prerequisites, result] = row
+      .split("|")
+      .map((cell) => cell.trim());
+    assert.equal(
+      id,
+      prefix + String(steps.size + 1).padStart(2, "0"),
+      `${file} steps must be numbered in order.`,
+    );
+    assert(states.includes(state) && result, `Invalid row in ${file}: ${row}`);
+    if (prerequisites !== "—") {
+      for (const parent of prerequisites.split(", ")) {
+        assert(steps.has(parent), `${id} requires an earlier step: ${parent}`);
+        if (state === "done")
+          assert.equal(steps.get(parent), "done", `${id} requires ${parent}`);
+      }
     }
+    steps.set(id, state);
   }
-  steps.set(id, state);
+  assert.equal(steps.size, count, file);
+  const totals = states.map(
+    (name) => `${[...steps.values()].filter((s) => s === name).length} ${name}`,
+  );
+  const progress = `${steps.size} steps: ${totals.slice(0, -1).join(", ")} and ${totals.at(-1)}`;
+  assert(plan.includes(progress), `Summary disagrees with ${file}.`);
+  assert(checkpoint.includes(progress), `Checkpoint disagrees with ${file}.`);
+  console.log(`${title}: ${progress}.`);
 }
-assert.equal(steps.size, 14);
-const totals = states.map(
-  (name) => `${[...steps.values()].filter((s) => s === name).length} ${name}`,
-);
-const progress = `${steps.size} steps: ${totals.slice(0, -1).join(", ")} and ${totals.at(-1)}`;
-assert(
-  workspacePlan.includes(progress),
-  "Workspace plan summary disagrees with the ledger.",
-);
-assert(
-  checkpoint.includes(progress),
-  "Checkpoint disagrees with the workspace ledger.",
-);
-console.log(`Scientific workspace: ${progress}.`);
+
+checkLedger("WORKSPACE_PLAN.md", "W", 14, "Scientific workspace");
+checkLedger("SYSTEMS_PLAN.md", "S", 16, "Prepared systems");

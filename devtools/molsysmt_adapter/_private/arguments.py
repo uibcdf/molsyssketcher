@@ -9,6 +9,8 @@ from devtools.rdkit_adapter._private.arguments import MAX_BLOCK_LENGTH, MAX_SMIL
 from .smonitor import ArgumentError, DraftSnapshotError
 
 NATIVE_ATOM_LIMIT = 8192
+H5MSM_FILE_LIMIT = 8 * 1024 * 1024
+STRUCTURE_WINDOW_LIMIT = 64
 VALIDATED_DRAFT_FILE_LIMIT = 256 * 1024
 
 
@@ -26,6 +28,30 @@ def reference(value):
         and set(value) == {"owner", "id", "generation"}
         and all(identifier(v) for v in value.values())
     )
+
+
+@register_pipeline(kind="molsyssketcher_molsysmt", name="h5msm_file")
+def validate_h5msm_file(value, ctx):
+    if type(value) is not bytes or not 0 < len(value) <= H5MSM_FILE_LIMIT:
+        raise ArgumentError(reason="expected a nonempty H5MSM file up to 8 MiB")
+    return value
+
+
+@register_pipeline(kind="molsyssketcher_molsysmt", name="structure_window")
+def validate_structure_window(value, ctx):
+    if type(value) is dict and not value:
+        return {}
+    if (
+        type(value) is not dict
+        or set(value) != {"analysis", "offset", "limit"}
+        or not reference(value["analysis"])
+        or value["analysis"]["owner"] != "MolSysMT"
+        or not integer(value["offset"], 4095)
+        or not integer(value["limit"], STRUCTURE_WINDOW_LIMIT)
+        or not value["limit"]
+    ):
+        raise ArgumentError(reason="expected a MolSysMT analysis and a bounded structure window")
+    return deepcopy(value)
 
 
 def context(value):

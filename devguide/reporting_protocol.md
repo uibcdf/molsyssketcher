@@ -28,8 +28,8 @@ npm run check:reports
 ```
 
 `check:reports` runs the policy-generated administrative Python validator/index
-checker; `check:docs` retains the existing Markdown link/anchor and task-ledger
-checks. `npm run check` executes both. Python 3.14 is administrative tooling,
+checker. `check:docs` verifies Markdown links, anchors and the 69, 14 and 16
+step ledgers against the checkpoint. `npm run check` executes both. Python 3.14 is administrative tooling,
 not a distributed Python package, scientific runtime or facade.
 
 The maintainer authorizes issue publication in UIBCDF repositories and direct
@@ -54,6 +54,24 @@ The historical checkpoint receives lifecycle metadata under the
 [integration issue](https://git.uibcdf.org/MolI/molsyssketcher/issues/2).
 
 ## Executable selectors
+
+For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
+the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
+explicitly when receiving the owner references. A missing archive then
+fails the run. Without a configured mount these optional controls can
+skip and provide no evidence for S01 or S03.
+
+```bash
+export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_investigation.py
+```
+
+Check the [two archive pins](shared-development-inputs.sha256), the
+actual MolSysMT checkout and runtime, and the CLI output in a fresh
+temporary directory. The tests cover native queries and the supplied
+analytical reference. Client-host integration has its own later steps.
 
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:

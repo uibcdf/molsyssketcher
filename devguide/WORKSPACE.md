@@ -89,17 +89,24 @@ The D49 qualification records their identities and historical inputs.
 | Historical barnase and barstar | `native/d49-20261203/barnase_barstar.h5msm` | 421,861 | `MOLSYSSKETCHER_HISTORICAL_1BRS`. The exact H5MSM 0.4 source kept for the historical 1BRS interface. |
 | Historical proline | `native/d49-20261203/proline_dipeptide.h5msm` | 96,624 | `MOLSYSSKETCHER_TEST_LEGACY_PROLINE`. MolSysMT source `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. |
 | Deposited 1BRS fragments | `native/d49-20261203/662-fragments.zip` | 89,867 | `MOLSYSSKETCHER_1BRS_ARCHIVE`. The exact owner archive used for the deposited boundary controls. [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662) |
+| Native 1IEP, 1BRS and temporal references | `native/structures-20261212/three-references.zip` | 331,001 | [MolSysMT delivery](https://git.uibcdf.org/attachments/e4668de2-6c12-48c5-85ca-5ddf44df236e). Three H5MSM 1.0 files with saved analyses, reports and eleven verified members. |
+| Native 4G0C bridge | `native/structures-20261212/4g0c-water-bridge.zip` | 21,201 | [MolSysMT delivery](https://git.uibcdf.org/attachments/1abd283d-e5b9-4951-9a4f-cdb7e01175ca). Three verified members covering H5MSM 1.0, native page and source report. |
 | Offline builder archives | `conda/preflight-20261130/builder/` | 96,497,133 | 122 pinned archives grouped by original channel and subdirectory. [Builder receipt](evidence/conda_builder_preflight_20261130.json) |
 | Offline recipe channel | `conda/preflight-20261130/runtime-channel/` | 91,654,441 in archives | 29 inputs and two exact `repodata.json` files for the earlier preflight. [Archive receipt](evidence/conda_candidate_inputs_20261130.json) |
 | Nauta linked Qt lifetime captures | `benchmark/linked-qt-lifetime-20261203/` | 42,538 | Four complete and prepared run directories for the two Sabueso 0.16.0 profiles. [Replay command](TESTS_AND_VALIDATION.md#offline-replay-of-the-linked-qt-lifetime-runs) · [Original captures](evidence/linked_lifetime_replay_20261203.json) |
 | Nauta linked Qt repeat and process trace | `benchmark/linked-qt-lifetime-20261205/` | 329,267 | Complete and prepared Sabueso 0.17.0 runs and a separate 70-phase process-memory trace. [Repeat and replay](TESTS_AND_VALIDATION.md#connected-qt-repeat-and-separated-process-memory) |
 
-The catalog has 170 paths with 158 distinct payloads. Byte-identical archives
+The catalog has 172 paths with 160 distinct payloads. Byte-identical archives
 and capture receipts share storage. The offline Conda inputs document the
 preflight under its historical scope. D53 governs current package activity.
 The two BindingMT 1IEP files and its four-ion source are tracked by BindingMT
 at `be8858c66b12ebcaa19e73aa3187256e10ebc42b`. The D49 record gives their
 paths and digests for verification against the owner checkout.
+For the two additional [MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662)
+archives use the [local inventory recipe](SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally)
+and the [S01–S03 selectors](reporting_protocol.md#executable-selectors).
+Both delivered ZIPs are kept intact in shared storage. Only the requested
+data members are copied to scratch. The bundled scripts are unused.
 
 For an authorized checkout with the pinned toolchain, verify the native
 subset before passing the paths to the existing test entry points.

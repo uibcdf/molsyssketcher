@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "S01–S03. Local H5MSM analysis discovery, coverage and native temporal reference checks. No client import or W14 visual acceptance.",
+  "sourceBase": "d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb",
+  "sourceSha256": {
+    "devtools/molsysmt_adapter/_private/arguments.py": "8a5335028bc8ee4dd24fd46ce125cdec2e56df9e72a1e999a23d081f25c90b76",
+    "devtools/molsysmt_adapter/system_inventory.py": "05c986a63a2034d9d079a037aa4d804f967280da4c9c430d569ef56e33cad22d",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "cbeaa4d1cd37508d6d5b1067b1ac87eb9bbc6573f2efb4de8b7c134814589259",
+    "devtools/molsysmt_adapter/tests/test_investigation.py": "64c737ae33ef3b4db0982ef192f494d4c3816b46e02e7f7470204be612455326",
+    "devtools/molsysmt_adapter/bindingmt_references.py": "94f15928eafb3abf5eb5a8c76e421a7c389578311b9deed671eed1c2332102de",
+    "devtools/molsysmt_adapter/deposited_water.py": "45bd9798e38c1c995d0b1b739df2a48d3dee5a12aaffbbd262239fca079a83ad",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devguide/shared-development-inputs.sha256": "b0a45d03cb660d0ebebcc5f1f8e6bf5082b158667eae2ca460ed382c2238bbac",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1"
+  },
+  "environment": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "molsysmt": {
+      "sourceHead": "0dcf831e2a37540c939bff04889be910736213f5",
+      "dirty": false,
+      "runtimeVersion": "0.24.0+8.g50406ff99",
+      "metadataVersion": "0.24.0+8.g50406ff99",
+      "nativeBinarySha256": "0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a",
+      "sourceSha256": {
+        "h5msm.py": "45f4369dd84cbbe053526ecc7d61afba5a687622ef0cfc58b7ae57088ae73b0e",
+        "interactions/result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4",
+        "interactions/_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c"
+      },
+      "note": "The editable MolSysMT source advanced during exploratory probes. The source head was stable across the final 13 tests. Record the pre-existing binary separately from the checkout."
+    },
+    "support": {
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pytest-receptor": "1.2.3+6.g4687c72"
+    }
+  },
+  "sharedDirectory": "/fast_data_2/MolI/molsyssketcher/local_data/native/structures-20261212",
+  "archives": [
+    {
+      "file": "three-references.zip",
+      "url": "https://git.uibcdf.org/attachments/e4668de2-6c12-48c5-85ca-5ddf44df236e",
+      "sha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+      "bytes": 331001,
+      "verifiedMembers": 11
+    },
+    {
+      "file": "4g0c-water-bridge.zip",
+      "url": "https://git.uibcdf.org/attachments/1abd283d-e5b9-4951-9a4f-cdb7e01175ca",
+      "sha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+      "bytes": 21201,
+      "verifiedMembers": 3
+    }
+  ],
+  "samples": [
+    {
+      "file": "1iep-cation-pi.h5msm",
+      "sha256": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+      "analysis": "1IEP_cation_pi_rdkit_charge_model",
+      "atoms": 4481,
+      "measurementFields": 7,
+      "structures": [
+        {
+          "index": 0,
+          "sourceIndex": 0,
+          "coverage": "evaluated-empty",
+          "occurrenceCount": 0
+        }
+      ]
+    },
+    {
+      "file": "1brs-ionic.h5msm",
+      "sha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+      "analysis": "1BRS_ARG83_ASP39_ionic_interface",
+      "atoms": 19,
+      "measurementFields": 3,
+      "structures": [
+        {
+          "index": 0,
+          "sourceIndex": 0,
+          "coverage": "evaluated",
+          "occurrenceCount": 1
+        }
+      ]
+    },
+    {
+      "file": "4g0c-water-bridge.h5msm",
+      "sha256": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "analysis": "4G0C_deuterated_water_bridge_control",
+      "atoms": 35,
+      "measurementFields": 10,
+      "structures": [
+        {
+          "index": 0,
+          "sourceIndex": 0,
+          "coverage": "evaluated",
+          "occurrenceCount": 1
+        }
+      ]
+    },
+    {
+      "file": "temporal-presence.h5msm",
+      "sha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "analysis": "temporal_presence_reference",
+      "atoms": 3,
+      "measurementFields": 1,
+      "structures": [
+        {
+          "index": 0,
+          "sourceIndex": 4,
+          "coverage": "evaluated",
+          "occurrenceCount": 2
+        },
+        {
+          "index": 1,
+          "sourceIndex": 9,
+          "coverage": "evaluated-empty",
+          "occurrenceCount": 0
+        },
+        {
+          "index": 2,
+          "sourceIndex": 18,
+          "coverage": "unevaluated",
+          "occurrenceCount": 0
+        }
+      ]
+    }
+  ],
+  "temporal": {
+    "request": [
+      2,
+      0,
+      1,
+      0
+    ],
+    "sampled": [
+      2,
+      0,
+      1
+    ],
+    "sampledSource": [
+      18,
+      4,
+      9
+    ],
+    "evaluated": [
+      0,
+      1
+    ],
+    "localWeights": [
+      2,
+      1,
+      50
+    ],
+    "sampledWeights": [
+      50,
+      2,
+      1
+    ],
+    "structureZeroOccurrences": [
+      0,
+      1
+    ],
+    "nPresent": 1,
+    "uniform": [
+      1,
+      2,
+      0.5
+    ],
+    "weighted": [
+      2,
+      3,
+      0.6666666666666666
+    ],
+    "scope": "Public MolSysMT temporal_presence results agree with the original report. The existing three native page projections verify with PyUnitWizard in Pint nm/ps and pm/fs. Synthetic analysis only."
+  },
+  "receiving": {
+    "command": "MOLI_DEV_DATA_ROOT=/fast_data_2/MolI python -B -m pytest --receptor=llm -p no:cacheprovider --basetemp <scratch>/pytest devtools/molsysmt_adapter/tests/test_system_inventory.py devtools/molsysmt_adapter/tests/test_investigation.py",
+    "passed": 13,
+    "skipped": 0,
+    "exitCode": 0,
+    "pytestSeconds": 4.06,
+    "testing": "Generated controls for absent and present-empty layers and two named analyses with independent axes. Observed only the requested layer read. Replaced a file under the same name in the CLI, checked refusal with no JSON output. Checked malformed, missing, oversized and stale inputs. Verified all five registered native archive and file digests.",
+    "cli": "devguide/SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally",
+    "catalogueStdoutSha256": "8b22f8e9c896f4888fac4df3818a6d592aead61369e08f3ffc61f6de1583a7bc",
+    "windowStdoutSha256": "482831f4b0e01737e7537b06569fb1fdb012b21bd3db941a1ba53300d8e5d113",
+    "note": "The recorded window used the default limit of 64. A limit of three returns the same three rows. An early synthetic fixture probe used the wrong MolSys import. The corrected test imports MolSys from molsysmt.native."
+  },
+  "bounds": {
+    "cpu": 1,
+    "highMiB": 1536,
+    "maxMiB": 2048,
+    "swapMiB": 0,
+    "maxTasks": 128,
+    "timeoutSeconds": 155,
+    "peakBytes": 176926720,
+    "peakTasks": 18
+  },
+  "projectChecks": {
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "nodeArchiveSha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "npm ci --offline": 0,
+    "npm run check": 0,
+    "nodeTestsPassed": 160,
+    "editorExperimentPassed": 14,
+    "documentationFiles": 60,
+    "ledgerProbes": "Rejected a wrong S03 total, a later prerequisite and a self-dependency in a disposable copy. Restored the source ledger and verified all three plans.",
+    "npm run pack:check": 0,
+    "packedFiles": 91,
+    "integrity": "sha512-He9LGudY0Hz3jY6SKSkHS4Hn8mptrOTXiOj6LOwWaHNybQhc1M2rqXjY/tQeQifni49XZcuXu7ZFKLH222UEhQ==",
+    "pythonLintAndFormat": "Ruff passed for the three edited Python files after formatting.",
+    "bounds": "Separate unit with the same CPU, memory and task ceilings. Wall limit 285 seconds, peak 624570368 bytes and 51 tasks."
+  },
+  "limits": "Trusted local data only. No domain association inferred from matching axis sizes. No full package or site qualification, browser intake, remote CI or source tag."
+}
