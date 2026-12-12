@@ -6,11 +6,13 @@ workspace. The launcher uses PySide6 and Qt WebEngine to load the packaged UI
 and examples locally. The app can run independently of Sabueso, MolSysViewer,
 an external browser, Node.js and a running scientific provider.
 
-- Choose a prepared example or use **Open workspace** to open a saved workspace
-  JSON file. A refused file leaves the current workspace and selection available.
+- The workspace opens empty. Choose **Example views** and **Open example**
+  or use **Open workspace or view** to open a saved JSON file. A single
+  view replaces just that drawing. A refused file keeps the current selection.
 - Use the wheel to scroll the workspace. Select **Explore drawing** in a figure
   to use its wheel zoom and right-button drag.
-- Use **Save workspace** to choose a JSON file. Use **Export molecular SVG**
+- Use **Save molecule** or **Save diagram** for a single view. With both
+  views open, **Save workspace** writes a pair. Use **Export molecular SVG**
   or **Export interaction SVG** to save either two-dimensional figure.
 - Use Tab to reach each inspector. Choose a target, then activate
   **Select target** or **Clear selection** to update the visible details.
@@ -79,6 +81,11 @@ with unsaved edits, choose **Save draft**, **Discard and continue** or
 **Cancel**. The app waits for a completed write when you choose to save.
 Canceling the file picker or a write failure lets you retry.
 **Open draft** restores the file from a native file picker.
+The editor also supports a [draft with only a molecular source](../devguide/SYSTEMS_PROFILE.md#start-with-one-view).
+If you close or reload with unsaved changes, **Cancel** returns to the
+editor. Choose **Save draft** there, wait for **Draft saved**, then close.
+**Discard** leaves without saving. This protects ordinary window closing
+after interaction. Keep a saved file to recover from a process failure.
 Use **Validate with RDKit** to prepare a drawing for the reopened revision.
 [Draft format and interaction scope](../devguide/EDITOR.md#saved-workspace-drafts-and-interaction-scope)
 

@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { openInterfaceExample } from "./workspace-journeys.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -9,7 +10,7 @@ if (!site || !output)
   throw Error("Supply the staged workspace and a new evidence directory.");
 
 async function receive({ page, check }) {
-  await page.waitForFunction(() => !!window.workspaceExample);
+  await openInterfaceExample(page);
   const panels = ["molecular", "interaction"];
   const drawings = panels.map((panel) =>
     page.locator(`[data-workspace-panel=${panel}] > svg`),

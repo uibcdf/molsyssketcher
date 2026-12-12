@@ -5,8 +5,15 @@ import {
   withLoopbackExample,
 } from "./browser-example.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
+import { openInterfaceExample } from "./workspace-journeys.mjs";
 
 export async function receiveImports({ page, check }) {
+  if (
+    !(await page.evaluate(
+      () => !!workspaceExample.workspace.views.interaction.state.accepted,
+    ))
+  )
+    await openInterfaceExample(page);
   await page.evaluate(() => {
     const { interaction } = workspaceExample.workspace.views;
     const { scene } = interaction.state.accepted;
@@ -151,7 +158,7 @@ export async function receiveImports({ page, check }) {
 }
 
 async function verify({ page, check, output }, records) {
-  await page.waitForFunction(() => !!window.workspaceExample);
+  await openInterfaceExample(page);
   const current = () =>
     page.evaluate(
       () =>
@@ -193,6 +200,16 @@ async function verify({ page, check, output }, records) {
     const { scene } = interaction.state.accepted;
     interaction.setSelection(scene.incidences[0].id, scene.generation);
     const before = [molecular.state, interaction.state];
+    window.replacedOnlyDiagram = () =>
+      workspace.views.molecular === molecular &&
+      workspace.views.interaction === interaction &&
+      molecular.state.accepted === before[0].accepted &&
+      molecular.state.selection === before[0].selection &&
+      interaction.state.accepted !== before[1].accepted &&
+      interaction.state.selection === null;
+    window.replacedBothViews = () =>
+      workspace.views.molecular !== molecular &&
+      workspace.views.interaction !== interaction;
     window.preserved = () =>
       [workspace.views.molecular, workspace.views.interaction].every(
         (v, i) =>
@@ -229,12 +246,25 @@ async function verify({ page, check, output }, records) {
         (await current()) &&
         (await page.evaluate(() => preserved())),
     );
+    check(
+      "reject_single_diagram_" + variant + "_and_keep_verified_pair",
+      (await reopen(candidate.interaction)) ===
+        "The workspace could not be opened." &&
+        (await current()) &&
+        (await page.evaluate(() => preserved())),
+    );
   }
+  check(
+    "single_diagram_gets_fresh_verification",
+    (await reopen(accepted.interaction)) === "Diagram opened." &&
+      (await current()) &&
+      (await page.evaluate(() => replacedOnlyDiagram())),
+  );
   check(
     "fresh_verification_on_reopen",
     (await reopen(accepted)) === "Workspace opened." &&
       (await current()) &&
-      (await page.evaluate(() => !preserved())),
+      (await page.evaluate(() => replacedBothViews())),
   );
 }
 if (import.meta.main) {

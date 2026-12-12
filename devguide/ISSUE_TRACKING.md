@@ -12,7 +12,9 @@ imported source text retain their GitHub meaning.
 tracks the [proposed 0.4.0 steps](SYSTEMS_PLAN.md). The [first receipt](evidence/system_inventory_20261212.json)
 checks two MolSysMT deliveries, four H5MSM inventories and native
 temporal presence in two unit policies. The reader runs locally in
-Python. Client file handling and attachment to the two views remain open.
+Python. [S04–S05](evidence/workspace_start_20261212.json) protect modified
+drafts on normal exit and enable independent JSON views from an empty start.
+Client H5MSM import and attachment to the two views remain open.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Workspace review — 2026-12-11

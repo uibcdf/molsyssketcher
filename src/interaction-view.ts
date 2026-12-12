@@ -308,6 +308,18 @@ export class InteractionSvgView {
       });
     return result;
   }
+  /** Retire an in-flight verification without removing the accepted diagram. */
+  cancelPending(): boolean {
+    if (this.#controller.state.operation.status !== "pending") return false;
+    ++this.#intent;
+    this.#candidate = null;
+    this.#operation = Object.freeze({
+      status: this.#accepted ? "accepted" : "idle",
+      error: null,
+    });
+    return this.#controller.cancelPending();
+  }
+
   /** Accept a host-supplied adjacent diagram for the previously observed document generation. */
   async replacePage(
     direction: InteractionPageDirection,

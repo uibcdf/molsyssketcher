@@ -18,6 +18,16 @@ source identities retain their own meaning. The pair can include a
 molecular reference and a diagram from a different analysis. Pinning
 the reference is a separate session action.
 
+The app starts empty and can [open either saved view first](SYSTEMS_PROFILE.md#start-with-one-view).
+Call `replace`, `exportSnapshot` and `exportFigureSvg` on the individual
+view in that case. A pending single diagram can be retired with
+`workspace.views.interaction.cancelPending()`. The accepted scene and
+selection stay available while a late verifier drains. Joint file
+validation and `workspace.exportSnapshot()` still require both views.
+Historical initial-open measurements below used automatic example
+loading. Current receivers explicitly open the interface example and
+record that entry path with timing results.
+
 ### Reading the two sources
 
 `inspectWorkspaceRelationship(molecularDocument, interactionDocument)`

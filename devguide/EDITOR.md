@@ -378,12 +378,16 @@ With a draft open, the header offers **Save workspace (sources only)** and
 **Save draft** side by side. The first saves the two original views to
 `workspace.json`. The second saves those views and the draft to
 `molecular-draft.json`, even when RDKit cannot validate the graph. The editor
-also offers **Save draft** below the drawing.
+also offers **Save draft** below the drawing. With only a molecule open,
+**Save molecule (sources only)** and **Save draft** retain just the
+[available source](SYSTEMS_PROFILE.md#start-with-one-view).
 
-**Open example**, **Open workspace**, **Open draft** and **Undo opening** ask
+**Open example**, **Open workspace or view**, **Open draft** and **Undo opening** ask
 before replacing a modified draft. **Cancel** or Escape keeps the editor,
 selection and edit history. **Discard and continue** releases them only when
-both new views are ready. An invalid file leaves the original pair in place.
+the replacement is ready. Opening an interaction diagram alone leaves the
+editor intact and checks the relationship to the new page. An invalid
+file leaves the previous data in place.
 
 - In a browser or the HTTP workspace in Sabueso Qt, check that the draft file
   arrived before choosing **I saved a copy, continue**. Requesting a download
@@ -395,8 +399,17 @@ both new views are ready. An invalid file leaves the original pair in place.
 The comparison covers the draft graph, selection, identity counters and
 retirement of the original chemical context. A reopened file starts with
 no pending edits, even when its observations are historical. **Undo opening**
-restores the prior draft and its saved state. Save a copy before closing or
-reloading the application. The prompt covers replacements inside the workspace.
+restores the prior draft and its saved state for joint replacements.
+
+The editor registers `beforeunload` only while changes are pending.
+Chromium controls the wording and may suppress the prompt without user
+interaction. A requested download keeps the warning active. In standalone
+Qt, closing the editor window requests WebEngine's normal page close.
+Choose **Cancel** to stay and save, or **Discard** to leave. A canceled
+or failed write leaves the edits available. The warning clears after a
+confirmed native save of the current revision. Neither host writes a
+recovery file automatically. A killed process or a system shutdown can
+lose unsaved changes. [Close and reload checks](evidence/workspace_start_20261212.json)
 
 ### Undo and redo a draft edit
 

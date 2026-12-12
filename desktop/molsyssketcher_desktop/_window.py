@@ -10,6 +10,8 @@ ORIGIN = f"{SCHEME}://{HOST}"
 START_URL = ORIGIN + "/index.html"
 OUTPUTS = {
     "workspace.json": ("Save workspace", "Workspace (*.json)"),
+    "molecular.json": ("Save molecule", "Molecular view (*.json)"),
+    "interaction.json": ("Save diagram", "Interaction diagram (*.json)"),
     "molecular-draft.json": ("Save draft", "Molecular draft (*.json)"),
     "molecular-draft.smi": ("Export draft SMILES", "SMILES (*.smi)"),
     "molecular-draft.mol": ("Export draft MOL", "MOL (*.mol)"),
@@ -35,7 +37,7 @@ def open_window(site, *, draft_worker=None):
         QWebEngineUrlSchemeHandler,
     )
     from PySide6.QtWebEngineWidgets import QWebEngineView
-    from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow
+    from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow, QMessageBox
 
     def is_workspace_url(url):
         return (
@@ -71,6 +73,33 @@ def open_window(site, *, draft_worker=None):
         def acceptNavigationRequest(self, url, navigation_type, is_main_frame):
             return is_main_frame and url.toString() == START_URL
 
+        def javaScriptConfirm(self, securityOrigin, msg):
+            # The private workspace requests confirmation only on beforeunload.
+            buttons = QMessageBox.StandardButton
+            answer = QMessageBox.warning(
+                window,
+                "Unsaved draft",
+                "Discard your draft changes? Choose Cancel to return and save the draft.",
+                buttons.Cancel | buttons.Discard,
+                buttons.Cancel,
+            )
+            return answer == buttons.Discard
+
+    class WorkspaceWindow(QMainWindow):
+        closing = False
+
+        def closeEvent(self, event):
+            if self.closing or provider is None:
+                super().closeEvent(event)
+                return
+            # A widget close alone bypasses WebEngine's beforeunload checks.
+            event.ignore()
+            page.triggerAction(QWebEnginePage.WebAction.RequestClose)
+
+        def finish_close(self):
+            self.closing = True
+            self.close()
+
     scheme = QWebEngineUrlScheme(SCHEME.encode("ascii"))
     scheme.setSyntax(QWebEngineUrlScheme.Syntax.Host)
     scheme.setFlags(
@@ -87,11 +116,12 @@ def open_window(site, *, draft_worker=None):
     profile.installUrlSchemeHandler(scheme.name(), handler)
     profile.setUrlRequestInterceptor(interceptor)
 
-    window = QMainWindow()
+    window = WorkspaceWindow()
     window.setWindowTitle("MolSysSketcher")
     window.resize(1360, 880)
     view = QWebEngineView(window)
     page = WorkspacePage(profile, view)
+    page.windowCloseRequested.connect(window.finish_close)
     provider = None
     if draft_worker is not None:
         from ._draft_provider import install_draft_provider

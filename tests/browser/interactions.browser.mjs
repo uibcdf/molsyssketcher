@@ -105,6 +105,65 @@ async function withPage(work, options = {}) {
   }
 }
 
+test("canceling a single diagram ignores late verification and keeps the selected role", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const held = Promise.withResolvers();
+      const entered = Promise.withResolvers();
+      let calls = 0;
+      const workspace = api.createSketcherWorkspace(
+        document.querySelector("#a"),
+        { instanceId: "single-verify" },
+        async (_page, { signal }) => {
+          if (++calls === 2) {
+            entered.resolve(signal);
+            await held.promise;
+          }
+          return true;
+        },
+      );
+      try {
+        const { interaction, molecular } = workspace.views;
+        await interaction.replace(diagrams[0].input);
+        const { scene } = interaction.state.accepted;
+        interaction.setSelection(scene.incidences[0].id, scene.generation);
+        const before = interaction.state;
+        const snapshot = interaction.exportSnapshot();
+        const pending = interaction.replace(snapshot);
+        const signal = await entered.promise;
+        const canceled = interaction.cancelPending();
+        held.resolve();
+        const retired = await pending;
+        const kept =
+          interaction.state.selection === before.selection &&
+          interaction.state.accepted === before.accepted &&
+          !interaction.cancelPending();
+        const next = await interaction.replace(snapshot);
+        return [
+          canceled,
+          signal.aborted,
+          retired.status,
+          kept,
+          next.status,
+          calls,
+          molecular.state.accepted,
+        ];
+      } finally {
+        held.resolve();
+        workspace.dispose();
+      }
+    });
+    assert.deepEqual(result, [
+      true,
+      true,
+      "superseded",
+      true,
+      "accepted",
+      3,
+      null,
+    ]);
+  }));
+
 test("workspace cancellation settles before a held page verifier and preserves its slot", async () =>
   withPage(async (page) => {
     for (const deadline of [null, 10_000]) {

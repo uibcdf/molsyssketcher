@@ -198,6 +198,28 @@ The app runs independently of the Sabueso host. Compare the saved pairs,
 draft and four SVGs against the source records before cleanup.
 [Executed controls](evidence/workspace_integrated_20261211.json)
 
+For S04–S05 use the same staged gallery, private installation and
+environment. Keep separate output directories. The standalone receiver
+uses actual Qt file and confirmation dialogs with automated decisions.
+Its failed write attempts to create a directory below the regular
+`molecular.json` file it just saved. The browser receiver uses actual
+pointer input before testing the navigation prompt.
+
+```bash
+node --test tests/workspace-draft.test.mjs
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/cancel" node --test \
+  --test-name-pattern='canceling a single diagram|workspace cancellation|disposing a workspace' \
+  tests/browser/interactions.browser.mjs
+node devtools/receive-workspace-start.mjs "$work/all" "$work/start-chromium"
+node devtools/receive-desktop-draft.mjs "$work/installed" "$work/start-qt" "$SABUESO" start
+```
+
+Repeat the strict provider selectors above for both hosts. They check
+corrupted seals, incompatible units and missing original quantity text
+on single diagrams and joint snapshots. Keep the browser history and
+two-process file controls as regressions.
+[Executed start and recovery checks](evidence/workspace_start_20261212.json)
+
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks
 page scrolling, wheel zoom, both mouse buttons, trusted picking, keyboard

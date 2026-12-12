@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "S04 and S05. Modified drafts, independent prepared JSON views and the existing joint workspace. Automated Linux development checks only.",
+  "sourceBase": "9e1c81b5e6a0f690a0707ec2bf235d5b2585d3e4",
+  "sourceSha256": {
+    "README.md": "b13d3c178adb84fdebb62f52e482fcab16e2840b136a515cec12b49364ecec86",
+    "desktop/README.md": "01f26e21d3b7fb42c9da7831006b93480c577ab5045731f91b77f6f2a79661bc",
+    "desktop/build.py": "0e818a638daf6836bf00b6f154839ba9b17a42e6f59a4721551148ef8463b1e5",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "fb4cfa1caa0cebf53a3a475b8caf62ce590b20c89751a63703ea2d044d40ad52",
+    "desktop/molsyssketcher_desktop/_window.py": "d6f4baccf084acb044d7fece754be725cbdf747621ddbc75ed09b875b1e8dbf2",
+    "devguide/evidence/workspace_visual_review_guided_20261201.zip": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "devtools/check_workspace_cycle.py": "e7c2764dcfbda1d39d11689867b95506b1a194fb10a1a466767770881e9f6048",
+    "devtools/receive-desktop-draft.mjs": "65fb3e95ff307e09544b7bba35a595c49d07341b57065cef9b997fc3f3e97721",
+    "devtools/receive-workspace-cycle.mjs": "2ed870b1a236b32bc0c30c16f741331c830dc5e0d6ee60b89095258c5f1134db",
+    "devtools/receive-workspace-history.mjs": "ac8f8fe5791d04e328152275f3779467289a044785d90a95f1d5c9284998676c",
+    "devtools/receive-workspace-navigation.mjs": "b6be6d7a003429ce8146d5bfc8e941419a841128d3b81658ae3bdb8de3c1219d",
+    "devtools/receive-workspace-providers.mjs": "f32f77181c543406555f3d4d28a3a2c8d03b934ab83518a1194c93c3a960b299",
+    "devtools/receive-workspace-start.mjs": "1876dbba0237d8bda4b6ae506f7dd1d952aa128c86a28cb4efec6bdb2706469e",
+    "devtools/receive-workspace.mjs": "8f8fa2b4838ee5e800495c8e8c08ecead32e217a79d6439c36fd3d935ce3d785",
+    "devtools/stage-workspace.mjs": "7ac33e44c4ab6b49f238e2bdc88d898ad706254c997ec6d0ab35f240e3b1b11e",
+    "devtools/workspace-journeys.mjs": "b3751e10f14324d3efda012eeb183badaff41e4ea3922cbfd3db0b117e76f70a",
+    "examples/workspace-draft.mjs": "9445e0a4093498888e8f375eace0a3888d6fafddc13f00d2088ff05996df6f03",
+    "examples/workspace.html": "8d10f85b088b029c9b648624058100300312c18a098976b60b6aacdbd28ea6cc",
+    "examples/workspace.mjs": "f10a14f86917fabae4a9a9b23637a18c6e2c9ee8f4829146434c8a9312f43f7d",
+    "src/index.ts": "4c531c97d7996d4af7bbe64f0016c726824074531acd32e313fd2844844c404b",
+    "src/interaction-view.ts": "bed53256b43aa77b67a9a1d8a5f55ce53fb5143ead6bb5a4b20251cad3f0be31",
+    "src/workspace-draft.ts": "ca265aa7b95ba55cd21d9b77127128f74aabede266e696788a5385376634260b",
+    "tests/browser/interactions.browser.mjs": "d60850250013ec66045e73dd93e617671e569e3fc33baad8d2225c5c43b3c1ba",
+    "tests/workspace-draft.test.mjs": "ea07b522945fd5a683eefe82487ab9d498c4b4405ece4060c733ae0068d70a50"
+  },
+  "environment": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "chromium": "158.0.8127.88 (headless)",
+    "qt": "PySide6 and Qt WebEngine 6.11.2 (offscreen)",
+    "sabueso": "2e95325ba33e129bf230c82bf7de63a000429c44",
+    "resources": "Sequential temporary copies. CPU quota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, swap 0, TasksMax 128. The comparison and browser cycle unit reached 128 tasks with zero cgroup task rejections and peaked at 824221696 bytes."
+  },
+  "reproduction": "devguide/reporting_protocol.md#executable-selectors. Verify the guided ZIP and its retained inputs, use npm ci --offline and npm run build, then stage with --snapshots. The inventory archives are unnecessary for these checks.",
+  "start": {
+    "profile": "--editor --participant-review CASES with the guided inputs, private installation outside the checkout for Qt. Each run starts from an empty page.",
+    "manifestSha256": "d1ce459e3f51ac1a8e6616987469fff423c9a6d3eb2e0e2012ab751da0ab389e",
+    "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "chromium": {
+      "passed": 19,
+      "receiptSha256": "61b479614e966be169d93aaa5446599ea1d399db26e488c27b85734ad511e26f",
+      "result": "Two native beforeunload prompts after user input. Cancel retained the edited graph. Save requested a download and a second prompt still appeared. Confirming a reload allowed recovery from the saved file. Clean recovery and explicit discard both reloaded without a prompt."
+    },
+    "standaloneQt": {
+      "passed": 29,
+      "receiptSha256": "0a2adb24df8d5790178ac18d18e0fc49253505d480063b36928ceed92328e9d9",
+      "privateWheelSha256": "11f9b50b1cc03089706d6beca943367c64839f2e57586bfa93d1442b1aa10f1f",
+      "result": "Canceled window close and reload retained the edit. A real write to an unavailable directory failed, and canceling close again preserved the draft. Retry succeeded. Clean reload and reopening preserved the two-atom graph. Explicit discard of a later edit closed the process normally."
+    },
+    "sharedControls": [
+      "Empty workspace without a drawn or exported placeholder, refused first SMILES and successful CCO import.",
+      "Single molecular JSON and SVG, retained source on malformed input and recovery of an edited molecular-view-draft without a diagram or a validation claim.",
+      "Single interaction JSON and SVG, refused schema with the same selected role and preserved live diagram when adding the saved molecule.",
+      "Reopened diagram and followed a prepared role to its exact atom in the first molecular drawing. Reopened the original guided two-view snapshot without changing it.",
+      "Canceled single molecule replacement retained the edit. Adding the matching ethanol-water analysis retained the draft and exposed its historical context."
+    ]
+  },
+  "strict": {
+    "profile": "--verify-quantities --participant-review CASES using PyUnitWizard through the loopback host. The standalone desktop profile performs schema validation.",
+    "result": "Both single diagrams and joint workspaces refuse a damaged seal, incompatible units and missing original text. Both selections and the verified page survive each refusal. Successful replacements acquire fresh verification.",
+    "manifestSha256": "7679ba82250872791e6a23768d9207cd4b51dc32ed549be54609e4a717dcd1f5",
+    "chromium": {
+      "passed": 11,
+      "receiptSha256": "531f0973291009b3303a93214d91b65ae0a84d12b55c27353af7b2f534fdd50c"
+    },
+    "sabuesoQt": {
+      "passed": 17,
+      "receiptSha256": "b686bae8ca75b4232a481c323a27481fed8f11d3880089ccffab53a14e80bc7e"
+    }
+  },
+  "regression": {
+    "browserDiagramTests": {
+      "passed": 3,
+      "selector": "canceling a single diagram|workspace cancellation|disposing a workspace",
+      "result": "A late verifier cannot publish a canceled single drawing. Recovery, pair cancellation and disposal passed."
+    },
+    "standaloneCycle": {
+      "privateWheelSha256": "097ae67d98c0f57f563fa67fcd96f268fb7737fb258aa8f6b8a5a7d19a6deea5",
+      "write": {
+        "passed": 30,
+        "receiptSha256": "769185ed44029c7d117d2c1f96b8ab48f0d9fc4fdf5e038859081c58994252f2"
+      },
+      "reopen": {
+        "passed": 7,
+        "receiptSha256": "dc53aefde4b7d8e330978b18be4e9e37e7074e4807029a4ca5a2d930d123ecab"
+      }
+    },
+    "chromiumCycle": {
+      "write": {
+        "passed": 30,
+        "receiptSha256": "8d6a9a74ded4f3c5895ae041632888f26d2d4a4e85d816e8854b45de1a2aa398"
+      },
+      "reopen": {
+        "passed": 5,
+        "receiptSha256": "9f0e10a3d7ddf5b20b87d3c9edfce4b234630158951d18adfbbc39c1ecdb2797"
+      }
+    },
+    "readback": "devtools.check_workspace_cycle passed independently for both two-process cycles. Source pairs, memberships, draft, verified pages and four SVGs matched.",
+    "nonEditor": {
+      "manifestSha256": "ca14b5837b50c688d323cd594072ebda012d8be079116e6b0dd7863699f1be11",
+      "chromiumParticipants": 53,
+      "sabuesoQtParticipants": 59,
+      "chromiumHistory": 4,
+      "chromiumNavigation": 20,
+      "chromiumNativeDownloads": 41,
+      "chromiumExplicitOpening": 2,
+      "pairSha256": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+      "result": "The two hosts saved the same comparison pair. Temporary visit files differed only in the host-measured pin position. The first-open selector now explicitly opens the interface example."
+    },
+    "package": {
+      "checks": "npm ci --offline, npm run check, npm run pack:check",
+      "testsPassed": 161,
+      "editorExperimentPassed": 14,
+      "skipped": 0,
+      "cleanConsumerFiles": 91,
+      "integrity": "sha512-tMLiP0nxdk5vad8p+UB+XDez95z9xIwZ/etQqXKmoCahPH5kTLuV0aHBApcaW3gDKM0Vr+aHtdQomjOQHnGjBQ==",
+      "note": "After the package checks the strict verifier receiver gained separate identity assertions for single and paired replacement. Its formatting and both host profiles were checked again."
+    }
+  },
+  "limits": [
+    "The browser controls whether a prompt appears and needs prior user interaction. A download request cannot confirm a completed write. Forced termination has no recovery guarantee.",
+    "Single views use existing prepared JSON. Direct client H5MSM input belongs to S08. A molecular-only draft has its own version 1 kind. Joint files retain the original schema.",
+    "No connected display, W14 review, hosted CI, distribution or tag. The private wheel and generated test files were disposable."
+  ]
+}

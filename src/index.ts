@@ -73,10 +73,12 @@ export {
 } from "./workspace.js";
 export {
   isDraftInteractionHistorical,
+  prepareMolecularViewDraftSnapshot,
   prepareSketcherWorkspaceDraftSnapshot,
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./workspace-draft.js";
 export type {
+  MolecularViewDraftSnapshot,
   SketcherWorkspaceDraftSnapshot,
   WorkspaceMolecularDraft,
 } from "./workspace-draft.js";

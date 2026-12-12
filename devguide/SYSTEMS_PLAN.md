@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 3 done, 0 partial, 0 active, 0 blocked and 13 todo**.
+**16 steps: 5 done, 0 partial, 0 active, 0 blocked and 11 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -24,8 +24,8 @@ its dependencies and controls pass. Keep this ledger and the
 | S01 | done | — | Recover both MolSysMT deliveries offline from shared storage. Check both archive hashes, all 14 member digests and the named analysis, atom and structure counts in all four H5MSM files. [Receipt](evidence/system_inventory_20261212.json) |
 | S02 | done | S01 | Use a local Python inventory to discover names and request structure windows from one analysis. Distinguish absent and empty layers. Check separate axes, pagination, changed bytes under the same name, invalid requests and missing provider. [Receipt](evidence/system_inventory_20261212.json) |
 | S03 | done | S02 | Compare the saved temporal report and original pages with MolSysMT's current presence query in two unit policies. Verify 1/2, 2/3, both parallel occurrences and the excluded unevaluated structure. [Receipt](evidence/system_inventory_20261212.json) |
-| S04 | todo | — | Protect a modified draft on normal close and reload. In Qt test cancel, failed write, retry and explicit discard. In Chromium exercise the native navigation prompt after user interaction, clean reload and recovery from a saved file. Record browser limits. |
-| S05 | todo | S04 | Start without an example. Open one molecule or one analysis before the other pane exists. Keep import, refusal and export usable for the populated view. A missing pane has no invented snapshot. Reopen older two-view files unchanged. |
+| S04 | done | — | Protect a modified draft on normal close and reload. In Qt test cancel, failed write, retry and explicit discard. In Chromium exercise the native navigation prompt after user interaction, clean reload and recovery from a saved file. Record [browser limits](EDITOR.md#protect-a-modified-draft). [Receipt](evidence/workspace_start_20261212.json) |
+| S05 | done | S04 | Start without an example. Open one molecule or one analysis before the other pane exists. Keep import, refusal and export usable for the populated view. A missing pane has no invented snapshot. Reopen older two-view files unchanged. [Single views](SYSTEMS_PROFILE.md#start-with-one-view) · [Receipt](evidence/workspace_start_20261212.json) |
 | S06 | todo | S02 | Resolve explicit layer associations, atom maps, structural frames and chemical states with MolSysMT. Refuse incompatible equal-sized axes, stale preparation and incomplete maps. Keep an unattached analysis inspectable with its own identity. |
 | S07 | todo | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. |
 | S08 | todo | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. |
@@ -40,11 +40,10 @@ its dependencies and controls pass. Keep this ledger and the
 
 ## Work order
 
-S04 and S06 can start independently on Ixtlilton. S04 protects work
-before adding the new entry points in S05. S06 determines which links
-the UI can safely offer. Keep the accepted W14 candidate reproducible
-while these changes proceed. The first integration joins the catalogue
-to the empty workspace in S08. The independent view, editor, file and
+S06 and S08 can now proceed independently on Ixtlilton. Start with
+S06 to determine which links the UI can safely offer. Keep the pending
+W14 candidate reproducible while these changes proceed. S08 connects
+the catalogue to the empty workspace. The independent view, editor, file and
 provider tests remain regression controls.
 
 Do not treat the synthetic three-structure case as a physical trajectory.

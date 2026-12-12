@@ -1,8 +1,16 @@
 import { SketcherError } from "./diagnostics.js";
-import { sameMolecularContext } from "./documents.js";
+import {
+  prepareMolecularViewSnapshot,
+  sameMolecularContext,
+} from "./documents.js";
 import type { InteractionPage } from "./interaction-page.js";
 import { snapshotJson } from "./json.js";
-import type { JsonValue, MolecularContext, PreparedMolecule } from "./types.js";
+import type {
+  JsonValue,
+  MolecularContext,
+  MolecularViewSnapshot,
+  PreparedMolecule,
+} from "./types.js";
 import {
   hasMolecularDraftSelection,
   MOLECULAR_DRAFT_PROFILE,
@@ -31,6 +39,13 @@ export interface SketcherWorkspaceDraftSnapshot {
   readonly schemaVersion: 1;
   readonly kind: "sketcher-workspace-draft";
   readonly workspace: SketcherWorkspaceSnapshot;
+  readonly draft: WorkspaceMolecularDraft;
+}
+
+export interface MolecularViewDraftSnapshot {
+  readonly schemaVersion: 1;
+  readonly kind: "molecular-view-draft";
+  readonly molecular: MolecularViewSnapshot;
   readonly draft: WorkspaceMolecularDraft;
 }
 
@@ -135,7 +150,43 @@ export function prepareSketcherWorkspaceDraftSnapshot(
       "The workspace draft file kind or version is unsupported.",
     );
   const workspace = prepareSketcherWorkspaceSnapshot(root.workspace);
-  const record = fields(root.draft, [
+  return Object.freeze({
+    schemaVersion: 1,
+    kind: "sketcher-workspace-draft",
+    workspace,
+    draft: prepareDraft(root.draft, workspace.molecular.document),
+  });
+}
+
+/** A draft made before any analysis was opened has just one source view. */
+export function prepareMolecularViewDraftSnapshot(
+  input: unknown,
+): MolecularViewDraftSnapshot {
+  const root = fields(snapshotJson(input), [
+    "schemaVersion",
+    "kind",
+    "molecular",
+    "draft",
+  ]);
+  if (root.schemaVersion !== 1 || root.kind !== "molecular-view-draft")
+    throw new SketcherError(
+      "unsupported-schema",
+      "The molecular draft file kind or version is unsupported.",
+    );
+  const molecular = prepareMolecularViewSnapshot(root.molecular);
+  return Object.freeze({
+    schemaVersion: 1,
+    kind: "molecular-view-draft",
+    molecular,
+    draft: prepareDraft(root.draft, molecular.document),
+  });
+}
+
+function prepareDraft(
+  value: JsonValue | undefined,
+  source: PreparedMolecule,
+): WorkspaceMolecularDraft {
+  const record = fields(value, [
     "graph",
     "selection",
     "sourceEdited",
@@ -146,7 +197,6 @@ export function prepareSketcherWorkspaceDraftSnapshot(
   const nextAtom = nextId(record.nextAtom);
   const nextBond = nextId(record.nextBond);
   const sourceEdited = record.sourceEdited;
-  const source = workspace.molecular.document;
   requireSourceLineage(graph, source, nextAtom, nextBond);
   if (
     typeof sourceEdited !== "boolean" ||
@@ -172,16 +222,11 @@ export function prepareSketcherWorkspaceDraftSnapshot(
       return invalid("The draft selection is unavailable.");
   }
   return Object.freeze({
-    schemaVersion: 1,
-    kind: "sketcher-workspace-draft",
-    workspace,
-    draft: Object.freeze({
-      graph,
-      selection,
-      sourceEdited,
-      nextAtom,
-      nextBond,
-    }),
+    graph,
+    selection,
+    sourceEdited,
+    nextAtom,
+    nextBond,
   });
 }
 

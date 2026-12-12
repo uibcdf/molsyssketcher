@@ -12,7 +12,10 @@ import {
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
-import { receiveWorkspaceLinks } from "./workspace-journeys.mjs";
+import {
+  openInterfaceExample,
+  receiveWorkspaceLinks,
+} from "./workspace-journeys.mjs";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -308,7 +311,7 @@ async function receiveInspectorLifecycle(page, check, receipt) {
 }
 
 async function receive({ page, check, output, receipt }, send) {
-  await page.waitForFunction(() => !!window.workspaceExample);
+  await openInterfaceExample(page);
   const status = (value) =>
     page.waitForFunction(
       (value) => document.querySelector("#status").textContent === value,
@@ -1194,6 +1197,7 @@ async function receive({ page, check, output, receipt }, send) {
       ];
       return {
         navigationToDocumentResponseEndMs: navigation.responseEnd,
+        entry: "explicit-interface-example",
         navigationToReadyMs: initialReadyAt,
         documentResponseEndToReadyMs: initialReadyAt - navigation.responseEnd,
         viewport: [innerWidth, innerHeight],

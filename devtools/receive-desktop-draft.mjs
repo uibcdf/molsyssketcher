@@ -1,18 +1,25 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  unlinkSync,
+} from "node:fs";
 import { createServer } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
 import { receiveCycle } from "./receive-workspace-cycle.mjs";
+import { receiveStart } from "./receive-workspace-start.mjs";
 
 const [installedArg, outputArg, sabuesoArg, cycle, previous] =
   process.argv.slice(2);
-if (cycle && !["write", "reopen"].includes(cycle))
-  throw Error("Use write or reopen.");
+if (cycle && !["write", "reopen", "start"].includes(cycle))
+  throw Error("Use write, reopen or start.");
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
     "Supply the private desktop installation, evidence path and Sabueso test driver checkout.",
@@ -49,15 +56,56 @@ import runpy
 import sys
 from pathlib import Path
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMainWindow
+from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMainWindow, QMessageBox
+from PySide6.QtWebEngineCore import QWebEngineDownloadRequest
 
 launcher, destination = sys.argv[1:]
 root = Path(destination)
 command = root / "choose.txt"
 run = QApplication.exec
+request = root / "departure.txt"
+reply = root / "response.txt"
+set_directory = QWebEngineDownloadRequest.setDownloadDirectory
+
+def select_directory(download, directory):
+    if (root / "fail-write").exists():
+        (root / "fail-write").unlink()
+        directory = str(root / "molecular.json" / "unavailable")
+    set_directory(download, directory)
+
+QWebEngineDownloadRequest.setDownloadDirectory = select_directory
+
+def depart(window):
+    action, choice = request.read_text().split()
+    request.unlink()
+    view = window.centralWidget()
+    def loaded(ok):
+        view.loadFinished.disconnect(loaded)
+        if not reply.exists():
+            reply.write_text("clean" if ok else "failed")
+    if choice == "clean":
+        view.loadFinished.connect(loaded)
+    else:
+        def answer():
+            for widget in QApplication.topLevelWidgets():
+                if isinstance(widget, QMessageBox) and widget.isVisible():
+                    assert widget.windowTitle() == "Unsaved draft"
+                    assert widget.defaultButton() == widget.button(QMessageBox.StandardButton.Cancel)
+                    reply.write_text(choice)
+                    widget.button(getattr(QMessageBox.StandardButton, choice)).click()
+                    return
+            QTimer.singleShot(30, answer)
+        QTimer.singleShot(30, answer)
+    if action == "close":
+        window.close()
+    else:
+        view.reload()
 
 def receive():
     windows = QApplication.topLevelWidgets()
+    if request.exists():
+        depart(next(w for w in windows if isinstance(w, QMainWindow)))
+        return
     if (root / "close").exists():
         for window in windows:
             if isinstance(window, QMainWindow):
@@ -70,6 +118,8 @@ def receive():
             continue
         path = Path(command.read_text())
         command.unlink()
+        if path.name == "failure.json":
+            (root / "fail-write").touch()
         dialog.setDirectory(str(path.parent))
         dialog.selectFile(path.name)
         # The visible save dialog already has a focused suggested name.
@@ -227,13 +277,33 @@ try {
         "Qt did not open the file dialog for " + selector,
       );
     };
-    await receiveCycle({
+    const desktop = async (action, choice) => {
+      const reply = join(output, "response.txt");
+      writeFileSync(join(output, "departure.txt"), action + " " + choice, {
+        flag: "wx",
+      });
+      const deadline = Date.now() + 8000;
+      while (!existsSync(reply) && Date.now() < deadline) await delay(50);
+      check(
+        "qt_" +
+          action +
+          "_" +
+          choice +
+          "_" +
+          Object.keys(receipt.checks).length,
+        existsSync(reply) && readFileSync(reply, "utf8") === choice,
+      );
+      unlinkSync(reply);
+    };
+    const journey = cycle === "start" ? receiveStart : receiveCycle;
+    await journey({
       page,
       check,
       output,
       click,
       load: choose,
       previous,
+      desktop,
       save: async (selector, name) => {
         const path = join(output, name);
         await receiveDownload(() => choose(selector, path), path);
@@ -249,7 +319,7 @@ try {
     );
     await browser.close();
     browser = null;
-    writeFileSync(join(output, "close"), "");
+    if (cycle !== "start") writeFileSync(join(output, "close"), "");
     const [rc] = await Promise.race([exited, delay(8000).then(() => [-1])]);
     check("normal_window_close", rc === 0);
   } else {
@@ -270,7 +340,7 @@ try {
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";
 } catch (error) {
-  receipt.errors.push(String(error));
+  receipt.errors.push(String(error.stack ?? error));
 } finally {
   try {
     await browser?.close();

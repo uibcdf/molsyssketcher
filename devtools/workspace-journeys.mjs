@@ -1,4 +1,15 @@
 // Shared Chromium and Qt checks for the scientific workspace.
+export async function openInterfaceExample(page) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  await page.evaluate(() => {
+    document.querySelector("#sample").value = "interface";
+    document.querySelector("#open-example").click();
+  });
+  await page.waitForFunction(
+    () => document.querySelector("#status").textContent === "Workspace opened.",
+  );
+}
+
 export async function receiveWorkspaceLinks({ page, check, click }) {
   const pickRole = (role) =>
     page.evaluate((role) => {

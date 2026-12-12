@@ -243,7 +243,8 @@ file inside the review session and stop the server when the session ends.
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#prepared-systems--2026-12-12).
 For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally)
-and continue with S04 or S06. For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
+and continue with S06 or S08. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
 and the `--editor --participant-review` stage from `d1075f9`. The
 [workspace ledger](WORKSPACE_PLAN.md) and [focused receiving selectors](reporting_protocol.md#executable-selectors)
 record the preceding automated controls.

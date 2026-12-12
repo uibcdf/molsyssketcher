@@ -1,0 +1,360 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
+
+export async function receiveStart({
+  page,
+  check,
+  output,
+  click,
+  load,
+  save,
+  desktop,
+}) {
+  const ready = () => page.waitForFunction(() => !!window.workspaceExample);
+  const status = (value) =>
+    page.waitForFunction(
+      (value) => document.querySelector("#status").textContent === value,
+      value,
+    );
+  const json = (name) => JSON.parse(readFileSync(join(output, name)));
+  const file = (name, data) => {
+    const path = join(output, name);
+    writeFileSync(path, JSON.stringify(data) + "\n");
+    return path;
+  };
+  const open = async (name, expected, selector = "#open-file") => {
+    await page.evaluate(
+      () => (document.querySelector("#status").textContent = ""),
+    );
+    await load(selector, join(output, name));
+    await status(expected);
+  };
+  const visible = (pane) =>
+    page.evaluate((pane) => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      const enabled = (id) => !document.getElementById(id).disabled;
+      const populated = (key) => pane === key || pane === "both";
+      return (
+        [molecular, interaction].every((view, i) => {
+          const key = i === 0 ? "molecular" : "interaction";
+          const root = document.querySelector(
+            "[data-workspace-panel=" + key + "]",
+          );
+          return (
+            !!view.state.accepted === populated(key) &&
+            !!root.querySelector(":scope > svg")?.getClientRects().length ===
+              populated(key) &&
+            !!root.querySelector(":scope > fieldset") === populated(key) &&
+            enabled(key + "-svg") === populated(key)
+          );
+        }) && enabled("save") === !!pane
+      );
+    }, pane);
+  const prepare = async (data) => {
+    await page.evaluate((data) => {
+      document.querySelector("#import-tools").open = true;
+      document.querySelector("#source-text").value = data;
+    }, data);
+    await click("#import-submit");
+    await page.waitForFunction(
+      () => !document.querySelector("#import-submit").disabled,
+    );
+  };
+  const edit = async () => {
+    await click("#draft-start");
+    await page.waitForFunction(
+      () => !!document.querySelector('#draft-atom option[value="atom:0"]'),
+    );
+    await page.evaluate(() => {
+      const atom = document.querySelector("#draft-atom");
+      atom.value = "atom:0";
+      atom.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click("#draft-remove-atom");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-undo").disabled,
+    );
+  };
+  const dirty = () =>
+    page.evaluate(
+      () =>
+        !document.querySelector("#draft-undo").disabled &&
+        !document.querySelector('#draft-atom option[value="atom:0"]'),
+    );
+  await ready();
+  check(
+    "empty_has_no_accepted_source_drawing_inspector_or_export",
+    await visible(null),
+  );
+  await prepare("C(");
+  check("refused_first_import_stays_empty", await visible(null));
+  await prepare("CCO");
+  await status("Molecule prepared.");
+  check("direct_import_fills_only_molecule", await visible("molecular"));
+  await save("#save", "molecular.json");
+  await save("#molecular-svg", "molecular.svg");
+  const molecule = json("molecular.json");
+  check(
+    "single_molecule_files",
+    molecule.kind === "molecular-view-snapshot" &&
+      !("interaction" in molecule) &&
+      molecule.document.original.data === "CCO" &&
+      readFileSync(join(output, "molecular.svg"), "utf8").includes("<svg"),
+  );
+  await prepare("C(");
+  check(
+    "invalid_import_keeps_single_molecule",
+    isDeepStrictEqual(
+      molecule,
+      await page.evaluate(() =>
+        workspaceExample.workspace.views.molecular.exportSnapshot(),
+      ),
+    ),
+  );
+  await edit();
+  let prompts = 0;
+  if (desktop) {
+    await desktop("close", "Cancel");
+    check("close_cancel_keeps_edits", await dirty());
+    await desktop("reload", "Cancel");
+    check("reload_cancel_keeps_edits", await dirty());
+    await load("#save-active-draft", join(output, "failure.json"));
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#draft-save-state")
+        .textContent.includes("could not be saved"),
+    );
+    await desktop("close", "Cancel");
+    check("failed_write_still_protected", await dirty());
+  } else {
+    const attempt = async (accept) => {
+      const dialog = page.waitForEvent("dialog");
+      await page.evaluate(() => {
+        setTimeout(() => location.reload(), 0);
+      });
+      const prompt = await dialog;
+      if (prompt.type() !== "beforeunload")
+        throw Error("Expected a navigation prompt.");
+      ++prompts;
+      if (accept) await prompt.accept();
+      else await prompt.dismiss();
+    };
+    await attempt(false);
+    check("native_prompt_cancel_keeps_edits", await dirty());
+    await save("#save-active-draft", "molecular-draft.json");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#draft-save-state")
+        .textContent.includes("Download requested"),
+    );
+    const loaded = page.waitForEvent("load");
+    await attempt(true);
+    await loaded;
+    check("requested_download_still_protected", prompts === 2);
+    page.on("dialog", async (dialog) => {
+      ++prompts;
+      await dialog.dismiss();
+    });
+  }
+  const cleanReload = async () => {
+    if (desktop) await desktop("reload", "clean");
+    else await page.reload();
+    await ready();
+  };
+  if (desktop) {
+    await save("#save-active-draft", "molecular-draft.json");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#draft-save-state")
+        .textContent.startsWith("Draft saved."),
+    );
+    await cleanReload();
+  }
+  await ready();
+  const draft = json("molecular-draft.json");
+  check(
+    "reload_clears_session_saved_draft_contains_only_exact_source",
+    (await visible(null)) &&
+      draft.kind === "molecular-view-draft" &&
+      isDeepStrictEqual(draft.molecular, molecule) &&
+      draft.draft.graph.atoms.length === 2,
+  );
+  await open("molecular-draft.json", "Draft opened.", "#open-draft-file");
+  check(
+    "recover_single_draft_without_revalidating",
+    (await visible("molecular")) &&
+      (await page.evaluate(
+        () =>
+          !document.querySelector("#draft-tools").hidden &&
+          !document.querySelector('#draft-atom option[value="atom:0"]') &&
+          document.querySelector("#draft-export-owner").disabled &&
+          document
+            .querySelector("#draft-save-state")
+            .textContent.startsWith("No unsaved changes."),
+      )),
+  );
+  await cleanReload();
+  check(
+    "clean_recovered_draft_reloads_without_prompt",
+    (await visible(null)) && (desktop ? true : prompts === 2),
+  );
+  const pair = await page.evaluate(() => workspaceExample.samples.interface);
+  file("previous.json", pair);
+  file("page.json", pair.interaction);
+  file("bad.json", { ...pair.interaction, schemaVersion: 99 });
+  await open("page.json", "Diagram opened.");
+  check("diagram_first", await visible("interaction"));
+  await save("#save", "interaction.json");
+  await save("#interaction-svg", "interaction.svg");
+  check(
+    "single_diagram_files",
+    isDeepStrictEqual(json("interaction.json"), pair.interaction) &&
+      readFileSync(join(output, "interaction.svg"), "utf8").includes("<svg"),
+  );
+  await page.evaluate(() => {
+    const view = workspaceExample.workspace.views.interaction;
+    const { scene } = view.state.accepted;
+    view.setSelection(scene.incidences[0].id, scene.generation);
+    const { selection, accepted } = view.state;
+    window.sameDrawing = () =>
+      view === workspaceExample.workspace.views.interaction &&
+      view.state.selection === selection &&
+      view.state.accepted === accepted;
+  });
+  await open("bad.json", "The workspace could not be opened.");
+  check(
+    "refused_diagram_keeps_selection",
+    (await visible("interaction")) &&
+      (await page.evaluate(() => sameDrawing())),
+  );
+  await open("molecular.json", "Molecule opened.");
+  check(
+    "add_saved_molecule_retains_live_diagram",
+    (await visible("both")) &&
+      (await page.evaluate(() => sameDrawing())) &&
+      isDeepStrictEqual(
+        molecule,
+        await page.evaluate(() =>
+          workspaceExample.workspace.views.molecular.exportSnapshot(),
+        ),
+      ),
+  );
+  await cleanReload();
+  await open("interaction.json", "Diagram opened.");
+  const target = await page.evaluate(() => {
+    const { workspace } = workspaceExample;
+    const view = workspace.views.interaction;
+    const { scene } = view.state.accepted;
+    for (const { id } of scene.incidences) {
+      view.setSelection(id, scene.generation);
+      const role = workspace.selectedRole;
+      if (role?.kind !== "prepared") continue;
+      const { selection } = view.state;
+      window.sameRole = () => view.state.selection === selection;
+      return { document: role.parent.molecule, atom: role.atoms[0].id };
+    }
+    throw Error("The prepared role control is missing.");
+  });
+  await click("[data-follow-role]");
+  await page.waitForFunction(
+    (atom) =>
+      workspaceExample.workspace.views.molecular.state.selection?.semanticId ===
+      atom,
+    target.atom,
+  );
+  check(
+    "follow_prepared_role_opens_first_molecular_view",
+    (await visible("both")) &&
+      (await page.evaluate(() => sameRole())) &&
+      isDeepStrictEqual(
+        target.document,
+        await page.evaluate(
+          () =>
+            workspaceExample.workspace.views.molecular.state.accepted.document,
+        ),
+      ),
+  );
+  await open("previous.json", "Workspace opened.");
+  check(
+    "original_two_view_snapshot_exact",
+    isDeepStrictEqual(
+      pair,
+      await page.evaluate(() => workspaceExample.workspace.exportSnapshot()),
+    ),
+  );
+  await cleanReload();
+  await page.evaluate(() => {
+    document.querySelector("#sample").value = "ethanol-water";
+    document.querySelector("#example-scope").value = "molecular";
+  });
+  await click("#open-example");
+  await status("Molecule opened.");
+  await edit();
+  await load("#open-file", join(output, "molecular.json"));
+  await page.waitForFunction(() => document.querySelector("#draft-guard").open);
+  await click("#draft-guard-cancel");
+  await status("Opening canceled.");
+  check(
+    "cancel_single_source_replacement_keeps_draft",
+    (await visible("molecular")) && (await dirty()),
+  );
+  await page.evaluate(
+    () => (document.querySelector("#example-scope").value = "interaction"),
+  );
+  await click("#open-example");
+  await status("Diagram opened.");
+  check(
+    "attach_matching_diagram_preserves_modified_draft_and_marks_historical",
+    (await visible("both")) &&
+      (await dirty()) &&
+      (await page.evaluate(
+        () => !!document.querySelector('[data-draft-context="historical"]'),
+      )),
+  );
+  if (desktop) await desktop("close", "Discard");
+  else {
+    await click("#draft-discard");
+    await cleanReload();
+    check(
+      "explicit_discard_disarms_prompt",
+      prompts === 2 && (await visible(null)),
+    );
+  }
+}
+
+if (import.meta.main) {
+  const [site, output] = process.argv.slice(2).map((s) => resolve(s));
+  await withLoopbackExample(site, (loopbackUrl) =>
+    receiveBrowserExample({
+      site,
+      output,
+      kind: "workspace-example",
+      loopbackUrl,
+      async receive(ctx) {
+        const { page } = ctx;
+        const click = (s) => page.locator(s).click();
+        await receiveStart({
+          ...ctx,
+          click,
+          load: (s, path) => page.locator(s).setInputFiles(path),
+          save: async (s, name) => {
+            const [download] = await Promise.all([
+              page.waitForEvent("download"),
+              click(s),
+            ]);
+            if (download.suggestedFilename() !== name)
+              throw Error(
+                "Unexpected suggested name: " + download.suggestedFilename(),
+              );
+            await download.saveAs(join(output, name));
+          },
+        });
+      },
+    }),
+  );
+}

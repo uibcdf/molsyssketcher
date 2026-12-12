@@ -2,6 +2,42 @@
 
 [0.4.0 plan](SYSTEMS_PLAN.md) · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Executed receipt](evidence/system_inventory_20261212.json)
 
+## Start with one view
+
+The browser workspace and local Qt app open empty. Use **Open workspace
+or view** with a saved JSON file. To explore a prepared case, choose
+**Molecular View**, **Interaction View** or **Both views** under **Example
+views**, then press **Open example**. With RDKit enabled, you can also
+start by importing a SMILES, MOL or single-record SDF.
+
+| Open views | Save action | JSON kind |
+| --- | --- | --- |
+| Molecule | Save molecule | `molecular-view-snapshot` |
+| Interaction diagram | Save diagram | `interaction-diagram-snapshot` |
+| Both | Save workspace | `sketcher-workspace-snapshot` |
+
+Each active view has its own inspector and SVG export. Opening one
+snapshot keeps the other view and its current selection. A refused
+replacement preserves the prior drawing. A diagram can be inspected
+independently. For a role with a prepared parent, **Show in Molecular
+View** can open that molecule. An independent reference can also be
+loaded alongside the diagram. Only the [source comparison](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
+can establish a match. **Undo opening** applies to joint replacements.
+
+With the editor enabled, **Save draft** writes `molecular-draft.json`.
+If only the molecule is present, its kind is `molecular-view-draft`,
+schema version 1, with fields `molecular` and `draft`.
+`prepareMolecularViewDraftSnapshot` checks the source, graph, semantic
+IDs, selection, counters and chemical context. **Open draft** restores
+that molecular view, keeping any already open analysis. With both views
+present the existing `sketcher-workspace-draft` format still applies.
+Use **Validate with RDKit** again after reopening. A diagram opened
+alongside an edited source is marked historical when their original
+chemical contexts match. [Protect a modified draft](EDITOR.md#protect-a-modified-draft)
+
+These entry points accept prepared view data. A raw H5MSM file still
+requires the Python reader below. [Chromium and Qt checks](evidence/workspace_start_20261212.json)
+
 ## Inspect the saved analyses locally
 
 Run the development helper in the Linux Python environment. It reads a

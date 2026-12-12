@@ -4,6 +4,7 @@ import {
   applyMolecularDraftEdit,
   isDraftInteractionHistorical,
   MolecularDraftHistory,
+  prepareMolecularViewDraftSnapshot,
   prepareSketcherWorkspaceDraftSnapshot,
 } from "../dist/index.js";
 import ethanol from "./data/editor-experiment.json" with { type: "json" };
@@ -39,6 +40,32 @@ function snapshot(graph = ethanol.initialGraph, sourceEdited = false) {
     draft: { graph, sourceEdited, nextAtom: 1, nextBond: 1, selection: null },
   };
 }
+
+test("a single molecule draft keeps exact lineage without an interaction snapshot", () => {
+  const { workspace, draft } = snapshot();
+  const file = {
+    schemaVersion: 1,
+    kind: "molecular-view-draft",
+    molecular: workspace.molecular,
+    draft,
+  };
+  assert.deepEqual(prepareMolecularViewDraftSnapshot(file), file);
+  assert.throws(() => prepareSketcherWorkspaceDraftSnapshot(file));
+  assert.throws(() => prepareMolecularViewDraftSnapshot(snapshot()));
+  assert.throws(() =>
+    prepareMolecularViewDraftSnapshot({ ...file, interaction: null }),
+  );
+  assert.throws(
+    () => prepareMolecularViewDraftSnapshot({ ...file, schemaVersion: 2 }),
+    /unsupported/u,
+  );
+  const changed = structuredClone(file);
+  changed.draft.graph.atoms[0].element = "N";
+  assert.throws(
+    () => prepareMolecularViewDraftSnapshot(changed),
+    /identity scope/u,
+  );
+});
 
 test("a saved unvalidated graph owns its source, selection and retired identities", () => {
   const graph = applyMolecularDraftEdit(ethanol.initialGraph, {

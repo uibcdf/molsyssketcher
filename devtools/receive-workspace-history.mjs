@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { openInterfaceExample } from "./workspace-journeys.mjs";
 import { receiveBrowserExample } from "./browser-example.mjs";
 
 const [site, output] = process.argv.slice(2);
@@ -18,7 +19,7 @@ await receiveBrowserExample({
         body: "<!doctype html><title>History control</title><p>History control</p>",
       }),
     );
-    await page.waitForFunction(() => !!window.workspaceExample);
+    await openInterfaceExample(page);
     const initial = await page.evaluate(() =>
       JSON.stringify(workspaceExample.workspace.exportSnapshot()),
     );
@@ -135,7 +136,9 @@ await receiveBrowserExample({
           previous.persisted === false &&
           previous.lifecycle.join() === "disposed,disposed" &&
           previous.mounts === 0 &&
-          document.querySelectorAll("[data-workspace-panel] > svg").length === 2
+          document.querySelectorAll("[data-workspace-panel] > svg").length ===
+            0 &&
+          document.querySelector("#save").disabled
         );
       }),
     );

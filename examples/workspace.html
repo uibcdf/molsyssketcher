@@ -27,6 +27,19 @@
     #import-tools {
       margin-block: 0.6em;
     }
+    #start-hint {
+      padding: 1rem 1.25rem;
+      background: white;
+      border-left: 4px solid #185744;
+      line-height: 1.6;
+    }
+    #start-hint h2 {
+      font-size: 1.12rem;
+      margin: 0;
+    }
+    #start-hint p {
+      margin: 0.35rem 0 0;
+    }
     #import-tools summary {
       cursor: pointer;
       font-weight: 600;
@@ -331,9 +344,17 @@
         <option value="historical">1BRS · source summaries</option>
       </select>
     </label>
+    <label
+      >Example views
+      <select id="example-scope">
+        <option value="workspace">Both views</option>
+        <option value="molecular">Molecular View</option>
+        <option value="interaction">Interaction View</option>
+      </select>
+    </label>
     <button id="open-example">Open example</button>
     <label
-      >Open workspace
+      >Open workspace or view
       <input id="open-file" type="file" accept=".json,application/json" />
     </label>
     <label id="open-draft-label" hidden
@@ -398,6 +419,17 @@
     <span id="verification"></span>
   </div>
   <p id="status" role="status" aria-atomic="true"></p>
+  <section id="start-hint">
+    <h2>Start with a molecule or an interaction diagram</h2>
+    <p>
+      Open a JSON file to restore a workspace or a single view. A single view
+      leaves the other drawing in place.
+    </p>
+    <p>
+      To try a prepared case, choose the example and the views you want, then
+      select <strong>Open example</strong>.
+    </p>
+  </section>
   <template id="reference-navigation">
     <div class="reference-tools" hidden>
       <button type="button" data-pin aria-pressed="false">Pin reference</button>
@@ -418,7 +450,7 @@
     <h2 id="draft-guard-title">Keep your draft changes?</h2>
     <p id="draft-guard-description">
       Opening another document will replace this draft. Save draft includes your
-      edits and selection. Save workspace keeps only the original views.
+      edits and selection. Saving the source views alone leaves out your edits.
     </p>
     <p id="draft-guard-status" role="status"></p>
     <button type="button" id="draft-guard-save">Save draft</button>

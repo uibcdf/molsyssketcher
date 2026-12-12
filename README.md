@@ -54,7 +54,10 @@ Start with the [developer guide](devguide/README.md), the
 
 The [Linux desktop development app](desktop/README.md) opens the same two-view
 workspace in its own Qt window. Use `molsyssketcher` after installing the
-local development wheel to open or save workspace files and export both figures.
+local development wheel. Start with an empty workspace, then open a molecule,
+an interaction diagram or both. **Open workspace or view** accepts saved
+JSON files. **Example views** lets you load just one view of a prepared
+case. [Single views and draft recovery](devguide/SYSTEMS_PROFILE.md#start-with-one-view)
 Use the [browser workspace](devguide/RESUMING.md#browser-workspace-for-remote-review)
 for interactive remote reviews.
 
@@ -132,9 +135,10 @@ source identities. The workspace example enables search in both panels.
 Call the inspector's `dispose()` when removing its host controls.
 [Keyboard and accessibility receiving](devguide/TESTS_AND_VALIDATION.md#html-view-inspectors)
 
-Use `createSketcherWorkspace(container, options)` to open a Molecular View and
-an Interaction View together from a saved JSON file. Each pane remains
-independently operable. A joint replacement publishes after both drawings
+Use `createSketcherWorkspace(container, options)` to host both views.
+Use `workspace.views.molecular.replace(snapshot)` or
+`workspace.views.interaction.replace(snapshot)` for a single saved view.
+Use `workspace.replace(pair)` for a two-view file. A joint replacement publishes after both drawings
 prepare successfully. The workspace can save both scientific inputs and capture
 their complete figures together. Enable `rememberPrevious` to undo one
 successful opening and restore the previous scientific inputs and presentation.
