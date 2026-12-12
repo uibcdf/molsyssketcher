@@ -65,13 +65,19 @@ for (const entry of manifest.files) {
 let preparation;
 let verification;
 let draftPreparation;
-if (manifest.kind === "molecular-import-example") {
+const workspace = manifest.kind === "workspace-example";
+if (
+  manifest.kind === "molecular-import-example" ||
+  (workspace && files.has("draft-editor.mjs"))
+) {
   if (!files.has("provider-route.mjs")) throw Error("Missing local provider.");
   const { createPreparationEndpoint } = await import("./provider-route.mjs");
   preparation = createPreparationEndpoint();
 }
 if (
-  manifest.kind === "interaction-investigation-example" &&
+  (manifest.kind === "interaction-investigation-example" ||
+    (workspace &&
+      files.get("index.html").includes('name="verify-quantities"'))) &&
   files.has("provider-route.mjs")
 ) {
   const { createQuantityVerificationEndpoint } = await import(
@@ -166,10 +172,12 @@ let stopping = false;
 const stop = () => {
   if (stopping) return;
   stopping = true;
-  const native = (preparation ?? verification ?? draftPreparation)?.stop();
+  const native = [preparation, verification, draftPreparation].map((endpoint) =>
+    endpoint?.stop(),
+  );
   const listener = new Promise((done) => server.close(done));
   server.closeAllConnections();
-  void Promise.all([listener, native]).then(() => {
+  void Promise.all([listener, ...native]).then(() => {
     rmSync(runtime, { recursive: true, force: true });
     process.exit(0);
   });

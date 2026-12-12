@@ -12,6 +12,7 @@ import {
   measureRendererLifetime,
 } from "./frame-latency/lifecycle.mjs";
 import { receiveQtExample } from "./qt-example.mjs";
+import { receiveWorkspaceLinks } from "./workspace-journeys.mjs";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -1087,6 +1088,7 @@ async function receive({ page, check, output, receipt }, send) {
         );
       }),
     );
+    await receiveWorkspaceLinks({ page, check, click });
     return;
   }
   if (ionicReview) {

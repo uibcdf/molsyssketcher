@@ -24,7 +24,11 @@ import type {
 import { sameJson, snapshotJson } from "./json.js";
 import type { MolecularViewSnapshot, SemanticAtom } from "./types.js";
 import { createMolecularSvgView } from "./view.js";
-import type { MolecularSvgView, MolecularSvgViewOptions } from "./view.js";
+import type {
+  MolecularSvgView,
+  MolecularSvgViewOptions,
+  MolecularSourcePreparer,
+} from "./view.js";
 
 /** Two supplied snapshots. Their source identities remain independent. */
 export interface SketcherWorkspaceSnapshot {
@@ -70,6 +74,12 @@ export type WorkspaceRole =
       readonly parent: ChemicalDiagramParent;
       readonly atoms: readonly SemanticAtom[];
     };
+
+/** A molecular atom may have multiple roles, including hidden occurrences. */
+export interface WorkspaceRoleMatch {
+  readonly member: InteractionMembership;
+  readonly visualId: string | null;
+}
 
 function singleParentIndex({ atoms }: InteractionMembership) {
   const index = atoms[0]?.parentIndex;
@@ -178,6 +188,7 @@ export class SketcherWorkspace {
   readonly #container: HTMLElement;
   readonly #options: SketcherWorkspaceOptions;
   readonly #verifyPage: InteractionPageVerifier | undefined;
+  readonly #prepareSource: MolecularSourcePreparer | undefined;
   readonly #controller: DocumentController<SketcherWorkspaceSnapshot>;
   #current: MountedViews;
   #candidate: MountedViews | null = null;
@@ -190,6 +201,7 @@ export class SketcherWorkspace {
     container: HTMLElement,
     options: SketcherWorkspaceOptions,
     verifyPage?: InteractionPageVerifier,
+    prepareSource?: MolecularSourcePreparer,
   ) {
     if (
       !container?.isConnected ||
@@ -207,6 +219,7 @@ export class SketcherWorkspace {
       options,
     ) as unknown as SketcherWorkspaceOptions;
     this.#verifyPage = verifyPage;
+    this.#prepareSource = prepareSource;
     this.#current = this.#mount(0, false);
     this.#controller = new DocumentController(
       {
@@ -281,6 +294,58 @@ export class SketcherWorkspace {
       parent,
       atoms: Object.freeze(member.atoms.map(({ atomId }) => byId.get(atomId)!)),
     });
+  }
+
+  /** Retain native order and multiplicity. A filtered role has no live target. */
+  get matchingRoles(): readonly WorkspaceRoleMatch[] {
+    this.#requireLive();
+    const { accepted, selection } = this.views.molecular.state;
+    const diagram = this.views.interaction.state.accepted;
+    if (
+      !accepted ||
+      !diagram ||
+      selection?.kind !== "atom" ||
+      selection.sceneGeneration !== accepted.scene.generation
+    )
+      return Object.freeze([]);
+    const parent = diagram.document.parents.find(
+      (entry) =>
+        "molecule" in entry &&
+        sameMolecularContext(
+          accepted.document.context,
+          entry.molecule.context,
+        ) &&
+        sameJson(accepted.document, entry.molecule),
+    );
+    if (!parent) return Object.freeze([]);
+    const { topology, incidences } = diagram.scene;
+    const visible = new Map(
+      incidences.map(({ member, id }) => [
+        `${member.occurrenceIndex}/${member.participantIndex}`,
+        id,
+      ]),
+    );
+    return Object.freeze(
+      topology.observations.flatMap(({ participants }) =>
+        participants
+          .filter(({ atoms }) =>
+            atoms.some(
+              (atom) =>
+                atom.parentIndex === parent.parentIndex &&
+                atom.atomId === selection.semanticId,
+            ),
+          )
+          .map((member) =>
+            Object.freeze({
+              member,
+              visualId:
+                visible.get(
+                  `${member.occurrenceIndex}/${member.participantIndex}`,
+                ) ?? null,
+            }),
+          ),
+      ),
+    );
   }
 
   replace(
@@ -440,10 +505,14 @@ export class SketcherWorkspace {
     const id = `${this.#options.instanceId}/${requestId}`;
     let molecular: MolecularSvgView | undefined;
     try {
-      molecular = createMolecularSvgView(molecularRoot, {
-        ...this.#options.molecular,
-        instanceId: `${id}/molecular`,
-      });
+      molecular = createMolecularSvgView(
+        molecularRoot,
+        {
+          ...this.#options.molecular,
+          instanceId: `${id}/molecular`,
+        },
+        this.#prepareSource,
+      );
       const interaction = createInteractionSvgView(
         interactionRoot,
         { ...this.#options.interaction, instanceId: `${id}/interaction` },
@@ -538,6 +607,7 @@ export function createSketcherWorkspace(
   container: HTMLElement,
   options: SketcherWorkspaceOptions,
   verifyPage?: InteractionPageVerifier,
+  prepareSource?: MolecularSourcePreparer,
 ): SketcherWorkspace {
-  return new SketcherWorkspace(container, options, verifyPage);
+  return new SketcherWorkspace(container, options, verifyPage, prepareSource);
 }

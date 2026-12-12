@@ -7,8 +7,12 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
+import { receiveCycle } from "./receive-workspace-cycle.mjs";
 
-const [installedArg, outputArg, sabuesoArg] = process.argv.slice(2);
+const [installedArg, outputArg, sabuesoArg, cycle, previous] =
+  process.argv.slice(2);
+if (cycle && !["write", "reopen"].includes(cycle))
+  throw Error("Use write or reopen.");
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
     "Supply the private desktop installation, evidence path and Sabueso test driver checkout.",
@@ -39,7 +43,53 @@ const check = (name, value) => {
   receipt.checks[name] = value === true;
   assert.equal(value, true, name);
 };
-const chooseSaveTarget = `
+const chooseSaveTarget = cycle
+  ? `
+import runpy
+import sys
+from pathlib import Path
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMainWindow
+
+launcher, destination = sys.argv[1:]
+root = Path(destination)
+command = root / "choose.txt"
+run = QApplication.exec
+
+def receive():
+    windows = QApplication.topLevelWidgets()
+    if (root / "close").exists():
+        for window in windows:
+            if isinstance(window, QMainWindow):
+                window.close()
+        return
+    if not command.is_file():
+        return
+    for dialog in windows:
+        if not isinstance(dialog, QFileDialog) or not dialog.isVisible():
+            continue
+        path = Path(command.read_text())
+        command.unlink()
+        dialog.setDirectory(str(path.parent))
+        dialog.selectFile(path.name)
+        # The visible save dialog already has a focused suggested name.
+        dialog.findChild(QLineEdit, "fileNameEdit").setText(path.name)
+        with (root / "dialogs.txt").open("a") as log:
+            print(dialog.acceptMode().name, path.name, file=log)
+        QTimer.singleShot(100, dialog.accept)
+        return
+
+def automate(self):
+    timer = QTimer(self)
+    timer.timeout.connect(receive)
+    timer.start(50)
+    return run()
+
+QApplication.exec = automate
+sys.argv = [launcher]
+runpy.run_path(launcher, run_name="__main__")
+`
+  : `
 import runpy
 import sys
 from pathlib import Path
@@ -140,21 +190,83 @@ try {
     await activate();
     const deadline = Date.now() + 10_000;
     while (!existsSync(path) && Date.now() < deadline) await delay(50);
-    assert(existsSync(path), "The Qt save dialog did not deliver the file.");
+    assert(existsSync(path), "The Qt save dialog did not deliver " + path);
   };
-  await receiveWorkspaceDraft(
-    { page, check, receipt, output, receiveDownload },
-    (method, params) => page.send(method, params),
-  );
-  check(
-    "native_save_dialogs_deliver_the_expected_files",
-    readFileSync(join(output, "native-save-dialogs.txt"), "utf8")
+  if (cycle) {
+    const click = async (selector) => {
+      await page.waitForFunction((s) => {
+        const node = document.querySelector(s);
+        return !!node && !node.disabled && node.getClientRects().length > 0;
+      }, selector);
+      const point = await page.evaluate((s) => {
+        const node = document.querySelector(s);
+        node.scrollIntoView({ block: "center" });
+        const rect = node.getBoundingClientRect();
+        return {
+          x: rect.x + Math.min(50, rect.width / 2),
+          y: rect.y + rect.height / 2,
+        };
+      }, selector);
+      for (const type of ["mousePressed", "mouseReleased"])
+        await page.send("Input.dispatchMouseEvent", {
+          ...point,
+          type,
+          button: "left",
+          buttons: type === "mousePressed" ? 1 : 0,
+          clickCount: 1,
+        });
+    };
+    const choose = async (selector, path) => {
+      const command = join(output, "choose.txt");
+      writeFileSync(command, resolve(path), { flag: "wx" });
+      await click(selector);
+      const deadline = Date.now() + 8000;
+      while (existsSync(command) && Date.now() < deadline) await delay(50);
+      assert(
+        !existsSync(command),
+        "Qt did not open the file dialog for " + selector,
+      );
+    };
+    await receiveCycle({
+      page,
+      check,
+      output,
+      click,
+      load: choose,
+      previous,
+      save: async (selector, name) => {
+        const path = join(output, name);
+        await receiveDownload(() => choose(selector, path), path);
+      },
+    });
+    receipt.dialogs = readFileSync(join(output, "dialogs.txt"), "utf8")
       .trim()
-      .split("\n")
-      .sort()
-      .join(",") ===
-      "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi,validated-molecular-draft.json,workspace.json",
-  );
+      .split("\n");
+    check(
+      "qt_open_and_save_dialogs",
+      receipt.dialogs.some((row) => row.startsWith("AcceptOpen ")) &&
+        receipt.dialogs.some((row) => row.startsWith("AcceptSave ")),
+    );
+    await browser.close();
+    browser = null;
+    writeFileSync(join(output, "close"), "");
+    const [rc] = await Promise.race([exited, delay(8000).then(() => [-1])]);
+    check("normal_window_close", rc === 0);
+  } else {
+    await receiveWorkspaceDraft(
+      { page, check, receipt, output, receiveDownload },
+      (method, params) => page.send(method, params),
+    );
+    check(
+      "native_save_dialogs_deliver_the_expected_files",
+      readFileSync(join(output, "native-save-dialogs.txt"), "utf8")
+        .trim()
+        .split("\n")
+        .sort()
+        .join(",") ===
+        "interaction.svg,molecular-draft.json,molecular-draft.mol,molecular-draft.smi,molecular-source.smi,validated-molecular-draft.json,workspace.json",
+    );
+  }
   assert.deepEqual(receipt.errors, []);
   receipt.state = "passed";
 } catch (error) {

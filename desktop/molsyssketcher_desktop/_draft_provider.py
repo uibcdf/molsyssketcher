@@ -60,6 +60,13 @@ class DraftProvider(QObject):
 
     @Slot(str, str)
     def submit(self, request_id, text):
+        self._submit(request_id, text, "--draft-stdio", "molecular-draft-result")
+
+    @Slot(str, str)
+    def importSource(self, request_id, text):
+        self._submit(request_id, text, "--stdio", "molecular-preparation-result")
+
+    def _submit(self, request_id, text, route, result_kind):
         if self.process is not None:
             self._reply(request_id, _failure("provider-busy"))
             return
@@ -73,7 +80,7 @@ class DraftProvider(QObject):
 
         process = QProcess(self)
         process.setProgram(sys.executable)
-        process.setArguments(["-I", "-B", str(self.worker), "--draft-stdio"])
+        process.setArguments(["-I", "-B", str(self.worker), route])
         process.setStandardErrorFile(QProcess.nullDevice())
         self.process = process
         self.request_id = request_id
@@ -110,7 +117,7 @@ class DraftProvider(QObject):
                 try:
                     payload = json.loads(data)
                     if isinstance(payload, dict) and (
-                        (code == 0 and payload.get("kind") == "molecular-draft-result")
+                        (code == 0 and payload.get("kind") == result_kind)
                         or (code == 2 and payload.get("status") == "failed")
                     ):
                         result = payload

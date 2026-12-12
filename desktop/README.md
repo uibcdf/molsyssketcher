@@ -60,7 +60,12 @@ Pass `--editor` to `python desktop/build.py` to include the editor and its
 RDKit worker in the private wheel. Launch it with the Python environment that
 provides RDKit, ArgDigest, DepDigest and SMonitor. The launcher uses Qt
 WebChannel to send an explicit validation request to a supervised local
-Python process.
+Python process. This build also includes the reviewed 1IEP and 1BRS
+comparisons. Use **Import molecule** to prepare SMILES, MOL or a
+single-record SDF with the same worker. A selected file takes priority
+over pasted text. This adds molecular preparation to the desktop app.
+The interaction page label still reports schema checks only.
+[Combined walkthrough](../devguide/WORKSPACE_DESIGN.md#review-on-nauta)
 
 Open **Ethanol · chemical editing** and choose **Edit molecule** in the
 Molecular View. Edit the atoms or bonds and choose **Validate with RDKit**

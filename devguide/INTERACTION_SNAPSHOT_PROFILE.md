@@ -102,14 +102,50 @@ inspector. This leaves the other pane unchanged. For a single prepared atom,
 the action below the inspector opens the parent and selects the atom in
 that drawing. **Inspect temporarily** respects the pinned reference and
 the draft prompt. If the role changes during that prompt, the prior decision
-expires. A conflicting document disables the action. Multi-atom roles
-remain available in the interaction inspector as complete groups.
+expires. A conflicting document disables the action. For a multi-atom
+role, each button follows one member while retaining the complete
+group. The carrier index comes from the native binding. If an exact
+covalent source map exists, the button also shows the deposited index.
 
 **Select atom in Molecular View** reuses an exact current drawing and its
 camera. If the atom is outside the viewport, the drawing fits again.
 The molecular inspector reports the selected element and ID. The role,
 filter, diagram camera and layout remain in place. Clearing or filtering
 out the role retires its action without changing the molecular selection.
+
+### From a molecular atom to its roles
+
+`workspace.matchingRoles` returns a frozen array of `WorkspaceRoleMatch`
+values for the selected atom. Matching requires the current scene,
+the exact parent context and document, and the atom ID on that parent.
+Each result exposes the complete native `member` in occurrence and
+participant order. A `null` `visualId` means the membership has no target
+in the visible scene. A water oxygen may match both legs of a path.
+An unrelated molecule, a bond or a cleared selection yields no matches.
+
+The example lists these actions below the molecular inspector. Only
+an explicit choice of a visible match selects the interaction role.
+The callback checks both live views and the original selection. Read the
+matches again after any selection, filter or document change.
+
+### Preparation and verification in the workspace
+
+`createSketcherWorkspace(container, options, verifyPage?, prepareSource?)`
+passes the two optional provider functions to their respective views
+on each mount. The example's **Import molecule** prepares the molecular
+source through RDKit. On success the diagram stays mounted and the
+relationship is recomputed. A malformed source, an unsupported record,
+an unavailable provider or cancellation leaves both panes available.
+The [editor profile](EDITOR.md) still determines whether the new source
+can be edited.
+
+The verification label reads `pageVerifiedByHost` from the accepted
+interaction page. In the strict HTTP stage, the Python service checks
+the page's original qrec/0.3 record text with PyUnitWizard. An invalid
+seal, incompatible unit or missing text prevents committing either
+pane. No verification state is serialized. The ordinary browser and
+standalone Qt app report schema checks even after opening a workspace
+previously accepted by a strict host.
 
 ### Opening and saving
 

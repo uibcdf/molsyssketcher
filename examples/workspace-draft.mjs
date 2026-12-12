@@ -11,6 +11,7 @@ import {
   prepareSuppliedMolecule,
   sameMolecularDraftGraph,
   supportsMolecularDraftSource,
+  SketcherError,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
 const bondStyle = ["", "single", "double", "triple"];
@@ -41,10 +42,23 @@ function refusal(code) {
   }
 }
 
-async function requestDraft(payload, signal) {
+export async function prepareSource(payload, { signal }) {
+  const result = await requestDraft(payload, signal, true);
+  if (result?.status !== "failed") return result;
+  throw new SketcherError(
+    result.code === "MSS-RDKIT-UNSUPPORTED"
+      ? "unsupported-feature"
+      : ["MSS-RDKIT-MALFORMED", "MSS-RDKIT-ARGUMENT"].includes(result.code)
+        ? "invalid-input"
+        : "preparation-failed",
+    "The molecular source was refused.",
+  );
+}
+
+async function requestDraft(payload, signal, importing = false) {
   const body = JSON.stringify(payload);
   if (!window.molsyssketcherDraftChannel) {
-    const response = await fetch("./prepare-draft", {
+    const response = await fetch(importing ? "./prepare" : "./prepare-draft", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal,
@@ -54,6 +68,9 @@ async function requestDraft(payload, signal) {
     return response.ok ? result : { status: "failed", code: result.code };
   }
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(12_000)]);
+  const key = importing
+    ? "import-" + payload.context.molecule.generation
+    : payload.revision;
   return new Promise((resolve, reject) => {
     let bridge;
     function release() {
@@ -62,11 +79,11 @@ async function requestDraft(payload, signal) {
     }
     function abort() {
       release();
-      bridge?.cancel(payload.revision);
+      bridge?.cancel(key);
       reject(deadline.reason);
     }
     function receive(revision, reply) {
-      if (revision !== payload.revision) return;
+      if (revision !== key) return;
       release();
       try {
         resolve(JSON.parse(reply));
@@ -81,7 +98,8 @@ async function requestDraft(payload, signal) {
         if (deadline.aborted) return;
         bridge = provider;
         bridge.prepared.connect(receive);
-        bridge.submit(payload.revision, body);
+        if (importing) bridge.importSource(key, body);
+        else bridge.submit(key, body);
       })
       .catch((error) => {
         release();
@@ -91,13 +109,16 @@ async function requestDraft(payload, signal) {
 }
 
 function mountStereoNotice(panel, source, download) {
-  if (!hasDeclaredMolecularStereo(source)) return null;
+  const stereo = hasDeclaredMolecularStereo(source);
+  if (!stereo && source.context.molecule.owner !== "molsyssketcher-workspace")
+    return null;
   const notice = document.createElement("section");
   notice.dataset.molecularDraft = "";
   const status = document.createElement("p");
   status.dataset.draftStereoScope = "";
-  status.textContent =
-    "Stereo-sensitive editing is unavailable for this source.";
+  status.textContent = stereo
+    ? "Stereo-sensitive editing is unavailable for this source."
+    : "Read only. Editing requires a supported neutral C/N/O molecule with implicit hydrogens.";
   notice.append(status);
   const { format, data } = source.original;
   if (["smiles", "mol", "sdf"].includes(format)) {

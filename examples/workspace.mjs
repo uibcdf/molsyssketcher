@@ -15,21 +15,81 @@ import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
 
 const element = (id) => document.getElementById(id);
 const host = element("workspace");
+const layout = element("layout");
+const compact = element("compact");
+const activePane = element("active-pane");
+const narrow = matchMedia("(max-width: 740px)");
+function applyLayout() {
+  const split = layout.value === "split" && !narrow.matches;
+  const single = ["molecular", "interaction"].includes(layout.value);
+  host.dataset.layout = single ? layout.value : split ? "split" : "stacked";
+  if (single) activePane.value = layout.value;
+  element("split").disabled = !split;
+  const width = element("split").valueAsNumber;
+  host.style.setProperty("--left", width + "fr");
+  host.style.setProperty("--right", 100 - width + "fr");
+  host.toggleAttribute("data-compact", compact.checked);
+  element("inspect-pane").hidden = !compact.checked || single;
+  for (const panel of host.querySelectorAll("[data-workspace-panel]"))
+    panel.toggleAttribute(
+      "data-active",
+      panel.dataset.workspacePanel === activePane.value,
+    );
+}
+for (const control of [layout, element("split"), compact, activePane])
+  control.oninput = applyLayout;
+narrow.addEventListener("change", applyLayout);
+function activatePanel(panel) {
+  const name = panel.dataset.workspacePanel;
+  if (layout.value === "interaction" || layout.value === "molecular")
+    layout.value = name;
+  activePane.value = name;
+  applyLayout();
+}
+for (const type of ["focusin", "pointerdown"])
+  host.addEventListener(type, (event) => {
+    const panel = event.target.closest("[data-workspace-panel]");
+    if (panel && !panel.hasAttribute("data-active")) activatePanel(panel);
+  });
 const status = element("status");
-const workspace = createSketcherWorkspace(host, {
-  instanceId: "review-workspace",
-  molecular: { labelLayout: "fit" },
-  rememberPrevious: true,
-});
+const provider = document.querySelector('meta[name="molecular-draft-provider"]')
+  ? await import("./draft-editor.mjs")
+  : null;
+const verifyPage = document.querySelector('meta[name="verify-quantities"]')
+  ? async ({ native }, { signal }) => {
+      const response = await fetch("./verify-quantities", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal,
+        body: JSON.stringify({
+          page: native.page,
+          quantityRecordsText: native.quantityRecordsText,
+        }),
+      });
+      return (
+        response.ok &&
+        (await response.json()).kind === "interaction-page-verification"
+      );
+    }
+  : undefined;
+const workspace = createSketcherWorkspace(
+  host,
+  {
+    instanceId: "review-workspace",
+    molecular: { labelLayout: "fit" },
+    rememberPrevious: true,
+  },
+  verifyPage,
+  provider?.prepareSource,
+);
 const response = await fetch("./samples.json");
 if (!response.ok) throw Error("The prepared examples are unavailable.");
 const samples = await response.json();
-const draftEditor = document.querySelector(
-  'meta[name="molecular-draft-provider"]',
-)
-  ? (await import("./draft-editor.mjs")).mountMolecularDraftEditor
-  : null;
+const draftEditor = provider?.mountMolecularDraftEditor;
 if (draftEditor) {
+  element("import-form").hidden = false;
+  element("import-provider").textContent =
+    "RDKit · Choose the format. A selected file takes precedence over pasted text.";
   element("sample").append(
     new Option("Ethanol · chemical editing", "ethanol"),
     new Option("Ethanol · water hydrogen bond", "ethanol-water"),
@@ -114,6 +174,11 @@ function mountSourceLabels(
     const molecule = molecular.state.accepted?.document;
     const accepted = interaction.state.accepted;
     const diagram = accepted?.document;
+    element("verification").textContent = !accepted
+      ? "No current page"
+      : accepted.pageVerifiedByHost
+        ? "Page quantities verified by PyUnitWizard"
+        : "Schema checked · page quantities unverified";
     if (molecule === previousMolecule && diagram === previousDiagram)
       return match;
     previousMolecule = molecule;
@@ -186,6 +251,10 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
   const ui = element("reference-navigation").content.cloneNode(true);
   const [reference, participants, roleTools] = ui.children;
   interactionPanel.append(roleTools);
+  const matches = document.createElement("div");
+  matches.className = "reference-tools";
+  matches.dataset.roleMatches = "";
+  molecularPanel.append(matches);
   const pin = ui.querySelector("[data-pin]");
   const back = ui.querySelector("[data-return]");
   const hint = ui.querySelector("span");
@@ -200,7 +269,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
   );
   let pinned = false;
   let original;
-  let source, diagram, match, rolePick, pendingRole;
+  let source, diagram, match, rolePick, pendingRole, atomPick;
   let choices = [];
   let disposed = false;
   let disposeEditor;
@@ -263,6 +332,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     }
     if (source === current && diagram === page) {
       if (selection !== rolePick) updateRole();
+      if (atomPick !== molecular.state.selection) updateMatches();
       return;
     }
     // An independent molecular replacement also retires the old editor.
@@ -318,6 +388,50 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     }
     updateVisit();
     updateRole();
+    updateMatches();
+  }
+
+  function updateMatches() {
+    const pick = (atomPick = molecular.state.selection);
+    matches.replaceChildren();
+    matches.hidden = pick?.kind !== "atom" || !diagram;
+    if (matches.hidden) return;
+    const roles = workspace.matchingRoles;
+    const count = roles.filter((row) => row.visualId !== null).length;
+    const label = document.createElement("span");
+    label.textContent = roles.length
+      ? `${pick.semanticId} · ${count} of ${roles.length} roles visible`
+      : `${pick.semanticId} · No matching roles in this page.`;
+    matches.append(label);
+    const page = diagram;
+    for (const { member, visualId } of roles) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.matchRole = member.role;
+      button.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · participant ${member.participantIndex}${visualId === null ? " (filtered)" : ""}`;
+      button.disabled = visualId === null;
+      button.onclick = () => {
+        if (
+          !ready() ||
+          !button.isConnected ||
+          !visualId ||
+          page !== diagram ||
+          molecular.state.selection !== pick
+        )
+          return;
+        interaction.setSelection(visualId, page.scene.generation);
+        revealDrawing(interactionPanel);
+      };
+      matches.append(button);
+    }
+  }
+
+  function revealDrawing(panel) {
+    activatePanel(panel);
+    const drawing = panel.querySelector(":scope > svg");
+    if (!drawing) return;
+    drawing.focus({ preventScroll: true });
+    drawing.scrollIntoView({ block: "nearest" });
   }
 
   function selectedParent() {
@@ -356,10 +470,6 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       label.textContent = `${parent.label} · Source summary only. ${parent.summary.reason}`;
       return;
     }
-    if (role.atoms.length !== 1) {
-      label.textContent = `${parent.label} · This role contains ${role.atoms.length} atoms. See the full group in the interaction inspector.`;
-      return;
-    }
     if (!source || match?.kind === "conflict") {
       label.textContent = source
         ? "The prepared documents disagree. Check the molecular source."
@@ -373,29 +483,45 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       label.textContent = `Return to ${original.context.molecule.id} before selecting this atom.`;
       return;
     }
-    const [atom] = role.atoms;
-    label.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · ${parent.label} · ${atom.element} ${atom.id}`;
+    label.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · ${parent.label}`;
     const current = match?.parentIndex === parent.parentIndex;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.followRole = "";
-    button.textContent = current
-      ? "Select atom in Molecular View"
-      : pinned
-        ? "Inspect temporarily"
-        : "Show in Molecular View";
+    const group = role.atoms.length > 1;
+    if (group)
+      label.textContent += ` · ${role.atoms.length} members. Choose one to inspect in Molecular View.`;
     const pick = rolePick;
-    button.onclick = () => {
-      if (
-        !button.isConnected ||
-        !ready() ||
-        interaction.state.selection !== pick
-      )
-        return;
-      if (current) selectAtom(atom);
-      else void switchMolecule(parent, atom);
-    };
-    roleTools.append(button);
+    role.atoms.forEach((atom, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.followRole = "";
+      button.dataset.roleAtom = atom.id;
+      if (group) {
+        const binding = member.atoms[index];
+        const deposited = diagram.document.covalentSourceMap?.atoms.find(
+          (row) => row.nativeIndex === binding.index,
+        );
+        button.textContent =
+          `${atom.element} · ${atom.id} · carrier ${binding.index}` +
+          (deposited ? ` → deposited ${deposited.sourceIndex}` : "");
+      } else {
+        label.textContent += ` · ${atom.element} ${atom.id}`;
+        button.textContent = current
+          ? "Select atom in Molecular View"
+          : pinned
+            ? "Inspect temporarily"
+            : "Show in Molecular View";
+      }
+      button.onclick = () => {
+        if (
+          !button.isConnected ||
+          !ready() ||
+          interaction.state.selection !== pick
+        )
+          return;
+        if (current) selectAtom(atom);
+        else void switchMolecule(parent, atom);
+      };
+      roleTools.append(button);
+    });
   }
 
   function selectAtom(atom) {
@@ -418,9 +544,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     );
     if (disposed || molecular.state.accepted !== accepted) return;
     status.textContent = `Selected ${atom.element} ${atom.id} in ${accepted.document.context.molecule.id}.`;
-    const drawing = molecularPanel.querySelector(":scope > svg");
-    drawing.focus({ preventScroll: true });
-    drawing.scrollIntoView({ block: "nearest" });
+    revealDrawing(molecularPanel);
   }
 
   const ready = () =>
@@ -447,7 +571,57 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     if (ready() && original) void switchMolecule(null);
   };
 
-  async function switchMolecule(parent, atom) {
+  const form = element("import-form");
+  const submit = element("import-submit");
+  const cancelImport = element("import-cancel");
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (!provider || !ready() || submit.disabled) return;
+    const previous = source;
+    const file = element("source-file").files[0];
+    const format = element("source-format").value;
+    const requestIntent = intent;
+    submit.disabled = true;
+    try {
+      if (file && file.size > 1_000_000) throw Error("File too large");
+      const data = file
+        ? new TextDecoder("utf-8", { fatal: true }).decode(
+            await file.arrayBuffer(),
+          )
+        : element("source-text").value;
+      if (!ready() || source !== previous || intent !== requestIntent) return;
+      if (!data.trim() || data.length > 1_000_000)
+        throw Error("Empty or oversized source");
+      const generation = Array.from(
+        crypto.getRandomValues(new Uint32Array(4)),
+      ).join("-");
+      const identity = {
+        owner: "molsyssketcher-workspace",
+        id: "local-import",
+        generation,
+      };
+      const request = {
+        schemaVersion: 1,
+        kind: "molecular-preparation-request",
+        documentId: identity.id,
+        original: { format, data, source: identity },
+        context: {
+          molecule: { ...identity },
+          chemicalState: "declared-" + format,
+          structure: "no-physical-structure",
+          preparation: { ...identity, owner: "molecular-import-preparation" },
+        },
+      };
+      await switchMolecule(null, null, request);
+    } catch {
+      if (!disposed && intent === requestIntent)
+        status.textContent = "Choose a nonempty UTF-8 source up to 1 MB.";
+    } finally {
+      submit.disabled = false;
+    }
+  };
+  cancelImport.onclick = () => molecular.cancelPending();
+  async function switchMolecule(parent, atom, request) {
     switchingMolecule = true;
     pendingRole = atom && rolePick;
     element("examples").inert = true;
@@ -470,7 +644,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
         status.textContent = "The target changed. Choose it again.";
         return;
       }
-      const returning = !parent;
+      const returning = !parent && !request;
       const saved =
         !returning && pinned && !original
           ? {
@@ -485,10 +659,25 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
                     },
             }
           : original;
+      if (request) {
+        cancelImport.disabled = false;
+        status.textContent = "Preparing molecule…";
+      }
       const result = await (returning
         ? saved.restore()
-        : molecular.replace(parent.molecule));
+        : molecular.replace(request ?? parent.molecule));
       if (disposed || workspace.views !== views) return;
+      if (request && result.status !== "accepted") {
+        status.textContent =
+          result.status !== "failed"
+            ? "Import canceled."
+            : result.error.code === "preparation-failed"
+              ? "The preparation service is unavailable."
+              : result.error.code === "unsupported-feature"
+                ? "This source is outside the preparation profile."
+                : "This source could not be prepared.";
+        return;
+      }
       if (
         result.status !== "accepted" ||
         molecular.state.accepted !== result.accepted
@@ -497,11 +686,14 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       source = result.accepted;
       original = returning ? undefined : saved;
       mountEditor(returning ? saved.editor : undefined);
-      status.textContent = returning
-        ? `Returned to ${source.document.context.molecule.id}.`
-        : `Showing ${parent.label} in Molecular View.`;
+      status.textContent = request
+        ? "Molecule prepared."
+        : returning
+          ? `Returned to ${source.document.context.molecule.id}.`
+          : `Showing ${parent.label} in Molecular View.`;
       updateActions();
-      if (
+      if (request) revealDrawing(molecularPanel);
+      else if (
         pendingRole &&
         interaction.state.selection === pendingRole &&
         interaction.state.accepted === diagram
@@ -512,6 +704,7 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
     } catch {
       if (!disposed) status.textContent = "The molecule could not be opened.";
     } finally {
+      cancelImport.disabled = true;
       pendingRole = undefined;
       switchingMolecule = false;
       element("examples").inert = false;
@@ -534,6 +727,8 @@ function mountMolecularSession(molecularPanel, interactionPanel, initialDraft) {
       original = undefined;
       pin.onclick = picker.onchange = show.onclick = back.onclick = null;
       roleTools.remove();
+      matches.remove();
+      form.onsubmit = cancelImport.onclick = null;
     },
   };
 }
@@ -605,6 +800,7 @@ async function open(input, kind = "workspace") {
       ),
       mountMolecularSession(molecularPanel, interactionPanel, restoredDraft),
     ];
+    applyLayout();
     for (const id of ["save", "molecular-svg", "interaction-svg"])
       element(id).disabled = false;
     status.textContent = draftFile

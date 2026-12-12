@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+  "scope": "W03 and W07 through W13. Automated development controls on Ixtlilton. W14 awaits Diego on the physical display at Nauta.",
+  "sourceBase": "5c527c11c484f7735e79b6f507b54c208a4e0077",
+  "sourceSha256": {
+    "README.md": "8fd84433fbea087d4c2ec87c9fa775534eb92da971c984509e2d5cd2ed7b896c",
+    "desktop/build.py": "0e818a638daf6836bf00b6f154839ba9b17a42e6f59a4721551148ef8463b1e5",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "fb4cfa1caa0cebf53a3a475b8caf62ce590b20c89751a63703ea2d044d40ad52",
+    "devtools/browser-example.mjs": "16e3625f06508628d82698f0a492e500535c53b106c0a3d85c288bcbe8dd2ec9",
+    "devtools/check_workspace_cycle.py": "e7c2764dcfbda1d39d11689867b95506b1a194fb10a1a466767770881e9f6048",
+    "devtools/receive-desktop-draft.mjs": "a713704eb0941ffa96d214276f72ba718a9963771a74d2c975e92c093dfee338",
+    "devtools/receive-workspace.mjs": "2f2e21fbe8eba95462fda67399c9de44d1aa38be4da037e39c4e5f203ebf8899",
+    "devtools/serve-staged-example.mjs": "337d225bf7ab85caf7c06863b82a018ba1b3a3b8d7691a2af821b8c408764bef",
+    "devtools/stage-workspace.mjs": "7ac33e44c4ab6b49f238e2bdc88d898ad706254c997ec6d0ab35f240e3b1b11e",
+    "devtools/receive-workspace-cycle.mjs": "2ed870b1a236b32bc0c30c16f741331c830dc5e0d6ee60b89095258c5f1134db",
+    "devtools/receive-workspace-providers.mjs": "e09f3d86a31ed81e84b5acde023c2d6e8f3684a119f2247f812708b66f1c7c6b",
+    "devtools/workspace-forward.mjs": "8536ade444ab3041231687ca9ecbb208bc9c2a05da4ad71cb5e35c346f0eb126",
+    "devtools/workspace-journeys.mjs": "89e086f9f390c8c818a2200b504817281bd4f4308c1b0806805ef3f92fbedfb9",
+    "examples/workspace.mjs": "8afa8819629f63c36c2d13f9ce62da8ee96bb1a81e54913ea4213e89c254bbd8",
+    "examples/workspace.html": "a63e52c61c558dc9564db5e8fe8eee6eb47a00ae903e4e321d16fe5d83010efb",
+    "examples/workspace-draft.mjs": "9445e0a4093498888e8f375eace0a3888d6fafddc13f00d2088ff05996df6f03",
+    "src/index.ts": "fc18563776c8b7352b6235834f7d34febde9e4416b010d25f2aed43986313189",
+    "src/workspace.ts": "a67c8912b81c6e1bff29e474d817a62c76581cf5e10bd5389f195283d32c8931"
+  },
+  "archive": "workspace_visual_review_guided_20261201.zip",
+  "archiveSha256": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+  "inputs": {
+    "cases/1brs-ionic.workspace.json": "369cfb33e689521165443e75cc2f7b80e165aa881e159a912fafce924972382f",
+    "cases/1iep-directed.workspace.json": "3b8496edc9e7a645cc54a6698efa419550d086c3057976f91ed3614449cadfd1",
+    "site/samples.json": "dbd34a0cd3f4d6b2278ea519424a0c9e1176727f403e5d47012d0091941f28b8",
+    "tests/data/editor-experiment.json": "37595646c002f8c09c3b9ee681c137bbe7cb37e11f1b8aa32f72a31ed46aff24",
+    "tests/data/editor-native-interactions.json": "727ee67d6905a890a97f4183870826a52dd2d687973d974e5442c032997bff75",
+    "tests/data/rdkit-prepared.json": "db12620d319a1991f7bfb8f3f5a932fdc4c53e9bb578df9a3237133c53d73fdf"
+  },
+  "sharedTool": {
+    "path": "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda",
+    "sha256": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842"
+  },
+  "host": "Ixtlilton Linux, MolI_dev@3.14, Python 3.14.10, Node 24.22.1, npm 11.19.1, npm ci --offline, RDKit 2026.09.2, PyUnitWizard 0.29.5+5.g4b68ca4, Chromium 158.0.8127.88 headless, PySide6 and Qt WebEngine 6.11.2 offscreen.",
+  "procedure": "devguide/reporting_protocol.md#executable-selectors and devguide/WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery. Disposable source copies. Verify the guided archive and three scientific inputs before staging the built public module. Use new browser processes and private output directories.",
+  "sabueso": {
+    "qtHost": "sabueso/explorer/_qt.py",
+    "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "driver": "devtools/standalone_probe",
+    "cdpDriverSha256": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+    "ownedProcessSha256": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6",
+    "scope": "The editable Sabueso checkout advanced between repeats. Embedded receipts record the actual host revision. Standalone Qt uses the two test driver modules only."
+  },
+  "checks": {
+    "W03": "Check split resizing and both single views, stacked mode, active inspector, stable focus, accepted drawings, picks and cameras in both hosts. Exercise locked wheel and drag in the Chromium navigation receiver. Additional Chromium screenshots cover the two role actions and ASP summary at 1240, 760 and 390 CSS pixels. The document and action fit at each width. At 390 the native list clips some long choices. The selected description wraps below it. Dense diagram labels require zoom or inspector text. Following an offscreen oxygen fits the drawing.",
+    "W07": "In ionic 1BRS, follow NE, CZ, NH1 and NH2 of ARG A83 and CG, OD1 and OD2 of ASP D39 in binding order. Preserve the role, four boundary bonds and full interaction snapshot. Check OD1 at carrier 17 and deposited 2896. Inspect 0.24972515 nm in owner-prepared-state-0 separately from barnase-barstar-legacy-covalent-control@1.",
+    "W08": "Resolve the single negative role back from ASP. For water atom:0 preserve both leg_1_acceptor and leg_2_donor. Choose the latter and count one diagram signal and no reflected molecular signal. Check atom:2, Clear, filters, stale controls and replacement.",
+    "W09": "Prepare CCO from SMILES text, export and import MOL, then import one SDF record via browser File objects. Preserve the live diagram. Refuse C( and two SDF records while keeping both picks. Check stereochemistry remains read-only. HTTP controls inject a 503 and release a real successful RDKit response after cancellation. The standalone app uses the supervised Qt worker for source and draft requests.",
+    "W10": "PyUnitWizard accepts the initial page and 1BRS, verifies again on reopen and rejects an altered digest, a sealed ps distance or absent record text. Both previous selections and the page remain. Reopen the saved verified pair in schema-only Chromium and check the label. The default browser and standalone app use schema checks only. The strict HTTP host requires original qrec/0.3 text on the current interaction page.",
+    "W11": "Reopen the exact ASP and missing-mass pairs and the ethanol-water draft. Revalidate and compare the draft byte for byte. Read both interaction pages through PyUnitWizard, compare all native role bindings and source identities, check continuations, missing status and historical legend in four SVGs. Scientific checks pass in all cycles. SVG rendering bytes differ between browser and Qt.",
+    "W12": "Direct loopback and forwarded TCP on Ixtlilton. The relay accepts 127.0.0.2 and forwards to 127.0.0.1 on the same port. Chromium asserts the peer and the server checks the original host. Save downloads and reopen client files. Refuse a foreign schema with both picks intact, alternate 1BRS and 1IEP three times, follow the nitrogen, release both drawings and measurement hosts. No unexpected lost selections. Session pins and selection are absent after a fresh open by design.",
+    "W13": "Repeat the integrated cycle in two independent standalone Qt processes. A timer operates real QFileDialog instances. Observe four dialogs on write and eight on reopen. Both main windows close normally with exit status zero. Repeat the participant and editor controls inside the Sabueso Qt host independently."
+  },
+  "participantReceiving": {
+    "manifestSha256": "b905e4770606671a33435483bc7186f9b1de13d144d0265ceb6832d9f1f85c5a",
+    "chromium": {
+      "passed": 53,
+      "receiptSha256": "bb322fce9945b18abfa9a8d720f2fce87abc2fccb7d7576258df19e5d0cc8292"
+    },
+    "sabuesoQt": {
+      "passed": 59,
+      "receiptSha256": "0d732a6381a0cd37ef77723559d157ef649cd06ef6c79d7bc293e2d084bd3eee",
+      "head": "5ed89d42c605b5d990b60b417bf0949866864093"
+    },
+    "temporarySTI": "The only difference between saved temporary STI workspaces is the horizontal coordinate of the host-relative parent pin, 1097.7199359660372 in Chromium and 1154.6867328410372 in Qt.",
+    "navigationLock": {
+      "passed": 20,
+      "receiptSha256": "5e3904a95385b31b2f1d4fe3372ba08a93e6cac8d8b9a76318f3797afd804d94"
+    },
+    "nativeDownloads": {
+      "passed": 41,
+      "receiptSha256": "66218fb0b59dfe70afeb604c5a40edf0b23d4a672ec4a05d1ce34da6a8f34def"
+    }
+  },
+  "editorRegression": {
+    "manifestSha256": "ba20711c19a3f9c17076c5d3395532d67cef6852148567aa5a9087192eab017a",
+    "chromium": {
+      "passed": 50,
+      "receiptSha256": "f9dc2afa7f086ccc94291ccc94eab4ab0121ccbb1ae62580cddc66b87c569afd"
+    },
+    "sabuesoQt": {
+      "passed": 56,
+      "receiptSha256": "23f02e6bc348d94f789437d66e5497c8f37eea2244521703b7239b8b00f025e3",
+      "head": "df20264178ea0ff914070bcf2cc2fc6988e03362"
+    },
+    "standaloneQtSource": {
+      "passed": 46,
+      "receiptSha256": "63d4680d515f8fca826be74def75afead7d080b340d03c1ac9a928eb976be747"
+    },
+    "identicalFilesInAllHosts": {
+      "workspace.json": "cb8a373d4fa2d93bb5efd19f28186c795cb1cea049e994c87f3d30e417eefcbb",
+      "molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963"
+    }
+  },
+  "beforeReadmeUpdate": {
+    "scope": "Before updating the README included in the package. Same application code. Test drivers subsequently formatted with Prettier.",
+    "participantManifestSha256": "61fca1b5582d8088508dcbffadf58ad643b3db85d733a6071dbfb7d30352c40a",
+    "visualChecks": {
+      "passed": 10,
+      "receiptSha256": "d95eb4711d4cae5fb0708fd91017ec05de45242d1347a0e38637435512a17228"
+    },
+    "combinedManifestSha256": "ab6be6a74e7a08f925220f33b61675d76673323661bad1333fae7554110c53d8",
+    "verifiedManifestSha256": "5cd93f424ecdb5e4471c671978cc82dbd2f5d3ed67ac77d8de12defec6bd99ea",
+    "chromiumImport": {
+      "passed": 5,
+      "receiptSha256": "daf64a23964e8798baa95f4e33d8c01b6d583ccfe7e84032bc3ab26ed0724a48"
+    },
+    "chromiumVerification": {
+      "passed": 7,
+      "receiptSha256": "96464131ae5b1a96cce15e9361cb0b97fc3ff54e6806b79f09b37d98281bfc80"
+    },
+    "sabuesoHead": "a8fbc30f8721a3e3ba1cc9b0b819a19c20236d89",
+    "sabuesoImport": {
+      "passed": 11,
+      "receiptSha256": "66ce1d19ac9aba60d29e14c74d3a413ad873afcadd02f9214dc5a9144a1b6fd0"
+    },
+    "sabuesoVerification": {
+      "passed": 13,
+      "receiptSha256": "2bebc7f4fa1e3b8cd3ce8c9ad8ba31a1492d57e5426ea3e88184b9234f3e5a4f"
+    },
+    "direct": {
+      "write": {
+        "passed": 30,
+        "receiptSha256": "658bd470a4e1177bc4d060662d20cc86d33201d524f229fd0cb4ad7957b9c497"
+      },
+      "reopen": {
+        "passed": 5,
+        "receiptSha256": "2a67ed22f793191cb5dbb0d5b88289ea8a91194ff26b1185232913ef12cc374f"
+      }
+    },
+    "forwarded": {
+      "write": {
+        "passed": 31,
+        "receiptSha256": "133c878a27b7569ccdf5fbf0c4cdb3e8683583b71b7004ac2e8169eed77c5494"
+      },
+      "reopen": {
+        "passed": 5,
+        "receiptSha256": "564bf89edd02710d05a4013f1472dcea99b6ed030d187745e592c60bfa9f5953"
+      }
+    },
+    "standaloneQtSource": {
+      "write": {
+        "passed": 30,
+        "receiptSha256": "030562791c0d81fb8e0c1b89ba2cb2e5ad8918ee5252c30683c394c236d6fab4"
+      },
+      "reopen": {
+        "passed": 7,
+        "receiptSha256": "1dabcfb328b1bcef1c2ef758d4c83aadd197247820b30dda03d5b50ffe089a90"
+      }
+    }
+  },
+  "combinedManifestSha256": "d06c9ab77d2c037b629eb7eeb1349f87acd785b0925efb81d9f417c156529cd5",
+  "standaloneQt": {
+    "build": "python desktop/build.py OUTPUT --editor. Offline pip install --target outside the source copy, private home, Python of MolI_dev@3.14. The source-stage repeat used a private copy of the desktop module, site, worker and launcher.",
+    "wheel": "molsyssketcher_desktop-0.0.0-py3-none-any.whl",
+    "wheelSha256": "9c7e0b5d8077958860497092a779141770a8ff307314191b7e12e732e7224299",
+    "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "write": {
+      "passed": 30,
+      "receiptSha256": "82dd96c2be01adc531291c98142e6604130126bbc31281ceb0003cac11b88596"
+    },
+    "reopen": {
+      "passed": 7,
+      "receiptSha256": "a562b924f49629f135928b9d7b21e80a0bba651e46661f8e6c5cc2693d8ed4d4"
+    }
+  },
+  "cycleFileSha256": {
+    "allHosts": {
+      "workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+      "missing.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+      "molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc"
+    },
+    "chromium": {
+      "asp.svg": "9a3bf7f975ac17a26b1185a9e1217b9a27fd12e98d3f2f99dca3e9ed3c77242f",
+      "historical.svg": "ef31b34de5dee61ad6b33febfbf5d7d4bec61e8a175bc631a3def3a3c9b97994",
+      "ionic.svg": "01d060cbbb4f37bbe90c99bd9c1d4e98b17801d9341bbfb09235e9ac85e03a3a",
+      "missing.svg": "a8cc016ffd74dcced6bdc287bcf2db80828ae7528658719c6ac81168f04d9cc1"
+    },
+    "standaloneQt": {
+      "asp.svg": "841b79707aedf6a6723b58ea90586c2d82b02bb9857eeb3f54c5e607e73996bf",
+      "historical.svg": "6ef800b0d8841e2fbea6a5f739a61db2c7933b88fd6b24c5559ab53ec432c6e9",
+      "ionic.svg": "27d9aa03595ec24adbb21e4a7809bedbf98d6397049974dde28c23639cf1c9e0",
+      "missing.svg": "3126b265f09ac47d480cb43f96d4373b5dc9cfc25510a336a5e636a4bd78f2cb"
+    }
+  },
+  "providerAndRelayRepeat": {
+    "verifiedManifestSha256": "441ce43fa7b4e5dc22606c9dc73648cb2a4ea1ee78e66061e3f4a06fe413a2e5",
+    "chromiumVerification": {
+      "passed": 7,
+      "receiptSha256": "46f4ac3618fa9ef657e38b1b27d92e00e13356b7dd98911622a22e504ac809e8"
+    },
+    "verifiedFileSha256": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632",
+    "sabuesoHead": "5ed89d42c605b5d990b60b417bf0949866864093",
+    "sabuesoImport": {
+      "passed": 11,
+      "receiptSha256": "636953b31ecef52aa09989e9e9328915b47fc9c5255b096d0a4bd8712cf55e71"
+    },
+    "sabuesoVerification": {
+      "passed": 13,
+      "receiptSha256": "a0087052951436fc960434c9b6f0e7c4bc5ad63cf088a1fcf5d00303223dd6a3"
+    },
+    "forwarded": {
+      "write": {
+        "passed": 31,
+        "receiptSha256": "c36264f52526860351d23ebd2f20ff8a201087fa93a30cb277fd487956d0111d"
+      },
+      "reopen": {
+        "passed": 5,
+        "receiptSha256": "d8bf37717a3a69afcd880a0223774cc2391c83a2c577a7c48fcfe576c16f1d9a"
+      }
+    }
+  },
+  "developmentIterations": "Initial cycle drivers missed the output parent and tried to edit before the draft atom selector was ready. The Qt file driver had to update the focused name field in save dialogs and wait for replacement of the live views on reopen because the startup status text was identical. After these changes the cycles passed, including the independent wheel repeat.",
+  "projectChecks": {
+    "npm ci --offline": 0,
+    "npm run check": 0,
+    "nodeTestsPassed": 160,
+    "editorExperimentPassed": 14,
+    "documentationFiles": 58,
+    "npm run pack:check": 0,
+    "packedFiles": 91,
+    "integrity": "sha512-lCBYon/Drh9EFrFcHG1LvReK+jJMmswqS4a5aNiMx84PA+EEmsamrYc55LQsO+mjUHMpkNVmakM4VCgve7CfKA=="
+  },
+  "boundedRuns": {
+    "profile": "Sequential systemd user units, CPUQuota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, swap disabled, TasksMax 128, individual wall limits. Scratch directories and private prefixes removed on exit. No shared environment changes.",
+    "columns": [
+      "wallLimitSeconds",
+      "peakBytes",
+      "peakTasks"
+    ],
+    "projectChecks": [
+      285,
+      609763328,
+      51
+    ],
+    "directAndWidths": [
+      270,
+      683130880,
+      120
+    ],
+    "editorRegression": [
+      355,
+      646303744,
+      118
+    ],
+    "desktopWheel": [
+      285,
+      636411904,
+      44
+    ],
+    "participantsAndNavigation": [
+      310,
+      837689344,
+      118
+    ],
+    "verificationAndRelayRepeat": [
+      320,
+      697851904,
+      123
+    ]
+  },
+  "limits": "Automated local Linux development evidence only. Automatic approval review declined the requested Nauta SSH tunnel because sending the test data and using the SSH agent lacked specific authorization. No cross-machine forwarding evidence. No physical screen review, public package qualification, release or remote CI."
+}

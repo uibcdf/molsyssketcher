@@ -87,6 +87,7 @@ export type {
   SketcherWorkspaceFigures,
   WorkspaceRelationship,
   WorkspaceRole,
+  WorkspaceRoleMatch,
 } from "./workspace.js";
 export type {
   MolecularSvgViewOptions,

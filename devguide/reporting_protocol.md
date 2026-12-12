@@ -124,6 +124,62 @@ the first visit and confirming discard before a later visit and return.
 W06 changes a selected role during the draft prompt. Verify the previous
 decision expires and a new action selects the ammonia nitrogen.
 
+The same participant receivers cover W07 and W08. Check the seven
+ionic group members, the two OD1 indices, the four continuations and
+the water oxygen's two roles. Filter, clear and replay old actions.
+
+For W03 and W09–W13, use new paths in the same gallery subshell.
+Run the selectors sequentially. Use `MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"`
+in the environment of the server. The development Python environment
+supplies RDKit and PyUnitWizard.
+
+```bash
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+node devtools/stage-workspace.mjs "$work/all" --snapshots "$work/site/samples.json" \
+  --editor --participant-review "$work/cases"
+node devtools/stage-workspace.mjs "$work/verified" --snapshots "$work/site/samples.json" \
+  --verify-quantities --participant-review "$work/cases"
+python -m devtools.check_workspace_cycle "$work/all/samples.json" "$work/incompatible.json" --incompatible
+for host in chromium qt; do
+  node devtools/receive-workspace-providers.mjs "$host" "$work/verified" \
+    "$work/verify-$host" "$SABUESO" "$work/incompatible.json"
+  node devtools/receive-workspace-providers.mjs "$host" "$work/all" "$work/import-$host" "$SABUESO"
+done
+node devtools/receive-workspace-cycle.mjs "$work/all" "$work/direct"
+node devtools/receive-workspace-cycle.mjs "$work/all" "$work/relay" \
+  "$work/verify-chromium/verified.workspace.json" --forwarded
+for mode in direct relay; do
+  python -m devtools.check_workspace_cycle "$work/all/samples.json" "$work/$mode"
+done
+```
+
+The relay forwards TCP between two local loopback addresses on the
+same port. Chromium checks the actual peer. Record any cross-machine
+SSH session separately. Inspect the browser's saved files on the client.
+The strict stage refuses older pages without original quantity text.
+
+For the standalone Qt cycle install the private `--editor` wheel into
+a fresh target directory. The receiver expects both the launcher under
+`bin/` and the Python package directly below that target.
+
+```bash
+python desktop/build.py "$work/wheel" --editor
+python -m pip install --no-index --no-deps --no-cache-dir --no-compile \
+  --target "$work/installed" "$work"/wheel/*.whl
+mkdir "$work/desktop"
+node devtools/receive-desktop-draft.mjs "$work/installed" "$work/desktop/write" "$SABUESO" write
+node devtools/receive-desktop-draft.mjs "$work/installed" "$work/desktop/reopen" "$SABUESO" \
+  reopen "$work/desktop/write"
+python -m devtools.check_workspace_cycle \
+  "$work/installed/molsyssketcher_desktop/site/samples.json" "$work/desktop"
+```
+
+The desktop driver launches two separate Qt processes and operates
+their file dialogs. It uses Sabueso's test driver for inspection.
+The app runs independently of the Sabueso host. Compare the saved pairs,
+draft and four SVGs against the source records before cleanup.
+[Executed controls](evidence/workspace_integrated_20261211.json)
+
 The per-figure navigation lock uses
 `devtools/receive-workspace-navigation.mjs SITE OUTPUT` in Chromium. It checks
 page scrolling, wheel zoom, both mouse buttons, trusted picking, keyboard

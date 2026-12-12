@@ -25,6 +25,15 @@ def build_wheel(destination, *, editor=False):
             raise ValueError("The reviewed workspace archive has changed.")
         with ZipFile(REVIEW_ARCHIVE) as archive:
             samples = archive.read(SAMPLES)
+            if editor:
+                cases = stage / "cases"
+                cases.mkdir()
+                for name in ("1brs-ionic.workspace.json", "1iep-directed.workspace.json"):
+                    key = f"cases/{name}"
+                    data = archive.read(key)
+                    if sha256(data).hexdigest() != receipt["retainedScientificInputs"][key]:
+                        raise ValueError("A reviewed participant source has changed.")
+                    (cases / name).write_bytes(data)
         if sha256(samples).hexdigest() != receipt["retainedScientificInputs"][SAMPLES]:
             raise ValueError("The reviewed workspace samples have changed.")
 
@@ -46,7 +55,7 @@ def build_wheel(destination, *, editor=False):
                 str(package / "site"),
                 "--snapshots",
                 str(samples_file),
-                *(["--editor"] if editor else []),
+                *(["--editor", "--participant-review", str(cases)] if editor else []),
             ],
             check=True,
         )

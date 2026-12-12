@@ -12,7 +12,7 @@ The [archived checkpoint](archive/checkpoint_020_20261210.md) retains the
 original progress notes, follow-ups and evidence.
 
 The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
-**14 steps: 5 done, 0 partial, 0 active, 0 blocked and 9 todo**.
+**14 steps: 13 done, 0 partial, 0 active, 0 blocked and 1 todo**.
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66) owns this work.
 
 1. Read the [design](WORKSPACE_DESIGN.md) and [restart commands](RESUMING.md).
@@ -33,10 +33,16 @@ The proposed [0.3.0 scientific workspace plan](WORKSPACE_PLAN.md) records
 5. [W06](evidence/workspace_role_atoms_20261211.json) follows the acceptors
    of 1IEP occurrences 3 and 4 to STI atoms `atom:4` (N) and `atom:35` (O)
    by pointer or keyboard. Both receptor summaries keep STI intact.
-6. Continue with W07. Show every member of both ionic 1BRS groups. Check
-   OD1 at carrier index 17 and deposited index 2896, the four continuations
-   and the two preparations. W03 (layout), W09 (import) and W10 (verification
-   scope) can also start independently.
+6. [W03 and W07–W13](evidence/workspace_integrated_20261211.json)
+   cover layout, group membership in both directions, source import,
+   host verification and fresh-process readback. Chromium used direct
+   and locally forwarded connections on Ixtlilton. Standalone Qt ran
+   from source and a private wheel. Sabueso Qt ran separate checks.
+7. **Next is W14 on Nauta.** Diego deferred the physical screen review
+   while remote. Use the [combined walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
+   to review 1IEP, 1BRS, draft recovery and exported figures. Record
+   observations and acceptance in #66. The automated results cover
+   local Linux only. A cross-machine tunnel was not tested.
 
 ## Accepted baseline and operating scope
 

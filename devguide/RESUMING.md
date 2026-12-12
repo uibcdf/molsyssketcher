@@ -239,8 +239,10 @@ file inside the review session and stop the server when the session ends.
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#workspace-review--2026-12-11).
-Start with W07 in the [workspace ledger](WORKSPACE_PLAN.md) and use the
-[focused receiving selectors](reporting_protocol.md#executable-selectors).
+Resume W14 with the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
+and the current `--editor --participant-review` stage. The
+[workspace ledger](WORKSPACE_PLAN.md) and [focused receiving selectors](reporting_protocol.md#executable-selectors)
+record the preceding automated controls.
 
 ## Accepted 0.2.0 controls
 

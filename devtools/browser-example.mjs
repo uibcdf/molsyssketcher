@@ -42,6 +42,7 @@ export async function receiveBrowserExample({
   desktop = false,
   backForwardCache = false,
   softwareCompositing = false,
+  forwardedLoopback = false,
 }) {
   if (!site || !output)
     throw Error("Supply a staged site and a new output directory.");
@@ -66,6 +67,9 @@ export async function receiveBrowserExample({
       : undefined,
     executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
     args: [
+      ...(forwardedLoopback
+        ? ["--host-resolver-rules=MAP 127.0.0.1 127.0.0.2"]
+        : []),
       ...(desktop
         ? []
         : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
@@ -125,7 +129,12 @@ export async function receiveBrowserExample({
               : "application/javascript",
         });
       });
-    await page.goto(loopbackUrl ?? origin);
+    const response = await page.goto(loopbackUrl ?? origin);
+    if (forwardedLoopback) {
+      const server = await response.serverAddr();
+      assert.equal(server?.ipAddress, "127.0.0.2");
+      receipt.forwardedLoopback = true;
+    }
     if (desktop) await page.bringToFront();
     const check = (name, value) => {
       receipt.checks[name] = value;

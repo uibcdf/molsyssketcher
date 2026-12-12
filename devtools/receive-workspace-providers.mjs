@@ -1,0 +1,270 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
+import { receiveQtExample } from "./qt-example.mjs";
+
+export async function receiveImports({ page, check }) {
+  await page.evaluate(() => {
+    const { interaction } = workspaceExample.workspace.views;
+    const { scene } = interaction.state.accepted;
+    interaction.setSelection(scene.incidences[0].id, scene.generation);
+    const before = interaction.state;
+    window.sameDiagram = () =>
+      interaction === workspaceExample.workspace.views.interaction &&
+      before.accepted === interaction.state.accepted &&
+      before.selection === interaction.state.selection;
+    document.querySelector("#import-tools").open = true;
+  });
+  const submit = async (format, data) => {
+    await page.evaluate(
+      ({ format, data }) => {
+        const q = (id) => document.getElementById(id);
+        q("source-format").value = format;
+        q("source-file").value = "";
+        q("source-text").value = data;
+        if (format !== "smiles") {
+          const transfer = new DataTransfer();
+          transfer.items.add(new File([data], "test." + format));
+          q("source-file").files = transfer.files;
+          q("source-text").value = "ignored";
+        }
+        q("import-form").requestSubmit();
+      },
+      { format, data },
+    );
+  };
+  async function prepare(format, data, ok = true) {
+    await submit(format, data);
+    await page.waitForFunction(
+      () => !document.querySelector("#import-submit").disabled,
+    );
+    const result = await page.evaluate(
+      ({ format, data }) => {
+        const { molecular } = workspaceExample.workspace.views;
+        const source = molecular.state.accepted.document.original;
+        return {
+          same: sameDiagram(),
+          matches: source.data === data && source.format === format,
+          message: document.querySelector("#status").textContent,
+        };
+      },
+      { format, data },
+    );
+    if (
+      !result.same ||
+      result.matches !== ok ||
+      (result.message === "Molecule prepared.") !== ok
+    )
+      throw Error(format + " " + JSON.stringify(result));
+    return result.message;
+  }
+  await prepare("smiles", "CCO");
+  const mol = await page.evaluate(() =>
+    workspaceExample.workspace.views.molecular.exportChemical("mol"),
+  );
+  await prepare("mol", mol);
+  const sdf = mol.trimEnd() + "\n$$$$\n";
+  await prepare("sdf", sdf);
+  check("smiles_mol_sdf_keep_declared_format_source_and_live_diagram", true);
+  await page.evaluate(() => {
+    const { molecular } = workspaceExample.workspace.views;
+    const { scene } = molecular.state.accepted;
+    molecular.setSelection(
+      { kind: "atom", semanticId: scene.atoms[0].semanticId },
+      scene.generation,
+    );
+    const before = molecular.state;
+    window.samePair = () =>
+      sameDiagram() &&
+      before.accepted === molecular.state.accepted &&
+      before.selection === molecular.state.selection;
+  });
+  await prepare("smiles", "C(", false);
+  await prepare("sdf", sdf.repeat(2), false);
+  check(
+    "malformed_and_multi_record_keep_both_selections",
+    await page.evaluate(() => samePair()),
+  );
+  if (!(await page.evaluate(() => !!window.molsyssketcherDraftChannel))) {
+    await page.evaluate(() => {
+      const original = window.fetch;
+      window.fetch = async (...args) => {
+        window.fetch = original;
+        return new Response(JSON.stringify({ code: "MSS-RDKIT-MISSING" }), {
+          status: 503,
+        });
+      };
+    });
+    check(
+      "unavailable_provider_preserves_pair",
+      (await prepare("smiles", "CO", false)).includes("unavailable") &&
+        (await page.evaluate(() => samePair())),
+    );
+    await page.evaluate(() => {
+      const original = window.fetch;
+      window.fetch = async (...args) => {
+        window.fetch = original;
+        const response = await original(...args);
+        if (!response.ok) throw Error("Expected successful preparation");
+        return new Promise((resolve) => {
+          window.releaseSource = () => resolve(response);
+        });
+      };
+    });
+    await submit("smiles", "CO");
+    await page.waitForFunction(() => !!window.releaseSource);
+    await page.evaluate(() => document.querySelector("#import-cancel").click());
+    await page.waitForFunction(
+      () => !document.querySelector("#import-submit").disabled,
+    );
+    await page.evaluate(async () => {
+      releaseSource();
+      await new Promise((done) => setTimeout(done, 80));
+    });
+    check(
+      "canceled_late_rdkit_response_cannot_publish",
+      await page.evaluate(
+        () =>
+          samePair() &&
+          document.querySelector("#status").textContent === "Import canceled.",
+      ),
+    );
+  }
+  await prepare("smiles", "C[C@H](O)F");
+  check(
+    "stereo_import_stays_read_only",
+    await page.evaluate(
+      () =>
+        !!document.querySelector("[data-draft-stereo-scope]") &&
+        !document.querySelector("#draft-start"),
+    ),
+  );
+  await page.evaluate(() => {
+    delete window.sameDiagram;
+    delete window.samePair;
+    delete window.releaseSource;
+    document.querySelector("#import-tools").open = false;
+  });
+}
+
+async function verify({ page, check, output }, records) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  const current = () =>
+    page.evaluate(
+      () =>
+        workspaceExample.workspace.views.interaction.state.accepted
+          ?.pageVerifiedByHost === true &&
+        document
+          .querySelector("#verification")
+          .innerText.includes("PyUnitWizard"),
+    );
+  check("verified_initial_page", await current());
+  const serialized = await page.evaluate(() =>
+    JSON.stringify(workspaceExample.samples["1brs-bts"]),
+  );
+  const saved = JSON.parse(serialized);
+  async function reopen(data) {
+    await page.evaluate((data) => {
+      const picker = document.querySelector("#open-file");
+      const files = new DataTransfer();
+      files.items.add(new File([data], "workspace.json"));
+      picker.files = files.files;
+      picker.dispatchEvent(new Event("change"));
+    }, JSON.stringify(data));
+    await page.waitForFunction(
+      () => document.querySelector("#cancel").disabled,
+    );
+    return page.evaluate(() => document.querySelector("#status").textContent);
+  }
+  check(
+    "verified_ionic_open",
+    (await reopen(saved)) === "Workspace opened." && (await current()),
+  );
+  const accepted = await page.evaluate(() => {
+    const { workspace } = workspaceExample;
+    const { molecular, interaction } = workspace.views;
+    molecular.setSelection(
+      { kind: "atom", semanticId: "atom:0" },
+      molecular.state.accepted.scene.generation,
+    );
+    const { scene } = interaction.state.accepted;
+    interaction.setSelection(scene.incidences[0].id, scene.generation);
+    const before = [molecular.state, interaction.state];
+    window.preserved = () =>
+      [workspace.views.molecular, workspace.views.interaction].every(
+        (v, i) =>
+          v.state.accepted === before[i].accepted &&
+          v.state.selection === before[i].selection,
+      );
+    return workspace.exportSnapshot();
+  });
+  check(
+    "no_exported_verification",
+    !JSON.stringify(accepted).includes("pageVerifiedByHost"),
+  );
+  writeFileSync(
+    join(output, "verified.workspace.json"),
+    JSON.stringify(accepted),
+  );
+  for (const variant of ["seal", "unit", "missing"]) {
+    const candidate = structuredClone(saved);
+    const n = candidate.interaction.document.page.native;
+    if (variant === "unit")
+      n.quantityRecordsText = readFileSync(records, "utf8");
+    if (variant === "seal") {
+      const digest = n.quantityRecords.distance.digest;
+      n.quantityRecordsText = n.quantityRecordsText.replace(
+        digest,
+        digest.slice(0, -1) + (digest.endsWith("0") ? "1" : "0"),
+      );
+    }
+    if (variant === "missing") delete n.quantityRecordsText;
+    else n.quantityRecords = JSON.parse(n.quantityRecordsText);
+    check(
+      "reject_" + variant + "_and_keep_verified_pair",
+      (await reopen(candidate)) === "The workspace could not be opened." &&
+        (await current()) &&
+        (await page.evaluate(() => preserved())),
+    );
+  }
+  check(
+    "fresh_verification_on_reopen",
+    (await reopen(accepted)) === "Workspace opened." &&
+      (await current()) &&
+      (await page.evaluate(() => !preserved())),
+  );
+}
+if (import.meta.main) {
+  const [mode, site, output, sabueso, records] = process.argv.slice(2);
+  async function receive(ctx) {
+    if (records) return verify(ctx, records);
+    await ctx.page.waitForFunction(() => !!window.workspaceExample);
+    await receiveImports(ctx);
+  }
+  if (mode === "chromium")
+    await withLoopbackExample(site, (loopbackUrl) =>
+      receiveBrowserExample({
+        site,
+        output,
+        kind: "workspace-example",
+        loopbackUrl,
+        receive,
+      }),
+    );
+  else if (mode === "qt")
+    await receiveQtExample({
+      site,
+      output,
+      sabueso,
+      scope: "workspace-providers",
+      offscreen: true,
+      receive,
+    });
+  else
+    throw Error(
+      "Supply chromium or qt, site, output, Sabueso checkout and optional incompatible records.",
+    );
+}

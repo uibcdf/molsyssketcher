@@ -10,7 +10,7 @@
   <style>
     body {
       font-family: system-ui, sans-serif;
-      max-width: 1250px;
+      max-width: 1720px;
       margin: 24px auto;
       padding: 0 18px;
       color: #17323b;
@@ -20,6 +20,33 @@
     input,
     select {
       font: inherit;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #import-tools {
+      margin-block: 0.6em;
+    }
+    #import-tools summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #import-form label {
+      max-width: 100%;
+    }
+    textarea,
+    input[type="file"],
+    #sample {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    #examples label {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #verification {
+      font-size: 0.9em;
+      color: #304e61;
     }
     form,
     .exports {
@@ -60,8 +87,55 @@
     }
     [data-molsyssketcher-workspace] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      grid-template-columns: minmax(0, var(--left, 42fr)) minmax(
+          0,
+          var(--right, 58fr)
+        );
       gap: 16px;
+    }
+    #layout-tools {
+      background: #e4eef0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      align-items: center;
+    }
+    #layout-tools input {
+      vertical-align: middle;
+      accent-color: #185744;
+    }
+    #workspace:not([data-layout="split"]) [data-molsyssketcher-workspace] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #workspace[data-layout="molecular"] [data-workspace-panel="interaction"],
+    #workspace[data-layout="interaction"] [data-workspace-panel="molecular"],
+    #workspace[data-compact]
+      [data-workspace-panel]:not([data-active])
+      > :is(
+        fieldset,
+        [data-role-target],
+        [data-role-matches],
+        [data-deposited-boundaries]
+      ) {
+      display: none;
+    }
+    #workspace[data-compact] [data-active] {
+      border-color: #397568;
+    }
+    [data-workspace-panel] > fieldset {
+      margin: 0;
+      border: 1px solid #b9cccc;
+      border-radius: 6px;
+    }
+    [data-workspace-panel] > fieldset p {
+      margin-block: 0.42em;
+      overflow-wrap: anywhere;
+    }
+    [data-workspace-panel] > fieldset select {
+      width: 100%;
+    }
+    :focus-visible {
+      outline: 3px solid #1668ac;
+      outline-offset: 2px;
     }
     [data-workspace-panel] {
       display: grid;
@@ -79,7 +153,7 @@
     }
     [data-workspace-panel] > svg {
       width: 100%;
-      height: 340px;
+      height: clamp(340px, 52vh, 720px);
     }
     [data-drawing-navigation] {
       grid-column: 2;
@@ -182,10 +256,16 @@
       color: #304e61;
       overflow-wrap: anywhere;
     }
-    [data-role-target] {
+    [data-role-target],
+    [data-role-matches] {
       padding: 0.65em;
       border-inline-start: 3px solid #397568;
       background: #eff9f6;
+    }
+    [data-role-target] button,
+    [data-role-matches] button {
+      overflow-wrap: anywhere;
+      max-width: 100%;
     }
     [data-workspace-relationship="participant"],
     [data-workspace-relationship="source"] {
@@ -262,12 +342,60 @@
     </label>
     <button type="button" id="cancel" disabled>Cancel opening</button>
   </form>
+  <details id="import-tools">
+    <summary>Import molecule</summary>
+    <p id="import-provider">
+      RDKit preparation is unavailable in this workspace.
+    </p>
+    <form id="import-form" hidden>
+      <label
+        >Format
+        <select id="source-format">
+          <option value="smiles">SMILES</option>
+          <option value="mol">MOL</option>
+          <option value="sdf">SDF · one record</option>
+        </select>
+      </label>
+      <label
+        >Source text <textarea id="source-text" rows="3" cols="30"></textarea>
+      </label>
+      <label
+        >Or use file
+        <input type="file" id="source-file" accept=".smi,.smiles,.mol,.sdf"
+      /></label>
+      <button id="import-submit">Prepare with RDKit</button>
+      <button type="button" id="import-cancel" disabled>Cancel import</button>
+    </form>
+  </details>
   <div class="exports">
     <button id="undo" disabled>Undo opening</button>
     <button id="save" disabled>Save workspace</button>
     <button id="save-active-draft" hidden>Save draft</button>
     <button id="molecular-svg" disabled>Export molecular SVG</button>
     <button id="interaction-svg" disabled>Export interaction SVG</button>
+  </div>
+  <div id="layout-tools" class="exports">
+    <label
+      >Layout
+      <select id="layout">
+        <option value="split">Split</option>
+        <option value="stacked">Stacked</option>
+        <option value="molecular">Molecular only</option>
+        <option value="interaction">Interaction only</option>
+      </select>
+    </label>
+    <label
+      >Split width <input type="range" id="split" min="32" max="68" value="42"
+    /></label>
+    <label><input id="compact" type="checkbox" /> Active inspector only</label>
+    <label id="inspect-pane" hidden
+      >Inspect
+      <select id="active-pane">
+        <option value="molecular">Molecular</option>
+        <option value="interaction">Interaction</option>
+      </select>
+    </label>
+    <span id="verification"></span>
   </div>
   <p id="status" role="status" aria-atomic="true"></p>
   <template id="reference-navigation">
@@ -300,6 +428,6 @@
     <button type="button" id="draft-guard-discard">Discard and continue</button>
     <button type="button" id="draft-guard-cancel" autofocus>Cancel</button>
   </dialog>
-  <main id="workspace"></main>
+  <main id="workspace" data-layout="split"></main>
   <script type="module" src="./app.mjs"></script>
 </html>

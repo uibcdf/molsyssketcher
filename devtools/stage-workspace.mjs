@@ -6,19 +6,23 @@ import { stageExample } from "./staged-example.mjs";
 
 const {
   positionals: [site, prepared, ...extra],
-  values: { snapshots, editor, "participant-review": review },
+  values: {
+    snapshots,
+    editor,
+    "participant-review": review,
+    "verify-quantities": verify,
+  },
 } = parseArgs({
   allowPositionals: true,
   options: {
     snapshots: { type: "boolean" },
     editor: { type: "boolean" },
+    "verify-quantities": { type: "boolean" },
     "participant-review": { type: "string" },
   },
 });
-if (review !== undefined && (!review || !snapshots || editor))
-  throw Error(
-    "Use --participant-review CASES with --snapshots and without --editor.",
-  );
+if (review !== undefined && (!review || !snapshots))
+  throw Error("Use --participant-review CASES with --snapshots.");
 if (
   !site ||
   !prepared ||
@@ -186,9 +190,14 @@ if (review) {
       </select>`,
   );
 }
+if (verify)
+  html = html.replace(
+    "<title>",
+    '<meta name="verify-quantities" content="pyunitwizard" /><title>',
+  );
 stageExample(site, {
   kind: "workspace-example",
-  includeServer: !snapshots || editor || !!review,
+  includeServer: !snapshots || editor || !!review || verify,
   files: {
     "index.html": editor
       ? html.replace(
@@ -208,6 +217,8 @@ stageExample(site, {
       "draft-editor.mjs": readFileSync(
         new URL("../examples/workspace-draft.mjs", import.meta.url),
       ),
+    }),
+    ...((editor || verify) && {
       "provider-route.mjs": readFileSync(
         new URL("./source-preparation-route.mjs", import.meta.url),
       ),

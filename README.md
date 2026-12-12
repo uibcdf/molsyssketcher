@@ -151,8 +151,20 @@ search for `acceptor` in the interaction inspector, choose occurrence 3
 and press **Select target**. Use the action below the inspector to highlight
 the nitrogen `atom:4` in STI. Repeat with occurrence 4 for the oxygen
 `atom:35`. The donor and hydrogen roles explain why their receptor drawings
-are unavailable. See the [0.3.0 plan](devguide/WORKSPACE_PLAN.md) for the
-remaining workspace steps.
+are unavailable.
+
+In **1BRS · independent BTS**, select the negative role and choose OD1.
+The inspector distinguishes index 17 in the prepared model from 2896 in
+the deposited structure. Selecting an atom lists its matching roles, including
+filtered occurrences. Choose a visible match to inspect the whole group.
+Use **Layout** to enlarge either drawing or stack the panes. **Active
+inspector only** follows the pane you select.
+
+The [combined workspace](devguide/WORKSPACE_DESIGN.md#review-on-nauta)
+can import SMILES, MOL and single-record SDF with RDKit. The verification
+label reports whether the host checked the current interaction page's
+quantities with PyUnitWizard. See the [0.3.0 plan](devguide/WORKSPACE_PLAN.md)
+for the scope of the development checks.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)
 receives the bounded P2.5 architectural checks with native RDKit fixtures and

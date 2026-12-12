@@ -16,8 +16,10 @@ rules](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources). W04 adds
 [draft protection](EDITOR.md#protect-a-modified-draft) to the editor. W05
 implements [temporary visits](INTERACTION_SNAPSHOT_PROFILE.md#visiting-a-prepared-participant)
 by molecule. W06 [follows a single-atom role](INTERACTION_SNAPSHOT_PROFILE.md#following-a-role-to-an-atom)
-to its prepared drawing. Group inspection across views and navigating
-back from molecular atoms remain proposed behavior.
+to its prepared drawing. The [integrated checks](evidence/workspace_integrated_20261211.json)
+cover the layouts, molecular groups, reverse navigation, source import,
+verification and file round trips. The [maintainer walk](#review-on-nauta)
+remains open.
 
 ## A working session
 
@@ -40,27 +42,18 @@ back from molecular atoms remain proposed behavior.
 
 ## Screen and controls
 
-Proposed wide layout after following the acceptor in step 2.
+Use **Layout** for **Split**, **Stacked**, **Molecular only** or
+**Interaction only**. Split width ranges from 32 to 68 percent for the
+molecular pane. At 740 CSS pixels or less a split automatically stacks.
+**Active inspector only** keeps one inspector below its drawing. Click
+or focus the other pane or use **Inspect** to change it. Layout and
+focus changes preserve both drawings, selections and cameras. At narrow
+widths read long list entries in the text immediately below the list.
 
-```text
-Open workspace   Import molecule   Open draft     Save workspace   Export ▾
-Molecular View               | Interaction View              | Inspector
-STI · participant in 1IEP    | 1IEP · hydrogen bonds         | Occurrence 3
-Return to BTS   Fit   Lock   | Filter    Fit    Lock         | Acceptor · STI
-                             |                               | N · atom:4
-        molecule             |         diagram               | Source details
-                             |                               | Show in Molecular View
-Edit molecule                |                               | Clear selection
-```
-
-Give drawings most of the height. Put source names and relationship in the
-pane headers. Keep detailed IDs, units, original declarations and role lists
-in the active inspector. Selecting a different pane changes the inspector
-without losing either selection. Support an adjustable split, a single
-enlarged pane and a stacked narrow layout. Preserve each viewport across
-layout changes. The existing closed navigation lock lets the wheel scroll
-the page. Clicking to select works while locked. Keep focus visible and
-offer Tab, Enter and Clear selection for every participant action.
+With navigation locked, the wheel scrolls the page and a click selects
+a target. Enlarge a drawing or unlock it to zoom in on the smallest
+labels. Tab to the inspector, choose a target and press Enter on
+**Select target**. Each inspector has its own **Clear selection**.
 
 Choose **Pin reference** to keep an independent comparison while browsing
 the right pane. The participant list offers molecules with visible roles and
@@ -112,15 +105,18 @@ coordinates is needed.
 
 ## Opening, editing and saving
 
-- **Open workspace** restores the displayed source pair. Show who checked
-  the page. A browser with schema checks alone says **Schema checked**.
-  A configured Python host must verify the original seal and units with
-  PyUnitWizard on every open before accepting the pair. A stored badge
-  cannot confer trust. Keep the accepted pair on failure.
-- **Import molecule** reuses the [molecular importer](../examples/molecular-import.mjs)
-  for pasted SMILES, MOL or a single SDF record. Identify the declared
-  format and available RDKit preparation service. Preserve the diagram and
-  derive the new relationship. Importing a structure creates no observations.
+- **Open workspace** restores the displayed source pair. The default
+  browser and desktop stages say **Schema checked · page quantities
+  unverified**. A server staged with `--verify-quantities` checks the
+  current page's original qrec/0.3 records on each open. PyUnitWizard
+  must accept the seal and units before either view changes. A missing
+  record text also fails, including older examples without those bytes.
+  Verification covers the interaction page only. The file carries no badge.
+- **Import molecule** in the `--editor` stage accepts pasted SMILES, MOL
+  or one SDF record through the RDKit preparation service. Choose the
+  format first. A selected UTF-8 file takes precedence over text. The
+  diagram stays open and its source relationship updates. Importing a
+  structure creates no observations.
 - **Edit molecule** follows the [accepted editor profile](EDITOR.md).
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
@@ -191,3 +187,37 @@ Clear the search and select the donor or hydrogen of each occurrence.
 Read the MET 318 and ASP 381 source summaries. STI keeps its oxygen
 selected. With **Pin reference** enabled before the first visit, the
 first action is **Inspect temporarily** and **Return to BTS** is available.
+
+## Review on Nauta
+
+For W14 use the physical display with either the local Qt editor build
+or a browser. For the browser, use the [gallery recipe](#reproduce-the-comparison-gallery)
+above and add `--editor` after `--participant-review "$work/cases"`.
+Start the server with the development Python environment and set
+`MOLSYSSKETCHER_PROVIDER_ROOT` to the absolute path of this source copy.
+Use the new access file for this session. The browser opens and saves
+files on the workstation where it runs. Keep the downloads together.
+
+1. Open **1IEP · independent BTS**. Identify the independent reference.
+   Select the BTS carbon and pin the reference. Follow the two acceptors
+   as above. Return to BTS and check the carbon, mass and annotations.
+2. Open **1BRS · independent BTS** and pin BTS. In **Interaction inspector**
+   select the positive and negative roles in turn. Inspect the member
+   buttons and choose OD1 in the negative group. Read its two indices.
+   Choose the negative match below the molecular inspector and check that
+   it selects the whole group. Try changing the layout and scrolling.
+   Export both SVGs before returning to BTS. In the files identify the
+   ASP source, the ionic contact, its units and the meaning of the four
+   boundary marks in the diagram.
+3. Open **Ethanol · water hydrogen bond**. Choose **Edit molecule**,
+   remove C `atom:0`, then **Save draft**. Reopen the downloaded
+   `molecular-draft.json` with **Open draft** at the top. If asked
+   about unsaved edits, check the downloaded file before discarding
+   the in-memory edit. Check the historical warning, validate again
+   with RDKit and export the interaction SVG. Explain which molecule
+   the old observation describes. In **Missing mass demonstration**,
+   export the molecular SVG and compare missing values with the BTS mass.
+
+Record the host, source revision, observations, defects and scope accepted
+by the maintainer in [#66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66).
+Update the ledger and checkpoint together after that decision.
