@@ -153,15 +153,20 @@ def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=
                     raise ValueError(
                         f"Invalid timing or pixel observation for {key} in {directory}"
                     )
-                if (
-                    measurement.get("captureEvidence") == "changed-drawing-and-pointer-neighborhood@1"
-                    and cell["operation"] in {"hover", "pointer-select"}
-                ):
+                if measurement.get(
+                    "captureEvidence"
+                ) == "changed-drawing-and-pointer-neighborhood@1" and cell["operation"] in {
+                    "hover",
+                    "pointer-select",
+                }:
                     pointer = sample.get("pointerPixels", {})
                     before, after = pointer.get("before"), pointer.get("after")
                     if (
-                        not isinstance(before, str) or not isinstance(after, str)
-                        or len(before) != 64 or len(after) != 64 or before == after
+                        not isinstance(before, str)
+                        or not isinstance(after, str)
+                        or len(before) != 64
+                        or len(after) != 64
+                        or before == after
                     ):
                         raise ValueError(f"Missing changed pointer pixels for {key} in {directory}")
                 samples.append([frame, commit])
@@ -179,7 +184,9 @@ def summarize(directories, spike_ms, *, p95_budget=None, require_bound_receipts=
                         not isfinite(value) or value < 0
                         for value in (animation, receipt_time, decode, receipt_time + decode)
                     ):
-                        raise ValueError(f"Invalid capture delivery timing for {key} in {directory}")
+                        raise ValueError(
+                            f"Invalid capture delivery timing for {key} in {directory}"
+                        )
                     timing_samples.append(parts)
                     event_timing = timing.get("eventTiming")
                     if event_timing is not None:

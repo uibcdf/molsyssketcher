@@ -47,7 +47,9 @@ def read_cycle(samples, root):
             assert len(absent) == len(molecule["atoms"])
             assert all(row.get("data-status") == "missing" for row in absent)
         else:
-            assert metadata["covalentContinuations"] == molecule["depiction"]["covalentContinuations"]
+            assert (
+                metadata["covalentContinuations"] == molecule["depiction"]["covalentContinuations"]
+            )
 
     for name, source in (("ionic", pair), ("historical", draft["workspace"])):
         image = reopened / f"{name}.svg"
@@ -63,7 +65,9 @@ def read_cycle(samples, root):
         assert metadata["measureUnits"] == native["measure_units"]
         if name == "historical":
             assert metadata["figure"]["draftContext"] == "historical"
-            assert "Historical interactions" in "".join(ElementTree.parse(image).getroot().itertext())
+            assert "Historical interactions" in "".join(
+                ElementTree.parse(image).getroot().itertext()
+            )
         else:
             assert inspection["covalentSourceMap"] == document["covalentSourceMap"]
         rows = inspection["observations"]

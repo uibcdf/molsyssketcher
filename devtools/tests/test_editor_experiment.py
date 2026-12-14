@@ -69,7 +69,9 @@ def test_terminal_carbon_deletion_keeps_surviving_ids_after_native_renumbering()
         (0, 2, 3),
         (1, 3, 1),
     ]
-    assert [(a["id"], a["providerIndex"], a["atomMapNumber"]) for a in layout["document"]["atoms"]] == [
+    assert [
+        (a["id"], a["providerIndex"], a["atomMapNumber"]) for a in layout["document"]["atoms"]
+    ] == [
         ("atom:1", 0, 2),
         ("atom:2", 1, 3),
     ]

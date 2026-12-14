@@ -94,8 +94,11 @@ def test_worker_rejects_ambiguous_or_invalid_json_before_writing_output(tmp_path
     payload["context"]["structure"] = "copia λ 🧪"
     text = json.dumps(payload, ensure_ascii=False)
     valid = subprocess.run(
-        [*run, "--stdio"], cwd=tmp_path, input=text.encode("utf-8-sig"),
-        check=True, capture_output=True,
+        [*run, "--stdio"],
+        cwd=tmp_path,
+        input=text.encode("utf-8-sig"),
+        check=True,
+        capture_output=True,
     )
     prepared = json.loads(valid.stdout)["document"]
     assert prepared["original"] == payload["original"] and prepared["context"] == payload["context"]

@@ -108,9 +108,7 @@ def terminal_carbon_case(original, Chem, rdBase):
     document = prepared["document"]
     draft_atoms_by_map = {2: "atom:1", 3: "atom:2"}
     assert sorted(atom["atomMapNumber"] for atom in document["atoms"]) == [2, 3]
-    atoms = {
-        atom["id"]: draft_atoms_by_map[atom["atomMapNumber"]] for atom in document["atoms"]
-    }
+    atoms = {atom["id"]: draft_atoms_by_map[atom["atomMapNumber"]] for atom in document["atoms"]}
     draft_bonds_by_endpoints = {
         frozenset(bond["atoms"]): bond["id"] for bond in projection["bonds"]
     }
@@ -140,7 +138,11 @@ def terminal_carbon_case(original, Chem, rdBase):
         "validation": {
             "status": "valid",
             "graph": projection,
-            "provider": {"name": "RDKit", "version": rdBase.rdkitVersion, "operation": "SanitizeMol"},
+            "provider": {
+                "name": "RDKit",
+                "version": rdBase.rdkitVersion,
+                "operation": "SanitizeMol",
+            },
             "isomericSmiles": Chem.MolToSmiles(native),
         },
         "layouts": [

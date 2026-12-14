@@ -97,11 +97,16 @@ def test_native_atom_modes_preserve_evaluated_scope_and_complete_roles(analysis)
         assert native["page"]["occurrence_indices"] == expected
         assert native["page"]["total_count"] == len(expected)
         assert native["page"]["evaluated_structure_indices"] == [0]
-        assert native["evaluationScope"] == project_interactions(analysis, request_for())["native"]["evaluationScope"]
+        assert (
+            native["evaluationScope"]
+            == project_interactions(analysis, request_for())["native"]["evaluationScope"]
+        )
         assert len(native["page"]["participant_atoms"]) == 2 * len(expected)
         verify_quantity_records(native["page"], native["quantityRecords"])
     with pytest.raises(CorrespondenceError):
-        project_interactions(analysis, {**request_for(), "query": {"mode": "within_selection", "atomIndices": [3]}})
+        project_interactions(
+            analysis, {**request_for(), "query": {"mode": "within_selection", "atomIndices": [3]}}
+        )
 
 
 @pytest.mark.parametrize(

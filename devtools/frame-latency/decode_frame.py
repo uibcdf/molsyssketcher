@@ -1,10 +1,10 @@
 """Decode lossless compositor frames for the developer timing receiver."""
 
 import base64
-from hashlib import sha256
-from io import BytesIO
 import json
 import sys
+from hashlib import sha256
+from io import BytesIO
 
 from PIL import Image
 
@@ -30,23 +30,27 @@ def frame_pixels(request):
             raise ValueError("A measured SVG must be visible in the frame")
         view_bounds.append((left, top, right, bottom))
         crop = rgb.crop((left, top, right, bottom))
-        crops.append({
-            "sha256": sha256(crop.tobytes()).hexdigest(),
-            "drawn": any(low != high for low, high in crop.getextrema()),
-        })
+        crops.append(
+            {
+                "sha256": sha256(crop.tobytes()).hexdigest(),
+                "drawn": any(low != high for low, high in crop.getextrema()),
+            }
+        )
     result = {"marker": rgb.getpixel((px, py)), "views": crops}
     if (pointer := request.get("pointer")) is not None:
-        (left, top, right, bottom), = view_bounds
+        ((left, top, right, bottom),) = view_bounds
         x, y = pointer["x"], pointer["y"]
         if not (left <= x * width < right and top <= y * height < bottom):
             raise ValueError("The measured pointer must be inside its SVG crop")
         radius = 20  # CSS pixels, mapped to the captured resolution.
-        region = rgb.crop((
-            max(left, round((x - radius) * width)),
-            max(top, round((y - radius) * height)),
-            min(right, round((x + radius) * width)),
-            min(bottom, round((y + radius) * height)),
-        ))
+        region = rgb.crop(
+            (
+                max(left, round((x - radius) * width)),
+                max(top, round((y - radius) * height)),
+                min(right, round((x + radius) * width)),
+                min(bottom, round((y + radius) * height)),
+            )
+        )
         result["pointerPixels"] = sha256(region.tobytes()).hexdigest()
     return result
 
