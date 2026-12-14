@@ -193,6 +193,89 @@ def test_named_references_retain_coverage_and_source_axes(
 
 
 @pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+@pytest.mark.parametrize(
+    "case,atoms,sources,evidence",
+    [
+        ("temporal-presence", 3, [4, 9, 18], "implicit-single-state"),
+        ("1iep-cation-pi", 4481, [0], "explicit"),
+        ("1brs-ionic", 19, [0], "explicit"),
+        ("4g0c-water-bridge", 35, [0], "implicit-single-state"),
+    ],
+)
+def test_prepared_attachment_keeps_original_and_stored_axes_distinct(
+    references, case, atoms, sources, evidence, units
+):
+    raw = references[case + ".h5msm"]
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    request = {"analysis": entry["analysis"], "offset": 0, "limit": 3, "resolve": True}
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        window = inspect_h5msm(raw, request)["window"]
+    result = window["attachment"]
+    assert result["status"] == "attached"
+    assert result["stateEvidence"] == evidence
+    assert result["frames"] == [
+        {
+            "analysisIndex": i,
+            "sourceIndex": source,
+            "structureIndex": i,
+            "chemicalStateIndex": 0,
+            "preparation": entry["analysis"] | {"id": "chemical_states/0"},
+        }
+        for i, source in enumerate(sources)
+    ]
+    axes = result["atoms"]
+    for name in ("topologyIndices", "structureAtomIndices", "chemicalAtomIndices"):
+        assert axes[name] == list(range(atoms))
+    original = axes["sourceIndices"]
+    if case == "temporal-presence":
+        assert original == [7, 8, 12]
+        assert window["structures"][-1]["coverage"] == "unevaluated"
+    elif case == "4g0c-water-bridge":
+        report = json.loads(references["4g0c-water-bridge-report.json"])
+        assert original == report["atom_source_indices"]
+        assert sha256(raw).hexdigest() == report["h5msm_sha256"]
+    elif case == "1iep-cation-pi":
+        report = json.loads(references[case + ".json"])
+        receptor, ligand = report["source_to_output_atom_indices"]
+        assert original == receptor + ligand
+        assert window["parameters"] == report["parameters"]
+        assert window["structures"][0]["coverage"] == "evaluated-empty"
+    else:
+        report = json.loads(references[case + ".json"])
+        assert original == list(range(19))
+        asp = report["fragments"][1]
+        od1 = asp["source_atoms"][asp["output_atom_indices"].index(17)]
+        assert (od1["atom_name"], od1["atom_index"]) == ("OD1", 2896)
+
+
+def test_cli_resolves_only_an_explicit_generation_and_window(references, tmp_path):
+    path = tmp_path / "temporal-presence.h5msm"
+    raw = references[path.name]
+    path.write_bytes(raw)
+    cli = [sys.executable, "-m", system_inventory.__name__, str(path), "--resolve"]
+    missing = subprocess.run(cli, capture_output=True)
+    assert missing.returncode == 2 and missing.stdout == b""
+    name = bindingmt_references.ANALYSES["temporal-presence"]
+    output = subprocess.check_output(
+        [
+            *cli,
+            "--analysis",
+            name,
+            "--sha256",
+            sha256(raw).hexdigest(),
+            "--offset",
+            "1",
+            "--limit",
+            "1",
+        ]
+    )
+    window = json.loads(output)["window"]
+    assert window["nextOffset"] == 2
+    (frame,) = window["attachment"]["frames"]
+    assert (frame["sourceIndex"], frame["structureIndex"], frame["chemicalStateIndex"]) == (9, 1, 0)
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
 def test_temporal_presence_and_pages_match_owner_report(references, tmp_path, units):
     report = json.loads(references["temporal-presence.json"])
     path = tmp_path / "temporal-presence.h5msm"

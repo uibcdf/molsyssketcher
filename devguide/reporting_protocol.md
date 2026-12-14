@@ -59,19 +59,23 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no evidence for S01 or S03.
+skip and provide no owner-file evidence for S01, S03 or S06.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
 python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_attachment.py \
   devtools/molsysmt_adapter/tests/test_system_inventory.py \
   devtools/molsysmt_adapter/tests/test_investigation.py
 ```
 
 Check the [two archive pins](shared-development-inputs.sha256), the
 actual MolSysMT checkout and runtime, and the CLI output in a fresh
-temporary directory. The tests cover native queries and the supplied
-analytical reference. Client-host integration has its own later steps.
+temporary directory. The tests cover native queries, the supplied
+analytical reference and [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system).
+Check the four shared files under both unit policies separately from
+the synthetic reordered, unlinked and conflicting axes. Client-host
+integration has its own later steps.
 
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:

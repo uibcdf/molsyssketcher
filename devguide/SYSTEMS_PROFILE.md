@@ -1,6 +1,6 @@
 # Inspect a prepared system
 
-[0.4.0 plan](SYSTEMS_PLAN.md) · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Executed receipt](evidence/system_inventory_20261212.json)
+[0.4.0 plan](SYSTEMS_PLAN.md) · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Inventory checks](evidence/system_inventory_20261212.json) · [Attachment checks](evidence/system_attachment_20261214.json)
 
 ## Start with one view
 
@@ -70,7 +70,7 @@ It verifies the archive and copies a single member to temporary storage.
   python -m devtools.molsysmt_adapter.system_inventory "$file" \
     --analysis temporal_presence_reference \
     --sha256 4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c \
-    --offset 0 --limit 3
+    --offset 0 --limit 3 --resolve
 )
 ```
 
@@ -100,8 +100,58 @@ and counts, leaving aggregation to MolSysMT.
 | `1brs-ionic.h5msm` | 19 analysis atoms and one ionic occurrence. Inspect the [deposited map and four continuations](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues) separately. The legacy 16 hydrogen bonds retain their own preparation. |
 | `4g0c-water-bridge.h5msm` | 35 analysis atoms, one observation and ten measurement fields. The [bridge reference](PUBLIC_LIGAND_CONTACT_PROFILE.md#deposited-one-water-candidate-in-4g0c) preserves the experimental source axes and two deuteriums. |
 
-These controls verify the inventory. They do not reopen the full
-molecular drawings or certify atom correspondence to another layer.
+## Resolve a prepared system
+
+Add `--resolve` to the named window request as in the example above.
+In Python use `inspect_h5msm(payload, request | {"resolve": True})`.
+The additional `window.attachment` describes the relationship to the
+prepared system in these exact bytes. The default request remains a
+coverage query and works without any shared axes.
+
+When `status` is `attached`, use the analysis atom index to look up
+each of the four arrays in `atoms`. For instance, atom 2 in the temporal
+example has source index 12 and occupies row 2 in topology, coordinates
+and chemistry. These rows can have different orders in other files.
+
+| Field | Meaning |
+| --- | --- |
+| `sourceIndices` | Original labels saved by the analysis. In 1BRS the OD1 entry is 17. Its deposited index 2896 requires the companion preparation report. |
+| `topologyIndices` | Rows in the prepared topology. |
+| `structureAtomIndices` | Rows on the atom axis of the structures layer. |
+| `chemicalAtomIndices` | Rows on the atom axis of the chemical states layer. |
+
+Each entry in `frames` carries the analysis, source and prepared
+structure indices, the resolved chemical state and a preparation
+reference. Structure 2 in the temporal example maps to source 18 and
+prepared structure 2. It remains unevaluated even though its state is
+known. `stateEvidence` distinguishes two cases.
+
+- `explicit` means the structures layer declares a state link, as in
+  1IEP and 1BRS.
+- `implicit-single-state` means MolSysMT returned the only state through
+  `msm.get(..., structure_chemical_state_index=True)` on a shared atom
+  axis. The temporal example and 4G0C use this route. A declared unknown
+  state cannot take this route.
+
+The adapter reads MolSysMT's validated associations. The selected
+analysis, structures and chemical states must each link their atom
+axis to topology. The analysis must also link its structure axis to
+the structures layer. Either direction works when the mapping is
+unique for every needed index. Other direct declarations must agree.
+The adapter checks every analysis atom and frame before returning a
+window. A hole, ambiguous inverse or conflict with a declared analysis
+state rejects the request even if the conflict falls on another page.
+
+If a required axis or link is absent, `status` is `unattached` with a
+`reason`. The original analysis reference, coverage and counts remain
+available. Matching lengths and names carry no correspondence.
+For an existing attachment, pass the selected frame's `preparation`
+back alongside `resolve=True` to require the same state on every frame
+in the requested window. Its owner is `MolSysMT`, its ID is
+`chemical_states/<index>` and its generation is the file SHA-256.
+A missing link, changed file or different state then rejects the request.
+This identity only covers the stored preparation. Historical operation
+indices, external models and molecular drawings need separate checks.
 
 ## Host contract and limits
 
@@ -117,8 +167,9 @@ and makes no claim about omitted payloads.
 To select an entry, pass `{"analysis": entry["analysis"], "offset": 0, "limit": 2}`
 as the second argument with the same file bytes. The reference carries
 `owner`, `id` and `generation`. A private temporary file keeps discovery
-and selection on the same bytes. The adapter requests only the named
-analysis through `read_layers` and checks the loaded axis sizes. The
+and selection on the same bytes. The adapter restricts the interactions
+read to the named analysis and checks the loaded axis sizes. Resolution
+also requests associations and may query the stored chemical state. The
 `window` reports the saved method, software, parameters, unit declarations,
 evaluation scope, structure rows and `nextOffset` (null at the end).
 Counts and coverage come from the native per-structure query with
@@ -129,7 +180,9 @@ quantity verification.
 
 The development profile limits input to 8 MiB, catalogue size to 64
 names, and selected axes to 8,192 atoms and 4,096 structures. A window
-contains up to 64 structures. Serialized inventory output is limited to
+contains up to 64 structures. Resolution applies the same atom limit
+to each prepared layer and a 4,096 limit to the structure and chemical
+state counts. Serialized inventory output is limited to
 1,000,000 ASCII bytes before optional pretty printing. A bad request,
 unknown or stale reference, unsupported profile, missing dependency
 or failed native read produces an error and no inventory. The CLI can

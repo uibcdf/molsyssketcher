@@ -4,9 +4,11 @@
 
 The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
 
-- A catalogue describes an analysis axis. It can be independent of the
-  topology and deposited source. S06 must test two equal-sized axes
-  without an association and a changed chemical state.
+- The analysis, prepared topology and deposited source can each use
+  different indices. [S06](evidence/system_attachment_20261214.json)
+  checks equal-sized unlinked axes, changed maps and incompatible states.
+  S07 must still establish the identity of each requested drawing and
+  any correspondence to a deposited source.
 - A small H5MSM file may require substantially more memory when decoded.
   S08 must bound the provider process, clean up partial input and retain
   the current session on refusal. The current CLI accepts trusted files.

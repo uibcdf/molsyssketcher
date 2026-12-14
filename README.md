@@ -14,6 +14,8 @@ The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
 systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)
 lists analyses saved in a trusted H5MSM file and distinguishes evaluated
 structures with no observations from structures outside the evaluation.
+Use [`--resolve`](devguide/SYSTEMS_PROFILE.md#resolve-a-prepared-system) to
+check atom maps, structure indices and chemical states for a named analysis.
 Browser and desktop H5MSM import are planned separately.
 
 An extensible scientific 2D component for molecular exploration and

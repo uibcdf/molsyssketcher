@@ -31,7 +31,7 @@ preserves the pre-migration controls and source identities.
 | [Workspace design](WORKSPACE_DESIGN.md) | How should a researcher move between a molecule and an observation? |
 | [Workspace plan](WORKSPACE_PLAN.md) | What is the proposed 0.3.0 scope and what has been demonstrated? |
 | [Prepared systems plan](SYSTEMS_PLAN.md) | How do we move from prepared H5MSM analyses to a multi-structure workspace in 0.4.0? |
-| [System inventory](SYSTEMS_PROFILE.md) | Which structures were evaluated and how can we inspect the original analysis offline? |
+| [System inventory](SYSTEMS_PROFILE.md) | Which structures were evaluated and how do the analysis atoms and frames map to the prepared system? |
 | [0.2.0 plan](IMPLEMENTATION_PLAN.md) | What did the original 69 steps establish? |
 | [Roadmap](ROADMAP.md) | What are the usable delivery milestones and future directions? |
 | [Restart sequence](RESUMING.md) | How do we work in the recovered Forgejo clone and MolI_dev environment? |

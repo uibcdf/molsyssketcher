@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "S06. Resolve named H5MSM analysis windows against the prepared system with the public Python provider.",
+  "sourceBase": "f7ffff29b2a942d141c7a39e7f80a3ca1c20c229",
+  "sourceSha256": {
+    "devtools/molsysmt_adapter/_private/arguments.py": "dd909813a9b7c2b8df5a673f101a7bffd9961fce3108e437ce834697cb0eaac1",
+    "devtools/molsysmt_adapter/system_inventory.py": "fa2bc70ec0d6ab96eb5f17acc7d5f50914782d020afa20341d922e5a539bfd16",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "8b67fb0bb54fe671203c396baba65e20319efb835051e45e71c122fdb5269740",
+    "devtools/molsysmt_adapter/tests/test_investigation.py": "64c737ae33ef3b4db0982ef192f494d4c3816b46e02e7f7470204be612455326",
+    "devtools/molsysmt_adapter/bindingmt_references.py": "94f15928eafb3abf5eb5a8c76e421a7c389578311b9deed671eed1c2332102de",
+    "devtools/molsysmt_adapter/deposited_water.py": "45bd9798e38c1c995d0b1b739df2a48d3dee5a12aaffbbd262239fca079a83ad",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devguide/shared-development-inputs.sha256": "b0a45d03cb660d0ebebcc5f1f8e6bf5082b158667eae2ca460ed382c2238bbac",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devtools/molsysmt_adapter/tests/test_system_attachment.py": "0c3cd06900e99523413f4937fcc6c3e419576b92251834ae5888576262c64fd8"
+  },
+  "environment": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "molsysmt": {
+      "sourceHead": "5dbe1a81ac234da97034c9fedf9f9f0fbe00b606",
+      "dirty": true,
+      "runtimeVersion": "0.24.0+8.g50406ff99",
+      "metadataVersion": "0.24.0+8.g50406ff99",
+      "nativeBinarySha256": "0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a",
+      "sourceSha256": {
+        "h5msm.py": "45f4369dd84cbbe053526ecc7d61afba5a687622ef0cfc58b7ae57088ae73b0e",
+        "interactions/result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4",
+        "form/_h5msm05_associations.py": "a3aa99389d80d2dcc5ec303d36ee54a8176593592bbf7ece2672bc4e74336aab",
+        "form/file_h5msm/_modular_query.py": "9685fc3db76eedea5d5e545913c816c9a45eddf6aa1cb788a31772da02d6874e",
+        "_private/h5msm_storage/modular.py": "e3ae1853db1efcb988feae08defe8a65e87922b4805c1ff357ed3e7223ea86ac"
+      },
+      "note": "The shared editable checkout had other development changes. The recorded reader files and HEAD stayed stable across the final local run. A separate repeat used git archive of molsysmt/ at sourceHead in a private PYTHONPATH with only the existing native binary and generated version stamp added. The imported package path was checked before pytest.",
+      "versionStampSha256": "cf83d6f14f0a6d5da3bf4e45d170b5773b9e2e3cc842326210c7d8e1b3496e13"
+    },
+    "support": {
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pytest-receptor": "1.2.3+6.g4687c72"
+    }
+  },
+  "sharedDirectory": "/fast_data_2/MolI/molsyssketcher/local_data/native/structures-20261212",
+  "archives": [
+    {
+      "file": "three-references.zip",
+      "url": "https://git.uibcdf.org/attachments/e4668de2-6c12-48c5-85ca-5ddf44df236e",
+      "sha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+      "bytes": 331001,
+      "verifiedMembers": 11
+    },
+    {
+      "file": "4g0c-water-bridge.zip",
+      "url": "https://git.uibcdf.org/attachments/1abd283d-e5b9-4951-9a4f-cdb7e01175ca",
+      "sha256": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+      "bytes": 21201,
+      "verifiedMembers": 3
+    }
+  ],
+  "samples": [
+    {
+      "file": "1iep-cation-pi.h5msm",
+      "sha256": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+      "analysis": "1IEP_cation_pi_rdkit_charge_model",
+      "atoms": 4481,
+      "stateEvidence": "explicit",
+      "chemicalStateIndices": [
+        0
+      ],
+      "sourceStructureIndices": [
+        0
+      ],
+      "preparedStructureIndices": [
+        0
+      ],
+      "control": "Receptor and ligand order matches the charge-model report. Structure 0 was evaluated without observations."
+    },
+    {
+      "file": "1brs-ionic.h5msm",
+      "sha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+      "analysis": "1BRS_ARG83_ASP39_ionic_interface",
+      "atoms": 19,
+      "stateEvidence": "explicit",
+      "chemicalStateIndices": [
+        0
+      ],
+      "sourceStructureIndices": [
+        0
+      ],
+      "preparedStructureIndices": [
+        0
+      ],
+      "control": "The analysis retains 19 prepared source labels. OD1 maps from prepared atom 17 to deposited atom 2896 only through the separate fragment report."
+    },
+    {
+      "file": "4g0c-water-bridge.h5msm",
+      "sha256": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+      "analysis": "4G0C_deuterated_water_bridge_control",
+      "atoms": 35,
+      "stateEvidence": "implicit-single-state",
+      "chemicalStateIndices": [
+        0
+      ],
+      "sourceStructureIndices": [
+        0
+      ],
+      "preparedStructureIndices": [
+        0
+      ],
+      "control": "All 35 original atom labels match the report. Prepared rows run from 0 to 34."
+    },
+    {
+      "file": "temporal-presence.h5msm",
+      "sha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+      "analysis": "temporal_presence_reference",
+      "atoms": 3,
+      "stateEvidence": "implicit-single-state",
+      "chemicalStateIndices": [
+        0,
+        0,
+        0
+      ],
+      "sourceStructureIndices": [
+        4,
+        9,
+        18
+      ],
+      "preparedStructureIndices": [
+        0,
+        1,
+        2
+      ],
+      "control": "Analysis source atom indices [7, 8, 12] remain distinct from prepared [0, 1, 2]. Structure 2 stays unevaluated."
+    }
+  ],
+  "controls": {
+    "ownerFiles": "Both archive hashes and all 14 member digests checked. Each analysis was resolved under Pint nm/ps and pm/fs. The stored topology, structure atom and chemical atom indices matched the analysis order in all four files.",
+    "synthetic": "MolSysMT write_layers, H5MSM 1.0. Analysis atoms [0, 1] mapped to source [7, 11], topology [2, 0], structures [0, 1] and chemistry [1, 2]. Source structures [4, 9] mapped to prepared [2, 0] with states [0, 1]. Repeated frames retained independent source labels and evaluation coverage.",
+    "independent": "Unlinked equal-sized axes and links to a different analysis left the window independently inspectable. An unrelated disconnected axis prevented implicit joint resolution.",
+    "refusals": "Incomplete atom, frame or state maps, ambiguous reverse, contradictory atom cycle, analysis state conflicts, stale preparation with unchanged state index, malformed request and incompatible expected state. A conflict beyond the requested window still refused the attachment.",
+    "cli": "Ran the documented temporary archive example. Also checked offset 1, limit 1 and refusal of --resolve without a named generation."
+  },
+  "verification": {
+    "selector": "MOLI_DEV_DATA_ROOT=/fast_data_2/MolI python -B -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_system_attachment.py devtools/molsysmt_adapter/tests/test_system_inventory.py devtools/molsysmt_adapter/tests/test_investigation.py",
+    "editableAndGuide": {
+      "passed": 42,
+      "skipped": 0,
+      "memoryPeakBytes": 311840768,
+      "pidsPeak": 20
+    },
+    "isolatedOwnerSource": {
+      "passed": 42,
+      "skipped": 0,
+      "memoryPeakBytes": 559411200,
+      "pidsPeak": 4
+    },
+    "formatting": {
+      "ruff": "0.16.5",
+      "results": "ruff check . and ruff format --check . passed for 162 files. The separate format change preserves the parsed Python trees after normalizing the order of five standard-library imports in decode_frame.py.",
+      "regressions": "45 passed with the built public module in test_projection.py, test_editor_experiment.py, test_frame_latency_summary.py and test_rdkit_worker_archive.py.",
+      "memoryPeakBytes": 519507968,
+      "pidsPeak": 24
+    },
+    "node": {
+      "version": "24.22.1",
+      "npm": "11.19.1",
+      "commands": ["npm ci --offline", "npm run check", "npm run pack:check"],
+      "publicTestsPassed": 161,
+      "experimentTestsPassed": 14,
+      "skipped": 0,
+      "cleanConsumerFiles": 91,
+      "tarballIntegrity": "sha512-VbW+RRelEGNdrgSTYZsB+aC2nC8ywzebjGt/H12lr0hQPQsXy6Cmay5N3xVQfffCRKMn+wgt+XvT9kIUjDElIw==",
+      "memoryPeakBytes": 601944064,
+      "pidsPeak": 51
+    },
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128,
+      "scope": "Separate sequential systemd user units for provider tests and Node. Peaks include temporary inputs and child processes."
+    }
+  },
+  "limits": "Trusted local inputs only. Prepared identity is scoped to a file digest and a stored chemical state. This check covers no drawing, 3D binding, client file picker or physical-display acceptance. W14 remains open."
+}

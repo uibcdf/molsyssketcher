@@ -9,6 +9,7 @@ from devtools.rdkit_adapter._private.arguments import MAX_BLOCK_LENGTH, MAX_SMIL
 from .smonitor import ArgumentError, DraftSnapshotError
 
 NATIVE_ATOM_LIMIT = 8192
+NATIVE_STRUCTURE_LIMIT = 4096
 H5MSM_FILE_LIMIT = 8 * 1024 * 1024
 STRUCTURE_WINDOW_LIMIT = 64
 VALIDATED_DRAFT_FILE_LIMIT = 256 * 1024
@@ -43,12 +44,22 @@ def validate_structure_window(value, ctx):
         return {}
     if (
         type(value) is not dict
-        or set(value) != {"analysis", "offset", "limit"}
+        or not {"analysis", "offset", "limit"}.issubset(value)
+        or value.keys() - {"analysis", "offset", "limit", "resolve", "preparation"}
         or not reference(value["analysis"])
         or value["analysis"]["owner"] != "MolSysMT"
-        or not integer(value["offset"], 4095)
+        or not integer(value["offset"], NATIVE_STRUCTURE_LIMIT - 1)
         or not integer(value["limit"], STRUCTURE_WINDOW_LIMIT)
         or not value["limit"]
+        or type(value.get("resolve", False)) is not bool
+        or (
+            "preparation" in value
+            and (
+                not value.get("resolve")
+                or not reference(value["preparation"])
+                or value["preparation"]["owner"] != "MolSysMT"
+            )
+        )
     ):
         raise ArgumentError(reason="expected a MolSysMT analysis and a bounded structure window")
     return deepcopy(value)

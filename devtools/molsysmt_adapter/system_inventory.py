@@ -1,4 +1,4 @@
-"""List analyses or inspect coverage in one trusted local H5MSM file."""
+"""List analyses, inspect coverage or resolve prepared axes in a trusted local H5MSM file."""
 
 import argparse
 import json
@@ -13,6 +13,7 @@ from smonitor import METADATA_ONLY, signal
 from ._private.arguments import (
     H5MSM_FILE_LIMIT,
     NATIVE_ATOM_LIMIT,
+    NATIVE_STRUCTURE_LIMIT,
     STRUCTURE_WINDOW_LIMIT,
     identifier,
 )
@@ -24,11 +25,11 @@ from ._private.smonitor import (
     ProviderError,
     UnsupportedProfileError,
 )
+from ._private.system_attachment import resolve_attachment
 from .projection import _json
 
 
-def _catalogue(reader, path, generation):
-    sizes = reader.read_axis_sizes(path)
+def _catalogue(reader, path, generation, sizes):
     names = {name for layer, name, _ in sizes if layer == "interactions"}
     if len(names) > 64 or not all(identifier(name) for name in names):
         raise UnsupportedProfileError(reason="interaction analysis inventory")
@@ -57,18 +58,21 @@ def _catalogue(reader, path, generation):
     }
 
 
-def _window(reader, path, entries, request):
+def _window(msm, path, entries, request, sizes):
     ref = request["analysis"]
     entry = next((row for row in entries if row["analysis"] == ref), None)
     if entry is None:
         raise CorrespondenceError()
-    if not 0 < entry["nAtoms"] <= NATIVE_ATOM_LIMIT or entry["nStructures"] > 4096:
+    if (
+        not 0 < entry["nAtoms"] <= NATIVE_ATOM_LIMIT
+        or entry["nStructures"] > NATIVE_STRUCTURE_LIMIT
+    ):
         raise UnsupportedProfileError(reason="native axis extent")
     start = request["offset"]
     if start >= entry["nStructures"]:
         raise ArgumentError(reason="structure window starts outside the named analysis")
     stop = min(start + request["limit"], entry["nStructures"])
-    layer = reader.read_layers(path, layers="interactions", analysis_names=[ref["id"]])
+    layer = msm.h5msm.read_layers(path, layers="interactions", analysis_names=[ref["id"]])
     native = layer["interactions"][ref["id"]]
     if (native.n_atoms, native.n_structures) != (entry["nAtoms"], entry["nStructures"]):
         raise CorrespondenceError()
@@ -90,7 +94,7 @@ def _window(reader, path, entries, request):
                 "occurrenceCount": count,
             }
         )
-    return {
+    window = {
         "analysis": ref,
         "sourceId": native.source_id,
         "method": native.method,
@@ -101,6 +105,9 @@ def _window(reader, path, entries, request):
         "structures": structures,
         "nextOffset": stop if stop < native.n_structures else None,
     }
+    if request.get("resolve"):
+        window["attachment"] = resolve_attachment(msm, path, sizes, native, window, request)
+    return window
 
 
 @signal(tags=["molsyssketcher", "molsysmt", "inventory"], capture_policy=METADATA_ONLY)
@@ -118,9 +125,14 @@ def inspect_h5msm(payload, request):
     Inputs are trusted local file bytes and a request containing analysis, offset
     and limit. All structure indices belong to the selected analysis. Its source
     indices do not imply a map to another layer, chemical state or 3D model.
+    Set resolve=True to request a prepared-system attachment. An optional
+    preparation reference must match every requested frame.
     """
     generation = sha256(payload).hexdigest()
-    if request and generation != request["analysis"]["generation"]:
+    if request and (
+        generation != request["analysis"]["generation"]
+        or ("preparation" in request and generation != request["preparation"]["generation"])
+    ):
         raise CorrespondenceError()
     check_dependency(
         "molsysmt",
@@ -141,9 +153,10 @@ def inspect_h5msm(payload, request):
         with TemporaryDirectory(prefix="sketcher-inventory-") as directory:
             path = Path(directory) / "source.h5msm"
             path.write_bytes(payload)
-            result = _catalogue(reader, path, generation)
+            sizes = reader.read_axis_sizes(path)
+            result = _catalogue(reader, path, generation, sizes)
             if request:
-                result["window"] = _window(reader, path, result["analyses"], request)
+                result["window"] = _window(msm, path, result["analyses"], request, sizes)
         result["reader"] = {"name": "MolSysMT", "version": msm.__version__}
         result = _json(result, np)
         if len(json.dumps(result, allow_nan=False)) > 1_000_000:
@@ -162,15 +175,23 @@ def main():
     parser.add_argument("--sha256", help="File generation from the same inventory")
     parser.add_argument("--offset", type=int)
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--resolve",
+        action="store_true",
+        help="Resolve prepared layer and state links for the selected analysis",
+    )
     args = parser.parse_args()
     request = {}
-    if any(v is not None for v in (args.analysis, args.sha256, args.offset, args.limit)):
+    if args.resolve or any(
+        v is not None for v in (args.analysis, args.sha256, args.offset, args.limit)
+    ):
         if not args.analysis or not args.sha256:
             parser.error("Provide --analysis and --sha256 together.")
         request = {
             "analysis": {"owner": "MolSysMT", "id": args.analysis, "generation": args.sha256},
             "offset": 0 if args.offset is None else args.offset,
             "limit": STRUCTURE_WINDOW_LIMIT if args.limit is None else args.limit,
+            "resolve": args.resolve,
         }
     try:
         with args.file.open("rb") as stream:
