@@ -4,8 +4,6 @@ from hashlib import sha256
 
 from argdigest import register_pipeline
 
-from devtools.rdkit_adapter._private.arguments import MAX_BLOCK_LENGTH, MAX_SMILES_LENGTH
-
 from .smonitor import ArgumentError, DraftSnapshotError
 
 NATIVE_ATOM_LIMIT = 8192
@@ -112,6 +110,8 @@ def validate_draft_file(value, ctx):
     exports = snapshot["exports"]
     if type(exports) is not dict or set(exports) != {"smiles", "mol"}:
         raise DraftSnapshotError(reason="expected both native chemical exports")
+    from devtools.rdkit_adapter._private.arguments import MAX_BLOCK_LENGTH, MAX_SMILES_LENGTH
+
     for field, limit in (("smiles", MAX_SMILES_LENGTH), ("mol", MAX_BLOCK_LENGTH)):
         text = exports[field]
         if not isinstance(text, str) or not text.strip() or len(text) > limit or "\0" in text:

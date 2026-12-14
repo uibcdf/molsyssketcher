@@ -24,8 +24,22 @@
     [hidden] {
       display: none !important;
     }
+    #systems,
     #import-tools {
       margin-block: 0.6em;
+    }
+    #system-catalogue {
+      background: white;
+      border-left: 4px solid #185744;
+      padding: 0.75rem 1rem;
+      overflow-wrap: anywhere;
+    }
+    #system-catalogue p {
+      margin: 0.4rem 0;
+    }
+    #system-catalogue select {
+      min-width: 0;
+      max-width: 100%;
     }
     #start-hint {
       padding: 1rem 1.25rem;
@@ -40,6 +54,7 @@
     #start-hint p {
       margin: 0.35rem 0 0;
     }
+    #systems summary,
     #import-tools summary {
       cursor: pointer;
       font-weight: 600;
@@ -363,6 +378,34 @@
     </label>
     <button type="button" id="cancel" disabled>Cancel opening</button>
   </form>
+  <details id="systems">
+    <summary>Open H5MSM</summary>
+    <p id="system-hint">This workspace has no Python host for H5MSM.</p>
+    <div class="exports" id="system-controls" hidden>
+      <label
+        >Trusted H5MSM file
+        <input type="file" id="system-file" accept=".h5msm" />
+      </label>
+      <button type="button" id="system-cancel" disabled>Cancel reading</button>
+    </div>
+    <p id="system-status" role="status"></p>
+    <section id="system-catalogue" hidden>
+      <strong id="system-name"></strong>
+      <p>
+        <label id="system-choice"
+          >Analysis
+          <select id="system-analysis"></select
+        ></label>
+      </p>
+      <p id="system-counts"></p>
+      <details>
+        <summary>File identity and reader</summary>
+        <p id="system-reader"></p>
+        <code id="system-sha"></code>
+      </details>
+      <button type="button" id="system-close">Close catalogue</button>
+    </section>
+  </details>
   <details id="import-tools">
     <summary>Import molecule</summary>
     <p id="import-provider">

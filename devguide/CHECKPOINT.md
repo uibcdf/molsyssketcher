@@ -5,7 +5,7 @@ Updated **2026-12-14** · Forgejo `main` · Linux `MolI_dev@3.14`
 ## Restart from here
 
 The proposed [0.4.0 prepared systems plan](SYSTEMS_PLAN.md) records
-**16 steps: 6 done, 0 partial, 0 active, 0 blocked and 10 todo**.
+**16 steps: 7 done, 0 partial, 0 active, 0 blocked and 9 todo**.
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
 tracks this cycle. S01–S03 cover the [shared reference files](WORKSPACE.md#shared-development-data-on-ixtlilton),
 the [local Python inventory](SYSTEMS_PROFILE.md) and the [native temporal comparison](evidence/system_inventory_20261212.json).
@@ -17,13 +17,17 @@ standalone Qt and the strict verification profile in Sabueso Qt.
 S06 adds [prepared atom and structure maps](SYSTEMS_PROFILE.md#resolve-a-prepared-system)
 to the Python reader. The [receipt](evidence/system_attachment_20261214.json)
 distinguishes explicit state links from single-state resolution by MolSysMT.
+S08 opens a separate [H5MSM catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace)
+in the browser and the installed Qt app with `--systems`. The
+[receivers](evidence/system_catalogue_20261214.json) check both views,
+selections and a modified draft during file replacement and recovery.
 
-- Continue remotely with S08 (trusted H5MSM import in the clients).
-  S07 (exact source selection and molecular drawings) can also start. Reuse the
+- Continue remotely with S09 (structure navigation and verified pages)
+  or S07 (exact source selection and molecular drawings). Reuse the
   [restart commands](RESUMING.md) and [selectors](reporting_protocol.md#executable-selectors).
 - For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
   and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
-  display review was performed during S01–S06.
+  display review was performed during S01–S06 or S08.
 
 ## Earlier milestones
 

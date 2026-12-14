@@ -8,7 +8,7 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW_DIRECTORY = ROOT / "devguide" / "evidence"
@@ -17,7 +17,40 @@ REVIEW_RECEIPT = REVIEW_DIRECTORY / "guided_workspace_review_20261201.json"
 SAMPLES = "site/samples.json"
 
 
-def build_wheel(destination, *, editor=False):
+def build_inventory_worker(destination):
+    """Ship the catalogue reader separately from the optional editor and provider."""
+    adapter = "devtools/molsysmt_adapter/"
+    paths = [
+        "LICENSE",
+        "devtools/__init__.py",
+        "devtools/_owner_json.py",
+        *(
+            adapter + file
+            for file in (
+                "__init__.py",
+                "_argdigest.py",
+                "_depdigest.py",
+                "_smonitor.py",
+                "_private/arguments.py",
+                "_private/profiles.py",
+                "_private/system_attachment.py",
+                "_private/smonitor/__init__.py",
+                "_private/smonitor/catalog.py",
+                "projection.py",
+                "system_inventory.py",
+            )
+        ),
+    ]
+    with ZipFile(destination, "x") as archive:
+        archive.writestr(
+            ZipInfo("__main__.py"), (ROOT / "devtools/system_inventory_worker.py").read_bytes()
+        )
+        archive.writestr(ZipInfo(adapter + "_private/__init__.py"), b"")
+        for path in paths:
+            archive.writestr(ZipInfo(path), (ROOT / path).read_bytes())
+
+
+def build_wheel(destination, *, editor=False, systems=False):
     with TemporaryDirectory(prefix="molsyssketcher-desktop-build-") as temporary:
         stage = Path(temporary)
         receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
@@ -55,10 +88,13 @@ def build_wheel(destination, *, editor=False):
                 str(package / "site"),
                 "--snapshots",
                 str(samples_file),
+                *(["--systems"] if systems else []),
                 *(["--editor", "--participant-review", str(cases)] if editor else []),
             ],
             check=True,
         )
+        if systems:
+            build_inventory_worker(package / "system-inventory.pyz")
         if editor:
             subprocess.run(
                 [
@@ -84,7 +120,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for the development wheel.")
     parser.add_argument("--editor", action="store_true", help="include the optional RDKit editor")
+    parser.add_argument(
+        "--systems", action="store_true", help="include the optional H5MSM catalogue"
+    )
     options = parser.parse_args()
     if options.output.exists():
         parser.error("Supply a new output directory.")
-    print(build_wheel(options.output, editor=options.editor))
+    print(build_wheel(options.output, editor=options.editor, systems=options.systems))

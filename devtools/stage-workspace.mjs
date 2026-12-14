@@ -9,6 +9,7 @@ const {
   values: {
     snapshots,
     editor,
+    systems,
     "participant-review": review,
     "verify-quantities": verify,
   },
@@ -17,6 +18,7 @@ const {
   options: {
     snapshots: { type: "boolean" },
     editor: { type: "boolean" },
+    systems: { type: "boolean" },
     "verify-quantities": { type: "boolean" },
     "participant-review": { type: "string" },
   },
@@ -190,6 +192,11 @@ if (review) {
       </select>`,
   );
 }
+if (systems)
+  html = html.replace(
+    "<title>",
+    '<meta name="system-inventory" content="molsysmt" /><title>',
+  );
 if (verify)
   html = html.replace(
     "<title>",
@@ -197,7 +204,7 @@ if (verify)
   );
 stageExample(site, {
   kind: "workspace-example",
-  includeServer: !snapshots || editor || !!review || verify,
+  includeServer: !snapshots || editor || !!review || verify || systems,
   files: {
     "index.html": editor
       ? html.replace(
@@ -218,7 +225,17 @@ stageExample(site, {
         new URL("../examples/workspace-draft.mjs", import.meta.url),
       ),
     }),
-    ...((editor || verify) && {
+    ...((systems || editor) && {
+      "workspace-provider.mjs": readFileSync(
+        new URL("../examples/workspace-provider.mjs", import.meta.url),
+      ),
+    }),
+    ...(systems && {
+      "system-catalogue.mjs": readFileSync(
+        new URL("../examples/system-catalogue.mjs", import.meta.url),
+      ),
+    }),
+    ...((editor || verify || systems) && {
       "provider-route.mjs": readFileSync(
         new URL("./source-preparation-route.mjs", import.meta.url),
       ),

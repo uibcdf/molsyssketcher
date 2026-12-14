@@ -77,6 +77,39 @@ Check the four shared files under both unit policies separately from
 the synthetic reordered, unlinked and conflicting axes. Client-host
 integration has its own later steps.
 
+For S08 use the [gallery recipe](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+through its `unzip` command. Substitute the following commands for
+staging and starting the preview in that subshell. Use a short path below `/tmp` on
+Ixtlilton so the Chromium profile socket fits. Set `SABUESO` to the
+absolute path to the local Sabueso checkout for its automation driver.
+Use the pinned Node/npm, a built module and the desktop development
+environment. Each receiver takes a new output path.
+
+```bash
+export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+python -m devtools.system_catalogue_inputs "$work/inputs"
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_worker.py
+node --test --test-isolation=none devtools/system-inventory-route.test.mjs tests/system-catalogue.test.mjs
+node devtools/stage-workspace.mjs "$work/plain" --snapshots "$work/site/samples.json"
+node devtools/receive-system-catalogue.mjs "$work/plain" "$work/no-host"
+node devtools/stage-workspace.mjs "$work/systems" --snapshots "$work/site/samples.json" \
+  --systems --editor --participant-review "$work/cases"
+node devtools/receive-system-catalogue.mjs "$work/systems" "$work/browser" "$work/inputs"
+python desktop/build.py "$work/wheel" --systems --editor
+python -m pip install --no-index --no-deps --no-cache-dir --no-compile \
+  --target "$work/installed" "$work"/wheel/*.whl
+node devtools/receive-desktop-draft.mjs "$work/installed" "$work/qt" "$SABUESO" systems "$work/inputs"
+cmp "$work/browser/workspace.json" "$work/qt/workspace.json"
+```
+
+The two clients delay a real reply and shorten the file-read timer for
+the UI controls. Separate supervisor tests kill deliberately stalled
+workers, check their temporary files disappear and exercise cancellation,
+timeouts and shutdown. Record any skipped Qt test. The extra draft check
+runs only with the editor enabled. [S08 receipt](evidence/system_catalogue_20261214.json)
+
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:
 

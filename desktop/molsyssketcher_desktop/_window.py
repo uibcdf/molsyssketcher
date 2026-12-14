@@ -25,7 +25,7 @@ OUTPUTS = {
 
 
 @dep_digest("PySide6")
-def open_window(site, *, draft_worker=None):
+def open_window(site, *, draft_worker=None, inventory_worker=None):
     from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QIODevice, QUrl
     from PySide6.QtWebEngineCore import (
         QWebEngineDownloadRequest,
@@ -123,10 +123,10 @@ def open_window(site, *, draft_worker=None):
     page = WorkspacePage(profile, view)
     page.windowCloseRequested.connect(window.finish_close)
     provider = None
-    if draft_worker is not None:
-        from ._draft_provider import install_draft_provider
+    if draft_worker is not None or inventory_worker is not None:
+        from ._draft_provider import install_workspace_provider
 
-        provider = install_draft_provider(page, draft_worker)
+        provider = install_workspace_provider(page, draft_worker, inventory_worker)
     view.setPage(page)
     window.setCentralWidget(view)
     output_directory = Path.home()

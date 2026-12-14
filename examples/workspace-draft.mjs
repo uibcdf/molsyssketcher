@@ -13,6 +13,7 @@ import {
   supportsMolecularDraftSource,
   SketcherError,
 } from "./assets/share/molsyssketcher/dist/index.js";
+import { requestQt } from "./workspace-provider.mjs";
 
 const bondStyle = ["", "single", "double", "triple"];
 
@@ -71,41 +72,13 @@ async function requestDraft(payload, signal, importing = false) {
   const key = importing
     ? "import-" + payload.context.molecule.generation
     : payload.revision;
-  return new Promise((resolve, reject) => {
-    let bridge;
-    function release() {
-      deadline.removeEventListener("abort", abort);
-      bridge?.prepared.disconnect(receive);
-    }
-    function abort() {
-      release();
-      bridge?.cancel(key);
-      reject(deadline.reason);
-    }
-    function receive(revision, reply) {
-      if (revision !== key) return;
-      release();
-      try {
-        resolve(JSON.parse(reply));
-      } catch (error) {
-        reject(error);
-      }
-    }
-    deadline.throwIfAborted();
-    deadline.addEventListener("abort", abort, { once: true });
-    window.molsyssketcherDraftChannel
-      .then((provider) => {
-        if (deadline.aborted) return;
-        bridge = provider;
-        bridge.prepared.connect(receive);
-        if (importing) bridge.importSource(key, body);
-        else bridge.submit(key, body);
-      })
-      .catch((error) => {
-        release();
-        reject(error);
-      });
-  });
+  return requestQt(
+    window.molsyssketcherDraftChannel,
+    importing ? "importSource" : "submit",
+    key,
+    body,
+    deadline,
+  );
 }
 
 function mountStereoNotice(panel, source, download) {

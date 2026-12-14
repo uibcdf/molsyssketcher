@@ -16,7 +16,9 @@ Python. [S04–S05](evidence/workspace_start_20261212.json) protect modified
 drafts on normal exit and enable independent JSON views from an empty start.
 [S06](evidence/system_attachment_20261214.json) resolves the prepared
 axes and chemical states in Python and keeps unlinked analyses inspectable.
-Client H5MSM import and attachment to the two views remain open.
+[S08](evidence/system_catalogue_20261214.json) opens the catalogue in
+Chromium and standalone Qt. Structure navigation, verified page display
+and attaching the selected data to drawings remain open.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Workspace review — 2026-12-11

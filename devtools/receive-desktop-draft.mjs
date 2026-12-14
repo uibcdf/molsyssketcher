@@ -15,11 +15,12 @@ import { pathToFileURL } from "node:url";
 import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
 import { receiveCycle } from "./receive-workspace-cycle.mjs";
 import { receiveStart } from "./receive-workspace-start.mjs";
+import { receiveCatalogue } from "./receive-system-catalogue.mjs";
 
 const [installedArg, outputArg, sabuesoArg, cycle, previous] =
   process.argv.slice(2);
-if (cycle && !["write", "reopen", "start"].includes(cycle))
-  throw Error("Use write, reopen or start.");
+if (cycle && !["write", "reopen", "start", "systems"].includes(cycle))
+  throw Error("Use write, reopen, start or systems.");
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
     "Supply the private desktop installation, evidence path and Sabueso test driver checkout.",
@@ -42,7 +43,9 @@ const receipt = {
   state: "failed",
   displayProfile: "qt-offscreen",
   manifestSha256: sha("site/handoff-manifest.json"),
-  workerSha256: sha("draft-preparer.pyz"),
+  workerSha256: sha(
+    cycle === "systems" ? "system-inventory.pyz" : "draft-preparer.pyz",
+  ),
   checks: {},
   errors: [],
 };
@@ -295,7 +298,12 @@ try {
       );
       unlinkSync(reply);
     };
-    const journey = cycle === "start" ? receiveStart : receiveCycle;
+    const journey =
+      cycle === "start"
+        ? receiveStart
+        : cycle === "systems"
+          ? receiveCatalogue
+          : receiveCycle;
     await journey({
       page,
       check,

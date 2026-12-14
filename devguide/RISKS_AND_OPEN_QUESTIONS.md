@@ -10,8 +10,10 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   S07 must still establish the identity of each requested drawing and
   any correspondence to a deposited source.
 - A small H5MSM file may require substantially more memory when decoded.
-  S08 must bound the provider process, clean up partial input and retain
-  the current session on refusal. The current CLI accepts trusted files.
+  [S08](evidence/system_catalogue_20261214.json) limits the catalogue
+  worker and tests cleanup. Check the same limits again when S09 reads
+  a full named analysis and verifies its physical records. Both routes
+  require trusted files.
 - Two observations can represent one presence. S03 checks the owner's
   reduction. S11 must expose the denominator and keep original observations
   available when the evaluated subset changes.

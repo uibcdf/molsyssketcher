@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 6 done, 0 partial, 0 active, 0 blocked and 10 todo**.
+**16 steps: 7 done, 0 partial, 0 active, 0 blocked and 9 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -28,7 +28,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S05 | done | S04 | Start without an example. Open one molecule or one analysis before the other pane exists. Keep import, refusal and export usable for the populated view. A missing pane has no invented snapshot. Reopen older two-view files unchanged. [Single views](SYSTEMS_PROFILE.md#start-with-one-view) · [Receipt](evidence/workspace_start_20261212.json) |
 | S06 | done | S02 | Resolve explicit layer associations, atom maps, structural frames and chemical states with MolSysMT. Refuse incompatible equal-sized axes, stale preparation and incomplete maps. Keep an unattached analysis inspectable with its own identity. [Profile](SYSTEMS_PROFILE.md#resolve-a-prepared-system) · [Receipt](evidence/system_attachment_20261214.json) |
 | S07 | todo | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. |
-| S08 | todo | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. |
+| S08 | done | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. [Profile](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace) · [Receipt](evidence/system_catalogue_20261214.json) |
 | S09 | todo | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. |
 | S10 | todo | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. |
 | S11 | todo | S03, S09 | Request the owner aggregate in the workspace. Expose the evaluated denominator, weights, excluded frames and source pages. Switch between the summary and its individual structures. Check zero denominator and different sampling orders. |
@@ -40,7 +40,8 @@ its dependencies and controls pass. Keep this ledger and the
 
 ## Work order
 
-S08 can now connect the catalogue to the empty workspace on Ixtlilton.
+S09 can now connect the catalogue to structure navigation. Retain the
+exact file generation through the native page and quantity checks.
 S07 can proceed independently with the verified prepared axes from S06.
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.

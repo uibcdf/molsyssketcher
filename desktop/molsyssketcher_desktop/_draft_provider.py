@@ -1,15 +1,27 @@
-"""Run the installed draft worker away from the Qt GUI thread."""
+"""Supervise installed workspace workers away from the Qt GUI thread."""
 
+import base64
 import json
 import sys
+from tempfile import TemporaryDirectory
 
-from PySide6.QtCore import QFile, QIODevice, QObject, QProcess, QTimer, Signal, Slot
+from PySide6.QtCore import (
+    QFile,
+    QIODevice,
+    QObject,
+    QProcess,
+    QProcessEnvironment,
+    QTimer,
+    Signal,
+    Slot,
+)
 from PySide6.QtWebChannel import QWebChannel
 from PySide6.QtWebEngineCore import QWebEngineScript
 
 from ._smonitor import WorkspaceInstallationError
 
 INPUT_BYTES = 1_000_000
+SYSTEM_BYTES = 8 * 1024**2
 OUTPUT_BYTES = 2_000_000
 DEADLINE_MS = 10_000
 
@@ -18,40 +30,42 @@ def _failure(code):
     return {"status": "failed", "code": code}
 
 
-def install_draft_provider(page, worker):
-    provider = DraftProvider(page, worker)
+def install_workspace_provider(page, worker, inventory):
+    provider = WorkspaceProvider(page, worker, inventory)
     channel = QWebChannel(page)
-    channel.registerObject("draftProvider", provider)
+    channel.registerObject("workspaceProvider", provider)
     page.setWebChannel(channel)
 
     library = QFile(":/qtwebchannel/qwebchannel.js")
     if not library.open(QIODevice.OpenModeFlag.ReadOnly):
         raise WorkspaceInstallationError()
     script = QWebEngineScript()
-    script.setName("MolSysSketcher draft provider")
+    script.setName("MolSysSketcher workspace provider")
     script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
     script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
     script.setSourceCode(
         bytes(library.readAll()).decode("utf-8")
         + """
-        window.molsyssketcherDraftChannel = new Promise((resolve) => {
+        window.molsyssketcherProvider = new Promise((resolve) => {
           new QWebChannel(qt.webChannelTransport, (channel) => {
-            resolve(channel.objects.draftProvider);
+            resolve(channel.objects.workspaceProvider);
           });
         });
         """
+        + ("window.molsyssketcherDraftChannel = window.molsyssketcherProvider;" if worker else "")
     )
     page.scripts().insert(script)
     return provider
 
 
-class DraftProvider(QObject):
+class WorkspaceProvider(QObject):
     prepared = Signal(str, str)
     draftSaveFinished = Signal(str, str)
 
-    def __init__(self, parent, worker):
+    def __init__(self, parent, worker, inventory):
         super().__init__(parent)
         self.worker = worker
+        self.inventory = inventory
         self.process = None
         self.request_id = None
 
@@ -66,21 +80,47 @@ class DraftProvider(QObject):
     def importSource(self, request_id, text):
         self._submit(request_id, text, "--stdio", "molecular-preparation-result")
 
+    @Slot(str, str)
+    def inspectSystem(self, request_id, text):
+        self._submit(request_id, text, None, "h5msm-analysis-inventory")
+
     def _submit(self, request_id, text, route, result_kind):
         if self.process is not None:
             self._reply(request_id, _failure("provider-busy"))
             return
+        binary = route is None
+        worker = self.inventory if binary else self.worker
+        if worker is None:
+            self._reply(request_id, _failure("provider-unavailable"))
+            return
+        limit = SYSTEM_BYTES if binary else INPUT_BYTES
         try:
-            body = text.encode("utf-8") if len(text) <= INPUT_BYTES else b""
-        except UnicodeEncodeError:
+            if binary:
+                body = (
+                    base64.b64decode(text, validate=True)
+                    if len(text) <= 4 * ((limit + 2) // 3)
+                    else b""
+                )
+            else:
+                body = text.encode("utf-8") if len(text) <= limit else b""
+        except ValueError:
             body = b""
-        if not body or len(body) > INPUT_BYTES:
+        if not body or len(body) > limit:
             self._reply(request_id, _failure("invalid-request"))
             return
 
+        try:
+            scratch = TemporaryDirectory(prefix="sketcher-h5msm-") if binary else None
+        except OSError:
+            self._reply(request_id, _failure("provider-failed"))
+            return
         process = QProcess(self)
+        if scratch:
+            environment = QProcessEnvironment.systemEnvironment()
+            environment.insert("TMPDIR", scratch.name)
+            process.setProcessEnvironment(environment)
         process.setProgram(sys.executable)
-        process.setArguments(["-I", "-B", str(self.worker), route])
+        process.setArguments(["-I", "-B", str(worker), *([route] if route else [])])
         process.setStandardErrorFile(QProcess.nullDevice())
         self.process = process
         self.request_id = request_id
@@ -124,6 +164,8 @@ class DraftProvider(QObject):
                 except (ValueError, RecursionError):
                     pass
             try:
+                if scratch:
+                    scratch.cleanup()
                 if accepted_id is not None:
                     self._reply(accepted_id, result)
             finally:

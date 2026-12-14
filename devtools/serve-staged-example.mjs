@@ -65,7 +65,14 @@ for (const entry of manifest.files) {
 let preparation;
 let verification;
 let draftPreparation;
+let inventory;
 const workspace = manifest.kind === "workspace-example";
+if (workspace && files.has("system-catalogue.mjs")) {
+  if (!files.has("provider-route.mjs"))
+    throw Error("Missing inventory provider.");
+  const { createInventoryEndpoint } = await import("./provider-route.mjs");
+  inventory = createInventoryEndpoint();
+}
 if (
   manifest.kind === "molecular-import-example" ||
   (workspace && files.has("draft-editor.mjs"))
@@ -111,6 +118,10 @@ const server = createServer((request, response) => {
     return reject(403);
   if (!target.pathname.startsWith(prefix)) return reject(404);
   const path = target.pathname.slice(prefix.length) || "index.html";
+  if (path === "system-inventory" && inventory)
+    return request.method === "POST"
+      ? void inventory.handle(request, response)
+      : reject(405);
   if (path === "prepare" && preparation)
     return request.method === "POST"
       ? void preparation.handle(request, response)
@@ -172,8 +183,8 @@ let stopping = false;
 const stop = () => {
   if (stopping) return;
   stopping = true;
-  const native = [preparation, verification, draftPreparation].map((endpoint) =>
-    endpoint?.stop(),
+  const native = [preparation, verification, draftPreparation, inventory].map(
+    (endpoint) => endpoint?.stop(),
   );
   const listener = new Promise((done) => server.close(done));
   server.closeAllConnections();

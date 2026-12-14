@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "S08. A separate catalogue for trusted H5MSM input on Linux. Local development hosts only. No structure navigation or W14 display review.",
+  "sourceBase": "050d41c6e30edc985cd06a31da3cba1ea5b96771",
+  "sourceSha256": {
+    "desktop/build.py": "66ecd73400726e7b578023afea06942883bfd388512e598f2add7909834080bc",
+    "desktop/molsyssketcher_desktop/__init__.py": "6b2b6cb1a87820da056130a4fb562e6ab540af3143990549fb0e068a05102a58",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "136a0a578f48dcbf8b996fa3ea191d1703419ef83ed21d1c135c5ef11b12d145",
+    "desktop/molsyssketcher_desktop/_site.py": "25d19d813f1b3cfa115554e412408a228c171fb2b9e23ec53ba8429fb67325df",
+    "desktop/molsyssketcher_desktop/_window.py": "aa9f05391c84f7aa3b0c1061b03aa6bae908e5359f012a0a0c7a291eaccf5da4",
+    "devtools/molsysmt_adapter/_private/arguments.py": "5d3eda6aade45a00643af4db2cdc356bfdc6d17041dea1bd21699bcd70baa307",
+    "devtools/system_catalogue_inputs.py": "f934b4d144548fde9e4bb470d6088d7d148f93cb8c81f9532bb340e5792e9d47",
+    "devtools/system_inventory_worker.py": "102a92d9cb2d7732bce7d79edcb413b39d3b37a758a45378693e230c48508234",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "edb9a787cfa1faed290e29483a0edbb213dc2c67348e0b7942cf083224588d27",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.html": "7b11ff0c7b4bde38b60d44827d6dbea94b39bde4f0c3001669f0fe7a87f3dff9",
+    "examples/workspace.mjs": "f5ffd3f732c7fe78687c00aabdd8994320c27a0aea1af01d7672926e16c5108a",
+    "examples/workspace-draft.mjs": "46bd6fe409762ca5acb7828afe15425c77431e5ce07e2ed12c20b8871045a873",
+    "examples/system-catalogue.mjs": "365144a4c92e9b3f1b388b62d921e7a42eea771df837ed7e80f767c5c10f8702",
+    "devtools/source-preparation-route.mjs": "304bb406030e321b1bc6668a15bcbae03913ccbb97df366fb7a009318af9ee62",
+    "devtools/serve-staged-example.mjs": "a927b79c620b79c34414dd11d4568563fc624192bfdd5c131fdfe04310a26115",
+    "devtools/stage-workspace.mjs": "b4b8496f25380f687c9448b8e5373f4416533cb0efa3f81184d3b1cf037f348b",
+    "devtools/receive-system-catalogue.mjs": "1a42af0e8b41491091deccda87d794c8ee5cc39b96f2747f3f1e8e548ad5ffe0",
+    "devtools/receive-desktop-draft.mjs": "96e6061383025f4b98baec651169058b67bda45ce5e9742a3d205d2ce81535b6",
+    "tests/system-catalogue.test.mjs": "38afa7a6a8abcb1616796a619aa28b431389383a40fa224c65d0c2868521c2ef",
+    "devtools/system-inventory-route.test.mjs": "c113f637be56d0c6d89b882948e62839a2af3271a8844cd7ce3a96fbf66e4c13",
+    "desktop/pyproject.toml": "4f50da8324ef5dbbfde730a50b7c058026f1e65431196471efecb7afffe8f129",
+    "devtools/molsysmt_adapter/system_inventory.py": "fa2bc70ec0d6ab96eb5f17acc7d5f50914782d020afa20341d922e5a539bfd16",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devguide/evidence/workspace_visual_review_guided_20261201.zip": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "devguide/shared-development-inputs.sha256": "b0a45d03cb660d0ebebcc5f1f8e6bf5082b158667eae2ca460ed382c2238bbac"
+  },
+  "environment": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "158.0.8127.88 (headless)",
+    "qt": "PySide6 and Qt WebEngine 6.11.2 (offscreen)",
+    "support": {
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pytest-receptor": "1.2.3+6.g4687c72"
+    },
+    "molsysmt": {
+      "sourceHead": "a840cc5b5f56c5e2fc54635f08b838b90c07be6a",
+      "dirty": true,
+      "runtimeVersion": "0.24.0+8.g50406ff99",
+      "nativeBinarySha256": "0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a",
+      "sourceSha256": {
+        "h5msm.py": "45f4369dd84cbbe053526ecc7d61afba5a687622ef0cfc58b7ae57088ae73b0e",
+        "interactions/result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4",
+        "form/_h5msm05_associations.py": "a3aa99389d80d2dcc5ec303d36ee54a8176593592bbf7ece2672bc4e74336aab",
+        "form/file_h5msm/_modular_query.py": "9685fc3db76eedea5d5e545913c816c9a45eddf6aa1cb788a31772da02d6874e",
+        "_private/h5msm_storage/modular.py": "e3ae1853db1efcb988feae08defe8a65e87922b4805c1ff357ed3e7223ea86ac"
+      },
+      "note": "The editable provider had other development changes. HEAD was checked before and after the combined client tests. The selected source and binary hashes were stable across the Python repeat."
+    },
+    "sabuesoDriverOnly": {
+      "cdpDriverSha256": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "ownedProcessSha256": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6",
+      "note": "The driver files match both e8a9ad72 and 6cd2e3d9. Only the test driver is used by the installed desktop receiver."
+    }
+  },
+  "inputs": {
+    "directory": "/fast_data_2/MolI/molsyssketcher/local_data/native/structures-20261212",
+    "archive": "three-references.zip",
+    "archiveSha256": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "files": [
+      {
+        "file": "1iep-cation-pi.h5msm",
+        "sha256": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+        "analysis": "1IEP_cation_pi_rdkit_charge_model"
+      },
+      {
+        "file": "temporal-presence.h5msm",
+        "sha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+        "analysis": "temporal_presence_reference"
+      }
+    ],
+    "synthetic": "MolSysMT H5MSM 1.0 with absent and present-empty interaction layers, two named analyses with separate atom and structure counts, unreadable bytes and 8 MiB plus one byte."
+  },
+  "reproduction": "devguide/reporting_protocol.md#executable-selectors. Use a short private temporary path for the Chromium profile socket. npm ci --offline and npm run build in a disposable source copy. Run the hosts sequentially.",
+  "profiles": {
+    "combined": "--systems --editor --participant-review with the guided inputs. The installed private wheel was launched outside the checkout. Both clients used the same site manifest.",
+    "siteManifestSha256": "b569b04fb621f6380e9532bee64b357826b5da7b2bdece041c446e1390af827f",
+    "privateWheelSha256": "a8f33115a56cda4d705c394e9bec327e41ddc7ad5805d576accb2e464c1861f4",
+    "inventoryWorkerSha256": "dfbec67f23ffca2f95f70f76ca7c7c26ebb43983d93c4b0de0d34f398738d3b4",
+    "chromiumPassed": 14,
+    "standaloneQtPassed": 16,
+    "qtDialogs": {
+      "open": 11,
+      "save": 1
+    },
+    "qtNormalExit": true,
+    "identicalWorkspaceSha256": "7363494c0043c10e7202877bfddc690a1b67796ec13390fd97c357a1dfab96b5",
+    "commonChecks": [
+      "An empty workspace opens the temporal reference without fabricating a view.",
+      "Switch between independent analyses with three atoms and one structure or five atoms and two structures.",
+      "Keep the catalogue, both accepted views and both selections after unreadable and oversized input.",
+      "Cancel while a real provider reply is held by the receiver. Deliver it late and check it is ignored.",
+      "Advance the UI watchdog on a deliberately stalled local file read. Complete the read after timeout.",
+      "Distinguish an absent layer from a present empty one. Retry with the real 1IEP charge-model file and compare digest and counts.",
+      "Compare the saved JSON with the accepted pair. Close only the catalogue.",
+      "Open and refuse files with unsaved ethanol edits. The modified graph and undo remain available."
+    ],
+    "noEditorChromiumPassed": 13,
+    "noHostChromiumPassed": 2,
+    "noHost": "Static stage without --systems. No file control, visible host explanation and prepared views still usable.",
+    "startRegression": {
+      "chromiumPassed": 19,
+      "standaloneQtPassed": 29,
+      "description": "S04 and S05 start, reload, draft guard, refusal, retry and reopening checks repeated on the combined stage."
+    }
+  },
+  "supervision": {
+    "worker": "Single-use Python stdin, 8 MiB input, 1536 MiB maximum address space, 2000000 bytes transport output, 10 s supervisor timeout. Client watchdog 15 s.",
+    "pythonPassed": 55,
+    "pythonSkipped": 0,
+    "pythonSelection": [
+      "devtools/molsysmt_adapter/tests/test_system_attachment.py",
+      "devtools/molsysmt_adapter/tests/test_system_worker.py",
+      "devtools/molsysmt_adapter/tests/test_validated_draft.py",
+      "devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py",
+      "devtools/molsysmt_adapter/tests/test_system_inventory.py",
+      "devtools/molsysmt_adapter/tests/test_investigation.py"
+    ],
+    "nodeFocusedPassed": 3,
+    "checks": "Isolated worker reproducibility, missing dependencies, invalid data, stalled processes leaving partial files, concurrency, HTTP output overflow, cancellation, timeout and shutdown. The loopback test used the full 10 s deadline. The Qt supervisor test used a shortened 1 s timeout.",
+    "ruff": "0.16.5. Lint and formatting passed for 165 files."
+  },
+  "moduleChecks": {
+    "commands": ["npm ci --offline", "npm run check", "npm run pack:check"],
+    "publicModulePassed": 163,
+    "editorExperimentPassed": 14,
+    "skipped": 0,
+    "cleanConsumerFiles": 91,
+    "tarballIntegrity": "sha512-2B8tWfbzyWlJzTWKNHECfF0+IHuRBFU8LWfbi73vUbYLzBnOzVEL7YYN6YKsVWMTl6JHk+HZsqWfF6y54bU20Q==",
+    "memoryPeakBytes": 561270784,
+    "peakTasks": 51
+  },
+  "resources": {
+    "profile": "Sequential temporary systemd units, CPU 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, swap 0, TasksMax 128.",
+    "combinedHosts": {
+      "memoryPeakBytes": 718163968,
+      "peakTasks": 118,
+      "taskRejections": 0
+    },
+    "pythonTests": {
+      "memoryPeakBytes": 349663232,
+      "peakTasks": 20
+    },
+    "nodeFocused": {
+      "memoryPeakBytes": 295510016,
+      "peakTasks": 10
+    }
+  },
+  "limitations": "Only the trusted catalogue is available in the clients. Coverage, chemistry, native quantities and diagram attachment still need separate window and scene checks. Timers and cleanup cover supervised jobs, with no recovery guarantee after a forced termination of the host itself."
+}

@@ -1,6 +1,8 @@
 // Bounded, loopback-only example route. The containing server owns access.
 import { spawn } from "node:child_process";
-import { isAbsolute } from "node:path";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { isAbsolute, join } from "node:path";
 
 const INPUT_BYTES = 1_000_000;
 const OUTPUT_BYTES = 2_000_000;
@@ -13,6 +15,10 @@ const errors = new Map([
   ["MSS-RDKIT-DRAFT-STEREO", 422],
   ["MSS-RDKIT-MISSING", 503],
   ["MSS-RDKIT-EXECUTION", 500],
+  ["MSS-MSM-ARGUMENT", 400],
+  ["MSS-MSM-UNSUPPORTED", 422],
+  ["MSS-MSM-EXECUTION", 422],
+  ["MSS-MSM-MISSING", 503],
   ["quantity-verification-failed", 422],
 ]);
 
@@ -28,16 +34,16 @@ function reply(response, status, payload) {
 const fail = (response, status, code) =>
   reply(response, status, { status: "failed", code });
 
-async function readInput(request) {
+async function readInput(request, limit) {
   const length = request.headers["content-length"];
-  if (length !== undefined && Number(length) > INPUT_BYTES) return null;
+  if (length !== undefined && Number(length) > limit) return null;
   const parts = [];
   let size = 0;
   const deadline = setTimeout(() => request.destroy(), NATIVE_DEADLINE_MS);
   try {
     for await (const chunk of request.iterator({ destroyOnReturn: false })) {
       size += chunk.length;
-      if (size > INPUT_BYTES) return null;
+      if (size > limit) return null;
       parts.push(chunk);
     }
     return Buffer.concat(parts, size);
@@ -46,10 +52,11 @@ async function readInput(request) {
   }
 }
 
-function prepare(body, response, onChild, module, resultKind) {
+function prepare(body, response, onChild, module, resultKind, scratch) {
   return new Promise((done) => {
     const child = spawn("python", module, {
       cwd: process.env.MOLSYSSKETCHER_PROVIDER_ROOT ?? process.cwd(),
+      env: scratch ? { ...process.env, TMPDIR: scratch } : process.env,
       stdio: ["pipe", "pipe", "ignore"],
     });
     onChild(child);
@@ -107,25 +114,35 @@ function prepare(body, response, onChild, module, resultKind) {
   });
 }
 
-function createEndpoint(module, resultKind) {
+function createEndpoint(module, resultKind, { binary = false } = {}) {
   let occupied = false;
   let child = null;
   return {
     async handle(request, response) {
       if (
         request.headers["content-type"]?.split(";")[0]?.trim() !==
-        "application/json"
+        (binary ? "application/octet-stream" : "application/json")
       )
-        return fail(response, 415, "expected-json");
+        return fail(
+          response,
+          415,
+          binary ? "expected-binary" : "expected-json",
+        );
       if (occupied) return fail(response, 429, "provider-busy");
       occupied = true;
+      let scratch;
       try {
-        const body = await readInput(request);
-        if (body === null) {
+        const body = await readInput(
+          request,
+          binary ? 8 * 1024 ** 2 : INPUT_BYTES,
+        );
+        if (body === null || (binary && !body.length)) {
           response.setHeader("Connection", "close");
           return fail(response, 413, "input-limit");
         }
         if (response.destroyed) return;
+        // The parent owns the file even when a timeout kills the reader.
+        if (binary) scratch = mkdtempSync(join(tmpdir(), "sketcher-h5msm-"));
         const [status, result] = await prepare(
           body,
           response,
@@ -134,6 +151,7 @@ function createEndpoint(module, resultKind) {
           },
           module,
           resultKind,
+          scratch,
         );
         reply(response, status, result);
       } catch {
@@ -141,6 +159,7 @@ function createEndpoint(module, resultKind) {
       } finally {
         child = null;
         occupied = false;
+        if (scratch) rmSync(scratch, { recursive: true, force: true });
       }
     },
     stop() {
@@ -152,6 +171,14 @@ function createEndpoint(module, resultKind) {
       });
     },
   };
+}
+
+export function createInventoryEndpoint() {
+  return createEndpoint(
+    ["-B", "-m", "devtools.system_inventory_worker"],
+    "h5msm-analysis-inventory",
+    { binary: true },
+  );
 }
 
 export function createPreparationEndpoint() {

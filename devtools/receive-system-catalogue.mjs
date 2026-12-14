@@ -1,0 +1,309 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import {
+  receiveBrowserExample,
+  withLoopbackExample,
+} from "./browser-example.mjs";
+
+export async function receiveCatalogue({
+  page,
+  check,
+  click,
+  load,
+  previous,
+  save,
+  output,
+}) {
+  const select = (name) =>
+    load("#system-file", join(previous, name + ".h5msm"));
+  const wait = (text) =>
+    page.waitForFunction(
+      (s) => document.querySelector("#system-status").textContent === s,
+      text,
+    );
+  const read = async (name, expected = "Catalogue opened.") => {
+    await page.evaluate(
+      () => (document.querySelector("#system-status").textContent = ""),
+    );
+    await select(name);
+    await wait(expected);
+  };
+  const state = () =>
+    page.evaluate(() => {
+      const text = (id) => document.querySelector("#system-" + id).textContent;
+      const selector = document.querySelector("#system-analysis");
+      return {
+        file: text("name"),
+        sha: text("sha"),
+        counts: text("counts"),
+        selected: selector.value,
+        options: Array.from(selector.options, (op) => op.textContent),
+        shown: !document.querySelector("#system-catalogue").hidden,
+      };
+    });
+  const digest = (name) =>
+    "SHA-256 " +
+    createHash("sha256")
+      .update(readFileSync(join(previous, name + ".h5msm")))
+      .digest("hex");
+  await page.waitForFunction(() => !!window.workspaceExample);
+  await click("#systems > summary");
+  await read("temporal-presence");
+  const first = await state();
+  check(
+    "independent_catalogue_from_empty",
+    first.shown &&
+      first.selected === "temporal_presence_reference" &&
+      first.sha === digest("temporal-presence") &&
+      first.counts === "3 atoms · 3 structures" &&
+      (await page.evaluate(() =>
+        Object.values(workspaceExample.workspace.views).every(
+          (v) => !v.state.accepted,
+        ),
+      )),
+  );
+  await click("#open-example");
+  await page.waitForFunction(
+    () => document.querySelector("#status").textContent === "Workspace opened.",
+  );
+  const pair = await page.evaluate(() => {
+    const { workspace } = workspaceExample;
+    const { molecular, interaction } = workspace.views;
+    molecular.setSelection(
+      { kind: "atom", semanticId: "atom:0" },
+      molecular.state.accepted.scene.generation,
+    );
+    const { scene } = interaction.state.accepted;
+    interaction.setSelection(scene.incidences[0].id, scene.generation);
+    const before = [molecular.state, interaction.state];
+    window.sameViews = () =>
+      [workspace.views.molecular, workspace.views.interaction].every(
+        (view, i) =>
+          !!before[i].selection &&
+          view.state.selection === before[i].selection &&
+          view.state.accepted === before[i].accepted,
+      );
+    return workspace.exportSnapshot();
+  });
+  await read("independent");
+  const multi = await state();
+  check(
+    "two_independent_analysis_axes",
+    multi.counts === "3 atoms · 1 structure" &&
+      isDeepStrictEqual(multi.options, ["first", "second"]),
+  );
+  await page.evaluate(() => {
+    const select = document.querySelector("#system-analysis");
+    select.value = "second";
+    select.dispatchEvent(new Event("change"));
+  });
+  const before = await state();
+  const preserved = async () =>
+    isDeepStrictEqual(before, await state()) &&
+    (await page.evaluate(() => sameViews()));
+  check(
+    "selected_analysis_counts",
+    before.selected === "second" && before.counts === "5 atoms · 2 structures",
+  );
+  await read("broken", "Could not read the H5MSM catalogue.");
+  check("unreadable_preserves_two_selections_and_catalogue", await preserved());
+  await read("oversize", "Choose a nonempty H5MSM file of at most 8 MiB.");
+  check("size_limit_preserves_session", await preserved());
+
+  // Delay delivery after the real provider completed. Intentionally ignore cancellation.
+  await page.evaluate(async () => {
+    if (window.molsyssketcherProvider) {
+      const channel = window.molsyssketcherProvider;
+      const bridge = await channel;
+      let callback;
+      window.molsyssketcherProvider = Promise.resolve({
+        prepared: {
+          connect(fn) {
+            callback = fn;
+          },
+          disconnect() {},
+        },
+        inspectSystem(key, body) {
+          function capture(id, text) {
+            if (id !== key) return;
+            bridge.prepared.disconnect(capture);
+            window.releaseCatalogue = () => callback(id, text);
+          }
+          bridge.prepared.connect(capture);
+          bridge.inspectSystem(key, body);
+          window.molsyssketcherProvider = channel;
+        },
+        cancel() {},
+      });
+    } else {
+      const original = window.fetch;
+      window.fetch = async (...args) => {
+        window.fetch = original;
+        const response = await original(...args);
+        const text = await response.text();
+        return new Promise((resolve) => {
+          window.releaseCatalogue = () => resolve(new Response(text));
+        });
+      };
+    }
+  });
+  await select("1iep-cation-pi");
+  await page.waitForFunction(() => !!window.releaseCatalogue);
+  await click("#system-cancel");
+  await wait("Reading canceled.");
+  check("cancel_preserves_active_analysis", await preserved());
+  await page.evaluate(async () => {
+    window.releaseCatalogue();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  });
+  check(
+    "late_reply_ignored",
+    (await preserved()) &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#system-status").textContent ===
+          "Reading canceled.",
+      )),
+  );
+
+  // Stall the local file read and advance only the catalogue watchdog.
+  await page.evaluate(() => {
+    const read = File.prototype.arrayBuffer;
+    const timer = window.setTimeout;
+    File.prototype.arrayBuffer = function () {
+      File.prototype.arrayBuffer = read;
+      return new Promise((resolve) => {
+        window.finishRead = () => resolve(read.call(this));
+      });
+    };
+    window.setTimeout = (callback, ms, ...args) => {
+      if (ms !== 15000) return timer(callback, ms, ...args);
+      window.setTimeout = timer;
+      return timer(callback, 50);
+    };
+  });
+  await read("temporal-presence", "Reading timed out.");
+  await page.evaluate(() => window.finishRead());
+  check("deadline_preserves_session", await preserved());
+  await read("absent");
+  check(
+    "absent_layer",
+    (await state()).counts === "No interactions layer in this file.",
+  );
+  await read("empty");
+  check(
+    "present_empty_layer",
+    (await state()).counts === "The interactions layer contains no analyses.",
+  );
+  await read("1iep-cation-pi");
+  const final = await state();
+  check(
+    "retry_after_failure",
+    final.sha === digest("1iep-cation-pi") &&
+      final.selected === "1IEP_cation_pi_rdkit_charge_model" &&
+      final.counts === "4481 atoms · 1 structure",
+  );
+  await save("#save", "workspace.json");
+  check(
+    "catalogue_leaves_saved_pair_unchanged",
+    isDeepStrictEqual(
+      pair,
+      JSON.parse(readFileSync(join(output, "workspace.json"))),
+    ),
+  );
+  await click("#system-close");
+  check(
+    "close_only_removes_catalogue",
+    !(await state()).shown && (await page.evaluate(() => sameViews())),
+  );
+  if (await page.evaluate(() => !!workspaceExample.samples.ethanol)) {
+    await page.evaluate(
+      () => (document.querySelector("#sample").value = "ethanol"),
+    );
+    await click("#open-example");
+    await click("#draft-start");
+    await page.waitForFunction(
+      () => !!document.querySelector('#draft-atom option[value="atom:0"]'),
+    );
+    await page.evaluate(() => {
+      const atom = document.querySelector("#draft-atom");
+      atom.value = "atom:0";
+      atom.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click("#draft-remove-atom");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-undo").disabled,
+    );
+    await read("temporal-presence");
+    await read("broken", "Could not read the H5MSM catalogue.");
+    check(
+      "dirty_draft_survives_catalogue_and_refusal",
+      await page.evaluate(
+        () =>
+          !document.querySelector("#draft-undo").disabled &&
+          !document.querySelector('#draft-atom option[value="atom:0"]') &&
+          !document.querySelector("#draft-guard").open,
+      ),
+    );
+    await click("#draft-discard");
+  }
+}
+
+if (import.meta.main) {
+  const [site, output, previous] = process.argv.slice(2).map((s) => resolve(s));
+  if (!previous) {
+    await receiveBrowserExample({
+      site,
+      output,
+      kind: "workspace-example",
+      async receive({ page, check }) {
+        await page.waitForFunction(() => !!window.workspaceExample);
+        await page.locator("#systems > summary").click();
+        check(
+          "no_host_explains_unavailability",
+          (await page.locator("#system-file").isHidden()) &&
+            (await page.locator("#system-hint").textContent()).includes(
+              "no Python host",
+            ),
+        );
+        await page.locator("#open-example").click();
+        await page.waitForFunction(
+          () =>
+            document.querySelector("#status").textContent ===
+            "Workspace opened.",
+        );
+        check(
+          "no_host_keeps_prepared_views",
+          await page.locator("#save").isEnabled(),
+        );
+      },
+    });
+  } else
+    await withLoopbackExample(site, (loopbackUrl) =>
+      receiveBrowserExample({
+        site,
+        output,
+        kind: "workspace-example",
+        loopbackUrl,
+        async receive(ctx) {
+          const { page } = ctx;
+          const click = (s) => page.locator(s).click();
+          await receiveCatalogue({
+            ...ctx,
+            click,
+            previous,
+            load: (s, path) => page.locator(s).setInputFiles(path),
+            save: async (s, name) => {
+              const [download] = await Promise.all([
+                page.waitForEvent("download"),
+                click(s),
+              ]);
+              await download.saveAs(join(output, name));
+            },
+          });
+        },
+      }),
+    );
+}

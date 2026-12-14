@@ -57,6 +57,9 @@ for (const type of ["focusin", "pointerdown"])
     if (panel && !panel.hasAttribute("data-active")) activatePanel(panel);
   });
 const status = element("status");
+const catalogue = document.querySelector('meta[name="system-inventory"]')
+  ? (await import("./system-catalogue.mjs")).mountCatalogue()
+  : null;
 const provider = document.querySelector('meta[name="molecular-draft-provider"]')
   ? await import("./draft-editor.mjs")
   : null;
@@ -1055,6 +1058,7 @@ window.workspaceExample = {
   samples,
 };
 window.addEventListener("pagehide", (event) => {
+  catalogue?.cancel();
   if (event.persisted) return;
   ++intent;
   window.removeEventListener("beforeunload", protectDraft);

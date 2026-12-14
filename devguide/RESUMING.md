@@ -244,7 +244,8 @@ Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#prepared-systems--2026-12-12).
 For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally)
 with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system)
-and continue with S08 or S07. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+and the [client catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace).
+Continue with S09 or S07. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
 and the `--editor --participant-review` stage from `d1075f9`. The
 [workspace ledger](WORKSPACE_PLAN.md) and [focused receiving selectors](reporting_protocol.md#executable-selectors)

@@ -35,15 +35,55 @@ Use **Validate with RDKit** again after reopening. A diagram opened
 alongside an edited source is marked historical when their original
 chemical contexts match. [Protect a modified draft](EDITOR.md#protect-a-modified-draft)
 
-These entry points accept prepared view data. A raw H5MSM file still
-requires the Python reader below. [Chromium and Qt checks](evidence/workspace_start_20261212.json)
+These entry points accept prepared view data.
+[Chromium and Qt checks](evidence/workspace_start_20261212.json)
+
+## Open H5MSM in the workspace
+
+Enable `--systems` on the [browser stage](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+or [local Qt build](../desktop/README.md#inspect-a-trusted-h5msm-file).
+The browser server uses the development Python environment. Set
+`MOLSYSSKETCHER_PROVIDER_ROOT` to the absolute checkout path before
+starting the server. The switch can be combined with `--editor`.
+
+1. Expand **Open H5MSM** and choose a trusted file up to 8 MiB. The
+   browser picker sees files on the client. The selected bytes travel
+   to the local server or through the active loopback tunnel to the
+   Python host. The Qt app reads a file on its own workstation.
+2. Choose **Analysis** to see the atom and structure counts for that
+   name. **File identity and reader** displays the SHA-256 and MolSysMT
+   version. A missing interactions layer and a present layer with no
+   analyses have distinct messages.
+3. **Cancel reading** keeps the last accepted catalogue. A failed,
+   timed-out or retired request cannot replace it. **Close catalogue**
+   clears the catalogue. Both views, their selections, undo history and
+   any draft remain independent.
+
+The catalogue shows header counts. A structure count alone says nothing
+about evaluation or observed contacts. The workspace JSON still saves
+the displayed views. The catalogue is temporary and does not populate
+either drawing. Use the Python window request below to inspect coverage
+and prepared associations until structure navigation is available.
+
+The browser sends binary data to a private same-origin POST endpoint.
+Qt uses WebChannel and its own Python interpreter. Each host supervises
+one inventory process at a time, limits its output to 2,000,000 bytes
+and stops it after 10 seconds. The browser endpoint also allows up to
+10 seconds to receive the request body. The interface cancels an open
+operation after 15 seconds including file reading and transfer. The Linux
+worker caps its address space at 1,536 MiB or the lower inherited limit.
+The parent owns and removes the staging directory after a normal exit,
+refusal, cancellation or timeout. The client checks the digest against
+the selected bytes and every analysis generation before replacing the
+catalogue. Use trusted inputs only. Without this optional host, the panel
+explains that file reading is unavailable and the prepared views still
+work. [Host checks](evidence/system_catalogue_20261214.json)
 
 ## Inspect the saved analyses locally
 
 Run the development helper in the Linux Python environment. It reads a
 trusted local H5MSM file through the public MolSysMT interface. It is
-available from this source checkout. Browser and Qt file import are
-planned in S08.
+available from this source checkout and supplies the workspace catalogue.
 
 ```bash
 python -m devtools.molsysmt_adapter.system_inventory file.h5msm
@@ -187,9 +227,9 @@ state counts. Serialized inventory output is limited to
 unknown or stale reference, unsupported profile, missing dependency
 or failed native read produces an error and no inventory. The CLI can
 exit with status 2 for argument syntax or 1 for inspection failure.
-These bounds apply to trusted inputs and do not constrain decompressed
-HDF5 allocation. The adapter is local to Python. Exposing it to other
-clients requires the supervised job and failure controls in S08.
+These data bounds alone cannot constrain decompressed HDF5 allocation.
+The separate process limits above apply to the supervised workspace
+worker. Direct calls to the adapter run inside the caller's process.
 
 ## Connecting the views
 

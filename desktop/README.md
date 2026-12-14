@@ -56,6 +56,22 @@ and copies the exact prepared sample bytes from the
 [guided review archive](../devguide/evidence/workspace_visual_review_guided_20261201.zip).
 The launcher checks the resulting resource manifest before it displays the window.
 
+### Inspect a trusted H5MSM file
+
+Add `--systems` to the `python desktop/build.py` command above. This
+option works independently of `--editor`. The launcher's Python environment
+needs MolSysMT with the public H5MSM axis reader, ArgDigest, DepDigest,
+SMonitor and PyUnitWizard. The wheel includes a small inventory worker.
+The host supplies the scientific libraries.
+
+Expand **Open H5MSM**, choose a local file of at most 8 MiB, then use
+**Analysis** to inspect its atom and structure counts. **Cancel reading**
+keeps the previous catalogue. **Close catalogue** leaves the drawings,
+their selections and any pending draft in place. The saved JSON contains
+only the existing view or workspace data. See the
+[catalogue profile](../devguide/SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace)
+for file identity, limits and host behavior.
+
 ### Enable molecular draft editing
 
 Pass `--editor` to `python desktop/build.py` to include the editor and its

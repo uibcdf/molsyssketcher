@@ -40,8 +40,9 @@ The initial comparison uses existing owner inputs and both current views.
 ## Prepared systems and multiple structures
 
 The [0.4.0 proposal](SYSTEMS_PLAN.md) builds on these views while the
-0.3.0 physical display review remains open. The [local inventory](SYSTEMS_PROFILE.md)
-can identify named H5MSM analyses and evaluation coverage. The planned
+0.3.0 physical display review remains open. The [client catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace)
+lists H5MSM analyses in Chromium and standalone Qt. The Python reader
+also resolves prepared axes, chemical states and evaluation coverage. The planned
 journey connects prepared sources to structure navigation, larger
 interfaces, weighted summaries, mapped 3D targets and session recovery.
 
