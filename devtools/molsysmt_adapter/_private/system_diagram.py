@@ -82,12 +82,15 @@ def project_structure(msm, path, native, window, offset):
                 {"index": i, "sourceIndex": source, "parentIndex": p, "atomId": f"atom:{source}"}
             )
         bindings.extend(atoms)
-        # A summary has an analysis-local identity. It cannot bind a molecular drawing.
+        # Membership belongs to the analysis. The frame is already identified
+        # by the diagram and structure context. Two pages can share a parent
+        # only when the same ordered native atoms make up that summary.
+        membership = sha256(",".join(map(str, indices)).encode("ascii")).hexdigest()
         contexts.append(
             {
                 "molecule": {
                     "owner": "MolSysSketcher",
-                    "id": f"{identifier}/summary/{p}",
+                    "id": f"h5msm/{identity}/summary/{p}/{membership}",
                     "generation": generation,
                 },
                 "chemicalState": frame["preparation"]["id"],
@@ -102,7 +105,7 @@ def project_structure(msm, path, native, window, offset):
                 "summary": {
                     "kind": "source-summary",
                     "atomIds": [a["atomId"] for a in atoms],
-                    "reason": f"Indexed summary of {len(atoms)} of {count} atoms. No chemical drawing requested.",
+                    "reason": f"Indexed summary of {len(atoms)} of {count} atoms. Open a matching source in Molecular View to inspect its atoms.",
                     "provenance": {
                         "frame": frame,
                         "stateEvidence": attachment["stateEvidence"],

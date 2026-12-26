@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { prepareSuppliedMolecule } from "../dist/index.js";
 import { checkDrawing, checkTargets } from "../examples/system-molecules.mjs";
+import { checkAxes, linkDrawing } from "../examples/system-links.mjs";
 import {
   checkCatalogue,
   checkStructure,
@@ -125,7 +126,12 @@ test("a structure must match the requested analysis, window, axes and state befo
         status: "attached",
         frames: [frame],
         stateEvidence: "explicit",
-        atoms: { sourceIndices: [...axes], topologyIndices: [2, 0, 1] },
+        atoms: {
+          sourceIndices: [...axes],
+          topologyIndices: [2, 0, 1],
+          structureAtomIndices: [1, 2, 0],
+          chemicalAtomIndices: [2, 0, 1],
+        },
       },
       diagram: {
         page,
@@ -146,6 +152,8 @@ test("a structure must match the requested analysis, window, axes and state befo
     (w) => (w.attachment.frames[0].preparation.generation = "b".repeat(64)),
     (w) => w.attachment.atoms.sourceIndices.reverse(),
     (w) => w.attachment.atoms.topologyIndices.reverse(),
+    (w) => w.attachment.atoms.structureAtomIndices.pop(),
+    (w) => w.attachment.atoms.chemicalAtomIndices.fill(0),
     (w) => (w.diagram.page.structureIndex = 0),
     (w) => (w.diagram.page.native.page.offset = 8),
     (w) =>
@@ -315,5 +323,90 @@ test("saved H5MSM provenance retains identities and refuses inconsistent declara
     assert.throws(() => prepareSuppliedMolecule(modified), {
       code: "invalid-input",
     });
+  }
+});
+
+test("live role binding follows the declared atom permutations and requires every constituent", () => {
+  const { response, request } = sampleDrawing();
+  const doc = prepareSuppliedMolecule(response.selection.document);
+  const current = {
+    frame: request.frame,
+    atoms: request.axes,
+    diagram: {
+      page: {
+        analysis: row.analysis,
+        native: { page: { structure_source_indices: [4, 9] } },
+      },
+    },
+  };
+  const first = { index: 1, sourceIndex: 60 },
+    second = { index: 0, sourceIndex: 100 };
+  const member = {
+    occurrenceIndex: 0,
+    participantIndex: 0,
+    atoms: [second, first],
+  };
+  const link = linkDrawing(doc, current);
+  assert.deepEqual(link.members(member), [doc.atoms[1], doc.atoms[0]]);
+  for (const extra of [
+    { index: 2, sourceIndex: 60 },
+    { index: 1, sourceIndex: 100 },
+  ]) {
+    assert.equal(link.members({ ...member, atoms: [second, extra] }), null);
+  }
+  const parallel = { ...member, occurrenceIndex: 1 };
+  const scene = {
+    topology: {
+      observations: [{ participants: [member] }, { participants: [parallel] }],
+    },
+    incidences: [{ member: parallel, id: "second" }],
+  };
+  assert.deepEqual(link.matches(scene, doc.atoms[0].id), [
+    { member, visualId: null },
+    { member: parallel, visualId: "second" },
+  ]);
+  assert.equal(
+    linkDrawing(doc, {
+      ...current,
+      frame: {
+        ...request.frame,
+        analysisIndex: 1,
+        sourceIndex: 9,
+        structureIndex: 0,
+      },
+    }).frame,
+    1,
+  );
+  for (const change of [
+    (v) => v.frame.structureIndex++,
+    (v) => (v.frame.preparation.id = "chemical_states/1"),
+    (v) => (v.diagram.page.analysis.generation = "c".repeat(64)),
+    (v) => (v.diagram.page.analysis.id = "different"),
+    (v) => v.diagram.page.native.page.structure_source_indices.reverse(),
+    ...Object.keys(current.atoms).map((key) => (v) => v.atoms[key].reverse()),
+  ]) {
+    const altered = structuredClone(current);
+    change(altered);
+    assert.equal(linkDrawing(doc, altered), null);
+  }
+});
+
+test("live maps need complete and unambiguous indices for all four atom axes", () => {
+  const { axes } = sampleDrawing().request;
+  checkAxes(axes, 2);
+  for (const key of Object.keys(axes)) {
+    for (const invalid of [
+      [0, 0],
+      [0, -1],
+      [0, 1.1],
+      [0],
+      [0, 1, 2],
+      undefined,
+    ]) {
+      assert.throws(
+        () => checkAxes({ ...axes, [key]: invalid }, 2),
+        /invalid-structure/,
+      );
+    }
   }
 });

@@ -21,8 +21,9 @@ snapshot keeps the other view and its current selection. A refused
 replacement preserves the prior drawing. A diagram can be inspected
 independently. For a role with a prepared parent, **Show in Molecular
 View** can open that molecule. An independent reference can also be
-loaded alongside the diagram. Only the [source comparison](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources)
-can establish a match. **Undo opening** applies to joint replacements.
+loaded alongside the diagram. Saved views use the [source comparison](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources).
+Live H5MSM selections use the [prepared atom maps](#follow-roles-across-structures).
+**Undo opening** applies to joint replacements.
 
 With the editor enabled, **Save draft** writes `molecular-draft.json`.
 If only the molecule is present, its kind is `molecular-view-draft`,
@@ -177,7 +178,7 @@ The Interaction View shows indexed source summaries for the declared search
 sides, topology groups or individual source atoms. This profile supports
 two to eight summaries and at most 128 displayed atoms. For a search side
 with more than 48 atoms it shows participating atoms, or one index for
-identity when none participated. A summary does not establish a chemical
+identity when none participated. A summary alone cannot establish a chemical
 drawing or a link to an open molecule. The Molecular View, its selection
 and any edits remain available throughout. An analysis lacking a complete
 prepared attachment stays in the catalogue.
@@ -196,6 +197,55 @@ catalogue and H5MSM bytes live only in this session. To browse again, open
 the original file. To verify a saved JSON page again, start a host with
 `--verify-quantities`. The default JSON reader checks the schema and
 marks the page measurements as unverified. [Navigation checks](evidence/system_structure_navigation_20261226.json)
+
+## Follow roles across structures
+
+1. Open structure 0 of `1brs-ionic.h5msm`. In **Browse molecules**,
+   select **ASP D39** and open it in the Molecular View. Look for
+   **Mapped to structure 0**.
+2. Select the negative role of the ionic contact. The role contains
+   CG, OD1 and OD2. Choose **OD1** to select that oxygen in the drawing.
+   Its analysis index is 17 and its deposited index is 2896.
+3. Use the **negative** button beside the drawing to return to that role
+   in the diagram. The other five atoms in the drawing do not participate
+   in this role. To inspect the positive group, open ARG A83.
+
+The link requires a live drawing and page from the same analysis and
+file, the same chemical preparation and exact atom maps. The host keeps
+analysis, analysis-source, topology, chemical and stored atom indices
+distinct. Every member of a role must resolve in the drawing. A filtered
+role stays listed but cannot be selected until it is visible.
+
+Changing structure keeps the original drawing and selection. The
+workspace checks the new page before offering matches. A different
+chemical state leaves the drawing independent. A modified draft keeps
+the diagram in its original molecular context. Closing the catalogue or
+reopening a saved workspace ends the live link. To restore it, open the
+source file and both selections again.
+
+## Compare two structures
+
+1. Open structure 0 of `temporal-presence.h5msm`. Choose **Compare from
+   structure 0**, then **Next structure**. Structure 0 (source 4) and
+   structure 1 (source 9) were both evaluated.
+2. The hydrogen bond appears once under **Present only in structure 0**.
+   Its donor, hydrogen and acceptor have source indices 7, 8 and 12.
+   Use **Occurrence 0** and **Occurrence 1** to inspect both original
+   observations and their measurements. Returning to another page
+   requires fresh verification. A failed read preserves the accepted pair.
+3. Use **View structure 1** to revisit the evaluated empty page. Advance
+   to structure 2 (source 18). It was never evaluated, so the comparison
+   is unavailable. Go back one structure to restore the pair.
+   **Clear comparison** releases the reference and leaves the current
+   diagram open.
+
+Comparison groups the same interaction type and ordered participant
+roles using the native atom correspondence. It needs two complete,
+evaluated pages with matching scope, criteria, preparation and full
+atom coverage. A partial result, including a single page of a larger
+query, cannot establish absence. You can still inspect its observations.
+This comparison describes the two selected structures only. It computes
+no temporal weights or aggregate. [Checks in Chromium and Qt](evidence/system_frame_comparison_20261226.json)
 
 ## Inspect the saved analyses locally
 

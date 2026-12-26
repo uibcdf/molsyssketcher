@@ -1,5 +1,6 @@
 import { requestQt } from "./workspace-provider.mjs";
 import { mountSystemMolecules } from "./system-molecules.mjs";
+import { checkAxes, linkDrawing, mountComparison } from "./system-links.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
@@ -159,6 +160,7 @@ function checkFrame(result, entry, request) {
     !matchesPreparation(frame.preparation)
   )
     throw Error("invalid-structure");
+  checkAxes(attachment.atoms, entry.nAtoms);
   return { window, frame, row, attachment, matches, matchesPreparation };
 }
 
@@ -232,10 +234,17 @@ export function checkStructure(result, entry, request) {
       : "evaluated-empty"
     : "unevaluated";
   if (row.coverage !== coverage) throw Error("invalid-structure");
-  return { diagram, row, frame };
+  return { diagram, row, frame, atoms: attachment.atoms };
 }
 
-export function mountCatalogue(publish, openMolecule) {
+export function mountCatalogue({
+  publish,
+  openMolecule,
+  compare,
+  typeLabel,
+  refresh,
+  inspect,
+}) {
   const field = (name) => document.getElementById("system-" + name);
   const input = field("file");
   const stop = field("cancel");
@@ -248,6 +257,18 @@ export function mountCatalogue(publish, openMolecule) {
   let readingPage = false;
   let readingMolecule = false;
   let current;
+  let drawing;
+  const comparison = mountComparison(field, compare, typeLabel, visit);
+  function resetFrame() {
+    current = undefined;
+    comparison.show();
+    refresh();
+  }
+  function visit(target, occurrence) {
+    if (active || !current) return;
+    if (current === target) inspect(current.diagram, occurrence);
+    else void navigate(target.index, target.offset, { target, occurrence });
+  }
   const index = field("index");
   const position = field("position");
   const selected = () => accepted?.analyses[select.selectedIndex];
@@ -315,13 +336,20 @@ export function mountCatalogue(publish, openMolecule) {
         stop.disabled = true;
       }
     }
-    if (documentToOpen) await openMolecule(documentToOpen);
+    if (documentToOpen) {
+      const acceptedDocument = await openMolecule(documentToOpen);
+      if (acceptedDocument && selected() === entry) {
+        drawing = acceptedDocument;
+        refresh();
+      }
+    }
   }
 
   function showCounts() {
     molecules.clear();
     const row = selected();
-    current = undefined;
+    drawing = undefined;
+    resetFrame();
     position.textContent = "";
     field("navigation").hidden = !row?.nStructures;
     index.max = String((row?.nStructures ?? 1) - 1);
@@ -369,7 +397,7 @@ export function mountCatalogue(publish, openMolecule) {
     showCounts();
   };
 
-  async function navigate(i, pageOffset = 0) {
+  async function navigate(i, pageOffset = 0, revisit) {
     const entry = selected();
     if (!entry || !count(i) || i >= entry.nStructures || !count(pageOffset))
       return;
@@ -389,12 +417,25 @@ export function mountCatalogue(publish, openMolecule) {
       const request = { analysis: entry.analysis, offset: i, pageOffset };
       const response = await readCatalogue(source, job.signal, request);
       if (active !== job) return;
-      const { diagram, row, frame } = checkStructure(response, entry, request);
+      const { diagram, row, frame, atoms } = checkStructure(
+        response,
+        entry,
+        request,
+      );
+      if (
+        revisit &&
+        (JSON.stringify(revisit.target.diagram) !== JSON.stringify(diagram) ||
+          JSON.stringify(revisit.target.atoms) !== JSON.stringify(atoms))
+      )
+        throw Error("invalid-structure");
       const result = await publish(diagram, job.signal);
       if (active !== job) return;
       if (!result) throw Error("provider-busy");
       const raw = diagram.page.native.page;
       current = {
+        diagram: result,
+        atoms,
+        frame,
         index: i,
         offset: raw.offset,
         limit: raw.limit,
@@ -412,6 +453,10 @@ export function mountCatalogue(publish, openMolecule) {
         position.textContent += ` · Showing ${raw.offset + 1}–${raw.offset + raw.occurrence_indices.length}`;
       document.getElementById("systems").open = false;
       status.textContent = "";
+      comparison.show(current);
+      refresh();
+      if (revisit?.occurrence !== undefined)
+        inspect(current.diagram, revisit.occurrence);
     } catch (error) {
       if (active === job)
         status.textContent =
@@ -459,7 +504,8 @@ export function mountCatalogue(publish, openMolecule) {
     panel.hidden = true;
     accepted = null;
     source = null;
-    current = undefined;
+    drawing = undefined;
+    resetFrame();
     field("navigation").hidden = true;
     field("active-file").textContent = "";
     position.textContent = "";
@@ -533,11 +579,22 @@ export function mountCatalogue(publish, openMolecule) {
   };
   return {
     cancel,
+    selection: comparison.selection,
+    binding(molecule, diagram) {
+      if (
+        !current ||
+        current.diagram !== diagram ||
+        !drawing ||
+        drawing !== molecule
+      )
+        return;
+      return linkDrawing(drawing, current);
+    },
     cancelStructure() {
       if (readingPage || readingMolecule) cancel("Structure request canceled.");
     },
     resetPosition() {
-      current = undefined;
+      resetFrame();
       position.textContent = "";
       updateButtons();
       if (!active) status.textContent = "";

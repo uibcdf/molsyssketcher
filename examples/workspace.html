@@ -258,6 +258,42 @@
     #system-draw:enabled:hover {
       background: #073f39;
     }
+    #system-comparison {
+      margin: 8px 0;
+      padding: 9px 12px;
+      border: 1px solid #bfd7d6;
+      border-radius: 6px;
+      background: #f3faf9;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #system-comparison button {
+      margin: 2px 5px 2px 0;
+      font-size: inherit;
+    }
+    #system-comparison strong {
+      color: #0b5d51;
+    }
+    #system-comparison [data-current] {
+      background: #0c6155;
+      color: white;
+    }
+    #system-observation:not(:empty) {
+      margin: 6px 0 0;
+      border-top: 1px solid #bfd7d6;
+      padding-top: 6px;
+      color: #183949;
+    }
+    #system-observation:empty {
+      display: none;
+    }
+    #system-relations {
+      margin: 0;
+      padding-left: 20px;
+    }
+    #system-relations li {
+      margin-top: 8px;
+    }
     #system-position:not(:empty) {
       font-weight: 600;
       color: #105840;
@@ -845,6 +881,19 @@
     </span>
   </form>
   <p id="system-position"></p>
+  <section
+    id="system-comparison"
+    aria-label="Interaction presence across structures"
+    hidden
+  >
+    <button id="system-compare" type="button">Compare structures</button>
+    <button id="system-clear-comparison" type="button" hidden>
+      Clear comparison
+    </button>
+    <span id="system-comparison-status"></span>
+    <ul id="system-relations"></ul>
+    <p id="system-observation"></p>
+  </section>
   <form id="system-targets" hidden>
     <label
       >Find

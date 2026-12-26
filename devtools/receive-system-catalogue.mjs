@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { receiveStructures } from "./receive-system-structures.mjs";
 import { receiveMolecules } from "./receive-system-molecules.mjs";
+import { receiveLinks } from "./receive-system-links.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -327,16 +328,19 @@ export async function receiveCatalogue({
   }
 }
 
+export const systemJourneys = new Map([
+  ["systems", receiveCatalogue],
+  ["structures", receiveStructures],
+  ["molecules", receiveMolecules],
+  ["links", receiveLinks],
+]);
+
 if (import.meta.main) {
   const [site, output, previous] = process.argv
     .slice(2, 5)
     .map((s) => resolve(s));
-  const journey =
-    process.argv[5] === "structures"
-      ? receiveStructures
-      : process.argv[5] === "molecules"
-        ? receiveMolecules
-        : receiveCatalogue;
+  const journey = systemJourneys.get(process.argv[5] ?? "systems");
+  if (!journey) throw Error("Unknown system journey.");
   if (!previous) {
     await receiveBrowserExample({
       site,

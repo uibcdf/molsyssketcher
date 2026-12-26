@@ -9,11 +9,12 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   checks equal-sized unlinked axes, changed maps and incompatible states.
   [S07](evidence/system_molecular_selection_20261226.json) retains each
   drawing's selected row and verifies the specific 1BRS deposited map.
-  S10 needs a fresh correspondence check before rebinding a selection
-  in another structure, even if the names and indices are unchanged.
+  [S10](evidence/system_frame_comparison_20261226.json) checks all four
+  atom maps and the preparation before rebinding a live selection. S14
+  must recheck the source before restoring these links from a saved session.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
-  worker and tests cleanup. S07 and S09 share the same worker limits
+  worker and tests cleanup. S07, S09 and S10 share the same worker limits
   when reading the prepared layers or checking a full analysis. S12
   must measure the larger interface. All routes require trusted files.
 - Two observations can represent one presence. S03 checks the owner's

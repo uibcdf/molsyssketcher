@@ -6,6 +6,7 @@ import {
   createInteractionDiagramController,
 } from "../dist/index.js";
 import { deferred, reference } from "./fixtures.mjs";
+import { compareFrames } from "../examples/system-links.mjs";
 
 const native = JSON.parse(
   readFileSync(new URL("./data/molsysmt-interactions.json", import.meta.url)),
@@ -94,6 +95,55 @@ test("compares exact native role presence and preserves all occurrence indices",
   );
   assert.equal(parallel.rows.length, 1);
   assert.deepEqual(parallel.rows[0].leftOccurrences, page.occurrence_indices);
+});
+
+test("the live frame comparison requires every host axis and the original preparation", () => {
+  function page(id) {
+    const diagram = frame(id);
+    return {
+      diagram,
+      frame: { preparation: diagram.page.document.parents[0].preparation },
+      atoms: {
+        sourceIndices: [0, 1, 2],
+        topologyIndices: [0, 2, 1],
+        chemicalAtomIndices: [0, 2, 1],
+        structureAtomIndices: [1, 2, 0],
+      },
+    };
+  }
+  const a = page("observed"),
+    b = page("evaluated-empty");
+  const result = compareFrames(a, b, compareInteractionDiagrams);
+  assert.equal(result.status, "mapped");
+  assert.deepEqual(
+    result.rows.flatMap((r) => r.leftOccurrences),
+    [0, 1],
+  );
+  assert.ok(result.rows.every((r) => r.presence === "left-only"));
+  for (const change of [
+    (v) => (v.frame.preparation.id = "other"),
+    (v) => (v.diagram.page.native.page.parameters.extra = 1),
+    (v) => v.diagram.page.correspondence.atoms.pop(),
+    (v) => (v.diagram.page.correspondence.atoms[0].atomId = "other"),
+    ...Object.keys(a.atoms).map((key) => (v) => v.atoms[key].reverse()),
+  ]) {
+    const other = structuredClone(b);
+    change(other);
+    assert.equal(
+      compareFrames(a, other, compareInteractionDiagrams).status,
+      "unavailable",
+    );
+  }
+  for (const which of ["unevaluated", "first-page"]) {
+    assert.equal(
+      compareFrames(page(which), b, compareInteractionDiagrams).status,
+      "unavailable",
+    );
+    assert.equal(
+      compareFrames(b, page(which), compareInteractionDiagrams).status,
+      "unavailable",
+    );
+  }
 });
 
 test("only compares complete evaluated coverage under an exact equivalent source scope", () => {

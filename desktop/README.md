@@ -115,6 +115,12 @@ environment as the launcher. This also works with the editor disabled.
 See the [selection guide](../devguide/SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue)
 for the required chemistry and the specific 1BRS fragment controls.
 
+Select a role in the diagram to inspect its atoms in a matching drawing.
+For a multi-structure analysis, use **Compare from structure** and step
+to a second structure. The [comparison guide](../devguide/SYSTEMS_PROFILE.md#compare-two-structures)
+explains how to revisit the individual measurements and why some
+structures cannot be compared.
+
 **Close catalogue** releases the file and keeps both views and any draft.
 Saved JSON contains the current views. Open the H5MSM file again to
 continue navigation. Add `--verify-quantities` to check JSON imports too.

@@ -27,6 +27,17 @@ accepted and failed navigation with a modified draft. The additional
 synthetic case spans two observation pages, reordered structure indices
 and two chemical states. Real large-interface validation remains in S12.
 
+The [S10 receipt](evidence/system_frame_comparison_20261226.json)
+checks the 1BRS negative group in both directions and both occurrences
+of the temporal reference against an evaluated empty frame. Chromium
+and staged Qt retained identical JSON for the ionic workspace and the
+four comparison pages. Readback checks the five pages against fresh
+MolSysMT queries and verifies their quantity records under both unit
+policies. The second pair is synthetic and tests reordered axes.
+A different chemical state, incomplete page or missing evaluation
+prevents a presence comparison. A changed response during a return
+to a pinned occurrence leaves the accepted pair intact.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 9 done, 0 partial, 0 active, 0 blocked and 7 todo**.
+**16 steps: 10 done, 0 partial, 0 active, 0 blocked and 6 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -30,7 +30,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S07 | done | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. [Profile](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue) · [Receipt](evidence/system_molecular_selection_20261226.json) |
 | S08 | done | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. [Profile](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace) · [Receipt](evidence/system_catalogue_20261214.json) |
 | S09 | done | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. [Profile](SYSTEMS_PROFILE.md#navigate-a-structure) · [Receipt](evidence/system_structure_navigation_20261226.json) |
-| S10 | todo | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. |
+| S10 | done | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. [Profile](SYSTEMS_PROFILE.md#compare-two-structures) · [Receipt](evidence/system_frame_comparison_20261226.json) |
 | S11 | todo | S03, S09 | Request the owner aggregate in the workspace. Expose the evaluated denominator, weights, excluded frames and source pages. Switch between the summary and its individual structures. Check zero denominator and different sampling orders. |
 | S12 | todo | S10 | Exercise all four sources through the UI. Preserve the 1IEP charge model, 1BRS map and 4G0C isotope identities. Page through a larger interface, check first and last occurrence and recover from a failed page request. Record time and memory. |
 | S13 | todo | S10 | Link a mapped target with MolSysViewer in both directions. Check whole groups, ambiguous roles, missing constituents, stale model and structure, and retirement on reload. Keep both 2D views usable without a 3D host. |
@@ -47,10 +47,11 @@ profile. [S09](evidence/system_structure_navigation_20261226.json) opens
 verified pages using the selected file and indexed source summaries.
 
 [S07](evidence/system_molecular_selection_20261226.json) prepares the
-selected source independently of the active diagram. Continue with S10.
-Bind roles only through matching atom maps and preparation, and check
-what happens when the structure changes. S11 can proceed independently
-with live aggregate queries and the S09 controls.
+selected source independently of the active diagram.
+[S10](evidence/system_frame_comparison_20261226.json) links complete
+roles and compares two verified pages within the same analysis. Continue
+with S11 using MolSysMT's temporal aggregate, the S03 reference and
+the S09 source pages. S12 and S13 can also proceed independently.
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 

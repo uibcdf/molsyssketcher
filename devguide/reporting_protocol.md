@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06, S07 or S09.
+skip and provide no owner-file evidence for S01, S03, S06, S07, S09 or S10.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -148,6 +148,26 @@ node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-molecules" \
   "$SABUESO" molecules "$work/inputs" --staged
 python -m devtools.check_system_molecules "$work/inputs" \
   "$work/browser-molecules" "$work/qt-molecules"
+```
+
+For [S10](evidence/system_frame_comparison_20261226.json), use the S09
+stage and the S07 Python environment. For a fresh run, replace the S08
+input generation command with the first command below. It adds a synthetic
+three-frame control with reordered axes. Run the two hosts separately.
+Readback checks the individual native pages, quantities and 1BRS map.
+Use the same generated files for both hosts. A regenerated synthetic
+file can have the same measurements and maps with a different SHA-256.
+Keep the exact file generation for all visits in a session.
+
+```bash
+python -m devtools.system_catalogue_inputs "$work/inputs" --linked
+node --test --test-isolation=none tests/interaction-investigation.test.mjs tests/system-catalogue.test.mjs
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/browser-links" "$work/inputs" links
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-links" \
+  "$SABUESO" links "$work/inputs" --staged
+python -m devtools.check_system_structures --links "$work/inputs" \
+  "$work/browser-links" "$work/qt-links"
 ```
 
 For a TypeScript contract guard use one explicit module path under `tests/`,

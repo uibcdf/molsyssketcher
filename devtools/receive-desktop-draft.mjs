@@ -15,9 +15,7 @@ import { pathToFileURL } from "node:url";
 import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
 import { receiveCycle } from "./receive-workspace-cycle.mjs";
 import { receiveStart } from "./receive-workspace-start.mjs";
-import { receiveCatalogue } from "./receive-system-catalogue.mjs";
-import { receiveStructures } from "./receive-system-structures.mjs";
-import { receiveMolecules } from "./receive-system-molecules.mjs";
+import { systemJourneys } from "./receive-system-catalogue.mjs";
 import { verify } from "./receive-workspace-providers.mjs";
 
 const staged = process.argv.at(-1) === "--staged";
@@ -25,18 +23,11 @@ const [installedArg, outputArg, sabuesoArg, cycle, previous] =
   process.argv.slice(2, staged ? -1 : undefined);
 if (
   cycle &&
-  ![
-    "write",
-    "reopen",
-    "start",
-    "systems",
-    "structures",
-    "molecules",
-    "verify",
-  ].includes(cycle)
+  !systemJourneys.has(cycle) &&
+  !["write", "reopen", "start", "verify"].includes(cycle)
 )
   throw Error(
-    "Use write, reopen, start, systems, structures, molecules or verify.",
+    "Use write, reopen, start, systems, structures, molecules, links or verify.",
   );
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
@@ -62,7 +53,7 @@ const receipt = {
   application: staged ? "staged-source" : "installed",
   manifestSha256: sha("site/handoff-manifest.json"),
   workerSha256: sha(
-    ["systems", "structures", "molecules"].includes(cycle)
+    systemJourneys.has(cycle)
       ? "system-inventory.pyz"
       : cycle === "verify"
         ? "verify-page.pyz"
@@ -355,13 +346,7 @@ try {
           }
         : cycle === "start"
           ? receiveStart
-          : cycle === "systems"
-            ? receiveCatalogue
-            : cycle === "structures"
-              ? receiveStructures
-              : cycle === "molecules"
-                ? receiveMolecules
-                : receiveCycle;
+          : (systemJourneys.get(cycle) ?? receiveCycle);
     await journey({
       page,
       check,

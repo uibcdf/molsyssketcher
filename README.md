@@ -27,6 +27,9 @@ explains how to distinguish repeated names, check atom indices and
 recognize a fragment with open covalent bonds.
 The [navigation guide](devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
 explains source indices, chemical states, empty results and file limits.
+You can [follow a role to its atoms](devguide/SYSTEMS_PROFILE.md#follow-roles-across-structures)
+in a matching drawing or [compare two evaluated structures](devguide/SYSTEMS_PROFILE.md#compare-two-structures)
+and inspect each occurrence with its original measurements.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical

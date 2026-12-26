@@ -286,6 +286,21 @@ def test_structure_navigation_preserves_the_complete_owner_page(references, tmp_
                 assert atom["sourceIndex"] == int(owner.atom_source_indices[atom["index"]])
 
 
+def test_summary_identity_follows_the_atoms_while_the_diagram_identifies_the_frame(references):
+    raw = references["temporal-presence.h5msm"]
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    request = {"analysis": entry["analysis"], "limit": 1, "resolve": True, "pageOffset": 0}
+    diagrams = [inspect_h5msm(raw, request | {"offset": i})["window"]["diagram"] for i in range(3)]
+    assert len({d["id"] for d in diagrams}) == 3
+    pages = [d["page"] for d in diagrams]
+    assert [p["native"]["page"]["occurrence_indices"] for p in pages] == [[0, 1], [], []]
+    atoms = pages[0]["correspondence"]["atoms"]
+    assert atoms and all(p["correspondence"]["atoms"] == atoms for p in pages)
+    for parents in zip(*(p["document"]["parents"] for p in pages), strict=True):
+        assert all(parent["molecule"] == parents[0]["molecule"] for parent in parents)
+        assert len({parent["structure"] for parent in parents}) == 3
+
+
 def test_structure_pages_require_one_resolved_frame_and_a_valid_page(references):
     raw = references["temporal-presence.h5msm"]
     (entry,) = inspect_h5msm(raw, {})["analyses"]

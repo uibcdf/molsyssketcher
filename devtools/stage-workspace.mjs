@@ -231,6 +231,9 @@ stageExample(site, {
       ),
     }),
     ...(systems && {
+      "system-links.mjs": readFileSync(
+        new URL("../examples/system-links.mjs", import.meta.url),
+      ),
       "system-molecules.mjs": readFileSync(
         new URL("../examples/system-molecules.mjs", import.meta.url),
       ),

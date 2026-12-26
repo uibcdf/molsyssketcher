@@ -1,7 +1,7 @@
 """Prepare owner and synthetic files for the catalogue and structure receivers."""
 
+import argparse
 import os
-import sys
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -81,7 +81,71 @@ def _synthetic_pages(path):
     )
 
 
-def stage(destination):
+def _linked_frames(path):
+    """Synthetic role tracking with permuted axes and a change of preparation."""
+    from rdkit import Chem
+
+    options = Chem.SmilesParserParams()
+    options.removeHs = False
+    model = msm.convert(Chem.MolFromSmiles("[OH][H].[OH2]", options), to_form="molsysmt.MolSys")
+    model.chemical_states.append_state()
+    observations = [
+        dict(
+            structure_index=i,
+            interaction_type="hbond",
+            participants=[
+                {"role": role, "atom_indices": [j]}
+                for role, j in (("donor", 1), ("hydrogen", 2), ("acceptor", 0))
+            ],
+            measurements={"hydrogen_acceptor_distance": distance},
+            evidence=f"synthetic_{n}",
+        )
+        for n, (i, distance) in enumerate(((0, 0.19), (0, 0.20), (1, 0.21), (2, 0.22)))
+    ]
+    analysis = msm.Interactions.from_records(
+        observations,
+        n_atoms=3,
+        n_structures=3,
+        evaluated_structure_indices=[0, 1, 2],
+        method="three_structure_synthetic_reference",
+        parameters={"pbc": False},
+        measure_units={"hydrogen_acceptor_distance": "nm"},
+        software={"molsysmt": msm.__version__},
+        source_id="synthetic_linked_frames",
+        atom_source_indices=[12, 7, 8],
+        source_n_atoms=13,
+        structure_source_indices=[4, 9, 18],
+        source_n_structures=19,
+    )
+
+    def link(axis, source, target, indices):
+        return dict(
+            axis=axis,
+            source=source,
+            target=target,
+            indices=indices,
+            source_name="linked" if source == "interactions" else None,
+            target_name=None,
+        )
+
+    msm.h5msm.write_layers(
+        path,
+        topology=model.topology,
+        chemical_states=model.chemical_states,
+        structures=Structures(coordinates=puw.quantity(np.zeros((3, 3, 3)), "nm")),
+        interactions={"linked": analysis},
+        associations=[
+            link("atom", "interactions", "topology", [2, 0, 1]),
+            link("atom", "structures", "topology", [1, 2, 0]),
+            link("atom", "chemical_states", "topology", [0, 1, 2]),
+            link("structure", "interactions", "structures", [2, 0, 1]),
+            link("structure_state", "structures", "chemical_states", [0, 1, 0]),
+        ],
+        format_version="1.0",
+    )
+
+
+def stage(destination, *, linked=False):
     shared = Path(os.environ.get("MOLI_DEV_DATA_ROOT", "/fast_data_2/MolI"))
     manifest = (ROOT / "devguide/shared-development-inputs.sha256").read_text()
     pins = {name: digest for digest, name in (line.split() for line in manifest.splitlines())}
@@ -106,6 +170,8 @@ def stage(destination):
         )
 
     _synthetic_pages(destination / "synthetic-pages.h5msm")
+    if linked:
+        _linked_frames(destination / "synthetic-linked.h5msm")
     topology = Topology(n_atoms=3)
     for name, layer in (
         ("absent", None),
@@ -128,4 +194,10 @@ def stage(destination):
 
 
 if __name__ == "__main__":
-    stage(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument(
+        "--linked", action="store_true", help="Include the RDKit role-tracking control"
+    )
+    args = parser.parse_args()
+    stage(args.destination, linked=args.linked)

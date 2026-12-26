@@ -22,8 +22,10 @@ drawings from exact topology rows, preserves the two open ends of each
 [S08](evidence/system_catalogue_20261214.json) opens the catalogue in
 Chromium and standalone Qt. [S09](evidence/system_structure_navigation_20261226.json)
 opens a verified structure with indexed summaries, supports paging and
-preserves the accepted view on refusal or cancellation. S10 covers
-binding the independent molecular drawing to roles across structures.
+preserves the accepted view on refusal or cancellation.
+[S10](evidence/system_frame_comparison_20261226.json) binds whole roles
+to a matching drawing and compares two evaluated structures while
+retaining the native occurrence indices and measurements.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

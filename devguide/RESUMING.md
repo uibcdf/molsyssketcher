@@ -244,12 +244,13 @@ Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
 [owning issues](ISSUE_TRACKING.md#prepared-systems--2026-12-12).
 For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-analyses-locally)
 with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system),
-[molecular selection](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue)
-and [structure navigation](SYSTEMS_PROFILE.md#navigate-a-structure).
-Continue with S10 or S11. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+[molecular selection](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue),
+[structure navigation](SYSTEMS_PROFILE.md#navigate-a-structure) and
+[pair comparison](SYSTEMS_PROFILE.md#compare-two-structures).
+Continue with S11. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
-when connecting molecular selection to navigation, especially the native scope and map
-refusals with a draft open. H5MSM navigation always verifies the page.
+when adding the live owner aggregate, especially the native scope, weights
+and map refusals with a draft open. H5MSM navigation always verifies the page.
 Use `--verify-quantities` for fresh verification of ordinary JSON imports.
 For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
 and the `--editor --participant-review` stage from `d1075f9`. The
