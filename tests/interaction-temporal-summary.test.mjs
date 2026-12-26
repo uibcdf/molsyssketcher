@@ -7,6 +7,69 @@ const reference = JSON.parse(
   readFileSync(new URL("./data/temporal-presence.json", import.meta.url)),
 );
 
+test("weighted totals count each evaluated frame once, excluding weight 50", () => {
+  for (const [numerator, denominator] of [
+    [2, 53],
+    [0, 3],
+    [4, 5],
+    [0, 0],
+    [1, 1.5],
+  ]) {
+    const input = structuredClone(reference);
+    input.report.relations[0].weighted = {
+      numerator,
+      denominator,
+      fraction: denominator ? numerator / denominator : null,
+    };
+    assert.throws(
+      () => prepareInteractionTemporalSummary(input),
+      /Weighted presence/,
+    );
+  }
+  const missing = structuredClone(reference);
+  missing.report.relations = [];
+  assert.throws(
+    () => prepareInteractionTemporalSummary(missing),
+    /observed structure/,
+  );
+});
+
+test("validates zero and fractional weights and correctly rounded totals in different orders", () => {
+  const input = structuredClone(reference);
+  const {
+    structures,
+    relations,
+    evaluated_structure_indices: evaluated,
+  } = input.report;
+  const relation = relations[0];
+  const check = (numerator, denominator) => {
+    relation.weighted = {
+      numerator,
+      denominator,
+      fraction: denominator ? numerator / denominator : null,
+    };
+    assert.deepEqual(prepareInteractionTemporalSummary(input), input);
+  };
+  structures[1].weight = structures[2].weight = 0;
+  check(0, 0);
+  structures[1].weight = 0.1;
+  structures[2].weight = 0.2;
+  check(0.1, 0.1 + 0.2);
+  structures[1].weight = Number.MIN_VALUE;
+  structures[2].weight = 0;
+  check(Number.MIN_VALUE, Number.MIN_VALUE);
+  evaluated.push(2);
+  relation.uniform = { numerator: 1, denominator: 3, fraction: 1 / 3 };
+  structures[0].status = "evaluated_empty";
+  structures[0].weight = structures[2].weight = 1;
+  structures[1].weight = 1e16;
+  check(1e16, 1e16 + 2);
+  evaluated.reverse();
+  check(1e16, 1e16 + 2);
+  structures[0].weight = structures[2].weight = Number.MAX_VALUE;
+  assert.throws(() => prepareInteractionTemporalSummary(input), /finite range/);
+});
+
 test("an owner aggregate retains duplicate occurrence IDs, weights and separate coverage", () => {
   const input = structuredClone(reference);
   const accepted = prepareInteractionTemporalSummary(input);

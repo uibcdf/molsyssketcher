@@ -320,8 +320,8 @@ export function requireAdjacentInteractionPage(
   }
 }
 
-const fail = (message: string): never => {
-  throw new SketcherError("invalid-input", message);
+const fail = (message: string, path?: string): never => {
+  throw new SketcherError("invalid-input", message, path);
 };
 function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -369,10 +369,51 @@ function indices(
 ): readonly number[] {
   return array(value, extent).map((v) => number(v, min, max));
 }
-function unique(values: readonly unknown[]): void {
+function unique(values: readonly unknown[], path?: string): void {
   if (new Set(values).size !== values.length)
-    fail("Duplicate native interaction identities.");
+    fail("Duplicate native interaction identities.", path);
 }
+
+/** Check MolSysMT's declared search sets independently of the display query.
+ * A mediator may lie outside both sides, but never outside the universe. */
+function evaluationScope(input: unknown, nAtoms: number) {
+  const path = "$.native.evaluationScope";
+  const scope = object(input);
+  keys(scope, ["mode", "atom_indices", "atom_indices_b", "universe_indices"]);
+  const { mode } = scope;
+  if (mode !== "internal" && mode !== "incident" && mode !== "between")
+    fail("Unknown native evaluation scope.", path);
+  const axis = (value: unknown) => {
+    if (value === null) return null;
+    const rows = indices(value, 0, nAtoms - 1, nAtoms);
+    unique(rows, path);
+    return new Set(rows);
+  };
+  const universe = axis(scope.universe_indices);
+  const selected = axis(scope.atom_indices);
+  const other = axis(scope.atom_indices_b);
+  const inside = (i: number) => universe === null || universe.has(i);
+  if (
+    (mode !== "internal" && !selected) ||
+    (mode === "between") !== (other !== null) ||
+    (selected && ![...selected].every(inside)) ||
+    (other && [...other].some((i) => !inside(i) || selected?.has(i)))
+  )
+    fail("Inconsistent atom sets in the native evaluation scope.", path);
+
+  return (members: readonly number[]) => {
+    if (
+      !members.every(inside) ||
+      (selected &&
+        !(mode === "internal"
+          ? members.every((i) => selected.has(i))
+          : members.some((i) => selected.has(i)))) ||
+      (other && !members.some((i) => other.has(i)))
+    )
+      fail("Native relation contradicts its evaluation scope.", path);
+  };
+}
+
 function offsets(value: unknown, size: number, end: number): readonly number[] {
   const values = indices(value);
   if (
@@ -507,23 +548,16 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
   }
   if (atomMap.length !== nAtoms || frameMap.length !== nFrames)
     fail("Native source-map dimensions differ.");
+  // Only unknown atom positions may repeat. Frame sampling is independent.
+  unique(
+    atomMap.filter((i) => i >= 0),
+    "$.native.page.atom_source_indices",
+  );
   if (page.source_id !== null) text(page.source_id);
   text(page.method);
   Object.values(object(page.software)).forEach(text);
   object(page.parameters);
-  const scope = object(native.evaluationScope);
-  keys(scope, ["mode", "atom_indices", "atom_indices_b", "universe_indices"]);
-  if (
-    typeof scope.mode !== "string" ||
-    !["internal", "incident", "between"].includes(scope.mode)
-  )
-    fail("Unknown native evaluation scope.");
-  for (const name of ["atom_indices", "atom_indices_b", "universe_indices"]) {
-    if (scope[name] !== null) {
-      const rows = indices(scope[name], 0, nAtoms - 1, nAtoms);
-      unique(rows);
-    }
-  }
+  const checkRelation = evaluationScope(native.evaluationScope, nAtoms);
   array(page.execution_records).forEach((record) => {
     const r = object(record);
     keys(r, ["structure_indices", "details"]);
@@ -585,6 +619,14 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
     atomOffsets.some((v, i) => i > 0 && v === atomOffsets[i - 1])
   )
     fail("Empty native participant definitions are not admitted.");
+  for (let i = 0; i < catalog.length; i++) {
+    checkRelation(
+      atoms.slice(
+        atomOffsets[relationOffsets[i]!]!,
+        atomOffsets[relationOffsets[i + 1]!]!,
+      ),
+    );
+  }
   let memberships = 0;
   for (const relation of relations) {
     const i = catalog.indexOf(relation);
@@ -655,7 +697,10 @@ export function prepareInteractionPage(input: unknown): InteractionPage {
     hasOriginalQuantities &&
     !matchesOwnerJsonText(native.quantityRecordsText, records)
   )
-    fail("The original JSON must match every retained native quantity column.");
+    fail(
+      "The original JSON must match every retained native quantity column.",
+      "$.native.quantityRecordsText",
+    );
   const binding = object(root.correspondence);
   keys(binding, ["authority", "atoms", "frames"]);
   if (binding.authority !== "caller-declared@1")

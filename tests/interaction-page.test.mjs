@@ -18,6 +18,67 @@ const corpus = JSON.parse(
 const fixture = (id = "observed") =>
   structuredClone(corpus.cases.find((c) => c.id === id).projection);
 
+test("matches each native relation to the owner's evaluation sets independently of the query", () => {
+  // The two contacts have members [0,1] and [2,1].
+  const scoped = (
+    mode,
+    atom_indices,
+    atom_indices_b,
+    universe_indices = null,
+  ) => {
+    const input = fixture();
+    input.native.evaluationScope = {
+      mode,
+      atom_indices,
+      atom_indices_b,
+      universe_indices,
+    };
+    return prepareInteractionPage(input);
+  };
+  scoped("internal", null, null);
+  scoped("incident", [1], null);
+  scoped("between", [1], [0, 2]);
+  for (const args of [
+    ["internal", [0, 1], null],
+    ["internal", null, null, [0, 1]],
+    ["internal", null, [1]],
+    ["incident", null, null],
+    ["incident", [0], null],
+    ["incident", [1], [2]],
+    ["between", null, [0, 2]],
+    ["between", [1], null],
+    ["between", [1], [0, 1, 2]],
+    ["between", [1], [0]],
+    ["between", [1], [0, 2], [0, 1]],
+  ])
+    assert.throws(() => scoped(...args), /evaluation scope/);
+  const mediated = fixture();
+  mediated.native.evaluationScope = {
+    mode: "between",
+    atom_indices: [1],
+    atom_indices_b: [0, 2],
+    universe_indices: [0, 1, 2],
+  };
+  mediated.native.page.participant_atoms.splice(1, 0, 2);
+  mediated.native.page.participant_atom_offsets = [0, 2, 3, 4, 5];
+  mediated.native.evaluationScope.atom_indices_b = [2];
+  assert.deepEqual(prepareInteractionPage(mediated), mediated);
+  mediated.native.evaluationScope.universe_indices = [1, 2];
+  assert.throws(() => prepareInteractionPage(mediated), /evaluation scope/);
+});
+
+test("known source atom indices are unique even if the bindings repeat the same mistake", () => {
+  const page = fixture();
+  page.native.page.atom_source_indices[1] = 0;
+  page.correspondence.atoms.find((a) => a.index === 1).sourceIndex = 0;
+  assert.throws(() => prepareInteractionPage(page), /Duplicate native/);
+  const sparse = fixture();
+  sparse.native.page.n_atoms += 2;
+  sparse.native.page.atom_source_indices.push(-1, -1);
+  sparse.native.page.structure_source_indices[2] = 1;
+  assert.deepEqual(prepareInteractionPage(sparse), sparse);
+});
+
 test("receives all seven real MolSysMT pages with exact parents and original native declarations", () => {
   for (const { projection } of corpus.cases) {
     const accepted = prepareInteractionPage(projection);

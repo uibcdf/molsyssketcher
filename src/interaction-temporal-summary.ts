@@ -92,6 +92,40 @@ function nonnegative(value: unknown): number {
     fail("Expected a finite nonnegative presence value.");
   return value;
 }
+
+// MolSysMT uses math.fsum. Check its nonnegative binary64 totals without
+// depending on row order, e.g. a large weight followed by two small ones.
+// Accumulate the at most 64 supplied weights in units of Number.MIN_VALUE
+// and round once to the nearest representable value, ties to even.
+function weightTotal(
+  rows: readonly number[],
+  weights: ReadonlyMap<number, number>,
+) {
+  const bits = new DataView(new ArrayBuffer(8));
+  const hidden = 1n << 52n;
+  let total = 0n;
+  for (const i of rows) {
+    const weight = weights.get(i);
+    if (weight === undefined) fail("Missing sampled structure weight.");
+    if (weight === 0) continue;
+    bits.setFloat64(0, weight);
+    const raw = bits.getBigUint64(0);
+    const exponent = raw >> 52n;
+    total +=
+      exponent === 0n ? raw : ((raw % hidden) + hidden) << (exponent - 1n);
+  }
+  const shift = Math.max(0, total.toString(2).length - 53);
+  const step = 1n << BigInt(shift);
+  let significand = total / step;
+  const twiceRemainder = 2n * (total % step);
+  if (
+    twiceRemainder > step ||
+    (twiceRemainder === step && significand % 2n !== 0n)
+  )
+    significand++;
+  return Number(significand) * 2 ** (shift - 1074);
+}
+
 function fraction(input: unknown): PresenceFraction {
   const row = record(input, ["numerator", "denominator", "fraction"]);
   const numerator = nonnegative(row.numerator),
@@ -149,6 +183,7 @@ export function prepareInteractionTemporalSummary(
   const evaluated = indices(report.evaluated_structure_indices, 64);
   const atomScope = new Set(indices(report.evaluated_atom_indices, 4096));
   const observed = new Set<number>();
+  const weights = new Map<number, number>();
   const occurrenceIds = new Set<number>();
   const rows = list(report.structures, 64).map((value) => {
     const row = record(value, [
@@ -161,7 +196,7 @@ export function prepareInteractionTemporalSummary(
     const local = index(row.structure_index);
     index(row.source_structure_index);
     const occurrences = indices(row.occurrence_indices, 256);
-    nonnegative(row.weight);
+    weights.set(local, nonnegative(row.weight));
     if (
       row.status !==
         (evaluated.includes(local)
@@ -189,6 +224,10 @@ export function prepareInteractionTemporalSummary(
   const atomMap = new Map<number, number>();
   const sourceMap = new Map<number, number>();
   const relationIds = new Set<number>();
+  const denominator = weightTotal(evaluated, weights);
+  if (!Number.isFinite(denominator))
+    fail("Evaluated weights exceed the finite range.");
+  const represented = new Set<number>();
   for (const value of list(report.relations, 256)) {
     const row = record(value, [
       "relation_index",
@@ -214,7 +253,15 @@ export function prepareInteractionTemporalSummary(
       fail(
         "Uniform presence must match the observed and evaluated structure counts.",
       );
-    fraction(row.weighted);
+    const weighted = fraction(row.weighted);
+    if (
+      weighted.denominator !== denominator ||
+      weighted.numerator !== weightTotal(presence, weights)
+    )
+      fail(
+        "Weighted presence must match the observed and evaluated structure weights.",
+      );
+    for (const i of presence) represented.add(i);
     const participants = list(row.participants, 48);
     if (!participants.length)
       fail("A temporal relation requires participant roles.");
@@ -244,6 +291,8 @@ export function prepareInteractionTemporalSummary(
       });
     }
   }
+  if (represented.size !== observed.size)
+    fail("Each observed structure requires a supplied relation.");
   return root as unknown as InteractionTemporalSummary;
 }
 
