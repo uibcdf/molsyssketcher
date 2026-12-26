@@ -151,7 +151,63 @@ export async function receiveCycle({
   }
   await receiveImports({ page, check });
   await receiveWorkspaceLinks({ page, check, click });
+  check(
+    "unverified_figure_warns_in_print",
+    await page.evaluate(() => {
+      const svg =
+        workspaceExample.workspace.views.interaction.exportFigureSvg();
+      return new DOMParser()
+        .parseFromString(svg, "image/svg+xml")
+        .querySelector('[data-layer="figure-legend"]')
+        .textContent.includes("Unverified page measurements");
+    }),
+  );
   await select();
+  check(
+    "expand_and_restore_keep_the_live_drawings_and_picks",
+    await page.evaluate(() => {
+      const layout = document.querySelector("#layout");
+      const original = layout.value;
+      const panels = [...document.querySelectorAll("[data-workspace-panel]")];
+      const views = workspaceExample.workspace.views;
+      const before = panels.map((p) => views[p.dataset.workspacePanel].state);
+      for (const panel of panels) {
+        const button = panel.querySelector("[data-expand]");
+        button.focus();
+        button.click();
+        const figure = panel
+          .querySelector(":scope > svg")
+          .getBoundingClientRect();
+        const inspector = panel
+          .querySelector(":scope > fieldset")
+          .getBoundingClientRect();
+        if (
+          !figure.width ||
+          layout.value !== panel.dataset.workspacePanel ||
+          !inspector.width ||
+          (innerWidth >= 1080 && inspector.left < figure.right - 1) ||
+          button.textContent !== "Both views"
+        )
+          return false;
+        button.click();
+        if (layout.value !== original || button !== document.activeElement)
+          return false;
+      }
+      return (
+        panels.length === 2 &&
+        panels.every((p, i) => {
+          const state = views[p.dataset.workspacePanel].state;
+          return (
+            p.clientWidth &&
+            state.accepted === before[i].accepted &&
+            state.selection &&
+            state.selection === before[i].selection &&
+            state.viewport === before[i].viewport
+          );
+        })
+      );
+    }),
+  );
   check(
     "layouts_preserve_live_cameras_picks_and_keyboard_focus",
     await page.evaluate(async () => {
@@ -168,6 +224,7 @@ export async function receiveCycle({
       }
       const pane = (name) =>
         q("[data-workspace-panel=" + name + "] > svg").getBoundingClientRect();
+      if (!set("#layout", "split")) return false;
       const initial = pane("molecular").width;
       if (!set("#split", "63") || pane("molecular").width <= initial)
         return false;

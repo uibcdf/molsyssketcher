@@ -16,6 +16,8 @@ DRAFT_EDITOR = "draft-editor.mjs"
 DRAFT_WORKER = SITE.with_name("draft-preparer.pyz")
 SYSTEM_CATALOGUE = "system-catalogue.mjs"
 SYSTEM_WORKER = SITE.with_name("system-inventory.pyz")
+VERIFY_WORKER = SITE.with_name("verify-page.pyz")
+VERIFY_META = b'name="verify-quantities"'
 ENTRY_MIME_TYPES = {
     "index.html": b"text/html",
     "app.mjs": b"application/javascript",
@@ -74,7 +76,9 @@ def _read_site(root):
             site[name] = (mime, data)
     if not (ENTRY_MIME_TYPES.keys() | {MODULE}) <= site.keys():
         raise ValueError("The workspace entry points are missing.")
-    if (DRAFT_EDITOR in site or SYSTEM_CATALOGUE in site) and "workspace-provider.mjs" not in site:
+    if (
+        DRAFT_EDITOR in site or SYSTEM_CATALOGUE in site or VERIFY_META in site["index.html"][1]
+    ) and "workspace-provider.mjs" not in site:
         raise ValueError("The workspace provider bridge is missing.")
     if (b'name="system-inventory"' in site["index.html"][1]) != (SYSTEM_CATALOGUE in site):
         raise ValueError("The workspace catalogue configuration is incomplete.")

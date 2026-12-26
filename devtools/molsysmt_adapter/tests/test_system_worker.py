@@ -37,6 +37,22 @@ def test_worker_is_reproducible_and_handles_unavailable_dependencies(tmp_path):
     assert set(tmp_path.iterdir()) == set(archives)
 
 
+def test_staged_page_verifier_refuses_an_incomplete_request(tmp_path):
+    archives = [tmp_path / name for name in ("first.pyz", "second.pyz")]
+    for path in archives:
+        build_inventory_worker(path, verify=True)
+    assert archives[0].read_bytes() == archives[1].read_bytes()
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", archives[0]],
+        cwd=tmp_path,
+        input=b"{}",
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == 2
+    assert json.loads(result.stdout) == {"status": "failed", "code": "quantity-verification-failed"}
+
+
 def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monkeypatch):
     qt = pytest.importorskip("PySide6.QtCore")
     from desktop.molsyssketcher_desktop import _draft_provider as provider
@@ -58,6 +74,8 @@ def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monke
     bridge.inspectSystem("invalid", "?")
     bridge.submit("disabled", "{}")
     assert results == [("invalid", "invalid-request"), ("disabled", "provider-unavailable")]
+    bridge.verifyPage("missing-verifier", "{}")
+    assert results[-1] == ("missing-verifier", "provider-unavailable")
     results.clear()
 
     def wait(condition):

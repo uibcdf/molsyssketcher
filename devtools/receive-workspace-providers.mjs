@@ -157,7 +157,7 @@ export async function receiveImports({ page, check }) {
   });
 }
 
-async function verify({ page, check, output }, records) {
+export async function verify({ page, check, output }, records) {
   await openInterfaceExample(page);
   const current = () =>
     page.evaluate(
@@ -222,13 +222,40 @@ async function verify({ page, check, output }, records) {
     "no_exported_verification",
     !JSON.stringify(accepted).includes("pageVerifiedByHost"),
   );
+  check(
+    "verified_figure_has_no_warning",
+    await page.evaluate(
+      () =>
+        !workspaceExample.workspace.views.interaction
+          .exportFigureSvg()
+          .includes("Unverified page measurements"),
+    ),
+  );
   writeFileSync(
     join(output, "verified.workspace.json"),
     JSON.stringify(accepted),
   );
-  for (const variant of ["seal", "unit", "missing"]) {
+  for (const variant of [
+    "seal",
+    "unit",
+    "missing",
+    "distance",
+    "scope",
+    "source_map",
+  ]) {
     const candidate = structuredClone(saved);
     const n = candidate.interaction.document.page.native;
+    if (variant === "scope") {
+      for (const key of ["atom_indices_b", "universe_indices"])
+        n.evaluationScope[key] = n.evaluationScope[key].filter((i) => i !== 17);
+    }
+    if (variant === "source_map") {
+      n.page.atom_source_indices[17] = n.page.atom_source_indices[16];
+      candidate.interaction.document.page.correspondence.atoms.find(
+        (a) => a.index === 17,
+      ).sourceIndex = n.page.atom_source_indices[16];
+    }
+    if (variant === "distance") n.page.measurements.distance[0] = 0.88;
     if (variant === "unit")
       n.quantityRecordsText = readFileSync(records, "utf8");
     if (variant === "seal") {
@@ -240,25 +267,42 @@ async function verify({ page, check, output }, records) {
     }
     if (variant === "missing") delete n.quantityRecordsText;
     else n.quantityRecords = JSON.parse(n.quantityRecordsText);
+    const reason =
+      { scope: "evaluated atom sets", source_map: "same source index" }[
+        variant
+      ] ?? "page measurements";
+    const kept = () =>
+      page.evaluate((reason) => {
+        const note = document.querySelector("#open-problem");
+        return (
+          preserved() &&
+          note.clientHeight > 0 &&
+          note.textContent.includes(reason)
+        );
+      }, reason);
     check(
       "reject_" + variant + "_and_keep_verified_pair",
       (await reopen(candidate)) === "The workspace could not be opened." &&
         (await current()) &&
-        (await page.evaluate(() => preserved())),
+        (await kept()),
     );
     check(
       "reject_single_diagram_" + variant + "_and_keep_verified_pair",
       (await reopen(candidate.interaction)) ===
         "The workspace could not be opened." &&
         (await current()) &&
-        (await page.evaluate(() => preserved())),
+        (await kept()),
     );
   }
   check(
     "single_diagram_gets_fresh_verification",
     (await reopen(accepted.interaction)) === "Diagram opened." &&
       (await current()) &&
-      (await page.evaluate(() => replacedOnlyDiagram())),
+      (await page.evaluate(
+        () =>
+          replacedOnlyDiagram() &&
+          !document.querySelector("#open-problem").textContent,
+      )),
   );
   check(
     "fresh_verification_on_reopen",

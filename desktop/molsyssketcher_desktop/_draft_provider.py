@@ -30,8 +30,8 @@ def _failure(code):
     return {"status": "failed", "code": code}
 
 
-def install_workspace_provider(page, worker, inventory):
-    provider = WorkspaceProvider(page, worker, inventory)
+def install_workspace_provider(page, worker, inventory, verifier):
+    provider = WorkspaceProvider(page, worker, inventory, verifier)
     channel = QWebChannel(page)
     channel.registerObject("workspaceProvider", provider)
     page.setWebChannel(channel)
@@ -62,10 +62,11 @@ class WorkspaceProvider(QObject):
     prepared = Signal(str, str)
     draftSaveFinished = Signal(str, str)
 
-    def __init__(self, parent, worker, inventory):
+    def __init__(self, parent, worker, inventory, verifier=None):
         super().__init__(parent)
         self.worker = worker
         self.inventory = inventory
+        self.verifier = verifier
         self.process = None
         self.request_id = None
 
@@ -74,22 +75,24 @@ class WorkspaceProvider(QObject):
 
     @Slot(str, str)
     def submit(self, request_id, text):
-        self._submit(request_id, text, "--draft-stdio", "molecular-draft-result")
+        self._submit(request_id, text, self.worker, "molecular-draft-result", route="--draft-stdio")
 
     @Slot(str, str)
     def importSource(self, request_id, text):
-        self._submit(request_id, text, "--stdio", "molecular-preparation-result")
+        self._submit(request_id, text, self.worker, "molecular-preparation-result", route="--stdio")
 
     @Slot(str, str)
     def inspectSystem(self, request_id, text):
-        self._submit(request_id, text, None, "h5msm-analysis-inventory")
+        self._submit(request_id, text, self.inventory, "h5msm-analysis-inventory", binary=True)
 
-    def _submit(self, request_id, text, route, result_kind):
+    @Slot(str, str)
+    def verifyPage(self, request_id, text):
+        self._submit(request_id, text, self.verifier, "interaction-page-verification")
+
+    def _submit(self, request_id, text, worker, result_kind, *, route=None, binary=False):
         if self.process is not None:
             self._reply(request_id, _failure("provider-busy"))
             return
-        binary = route is None
-        worker = self.inventory if binary else self.worker
         if worker is None:
             self._reply(request_id, _failure("provider-unavailable"))
             return

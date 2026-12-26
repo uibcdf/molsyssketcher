@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "Local scientific consistency, recovery and legibility controls for the prepared workspace. No W14 human review or new systems-plan acceptance.",
+  "issues": [
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/66",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/68",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/69",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/70",
+    "https://git.uibcdf.org/MolI/molsyssketcher/issues/71"
+  ],
+  "sourceBase": "743ac4d63c9700de8f3019737c095ebf0a835088",
+  "sourceSha256": {
+    "desktop/build.py": "ca40487b2361b4196a3f54f2505a9d5240a3dc9bc968717bfbf521034c0f0c21",
+    "desktop/molsyssketcher_desktop/__init__.py": "20fa02d1ae05cab5838e121d4c36fd4be040a383858be469a745aedfce26db20",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "11241bbebd4cd1ad17e80fb0e78505612405605538542a642249298796e6db14",
+    "desktop/molsyssketcher_desktop/_site.py": "82e887602a0d75a91b39b5ba3514dc0e02c980dab662060e16931095bea7056b",
+    "desktop/molsyssketcher_desktop/_window.py": "ece30445587c9d930f8b5ddbac471deedad38734e2ae0cdf51bfa2fa08db164a",
+    "desktop/pyproject.toml": "b4a70d5d82c67b18ff9ec5059a3cacf678a5e69c4b0fbcd6ec078116ce2e5221",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "e8a94c5d65689b5455c6827bec7aeadf6801ef60fbd68e806313d43c0398076f",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/receive-desktop-draft.mjs": "ad37b7cc7e3c455c72a9150dd281d42413328b224b244dc00f8aaffab7da5c30",
+    "devtools/receive-system-catalogue.mjs": "bdb6742ed2b7924befef374ee9b2d2207e648659f0d0afe26343e58c5e0b4f30",
+    "devtools/receive-workspace-cycle.mjs": "6577b37700431a87bcfbc779df48b4b22ea191de32d83b26f281e47e19c78e57",
+    "devtools/receive-workspace-navigation.mjs": "5a424cb62509d4b1a4a968a873b51306a14e4faa59c4e5e236611b6881b8b7c4",
+    "devtools/receive-workspace-providers.mjs": "b67b66e7a6b8eb8ddd8ff1533dfbad81aecbb18e48303646c053650de4cc6b55",
+    "devtools/receive-workspace-start.mjs": "03f3365bb7dcb46df7ded051e0d92193253261e52dd567f7ce4dfe950eb0ea9a",
+    "devtools/stage-workspace.mjs": "5dc2c0070e0258556de78b8e732f3ea1c533bb0ecf71faa50eca9d4cee3c2bfd",
+    "devtools/system_catalogue_inputs.py": "2a1d76c90cb9d5f764986624906fbe5e43a4b0fd3be367d88f12fa2d1b68f56e",
+    "examples/system-catalogue.mjs": "e7cfc860fe3ef80512a850f9c6f7de818a4cb1f227e014e1dd47d50de0404d84",
+    "examples/workspace-draft.mjs": "7c7f789dccb0a5f3b68c643064c5663f753937e6b9472833680ab9bca482e9e3",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.html": "07aa006bee9bebc969d3ce5e1fd9531cb34c51e294e1a2d8e6c1955799eb5b34",
+    "examples/workspace.mjs": "7ac41dcb63bda9eb5ef0eb38b6f5fa3662b5180b5764e08204e7adce82810d09",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/interaction-page.ts": "65bf84c3c1ea72baba041f5209a4eb1633df2ec20034ca1fe14c71de25c4b2c1",
+    "src/interaction-svg.ts": "c30e1e70b510bae89bf8a04c42ad48790afa033ee3beef16bb8670e6da3727d5",
+    "src/interaction-temporal-summary.ts": "77f952145a74a1c68c5c309ac7febfb8688f7de5754ddc6ab05ab6eceb647bf8",
+    "src/interaction-view.ts": "b791e1657fcf4f3471d0475352f4e7e19490d7e6e74b035c6e33bb25a876020e",
+    "tests/interaction-page.test.mjs": "5f5f6b3f399ce16b608b986cb78e71cc4e9a5ebccb621ff1845a751e3a2a1fcf",
+    "tests/interaction-temporal-summary.test.mjs": "a6014d4f6f7810dfab0c041b4c0816d9894b89575b18df902261a478bf2d5d08",
+    "tests/system-catalogue.test.mjs": "7c7c0b9e8ff511c4d8f076a5048411e9aa31c437bdd729f373358ba2b7839d81"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "sabueso": "0.17.0+117.g18c86ee3",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "editableCheckoutHead": {
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "molsysmt": "39b27d1fe4f9b6c5952efe9dc8dacb9c5bc1a1ca",
+      "sabueso": "18c86ee3ff214693ae8c63cd53b720969c3956af"
+    },
+    "scope": "Shared editable dependencies. PyUnitWizard metadata predates the checkout HEAD. MolSysMT had other local work. The reference archives and the exact H5MSM files used are identified below."
+  },
+  "inputSha256": {
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "devguide/evidence/workspace_visual_review_guided_20261201.zip": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/absent.h5msm": "150eddceeb699e68f58813bf0aaffcf42d9091a3073c319f8ec91b220fde8500",
+    "inputs/broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "inputs/empty.h5msm": "73616ae86a7c73ac3379aee556b505c652fc3df3372d27c61edf470aefaab1fe",
+    "inputs/independent.h5msm": "f7c91377bb1593d9c85d3029c684acea4fb418a51a166557e7f88debbd963d81",
+    "inputs/names.h5msm": "3d48c5ce89ca5137ee0e020da75fc2e0fac08875149cd6d9c7b2b5c516fd1a76",
+    "inputs/oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "incompatible.json": "fd990a9863f92a8380f00df49487ee1bc3e7248f3987d44ed6b3d92efbb45ad9"
+  },
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "profiles": {
+    "strictHttpChromium": {
+      "passed": 18,
+      "receiptSha256": "20bd00cf2434ee17239e7d602fd5dd53cf004d19eb9ff2a7903371dc7e10ae10",
+      "manifestSha256": "cbd7985fe094404aa3afddae028e314b371f799157d0956f3a68e6cd837f762a"
+    },
+    "strictSabuesoQt": {
+      "passed": 24,
+      "receiptSha256": "57953bba4ceda67a97b484d9e52587aec7daef044247ac831991588610d226c4",
+      "manifestSha256": "cbd7985fe094404aa3afddae028e314b371f799157d0956f3a68e6cd837f762a",
+      "hostHead": "18c86ee3ff214693ae8c63cd53b720969c3956af",
+      "hostModuleSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91"
+    },
+    "strictDesktopQt": {
+      "passed": 21,
+      "receiptSha256": "0b4057776160ffc168cb9ea3102f275ddbf25467543bbaee559fd462b9542164",
+      "manifestSha256": "cbd7985fe094404aa3afddae028e314b371f799157d0956f3a68e6cd837f762a",
+      "workerSha256": "b0aa97804f46b7a2255d6f3aa33eba08cfed271d0c788abf9dfab5b449f66d63"
+    },
+    "catalogueChromium": {
+      "passed": 19,
+      "receiptSha256": "cc4316cfb38708adecdaa3173337e0ae6ac4897ecd4bfef6eca31a36140c6aad",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216"
+    },
+    "catalogueDesktopQt": {
+      "passed": 21,
+      "receiptSha256": "83a9df3330377576937357731dfd22b694b05f33e342861386adad35cf5586fc",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216",
+      "workerSha256": "36785ece894e08ff85d571c1ce5bf40af9bfdd6d67848e8dad5c56268e3b3e1a"
+    },
+    "recoveryChromium": {
+      "passed": 31,
+      "receiptSha256": "fa16abfdfe7fa12c3cc163c8929c985398fa96e5cc934437b345bf967ccbd7c3",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216"
+    },
+    "recoveryDesktopQt": {
+      "passed": 45,
+      "receiptSha256": "21de42330d12e00a6f78848d67935ee15623b91f3b85916c8677c43fab9d3330",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216",
+      "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe"
+    },
+    "navigationChromium": {
+      "passed": 24,
+      "receiptSha256": "c5d27e3282e26d9500c12d947d9bbbd8a79f369dedb7344723f69b52f48ff5f6",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216"
+    },
+    "cycleWriteChromium": {
+      "passed": 32,
+      "receiptSha256": "f452139010d23fcb4e4aecef8832a41cf251cea88edb8153ed8a57da094945cb",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216"
+    },
+    "cycleReopenChromium": {
+      "passed": 5,
+      "receiptSha256": "7ba2bf012550aabed48635eedc5e894433c1c27bbf80b6ffe1cf054311dbfb56",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216"
+    },
+    "cycleWriteDesktopQt": {
+      "passed": 32,
+      "receiptSha256": "0e17f0d9f63cdb847e1042b00b299840927ff7e9f28021a64d7bba2cb7980597",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216",
+      "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe"
+    },
+    "cycleReopenDesktopQt": {
+      "passed": 7,
+      "receiptSha256": "de7f50023befced523851e5a081d3dc6caa9d1b972ea4d319b012a17992d42b0",
+      "manifestSha256": "a16859ed10981b3d251577ce37a2047df1717649ff0366c7a32213ffe77fe216",
+      "workerSha256": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe"
+    },
+    "noPythonChromium": {
+      "passed": 2,
+      "receiptSha256": "c9ae6e2c22eb47f484951af2c877d758d6be54c9d388d9d2567c11f75c498d04",
+      "manifestSha256": "a792b813baea489930f400d2c5852f261e130530a28e679458cc6b820ba3382e"
+    },
+    "strictWithEditorAndSystemsDesktopQt": {
+      "passed": 21,
+      "receiptSha256": "0a7ec731266aaa81955453477d382c45804ce6d32823ab91502d62f3c3a18efc",
+      "manifestSha256": "d4ee009e0c127a83a7b08c09db37af00dd4f8c9235ee1a23806f9f5f7dc79886",
+      "workerSha256": "b0aa97804f46b7a2255d6f3aa33eba08cfed271d0c788abf9dfab5b449f66d63"
+    }
+  },
+  "hostChecks": 302,
+  "results": {
+    "scopeAndAtomMap": "1BRS ASP OD1 was removed from the evaluated universe, or mapped to the same source atom as another index. Single and paired replacements failed and kept both prior accepted views and picks. The strict profile retained verification. The default editor retained modified drafts.",
+    "verification": "The strict hosts also refused altered seal, wrong unit, missing original text and changed distance. Successful JSON reopen required a fresh check. The SVG warning is present for unverified populated pages and absent for strict 1BRS. The verification status is local to the current page.",
+    "presence": "The public reader and table retain 1/2 and 2/3, reject 2/53 and report an undefined weighted fraction for zero denominator. The synthetic reference is independent of the H5MSM catalogue. No live aggregate was requested by the UI.",
+    "saveRecovery": "Text and node budget controls use opposite load orders. Separate molecule, draft and diagram files reopen and ordinary paired save works again. Independent imports differ only in four generation fields. The diagram and subsequent pair match byte for byte.",
+    "catalogue": "The 130-code-point control and one-space and two-space identifiers survived switching and reopening. Both hosts wrote identical workspace bytes.",
+    "cycle": "Fresh Chromium and standalone Qt processes preserved the source pair, missing values, draft, exact OD1 group, page measurements and historical scope. devtools.check_workspace_cycle read four actual SVGs from each host.",
+    "pairedFileSha256": {
+      "workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+      "missing.json": "2b988a79acd6f5b173ea2b1725ca00611e3b4e7ee13bc9699402a6272bda33d5",
+      "molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc"
+    },
+    "verifiedPairSha256": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632",
+    "otherProfiles": "The browser without a provider explained the missing catalogue and kept prepared views usable. The combined desktop source stage included the editor, inventory and verifier. It repeated the strict 1BRS checks with native file dialogs."
+  },
+  "layout": {
+    "case": "1brs-asp, --editor --systems, same prepared samples, Chromium at 768 CSS pixels high, default layout. SVG labels are measured in screen pixels. The new caption remains readable independently of the SVG scale.",
+    "before": [
+      {
+        "width": 1366,
+        "layout": "split",
+        "documentWidth": 1366,
+        "drawingTopPx": 475,
+        "drawingWidthPx": 736,
+        "participantInSvgPx": 9.6,
+        "participantInCaptionPx": null
+      },
+      {
+        "width": 1024,
+        "layout": "split",
+        "documentWidth": 1024,
+        "drawingTopPx": 539,
+        "drawingWidthPx": 538,
+        "participantInSvgPx": 7,
+        "participantInCaptionPx": null
+      },
+      {
+        "width": 768,
+        "layout": "split",
+        "documentWidth": 768,
+        "drawingTopPx": 546,
+        "drawingWidthPx": 389,
+        "participantInSvgPx": 5.1,
+        "participantInCaptionPx": null
+      },
+      {
+        "width": 390,
+        "layout": "stacked",
+        "documentWidth": 390,
+        "drawingTopPx": 2007,
+        "drawingWidthPx": 328,
+        "participantInSvgPx": 4.3,
+        "participantInCaptionPx": null
+      }
+    ],
+    "after": [
+      {
+        "width": 1366,
+        "layout": "split",
+        "documentWidth": 1366,
+        "drawingTopPx": 301,
+        "drawingWidthPx": 741,
+        "participantInSvgPx": 9.6,
+        "participantInCaptionPx": 15
+      },
+      {
+        "width": 1024,
+        "layout": "stacked",
+        "documentWidth": 1024,
+        "drawingTopPx": 1342,
+        "drawingWidthPx": 966,
+        "participantInSvgPx": 10.5,
+        "participantInCaptionPx": 15
+      },
+      {
+        "width": 768,
+        "layout": "stacked",
+        "documentWidth": 768,
+        "drawingTopPx": 1432,
+        "drawingWidthPx": 710,
+        "participantInSvgPx": 9.2,
+        "participantInCaptionPx": 15
+      },
+      {
+        "width": 390,
+        "layout": "stacked",
+        "documentWidth": 390,
+        "drawingTopPx": 1793,
+        "drawingWidthPx": 332,
+        "participantInSvgPx": 4.3,
+        "participantInCaptionPx": 15
+      }
+    ]
+  },
+  "resources": {
+    "concurrency": "Sequential task-owned systemd user units. One CPU quota, 1.5 GiB memory high, 2 GiB maximum, no swap, 128 tasks. Disposable app directories and private npm cache.",
+    "display": "Chromium headless and Qt offscreen. Automated native Qt file dialogs.",
+    "reviewRunPeakBytes": 799764480,
+    "reviewRunPeakScope": "Largest measured memory.peak for the sequential source-staged desktop and browser comparison, strictly local to the task units.",
+    "notes": "Offscreen Qt printed D-Bus or GPU diagnostics. No claim about physical display, graphics acceleration or desktop services."
+  },
+  "limitations": [
+    "Staged desktop source and local HTTP profiles only. No desktop wheel, Conda build, remote CI or physical display qualification.",
+    "The H5MSM catalogue does not yet attach a requested structure to a drawing. S09 and S11 remain open.",
+    "Default hosts preserve opaque quantity records. Require --verify-quantities for a fresh Python check.",
+    "Below 1140 CSS pixels automatic stacking trades vertical scrolling for wider drawings. At 390 pixels the SVG text still requires zoom. The caption and inspector remain independent of that zoom."
+  ],
+  "moduleChecks": {
+    "npm run check": {
+      "corePassed": 168,
+      "editorExperimentPassed": 14,
+      "typecheck": true,
+      "format": true,
+      "docs": true,
+      "reports": true
+    },
+    "npm run pack:check": {
+      "files": 91,
+      "status": "passed",
+      "integrity": "sha512-ImMPkuuyVuQJFX8jcTw9mPsip0caEzBZ5vHD9Hm+f0u1vAiV/J7EOgqKZBRDZntljuhS9c1c4zf2Po7cefts0Q=="
+    },
+    "pytest-receptor": {
+      "scope": "devtools/molsysmt_adapter/tests",
+      "modules": [
+        "system_attachment",
+        "system_inventory",
+        "system_worker",
+        "validated_draft",
+        "workspace_draft_handoff",
+        "investigation"
+      ],
+      "passed": 56
+    },
+    "ruff": "check and format --check passed for desktop and devtools (103 Python files)",
+    "node --test --test-isolation=none devtools/system-inventory-route.test.mjs tests/system-catalogue.test.mjs": {
+      "passed": 4,
+      "overlap": "Includes three catalogue tests also in npm run check."
+    },
+    "tests/browser/interactions.browser.mjs": {
+      "passed": 16,
+      "namePattern": "workspace|canceling a single|figure metadata|figure context|whole-observation|real interface pages|nine real native|native roles, repeated|saved diagrams|failed, superseded|the gallery follows|missing or foreign page|light/dark two-mode"
+    }
+  }
+}

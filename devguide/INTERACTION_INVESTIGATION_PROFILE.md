@@ -124,6 +124,20 @@ supplied native report. It preserves the immutable report and both axes.
 The scientific aggregate is supplied by MolSysMT. The browser tables present
 the owner values and the original pages preserve the recorded occurrences.
 
+### Checking supplied temporal presence
+
+The reference reader and summary table check uniform counts and weighted
+totals against each structure's declared coverage. One structure contributes
+its weight once per observed relation, even with parallel occurrences.
+An evaluated empty structure contributes to the denominator. An unevaluated
+structure contributes to neither total. For the supplied reference this
+gives 1/2 and 2/3. A zero denominator displays as undefined.
+
+For finite nonnegative weights the client checks binary64 sums with a
+single rounding step, in agreement with MolSysMT's `math.fsum` profile.
+The table retains the supplied results. These checks establish internal
+consistency only. MolSysMT owns the original query and aggregation.
+
 ### Trusted Python verification
 
 Pass an `InteractionPageVerifier` as the third argument to
@@ -138,9 +152,10 @@ column before accepting the replacement.
 
 A refused verification preserves the accepted diagram, selection and camera.
 The workspace also preserves the other pane. `pageVerifiedByHost` describes the
-current in-memory acceptance. Current standalone Open supports opaque retention
-of the original record text and native values. Independent seal verification
-is outside the current standalone acceptance scope. A possible first verified
+current in-memory acceptance. The [strict Qt build](../desktop/README.md#verify-interaction-measurements)
+runs the Python verifier locally. A browser without a Python host retains
+the original record text and native values. Independent browser seal verification
+is outside the current scope. A possible first verified
 browser profile would cover the native ionic columns `distance` in nm and
 `positive_charge` and `negative_charge` in e, with finite one-dimensional
 float64 including evaluated-empty columns.

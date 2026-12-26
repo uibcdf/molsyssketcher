@@ -5,6 +5,13 @@ resumed local/Forgejo work on 2026-11-20; only GitHub access/mirroring remain pa
 The [checkpoint](CHECKPOINT.md) and migration receipt separate new environment/
 merged checks from the historical pre-pause results summarized below.
 
+The [2026-12-26 workspace receipt](evidence/workspace_integrity_20261226.json)
+records the evaluation-scope and atom-map refusals, temporal weights,
+Unicode names, draft recovery, layout comparison and strict verification.
+The standalone receivers launched staged desktop source and automated
+native file dialogs in offscreen Qt. The [selectors](reporting_protocol.md#executable-selectors)
+separate this route from the installed wheel and the W14 screen review.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

@@ -10,6 +10,53 @@ if (!site || !output)
   throw Error("Supply the staged workspace and a new evidence directory.");
 
 async function receive({ page, check }) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  if (await page.locator("#sample option[value='1brs-asp']").count()) {
+    const viewport = page.viewportSize();
+    await page
+      .locator("#quick-start button")
+      .filter({ hasText: "1BRS" })
+      .click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#status").textContent === "Workspace opened.",
+    );
+    for (const width of [1366, 1024, 768, 390]) {
+      await page.setViewportSize({ width, height: 768 });
+      await page.waitForFunction(
+        (width) =>
+          document.querySelector("#workspace").dataset.layout ===
+          (width >= 1140 ? "split" : "stacked"),
+        width,
+      );
+      check(
+        "legible_ionic_contact_and_automatic_layout_" + width,
+        await page.evaluate(() => {
+          const panel = document.querySelector(
+            "[data-workspace-panel=interaction]",
+          );
+          const key = panel.querySelector(".diagram-key");
+          const size = (tag) => parseFloat(getComputedStyle(tag).fontSize);
+          const drawing = panel
+            .querySelector(":scope > svg")
+            .getBoundingClientRect();
+          return (
+            document.documentElement.scrollWidth <= innerWidth &&
+            key.clientWidth > 0 &&
+            key.textContent.includes("Barnase · ARG A:83") &&
+            key.textContent.includes("Barstar · ASP D:39") &&
+            key.textContent.includes("1 visible · 1 retained · 1 in query") &&
+            key.textContent.includes("Page quantities unverified") &&
+            size(key) >= 14 &&
+            size(key.querySelector("strong")) >= 15 &&
+            (innerWidth !== 1366 || drawing.top + scrollY <= 340)
+          );
+        }),
+      );
+    }
+    await page.setViewportSize(viewport);
+    await page.reload();
+  }
   await openInterfaceExample(page);
   const panels = ["molecular", "interaction"];
   const drawings = panels.map((panel) =>

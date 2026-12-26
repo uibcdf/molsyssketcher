@@ -212,6 +212,12 @@ The relay forwards TCP between two local loopback addresses on the
 same port. Chromium checks the actual peer. Record any cross-machine
 SSH session separately. Inspect the browser's saved files on the client.
 The strict stage refuses older pages without original quantity text.
+The navigation receiver also checks the responsive view for 1BRS at
+1366, 1024, 768 and 390 CSS pixels when the participant gallery is staged.
+
+```bash
+node devtools/receive-workspace-navigation.mjs "$work/all" "$work/navigation"
+```
 
 For the standalone Qt cycle install the private `--editor` wheel into
 a fresh target directory. The receiver expects both the launcher under
@@ -234,6 +240,47 @@ their file dialogs. It uses Sabueso's test driver for inspection.
 The app runs independently of the Sabueso host. Compare the saved pairs,
 draft and four SVGs against the source records before cleanup.
 [Executed controls](evidence/workspace_integrated_20261211.json)
+
+For strict standalone Qt use the incompatible-record control generated
+above. The launcher expects its own verifier alongside the site. Compare
+the saved figure and the refused single and paired replacements with
+the two HTTP receivers.
+
+```bash
+python desktop/build.py "$work/strict-wheel" --verify-quantities
+python -m pip install --no-index --no-deps --no-cache-dir --no-compile \
+  --target "$work/strict-installed" "$work"/strict-wheel/*.whl
+node devtools/receive-desktop-draft.mjs "$work/strict-installed" "$work/strict-qt" \
+  "$SABUESO" verify "$work/incompatible.json"
+```
+
+The [integrity controls](evidence/workspace_integrity_20261226.json) used
+the following source staging for standalone Qt. Run after generating the
+catalogue inputs and incompatible records described above.
+
+```bash
+python desktop/build.py "$work/current" --stage-only --editor --systems
+python desktop/build.py "$work/strict" --stage-only --verify-quantities
+node devtools/receive-desktop-draft.mjs "$work/strict" "$work/source-verify" \
+  "$SABUESO" verify "$work/incompatible.json" --staged
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/source-catalogue" \
+  "$SABUESO" systems "$work/inputs" --staged
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/source-start" \
+  "$SABUESO" start --staged
+mkdir "$work/source-cycle"
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/source-cycle/write" \
+  "$SABUESO" write --staged
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/source-cycle/reopen" \
+  "$SABUESO" reopen "$work/source-cycle/write" --staged
+python -m devtools.check_workspace_cycle \
+  "$work/current/molsyssketcher_desktop/site/samples.json" "$work/source-cycle"
+```
+
+Installed distribution checks remain separate. The catalogue receiver
+opens the exact-name controls and tests
+the public temporal table on `tests/data/temporal-presence.json`. The
+startup receiver checks invalid pages with a modified draft, followed by
+separate save and reopen at each aggregate limit.
 
 For S04–S05 use the same staged gallery, private installation and
 environment. Keep separate output directories. The standalone receiver

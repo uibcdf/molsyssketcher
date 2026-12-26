@@ -201,6 +201,7 @@ export class InteractionSvgView {
             throw new SketcherError(
               "invalid-input",
               "The host refused to verify the native interaction page.",
+              "$.native.quantityRecordsText",
             );
         }
         const scene = buildInteractionSceneWithRouting(
@@ -727,6 +728,7 @@ export class InteractionSvgView {
       this.#measurer.measure,
       this.#atomLayers,
       this.#pharmacophore,
+      this.#accepted.pageVerifiedByHost === true,
       options?.draftContext,
     );
     return new XMLSerializer().serializeToString(figure);

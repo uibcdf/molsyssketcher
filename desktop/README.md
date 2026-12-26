@@ -6,21 +6,46 @@ workspace. The launcher uses PySide6 and Qt WebEngine to load the packaged UI
 and examples locally. The app can run independently of Sabueso, MolSysViewer,
 an external browser, Node.js and a running scientific provider.
 
-- The workspace opens empty. Choose **Example views** and **Open example**
+- The workspace opens empty. Choose an example, its views and **Open example**
   or use **Open workspace or view** to open a saved JSON file. A single
   view replaces just that drawing. A refused file keeps the current selection.
 - Use the wheel to scroll the workspace. Select **Explore drawing** in a figure
-  to use its wheel zoom and right-button drag.
+  to use its wheel zoom and right-button drag. **Expand** puts the inspector
+  beside the drawing on wide screens. **Both views** restores the layout.
 - Use **Save molecule** or **Save diagram** for a single view. With both
   views open, **Save workspace** writes a pair. Use **Export molecular SVG**
   or **Export interaction SVG** to save either two-dimensional figure.
+  For a large pair, follow the [separate save and recovery steps](../devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 - Use Tab to reach each inspector. Choose a target, then activate
   **Select target** or **Clear selection** to update the visible details.
 - Close the MolSysSketcher window to end the session.
 
-The app preserves scientific records in prepared workspaces. This profile
-provides workspace schema validation. Scientific result verification and
-preparation of new sources use their separately supported provider routes.
+The default profile checks workspace structure and preserves the supplied
+records. It flags unverified measurements in full interaction figures.
+
+## Try the current source on a Linux desktop
+
+With a graphical session, the pinned JavaScript tools and the provisioned
+Python environment, run the following from the checkout root. This uses
+the same resources as the desktop build. No installation is needed.
+
+```bash
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  npm ci
+  npm run build
+  python desktop/build.py "$work/app" --stage-only --editor --systems
+  python "$work/app"
+)
+```
+
+Save files outside the temporary directory. For a strict 1BRS review,
+replace `--editor --systems` with `--verify-quantities`. The three options
+and their Python dependencies are described below. Use the
+[browser workspace](../devguide/RESUMING.md#browser-workspace-for-remote-review)
+for a remote session.
 
 ## Build and install locally
 
@@ -55,6 +80,19 @@ The build stages the current workspace and compiled ESM resources. It verifies
 and copies the exact prepared sample bytes from the
 [guided review archive](../devguide/evidence/workspace_visual_review_guided_20261201.zip).
 The launcher checks the resulting resource manifest before it displays the window.
+
+### Verify interaction measurements
+
+Pass `--verify-quantities` to `python desktop/build.py`. The launcher's
+Python needs PyUnitWizard with qrec/0.3, Pint, NumPy, ArgDigest, DepDigest
+and SMonitor. Qt runs the bundled verifier in a separate process on each
+interaction page open, including the prepared 1BRS example. The app
+checks the original quantity records and the native columns before
+committing the page. Missing records, altered seals, incompatible units,
+different values or a failed verifier leave the accepted views in place.
+Older examples without the original text cannot open in this profile.
+The badge applies to the current page only. Saving a JSON file does
+not transfer verification to another session.
 
 ### Inspect a trusted H5MSM file
 

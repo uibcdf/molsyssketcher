@@ -202,23 +202,34 @@ export function mountMolecularDraftEditor(
           requested:
             "Download requested. Check the saved file before continuing.",
           canceled: "Save canceled. Your draft is still here.",
+          oversize:
+            "The combined draft is too large. Cancel any pending opening and use Save molecule with draft.",
           failed: "The draft could not be saved. Your changes are still here.",
         }[result] ??
         (dirty ? "Unsaved draft changes." : "No unsaved changes."));
-    return { dirty, saving, result, message };
+    const separate =
+      saveResult?.molecularOnly &&
+      (result === "requested" || result === "saved");
+    return {
+      dirty,
+      saving,
+      result,
+      message: separate
+        ? message +
+          " This file contains the molecule and draft. Save the diagram separately."
+        : message,
+    };
   }
 
   function updateSaveState() {
     const state = fileState();
     byId("save").disabled = !graph || state.saving;
     byId("save-state").hidden = !graph;
-    byId("save-state").textContent =
-      state.message +
-      " Save draft includes your edits and the original workspace.";
+    byId("save-state").textContent = state.message;
     onDraftState(!!graph, state);
   }
 
-  async function saveCurrent() {
+  async function saveCurrent(molecularOnly = false) {
     if (disposed || !graph || saveJob) return;
     const draft = snapshot();
     const content = JSON.stringify(draft);
@@ -226,14 +237,14 @@ export function mountMolecularDraftEditor(
     updateSaveState();
     let outcome;
     try {
-      outcome = await save(draft);
+      outcome = await save(draft, molecularOnly);
     } catch {
       outcome = "failed";
     }
     if (saveJob !== draft) return;
     saveJob = undefined;
     if (outcome === "saved") saved = content;
-    saveResult = { content, outcome };
+    saveResult = { content, outcome, molecularOnly };
     updateSaveState();
     return content === JSON.stringify(snapshot()) ? outcome : undefined;
   }
@@ -599,7 +610,7 @@ export function mountMolecularDraftEditor(
     void restoreEdit(history.undo(historyEntry()), "Edit undone.");
   byId("redo").onclick = () =>
     void restoreEdit(history.redo(historyEntry()), "Edit redone.");
-  byId("save").onclick = saveCurrent;
+  byId("save").onclick = () => void saveCurrent();
   if (restored) {
     byId("start").hidden = true;
     byId("discard").hidden = false;

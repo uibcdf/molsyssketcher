@@ -41,6 +41,10 @@ def stage(destination):
         ("absent", None),
         ("empty", {}),
         ("independent", {"second": analysis(5, 2), "first": analysis(3, 1)}),
+        (
+            "names",
+            {key: analysis(3, 1) for key in ("salt bridge", "salt  bridge", "f" + "𝛼" * 129)},
+        ),
     ):
         msm.h5msm.write_layers(
             destination / f"{name}.h5msm",

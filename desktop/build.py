@@ -1,4 +1,4 @@
-"""Build the private desktop wheel from the current workspace and reviewed data."""
+"""Stage the desktop app or build its private wheel from the current workspace and reviewed data."""
 
 import argparse
 import json
@@ -17,8 +17,8 @@ REVIEW_RECEIPT = REVIEW_DIRECTORY / "guided_workspace_review_20261201.json"
 SAMPLES = "site/samples.json"
 
 
-def build_inventory_worker(destination):
-    """Ship the catalogue reader separately from the optional editor and provider."""
+def build_inventory_worker(destination, *, verify=False):
+    """Stage one isolated entry point for the catalogue or page verifier."""
     adapter = "devtools/molsysmt_adapter/"
     paths = [
         "LICENSE",
@@ -33,78 +33,105 @@ def build_inventory_worker(destination):
                 "_smonitor.py",
                 "_private/arguments.py",
                 "_private/profiles.py",
-                "_private/system_attachment.py",
                 "_private/smonitor/__init__.py",
                 "_private/smonitor/catalog.py",
                 "projection.py",
-                "system_inventory.py",
+                *(
+                    ("verify_page.py",)
+                    if verify
+                    else ("_private/system_attachment.py", "system_inventory.py")
+                ),
             )
         ),
     ]
     with ZipFile(destination, "x") as archive:
-        archive.writestr(
-            ZipInfo("__main__.py"), (ROOT / "devtools/system_inventory_worker.py").read_bytes()
+        entry = (
+            b"from devtools.molsysmt_adapter.verify_page import main\nraise SystemExit(main())\n"
+            if verify
+            else (ROOT / "devtools/system_inventory_worker.py").read_bytes()
         )
+        archive.writestr(ZipInfo("__main__.py"), entry)
         archive.writestr(ZipInfo(adapter + "_private/__init__.py"), b"")
         for path in paths:
             archive.writestr(ZipInfo(path), (ROOT / path).read_bytes())
 
 
-def build_wheel(destination, *, editor=False, systems=False):
-    with TemporaryDirectory(prefix="molsyssketcher-desktop-build-") as temporary:
-        stage = Path(temporary)
-        receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
-        if sha256(REVIEW_ARCHIVE.read_bytes()).hexdigest() != receipt["sha256"]:
-            raise ValueError("The reviewed workspace archive has changed.")
-        with ZipFile(REVIEW_ARCHIVE) as archive:
-            samples = archive.read(SAMPLES)
-            if editor:
-                cases = stage / "cases"
-                cases.mkdir()
-                for name in ("1brs-ionic.workspace.json", "1iep-directed.workspace.json"):
-                    key = f"cases/{name}"
-                    data = archive.read(key)
-                    if sha256(data).hexdigest() != receipt["retainedScientificInputs"][key]:
-                        raise ValueError("A reviewed participant source has changed.")
-                    (cases / name).write_bytes(data)
-        if sha256(samples).hexdigest() != receipt["retainedScientificInputs"][SAMPLES]:
-            raise ValueError("The reviewed workspace samples have changed.")
+def stage_project(stage, *, editor=False, systems=False, verify=False):
+    """Prepare the same application files for a source run and a private wheel."""
+    receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
+    if sha256(REVIEW_ARCHIVE.read_bytes()).hexdigest() != receipt["sha256"]:
+        raise ValueError("The reviewed workspace archive has changed.")
+    with ZipFile(REVIEW_ARCHIVE) as archive:
+        samples = archive.read(SAMPLES)
+        if editor or verify:
+            cases = stage / "cases"
+            cases.mkdir()
+            for name in ("1brs-ionic.workspace.json", "1iep-directed.workspace.json"):
+                key = f"cases/{name}"
+                data = archive.read(key)
+                if sha256(data).hexdigest() != receipt["retainedScientificInputs"][key]:
+                    raise ValueError("A reviewed participant source has changed.")
+                (cases / name).write_bytes(data)
+    if sha256(samples).hexdigest() != receipt["retainedScientificInputs"][SAMPLES]:
+        raise ValueError("The reviewed workspace samples have changed.")
 
-        project = stage / "project"
-        package = project / "molsyssketcher_desktop"
-        shutil.copytree(
-            ROOT / "desktop" / package.name,
-            package,
-            ignore=shutil.ignore_patterns("__pycache__"),
-        )
-        shutil.copyfile(ROOT / "desktop" / "pyproject.toml", project / "pyproject.toml")
-        shutil.copyfile(ROOT / "LICENSE", project / "LICENSE")
-        samples_file = stage / "samples.json"
-        samples_file.write_bytes(samples)
+    project = stage / "project"
+    package = project / "molsyssketcher_desktop"
+    shutil.copytree(
+        ROOT / "desktop" / package.name,
+        package,
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
+    shutil.copyfile(ROOT / "desktop" / "pyproject.toml", project / "pyproject.toml")
+    shutil.copyfile(ROOT / "LICENSE", project / "LICENSE")
+    samples_file = stage / "samples.json"
+    samples_file.write_bytes(samples)
+    subprocess.run(
+        [
+            "node",
+            str(ROOT / "devtools" / "stage-workspace.mjs"),
+            str(package / "site"),
+            "--snapshots",
+            str(samples_file),
+            *(["--systems"] if systems else []),
+            *(["--verify-quantities"] if verify else []),
+            *(["--editor"] if editor else []),
+            *(["--participant-review", str(cases)] if editor or verify else []),
+        ],
+        check=True,
+    )
+    if systems:
+        build_inventory_worker(package / "system-inventory.pyz")
+    if verify:
+        build_inventory_worker(package / "verify-page.pyz", verify=True)
+    if editor:
         subprocess.run(
             [
-                "node",
-                str(ROOT / "devtools" / "stage-workspace.mjs"),
-                str(package / "site"),
-                "--snapshots",
-                str(samples_file),
-                *(["--systems"] if systems else []),
-                *(["--editor", "--participant-review", str(cases)] if editor else []),
+                sys.executable,
+                str(ROOT / "devtools" / "stage-rdkit-worker.py"),
+                "--draft",
+                str(package / "draft-preparer.pyz"),
             ],
             check=True,
         )
-        if systems:
-            build_inventory_worker(package / "system-inventory.pyz")
-        if editor:
-            subprocess.run(
-                [
-                    sys.executable,
-                    str(ROOT / "devtools" / "stage-rdkit-worker.py"),
-                    "--draft",
-                    str(package / "draft-preparer.pyz"),
-                ],
-                check=True,
-            )
+    return project
+
+
+def stage_source(destination, **options):
+    """Create a disposable app directory that Python can run without installation."""
+    with TemporaryDirectory(prefix="molsyssketcher-desktop-source-") as temporary:
+        project = stage_project(Path(temporary), **options)
+        (project / "__main__.py").write_text(
+            "from molsyssketcher_desktop import main\nraise SystemExit(main())\n",
+            encoding="utf-8",
+        )
+        return shutil.copytree(project, destination)
+
+
+def build_wheel(destination, **options):
+    with TemporaryDirectory(prefix="molsyssketcher-desktop-build-") as temporary:
+        stage = Path(temporary)
+        project = stage_project(stage, **options)
         wheels = stage / "wheels"
         subprocess.run(
             [sys.executable, "-m", "build", "--no-isolation", "--wheel", "--outdir", str(wheels)],
@@ -118,12 +145,30 @@ def build_wheel(destination, *, editor=False, systems=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="New directory for the development wheel.")
+    parser.add_argument("output", type=Path, help="New directory for the app or wheel.")
     parser.add_argument("--editor", action="store_true", help="include the optional RDKit editor")
     parser.add_argument(
         "--systems", action="store_true", help="include the optional H5MSM catalogue"
     )
+    parser.add_argument(
+        "--verify-quantities",
+        action="store_true",
+        help="require PyUnitWizard verification on every interaction page open",
+    )
+    parser.add_argument(
+        "--stage-only",
+        action="store_true",
+        help="prepare a local source run without building a wheel",
+    )
     options = parser.parse_args()
     if options.output.exists():
         parser.error("Supply a new output directory.")
-    print(build_wheel(options.output, editor=options.editor, systems=options.systems))
+    build = stage_source if options.stage_only else build_wheel
+    print(
+        build(
+            options.output,
+            editor=options.editor,
+            systems=options.systems,
+            verify=options.verify_quantities,
+        )
+    )

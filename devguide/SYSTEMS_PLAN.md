@@ -40,6 +40,12 @@ its dependencies and controls pass. Keep this ledger and the
 
 ## Work order
 
+The [2026-12-26 controls](evidence/workspace_integrity_20261226.json)
+strengthen S03, S05 and S08. The page validator now checks native scope
+and known source indices before display, including in the strict Qt
+profile. S09 still needs navigation from a selected H5MSM analysis to
+the requested verified page. S11 still needs a live aggregate request.
+
 S09 can now connect the catalogue to structure navigation. Retain the
 exact file generation through the native page and quantity checks.
 S07 can proceed independently with the verified prepared axes from S06.

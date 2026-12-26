@@ -6,8 +6,8 @@
 
 The browser workspace and local Qt app open empty. Use **Open workspace
 or view** with a saved JSON file. To explore a prepared case, choose
-**Molecular View**, **Interaction View** or **Both views** under **Example
-views**, then press **Open example**. With RDKit enabled, you can also
+**Molecular View**, **Interaction View** or **Both views** beside the example
+name, then press **Open example**. With RDKit enabled, you can also
 start by importing a SMILES, MOL or single-record SDF.
 
 | Open views | Save action | JSON kind |
@@ -38,6 +38,24 @@ chemical contexts match. [Protect a modified draft](EDITOR.md#protect-a-modified
 These entry points accept prepared view data.
 [Chromium and Qt checks](evidence/workspace_start_20261212.json)
 
+## Save a large pair
+
+Two independently accepted views can exceed the combined JSON text or
+node limit. **Save workspace** and **Save draft** explain the problem
+and offer individual files. Both drawings and edits stay open.
+
+1. If a replacement is waiting, cancel it. Choose **Save molecule with
+   draft** to retain edits, or **Save original molecule** to retain only
+   the accepted source.
+2. Choose **Save diagram separately**. Check both files on the client
+   before leaving. A download request alone cannot confirm a file write.
+3. Restore the molecular file with **Open draft** or **Open workspace or
+   view**, as appropriate. Then use **Open workspace or view** for the
+   diagram. The relationship and any historical context are checked again.
+
+The individual files must each fit their own limits. Splitting the
+files preserves their identities and does not change either input.
+
 ## Open H5MSM in the workspace
 
 Enable `--systems` on the [browser stage](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
@@ -51,7 +69,11 @@ starting the server. The switch can be combined with `--editor`.
    to the local server or through the active loopback tunnel to the
    Python host. The Qt app reads a file on its own workstation.
 2. Choose **Analysis** to see the atom and structure counts for that
-   name. **File identity and reader** displays the SHA-256 and MolSysMT
+   name. The picker numbers multiple entries because native controls can
+   collapse spaces. **Exact analysis name** preserves the full identifier,
+   including repeated spaces. Both the Python inventory and the client
+   accept up to 256 Unicode code points per name. The number in the menu
+   has no scientific meaning. **File identity and reader** displays the SHA-256 and MolSysMT
    version. A missing interactions layer and a present layer with no
    analyses have distinct messages.
 3. **Cancel reading** keeps the last accepted catalogue. A failed,

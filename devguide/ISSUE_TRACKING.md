@@ -21,6 +21,16 @@ Chromium and standalone Qt. Structure navigation, verified page display
 and attaching the selected data to drawings remain open.
 The separate acceptance record for the previous workspace stays in #66.
 
+## Integrity and usability review — 2026-12-26
+
+The [local regression receipt](evidence/workspace_integrity_20261226.json)
+links the following work to #67.
+
+- [Forgejo #68](https://git.uibcdf.org/MolI/molsyssketcher/issues/68) checks native evaluation sets and atom maps before replacing a view.
+- [Forgejo #69](https://git.uibcdf.org/MolI/molsyssketcher/issues/69) checks weighted presence against sampled coverage before rendering.
+- [Forgejo #70](https://git.uibcdf.org/MolI/molsyssketcher/issues/70) recovers both sources and a draft when the pair exceeds the combined limits.
+- [Forgejo #71](https://git.uibcdf.org/MolI/molsyssketcher/issues/71) distinguishes analysis identifiers and preserves their exact spelling.
+
 ## Workspace review — 2026-12-11
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)

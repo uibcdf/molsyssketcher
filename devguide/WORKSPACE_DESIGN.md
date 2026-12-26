@@ -42,10 +42,18 @@ remains open.
 
 ## Screen and controls
 
-Use **Layout** for **Split**, **Stacked**, **Molecular only** or
-**Interaction only**. Split width ranges from 32 to 68 percent for the
-molecular pane. At 740 CSS pixels or less a split automatically stacks.
-**Active inspector only** keeps one inspector below its drawing. Click
+The current workspace starts with example shortcuts for the available
+sources. **Automatic** shows two drawings side by side from 1140 CSS
+pixels and stacks them below that width. **Layout** also offers **Split**,
+**Stacked**, **Molecular only** and **Interaction only**. Split width ranges
+from 32 to 68 percent for the molecular pane. At 740 CSS pixels or less a
+manual split also stacks.
+
+**Expand** shows one drawing and its inspector. At 1080 CSS pixels and
+above they sit side by side. **Both views** restores the previous two-view
+layout. A separate caption keeps participant names, coverage and the
+schematic-length reminder readable independently of the scale of the SVG.
+**Active inspector only** keeps one inspector visible. Click
 or focus the other pane or use **Inspect** to change it. Layout and
 focus changes preserve both drawings, selections and cameras. At narrow
 widths read long list entries in the text immediately below the list.
@@ -105,13 +113,15 @@ coordinates is needed.
 
 ## Opening, editing and saving
 
-- **Open workspace** restores the displayed source pair. The default
+- **Open workspace or view** restores the displayed source pair. The default
   browser and desktop stages say **Schema checked · page quantities
-  unverified**. A server staged with `--verify-quantities` checks the
+  unverified**. A server or local Qt app staged with `--verify-quantities` checks the
   current page's original qrec/0.3 records on each open. PyUnitWizard
   must accept the seal and units before either view changes. A missing
   record text also fails, including older examples without those bytes.
-  Verification covers the interaction page only. The file carries no badge.
+  Verification covers the interaction page only. The JSON carries no badge.
+  If a page contains unverified measurements, the complete SVG carries
+  a visible warning in its legend and a copy in the figure description.
 - **Import molecule** in the `--editor` stage accepts pasted SMILES, MOL
   or one SDF record through the RDKit preparation service. Choose the
   format first. A selected UTF-8 file takes precedence over text. The

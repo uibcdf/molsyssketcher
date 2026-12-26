@@ -22,6 +22,7 @@ include-package-data = false
 molsyssketcher_desktop = [
   "draft-preparer.pyz",
   "system-inventory.pyz",
+  "verify-page.pyz",
   "site/*",
   "site/assets/share/molsyssketcher/*",
   "site/assets/share/molsyssketcher/dist/*",

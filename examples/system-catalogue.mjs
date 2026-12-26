@@ -3,7 +3,10 @@ import { requestQt } from "./workspace-provider.mjs";
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
   ["MSS-MSM-MISSING", "MolSysMT is unavailable in the Python host."],
-  ["MSS-MSM-UNSUPPORTED", "This file is outside the supported H5MSM profile."],
+  [
+    "MSS-MSM-UNSUPPORTED",
+    "This file is outside the supported H5MSM profile. Check the file version and the limit of 64 analysis names of up to 256 Unicode characters each.",
+  ],
   ["provider-timeout", "Reading timed out."],
   ["provider-busy", "The Python host is busy. Try again."],
   ["provider-unavailable", "The Python host is unavailable."],
@@ -45,7 +48,10 @@ async function readCatalogue(buffer, signal) {
 }
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0;
-const label = (s) => typeof s === "string" && s.trim() && s.length <= 256;
+// The Python inventory counts Unicode code points. Keep the literal name
+// as the value even when a native picker collapses spaces in its label.
+const label = (s) =>
+  typeof s === "string" && s.trim() && Array.from(s).length <= 256;
 
 export function checkCatalogue(result, digest) {
   if (result?.status === "failed") throw Error(result.code);
@@ -94,6 +100,8 @@ export function mountCatalogue() {
 
   function showCounts() {
     const row = accepted.analyses[select.selectedIndex];
+    field("identifier").textContent = row?.analysis.id ?? "";
+    field("exact").hidden = !row;
     field("counts").textContent = row
       ? row.nAtoms +
         (row.nAtoms === 1 ? " atom" : " atoms") +
@@ -120,7 +128,14 @@ export function mountCatalogue() {
     panel.hidden = true;
     accepted = null;
     select.replaceChildren();
-    for (const item of ["name", "counts", "reader", "sha", "status"])
+    for (const item of [
+      "name",
+      "counts",
+      "reader",
+      "sha",
+      "status",
+      "identifier",
+    ])
       field(item).textContent = "";
   };
 
@@ -149,7 +164,13 @@ export function mountCatalogue() {
       if (active !== job) return;
       checkCatalogue(result, digest);
       const options = result.analyses.map(
-        ({ analysis }) => new Option(analysis.id, analysis.id),
+        ({ analysis }, index) =>
+          new Option(
+            result.analyses.length > 1
+              ? `${index + 1} · ${analysis.id}`
+              : analysis.id,
+            analysis.id,
+          ),
       );
       accepted = result;
       field("name").textContent = file.name;

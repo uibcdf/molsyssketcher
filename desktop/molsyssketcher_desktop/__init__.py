@@ -15,6 +15,8 @@ def main(argv=None):
         DRAFT_WORKER,
         SYSTEM_CATALOGUE,
         SYSTEM_WORKER,
+        VERIFY_META,
+        VERIFY_WORKER,
         read_workspace_site,
     )
     from ._smonitor import WorkspaceInstallationError
@@ -24,8 +26,9 @@ def main(argv=None):
         site = read_workspace_site()
         worker = DRAFT_WORKER if DRAFT_EDITOR in site else None
         inventory = SYSTEM_WORKER if SYSTEM_CATALOGUE in site else None
-        if any(path is not None and not path.is_file() for path in (worker, inventory)):
+        verifier = VERIFY_WORKER if VERIFY_META in site["index.html"][1] else None
+        if any(path is not None and not path.is_file() for path in (worker, inventory, verifier)):
             raise WorkspaceInstallationError()
-        return open_window(site, draft_worker=worker, inventory_worker=inventory)
+        return open_window(site, draft_worker=worker, inventory_worker=inventory, verifier=verifier)
     except WorkspaceInstallationError as error:
         parser.exit(1, f"{parser.prog}: {error}\n")

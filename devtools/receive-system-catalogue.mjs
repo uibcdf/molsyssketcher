@@ -39,6 +39,7 @@ export async function receiveCatalogue({
         sha: text("sha"),
         counts: text("counts"),
         selected: selector.value,
+        exact: text("identifier"),
         options: Array.from(selector.options, (op) => op.textContent),
         shown: !document.querySelector("#system-catalogue").hidden,
       };
@@ -64,6 +65,45 @@ export async function receiveCatalogue({
         ),
       )),
   );
+  // Exercise the public summary table independently of the file inventory.
+  // No analysis has been attached to a drawing.
+  const reference = JSON.parse(
+    readFileSync(
+      new URL("../tests/data/temporal-presence.json", import.meta.url),
+    ),
+  );
+  check(
+    "temporal_table_checks_weighted_coverage_before_rendering",
+    await page.evaluate(async (input) => {
+      const url = new URL(
+        "./assets/share/molsyssketcher/dist/index.js",
+        document.baseURI,
+      );
+      const { renderInteractionTemporalSummary } = await import(url.href);
+      const table = () => renderInteractionTemporalSummary(input, document);
+      const values = () =>
+        [...table().querySelectorAll("table:last-of-type tbody td")]
+          .slice(-2)
+          .map((c) => c.textContent)
+          .join("|");
+      if (values() !== "1 / 2|2 / 3") return false;
+      const { relations, structures } = input.report;
+      relations[0].weighted = {
+        numerator: 2,
+        denominator: 53,
+        fraction: 2 / 53,
+      };
+      try {
+        table();
+        return false;
+      } catch (error) {
+        if (!error.message.includes("Weighted presence")) throw error;
+      }
+      for (const row of structures) row.weight = 0;
+      relations[0].weighted = { numerator: 0, denominator: 0, fraction: null };
+      return values() === "1 / 2|Undefined (zero denominator)";
+    }, reference),
+  );
   await click("#open-example");
   await page.waitForFunction(
     () => document.querySelector("#status").textContent === "Workspace opened.",
@@ -87,12 +127,46 @@ export async function receiveCatalogue({
       );
     return workspace.exportSnapshot();
   });
+  await read("names");
+  check(
+    "unicode_code_point_limit",
+    (await state()).exact === "f" + "𝛼".repeat(129),
+  );
+  for (const [index, key] of [
+    [1, "salt  bridge"],
+    [2, "salt bridge"],
+  ]) {
+    const labels = await page.evaluate((index) => {
+      const select = document.querySelector("#system-analysis");
+      select.selectedIndex = index;
+      select.dispatchEvent(new Event("change"));
+      return Array.from(select.options, (op) => op.text);
+    }, index);
+    const current = await state();
+    check(
+      "exact_analysis_name_" + index,
+      new Set(labels).size === 3 &&
+        current.selected === key &&
+        current.exact === key,
+    );
+  }
+  await click("#system-close");
+  await read("names");
+  const reopened = await state();
+  check(
+    "reopened_catalogue_keeps_exact_identifiers",
+    reopened.sha === digest("names") &&
+      reopened.exact === "f" + "𝛼".repeat(129) &&
+      reopened.options[1] === "2 · salt  bridge" &&
+      reopened.options[2] === "3 · salt bridge" &&
+      (await page.evaluate(() => sameViews())),
+  );
   await read("independent");
   const multi = await state();
   check(
     "two_independent_analysis_axes",
     multi.counts === "3 atoms · 1 structure" &&
-      isDeepStrictEqual(multi.options, ["first", "second"]),
+      isDeepStrictEqual(multi.options, ["1 · first", "2 · second"]),
   );
   await page.evaluate(() => {
     const select = document.querySelector("#system-analysis");

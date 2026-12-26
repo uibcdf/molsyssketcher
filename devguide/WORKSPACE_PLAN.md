@@ -6,6 +6,9 @@ Proposed development scope, 2026-12-11 · [Forgejo #66](https://git.uibcdf.org/M
 The [integrated checks](evidence/workspace_integrated_20261211.json)
 cover both views in the browser and local Qt profiles. W14 awaits
 the maintainer's physical screen review on Nauta.
+The [2026-12-26 workspace controls](evidence/workspace_integrity_20261226.json)
+cover later changes to layout, save recovery and verification. W14 remains
+scoped to the [pinned candidate](WORKSPACE_DESIGN.md#review-on-nauta).
 The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.
 

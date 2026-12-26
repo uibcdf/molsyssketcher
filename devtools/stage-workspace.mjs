@@ -225,7 +225,7 @@ stageExample(site, {
         new URL("../examples/workspace-draft.mjs", import.meta.url),
       ),
     }),
-    ...((systems || editor) && {
+    ...((systems || editor || verify) && {
       "workspace-provider.mjs": readFileSync(
         new URL("../examples/workspace-provider.mjs", import.meta.url),
       ),

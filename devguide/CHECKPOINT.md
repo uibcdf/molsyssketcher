@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-14** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-26** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -21,6 +21,15 @@ S08 opens a separate [H5MSM catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-work
 in the browser and the installed Qt app with `--systems`. The
 [receivers](evidence/system_catalogue_20261214.json) check both views,
 selections and a modified draft during file replacement and recovery.
+
+The [integrity and usability review](evidence/workspace_integrity_20261226.json)
+covers native scope and atom maps, weighted temporal presence, exact
+analysis names and separate save recovery. The current gallery has an
+automatic layout, expandable drawings and readable diagram captions.
+The [strict Qt profile](../desktop/README.md#verify-interaction-measurements)
+checks page measurements with PyUnitWizard. Default builds label unverified
+measurements in the workspace and complete figures. This follow-up changes
+neither the structure-navigation ledger nor the candidate for W14.
 
 - Continue remotely with S09 (structure navigation and verified pages)
   or S07 (exact source selection and molecular drawings). Reuse the

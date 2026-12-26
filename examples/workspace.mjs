@@ -2,6 +2,7 @@ import {
   createInteractionInspector,
   createMolecularInspector,
   createSketcherWorkspace,
+  getInteractionPageStatus,
   inspectWorkspaceRelationship,
   interactionTypeLabel,
   isDraftInteractionHistorical,
@@ -11,6 +12,7 @@ import {
   prepareSketcherWorkspaceDraftSnapshot,
   prepareSketcherWorkspaceSnapshot,
   sameMolecularContext,
+  SketcherError,
   viewportBounds,
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
@@ -22,11 +24,15 @@ const layout = element("layout");
 const compact = element("compact");
 const activePane = element("active-pane");
 const narrow = matchMedia("(max-width: 740px)");
+const roomForBoth = matchMedia("(min-width: 1140px)");
+let previousLayout = "auto";
 let onlyPane;
 function applyLayout() {
   const mode = onlyPane || layout.value;
-  const split = mode === "split" && !narrow.matches;
+  const split =
+    mode === "auto" ? roomForBoth.matches : mode === "split" && !narrow.matches;
   const single = ["molecular", "interaction"].includes(mode);
+  if (!single) previousLayout = mode;
   host.dataset.layout = single ? mode : split ? "split" : "stacked";
   if (single) activePane.value = mode;
   element("split").disabled = !split;
@@ -35,15 +41,25 @@ function applyLayout() {
   host.style.setProperty("--right", 100 - width + "fr");
   host.toggleAttribute("data-compact", compact.checked);
   element("inspect-pane").hidden = host.hidden || !compact.checked || single;
-  for (const panel of host.querySelectorAll("[data-workspace-panel]"))
+  for (const panel of host.querySelectorAll("[data-workspace-panel]")) {
     panel.toggleAttribute(
       "data-active",
       panel.dataset.workspacePanel === activePane.value,
     );
+    const expand = panel.querySelector("[data-expand]");
+    if (expand) {
+      expand.hidden = !!onlyPane;
+      expand.textContent = single ? "Both views" : "Expand";
+      expand.title = single
+        ? "Restore the two drawings"
+        : "Inspect this drawing at full size";
+    }
+  }
 }
 for (const control of [layout, element("split"), compact, activePane])
   control.oninput = applyLayout;
 narrow.addEventListener("change", applyLayout);
+roomForBoth.addEventListener("change", applyLayout);
 function activatePanel(panel) {
   const name = panel.dataset.workspacePanel;
   if (layout.value === "interaction" || layout.value === "molecular")
@@ -57,6 +73,28 @@ for (const type of ["focusin", "pointerdown"])
     if (panel && !panel.hasAttribute("data-active")) activatePanel(panel);
   });
 const status = element("status");
+const openProblem = element("open-problem");
+function explainRefusal(error) {
+  if (error instanceof SyntaxError)
+    return "Choose a complete JSON file saved by MolSysSketcher.";
+  if (error instanceof SketcherError) {
+    switch (error.path) {
+      case "$.native.evaluationScope":
+        return "The contact and the evaluated atom sets disagree. Check the original analysis and its selection.";
+      case "$.native.page.atom_source_indices":
+        return "The atom map assigns the same source index to multiple atoms. Check the prepared model.";
+      case "$.native.quantityRecordsText":
+        return "The page measurements could not be verified. Check the original quantity records, units and values.";
+    }
+    if (error.code === "input-limit")
+      return "The file exceeds the supported limits. Try opening the two views separately.";
+    if (error.code === "unsupported-schema")
+      return "This file version is unsupported. Check which version of MolSysSketcher saved it.";
+    if (error.code === "invalid-input")
+      return "Check the file type and the saved source references. Use Open draft for files that include edits.";
+  }
+  return "Check the selected file and the availability of its preparation or verification service.";
+}
 const catalogue = document.querySelector('meta[name="system-inventory"]')
   ? (await import("./system-catalogue.mjs")).mountCatalogue()
   : null;
@@ -65,14 +103,26 @@ const provider = document.querySelector('meta[name="molecular-draft-provider"]')
   : null;
 const verifyPage = document.querySelector('meta[name="verify-quantities"]')
   ? async ({ native }, { signal }) => {
+      const body = JSON.stringify({
+        page: native.page,
+        quantityRecordsText: native.quantityRecordsText,
+      });
+      if (window.molsyssketcherProvider) {
+        const { requestQt } = await import("./workspace-provider.mjs");
+        const reply = await requestQt(
+          window.molsyssketcherProvider,
+          "verifyPage",
+          "verify-" + crypto.randomUUID(),
+          body,
+          AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
+        );
+        return reply?.kind === "interaction-page-verification";
+      }
       const response = await fetch("./verify-quantities", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal,
-        body: JSON.stringify({
-          page: native.page,
-          quantityRecordsText: native.quantityRecordsText,
-        }),
+        body,
       });
       return (
         response.ok &&
@@ -110,6 +160,33 @@ if (samples["missing-mass"])
   element("sample").append(
     new Option("Missing mass demonstration", "missing-mass"),
   );
+for (const [key, title, hint] of [
+  [
+    "1brs-asp",
+    "1BRS · Ionic contact",
+    "Follow ARG and ASP across the interface",
+  ],
+  ["1iep-sti", "1IEP · Hydrogen bonds", "Inspect ligand atoms and their roles"],
+  ["ethanol-water", "Edit ethanol", "Validate a draft with RDKit"],
+  ["interface", "Water bridge", "Trace the path between participants"],
+  ["ligand", "Ring interaction", "Explore a ligand and its surroundings"],
+]) {
+  if (!samples[key] || (key === "ethanol-water" && !draftEditor)) continue;
+  const quick = element("quick-start");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = title;
+  const detail = document.createElement("span");
+  detail.textContent = hint;
+  button.append(detail);
+  button.onclick = () => {
+    element("sample").value = key;
+    element("example-scope").value = "workspace";
+    element("examples").requestSubmit();
+  };
+  quick.append(button);
+  if (quick.childElementCount === 3) break;
+}
 let controls = [];
 let intent = 0;
 let draftInteractionContext;
@@ -118,6 +195,7 @@ let session;
 let draftBeforeOpening;
 let switchingMolecule = false;
 const guard = element("draft-guard");
+const recovery = element("save-recovery");
 
 function protectDraft(event) {
   event.preventDefault();
@@ -142,6 +220,8 @@ function updateDraftActions(active, state) {
   element("save-active-draft").hidden = !active;
   updateSaveLabel();
   element("save-active-draft").disabled = state.saving;
+  element("save-draft-only").hidden = !active;
+  element("save-draft-only").disabled = state.saving;
   if (!guard.open) return;
   element("draft-guard-status").textContent = state.message;
   element("draft-guard-save").disabled = state.saving;
@@ -190,29 +270,62 @@ function mountSourceLabels(
   const diagramTitle = document.createElement("h2");
   const relationship = document.createElement("p");
   const analysis = document.createElement("p");
+  const key = document.createElement("div");
+  key.className = "diagram-key";
+  const names = document.createElement("strong");
+  const coverage = document.createElement("span");
+  const integrity = document.createElement("span");
+  key.append(
+    names,
+    coverage,
+    " · Schematic lengths do not represent distances. ",
+    integrity,
+  );
   relationship.className = analysis.className = "workspace-source";
   analysis.dataset.workspaceAnalysis = "";
   molecularPanel.prepend(moleculeTitle, relationship, reference);
   interactionPanel.prepend(diagramTitle, analysis, participants);
+  interactionPanel.append(key);
 
-  let previousMolecule, previousDiagram, match;
+  let previousMolecule, previousScene, match;
   return function refresh() {
     const molecule = molecular.state.accepted?.document;
     const accepted = interaction.state.accepted;
     const diagram = accepted?.document;
+    element("verification").toggleAttribute(
+      "data-verified",
+      accepted?.pageVerifiedByHost === true,
+    );
     element("verification").textContent = !accepted
       ? "No current page"
       : accepted.pageVerifiedByHost
         ? "Page quantities verified by PyUnitWizard"
         : "Schema checked · page quantities unverified";
-    if (molecule === previousMolecule && diagram === previousDiagram)
+    integrity.textContent = accepted?.pageVerifiedByHost
+      ? ""
+      : "Page quantities unverified.";
+    if (molecule === previousMolecule && accepted?.scene === previousScene)
       return match;
     previousMolecule = molecule;
-    previousDiagram = diagram;
+    previousScene = accepted?.scene;
     moleculeTitle.textContent = molecule
       ? `Molecular View · ${molecule.context.molecule.id}`
       : "Molecular View";
     const page = diagram?.page;
+    key.hidden = !page;
+    if (page) {
+      const labels = diagram.parents.map((parent) => parent.label);
+      names.textContent =
+        labels.slice(0, 4).join("  /  ") +
+        (labels.length > 4 ? ` · ${labels.length - 4} more` : "");
+      const native = page.native.page;
+      coverage.textContent = {
+        observations: `${accepted.scene.observations.length} visible · ${native.occurrence_indices.length} retained · ${native.total_count} in query`,
+        unevaluated: "Structure not evaluated",
+        "evaluated-empty": "Evaluated · no observations",
+        "window-empty": "Evaluated · empty page within a nonempty result",
+      }[getInteractionPageStatus(page)];
+    }
     const families = new Set(
       accepted?.scene.topology.observations.map((row) => row.interactionType),
     );
@@ -266,7 +379,23 @@ function mountDrawingNavigation(panel, view, viewName) {
   setExploring(false);
   button.onclick = () =>
     setExploring(button.getAttribute("aria-pressed") !== "true");
-  panel.querySelector(":scope > svg").before(button);
+  const tools = document.createElement("div");
+  tools.className = "drawing-tools";
+  const expand = document.createElement("button");
+  expand.type = "button";
+  expand.dataset.expand = "";
+  expand.onclick = () => {
+    const name = panel.dataset.workspacePanel;
+    layout.value = layout.value === name ? previousLayout : name;
+    applyLayout();
+    panel.scrollIntoView({ block: "nearest" });
+  };
+  tools.append(button, expand);
+  const svg = panel.querySelector(":scope > svg");
+  svg.before(tools);
+  const key = panel.querySelector(".diagram-key");
+  if (key) svg.after(key);
+  applyLayout();
 }
 
 // A single session owns the temporary reference and editor for this pair.
@@ -610,6 +739,7 @@ function mountMolecularSession(
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (!provider || !ready() || submit.disabled) return;
+    openProblem.textContent = "";
     const previous = source;
     const file = element("source-file").files[0];
     const format = element("source-format").value;
@@ -783,6 +913,7 @@ function mountViews(restoredDraft) {
   let interactionMounted = false;
 
   function syncPanes(source, diagram) {
+    recovery.hidden = true;
     const both = !!source && !!diagram;
     onlyPane = both
       ? undefined
@@ -792,6 +923,7 @@ function mountViews(restoredDraft) {
           ? "interaction"
           : undefined;
     host.hidden = !source && !diagram;
+    element("exports").hidden = host.hidden;
     element("layout-tools").hidden = !diagram;
     element("start-hint").hidden = !host.hidden;
     element("save").disabled = host.hidden;
@@ -823,8 +955,6 @@ function mountViews(restoredDraft) {
         "Select an endpoint to locate the short capped mark where the chain continues.";
       const list = document.createElement("ul");
       boundaries.append(heading, hint, list);
-      interactionPanel.append(boundaries);
-
       controls.push(
         mountDepositedBoundaries(boundaries, list, interaction),
         createInteractionInspector(
@@ -833,6 +963,7 @@ function mountViews(restoredDraft) {
           inspectorOptions,
         ),
       );
+      interactionPanel.append(boundaries);
     }
   }
   session = mountMolecularSession(
@@ -853,6 +984,7 @@ function cancelOpening() {
 async function open(input, kind = "workspace") {
   if (guard.open || switchingMolecule) return;
   const request = ++intent;
+  openProblem.textContent = "";
   cancelOpening();
   mountedDraft?.setOpening?.(true);
   element("cancel").disabled = false;
@@ -890,6 +1022,7 @@ async function open(input, kind = "workspace") {
     if (single) {
       const result = await workspace.views[single].replace(file);
       if (request !== intent) return;
+      if (result.status === "failed") throw result.error;
       if (result.status !== "accepted") throw Error("The view was refused.");
       if (draftFile) session.restoreDraft(draftFile);
       activatePanel(
@@ -908,6 +1041,7 @@ async function open(input, kind = "workspace") {
     const previousBaseline = mountedDraft?.baseline;
     const result = await (input ? workspace.replace(file) : workspace.undo());
     if (request !== intent) return;
+    if (result.status === "failed") throw result.error;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
     draftBeforeOpening =
       input && workspace.canUndo && previous
@@ -920,12 +1054,16 @@ async function open(input, kind = "workspace") {
       : input
         ? "Workspace opened."
         : "Previous workspace restored.";
-  } catch {
-    if (request === intent)
+  } catch (error) {
+    if (request === intent) {
       status.textContent =
         kind === "draft"
           ? "The draft could not be opened."
           : "The workspace could not be opened.";
+      openProblem.textContent =
+        explainRefusal(error) +
+        (host.hidden ? "" : " Your current work is still open.");
+    }
   } finally {
     if (request === intent) {
       mountedDraft?.setOpening?.(false);
@@ -956,7 +1094,8 @@ function openFile(event, kind, limit) {
   input.value = "";
   if (!file) return;
   void open(async () => {
-    if (file.size > limit) throw Error("File exceeds the size limit.");
+    if (file.size > limit)
+      throw new SketcherError("input-limit", "File exceeds the size limit.");
     const text = new TextDecoder("utf-8", { fatal: true }).decode(
       await file.arrayBuffer(),
     );
@@ -983,25 +1122,48 @@ function startDownload(url, filename) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
-async function saveDraft(draft) {
-  const text =
-    JSON.stringify(
-      onlyPane === "molecular"
-        ? prepareMolecularViewDraftSnapshot({
-            schemaVersion: 1,
-            kind: "molecular-view-draft",
-            molecular: workspace.views.molecular.exportSnapshot(),
-            draft,
-          })
-        : prepareSketcherWorkspaceDraftSnapshot({
-            schemaVersion: 1,
-            kind: "sketcher-workspace-draft",
-            workspace: workspace.exportSnapshot(),
-            draft,
-          }),
-    ) + "\n";
-  if (new TextEncoder().encode(text).byteLength > WORKSPACE_DRAFT_FILE_LIMIT)
-    throw Error("Draft file exceeds the size limit.");
+function showSaveProblem(error, combined) {
+  const tooLarge = error?.code === "input-limit";
+  const separate = combined && tooLarge;
+  element("save-problem").textContent = separate
+    ? "These views exceed the combined file limit. Save them separately. Open the molecule or draft first, then the diagram."
+    : tooLarge
+      ? "This file exceeds the size limit. Your work is still open."
+      : "Could not start the download. Your work is still open.";
+  element("save-separately").hidden = !separate;
+  recovery.hidden = false;
+  if (!guard.open) recovery.scrollIntoView({ block: "nearest" });
+  return separate;
+}
+
+async function saveDraft(draft, molecularOnly) {
+  const combined = !onlyPane && !molecularOnly;
+  let text;
+  try {
+    text =
+      JSON.stringify(
+        !combined
+          ? prepareMolecularViewDraftSnapshot({
+              schemaVersion: 1,
+              kind: "molecular-view-draft",
+              molecular: workspace.views.molecular.exportSnapshot(),
+              draft,
+            })
+          : prepareSketcherWorkspaceDraftSnapshot({
+              schemaVersion: 1,
+              kind: "sketcher-workspace-draft",
+              workspace: workspace.exportSnapshot(),
+              draft,
+            }),
+      ) + "\n";
+    if (new TextEncoder().encode(text).byteLength > WORKSPACE_DRAFT_FILE_LIMIT)
+      throw new SketcherError(
+        "input-limit",
+        "Draft file exceeds the size limit.",
+      );
+  } catch (error) {
+    return showSaveProblem(error, combined) ? "oversize" : "failed";
+  }
   const filename = "molecular-draft.json";
   if (!window.molsyssketcherDraftChannel) {
     download(text, filename, "application/json");
@@ -1028,16 +1190,25 @@ async function saveDraft(draft) {
   });
 }
 element("save-active-draft").onclick = () => mountedDraft?.save?.();
-element("save").onclick = () =>
-  download(
-    JSON.stringify(
-      onlyPane
-        ? workspace.views[onlyPane].exportSnapshot()
-        : workspace.exportSnapshot(),
-    ) + "\n",
-    onlyPane ? onlyPane + ".json" : "workspace.json",
-    "application/json",
-  );
+element("save-draft-only").onclick = () => mountedDraft?.save?.(true);
+function saveSources(pane) {
+  try {
+    const data = pane
+      ? workspace.views[pane].exportSnapshot()
+      : workspace.exportSnapshot();
+    download(
+      JSON.stringify(data) + "\n",
+      (pane ?? "workspace") + ".json",
+      "application/json",
+    );
+    if (!pane) recovery.hidden = true;
+  } catch (error) {
+    showSaveProblem(error, !pane);
+  }
+}
+element("save").onclick = () => saveSources(onlyPane);
+element("save-molecule-only").onclick = () => saveSources("molecular");
+element("save-diagram-only").onclick = () => saveSources("interaction");
 element("molecular-svg").onclick = () =>
   download(
     workspace.views.molecular.exportFigureSvg(),

@@ -57,11 +57,13 @@ Start with the [developer guide](devguide/README.md), the
 [implementation plan](devguide/IMPLEMENTATION_PLAN.md).
 
 The [Linux desktop development app](desktop/README.md) opens the same two-view
-workspace in its own Qt window. Use `molsyssketcher` after installing the
-local development wheel. Start with an empty workspace, then open a molecule,
+workspace in its own Qt window. [Run it from source](desktop/README.md#try-the-current-source-on-a-linux-desktop)
+or use `molsyssketcher` after installing the local development wheel.
+Start with an empty workspace, then open a molecule,
 an interaction diagram or both. **Open workspace or view** accepts saved
-JSON files. **Example views** lets you load just one view of a prepared
-case. [Single views and draft recovery](devguide/SYSTEMS_PROFILE.md#start-with-one-view)
+JSON files. Try the **1BRS** shortcut in the comparison gallery or choose
+an example and the views to open. If a pair exceeds the combined file
+limit, [save each view separately](devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 Use the [browser workspace](devguide/RESUMING.md#browser-workspace-for-remote-review)
 for interactive remote reviews.
 
@@ -171,13 +173,17 @@ In **1BRS · independent BTS**, select the negative role and choose OD1.
 The inspector distinguishes index 17 in the prepared model from 2896 in
 the deposited structure. Selecting an atom lists its matching roles, including
 filtered occurrences. Choose a visible match to inspect the whole group.
-Use **Layout** to enlarge either drawing or stack the panes. **Active
-inspector only** follows the pane you select.
+**Automatic** stacks the drawings on smaller screens. Use **Expand** to
+work with a drawing and its inspector, then **Both views** to return.
+**Active inspector only** follows the pane you select.
 
 The [combined workspace](devguide/WORKSPACE_DESIGN.md#review-on-nauta)
 can import SMILES, MOL and single-record SDF with RDKit. The verification
 label reports whether the host checked the current interaction page's
-quantities with PyUnitWizard. See the [0.3.0 plan](devguide/WORKSPACE_PLAN.md)
+quantities with PyUnitWizard. Full interaction figures flag unverified
+measurements. The [strict Qt build](desktop/README.md#verify-interaction-measurements)
+and the strict browser host check each page again on open.
+See the [0.3.0 plan](devguide/WORKSPACE_PLAN.md)
 for the scope of the development checks.
 
 The [internal edit/undo experiment](devguide/EDITOR.md#received-p25-experiment-2026-11-15)

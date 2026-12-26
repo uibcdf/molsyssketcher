@@ -287,6 +287,141 @@ export async function receiveStart({
       await page.evaluate(() => workspaceExample.workspace.exportSnapshot()),
     ),
   );
+  // Each file fits on its own. Exercise both aggregate limits and both
+  // opening orders without raising the input budget for ordinary files.
+  for (const kind of ["text", "nodes"]) {
+    await cleanReload();
+    const large = structuredClone(molecule);
+    const diagram = structuredClone(pair.interaction);
+    large.document.provider.options.test =
+      kind === "text" ? "x".repeat(900_000) : Array(90_000).fill(0);
+    diagram.document.page.native.page.parameters.test =
+      kind === "text" ? "x".repeat(120_000) : Array(12_000).fill(0);
+    file(kind + "-molecule.json", large);
+    file(kind + "-page.json", diagram);
+    const sources = [
+      [kind + "-molecule.json", "Molecule opened."],
+      [kind + "-page.json", "Diagram opened."],
+    ];
+    if (kind === "nodes") sources.reverse();
+    for (const args of sources) await open(...args);
+    await edit();
+    await page.evaluate(() => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      molecular.setSelection(
+        { kind: "atom", semanticId: "atom:0" },
+        molecular.state.accepted.scene.generation,
+      );
+      const { scene } = interaction.state.accepted;
+      interaction.setSelection(scene.incidences[0].id, scene.generation);
+      const picks = [molecular.state.selection, interaction.state.selection];
+      const before = [molecular.state.accepted, interaction.state.accepted];
+      window.recoveryPicks = () =>
+        picks.every(Boolean) &&
+        workspaceExample.workspace.views.molecular === molecular &&
+        workspaceExample.workspace.views.interaction === interaction &&
+        molecular.state.accepted === before[0] &&
+        interaction.state.accepted === before[1] &&
+        molecular.state.selection === picks[0] &&
+        interaction.state.selection === picks[1];
+    });
+    const invalid = await page.evaluate(
+      () => workspaceExample.samples["1brs-bts"],
+    );
+    const native = invalid.interaction.document.page.native;
+    if (kind === "text") native.evaluationScope.universe_indices = [];
+    else {
+      native.page.atom_source_indices[17] = native.page.atom_source_indices[16];
+      invalid.interaction.document.page.correspondence.atoms.find(
+        (a) => a.index === 17,
+      ).sourceIndex = native.page.atom_source_indices[16];
+    }
+    for (const [name, data] of [
+      ["single", invalid.interaction],
+      ["pair", invalid],
+    ]) {
+      const reason = kind === "text" ? "scope" : "map";
+      const invalidFile = reason + "-" + name + ".json";
+      file(invalidFile, data);
+      await open(invalidFile, "The workspace could not be opened.");
+      check(
+        reason + "_" + name + "_refusal_preserves_modified_draft_and_picks",
+        (await dirty()) &&
+          (await page.evaluate(
+            () =>
+              recoveryPicks() && !document.querySelector("#draft-guard").open,
+          )),
+      );
+    }
+    await click("#save");
+    check(
+      kind + "_separate_save_offered",
+      await page.evaluate(
+        () =>
+          !document.querySelector("#save-recovery").hidden &&
+          document
+            .querySelector("#save-problem")
+            .textContent.includes("combined file limit"),
+      ),
+    );
+    await click("#save-active-draft");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#draft-save-state")
+        .textContent.includes("too large"),
+    );
+    const prefix = kind + "-recovered-";
+    await save(
+      "#save-molecule-only",
+      prefix + "molecular.json",
+      "molecular.json",
+    );
+    await save(
+      "#save-diagram-only",
+      prefix + "interaction.json",
+      "interaction.json",
+    );
+    await save(
+      "#save-draft-only",
+      prefix + "molecular-draft.json",
+      "molecular-draft.json",
+    );
+    const recovered = json(prefix + "molecular-draft.json");
+    check(
+      kind + "_separate_files_preserve_graph_and_picks",
+      isDeepStrictEqual(json(prefix + "molecular.json"), large) &&
+        isDeepStrictEqual(json(prefix + "interaction.json"), diagram) &&
+        recovered.kind === "molecular-view-draft" &&
+        isDeepStrictEqual(recovered.molecular, large) &&
+        recovered.draft.graph.atoms.length === 2 &&
+        (await dirty()) &&
+        (await page.evaluate(() => recoveryPicks())),
+    );
+    await click("#draft-discard");
+    await cleanReload();
+    await open(
+      prefix + "molecular-draft.json",
+      "Draft opened.",
+      "#open-draft-file",
+    );
+    await open(prefix + "interaction.json", "Diagram opened.");
+    check(
+      kind + "_separate_files_reopen",
+      (await visible("both")) &&
+        (await page.evaluate(
+          () =>
+            !document.querySelector("#draft-tools").hidden &&
+            !document.querySelector('#draft-atom option[value="atom:0"]') &&
+            document.querySelector("#save-recovery").hidden,
+        )),
+    );
+    await open("previous.json", "Workspace opened.");
+    await save("#save", prefix + "workspace.json", "workspace.json");
+    check(
+      kind + "_normal_pair_after_recovery",
+      isDeepStrictEqual(json(prefix + "workspace.json"), pair),
+    );
+  }
   await cleanReload();
   await page.evaluate(() => {
     document.querySelector("#sample").value = "ethanol-water";
@@ -342,12 +477,12 @@ if (import.meta.main) {
           ...ctx,
           click,
           load: (s, path) => page.locator(s).setInputFiles(path),
-          save: async (s, name) => {
+          save: async (s, name, suggested = name) => {
             const [download] = await Promise.all([
               page.waitForEvent("download"),
               click(s),
             ]);
-            if (download.suggestedFilename() !== name)
+            if (download.suggestedFilename() !== suggested)
               throw Error(
                 "Unexpected suggested name: " + download.suggestedFilename(),
               );

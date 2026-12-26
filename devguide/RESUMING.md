@@ -246,6 +246,10 @@ For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-
 with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system)
 and the [client catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace).
 Continue with S09 or S07. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
+when adding live structure selection, especially the native scope and map
+refusals with a draft open. Use `--verify-quantities` to require fresh
+PyUnitWizard verification in the browser host or desktop build.
 For W14 use the [Nauta checklist](WORKSPACE_DESIGN.md#review-on-nauta)
 and the `--editor --participant-review` stage from `d1075f9`. The
 [workspace ledger](WORKSPACE_PLAN.md) and [focused receiving selectors](reporting_protocol.md#executable-selectors)

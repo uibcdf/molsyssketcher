@@ -382,6 +382,11 @@ also offers **Save draft** below the drawing. With only a molecule open,
 **Save molecule (sources only)** and **Save draft** retain just the
 [available source](SYSTEMS_PROFILE.md#start-with-one-view).
 
+If the pair exceeds the combined snapshot limits, **Save molecule with
+draft** retains the molecular source and the edits in one file. Save
+the interaction diagram separately before leaving. Follow the
+[recovery sequence](SYSTEMS_PROFILE.md#save-a-large-pair) to reopen both.
+
 **Open example**, **Open workspace or view**, **Open draft** and **Undo opening** ask
 before replacing a modified draft. **Cancel** or Escape keeps the editor,
 selection and edit history. **Discard and continue** releases them only when

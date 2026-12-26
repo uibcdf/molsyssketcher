@@ -611,6 +611,7 @@ export function renderInteractionFigure(
   measure: TextMeasurer,
   atomLayers: InteractionAtomLayers | null,
   pharmacophore: InteractionPharmacophore | null,
+  pageVerifiedByHost: boolean,
   draftContext?: "historical",
 ): SVGSVGElement {
   const create = svgElements(document);
@@ -635,6 +636,15 @@ export function renderInteractionFigure(
     });
   }
   line(title.textContent, 24, 19);
+  const warning =
+    "Unverified page measurements · check the original quantity records before use.";
+  const hasMeasurements = Object.values(
+    scene.document.page.native.page.measurements,
+  ).some((values) => values.length > 0);
+  if (!pageVerifiedByHost && hasMeasurements) {
+    y += 18;
+    line(warning, 24, 15);
+  }
   if (draftContext === "historical") {
     y += 16;
     line("Historical interactions · original molecular context", 24, 14);
@@ -894,6 +904,7 @@ export function renderInteractionFigure(
       line(entry.label, 45, 13);
     }
   }
+  if (!pageVerifiedByHost && hasMeasurements) details.push(warning);
   description.textContent = details.map(figureCaption).join(". ");
   const pageHeight = y + 24;
   const figure = create("svg", {

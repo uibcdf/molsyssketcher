@@ -18,6 +18,26 @@ const result = {
   reader: { name: "MolSysMT", version: "example" },
 };
 
+test("analysis names follow the Python code point limit and retain significant spaces", () => {
+  const named = (id) => ({ ...row, analysis: { ...row.analysis, id } });
+  checkCatalogue(
+    {
+      ...result,
+      analyses: [
+        named("salt bridge"),
+        named("salt  bridge"),
+        named("𝛼".repeat(256)),
+      ],
+    },
+    digest,
+  );
+  assert.throws(
+    () =>
+      checkCatalogue({ ...result, analyses: [named("𝛼".repeat(257))] }, digest),
+    /invalid-catalogue/,
+  );
+});
+
 test("a catalogue belongs to one file and gives each analysis its own exact name", () => {
   checkCatalogue(result, digest);
   assert.throws(() => checkCatalogue(result, "b".repeat(64)));

@@ -16,11 +16,13 @@ import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
 import { receiveCycle } from "./receive-workspace-cycle.mjs";
 import { receiveStart } from "./receive-workspace-start.mjs";
 import { receiveCatalogue } from "./receive-system-catalogue.mjs";
+import { verify } from "./receive-workspace-providers.mjs";
 
+const staged = process.argv.at(-1) === "--staged";
 const [installedArg, outputArg, sabuesoArg, cycle, previous] =
-  process.argv.slice(2);
-if (cycle && !["write", "reopen", "start", "systems"].includes(cycle))
-  throw Error("Use write, reopen, start or systems.");
+  process.argv.slice(2, staged ? -1 : undefined);
+if (cycle && !["write", "reopen", "start", "systems", "verify"].includes(cycle))
+  throw Error("Use write, reopen, start, systems or verify.");
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
     "Supply the private desktop installation, evidence path and Sabueso test driver checkout.",
@@ -42,9 +44,14 @@ const sha = (file) =>
 const receipt = {
   state: "failed",
   displayProfile: "qt-offscreen",
+  application: staged ? "staged-source" : "installed",
   manifestSha256: sha("site/handoff-manifest.json"),
   workerSha256: sha(
-    cycle === "systems" ? "system-inventory.pyz" : "draft-preparer.pyz",
+    cycle === "systems"
+      ? "system-inventory.pyz"
+      : cycle === "verify"
+        ? "verify-page.pyz"
+        : "draft-preparer.pyz",
   ),
   checks: {},
   errors: [],
@@ -203,7 +210,14 @@ const port = reservation.address().port;
 await new Promise((done) => reservation.close(done));
 const { child, assertRunning, closeLog } = launchOwned(
   "python",
-  ["-c", chooseSaveTarget, join(installed, "bin", "molsyssketcher"), output],
+  [
+    "-c",
+    chooseSaveTarget,
+    staged
+      ? join(installed, "__main__.py")
+      : join(installed, "bin", "molsyssketcher"),
+    output,
+  ],
   {
     name: "standalone MolSysSketcher",
     logPath: join(output, "desktop.log"),
@@ -299,11 +313,36 @@ try {
       unlinkSync(reply);
     };
     const journey =
-      cycle === "start"
-        ? receiveStart
-        : cycle === "systems"
-          ? receiveCatalogue
-          : receiveCycle;
+      cycle === "verify"
+        ? async (ctx) => {
+            await verify(ctx, previous);
+            await page.evaluate(
+              () => (document.querySelector("#status").textContent = ""),
+            );
+            await choose("#open-file", join(output, "verified.workspace.json"));
+            await page.waitForFunction(
+              () =>
+                document.querySelector("#status").textContent ===
+                "Workspace opened.",
+            );
+            await ctx.save("#interaction-svg", "verified.svg");
+            check(
+              "native_verified_file_and_figure",
+              (await page.evaluate(
+                () =>
+                  workspaceExample.workspace.views.interaction.state.accepted
+                    .pageVerifiedByHost === true,
+              )) &&
+                !readFileSync(join(output, "verified.svg"), "utf8").includes(
+                  "Unverified page measurements",
+                ),
+            );
+          }
+        : cycle === "start"
+          ? receiveStart
+          : cycle === "systems"
+            ? receiveCatalogue
+            : receiveCycle;
     await journey({
       page,
       check,

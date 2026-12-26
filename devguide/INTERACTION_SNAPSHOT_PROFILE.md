@@ -150,12 +150,21 @@ The [editor profile](EDITOR.md) still determines whether the new source
 can be edited.
 
 The verification label reads `pageVerifiedByHost` from the accepted
-interaction page. In the strict HTTP stage, the Python service checks
+interaction page. In the strict HTTP and [local Qt](../desktop/README.md#verify-interaction-measurements)
+stages, the Python service checks
 the page's original qrec/0.3 record text with PyUnitWizard. An invalid
 seal, incompatible unit or missing text prevents committing either
-pane. No verification state is serialized. The ordinary browser and
-standalone Qt app report schema checks even after opening a workspace
-previously accepted by a strict host.
+pane. No verification state is serialized. Both default hosts report
+schema checks even after opening a workspace previously accepted by a
+strict host. The complete figure flags unverified measurements in the SVG.
+
+Both profiles check the full native relation catalogue against MolSysMT's
+declared evaluation scope. Known source atom indices must be distinct.
+Unknown positions may repeat as `-1`. An internal relation must stay in the
+selected atoms. An incident relation must touch the selected atoms. A
+between relation must touch both disjoint sets. Mediators may be outside
+those sets. Every member must remain within the declared universe.
+The display query and visual filters do not change these checks.
 
 ### Opening and saving
 
