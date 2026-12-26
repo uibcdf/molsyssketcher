@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06 or S09.
+skip and provide no owner-file evidence for S01, S03, S06, S07 or S09.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -134,6 +134,21 @@ Compare native pages with the original files and verify the saved JSON
 and SVG records under Pint in nm/ps and pm/fs. The synthetic pagination
 test leaves the larger interface controls in S12 open.
 [S09 receipt](evidence/system_structure_navigation_20261226.json)
+
+For [S07](evidence/system_molecular_selection_20261226.json), reuse the
+S09 stage, inputs and Python environment with RDKit. Start each client
+separately. The readback checks four saved drawings and their visible
+SVG titles, source metadata and cut bonds against fresh preparations
+under Pint in nm/ps and pm/fs.
+
+```bash
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/browser-molecules" "$work/inputs" molecules
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-molecules" \
+  "$SABUESO" molecules "$work/inputs" --staged
+python -m devtools.check_system_molecules "$work/inputs" \
+  "$work/browser-molecules" "$work/qt-molecules"
+```
 
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:

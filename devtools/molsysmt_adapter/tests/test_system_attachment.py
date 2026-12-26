@@ -34,7 +34,7 @@ def _maps():
     ]
 
 
-def _write(tmp_path, links, *, states=2, parameters=None, full=False, other=False):
+def _write(tmp_path, links, *, states=2, parameters=None, full=False, other=False, topology=None):
     chemistry = msm.ChemicalStates(n_atoms=3)
     for _ in range(states):
         chemistry.append_state()
@@ -58,7 +58,7 @@ def _write(tmp_path, links, *, states=2, parameters=None, full=False, other=Fals
     path = tmp_path / "prepared.h5msm"
     msm.h5msm.write_layers(
         path,
-        topology=Topology(n_atoms=3),
+        topology=Topology(n_atoms=3) if topology is None else topology,
         chemical_states=chemistry,
         structures=Structures(coordinates=puw.quantity(np.zeros((3, 3, 3)), "nm")),
         interactions=analyses,
@@ -71,6 +71,32 @@ def _write(tmp_path, links, *, states=2, parameters=None, full=False, other=Fals
 def _request(raw, **kwargs):
     analysis = {"owner": "MolSysMT", "id": "sample", "generation": sha256(raw).hexdigest()}
     return {"analysis": analysis, "offset": 0, "limit": 2, "resolve": True, **kwargs}
+
+
+def test_duplicate_labels_resolve_distinct_membership_before_any_conversion(tmp_path):
+    topology = Topology(n_atoms=3, n_groups=2, n_chains=1)
+    topology.groups["group_id"] = [10, 10]
+    topology.groups["group_name"] = ["ARG", "ARG"]
+    topology.chains["chain_id"] = ["A"]
+    topology.atoms["chain_index"] = [0, 0, 0]
+    topology.atoms["group_index"] = [0, 1, 1]
+    raw = _write(tmp_path, _maps(), topology=topology)
+    request = _request(raw, limit=1)
+    result = inspect_h5msm(raw, request | {"targets": True})["window"]
+    first, second = result["targets"][-2:]
+    assert first["name"] == second["name"] == "ARG A10"
+    assert first["topologyIndices"] == [0] and second["topologyIndices"] == [1, 2]
+    preparation = result["attachment"]["frames"][0]["preparation"]
+    for row, reason in ((first, "reordered-chemistry"), (second, "incomplete-map")):
+        params = request | {
+            "preparation": preparation,
+            "target": {"kind": "group", "index": row["index"]},
+        }
+        assert inspect_h5msm(raw, params)["window"]["selection"] == {
+            "target": row,
+            "status": "unavailable",
+            "reason": reason,
+        }
 
 
 def test_named_analysis_inverts_only_unique_links_and_retains_distinct_origins(

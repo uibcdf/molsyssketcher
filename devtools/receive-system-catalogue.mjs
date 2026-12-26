@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { receiveStructures } from "./receive-system-structures.mjs";
+import { receiveMolecules } from "./receive-system-molecules.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -331,7 +332,11 @@ if (import.meta.main) {
     .slice(2, 5)
     .map((s) => resolve(s));
   const journey =
-    process.argv[5] === "structures" ? receiveStructures : receiveCatalogue;
+    process.argv[5] === "structures"
+      ? receiveStructures
+      : process.argv[5] === "molecules"
+        ? receiveMolecules
+        : receiveCatalogue;
   if (!previous) {
     await receiveBrowserExample({
       site,

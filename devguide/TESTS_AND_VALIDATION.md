@@ -12,6 +12,14 @@ The standalone receivers launched staged desktop source and automated
 native file dialogs in offscreen Qt. The [selectors](reporting_protocol.md#executable-selectors)
 separate this route from the installed wheel and the W14 screen review.
 
+The [S07 receipt](evidence/system_molecular_selection_20261226.json)
+checks 1IEP STI and three selections from the prepared ionic 1BRS file.
+Chromium and staged Qt exported identical JSON bytes for each selection.
+The readback compares each drawing and the SVG metadata with the provider
+under both unit policies. The duplicate-label case uses a synthetic
+topology with distinct atom memberships and the same printed residue ID.
+The refusal for 4G0C concerns isolated molecular preparation only.
+
 The [S09 receipt](evidence/system_structure_navigation_20261226.json)
 compares every displayed reference page with the original MolSysMT query,
 checks the JSON and SVG records in two unit policies, and covers both

@@ -794,7 +794,106 @@ export function prepareSuppliedMolecule(input: unknown): PreparedMolecule {
       value as unknown as PreparedMolecule,
     );
   }
-  return value as unknown as PreparedMolecule;
+  const molecule = value as unknown as PreparedMolecule;
+  if (Object.hasOwn(molecule.provider.options, "h5msm"))
+    validateSystemSelection(molecule);
+  return molecule;
+}
+
+// A saved selection records its provenance. Only the Python host can compare
+// that declaration with the original file and resolve the atom axes again.
+const atomAxes = [
+  "topologyIndex",
+  "analysisIndex",
+  "sourceIndex",
+  "chemicalAtomIndex",
+  "structureAtomIndex",
+] as const;
+type SystemAtom = { readonly atomId: string } & Record<
+  (typeof atomAxes)[number],
+  number
+>;
+
+function validateSystemSelection(molecule: PreparedMolecule): void {
+  const path = "$.provider.options.h5msm";
+  const selection = record(molecule.provider.options.h5msm, path);
+  fields(
+    selection,
+    ["schemaVersion", "name", "analysis", "frame", "kind", "index", "atoms"],
+    [],
+    path,
+  );
+  const analysis = reference(selection.analysis, path + ".analysis");
+  const frame = record(selection.frame, path + ".frame");
+  const keys = [
+    "analysisIndex",
+    "structureIndex",
+    "sourceIndex",
+    "chemicalStateIndex",
+  ];
+  fields(frame, [...keys, "preparation"], [], path + ".frame");
+  for (const key of keys) integer(frame[key], path + ".frame." + key, 0);
+  const name = string(selection.name, path + ".name", true);
+  const kind = choice(
+    selection.kind,
+    ["molecule", "chain", "group"],
+    path + ".kind",
+  );
+  const index = integer(selection.index, path + ".index", 0);
+  const state = `chemical_states/${frame.chemicalStateIndex}`;
+  const context = molecule.context;
+  if (
+    selection.schemaVersion !== 1 ||
+    analysis.owner !== "MolSysMT" ||
+    (molecule.depiction.covalentContinuations !== undefined &&
+      !sameJson(molecule.provider.options.carrier, analysis)) ||
+    !/^[a-f0-9]{64}$/.test(analysis.generation) ||
+    !sameJson(context.molecule, {
+      ...analysis,
+      id: (name ? name + " · " : "") + kind + " " + index,
+    }) ||
+    !sameJson(frame.preparation, { ...analysis, id: state }) ||
+    !sameJson(context.preparation, frame.preparation) ||
+    context.chemicalState !== state ||
+    context.structure !==
+      `structure ${frame.analysisIndex} · source ${frame.sourceIndex} · stored ${frame.structureIndex}`
+  )
+    fail(path, "H5MSM selection and molecular context disagree.");
+  const size = molecule.atoms.length;
+  const seen = atomAxes.map(() => new Set<number>());
+  let previous = -1;
+  array(selection.atoms, path + ".atoms", size, size).forEach((value, i) => {
+    const here = `${path}.atoms[${i}]`;
+    const row = record(value, here);
+    fields(row, ["atomId", ...atomAxes], [], here);
+    for (const [j, key] of atomAxes.entries())
+      unique(
+        seen[j]!,
+        integer(row[key], here + "." + key, 0),
+        here + "." + key,
+      );
+    const atom = molecule.atoms[i]!;
+    const topology = row.topologyIndex as number;
+    if (
+      row.atomId !== atom.id ||
+      topology <= previous ||
+      row.chemicalAtomIndex !== topology ||
+      atom.providerIndex !==
+        (molecule.depiction.covalentContinuations ? topology : i)
+    )
+      fail(here, "H5MSM atom mapping and drawing disagree.");
+    previous = topology;
+  });
+}
+
+export function systemAtom(
+  molecule: PreparedMolecule,
+  atomId: string,
+): SystemAtom | undefined {
+  const selection = molecule.provider.options.h5msm as
+    | { readonly atoms: readonly SystemAtom[] }
+    | undefined;
+  return selection?.atoms.find((row) => row.atomId === atomId);
 }
 
 function layerText(value: JsonValue | undefined, path: string): string {

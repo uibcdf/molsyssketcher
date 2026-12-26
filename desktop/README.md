@@ -109,6 +109,12 @@ page and measurements before showing indexed source summaries in the
 Interaction View. Use **Previous structure** and **Next structure** to
 browse the same analysis. A failed read keeps the current diagram.
 
+Choose **Browse molecules** at the current structure index to search
+the topology. **Open in Molecular View** uses RDKit in the same Python
+environment as the launcher. This also works with the editor disabled.
+See the [selection guide](../devguide/SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue)
+for the required chemistry and the specific 1BRS fragment controls.
+
 **Close catalogue** releases the file and keeps both views and any draft.
 Saved JSON contains the current views. Open the H5MSM file again to
 continue navigation. Add `--verify-quantities` to check JSON imports too.

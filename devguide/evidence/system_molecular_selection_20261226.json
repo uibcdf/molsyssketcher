@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "S07. Exact prepared molecular selection in the browser and staged standalone Qt. Independent structure navigation regression for S09.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "sourceBase": "09a378a07bdd5492449d71459b9c171ffedcf79c",
+  "sourceSha256": {
+    "desktop/build.py": "a69905f299e1cf3a4e7e1b0cf7be46f3c0ada4560683de5fbd4f79f950a1c756",
+    "desktop/molsyssketcher_desktop/_site.py": "346d66b934ed1639295ff8075066d4313d72ca6350159c4c7f3f460d2db439f4",
+    "devtools/check_system_molecules.py": "e1c8db31ce1ba5e3be6b4821412945c9168fc3b8c3b070a2dcc7140c07e4200e",
+    "devtools/check_system_structures.py": "fc188b031552f765c088783ba02f08fd7c518382a559c958fc5b2b5536769e3b",
+    "devtools/molsysmt_adapter/_private/arguments.py": "3f3ecffe42dad6acda09fd01cac7607fa89e78feca4e90cbb174843fbfe0c490",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devtools/molsysmt_adapter/_private/system_molecules.py": "625298dde74aa0b79571e5822496276e8b67f465c0c317683cbcf2d693ebd821",
+    "devtools/molsysmt_adapter/ionic_fragments.py": "b57c2dddbd53e4962063d2f03de125a2a433b64f75bd0309b89aea1280573e43",
+    "devtools/molsysmt_adapter/open_fragments.py": "9990e8f82d3c7689503871fe7e0530d1e72d2283b13d45384bb79dfdcaa21f86",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/system_inventory.py": "f88e270792f55a3c9b89480bf16facffdf6c95e5c59f4ba571b15ab2215a8654",
+    "devtools/molsysmt_adapter/tests/test_system_attachment.py": "c2ea6128b6e983b09113500114282346e1b1497b1b17beab192704c8b2570b68",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "8fab8d510ca8020639ed6ee97100f18afcdcf2b7c2a2bec80295af9bb220910a",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/rdkit_adapter/_private/arguments.py": "3c88264754f2401eeba7a34c6570d51759dafd44a141c2c7aa4b66c1c81e32aa",
+    "devtools/rdkit_adapter/preparation.py": "a2cc14065ed464579aa0626a147ab9d2c4dcba9f085fa05225ff408f12346642",
+    "devtools/receive-desktop-draft.mjs": "5e6209a8952e44e6dc5dafc2dd2ce50aca035734b96a52f1c0358d79c7d1e6f9",
+    "devtools/receive-system-catalogue.mjs": "d1e4045bde5b8b9af38ae697bf94826ad53e9a682c304b4f2b03cff2a10681e8",
+    "devtools/receive-system-molecules.mjs": "e6598a3e3e8bd2b64913eb40fdbd8948d4b6e95204ebd2fc947962e9c9646380",
+    "devtools/receive-system-structures.mjs": "41ab3a369253bdf9af730a1ea0d04fac4a4bc33fa846e9e1b8e609a2db5b2915",
+    "devtools/stage-workspace.mjs": "4af1be0d8e5ab7852ab95152a722d59ef1530a4840e84d16f834a350ac34dce7",
+    "devtools/system_catalogue_inputs.py": "a2206881d1e78116f5b22c0853161952420e3aa2ef30693fd7b78bdcff7960fe",
+    "devtools/system_inventory_worker.py": "9e9f1c4faddfd861d764fb786f945b049e04fc13245c474101d4fa493a5598d4",
+    "examples/system-catalogue.mjs": "f1bf62b6483fa3c0041215943311dec01b42059b44068ca23a4eefcc7cfbaecb",
+    "examples/system-molecules.mjs": "d8bc61790cbb75fd219c19acbc1a6f5487e530d620b616802fbd8eb57b2aa5ab",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.html": "fa5552f39c1b84ba50423664d3239e72cfa5b1a57307584043a4ae8508159ff8",
+    "examples/workspace.mjs": "04ddd489ff7e118be22ea7b6b3e39fe7317b1bc9540cc635826db28b14f2c19b",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/documents.ts": "9736b0fbbbdcea6c09776ec8ea5434a289035f615bac5e3e5d7146ae95366190",
+    "src/molecular-figure.ts": "fdcb1f9413dcb14b81efe20de08a884608d08bfc89d081316b02524fff062b83",
+    "src/view.ts": "23aa2e9192e8af7deb4b7f46f21590e6cf36f7dcc826269f6f8bbf21535bdddb",
+    "tests/system-catalogue.test.mjs": "38bab73060b6cb9bbb4909cc13eed4177cc8ce8559c741b2c7089e763530690b"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "sabueso": "0.17.0+120.ga7e7a5cd",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadAtReadback": {
+      "molsysmt": "a78fefbfb9d862a2f707ae83379c8aa6a35ef1c2",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "a7e7a5cd3e555362dde5e644507073234b68ed7b"
+    },
+    "driverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "scope": "Shared editable dependencies. Distribution metadata can predate the checkout revision. Sabueso provided only its local CDP test driver."
+  },
+  "inputSha256": {
+    "native/d49-20261203/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "MolSysMT/Barnase-Barstar/1brs.bcif.gz": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "1brs-ionic.json": "f0a85f558d87840c3e929d2566d93fda1ca2917dd810c9276bfffbec634e49cb",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/absent.h5msm": "5e7c62a3323122f477be2f6503a71b9ff7b39ef21cb94348ddf16c4d30c27ab4",
+    "inputs/broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "inputs/empty.h5msm": "f97e78ecb205d4f7a33d3affebd9560218c5bb468c35578a2801a7be6aa4b324",
+    "inputs/independent.h5msm": "ad1e215ff6b60fe2df47495743904a350cb748bfc4ceb7c55624f5b60a7ff5ec",
+    "inputs/names.h5msm": "f52726bce088d6633438815f909baf3f41c389ec253f92c7711973fb44f01e62",
+    "inputs/oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "inputs/synthetic-pages.h5msm": "2dd5957128512385b6595b08d097be94f908687d28fb5bdbde3a5e9ccbf7c9bc",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceStages": {
+    "browser": "Headless Chromium over loopback using a copy of the staged desktop site.",
+    "qt": "Standalone offscreen Qt WebEngine with automated file dialogs.",
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "limits": "Serial local jobs, one CPU quota, 2 GiB memory maximum, no swap, 128 tasks."
+  },
+  "hosts": {
+    "browser-molecules": {
+      "state": "passed",
+      "manifestSha256": "f10ccff27910d496417789ad2fd3b2206cf32de44054ccfcf9e3c004e9f854a9",
+      "checks": {
+        "1iep-cation-pi_choices": true,
+        "repeated_residue_names_require_choice": true,
+        "molecule:1_unique_choice": true,
+        "ligand_through_atom_axis": true,
+        "chain 0_preserves_selection": true,
+        "ASP A226_preserves_selection": true,
+        "4g0c-water-bridge_choices": true,
+        "AZM C302_preserves_selection": true,
+        "temporal-presence_choices": true,
+        "1brs-ionic_choices": true,
+        "superseded_residue_cannot_replace_ligand": true,
+        "group:0_unique_choice": true,
+        "arginine_continuations": true,
+        "group:1_unique_choice": true,
+        "aspartate_continuations_and_deposition": true,
+        "chain:1_unique_choice": true,
+        "same_atoms_distinct_chain_identity": true,
+        "independent_reopen_with_both_indices": true,
+        "page_does_not_replace_molecule": true,
+        "cancel_preserves_edit_and_selected_role": true,
+        "confirmed_replacement_keeps_selected_role": true
+      },
+      "errors": [],
+      "browser": "159.0.8154.58"
+    },
+    "qt-molecules": {
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "application": "staged-source",
+      "manifestSha256": "f10ccff27910d496417789ad2fd3b2206cf32de44054ccfcf9e3c004e9f854a9",
+      "workerSha256": "d2b42eba4985718c9f34ccf6d44040b5e5f5b1b8dc912ab4d4b11e7c30afb503",
+      "checks": {
+        "1iep-cation-pi_choices": true,
+        "repeated_residue_names_require_choice": true,
+        "molecule:1_unique_choice": true,
+        "ligand_through_atom_axis": true,
+        "chain 0_preserves_selection": true,
+        "ASP A226_preserves_selection": true,
+        "4g0c-water-bridge_choices": true,
+        "AZM C302_preserves_selection": true,
+        "temporal-presence_choices": true,
+        "1brs-ionic_choices": true,
+        "superseded_residue_cannot_replace_ligand": true,
+        "group:0_unique_choice": true,
+        "arginine_continuations": true,
+        "group:1_unique_choice": true,
+        "aspartate_continuations_and_deposition": true,
+        "chain:1_unique_choice": true,
+        "same_atoms_distinct_chain_identity": true,
+        "independent_reopen_with_both_indices": true,
+        "page_does_not_replace_molecule": true,
+        "cancel_preserves_edit_and_selected_role": true,
+        "confirmed_replacement_keeps_selected_role": true,
+        "qt_open_and_save_dialogs": true,
+        "normal_window_close": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "dialogs": [
+        "AcceptOpen 1iep-cation-pi.h5msm",
+        "AcceptSave sti.json",
+        "AcceptSave sti.svg",
+        "AcceptOpen 4g0c-water-bridge.h5msm",
+        "AcceptOpen temporal-presence.h5msm",
+        "AcceptOpen 1brs-ionic.h5msm",
+        "AcceptSave arg.json",
+        "AcceptSave arg.svg",
+        "AcceptSave asp.json",
+        "AcceptSave asp.svg",
+        "AcceptSave chain.json",
+        "AcceptSave chain.svg",
+        "AcceptOpen asp.json",
+        "AcceptOpen 1brs-ionic.h5msm"
+      ]
+    },
+    "browser-frames": {
+      "state": "passed",
+      "checksPassed": 25,
+      "manifestSha256": "f10ccff27910d496417789ad2fd3b2206cf32de44054ccfcf9e3c004e9f854a9"
+    },
+    "qt-frames": {
+      "state": "passed",
+      "checksPassed": 27,
+      "manifestSha256": "f10ccff27910d496417789ad2fd3b2206cf32de44054ccfcf9e3c004e9f854a9"
+    }
+  },
+  "artifactSha256": {
+    "browser-molecules/sti.json": "15481e9502ab6de74b44dc1d050a0cb65ccc05949f7550f7f08d8020c6dd37f9",
+    "browser-molecules/sti.svg": "d7f08fe7684c52d1ad3d3c0f64be347b423f411a54837039b0855882174fab48",
+    "browser-molecules/arg.json": "bc44cd5d2b699160227385f1a19b3192292b2c29a3539a24d212dc2dcb0303f6",
+    "browser-molecules/arg.svg": "bc1d1d0cc3a2cdfa88bca8f5eae69a17df0bf888ebdad9a63e764eb36a197c54",
+    "browser-molecules/asp.json": "2ceb15fe10ea06793aaabe61a65010f0e8937d8477706d7def4a1d24d6d967ec",
+    "browser-molecules/asp.svg": "f52c023613c4269dfbacf92c5bb41968664c0609689ef0f0211aa5bd23fa60be",
+    "browser-molecules/chain.json": "9dfef4afd16644039befd4b371ce9cddca99137d072404a2fb76ef2411f650cf",
+    "browser-molecules/chain.svg": "98a55e76e20425fde258705b10ea2da01c83ffdf8f975e44a25e59ea2e1cc0a7",
+    "qt-molecules/sti.json": "15481e9502ab6de74b44dc1d050a0cb65ccc05949f7550f7f08d8020c6dd37f9",
+    "qt-molecules/sti.svg": "d7c1fdb951e7589957ebedb91aecde35ba84d019c4463f62cb2cc90ffbdb93d2",
+    "qt-molecules/arg.json": "bc44cd5d2b699160227385f1a19b3192292b2c29a3539a24d212dc2dcb0303f6",
+    "qt-molecules/arg.svg": "0bc6c09874188dd59e7c6319208d90eb267494643c44aa9015561f7557df9b24",
+    "qt-molecules/asp.json": "2ceb15fe10ea06793aaabe61a65010f0e8937d8477706d7def4a1d24d6d967ec",
+    "qt-molecules/asp.svg": "e900ed259aa551eea4c3882644d1da1877040208a167fef758c2effdf16dcb13",
+    "qt-molecules/chain.json": "9dfef4afd16644039befd4b371ce9cddca99137d072404a2fb76ef2411f650cf",
+    "qt-molecules/chain.svg": "9e99771f3fa1dc3f701ce1c9bdd069854ea0410578f829bcdc8093e69e7aa0d4",
+    "browser-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "browser-frames/interaction.json": "d1b6504d40ac19415d1498ac00eb833f6c81c9d7baba2a64501ef5ece87350cc",
+    "browser-frames/interaction.svg": "385367259313a55fd08a9fa34d0ed741d607c63881657575cf17bee4cca7f46c",
+    "qt-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "qt-frames/interaction.json": "d1b6504d40ac19415d1498ac00eb833f6c81c9d7baba2a64501ef5ece87350cc",
+    "qt-frames/interaction.svg": "8d4bfa8b53a8ce2a6144ec3ef7ea7aa16fac54acc0b5e4351cd56d8e8c0f0630",
+    "system-inventory.pyz": "d2b42eba4985718c9f34ccf6d44040b5e5f5b1b8dc912ab4d4b11e7c30afb503",
+    "verify-page.pyz": "c0aca50a282ed27072e2dfd743b4dfd2159f73722b9aec148db112d4f118af96"
+  },
+  "readback": {
+    "commands": [
+      "python -m devtools.check_system_molecules INPUTS BROWSER_MOLECULES QT_MOLECULES",
+      "python -m devtools.check_system_structures INPUTS BROWSER_FRAMES QT_FRAMES"
+    ],
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "molecularSelectionsPerHost": 4,
+    "nativePages": 6,
+    "comparison": "Both hosts produced byte-identical JSON files per selection. Each document matched a fresh selection from the H5MSM file. The SVG titles, source, context, provider, atom map and visible cut indices matched the corresponding drawing. The structure controls matched all six native pages and verified the exported quantities."
+  },
+  "observations": [
+    "1IEP STI is molecule 1 without group membership. It has 69 atoms, 73 bonds and total formal charge +1. Atom atom:4 maps to topology row 4416.",
+    "1BRS ARG A83 and ASP D39 retain 11 and 8 atoms respectively. The two sets of deposited cut bonds are [621, 633] and [2947, 2963]. ASP D39 and chain D cover the same atoms with distinct topology identities. OD1 has prepared index 17 and deposited index 2896.",
+    "Twelve 1IEP ASP residues require explicit choice. A synthetic pair of identical ARG labels with different membership resolves to distinct rows. Incomplete or reordered maps, an unverified open boundary, missing chemistry and a stale preparation cannot produce a replacement.",
+    "An older drawing request delivered after a new search leaves the active selection intact. Canceling replacement keeps a modified draft and the selected ionic role. Confirming discard replaces only the molecule."
+  ],
+  "additionalChecks": {
+    "python": "PASS exit=0 | 75 passed | 19.89s",
+    "pythonModules": [
+      "test_open_fragments.py",
+      "test_system_attachment.py",
+      "test_system_inventory.py",
+      "test_system_worker.py",
+      "test_validated_draft.py",
+      "test_workspace_draft_handoff.py",
+      "test_investigation.py"
+    ],
+    "nodeCatalogueAndWorker": 8,
+    "chromiumInteractionRegressions": 17,
+    "browserSystemsWithoutEditor": {
+      "version": "159.0.8154.58",
+      "current": {
+        "source": "ASP D39 · group 1",
+        "selection": "atom OD1, O, 0 attached hydrogens, topology atom 17, analysis atom 17, source atom 17, deposited atom 2896"
+      },
+      "refused": {
+        "message": "The workspace could not be opened.",
+        "kept": true
+      }
+    },
+    "noEditorCheck": "In the systems-only browser stage, press Enter in Find to open ASP D39, select OD1, then open asp.json with a duplicate H5MSM source index. The inconsistent file is refused and the accepted selection stays active."
+  },
+  "limits": [
+    "The complete-component route requires aligned topology and chemistry, the reference state and at most 256 atoms. Open-residue preparation is restricted to the exact ionic 1BRS control and its verified source.",
+    "Reopening a saved drawing validates declared mappings without reconnecting the original file. Binding a role across structures and reopening a live session remain separate tasks.",
+    "No installed package, remote CI, cross-platform qualification or physical W14 review."
+  ]
+}

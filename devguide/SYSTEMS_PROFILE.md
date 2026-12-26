@@ -99,6 +99,58 @@ catalogue. Use trusted inputs only. Without this optional host, the panel
 explains that file reading is unavailable and the prepared views still
 work. [Host checks](evidence/system_catalogue_20261214.json)
 
+## Select a molecule, chain or residue
+
+1. Choose a named analysis and a zero-based **Structure** index. Press
+   **Browse molecules**. You can do this before opening a diagram.
+   The list uses membership from the prepared MolSysMT topology.
+2. Enter a name or part of a label in **Find**. Options are sorted
+   within molecules, chains and groups. Each shows the exact topology
+   row and atom count. One match selects itself. For multiple matches,
+   choose the row explicitly in **Source**. For example, `ASP` in the
+   1IEP control returns twelve residues. Residue numbers can repeat and
+   a group index is local to this file.
+3. Choose **Open in Molecular View**. The host prepares just this
+   drawing with RDKit. A missing mapping, unavailable chemistry or a
+   canceled request leaves the previous drawing and selection in place.
+   If you have a modified draft, you can cancel, save or discard it.
+   The diagram and its selection stay independent.
+4. Select an atom in the drawing or its inspector. Read the topology,
+   analysis and analysis-source indices. A separate **deposited atom**
+   value appears when a verified preparation report supplies that map.
+
+| File | Search | What to check |
+| --- | --- | --- |
+| `1iep-cation-pi.h5msm` | `STI` | Molecule 1 has 69 atoms and 73 bonds. Atom `atom:4` maps to topology atom 4416. The ligand has no group assignment. The evaluated absence of a cation–π observation does not prevent a drawing. |
+| `1brs-ionic.h5msm` | `ARG A83`, then `ASP D39` | Group 0 has 11 atoms and group 1 has 8. Each shows two covalent continuations. On OD1 the prepared and analysis-source indices are 17 and the deposited index is 2896. |
+| `1brs-ionic.h5msm` | `chain 1` | The retained portion of chain D covers the same eight atoms as ASP D39. The source remains chain 1 in the title, JSON and SVG. |
+| `4g0c-water-bridge.h5msm` | `AZM C302` | The saved chemistry is incomplete for an isolated drawing. The native bridge and its measured fields remain available via **Open structure**. |
+
+The current drawing profile admits up to 256 atoms per selection.
+For complete components the host checks connectivity, atom identities,
+charges, hydrogen counts, radicals and chemical state. The topology and
+chemical atom axes must align. MolSysMT converts the selected reference
+state to RDKit without spatial coordinates. A checked V3000 block feeds
+the existing 2D preparation route. It is an intermediate representation
+generated from this selection. Declared stereochemistry outside this
+route and bonds cut without evidence are reasons to refuse a drawing.
+
+For open residues the supported input is the exact ionic carrier from
+[MolSysMT #662](https://git.uibcdf.org/MolI/molsysmt/issues/662).
+The reader recovers the report from the saved preparation history,
+checks the carrier, report and deposited BCIF digests and uses the
+[open-fragment preparation](REAL_INTERFACE_PROFILE.md#mapped-1brs-ionic-residues).
+The cut ends are drawing aids. Neither hydrogens nor radical electrons
+are added to fill them. The four source bonds are 621, 633, 2947 and 2963.
+
+**Save molecule** (or **Save workspace** with both views) and
+**Export molecular SVG** retain the selected identity,
+atom mappings, preparation and any continuations. Reopening a JSON
+drawing checks consistency of the saved declaration. It does not read
+the H5MSM file again. Open the original file to browse other selections.
+Changing the structure in the Interaction View leaves this drawing at
+its recorded frame. [Selection checks](evidence/system_molecular_selection_20261226.json)
+
 ## Navigate a structure
 
 1. Choose the **Structure** index within the selected analysis. Indices
@@ -291,6 +343,17 @@ records. Use the native `next_offset` as the next `pageOffset` until it
 is null. The browser and Qt send the structure request as one UTF-8 JSON
 line of at most 4,096 bytes followed by the unchanged file bytes. Only
 the file bytes contribute to its SHA-256.
+
+For molecular selection use the same one-structure window. Replace
+`pageOffset` with `"targets": true` to receive `window.targets` on an
+attached analysis. Request a drawing with the chosen `target` (only
+`kind` and `index`) and the exact `preparation` from the returned frame.
+The client checks the original analysis, frame, target membership and
+atom axes on receipt. An unavailable selection has a reason and no
+document. A prepared document carries `provider.options.h5msm` version 1.
+Its atom rows are keyed by semantic atom ID and include the analysis,
+source, topology, chemical state and structure atom indices. Deposited
+indices stay in the existing covalent continuation declaration.
 
 The development profile limits input to 8 MiB, catalogue size to 64
 names, and selected axes to 8,192 atoms and 4,096 structures. A window

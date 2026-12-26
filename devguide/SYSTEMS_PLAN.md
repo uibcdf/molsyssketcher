@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 8 done, 0 partial, 0 active, 0 blocked and 8 todo**.
+**16 steps: 9 done, 0 partial, 0 active, 0 blocked and 7 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -27,7 +27,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S04 | done | — | Protect a modified draft on normal close and reload. In Qt test cancel, failed write, retry and explicit discard. In Chromium exercise the native navigation prompt after user interaction, clean reload and recovery from a saved file. Record [browser limits](EDITOR.md#protect-a-modified-draft). [Receipt](evidence/workspace_start_20261212.json) |
 | S05 | done | S04 | Start without an example. Open one molecule or one analysis before the other pane exists. Keep import, refusal and export usable for the populated view. A missing pane has no invented snapshot. Reopen older two-view files unchanged. [Single views](SYSTEMS_PROFILE.md#start-with-one-view) · [Receipt](evidence/workspace_start_20261212.json) |
 | S06 | done | S02 | Resolve explicit layer associations, atom maps, structural frames and chemical states with MolSysMT. Refuse incompatible equal-sized axes, stale preparation and incomplete maps. Keep an unattached analysis inspectable with its own identity. [Profile](SYSTEMS_PROFILE.md#resolve-a-prepared-system) · [Receipt](evidence/system_attachment_20261214.json) |
-| S07 | todo | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. |
+| S07 | done | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. [Profile](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue) · [Receipt](evidence/system_molecular_selection_20261226.json) |
 | S08 | done | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. [Profile](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace) · [Receipt](evidence/system_catalogue_20261214.json) |
 | S09 | done | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. [Profile](SYSTEMS_PROFILE.md#navigate-a-structure) · [Receipt](evidence/system_structure_navigation_20261226.json) |
 | S10 | todo | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. |
@@ -46,9 +46,11 @@ and known source indices before display, including in the strict Qt
 profile. [S09](evidence/system_structure_navigation_20261226.json) opens
 verified pages using the selected file and indexed source summaries.
 
-Continue with S07 using the prepared axes from S06. Keep deposited,
-prepared and analysis indices distinct when selecting a residue. S11 can
-proceed independently with live aggregate queries and the S09 controls.
+[S07](evidence/system_molecular_selection_20261226.json) prepares the
+selected source independently of the active diagram. Continue with S10.
+Bind roles only through matching atom maps and preparation, and check
+what happens when the structure changes. S11 can proceed independently
+with live aggregate queries and the S09 controls.
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 

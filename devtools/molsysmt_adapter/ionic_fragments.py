@@ -6,7 +6,13 @@ from pathlib import Path
 
 from devtools.rdkit_adapter.preparation import _label
 
+from ._private.smonitor import CorrespondenceError
 from .open_fragments import SOURCE_ID, _layout_open_graph
+
+
+def _require_match(condition):
+    if not condition:
+        raise CorrespondenceError()
 
 
 def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np):
@@ -19,7 +25,7 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
     source_state = report["source_chemical_state_index"]
     source_file = Path(msm.systems["Barnase-Barstar"]["1brs.bcif.gz"])
     revision = sha256(source_file.read_bytes()).hexdigest()
-    assert revision == report["source_sha256"]
+    _require_match(revision == report["source_sha256"])
     source = msm.convert(source_file, to_form="molsysmt.MolSys", get_missing_bonds=True)
     source_ref = {"owner": "MolSysMT", "id": SOURCE_ID, "generation": revision}
 
@@ -28,10 +34,10 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
         for fragment in report["fragments"]
         for i, origin in zip(fragment["output_atom_indices"], fragment["source_atoms"], strict=True)
     )
-    assert [i for i, _ in rows] == list(range(msm.get(model, n_atoms=True)))
+    _require_match([i for i, _ in rows] == list(range(msm.get(model, n_atoms=True))))
     source_indices = [origin["atom_index"] for _, origin in rows]
-    assert len(set(source_indices)) == len(rows)
-    assert model.topology.atoms["isotope"].isna().all()
+    _require_match(len(set(source_indices)) == len(rows))
+    _require_match(model.topology.atoms["isotope"].isna().all())
     carrier_names, carrier_ids, elements = msm.get(
         model, element="atom", atom_name=True, atom_id=True, atom_type=True
     )
@@ -44,9 +50,9 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
         atom_type=True,
     )
     for i, origin in rows:
-        assert carrier_names[i] == source_names[i] == origin["atom_name"]
-        assert str(carrier_ids[i]) == str(source_ids[i]) == origin["atom_id"]
-        assert elements[i] == source_elements[i]
+        _require_match(carrier_names[i] == source_names[i] == origin["atom_name"])
+        _require_match(str(carrier_ids[i]) == str(source_ids[i]) == origin["atom_id"])
+        _require_match(elements[i] == source_elements[i])
     carrier_xyz = puw.get_value(
         msm.get(model, coordinates=True, structure_indices=[carrier_frame]), to_unit="nm"
     )
@@ -59,7 +65,7 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
     np.testing.assert_allclose(carrier_xyz, source_xyz, rtol=0, atol=1e-12)
     charge = model.get(formal_charge=True)
     hydrogens = model.get(n_explicit_hydrogens=True)
-    assert not any(model.get(n_implicit_hydrogens=True))
+    _require_match(not any(model.get(n_implicit_hydrogens=True)))
     carrier_bonds = list(model.chemical_states.get_bonds(chemical_state=carrier_state).itertuples())
     source_bonds = source.chemical_states.get_bonds(chemical_state=source_state)
     allowed_orders = {1: (Chem.BondType.SINGLE, "single"), 2: (Chem.BondType.DOUBLE, "double")}
@@ -98,8 +104,8 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
             a, b = int(bond.atom1_index), int(bond.atom2_index)
             if a not in positions and b not in positions:
                 continue
-            assert a in positions and b in positions
-            assert bond.bond_type == "covalent" and not bond.is_aromatic
+            _require_match(a in positions and b in positions)
+            _require_match(bond.bond_type == "covalent" and not bond.is_aromatic)
             rdkit_type, style = allowed_orders[bond.bond_order]
             graph.AddBond(positions[a], positions[b], rdkit_type)
             identifier = f"bond:{bond.Index}"
@@ -114,16 +120,16 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
                 }
             )
 
-        assert len(fragment["cut_bonds"]) == 2
+        _require_match(len(fragment["cut_bonds"]) == 2)
         for cut in fragment["cut_bonds"]:
-            assert cut["relationship"] == "covalent" and cut["order"] == 1
+            _require_match(cut["relationship"] == "covalent" and cut["order"] == 1)
             ends = cut["source_atoms"]
             inside, outside = sorted(
                 ends, key=lambda atom: atom["atom_index"] not in retained_by_source
             )
             first, second = sorted(atom["atom_index"] for atom in ends)
-            assert outside["atom_index"] not in source_indices
-            assert (
+            _require_match(outside["atom_index"] not in source_indices)
+            _require_match(
                 str(source.topology.atoms.loc[outside["atom_index"], "atom_id"])
                 == outside["atom_id"]
             )
@@ -131,9 +137,9 @@ def prepare_ionic_fragments(model, report, report_bytes, analysis, msm, puw, np)
                 (source_bonds.atom1_index == first) & (source_bonds.atom2_index == second)
             ]
             (bond,) = exact.itertuples()
-            assert bond.evidence == cut["evidence"]
+            _require_match(bond.evidence == cut["evidence"])
             known_orders = exact.bond_order.dropna()
-            assert known_orders.empty or known_orders.iloc[0] == cut["order"]
+            _require_match(known_orders.empty or known_orders.iloc[0] == cut["order"])
             cuts.append(
                 {
                     "sourceBondIndex": int(bond.Index),

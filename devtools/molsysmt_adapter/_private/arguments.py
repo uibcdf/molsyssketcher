@@ -43,13 +43,42 @@ def validate_structure_window(value, ctx):
     if (
         type(value) is not dict
         or not {"analysis", "offset", "limit"}.issubset(value)
-        or value.keys() - {"analysis", "offset", "limit", "resolve", "preparation", "pageOffset"}
+        or value.keys()
+        - {
+            "analysis",
+            "offset",
+            "limit",
+            "resolve",
+            "preparation",
+            "pageOffset",
+            "targets",
+            "target",
+        }
         or not reference(value["analysis"])
         or value["analysis"]["owner"] != "MolSysMT"
         or not integer(value["offset"], NATIVE_STRUCTURE_LIMIT - 1)
         or not integer(value["limit"], STRUCTURE_WINDOW_LIMIT)
         or not value["limit"]
         or type(value.get("resolve", False)) is not bool
+        or len(value.keys() & {"pageOffset", "targets", "target"}) > 1
+        or (
+            ("targets" in value or "target" in value)
+            and (
+                not value.get("resolve")
+                or value["limit"] != 1
+                or value.get("targets", True) is not True
+            )
+        )
+        or (
+            "target" in value
+            and (
+                "preparation" not in value
+                or type(value["target"]) is not dict
+                or set(value["target"]) != {"kind", "index"}
+                or value["target"]["kind"] not in ("group", "chain", "molecule")
+                or not integer(value["target"]["index"])
+            )
+        )
         or (
             "pageOffset" in value
             and (

@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 
 // Intercept exactly one response after the real worker returns. A delayed
 // delivery deliberately ignores cancellation in both transports.
-async function intercept(mode) {
+export async function intercept(mode) {
   delete window.releaseStructure;
   const deliver = (text, send) => {
     const result = JSON.parse(text);

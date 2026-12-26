@@ -57,7 +57,10 @@ export function renderMolecularFigure(
   };
 
   const title = create("title");
-  title.textContent = figureCaption(`Molecule · ${scene.documentId}`);
+  const fromSystem = Object.hasOwn(scene.provider.options, "h5msm");
+  title.textContent = figureCaption(
+    `Molecule · ${fromSystem ? scene.context.molecule.id : scene.documentId}`,
+  );
   line(title.textContent, 24, 19);
   const drawingTop = y + 16;
   const drawing = renderMolecularSvg(scene, document);
@@ -94,6 +97,10 @@ export function renderMolecularFigure(
   detail(
     `Preparation ${scene.coverage.status} · nonphysical drawing coordinates`,
   );
+  if (fromSystem)
+    detail(
+      `H5MSM · ${scene.context.structure} · ${scene.context.chemicalState.replace("chemical_states/", "chemical state ")}`,
+    );
   if (scene.warnings.includes("overlapping-labels"))
     detail("Some atom labels overlap.");
   if (scene.bonds.some((bond) => bond.dative))

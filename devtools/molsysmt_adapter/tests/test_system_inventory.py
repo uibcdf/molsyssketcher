@@ -364,3 +364,135 @@ def test_temporal_presence_and_pages_match_owner_report(references, tmp_path, un
                 "denominator": result["denominator"],
                 "fraction": observed["fraction"],
             }
+
+
+def _browse(raw):
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    request = {"analysis": entry["analysis"], "offset": 0, "limit": 1, "resolve": True}
+    result = inspect_h5msm(raw, request | {"targets": True})["window"]
+    frame = result["attachment"]["frames"][0]
+    return result["targets"], request | {"preparation": frame["preparation"]}
+
+
+def _draw(raw, request, kind, index):
+    return inspect_h5msm(raw, request | {"target": {"kind": kind, "index": index}})["window"][
+        "selection"
+    ]
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_whole_ligand_draws_without_a_group_and_retains_the_original_axis(references, units):
+    raw = references["1iep-cation-pi.h5msm"]
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        targets, request = _browse(raw)
+        ligand = _draw(raw, request, "molecule", 1)
+    report = json.loads(references["1iep-cation-pi.json"])
+    indices = report["source_to_output_atom_indices"][1]
+    assert ligand["target"] == {
+        "kind": "molecule",
+        "index": 1,
+        "name": "STI",
+        "topologyIndices": indices,
+    }
+    assert all(
+        set(indices).isdisjoint(row["topologyIndices"]) for row in targets if row["kind"] == "group"
+    )
+    assert len([t for t in targets if t["name"].startswith("ASP ")]) == 12
+    doc = ligand["document"]
+    assert (len(doc["atoms"]), len(doc["bonds"])) == (69, 73)
+    assert sum(a["formalCharge"] for a in doc["atoms"]) == 1
+    assert "V3000" in doc["original"]["data"]
+    assert "covalentContinuations" not in doc["depiction"]
+    origin = doc["provider"]["options"]["h5msm"]
+    assert origin["analysis"] == request["analysis"]
+    assert origin["frame"]["preparation"] == doc["context"]["preparation"] == request["preparation"]
+    assert origin["atoms"] == [
+        dict(
+            atomId=f"atom:{j}",
+            analysisIndex=i,
+            sourceIndex=i,
+            topologyIndex=i,
+            structureAtomIndex=i,
+            chemicalAtomIndex=i,
+        )
+        for j, i in enumerate(indices)
+    ]
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_ionic_fragments_retain_all_deposited_atoms_and_four_cut_bonds(references, units):
+    raw = references["1brs-ionic.h5msm"]
+    report = json.loads(references["1brs-ionic.json"])
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        rows, request = _browse(raw)
+        assert [(t["kind"], t["name"]) for t in rows] == [
+            ("molecule", "BARNASE"),
+            ("molecule", "BARSTAR"),
+            ("chain", "A"),
+            ("chain", "D"),
+            ("group", "ARG A83"),
+            ("group", "ASP D39"),
+        ]
+        for index, fragment in enumerate(report["fragments"]):
+            selected = _draw(raw, request, "group", index)
+            assert selected["target"]["topologyIndices"] == fragment["output_atom_indices"]
+            doc = selected["document"]
+            assert sum(a["formalCharge"] for a in doc["atoms"]) == [1, -1][index]
+            links = doc["depiction"]["covalentContinuations"]
+            assert links["target"]["context"] == doc["context"]
+            assert [cut["sourceBondIndex"] for cut in links["cuts"]] == [[621, 633], [2947, 2963]][
+                index
+            ]
+            assert [(row["atomId"], row["sourceIndex"]) for row in links["retainedAtoms"]] == [
+                (atom["atom_name"], atom["atom_index"]) for atom in fragment["source_atoms"]
+            ]
+            assert [
+                row["topologyIndex"] for row in doc["provider"]["options"]["h5msm"]["atoms"]
+            ] == fragment["output_atom_indices"]
+        chain = _draw(raw, request, "chain", 1)["document"]
+        assert chain["atoms"] == doc["atoms"] and chain["context"] != doc["context"]
+
+
+def test_missing_or_unverified_chemistry_has_no_implicit_drawing(references, monkeypatch):
+    from devtools.rdkit_adapter import preparation
+
+    raw = references["4g0c-water-bridge.h5msm"]
+    _, request = _browse(raw)
+    assert _draw(raw, request, "group", 1)["reason"] == "incomplete-chemistry"
+    raw = references["1iep-cation-pi.h5msm"]
+    _, request = _browse(raw)
+    assert _draw(raw, request, "group", 2)["reason"] == "open-boundary"
+    assert _draw(raw, request, "chain", 0)["reason"] == "atom-limit"
+
+    def missing(_caller):
+        raise preparation.MissingEngineError()
+
+    monkeypatch.setattr(preparation, "_require_rdkit", missing)
+    response = _draw(raw, request, "molecule", 1)
+    assert response["reason"] == "missing-rdkit" and "document" not in response
+
+
+def test_selection_requires_exact_axis_and_preparation(references):
+    raw = references["1brs-ionic.h5msm"]
+    _, request = _browse(raw)
+    request["target"] = {"kind": "group", "index": 0}
+    for patch in [
+        {"targets": True},
+        {"pageOffset": 0},
+        {"resolve": False},
+        {"limit": 2},
+        {"target": {"kind": "group", "index": True}},
+        {"target": {"kind": "name", "index": 0}},
+        {"target": {"kind": "group", "index": 0, "name": "ARG A83"}},
+    ]:
+        with pytest.raises(ArgumentError):
+            inspect_h5msm(raw, request | patch)
+    with pytest.raises(ArgumentError):
+        inspect_h5msm(raw, {k: v for k, v in request.items() if k != "preparation"})
+    for patch in [
+        {"target": {"kind": "group", "index": 2}},
+        {"preparation": request["preparation"] | {"id": "chemical_states/1"}},
+        {"analysis": request["analysis"] | {"generation": "a" * 64}},
+    ]:
+        with pytest.raises(CorrespondenceError):
+            inspect_h5msm(raw, request | patch)

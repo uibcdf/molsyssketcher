@@ -207,7 +207,8 @@
       white-space: pre-wrap;
       unicode-bidi: isolate;
     }
-    #system-navigation {
+    #system-navigation,
+    #system-targets {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -215,18 +216,46 @@
       margin: 10px 0 0;
       font-size: 14px;
     }
-    #system-index {
+    #system-targets {
+      background: white;
+      padding: 10px;
+      border-left: 4px solid #12665b;
+      border-radius: 5px;
+    }
+    #system-targets label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    #system-selection {
+      width: min(40ch, 100%);
+      min-width: 0;
+    }
+    #system-target-count {
+      color: #365363;
+      overflow-wrap: anywhere;
+    }
+    #system-index,
+    #system-search {
       font: inherit;
       width: 4em;
       border: 1px solid #9dbdc0;
       border-radius: 5px;
       padding: 6px;
     }
-    #system-open {
+    #system-search {
+      width: 16ch;
+      max-width: 100%;
+    }
+    #system-open,
+    #system-draw {
       background: #0c6155;
       color: white;
     }
-    #system-navigation #system-open:hover {
+    #system-navigation #system-open:hover,
+    #system-draw:enabled:hover {
       background: #073f39;
     }
     #system-position:not(:empty) {
@@ -802,12 +831,39 @@
     <button id="system-open">Open structure</button>
     <button type="button" id="system-previous">Previous structure</button>
     <button type="button" id="system-next">Next structure</button>
+    <button
+      type="button"
+      id="system-browse"
+      aria-controls="system-targets"
+      aria-expanded="false"
+    >
+      Browse molecules
+    </button>
     <span id="system-pages" hidden>
       <button type="button" id="system-earlier">Previous observations</button>
       <button type="button" id="system-later">More observations</button>
     </span>
   </form>
   <p id="system-position"></p>
+  <form id="system-targets" hidden>
+    <label
+      >Find
+      <input
+        type="search"
+        id="system-search"
+        placeholder="STI, ASP D39…"
+        autocomplete="off"
+    /></label>
+    <label
+      >Source
+      <select
+        id="system-selection"
+        aria-describedby="system-target-count"
+      ></select
+    ></label>
+    <button id="system-draw">Open in Molecular View</button>
+    <span id="system-target-count"></span>
+  </form>
 
   <div id="system-progress">
     <p id="system-status" role="status"></p>

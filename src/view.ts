@@ -13,6 +13,7 @@ import {
   prepareSuppliedMolecule,
   receiveMolecularPreparation,
   sameMolecularContext,
+  systemAtom,
 } from "./documents.js";
 import {
   buildMolecularScene,
@@ -446,7 +447,17 @@ export class MolecularSvgView {
     if (info.stereoGroup)
       label += `, ${describeEnhancedStereo(info.stereoGroup)}`;
     if (atom.hydrogenCount !== null)
-      label += `, ${atom.hydrogenCount} attached hydrogens`;
+      label += `, ${atom.hydrogenCount} attached hydrogen${atom.hydrogenCount === 1 ? "" : "s"}`;
+    const document = this.#accepted!.document;
+    const mapped = systemAtom(document, atom.id);
+    if (mapped) {
+      label += `, topology atom ${mapped.topologyIndex}, analysis atom ${mapped.analysisIndex}, source atom ${mapped.sourceIndex}`;
+      const retained =
+        document.depiction.covalentContinuations?.retainedAtoms.find(
+          (row) => row.atomId === atom.id,
+        );
+      if (retained) label += `, deposited atom ${retained.sourceIndex}`;
+    }
     if (info.measurement) {
       const { label: quantity, row, unit } = info.measurement;
       label +=

@@ -68,7 +68,12 @@ def _read_site(root):
         if sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError("Workspace asset digest mismatch.")
         mime = ENTRY_MIME_TYPES.get(name)
-        if name in (DRAFT_EDITOR, SYSTEM_CATALOGUE, "workspace-provider.mjs"):
+        if name in (
+            DRAFT_EDITOR,
+            SYSTEM_CATALOGUE,
+            "system-molecules.mjs",
+            "workspace-provider.mjs",
+        ):
             mime = b"application/javascript"
         if name.startswith(DIST) and name.endswith(".js"):
             mime = b"application/javascript"
@@ -82,4 +87,6 @@ def _read_site(root):
         raise ValueError("The workspace provider bridge is missing.")
     if (b'name="system-inventory"' in site["index.html"][1]) != (SYSTEM_CATALOGUE in site):
         raise ValueError("The workspace catalogue configuration is incomplete.")
+    if (SYSTEM_CATALOGUE in site) != ("system-molecules.mjs" in site):
+        raise ValueError("The workspace molecular selector is incomplete.")
     return site

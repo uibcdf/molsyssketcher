@@ -20,6 +20,11 @@ With [`--systems`](devguide/SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace),
 choose **Open H5MSM**, select an analysis and use **Open structure** in
 the browser or the local Qt app. Browse verified observations by structure
 in the Interaction View while keeping your molecule and draft open.
+To draw a specific source, choose **Browse molecules**, search for a
+name such as `STI` or `ASP D39`, and choose **Open in Molecular View**.
+The [selection guide](devguide/SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue)
+explains how to distinguish repeated names, check atom indices and
+recognize a fragment with open covalent bonds.
 The [navigation guide](devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
 explains source indices, chemical states, empty results and file limits.
 

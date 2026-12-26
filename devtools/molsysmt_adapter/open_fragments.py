@@ -8,6 +8,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
+from ._private.smonitor import CorrespondenceError
 from .projection import project_pair_diagram
 
 ARCHIVE_SHA = "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7"
@@ -64,9 +65,12 @@ def _layout_open_graph(graph, atoms, cuts, label_atom, Chem, rdDepictor, np):
     displayed = []
     for i, atom in enumerate(atoms):
         native = layout.GetAtomWithIdx(i)
-        assert native.GetNumRadicalElectrons() == 0
-        assert native.GetTotalNumHs() == atom["hydrogenCount"]
-        assert native.GetFormalCharge() == atom["formalCharge"]
+        if (
+            native.GetNumRadicalElectrons() != 0
+            or native.GetTotalNumHs() != atom["hydrogenCount"]
+            or native.GetFormalCharge() != atom["formalCharge"]
+        ):
+            raise CorrespondenceError()
         displayed.append(
             {
                 "id": f"drawing:{atom['id']}",

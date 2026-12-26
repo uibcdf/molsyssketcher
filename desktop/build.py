@@ -42,12 +42,29 @@ def build_inventory_worker(destination, *, verify=False):
                     else (
                         "_private/system_attachment.py",
                         "_private/system_diagram.py",
+                        "_private/system_molecules.py",
+                        "ionic_fragments.py",
+                        "open_fragments.py",
                         "system_inventory.py",
                     )
                 ),
             )
         ),
     ]
+    if not verify:
+        paths.extend(
+            "devtools/rdkit_adapter/" + name
+            for name in (
+                "__init__.py",
+                "preparation.py",
+                "_argdigest.py",
+                "_depdigest.py",
+                "_smonitor.py",
+                "_private/arguments.py",
+                "_private/smonitor/__init__.py",
+                "_private/smonitor/catalog.py",
+            )
+        )
     with ZipFile(destination, "x") as archive:
         entry = (
             b"from devtools.molsysmt_adapter.verify_page import main\nraise SystemExit(main())\n"
@@ -56,6 +73,8 @@ def build_inventory_worker(destination, *, verify=False):
         )
         archive.writestr(ZipInfo("__main__.py"), entry)
         archive.writestr(ZipInfo(adapter + "_private/__init__.py"), b"")
+        if not verify:
+            archive.writestr(ZipInfo("devtools/rdkit_adapter/_private/__init__.py"), b"")
         for path in paths:
             archive.writestr(ZipInfo(path), (ROOT / path).read_bytes())
 

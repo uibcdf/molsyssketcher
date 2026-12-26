@@ -16,11 +16,14 @@ Python. [S04–S05](evidence/workspace_start_20261212.json) protect modified
 drafts on normal exit and enable independent JSON views from an empty start.
 [S06](evidence/system_attachment_20261214.json) resolves the prepared
 axes and chemical states in Python and keeps unlinked analyses inspectable.
+[S07](evidence/system_molecular_selection_20261226.json) opens molecular
+drawings from exact topology rows, preserves the two open ends of each
+1BRS residue and keeps the deposited atom map separate.
 [S08](evidence/system_catalogue_20261214.json) opens the catalogue in
 Chromium and standalone Qt. [S09](evidence/system_structure_navigation_20261226.json)
 opens a verified structure with indexed summaries, supports paging and
-preserves the accepted view on refusal or cancellation. Selecting a
-molecule or residue and binding its chemical drawing remain open in S07 and S10.
+preserves the accepted view on refusal or cancellation. S10 covers
+binding the independent molecular drawing to roles across structures.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

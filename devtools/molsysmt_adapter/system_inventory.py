@@ -110,6 +110,12 @@ def _window(msm, path, entries, request, sizes):
         window["attachment"] = resolve_attachment(msm, path, sizes, native, window, request)
     if "pageOffset" in request and window["attachment"]["status"] == "attached":
         window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
+    if ("targets" in request or "target" in request) and window["attachment"][
+        "status"
+    ] == "attached":
+        from ._private.system_molecules import inspect_targets
+
+        inspect_targets(msm, path, window, request.get("target"))
     return window
 
 
@@ -131,6 +137,8 @@ def inspect_h5msm(payload, request):
     Set resolve=True to request a prepared-system attachment. An optional
     preparation reference must match every requested frame.
     A pageOffset asks for a bounded, verified diagram of one resolved structure.
+    Set targets=True to list topology members for one resolved structure.
+    Pass target={kind, index} with its exact preparation to request a drawing.
     """
     generation = sha256(payload).hexdigest()
     if request and (

@@ -7,13 +7,15 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
 - The analysis, prepared topology and deposited source can each use
   different indices. [S06](evidence/system_attachment_20261214.json)
   checks equal-sized unlinked axes, changed maps and incompatible states.
-  S07 must still establish the identity of each requested drawing and
-  any correspondence to a deposited source.
+  [S07](evidence/system_molecular_selection_20261226.json) retains each
+  drawing's selected row and verifies the specific 1BRS deposited map.
+  S10 needs a fresh correspondence check before rebinding a selection
+  in another structure, even if the names and indices are unchanged.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
-  worker and tests cleanup. Check the same limits again when S09 reads
-  a full named analysis and verifies its physical records. Both routes
-  require trusted files.
+  worker and tests cleanup. S07 and S09 share the same worker limits
+  when reading the prepared layers or checking a full analysis. S12
+  must measure the larger interface. All routes require trusted files.
 - Two observations can represent one presence. S03 checks the owner's
   reduction. S11 must expose the denominator and keep original observations
   available when the evaluated subset changes.

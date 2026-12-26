@@ -96,7 +96,10 @@ function explainRefusal(error) {
   return "Check the selected file and the availability of its preparation or verification service.";
 }
 const catalogue = document.querySelector('meta[name="system-inventory"]')
-  ? (await import("./system-catalogue.mjs")).mountCatalogue(openStructure)
+  ? (await import("./system-catalogue.mjs")).mountCatalogue(
+      openStructure,
+      openSystemMolecule,
+    )
   : null;
 const provider = document.querySelector('meta[name="molecular-draft-provider"]')
   ? await import("./draft-editor.mjs")
@@ -267,6 +270,10 @@ function mountSourceLabels(
   participants,
 ) {
   const moleculeTitle = document.createElement("h2");
+  const source = document.createElement("p");
+  source.className = "workspace-source";
+  source.dataset.systemSource = "";
+  source.hidden = true;
   const diagramTitle = document.createElement("h2");
   const relationship = document.createElement("p");
   const analysis = document.createElement("p");
@@ -283,7 +290,7 @@ function mountSourceLabels(
   );
   relationship.className = analysis.className = "workspace-source";
   analysis.dataset.workspaceAnalysis = "";
-  molecularPanel.prepend(moleculeTitle, relationship, reference);
+  molecularPanel.prepend(moleculeTitle, source, relationship, reference);
   interactionPanel.prepend(diagramTitle, analysis, participants);
   interactionPanel.append(key);
 
@@ -311,6 +318,13 @@ function mountSourceLabels(
     moleculeTitle.textContent = molecule
       ? `Molecular View · ${molecule.context.molecule.id}`
       : "Molecular View";
+    const system = molecule?.provider.options.h5msm;
+    source.hidden = !system;
+    const cuts = molecule?.depiction.covalentContinuations?.cuts.length;
+    source.textContent = system
+      ? `${system.analysis.id} · Structure ${system.frame.analysisIndex} · Chemical state ${system.frame.chemicalStateIndex}` +
+        (cuts ? ` · ${cuts} covalent continuations` : "")
+      : "";
     const page = diagram?.page;
     key.hidden = !page;
     if (page) {
@@ -985,7 +999,24 @@ function mountViews(restoredDraft) {
   controls.push(session);
 }
 
-// Catalogue browsing only replaces the interaction drawing. Always verify
+// Receive the same validated single-view snapshot as Open, including its draft guard.
+async function openSystemMolecule(document) {
+  if (guard.open || switchingMolecule || !element("cancel").disabled) {
+    element("system-status").textContent =
+      "Another view is opening. Try again when it finishes.";
+    return;
+  }
+  return open(() => ({
+    schemaVersion: 1,
+    kind: "molecular-view-snapshot",
+    coordinateSystem: "nonphysical-drawing-units",
+    document,
+    atomLayer: null,
+    annotations: null,
+  }));
+}
+
+// Structure navigation only replaces the interaction drawing. Always verify
 // this exact candidate, even when ordinary JSON imports use schema checks.
 async function openStructure(diagram, signal) {
   if (guard.open || switchingMolecule || !element("cancel").disabled)

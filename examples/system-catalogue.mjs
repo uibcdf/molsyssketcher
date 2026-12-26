@@ -1,4 +1,5 @@
 import { requestQt } from "./workspace-provider.mjs";
+import { mountSystemMolecules } from "./system-molecules.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
@@ -119,8 +120,8 @@ export function checkCatalogue(result, digest) {
 
 // Bind the reply to the exact client file and prepared frame. The interaction
 // view then checks the complete native page and its quantity records.
-export function checkStructure(result, entry, request) {
-  const { analysis, offset, pageOffset } = request;
+function checkFrame(result, entry, request) {
+  const { analysis, offset } = request;
   checkCatalogue(result, entry.analysis.generation);
   const matches = (ref) =>
     ref?.owner === analysis.owner &&
@@ -137,15 +138,12 @@ export function checkStructure(result, entry, request) {
     window.structures?.length !== 1 ||
     row?.index !== offset ||
     !count(offset) ||
-    offset >= entry.nStructures ||
-    !count(pageOffset)
+    offset >= entry.nStructures
   )
     throw Error("invalid-structure");
-  const { attachment, diagram } = window;
+  const { attachment } = window;
   if (attachment?.status === "unattached") throw Error("unattached");
   const frame = attachment?.frames?.[0];
-  const page = diagram?.page;
-  const raw = page?.native?.page;
   const matchesPreparation = (ref) =>
     ref?.owner === "MolSysMT" &&
     ref.generation === analysis.generation &&
@@ -158,7 +156,21 @@ export function checkStructure(result, entry, request) {
     !count(frame.chemicalStateIndex) ||
     frame.sourceIndex !== row.sourceIndex ||
     !count(row.sourceIndex) ||
-    !matchesPreparation(frame.preparation) ||
+    !matchesPreparation(frame.preparation)
+  )
+    throw Error("invalid-structure");
+  return { window, frame, row, attachment, matches, matchesPreparation };
+}
+
+export function checkStructure(result, entry, request) {
+  const { window, frame, row, attachment, matches, matchesPreparation } =
+    checkFrame(result, entry, request);
+  const { offset, pageOffset } = request;
+  const diagram = window.diagram;
+  const page = diagram?.page;
+  const raw = page?.native?.page;
+  if (
+    !count(pageOffset) ||
     !matches(page?.analysis) ||
     page.structureIndex !== offset ||
     page.query !== undefined ||
@@ -223,7 +235,7 @@ export function checkStructure(result, entry, request) {
   return { diagram, row, frame };
 }
 
-export function mountCatalogue(publish) {
+export function mountCatalogue(publish, openMolecule) {
   const field = (name) => document.getElementById("system-" + name);
   const input = field("file");
   const stop = field("cancel");
@@ -234,15 +246,80 @@ export function mountCatalogue(publish) {
   let accepted;
   let source;
   let readingPage = false;
+  let readingMolecule = false;
   let current;
   const index = field("index");
   const position = field("position");
   const selected = () => accepted?.analyses[select.selectedIndex];
   field("hint").textContent =
-    "Choose a trusted file up to 8 MiB. Open structure updates the Interaction View and keeps your molecule and draft.";
+    "Choose a trusted file up to 8 MiB. Browse molecules to choose a drawing, or open a structure to see its interactions.";
   field("controls").hidden = false;
 
+  const molecules = mountSystemMolecules(field, readMolecule, () => {
+    if (readingMolecule) cancel("");
+    else if (!active) status.textContent = "";
+  });
+  async function readMolecule(choice) {
+    if (readingPage) cancel("");
+    const entry = selected();
+    const offset = index.valueAsNumber;
+    if (
+      !entry ||
+      !index.reportValidity() ||
+      !count(offset) ||
+      offset >= entry.nStructures
+    )
+      return;
+    cancel("");
+    const request = {
+      analysis: entry.analysis,
+      offset,
+      ...(choice
+        ? {
+            target: { kind: choice.target.kind, index: choice.target.index },
+            preparation: choice.frame.preparation,
+          }
+        : { targets: true }),
+    };
+    const job = new AbortController();
+    active = job;
+    readingMolecule = true;
+    stop.disabled = false;
+    status.textContent = choice
+      ? "Preparing molecular drawing…"
+      : "Reading molecules, chains and residues…";
+    const timer = setTimeout(() => {
+      if (active === job) cancel(failures.get("provider-timeout"));
+    }, 15000);
+    let documentToOpen;
+    try {
+      const response = await readCatalogue(source, job.signal, request);
+      if (active !== job) return;
+      const { window: result, frame } = checkFrame(response, entry, request);
+      if (choice) documentToOpen = molecules.receive(result, choice);
+      else {
+        molecules.show(result.targets, frame, result.attachment.atoms);
+        document.getElementById("systems").open = false;
+      }
+      status.textContent = "";
+    } catch (error) {
+      if (active === job)
+        status.textContent =
+          (failures.get(error.message) ?? molecules.reason(error.message)) +
+          " The current views are unchanged.";
+    } finally {
+      clearTimeout(timer);
+      if (active === job) {
+        active = null;
+        readingMolecule = false;
+        stop.disabled = true;
+      }
+    }
+    if (documentToOpen) await openMolecule(documentToOpen);
+  }
+
   function showCounts() {
+    molecules.clear();
     const row = selected();
     current = undefined;
     position.textContent = "";
@@ -265,6 +342,7 @@ export function mountCatalogue(publish) {
   }
   function updateButtons() {
     const i = index.valueAsNumber;
+    molecules.updateFrame(i);
     field("previous").disabled = !index.validity.valid || i <= 0;
     field("next").disabled = !index.validity.valid || i >= Number(index.max);
     field("pages").hidden =
@@ -277,6 +355,7 @@ export function mountCatalogue(publish) {
     updateButtons();
   }
   index.oninput = () => {
+    if (readingMolecule) cancel("");
     if (readingPage) {
       const typed = index.value;
       cancel("Structure request canceled.");
@@ -368,6 +447,7 @@ export function mountCatalogue(publish) {
     active = null;
     if (readingPage) resetIndex();
     readingPage = false;
+    readingMolecule = false;
     previous.abort();
     stop.disabled = true;
     status.textContent = message;
@@ -375,6 +455,7 @@ export function mountCatalogue(publish) {
   stop.onclick = () => cancel();
   field("close").onclick = () => {
     cancel();
+    molecules.clear();
     panel.hidden = true;
     accepted = null;
     source = null;
@@ -453,7 +534,7 @@ export function mountCatalogue(publish) {
   return {
     cancel,
     cancelStructure() {
-      if (readingPage) cancel("Structure request canceled.");
+      if (readingPage || readingMolecule) cancel("Structure request canceled.");
     },
     resetPosition() {
       current = undefined;
