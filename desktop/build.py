@@ -39,7 +39,11 @@ def build_inventory_worker(destination, *, verify=False):
                 *(
                     ("verify_page.py",)
                     if verify
-                    else ("_private/system_attachment.py", "system_inventory.py")
+                    else (
+                        "_private/system_attachment.py",
+                        "_private/system_diagram.py",
+                        "system_inventory.py",
+                    )
                 ),
             )
         ),
@@ -102,7 +106,7 @@ def stage_project(stage, *, editor=False, systems=False, verify=False):
     )
     if systems:
         build_inventory_worker(package / "system-inventory.pyz")
-    if verify:
+    if verify or systems:
         build_inventory_worker(package / "verify-page.pyz", verify=True)
     if editor:
         subprocess.run(

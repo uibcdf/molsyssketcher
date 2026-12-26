@@ -99,16 +99,21 @@ not transfer verification to another session.
 Add `--systems` to the `python desktop/build.py` command above. This
 option works independently of `--editor`. The launcher's Python environment
 needs MolSysMT with the public H5MSM axis reader, ArgDigest, DepDigest,
-SMonitor and PyUnitWizard. The wheel includes a small inventory worker.
+SMonitor and PyUnitWizard. The build includes inventory and verification workers.
 The host supplies the scientific libraries.
 
 Expand **Open H5MSM**, choose a local file of at most 8 MiB, then use
-**Analysis** to inspect its atom and structure counts. **Cancel reading**
-keeps the previous catalogue. **Close catalogue** leaves the drawings,
-their selections and any pending draft in place. The saved JSON contains
-only the existing view or workspace data. See the
-[catalogue profile](../devguide/SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace)
-for file identity, limits and host behavior.
+**Analysis** to inspect its atom and structure counts. Choose a zero-based
+structure number and press **Open structure**. The app checks the original
+page and measurements before showing indexed source summaries in the
+Interaction View. Use **Previous structure** and **Next structure** to
+browse the same analysis. A failed read keeps the current diagram.
+
+**Close catalogue** releases the file and keeps both views and any draft.
+Saved JSON contains the current views. Open the H5MSM file again to
+continue navigation. Add `--verify-quantities` to check JSON imports too.
+See the [navigation guide](../devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
+for coverage, source indices and limits.
 
 ### Enable molecular draft editing
 

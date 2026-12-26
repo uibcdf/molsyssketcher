@@ -84,7 +84,8 @@ if (
 if (
   (manifest.kind === "interaction-investigation-example" ||
     (workspace &&
-      files.get("index.html").includes('name="verify-quantities"'))) &&
+      (inventory ||
+        files.get("index.html").includes('name="verify-quantities"')))) &&
   files.has("provider-route.mjs")
 ) {
   const { createQuantityVerificationEndpoint } = await import(
@@ -118,9 +119,9 @@ const server = createServer((request, response) => {
     return reject(403);
   if (!target.pathname.startsWith(prefix)) return reject(404);
   const path = target.pathname.slice(prefix.length) || "index.html";
-  if (path === "system-inventory" && inventory)
+  if ((path === "system-inventory" || path === "system-structure") && inventory)
     return request.method === "POST"
-      ? void inventory.handle(request, response)
+      ? void inventory.handle(request, response, path === "system-structure")
       : reject(405);
   if (path === "prepare" && preparation)
     return request.method === "POST"

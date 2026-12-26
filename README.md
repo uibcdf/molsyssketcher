@@ -17,8 +17,11 @@ structures with no observations from structures outside the evaluation.
 Use [`--resolve`](devguide/SYSTEMS_PROFILE.md#resolve-a-prepared-system) to
 check atom maps, structure indices and chemical states for a named analysis.
 With [`--systems`](devguide/SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace),
-the browser and local Qt app can list analyses in a trusted H5MSM file.
-The catalogue stays separate from both drawings.
+choose **Open H5MSM**, select an analysis and use **Open structure** in
+the browser or the local Qt app. Browse verified observations by structure
+in the Interaction View while keeping your molecule and draft open.
+The [navigation guide](devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
+explains source indices, chemical states, empty results and file limits.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical

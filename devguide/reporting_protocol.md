@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03 or S06.
+skip and provide no owner-file evidence for S01, S03, S06 or S09.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -109,6 +109,31 @@ the UI controls. Separate supervisor tests kill deliberately stalled
 workers, check their temporary files disappear and exercise cancellation,
 timeouts and shutdown. Record any skipped Qt test. The extra draft check
 runs only with the editor enabled. [S08 receipt](evidence/system_catalogue_20261214.json)
+
+For S09, use the same environment, generated inputs and built module.
+These commands use staged source and the editor, so the receiver can
+check the user's draft and both selections during navigation. Run each
+host separately in a bounded workload. The browser site here is a copy
+of the staged site.
+
+```bash
+python desktop/build.py "$work/current" --stage-only --systems --editor
+cp -R "$work/current/molsyssketcher_desktop/site" "$work/structure-site"
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/browser-frames" "$work/inputs" structures
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-frames" \
+  "$SABUESO" structures "$work/inputs" --staged
+python -m devtools.check_system_structures "$work/inputs" \
+  "$work/browser-frames" "$work/qt-frames"
+```
+
+The receivers check both directions, a direct jump, late delivery,
+cancellation, a stale pick, an altered record and a missing attachment.
+The separate nine-observation control uses synthetic data and two states.
+Compare native pages with the original files and verify the saved JSON
+and SVG records under Pint in nm/ps and pm/fs. The synthetic pagination
+test leaves the larger interface controls in S12 open.
+[S09 receipt](evidence/system_structure_navigation_20261226.json)
 
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:

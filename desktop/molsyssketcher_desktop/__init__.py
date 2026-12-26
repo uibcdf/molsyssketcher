@@ -26,7 +26,7 @@ def main(argv=None):
         site = read_workspace_site()
         worker = DRAFT_WORKER if DRAFT_EDITOR in site else None
         inventory = SYSTEM_WORKER if SYSTEM_CATALOGUE in site else None
-        verifier = VERIFY_WORKER if VERIFY_META in site["index.html"][1] else None
+        verifier = VERIFY_WORKER if inventory or VERIFY_META in site["index.html"][1] else None
         if any(path is not None and not path.is_file() for path in (worker, inventory, verifier)):
             raise WorkspaceInstallationError()
         return open_window(site, draft_worker=worker, inventory_worker=inventory, verifier=verifier)

@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import molsysmt as msm
+import numpy as np
 import pytest
 import pyunitwizard as puw
 from molsysmt.native import MolSys
@@ -22,6 +23,7 @@ from devtools.molsysmt_adapter._private.smonitor import (
     MissingProviderError,
     ProviderError,
 )
+from devtools.molsysmt_adapter.projection import _json
 from devtools.molsysmt_adapter.system_inventory import inspect_h5msm
 from devtools.molsysmt_adapter.verify_page import verify_request
 
@@ -246,6 +248,59 @@ def test_prepared_attachment_keeps_original_and_stored_axes_distinct(
         asp = report["fragments"][1]
         od1 = asp["source_atoms"][asp["output_atom_indices"].index(17)]
         assert (od1["atom_name"], od1["atom_index"]) == ("OD1", 2896)
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+@pytest.mark.parametrize(
+    "case", ["temporal-presence", "1iep-cation-pi", "1brs-ionic", "4g0c-water-bridge"]
+)
+def test_structure_navigation_preserves_the_complete_owner_page(references, tmp_path, case, units):
+    path = tmp_path / (case + ".h5msm")
+    raw = references[path.name]
+    path.write_bytes(raw)
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    ref = entry["analysis"]
+    request = {"analysis": ref, "limit": 1, "resolve": True, "pageOffset": 0}
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        owner = msm.h5msm.read_layers(path, layers="interactions")["interactions"][ref["id"]]
+        for index in [0, 1, 2, 0] if case == "temporal-presence" else [0]:
+            window = inspect_h5msm(raw, request | {"offset": index})["window"]
+            (frame,) = window["attachment"]["frames"]
+            diagram = window["diagram"]
+            page = diagram["page"]
+            native = page["native"]
+            expected = owner.query(structure_indices=[index]).to_page(
+                offset=0, limit=8, max_participant_atoms=2048
+            )
+            assert native["page"] == _json(expected, np)
+            verify_request({key: native[key] for key in ("page", "quantityRecordsText")})
+            assert page["analysis"] == ref and page["structureIndex"] == index
+            assert frame["sourceIndex"] == int(owner.structure_source_indices[index])
+            for parent, context in zip(
+                diagram["parents"], page["document"]["parents"], strict=True
+            ):
+                assert parent["summary"]["provenance"]["frame"] == frame
+                assert context["preparation"] == frame["preparation"]
+                assert context["chemicalState"] == frame["preparation"]["id"]
+            for atom in page["correspondence"]["atoms"]:
+                assert atom["sourceIndex"] == int(owner.atom_source_indices[atom["index"]])
+
+
+def test_structure_pages_require_one_resolved_frame_and_a_valid_page(references):
+    raw = references["temporal-presence.h5msm"]
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    request = {
+        "analysis": entry["analysis"],
+        "offset": 0,
+        "limit": 1,
+        "resolve": True,
+        "pageOffset": 0,
+    }
+    for patch in ({"resolve": False}, {"limit": 2}, {"pageOffset": True}, {"pageOffset": -1}):
+        with pytest.raises(ArgumentError):
+            inspect_h5msm(raw, request | patch)
+    with pytest.raises(CorrespondenceError):
+        inspect_h5msm(raw, request | {"pageOffset": 2})
 
 
 def test_cli_resolves_only_an_explicit_generation_and_window(references, tmp_path):

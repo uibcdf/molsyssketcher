@@ -16,6 +16,8 @@ const errors = new Map([
   ["MSS-RDKIT-MISSING", 503],
   ["MSS-RDKIT-EXECUTION", 500],
   ["MSS-MSM-ARGUMENT", 400],
+  ["MSS-MSM-CORRESPONDENCE", 422],
+  ["MSS-MSM-QUANTITY", 422],
   ["MSS-MSM-UNSUPPORTED", 422],
   ["MSS-MSM-EXECUTION", 422],
   ["MSS-MSM-MISSING", 503],
@@ -118,7 +120,7 @@ function createEndpoint(module, resultKind, { binary = false } = {}) {
   let occupied = false;
   let child = null;
   return {
-    async handle(request, response) {
+    async handle(request, response, structure = false) {
       if (
         request.headers["content-type"]?.split(";")[0]?.trim() !==
         (binary ? "application/octet-stream" : "application/json")
@@ -134,7 +136,7 @@ function createEndpoint(module, resultKind, { binary = false } = {}) {
       try {
         const body = await readInput(
           request,
-          binary ? 8 * 1024 ** 2 : INPUT_BYTES,
+          binary ? 8 * 1024 ** 2 + (structure ? 4096 : 0) : INPUT_BYTES,
         );
         if (body === null || (binary && !body.length)) {
           response.setHeader("Connection", "close");
@@ -149,7 +151,7 @@ function createEndpoint(module, resultKind, { binary = false } = {}) {
           (active) => {
             child = active;
           },
-          module,
+          binary && structure ? [...module, "--structure"] : module,
           resultKind,
           scratch,
         );

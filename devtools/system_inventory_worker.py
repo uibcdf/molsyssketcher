@@ -17,6 +17,17 @@ def _refuse(code):
     return 2
 
 
+def _structure_request(stream):
+    # The request is separate from the unmodified H5MSM bytes and their digest.
+    header = stream.readline(4096)
+    if not header.endswith(b"\n"):
+        raise ValueError("Missing bounded structure request")
+    request = json.loads(header.decode("utf-8"))
+    if type(request) is not dict or set(request) != {"analysis", "offset", "pageOffset"}:
+        raise ValueError("Invalid structure request")
+    return request | {"limit": 1, "resolve": True}
+
+
 def main():
     # Limit native allocations as well as the encoded input. Never raise a host limit.
     _bound(resource.RLIMIT_AS, 1536 * 1024**2)
@@ -36,8 +47,12 @@ def main():
     except ImportError:
         return _refuse("MSS-MSM-MISSING")
     try:
+        request = _structure_request(sys.stdin.buffer) if sys.argv[1:] == ["--structure"] else {}
+    except (ValueError, RecursionError):
+        return _refuse("MSS-MSM-ARGUMENT")
+    try:
         payload = sys.stdin.buffer.read(H5MSM_FILE_LIMIT + 1)
-        catalogue = inspect_h5msm(payload, {})
+        catalogue = inspect_h5msm(payload, request)
     except AdapterError as error:
         return _refuse(error.code)
     except ImportError:

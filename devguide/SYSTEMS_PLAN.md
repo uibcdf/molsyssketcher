@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 7 done, 0 partial, 0 active, 0 blocked and 9 todo**.
+**16 steps: 8 done, 0 partial, 0 active, 0 blocked and 8 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -29,7 +29,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S06 | done | S02 | Resolve explicit layer associations, atom maps, structural frames and chemical states with MolSysMT. Refuse incompatible equal-sized axes, stale preparation and incomplete maps. Keep an unattached analysis inspectable with its own identity. [Profile](SYSTEMS_PROFILE.md#resolve-a-prepared-system) · [Receipt](evidence/system_attachment_20261214.json) |
 | S07 | todo | S06 | Select a molecule, chain or residue by its exact source identity. Prepare available drawings through the existing provider routes. Check STI, ARG A83 and ASP D39, including repeated names and unavailable chemistry. Preserve the four 1BRS continuations. |
 | S08 | done | S02, S05 | Open a trusted H5MSM through the browser client or local Qt picker. Use a bounded Python job, show the analysis catalogue, and preserve the accepted session on unreadable input, cancellation, timeout or a late result. Check cleanup and absence of a host. [Profile](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace) · [Receipt](evidence/system_catalogue_20261214.json) |
-| S09 | todo | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. |
+| S09 | done | S06, S08 | Navigate by structure, showing local and source indices, coverage, observations and the active chemical state. Test 0 → 1 → 2 → 0, an out-of-order response and a stale pick. Verify the original native page and units before swapping views. [Profile](SYSTEMS_PROFILE.md#navigate-a-structure) · [Receipt](evidence/system_structure_navigation_20261226.json) |
 | S10 | todo | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. |
 | S11 | todo | S03, S09 | Request the owner aggregate in the workspace. Expose the evaluated denominator, weights, excluded frames and source pages. Switch between the summary and its individual structures. Check zero denominator and different sampling orders. |
 | S12 | todo | S10 | Exercise all four sources through the UI. Preserve the 1IEP charge model, 1BRS map and 4G0C isotope identities. Page through a larger interface, check first and last occurrence and recover from a failed page request. Record time and memory. |
@@ -43,12 +43,12 @@ its dependencies and controls pass. Keep this ledger and the
 The [2026-12-26 controls](evidence/workspace_integrity_20261226.json)
 strengthen S03, S05 and S08. The page validator now checks native scope
 and known source indices before display, including in the strict Qt
-profile. S09 still needs navigation from a selected H5MSM analysis to
-the requested verified page. S11 still needs a live aggregate request.
+profile. [S09](evidence/system_structure_navigation_20261226.json) opens
+verified pages using the selected file and indexed source summaries.
 
-S09 can now connect the catalogue to structure navigation. Retain the
-exact file generation through the native page and quantity checks.
-S07 can proceed independently with the verified prepared axes from S06.
+Continue with S07 using the prepared axes from S06. Keep deposited,
+prepared and analysis indices distinct when selecting a residue. S11 can
+proceed independently with live aggregate queries and the S09 controls.
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 

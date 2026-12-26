@@ -26,6 +26,7 @@ from ._private.smonitor import (
     UnsupportedProfileError,
 )
 from ._private.system_attachment import resolve_attachment
+from ._private.system_diagram import project_structure
 from .projection import _json
 
 
@@ -107,6 +108,8 @@ def _window(msm, path, entries, request, sizes):
     }
     if request.get("resolve"):
         window["attachment"] = resolve_attachment(msm, path, sizes, native, window, request)
+    if "pageOffset" in request and window["attachment"]["status"] == "attached":
+        window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
     return window
 
 
@@ -127,6 +130,7 @@ def inspect_h5msm(payload, request):
     indices do not imply a map to another layer, chemical state or 3D model.
     Set resolve=True to request a prepared-system attachment. An optional
     preparation reference must match every requested frame.
+    A pageOffset asks for a bounded, verified diagram of one resolved structure.
     """
     generation = sha256(payload).hexdigest()
     if request and (

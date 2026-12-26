@@ -115,6 +115,7 @@ export class InteractionSvgView {
   readonly #container: HTMLElement;
   readonly #options: InteractionSvgViewOptions;
   readonly #verifyPage: InteractionPageVerifier | undefined;
+  #requestedVerifier: InteractionPageVerifier | undefined;
   readonly #measurer: BrowserTextMeasurer;
   readonly #controller: DocumentController<InteractionDiagram>;
   readonly #routes = createDiagramRouteCache();
@@ -123,6 +124,7 @@ export class InteractionSvgView {
   >();
   #candidate: {
     requestId: number;
+    verified: boolean;
     scene: InteractionDiagramScene;
     svg: SVGSVGElement;
     atomLayers: InteractionAtomLayers | null;
@@ -179,6 +181,9 @@ export class InteractionSvgView {
         preparationDeadlineMs: this.#options.preparationDeadlineMs,
       }),
       prepare: async (input, context) => {
+        // The controller runs one candidate and queues only the latest request.
+        // Capture its policy before yielding to a superseding replacement.
+        const verifier = this.#verifyPage ?? this.#requestedVerifier;
         await this.ready;
         if (this.#disposed || context.signal.aborted)
           throw new SketcherError(
@@ -194,8 +199,8 @@ export class InteractionSvgView {
             ? prepareInteractionDiagramSnapshot(input)
             : null;
         const document = saved?.document ?? prepareInteractionDiagram(input);
-        if (verifyPage) {
-          const verified = await verifyPage(document.page, context);
+        if (verifier) {
+          const verified = await verifier(document.page, context);
           context.signal.throwIfAborted();
           if (verified !== true)
             throw new SketcherError(
@@ -240,6 +245,7 @@ export class InteractionSvgView {
         }
         this.#candidate = {
           requestId: context.requestId,
+          verified: !!verifier,
           scene,
           svg,
           atomLayers: saved && "atomLayers" in saved ? saved.atomLayers : null,
@@ -261,11 +267,24 @@ export class InteractionSvgView {
       viewport: this.#navigation?.state ?? null,
     });
   }
-  async replace(input: unknown): Promise<InteractionViewReplacementResult> {
+  /** A host may require verification for just this input. A verifier installed
+   * at construction always takes precedence. Neither policy travels in JSON. */
+  async replace(
+    input: unknown,
+    options?: { verifyPage: InteractionPageVerifier },
+  ): Promise<InteractionViewReplacementResult> {
+    const requested = options?.verifyPage;
+    if (options !== undefined && typeof requested !== "function")
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a callable interaction page verifier.",
+      );
     const intent = ++this.#intent;
+    this.#requestedVerifier = requested;
     if (!this.#disposed)
       this.#operation = Object.freeze({ status: "pending", error: null });
     const result = await this.#controller.replace(input);
+    if (intent === this.#intent) this.#requestedVerifier = undefined;
     if (this.#disposed)
       return Object.freeze({ status: "disposed", requestId: result.requestId });
     if (intent !== this.#intent)
@@ -286,6 +305,7 @@ export class InteractionSvgView {
         candidate.svg,
         result.snapshot.document,
         result.snapshot.generation,
+        candidate.verified,
         candidate.atomLayers,
         candidate.pharmacophore,
       );
@@ -313,6 +333,7 @@ export class InteractionSvgView {
   cancelPending(): boolean {
     if (this.#controller.state.operation.status !== "pending") return false;
     ++this.#intent;
+    this.#requestedVerifier = undefined;
     this.#candidate = null;
     this.#operation = Object.freeze({
       status: this.#accepted ? "accepted" : "idle",
@@ -645,6 +666,7 @@ export class InteractionSvgView {
       svg,
       current.document,
       current.documentGeneration,
+      current.pageVerifiedByHost === true,
       this.#atomLayers,
       this.#pharmacophore,
     );
@@ -792,6 +814,7 @@ export class InteractionSvgView {
     });
   }
   #releaseDrawing(): void {
+    this.#requestedVerifier = undefined;
     this.#routes.clear();
     const svg = this.#svg;
     this.#navigation?.dispose();
@@ -813,6 +836,7 @@ export class InteractionSvgView {
     svg: SVGSVGElement,
     document: InteractionDiagram,
     documentGeneration: number,
+    verified: boolean,
     atomLayers: InteractionAtomLayers | null = null,
     pharmacophore: InteractionPharmacophore | null = null,
   ): AcceptedInteractionView {
@@ -842,7 +866,7 @@ export class InteractionSvgView {
       document,
       documentGeneration,
       scene,
-      ...(this.#verifyPage && { pageVerifiedByHost: true as const }),
+      ...(verified && { pageVerifiedByHost: true as const }),
     });
     this.#accepted = accepted;
     this.#wire(svg, true);

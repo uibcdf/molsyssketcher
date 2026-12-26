@@ -164,6 +164,83 @@ test("canceling a single diagram ignores late verification and keeps the selecte
     ]);
   }));
 
+test("workspace structure verification follows only the requested candidate and respects strict policy", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const input = diagrams[0].input;
+      const mount = document.querySelector("#a");
+      const workspace = api.createSketcherWorkspace(mount, {
+        instanceId: "structure-policy",
+      });
+      const held = Promise.withResolvers(),
+        entered = Promise.withResolvers();
+      const calls = [];
+      try {
+        const v = workspace.views.interaction;
+        const select = async () => {
+          calls.push("local");
+          return true;
+        };
+        const first = await v.replace(input, { verifyPage: select });
+        const before = v.state.accepted;
+        const snapshot = v.exportSnapshot();
+        const refused = await v.replace(snapshot, {
+          verifyPage: async () => false,
+        });
+        const preserved = v.state.accepted === before;
+        const pending = v.replace(input, {
+          verifyPage: async () => {
+            entered.resolve();
+            await held.promise;
+            return true;
+          },
+        });
+        await entered.promise;
+        const stale = v.replace(snapshot, { verifyPage: select });
+        const plain = v.replace(snapshot);
+        held.resolve();
+        const states = await Promise.all([pending, stale, plain]);
+        return [
+          first.accepted.pageVerifiedByHost,
+          refused.status,
+          preserved,
+          states.map((r) => r.status),
+          !!v.state.accepted.pageVerifiedByHost,
+          calls,
+        ];
+      } finally {
+        held.resolve();
+        workspace.dispose();
+      }
+    });
+    assert.deepEqual(result, [
+      true,
+      "failed",
+      true,
+      ["superseded", "superseded", "accepted"],
+      false,
+      ["local"],
+    ]);
+    assert.equal(
+      await page.evaluate(async () => {
+        const workspace = api.createSketcherWorkspace(
+          document.querySelector("#a"),
+          { instanceId: "strict-policy" },
+          async () => false,
+        );
+        try {
+          const v = workspace.views.interaction;
+          return (
+            await v.replace(diagrams[0].input, { verifyPage: async () => true })
+          ).status;
+        } finally {
+          workspace.dispose();
+        }
+      }),
+      "failed",
+    );
+  }));
+
 test("workspace cancellation settles before a held page verifier and preserves its slot", async () =>
   withPage(async (page) => {
     for (const deadline of [null, 10_000]) {

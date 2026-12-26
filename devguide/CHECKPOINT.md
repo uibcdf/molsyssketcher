@@ -5,7 +5,7 @@ Updated **2026-12-26** · Forgejo `main` · Linux `MolI_dev@3.14`
 ## Restart from here
 
 The proposed [0.4.0 prepared systems plan](SYSTEMS_PLAN.md) records
-**16 steps: 7 done, 0 partial, 0 active, 0 blocked and 9 todo**.
+**16 steps: 8 done, 0 partial, 0 active, 0 blocked and 8 todo**.
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
 tracks this cycle. S01–S03 cover the [shared reference files](WORKSPACE.md#shared-development-data-on-ixtlilton),
 the [local Python inventory](SYSTEMS_PROFILE.md) and the [native temporal comparison](evidence/system_inventory_20261212.json).
@@ -21,6 +21,11 @@ S08 opens a separate [H5MSM catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-work
 in the browser and the installed Qt app with `--systems`. The
 [receivers](evidence/system_catalogue_20261214.json) check both views,
 selections and a modified draft during file replacement and recovery.
+S09 connects the catalogue to [structure navigation](SYSTEMS_PROFILE.md#navigate-a-structure).
+The [receiver](evidence/system_structure_navigation_20261226.json) checks six
+original pages across four files in Chromium and staged standalone Qt.
+Each H5MSM diagram requires fresh host verification. The molecule and
+its draft stay independent of these indexed source summaries.
 
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact
@@ -28,15 +33,14 @@ analysis names and separate save recovery. The current gallery has an
 automatic layout, expandable drawings and readable diagram captions.
 The [strict Qt profile](../desktop/README.md#verify-interaction-measurements)
 checks page measurements with PyUnitWizard. Default builds label unverified
-measurements in the workspace and complete figures. This follow-up changes
-neither the structure-navigation ledger nor the candidate for W14.
+measurements from ordinary JSON files in the workspace and complete figures.
 
-- Continue remotely with S09 (structure navigation and verified pages)
-  or S07 (exact source selection and molecular drawings). Reuse the
+- Continue remotely with S07 (exact source selection and molecular drawings).
+  S11 (live temporal presence and source pages) is also available. Reuse the
   [restart commands](RESUMING.md) and [selectors](reporting_protocol.md#executable-selectors).
 - For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
   and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
-  display review was performed during S01–S06 or S08.
+  display review was performed during S01–S06 or S08–S09.
 
 ## Earlier milestones
 

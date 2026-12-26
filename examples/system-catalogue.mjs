@@ -2,6 +2,26 @@ import { requestQt } from "./workspace-provider.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
+  [
+    "MSS-MSM-CORRESPONDENCE",
+    "The analysis, structure or atom mapping has changed. Reopen the original file.",
+  ],
+  [
+    "MSS-MSM-QUANTITY",
+    "The measurements or their units could not be verified.",
+  ],
+  [
+    "unattached",
+    "The selected analysis has no complete link to a prepared structure and chemical state.",
+  ],
+  [
+    "invalid-structure",
+    "The returned page does not match the requested structure.",
+  ],
+  [
+    "unsupported-structure",
+    "The analysis or its participants are outside the supported diagram limits. Try a different analysis.",
+  ],
   ["MSS-MSM-MISSING", "MolSysMT is unavailable in the Python host."],
   [
     "MSS-MSM-UNSUPPORTED",
@@ -23,24 +43,36 @@ function asBase64(buffer) {
   return text;
 }
 
-async function readCatalogue(buffer, signal) {
+async function readCatalogue(buffer, signal, request) {
+  let body = buffer;
+  if (request) {
+    const header = new TextEncoder().encode(JSON.stringify(request) + "\n");
+    if (header.byteLength > 4096) throw Error("invalid-structure");
+    const bytes = new Uint8Array(header.length + buffer.byteLength);
+    bytes.set(header);
+    bytes.set(new Uint8Array(buffer), header.length);
+    body = bytes.buffer;
+  }
   if (window.molsyssketcherProvider)
     return requestQt(
       window.molsyssketcherProvider,
-      "inspectSystem",
+      request ? "inspectStructure" : "inspectSystem",
       "inventory-" + crypto.randomUUID(),
-      asBase64(buffer),
+      asBase64(body),
       signal,
     );
   if (location.protocol !== "http:" && location.protocol !== "https:")
     throw Error("provider-unavailable");
-  const response = await fetch("./system-inventory", {
-    method: "POST",
-    headers: { "Content-Type": "application/octet-stream" },
-    body: buffer,
-    signal,
-    redirect: "error",
-  });
+  const response = await fetch(
+    request ? "./system-structure" : "./system-inventory",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body,
+      signal,
+      redirect: "error",
+    },
+  );
   if ([404, 405].includes(response.status)) throw Error("provider-unavailable");
   const result = await response.json();
   if (!response.ok) throw Error(result?.code);
@@ -85,7 +117,113 @@ export function checkCatalogue(result, digest) {
   }
 }
 
-export function mountCatalogue() {
+// Bind the reply to the exact client file and prepared frame. The interaction
+// view then checks the complete native page and its quantity records.
+export function checkStructure(result, entry, request) {
+  const { analysis, offset, pageOffset } = request;
+  checkCatalogue(result, entry.analysis.generation);
+  const matches = (ref) =>
+    ref?.owner === analysis.owner &&
+    ref.id === analysis.id &&
+    ref.generation === analysis.generation;
+  const axis = result.analyses.find((row) => matches(row.analysis));
+  const window = result.window;
+  const row = window?.structures?.[0];
+  if (
+    !matches(entry.analysis) ||
+    !matches(window?.analysis) ||
+    axis?.nAtoms !== entry.nAtoms ||
+    axis.nStructures !== entry.nStructures ||
+    window.structures?.length !== 1 ||
+    row?.index !== offset ||
+    !count(offset) ||
+    offset >= entry.nStructures ||
+    !count(pageOffset)
+  )
+    throw Error("invalid-structure");
+  const { attachment, diagram } = window;
+  if (attachment?.status === "unattached") throw Error("unattached");
+  const frame = attachment?.frames?.[0];
+  const page = diagram?.page;
+  const raw = page?.native?.page;
+  const matchesPreparation = (ref) =>
+    ref?.owner === "MolSysMT" &&
+    ref.generation === analysis.generation &&
+    ref.id === "chemical_states/" + frame.chemicalStateIndex;
+  if (
+    attachment?.status !== "attached" ||
+    attachment.frames?.length !== 1 ||
+    frame?.analysisIndex !== offset ||
+    !count(frame.structureIndex) ||
+    !count(frame.chemicalStateIndex) ||
+    frame.sourceIndex !== row.sourceIndex ||
+    !count(row.sourceIndex) ||
+    !matchesPreparation(frame.preparation) ||
+    !matches(page?.analysis) ||
+    page.structureIndex !== offset ||
+    page.query !== undefined ||
+    raw?.n_atoms !== entry.nAtoms ||
+    raw.n_structures !== entry.nStructures ||
+    raw.structure_source_indices?.[offset] !== row.sourceIndex ||
+    raw.offset !== pageOffset ||
+    raw.limit !== 8 ||
+    raw.total_count !== row.occurrenceCount ||
+    raw.method !== window.method ||
+    raw.source_id !== window.sourceId ||
+    // Both copies come from the same worker response and retain owner order.
+    JSON.stringify(raw.measure_units) !== JSON.stringify(window.measureUnits) ||
+    JSON.stringify(raw.parameters) !== JSON.stringify(window.parameters) ||
+    JSON.stringify(raw.software) !== JSON.stringify(window.software) ||
+    JSON.stringify(page.native.evaluationScope) !==
+      JSON.stringify(window.evaluationScope) ||
+    page.reader?.version !== result.reader.version ||
+    raw.atom_source_indices?.length !== entry.nAtoms ||
+    attachment.atoms?.sourceIndices?.length !== entry.nAtoms ||
+    raw.atom_source_indices.some(
+      (v, i) => v !== attachment.atoms.sourceIndices[i],
+    ) ||
+    !page.document.parents.every(
+      (p) =>
+        matchesPreparation(p.preparation) &&
+        p.chemicalState === frame.preparation.id &&
+        p.structure ===
+          `structure ${offset} · source ${row.sourceIndex} · stored ${frame.structureIndex}`,
+    ) ||
+    !diagram.parents.every((p) => {
+      const origin = p.summary?.provenance;
+      const bindings = page.correspondence.atoms.filter(
+        (a) => a.parentIndex === p.parentIndex,
+      );
+      return (
+        origin?.frame?.analysisIndex === offset &&
+        origin.frame.sourceIndex === row.sourceIndex &&
+        origin.frame.structureIndex === frame.structureIndex &&
+        origin.frame.chemicalStateIndex === frame.chemicalStateIndex &&
+        matchesPreparation(origin.frame.preparation) &&
+        origin.stateEvidence === attachment.stateEvidence &&
+        origin.topologyIndices?.length === bindings.length &&
+        bindings.every(
+          (atom, i) =>
+            count(origin.topologyIndices[i]) &&
+            origin.topologyIndices[i] ===
+              attachment.atoms.topologyIndices[atom.index],
+        )
+      );
+    }) ||
+    !page.native.quantityRecordsText
+  )
+    throw Error("invalid-structure");
+  const evaluated = raw.evaluated_structure_indices.includes(offset);
+  const coverage = evaluated
+    ? raw.total_count
+      ? "evaluated"
+      : "evaluated-empty"
+    : "unevaluated";
+  if (row.coverage !== coverage) throw Error("invalid-structure");
+  return { diagram, row, frame };
+}
+
+export function mountCatalogue(publish) {
   const field = (name) => document.getElementById("system-" + name);
   const input = field("file");
   const stop = field("cancel");
@@ -94,12 +232,25 @@ export function mountCatalogue() {
   const panel = field("catalogue");
   let active;
   let accepted;
+  let source;
+  let readingPage = false;
+  let current;
+  const index = field("index");
+  const position = field("position");
+  const selected = () => accepted?.analyses[select.selectedIndex];
   field("hint").textContent =
-    "Read saved analyses with MolSysMT (up to 8 MiB). This separate catalogue leaves drawings and drafts unchanged.";
+    "Choose a trusted file up to 8 MiB. Open structure updates the Interaction View and keeps your molecule and draft.";
   field("controls").hidden = false;
 
   function showCounts() {
-    const row = accepted.analyses[select.selectedIndex];
+    const row = selected();
+    current = undefined;
+    position.textContent = "";
+    field("navigation").hidden = !row?.nStructures;
+    index.max = String((row?.nStructures ?? 1) - 1);
+    field("range").textContent = "(0–" + index.max + ")";
+    index.value = "0";
+    updateButtons();
     field("identifier").textContent = row?.analysis.id ?? "";
     field("exact").hidden = !row;
     field("counts").textContent = row
@@ -112,12 +263,111 @@ export function mountCatalogue() {
         ? "The interactions layer contains no analyses."
         : "No interactions layer in this file.";
   }
-  select.onchange = showCounts;
+  function updateButtons() {
+    const i = index.valueAsNumber;
+    field("previous").disabled = !index.validity.valid || i <= 0;
+    field("next").disabled = !index.validity.valid || i >= Number(index.max);
+    field("pages").hidden =
+      !current || i !== current.index || current.total <= current.limit;
+    field("earlier").disabled = !current?.offset;
+    field("later").disabled = current?.next == null;
+  }
+  function resetIndex() {
+    index.value = String(current?.index ?? 0);
+    updateButtons();
+  }
+  index.oninput = () => {
+    if (readingPage) {
+      const typed = index.value;
+      cancel("Structure request canceled.");
+      index.value = typed;
+    }
+    updateButtons();
+  };
+  select.onchange = () => {
+    cancel("");
+    status.textContent = "";
+    showCounts();
+  };
+
+  async function navigate(i, pageOffset = 0) {
+    const entry = selected();
+    if (!entry || !count(i) || i >= entry.nStructures || !count(pageOffset))
+      return;
+    cancel("");
+    const job = new AbortController();
+    active = job;
+    readingPage = true;
+    stop.disabled = false;
+    index.value = String(i);
+    updateButtons();
+    status.textContent =
+      "Reading structure " + i + " and checking measurements…";
+    const timer = setTimeout(() => {
+      if (active === job) cancel(failures.get("provider-timeout"));
+    }, 25000);
+    try {
+      const request = { analysis: entry.analysis, offset: i, pageOffset };
+      const response = await readCatalogue(source, job.signal, request);
+      if (active !== job) return;
+      const { diagram, row, frame } = checkStructure(response, entry, request);
+      const result = await publish(diagram, job.signal);
+      if (active !== job) return;
+      if (!result) throw Error("provider-busy");
+      const raw = diagram.page.native.page;
+      current = {
+        index: i,
+        offset: raw.offset,
+        limit: raw.limit,
+        total: raw.total_count,
+        next: raw.next_offset,
+      };
+      const coverage =
+        row.coverage === "unevaluated"
+          ? "Not evaluated"
+          : row.coverage === "evaluated-empty"
+            ? "Evaluated · no observations"
+            : `Evaluated · ${raw.total_count} observation${raw.total_count === 1 ? "" : "s"}`;
+      position.textContent = `Structure ${i} · Source ${row.sourceIndex} · Stored structure ${frame.structureIndex} · Chemical state ${frame.chemicalStateIndex} · ${coverage}`;
+      if (raw.total_count > raw.limit)
+        position.textContent += ` · Showing ${raw.offset + 1}–${raw.offset + raw.occurrence_indices.length}`;
+      document.getElementById("systems").open = false;
+      status.textContent = "";
+    } catch (error) {
+      if (active === job)
+        status.textContent =
+          (failures.get(
+            error.message === "MSS-MSM-UNSUPPORTED"
+              ? "unsupported-structure"
+              : error.message,
+          ) ?? "Could not verify or open this structure.") +
+          " The current views are unchanged.";
+    } finally {
+      clearTimeout(timer);
+      if (active === job) {
+        active = null;
+        readingPage = false;
+        stop.disabled = true;
+        resetIndex();
+      }
+    }
+  }
+  field("navigation").onsubmit = (event) => {
+    event.preventDefault();
+    void navigate(index.valueAsNumber);
+  };
+  field("previous").onclick = () => navigate(index.valueAsNumber - 1);
+  field("next").onclick = () => navigate(index.valueAsNumber + 1);
+  field("earlier").onclick = () =>
+    navigate(current.index, Math.max(0, current.offset - current.limit));
+  field("later").onclick = () => navigate(current.index, current.next);
 
   function cancel(message = "Reading canceled.") {
     if (!active) return;
     const previous = active;
     active = null;
+    if (readingPage) resetIndex();
+    readingPage = false;
     previous.abort();
     stop.disabled = true;
     status.textContent = message;
@@ -127,6 +377,11 @@ export function mountCatalogue() {
     cancel();
     panel.hidden = true;
     accepted = null;
+    source = null;
+    current = undefined;
+    field("navigation").hidden = true;
+    field("active-file").textContent = "";
+    position.textContent = "";
     select.replaceChildren();
     for (const item of [
       "name",
@@ -173,7 +428,9 @@ export function mountCatalogue() {
           ),
       );
       accepted = result;
+      source = buffer;
       field("name").textContent = file.name;
+      field("active-file").textContent = " · " + file.name;
       field("reader").textContent = "MolSysMT " + result.reader.version;
       field("sha").textContent = "SHA-256 " + digest;
       select.replaceChildren(...options);
@@ -193,5 +450,16 @@ export function mountCatalogue() {
       }
     }
   };
-  return { cancel };
+  return {
+    cancel,
+    cancelStructure() {
+      if (readingPage) cancel("Structure request canceled.");
+    },
+    resetPosition() {
+      current = undefined;
+      position.textContent = "";
+      updateButtons();
+      if (!active) status.textContent = "";
+    },
+  };
 }

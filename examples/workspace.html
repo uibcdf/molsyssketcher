@@ -202,9 +202,58 @@
       min-width: 0;
       max-width: 100%;
     }
+    #system-active-file,
     #system-identifier {
       white-space: pre-wrap;
       unicode-bidi: isolate;
+    }
+    #system-navigation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 0;
+      font-size: 14px;
+    }
+    #system-index {
+      font: inherit;
+      width: 4em;
+      border: 1px solid #9dbdc0;
+      border-radius: 5px;
+      padding: 6px;
+    }
+    #system-open {
+      background: #0c6155;
+      color: white;
+    }
+    #system-navigation #system-open:hover {
+      background: #073f39;
+    }
+    #system-position:not(:empty) {
+      font-weight: 600;
+      color: #105840;
+    }
+    #system-progress,
+    #system-position {
+      font-size: 14px;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    #system-position:not(:empty) {
+      margin-top: 7px;
+    }
+    #system-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #system-status {
+      margin: 6px 0 0;
+    }
+    #system-position:empty,
+    #system-cancel:disabled,
+    #system-status:empty {
+      display: none;
     }
     #start-hint {
       margin: clamp(24px, 10vh, 100px) auto;
@@ -683,18 +732,14 @@
   </form>
   <div id="actions">
     <details id="systems">
-      <summary>Open H5MSM</summary>
+      <summary>Open H5MSM<span id="system-active-file"></span></summary>
       <p id="system-hint">This workspace has no Python host for H5MSM.</p>
       <div class="exports" id="system-controls" hidden>
         <label
           >Trusted H5MSM file
           <input type="file" id="system-file" accept=".h5msm" />
         </label>
-        <button type="button" id="system-cancel" disabled>
-          Cancel reading
-        </button>
       </div>
-      <p id="system-status" role="status"></p>
       <section id="system-catalogue" hidden>
         <strong id="system-name"></strong>
         <p>
@@ -747,6 +792,26 @@
       <button id="molecular-svg" disabled>Export molecular SVG</button>
       <button id="interaction-svg" disabled>Export interaction SVG</button>
     </div>
+  </div>
+  <form id="system-navigation" hidden>
+    <label
+      >Structure
+      <input id="system-index" type="number" min="0" step="1" required />
+      <span id="system-range"></span
+    ></label>
+    <button id="system-open">Open structure</button>
+    <button type="button" id="system-previous">Previous structure</button>
+    <button type="button" id="system-next">Next structure</button>
+    <span id="system-pages" hidden>
+      <button type="button" id="system-earlier">Previous observations</button>
+      <button type="button" id="system-later">More observations</button>
+    </span>
+  </form>
+  <p id="system-position"></p>
+
+  <div id="system-progress">
+    <p id="system-status" role="status"></p>
+    <button type="button" id="system-cancel" disabled>Cancel reading</button>
   </div>
   <section id="save-recovery" hidden aria-labelledby="save-problem">
     <p id="save-problem" role="alert"></p>

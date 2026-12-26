@@ -86,6 +86,17 @@ class WorkspaceProvider(QObject):
         self._submit(request_id, text, self.inventory, "h5msm-analysis-inventory", binary=True)
 
     @Slot(str, str)
+    def inspectStructure(self, request_id, text):
+        self._submit(
+            request_id,
+            text,
+            self.inventory,
+            "h5msm-analysis-inventory",
+            route="--structure",
+            binary=True,
+        )
+
+    @Slot(str, str)
     def verifyPage(self, request_id, text):
         self._submit(request_id, text, self.verifier, "interaction-page-verification")
 
@@ -96,7 +107,7 @@ class WorkspaceProvider(QObject):
         if worker is None:
             self._reply(request_id, _failure("provider-unavailable"))
             return
-        limit = SYSTEM_BYTES if binary else INPUT_BYTES
+        limit = SYSTEM_BYTES + (4096 if route == "--structure" else 0) if binary else INPUT_BYTES
         try:
             if binary:
                 body = (

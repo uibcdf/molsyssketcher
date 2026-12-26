@@ -17,8 +17,10 @@ drafts on normal exit and enable independent JSON views from an empty start.
 [S06](evidence/system_attachment_20261214.json) resolves the prepared
 axes and chemical states in Python and keeps unlinked analyses inspectable.
 [S08](evidence/system_catalogue_20261214.json) opens the catalogue in
-Chromium and standalone Qt. Structure navigation, verified page display
-and attaching the selected data to drawings remain open.
+Chromium and standalone Qt. [S09](evidence/system_structure_navigation_20261226.json)
+opens a verified structure with indexed summaries, supports paging and
+preserves the accepted view on refusal or cancellation. Selecting a
+molecule or residue and binding its chemical drawing remain open in S07 and S10.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

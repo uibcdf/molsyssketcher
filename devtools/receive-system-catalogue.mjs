@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { receiveStructures } from "./receive-system-structures.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -326,7 +327,11 @@ export async function receiveCatalogue({
 }
 
 if (import.meta.main) {
-  const [site, output, previous] = process.argv.slice(2).map((s) => resolve(s));
+  const [site, output, previous] = process.argv
+    .slice(2, 5)
+    .map((s) => resolve(s));
+  const journey =
+    process.argv[5] === "structures" ? receiveStructures : receiveCatalogue;
   if (!previous) {
     await receiveBrowserExample({
       site,
@@ -364,7 +369,7 @@ if (import.meta.main) {
         async receive(ctx) {
           const { page } = ctx;
           const click = (s) => page.locator(s).click();
-          await receiveCatalogue({
+          await journey({
             ...ctx,
             click,
             previous,

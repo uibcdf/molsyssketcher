@@ -43,13 +43,19 @@ def validate_structure_window(value, ctx):
     if (
         type(value) is not dict
         or not {"analysis", "offset", "limit"}.issubset(value)
-        or value.keys() - {"analysis", "offset", "limit", "resolve", "preparation"}
+        or value.keys() - {"analysis", "offset", "limit", "resolve", "preparation", "pageOffset"}
         or not reference(value["analysis"])
         or value["analysis"]["owner"] != "MolSysMT"
         or not integer(value["offset"], NATIVE_STRUCTURE_LIMIT - 1)
         or not integer(value["limit"], STRUCTURE_WINDOW_LIMIT)
         or not value["limit"]
         or type(value.get("resolve", False)) is not bool
+        or (
+            "pageOffset" in value
+            and (
+                not value.get("resolve") or value["limit"] != 1 or not integer(value["pageOffset"])
+            )
+        )
         or (
             "preparation" in value
             and (

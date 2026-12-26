@@ -6,11 +6,31 @@ import subprocess
 import sys
 import tempfile
 import time
+from io import BytesIO
 
 import pytest
 
 from desktop.build import build_inventory_worker
 from devtools.molsysmt_adapter._private.arguments import H5MSM_FILE_LIMIT
+from devtools.system_inventory_worker import _structure_request
+
+
+def test_structure_header_is_bounded_and_preserves_binary_input():
+    request = {"analysis": {"id": "salt  bridge\n𝛼"}, "offset": 1, "pageOffset": 0}
+    raw = b"\x89HDF\r\n\x1a\n"
+    data = BytesIO(json.dumps(request).encode() + b"\n" + raw)
+    assert _structure_request(data) == request | {"limit": 1, "resolve": True}
+    assert data.read() == raw
+    for header in (
+        b"{}",
+        b"{}\n",
+        b"[]\n",
+        b" " * 4096 + b"\n",
+        b"\xff\n",
+        json.dumps(request | {"limit": 2}).encode() + b"\n",
+    ):
+        with pytest.raises(ValueError):
+            _structure_request(BytesIO(header))
 
 
 def test_worker_is_reproducible_and_handles_unavailable_dependencies(tmp_path):

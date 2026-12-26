@@ -12,6 +12,13 @@ The standalone receivers launched staged desktop source and automated
 native file dialogs in offscreen Qt. The [selectors](reporting_protocol.md#executable-selectors)
 separate this route from the installed wheel and the W14 screen review.
 
+The [S09 receipt](evidence/system_structure_navigation_20261226.json)
+compares every displayed reference page with the original MolSysMT query,
+checks the JSON and SVG records in two unit policies, and covers both
+accepted and failed navigation with a modified draft. The additional
+synthetic case spans two observation pages, reordered structure indices
+and two chemical states. Real large-interface validation remains in S12.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

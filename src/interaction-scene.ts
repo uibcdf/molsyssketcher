@@ -312,10 +312,12 @@ export function buildInteractionSceneWithRouting(
       filter.occurrenceIndices === null
         ? String(roles)
         : `${shownRoles}/${roles} shown/retained`;
+    const atomCount =
+      scene?.atoms.length ?? ("summary" in p ? p.summary.atomIds.length : 0);
     const summary =
       !scene || presentation.collapsedParents.includes(p.parentIndex)
         ? text(
-            `${scene?.atoms.length ?? ("summary" in p ? p.summary.atomIds.length : 0)} ${scene ? "atoms" : "source atoms"} · ${roleCount} native roles${scene ? "" : " · chemical detail unavailable"}`,
+            `${atomCount} ${scene ? "" : "source "}atom${atomCount === 1 ? "" : "s"} · ${roleCount} native role${roleCount === "1" ? "" : "s"}${scene ? "" : " · chemical detail unavailable"}`,
             0,
             0,
             12,

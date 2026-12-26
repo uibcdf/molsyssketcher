@@ -81,18 +81,16 @@ starting the server. The switch can be combined with `--editor`.
    clears the catalogue. Both views, their selections, undo history and
    any draft remain independent.
 
-The catalogue shows header counts. A structure count alone says nothing
-about evaluation or observed contacts. The workspace JSON still saves
-the displayed views. The catalogue is temporary and does not populate
-either drawing. Use the Python window request below to inspect coverage
-and prepared associations until structure navigation is available.
+Opening the catalogue alone reads header counts. A structure count
+alone says nothing about evaluation or observed contacts. Use
+**Open structure** to request the actual observations.
 
 The browser sends binary data to a private same-origin POST endpoint.
 Qt uses WebChannel and its own Python interpreter. Each host supervises
 one inventory process at a time, limits its output to 2,000,000 bytes
 and stops it after 10 seconds. The browser endpoint also allows up to
 10 seconds to receive the request body. The interface cancels an open
-operation after 15 seconds including file reading and transfer. The Linux
+catalogue read after 15 seconds including file reading and transfer. The Linux
 worker caps its address space at 1,536 MiB or the lower inherited limit.
 The parent owns and removes the staging directory after a normal exit,
 refusal, cancellation or timeout. The client checks the digest against
@@ -100,6 +98,52 @@ the selected bytes and every analysis generation before replacing the
 catalogue. Use trusted inputs only. Without this optional host, the panel
 explains that file reading is unavailable and the prepared views still
 work. [Host checks](evidence/system_catalogue_20261214.json)
+
+## Navigate a structure
+
+1. Choose the **Structure** index within the selected analysis. Indices
+   start at zero. Press **Open structure** or Enter. The catalogue folds
+   after the first successful read. Expand **Open H5MSM** again to change
+   analyses, inspect the file identity or close the catalogue.
+2. Read the line below the controls. **Source** is the original index
+   reported by the analysis. **Stored structure** identifies the frame
+   in the file's structures layer. **Chemical state** is the state resolved
+   for that frame. These numbers can differ. None is a time or a deposited
+   atom serial number.
+3. Use **Previous structure** or **Next structure**. The temporal control
+   has two observations at local index 0 (source 4). Index 1 (source 9)
+   says **Evaluated · no observations**. Index 2 (source 18) says
+   **Not evaluated**. Only the first two contribute to evaluated coverage.
+   In the inspector, select an occurrence or participant to see its native
+   role and measurements.
+4. A page holds up to eight observations. Use **More observations** and
+   **Previous observations** within a structure. The position line shows
+   the range in the query. Observation IDs stay native. A new page retires
+   the previous diagram's interactive selections.
+
+The Interaction View shows indexed source summaries for the declared search
+sides, topology groups or individual source atoms. This profile supports
+two to eight summaries and at most 128 displayed atoms. For a search side
+with more than 48 atoms it shows participating atoms, or one index for
+identity when none participated. A summary does not establish a chemical
+drawing or a link to an open molecule. The Molecular View, its selection
+and any edits remain available throughout. An analysis lacking a complete
+prepared attachment stays in the catalogue.
+
+The host reads the retained bytes with the exact analysis name and file
+SHA-256. It compares the projected page to MolSysMT's original query.
+The workspace checks the requested indices and preparation, then requires
+PyUnitWizard to verify the original quantity records against the page
+before replacing the diagram. The client allows 25 seconds for this
+operation. **Cancel reading**, refusal and a late reply preserve the last
+accepted view. Open a smaller supported analysis if the page exceeds the
+limits below.
+
+Saving preserves the current diagram and its source references. The
+catalogue and H5MSM bytes live only in this session. To browse again, open
+the original file. To verify a saved JSON page again, start a host with
+`--verify-quantities`. The default JSON reader checks the schema and
+marks the page measurements as unverified. [Navigation checks](evidence/system_structure_navigation_20261226.json)
 
 ## Inspect the saved analyses locally
 
@@ -239,6 +283,14 @@ Counts and coverage come from the native per-structure query with
 is needed in this response. The reader can still materialize the selected
 analysis in memory. A measurement unit declaration alone provides no
 quantity verification.
+
+For one resolved structure, include `"resolve": true`, `"limit": 1` and
+`"pageOffset": 0` in the request. The optional `window.diagram` contains
+the native page, correspondences, state evidence and original quantity
+records. Use the native `next_offset` as the next `pageOffset` until it
+is null. The browser and Qt send the structure request as one UTF-8 JSON
+line of at most 4,096 bytes followed by the unchanged file bytes. Only
+the file bytes contribute to its SHA-256.
 
 The development profile limits input to 8 MiB, catalogue size to 64
 names, and selected axes to 8,192 atoms and 4,096 structures. A window

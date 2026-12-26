@@ -96,40 +96,38 @@ function explainRefusal(error) {
   return "Check the selected file and the availability of its preparation or verification service.";
 }
 const catalogue = document.querySelector('meta[name="system-inventory"]')
-  ? (await import("./system-catalogue.mjs")).mountCatalogue()
+  ? (await import("./system-catalogue.mjs")).mountCatalogue(openStructure)
   : null;
 const provider = document.querySelector('meta[name="molecular-draft-provider"]')
   ? await import("./draft-editor.mjs")
   : null;
-const verifyPage = document.querySelector('meta[name="verify-quantities"]')
-  ? async ({ native }, { signal }) => {
-      const body = JSON.stringify({
-        page: native.page,
-        quantityRecordsText: native.quantityRecordsText,
-      });
-      if (window.molsyssketcherProvider) {
-        const { requestQt } = await import("./workspace-provider.mjs");
-        const reply = await requestQt(
-          window.molsyssketcherProvider,
-          "verifyPage",
-          "verify-" + crypto.randomUUID(),
-          body,
-          AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
-        );
-        return reply?.kind === "interaction-page-verification";
-      }
-      const response = await fetch("./verify-quantities", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal,
-        body,
-      });
-      return (
-        response.ok &&
-        (await response.json()).kind === "interaction-page-verification"
-      );
-    }
-  : undefined;
+async function verifyPage({ native }, { signal }) {
+  const body = JSON.stringify({
+    page: native.page,
+    quantityRecordsText: native.quantityRecordsText,
+  });
+  if (window.molsyssketcherProvider) {
+    const { requestQt } = await import("./workspace-provider.mjs");
+    const reply = await requestQt(
+      window.molsyssketcherProvider,
+      "verifyPage",
+      "verify-" + crypto.randomUUID(),
+      body,
+      AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
+    );
+    return reply?.kind === "interaction-page-verification";
+  }
+  const response = await fetch("./verify-quantities", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal,
+    body,
+  });
+  return (
+    response.ok &&
+    (await response.json()).kind === "interaction-page-verification"
+  );
+}
 const workspace = createSketcherWorkspace(
   host,
   {
@@ -137,7 +135,9 @@ const workspace = createSketcherWorkspace(
     molecular: { labelLayout: "fit" },
     rememberPrevious: true,
   },
-  verifyPage,
+  document.querySelector('meta[name="verify-quantities"]')
+    ? verifyPage
+    : undefined,
   provider?.prepareSource,
 );
 const response = await fetch("./samples.json");
@@ -336,6 +336,15 @@ function mountSourceLabels(
     analysis.textContent = page
       ? `${page.analysis.id} · Structure ${page.structureIndex}`
       : "No current diagram";
+    if (page && diagram.parents.every((p) => p.summary?.provenance?.frame)) {
+      const source =
+        page.native.page.structure_source_indices[page.structureIndex];
+      const state = page.document.parents[0].chemicalState.replace(
+        /^chemical_states\/(\d+)$/,
+        "Chemical state $1",
+      );
+      analysis.textContent += ` · Source ${source} · ${state} · Indexed source summaries`;
+    }
     if (!molecule || !diagram) {
       match = undefined;
       relationship.dataset.workspaceRelationship = "unavailable";
@@ -785,6 +794,7 @@ function mountMolecularSession(
   };
   cancelImport.onclick = () => molecular.cancelPending();
   async function switchMolecule(parent, atom, request) {
+    catalogue?.cancelStructure();
     switchingMolecule = true;
     pendingRole = atom && rolePick;
     element("examples").inert = true;
@@ -975,7 +985,38 @@ function mountViews(restoredDraft) {
   controls.push(session);
 }
 
+// Catalogue browsing only replaces the interaction drawing. Always verify
+// this exact candidate, even when ordinary JSON imports use schema checks.
+async function openStructure(diagram, signal) {
+  if (guard.open || switchingMolecule || !element("cancel").disabled)
+    return false;
+  const { interaction } = workspace.views;
+  const cancel = () => interaction.cancelPending();
+  signal.throwIfAborted();
+  signal.addEventListener("abort", cancel, { once: true });
+  try {
+    const result = await interaction.replace(diagram, { verifyPage });
+    signal.throwIfAborted();
+    if (result.status === "failed") {
+      if (result.error.path === "$.native.quantityRecordsText")
+        throw Error("MSS-MSM-QUANTITY");
+      throw result.error;
+    }
+    if (
+      result.status !== "accepted" ||
+      workspace.views.interaction !== interaction
+    )
+      return false;
+    openProblem.textContent = "";
+    status.textContent = "Diagram opened.";
+    activatePanel(host.querySelector('[data-workspace-panel="interaction"]'));
+    return true;
+  } finally {
+    signal.removeEventListener("abort", cancel);
+  }
+}
 function cancelOpening() {
+  catalogue?.cancelStructure();
   workspace.cancel();
   workspace.views.molecular.cancelPending();
   workspace.views.interaction.cancelPending();
@@ -1024,6 +1065,7 @@ async function open(input, kind = "workspace") {
       if (request !== intent) return;
       if (result.status === "failed") throw result.error;
       if (result.status !== "accepted") throw Error("The view was refused.");
+      if (single === "interaction") catalogue?.resetPosition();
       if (draftFile) session.restoreDraft(draftFile);
       activatePanel(
         host.querySelector('[data-workspace-panel="' + single + '"]'),
@@ -1048,6 +1090,7 @@ async function open(input, kind = "workspace") {
         ? { draft: previous, baseline: previousBaseline }
         : undefined;
     mountViews(restoredDraft);
+    catalogue?.resetPosition();
     window.workspaceExample.initialReadyAt ??= performance.now();
     status.textContent = draftFile
       ? "Draft opened."

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "S09. Navigate a named prepared analysis in the browser and staged standalone Qt. Regression checks cover S05 and S08.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "sourceBase": "fffee9e925f9a8d6c861af023b70f9518ac9952f",
+  "sourceSha256": {
+    "desktop/build.py": "b8b78ec21551fb313fb49703f4541cab488a42b21a46f8f4c9b287cec74c35f7",
+    "desktop/molsyssketcher_desktop/__init__.py": "4c45f03b6a6f83655c67b37fa952ec33cc1440555d779f5667b9afc8fe90d17c",
+    "desktop/molsyssketcher_desktop/_draft_provider.py": "6331b9fb9d55bbff1ff1e835af90daecd7c4972e4eb1a0586b32f22faccf54cc",
+    "devtools/check_system_structures.py": "fc188b031552f765c088783ba02f08fd7c518382a559c958fc5b2b5536769e3b",
+    "devtools/molsysmt_adapter/_private/arguments.py": "7dd7aa2bed6309103d342142ede4a8762cc797f017dc51df57d5caee566f6077",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devtools/molsysmt_adapter/_private/system_diagram.py": "47ba1733194c93f3662595ef34465db16ca33ca9a85b9be139e22cfd1b80e9aa",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/system_inventory.py": "6fc7ff2e25d219f1ba8cbb3c5192cc13d61bf8381c59267398d88017088bcba8",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "e521e49ff3de84ab91cf3bd8c52c7cf4f24e06a9d9b3a0454ff2dcebe5d88919",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "d3495c29fe261bb048fc4244f5283323dd18d3c62c45d4c66b19b088ef271c50",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/receive-desktop-draft.mjs": "2fa10c4985f16eabd4d9e89ec5355d10f256dd8f272ef1c5390f94f4e2873a79",
+    "devtools/receive-system-catalogue.mjs": "934ac9f72a4d710c0f46bb4b7c839d471117bc95ffd9ce434c79f7d4e43e1fd3",
+    "devtools/receive-system-structures.mjs": "ca888c7778cbf7121df6c89d4922720ab21173618256635628099da7e9abbe3a",
+    "devtools/serve-staged-example.mjs": "207c0c51cecd2fb6abadcbd00bba48e037faa4ec0b8230b4f53ec70b5e58ed9d",
+    "devtools/source-preparation-route.mjs": "6fab90b3ff8c04c4f386081dedf5c889216719c9ae4fbe37fe1598c4c03e6704",
+    "devtools/stage-workspace.mjs": "5dc2c0070e0258556de78b8e732f3ea1c533bb0ecf71faa50eca9d4cee3c2bfd",
+    "devtools/system_catalogue_inputs.py": "a2206881d1e78116f5b22c0853161952420e3aa2ef30693fd7b78bdcff7960fe",
+    "devtools/system_inventory_worker.py": "465bebae72c8765e3a90c6ce34b83a8ef1e0f1130f5b5b7af4f190c057802c71",
+    "examples/system-catalogue.mjs": "84f0e30e6cbe51c81febedda1454ac95c6a363482eab248f3d4080d1fd248cc0",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.html": "31821e6eda2569b1e89850de0fe565d7679624aa9d051eba2681ca31db32923e",
+    "examples/workspace.mjs": "7ea6ef074ebdb7bc6dbc9cf1b2f62285aea3269781bada4a3bfaa0171fde7675",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/interaction-scene.ts": "ce04ce8a9b4369837fabf7b27aceb51f1c6c3fb24e244f493606de55ee90430e",
+    "src/interaction-view.ts": "54b76e0fee97d9db40358cabf82510b9f6a5b52bf0776a85161d8b4dcbe2cd66",
+    "tests/browser/interactions.browser.mjs": "3d28c68f51400669b82b1b91bb2c9d425591612c1b1cc8b73ce04622af7173aa",
+    "tests/system-catalogue.test.mjs": "19547f149c26be261050ffcd2e4740d9d10176fddfd115215d7ef19489a543e1"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "sabueso": "0.17.0+119.gb98151e5",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadAtReadback": {
+      "molsysmt": "46f6e5ad63bc5a92c98761da3205262d00468c45",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "b98151e55741ff52372f2a814f625e6254e551ff"
+    },
+    "sabuesoHeadDuringStructureRun": "6fc870c2ee7698df963f986a98830b9b51cebc29",
+    "driverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "scope": "Shared editable dependencies. Distribution metadata can predate the checkout revision. Sabueso provided its local CDP test driver only. Its checkout advanced after structure navigation. The driver files were unchanged."
+  },
+  "inputSha256": {
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "devguide/evidence/workspace_visual_review_guided_20261201.zip": "40345cea1e2cb5bfac859e0e49f55041418c91224854a8549537ffbc234f1c80",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/absent.h5msm": "919017bd4875f6308ca9a4a9a8848907934595b0efac82f21d9c5ef0717302af",
+    "inputs/broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "inputs/empty.h5msm": "b81d4c23de9ce59a397e11a8d6ad8c7521a6d9265aeeb8c86c59e13176089960",
+    "inputs/independent.h5msm": "eb8220d64ac78c5f6babb7c68bdfbe71fedd23d6ed36c9b79149eefcda75b7e5",
+    "inputs/names.h5msm": "2a7cb155b534172898d8454287caef9087e3e1c4524b11bc7d9ad5b950ece541",
+    "inputs/oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "inputs/synthetic-pages.h5msm": "fe16b7d05dfa342df3f303232d319f1d37b7905d8675259033b5b29cd2ce703e",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceStages": {
+    "browser": "Headless Chromium over loopback. The site was copied from the staged desktop source.",
+    "qt": "Standalone offscreen Qt WebEngine with automated file dialogs.",
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "limits": "Serial local jobs, one CPU quota, 2 GiB memory maximum, no swap, 128 tasks."
+  },
+  "hosts": {
+    "browser-catalogue": {
+      "state": "passed",
+      "checksPassed": 19,
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c"
+    },
+    "browser-frames": {
+      "state": "passed",
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c",
+      "checks": {
+        "1_temporal-presence0_verified": true,
+        "parallel_observations_and_units": true,
+        "2_temporal-presence1_verified": true,
+        "3_temporal-presence2_verified": true,
+        "4_temporal-presence0_return": true,
+        "stale_role_rejected_after_return": true,
+        "verified_figure": true,
+        "ordinary_json_reopens_without_inheriting_host_verification": true,
+        "5_temporal-presence2_return": true,
+        "late_structure_1_cannot_replace_2": true,
+        "6_temporal-presence1_return": true,
+        "7_temporal-presence0_return": true,
+        "cancel_preserves_both_selections_and_dirty_draft": true,
+        "altered_seal_refused_before_swap": true,
+        "unattached_analysis_preserves_accepted_page": true,
+        "8_1iep-cation-pi0_verified": true,
+        "9_1brs-ionic0_verified": true,
+        "10_4g0c-water-bridge0_verified": true,
+        "ionic_distance_and_water_roles": true,
+        "first_eight_of_nine": true,
+        "failed_next_page_retains_first": true,
+        "ninth_observation": true,
+        "previous_observations": true,
+        "stored_axis_and_chemical_state_change": true,
+        "unrelated_molecule_pick_and_dirty_draft_survive_all_structures": true
+      },
+      "errors": [],
+      "browser": "159.0.8154.58"
+    },
+    "browser-start": {
+      "state": "passed",
+      "checksPassed": 31,
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c"
+    },
+    "qt-catalogue": {
+      "state": "passed",
+      "checksPassed": 21,
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c"
+    },
+    "qt-frames": {
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "application": "staged-source",
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c",
+      "workerSha256": "fab4493a67cc510899b1ec30bd1e33c592cb0aaf16a36b50e1c89df6b4878d9f",
+      "checks": {
+        "1_temporal-presence0_verified": true,
+        "parallel_observations_and_units": true,
+        "2_temporal-presence1_verified": true,
+        "3_temporal-presence2_verified": true,
+        "4_temporal-presence0_return": true,
+        "stale_role_rejected_after_return": true,
+        "verified_figure": true,
+        "ordinary_json_reopens_without_inheriting_host_verification": true,
+        "5_temporal-presence2_return": true,
+        "late_structure_1_cannot_replace_2": true,
+        "6_temporal-presence1_return": true,
+        "7_temporal-presence0_return": true,
+        "cancel_preserves_both_selections_and_dirty_draft": true,
+        "altered_seal_refused_before_swap": true,
+        "unattached_analysis_preserves_accepted_page": true,
+        "8_1iep-cation-pi0_verified": true,
+        "9_1brs-ionic0_verified": true,
+        "10_4g0c-water-bridge0_verified": true,
+        "ionic_distance_and_water_roles": true,
+        "first_eight_of_nine": true,
+        "failed_next_page_retains_first": true,
+        "ninth_observation": true,
+        "previous_observations": true,
+        "stored_axis_and_chemical_state_change": true,
+        "unrelated_molecule_pick_and_dirty_draft_survive_all_structures": true,
+        "qt_open_and_save_dialogs": true,
+        "normal_window_close": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "dialogs": [
+        "AcceptOpen temporal-presence.h5msm",
+        "AcceptSave interaction.json",
+        "AcceptSave interaction.svg",
+        "AcceptOpen interaction.json",
+        "AcceptOpen independent.h5msm",
+        "AcceptOpen 1iep-cation-pi.h5msm",
+        "AcceptOpen 1brs-ionic.h5msm",
+        "AcceptOpen 4g0c-water-bridge.h5msm",
+        "AcceptOpen synthetic-pages.h5msm"
+      ]
+    },
+    "qt-start": {
+      "state": "passed",
+      "checksPassed": 45,
+      "manifestSha256": "8e48c3b1be1e1588b1f1b9d8121a229dd49df775753b2a53727d4903e535a38c"
+    }
+  },
+  "artifactSha256": {
+    "browser-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "browser-frames/interaction.json": "d1b6504d40ac19415d1498ac00eb833f6c81c9d7baba2a64501ef5ece87350cc",
+    "browser-frames/interaction.svg": "385367259313a55fd08a9fa34d0ed741d607c63881657575cf17bee4cca7f46c",
+    "qt-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "qt-frames/interaction.json": "d1b6504d40ac19415d1498ac00eb833f6c81c9d7baba2a64501ef5ece87350cc",
+    "qt-frames/interaction.svg": "8d4bfa8b53a8ce2a6144ec3ef7ea7aa16fac54acc0b5e4351cd56d8e8c0f0630",
+    "system-inventory.pyz": "fab4493a67cc510899b1ec30bd1e33c592cb0aaf16a36b50e1c89df6b4878d9f",
+    "verify-page.pyz": "ba2494b2ea8d119c64f7449ae4036e5b5e19e6552a84b05e7beabd4b1e5c6dc0"
+  },
+  "readback": {
+    "command": "python -m devtools.check_system_structures INPUTS BROWSER_FRAMES QT_FRAMES",
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "nativePages": 6,
+    "comparison": "Both hosts produced byte-identical pages.json and interaction.json. Native columns and evaluation scopes matched direct queries on the four H5MSM files. The JSON and both SVG exports preserved the original quantity text and verified against the native page in each unit policy. The two SVG layouts have different bytes."
+  },
+  "observations": [
+    "Local 0, 1, 2 and 0 again resolve to sources 4, 9, 18 and 4. The first structure retains observations 0 and 1, the second is evaluated and empty, and the third is unevaluated.",
+    "A delivered old response cannot replace structure 2. A retired role selection cannot select the same target after returning to 0. Cancellation and an altered record retain both selections and a modified molecular draft.",
+    "The 1IEP cation-pi analysis opens empty. The 1BRS ionic distance is 0.24972514891376116 nm. The 4G0C bridge retains six roles and ten measured fields.",
+    "A separate synthetic file exercises nine observations over two pages, failed forward paging, return to the first page, stored frames 2 and 0 and states 0 and 1."
+  ],
+  "additionalChecks": {
+    "python": "PASS exit=0 | 66 passed | 14.31s",
+    "nodeCatalogueAndWorker": 5,
+    "chromiumInteractionRegressions": 17,
+    "browserSystemsWithoutEditor": {
+      "position": "Structure 0 · Source 4 · Stored structure 0 · Chemical state 0 · Evaluated · 2 observations",
+      "verified": true,
+      "editor": false
+    },
+    "pythonSuites": [
+      "system_attachment",
+      "system_inventory",
+      "system_worker",
+      "validated_draft",
+      "workspace_draft_handoff",
+      "investigation"
+    ],
+    "interactionBrowserNamePattern": "workspace|canceling a single|figure metadata|figure context|whole-observation|real interface pages|nine real native|native roles, repeated|saved diagrams|failed, superseded|the gallery follows|missing or foreign page|light/dark two-mode",
+    "npmCheck": {
+      "status": "passed",
+      "coreTests": 169,
+      "editorExperimentTests": 14,
+      "documentationFiles": 60,
+      "reports": "current"
+    },
+    "npmPackCheck": {
+      "status": "passed",
+      "consumerFiles": 91,
+      "integrity": "sha512-9t7Bzq2x3GgZ1ryzZx2niS3mhX6E7Fabug9ITQ+/R3+k/IHXJtssiqH+ZmQhxkFbJN6eCg1I18eWPca/F7OyBw=="
+    },
+    "ruff": "Check and format passed for desktop and devtools.",
+    "scope": "The targeted Python, host and browser controls are separate from the native package check. The standalone Node tests include catalogue tests that also run within npm run check."
+  },
+  "limits": [
+    "Indexed source summaries only. Exact molecule or residue preparation, in-session aggregation and file relocation remain open.",
+    "The temporal control and nine-observation file are synthetic. The large interface and physical screen review are separate tasks.",
+    "No new installed package, cross-platform qualification, remote CI or W14 acceptance."
+  ]
+}
