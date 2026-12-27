@@ -285,6 +285,30 @@ def test_structure_navigation_preserves_the_complete_owner_page(references, tmp_
                 assert context["chemicalState"] == frame["preparation"]["id"]
             for atom in page["correspondence"]["atoms"]:
                 assert atom["sourceIndex"] == int(owner.atom_source_indices[atom["index"]])
+            sources = [p["summary"]["provenance"] for p in diagram["parents"]]
+            atoms = {a["index"]: a for p in sources for a in p["h5msmAtoms"]}
+            if case == "4g0c-water-bridge":
+                assert [
+                    (
+                        atoms[i]["sourceIndex"],
+                        atoms[i]["name"],
+                        atoms[i]["element"],
+                        atoms[i]["isotope"],
+                    )
+                    for i in (34, 31)
+                ] == [(4394, "D2", "H", 2), (4076, "DN4", "H", 2)]
+            elif case == "1brs-ionic":
+                assert [atoms[i]["depositedIndex"] for i in (16, 17, 18)] == [2895, 2896, 2897]
+                assert atoms[17]["name"] == "OD1"
+            elif case == "1iep-cation-pi":
+                assert all(
+                    "receptor +37" in p["preparationNote"] and "STI +1" in p["preparationNote"]
+                    for p in sources
+                )
+            else:
+                assert all(
+                    a["depositedIndex"] is None and a["isotope"] is None for a in atoms.values()
+                )
 
 
 def test_summary_identity_follows_the_atoms_while_the_diagram_identifies_the_frame(references):

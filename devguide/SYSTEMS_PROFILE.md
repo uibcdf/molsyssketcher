@@ -198,6 +198,49 @@ the original file. To verify a saved JSON page again, start a host with
 `--verify-quantities`. The default JSON reader checks the schema and
 marks the page measurements as unverified. [Navigation checks](evidence/system_structure_navigation_20261226.json)
 
+## Find a participant in a prepared system
+
+Open structure 0 and use **Search targets** in the interaction inspector.
+Select a participant under **Participant roles** and press **Select target**.
+The `atom:` label uses the analysis source index. **Prepared atom** gives
+the topology row. A name, element or isotope appears only when the topology
+supplies it. Clear the search to see the whole list again.
+
+| Input | What to look for |
+| --- | --- |
+| `1iep-cation-pi.h5msm` | The empty result is evaluated. Read the model under the view title. The receptor has net formal charge +37 from RDKit PDB perception. STI retains the SDF charge +1. The result applies to this preparation. |
+| `1brs-ionic.h5msm` | Search for `OD1` or `2896`. The negative ASP D39 participant includes OD1 at prepared index 17 and deposited index 2896. The [molecular drawings](#select-a-molecule-chain-or-residue) show both residues and their four peptide boundaries. |
+| `4g0c-water-bridge.h5msm` | Search for `isotope 2`. The first hydrogen is D2 at prepared row 34 and source 4394. The second is DN4 at row 31 and source 4076. Both are element H, mass number 2. Select the observation to inspect all ten measurements. |
+| `temporal-presence.h5msm` | The two observations have distinct native IDs. [Temporal presence](#summarize-temporal-presence) counts their structure once. |
+
+The 1IEP model and ionic 1BRS map require the received file revisions.
+The ionic map also requires the exact preparation report. A reused file
+name or a historical record alone cannot identify current atoms. The
+diagram JSON and SVG metadata keep these details in the indexed summaries.
+Reopening a JSON document checks the declared correspondence. Reading the
+original H5MSM is necessary to check the topology against its source.
+
+### Page through the historical 1BRS control
+
+The [development recipe](reporting_protocol.md#executable-selectors) generates
+`1brs-historical.h5msm` from the [legacy model](REAL_INTERFACE_PROFILE.md).
+This 3,159-atom model has a separate preparation from the ionic file.
+The control declares the existing edges covalent on a copy, assumes
+complete connectivity and asks MolSysMT for Baker–Hubbard hydrogen bonds.
+The H5MSM stores that declaration in preparation history.
+
+1. Search for `atom:431` and select the donor in occurrence 0. The range
+   reads **Showing 1–8**. The names of the search sides come from all
+   selected topology rows, including atoms outside this page.
+2. Choose **More observations**, then search for `atom:896`. The acceptor
+   belongs to occurrence 15 in **Showing 9–16**. Display positions start
+   at one. Native occurrence IDs in this query start at zero.
+3. Use **Previous observations** to return. If the host returns overlapping
+   pages, changes a shared atom or fails measurement verification, the
+   previous page and selection remain available. Retry the same action.
+
+[Chromium and standalone Qt results](evidence/system_interface_20261226.json)
+
 ## Follow roles across structures
 
 1. Open structure 0 of `1brs-ionic.h5msm`. In **Browse molecules**,

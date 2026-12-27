@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S11.
+skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S12.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -131,8 +131,8 @@ The receivers check both directions, a direct jump, late delivery,
 cancellation, a stale pick, an altered record and a missing attachment.
 The separate nine-observation control uses synthetic data and two states.
 Compare native pages with the original files and verify the saved JSON
-and SVG records under Pint in nm/ps and pm/fs. The synthetic pagination
-test leaves the larger interface controls in S12 open.
+and SVG records under Pint in nm/ps and pm/fs. S12 exercises the larger
+historical interface separately.
 [S09 receipt](evidence/system_structure_navigation_20261226.json)
 
 For [S07](evidence/system_molecular_selection_20261226.json), reuse the
@@ -189,6 +189,38 @@ node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-presence" \
 python -m devtools.check_system_presence "$work/inputs" \
   "$work/browser-presence" "$work/qt-presence"
 ```
+
+For [S12](evidence/system_interface_20261226.json), reuse the S09 stage
+and generate a fresh directory with `--interface`. The generator checks
+the original legacy file hash and compares the two saved windows,
+coordinates, edges, bond types and preparation history after reopening.
+Retain one generated copy for both receivers and readback. A new H5MSM
+write can have a different digest even when both native pages agree.
+
+```bash
+export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
+python -m devtools.system_catalogue_inputs "$work/controls" --interface --linked
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_real_interface.py \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py
+node --test --test-isolation=none tests/interaction-source-summary.test.mjs tests/system-catalogue.test.mjs
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/browser-interface" "$work/controls" interface
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-interface" \
+  "$SABUESO" interface "$work/controls" --staged
+python -m devtools.check_system_interface "$work/controls" \
+  "$work/browser-interface" "$work/qt-interface"
+```
+
+Run each receiver in a fresh bounded Linux cgroup on Ixtlilton. Record
+`memory.peak`, `pids.peak` and `pids.events` from that unit before it
+exits. Include the launcher, driver, host and workers. Exclude staging
+and readback from those units. Each receiver writes `elapsed-ms.json`
+with driver wall times from the start of each file or page action until
+the UI settles and two animation frames pass. The receiver changes three
+real replies after the worker returns. Check the selected donor and the
+previous accepted page after each refusal. Compare both hosts' six JSON
+files byte by byte and verify SVG metadata using the original quantities.
 
 For a TypeScript contract guard use one explicit module path under `tests/`,
 ending in `.test.mjs`, for example:

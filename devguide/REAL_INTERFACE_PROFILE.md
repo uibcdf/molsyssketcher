@@ -306,6 +306,23 @@ repair/classification API or chemical fallback is added to MolSysSketcher.
 
 ## Two-sided pages of eight native observations
 
+The [S12 workspace route](SYSTEMS_PROFILE.md#page-through-the-historical-1brs-control)
+uses the same preparation and a new H5MSM 1.0 file generated in scratch.
+The original declaration remains in the file's preparation history.
+The receiver follows occurrences 0 and 15, rejects conflicting pages and
+verifies the JSON and SVG metadata under two unit policies.
+[Workspace receipt](evidence/system_interface_20261226.json)
+
+In a live H5MSM summary, `provenance.h5msmAtoms` follows the parent's
+ordered correspondence. Each row carries the analysis index, its source
+index and the mapped topology row. The host reads the atom name, element
+and isotope from that row. Missing values are null. Deposited indices
+require the separate source revision and the checked 1BRS ionic report.
+That evidence supports role inspection without creating a chemical parent
+or attaching covalent continuations to a summary. A full diagram from
+this route supplies the indexed rows for every parent. Older summaries
+without the extension remain readable.
+
 `complex_corpus --page-size 8` receives the same analysis in two adjacent
 windows. Each window has two declared protein sides and 24 ordered native
 roles. Each side retains the exact atoms participating in that window, with

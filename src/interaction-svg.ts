@@ -780,9 +780,15 @@ export function renderInteractionFigure(
           `${fragment.title.text} · ${describeCovalentContinuation(cut)}`,
         );
     }
+  const notes = new Set<string>();
   for (const parent of scene.document.parents)
-    if ("summary" in parent)
+    if ("summary" in parent) {
+      const { h5msmAtoms, preparationNote } = parent.summary.provenance;
+      if (h5msmAtoms && typeof preparationNote === "string")
+        notes.add(preparationNote);
       details.push(`${parent.label} · ${parent.summary.reason}`);
+    }
+  details.push(...notes);
   const parameters: unknown = scene.document.page.native.page.parameters;
   const nativeCriteria =
     describeBakerHubbardCriteria(scene.document.page) ??

@@ -153,7 +153,69 @@ def _linked_frames(path):
     )
 
 
-def stage(destination, *, linked=False):
+def _interface(path, source):
+    """Store the declared historical control separately from the ionic reference."""
+    from .molsysmt_adapter.complex_corpus import _prepare_control
+    from .molsysmt_adapter.projection import _json
+
+    model, analysis, declaration, coordinates = _prepare_control(source)
+    name = declaration["profile"]
+    history = dict(
+        schema="molsysmt.preparation_record@1",
+        index_scope="operation",
+        output=dict(n_atoms=3159, n_bonds=3193, chemical_state_index=0),
+        report=dict(schema="molsyssketcher.interface_control@1", **declaration),
+    )
+    model.chemical_states.append_preparation_history([history])
+    np.testing.assert_array_equal(analysis.atom_source_indices, np.arange(3159))
+
+    def link(axis, start, end):
+        return dict(
+            axis=axis,
+            source=start,
+            target=end,
+            indices="identity",
+            source_name=name if start == "interactions" else None,
+            target_name=None,
+        )
+
+    msm.h5msm.write_layers(
+        path,
+        topology=model.topology,
+        chemical_states=model.chemical_states,
+        structures=model.structures,
+        interactions={name: analysis},
+        associations=[
+            *(
+                link("atom", layer, "topology")
+                for layer in ("structures", "chemical_states", "interactions")
+            ),
+            link("structure", "interactions", "structures"),
+            link("structure_state", "structures", "chemical_states"),
+        ],
+        format_version="1.0",
+    )
+    restored = msm.h5msm.read(path)
+    assert restored.chemical_states.get_preparation_history()[-1] == history
+    np.testing.assert_array_equal(
+        puw.get_value(msm.get(restored, coordinates=True), to_unit="nm"),
+        puw.get_value(coordinates, to_unit="nm"),
+    )
+    for field in ("bonded_atom_pairs", "bond_type"):
+        np.testing.assert_array_equal(
+            msm.get(restored, element="bond", **{field: True}),
+            msm.get(model, element="bond", **{field: True}),
+        )
+    saved = msm.h5msm.read_layers(path, layers="interactions")["interactions"][name]
+
+    def page(layer, offset):
+        return _json(layer.query(structure_indices=[0]).to_page(offset=offset, limit=8), np)
+
+    for offset in (0, 8):
+        assert page(saved, offset) == page(analysis, offset)
+
+
+def stage(destination, *, linked=False, interface=False):
     shared = Path(os.environ.get("MOLI_DEV_DATA_ROOT", "/fast_data_2/MolI"))
     manifest = (ROOT / "devguide/shared-development-inputs.sha256").read_text()
     pins = {name: digest for digest, name in (line.split() for line in manifest.splitlines())}
@@ -177,6 +239,11 @@ def stage(destination, *, linked=False):
             method="example",
         )
 
+    if interface:
+        _interface(
+            destination / "1brs-historical.h5msm",
+            shared / "molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm",
+        )
     _synthetic_pages(destination / "synthetic-pages.h5msm")
     if linked:
         _linked_frames(destination / "synthetic-linked.h5msm")
@@ -210,5 +277,8 @@ if __name__ == "__main__":
         action="store_true",
         help="Include RDKit role tracking and sparse relation controls",
     )
+    parser.add_argument(
+        "--interface", action="store_true", help="Include the historical 1BRS control"
+    )
     args = parser.parse_args()
-    stage(args.destination, linked=args.linked)
+    stage(args.destination, linked=args.linked, interface=args.interface)

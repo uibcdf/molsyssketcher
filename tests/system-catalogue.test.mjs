@@ -92,7 +92,12 @@ test("a structure must match the requested analysis, window, axes and state befo
     evaluated_structure_indices: [1],
     measure_units: { distance: "nm" },
   };
-  const origin = { frame, stateEvidence: "explicit", topologyIndices: [2] };
+  const origin = {
+    frame,
+    stateEvidence: "explicit",
+    topologyIndices: [2],
+    h5msmAtoms: [{ index: 0, sourceIndex: axes[0], topologyIndex: 2 }],
+  };
   const page = {
     analysis: row.analysis,
     structureIndex: 1,
@@ -152,6 +157,10 @@ test("a structure must match the requested analysis, window, axes and state befo
     (w) => (w.attachment.frames[0].preparation.generation = "b".repeat(64)),
     (w) => w.attachment.atoms.sourceIndices.reverse(),
     (w) => w.attachment.atoms.topologyIndices.reverse(),
+    (w) => delete w.diagram.parents[0].summary.provenance.h5msmAtoms,
+    (w) => w.diagram.parents[0].summary.provenance.h5msmAtoms[0].sourceIndex++,
+    (w) =>
+      w.diagram.parents[0].summary.provenance.h5msmAtoms[0].topologyIndex++,
     (w) => w.attachment.atoms.structureAtomIndices.pop(),
     (w) => w.attachment.atoms.chemicalAtomIndices.fill(0),
     (w) => (w.diagram.page.structureIndex = 0),

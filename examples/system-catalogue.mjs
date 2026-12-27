@@ -237,10 +237,15 @@ export function checkStructure(result, entry, request) {
         origin.frame.chemicalStateIndex === frame.chemicalStateIndex &&
         matchesPreparation(origin.frame.preparation) &&
         origin.stateEvidence === attachment.stateEvidence &&
+        origin.h5msmAtoms?.length === bindings.length &&
         origin.topologyIndices?.length === bindings.length &&
         bindings.every(
           (atom, i) =>
             count(origin.topologyIndices[i]) &&
+            origin.h5msmAtoms[i].index === atom.index &&
+            origin.h5msmAtoms[i].sourceIndex ===
+              attachment.atoms.sourceIndices[atom.index] &&
+            origin.h5msmAtoms[i].topologyIndex === origin.topologyIndices[i] &&
             origin.topologyIndices[i] ===
               attachment.atoms.topologyIndices[atom.index],
         )
@@ -257,6 +262,58 @@ export function checkStructure(result, entry, request) {
     : "unevaluated";
   if (row.coverage !== coverage) throw Error("invalid-structure");
   return { diagram, row, frame, atoms: attachment.atoms };
+}
+
+// A different observation window may summarize other participants. The
+// prepared axes, query and any recurring atoms must keep their identities.
+export function checkPageTurn(current, { diagram, atoms, frame }) {
+  if (!current || current.index !== diagram.page.structureIndex) return;
+  const before = current.diagram.page.native.page;
+  const after = diagram.page.native.page;
+  const scope = (d, axes, f) => {
+    const { page: raw, evaluationScope } = d.page.native;
+    return JSON.stringify([
+      axes,
+      f,
+      d.parents[0].summary.provenance.preparationNote,
+      d.parents[0].summary.provenance.depositedSource,
+      d.page.analysis,
+      evaluationScope,
+      raw.total_count,
+      raw.structure_source_indices,
+      raw.source_id,
+      raw.source_n_atoms,
+      raw.source_n_structures,
+      raw.evaluated_structure_indices,
+      raw.method,
+      raw.parameters,
+      raw.measure_units,
+      raw.software,
+    ]);
+  };
+  if (
+    scope(current.diagram, current.atoms, current.frame) !==
+      scope(diagram, atoms, frame) ||
+    (before.offset === after.offset
+      ? JSON.stringify(before.occurrence_indices) !==
+        JSON.stringify(after.occurrence_indices)
+      : after.occurrence_indices.some((i) =>
+          before.occurrence_indices.includes(i),
+        ))
+  )
+    throw Error("invalid-structure");
+  const identities = (d) =>
+    d.parents.flatMap((p) => p.summary.provenance.h5msmAtoms);
+  const retained = new Map(
+    identities(current.diagram).map((a) => [a.index, a]),
+  );
+  for (const atom of identities(diagram)) {
+    if (
+      retained.has(atom.index) &&
+      JSON.stringify(retained.get(atom.index)) !== JSON.stringify(atom)
+    )
+      throw Error("invalid-structure");
+  }
 }
 
 export function mountCatalogue({
@@ -494,6 +551,7 @@ export function mountCatalogue({
         entry,
         request,
       );
+      checkPageTurn(current, { diagram, atoms, frame });
       presence.checkPage(diagram, atoms, frame);
       if (
         revisit?.target &&

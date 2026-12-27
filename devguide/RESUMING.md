@@ -246,9 +246,10 @@ For remote work, reproduce the [inventory](SYSTEMS_PROFILE.md#inspect-the-saved-
 with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system),
 [molecular selection](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue),
 [structure navigation](SYSTEMS_PROFILE.md#navigate-a-structure),
-[pair comparison](SYSTEMS_PROFILE.md#compare-two-structures) and
-[live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence).
-Continue with S12. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+[pair comparison](SYSTEMS_PROFILE.md#compare-two-structures),
+[live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence) and
+[indexed role search](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system).
+Continue with S13 on bidirectional MolSysViewer selection. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
 when checking the four sources and larger paged interface. Recheck the
 native scope and map refusals with a draft open. H5MSM navigation always verifies the page.

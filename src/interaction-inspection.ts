@@ -29,10 +29,23 @@ export function describeInteractionAtomSource(
   const deposited = scene.document.covalentSourceMap?.atoms.find(
     (row) => row.nativeIndex === nativeIndex,
   );
-  return (
-    deposited &&
-    `carrier atom ${nativeIndex} → deposited atom ${deposited.sourceIndex}, ID ${deposited.sourceAtomId}`
-  );
+  if (deposited)
+    return `carrier atom ${nativeIndex} → deposited atom ${deposited.sourceIndex}, ID ${deposited.sourceAtomId}`;
+  for (const parent of scene.document.parents) {
+    if (!("summary" in parent)) continue;
+    const rows = parent.summary.provenance.h5msmAtoms;
+    if (!Array.isArray(rows)) continue;
+    const row = rows.find((item) => item.index === nativeIndex);
+    if (!row) continue;
+    const details = [`prepared atom ${row.topologyIndex}`];
+    if (row.name) details.push(row.name);
+    if (row.element) details.push(`element ${row.element}`);
+    if (row.isotope !== null) details.push(`isotope ${row.isotope}`);
+    if (row.depositedIndex !== null)
+      details.push(`deposited atom ${row.depositedIndex}`);
+    return details.join(", ");
+  }
+  return undefined;
 }
 
 /** Accessible description of a target already resolved in this scene. */

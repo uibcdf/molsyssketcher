@@ -14,9 +14,11 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   must recheck the source before restoring these links from a saved session.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
-  worker and tests cleanup. S07 and S09–S11 share the same worker limits
-  when reading the prepared layers or checking a full analysis. S12
-  must measure the larger interface. All routes require trusted files.
+  worker and tests cleanup. S07 and S09–S12 share the same worker limits
+  when reading the prepared layers or checking a full analysis.
+  [S12](evidence/system_interface_20261226.json) measures the full client
+  journeys including the historical interface. A single run cannot set
+  a memory budget for arbitrary inputs. All routes require trusted files.
 - Two observations can represent one presence. S03 checks the owner's
   reduction. [S11](evidence/system_temporal_presence_20261226.json)
   verifies the denominator, reordered samples and links to observations.

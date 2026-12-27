@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "S12. Four prepared references plus the separate historical 1BRS protein interface. Two clients, six exported pages per host and recovery on page change. Includes S09 and S10 regressions.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "sourceBase": "0d2c828b2d89838a170ebe9bb79fc7192b56a098",
+  "sourceSha256": {
+    "desktop/build.py": "6a90ddb8881089b7907a15f2a8eec44ecf1d6e7af08ce0c1bb7c65f14ce89ac3",
+    "devtools/check_owner_exports.py": "dacd6fc62b93ae0b1750e66968c7c6acafbf480c5dca82a156dcf49eb6c3ae47",
+    "devtools/check_system_interface.py": "11fb739385f47d79fa39109df1896f75aaea6a67c22e7df336b9e4c2b9862093",
+    "devtools/check_system_molecules.py": "e1c8db31ce1ba5e3be6b4821412945c9168fc3b8c3b070a2dcc7140c07e4200e",
+    "devtools/check_system_structures.py": "879f8087966a81058471ede7a853bf4bc2feadfe8ed269109a854c5cb0c15669",
+    "devtools/molsysmt_adapter/_private/arguments.py": "731a8ca1a82a7e45d50f6dac8235dcddebe79494064ad0000cd6aa81805c27c6",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devtools/molsysmt_adapter/_private/system_diagram.py": "56e93f6913376406ef6c664d065d0c3253031ad935f428e63329cd22213b06b5",
+    "devtools/molsysmt_adapter/_private/system_molecules.py": "897e079dec0f5ee8c158f981427ec7ff3a8608ce2b4685c6f316c7ba4f8aae91",
+    "devtools/molsysmt_adapter/complex_corpus.py": "e1148c5c91b4bfb744e4b50c7d3ba3224db47c61ea7a6c06b51a002db6313719",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/system_inventory.py": "5281813ba939257a719c61bfe9337945db47aff0800c015fc4a1b731b03adb07",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "c4f8e395a7af120a10ac40f898da37ff733b73ba917748305bf9cca62f937183",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/rdkit_adapter/_private/arguments.py": "3c88264754f2401eeba7a34c6570d51759dafd44a141c2c7aa4b66c1c81e32aa",
+    "devtools/rdkit_adapter/preparation.py": "a2cc14065ed464579aa0626a147ab9d2c4dcba9f085fa05225ff408f12346642",
+    "devtools/receive-desktop-draft.mjs": "22cb90d88912e06c0ecfc6bf50f2deb15dd12403b5ef309023c16e20c3df67fd",
+    "devtools/receive-system-catalogue.mjs": "d1afc284216dc87bf737b03bcb7e78da6b830a342bec261958461228cfb02594",
+    "devtools/receive-system-interface.mjs": "510d5eeb80af0a6e2265c960c70a47ead1f8773c5570e9601dd4140492bfca2a",
+    "devtools/receive-system-links.mjs": "a1c09fb0c44c35669a84af55f26911829531ddc4d262011eeba2f212e8d86da6",
+    "devtools/receive-system-molecules.mjs": "e6598a3e3e8bd2b64913eb40fdbd8948d4b6e95204ebd2fc947962e9c9646380",
+    "devtools/receive-system-structures.mjs": "4460a2b3e14fbb8525569bfede307c7717f40206b8cf7cc82f3e3b605986b3b6",
+    "devtools/system_catalogue_inputs.py": "d38ea36a42d6a241ef1a11126ac3dc0dd2b277669a7b7ebb6753cbc3af1cd6e0",
+    "examples/system-catalogue.mjs": "2fabcf6ddd3413c84001fc79ec6aa24a0d4aa71c8addd5b40b5b5a879650ae9c",
+    "examples/system-links.mjs": "f0c4b49418e2825118300bee7611b1a8091bdb72766e197ddfd428652b0a5464",
+    "examples/system-molecules.mjs": "d8bc61790cbb75fd219c19acbc1a6f5487e530d620b616802fbd8eb57b2aa5ab",
+    "examples/system-presence.mjs": "9e3893a7fd67572f5b840a4656331be067eccb76b61cebcae28ad8e9e47531ef",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.mjs": "3595b14791272a999f8e1d1f587ab222e3f6eb8deaf32e825f1e1d1ae99628b7",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/inspectors.ts": "2f9e11c2bfab2283cf49e5b838f28a27dc280293b11a29e9a740aa4c65282b83",
+    "src/interaction-comparison.ts": "9d18cad53dae8af25e61fcc6dade72c847f70d6abe5ae7680d420d04b5332a71",
+    "src/interaction-diagram.ts": "c77bf64523287b4a40b71d5351b07424539597e75a5893aca391c3c5211cca32",
+    "src/interaction-inspection.ts": "3d1ffa46d452f13d910a41e318fd512fc8a7ecf722b442921afe9fba0c6b36ad",
+    "src/interaction-page.ts": "65bf84c3c1ea72baba041f5209a4eb1633df2ec20034ca1fe14c71de25c4b2c1",
+    "src/interaction-svg.ts": "97cc684cdf9e9eec40db0f954e1769a6d3bfe02dc8ab614f2274077226caca1b",
+    "src/interaction-temporal-summary.ts": "890784a00471473f3a2d6b7552045808f6f1be3fa3774feaa1effd91a48b8a7c",
+    "src/workspace.ts": "a67c8912b81c6e1bff29e474d817a62c76581cf5e10bd5389f195283d32c8931",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "tests/interaction-source-summary.test.mjs": "7aba5a125a315b29fd2ad6efe1850b120b1deedd6338c6b1cf69a7e234a64f8f",
+    "tests/interaction-temporal-summary.test.mjs": "a6014d4f6f7810dfab0c041b4c0816d9894b89575b18df902261a478bf2d5d08",
+    "tests/system-catalogue.test.mjs": "4f7b1d4090e3f89a2c0ce9c6affd29519f55b511b26114904e998d944be2e076"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "sabueso": "0.17.0+122.gcfcbbd42",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadAtReadback": {
+      "molsysmt": "a30c5c907a887de4ebbe59fee50792884c4af07a",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "cfcbbd42feae2902e5b3861351acaa0f7953d77e"
+    },
+    "ownerQuerySha256": {
+      "_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c",
+      "result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4"
+    },
+    "driverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "scope": "Shared editable dependencies. Distribution metadata can predate the checkout revision. The source hashes include the MolSysMT query implementation and the historical development recipe. Sabueso provided only its local CDP test driver."
+  },
+  "inputSha256": {
+    "native/d49-20261203/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "MolSysMT/Barnase-Barstar/1brs.bcif.gz": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "1brs-ionic.json": "f0a85f558d87840c3e929d2566d93fda1ca2917dd810c9276bfffbec634e49cb",
+    "independent-repeat/1brs-historical.h5msm": "7f322860b2275761f8cfcf638e7fe8f01aac61eefe8f4e4763143d9e6cf91f5d",
+    "inputs/1brs-historical.h5msm": "c42b20306e6927830c0de5647592daf3815373e225246fc9303bce7fac96ca78",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/absent.h5msm": "7c4a9788928f70f8629c56781a389a73d01ab26c315ed42c841962788b461f65",
+    "inputs/broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "inputs/empty.h5msm": "6d0f506d8f2a6dd8d61fe8f139a1dc0aac8b56dc86b7ea3e1b50526dd560950b",
+    "inputs/independent.h5msm": "1200203082978b1b8b0678d1f959cbeb9d73aa7fd12bc0235cf77644fa6c2233",
+    "inputs/names.h5msm": "134295385547e6913af9e282622c530bc312ec9c5fdf28c7a6a336e942ac83f6",
+    "inputs/oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "inputs/synthetic-linked.h5msm": "c2b159602a6868bd9b9c9cd411d31c67bb612d97bce543c8f6a786ec46953a41",
+    "inputs/synthetic-pages.h5msm": "b771c2a083bc9fb882cabe336c8018b29de439b735edc9c3166b14643bb6ecb4",
+    "inputs/synthetic-relations.h5msm": "ae53236e76dfe88db5688e774f5f015f538a472c70c05e8d784b76690d49c40e",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceStages": {
+    "browser": "Headless Chromium over loopback using a copy of the staged desktop site.",
+    "qt": "Standalone offscreen Qt WebEngine with automated file dialogs.",
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "limits": "Serial local jobs, one CPU quota, 2 GiB memory maximum, no swap, 128 tasks."
+  },
+  "hosts": {
+    "browser-interface": {
+      "state": "passed",
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63",
+      "checks": {
+        "temporal-presence_first_verified": true,
+        "temporal_empty_verified": true,
+        "temporal_unevaluated_verified": true,
+        "coverage": true,
+        "1iep-cation-pi_first_verified": true,
+        "evaluated_absence_with_charge_model": true,
+        "1brs-ionic_first_verified": true,
+        "ionic_residue_map": true,
+        "4g0c-water-bridge_first_verified": true,
+        "two_deuteriums": true,
+        "1brs-historical_first_verified": true,
+        "historical_first": true,
+        "reject_overlap_retained": true,
+        "reject_renamed_retained": true,
+        "reject_alter_retained": true,
+        "historical_retry_verified": true,
+        "historical_last": true,
+        "historical_back_verified": true,
+        "exact_first_page_on_return": true
+      },
+      "errors": [],
+      "browser": "159.0.8154.58"
+    },
+    "qt-interface": {
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "application": "staged-source",
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63",
+      "workerSha256": "2a7d25e87baa4b1b16799c9707b95b4c87f137f7193822e53eb759ae4c327310",
+      "checks": {
+        "temporal-presence_first_verified": true,
+        "temporal_empty_verified": true,
+        "temporal_unevaluated_verified": true,
+        "coverage": true,
+        "1iep-cation-pi_first_verified": true,
+        "evaluated_absence_with_charge_model": true,
+        "1brs-ionic_first_verified": true,
+        "ionic_residue_map": true,
+        "4g0c-water-bridge_first_verified": true,
+        "two_deuteriums": true,
+        "1brs-historical_first_verified": true,
+        "historical_first": true,
+        "reject_overlap_retained": true,
+        "reject_renamed_retained": true,
+        "reject_alter_retained": true,
+        "historical_retry_verified": true,
+        "historical_last": true,
+        "historical_back_verified": true,
+        "exact_first_page_on_return": true,
+        "qt_open_and_save_dialogs": true,
+        "normal_window_close": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "dialogs": [
+        "AcceptOpen temporal-presence.h5msm",
+        "AcceptSave temporal.json",
+        "AcceptSave temporal.svg",
+        "AcceptOpen 1iep-cation-pi.h5msm",
+        "AcceptSave charge.json",
+        "AcceptSave charge.svg",
+        "AcceptOpen 1brs-ionic.h5msm",
+        "AcceptSave ionic.json",
+        "AcceptSave ionic.svg",
+        "AcceptOpen 4g0c-water-bridge.h5msm",
+        "AcceptSave bridge.json",
+        "AcceptSave bridge.svg",
+        "AcceptOpen 1brs-historical.h5msm",
+        "AcceptSave first.json",
+        "AcceptSave first.svg",
+        "AcceptSave last.json",
+        "AcceptSave last.svg"
+      ]
+    },
+    "browser-frames": {
+      "state": "passed",
+      "checksPassed": 25,
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63"
+    },
+    "qt-frames": {
+      "state": "passed",
+      "checksPassed": 27,
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63"
+    },
+    "browser-links": {
+      "state": "passed",
+      "checksPassed": 26,
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63"
+    },
+    "qt-links": {
+      "state": "passed",
+      "checksPassed": 28,
+      "manifestSha256": "c2e563268c557fe7f38d8ea034fe6337e10671835cdd342db12658cac398ef63"
+    }
+  },
+  "artifactSha256": {
+    "browser-interface/temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "browser-interface/temporal.svg": "2ec7184f0dca1dbd68f60665377664ff1812f95ec533f5cbd25b785d83871c60",
+    "browser-interface/charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "browser-interface/charge.svg": "1363c27ff60f655fdee5a2f364055cc90093e005e8a01a283550393ca02046ce",
+    "browser-interface/ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "browser-interface/ionic.svg": "9a47256f91ffb21cb06c73534e1a9bb44b187deba23f72b98c5d6080e814613f",
+    "browser-interface/bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "browser-interface/bridge.svg": "42298fc4f653b2176d512e253d7f37a0f2e1fb637a860b5dfd75f1518eff5eb2",
+    "browser-interface/first.json": "74abcd1fa6b36408e1272db23f135a00a75b18d28c4f520e8c8747ba753491b8",
+    "browser-interface/first.svg": "239442bd77e3f452c650382f08320bc53022e948c7ee0ce4fc16f83d9c5949b3",
+    "browser-interface/last.json": "bcd66e9c635ccbb59a136679e9783da75380d4e13a450ec1d4f32c81adee77a2",
+    "browser-interface/last.svg": "026a51ef327352f6cff3f478f73fe0a2af4a9320da0245faaccb2391982dc6dd",
+    "qt-interface/temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "qt-interface/temporal.svg": "9b1de8fd9ffaca8a6ad655bbe4f0ae339989a73ac59d407e2cda63fdc19fb5b8",
+    "qt-interface/charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "qt-interface/charge.svg": "cb217043032f6984cc9a6bd89e41fa33ab86887521d56f6140975de9a8470fa3",
+    "qt-interface/ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "qt-interface/ionic.svg": "3c4762e51118cd83946c124501cd00551149f00ec94b81573e3e3dbafe36ef67",
+    "qt-interface/bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "qt-interface/bridge.svg": "f560014c6d03068fc10f32d04345dd227d15e731a54e70b874a5adc06bc83a6d",
+    "qt-interface/first.json": "74abcd1fa6b36408e1272db23f135a00a75b18d28c4f520e8c8747ba753491b8",
+    "qt-interface/first.svg": "90945a06d309fb68e0e490fdcab0c51046f77b4a771a88ada1fbfa14936f3389",
+    "qt-interface/last.json": "bcd66e9c635ccbb59a136679e9783da75380d4e13a450ec1d4f32c81adee77a2",
+    "qt-interface/last.svg": "83dcccb9fb0763bca0dd88d8b34335a4f511382bf55891e3eeea80685603a041",
+    "browser-frames/interaction.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "browser-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "qt-frames/interaction.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "qt-frames/pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c",
+    "browser-links/ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "browser-links/pages.json": "f9441feeccaa8d4e71efcd171f4e762e6f08736e39224ee2d1fab98d90f4d19f",
+    "qt-links/ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "qt-links/pages.json": "f9441feeccaa8d4e71efcd171f4e762e6f08736e39224ee2d1fab98d90f4d19f",
+    "system-inventory.pyz": "2a7d25e87baa4b1b16799c9707b95b4c87f137f7193822e53eb759ae4c327310",
+    "verify-page.pyz": "ccf44b06a1fee3fea6bf3ae453c1cfabad90436319644c286263ad02cc61b4a2"
+  },
+  "measurements": {
+    "receivers": {
+      "browser-interface": {
+        "memory.peak": 338952192,
+        "pids.peak": 59,
+        "elapsedMs": 37556,
+        "pidsEventsMax": 0,
+        "actionsMs": {
+          "temporal-presence_catalogue": 1351,
+          "temporal-presence_first": 2649,
+          "temporal_empty": 2435,
+          "temporal_unevaluated": 2595,
+          "1iep-cation-pi_catalogue": 1423,
+          "1iep-cation-pi_first": 2344,
+          "1brs-ionic_catalogue": 1175,
+          "1brs-ionic_first": 2046,
+          "4g0c-water-bridge_catalogue": 1226,
+          "4g0c-water-bridge_first": 2619,
+          "1brs-historical_catalogue": 1258,
+          "1brs-historical_first": 2101,
+          "reject_overlap": 1520,
+          "reject_renamed": 1559,
+          "reject_alter": 2173,
+          "historical_retry": 2141,
+          "historical_back": 2227
+        }
+      },
+      "qt-interface": {
+        "memory.peak": 833523712,
+        "pids.peak": 48,
+        "elapsedMs": 48980,
+        "pidsEventsMax": 0,
+        "actionsMs": {
+          "temporal-presence_catalogue": 1414,
+          "temporal-presence_first": 2886,
+          "temporal_empty": 2682,
+          "temporal_unevaluated": 2738,
+          "1iep-cation-pi_catalogue": 1548,
+          "1iep-cation-pi_first": 2667,
+          "1brs-ionic_catalogue": 1538,
+          "1brs-ionic_first": 2400,
+          "4g0c-water-bridge_catalogue": 1418,
+          "4g0c-water-bridge_first": 2873,
+          "1brs-historical_catalogue": 1455,
+          "1brs-historical_first": 2401,
+          "reject_overlap": 1717,
+          "reject_renamed": 1708,
+          "reject_alter": 2343,
+          "historical_retry": 2258,
+          "historical_back": 2482
+        }
+      }
+    },
+    "method": "One independent systemd unit per client, one observation per action, serial execution. Action wall time in milliseconds includes driver, worker and two animation frames after the UI settles. The elapsedMs field spans the receiver command including startup, files, selections, saves and shutdown. The memory.peak field is Linux cgroup v2 peak memory in bytes across the full run including launcher, automation, client, workers and charged cache. No build or readback in the measurement units. The pids.peak field includes threads. No task limit events were observed."
+  },
+  "readback": {
+    "commands": [
+      "python -m devtools.check_system_interface INPUTS BROWSER_INTERFACE QT_INTERFACE",
+      "python -m devtools.check_system_structures INPUTS BROWSER_FRAMES QT_FRAMES",
+      "python -m devtools.check_system_structures --links INPUTS BROWSER_LINKS QT_LINKS"
+    ],
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "comparison": "Byte-identical JSON for all six exports across clients. Each native page and its quantities were checked with MolSysMT and PyUnitWizard. SVG metadata preserves analysis identity, original record text, visible occurrences and indexed provenance. SVG layout and bytes can vary across hosts.",
+    "exports": {
+      "temporal": {
+        "input": "temporal-presence",
+        "structure": 0,
+        "offset": 0
+      },
+      "charge": {
+        "input": "1iep-cation-pi",
+        "structure": 0,
+        "offset": 0
+      },
+      "ionic": {
+        "input": "1brs-ionic",
+        "structure": 0,
+        "offset": 0
+      },
+      "bridge": {
+        "input": "4g0c-water-bridge",
+        "structure": 0,
+        "offset": 0
+      },
+      "first": {
+        "input": "1brs-historical",
+        "structure": 0,
+        "offset": 0
+      },
+      "last": {
+        "input": "1brs-historical",
+        "structure": 0,
+        "offset": 8
+      }
+    }
+  },
+  "observations": [
+    "The temporal reference has two observations at structure 0, evaluated absence at 1 and no evaluation at 2.",
+    "1IEP structure 0 has zero cation-pi observations for the supplied receptor with RDKit PDB perception and the STI SDF declaration. Net formal charges are +37 and +1.",
+    "The ionic 1BRS preparation retains OD1 in ASP D39 at topology row 17 and deposited atom 2896. The ionic distance is 0.24972514891376116 nm.",
+    "4G0C retains six roles and ten measurement fields. Both indexed hydrogens have isotope 2. The first is D2 at prepared row 34 and source 4394. The second is DN4 at row 31 and source 4076.",
+    "The separate historical control has 3159 atoms and 3193 edges on a prepared copy. The two windows retain 16 native Baker-Hubbard observations. Occurrence 0 uses 431, 432, 2400. Occurrence 15 uses 2267, 2268, 896.",
+    "An overlapping occurrence, a changed name for shared atom 2361 and an altered seal each preserved the accepted diagram, selected donor and page position. Retrying showed occurrences 8 through 15. Going back restored the first native page.",
+    "A second regeneration produced the same declaration and both native windows. Its file digest is recorded separately."
+  ],
+  "additionalChecks": {
+    "python": "PASS exit=0 | 86 passed | 25.38s | 3 warnings",
+    "warnings": "Three LegacyH5MSMWarning notices while reading the pinned legacy input. The derived control uses H5MSM 1.0.",
+    "pythonModules": [
+      "test_real_interface.py",
+      "test_open_fragments.py",
+      "test_system_attachment.py",
+      "test_system_inventory.py",
+      "test_system_worker.py",
+      "test_validated_draft.py",
+      "test_workspace_draft_handoff.py",
+      "test_investigation.py"
+    ],
+    "nodeCatalogueWorkerSourceSummariesComparisonAndPresence": 27,
+    "chromiumInteractionRegressions": 17,
+    "npmRunCheck": {
+      "mainPassed": 180,
+      "experimentalPassed": 14,
+      "documentation": "passed",
+      "reportIndexes": "current"
+    },
+    "cleanConsumer": {
+      "files": 91,
+      "integrity": "sha512-avwcIoA1sqJ1mNWi06Jv+LzvJzpzwjPCBq/iWo3K3Kd0sM4EH3UVAkxOBJd842rSTZurK/VMtopGAx2I4//boQ=="
+    },
+    "ruff": "Check and format passed for desktop and devtools"
+  },
+  "limits": [
+    "The historical development control declares existing edges covalent on an independent copy and assumes complete connectivity. The ionic preparation remains separate. Regeneration may change the H5MSM file digest. Both hosts used the same staged bytes.",
+    "Single Linux measurements include automation and the five-file journey. They do not set performance limits or measure physical input latency.",
+    "Saved diagrams retain source context. Session persistence remains in S14. Local source staging only, without a new distribution, remote CI, physical display acceptance or W14 review."
+  ]
+}

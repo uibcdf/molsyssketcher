@@ -30,6 +30,9 @@ explains source indices, chemical states, empty results and file limits.
 You can [follow a role to its atoms](devguide/SYSTEMS_PROFILE.md#follow-roles-across-structures)
 in a matching drawing or [compare two evaluated structures](devguide/SYSTEMS_PROFILE.md#compare-two-structures)
 and inspect each occurrence with its original measurements.
+In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
+for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
+the analysis source from the prepared topology and any deposited map.
 For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
 to request uniform and weighted results from MolSysMT. Check which structures
 contributed to the denominator and open any original occurrence from the table.

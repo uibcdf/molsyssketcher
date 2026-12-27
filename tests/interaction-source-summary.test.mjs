@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   buildInteractionDiagramScene,
+  describeInteractionTarget,
   prepareInteractionDiagram,
   prepareInteractionDiagramSnapshot,
   inspectInteractionDiagram,
@@ -111,6 +112,47 @@ test("summary admission refuses ambiguous source membership, unsupported schemas
   });
   assert.throws(() => prepareInteractionDiagram(d), { code: "invalid-input" });
   assert.equal(called, 0);
+});
+
+test("indexed summary details follow exact bindings in the inspector and on JSON admission", () => {
+  const d = structuredClone(corpus.cases[0].input);
+  for (const p of d.parents) {
+    const rows = p.summary.provenance.atoms.map((a) => ({
+      index: a.index,
+      sourceIndex: a.sourceIndex,
+      topologyIndex: a.index,
+      element: a.element,
+      name: a.name,
+      isotope: null,
+      depositedIndex: null,
+    }));
+    p.summary.provenance = {
+      h5msmAtoms: rows,
+      topologyIndices: rows.map((r) => r.topologyIndex),
+    };
+  }
+  const scene = build(d);
+  const pick = inspectDiagramTarget(scene, scene.incidences[0].id);
+  assert.match(
+    describeInteractionTarget(scene, pick),
+    /prepared atom 431, NZ, element N/,
+  );
+  for (const mutate of [
+    (p) => p.h5msmAtoms.reverse(),
+    (p) => p.h5msmAtoms[0].sourceIndex++,
+    (p) => p.h5msmAtoms[0].topologyIndex++,
+    (p) => (p.h5msmAtoms[0].isotope = 0),
+    (p) => (p.h5msmAtoms[0].isotope = "2"),
+    (p) => (p.h5msmAtoms[0].depositedIndex = 1),
+    (p) => (p.preparationNote = "Different model"),
+    (p) => delete p.h5msmAtoms,
+  ]) {
+    const changed = structuredClone(d);
+    mutate(changed.parents[0].summary.provenance);
+    assert.throws(() => prepareInteractionDiagram(changed), {
+      code: "invalid-input",
+    });
+  }
 });
 
 test("schema-3 source-summary snapshots preserve pages, filters, pins and refusal compatibility with older documents", () => {

@@ -56,25 +56,32 @@ def _targets(topology):
             yield {"kind": kind, "index": index, "name": name, "topologyIndices": atoms}
 
 
+def ionic_report(chemistry, analysis, frame):
+    """Admit a deposited map only on the received output axes and revision."""
+    report = chemistry.get_preparation_history()[-1]["report"] | {
+        "output_sha256": analysis["generation"]
+    }
+    data = (json.dumps(report, indent=2) + "\n").encode()
+    if (
+        analysis["generation"] != IONIC_CARRIER
+        or sha256(data).hexdigest() != IONIC_REPORT
+        or report["name"] != analysis["id"]
+        or report["output_chemical_state_index"] != frame["chemicalStateIndex"]
+        or report["output_structure_index"] != frame["structureIndex"]
+    ):
+        raise CorrespondenceError()
+    return report, data
+
+
 def _ionic(msm, path, analysis, frame, indices):
-    """Recover the exact preparation report and use the existing open-residue provider."""
+    """Use the existing open-residue provider for the exact preparation."""
     import numpy as np
     import pyunitwizard as puw
 
     from ..ionic_fragments import prepare_ionic_fragments
 
     model = msm.h5msm.read(path)
-    report = model.chemical_states.get_preparation_history()[-1]["report"] | {
-        "output_sha256": analysis["generation"]
-    }
-    data = (json.dumps(report, indent=2) + "\n").encode()
-    if (
-        sha256(data).hexdigest() != IONIC_REPORT
-        or report["name"] != analysis["id"]
-        or report["output_chemical_state_index"] != frame["chemicalStateIndex"]
-        or report["output_structure_index"] != frame["structureIndex"]
-    ):
-        raise CorrespondenceError()
+    report, data = ionic_report(model.chemical_states, analysis, frame)
     documents, _ = prepare_ionic_fragments(model, report, data, analysis, msm, puw, np)
     for document in documents:
         if [atom["providerIndex"] for atom in document["atoms"]] == indices:

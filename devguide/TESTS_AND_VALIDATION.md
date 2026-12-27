@@ -25,7 +25,7 @@ compares every displayed reference page with the original MolSysMT query,
 checks the JSON and SVG records in two unit policies, and covers both
 accepted and failed navigation with a modified draft. The additional
 synthetic case spans two observation pages, reordered structure indices
-and two chemical states. Real large-interface validation remains in S12.
+and two chemical states. S12 covers a separate protein interface.
 
 The [S10 receipt](evidence/system_frame_comparison_20261226.json)
 checks the 1BRS negative group in both directions and both occurrences
@@ -46,6 +46,25 @@ controls distinguish two directed relations with weighted fractions of
 and open occurrence 8 on the second page of a nine-observation structure.
 The receivers also exercise canceled replies, a changed denominator,
 an altered page, a seal failure and a change of chemical state.
+
+The [S12 receipt](evidence/system_interface_20261226.json) covers four
+reference files and two pages of a separate historical 1BRS preparation.
+Both clients retained the selected donor after a repeated occurrence,
+a changed name on a shared atom and an altered quantity seal. A valid
+retry showed the last occurrence, then the first page reopened unchanged.
+Each client saved six diagrams and SVGs. The JSON bytes match across hosts.
+Readback checks both sets of SVG metadata against the original records
+under Pint in nm/ps and pm/fs.
+
+| Ixtlilton host | Checks | Historical first page | Second page on retry | Return | Whole run peak |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Headless Chromium | 19 | 2,101 ms | 2,141 ms | 2,227 ms | 323.25 MiB |
+| Offscreen Qt | 21 | 2,401 ms | 2,258 ms | 2,482 ms | 794.91 MiB |
+
+Each value is a single observation. Action times include provider calls,
+verification and two animation frames. The cgroup peak covers the launcher,
+driver, host and workers throughout the five-file journey. Staging and
+readback ran separately. These controls set no performance threshold.
 Independent readback uses the exact files and checks the original
 queries, JSON and SVG under Pint in nm/ps and pm/fs.
 

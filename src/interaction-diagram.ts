@@ -3,7 +3,10 @@ import type { ControllerOptions } from "./controller.js";
 import { SketcherError } from "./diagnostics.js";
 import { prepareSuppliedMolecule, sameMolecularContext } from "./documents.js";
 import { prepareInteractionPage } from "./interaction-page.js";
-import type { InteractionPage } from "./interaction-page.js";
+import type {
+  InteractionAtomBinding,
+  InteractionPage,
+} from "./interaction-page.js";
 import { buildInteractionTopology } from "./interaction-topology.js";
 import type { InteractionPresentationGroup } from "./interaction-topology.js";
 import { sameJson, snapshotJson } from "./json.js";
@@ -109,6 +112,79 @@ function index(value: unknown, n: number): number {
   return value as number;
 }
 
+const validIndex = (value: unknown): value is number =>
+  typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+
+// Only this extension of free-form provenance feeds inspector identities.
+// Existing summary documents without indexed details remain readable.
+function checkIndexedAtoms(
+  origin: Record<string, unknown>,
+  binding: readonly InteractionAtomBinding[],
+  deposited: Set<number>,
+) {
+  const {
+    h5msmAtoms: rows,
+    topologyIndices,
+    depositedSource,
+    preparationNote,
+  } = origin;
+  if (
+    !Array.isArray(rows) ||
+    rows.length !== binding.length ||
+    !Array.isArray(topologyIndices) ||
+    topologyIndices.length !== rows.length ||
+    (preparationNote !== undefined &&
+      (typeof preparationNote !== "string" ||
+        !preparationNote.trim() ||
+        preparationNote.length > 512))
+  )
+    fail("Incomplete indexed source summary.");
+  if (depositedSource !== undefined) {
+    const source = object(depositedSource);
+    keys(source, ["uri", "sha256"]);
+    if (
+      typeof source.uri !== "string" ||
+      !source.uri.trim() ||
+      typeof source.sha256 !== "string" ||
+      !/^[0-9a-f]{64}$/.test(source.sha256)
+    )
+      fail("Missing the deposited revision for indexed atoms.");
+  }
+  const optionalLabel = (value: unknown) =>
+    value === null ||
+    (typeof value === "string" && !!value.trim() && value.length <= 256);
+  for (const [i, atom] of binding.entries()) {
+    const row = object(rows[i]);
+    keys(row, [
+      "index",
+      "sourceIndex",
+      "topologyIndex",
+      "name",
+      "element",
+      "isotope",
+      "depositedIndex",
+    ]);
+    if (
+      row.index !== atom.index ||
+      row.sourceIndex !== atom.sourceIndex ||
+      !validIndex(row.topologyIndex) ||
+      row.topologyIndex !== topologyIndices[i] ||
+      !optionalLabel(row.name) ||
+      !optionalLabel(row.element) ||
+      (row.isotope !== null && (!validIndex(row.isotope) || row.isotope === 0))
+    )
+      fail("Indexed atom details differ from the source summary.");
+    const id = row.depositedIndex;
+    if (depositedSource === undefined) {
+      if (id !== null) fail("Missing deposited atom source.");
+    } else {
+      if (!validIndex(id) || deposited.has(id))
+        fail("Ambiguous deposited atom index.");
+      deposited.add(id);
+    }
+  }
+}
+
 function prepareCovalentSourceMap(input: unknown, page: InteractionPage) {
   const map = object(input);
   keys(map, [
@@ -130,8 +206,6 @@ function prepareCovalentSourceMap(input: unknown, page: InteractionPage) {
     )
   )
     fail("Supply the exact deposited covalent source revision.");
-  const validIndex = (value: unknown): value is number =>
-    typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
   const native = page.native.page;
   const parameters = native.parameters as Readonly<Record<string, JsonValue>>;
   if (
@@ -239,6 +313,9 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
   )
     fail("Supply every exact diagram parent once.");
   const seen = new Set<number>();
+  const deposited = new Set<number>();
+  let indexedCount = 0;
+  let indexedContext: unknown;
   let atoms = 0;
   for (const value of root.parents) {
     const parent = object(value);
@@ -342,10 +419,27 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
         fail(
           "Supply a complete declared source atom subset and an explicit unavailable-detail reason.",
         );
-      object(summary.provenance);
+      const origin = object(summary.provenance);
+      if (Object.hasOwn(origin, "h5msmAtoms")) {
+        checkIndexedAtoms(origin, binding, deposited);
+        const context = [
+          origin.frame,
+          origin.stateEvidence,
+          origin.preparationNote,
+          origin.depositedSource,
+        ];
+        if (indexedCount && !sameJson(indexedContext, context))
+          fail(
+            "Indexed summaries must describe the same frame and preparation.",
+          );
+        indexedContext = context;
+        indexedCount++;
+      }
       atoms += ids.length;
     }
   }
+  if (indexedCount && indexedCount !== count)
+    fail("Supply indexed source details for every parent on this page.");
   if (
     covalentSourceMap &&
     mappedContinuations.size !== covalentSourceMap.atoms.size

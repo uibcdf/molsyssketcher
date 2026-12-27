@@ -36,14 +36,13 @@ def _record_stage(stages, name, started, **extent):
     stages.append(row)
 
 
-def generate(source=None, *, timings=None, page_size=2):
+def _prepare_control(source, *, timings=None):
+    """Prepare the same pinned model for the gallery and the H5MSM reader."""
     started = perf_counter_ns()
     import molsysmt as msm
     import numpy as np
     import pyunitwizard as puw
 
-    if page_size not in (2, 4, 8):
-        raise ValueError("Use an admitted two-, four- or eight-observation interface window.")
     stages = None if timings is None else timings.setdefault("stages", [])
     _record_stage(stages, "provider-imported", started)
     source = (
@@ -94,13 +93,6 @@ def generate(source=None, *, timings=None, page_size=2):
     )
     assert msm.get(original, element="bond", bond_type=True) == original_types
     assert hashlib.sha256(source.read_bytes()).hexdigest() == digest
-    atom_ids, atom_names, atom_types, atom_groups = msm.get(
-        model, element="atom", atom_id=True, atom_name=True, atom_type=True, group_index=True
-    )
-    group_ids, group_names, group_molecules = msm.get(
-        model, element="group", group_id=True, group_name=True, molecule_index=True
-    )
-    molecule_names = msm.get(model, element="molecule", molecule_name=True)
     declaration = {
         "profile": "barnase-barstar-legacy-covalent-control@1",
         "source": {
@@ -141,6 +133,25 @@ def generate(source=None, *, timings=None, page_size=2):
         ],
         "qualification": "Declared development control, not a qualified experimental chemical state or researcher-accepted figure",
     }
+    return model, analysis, declaration, coordinates
+
+
+def generate(source=None, *, timings=None, page_size=2):
+    if page_size not in (2, 4, 8):
+        raise ValueError("Use an admitted two-, four- or eight-observation interface window.")
+    model, analysis, declaration, coordinates = _prepare_control(source, timings=timings)
+    import molsysmt as msm
+    import pyunitwizard as puw
+
+    stages = None if timings is None else timings["stages"]
+    digest = declaration["source"]["sha256"]
+    atom_ids, atom_names, atom_types, atom_groups = msm.get(
+        model, element="atom", atom_id=True, atom_name=True, atom_type=True, group_index=True
+    )
+    group_ids, group_names, group_molecules = msm.get(
+        model, element="group", group_id=True, group_name=True, molecule_index=True
+    )
+    molecule_names = msm.get(model, element="molecule", molecule_name=True)
 
     def ref(identifier):
         return {

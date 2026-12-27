@@ -23,6 +23,18 @@ export async function intercept(mode) {
       return;
     }
     const native = result.window.diagram.page.native;
+    if (mode === "renamed") {
+      result.window.diagram.parents
+        .flatMap((p) => p.summary.provenance.h5msmAtoms)
+        .find((a) => a.index === 2361).name = "changed";
+      send(JSON.stringify(result));
+      return;
+    }
+    if (mode === "overlap") {
+      native.page.occurrence_indices[0] = 7;
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "occurrence") {
       native.page.occurrence_indices[1] += 1;
       send(JSON.stringify(result));
@@ -73,6 +85,20 @@ export async function intercept(mode) {
   }
 }
 
+export async function openSystem({ page, click, load, previous }, name) {
+  if (!(await page.evaluate(() => document.querySelector("#systems").open)))
+    await click("#systems > summary");
+  await page.evaluate(() => {
+    document.querySelector("#system-status").textContent = "";
+  });
+  await load("#system-file", join(previous, name + ".h5msm"));
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#system-status").textContent ===
+      "Catalogue opened.",
+  );
+}
+
 export async function receiveStructures({
   page,
   check,
@@ -85,19 +111,7 @@ export async function receiveStructures({
   await page.waitForFunction(() => !!window.workspaceExample);
   const pages = {};
   let step = 0;
-  const catalogue = async (name) => {
-    if (!(await page.evaluate(() => document.querySelector("#systems").open)))
-      await click("#systems > summary");
-    await page.evaluate(() => {
-      document.querySelector("#system-status").textContent = "";
-    });
-    await load("#system-file", join(previous, name + ".h5msm"));
-    await page.waitForFunction(
-      () =>
-        document.querySelector("#system-status").textContent ===
-        "Catalogue opened.",
-    );
-  };
+  const catalogue = (name) => openSystem({ page, click, load, previous }, name);
   const show = async (id) => {
     await click("#system-" + id);
     await page.waitForFunction(

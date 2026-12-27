@@ -373,6 +373,10 @@ function mountSourceLabels(
         "Chemical state $1",
       );
       analysis.textContent += ` · Source ${source} · ${state} · Indexed source summaries`;
+      const { h5msmAtoms, preparationNote } =
+        diagram.parents[0].summary.provenance;
+      if (h5msmAtoms && preparationNote)
+        analysis.textContent += " · " + preparationNote;
     }
     if (!molecule || !diagram) {
       match = undefined;
