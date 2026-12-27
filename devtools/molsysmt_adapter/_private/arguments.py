@@ -75,6 +75,7 @@ def validate_structure_window(value, ctx):
             "resolve",
             "preparation",
             "pageOffset",
+            "viewer",
             "targets",
             "target",
         }
@@ -84,7 +85,11 @@ def validate_structure_window(value, ctx):
         or not integer(value["limit"], STRUCTURE_WINDOW_LIMIT)
         or not value["limit"]
         or type(value.get("resolve", False)) is not bool
-        or len(value.keys() & {"pageOffset", "targets", "target"}) > 1
+        or len(value.keys() & {"pageOffset", "targets", "target", "viewer"}) > 1
+        or (
+            "viewer" in value
+            and (value["viewer"] is not True or value["limit"] != 1 or "preparation" not in value)
+        )
         or (
             ("targets" in value or "target" in value)
             and (

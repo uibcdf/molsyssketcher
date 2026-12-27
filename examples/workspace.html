@@ -397,6 +397,28 @@
     #system-status {
       margin: 6px 0 0;
     }
+    #system-model {
+      position: relative;
+      margin: 10px 0;
+      border: 1px solid #a3b8c4;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    #system-model iframe {
+      display: block;
+      width: 100%;
+      height: clamp(290px, 45vh, 480px);
+      border: 0;
+      margin-top: 8px;
+    }
+    #system-model iframe[data-pending] {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+    #model-status {
+      overflow-wrap: anywhere;
+    }
     #system-position:empty,
     #system-cancel:disabled,
     #system-status:empty {
@@ -951,6 +973,15 @@
     <button type="button" id="system-next">Next structure</button>
     <button
       type="button"
+      id="system-viewer"
+      hidden
+      aria-controls="system-model"
+      aria-expanded="false"
+    >
+      Open in 3D
+    </button>
+    <button
+      type="button"
       id="system-browse"
       aria-controls="system-targets"
       aria-expanded="false"
@@ -963,6 +994,15 @@
     </span>
   </form>
   <p id="system-position"></p>
+  <section id="system-model" hidden aria-label="Linked MolSysViewer model">
+    <div class="exports">
+      <strong>MolSysViewer</strong>
+      <button id="model-focus" type="button" disabled>Focus role in 3D</button>
+      <button id="model-close" type="button">Close 3D</button>
+    </div>
+    <p id="model-status" role="status"></p>
+    <div id="model-choices" class="exports"></div>
+  </section>
   <div id="system-progress">
     <p id="system-status" role="status"></p>
     <button type="button" id="system-cancel" disabled>Cancel reading</button>

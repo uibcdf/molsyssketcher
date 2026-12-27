@@ -42,7 +42,7 @@ the same resources as the desktop build. No installation is needed.
 ```
 
 Save files outside the temporary directory. For a strict 1BRS review,
-replace `--editor --systems` with `--verify-quantities`. The three options
+replace `--editor --systems` with `--verify-quantities`. The options
 and their Python dependencies are described below. Use the
 [browser workspace](../devguide/RESUMING.md#browser-workspace-for-remote-review)
 for a remote session.
@@ -108,6 +108,12 @@ structure number and press **Open structure**. The app checks the original
 page and measurements before showing indexed source summaries in the
 Interaction View. Use **Previous structure** and **Next structure** to
 browse the same analysis. A failed read keeps the current diagram.
+
+For an optional 3D panel add `--viewer` alongside `--systems` when
+staging. Use the same Python environment with MolSysViewer at build
+and launch. **Open in 3D** loads the verified structure on request.
+See [Inspect a role in 3D](../devguide/SYSTEMS_PROFILE.md#inspect-a-role-in-3d)
+for the model limits, selection rules and recovery steps.
 
 Choose **Browse molecules** at the current structure index to search
 the topology. **Open in Molecular View** uses RDKit in the same Python

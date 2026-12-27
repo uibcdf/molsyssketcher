@@ -6,11 +6,13 @@ import subprocess
 import sys
 import tempfile
 import time
+from hashlib import sha256
 from io import BytesIO
 
 import pytest
 
 from desktop.build import build_inventory_worker
+from desktop.molsyssketcher_desktop import _site
 from devtools.molsysmt_adapter._private.arguments import H5MSM_FILE_LIMIT
 from devtools.system_inventory_worker import _structure_request
 
@@ -27,6 +29,10 @@ def test_structure_header_is_bounded_and_preserves_binary_input():
     }
     data = BytesIO(json.dumps(sample).encode() + b"\n" + raw)
     assert _structure_request(data) == sample and data.read() == raw
+    model = {"analysis": request["analysis"], "offset": 1, "preparation": {}, "viewer": True}
+    data = BytesIO(json.dumps(model).encode() + b"\n" + raw)
+    assert _structure_request(data) == model | {"limit": 1, "resolve": True}
+    assert data.read() == raw
     for header in (
         b"{}",
         b"{}\n",
@@ -35,9 +41,51 @@ def test_structure_header_is_bounded_and_preserves_binary_input():
         b"\xff\n",
         json.dumps(request | {"limit": 2}).encode() + b"\n",
         json.dumps(sample | {"offset": 0}).encode() + b"\n",
+        json.dumps(model | {"pageOffset": 0}).encode() + b"\n",
     ):
         with pytest.raises(ValueError):
             _structure_request(BytesIO(header))
+
+
+def test_desktop_admits_the_optional_viewer_only_as_a_complete_matching_set(tmp_path):
+    names = set(_site.ENTRY_MIME_TYPES) | {
+        _site.MODULE,
+        _site.SYSTEM_CATALOGUE,
+        "workspace-provider.mjs",
+        "system-molecules.mjs",
+        "system-links.mjs",
+        "system-presence.mjs",
+    }
+    assets = {name: b"test" for name in names}
+    assets["index.html"] = b'<meta name="system-inventory">'
+
+    def admit():
+        files = []
+        for name, body in assets.items():
+            path = tmp_path / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)
+            files.append({"path": name, "sha256": sha256(body).hexdigest()})
+        manifest = {
+            "schemaVersion": 1,
+            "kind": "workspace-example",
+            "module": _site.MODULE,
+            "files": files,
+        }
+        (tmp_path / "handoff-manifest.json").write_text(json.dumps(manifest))
+        return _site._read_site(tmp_path)
+
+    assert not _site.VIEWER_FILES.intersection(admit())
+    assets.update({name: b"test" for name in _site.VIEWER_FILES})
+    digest = sha256(assets["viewer.js"]).hexdigest()
+    assets["index.html"] += f'<meta name="system-viewer" content="{digest}">'.encode()
+    assert admit()["structure.html"][0] == b"text/html"
+    assets["viewer.js"] = b"different"
+    with pytest.raises(ValueError, match="revision"):
+        admit()
+    del assets["structure.mjs"]
+    with pytest.raises(ValueError, match="incomplete"):
+        admit()
 
 
 def test_worker_is_reproducible_and_handles_unavailable_dependencies(tmp_path):

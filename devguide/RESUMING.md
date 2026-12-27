@@ -247,9 +247,11 @@ with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system),
 [molecular selection](SYSTEMS_PROFILE.md#select-a-molecule-chain-or-residue),
 [structure navigation](SYSTEMS_PROFILE.md#navigate-a-structure),
 [pair comparison](SYSTEMS_PROFILE.md#compare-two-structures),
-[live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence) and
-[indexed role search](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system).
-Continue with S13 on bidirectional MolSysViewer selection. The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
+[live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence),
+[indexed role search](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
+and [optional MolSysViewer selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
+Continue with S14 on saving a versioned session and rechecking its source.
+The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
 when checking the four sources and larger paged interface. Recheck the
 native scope and map refusals with a draft open. H5MSM navigation always verifies the page.

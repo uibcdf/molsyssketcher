@@ -9,6 +9,8 @@ import {
   inspectWorkspaceRelationship,
   interactionTypeLabel,
   isDraftInteractionHistorical,
+  mapInteractionParticipantToViewer,
+  mapViewerSelectionToInteractionRoles,
   prepareInteractionDiagramSnapshot,
   prepareMolecularViewDraftSnapshot,
   prepareMolecularViewSnapshot,
@@ -99,9 +101,19 @@ function explainRefusal(error) {
   }
   return "Check the selected file and the availability of its preparation or verification service.";
 }
+const runtime = document.querySelector('meta[name="system-viewer"]')?.content;
+const viewer = runtime
+  ? (await import("./system-viewer.mjs")).mountSystemViewer({
+      runtime,
+      interaction: () => workspace.views.interaction,
+      forward: mapInteractionParticipantToViewer,
+      reverse: mapViewerSelectionToInteractionRoles,
+    })
+  : null;
 const catalogue = document.querySelector('meta[name="system-inventory"]')
   ? (await import("./system-catalogue.mjs")).mountCatalogue({
       publish: openStructure,
+      viewer,
       openMolecule: openSystemMolecule,
       compare: compareInteractionDiagrams,
       inspectSummary: inspectInteractionTemporalSummary,
@@ -1383,6 +1395,7 @@ window.workspaceExample = {
   samples,
 };
 window.addEventListener("pagehide", (event) => {
+  viewer?.close();
   catalogue?.cancel();
   if (event.persisted) return;
   ++intent;

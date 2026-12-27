@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S12.
+skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S13.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -210,6 +210,28 @@ node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-interface" \
   "$SABUESO" interface "$work/controls" --staged
 python -m devtools.check_system_interface "$work/controls" \
   "$work/browser-interface" "$work/qt-interface"
+```
+
+For [S13](evidence/system_viewer_20261226.json), reuse the S10 inputs
+generated with `--linked`. The optional profile requires MolSysViewer
+in the Python environment for staging and both receivers. Keep that
+revision fixed. Exercise the S10 commands separately without `--viewer`
+and compare the saved pairs. These clients use software WebGL on Linux.
+
+```bash
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py
+node --test --test-isolation=none tests/interaction-link.test.mjs tests/system-viewer.test.mjs
+python desktop/build.py "$work/viewer" --stage-only --systems --editor --viewer
+cp -R "$work/viewer/molsyssketcher_desktop/site" "$work/viewer-site"
+node devtools/receive-system-catalogue.mjs "$work/viewer-site" \
+  "$work/browser-viewer" "$work/inputs" viewer
+node devtools/receive-desktop-draft.mjs "$work/viewer" "$work/qt-viewer" \
+  "$SABUESO" viewer "$work/inputs" --staged
+cmp "$work/browser-viewer/ionic.json" "$work/qt-viewer/ionic.json"
+cmp "$work/browser-links/ionic.json" "$work/browser-viewer/ionic.json"
+cmp "$work/qt-links/ionic.json" "$work/qt-viewer/ionic.json"
 ```
 
 Run each receiver in a fresh bounded Linux cgroup on Ixtlilton. Record

@@ -266,6 +266,41 @@ the diagram in its original molecular context. Closing the catalogue or
 reopening a saved workspace ends the live link. To restore it, open the
 source file and both selections again.
 
+## Inspect a role in 3D
+
+Stage the [browser](WORKSPACE_DESIGN.md#reproduce-the-comparison-gallery)
+or [local Qt app](../desktop/README.md#inspect-a-trusted-h5msm-file) with
+`--systems --viewer`. This adds the local MolSysViewer runtime to the
+workspace. Use the same Python environment for staging and serving. The
+3D panel needs WebGL. The two 2D views work independently with `--systems`
+alone.
+
+1. Open the ionic 1BRS file and choose **Open structure**, then
+   **Open in 3D**. In the interaction inspector, search for `OD1` and
+   select the negative role. All three prepared atoms (16, 17 and 18)
+   are selected together. **Focus role in 3D** moves the camera on request.
+2. Open the group list inside MolSysViewer and select ARG A83. The diagram
+   selects the positive role. The 3D selection keeps all 11 residue atoms.
+   Picking only part of a role cannot select that role.
+3. In the 4G0C water bridge, select the first hydrogen role to follow source
+   atom 4394 to model atom 34. Pick the DOD group in 3D. Three buttons
+   distinguish its donor, hydrogen and acceptor roles by occurrence and
+   participant index. Choosing a role leaves the original group selected.
+
+**Reload 3D** prepares a fresh model. A failed request leaves the previous
+model available. **Close 3D** also cancels an opening in progress. A new
+catalogue or diagram retires the link. If you move to another frame
+inside MolSysViewer, use **Next structure** or **Previous structure** in
+the workspace and reopen 3D for the intended diagram. The workspace
+never moves an observation to a different structure. A saved 2D workspace
+does not contain a live controller or an H5MSM file.
+
+The [development profile](LINKED_VIEW_PROFILE.md#prepared-system-workspace)
+requires a verified page, one chemical state, aligned topology, chemistry
+and coordinate axes, and at most 8,192 atom–frame pairs. The reader's
+serialized size and time limits also apply. A refused 3D model leaves both
+2D views available.
+
 ## Compare two structures
 
 1. Open structure 0 of `temporal-presence.h5msm`. Choose **Compare from
@@ -529,6 +564,13 @@ document. A prepared document carries `provider.options.h5msm` version 1.
 Its atom rows are keyed by semantic atom ID and include the analysis,
 source, topology, chemical state and structure atom indices. Deposited
 indices stay in the existing covalent continuation declaration.
+
+For 3D, request `"viewer": true` and the same frame's `preparation` in
+place of `target`. The response adds `window.viewer` with `runtimeSha256`,
+`atomCount`, `structureCount` and the MolSysViewer `payload`. This
+separate request can materialize the complete prepared model, up to
+8,192 atom–frame pairs. The client creates a new binding from the
+returned attachment only after checking the current verified page.
 
 The development profile limits input to 8 MiB, catalogue size to 64
 names, and selected axes to 8,192 atoms and 4,096 structures. A window

@@ -68,6 +68,18 @@ readback ran separately. These controls set no performance threshold.
 Independent readback uses the exact files and checks the original
 queries, JSON and SVG under Pint in nm/ps and pm/fs.
 
+The [S13 receipt](evidence/system_viewer_20261226.json) records 18
+Chromium and 20 Qt checks with the optional 3D panel. The 1BRS and 4G0C
+group clicks were trusted input events in MolSysViewer. A partial
+selection, a missing index, a late response and retired callbacks were
+injected controls. Replacing a model with the same number of atoms or
+changing the trajectory frame disconnected the old binding. The
+analytical reference opened at stored frame 1 on request.
+The same two hosts also ran S10 with no viewer assets. All four copies
+of the ionic workspace matched byte for byte, including the original
+measurement records and the OD1 mapping. Only the development hosts
+with software rendering were tested here.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

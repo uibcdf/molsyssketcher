@@ -18,6 +18,7 @@ SYSTEM_CATALOGUE = "system-catalogue.mjs"
 SYSTEM_WORKER = SITE.with_name("system-inventory.pyz")
 VERIFY_WORKER = SITE.with_name("verify-page.pyz")
 VERIFY_META = b'name="verify-quantities"'
+VIEWER_FILES = {"structure.html", "structure.mjs", "system-viewer.mjs", "viewer.js"}
 ENTRY_MIME_TYPES = {
     "index.html": b"text/html",
     "app.mjs": b"application/javascript",
@@ -60,7 +61,8 @@ def _read_site(root):
             )
             or not asset.resolve().is_relative_to(root.resolve())
             or not asset.is_file()
-            or asset.stat().st_size > (1_000_000 if name == "samples.json" else 262_144)
+            or asset.stat().st_size
+            > {"samples.json": 1_000_000, "viewer.js": 12 * 1024**2}.get(name, 262_144)
         ):
             raise ValueError("Unexpected workspace asset path or size.")
         seen.add(name)
@@ -68,6 +70,8 @@ def _read_site(root):
         if sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError("Workspace asset digest mismatch.")
         mime = ENTRY_MIME_TYPES.get(name)
+        if name in VIEWER_FILES:
+            mime = b"text/html" if name == "structure.html" else b"application/javascript"
         if name in (
             DRAFT_EDITOR,
             SYSTEM_CATALOGUE,
@@ -89,6 +93,12 @@ def _read_site(root):
         raise ValueError("The workspace provider bridge is missing.")
     if (b'name="system-inventory"' in site["index.html"][1]) != (SYSTEM_CATALOGUE in site):
         raise ValueError("The workspace catalogue configuration is incomplete.")
+    if VIEWER_FILES & site.keys() or b'name="system-viewer"' in site["index.html"][1]:
+        if SYSTEM_CATALOGUE not in site or not VIEWER_FILES <= site.keys():
+            raise ValueError("The workspace 3D tools are incomplete.")
+        digest = sha256(site["viewer.js"][1]).hexdigest()
+        if f'name="system-viewer" content="{digest}"'.encode() not in site["index.html"][1]:
+            raise ValueError("The staged MolSysViewer revision has changed.")
     for module in ("system-molecules.mjs", "system-links.mjs", "system-presence.mjs"):
         if (SYSTEM_CATALOGUE in site) != (module in site):
             raise ValueError("The workspace system tools are incomplete.")

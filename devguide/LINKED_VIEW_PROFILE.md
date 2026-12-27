@@ -1,5 +1,41 @@
 # Link a native interaction participant to a 3D model
 
+## Prepared system workspace
+
+The [workspace panel](SYSTEMS_PROFILE.md#inspect-a-role-in-3d) uses the same
+public selection functions as the standalone example below. Build with
+`--systems --viewer` to include a local copy of the Python installation's
+`viewer.js`. Both the site manifest and a workspace metadata entry identify
+the runtime by SHA-256. The Qt scheme admits only the dedicated local
+structure page as a child frame. The browser stage allows same-origin
+frames on the workspace entry page only when this option is enabled.
+
+Each request uses the original H5MSM bytes. MolSysMT resolves the selected
+analysis, preparation and stored structure. The adapter requires a single
+MolSys with one chemical state and common topology, chemical and structure
+atom indices. It allows the analysis to address a subset in another order.
+MolSysViewer prepares the model through its public HTML export in the
+worker's temporary directory. Only the payload from a single
+`load_molsys_payload` record enters the response. The workspace supplies
+its own actions. The adapter checks every coordinate against MolSysMT via
+PyUnitWizard in angstroms, with zero absolute tolerance and relative
+tolerance of four times binary64 machine epsilon.
+
+The client checks the runtime digest, file generation, selected analysis,
+original atom and frame axes, counts and active frame before connecting.
+The map follows analysis source indices to prepared topology rows. A
+fresh controller and generation are staged for each successful load.
+The client checks the live structure object before each action. A changed
+frame invalidates selection immediately and defers disposal until the
+owner's callback finishes. Replacement removes the old observer, receiver,
+choice buttons and frame. Ordinary snapshots contain only the 2D views.
+
+The [S13 controls](evidence/system_viewer_20261226.json) distinguish
+trusted group clicks from controlled partial events and altered worker
+replies. The three-frame reference is an analytical example.
+
+## Standalone linked example
+
 The first linked development example uses the prepared barnase–barstar control.
 Click a native role row in MolSysSketcher to select the corresponding atom in
 the live MolSysViewer canvas. The source structure and atom indices come from

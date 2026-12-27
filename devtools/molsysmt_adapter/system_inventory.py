@@ -132,6 +132,10 @@ def _window(msm, path, entries, request, sizes):
         window["presence"] = read_presence(native, window, request["presence"])
     if "pageOffset" in request and window["attachment"]["status"] == "attached":
         window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
+    if "viewer" in request and window["attachment"]["status"] == "attached":
+        from ._private.system_viewer import prepare_viewer
+
+        window["viewer"] = prepare_viewer(msm, path, sizes, window)
     if ("targets" in request or "target" in request) and window["attachment"][
         "status"
     ] == "attached":
@@ -161,6 +165,7 @@ def inspect_h5msm(payload, request):
     A pageOffset asks for a bounded, verified diagram of one resolved structure.
     Set targets=True to list topology members for one resolved structure.
     Pass target={kind, index} with its exact preparation to request a drawing.
+    Pass viewer=True with its preparation to request a MolSysViewer model.
     Alternatively pass just analysis and presence={indices, weights} for an
     owner summary. Weights are null or indexed by the entire local axis.
     """

@@ -27,7 +27,7 @@ if (
   !["write", "reopen", "start", "verify"].includes(cycle)
 )
   throw Error(
-    "Use write, reopen, start, systems, structures, molecules, links, presence, interface or verify.",
+    "Use write, reopen, start, systems, structures, molecules, links, presence, interface, viewer or verify.",
   );
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(
@@ -236,7 +236,9 @@ const { child, assertRunning, closeLog } = launchOwned(
       LIBGL_DRIVERS_PATH: "/usr/lib/x86_64-linux-gnu/dri",
       QTWEBENGINE_REMOTE_DEBUGGING: `127.0.0.1:${port}`,
       QTWEBENGINE_CHROMIUM_FLAGS:
-        "--disable-gpu --disable-gpu-compositing --num-raster-threads=1",
+        cycle === "viewer"
+          ? "--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-gpu-compositing --num-raster-threads=1"
+          : "--disable-gpu --disable-gpu-compositing --num-raster-threads=1",
     },
   },
 );

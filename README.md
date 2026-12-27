@@ -33,6 +33,10 @@ and inspect each occurrence with its original measurements.
 In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
 the analysis source from the prepared topology and any deposited map.
+To inspect the same structure in MolSysViewer, stage with `--systems --viewer`
+and choose [Open in 3D](devguide/SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
+Choosing a role selects all its atoms. Picking a group in 3D lists the
+matching roles when more than one fits.
 For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
 to request uniform and weighted results from MolSysMT. Check which structures
 contributed to the denominator and open any original occurrence from the table.

@@ -7,6 +7,7 @@ import { receiveMolecules } from "./receive-system-molecules.mjs";
 import { receiveLinks } from "./receive-system-links.mjs";
 import { receivePresence } from "./receive-system-presence.mjs";
 import { receiveInterface } from "./receive-system-interface.mjs";
+import { receiveViewer } from "./receive-system-viewer.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -337,6 +338,7 @@ export const systemJourneys = new Map([
   ["links", receiveLinks],
   ["presence", receivePresence],
   ["interface", receiveInterface],
+  ["viewer", receiveViewer],
 ]);
 
 if (import.meta.main) {

@@ -71,7 +71,9 @@ def open_window(site, *, draft_worker=None, inventory_worker=None, verifier=None
 
     class WorkspacePage(QWebEnginePage):
         def acceptNavigationRequest(self, url, navigation_type, is_main_frame):
-            return is_main_frame and url.toString() == START_URL
+            if is_main_frame:
+                return url.toString() == START_URL
+            return "structure.html" in site and url.toString() == ORIGIN + "/structure.html"
 
         def javaScriptConfirm(self, securityOrigin, msg):
             # The private workspace requests confirmation only on beforeunload.

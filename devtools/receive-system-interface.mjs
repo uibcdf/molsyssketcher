@@ -3,13 +3,44 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { intercept, openSystem } from "./receive-system-structures.mjs";
 
+export async function inspectRole(
+  { page, click },
+  query,
+  role,
+  occurrence = 0,
+) {
+  const panel = '[data-workspace-panel="interaction"] > fieldset';
+  await page.evaluate(
+    ({ panel, query, role, occurrence }) => {
+      const parent = document.querySelector(panel);
+      const search = parent.querySelector("input");
+      search.value = query;
+      search.dispatchEvent(new Event("input"));
+      const picker = parent.querySelector("select");
+      const wanted = role + ", occurrence " + occurrence + ",";
+      const target = Array.from(picker.options).find((o) =>
+        o.textContent.startsWith(wanted),
+      );
+      if (!target)
+        throw Error("Missing inspector target " + wanted + " for " + query);
+      picker.value = target.value;
+      picker.dispatchEvent(new Event("change"));
+    },
+    { panel, query, role, occurrence },
+  );
+  await click(panel + " > button:first-of-type");
+  return page.evaluate(
+    (s) => document.querySelector(s + " [data-inspector-status]").textContent,
+    panel,
+  );
+}
+
 // Driver elapsed time includes the real transport, Python worker, UI checks
 // and two animation frames. It is not a measurement of hardware input lag.
 export async function receiveInterface(ctx) {
   const { page, click, check, output, save } = ctx;
   await page.waitForFunction(() => !!window.workspaceExample);
   const elapsedMs = {};
-  const panel = '[data-workspace-panel="interaction"] > fieldset';
   const time = async (key, run) => {
     const started = performance.now();
     await run();
@@ -72,31 +103,7 @@ export async function receiveInterface(ctx) {
     await save("#save", name + ".json");
     await save("#interaction-svg", name + ".svg");
   };
-  const pick = async (query, role, occurrence = 0) => {
-    await page.evaluate(
-      ({ panel, query, role, occurrence }) => {
-        const parent = document.querySelector(panel);
-        const search = parent.querySelector("input");
-        search.value = query;
-        search.dispatchEvent(new Event("input"));
-        const picker = parent.querySelector("select");
-        const wanted = role + ", occurrence " + occurrence + ",";
-        const target = Array.from(picker.options).find((o) =>
-          o.textContent.startsWith(wanted),
-        );
-        if (!target)
-          throw Error("Missing inspector target " + wanted + " for " + query);
-        picker.value = target.value;
-        picker.dispatchEvent(new Event("change"));
-      },
-      { panel, query, role, occurrence },
-    );
-    await click(panel + " > button:first-of-type");
-    return page.evaluate(
-      (s) => document.querySelector(s + " [data-inspector-status]").textContent,
-      panel,
-    );
-  };
+  const pick = (...args) => inspectRole(ctx, ...args);
   const first = await open("temporal-presence");
   await archive("temporal");
   const empty = await step("temporal_empty", "next");

@@ -1,0 +1,113 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { viewerBinding } from "../examples/system-viewer.mjs";
+
+const runtime = "1".repeat(64);
+function fixture() {
+  const analysis = {
+    owner: "MolSysMT",
+    id: "contacts",
+    generation: "a".repeat(64),
+  };
+  const frame = {
+    analysisIndex: 0,
+    sourceIndex: 7,
+    structureIndex: 1,
+    chemicalStateIndex: 0,
+    preparation: { ...analysis, id: "chemical_states/0" },
+  };
+  const atoms = {
+    sourceIndices: [431, 205],
+    topologyIndices: [2, 0],
+    chemicalAtomIndices: [2, 0],
+    structureAtomIndices: [2, 0],
+  };
+  const page = {
+    analysis,
+    structureIndex: 0,
+    native: {
+      page: {
+        n_atoms: 2,
+        atom_source_indices: [431, 205],
+        structure_source_indices: [7],
+      },
+    },
+  };
+  const current = { frame, atoms, diagram: { page } };
+  const payload = {
+    atoms: { atom_id: [1000, 1001, 1002] },
+    structures: [0, 1].map((i) => ({
+      coordinates: [
+        [i, 1, 2],
+        [i, 2, 3],
+        [i, 3, 4],
+      ],
+    })),
+  };
+  const model = {
+    runtimeSha256: runtime,
+    atomCount: 3,
+    structureCount: 2,
+    payload,
+  };
+  return [current, structuredClone({ frame, atoms, analysis, model })];
+}
+
+test("the binding follows declared atom and frame maps into a fresh model", () => {
+  const [current, reply] = fixture();
+  const first = viewerBinding(current, reply, runtime, "first");
+  assert.deepEqual(first.atoms, [
+    { sourceIndex: 431, viewerIndex: 2 },
+    { sourceIndex: 205, viewerIndex: 0 },
+  ]);
+  assert.equal(first.sourceStructureIndex, 7);
+  assert.equal(first.target.structureIndex, 1);
+  assert.equal(first.target.atomCount, 3);
+  assert.notDeepEqual(
+    first.target,
+    viewerBinding(current, reply, runtime, "second").target,
+  );
+});
+
+test("a stale or incomplete viewer reply cannot replace an accepted model", () => {
+  for (const alter of [
+    (r) => (r.analysis.generation = "new"),
+    (r) => (r.frame.preparation.id = "chemical_states/1"),
+    (r) => (r.frame.sourceIndex = 1),
+    (r) => (r.frame.structureIndex = 0),
+    (r) => r.atoms.sourceIndices.reverse(),
+    (r) => r.atoms.topologyIndices.pop(),
+    (r) => (r.atoms.structureAtomIndices[0] = 0),
+    (r) => (r.model.structureCount = 1),
+    (r) => (r.model.atomCount = 2),
+    (r) => (r.model.runtimeSha256 = "2".repeat(64)),
+    (r) => r.model.payload.structures[1].coordinates[1].pop(),
+    (r) => (r.model.payload.structures[0].coordinates[0][1] = Infinity),
+  ]) {
+    const [current, reply] = fixture();
+    alter(reply);
+    assert.throws(
+      () => viewerBinding(current, reply, runtime, "live"),
+      String(alter),
+    );
+  }
+});
+
+test("matching copies must still agree with the native axes and the single state profile", () => {
+  for (const alter of [
+    (a) => a.atoms.chemicalAtomIndices.reverse(),
+    (a) => a.atoms.sourceIndices.reverse(),
+    (a) => (a.frame.chemicalStateIndex = 1),
+    (a) => (a.frame.analysisIndex = 1),
+    (a) => (a.frame.structureIndex = -1),
+    (a) => (a.frame.sourceIndex = 0),
+  ]) {
+    const [current, reply] = fixture();
+    alter(current);
+    alter(reply);
+    assert.throws(
+      () => viewerBinding(current, reply, runtime, "live"),
+      String(alter),
+    );
+  }
+});

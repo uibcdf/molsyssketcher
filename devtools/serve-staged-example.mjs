@@ -141,7 +141,8 @@ const server = createServer((request, response) => {
   response.setHeader(
     "Content-Security-Policy",
     "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'" +
-      (manifest.kind === "linked-interaction-example"
+      (manifest.kind === "linked-interaction-example" ||
+      (workspace && files.has("system-viewer.mjs") && path === "index.html")
         ? "; frame-src 'self'"
         : ""),
   );

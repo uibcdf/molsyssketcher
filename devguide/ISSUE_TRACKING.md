@@ -33,6 +33,9 @@ coverage, zero total weight and an observed relation with parallel records.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.
+[S13](evidence/system_viewer_20261226.json) covers the optional
+MolSysViewer link for a verified H5MSM page, including partial picks,
+ambiguous roles and retirement of a stale model or structure.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

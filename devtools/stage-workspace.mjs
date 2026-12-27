@@ -1,4 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
 import { prepareSketcherWorkspaceSnapshot } from "../dist/index.js";
 import { DIAGRAM_ROUTING } from "../dist/interaction-layout.js";
@@ -10,6 +12,7 @@ const {
     snapshots,
     editor,
     systems,
+    viewer,
     "participant-review": review,
     "verify-quantities": verify,
   },
@@ -19,6 +22,7 @@ const {
     snapshots: { type: "boolean" },
     editor: { type: "boolean" },
     systems: { type: "boolean" },
+    viewer: { type: "boolean" },
     "verify-quantities": { type: "boolean" },
     "participant-review": { type: "string" },
   },
@@ -192,6 +196,39 @@ if (review) {
       </select>`,
   );
 }
+const viewerAssets = {};
+if (viewer) {
+  if (!systems) throw Error("Use --viewer with --systems.");
+  const runtime = execFileSync(
+    "python",
+    [
+      "-I",
+      "-B",
+      "-c",
+      'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("molsysviewer").origin).with_name("viewer.js"))',
+    ],
+    { encoding: "utf8" },
+  ).trim();
+  if (!statSync(runtime).isFile() || statSync(runtime).size > 12 * 1024 ** 2)
+    throw Error("Expected the local MolSysViewer runtime.");
+  viewerAssets["viewer.js"] = readFileSync(runtime);
+  const digest = createHash("sha256")
+    .update(viewerAssets["viewer.js"])
+    .digest("hex");
+  html = html
+    .replace("object-src 'none'", "object-src 'none'; frame-src 'self'")
+    .replace(
+      "<title>",
+      `<meta name="system-viewer" content="${digest}" /><title>`,
+    );
+  for (const name of ["structure.html", "structure.mjs"])
+    viewerAssets[name] = readFileSync(
+      new URL("../examples/linked/" + name, import.meta.url),
+    );
+  viewerAssets["system-viewer.mjs"] = readFileSync(
+    new URL("../examples/system-viewer.mjs", import.meta.url),
+  );
+}
 if (systems)
   html = html.replace(
     "<title>",
@@ -206,6 +243,7 @@ stageExample(site, {
   kind: "workspace-example",
   includeServer: !snapshots || editor || !!review || verify || systems,
   files: {
+    ...viewerAssets,
     "index.html": editor
       ? html.replace(
           "<title>",

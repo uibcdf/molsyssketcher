@@ -22,6 +22,16 @@ export async function intercept(mode) {
       send(JSON.stringify(result));
       return;
     }
+    if (mode === "viewer-map") {
+      result.window.attachment.atoms.topologyIndices.splice(17, 1);
+      send(JSON.stringify(result));
+      return;
+    }
+    if (mode === "viewer-capture") {
+      window.testViewerPayload = result.window.viewer.payload;
+      send(text);
+      return;
+    }
     const native = result.window.diagram.page.native;
     if (mode === "renamed") {
       result.window.diagram.parents

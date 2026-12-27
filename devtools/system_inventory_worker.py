@@ -29,6 +29,7 @@ def _structure_request(stream):
         {"analysis", "offset", "pageOffset"},
         {"analysis", "offset", "targets"},
         {"analysis", "offset", "target", "preparation"},
+        {"analysis", "offset", "viewer", "preparation"},
     ):
         raise ValueError("Invalid structure request")
     return request | {"limit": 1, "resolve": True}

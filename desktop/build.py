@@ -44,6 +44,7 @@ def build_inventory_worker(destination, *, verify=False):
                         "_private/system_diagram.py",
                         "_private/system_molecules.py",
                         "_private/system_presence.py",
+                        "_private/system_viewer.py",
                         "ionic_fragments.py",
                         "open_fragments.py",
                         "system_inventory.py",
@@ -80,7 +81,7 @@ def build_inventory_worker(destination, *, verify=False):
             archive.writestr(ZipInfo(path), (ROOT / path).read_bytes())
 
 
-def stage_project(stage, *, editor=False, systems=False, verify=False):
+def stage_project(stage, *, editor=False, systems=False, verify=False, viewer=False):
     """Prepare the same application files for a source run and a private wheel."""
     receipt = json.loads(REVIEW_RECEIPT.read_bytes())["archive"]
     if sha256(REVIEW_ARCHIVE.read_bytes()).hexdigest() != receipt["sha256"]:
@@ -118,6 +119,7 @@ def stage_project(stage, *, editor=False, systems=False, verify=False):
             "--snapshots",
             str(samples_file),
             *(["--systems"] if systems else []),
+            *(["--viewer"] if viewer else []),
             *(["--verify-quantities"] if verify else []),
             *(["--editor"] if editor else []),
             *(["--participant-review", str(cases)] if editor or verify else []),
@@ -172,6 +174,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="New directory for the app or wheel.")
     parser.add_argument("--editor", action="store_true", help="include the optional RDKit editor")
     parser.add_argument(
+        "--viewer", action="store_true", help="stage the local MolSysViewer runtime for --systems"
+    )
+    parser.add_argument(
         "--systems", action="store_true", help="include the optional H5MSM catalogue"
     )
     parser.add_argument(
@@ -185,6 +190,8 @@ if __name__ == "__main__":
         help="prepare a local source run without building a wheel",
     )
     options = parser.parse_args()
+    if options.viewer and not options.systems:
+        parser.error("Use --viewer with --systems.")
     if options.output.exists():
         parser.error("Supply a new output directory.")
     build = stage_source if options.stage_only else build_wheel
@@ -193,6 +200,7 @@ if __name__ == "__main__":
             options.output,
             editor=options.editor,
             systems=options.systems,
+            viewer=options.viewer,
             verify=options.verify_quantities,
         )
     )

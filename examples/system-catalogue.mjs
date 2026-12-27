@@ -318,6 +318,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
 
 export function mountCatalogue({
   publish,
+  viewer,
   openMolecule,
   compare,
   inspectSummary,
@@ -353,6 +354,7 @@ export function mountCatalogue({
     },
   );
   function resetFrame() {
+    viewer?.bind(null);
     current = undefined;
     comparison.show();
     presence.reset(selected());
@@ -362,6 +364,25 @@ export function mountCatalogue({
     if (active || !current) return;
     if (current === target) inspect(current.diagram, occurrence);
     else void navigate(target.index, target.offset, { target, occurrence });
+  }
+  async function loadModel(signal) {
+    if (active || !current) throw Error("provider-busy");
+    const entry = selected();
+    const request = {
+      analysis: entry.analysis,
+      offset: current.index,
+      viewer: true,
+      preparation: current.frame.preparation,
+    };
+    const result = await readCatalogue(source, signal, request);
+    signal.throwIfAborted();
+    const { window, attachment, frame } = checkFrame(result, entry, request);
+    return {
+      model: window.viewer,
+      atoms: attachment.atoms,
+      frame,
+      analysis: window.analysis,
+    };
   }
   const index = field("index");
   const position = field("position");
@@ -573,6 +594,7 @@ export function mountCatalogue({
         total: raw.total_count,
         next: raw.next_offset,
       };
+      viewer?.bind(current, loadModel);
       const coverage =
         row.coverage === "unevaluated"
           ? "Not evaluated"
@@ -619,6 +641,7 @@ export function mountCatalogue({
   field("later").onclick = () => navigate(current.index, current.next);
 
   function cancel(message = "Reading canceled.") {
+    viewer?.cancelPending();
     if (!active) return;
     const previous = active;
     active = null;

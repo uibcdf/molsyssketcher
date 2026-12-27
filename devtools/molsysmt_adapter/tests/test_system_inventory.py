@@ -7,6 +7,7 @@ import sys
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+from types import SimpleNamespace
 from zipfile import ZipFile
 
 import molsysmt as msm
@@ -16,6 +17,7 @@ import pyunitwizard as puw
 from molsysmt.native import MolSys
 
 from devtools.molsysmt_adapter import bindingmt_references, deposited_water, system_inventory
+from devtools.molsysmt_adapter._private import system_viewer
 from devtools.molsysmt_adapter._private.arguments import H5MSM_FILE_LIMIT
 from devtools.molsysmt_adapter._private.smonitor import (
     ArgumentError,
@@ -538,6 +540,87 @@ def _draw(raw, request, kind, index):
     return inspect_h5msm(raw, request | {"target": {"kind": kind, "index": index}})["window"][
         "selection"
     ]
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_viewer_matches_the_exact_preparation_and_angstrom_coordinates(references, units, tmp_path):
+    msv = pytest.importorskip("molsysviewer")
+    raw = references["1brs-ionic.h5msm"]
+    path = tmp_path / "source.h5msm"
+    path.write_bytes(raw)
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        _, request = _browse(raw)
+        result = inspect_h5msm(raw, request | {"viewer": True})["window"]
+        model = result["viewer"]
+        original = puw.get_value(
+            msm.get(msm.h5msm.read(path), coordinates=True), to_unit="angstroms"
+        )
+    assert (model["atomCount"], model["structureCount"]) == (19, 1)
+    assert (
+        model["runtimeSha256"]
+        == sha256(Path(msv.__file__).with_name("viewer.js").read_bytes()).hexdigest()
+    )
+    assert result["attachment"]["frames"][0]["preparation"] == request["preparation"]
+    np.testing.assert_allclose(
+        [s["coordinates"] for s in model["payload"]["structures"]],
+        original,
+        rtol=4 * np.finfo(float).eps,
+        atol=0,
+    )
+    assert "messages" not in model and "diagram" not in result
+
+
+def test_viewer_rejects_a_changed_coordinate_in_the_owner_export(references, monkeypatch):
+    pytest.importorskip("molsysviewer")
+    raw = references["1brs-ionic.h5msm"]
+    _, request = _browse(raw)
+
+    def altered_export(text):
+        export = json.loads(text)
+        load = next(row for row in export["messages"] if row["op"] == "load_molsys_payload")
+        load["payload"]["structures"][0]["coordinates"][17][0] += 1e-7
+        return export
+
+    monkeypatch.setattr(system_viewer, "json", SimpleNamespace(loads=altered_export))
+    with pytest.raises(CorrespondenceError):
+        inspect_h5msm(raw, request | {"viewer": True})
+
+
+def test_missing_viewer_does_not_prevent_reading_the_original_page(references, monkeypatch):
+    raw = references["1brs-ionic.h5msm"]
+
+    def missing(name, **kwargs):
+        assert name == "molsysviewer"
+        raise kwargs["exception_class"]()
+
+    monkeypatch.setattr(system_viewer, "check_dependency", missing)
+    _, request = _browse(raw)
+    with pytest.raises(MissingProviderError):
+        inspect_h5msm(raw, request | {"viewer": True})
+    original = inspect_h5msm(raw, request | {"pageOffset": 0})["window"]
+    assert "viewer" not in original and original["diagram"]["page"]["structureIndex"] == 0
+
+
+def test_viewer_needs_a_single_resolved_request_and_current_generation(references):
+    raw = references["1brs-ionic.h5msm"]
+    _, request = _browse(raw)
+    request["viewer"] = True
+    for patch in (
+        {"viewer": False},
+        {"viewer": 1},
+        {"resolve": False},
+        {"pageOffset": 0},
+        {"limit": 2},
+        {"targets": True},
+        {"target": {"kind": "group", "index": 0}},
+    ):
+        with pytest.raises(ArgumentError):
+            inspect_h5msm(raw, request | patch)
+    with pytest.raises(ArgumentError):
+        inspect_h5msm(raw, {k: v for k, v in request.items() if k != "preparation"})
+    for key in ("analysis", "preparation"):
+        with pytest.raises(CorrespondenceError):
+            inspect_h5msm(raw, request | {key: request[key] | {"generation": "a" * 64}})
 
 
 @pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])

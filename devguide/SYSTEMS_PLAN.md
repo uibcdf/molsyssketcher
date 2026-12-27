@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 12 done, 0 partial, 0 active, 0 blocked and 4 todo**.
+**16 steps: 13 done, 0 partial, 0 active, 0 blocked and 3 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -33,7 +33,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S10 | done | S07, S09 | Combine molecular selection and frame navigation. Rebind only with exact correspondence. Compare two evaluated pages and inspect both occurrences. Refuse a presence comparison on incomplete, unevaluated or differently prepared inputs. [Profile](SYSTEMS_PROFILE.md#compare-two-structures) · [Receipt](evidence/system_frame_comparison_20261226.json) |
 | S11 | done | S03, S09 | Request the owner aggregate in the workspace. Expose the evaluated denominator, weights, excluded frames and source pages. Switch between the summary and its individual structures. Check zero denominator and different sampling orders. [Profile](SYSTEMS_PROFILE.md#summarize-temporal-presence) · [Receipt](evidence/system_temporal_presence_20261226.json) |
 | S12 | done | S10 | Exercise all four sources through the UI. Preserve the 1IEP charge model, 1BRS map and 4G0C isotope identities. Inspect occurrences 0 and 15 of the separate 3,159-atom historical interface and recover from three failed page requests. Record time and memory. [Profile](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system) · [Receipt](evidence/system_interface_20261226.json) |
-| S13 | todo | S10 | Link a mapped target with MolSysViewer in both directions. Check whole groups, ambiguous roles, missing constituents, stale model and structure, and retirement on reload. Keep both 2D views usable without a 3D host. |
+| S13 | done | S10 | Link a mapped target with MolSysViewer in both directions. Check whole groups, ambiguous roles, missing constituents, stale model and structure, and retirement on reload. Keep both 2D views usable without a 3D host. [Profile](SYSTEMS_PROFILE.md#inspect-a-role-in-3d) · [Receipt](evidence/system_viewer_20261226.json) |
 | S14 | todo | S10, S11 | Save and reopen a versioned session with the selected analysis, structure, query, summary scope and presentation. Check fresh verification, source relocation, missing or changed bytes, old files, separate draft recovery and both SVGs. |
 | S15 | todo | S12, S13, S14 | Repeat in independent Chromium and standalone Qt processes, including file dialogs, failure recovery and disposal. Read the files and SVGs against the native inputs. Check the embedded Sabueso journeys separately. |
 | S16 | todo | S15 | Review the research workflow with the maintainer. Have the reviewer identify an evaluated absence, an unevaluated structure, a mapped participant and a weighted result from a reopened session. Record defects and the exact accepted scope. |
@@ -54,7 +54,9 @@ roles and compares two verified pages within the same analysis.
 MolSysMT aggregate and preserves the original occurrence links.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
-Continue with S13 on mapped MolSysViewer selections. S14 can proceed independently.
+[S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer
+model to an exact preparation while preserving the independent 2D workflows.
+Continue with S14 on saving and reopening a versioned session.
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 
