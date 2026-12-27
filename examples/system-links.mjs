@@ -1,9 +1,24 @@
 // Node receivers and the staged workspace use the same public entry point.
-const { sameJsonValue } = await import(
+const { sameJsonValue, getInteractionRecordConflict } = await import(
   typeof window === "undefined"
     ? "../dist/index.js"
     : "./assets/share/molsyssketcher/dist/index.js"
 );
+
+export class RecordConflict extends Error {
+  constructor(code, { kind, index }) {
+    super(code + "-" + kind);
+    this.description =
+      kind === "occurrence"
+        ? `Occurrence ${index} does not match its original structure, position or relation. Check the original observations.`
+        : `Relation ${index} does not match its original interaction type, roles or atoms. Check the original participants.`;
+  }
+}
+
+export function checkRecords(page, reference, code) {
+  const conflict = getInteractionRecordConflict(page, reference);
+  if (conflict) throw new RecordConflict(code, conflict);
+}
 
 // An optional field can be absent in both records. Explicit null is data.
 export function sameField(left, right) {
@@ -283,5 +298,12 @@ export function mountComparison(field, compare, typeLabel, visit) {
       ? "Structure " + active.index + " · " + describe(scene, pick)
       : "";
   }
-  return { show, selection };
+  return {
+    show,
+    selection,
+    // Keep the other side in scope even when the active page is empty.
+    get alternate() {
+      return active === reference ? other : reference;
+    },
+  };
 }

@@ -7,6 +7,7 @@ import {
 } from "./documents.js";
 import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
+import type { InteractionTemporalSummary } from "./interaction-temporal-summary.js";
 import type {
   InteractionDocument,
   JsonValue,
@@ -254,6 +255,100 @@ export function getInteractionPageWindow(page: InteractionPage) {
   });
 }
 
+// The offset vectors address a compact, page-local catalogue. Only its
+// native relation indices can be joined to another window or a summary.
+function relationDefinition(page: NativeInteractionPage, slot: number) {
+  const start = page.relation_participant_offsets[slot]!;
+  const roles = page.participant_roles.slice(
+    start,
+    page.relation_participant_offsets[slot + 1],
+  );
+  return [
+    page.relation_types[slot],
+    roles.map((role, i) => [
+      role,
+      page.participant_atoms.slice(
+        page.participant_atom_offsets[start + i],
+        page.participant_atom_offsets[start + i + 1],
+      ),
+    ]),
+  ];
+}
+
+type InteractionRecords = InteractionPage | InteractionTemporalSummary;
+
+function recordIndex(input: InteractionRecords) {
+  const rows = new Map<
+    number,
+    {
+      structure: number;
+      position: number;
+      relation?: number;
+    }
+  >();
+  const relations = new Map<number, unknown>();
+  if ("report" in input) {
+    for (const row of input.report.structures) {
+      row.occurrence_indices.forEach((id, position) =>
+        rows.set(id, { structure: row.structure_index, position }),
+      );
+    }
+    for (const item of input.report.relations) {
+      relations.set(item.relation_index, [
+        item.interaction_type,
+        item.participants.map((p) => [p.role, p.atom_indices]),
+      ]);
+    }
+    return { rows, relations, query: undefined };
+  }
+  const raw = input.native.page;
+  raw.occurrence_indices.forEach((id, i) => {
+    rows.set(id, {
+      structure: input.structureIndex,
+      position: raw.offset + i,
+      relation: raw.relation_indices[i]!,
+    });
+  });
+  raw.relation_catalog_indices.forEach((id, i) =>
+    relations.set(id, relationDefinition(raw, i)),
+  );
+  return { rows, relations, query: input.query };
+}
+
+/** Check shared native IDs in admitted pages or temporal summaries of one analysis.
+ * An occurrence belongs to one structure. A relation can recur, with the
+ * same ordered roles and atoms. An unseen ID carries no evidence of absence.
+ * The caller checks coverage, preparation, axes and measurement records. */
+export function getInteractionRecordConflict(
+  left: InteractionRecords,
+  right: InteractionRecords,
+) {
+  const source = (v: InteractionRecords) =>
+    "report" in v ? v.source : v.analysis;
+  if (!sameJson(source(left), source(right)))
+    fail("Record identities require the same analysis.");
+  const a = recordIndex(left),
+    b = recordIndex(right);
+  const sameQuery = sameJson(a.query, b.query);
+  for (const [id, row] of b.rows) {
+    const prior = a.rows.get(id);
+    if (
+      prior &&
+      (row.structure !== prior.structure ||
+        (sameQuery && row.position !== prior.position) ||
+        (row.relation !== undefined &&
+          prior.relation !== undefined &&
+          row.relation !== prior.relation))
+    )
+      return Object.freeze({ kind: "occurrence" as const, index: id });
+  }
+  for (const [id, definition] of b.relations) {
+    if (a.relations.has(id) && !sameJson(a.relations.get(id), definition))
+      return Object.freeze({ kind: "relation" as const, index: id });
+  }
+  return null;
+}
+
 /** References name the exact host query generation. Parent subsets may vary by page. */
 export function requireAdjacentInteractionPage(
   current: InteractionPage,
@@ -293,9 +388,7 @@ export function requireAdjacentInteractionPage(
     native.offset !== offset ||
     (direction === "previous" && native.next_offset !== window.offset) ||
     !sameJson(scope(current), scope(incoming)) ||
-    native.occurrence_indices.some((id) =>
-      current.native.page.occurrence_indices.includes(id),
-    )
+    getInteractionRecordConflict(incoming, current)
   )
     fail(
       "The supplied page is not adjacent within the same interaction query.",

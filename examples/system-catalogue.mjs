@@ -6,8 +6,10 @@ import {
 } from "./system-molecules.mjs";
 import {
   checkAxes,
+  checkRecords,
   linkDrawing,
   mountComparison,
+  RecordConflict,
   sameField,
 } from "./system-links.mjs";
 import { mountPresence, pageSize } from "./system-presence.mjs";
@@ -32,8 +34,12 @@ const failures = new Map([
     "The returned page does not match the requested structure.",
   ],
   [
+    "changed-measurements",
+    "The measurements or their original records changed for this observation page.",
+  ],
+  [
     "invalid-presence",
-    "The structure and temporal summary disagree about their source or observations.",
+    "The analysis results disagree about their source or observations.",
   ],
   [
     "unsupported-structure",
@@ -49,6 +55,12 @@ const failures = new Map([
   ["provider-unavailable", "The Python host is unavailable."],
   ["input-limit", "Choose a nonempty H5MSM file of at most 8 MiB."],
 ]);
+
+function explain(error) {
+  return error instanceof RecordConflict
+    ? error.description
+    : failures.get(error.message);
+}
 
 function asBase64(buffer) {
   // Encode only for the Qt string transport. Each interior chunk is a multiple of three.
@@ -310,7 +322,22 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
     ].some(changed)
   )
     throw Error("invalid-structure");
+  checkRecords(diagram.page, current.diagram.page, "invalid-structure");
   if (current.index !== diagram.page.structureIndex) return;
+  if (before.offset === after.offset) {
+    if (
+      changed("measurements") ||
+      current.diagram.page.native.quantityRecordsText !==
+        diagram.page.native.quantityRecordsText
+    )
+      throw Error("changed-measurements");
+    if (
+      !sameField(current.diagram, diagram) ||
+      !sameField(current.frame, frame)
+    )
+      throw Error("invalid-structure");
+    return;
+  }
 
   // Windows of one structure can display different participants.
   const origin = current.diagram.parents[0].summary.provenance;
@@ -320,12 +347,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
     !sameField(origin.preparationNote, incoming.preparationNote) ||
     !sameField(origin.depositedSource, incoming.depositedSource) ||
     changed("total_count") ||
-    changed("evaluated_structure_indices") ||
-    (before.offset === after.offset
-      ? changed("occurrence_indices")
-      : after.occurrence_indices.some((i) =>
-          before.occurrence_indices.includes(i),
-        ))
+    changed("evaluated_structure_indices")
   )
     throw Error("invalid-structure");
   const identities = (d) =>
@@ -435,13 +457,13 @@ export function mountCatalogue({
       const result = await readCatalogue(source, job.signal, request);
       if (active !== job) return;
       const { window } = checkWindow(result, entry, request);
-      presence.accept(window, sample, current);
+      presence.accept(window, sample, current, comparison.alternate);
       document.getElementById("systems").open = false;
       status.textContent = "";
     } catch (error) {
       if (active === job) {
         status.textContent = "";
-        presence.refuse(error.message, failures);
+        presence.refuse(error.message, explain(error));
       }
     } finally {
       clearTimeout(timer);
@@ -632,7 +654,9 @@ export function mountCatalogue({
         entry,
         request,
       );
-      checkPageTurn(current, { diagram, atoms, frame });
+      const candidate = { diagram, atoms, frame };
+      checkPageTurn(current, candidate);
+      checkPageTurn(comparison.alternate, candidate);
       presence.checkPage(diagram, atoms, frame);
       if (
         revisit?.target &&
@@ -647,11 +671,9 @@ export function mountCatalogue({
     } catch (error) {
       if (active === job)
         status.textContent =
-          (failures.get(
-            error.message === "MSS-MSM-UNSUPPORTED"
-              ? "unsupported-structure"
-              : error.message,
-          ) ?? "Could not verify or open this structure.") +
+          ((error.message === "MSS-MSM-UNSUPPORTED"
+            ? failures.get("unsupported-structure")
+            : explain(error)) ?? "Could not verify or open this structure.") +
           " The current views are unchanged.";
     } finally {
       clearTimeout(timer);
@@ -884,7 +906,7 @@ export function mountCatalogue({
     },
     async openSession(snapshot, signal) {
       cancel("");
-      return chooseSessionSource(snapshot, signal, stageSession, failures);
+      return chooseSessionSource(snapshot, signal, stageSession, explain);
     },
     selection: comparison.selection,
     binding(molecule, diagram) {

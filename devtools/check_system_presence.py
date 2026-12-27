@@ -35,6 +35,7 @@ PAGES = {
     "second_relation": ("synthetic-relations", 0, 0),
     "sparse": ("synthetic-relations", 1, 0),
     "permuted": ("synthetic-linked", 1, 0),
+    "permuted_after_retry": ("synthetic-linked", 1, 0),
 }
 
 
@@ -93,7 +94,12 @@ def _check_summary(window, native, requested, vector):
 
 
 def verify(inputs, outputs):
-    for local in ("presence.json", "interaction.json", "outside-sample.json"):
+    for local in (
+        "presence.json",
+        "interaction.json",
+        "outside-sample.json",
+        "linked-outside.json",
+    ):
         original = (outputs[0] / local).read_bytes()
         assert all((path / local).read_bytes() == original for path in outputs)
     received = _read(outputs[0] / "presence.json")
@@ -121,6 +127,15 @@ def verify(inputs, outputs):
         session["interaction"]["document"]["page"]["native"]
         == received["pages"]["zero_weight_source"]
     )
+    linked = _read(outputs[0] / "linked-outside.json")
+    source = received["summaries"]["permuted"]["analysis"]
+    assert linked["source"]["sha256"] == source["generation"]
+    assert linked["frame"]["analysisIndex"] == 2
+    assert linked["summary"] == {"indices": [1, 0], "weights": [4, 3, 2]}
+    page = linked["interaction"]["document"]["page"]
+    assert page["analysis"] == source
+    _verify_page(page["native"], analyses["synthetic-linked"], 2, 0)
+    assert received["pages"]["permuted"] == received["pages"]["permuted_after_retry"]
     for label, (name, frame, offset) in PAGES.items():
         _verify_page(received["pages"][label], analyses[name], frame, offset)
     for path in outputs:

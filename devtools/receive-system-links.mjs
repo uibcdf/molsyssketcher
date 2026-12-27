@@ -92,6 +92,22 @@ export async function receiveLinks({
       };
     });
   const pages = {};
+  const refuseNext = async (mode, reason, label) => {
+    const before = await state();
+    await page.evaluate(intercept, mode);
+    await click("#system-next");
+    await wait();
+    const warning = await page.evaluate(
+      () => document.querySelector("#system-status").textContent,
+    );
+    check(
+      label,
+      warning.includes(reason) &&
+        warning.includes("unchanged") &&
+        isDeepStrictEqual(before, await state()) &&
+        (await page.evaluate(() => window.sameDrawing())),
+    );
+  };
   const retain = async (name) => {
     const candidate = await page.evaluate(
       () =>
@@ -226,6 +242,16 @@ export async function receiveLinks({
     ];
   });
   await click("#system-compare");
+  await refuseNext(
+    "reused-occurrence",
+    "Occurrence 0",
+    "occurrence_cannot_belong_to_both_structures",
+  );
+  await refuseNext(
+    "changed-relation",
+    "Relation 0",
+    "relation_cannot_swap_donor_and_acceptor",
+  );
   await action("#system-next");
   await retain("synthetic-linked1");
   await page.evaluate(() => window.retired.forEach((b) => b.click()));
@@ -252,6 +278,13 @@ export async function receiveLinks({
   check(
     "new_role_in_new_structure",
     (await state()).member.occurrenceIndex === 2,
+  );
+  // Structure 1 has only occurrence 2. Only the pinned structure 0
+  // can contradict a new claim to occurrence 0 in structure 2.
+  await refuseNext(
+    "reused-occurrence",
+    "Occurrence 0",
+    "pinned_reference_keeps_occurrence_identity",
   );
   await action("#system-next");
   s = await state();

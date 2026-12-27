@@ -1,7 +1,10 @@
 import { SketcherError } from "./diagnostics.js";
 import { prepareInteractionDiagram } from "./interaction-diagram.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
-import { inspectInteractionPage } from "./interaction-page.js";
+import {
+  getInteractionRecordConflict,
+  inspectInteractionPage,
+} from "./interaction-page.js";
 import type { InteractionPage } from "./interaction-page.js";
 import { sameJson, snapshotJson } from "./json.js";
 import type { ResourceReference } from "./types.js";
@@ -71,7 +74,8 @@ export function requireInteractionSiblingFrame(
 ): void {
   if (
     current.structureIndex === incoming.structureIndex ||
-    !compatibleFrames(current, incoming)
+    !compatibleFrames(current, incoming) ||
+    getInteractionRecordConflict(incoming, current)
   )
     throw new SketcherError(
       "invalid-input",
@@ -238,6 +242,11 @@ export function compareInteractionDiagrams(
   if (!compatibleFrames(left.page, right.page))
     return unavailable(
       "The source, preparation or native analysis criteria differ.",
+    );
+  const conflict = getInteractionRecordConflict(right.page, left.page);
+  if (conflict)
+    return unavailable(
+      `The pages disagree about native ${conflict.kind} ${conflict.index}.`,
     );
   if (
     [a, b].some(

@@ -47,6 +47,10 @@ The [sample scope check](TESTS_AND_VALIDATION.md#visiting-structures-outside-the
 covers navigation outside the accepted subset and a folded summary
 after reopening. The heading explains the displayed structure's
 contribution to the denominators. Edited inputs can be restored.
+The [native record checks](TESTS_AND_VALIDATION.md#native-records-across-structures)
+guard the same occurrence and relation indices across pages, pinned
+comparisons, resampling and session replay. A warning identifies the
+conflict and keeps the last accepted observations available.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

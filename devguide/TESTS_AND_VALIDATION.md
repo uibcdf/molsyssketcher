@@ -138,6 +138,46 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Native records across structures
+
+At `6e39f00`, a staged Qt diagnostic used the synthetic linked example.
+Structure 0 has occurrences 0 and 1. Structure 1 has occurrence 2.
+All three are separate observations of the same directed hydrogen bond.
+The driver changed one field in each of two worker replies. With the index
+of occurrence 2 set to 0, the comparison listed occurrence 0 on both sides.
+With the donor and acceptor exchanged for relation 0, the comparison
+claimed two different contacts, each absent from the other structure.
+Qt accepted both pages and saved both sessions. The measurements and
+H5MSM bytes were unchanged. The quantity check alone could not detect
+either conflict.
+
+The [record check](INTERACTION_INVESTIGATION_PROFILE.md#check-the-original-occurrence-and-relation-indices)
+uses the native occurrence and relation indices across structures,
+including pages outside the last sample. S10 tests a third structure
+that conflicts only with the pinned reference. S11 retries after a
+conflict during session replay and checks resampling without a diagram.
+The controls also allow a different chemical state outside the sample,
+parallel observations, sparse relation indices and a valid second page.
+
+The [receipt](evidence/native_records_20261227.json) separates the original
+diagnostic, the first retry check and the repeat on Ixtlilton. The
+initial Qt driver read the previous warning before the second file
+choice reached the page. Both retry controls now wait for the change
+event. [Run the receivers](reporting_protocol.md#running-the-system-checks-on-a-connected-display)
+
+| Automated checks on Ixtlilton | Chrome 159 | Qt WebEngine 6.11.2 |
+| --- | ---: | ---: |
+| S09 structure and page navigation | 25 | 27 |
+| S10 comparison and role selection | 29 | 31 |
+| S11 resampling and session replay | 49 | 51 |
+| S12 interface and exported figures | 19 | 21 |
+
+Qt also checks native file dialogs and normal window closure in each
+journey. Chrome requested the single-process diagnostic. The paired JSON
+files matched byte for byte. Python checked both sessions, ten summaries,
+ten source visits and the separate navigation, comparison and interface
+exports under Pint nm/ps and pm/fs. These runs leave S16 and W14 open.
+
 ## Visiting structures outside the sample
 
 At `6cda639`, the standalone Qt client showed **No structures
@@ -161,8 +201,8 @@ zero weights, an evaluated empty structure, missing evaluation and
 navigation outside a subset. After a rejected edit it restores the
 last accepted inputs. It checks the membership label after reopening
 a session with the panel folded.
-The Python reader compares the saved scope, page and original measurement
-records with the ten owner queries and nine source visits under both
+The Python reader compared the saved scope, page and original measurement
+records with ten owner queries and nine source visits in this run under both
 unit policies. [Interpret the heading](SYSTEMS_PROFILE.md#check-whether-the-displayed-structure-contributes)
 
 On Ixtlilton's [connected display](reporting_protocol.md#running-the-system-checks-on-a-connected-display),

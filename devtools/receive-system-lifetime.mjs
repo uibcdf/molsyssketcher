@@ -109,19 +109,7 @@ export async function receiveLifetime(ctx) {
     (await finish()).startsWith("Different file contents.") &&
       (await page.evaluate(() => document.querySelector("#save").disabled)),
   );
-  // Qt acknowledges the file choice before its dialog delivers the DOM
-  // change event. The previous refusal is still visible in that interval.
-  await page.evaluate(() => {
-    document.querySelector("#session-source").addEventListener(
-      "change",
-      () => {
-        window.retryDelivered = true;
-      },
-      { once: true },
-    );
-  });
   await source("ionic");
-  await page.waitForFunction(() => window.retryDelivered === true);
   const outcome = await finish();
   if (outcome !== opened) throw Error("Session retry failed. " + outcome);
   check(

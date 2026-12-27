@@ -59,6 +59,31 @@ retain their side descriptions and have an unavailable presence comparison.
 Comparisons concern native presence in the supplied frames. Each pane exports
 its own original scientific figure context.
 
+### Check the original occurrence and relation indices
+
+MolSysMT assigns an occurrence index to one observation in the complete
+analysis. Its relation index identifies the interaction type, ordered
+participant roles and ordered constituent atoms. Several occurrences of
+one relation can have different measurements, even in one structure.
+The compact relation table on a page can put the same relation at a
+different position. Join by its native index.
+
+Use `getInteractionRecordConflict(left, right)` with two admitted pages,
+two temporal summaries or one of each. Both must have the same analysis
+owner, name and generation. A different analysis raises `invalid-input`.
+The function returns `null` when the shared indices agree, or a frozen
+`{ kind, index }` identifying the conflicting occurrence or relation.
+For the same query, a shared occurrence must keep its row position
+including the window offset. Separate queries may shift that position.
+Each structure in a temporal summary describes its complete query.
+
+An empty intersection supplies no evidence of absence. Callers still
+check scope, source maps, coverage, chemical preparation and original
+measurements. On a conflict, a mapped comparison reports
+`unavailable`. The two independent descriptions remain available.
+Frame and observation navigation reject a conflicting replacement
+before publishing it. [Workspace checks](TESTS_AND_VALIDATION.md#native-records-across-structures)
+
 ## Host revision and history
 
 `view.invalidate(notification)` accepts a frame event for the exact live

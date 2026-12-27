@@ -161,7 +161,8 @@ Keep the exact file generation for all visits in a session.
 
 ```bash
 python -m devtools.system_catalogue_inputs "$work/inputs" --linked
-node --test --test-isolation=none tests/interaction-investigation.test.mjs tests/system-catalogue.test.mjs
+node --test --test-isolation=none tests/interaction-investigation.test.mjs \
+  tests/interaction-page.test.mjs tests/system-catalogue.test.mjs
 node devtools/receive-system-catalogue.mjs "$work/structure-site" \
   "$work/browser-links" "$work/inputs" links
 node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-links" \
@@ -191,12 +192,17 @@ python -m devtools.check_system_presence "$work/inputs" \
   "$work/browser-presence" "$work/qt-presence"
 ```
 
-The current S11 receiver also writes `outside-sample.json`. It opens
+The current S11 receiver writes two sessions. For `outside-sample.json` it opens
 structure 0, samples only structure 1, edits the inputs without submitting
 them and saves with the result folded. After a catalogue change it
 reopens the session and checks the visible scope and accepted inputs.
-The readback compares ten summaries, nine visits, the saved session
-and the original exports. Run the S10 and S11 selectors with the same
+For `linked-outside.json` it saves structure 2 with a summary over
+structures 1 and 0. On replay the test exchanges the donor and acceptor
+of one relation in the returned summary. It checks refusal, retries
+the original file and selects occurrence 2 again. The test waits for
+the source input's change event before reading the retry outcome in Qt.
+The readback compares ten summaries, ten visits, both sessions and
+the original exports. Run the S10 and S11 selectors with the same
 input directory to check the source axes across both workflows.
 
 For [S12](evidence/system_interface_20261226.json), reuse the S09 stage

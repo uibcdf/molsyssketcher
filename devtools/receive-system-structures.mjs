@@ -35,6 +35,26 @@ export async function intercept(mode) {
       send(JSON.stringify(result));
       return;
     }
+    if (mode === "replay-relation") {
+      // Session replay reads the saved structure before the summary.
+      void intercept("summary-relation").then(() => send(text));
+      return;
+    }
+    if (mode === "summary-occurrence") {
+      const w = result.window;
+      w.structures[0].occurrenceIndices[0] = 0;
+      w.presence.summary.report.structures[0].occurrence_indices[0] = 0;
+      send(JSON.stringify(result));
+      return;
+    }
+    if (mode === "summary-relation") {
+      const parts =
+        result.window.presence.summary.report.relations[0].participants;
+      for (const key of ["atom_indices", "source_atom_indices"])
+        [parts[0][key], parts[2][key]] = [parts[2][key], parts[0][key]];
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "denominator") {
       result.window.presence.weightedDenominator += 50;
       send(JSON.stringify(result));
@@ -51,6 +71,16 @@ export async function intercept(mode) {
       return;
     }
     const native = result.window.diagram.page.native;
+    if (mode === "reused-occurrence") {
+      native.page.occurrence_indices[0] = 0;
+      send(JSON.stringify(result));
+      return;
+    }
+    if (mode === "changed-relation") {
+      native.page.participant_atoms.reverse();
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "renamed") {
       result.window.diagram.parents
         .flatMap((p) => p.summary.provenance.h5msmAtoms)

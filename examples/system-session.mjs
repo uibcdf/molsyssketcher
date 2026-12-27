@@ -1,6 +1,6 @@
 // Browser and Qt use the same explicit file picker. The session name is a
 // display hint. Never fetch a location supplied by a JSON document.
-export function chooseSessionSource(snapshot, signal, stage, failures) {
+export function chooseSessionSource(snapshot, signal, stage, explain) {
   signal.throwIfAborted();
   const field = (id) => document.getElementById("session-" + id);
   const dialog = field("picker"),
@@ -49,7 +49,7 @@ export function chooseSessionSource(snapshot, signal, stage, failures) {
           ? "Verification timed out. Try again."
           : error.message === "wrong-file"
             ? "Different file contents. Choose a copy with the expected SHA-256."
-            : (failures.get(error.message) ??
+            : (explain(error) ??
               "The saved session does not match the freshly prepared source. Check the file and provider versions.");
       }
     };

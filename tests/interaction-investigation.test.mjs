@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   compareInteractionDiagrams,
   createInteractionDiagramController,
+  getInteractionRecordConflict,
+  prepareInteractionPage,
 } from "../dist/index.js";
 import { deferred, reference } from "./fixtures.mjs";
 import { compareFrames } from "../examples/system-links.mjs";
@@ -95,6 +97,71 @@ test("compares exact native role presence and preserves all occurrence indices",
   );
   assert.equal(parallel.rows.length, 1);
   assert.deepEqual(parallel.rows[0].leftOccurrences, page.occurrence_indices);
+});
+
+test("a shared native ID keeps its occurrence and ordered relation across structures", () => {
+  const left = frame("observed");
+  const right = frame("evaluated-empty");
+  // Synthetic second structure with the same two relations.
+  const native = (right.page.native = structuredClone(left.page.native));
+  const raw = native.page;
+  raw.structure_indices = [1, 1];
+  raw.evaluated_structure_indices = [1];
+  raw.execution_records[0].structure_indices = [1];
+  const compare = () =>
+    compareInteractionDiagrams(left, right, binding(left, right));
+  const conflict = () =>
+    getInteractionRecordConflict(
+      prepareInteractionPage(right.page),
+      prepareInteractionPage(left.page),
+    );
+  assert.deepEqual(conflict(), { kind: "occurrence", index: 0 });
+  assert.equal(compare().status, "unavailable");
+  assert.match(compare().reason, /occurrence 0/);
+  raw.occurrence_indices = [2, 3];
+  assert.equal(conflict(), null);
+  assert.equal(compare().status, "mapped");
+  for (const change of [
+    (p) => (p.relation_types[1] = "other"),
+    (p) => (p.participant_roles[2] = "other"),
+    (p) => (p.participant_atoms[2] = 0),
+  ]) {
+    right.page.native = structuredClone(native);
+    change(right.page.native.page);
+    assert.deepEqual(conflict(), { kind: "relation", index: 1 });
+    assert.equal(compare().status, "unavailable");
+    assert.match(compare().reason, /relation 1/);
+    assert.equal(compareInteractionDiagrams(left, right).status, "independent");
+  }
+});
+
+test("native relation IDs survive compact catalogues and overlapping page offsets", () => {
+  const first = frame("first-page").page;
+  const last = frame("last-page").page;
+  const full = frame("observed").page;
+  const check = (a, b) =>
+    getInteractionRecordConflict(
+      prepareInteractionPage(a),
+      prepareInteractionPage(b),
+    );
+  assert.equal(check(first, last), null);
+  assert.equal(check(full, last), null);
+  assert.equal(check(last, full), null);
+  const raw = last.native.page;
+  raw.occurrence_indices = [0];
+  assert.deepEqual(check(first, last), { kind: "occurrence", index: 0 });
+  raw.occurrence_indices = [1];
+  raw.relation_catalog_indices = raw.relation_indices = [0];
+  assert.deepEqual(check(first, last), { kind: "relation", index: 0 });
+  raw.participant_atoms = [0, 1];
+  assert.equal(check(first, last), null);
+  assert.deepEqual(check(full, last), { kind: "occurrence", index: 1 });
+  const different = structuredClone(first);
+  different.analysis.id = "other";
+  assert.throws(
+    () => getInteractionRecordConflict(first, different),
+    /same analysis/,
+  );
 });
 
 test("the live frame comparison requires every host axis and the original preparation", () => {

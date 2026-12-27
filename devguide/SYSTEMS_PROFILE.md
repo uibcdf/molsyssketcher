@@ -264,6 +264,13 @@ selections, camera state, comparison history and edits. For a compatible
 source choose **Open in 3D** again to create a new model and binding.
 See the [cross-host controls](evidence/system_session_20261226.json).
 
+If the dialog names a conflicting occurrence or relation, the fresh
+page for the saved structure and the recalculated summary disagree.
+The previous workspace remains open. Retry **Choose H5MSM** with the
+original file after checking the source and reader. If the problem
+persists, cancel and report the analysis name, file digest and index
+shown in the warning.
+
 ## Find a participant in a prepared system
 
 Open structure 0 and use **Search targets** in the interaction inspector.
@@ -460,6 +467,24 @@ If you edit the fields, **Restore sample and weights** brings back the
 last accepted inputs without running a new query. **Save session**
 records that accepted request even when you are looking at a structure
 outside it. Reopening verifies the diagram and repeats the saved query.
+
+### Interpret an occurrence or relation warning
+
+An occurrence identifies a single observation. A relation can appear
+in several structures with different observations and distances.
+For example, **Relation 0** can have occurrences 0 and 1 in structure 0
+and occurrence 2 in structure 1. Reusing occurrence 0 in structure 1,
+or swapping the donor and acceptor of relation 0, would contradict the
+first structure. Reversing the roles needs its own relation index.
+
+The workspace compares new results with the displayed page, the other
+side of a pinned comparison and the last accepted sample where available.
+This includes a change of weights or sampling order. A conflict leaves
+the accepted result in place and names the disputed index. Check the
+original page and the participant list before retrying.
+[How the indices are compared](INTERACTION_INVESTIGATION_PROFILE.md#check-the-original-occurrence-and-relation-indices)
+
+### Limits of temporal presence
 
 This is a summary over a sample of structures. It establishes neither
 simultaneous contacts nor physical time, lifetime or binding probability.

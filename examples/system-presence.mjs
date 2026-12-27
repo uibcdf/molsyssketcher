@@ -1,4 +1,4 @@
-import { sameField as same } from "./system-links.mjs";
+import { checkRecords, sameField as same } from "./system-links.mjs";
 
 // The owner samples in first-seen order. Weights always address the local axis.
 export const pageSize = 8;
@@ -135,6 +135,35 @@ export function checkPresence(window, sample, inspect) {
   return summary;
 }
 
+// Sampling order and weights can change. A retained structure still names
+// the same complete native query, including all occurrence-to-relation joins.
+export function checkResample(previous, next) {
+  const scope = (window) => [
+    window.analysis,
+    window.attachment.atoms,
+    window.evaluationScope,
+    window.method,
+    window.parameters,
+    window.measureUnits,
+    window.software,
+    window.sourceId,
+  ];
+  requireMatch(same(scope(previous), scope(next)));
+  checkRecords(
+    next.presence.summary,
+    previous.presence.summary,
+    "invalid-presence",
+  );
+  for (const [i, row] of next.structures.entries()) {
+    const j = previous.structures.findIndex((r) => r.index === row.index);
+    if (j < 0) continue;
+    requireMatch(
+      same(row, previous.structures[j]) &&
+        same(next.attachment.frames[i], previous.attachment.frames[j]),
+    );
+  }
+}
+
 // A page outside the sample still belongs to the same analysis. Check its
 // common axes and criteria in both directions before comparing any frame.
 export function checkSourcePage(window, diagram, atoms, frame) {
@@ -154,6 +183,7 @@ export function checkSourcePage(window, diagram, atoms, frame) {
         (s) => raw.structure_source_indices[s.index] === s.sourceIndex,
       ),
   );
+  checkRecords(page, window.presence.summary, "invalid-presence");
   const pos = window.structures.findIndex(
     (s) => s.index === page.structureIndex,
   );
@@ -173,28 +203,11 @@ export function checkSourcePage(window, diagram, atoms, frame) {
       ) &&
       same(raw.relation_indices, row.relationIndices.slice(raw.offset, end)),
   );
-  for (const [i, id] of raw.relation_catalog_indices.entries()) {
-    const relation = report.relations.find((r) => r.relation_index === id);
-    const start = raw.relation_participant_offsets[i];
-    requireMatch(
-      relation?.interaction_type === raw.relation_types[i] &&
-        raw.relation_participant_offsets[i + 1] - start ===
-          relation.participants.length,
-    );
-    for (const [j, part] of relation.participants.entries()) {
-      const k = start + j;
-      requireMatch(
-        part.role === raw.participant_roles[k] &&
-          same(
-            part.atom_indices,
-            raw.participant_atoms.slice(
-              raw.participant_atom_offsets[k],
-              raw.participant_atom_offsets[k + 1],
-            ),
-          ),
-      );
-    }
-  }
+  requireMatch(
+    raw.relation_catalog_indices.every((id) =>
+      report.relations.some((r) => r.relation_index === id),
+    ),
+  );
 }
 
 // Describe only denominator membership. A displayed occurrence or filter
@@ -244,7 +257,7 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
         row.nStructures <= 64 ? "All structures" : "Choose up to 64";
     }
   }
-  function refuse(code, failures) {
+  function refuse(code, explanation) {
     const message =
       {
         sample:
@@ -258,7 +271,7 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
         "invalid-structure":
           "Check the returned structure axes and the size of the sample request.",
       }[code] ??
-      failures?.get(code) ??
+      explanation ??
       "The returned summary could not be verified.";
     notice.textContent =
       message + (accepted ? " The previous result is unchanged." : "");
@@ -318,10 +331,12 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
   }
 
   // Build and check the complete result before replacing any live controls.
-  function stage(candidate, request, current) {
+  function stage(candidate, request, current, alternate, previous) {
     const summary = checkPresence(candidate, request, inspect);
-    if (current)
-      checkSourcePage(candidate, current.diagram, current.atoms, current.frame);
+    if (previous) checkResample(previous, candidate);
+    for (const page of [current, alternate])
+      if (page)
+        checkSourcePage(candidate, page.diagram, page.atoms, page.frame);
     const section = render(summary, document);
     const { structures, relations } = summary.report;
     const { uniformDenominator, weightedDenominator } = candidate.presence;
@@ -438,8 +453,8 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
   return {
     reset,
     stage,
-    accept(candidate, request, current) {
-      stage(candidate, request, current)();
+    accept(candidate, request, current, alternate) {
+      stage(candidate, request, current, alternate, accepted)();
     },
     get request() {
       return acceptedRequest;

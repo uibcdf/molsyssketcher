@@ -115,6 +115,7 @@ export type { PointerNavigationMode } from "./svg-navigation.js";
 export {
   prepareInteractionPage,
   inspectInteractionPage,
+  getInteractionRecordConflict,
   createInteractionPageController,
 } from "./interaction-page.js";
 export type {

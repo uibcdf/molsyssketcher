@@ -4,6 +4,7 @@ import test from "node:test";
 import { inspectInteractionTemporalSummary as inspect } from "../dist/index.js";
 import {
   checkPresence,
+  checkResample,
   checkSourcePage,
   samplePosition,
   sampleRequest,
@@ -126,6 +127,32 @@ test("the owner report must match the sample, native occurrence joins, scope, at
   );
 });
 
+test("resampling compares the same source rows, independent of order and weights", () => {
+  const old = windowData();
+  const next = windowData();
+  next.structures.reverse();
+  next.attachment.frames.reverse();
+  const report = next.presence.summary.report;
+  report.structures.reverse();
+  report.requested_structure_indices = [1, 0, 2];
+  report.evaluated_structure_indices = [1, 0];
+  report.structures[2].weight = 0;
+  checkPresence(next, { indices: [1, 0, 2], weights: [2, 1, 0] }, inspect);
+  checkResample(old, next);
+  for (const change of [
+    (w) => w.attachment.frames[0].chemicalStateIndex++,
+    (w) => w.attachment.atoms.sourceIndices.reverse(),
+    (w) => w.structures[1].relationIndices[0]++,
+    (w) => w.structures[1].occurrenceIndices[0]++,
+    (w) => w.presence.summary.report.relations[0].participants.reverse(),
+    (w) => w.presence.summary.report.structures[1].occurrence_indices.reverse(),
+  ]) {
+    const changed = structuredClone(next);
+    change(changed);
+    assert.throws(() => checkResample(old, changed), /invalid-presence/);
+  }
+});
+
 test("empty and unevaluated samples retain their own denominators without inventing a relation", () => {
   for (const [id, count] of [
     [1, 1],
@@ -178,6 +205,35 @@ test("revisiting a summary checks original occurrence identity, preparation and 
   };
   const { atoms, frames } = w.attachment;
   checkSourcePage(w, data, atoms, frames[1]);
+  const unsampled = structuredClone(data);
+  unsampled.page.structureIndex = 1;
+  const raw = unsampled.page.native.page;
+  raw.evaluated_structure_indices = [1];
+  raw.occurrence_indices = [2, 3];
+  const one = structuredClone(w);
+  one.structures = [one.structures[1]];
+  one.attachment.frames = [one.attachment.frames[1]];
+  const single = one.presence.summary.report;
+  single.structures = [single.structures[1]];
+  single.evaluated_structure_indices = single.requested_structure_indices = [0];
+  for (const field of ["uniform", "weighted"]) {
+    const counts = single.relations[0][field];
+    counts.denominator = counts.numerator;
+    counts.fraction = 1;
+  }
+  one.presence.uniformDenominator = 1;
+  one.presence.weightedDenominator = 2;
+  checkPresence(one, { ...sample, indices: [0] }, inspect);
+  const outsidePage = () => checkSourcePage(one, unsampled, atoms, frames[2]);
+  outsidePage();
+  raw.occurrence_indices[1] = 0;
+  assert.throws(outsidePage, /invalid-presence-occurrence/);
+  raw.occurrence_indices[1] = 3;
+  raw.participant_atoms.reverse();
+  assert.throws(outsidePage, /invalid-presence-relation/);
+  raw.relation_catalog_indices = [9];
+  raw.relation_indices = [9, 9];
+  outsidePage();
   data.page.analysis = Object.fromEntries(Object.entries(w.analysis).reverse());
   data.page.native.evaluationScope = Object.fromEntries(
     Object.entries(w.evaluationScope).reverse(),

@@ -210,8 +210,24 @@ export async function sessionReader({ page, click, load, previous }) {
     if (!isDeepStrictEqual(found, [true, source.name, source.sha256]))
       throw Error("Missing source prompt for " + name);
   };
+  // Qt acknowledges the file choice before dispatching the DOM change.
+  // A retry can still show the previous refusal until that event arrives.
+  const chooseSource = async (path) => {
+    await page.evaluate(() => {
+      window.sessionSourceDelivered = false;
+      document.querySelector("#session-source").addEventListener(
+        "change",
+        () => {
+          window.sessionSourceDelivered = true;
+        },
+        { once: true },
+      );
+    });
+    await load("#session-source", path);
+    await page.waitForFunction(() => window.sessionSourceDelivered === true);
+  };
   const source = (name) =>
-    load("#session-source", join(previous, "moved", name + ".h5msm"));
+    chooseSource(join(previous, "moved", name + ".h5msm"));
   const finish = async () => {
     await page.waitForFunction(() => {
       const get = (id) => document.getElementById(id);
@@ -284,6 +300,7 @@ export async function sessionReader({ page, click, load, previous }) {
     prompt,
     restore,
     source,
+    chooseSource,
     finish,
     file,
     cancel,

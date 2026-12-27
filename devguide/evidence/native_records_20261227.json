@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "scope": "Native occurrence and relation identities across H5MSM pages, comparisons, resampling and session replay. Local functional checks.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "sourceBase": "6e39f00c71ab5a99c5cfcf6f11b6d387deed9986",
+  "sourceSha256": {
+    "devtools/check-package.mjs": "ed2e9137d7b4541bc6cd9492805fb2dbc44c903bb98527222e3cebec0017c593",
+    "devtools/check_system_presence.py": "eca9c26a44c0c33636d5b1ca4156564f0f744fb6173c8acfa2ba2f8fd0ab4f5a",
+    "devtools/receive-system-lifetime.mjs": "a790a4f9bc25766cb6dc091e1e9284a31dca1b2179d97fdf8018424e8ec16b1d",
+    "devtools/receive-system-links.mjs": "abe5be3ecf78e6c68f5975073218d8199f38b728a6b27dc6f1488bfb1f5a3e48",
+    "devtools/receive-system-presence.mjs": "6930aff17ecd565db2b57da742408029522bdc9bc54ea628f03e80bf2c584a25",
+    "devtools/receive-system-session.mjs": "8a68d6baaeccee156789d1818857c9c5f75535f5330e3f1e53c8280995cd8d29",
+    "devtools/receive-system-structures.mjs": "bb20db85ee7df13ac1f8863e39d4294212608395c217588af17b9c8c1c80a87a",
+    "examples/system-catalogue.mjs": "794d3bf5eac1086bbb18fcccb300dcc349a4869ca3061017f68d3cffcf431798",
+    "examples/system-links.mjs": "4b2418fafd59ab74a87154e44b9689db01c750919fee8c53f274b77c1b2366eb",
+    "examples/system-presence.mjs": "56974f915d5240b5924a72fcb03ab75867c74a086650097e98eb496af2be3535",
+    "examples/system-session.mjs": "29abb8950fffce960450aed2b083e83067458d66ad5e2aad28da592ea5d375b1",
+    "src/index.ts": "c12b4bfeb2f3c5b0f014bc63866cd5c90972a8d0cef4642f11698eba269f9696",
+    "src/interaction-comparison.ts": "fd7542cb2e5b530144f22c1e07e48bfb45077f7714c929e3f9e03d38fd8a1a2f",
+    "src/interaction-page.ts": "eafafc889df385ef488d1011a6c40c5a5118a030120e705ea125dcc70fd58fee",
+    "tests/interaction-investigation.test.mjs": "b9b3da0a00a94af43dc6602309b2482eea84fc066ea921c25b9819a8afb64440",
+    "tests/system-catalogue.test.mjs": "98094f0c58b0f38962a941932ef79ff1a42b494e426209e45270fb297ceb3b53",
+    "tests/system-presence.test.mjs": "4a22155870e58e98a4ac1cd6f34807dbba9cba170fdd4de54b9242b95ff25e37"
+  },
+  "baseline": {
+    "stageSha256": "6284c72579d23dfa3541bf02d7d213f73c3417d57f8ffa24f823e5d0fb3fd82b",
+    "profile": "Staged Qt offscreen. Diagnostic driver on synthetic-linked.h5msm. Selected structure 0 as reference and sampled only structure 0. Changed one field in each separate structure 1 response. The worker and source file were unchanged.",
+    "expected": {
+      "structure0": [
+        0,
+        1
+      ],
+      "structure1": [
+        2
+      ],
+      "relation": 0,
+      "orderedAtoms": [
+        1,
+        2,
+        0
+      ],
+      "roles": [
+        "donor",
+        "hydrogen",
+        "acceptor"
+      ]
+    },
+    "observed": {
+      "reusedOccurrence": {
+        "ids": [
+          0
+        ],
+        "atoms": [
+          1,
+          2,
+          0
+        ],
+        "roles": [
+          "donor",
+          "hydrogen",
+          "acceptor"
+        ],
+        "comparison": "Hydrogen bond · Present in both · Source atoms · donor [7] · hydrogen [8] · acceptor [12]Structure 0 · Occurrence 0Occurrence 1Structure 1 · Occurrence 0",
+        "status": ""
+      },
+      "changedParticipants": {
+        "ids": [
+          2
+        ],
+        "atoms": [
+          0,
+          2,
+          1
+        ],
+        "roles": [
+          "donor",
+          "hydrogen",
+          "acceptor"
+        ],
+        "comparison": "Hydrogen bond · Present only in structure 0 · Source atoms · donor [7] · hydrogen [8] · acceptor [12]Structure 0 · Occurrence 0Occurrence 1Structure 1 · AbsentHydrogen bond · Present only in structure 1 · Source atoms · donor [12] · hydrogen [8] · acceptor [7]Structure 0 · AbsentStructure 1 · Occurrence 2",
+        "status": ""
+      }
+    },
+    "effect": "The old client verified the original measurements and saved both conflicting pages. Occurrence 0 appeared in two structures. A reversed participant list under relation 0 produced two separate presence groups."
+  },
+  "firstRepeat": {
+    "manifestSha256": "dba4081550d3d253dc8eaaf5290187fae500e831aabf5bc4b3aa557fece36db3",
+    "chrome": {
+      "passed": 49,
+      "elapsedSeconds": 96.4,
+      "unitPeakBytes": 501534720,
+      "unitPeakTasks": 123,
+      "taskLimitEvents": 0
+    },
+    "qt": {
+      "passedBeforeStop": 44,
+      "elapsedSeconds": 98.9,
+      "unitPeakBytes": 733261824,
+      "unitPeakTasks": 51,
+      "taskLimitEvents": 0
+    },
+    "changes": "Qt correctly refused the altered relation but the receiver saw the previous warning before the next file change event. Reused the lifetime receiver wait for retries. Also clarified record and measurement diagnostics before repeating."
+  },
+  "stage": {
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "manifestSha256": "80a5105c59d3d9db5d3c66f43ad66d01ed54b03979cadf8929c550fcac87b4a5",
+    "inventoryWorkerSha256": "b9cf82d9f7f54c60a2b75a0e7075336640fe9d87b6a1c40c5b01bc47cf34ba36"
+  },
+  "inputSha256": {
+    "MolSysMT/Barnase-Barstar/1brs.bcif.gz": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "inputs/synthetic-pages.h5msm": "37256a48838abc550a577a259e0a70a2c966195c3f05e5cac4069d5230f7c3db",
+    "inputs/synthetic-linked.h5msm": "e214384a54118248ed9d679313d5db3816f71febddd60b3362ac08a0f0a5e0ff",
+    "inputs/synthetic-relations.h5msm": "df4f2fe6e21c24d2c44273556344e34d08d196570b2e1c5f6e0e7a4e9da33b62",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1brs-historical.h5msm": "9c0afb5ddc123102dc07a2531fda84154beeb735882cad5d1e6f9a63df136802",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/independent.h5msm": "b0d10b9e6e7154903e608c4b84cae5fdeb847c9fe06e6734b844b68cea7709ef"
+  },
+  "journeys": {
+    "presence": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 49,
+          "elapsedSeconds": 99.0,
+          "unitPeakBytes": 443953152,
+          "unitPeakTasks": 125,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "d9aab899b6d111f1f290495c51e2525623507b7d1eee0c958095ee51d3aece71"
+          }
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 51,
+          "elapsedSeconds": 109.5,
+          "unitPeakBytes": 718782464,
+          "unitPeakTasks": 50,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "f365a040cd571266a4adab20e885704075250dffd8f9f9a996fea34a6f206df2"
+          }
+        }
+      },
+      "jsonSha256": {
+        "presence.json": "754354db92a322468a167e55528115ea9a0502d20acf4d8c4c9138088fdec3ed",
+        "interaction.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+        "outside-sample.json": "a3f0cfd9ed6b1625f2330af06f7045e2bfe9175bdb37f049bf079083e51c97bf",
+        "linked-outside.json": "c3c6354cfb4817e5d0b4fe3f584e8d079e473e5b5457c8b6c450c8424836f09e"
+      },
+      "commonChecks": [
+        "default_entire_axis_uniform",
+        "uniform_and_weighted_native_fractions",
+        "excluded_and_sampled_order",
+        "parallel_first",
+        "parallel_second",
+        "parallel_pages_identical",
+        "corrupt_source_keeps_summary_and_selection",
+        "occurrence_source_keeps_summary_and_selection",
+        "evaluated_empty",
+        "empty_enters_denominator",
+        "not_evaluated",
+        "excluded_page_remains_available",
+        "weights_remain_on_local_axis",
+        "denominator_preserves_result",
+        "negative_weight_preserves_result",
+        "refused_edits_can_be_restored",
+        "restore_order_and_weights_without_replacing_the_diagram",
+        "zero_weight_is_undefined",
+        "canceled_late_summary_retired",
+        "zero_weight_source",
+        "zero_weight_still_counts_in_uniform_sample",
+        "no_evaluated_frames",
+        "evaluated_empty_sample_distinct",
+        "visible_structure_outside_the_evaluated_sample",
+        "conflicting_sample_source_rejected_with_current_page_outside",
+        "catalogue_retires_summary",
+        "reopened_subset_explains_scope_while_collapsed",
+        "changed_atom_axis_refused_between_structures_without_a_summary",
+        "complete_nine_observation_sample",
+        "ninth",
+        "original_page_offset_for_ninth",
+        "two_relations_keep_distinct_fractions_and_roles",
+        "second_relation",
+        "subset_preserves_sparse_relation_identity",
+        "sparse",
+        "reordered_axes_and_two_present_frames",
+        "summary-occurrence_conflict_preserves_previous_sample_without_a_page",
+        "summary-relation_conflict_preserves_previous_sample_without_a_page",
+        "summary_rejects_an_outside_page_on_a_different_axis",
+        "summary_rejects_occurrence_reuse_outside_sample",
+        "summary_rejects_changed_roles_outside_sample",
+        "outside_structure_can_have_its_own_chemical_state",
+        "permuted",
+        "conflicting_replay_keeps_selected_occurrence_and_allows_retry",
+        "retry_restores_valid_unsampled_structure",
+        "permuted_after_retry",
+        "original_selection_after_retry",
+        "incompatible_preparation_keeps_prior_pair",
+        "close_retires_links_but_preserves_page"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "links": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 29,
+          "elapsedSeconds": 72.1,
+          "unitPeakBytes": 503361536,
+          "unitPeakTasks": 127,
+          "taskLimitEvents": 0
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 31,
+          "elapsedSeconds": 82.9,
+          "unitPeakBytes": 700198912,
+          "unitPeakTasks": 48,
+          "taskLimitEvents": 0
+        }
+      },
+      "jsonSha256": {
+        "ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+        "pages.json": "f9441feeccaa8d4e71efcd171f4e762e6f08736e39224ee2d1fab98d90f4d19f"
+      },
+      "commonChecks": [
+        "one_presence_two_original_occurrences",
+        "changed_revisit_keeps_accepted_comparison",
+        "inspect_structure_0_occurrence_0_at_0.19",
+        "temporal-presence0_revisited",
+        "inspect_structure_0_occurrence_1_at_0.19",
+        "unevaluated_is_never_absent",
+        "return_to_evaluated_pair",
+        "clear_keeps_current_page",
+        "partial_initial_window_disabled",
+        "partial_last_window_disabled",
+        "incomplete_second_side_refused",
+        "reordered_atom_has_both_roles",
+        "donor_uses_native_and_source_indices",
+        "occurrence_cannot_belong_to_both_structures",
+        "relation_cannot_swap_donor_and_acceptor",
+        "same_preparation_rebinds_without_reusing_picks",
+        "both_sides_keep_their_own_occurrences",
+        "inspect_structure_1_occurrence_2_at_0.21",
+        "inspect_structure_0_occurrence_1_at_0.2",
+        "new_role_in_new_structure",
+        "pinned_reference_keeps_occurrence_identity",
+        "new_chemical_state_keeps_drawing_but_retires_links",
+        "compatible_return_rebinds_again",
+        "new_catalogue_retires_all_links",
+        "unmapped_role_has_no_action",
+        "whole_ionic_group_and_deposited_mapping",
+        "ionic_atom_role_round_trip",
+        "closing_catalogue_keeps_views_only",
+        "saved_declarations_do_not_create_live_bindings"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "interface": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 19,
+          "elapsedSeconds": 46.7,
+          "unitPeakBytes": 497528832,
+          "unitPeakTasks": 123,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "temporal.svg": "2ec7184f0dca1dbd68f60665377664ff1812f95ec533f5cbd25b785d83871c60",
+            "charge.svg": "1363c27ff60f655fdee5a2f364055cc90093e005e8a01a283550393ca02046ce",
+            "ionic.svg": "9a47256f91ffb21cb06c73534e1a9bb44b187deba23f72b98c5d6080e814613f",
+            "bridge.svg": "42298fc4f653b2176d512e253d7f37a0f2e1fb637a860b5dfd75f1518eff5eb2",
+            "first.svg": "2a294e7b55664674eda214876bb2a2c419dba5bb90b9e3c317bfec702471c93c",
+            "last.svg": "4fdf08be3641d6e6986672c302f933052544fa1392ec0edbe688266e4d977ed3"
+          }
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 21,
+          "elapsedSeconds": 54.4,
+          "unitPeakBytes": 893009920,
+          "unitPeakTasks": 47,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "temporal.svg": "9b1de8fd9ffaca8a6ad655bbe4f0ae339989a73ac59d407e2cda63fdc19fb5b8",
+            "charge.svg": "cb217043032f6984cc9a6bd89e41fa33ab86887521d56f6140975de9a8470fa3",
+            "ionic.svg": "3c4762e51118cd83946c124501cd00551149f00ec94b81573e3e3dbafe36ef67",
+            "bridge.svg": "f560014c6d03068fc10f32d04345dd227d15e731a54e70b874a5adc06bc83a6d",
+            "first.svg": "d4234d7302ca6c6b4d7fc4b48ab34f62f1197fbd5f6bd0e1344ecc4094208bec",
+            "last.svg": "1b17ffe52443f2ab7eb6ca490adc08c7bf4b966ef8ddea75408d1a92b301a6d3"
+          }
+        }
+      },
+      "jsonSha256": {
+        "temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+        "charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+        "ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+        "bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+        "first.json": "63340c0a1c2d5a222dcdf5ea278cb75165016a18b0df0d8cc20f2ee0377adb21",
+        "last.json": "73f0d998a9cfc42b6666f848c0e5ddc6688eac18f754ea3edbdc3888c7387dc1"
+      },
+      "commonChecks": [
+        "temporal-presence_first_verified",
+        "temporal_empty_verified",
+        "temporal_unevaluated_verified",
+        "coverage",
+        "1iep-cation-pi_first_verified",
+        "evaluated_absence_with_charge_model",
+        "1brs-ionic_first_verified",
+        "ionic_residue_map",
+        "4g0c-water-bridge_first_verified",
+        "two_deuteriums",
+        "1brs-historical_first_verified",
+        "historical_first",
+        "reject_overlap_retained",
+        "reject_renamed_retained",
+        "reject_alter_retained",
+        "historical_retry_verified",
+        "historical_last",
+        "historical_back_verified",
+        "exact_first_page_on_return"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "structures": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 25,
+          "elapsedSeconds": 66.6,
+          "unitPeakBytes": 517607424,
+          "unitPeakTasks": 126,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "65a892cec0220807d05b7a1c327cf765cc66fb5a075f8896cc4d823b50d5517b"
+          }
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 27,
+          "elapsedSeconds": 77.2,
+          "unitPeakBytes": 743157760,
+          "unitPeakTasks": 50,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "6dbb2912a71f9acb5adedf6197544121e4883b4cb7787aca76fb21990352e610"
+          }
+        }
+      },
+      "jsonSha256": {
+        "interaction.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+        "pages.json": "8ecc1f5996e2024abda90cc5fbb6ee560db7186f3ce8dff98f0841b51bcf277c"
+      },
+      "commonChecks": [
+        "1_temporal-presence0_verified",
+        "parallel_observations_and_units",
+        "2_temporal-presence1_verified",
+        "3_temporal-presence2_verified",
+        "4_temporal-presence0_return",
+        "stale_role_rejected_after_return",
+        "verified_figure",
+        "ordinary_json_reopens_without_inheriting_host_verification",
+        "5_temporal-presence2_return",
+        "late_structure_1_cannot_replace_2",
+        "6_temporal-presence1_return",
+        "7_temporal-presence0_return",
+        "cancel_preserves_both_selections_and_dirty_draft",
+        "altered_seal_refused_before_swap",
+        "unattached_analysis_preserves_accepted_page",
+        "8_1iep-cation-pi0_verified",
+        "9_1brs-ionic0_verified",
+        "10_4g0c-water-bridge0_verified",
+        "ionic_distance_and_water_roles",
+        "first_eight_of_nine",
+        "failed_next_page_retains_first",
+        "ninth_observation",
+        "previous_observations",
+        "stored_axis_and_chemical_state_change",
+        "unrelated_molecule_pick_and_dirty_draft_survive_all_structures"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    }
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86-64, MolI_dev@3.14",
+    "display": "Dedicated Xorg on HDMI-0 at 1920 by 1080, 60 Hz. Automated input.",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadsBeforeRepeat": {
+      "molsysmt": "fb169fc9a8f5e3cc2cbb0e3827755c1f1c74d772",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "c17c91ca8f6e7f08681ed6e0981226236c361b29"
+    },
+    "checkoutHeadsAtReadback": {
+      "molsysmt": "ef22ae7b3a6f549e255b7ec7f07ed1639d6d5293",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "c17c91ca8f6e7f08681ed6e0981226236c361b29"
+    },
+    "notes": "Shared editable development checkouts. Sabueso supplied the standalone test driver. The relevant modules matched the recorded hashes before the repeat and at readback.",
+    "molSysMTQuerySha256": {
+      "_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c",
+      "result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4",
+      "_pages.py": "70aff11aa37224269d233b1d65542737363bff89eb22a7ed33587e243697ca07"
+    },
+    "sabuesoDriverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "policySha256": {
+      "ixtlilton-local-ci.md": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+      "resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "chrome": "159.0.8154.58",
+    "qtWebEngine": "6.11.2"
+  },
+  "execution": {
+    "limits": "Serial Linux user units with 1 CPU quota, 2 GiB, no swap, 128 tasks and at most 259 s per receiver. Timings describe these runs only.",
+    "inputs": "devtools.system_catalogue_inputs --linked with a separate --linked --interface generation for the historical 1BRS control. The four shared reference digests agreed across both sets. Used a single copy of each synthetic input throughout.",
+    "receivers": [
+      "receive-system-catalogue.mjs with --desktop --single-process",
+      "receive-desktop-draft.mjs with --staged --desktop"
+    ],
+    "recipe": "devguide/reporting_protocol.md#running-the-system-checks-on-a-connected-display"
+  },
+  "additionalChecks": {
+    "node": {
+      "passed": 48,
+      "files": [
+        "interaction-page",
+        "interaction-source-summary",
+        "interaction-investigation",
+        "interaction-temporal-summary",
+        "system-catalogue",
+        "system-presence"
+      ]
+    },
+    "pytest": {
+      "passed": 58,
+      "files": [
+        "test_system_inventory",
+        "test_system_worker",
+        "test_real_interface",
+        "test_investigation"
+      ]
+    }
+  },
+  "readback": {
+    "presence": [
+      "Verified 10 summaries, 10 visits and exports under nm/ps.",
+      "Verified 10 summaries, 10 visits and exports under pm/fs."
+    ],
+    "links": [
+      "Verified 5 native pages and ionic workspace from 2 hosts under nm/ps.",
+      "Verified 5 native pages and ionic workspace from 2 hosts under pm/fs."
+    ],
+    "interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+    ],
+    "structures": [
+      "Verified 6 native pages and JSON/SVG exports from 2 hosts under nm/ps.",
+      "Verified 6 native pages and JSON/SVG exports from 2 hosts under pm/fs."
+    ]
+  },
+  "findings": [
+    "The two synthetic linked structures kept occurrences [0, 1] and [2] for relation 0 with their original measurements. A conflicting claim to occurrence 0 from a third structure was refused while structure 0 was pinned.",
+    "Without an active page, a conflicting sample retained the accepted summary. Outside its sample the workspace refused reused occurrences and changed role assignments, then accepted a different chemical state with its own occurrence.",
+    "Reopening linked-outside.json displayed structure 2 with the saved request for [1, 0] and weights [4, 3, 2]. A changed relation in the summary preserved occurrence 2 selected on structure 1. A retry with the original reply restored structure 2. A new selection of occurrence 2 reopened its exact original source page.",
+    "Native readback checked both sessions and all ten accepted samples. The original temporal reference still gives 1/2 uniform and 2/3 weighted. The independent historical control retains the first eight and last eight observations of the original 16."
+  ],
+  "limits": [
+    "Conflicts require evidence in the active records. An isolated page cannot attest to all unseen records. Keep the original H5MSM and verify source, coverage, preparation and physical records separately.",
+    "Synthetic examples exercise identity and sampling only. The historical 1BRS preparation and the owner-supplied ionic reference are distinct.",
+    "Chrome requested --single-process on trusted inputs and could create helper processes. This is a functional diagnostic. No ordinary multiprocess timing or GPU acceleration claim.",
+    "No human review, remote CI or package qualification. S16 and W14 remain open."
+  ]
+}

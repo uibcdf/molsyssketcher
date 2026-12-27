@@ -88,6 +88,9 @@ test("a structure must match the requested analysis, window, axes and state befo
     atom_source_indices: axes,
     structure_source_indices: [4, 9],
     total_count: 0,
+    occurrence_indices: [],
+    relation_catalog_indices: [],
+    relation_indices: [],
     offset: 0,
     limit: 8,
     evaluated_structure_indices: [1],
@@ -157,6 +160,9 @@ test("a structure must match the requested analysis, window, axes and state befo
   const participant = next.diagram.parents[0].summary.provenance.h5msmAtoms;
   participant[0] = Object.fromEntries(Object.entries(participant[0]).reverse());
   checkPageTurn(current, next);
+  const altered = structuredClone(next);
+  altered.diagram.page.native.quantityRecordsText = "changed";
+  assert.throws(() => checkPageTurn(current, altered), /changed-measurements/);
   const provenance = next.diagram.parents[0].summary.provenance;
   provenance.depositedSource = null;
   assert.throws(() => checkPageTurn(current, next), /invalid-structure/);
@@ -209,6 +215,13 @@ test("moving between structures keeps the analysis axes and criteria fixed", () 
             evaluated_structure_indices: i ? [] : [0],
             total_count: i ? 0 : 1,
             occurrence_indices: i ? [] : [6],
+            relation_catalog_indices: i ? [] : [5],
+            relation_indices: i ? [] : [5],
+            relation_types: ["hbond"],
+            relation_participant_offsets: [0, 3],
+            participant_roles: ["donor", "hydrogen", "acceptor"],
+            participant_atom_offsets: [0, 1, 2, 3],
+            participant_atoms: [0, 1, 2],
             offset: 0,
             method: "test",
             parameters: { cutoff: 3 },
@@ -220,6 +233,26 @@ test("moving between structures keeps the analysis axes and criteria fixed", () 
   });
   const current = page(0);
   checkPageTurn(current, page(1));
+  const repeated = structuredClone(current);
+  repeated.diagram.page.native.page.evidence = ["changed"];
+  assert.throws(() => checkPageTurn(current, repeated), /invalid-structure/);
+  const next = structuredClone(current);
+  next.index = next.diagram.page.structureIndex = next.frame.analysisIndex = 1;
+  const raw = next.diagram.page.native.page;
+  raw.evaluated_structure_indices = [1];
+  assert.throws(
+    () => checkPageTurn(current, next),
+    /invalid-structure-occurrence/,
+  );
+  raw.occurrence_indices = [7];
+  checkPageTurn(current, next);
+  raw.participant_atoms.reverse();
+  assert.throws(
+    () => checkPageTurn(current, next),
+    /invalid-structure-relation/,
+  );
+  raw.relation_catalog_indices = raw.relation_indices = [6];
+  checkPageTurn(current, next);
   for (const change of [
     (n) => n.atoms.topologyIndices.reverse(),
     (n) => n.diagram.page.native.page.structure_source_indices[0]++,

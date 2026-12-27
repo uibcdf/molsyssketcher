@@ -297,7 +297,7 @@ export async function receivePresence({
   );
   const reader = await sessionReader({ page, click, load, previous: output });
   await reader.prompt("outside-sample");
-  await load("#session-source", join(previous, "temporal-presence.h5msm"));
+  await reader.chooseSource(join(previous, "temporal-presence.h5msm"));
   const result = await reader.finish();
   if (result !== reader.opened) throw Error(result);
   const reopened = await state();
@@ -371,6 +371,17 @@ export async function receivePresence({
     "reordered_axes_and_two_present_frames",
     s.rows[0][2] === "1, 0" && s.rows[0][4] === "7 / 7",
   );
+  for (const [mode, reason] of [
+    ["summary-occurrence", "Occurrence 0"],
+    ["summary-relation", "Relation 0"],
+  ]) {
+    const refused = await request(null, "1", "4,3,2", mode);
+    check(
+      mode + "_conflict_preserves_previous_sample_without_a_page",
+      isDeepStrictEqual(s, refused) && (await notice()).includes(reason),
+    );
+    await click("#system-restore-sample");
+  }
   // No page is bound to this catalogue yet. The summary alone must
   // protect its immutable axes, including on a visit outside the sample.
   const openOutside = async () => {
@@ -383,16 +394,30 @@ export async function receivePresence({
     await wait();
     return state();
   };
-  await page.evaluate(intercept, "other-axis");
-  check(
-    "summary_rejects_an_outside_page_on_a_different_axis",
-    isDeepStrictEqual(s, await openOutside()) &&
-      (await page.evaluate(() =>
-        document
-          .querySelector("#system-status")
-          .textContent.includes("disagree"),
-      )),
-  );
+  for (const [mode, reason, label] of [
+    [
+      "other-axis",
+      "disagree",
+      "summary_rejects_an_outside_page_on_a_different_axis",
+    ],
+    [
+      "reused-occurrence",
+      "Occurrence 0",
+      "summary_rejects_occurrence_reuse_outside_sample",
+    ],
+    [
+      "changed-relation",
+      "Relation 0",
+      "summary_rejects_changed_roles_outside_sample",
+    ],
+  ]) {
+    await page.evaluate(intercept, mode);
+    const refused = await openOutside();
+    const message = await page.evaluate(
+      () => document.querySelector("#system-status").textContent,
+    );
+    check(label, isDeepStrictEqual(s, refused) && message.includes(reason));
+  }
   const different = await openOutside();
   check(
     "outside_structure_can_have_its_own_chemical_state",
@@ -403,7 +428,30 @@ export async function receivePresence({
       !different.active &&
       different.membership === "Structure 2 is outside the sample",
   );
-  await go(1, 2, "permuted");
+  await save("#save-session", "linked-outside.json");
+  const selected = await go(1, 2, "permuted");
+  await reader.prompt("linked-outside");
+  const original = join(previous, "synthetic-linked.h5msm");
+  await page.evaluate(intercept, "replay-relation");
+  await reader.chooseSource(original);
+  const problem = await reader.finish();
+  check(
+    "conflicting_replay_keeps_selected_occurrence_and_allows_retry",
+    problem.includes("Relation 0") &&
+      isDeepStrictEqual(selected, await state()),
+  );
+  await reader.chooseSource(original);
+  const retry = await reader.finish();
+  if (retry !== reader.opened) throw Error(retry);
+  check(
+    "retry_restores_valid_unsampled_structure",
+    isDeepStrictEqual(different, await state()),
+  );
+  const revisited = await go(1, 2, "permuted_after_retry");
+  check(
+    "original_selection_after_retry",
+    isDeepStrictEqual(selected, revisited),
+  );
   const before = await state();
   s = await request(null, "0,1,2", "", null);
   check(
