@@ -182,8 +182,7 @@ export async function writeSession(ctx) {
 }
 
 // A second application process receives only the writer's files.
-export async function openSession(ctx) {
-  const { page, click, check, save, load, previous, output } = ctx;
+export async function sessionReader({ page, click, load, previous }) {
   const opened = "System session opened. Source and page verified.";
   const canceled = "Opening canceled.";
   const refused = "The workspace could not be opened.";
@@ -281,6 +280,33 @@ export async function openSession(ctx) {
         ),
       };
     });
+  return {
+    prompt,
+    restore,
+    source,
+    finish,
+    file,
+    cancel,
+    state,
+    opened,
+    canceled,
+    refused,
+  };
+}
+
+export async function openSession(ctx) {
+  const { page, click, check, save, load, previous, output } = ctx;
+  const {
+    prompt,
+    restore,
+    source,
+    finish,
+    file,
+    cancel,
+    state,
+    canceled,
+    refused,
+  } = await sessionReader(ctx);
   await page.evaluate(() => {
     document.querySelector("#import-tools").open = true;
     document.querySelector("#source-text").value = "CCO";

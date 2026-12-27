@@ -238,6 +238,31 @@ ssh -N -o ExitOnForwardFailure=yes \
 Open the access URL in the browser while the tunnel is active. Keep the access
 file inside the review session and stop the server when the session ends.
 
+## Prepare the system session review
+
+The maintainer can use a local Qt app or a remote browser. Use the
+current `--systems` workspace. The [S14 commands](reporting_protocol.md#executable-selectors)
+stage both versions from the same source. For remote use, run
+`node "$work/session-site/server.mjs"` and use the forwarding procedure
+above with the reported access URL.
+
+From the checkout on Ixtlilton, create a new ZIP in a private working
+directory. The only inputs are the [two pinned session files and
+the original MolSysMT archive](WORKSPACE.md#shared-development-data-on-ixtlilton).
+
+```bash
+python -B -m devtools.system_review "$work/system-review.zip"
+```
+
+Transfer the archive to the workstation running the browser or Qt app
+and unzip it there. The file chooser reads that workstation's files.
+In **Open workspace, view or session**, choose `temporal.json`. When
+prompted, choose `temporal-presence.h5msm`. Explore the summary and
+its original structures. Then open `ionic.json` with `1brs-ionic.h5msm`
+and inspect a participant. See the [review prompts](reporting_protocol.md#executable-selectors).
+Record the maintainer's observations before comparing them with the
+technical results. Remove the review copies when the session ends.
+
 ## Next acceptance checks
 
 Follow the [current priorities](CHECKPOINT.md#restart-from-here) and
@@ -251,8 +276,9 @@ with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system),
 [indexed role search](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and [optional MolSysViewer selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
 Use the [S14 session files](SYSTEMS_PROFILE.md#resume-a-system-session)
-to repeat cross-host reopening and native readback. Continue S15 with
+to repeat cross-host reopening and native readback. S15 covers
 independent processes, disposal and separate embedded Sabueso checks.
+Continue with the [S16 review](#prepare-the-system-session-review).
 The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
 when checking the four sources and larger paged interface. Recheck the

@@ -5,7 +5,7 @@ Updated **2026-12-26** · Forgejo `main` · Linux `MolI_dev@3.14`
 ## Restart from here
 
 The proposed [0.4.0 prepared systems plan](SYSTEMS_PLAN.md) records
-**16 steps: 14 done, 0 partial, 0 active, 0 blocked and 2 todo**.
+**16 steps: 15 done, 0 partial, 0 active, 0 blocked and 1 todo**.
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
 tracks this cycle. S01–S03 cover the [shared reference files](WORKSPACE.md#shared-development-data-on-ixtlilton),
 the [local Python inventory](SYSTEMS_PROFILE.md) and the [native temporal comparison](evidence/system_inventory_20261212.json).
@@ -58,6 +58,12 @@ Chromium and staged standalone Qt each saved five matching session files
 and reopened the other host's copies. The [receipt](evidence/system_session_20261226.json)
 covers fresh page and source checks, separate draft recovery, two SVGs,
 incompatible chemical states and both Pint policies.
+S15 repeats session, interface and 3D checks in fresh processes.
+The [lifetime receipt](evidence/system_lifetime_20261226.json)
+includes a real reload during an outstanding read in Chromium, standalone
+Qt and the Sabueso Qt window. All three dispose both previous views
+and reopen the verified pair. The participant gallery also preserves
+the interaction drawing's position across a visit and a refused file.
 
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact
@@ -67,14 +73,13 @@ The [strict Qt profile](../desktop/README.md#verify-interaction-measurements)
 checks page measurements with PyUnitWizard. Default builds label unverified
 measurements from ordinary JSON files in the workspace and complete figures.
 
-- Continue remotely with S15. Repeat the research workflow in independent
-  Chromium and standalone Qt processes, check failure recovery, disposal
-  and native readback, then exercise the embedded Sabueso journeys
-  separately. Reuse the
-  [restart commands](RESUMING.md) and [selectors](reporting_protocol.md#executable-selectors).
+- S16 needs the maintainer's review of two reopened sessions. Prepare
+  the [four review files](RESUMING.md#prepare-the-system-session-review)
+  from the shared pins, record the [observations](reporting_protocol.md#executable-selectors)
+  and agree the accepted scope in #67. The browser may run remotely.
 - For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
   and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
-  display review was performed during S01–S14.
+  display review was performed during S01–S15.
 
 ## Earlier milestones
 

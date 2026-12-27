@@ -99,6 +99,24 @@ independent ethanol import had a fresh generation. The edited molecule
 was recovered from a separate draft. Embedded Sabueso and maintainer
 acceptance have their own steps.
 
+The [S15 receipt](evidence/system_lifetime_20261226.json) distinguishes
+a simulated cached departure and late reply from a real reload with
+another reply outstanding. Chromium, standalone Qt and the Sabueso Qt
+window all disposed both views and closed the picker before starting
+empty. The same dialog allowed retry after refusing changed bytes.
+Both standalone clients resaved identical sessions under the new source
+name. The new pair retained the original documents with no old picks.
+The five S14 sessions and six S12 pages passed native readback again.
+Both 3D hosts used a fixed MolSysViewer revision and produced the same
+ionic workspace bytes as the S14 writers.
+
+In the participant gallery, the STI notice previously moved the drawing
+down 27.59375 CSS pixels. The final browser and embedded Qt controls
+measure unchanged bounds on the visit and after refusal. The separate
+strict Qt run checked six corruptions for single and paired openings.
+The Sabueso checks use its Qt window with a loopback workspace. They
+make no claim about the Explorer Card and Deck or a physical display.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

@@ -39,6 +39,10 @@ ambiguous roles and retirement of a stale model or structure.
 [S14](evidence/system_session_20261226.json) checks versioned sessions
 across both clients, including source relocation, replay, fresh quantity
 verification, independent draft recovery and native readback of the figures.
+[S15](evidence/system_lifetime_20261226.json) covers disposal, repeat
+file and viewer checks, the embedded Sabueso window and the interaction
+drawing's position during participant visits. S16 awaits maintainer
+interpretation of the [two sessions](RESUMING.md#prepare-the-system-session-review).
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

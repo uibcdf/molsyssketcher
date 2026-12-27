@@ -258,6 +258,52 @@ python -m devtools.check_system_session "$work/inputs" \
   "$work/browser-write" "$work/qt-write" "$work/browser-open" "$work/qt-open"
 ```
 
+For [S15](evidence/system_lifetime_20261226.json) keep the S14 files.
+Repeat S12 with its six pages and S13
+with its live 3D controls on the same `--systems --editor --viewer`
+stage. Substitute `"$work/viewer-site"` and `"$work/viewer"` for the S12
+site and desktop paths. Compare the two S13 ionic exports with the
+ordinary `workspace.json` from S14. Use a fresh process for each
+command. Keep the MolSysViewer runtime and the matching Python source
+fixed across both 3D runs. The receipt uses MolSysViewer
+`c93b5dfc3e96040c1803e037f088c2a213268560`. For a moving editable
+checkout, use an isolated Python prefix for the receivers. Stage the
+same committed package into its site-packages directory and verify that
+`python -I` and ordinary Python both resolve it there. Check the runtime
+hash against the site before running either viewer.
+
+Repeat both S14 `session-open` commands with the viewer site and
+desktop paths and new output directories, retaining the two S14 writer
+directories. Give the new reader directories to the same Python check.
+
+```bash
+node devtools/receive-system-catalogue.mjs "$work/viewer-site" \
+  "$work/browser-lifetime" "$work/qt-write" session-lifetime
+node devtools/receive-desktop-draft.mjs "$work/viewer" "$work/qt-lifetime" \
+  "$SABUESO" session-lifetime "$work/browser-write" --staged
+cmp "$work/browser-lifetime/resumed.json" "$work/qt-lifetime/resumed.json"
+node devtools/receive-system-lifetime.mjs "$work/viewer-site" \
+  "$work/embedded-lifetime" "$SABUESO" "$work/browser-write"
+```
+
+The last command loads the loopback workspace in the Sabueso Qt window.
+Its CDP driver supplies the file controls. Check native file dialogs in the
+standalone app. Follow the separate Qt participant and strict verification
+commands below to check the existing embedded workflows.
+
+For S16 use the [review archive](RESUMING.md#prepare-the-system-session-review)
+with the two known sessions and their verified source files. The
+intentionally damaged control in the writer directory must stay out of
+this exercise.
+
+Have the maintainer open each JSON file with **Open workspace, view or
+session**, then locate the matching H5MSM file. Ask which structures
+were evaluated, which contributed to each denominator and what the
+two fractions mean. Ask how to follow one residue atom to the deposited
+source and identify its two indices. Record the reviewer's answers,
+any assistance, defects, host and explicit scope decision in #67.
+Keep the independent W14 review in #66.
+
 Run each receiver in a fresh bounded Linux cgroup on Ixtlilton. Record
 `memory.peak`, `pids.peak` and `pids.events` from that unit before it
 exits. Include the launcher, driver, host and workers. Exclude staging

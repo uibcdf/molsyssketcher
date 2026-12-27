@@ -49,6 +49,12 @@ pixels and stacks them below that width. **Layout** also offers **Split**,
 from 32 to 68 percent for the molecular pane. At 740 CSS pixels or less a
 manual split also stacks.
 
+The workspace uses one row below the layout controls for progress and
+file errors. Long text can wrap. The [participant visit checks](evidence/system_lifetime_20261226.json)
+record the document coordinates and size of the interaction drawing at
+1240 and 1280 CSS pixels. Visiting STI from BTS, refusing a file and
+returning to BTS preserve its position, selection, filter, camera and pin.
+
 **Expand** shows one drawing and its inspector. At 1080 CSS pixels and
 above they sit side by side. **Both views** restores the previous two-view
 layout. A separate caption keeps participant names, coverage and the

@@ -2,7 +2,7 @@
 
 Proposed scope, 2026-12-12 · [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67) · [Input and host profile](SYSTEMS_PROFILE.md)
 
-**16 steps: 14 done, 0 partial, 0 active, 0 blocked and 2 todo**.
+**16 steps: 15 done, 0 partial, 0 active, 0 blocked and 1 todo**.
 
 A researcher should be able to open a prepared system, choose an analysis,
 follow a contact through the structures that were actually examined, and
@@ -35,7 +35,7 @@ its dependencies and controls pass. Keep this ledger and the
 | S12 | done | S10 | Exercise all four sources through the UI. Preserve the 1IEP charge model, 1BRS map and 4G0C isotope identities. Inspect occurrences 0 and 15 of the separate 3,159-atom historical interface and recover from three failed page requests. Record time and memory. [Profile](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system) · [Receipt](evidence/system_interface_20261226.json) |
 | S13 | done | S10 | Link a mapped target with MolSysViewer in both directions. Check whole groups, ambiguous roles, missing constituents, stale model and structure, and retirement on reload. Keep both 2D views usable without a 3D host. [Profile](SYSTEMS_PROFILE.md#inspect-a-role-in-3d) · [Receipt](evidence/system_viewer_20261226.json) |
 | S14 | done | S10, S11 | Save and reopen a versioned session with the selected analysis, structure, query, summary scope and presentation. Check fresh verification, source relocation, missing or changed bytes, old files, separate draft recovery and both SVGs. [Profile](SYSTEMS_PROFILE.md#resume-a-system-session) · [Receipt](evidence/system_session_20261226.json) |
-| S15 | todo | S12, S13, S14 | Repeat in independent Chromium and standalone Qt processes, including file dialogs, failure recovery and disposal. Read the files and SVGs against the native inputs. Check the embedded Sabueso journeys separately. |
+| S15 | done | S12, S13, S14 | Repeat in independent Chromium and standalone Qt processes, including file dialogs, failure recovery and disposal. Read the files and SVGs against the native inputs. Check the embedded Sabueso journeys separately. [Receipt](evidence/system_lifetime_20261226.json) |
 | S16 | todo | S15 | Review the research workflow with the maintainer. Have the reviewer identify an evaluated absence, an unevaluated structure, a mapped participant and a weighted result from a reopened session. Record defects and the exact accepted scope. |
 
 ## Work order
@@ -58,8 +58,9 @@ details and both pages of the historical interface in Chromium and Qt.
 model to an exact preparation while preserving the independent 2D workflows.
 [S14](evidence/system_session_20261226.json) reopens five versioned
 sessions across Chromium and standalone Qt with fresh source checks.
-Continue with S15 on independent application runs, recovery and disposal.
-Exercise the embedded Sabueso journeys separately.
+[S15](evidence/system_lifetime_20261226.json) checks independent runs,
+native readback and disposal with a pending reply, including separate
+Sabueso Qt checks. Continue with [S16 maintainer review](RESUMING.md#prepare-the-system-session-review).
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 

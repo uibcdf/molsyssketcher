@@ -9,6 +9,7 @@ import { receivePresence } from "./receive-system-presence.mjs";
 import { receiveInterface } from "./receive-system-interface.mjs";
 import { receiveViewer } from "./receive-system-viewer.mjs";
 import { writeSession, openSession } from "./receive-system-session.mjs";
+import { receiveLifetime } from "./receive-system-lifetime.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -342,6 +343,7 @@ export const systemJourneys = new Map([
   ["viewer", receiveViewer],
   ["session", writeSession],
   ["session-open", openSession],
+  ["session-lifetime", receiveLifetime],
 ]);
 
 if (import.meta.main) {

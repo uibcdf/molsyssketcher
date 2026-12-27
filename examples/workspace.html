@@ -148,22 +148,32 @@
     }
     #view-tools {
       margin-block: 8px;
+      row-gap: 4px;
     }
-    #status {
-      margin: 0;
+    /* Keep short notices and refusal details in the same row, independent
+       of the width of the layout controls. Longer messages can wrap. */
+    #workspace-notice {
+      flex: 1 1 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      padding: 2px 8px;
+      border-inline-start: 4px solid transparent;
       color: #33535d;
-      margin-inline-start: auto;
     }
-    #status:empty {
+    #workspace-notice:has(#status:empty):has(#open-problem:empty) {
       display: none;
     }
-    #open-problem:empty {
-      display: none;
+    #workspace-notice > span:not(:empty) {
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: top;
     }
-    #open-problem,
     #save-recovery {
       padding: 12px 16px;
       margin-top: 10px;
+    }
+    #workspace-notice:has(#open-problem:not(:empty)),
+    #save-recovery {
       background: #fff5dc;
       border-inline-start: 4px solid #996012;
       color: #634009;
@@ -856,8 +866,7 @@
       [data-workspace-panel] > h2 {
         grid-column: 1/-1;
       }
-      #exports,
-      #status {
+      #exports {
         margin-inline-start: 0;
       }
       #split {
@@ -1129,9 +1138,11 @@
       </label>
       <span id="verification"></span>
     </div>
-    <p id="status" role="status" aria-atomic="true"></p>
+    <div id="workspace-notice">
+      <span id="status" role="status" aria-atomic="true"></span>
+      <span id="open-problem" role="alert"></span>
+    </div>
   </div>
-  <p id="open-problem" role="alert"></p>
   <section id="start-hint">
     <h2>Explore a molecule or an interaction</h2>
     <p>

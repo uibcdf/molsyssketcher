@@ -701,6 +701,8 @@ async function receive({ page, check, output, receipt }, send) {
       const state = interaction.state;
       const snapshot = workspace.exportSnapshot();
       window.referenceControl = {
+        initial,
+        position,
         snapshot,
         camera: molecular.state.viewport,
         selection: molecular.state.selection,
@@ -722,6 +724,12 @@ async function receive({ page, check, output, receipt }, send) {
       };
     });
     await visit(0, cases[1]);
+    receipt.temporaryDiagram = await page.evaluate(() => ({
+      width: innerWidth,
+      layout: document.querySelector("#workspace").dataset.layout,
+      before: referenceControl.initial,
+      duringVisit: referenceControl.position(),
+    }));
     check(
       "temporary_sti_keeps_live_diagram_selection_filter_camera_and_pin",
       await page.evaluate(
@@ -761,6 +769,9 @@ async function receive({ page, check, output, receipt }, send) {
     );
     await openFile("bad-visit.json", '{"schemaVersion":99}');
     await status("The workspace could not be opened.");
+    receipt.temporaryDiagram.afterRefusal = await page.evaluate(() =>
+      referenceControl.position(),
+    );
     check(
       "refusal_keeps_return_available",
       await page.evaluate(
