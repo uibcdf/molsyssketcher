@@ -1,0 +1,392 @@
+// The owner samples in first-seen order. Weights always address the local axis.
+export const pageSize = 8;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const index = (value) => Number.isSafeInteger(value) && value >= 0;
+
+export function sampleRequest(sample, vector, size) {
+  const split = (text) => text.trim().split(/\s*,\s*/);
+  const ids = sample.trim() ? split(sample) : null;
+  if (
+    (!ids && size > 64) ||
+    ids?.length > 128 ||
+    ids?.some((id) => !/^\d+$/.test(id) || Number(id) >= size)
+  )
+    throw Error("sample");
+  const indices = ids
+    ? ids.map(Number)
+    : Array.from({ length: size }, (_, i) => i);
+  if (!indices.length || new Set(indices).size > 64) throw Error("sample");
+  let weights = null;
+  if (vector.trim()) {
+    const values = split(vector);
+    if (
+      values.length !== size ||
+      values.some(
+        (v) =>
+          !/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v) ||
+          !Number.isFinite(Number(v)) ||
+          (Number.isInteger(Number(v)) && !Number.isSafeInteger(Number(v))) ||
+          (Number(v) === 0 && /[1-9]/.test(v.split(/e/i)[0])),
+      )
+    )
+      throw Error("weights");
+    weights = values.map(Number);
+  }
+  return { indices, weights };
+}
+
+function requireMatch(ok) {
+  if (!ok) throw Error("invalid-presence");
+}
+
+// Check the requested sample independently of the report's internal arithmetic.
+// The native relation column joins each occurrence to its exact catalogue row.
+export function checkPresence(window, sample, inspect) {
+  const { presence, attachment, structures, evaluationScope: scope } = window;
+  const { summary, uniformDenominator, weightedDenominator } = inspect(
+    presence.summary,
+  );
+  const { report } = summary;
+  const requested = [...new Set(sample.indices)];
+  const sourceAtoms = attachment.atoms.sourceIndices;
+  requireMatch(
+    same(summary.source, window.analysis) &&
+      same(report.requested_structure_indices, sample.indices) &&
+      uniformDenominator === presence.uniformDenominator &&
+      weightedDenominator === presence.weightedDenominator &&
+      report.source_id === window.sourceId &&
+      report.method === window.method &&
+      same(report.software, window.software) &&
+      same(report.parameters, window.parameters) &&
+      same(report.units, window.measureUnits) &&
+      scope.mode === report.evaluation_mode &&
+      scope.atom_indices_b === null &&
+      same(scope.atom_indices, report.evaluated_atom_indices) &&
+      scope.atom_indices.every((i) => i < sourceAtoms.length) &&
+      structures.length === requested.length &&
+      window.nextOffset === null,
+  );
+  if (scope.universe_indices !== null) {
+    const universe = new Set(scope.universe_indices);
+    requireMatch(
+      universe.size === scope.universe_indices.length &&
+        scope.universe_indices.every(
+          (i) => index(i) && i < sourceAtoms.length,
+        ) &&
+        scope.atom_indices.every((i) => universe.has(i)),
+    );
+  }
+  const evaluated = [],
+    seen = new Map(),
+    states = new Set();
+  for (const [i, row] of structures.entries()) {
+    const item = report.structures[i];
+    const ids = row.relationIndices;
+    const expected =
+      row.coverage === "evaluated"
+        ? "with_occurrences"
+        : row.coverage === "evaluated-empty"
+          ? "evaluated_empty"
+          : "unevaluated";
+    requireMatch(
+      row.index === requested[i] &&
+        row.index === item.structure_index &&
+        row.sourceIndex === item.source_structure_index &&
+        item.weight === (sample.weights?.[row.index] ?? 1) &&
+        item.status === expected &&
+        ["evaluated", "evaluated-empty", "unevaluated"].includes(
+          row.coverage,
+        ) &&
+        same(item.occurrence_indices, row.occurrenceIndices) &&
+        item.occurrence_indices.length === row.occurrenceCount &&
+        ids.length === row.occurrenceCount &&
+        ids.every(index),
+    );
+    if (row.coverage !== "unevaluated") {
+      evaluated.push(row.index);
+      states.add(attachment.frames[i].chemicalStateIndex);
+    }
+    for (const id of new Set(ids)) {
+      if (!seen.has(id)) seen.set(id, []);
+      seen.get(id).push(row.index);
+    }
+  }
+  requireMatch(
+    states.size <= 1 &&
+      same(evaluated, report.evaluated_structure_indices) &&
+      seen.size === report.relations.length,
+  );
+  for (const relation of report.relations) {
+    requireMatch(
+      same(
+        seen.get(relation.relation_index),
+        relation.presence_structure_indices,
+      ),
+    );
+    for (const part of relation.participants)
+      requireMatch(
+        same(
+          part.atom_indices.map((i) => sourceAtoms[i]),
+          part.source_atom_indices,
+        ),
+      );
+  }
+  return summary;
+}
+
+// A summary may outlive a diagram. Recheck the association before publishing
+// each sampled page, including the offset of a later parallel observation.
+export function checkSourcePage(window, diagram, atoms, frame) {
+  const { page } = diagram;
+  const raw = page.native.page;
+  const pos = window.structures.findIndex(
+    (s) => s.index === page.structureIndex,
+  );
+  if (pos < 0) return;
+  const row = window.structures[pos],
+    { report } = window.presence.summary;
+  const end = Math.min(raw.offset + pageSize, row.occurrenceCount);
+  requireMatch(
+    same(window.analysis, page.analysis) &&
+      same(window.attachment.frames[pos], frame) &&
+      same(window.attachment.atoms, atoms) &&
+      same(window.evaluationScope, page.native.evaluationScope) &&
+      raw.method === report.method &&
+      raw.source_id === report.source_id &&
+      same(raw.software, report.software) &&
+      same(raw.parameters, report.parameters) &&
+      same(raw.measure_units, report.units) &&
+      window.structures.every(
+        (s) => raw.structure_source_indices[s.index] === s.sourceIndex,
+      ) &&
+      same(
+        raw.evaluated_structure_indices,
+        row.coverage === "unevaluated" ? [] : [row.index],
+      ) &&
+      raw.total_count === row.occurrenceCount &&
+      same(
+        raw.occurrence_indices,
+        row.occurrenceIndices.slice(raw.offset, end),
+      ) &&
+      same(raw.relation_indices, row.relationIndices.slice(raw.offset, end)),
+  );
+  for (const [i, id] of raw.relation_catalog_indices.entries()) {
+    const relation = report.relations.find((r) => r.relation_index === id);
+    const start = raw.relation_participant_offsets[i];
+    requireMatch(
+      relation?.interaction_type === raw.relation_types[i] &&
+        raw.relation_participant_offsets[i + 1] - start ===
+          relation.participants.length,
+    );
+    for (const [j, part] of relation.participants.entries()) {
+      const k = start + j;
+      requireMatch(
+        part.role === raw.participant_roles[k] &&
+          same(
+            part.atom_indices,
+            raw.participant_atoms.slice(
+              raw.participant_atom_offsets[k],
+              raw.participant_atom_offsets[k + 1],
+            ),
+          ),
+      );
+    }
+  }
+}
+
+export function mountPresence(field, inspect, render, read, visit, cancel) {
+  const panel = field("temporal"),
+    title = field("temporal-title");
+  const form = field("sampling"),
+    sample = field("sample"),
+    vector = field("weights");
+  const output = field("summary"),
+    notice = field("sample-notice");
+  const heading = "Temporal presence";
+  let entry, accepted;
+
+  function reset(row) {
+    entry = row;
+    accepted = undefined;
+    form.reset();
+    title.textContent = heading;
+    output.replaceChildren();
+    notice.textContent = "";
+    panel.open = false;
+    panel.hidden = !row || row.nStructures < 2;
+    if (!panel.hidden) {
+      field("sample-axis").textContent =
+        "Weights in local order (0–" + (row.nStructures - 1) + ")";
+      sample.placeholder =
+        row.nStructures <= 64 ? "All structures" : "Choose up to 64";
+    }
+  }
+  function refuse(code, failures) {
+    const message =
+      {
+        sample:
+          "Use comma-separated local indices. Choose up to 64 distinct structures and 128 entries.",
+        weights:
+          "Enter one finite, nonnegative weight per local structure, or leave weights blank.",
+        "MSS-MSM-UNSUPPORTED":
+          "Choose an internal analysis with one chemical state across evaluated structures and complete results within the summary limits.",
+        "MSS-MSM-ARGUMENT":
+          "Check the sample and weights. Their evaluated sum must be finite.",
+        "invalid-structure":
+          "Check the returned structure axes and the size of the sample request.",
+      }[code] ??
+      failures?.get(code) ??
+      "The returned summary could not be verified.";
+    notice.textContent =
+      message + (accepted ? " The previous result is unchanged." : "");
+  }
+  form.oninput = () => {
+    cancel();
+    notice.textContent = accepted
+      ? "Inputs changed. The last accepted result is still shown."
+      : "";
+  };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    if (panel.hidden) return;
+    cancel();
+    try {
+      const request = sampleRequest(
+        sample.value,
+        vector.value,
+        entry.nStructures,
+      );
+      notice.textContent = accepted ? "Showing the last accepted result." : "";
+      void read(request);
+    } catch (error) {
+      refuse(error.message);
+    }
+  };
+  function showFrame(i, collapse) {
+    if (!accepted) return;
+    for (const button of output.querySelectorAll("[data-view-structure]")) {
+      const current = Number(button.dataset.viewStructure) === i;
+      button.closest("tr").toggleAttribute("data-current", current);
+      if (current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+    if (collapse) {
+      panel.open = false;
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function accept(candidate, request, current) {
+    const summary = checkPresence(candidate, request, inspect);
+    if (current)
+      checkSourcePage(candidate, current.diagram, current.atoms, current.frame);
+    const section = render(summary, document);
+    const { structures, relations } = summary.report;
+    const { uniformDenominator, weightedDenominator } = candidate.presence;
+    const excluded = structures
+      .filter((s) => s.status === "unevaluated")
+      .map((s) => s.structure_index);
+    const totals = document.createElement("p");
+    totals.className = "presence-totals";
+    totals.textContent =
+      "Uniform denominator " +
+      uniformDenominator +
+      " · Weighted denominator " +
+      weightedDenominator +
+      (excluded.length
+        ? " · Excluded " +
+          (excluded.length === 1 ? "structure " : "structures ") +
+          excluded.join(", ") +
+          " (not evaluated)"
+        : " · No structures excluded");
+    const explanation = document.createElement("p");
+    explanation.textContent = !uniformDenominator
+      ? "No sampled structures were evaluated. Presence is undefined."
+      : (weightedDenominator === 0
+          ? "All evaluated weights are zero. Weighted presence is undefined. "
+          : "") +
+        (relations.length
+          ? "Each relation counts at most once per evaluated structure. Open an occurrence for its original measurements."
+          : "No relations were observed in the evaluated sample.");
+    const requestLine = document.createElement("p");
+    const evaluatedFrame = candidate.attachment.frames.find(
+      (_, i) => structures[i].status !== "unevaluated",
+    );
+    requestLine.textContent =
+      "Requested order · " +
+      request.indices.join(", ") +
+      (request.indices.length !== structures.length
+        ? " · Repeated indices count once."
+        : "") +
+      (evaluatedFrame
+        ? " · Evaluated chemical state " + evaluatedFrame.chemicalStateIndex
+        : "");
+    const button = (text, frame, offset, id) => {
+      const action = document.createElement("button");
+      action.type = "button";
+      action.textContent = text;
+      action.onclick = () => {
+        if (action.isConnected && accepted === candidate)
+          void visit(frame, offset, id);
+      };
+      return action;
+    };
+    for (const [pos, row] of structures.entries()) {
+      const i = row.structure_index;
+      const view = button("View structure " + i, i, 0);
+      view.dataset.viewStructure = String(i);
+      section
+        .querySelector('[data-structure-index="' + i + '"]')
+        .replaceChildren(view);
+      if (row.occurrence_indices.length) {
+        const controls = row.occurrence_indices.map((id, j) => {
+          const relation = candidate.structures[pos].relationIndices[j];
+          const label =
+            (relations.length > 1 || relation !== 0
+              ? "Relation " + relation + " · "
+              : "") +
+            "Occurrence " +
+            id;
+          const item = button(label, i, j - (j % pageSize), id);
+          item.dataset.viewOccurrence = String(id);
+          return item;
+        });
+        section
+          .querySelector('[data-occurrences-for="' + i + '"]')
+          .replaceChildren(...controls);
+      }
+    }
+    const [sources, presence] = section.querySelectorAll("table");
+    sources.before(requestLine, totals);
+    if (relations.length) sources.before(presence);
+    else presence.remove();
+    sources.before(explanation);
+    for (const table of section.querySelectorAll("table")) {
+      const scroller = document.createElement("div");
+      scroller.className = "presence-table";
+      table.replaceWith(scroller);
+      scroller.append(table);
+    }
+    output.replaceChildren(section);
+    notice.textContent = "";
+    title.textContent =
+      heading +
+      " · " +
+      uniformDenominator +
+      " of " +
+      structures.length +
+      " evaluated";
+    accepted = candidate;
+    showFrame(current?.index);
+  }
+  return {
+    reset,
+    accept,
+    refuse,
+    showFrame,
+    checkPage(diagram, atoms, frame) {
+      if (accepted) checkSourcePage(accepted, diagram, atoms, frame);
+    },
+  };
+}

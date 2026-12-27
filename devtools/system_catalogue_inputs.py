@@ -19,20 +19,23 @@ REFERENCES = {
 }
 
 
-def _synthetic_pages(path):
-    """Exercise pagination and state changes without adding a scientific reference."""
+def _synthetic_pages(path, *, relations=False):
+    """Exercise paging or sparse native relation IDs on analytical controls."""
+    # The second frame sees only the second directed relation. Selecting it
+    # alone must preserve that catalogue index and original occurrence.
+    cases = [(0, 0, 2), (0, 2, 0), (1, 2, 0)] if relations else [(0, 0, 2)] * 9
     observations = [
         dict(
-            structure_index=0,
+            structure_index=frame,
             interaction_type="hbond",
             participants=[
                 {"role": role, "atom_indices": [i]}
-                for i, role in enumerate(("donor", "hydrogen", "acceptor"))
+                for role, i in (("donor", donor), ("hydrogen", 1), ("acceptor", acceptor))
             ],
             measurements={"hydrogen_acceptor_distance": 0.19},
             evidence=f"synthetic_{i}",
         )
-        for i in range(9)
+        for i, (frame, donor, acceptor) in enumerate(cases)
     ]
     analysis = msm.Interactions.from_records(
         observations,
@@ -43,7 +46,7 @@ def _synthetic_pages(path):
         parameters={"pbc": False},
         measure_units={"hydrogen_acceptor_distance": "nm"},
         software={"molsysmt": msm.__version__},
-        source_id="synthetic_pages",
+        source_id="synthetic_relations" if relations else "synthetic_pages",
         atom_source_indices=[7, 8, 12],
         source_n_atoms=13,
         structure_source_indices=[4, 9, 18],
@@ -75,7 +78,12 @@ def _synthetic_pages(path):
                 for layer in ("structures", "chemical_states", "interactions")
             ),
             link("structure", "interactions", "structures", [2, 0, 1]),
-            link("structure_state", "structures", "chemical_states", [1, 0, 0]),
+            link(
+                "structure_state",
+                "structures",
+                "chemical_states",
+                [0, 1, 0] if relations else [1, 0, 0],
+            ),
         ],
         format_version="1.0",
     )
@@ -172,6 +180,7 @@ def stage(destination, *, linked=False):
     _synthetic_pages(destination / "synthetic-pages.h5msm")
     if linked:
         _linked_frames(destination / "synthetic-linked.h5msm")
+        _synthetic_pages(destination / "synthetic-relations.h5msm", relations=True)
     topology = Topology(n_atoms=3)
     for name, layer in (
         ("absent", None),
@@ -197,7 +206,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument(
-        "--linked", action="store_true", help="Include the RDKit role-tracking control"
+        "--linked",
+        action="store_true",
+        help="Include RDKit role tracking and sparse relation controls",
     )
     args = parser.parse_args()
     stage(args.destination, linked=args.linked)

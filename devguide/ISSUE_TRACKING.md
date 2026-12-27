@@ -26,6 +26,10 @@ preserves the accepted view on refusal or cancellation.
 [S10](evidence/system_frame_comparison_20261226.json) binds whole roles
 to a matching drawing and compares two evaluated structures while
 retaining the native occurrence indices and measurements.
+[S11](evidence/system_temporal_presence_20261226.json) requests live
+temporal presence from MolSysMT and links the weighted and uniform
+summary to verified source pages. Its controls distinguish evaluation
+coverage, zero total weight and an observed relation with parallel records.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

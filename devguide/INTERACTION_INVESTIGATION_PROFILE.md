@@ -138,6 +138,13 @@ single rounding step, in agreement with MolSysMT's `math.fsum` profile.
 The table retains the supplied results. These checks establish internal
 consistency only. MolSysMT owns the original query and aggregation.
 
+The [live H5MSM workspace](SYSTEMS_PROFILE.md#summarize-temporal-presence)
+requests this report from MolSysMT. `inspectInteractionTemporalSummary`
+returns the admitted immutable summary and both denominator checks,
+including when the owner returned zero relation rows. The client matches
+them against the explicit owner totals before it presents the table.
+The table stays separate from the current source diagram.
+
 ### Trusted Python verification
 
 Pass an `InteractionPageVerifier` as the third argument to

@@ -247,6 +247,87 @@ query, cannot establish absence. You can still inspect its observations.
 This comparison describes the two selected structures only. It computes
 no temporal weights or aggregate. [Checks in Chromium and Qt](evidence/system_frame_comparison_20261226.json)
 
+## Summarize temporal presence
+
+Open a multi-structure H5MSM analysis with `--systems` in the browser
+or standalone Qt. Expand **Temporal presence** below the navigation
+controls. You can start here with both views empty.
+
+1. Open `temporal-presence.h5msm` and leave both fields blank. Press
+   **Summarize with MolSysMT**. All three structures are sampled with
+   equal weights. Two were evaluated. The hydrogen bond was present in
+   one of them, giving **1 / 2**.
+2. Enter `2,0,1,0` in **Structure indices** and `2,1,50` in **Weights
+   in local order**. Submit again. The sample follows first appearances,
+   so the repeated 0 contributes once. The vector always addresses the
+   local axis starting at 0. It must include every local structure,
+   including those outside a chosen subset.
+
+   | Local index in sample order | Source | Weight | Contribution |
+   | --- | --- | --- | --- |
+   | 2 | 18 | 50 | Never evaluated. Excluded from both sums. |
+   | 0 | 4 | 2 | Two parallel occurrences. One presence adds 2 to both sums. |
+   | 1 | 9 | 1 | Evaluated and empty. Adds 1 to the denominator. |
+
+   The result is **1 / 2** with equal weights and **2 / 3** with the
+   supplied weights. Try `1,2,0` with the same vector. The table follows
+   the new order and the fractions stay the same.
+3. Choose **Occurrence 0** or **Occurrence 1** for the original diagram,
+   participant roles and verified measurements. The table folds. Expand
+   **Temporal presence** again to return to the accepted summary. The
+   highlighted row identifies the current structure. Use **View structure 1**
+   and **View structure 2** to check the difference between an evaluated
+   empty page and a structure outside the evaluation.
+   When several relations are present, the occurrence buttons also show
+   the native relation index. A subset can therefore start at relation 1.
+4. Try weights `0,0,50`. The uniform result is still **1 / 2** and the
+   weighted fraction is undefined because the evaluated weights sum to
+   zero. Sampling only `2` leaves both denominators at zero. Sampling
+   only `1` with equal weights gives an evaluated denominator of one
+   with no observed relations. The table lists observed relations only.
+
+This is a summary over a sample of structures. It establishes neither
+simultaneous contacts nor physical time, lifetime or binding probability.
+The original pages retain the measured distances and angles. Saving or
+exporting a diagram captures the current page. The sample and its links
+remain in the live catalogue. A refused request preserves the previous
+result. Changing the analysis or closing the catalogue clears it.
+
+### Live query and limits
+
+In Python, use the exact catalogue reference including the file digest.
+With `payload` set to the bytes of the temporal reference, run the following.
+
+```python
+from devtools.molsysmt_adapter.system_inventory import inspect_h5msm
+
+entry, = inspect_h5msm(payload, {})["analyses"]
+sample = {"indices": [2, 0, 1, 0], "weights": [2, 1, 50]}
+request = {"analysis": entry["analysis"], "presence": sample}
+result = inspect_h5msm(payload, request)["window"]["presence"]
+print(result["summary"]["report"]["relations"][0]["weighted"])
+```
+
+Use `None` for equal weights over the local axis.
+The host calls `Interactions.temporal_presence` and joins the
+original relation and occurrence indices from complete native queries.
+Weights are finite, nonnegative and dimensionless. The browser checks
+the requested order, both denominators, coverage, scope and atom maps.
+Following a link checks the page against the retained sample and
+repeats host quantity verification before replacing the diagram.
+The existing 25-second client deadline, cancellation and stale-response
+guards also apply to the summary request.
+
+The current summary uses the [internal evaluation profile](INTERACTION_INVESTIGATION_PROFILE.md#checking-supplied-temporal-presence).
+It requires a source ID, an explicit set of up to 4,096 evaluated atoms,
+resolved prepared axes and one chemical state across evaluated structures.
+Choose a compatible subset when the state changes. The profile accepts
+up to 128 requested indices, 64 distinct structures, 256 relations and
+256 occurrences per structure. It rejects truncated summaries. A source
+link can open a later page of eight observations directly. Existing file,
+request (4,096 bytes including the header newline), response and diagram
+limits still apply. [Host results](evidence/system_temporal_presence_20261226.json)
+
 ## Inspect the saved analyses locally
 
 Run the development helper in the Linux Python environment. It reads a
@@ -297,8 +378,9 @@ to neither sum. The owner report requests `[2, 0, 1, 0]`. MolSysMT samples
 `[50, 2, 1]` in the result. The uniform and weighted presence fractions
 are 1/2 and 2/3. The [native comparison](../devtools/molsysmt_adapter/tests/test_system_inventory.py)
 checks both with `Interactions.temporal_presence` and rereads the original
-pages under Pint nm/ps and pm/fs. The inventory itself returns coverage
-and counts, leaving aggregation to MolSysMT.
+pages under Pint nm/ps and pm/fs. Ordinary inventory windows return
+coverage and counts. The [explicit summary request](#summarize-temporal-presence)
+asks MolSysMT for the aggregate.
 
 ## Other reference files
 

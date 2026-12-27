@@ -23,6 +23,8 @@ def _structure_request(stream):
     if not header.endswith(b"\n"):
         raise ValueError("Missing bounded structure request")
     request = json.loads(header.decode("utf-8"))
+    if type(request) is dict and set(request) == {"analysis", "presence"}:
+        return request
     if type(request) is not dict or set(request) not in (
         {"analysis", "offset", "pageOffset"},
         {"analysis", "offset", "targets"},

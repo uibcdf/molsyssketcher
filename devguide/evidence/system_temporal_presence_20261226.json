@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "S11. Live temporal presence for a prepared internal analysis, original occurrence navigation and independent readback. Includes S10 regressions.",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "sourceBase": "b36470cecf6183e8d168ceeb69d83affc47daeee",
+  "sourceSha256": {
+    "desktop/build.py": "6a90ddb8881089b7907a15f2a8eec44ecf1d6e7af08ce0c1bb7c65f14ce89ac3",
+    "desktop/molsyssketcher_desktop/_site.py": "238867aa8469d25ff40614620bc69b6867ea77f4420512c7192634cd0cd1aaee",
+    "devtools/check_owner_exports.py": "dacd6fc62b93ae0b1750e66968c7c6acafbf480c5dca82a156dcf49eb6c3ae47",
+    "devtools/check_system_molecules.py": "e1c8db31ce1ba5e3be6b4821412945c9168fc3b8c3b070a2dcc7140c07e4200e",
+    "devtools/check_system_presence.py": "b1941a17326a7864a97f19e4d3ab3fccb3b6b60cfa900f27b14f15a0e467c555",
+    "devtools/check_system_structures.py": "879f8087966a81058471ede7a853bf4bc2feadfe8ed269109a854c5cb0c15669",
+    "devtools/molsysmt_adapter/_private/arguments.py": "731a8ca1a82a7e45d50f6dac8235dcddebe79494064ad0000cd6aa81805c27c6",
+    "devtools/molsysmt_adapter/_private/system_attachment.py": "739bb39c66fb9099bdcf66f4516026a1f771834c8e779d73dee11d52d79695c8",
+    "devtools/molsysmt_adapter/_private/system_diagram.py": "2bb9ea9f8e2f6c38699546d656ff55a8ddf96048ab8054394cd897c090de7582",
+    "devtools/molsysmt_adapter/_private/system_molecules.py": "625298dde74aa0b79571e5822496276e8b67f465c0c317683cbcf2d693ebd821",
+    "devtools/molsysmt_adapter/_private/system_presence.py": "38061268fe17e7dfb793b590084f2ca5ca6ca25e9d09a491a983122c6defe445",
+    "devtools/molsysmt_adapter/projection.py": "4de6c44250dc97ed5c6601087a168daf00166641fb8b38c52300fe10b5e4345a",
+    "devtools/molsysmt_adapter/system_inventory.py": "5281813ba939257a719c61bfe9337945db47aff0800c015fc4a1b731b03adb07",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "54ddb23cf909cac3382d5ccdd8350e3e1a1e2b91a58727691e24545f3f2c99a1",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "83aaa2154c0db9e80af39a036ff5433725b4639f93c13e3c98724a1d82cd9a70",
+    "devtools/molsysmt_adapter/verify_page.py": "abd6109101b18b0d3e2832d8362fd24e784863b7a7799b6f3bab0cf8d68f1d02",
+    "devtools/rdkit_adapter/_private/arguments.py": "3c88264754f2401eeba7a34c6570d51759dafd44a141c2c7aa4b66c1c81e32aa",
+    "devtools/rdkit_adapter/preparation.py": "a2cc14065ed464579aa0626a147ab9d2c4dcba9f085fa05225ff408f12346642",
+    "devtools/receive-desktop-draft.mjs": "1f2aceb3b2f087d28543979a8661bbf3e4b28c4821ec59fd9405bc059c6e8921",
+    "devtools/receive-system-catalogue.mjs": "efa8b91f924c550723105f265e84fb5fdfeb8dd2cc5409f57fd058abc7533f81",
+    "devtools/receive-system-molecules.mjs": "e6598a3e3e8bd2b64913eb40fdbd8948d4b6e95204ebd2fc947962e9c9646380",
+    "devtools/receive-system-presence.mjs": "8342b76612c8bb102af00d03d47f807427f2deadc55f8b4cd11b6540d4ca7233",
+    "devtools/receive-system-structures.mjs": "654246700971baf9ba47cb89a7becfcdef8b61dc81d21a00660a06a152888eaa",
+    "devtools/stage-workspace.mjs": "a9d5b311f01aa7393f67a66fea27dc682d456f8ef3ff62a9d07f01daf2502dee",
+    "devtools/system_catalogue_inputs.py": "b9ef010548690f2b10cce524c188ebcfc456be69af5b4dd1a26a935165eec2c5",
+    "devtools/system_inventory_worker.py": "73d47b41c3cf66f2f4218daede4452b4bac1247069bf5fbe407523f52b1c05c8",
+    "examples/system-catalogue.mjs": "d7766d16a8a71eee96878152377d00efe981d74bcada7595c2232567118bc25a",
+    "examples/system-links.mjs": "f0c4b49418e2825118300bee7611b1a8091bdb72766e197ddfd428652b0a5464",
+    "examples/system-molecules.mjs": "d8bc61790cbb75fd219c19acbc1a6f5487e530d620b616802fbd8eb57b2aa5ab",
+    "examples/system-presence.mjs": "9e3893a7fd67572f5b840a4656331be067eccb76b61cebcae28ad8e9e47531ef",
+    "examples/workspace-provider.mjs": "932ad7cb1d6603058143227fc51e9fba11fe6041b235b2d9eed5f14611396abd",
+    "examples/workspace.html": "386a66f300c7b665c9d1ac45e403a38335108a1385dc307e5f92b902f3ffa226",
+    "examples/workspace.mjs": "158be5c15f9cd0054627a9aedca99fabfbbf5a5275ce0c50cac5f7ceafedbfdb",
+    "package-lock.json": "a6e52d4cf5817848a2a859e22621674af56d9d226a0ebe5c47f2eb3777268455",
+    "src/index.ts": "e9cb9cee8072bfe5b86870dd0ded40704ac854045f52dd0157aff9480d980aeb",
+    "src/interaction-comparison.ts": "9d18cad53dae8af25e61fcc6dade72c847f70d6abe5ae7680d420d04b5332a71",
+    "src/interaction-page.ts": "65bf84c3c1ea72baba041f5209a4eb1633df2ec20034ca1fe14c71de25c4b2c1",
+    "src/interaction-temporal-summary.ts": "890784a00471473f3a2d6b7552045808f6f1be3fa3774feaa1effd91a48b8a7c",
+    "src/workspace.ts": "a67c8912b81c6e1bff29e474d817a62c76581cf5e10bd5389f195283d32c8931",
+    "tests/data/temporal-presence.json": "1de2e54916d63223dd2fd05129dfeda3cfbeb06fd593728a9f71ef7990fee1c1",
+    "tests/interaction-temporal-summary.test.mjs": "a6014d4f6f7810dfab0c041b4c0816d9894b89575b18df902261a478bf2d5d08",
+    "tests/system-presence.test.mjs": "3429703b88252a391a67e48342f89ea218ee64d397d51191eb82f887ced2b7cd"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "playwright": "1.57.0",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "sabueso": "0.17.0+121.g63a516e7",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadAtReadback": {
+      "molsysmt": "00a4c5135d416b424f8125fdd8cfdec44bad64fc",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "63a516e70c0b610384bb0d1cb464a7118226416e"
+    },
+    "ownerQuerySha256": {
+      "_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c",
+      "result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4"
+    },
+    "driverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "scope": "Shared editable dependencies. Distribution metadata can predate the checkout revision. The MolSysMT checkout also had independent development edits. Query source hashes identify the live API and reduction. Sabueso provided only its local CDP test driver."
+  },
+  "inputSha256": {
+    "native/d49-20261203/662-fragments.zip": "d5546073aa6ec44037eacebc893582dd8cc481129be3f73ae22b2697355dd2d7",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "MolSysMT/Barnase-Barstar/1brs.bcif.gz": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "1brs-ionic.json": "f0a85f558d87840c3e929d2566d93fda1ca2917dd810c9276bfffbec634e49cb",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/absent.h5msm": "a3c11904a0f60e64ae29feaa63f5e518b6fa415cc6ca8120eee0dce3e0fc1da8",
+    "inputs/broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "inputs/empty.h5msm": "b3238470fcf2f13de8aef91771eaf485f244de661b5d5a53c207cc485f9028f7",
+    "inputs/independent.h5msm": "706c480c8907513fd79612fa84b7a1258894e01f65ba62c6c59476017f5cdc25",
+    "inputs/names.h5msm": "a415907f6a754a33eff603a8b9fd3a83acd0868ce71646016b832750486eb5cb",
+    "inputs/oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "inputs/synthetic-linked.h5msm": "3ec368868c6897a6de80e10e796ba7355a53b2fb88b9286f493fbd9caa5718fd",
+    "inputs/synthetic-pages.h5msm": "38895302f379f2e3c62aa8c3d411519247355f668035cf7936a70df7e5205e58",
+    "inputs/synthetic-relations.h5msm": "1f59c87571a14592ada9f853f2f2e0a2390e4691de40da22dc3c7d6cdab5bf05",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceStages": {
+    "browser": "Headless Chromium over loopback using a copy of the staged desktop site.",
+    "qt": "Standalone offscreen Qt WebEngine with automated file dialogs.",
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "limits": "Serial local jobs, one CPU quota, 2 GiB memory maximum, no swap, 128 tasks."
+  },
+  "hosts": {
+    "browser-presence": {
+      "state": "passed",
+      "manifestSha256": "80cce39ccde3aa6af1bce0e1195955609f33f90cb655404290faf8a30114be55",
+      "checks": {
+        "default_entire_axis_uniform": true,
+        "uniform_and_weighted_native_fractions": true,
+        "excluded_and_sampled_order": true,
+        "parallel_first": true,
+        "parallel_second": true,
+        "parallel_pages_identical": true,
+        "corrupt_source_keeps_summary_and_selection": true,
+        "occurrence_source_keeps_summary_and_selection": true,
+        "evaluated_empty": true,
+        "empty_enters_denominator": true,
+        "not_evaluated": true,
+        "excluded_page_remains_available": true,
+        "weights_remain_on_local_axis": true,
+        "denominator_preserves_result": true,
+        "negative_weight_preserves_result": true,
+        "zero_weight_is_undefined": true,
+        "canceled_late_summary_retired": true,
+        "no_evaluated_frames": true,
+        "evaluated_empty_sample_distinct": true,
+        "catalogue_retires_summary": true,
+        "complete_nine_observation_sample": true,
+        "ninth": true,
+        "original_page_offset_for_ninth": true,
+        "two_relations_keep_distinct_fractions_and_roles": true,
+        "second_relation": true,
+        "subset_preserves_sparse_relation_identity": true,
+        "sparse": true,
+        "reordered_axes_and_two_present_frames": true,
+        "permuted": true,
+        "incompatible_preparation_keeps_prior_pair": true,
+        "close_retires_links_but_preserves_page": true
+      },
+      "errors": [],
+      "browser": "159.0.8154.58"
+    },
+    "qt-presence": {
+      "state": "passed",
+      "displayProfile": "qt-offscreen",
+      "application": "staged-source",
+      "manifestSha256": "80cce39ccde3aa6af1bce0e1195955609f33f90cb655404290faf8a30114be55",
+      "workerSha256": "a99ff13bc0fabf9b2817996d70cd0cb49000b8ed298a5e766b5799895cebf047",
+      "checks": {
+        "default_entire_axis_uniform": true,
+        "uniform_and_weighted_native_fractions": true,
+        "excluded_and_sampled_order": true,
+        "parallel_first": true,
+        "parallel_second": true,
+        "parallel_pages_identical": true,
+        "corrupt_source_keeps_summary_and_selection": true,
+        "occurrence_source_keeps_summary_and_selection": true,
+        "evaluated_empty": true,
+        "empty_enters_denominator": true,
+        "not_evaluated": true,
+        "excluded_page_remains_available": true,
+        "weights_remain_on_local_axis": true,
+        "denominator_preserves_result": true,
+        "negative_weight_preserves_result": true,
+        "zero_weight_is_undefined": true,
+        "canceled_late_summary_retired": true,
+        "no_evaluated_frames": true,
+        "evaluated_empty_sample_distinct": true,
+        "catalogue_retires_summary": true,
+        "complete_nine_observation_sample": true,
+        "ninth": true,
+        "original_page_offset_for_ninth": true,
+        "two_relations_keep_distinct_fractions_and_roles": true,
+        "second_relation": true,
+        "subset_preserves_sparse_relation_identity": true,
+        "sparse": true,
+        "reordered_axes_and_two_present_frames": true,
+        "permuted": true,
+        "incompatible_preparation_keeps_prior_pair": true,
+        "close_retires_links_but_preserves_page": true,
+        "qt_open_and_save_dialogs": true,
+        "normal_window_close": true
+      },
+      "errors": [],
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "MolSysSketcher/",
+        "revision": "@aa324b3754009b927f7db643b2e837d6a5383b04",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+        "jsVersion": "14.0.365.10"
+      },
+      "dialogs": [
+        "AcceptOpen temporal-presence.h5msm",
+        "AcceptSave interaction.json",
+        "AcceptSave interaction.svg",
+        "AcceptOpen synthetic-pages.h5msm",
+        "AcceptOpen synthetic-relations.h5msm",
+        "AcceptOpen synthetic-linked.h5msm"
+      ]
+    },
+    "browser-links": {
+      "state": "passed",
+      "checksPassed": 26,
+      "manifestSha256": "80cce39ccde3aa6af1bce0e1195955609f33f90cb655404290faf8a30114be55"
+    },
+    "qt-links": {
+      "state": "passed",
+      "checksPassed": 28,
+      "manifestSha256": "80cce39ccde3aa6af1bce0e1195955609f33f90cb655404290faf8a30114be55"
+    }
+  },
+  "artifactSha256": {
+    "browser-presence/interaction.json": "d3a665670b338fdbd583b8f76770907274796afa77bedefaae45d7e758ce0946",
+    "browser-presence/interaction.svg": "279c809f4b2440d22de3491836a8498e27014f0e9b7d810a338bf28da2a6fae1",
+    "browser-presence/presence.json": "90d0452ce12e148209d8e779c6cd600dcc0f7d6b853b4935c81f5ca87682a907",
+    "qt-presence/interaction.json": "d3a665670b338fdbd583b8f76770907274796afa77bedefaae45d7e758ce0946",
+    "qt-presence/interaction.svg": "16c2ead453379f3c0a65386f8f881abd67f6003ee99d683a8c29021f2918198b",
+    "qt-presence/presence.json": "90d0452ce12e148209d8e779c6cd600dcc0f7d6b853b4935c81f5ca87682a907",
+    "browser-links/ionic.json": "6161e38a1f4ccbae4ec670c8dee655e0645266e601987b73d1d416f966e9f440",
+    "browser-links/pages.json": "f9441feeccaa8d4e71efcd171f4e762e6f08736e39224ee2d1fab98d90f4d19f",
+    "qt-links/ionic.json": "6161e38a1f4ccbae4ec670c8dee655e0645266e601987b73d1d416f966e9f440",
+    "qt-links/pages.json": "f9441feeccaa8d4e71efcd171f4e762e6f08736e39224ee2d1fab98d90f4d19f",
+    "system-inventory.pyz": "a99ff13bc0fabf9b2817996d70cd0cb49000b8ed298a5e766b5799895cebf047",
+    "verify-page.pyz": "ccf44b06a1fee3fea6bf3ae453c1cfabad90436319644c286263ad02cc61b4a2"
+  },
+  "readback": {
+    "commands": [
+      "python -m devtools.check_system_presence INPUTS BROWSER_PRESENCE QT_PRESENCE",
+      "python -m devtools.check_system_structures --links INPUTS BROWSER_LINKS QT_LINKS"
+    ],
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "comparison": "The hosts retained byte-identical JSON for the summary queries, original page visits and diagram. Each result was checked against fresh MolSysMT queries. The sampled reference agrees with tests/data/temporal-presence.json. PyUnitWizard verified the original quantity records including the JSON and SVG exported at structure 0.",
+    "samples": {
+      "all": {
+        "input": "temporal-presence",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "localWeights": null
+      },
+      "reference": {
+        "input": "temporal-presence",
+        "indices": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "localWeights": [
+          2,
+          1,
+          50
+        ]
+      },
+      "alternate": {
+        "input": "temporal-presence",
+        "indices": [
+          1,
+          2,
+          0
+        ],
+        "localWeights": [
+          2,
+          1,
+          50
+        ]
+      },
+      "zero": {
+        "input": "temporal-presence",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "localWeights": [
+          0,
+          0,
+          50
+        ]
+      },
+      "excluded": {
+        "input": "temporal-presence",
+        "indices": [
+          2
+        ],
+        "localWeights": [
+          2,
+          1,
+          50
+        ]
+      },
+      "empty": {
+        "input": "temporal-presence",
+        "indices": [
+          1
+        ],
+        "localWeights": [
+          2,
+          1,
+          50
+        ]
+      },
+      "paged": {
+        "input": "synthetic-pages",
+        "indices": [
+          0
+        ],
+        "localWeights": null
+      },
+      "directed": {
+        "input": "synthetic-relations",
+        "indices": [
+          1,
+          0
+        ],
+        "localWeights": [
+          2,
+          3,
+          5
+        ]
+      },
+      "sparse": {
+        "input": "synthetic-relations",
+        "indices": [
+          1
+        ],
+        "localWeights": [
+          2,
+          3,
+          5
+        ]
+      },
+      "permuted": {
+        "input": "synthetic-linked",
+        "indices": [
+          1,
+          0
+        ],
+        "localWeights": [
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    "pages": {
+      "parallel_first": {
+        "input": "temporal-presence",
+        "structure": 0,
+        "offset": 0
+      },
+      "parallel_second": {
+        "input": "temporal-presence",
+        "structure": 0,
+        "offset": 0
+      },
+      "evaluated_empty": {
+        "input": "temporal-presence",
+        "structure": 1,
+        "offset": 0
+      },
+      "not_evaluated": {
+        "input": "temporal-presence",
+        "structure": 2,
+        "offset": 0
+      },
+      "ninth": {
+        "input": "synthetic-pages",
+        "structure": 0,
+        "offset": 8
+      },
+      "second_relation": {
+        "input": "synthetic-relations",
+        "structure": 0,
+        "offset": 0
+      },
+      "sparse": {
+        "input": "synthetic-relations",
+        "structure": 1,
+        "offset": 0
+      },
+      "permuted": {
+        "input": "synthetic-linked",
+        "structure": 1,
+        "offset": 0
+      }
+    }
+  },
+  "observations": [
+    "Temporal reference requested as [2, 0, 1, 0]. Sampled sources [18, 4, 9] keep weights [50, 2, 1]. Source 18 was not evaluated. Structure 0 contributes one presence from two observations. Structure 1 is evaluated and empty. The uniform fraction is 1/2 and the weighted fraction is 2/3. Requesting [1, 2, 0] gives the same fractions.",
+    "Zero evaluated weight with two evaluated structures gives an undefined weighted fraction and a uniform fraction of 1/2. Sampling only the unevaluated structure gives two zero denominators. The evaluated empty structure alone gives denominators of one and no observed rows.",
+    "The nine-occurrence control opens occurrence 8 on the page at offset 8. Two synthetic directed relations have distinct weighted presence values of 2/5 and 5/5. Sampling only frame 1 keeps relation 1 and occurrence 2. The permuted input checks role and preparation identity.",
+    "A negative weight, altered denominator, late canceled reply, changed occurrence, invalid quantity seal and mixed evaluated preparations preserve the prior accepted result or page. Closing the catalogue retires the live links."
+  ],
+  "additionalChecks": {
+    "python": "receptor: 60% 50/82 20s\nreceptor: 80% 66/82 32s\nreceptor: 100% 82/82 37s\nPASS exit=0 | 82 passed | 36.97s",
+    "pythonModules": [
+      "test_open_fragments.py",
+      "test_system_attachment.py",
+      "test_system_inventory.py",
+      "test_system_worker.py",
+      "test_validated_draft.py",
+      "test_workspace_draft_handoff.py",
+      "test_investigation.py"
+    ],
+    "nodeCatalogueWorkerComparisonAndPresence": 22,
+    "chromiumInteractionRegressions": 17
+  },
+  "limits": [
+    "Trusted, prepared internal analyses with a declared source, explicit atom scope and one evaluated chemical state. Up to 128 requested indices, 64 distinct structures, 256 native relations and 256 occurrences per structure within the existing request, output and diagram bounds.",
+    "The analytical reference and generated cases are controls for sampled presence, not physical trajectories. The aggregate does not establish a simultaneous pose, lifetime or binding probability.",
+    "The current JSON and SVG save the source view. Persisting the live sampling session remains in S14.",
+    "Local staged Linux checks only. No installed distribution, public release, remote CI or W14 screen review."
+  ]
+}

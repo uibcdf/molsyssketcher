@@ -73,6 +73,7 @@ def _read_site(root):
             SYSTEM_CATALOGUE,
             "system-molecules.mjs",
             "system-links.mjs",
+            "system-presence.mjs",
             "workspace-provider.mjs",
         ):
             mime = b"application/javascript"
@@ -88,7 +89,7 @@ def _read_site(root):
         raise ValueError("The workspace provider bridge is missing.")
     if (b'name="system-inventory"' in site["index.html"][1]) != (SYSTEM_CATALOGUE in site):
         raise ValueError("The workspace catalogue configuration is incomplete.")
-    for module in ("system-molecules.mjs", "system-links.mjs"):
+    for module in ("system-molecules.mjs", "system-links.mjs", "system-presence.mjs"):
         if (SYSTEM_CATALOGUE in site) != (module in site):
-            raise ValueError("The workspace molecular selector or comparison is incomplete.")
+            raise ValueError("The workspace system tools are incomplete.")
     return site

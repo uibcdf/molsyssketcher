@@ -14,12 +14,14 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   must recheck the source before restoring these links from a saved session.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
-  worker and tests cleanup. S07, S09 and S10 share the same worker limits
+  worker and tests cleanup. S07 and S09–S11 share the same worker limits
   when reading the prepared layers or checking a full analysis. S12
   must measure the larger interface. All routes require trusted files.
 - Two observations can represent one presence. S03 checks the owner's
-  reduction. S11 must expose the denominator and keep original observations
-  available when the evaluated subset changes.
+  reduction. [S11](evidence/system_temporal_presence_20261226.json)
+  verifies the denominator, reordered samples and links to observations.
+  S14 must restore the requested sample and its local weight axis only
+  after verifying the original source and repeating the query.
 
 ## Scientific workspace review
 

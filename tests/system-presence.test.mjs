@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { inspectInteractionTemporalSummary as inspect } from "../dist/index.js";
+import {
+  checkPresence,
+  checkSourcePage,
+  sampleRequest,
+} from "../examples/system-presence.mjs";
+
+const supplied = JSON.parse(
+  readFileSync(new URL("./data/temporal-presence.json", import.meta.url)),
+);
+const sample = { indices: [2, 0, 1, 0], weights: [2, 1, 50] };
+
+test("a temporal request preserves order, duplicates and local weight indexing", () => {
+  assert.deepEqual(sampleRequest("2, 0, 1, 0", "2.0, 1, 5e1", 3), sample);
+  assert.deepEqual(sampleRequest("", "", 3), {
+    indices: [0, 1, 2],
+    weights: null,
+  });
+  assert.deepEqual(sampleRequest("3, 1", "", 65), {
+    indices: [3, 1],
+    weights: null,
+  });
+  for (const values of [
+    "-1",
+    "3",
+    "0,,1",
+    "0,",
+    "2.1",
+    "2e0",
+    Array(129).fill(0).join(","),
+  ])
+    assert.throws(() => sampleRequest(values, "", 3), /sample/);
+  assert.throws(() => sampleRequest("", "", 65), /sample/);
+  for (const weights of [
+    "-1,1,1",
+    "0,0",
+    "1,1,1,1",
+    "0x1,2,3",
+    "0,1,",
+    "0,NaN,1",
+    "1e309,0,0",
+    "1e-999,2,3",
+  ])
+    assert.throws(() => sampleRequest("0", weights, 3), /weights/);
+});
+
+function windowData() {
+  const summary = structuredClone(supplied);
+  const { report } = summary;
+  return {
+    analysis: structuredClone(summary.source),
+    sourceId: report.source_id,
+    software: report.software,
+    method: report.method,
+    parameters: report.parameters,
+    measureUnits: report.units,
+    evaluationScope: {
+      mode: "internal",
+      atom_indices: [0, 1, 2],
+      atom_indices_b: null,
+      universe_indices: [0, 1, 2],
+    },
+    nextOffset: null,
+    structures: report.structures.map((s) => ({
+      index: s.structure_index,
+      sourceIndex: s.source_structure_index,
+      coverage: ["evaluated", "evaluated-empty", "unevaluated"][
+        s.structure_index
+      ],
+      occurrenceCount: s.occurrence_indices.length,
+      occurrenceIndices: s.occurrence_indices.slice(),
+      relationIndices: s.occurrence_indices.map(() => 0),
+    })),
+    attachment: {
+      atoms: { sourceIndices: [7, 8, 12] },
+      frames: [2, 0, 1].map((analysisIndex) => ({
+        analysisIndex,
+        chemicalStateIndex: 0,
+      })),
+    },
+    presence: { summary, uniformDenominator: 2, weightedDenominator: 3 },
+  };
+}
+
+test("the owner report must match the sample, native occurrence joins, scope, atom maps and state", () => {
+  const data = windowData();
+  assert.deepEqual(checkPresence(data, sample, inspect), supplied);
+  for (const edit of [
+    (d) => (d.analysis.generation = "other"),
+    (d) => d.presence.uniformDenominator++,
+    (d) => d.presence.weightedDenominator++,
+    (d) => d.presence.summary.report.requested_structure_indices.pop(),
+    (d) => d.structures.reverse(),
+    (d) => (d.structures[0].coverage = "evaluated-empty"),
+    (d) => d.structures[1].occurrenceIndices.reverse(),
+    (d) => (d.structures[1].relationIndices[1] = 1),
+    (d) => d.structures[0].sourceIndex++,
+    (d) => d.attachment.frames[2].chemicalStateIndex++,
+    (d) => d.attachment.atoms.sourceIndices.reverse(),
+    (d) => d.evaluationScope.universe_indices.shift(),
+    (d) => (d.method = "other"),
+    (d) => (d.measureUnits = {}),
+    (d) => (d.nextOffset = 1),
+  ]) {
+    const altered = windowData();
+    edit(altered);
+    assert.throws(() => checkPresence(altered, sample, inspect));
+  }
+  assert.throws(() =>
+    checkPresence(data, { ...sample, weights: [50, 2, 1] }, inspect),
+  );
+});
+
+test("empty and unevaluated samples retain their own denominators without inventing a relation", () => {
+  for (const [id, count] of [
+    [1, 1],
+    [2, 0],
+  ]) {
+    const summary = structuredClone(supplied);
+    const report = summary.report;
+    report.structures = report.structures.filter(
+      (s) => s.structure_index === id,
+    );
+    report.evaluated_structure_indices = count ? [id] : [];
+    report.requested_structure_indices = [id];
+    report.relations = [];
+    const result = inspect(summary);
+    assert.equal(result.weightedDenominator, count);
+    assert.equal(result.uniformDenominator, count);
+    assert(Object.isFrozen(result) && Object.isFrozen(result.summary.report));
+  }
+});
+
+test("revisiting a summary checks original occurrence identity, preparation and ordered roles", () => {
+  const w = windowData();
+  const data = {
+    page: {
+      structureIndex: 0,
+      analysis: w.analysis,
+      native: {
+        evaluationScope: w.evaluationScope,
+        page: {
+          method: w.method,
+          source_id: w.sourceId,
+          software: w.software,
+          parameters: w.parameters,
+          measure_units: w.measureUnits,
+          structure_source_indices: [4, 9, 18],
+          evaluated_structure_indices: [0],
+          offset: 0,
+          total_count: 2,
+          occurrence_indices: [0, 1],
+          relation_indices: [0, 0],
+          relation_catalog_indices: [0],
+          relation_types: ["hbond"],
+          relation_participant_offsets: [0, 3],
+          participant_roles: ["donor", "hydrogen", "acceptor"],
+          participant_atom_offsets: [0, 1, 2, 3],
+          participant_atoms: [0, 1, 2],
+        },
+      },
+    },
+  };
+  const { atoms, frames } = w.attachment;
+  checkSourcePage(w, data, atoms, frames[1]);
+  assert.throws(() => checkSourcePage(w, data, atoms, frames[2]));
+  for (const edit of [
+    (p) => p.occurrence_indices.reverse(),
+    (p) => (p.relation_indices[1] = 1),
+    (p) => (p.relation_types[0] = "other"),
+    (p) => p.participant_roles.reverse(),
+    (p) => p.participant_atoms.reverse(),
+    (p) => p.structure_source_indices[2]++,
+    (p) => p.evaluated_structure_indices.pop(),
+  ]) {
+    const incoming = structuredClone(data);
+    edit(incoming.page.native.page);
+    assert.throws(() => checkSourcePage(w, incoming, atoms, frames[1]));
+  }
+});

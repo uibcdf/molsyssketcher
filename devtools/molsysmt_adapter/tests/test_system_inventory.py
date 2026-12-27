@@ -22,6 +22,7 @@ from devtools.molsysmt_adapter._private.smonitor import (
     CorrespondenceError,
     MissingProviderError,
     ProviderError,
+    UnsupportedProfileError,
 )
 from devtools.molsysmt_adapter.projection import _json
 from devtools.molsysmt_adapter.system_inventory import inspect_h5msm
@@ -379,6 +380,126 @@ def test_temporal_presence_and_pages_match_owner_report(references, tmp_path, un
                 "denominator": result["denominator"],
                 "fraction": observed["fraction"],
             }
+
+
+def _presence(raw, indices, weights=None):
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    return inspect_h5msm(
+        raw, {"analysis": entry["analysis"], "presence": {"indices": indices, "weights": weights}}
+    )["window"]
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_live_presence_preserves_the_entire_report_and_occurrence_links(references, units):
+    raw = references["temporal-presence.h5msm"]
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        window = _presence(raw, [2, 0, 1, 0], [2, 1, 50])
+        expected = json.loads((ROOT / "tests/data/temporal-presence.json").read_text())
+        assert window["presence"] == {
+            "summary": expected,
+            "uniformDenominator": 2,
+            "weightedDenominator": 3,
+        }
+        assert [row["sourceIndex"] for row in window["attachment"]["frames"]] == [18, 4, 9]
+        assert window["structures"][1]["relationIndices"] == [0, 0]
+        assert window["structures"][1]["occurrenceIndices"] == [0, 1]
+        alternate = _presence(raw, [1, 2, 0], [2, 1, 50])["presence"]["summary"]["report"]
+        assert alternate["evaluated_structure_indices"] == [1, 0]
+        assert [s["weight"] for s in alternate["structures"]] == [1, 50, 2]
+        assert alternate["relations"] == expected["report"]["relations"]
+
+
+def test_live_presence_distinguishes_empty_unevaluated_and_zero_weight(references):
+    raw = references["temporal-presence.h5msm"]
+    for i, denominator in ((1, 1), (2, 0)):
+        result = _presence(raw, [i, i])["presence"]
+        assert result["uniformDenominator"] == result["weightedDenominator"] == denominator
+        assert result["summary"]["report"]["relations"] == []
+    weighted = _presence(raw, [2, 0, 1], [0, 0, 50])["presence"]
+    assert (weighted["uniformDenominator"], weighted["weightedDenominator"]) == (2, 0)
+    (relation,) = weighted["summary"]["report"]["relations"]
+    assert relation["weighted"]["fraction"] is None and relation["uniform"]["fraction"] == 0.5
+    zero = _presence(raw, [0, 1], [0, 1, 50])["presence"]
+    (relation,) = zero["summary"]["report"]["relations"]
+    assert relation["weighted"] == {"numerator": 0, "denominator": 1, "fraction": 0}
+    assert relation["presence_structure_indices"] == [0]
+    fraction = _presence(raw, [0, 1, 0], [0.1, 0.2, 2])["presence"]
+    assert fraction["weightedDenominator"] == 0.1 + 0.2
+    assert fraction["summary"]["report"]["relations"][0]["weighted"]["numerator"] == 0.1
+
+
+def test_live_presence_checks_all_axes_and_accepts_only_complete_owner_rows(
+    references, monkeypatch
+):
+    raw = references["temporal-presence.h5msm"]
+    for indices in ([], [3], [-1], [True], [0.5], [0] * 129, list(range(65))):
+        with pytest.raises(ArgumentError):
+            _presence(raw, indices)
+    for weights in (
+        [],
+        [1],
+        [2, 1],
+        [False, 0, 0],
+        [0, -1, 2],
+        [1, float("nan"), 0],
+        [float("inf"), 0, 1],
+        [1e308, 1e308, 1],
+    ):
+        with pytest.raises(ArgumentError):
+            _presence(raw, [0, 1], weights)
+    with pytest.raises(UnsupportedProfileError):
+        _presence(references["1brs-ionic.h5msm"], [0])
+    original = msm.Interactions.temporal_presence
+
+    def bad_axis(self, *args, **kwargs):
+        result = original(self, *args, **kwargs)
+        result["structure_source_indices"] = result["structure_source_indices"][::-1]
+        return result
+
+    monkeypatch.setattr(msm.Interactions, "temporal_presence", bad_axis)
+    with pytest.raises(CorrespondenceError):
+        _presence(raw, [2, 0, 1])
+    monkeypatch.setattr(
+        msm.Interactions,
+        "temporal_presence",
+        lambda *a, **kw: original(*a, **kw) | {"next_offset": 1},
+    )
+    with pytest.raises(UnsupportedProfileError):
+        _presence(raw, [0])
+
+
+def test_live_presence_never_truncates_a_structure_or_pools_preparations(monkeypatch, tmp_path):
+    from devtools.system_catalogue_inputs import _synthetic_pages
+
+    path = tmp_path / "pages.h5msm"
+    _synthetic_pages(path)
+    raw = path.read_bytes()
+    result = _presence(raw, [0, 2])
+    assert result["structures"][0]["occurrenceIndices"] == list(range(9))
+    (relation,) = result["presence"]["summary"]["report"]["relations"]
+    assert relation["uniform"]["fraction"] == 1
+    with pytest.raises(UnsupportedProfileError):
+        _presence(raw, [0, 1])
+    monkeypatch.setattr(system_inventory, "OCCURRENCE_LIMIT", 8)
+    with pytest.raises(UnsupportedProfileError):
+        _presence(raw, [0])
+
+
+def test_presence_subset_keeps_native_relation_indices_and_directed_roles(tmp_path):
+    from devtools.system_catalogue_inputs import _synthetic_pages
+
+    path = tmp_path / "directed.h5msm"
+    _synthetic_pages(path, relations=True)
+    raw = path.read_bytes()
+    both = _presence(raw, [1, 0, 1], [2, 3, 5])
+    forward, reverse = both["presence"]["summary"]["report"]["relations"]
+    assert [r["weighted"]["fraction"] for r in (forward, reverse)] == [2 / 5, 1]
+    assert [r["participants"][0]["source_atom_indices"] for r in (forward, reverse)] == [[7], [12]]
+    subset = _presence(raw, [1], [2, 3, 5])
+    (relation,) = subset["presence"]["summary"]["report"]["relations"]
+    assert relation["relation_index"] == 1
+    assert relation["participants"] == reverse["participants"]
+    assert subset["structures"][0]["occurrenceIndices"] == [2]
 
 
 def _browse(raw):

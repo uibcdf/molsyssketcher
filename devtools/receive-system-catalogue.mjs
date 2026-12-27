@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { receiveStructures } from "./receive-system-structures.mjs";
 import { receiveMolecules } from "./receive-system-molecules.mjs";
 import { receiveLinks } from "./receive-system-links.mjs";
+import { receivePresence } from "./receive-system-presence.mjs";
 import {
   receiveBrowserExample,
   withLoopbackExample,
@@ -333,6 +334,7 @@ export const systemJourneys = new Map([
   ["structures", receiveStructures],
   ["molecules", receiveMolecules],
   ["links", receiveLinks],
+  ["presence", receivePresence],
 ]);
 
 if (import.meta.main) {

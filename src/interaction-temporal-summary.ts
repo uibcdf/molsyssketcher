@@ -141,6 +141,11 @@ function fraction(input: unknown): PresenceFraction {
 export function prepareInteractionTemporalSummary(
   input: unknown,
 ): InteractionTemporalSummary {
+  return inspectInteractionTemporalSummary(input).summary;
+}
+
+/** Check the supplied report, including coverage totals for a sample with no rows. */
+export function inspectInteractionTemporalSummary(input: unknown) {
   const root = record(snapshotJson(input), [
     "schemaVersion",
     "kind",
@@ -293,7 +298,11 @@ export function prepareInteractionTemporalSummary(
   }
   if (represented.size !== observed.size)
     fail("Each observed structure requires a supplied relation.");
-  return root as unknown as InteractionTemporalSummary;
+  return Object.freeze({
+    summary: root as unknown as InteractionTemporalSummary,
+    uniformDenominator: evaluated.length,
+    weightedDenominator: denominator,
+  });
 }
 
 /** Render owner-supplied presence values without a current pose or measured geometry. */
@@ -330,12 +339,13 @@ export function renderInteractionTemporalSummary(
       for (const value of row) line.insertCell().textContent = value;
     }
     section.append(table);
+    return body;
   }
   const ratios = ({ numerator, denominator, fraction }: PresenceFraction) =>
     fraction === null
       ? "Undefined (zero denominator)"
       : `${numerator} / ${denominator}`;
-  table(
+  const sample = table(
     "Sampled structures",
     ["Structure", "Source structure", "Coverage", "Weight", "Occurrences"],
     report.structures.map((row) => [
@@ -346,6 +356,11 @@ export function renderInteractionTemporalSummary(
       row.occurrence_indices.join(", ") || "None",
     ]),
   );
+  report.structures.forEach((row, i) => {
+    const cells = sample.rows[i]!.cells;
+    cells[0]!.dataset.structureIndex = String(row.structure_index);
+    cells[4]!.dataset.occurrencesFor = String(row.structure_index);
+  });
   table(
     "Presence by native relation",
     [

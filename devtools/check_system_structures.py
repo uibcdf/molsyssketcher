@@ -15,9 +15,9 @@ from .molsysmt_adapter.verify_page import verify_request
 from .system_catalogue_inputs import REFERENCES
 
 
-def _verify_page(native, analysis, index):
+def _verify_page(native, analysis, index, offset=0):
     original = analysis.query(structure_indices=[index]).to_page(
-        offset=0, limit=8, max_participant_atoms=2048
+        offset=offset, limit=8, max_participant_atoms=2048
     )
     assert native["page"] == _json(original, np)
     assert native["evaluationScope"] == _json(analysis.evaluation_scope, np)

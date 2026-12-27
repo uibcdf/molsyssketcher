@@ -5,7 +5,7 @@ Updated **2026-12-26** · Forgejo `main` · Linux `MolI_dev@3.14`
 ## Restart from here
 
 The proposed [0.4.0 prepared systems plan](SYSTEMS_PLAN.md) records
-**16 steps: 10 done, 0 partial, 0 active, 0 blocked and 6 todo**.
+**16 steps: 11 done, 0 partial, 0 active, 0 blocked and 5 todo**.
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
 tracks this cycle. S01–S03 cover the [shared reference files](WORKSPACE.md#shared-development-data-on-ixtlilton),
 the [local Python inventory](SYSTEMS_PROFILE.md) and the [native temporal comparison](evidence/system_inventory_20261212.json).
@@ -37,6 +37,12 @@ The [host checks](evidence/system_frame_comparison_20261226.json) follow
 OD1 in both directions and retain two observations for one presence in
 the temporal reference. A synthetic control exercises permuted atom and
 frame axes, then disconnects the drawing at a change of chemical state.
+S11 adds [live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence).
+The [receipt](evidence/system_temporal_presence_20261226.json) checks ten
+samples and eight source visits in Chromium and staged Qt. The MolSysMT
+reference retains both observations, a uniform fraction of 1/2 and a
+weighted fraction of 2/3. Reordered samples, undefined fractions and
+the original relation indices are covered under both unit policies.
 
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact
@@ -46,12 +52,12 @@ The [strict Qt profile](../desktop/README.md#verify-interaction-measurements)
 checks page measurements with PyUnitWizard. Default builds label unverified
 measurements from ordinary JSON files in the workspace and complete figures.
 
-- Continue remotely with S11. Request temporal presence from MolSysMT,
-  show the evaluated denominator and retain access to the source pages. Reuse the
+- Continue remotely with S12. Exercise the four source files and a larger
+  paged interface, including recovery, elapsed time and memory. Reuse the
   [restart commands](RESUMING.md) and [selectors](reporting_protocol.md#executable-selectors).
 - For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
   and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
-  display review was performed during S01–S10.
+  display review was performed during S01–S11.
 
 ## Earlier milestones
 

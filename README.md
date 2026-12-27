@@ -30,6 +30,9 @@ explains source indices, chemical states, empty results and file limits.
 You can [follow a role to its atoms](devguide/SYSTEMS_PROFILE.md#follow-roles-across-structures)
 in a matching drawing or [compare two evaluated structures](devguide/SYSTEMS_PROFILE.md#compare-two-structures)
 and inspect each occurrence with its original measurements.
+For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
+to request uniform and weighted results from MolSysMT. Check which structures
+contributed to the denominator and open any original occurrence from the table.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical

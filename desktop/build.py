@@ -43,6 +43,7 @@ def build_inventory_worker(destination, *, verify=False):
                         "_private/system_attachment.py",
                         "_private/system_diagram.py",
                         "_private/system_molecules.py",
+                        "_private/system_presence.py",
                         "ionic_fragments.py",
                         "open_fragments.py",
                         "system_inventory.py",

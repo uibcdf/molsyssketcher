@@ -121,6 +121,12 @@ to a second structure. The [comparison guide](../devguide/SYSTEMS_PROFILE.md#com
 explains how to revisit the individual measurements and why some
 structures cannot be compared.
 
+Expand **Temporal presence** to summarize a sample within the selected
+analysis. With both fields blank, **Summarize with MolSysMT** requests
+the full axis with equal weights (up to 64 structures). See the
+[worked example](../devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
+for custom weights and links to the verified pages.
+
 **Close catalogue** releases the file and keeps both views and any draft.
 Saved JSON contains the current views. Open the H5MSM file again to
 continue navigation. Add `--verify-quantities` to check JSON imports too.

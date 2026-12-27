@@ -38,6 +38,17 @@ A different chemical state, incomplete page or missing evaluation
 prevents a presence comparison. A changed response during a return
 to a pinned occurrence leaves the accepted pair intact.
 
+The [S11 receipt](evidence/system_temporal_presence_20261226.json)
+records ten live samples and eight visits to their source pages. The
+temporal reference agrees with the original owner report. Generated
+controls distinguish two directed relations with weighted fractions of
+2/5 and 5/5, preserve relation 1 when relation 0 drops out of the sample,
+and open occurrence 8 on the second page of a nine-observation structure.
+The receivers also exercise canceled replies, a changed denominator,
+an altered page, a seal failure and a change of chemical state.
+Independent readback uses the exact files and checks the original
+queries, JSON and SVG under Pint in nm/ps and pm/fs.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in

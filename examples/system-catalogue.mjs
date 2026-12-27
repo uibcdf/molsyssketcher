@@ -1,6 +1,7 @@
 import { requestQt } from "./workspace-provider.mjs";
 import { mountSystemMolecules } from "./system-molecules.mjs";
 import { checkAxes, linkDrawing, mountComparison } from "./system-links.mjs";
+import { mountPresence, pageSize } from "./system-presence.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
@@ -19,6 +20,10 @@ const failures = new Map([
   [
     "invalid-structure",
     "The returned page does not match the requested structure.",
+  ],
+  [
+    "invalid-presence",
+    "The returned page disagrees with the accepted temporal summary.",
   ],
   [
     "unsupported-structure",
@@ -121,8 +126,8 @@ export function checkCatalogue(result, digest) {
 
 // Bind the reply to the exact client file and prepared frame. The interaction
 // view then checks the complete native page and its quantity records.
-function checkFrame(result, entry, request) {
-  const { analysis, offset } = request;
+function checkWindow(result, entry, request) {
+  const { analysis } = request;
   checkCatalogue(result, entry.analysis.generation);
   const matches = (ref) =>
     ref?.owner === analysis.owner &&
@@ -130,38 +135,55 @@ function checkFrame(result, entry, request) {
     ref.generation === analysis.generation;
   const axis = result.analyses.find((row) => matches(row.analysis));
   const window = result.window;
-  const row = window?.structures?.[0];
   if (
     !matches(entry.analysis) ||
     !matches(window?.analysis) ||
     axis?.nAtoms !== entry.nAtoms ||
     axis.nStructures !== entry.nStructures ||
-    window.structures?.length !== 1 ||
-    row?.index !== offset ||
-    !count(offset) ||
-    offset >= entry.nStructures
+    !Array.isArray(window.structures)
   )
     throw Error("invalid-structure");
   const { attachment } = window;
   if (attachment?.status === "unattached") throw Error("unattached");
-  const frame = attachment?.frames?.[0];
-  const matchesPreparation = (ref) =>
+  const prepared = (ref, frame) =>
     ref?.owner === "MolSysMT" &&
     ref.generation === analysis.generation &&
     ref.id === "chemical_states/" + frame.chemicalStateIndex;
   if (
     attachment?.status !== "attached" ||
-    attachment.frames?.length !== 1 ||
-    frame?.analysisIndex !== offset ||
-    !count(frame.structureIndex) ||
-    !count(frame.chemicalStateIndex) ||
-    frame.sourceIndex !== row.sourceIndex ||
-    !count(row.sourceIndex) ||
-    !matchesPreparation(frame.preparation)
+    attachment.frames?.length !== window.structures.length ||
+    !window.structures.every((row, i) => {
+      const frame = attachment.frames[i];
+      return (
+        count(row.index) &&
+        row.index < entry.nStructures &&
+        frame?.analysisIndex === row.index &&
+        count(frame.structureIndex) &&
+        count(frame.chemicalStateIndex) &&
+        frame.sourceIndex === row.sourceIndex &&
+        count(row.sourceIndex) &&
+        prepared(frame.preparation, frame)
+      );
+    })
   )
     throw Error("invalid-structure");
   checkAxes(attachment.atoms, entry.nAtoms);
-  return { window, frame, row, attachment, matches, matchesPreparation };
+  return { window, attachment, matches, prepared };
+}
+
+function checkFrame(result, entry, request) {
+  const checked = checkWindow(result, entry, request);
+  const { window, attachment, prepared } = checked;
+  const [row] = window.structures;
+  if (window.structures.length !== 1 || row.index !== request.offset)
+    throw Error("invalid-structure");
+  const [frame] = attachment.frames;
+  return {
+    ...checked,
+    frame,
+    row,
+    matchesPreparation: (ref) => prepared(ref, frame),
+  };
 }
 
 export function checkStructure(result, entry, request) {
@@ -180,7 +202,7 @@ export function checkStructure(result, entry, request) {
     raw.n_structures !== entry.nStructures ||
     raw.structure_source_indices?.[offset] !== row.sourceIndex ||
     raw.offset !== pageOffset ||
-    raw.limit !== 8 ||
+    raw.limit !== pageSize ||
     raw.total_count !== row.occurrenceCount ||
     raw.method !== window.method ||
     raw.source_id !== window.sourceId ||
@@ -241,6 +263,8 @@ export function mountCatalogue({
   publish,
   openMolecule,
   compare,
+  inspectSummary,
+  renderSummary,
   typeLabel,
   refresh,
   inspect,
@@ -256,12 +280,25 @@ export function mountCatalogue({
   let source;
   let readingPage = false;
   let readingMolecule = false;
+  let readingPresence = false;
   let current;
   let drawing;
   const comparison = mountComparison(field, compare, typeLabel, visit);
+  const presence = mountPresence(
+    field,
+    inspectSummary,
+    renderSummary,
+    readPresence,
+    (i, offset, occurrence) =>
+      navigate(i, offset, { fromSummary: true, occurrence }),
+    () => {
+      if (readingPresence) cancel("");
+    },
+  );
   function resetFrame() {
     current = undefined;
     comparison.show();
+    presence.reset(selected());
     refresh();
   }
   function visit(target, occurrence) {
@@ -275,6 +312,41 @@ export function mountCatalogue({
   field("hint").textContent =
     "Choose a trusted file up to 8 MiB. Browse molecules to choose a drawing, or open a structure to see its interactions.";
   field("controls").hidden = false;
+
+  async function readPresence(sample) {
+    const entry = selected();
+    if (!entry) return;
+    cancel("");
+    const request = { analysis: entry.analysis, presence: sample };
+    const job = new AbortController();
+    active = job;
+    readingPresence = true;
+    stop.disabled = false;
+    status.textContent = "Reading temporal presence from MolSysMT…";
+    const timer = setTimeout(() => {
+      if (active === job) cancel(failures.get("provider-timeout"));
+    }, 25000);
+    try {
+      const result = await readCatalogue(source, job.signal, request);
+      if (active !== job) return;
+      const { window } = checkWindow(result, entry, request);
+      presence.accept(window, sample, current);
+      document.getElementById("systems").open = false;
+      status.textContent = "";
+    } catch (error) {
+      if (active === job) {
+        status.textContent = "";
+        presence.refuse(error.message, failures);
+      }
+    } finally {
+      clearTimeout(timer);
+      if (active === job) {
+        active = null;
+        readingPresence = false;
+        stop.disabled = true;
+      }
+    }
+  }
 
   const molecules = mountSystemMolecules(field, readMolecule, () => {
     if (readingMolecule) cancel("");
@@ -422,8 +494,9 @@ export function mountCatalogue({
         entry,
         request,
       );
+      presence.checkPage(diagram, atoms, frame);
       if (
-        revisit &&
+        revisit?.target &&
         (JSON.stringify(revisit.target.diagram) !== JSON.stringify(diagram) ||
           JSON.stringify(revisit.target.atoms) !== JSON.stringify(atoms))
       )
@@ -454,6 +527,7 @@ export function mountCatalogue({
       document.getElementById("systems").open = false;
       status.textContent = "";
       comparison.show(current);
+      presence.showFrame(i, revisit?.fromSummary);
       refresh();
       if (revisit?.occurrence !== undefined)
         inspect(current.diagram, revisit.occurrence);
@@ -493,6 +567,7 @@ export function mountCatalogue({
     if (readingPage) resetIndex();
     readingPage = false;
     readingMolecule = false;
+    readingPresence = false;
     previous.abort();
     stop.disabled = true;
     status.textContent = message;
@@ -591,7 +666,8 @@ export function mountCatalogue({
       return linkDrawing(drawing, current);
     },
     cancelStructure() {
-      if (readingPage || readingMolecule) cancel("Structure request canceled.");
+      if (readingPage || readingMolecule || readingPresence)
+        cancel("Structure request canceled.");
     },
     resetPosition() {
       resetFrame();

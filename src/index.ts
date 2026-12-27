@@ -178,6 +178,7 @@ export type {
 } from "./interaction-atom-layers.js";
 export { compareInteractionDiagrams } from "./interaction-comparison.js";
 export {
+  inspectInteractionTemporalSummary,
   prepareInteractionTemporalSummary,
   renderInteractionTemporalSummary,
 } from "./interaction-temporal-summary.js";

@@ -27,6 +27,7 @@ from ._private.smonitor import (
 )
 from ._private.system_attachment import resolve_attachment
 from ._private.system_diagram import project_structure
+from ._private.system_presence import OCCURRENCE_LIMIT, read_presence
 from .projection import _json
 
 
@@ -69,17 +70,31 @@ def _window(msm, path, entries, request, sizes):
         or entry["nStructures"] > NATIVE_STRUCTURE_LIMIT
     ):
         raise UnsupportedProfileError(reason="native axis extent")
-    start = request["offset"]
-    if start >= entry["nStructures"]:
-        raise ArgumentError(reason="structure window starts outside the named analysis")
-    stop = min(start + request["limit"], entry["nStructures"])
+    if "presence" in request:
+        sample = request["presence"]
+        weights = sample["weights"]
+        if max(sample["indices"]) >= entry["nStructures"] or (
+            weights is not None and len(weights) != entry["nStructures"]
+        ):
+            raise ArgumentError(reason="sample or weights outside the analysis structure axis")
+        indices = list(dict.fromkeys(sample["indices"]))
+        next_offset = None
+    else:
+        start = request["offset"]
+        if start >= entry["nStructures"]:
+            raise ArgumentError(reason="structure window starts outside the named analysis")
+        stop = min(start + request["limit"], entry["nStructures"])
+        indices = range(start, stop)
+        next_offset = stop if stop < entry["nStructures"] else None
     layer = msm.h5msm.read_layers(path, layers="interactions", analysis_names=[ref["id"]])
     native = layer["interactions"][ref["id"]]
     if (native.n_atoms, native.n_structures) != (entry["nAtoms"], entry["nStructures"]):
         raise CorrespondenceError()
     structures = []
-    for index in range(start, stop):
-        page = native.query(structure_indices=[index]).to_page(limit=0)
+    for index in indices:
+        page = native.query(structure_indices=[index]).to_page(
+            limit=OCCURRENCE_LIMIT if "presence" in request else 0
+        )
         if page["schema"] != "molsysmt.interactions.page@1":
             raise UnsupportedProfileError(reason="native page schema")
         evaluated = page["evaluated_structure_indices"].tolist()
@@ -95,6 +110,11 @@ def _window(msm, path, entries, request, sizes):
                 "occurrenceCount": count,
             }
         )
+        if "presence" in request:
+            if count > OCCURRENCE_LIMIT:
+                raise UnsupportedProfileError(reason="incomplete temporal structure")
+            structures[-1]["occurrenceIndices"] = page["occurrence_indices"]
+            structures[-1]["relationIndices"] = page["relation_indices"]
     window = {
         "analysis": ref,
         "sourceId": native.source_id,
@@ -104,10 +124,12 @@ def _window(msm, path, entries, request, sizes):
         "measureUnits": native.measure_units,
         "evaluationScope": native.evaluation_scope,
         "structures": structures,
-        "nextOffset": stop if stop < native.n_structures else None,
+        "nextOffset": next_offset,
     }
-    if request.get("resolve"):
+    if request.get("resolve") or "presence" in request:
         window["attachment"] = resolve_attachment(msm, path, sizes, native, window, request)
+    if "presence" in request and window["attachment"]["status"] == "attached":
+        window["presence"] = read_presence(native, window, request["presence"])
     if "pageOffset" in request and window["attachment"]["status"] == "attached":
         window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
     if ("targets" in request or "target" in request) and window["attachment"][
@@ -139,6 +161,8 @@ def inspect_h5msm(payload, request):
     A pageOffset asks for a bounded, verified diagram of one resolved structure.
     Set targets=True to list topology members for one resolved structure.
     Pass target={kind, index} with its exact preparation to request a drawing.
+    Alternatively pass just analysis and presence={indices, weights} for an
+    owner summary. Weights are null or indexed by the entire local axis.
     """
     generation = sha256(payload).hexdigest()
     if request and (

@@ -21,6 +21,12 @@ def test_structure_header_is_bounded_and_preserves_binary_input():
     data = BytesIO(json.dumps(request).encode() + b"\n" + raw)
     assert _structure_request(data) == request | {"limit": 1, "resolve": True}
     assert data.read() == raw
+    sample = {
+        "analysis": request["analysis"],
+        "presence": {"indices": [2, 0, 1, 0], "weights": [2, 1, 50]},
+    }
+    data = BytesIO(json.dumps(sample).encode() + b"\n" + raw)
+    assert _structure_request(data) == sample and data.read() == raw
     for header in (
         b"{}",
         b"{}\n",
@@ -28,6 +34,7 @@ def test_structure_header_is_bounded_and_preserves_binary_input():
         b" " * 4096 + b"\n",
         b"\xff\n",
         json.dumps(request | {"limit": 2}).encode() + b"\n",
+        json.dumps(sample | {"offset": 0}).encode() + b"\n",
     ):
         with pytest.raises(ValueError):
             _structure_request(BytesIO(header))

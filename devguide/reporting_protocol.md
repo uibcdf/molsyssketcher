@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06, S07, S09 or S10.
+skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S11.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -152,8 +152,8 @@ python -m devtools.check_system_molecules "$work/inputs" \
 
 For [S10](evidence/system_frame_comparison_20261226.json), use the S09
 stage and the S07 Python environment. For a fresh run, replace the S08
-input generation command with the first command below. It adds a synthetic
-three-frame control with reordered axes. Run the two hosts separately.
+input generation command with the first command below. It adds synthetic
+controls with reordered axes and sparse relation indices. Run the two hosts separately.
 Readback checks the individual native pages, quantities and 1BRS map.
 Use the same generated files for both hosts. A regenerated synthetic
 file can have the same measurements and maps with a different SHA-256.
@@ -168,6 +168,26 @@ node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-links" \
   "$SABUESO" links "$work/inputs" --staged
 python -m devtools.check_system_structures --links "$work/inputs" \
   "$work/browser-links" "$work/qt-links"
+```
+
+For [S11](evidence/system_temporal_presence_20261226.json), use the same
+S09 stage and S10 inputs generated with `--linked`. The receivers exercise
+the real worker, including returned pages and deliberate corruption or
+delays after the worker has replied. Run each host separately. The final
+command repeats the owner queries, checks both hosts' JSON and verifies
+the original quantity records and SVG metadata under both unit policies.
+
+```bash
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py
+node --test --test-isolation=none tests/interaction-temporal-summary.test.mjs tests/system-presence.test.mjs
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/browser-presence" "$work/inputs" presence
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-presence" \
+  "$SABUESO" presence "$work/inputs" --staged
+python -m devtools.check_system_presence "$work/inputs" \
+  "$work/browser-presence" "$work/qt-presence"
 ```
 
 For a TypeScript contract guard use one explicit module path under `tests/`,

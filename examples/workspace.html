@@ -238,6 +238,7 @@
       overflow-wrap: anywhere;
     }
     #system-index,
+    #system-sampling input,
     #system-search {
       font: inherit;
       width: 4em;
@@ -250,13 +251,94 @@
       max-width: 100%;
     }
     #system-open,
+    #system-summarize,
     #system-draw {
       background: #0c6155;
       color: white;
     }
     #system-navigation #system-open:hover,
+    #system-summarize:hover,
     #system-draw:enabled:hover {
       background: #073f39;
+    }
+    #system-temporal {
+      margin-block: 8px;
+      font-size: 14px;
+      color: #17323b;
+      overflow-wrap: anywhere;
+    }
+    #system-temporal > summary {
+      cursor: pointer;
+      color: #105840;
+      font-weight: 600;
+      padding-block: 6px;
+    }
+    #system-temporal[open] {
+      padding: 6px 14px 12px;
+      background: #f1f7f7;
+      border-left: 4px solid #12665b;
+      border-radius: 6px;
+    }
+    #system-temporal p {
+      margin: 6px 0;
+    }
+    #system-sampling {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: end;
+    }
+    #system-sampling label {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    #system-sampling input {
+      width: min(32ch, 100%);
+      box-sizing: border-box;
+    }
+    #system-sample-notice {
+      color: #793700;
+      font-weight: 600;
+    }
+    #system-summary .presence-table {
+      overflow: auto;
+      max-height: 45vh;
+    }
+    #system-summary h2 {
+      font-size: 18px;
+      margin: 12px 0 0;
+    }
+    #system-summary table {
+      border-collapse: collapse;
+      background: white;
+      width: 100%;
+      min-width: 36rem;
+    }
+    #system-summary caption,
+    #system-summary .presence-totals {
+      text-align: left;
+      font-weight: 600;
+      padding-block: 6px;
+      color: #105840;
+    }
+    #system-summary th,
+    #system-summary td {
+      text-align: left;
+      padding: 5px 9px;
+      border-bottom: 1px solid #cfdfdf;
+    }
+    #system-summary th {
+      background: #dcecec;
+    }
+    #system-summary button {
+      font-size: inherit;
+      margin: 2px;
+      white-space: nowrap;
+    }
+    #system-summary [data-current] {
+      background: #eaf5ef;
+      box-shadow: inset 3px 0 #12665b;
     }
     #system-comparison {
       margin: 8px 0;
@@ -881,6 +963,42 @@
     </span>
   </form>
   <p id="system-position"></p>
+  <div id="system-progress">
+    <p id="system-status" role="status"></p>
+    <button type="button" id="system-cancel" disabled>Cancel reading</button>
+  </div>
+  <details id="system-temporal" hidden>
+    <summary id="system-temporal-title">Temporal presence</summary>
+    <form id="system-sampling">
+      <label
+        >Structure indices
+        <input
+          id="system-sample"
+          maxlength="1024"
+          autocomplete="off"
+          aria-describedby="system-sample-help"
+        />
+      </label>
+      <label
+        ><span id="system-sample-axis">Weights in local order</span>
+        <input
+          id="system-weights"
+          maxlength="3072"
+          placeholder="Uniform weights"
+          autocomplete="off"
+          aria-describedby="system-sample-help"
+        />
+      </label>
+      <button id="system-summarize">Summarize with MolSysMT</button>
+    </form>
+    <p id="system-sample-help">
+      Separate values with commas. Choose up to 64 distinct structures. Supply
+      one weight per local structure, including those outside the sample, or
+      leave weights blank for equal weights.
+    </p>
+    <p id="system-sample-notice" role="status"></p>
+    <div id="system-summary"></div>
+  </details>
   <section
     id="system-comparison"
     aria-label="Interaction presence across structures"
@@ -914,10 +1032,6 @@
     <span id="system-target-count"></span>
   </form>
 
-  <div id="system-progress">
-    <p id="system-status" role="status"></p>
-    <button type="button" id="system-cancel" disabled>Cancel reading</button>
-  </div>
   <section id="save-recovery" hidden aria-labelledby="save-problem">
     <p id="save-problem" role="alert"></p>
     <div id="save-separately" class="exports">

@@ -12,7 +12,22 @@ export async function intercept(mode) {
       window.releaseStructure = () => send(text);
       return;
     }
+    if (mode === "summary") {
+      window.receivedSummary = result.window;
+      send(text);
+      return;
+    }
+    if (mode === "denominator") {
+      result.window.presence.weightedDenominator += 50;
+      send(JSON.stringify(result));
+      return;
+    }
     const native = result.window.diagram.page.native;
+    if (mode === "occurrence") {
+      native.page.occurrence_indices[1] += 1;
+      send(JSON.stringify(result));
+      return;
+    }
     const record = native.quantityRecords.hydrogen_acceptor_distance;
     const old = record.digest;
     record.digest = old.slice(0, -1) + (old.endsWith("0") ? "1" : "0");

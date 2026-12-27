@@ -1,4 +1,5 @@
 import json
+import math
 from copy import deepcopy
 from hashlib import sha256
 
@@ -40,6 +41,29 @@ def validate_h5msm_file(value, ctx):
 def validate_structure_window(value, ctx):
     if type(value) is dict and not value:
         return {}
+    if type(value) is dict and set(value) == {"analysis", "presence"}:
+        sample = value["presence"]
+        if (
+            not reference(value["analysis"])
+            or value["analysis"]["owner"] != "MolSysMT"
+            or type(sample) is not dict
+            or set(sample) != {"indices", "weights"}
+            or type(sample["indices"]) is not list
+            or not 1 <= len(sample["indices"]) <= 128
+            or not all(integer(i, NATIVE_STRUCTURE_LIMIT - 1) for i in sample["indices"])
+            or len(set(sample["indices"])) > STRUCTURE_WINDOW_LIMIT
+        ):
+            raise ArgumentError(reason="expected a bounded temporal sample")
+        weights = sample["weights"]
+        if weights is not None and (
+            type(weights) is not list
+            or not 1 <= len(weights) <= NATIVE_STRUCTURE_LIMIT
+            or not all(
+                integer(w) or (type(w) is float and math.isfinite(w) and w >= 0) for w in weights
+            )
+        ):
+            raise ArgumentError(reason="expected finite nonnegative local weights")
+        return deepcopy(value)
     if (
         type(value) is not dict
         or not {"analysis", "offset", "limit"}.issubset(value)
