@@ -1,6 +1,7 @@
+import { sameField as same } from "./system-links.mjs";
+
 // The owner samples in first-seen order. Weights always address the local axis.
 export const pageSize = 8;
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const index = (value) => Number.isSafeInteger(value) && value >= 0;
 
 export function sampleRequest(sample, vector, size) {

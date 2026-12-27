@@ -58,6 +58,8 @@ details and both pages of the historical interface in Chromium and Qt.
 model to an exact preparation while preserving the independent 2D workflows.
 [S14](evidence/system_session_20261226.json) reopens five versioned
 sessions across Chromium and standalone Qt with fresh source checks.
+The [JSON order regression](TESTS_AND_VALIDATION.md#reopening-sessions-with-reordered-json-keys)
+also exercises the summary, native occurrence and 3D link after reformatting.
 [S15](evidence/system_lifetime_20261226.json) checks independent runs,
 native readback and disposal with a pending reply, including separate
 Sabueso Qt checks. A separate [automated display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)

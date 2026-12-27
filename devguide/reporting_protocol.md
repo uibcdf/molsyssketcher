@@ -266,6 +266,25 @@ python -m devtools.check_system_session "$work/inputs" \
   "$work/browser-write" "$work/qt-write" "$work/browser-open" "$work/qt-open"
 ```
 
+To reproduce the [reordered session check](TESTS_AND_VALIDATION.md#reopening-sessions-with-reordered-json-keys),
+use the S13 stage with `--viewer` and the two S16 review pairs. The
+receivers write reformatted copies into their own output directories.
+They exercise the actual source picker, model and temporal query.
+The final refusal changes one measurement record after the worker
+returns. Keep the same MolSysViewer revision for both commands.
+
+```bash
+python -B -m devtools.system_review "$work/review.zip"
+unzip -q "$work/review.zip" -d "$work/review"
+node devtools/receive-system-catalogue.mjs "$work/viewer-site" \
+  "$work/browser-order" "$work/review" session-order
+node devtools/receive-desktop-draft.mjs "$work/viewer" "$work/qt-order" \
+  "$SABUESO" session-order "$work/review" --staged
+for name in ionic temporal; do
+  cmp "$work/browser-order/$name-saved.json" "$work/qt-order/$name-saved.json"
+done
+```
+
 For [S15](evidence/system_lifetime_20261226.json) keep the S14 files.
 Repeat S12 with its six pages and S13
 with its live 3D controls on the same `--systems --editor --viewer`

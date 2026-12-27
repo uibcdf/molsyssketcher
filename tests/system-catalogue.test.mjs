@@ -6,6 +6,7 @@ import { checkDrawing, checkTargets } from "../examples/system-molecules.mjs";
 import { checkAxes, linkDrawing } from "../examples/system-links.mjs";
 import {
   checkCatalogue,
+  checkPageTurn,
   checkStructure,
 } from "../examples/system-catalogue.mjs";
 import { requestQt } from "../examples/workspace-provider.mjs";
@@ -90,7 +91,7 @@ test("a structure must match the requested analysis, window, axes and state befo
     offset: 0,
     limit: 8,
     evaluated_structure_indices: [1],
-    measure_units: { distance: "nm" },
+    measure_units: { distance: "nm", angle: "rad" },
   };
   const origin = {
     frame,
@@ -118,7 +119,7 @@ test("a structure must match the requested analysis, window, axes and state befo
     ...result,
     window: {
       ...request,
-      measureUnits: { distance: "nm" },
+      measureUnits: { angle: "rad", distance: "nm" },
       structures: [
         {
           index: 1,
@@ -148,6 +149,20 @@ test("a structure must match the requested analysis, window, axes and state befo
     checkStructure(response, row, request).diagram,
     response.window.diagram,
   );
+  const current = { index: 1, ...checkStructure(response, row, request) };
+  const next = structuredClone(current);
+  next.diagram.page.analysis = Object.fromEntries(
+    Object.entries(row.analysis).reverse(),
+  );
+  const participant = next.diagram.parents[0].summary.provenance.h5msmAtoms;
+  participant[0] = Object.fromEntries(Object.entries(participant[0]).reverse());
+  checkPageTurn(current, next);
+  const provenance = next.diagram.parents[0].summary.provenance;
+  provenance.depositedSource = null;
+  assert.throws(() => checkPageTurn(current, next), /invalid-structure/);
+  delete provenance.depositedSource;
+  participant[0].topologyIndex++;
+  assert.throws(() => checkPageTurn(current, next), /invalid-structure/);
   for (const change of [
     (w) => (w.analysis = { ...row.analysis, id: "other" }),
     (w) => (w.structures[0].coverage = "unevaluated"),
@@ -288,6 +303,8 @@ test("topology labels may repeat while row identities and ordered membership sta
 });
 test("a host reply must match the requested frame and every source axis even with reordered atoms", () => {
   const { response, request } = sampleDrawing();
+  assert.equal(checkDrawing(response, request), response.selection.document);
+  request.target = Object.fromEntries(Object.entries(request.target).reverse());
   assert.equal(checkDrawing(response, request), response.selection.document);
   for (const key of [
     "analysisIndex",

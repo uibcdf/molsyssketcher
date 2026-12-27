@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-26** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-27** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -58,6 +58,10 @@ Chromium and staged standalone Qt each saved five matching session files
 and reopened the other host's copies. The [receipt](evidence/system_session_20261226.json)
 covers fresh page and source checks, separate draft recovery, two SVGs,
 incompatible chemical states and both Pint policies.
+The [reordered JSON check](TESTS_AND_VALIDATION.md#reopening-sessions-with-reordered-json-keys)
+covers the same two review sessions after sorting object keys, including
+temporal navigation and the live 1BRS model. Array order and original
+measurement records remain significant.
 S15 repeats session, interface and 3D checks in fresh processes.
 The [lifetime receipt](evidence/system_lifetime_20261226.json)
 includes a real reload during an outstanding read in Chromium, standalone

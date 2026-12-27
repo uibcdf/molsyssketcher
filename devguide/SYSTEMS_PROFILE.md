@@ -232,6 +232,14 @@ user and checks its bytes against the stored digest. The digest identifies
 the source and provides no guarantee about the author of either file.
 The JSON limit is 6,500,000 bytes and the H5MSM limit is 8 MiB.
 
+Reformatting the session JSON or sorting its object keys, for example
+with Python's `json.dumps(session, sort_keys=True)`, preserves the
+session when the parsed values stay the same. Preserve list order,
+repeated indices and all string contents. In particular, keep the
+original `quantityRecordsText` string intact. The H5MSM file must still
+match the saved SHA-256 byte for byte.
+[Reopening sorted sessions](TESTS_AND_VALIDATION.md#reopening-sessions-with-reordered-json-keys)
+
 The interaction snapshot carries the exact analysis reference and native
 query for one local structure, including the eight-observation window,
 filter, pins and presentation. The frame retains its source index, stored

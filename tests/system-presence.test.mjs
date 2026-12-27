@@ -166,6 +166,11 @@ test("revisiting a summary checks original occurrence identity, preparation and 
   };
   const { atoms, frames } = w.attachment;
   checkSourcePage(w, data, atoms, frames[1]);
+  data.page.analysis = Object.fromEntries(Object.entries(w.analysis).reverse());
+  data.page.native.evaluationScope = Object.fromEntries(
+    Object.entries(w.evaluationScope).reverse(),
+  );
+  checkSourcePage(w, data, atoms, frames[1]);
   assert.throws(() => checkSourcePage(w, data, atoms, frames[2]));
   for (const edit of [
     (p) => p.occurrence_indices.reverse(),

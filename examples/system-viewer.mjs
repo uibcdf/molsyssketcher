@@ -1,12 +1,11 @@
 // Optional workspace integration. The owner supplies the molecular model.
 // Only selections with complete current correspondence cross between views.
-import { checkAxes } from "./system-links.mjs";
+import { checkAxes, sameField as same } from "./system-links.mjs";
 
 export function viewerBinding(current, reply, runtime, generation) {
   const { model, frame, analysis, atoms } = reply;
   const page = current.diagram.page;
   const native = page.native.page;
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const n = model?.atomCount,
     count = model?.structureCount;
   checkAxes(atoms, native.n_atoms);

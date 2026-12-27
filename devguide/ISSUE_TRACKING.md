@@ -43,6 +43,9 @@ tracks a missing close notification from the native handles.
 [S14](evidence/system_session_20261226.json) checks versioned sessions
 across both clients, including source relocation, replay, fresh quantity
 verification, independent draft recovery and native readback of the figures.
+The [reordered session check](evidence/session_order_20261227.json)
+tracks false refusals in the temporal summary and 3D binding after a
+JSON writer reordered object keys.
 [S15](evidence/system_lifetime_20261226.json) covers disposal, repeat
 file and viewer checks, the embedded Sabueso window and the interaction
 drawing's position during participant visits. S16 awaits maintainer

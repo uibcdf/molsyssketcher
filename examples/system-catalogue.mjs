@@ -4,7 +4,12 @@ import {
   checkTargets,
   mountSystemMolecules,
 } from "./system-molecules.mjs";
-import { checkAxes, linkDrawing, mountComparison } from "./system-links.mjs";
+import {
+  checkAxes,
+  linkDrawing,
+  mountComparison,
+  sameField,
+} from "./system-links.mjs";
 import { mountPresence, pageSize } from "./system-presence.mjs";
 import { chooseSessionSource } from "./system-session.mjs";
 
@@ -223,12 +228,10 @@ export function checkStructure(result, entry, request) {
     raw.total_count !== row.occurrenceCount ||
     raw.method !== window.method ||
     raw.source_id !== window.sourceId ||
-    // Both copies come from the same worker response and retain owner order.
-    JSON.stringify(raw.measure_units) !== JSON.stringify(window.measureUnits) ||
-    JSON.stringify(raw.parameters) !== JSON.stringify(window.parameters) ||
-    JSON.stringify(raw.software) !== JSON.stringify(window.software) ||
-    JSON.stringify(page.native.evaluationScope) !==
-      JSON.stringify(window.evaluationScope) ||
+    !sameField(raw.measure_units, window.measureUnits) ||
+    !sameField(raw.parameters, window.parameters) ||
+    !sameField(raw.software, window.software) ||
+    !sameField(page.native.evaluationScope, window.evaluationScope) ||
     page.reader?.version !== result.reader.version ||
     raw.atom_source_indices?.length !== entry.nAtoms ||
     attachment.atoms?.sourceIndices?.length !== entry.nAtoms ||
@@ -289,7 +292,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
   const after = diagram.page.native.page;
   const scope = (d, axes, f) => {
     const { page: raw, evaluationScope } = d.page.native;
-    return JSON.stringify([
+    return [
       axes,
       f,
       d.parents[0].summary.provenance.preparationNote,
@@ -306,14 +309,15 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
       raw.parameters,
       raw.measure_units,
       raw.software,
-    ]);
+    ];
   };
+  const incoming = scope(diagram, atoms, frame);
   if (
-    scope(current.diagram, current.atoms, current.frame) !==
-      scope(diagram, atoms, frame) ||
+    scope(current.diagram, current.atoms, current.frame).some(
+      (value, i) => !sameField(value, incoming[i]),
+    ) ||
     (before.offset === after.offset
-      ? JSON.stringify(before.occurrence_indices) !==
-        JSON.stringify(after.occurrence_indices)
+      ? !sameField(before.occurrence_indices, after.occurrence_indices)
       : after.occurrence_indices.some((i) =>
           before.occurrence_indices.includes(i),
         ))
@@ -325,10 +329,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
     identities(current.diagram).map((a) => [a.index, a]),
   );
   for (const atom of identities(diagram)) {
-    if (
-      retained.has(atom.index) &&
-      JSON.stringify(retained.get(atom.index)) !== JSON.stringify(atom)
-    )
+    if (retained.has(atom.index) && !sameField(retained.get(atom.index), atom))
       throw Error("invalid-structure");
   }
 }
@@ -630,8 +631,8 @@ export function mountCatalogue({
       presence.checkPage(diagram, atoms, frame);
       if (
         revisit?.target &&
-        (JSON.stringify(revisit.target.diagram) !== JSON.stringify(diagram) ||
-          JSON.stringify(revisit.target.atoms) !== JSON.stringify(atoms))
+        (!sameField(revisit.target.diagram, diagram) ||
+          !sameField(revisit.target.atoms, atoms))
       )
         throw Error("invalid-structure");
       const result = await publish(diagram, job.signal);

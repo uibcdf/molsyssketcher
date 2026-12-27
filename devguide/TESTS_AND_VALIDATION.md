@@ -138,6 +138,39 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Reopening sessions with reordered JSON keys
+
+At `29ef33a`, sorting the keys in the two [review sessions](RESUMING.md#prepare-the-system-session-review)
+with Python left their parsed contents unchanged. Qt refused the
+temporal summary. It reopened the ionic page but failed to bind the
+same 1BRS model. Four focused tests reproduced order-sensitive checks
+in page navigation, molecular preparation, temporal presence and 3D.
+The workspace now uses [bounded JSON comparison](SUPPLIED_INPUT_PROFILE.md#public-surface-and-example)
+at each of these boundaries.
+
+The [session order receipt](evidence/session_order_20261227.json)
+records the `session-order` journey on Ixtlilton. Chrome and standalone
+Qt each saved both sorted sessions. The saved files match across
+clients byte for byte. Each saved file has the same parsed values as
+its original review file. The original H5MSM bytes and the literal
+quantity records are unchanged.
+
+The journey recalculates temporal presence with the saved sample and
+weights, retains the occurrence filter and revisits occurrence 1.
+It maps OD1 to prepared atom 17 and deposited atom 2896 and selects
+the entire negative group in the 19-atom model. An injected change to
+a quantity record in a new temporal reply must leave the previous
+ionic model, selected group and both views available. A separate
+native readback verified the saved queries, measurements, participant
+indices and both fractions under Pint in nm/ps and pm/fs.
+
+The accompanying `interface` run repeated six native pages in both
+clients, including observations 1–8 and 9–16 of the historical 1BRS
+analysis. Overlapping IDs, a renamed atom and an altered measurement
+were refused before replacement. Both hosts returned to the original
+page. Readback verified the JSON and SVG provenance under both unit
+policies. These checks used a local source stage and automated input.
+
 ## Embedded 3D panels on Ixtlilton
 
 The [display receipt](evidence/viewer_panels_20261226.json) follows the

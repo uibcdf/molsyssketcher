@@ -294,6 +294,117 @@ export async function sessionReader({ page, click, load, previous }) {
   };
 }
 
+// Reformat only the outer session JSON. The owner records inside literal
+// strings and the H5MSM files in the review bundle must stay intact.
+export async function reopenSorted(ctx) {
+  const { page, click, load, check, previous, output, save } = ctx;
+  const reader = await sessionReader({ ...ctx, previous: output });
+  const sortKeys = (_, value) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(
+          Object.keys(value)
+            .sort()
+            .map((key) => [key, value[key]]),
+        )
+      : value;
+  async function reopen(name, source) {
+    const original = json(previous, name);
+    const text = JSON.stringify(original, sortKeys, 2);
+    check(
+      name + "_only_object_order_changed",
+      text !== JSON.stringify(original, null, 2) &&
+        isDeepStrictEqual(original, JSON.parse(text)),
+    );
+    writeFileSync(join(output, name + "-sorted.json"), text);
+    await reader.prompt(name + "-sorted");
+    await load("#session-source", join(previous, source));
+    const result = await reader.finish();
+    if (result !== reader.opened) throw Error(name + " " + result);
+    await save("#save-session", name + "-saved.json");
+    const s = await reader.state();
+    check(
+      name + "_verified_and_saved_without_data_changes",
+      s.verified &&
+        s.system &&
+        isDeepStrictEqual(json(output, name + "-saved"), original),
+    );
+    return s;
+  }
+  const temporal = await reopen("temporal", "temporal-presence.h5msm");
+  await action(ctx, "#system-summarize");
+  const again = await reader.state();
+  check(
+    "recomputed_with_saved_weights_and_filter",
+    temporal.summary === again.summary &&
+      again.summary.includes("1 / 2") &&
+      again.summary.includes("2 / 3") &&
+      isDeepStrictEqual(again.filter, [1]) &&
+      (await page.evaluate(
+        () => !document.querySelector("#system-sample-notice").textContent,
+      )),
+  );
+  await action(ctx, '[data-view-occurrence="1"]');
+  check(
+    "revisit_same_page_and_occurrence",
+    await page.evaluate(() => {
+      const { accepted, selection } =
+        workspaceExample.workspace.views.interaction.state;
+      return (
+        accepted.pageVerifiedByHost &&
+        accepted.scene.observations.some(
+          (row) => row.id === selection?.visualId && row.occurrenceIndex === 1,
+        )
+      );
+    }),
+  );
+  const ionic = await reopen("ionic", "1brs-ionic.h5msm");
+  check("original_ionic_relationship", ionic.link === "mapped");
+  await click("#system-viewer");
+  await page.waitForFunction(
+    () => !document.querySelector("#system-viewer").disabled,
+  );
+  const target = await inspectRole(ctx, "OD1", "negative");
+  await click('[data-role-atom="OD1"]');
+  const selected = await reader.state();
+  check(
+    "prepared_deposited_and_live_indices",
+    target.includes("prepared atom 17, OD1, element O, deposited atom 2896") &&
+      selected.atom === "OD1" &&
+      (await page.evaluate(async () => {
+        const child = document.querySelector(
+          "#system-model iframe:not([data-pending])",
+        );
+        if (!child)
+          throw Error(document.querySelector("#model-status").textContent);
+        const model = await child.contentWindow.structureHost.ready;
+        const group = () =>
+          model.currentActiveSelection.atom_indices.join() === "16,17,18";
+        window.sameModel = () => child.isConnected && group();
+        return (
+          !!model.plugin.canvas3d &&
+          model.getStructureData().elementCount === 19 &&
+          group()
+        );
+      })),
+  );
+  await reader.prompt("temporal-sorted");
+  await page.evaluate(intercept, "alter");
+  await load("#session-source", join(previous, "temporal-presence.h5msm"));
+  const refused = await reader.finish();
+  await reader.cancel();
+  check(
+    "changed_measurement_refused_without_losing_the_link",
+    refused.includes("does not match") &&
+      isDeepStrictEqual(await reader.state(), selected) &&
+      (await page.evaluate(() => {
+        const intact = window.sameModel();
+        delete window.sameModel;
+        return intact;
+      })),
+  );
+  await click("#model-close");
+}
+
 export async function openSession(ctx) {
   const { page, click, check, save, load, previous, output } = ctx;
   const {

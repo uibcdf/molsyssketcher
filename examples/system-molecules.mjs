@@ -1,3 +1,5 @@
+import { sameField as same } from "./system-links.mjs";
+
 // Topology labels are search aids. Requests identify a row within one exact file.
 const kinds = new Map([
   ["molecule", "Molecules"],
@@ -65,7 +67,6 @@ export function checkTargets(rows) {
 // and each explicit axis before entering the workspace replacement guard.
 export function checkDrawing(result, { target, frame, axes }) {
   const { selection, attachment, analysis } = result;
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   requireMatch(
     same(selection?.target, target) &&
       same(attachment.frames[0], frame) &&

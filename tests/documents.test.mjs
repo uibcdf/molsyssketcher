@@ -5,6 +5,7 @@ import {
   SketcherError,
   prepareSuppliedMolecule,
   prepareSuppliedInteractionDocument,
+  sameJsonValue,
   sameMolecularContext,
 } from "../dist/index.js";
 import { context, interaction, molecule } from "./fixtures.mjs";
@@ -19,6 +20,34 @@ function refuses(
     (error) => error instanceof SketcherError && error.code === code,
   );
 }
+
+test("bounded JSON comparison ignores only object key order", () => {
+  const a = { analysis: { id: "a  b", frame: 0 }, atoms: [17, 18, 17] };
+  const b = { atoms: [17, 18, 17], analysis: { frame: 0, id: "a  b" } };
+  assert(sameJsonValue(a, b));
+  assert(!sameJsonValue(a, { ...b, atoms: [17, 17, 18] }));
+  assert(!sameJsonValue(a, { ...b, atoms: [17, 18] }));
+  assert(!sameJsonValue(a, { ...b, extra: null }));
+  assert(!sameJsonValue(a, { ...b, analysis: { frame: 0, id: "a b" } }));
+  assert(!sameJsonValue(JSON.stringify(a), JSON.stringify(b)));
+  assert(!sameJsonValue(false, 0));
+  assert(!sameJsonValue(JSON.parse('{"__proto__": 1}'), {}));
+  assert(sameJsonValue(null, null));
+  const unreadable = {
+    get value() {
+      assert.fail("unexpected read");
+    },
+  };
+  for (const invalid of [undefined, NaN, Infinity, unreadable, [1, , 2]]) {
+    assert.throws(() => sameJsonValue(invalid, invalid), {
+      code: "invalid-input",
+    });
+  }
+  assert.throws(
+    () => sameJsonValue(null, "x".repeat(INPUT_LIMITS.maxTextLength + 1)),
+    { code: "input-limit" },
+  );
+});
 
 test("retains original bytes and explicit provider/semantic/display maps independently of ordering", () => {
   const input = molecule();

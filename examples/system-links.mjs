@@ -1,3 +1,17 @@
+// Node receivers and the staged workspace use the same public entry point.
+const { sameJsonValue } = await import(
+  typeof window === "undefined"
+    ? "../dist/index.js"
+    : "./assets/share/molsyssketcher/dist/index.js"
+);
+
+// An optional field can be absent in both records. Explicit null is data.
+export function sameField(left, right) {
+  return left === undefined || right === undefined
+    ? left === right
+    : sameJsonValue(left, right);
+}
+
 // A source summary covers only the atoms retained for display. Match a
 // complete role through the host axes, never through a label or a drawing ID.
 const sameReference = (a, b) =>

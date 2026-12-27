@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "Object order in saved system sessions, live summary, page navigation, drawing preparation and 3D matching. Automated local development checks.",
+  "sourceBase": "29ef33ac2331e00d5d772b493817a85482f85d16",
+  "sourceSha256": {
+    "devtools/receive-desktop-draft.mjs": "1265a5defd358c58956b64c9c82578712b3c1667f9e39ca1e6d450a3159d0a09",
+    "devtools/receive-system-catalogue.mjs": "b009aa476853fd860f7e9dcd1d8ba92bde80b7390befb1e9feb9f695f9a10b06",
+    "devtools/receive-system-session.mjs": "f165b4ceb7c201a3440ca8b9bbeceaea0630e0b541218260115a7c87c9307131",
+    "examples/system-catalogue.mjs": "b1f56779e2f1b8f207e27642672e3b696e718b8ea396a8bdccfcf5879f17d704",
+    "examples/system-links.mjs": "bed7fb098fba0effdf54f3da7b3b967333ee5f5c0e195436f74271d2a69d7538",
+    "examples/system-molecules.mjs": "127ae67671e4b95fabdc0d6ae8afb36880549c73263ed8872b5b4e08144b44ac",
+    "examples/system-presence.mjs": "97cd7e3f3c88077c4e0963285a746683dd085134bf42dcf89147972a6e17ef96",
+    "examples/system-viewer.mjs": "0a8c56c7931e0dc75aaefe5b706622887df6eff3c1ea0f5417bbf2d058b2d8bb",
+    "src/index.ts": "d7a89330e13f391e6f3e6d4168ff333b8bf5ba6aca17bc97c5f1bdc2792c8d07",
+    "src/json.ts": "d981910c9f72be547c9075b53936302369ed34a3444787bdd2a465d0bc43dbad",
+    "tests/documents.test.mjs": "6326b40dffd7cb75fc080d85583c5cb7b556f3394b2de3a70ae75cc9f7f19450",
+    "tests/system-catalogue.test.mjs": "c6745af010984994db93eef0f1627f30aa211d5b9ca9fc386a596d172acbbf6f",
+    "tests/system-presence.test.mjs": "3875f1a3cb48018ed85a04d24f41c16dfa12d96b24efd6c13084cb818118338f",
+    "tests/system-viewer.test.mjs": "12613c71a768f5a31e8bd94a9727d47299960fd277c164d1947de00c6565f281"
+  },
+  "baseline": [
+    "Python json.dumps with sort_keys=True reproduced the temporal summary refusal and an unusable ionic 3D binding in a diagnostic Qt reader. The initial probe did not exercise Save.",
+    "Before the fix, four focused tests refused valid reordered objects. The changed-axis, ordered role and altered measurement controls must still refuse inconsistent data."
+  ],
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chrome": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "display": "Dedicated Xorg, HDMI-0 at 1920 x 1080, 60 Hz. Chrome desktop and Qt xcb used temporary launchers. Qt also ran with the offscreen WebGL profile.",
+    "molsysviewerArchive": "05b212b3c1fb6e1623a05190a3f149d422f5a638",
+    "viewerJsSha256": "064b7a7da0e777d335a1fdde08907eb5d1f3cad53780478eb63e5cad0053ae42",
+    "viewerVersionFileSha256": "f63a2eb684e565a2a20219d983a59ed248b3a286635b9bfa3331ac3c1f8d4d39",
+    "molSysMTEditableHeadsObservedDuringFinalChecks": [
+      "c843463adc8de5c097df61a428e30f46330e69d3",
+      "c658910f12b4910554c8b7d72ea0bb54a8370bdd"
+    ],
+    "molSysMTQuerySha256": {
+      "molsysmt/interactions/_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c",
+      "molsysmt/interactions/result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4"
+    },
+    "pyunitwizardHeadAtReadback": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoDriverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    }
+  },
+  "stage": {
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor",
+      "--viewer"
+    ],
+    "manifestSha256": "cbec86c66e0753f6a5e7fff6bacec5cc6a4697ea11ca0a8f9e78365fe08856be",
+    "inventoryWorkerSha256": "b9cf82d9f7f54c60a2b75a0e7075336640fe9d87b6a1c40c5b01bc47cf34ba36"
+  },
+  "inputSha256": {
+    "review.zip": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+    "review/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "review/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "controls/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "controls/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "controls/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "controls/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "controls/1brs-historical.h5msm": "633752b08c063e0dcb0867805506cf097bdeb237ddb289a689b1915b3d988b12"
+  },
+  "reviewFiles": {
+    "temporal": {
+      "sortedSha256": "3a7473cae6c11a3e94c50ac0e58a092e7b04283669490ac210fa09af0a8eafff",
+      "resavedSha256": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49",
+      "sameParsedSession": true,
+      "sameSavedBytesAcrossHosts": true
+    },
+    "ionic": {
+      "sortedSha256": "9127d8904b991c121462862fce1e878452b6f31ca611498c7c11c930f243764d",
+      "resavedSha256": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+      "sameParsedSession": true,
+      "sameSavedBytesAcrossHosts": true
+    }
+  },
+  "journeys": {
+    "session-order": {
+      "hosts": [
+        {
+          "profile": "existing-desktop",
+          "passed": 9,
+          "elapsedSeconds": 40.4,
+          "unitPeakBytes": 652795904,
+          "unitPeakTasks": 112,
+          "taskLimitEvents": 0
+        },
+        {
+          "profile": "qt-xcb-display",
+          "passed": 11,
+          "elapsedSeconds": 48.0,
+          "unitPeakBytes": 835223552,
+          "unitPeakTasks": 75,
+          "taskLimitEvents": 0
+        },
+        {
+          "profile": "qt-offscreen",
+          "passed": 11,
+          "elapsedSeconds": 40.9,
+          "unitPeakBytes": 732200960,
+          "unitPeakTasks": 50,
+          "taskLimitEvents": 0
+        }
+      ],
+      "commonChecks": [
+        "temporal_only_object_order_changed",
+        "temporal_verified_and_saved_without_data_changes",
+        "recomputed_with_saved_weights_and_filter",
+        "revisit_same_page_and_occurrence",
+        "ionic_only_object_order_changed",
+        "ionic_verified_and_saved_without_data_changes",
+        "original_ionic_relationship",
+        "prepared_deposited_and_live_indices",
+        "changed_measurement_refused_without_losing_the_link"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "interface": {
+      "hosts": [
+        {
+          "profile": "existing-desktop",
+          "passed": 19,
+          "elapsedSeconds": 49.6,
+          "unitPeakBytes": 567513088,
+          "unitPeakTasks": 116,
+          "taskLimitEvents": 0
+        },
+        {
+          "profile": "qt-xcb-display",
+          "passed": 21,
+          "elapsedSeconds": 56.5,
+          "unitPeakBytes": 913502208,
+          "unitPeakTasks": 54,
+          "taskLimitEvents": 0
+        }
+      ],
+      "commonChecks": [
+        "temporal-presence_first_verified",
+        "temporal_empty_verified",
+        "temporal_unevaluated_verified",
+        "coverage",
+        "1iep-cation-pi_first_verified",
+        "evaluated_absence_with_charge_model",
+        "1brs-ionic_first_verified",
+        "ionic_residue_map",
+        "4g0c-water-bridge_first_verified",
+        "two_deuteriums",
+        "1brs-historical_first_verified",
+        "historical_first",
+        "reject_overlap_retained",
+        "reject_renamed_retained",
+        "reject_alter_retained",
+        "historical_retry_verified",
+        "historical_last",
+        "historical_back_verified",
+        "exact_first_page_on_return"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    }
+  },
+  "interfaceJsonSha256": {
+    "first.json": "2f87d7d1400945a6d5d39bb4003f616c422e6bf4913cd3c201736ecaf0845a81",
+    "last.json": "d41e5e5d01e43e92b5d08c005a09202029fb38cb2df82c88a0e4620f7d794588",
+    "ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47"
+  },
+  "verification": [
+    "Sorted copies were made with recursively sorted object keys. Independent Python json.dumps(sort_keys=True) copies agreed on parsed values and key order. Reformatting can change file bytes.",
+    "A controlled alteration of a returned quantity digest was refused with the same 1BRS drawing, diagram and selected group in the live model.",
+    "Native MolSysMT readback of both session saves used the original H5MSM files. The ordered negative group matched prepared indices 16, 17 and 18 and deposited indices 2895, 2896 and 2897. The temporal query returned 1/2 and 2/3 with evaluated indices [0, 1].",
+    "devtools.check_system_interface compared six native pages with both clients, including records, units, atom maps and SVG provenance. Session and interface readback passed under Pint in nm/ps and pm/fs."
+  ],
+  "limits": [
+    "Transient serial units with one CPU quota, 2 GiB, no swap and 128 tasks. Timing covers the full client journey. No performance threshold or human signoff.",
+    "The first offscreen session probe used a reader with GPU disabled. The session-order selector enables software WebGL on that route.",
+    "An initial headless Chrome attempt reached the 128-task limit during startup and was stopped. Visible Chrome used the existing reduced-thread launch profile. A CPU admission check deferred the first Qt interface launch. Its retry ran after load fell.",
+    "The editable MolSysMT checkout moved during development. Both owner query modules were unchanged at the observed revisions. The Viewer Python sources and viewer.js used the same fixed archive for final checks."
+  ]
+}

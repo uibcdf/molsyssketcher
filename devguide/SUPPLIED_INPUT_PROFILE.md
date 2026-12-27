@@ -16,7 +16,7 @@ whole repository; see [CHECKPOINT.md](CHECKPOINT.md). The private package's
 ## Public surface and example
 
 The package exports `prepareSuppliedMolecule`,
-`prepareSuppliedInteractionDocument`, `sameMolecularContext`,
+`prepareSuppliedInteractionDocument`, `sameMolecularContext`, `sameJsonValue`,
 `createMolecularController`, `createInteractionController`, `DocumentController`,
 `SketcherError`, `INPUT_LIMITS` and their public TypeScript types. Run
 `npm run example` for a complete synthetic example using the built exports.
@@ -39,6 +39,16 @@ profile, and `inspect` is host behavior. The core loads no provider or network
 transport implicitly. Factories use the supplied validators; the generic
 controller accepts an explicit validator and still snapshots its output.
 Each mounted host instance must supply its own live `instanceId`.
+
+Use `sameJsonValue(left, right)` to compare two parsed JSON values.
+It returns a boolean. Object key order is immaterial at every depth.
+Array order, multiplicity, value types and string contents are exact.
+An absent property differs from a property with value `null`. Each
+argument must fit the normal JSON input limits. Invalid data, including
+an accessor or a nonfinite number, raises `SketcherError` with code
+`invalid-input`. Exceeding a limit raises `input-limit`. This operation
+compares parsed values only. Keep original measurement text, source
+digests and host verification separate.
 
 ## Finite feature matrix
 

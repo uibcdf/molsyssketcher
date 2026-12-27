@@ -30,6 +30,13 @@ export function sameJson(left: unknown, right: unknown): boolean {
   return canonical(left) === canonical(right);
 }
 
+/** Compare two bounded JSON values, ignoring object key order while preserving
+ * array order and literal strings. Invalid inputs raise a SketcherError.
+ * This compares data only. It does not verify a provider or a file digest. */
+export function sameJsonValue(left: unknown, right: unknown): boolean {
+  return sameJson(snapshotJson(left), snapshotJson(right));
+}
+
 /** Match an opaque provider JSON string to an admitted object without re-encoding it. */
 export function matchesOwnerJsonText(
   text: unknown,

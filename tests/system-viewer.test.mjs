@@ -93,6 +93,21 @@ test("a stale or incomplete viewer reply cannot replace an accepted model", () =
   }
 });
 
+test("a reordered session can bind the original model but cannot permute an atom axis", () => {
+  const [current, reply] = fixture();
+  current.diagram.page.analysis = Object.fromEntries(
+    Object.entries(current.diagram.page.analysis).reverse(),
+  );
+  current.frame = Object.fromEntries(Object.entries(current.frame).reverse());
+  current.atoms = Object.fromEntries(Object.entries(current.atoms).reverse());
+  assert.equal(
+    viewerBinding(current, reply, runtime, "live").atoms[0].viewerIndex,
+    2,
+  );
+  current.atoms.sourceIndices.reverse();
+  assert.throws(() => viewerBinding(current, reply, runtime, "live"));
+});
+
 test("matching copies must still agree with the native axes and the single state profile", () => {
   for (const alter of [
     (a) => a.atoms.chemicalAtomIndices.reverse(),
