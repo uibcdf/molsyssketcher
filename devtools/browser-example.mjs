@@ -5,9 +5,31 @@ import { once } from "node:events";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+export function browserDisplayArgs() {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      desktop: { type: "boolean" },
+      "single-process": { type: "boolean" },
+    },
+  });
+  if (values.desktop && !(process.env.DISPLAY || process.env.WAYLAND_DISPLAY))
+    throw Error("Desktop receiving needs a graphical session.");
+  if (values["single-process"] && !values.desktop)
+    throw Error("Use --single-process with --desktop and trusted test files.");
+  return {
+    positionals,
+    display: {
+      desktop: values.desktop,
+      singleProcess: values["single-process"],
+    },
+  };
+}
 
 export async function withLoopbackExample(site, receive) {
   const server = spawn(process.execPath, [join(site, "server.mjs")], {

@@ -293,6 +293,37 @@ diagram JSON and SVG metadata keep these details in the indexed summaries.
 Reopening a JSON document checks the declared correspondence. Reading the
 original H5MSM is necessary to check the topology against its source.
 
+### Read the measurements of an observation
+
+Select an observation or one of its participant roles. Expand
+**Measurements** below the inspector's selection. The heading gives the
+local structure and native occurrence ID. Each row keeps the page's
+value and unit. The distances come from the analysis. Zooming or moving
+the drawing leaves them unchanged.
+
+In `4g0c-water-bridge.h5msm`, search for `isotope 2`. Choose **leg 1
+hydrogen** and press **Select target**. Five highlighted rows belong
+to that leg of the bridge. Choose **leg 2 hydrogen** and select it.
+The highlight moves to the other five rows. D, H and A in the angle
+labels refer to the donor, hydrogen and acceptor. The middle letter is
+the vertex. The hydrogen's isotope appears in the participant details.
+
+![The 4G0C inspector shows ten measurements and highlights the five rows of leg 2](evidence/4g0c_measurements_20261227.png)
+
+**Clear selection** removes the table. If a new page fails verification,
+the previous selection and readings remain available. **Host verified**
+applies to that page. An ordinary JSON open without verification shows
+**Unverified page measurements**. Reopen the original H5MSM or use a
+[strict host](../desktop/README.md#verify-interaction-measurements) for
+the physical checks.
+
+If the host rejects a measurement, check the original analysis before
+retrying. A geometric length cannot be negative. Positive and negative
+centers must have the indicated charge signs. Check that both the
+column and its record declare radians or degrees. A hydrogen bond angle
+can reach 180°, while the supported ring plane and normal angles can
+reach 90°. [Receiving rules](INTERACTION_INVESTIGATION_PROFILE.md#physical-domains-and-original-units)
+
 ### Page through the historical 1BRS control
 
 The [development recipe](reporting_protocol.md#executable-selectors) generates
@@ -387,8 +418,11 @@ serialized size and time limits also apply. A refused 3D model leaves both
    structure 1 (source 9) were both evaluated.
 2. The hydrogen bond appears once under **Present only in structure 0**.
    Its donor, hydrogen and acceptor have source indices 7, 8 and 12.
-   Use **Occurrence 0** and **Occurrence 1** to inspect both original
-   observations and their measurements. Returning to another page
+   Each occurrence shows its own hydrogen–acceptor distance of 0.19 nm.
+   **Absent** has no measurement. For a contact with multiple columns,
+   expand the measurement count beside its occurrence button.
+   Use **Occurrence 0** and **Occurrence 1** to visit the original
+   observations in the diagram. Returning to another page
    requires fresh verification. A failed read preserves the accepted pair.
 3. Use **View structure 1** to revisit the evaluated empty page. Advance
    to structure 2 (source 18). It was never evaluated, so the comparison

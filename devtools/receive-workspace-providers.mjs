@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  browserDisplayArgs,
   receiveBrowserExample,
   withLoopbackExample,
 } from "./browser-example.mjs";
@@ -238,12 +239,18 @@ export async function verify({ page, check, output }, records) {
   for (const variant of [
     "seal",
     "unit",
+    "angle",
     "missing",
     "distance",
     "scope",
     "source_map",
   ]) {
-    const candidate = structuredClone(saved);
+    const candidate =
+      variant === "angle"
+        ? await page.evaluate(() =>
+            JSON.parse(JSON.stringify(workspaceExample.samples["1iep-bts"])),
+          )
+        : structuredClone(saved);
     const n = candidate.interaction.document.page.native;
     if (variant === "scope") {
       for (const key of ["atom_indices_b", "universe_indices"])
@@ -256,6 +263,9 @@ export async function verify({ page, check, output }, records) {
       ).sourceIndex = n.page.atom_source_indices[16];
     }
     if (variant === "distance") n.page.measurements.distance[0] = 0.88;
+    // The original qrec is intact. Pint can convert a ratio to radians
+    // without changing the number, but this column no longer names an angle.
+    if (variant === "angle") n.page.measure_units.dha_angle = "dimensionless";
     if (variant === "unit")
       n.quantityRecordsText = readFileSync(records, "utf8");
     if (variant === "seal") {
@@ -268,9 +278,11 @@ export async function verify({ page, check, output }, records) {
     if (variant === "missing") delete n.quantityRecordsText;
     else n.quantityRecords = JSON.parse(n.quantityRecordsText);
     const reason =
-      { scope: "evaluated atom sets", source_map: "same source index" }[
-        variant
-      ] ?? "page measurements";
+      {
+        scope: "evaluated atom sets",
+        source_map: "same source index",
+        angle: "radians or degrees",
+      }[variant] ?? "page measurements";
     const kept = () =>
       page.evaluate((reason) => {
         const note = document.querySelector("#open-problem");
@@ -312,7 +324,10 @@ export async function verify({ page, check, output }, records) {
   );
 }
 if (import.meta.main) {
-  const [mode, site, output, sabueso, records] = process.argv.slice(2);
+  const { positionals, display } = browserDisplayArgs();
+  const [mode, site, output, sabueso, records] = positionals;
+  if (mode === "qt" && display.desktop)
+    throw Error("For Qt on a display use receive-desktop-draft.mjs.");
   async function receive(ctx) {
     if (records) return verify(ctx, records);
     await ctx.page.waitForFunction(() => !!window.workspaceExample);
@@ -321,6 +336,7 @@ if (import.meta.main) {
   if (mode === "chromium")
     await withLoopbackExample(site, (loopbackUrl) =>
       receiveBrowserExample({
+        ...display,
         site,
         output,
         kind: "workspace-example",

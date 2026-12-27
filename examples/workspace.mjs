@@ -4,6 +4,7 @@ import {
   createMolecularInspector,
   createSketcherWorkspace,
   describeInteractionTarget,
+  getInteractionObservationMeasurements,
   getInteractionPageStatus,
   inspectInteractionTemporalSummary,
   inspectWorkspaceRelationship,
@@ -101,6 +102,8 @@ function explainRefusal(error) {
         return "The atom map assigns the same source index to multiple atoms. Check the prepared model.";
       case "$.native.quantityRecordsText":
         return "The page measurements could not be verified. Check the original quantity records, units and values.";
+      case "$.native.page.measurements":
+        return error.message;
     }
     if (error.code === "input-limit")
       return "The file exceeds the supported limits. Try opening the two views separately.";
@@ -127,6 +130,7 @@ const catalogue = document.querySelector('meta[name="system-inventory"]')
       viewer,
       openMolecule: openSystemMolecule,
       compare: compareInteractionDiagrams,
+      renderMeasurements,
       inspectSummary: inspectInteractionTemporalSummary,
       renderSummary: renderInteractionTemporalSummary,
       typeLabel: interactionTypeLabel,
@@ -138,30 +142,43 @@ const provider = document.querySelector('meta[name="molecular-draft-provider"]')
   ? await import("./draft-editor.mjs")
   : null;
 async function verifyPage({ native }, { signal }) {
+  const { requestQt, measurementProblem } = await import(
+    "./workspace-provider.mjs"
+  );
   const body = JSON.stringify({
     page: native.page,
     quantityRecordsText: native.quantityRecordsText,
   });
+  let reply;
   if (window.molsyssketcherProvider) {
-    const { requestQt } = await import("./workspace-provider.mjs");
-    const reply = await requestQt(
+    reply = await requestQt(
       window.molsyssketcherProvider,
       "verifyPage",
       "verify-" + crypto.randomUUID(),
       body,
       AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
     );
-    return reply?.kind === "interaction-page-verification";
+  } else {
+    const response = await fetch("./verify-quantities", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal,
+      body,
+    });
+    if (!response.ok && response.status !== 422) return false;
+    reply = await response.json();
+    if (!response.ok && reply?.status !== "failed") return false;
   }
-  const response = await fetch("./verify-quantities", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    signal,
-    body,
-  });
+  const problem = measurementProblem(reply?.code);
+  if (problem)
+    throw new SketcherError(
+      "invalid-input",
+      problem,
+      "$.native.page.measurements",
+    );
   return (
-    response.ok &&
-    (await response.json()).kind === "interaction-page-verification"
+    reply?.status !== "failed" &&
+    reply?.kind === "interaction-page-verification"
   );
 }
 const workspace = createSketcherWorkspace(
@@ -297,6 +314,81 @@ function confirmReplacement(editor) {
       if ((await editor.save()) === "saved") finish(true);
     };
   });
+}
+
+// Resolve the native row by occurrence ID on its own page, including
+// repeated contacts and later pages whose first occurrence is not zero.
+function renderMeasurements(page, occurrence, { compact, verified, role }) {
+  const values = getInteractionObservationMeasurements(page, occurrence);
+  if (!values?.length) return null;
+  const label = (field) =>
+    field
+      .replaceAll("_", " ")
+      .replace(/\bdha angle$/, "D–H–A angle")
+      .replace(/\bhda angle$/, "H–D–A angle");
+  const reading = ({ value, unit }) => value + " " + unit;
+  if (compact && values.length === 1) {
+    const text = document.createElement("span");
+    text.dataset.measurements = "";
+    text.textContent = label(values[0].field) + " " + reading(values[0]);
+    return text;
+  }
+  const details = document.createElement("details");
+  details.dataset.measurements = "";
+  const summary = document.createElement("summary");
+  summary.textContent = compact
+    ? values.length + " measurements"
+    : "Measurements · Structure " +
+      page.structureIndex +
+      " · Occurrence " +
+      occurrence;
+  const table = document.createElement("table");
+  const leg = role?.match(/^leg_([1-3])_/u)?.[1];
+  const caption = table.createCaption();
+  caption.textContent = verified
+    ? "Host verified"
+    : "Unverified page measurements";
+  if (leg) caption.textContent += " · Selected role on leg " + leg;
+  if (values.some(({ field }) => /(^|_)(dha|hda)_angle$/.test(field)))
+    caption.textContent += " · D = donor, H = hydrogen, A = acceptor";
+  for (const item of values) {
+    const row = table.insertRow();
+    row.dataset.field = item.field;
+    if (leg && item.field.startsWith("leg_" + leg + "_"))
+      row.dataset.selectedLeg = leg;
+    const field = document.createElement("th");
+    field.scope = "row";
+    field.textContent = label(item.field);
+    row.append(field);
+    row.insertCell().textContent = reading(item);
+  }
+  details.append(summary, table);
+  return details;
+}
+
+function showSelectedMeasurements(panel, accepted, pick) {
+  const inspector = panel.querySelector(":scope > fieldset");
+  if (!inspector) return;
+  const previous = inspector.querySelector("[data-measurements]");
+  const occurrence =
+    pick?.kind === "observation"
+      ? accepted?.scene.observations.find((row) => row.id === pick.visualId)
+          ?.occurrenceIndex
+      : pick?.member?.occurrenceIndex;
+  const next =
+    accepted && occurrence !== undefined
+      ? renderMeasurements(accepted.document.page, occurrence, {
+          verified: accepted.pageVerifiedByHost,
+          role: pick.member?.role,
+        })
+      : null;
+  if (!next) {
+    previous?.remove();
+    return;
+  }
+  next.open = previous?.open ?? false;
+  if (previous) previous.replaceWith(next);
+  else inspector.append(next);
 }
 
 function mountSourceLabels(
@@ -720,6 +812,11 @@ function mountMolecularSession(
   // molecule. Retire the button with its pick, even within the same scene.
   function updateRole() {
     rolePick = interaction.state.selection;
+    showSelectedMeasurements(
+      interactionPanel,
+      interaction.state.accepted,
+      rolePick,
+    );
     const role = rolePick && workspace.selectedRole;
     roleTools.replaceChildren();
     roleTools.hidden = !role;

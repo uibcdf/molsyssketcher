@@ -1,6 +1,14 @@
 """Received method/definition and physical field contracts, not detection rules."""
 
-from .smonitor import UnsupportedProfileError
+from math import pi
+
+from .smonitor import (
+    AngleRangeError,
+    AngleUnitError,
+    ChargeSignError,
+    NegativeLengthError,
+    UnsupportedProfileError,
+)
 
 ENERGY_METHOD = "molsysmt.molecular_mechanics.get_non_bonded_potential_energy"
 ENERGY_PROFILE = (
@@ -109,3 +117,30 @@ def physical_fields(method, parameters):
             reason="the received native method/profile/definition inventory"
         )
     return expected[3]
+
+
+def check_measurement_domain(field, unit, values, native, verified):
+    """Check the received profiles in their explicit target units after the handshake.
+
+    Only geometric magnitudes use nm in these profiles. Signed energies have
+    no sign restriction. No detection thresholds or geometry are recomputed.
+    """
+    if unit == "nm":
+        if (values < 0).any():
+            raise NegativeLengthError()
+    elif unit == "e":
+        if (field == "negative_charge" and (values >= 0).any()) or (
+            field in ("positive_charge", "cation_charge") and (values <= 0).any()
+        ):
+            raise ChargeSignError()
+    elif unit == "radians":
+        import pyunitwizard as puw
+
+        # Pint can convert percentages and bare ratios to radians. Inspect
+        # both original units, even on an empty page, before accepting them.
+        for source in (native, verified):
+            if not (puw.has_unit(source, "radian") or puw.has_unit(source, "degree")):
+                raise AngleUnitError()
+        upper = pi / 2 if field in ("plane_angle", "normal_angle") else pi
+        if ((values < 0) | (values > upper)).any():
+            raise AngleRangeError()

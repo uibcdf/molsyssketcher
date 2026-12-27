@@ -1,4 +1,4 @@
-import { requestQt } from "./workspace-provider.mjs";
+import { measurementProblem, requestQt } from "./workspace-provider.mjs";
 import {
   checkDrawing,
   checkTargets,
@@ -57,9 +57,10 @@ const failures = new Map([
 ]);
 
 function explain(error) {
+  if (error.path === "$.native.page.measurements") return error.message;
   return error instanceof RecordConflict
     ? error.description
-    : failures.get(error.message);
+    : (measurementProblem(error.message) ?? failures.get(error.message));
 }
 
 function asBase64(buffer) {
@@ -367,6 +368,7 @@ export function mountCatalogue({
   viewer,
   openMolecule,
   compare,
+  renderMeasurements,
   inspectSummary,
   renderSummary,
   typeLabel,
@@ -389,7 +391,13 @@ export function mountCatalogue({
   let readingPresence = false;
   let current;
   let drawing;
-  const comparison = mountComparison(field, compare, typeLabel, visit);
+  const comparison = mountComparison(
+    field,
+    compare,
+    typeLabel,
+    visit,
+    renderMeasurements,
+  );
   const presence = mountPresence(
     field,
     inspectSummary,

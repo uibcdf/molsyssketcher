@@ -51,6 +51,11 @@ The [native record checks](TESTS_AND_VALIDATION.md#native-records-across-structu
 guard the same occurrence and relation indices across pages, pinned
 comparisons, resampling and session replay. A warning identifies the
 conflict and keeps the last accepted observations available.
+The [measurement controls](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-of-measurements)
+cover physical ranges, signs, units and exact comparison in the Python
+host. Each side of a comparison keeps its original measurements.
+Select a role or occurrence and expand [Measurements](SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
+to see its native values, units and verification status.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

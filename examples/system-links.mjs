@@ -168,7 +168,13 @@ export function compareFrames(a, b, compare) {
   });
 }
 
-export function mountComparison(field, compare, typeLabel, visit) {
+export function mountComparison(
+  field,
+  compare,
+  typeLabel,
+  visit,
+  renderMeasurements,
+) {
   const panel = field("comparison"),
     pin = field("compare"),
     clear = field("clear-comparison");
@@ -264,8 +270,17 @@ export function mountComparison(field, compare, typeLabel, visit) {
         const label = "Structure " + pair[i].index;
         side.textContent =
           label + " · " + (occurrences.length === 0 ? "Absent" : "");
-        for (const id of occurrences)
-          side.append(button(pair[i], "Occurrence " + id, id));
+        for (const id of occurrences) {
+          const entry = document.createElement("div");
+          entry.className = "comparison-reading";
+          entry.append(button(pair[i], "Occurrence " + id, id));
+          const measurements = renderMeasurements(pair[i].diagram.page, id, {
+            compact: true,
+            verified: true,
+          });
+          if (measurements) entry.append(measurements);
+          side.append(entry);
+        }
         li.append(side);
       }
       list.append(li);

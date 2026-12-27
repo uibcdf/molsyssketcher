@@ -138,6 +138,43 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Checking the physical meaning of measurements
+
+At `a99c42f`, the Python host accepted eight controlled changes to test
+pages with freshly sealed records. They included a negative distance,
+a negative length on a water bridge, a reversed charge sign, three
+unit errors and two excessive angles. The same changes now fail under
+Pint nm/ps and pm/fs. All four valid controls still pass, including
+the 90° and 180° endpoints. The [receipt](evidence/measurement_domains_20261227.json)
+lists each input, the field changed and both decisions.
+
+Two initial tests for −1 pm exposed an unrelated rounding difference.
+The record and page took different conversion paths, so the host could
+also reject a valid 1 pm. Both now follow the same PyUnitWizard path.
+The tests accept 1 pm and 0.001 nm, then reject a change of one
+representable step in the original pm column. All 135 Python checks
+passed with three warnings about the legacy H5MSM 0.4 input.
+
+| Automated checks on Ixtlilton | Chrome 159 | Qt WebEngine 6.11.2 |
+| --- | ---: | ---: |
+| Strict workspace and diagram reopen | 20 | 23 |
+| S09 structure and page navigation | 26 | 28 |
+| S10 comparison and role selection | 32 | 34 |
+| S12 interface and exported figures | 29 | 31 |
+
+An invalid angle unit in 1IEP left both 1BRS selections in place.
+A negative distance in the ninth observation of a synthetic H5MSM
+file kept the first page, selection and molecular draft available.
+The comparison showed separate distances for each occurrence.
+The [4G0C inspector](SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
+showed all ten measurements and highlighted the selected leg.
+
+The two hosts wrote eleven byte-identical JSON pairs. Python checked
+the original records in the saved data and fifteen SVG figures under
+both unit policies. Chrome used the single-process diagnostic and Qt
+ran the staged desktop application. These automated checks leave W14
+and S16 open. [Repeat the checks](reporting_protocol.md#measurement-verification-on-both-hosts)
+
 ## Native records across structures
 
 At `6e39f00`, a staged Qt diagnostic used the synthetic linked example.

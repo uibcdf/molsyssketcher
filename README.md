@@ -33,6 +33,9 @@ and inspect each occurrence with its original measurements.
 In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
 the analysis source from the prepared topology and any deposited map.
+Select a role or an observation and expand [Measurements](devguide/SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
+to see the original values and units. Choosing a hydrogen in 4G0C
+highlights its leg of the bridge while keeping both legs visible.
 To inspect the same structure in MolSysViewer, stage with `--systems --viewer`
 and choose [Open in 3D](devguide/SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
 Choosing a role selects all its atoms. Picking a group in 3D lists the

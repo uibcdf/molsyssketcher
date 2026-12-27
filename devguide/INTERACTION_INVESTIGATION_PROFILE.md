@@ -212,3 +212,34 @@ in both hosts and independently checked each native measurement in the saved
 JSON and SVG under Pint pm/fs.
 [Forgejo #51](https://git.uibcdf.org/MolI/molsyssketcher/issues/51) ·
 [Executed receipt](evidence/owner_references_20261128.json)
+
+### Physical domains and original units
+
+`verify_quantity_records` receives one finite numeric scalar per native
+occurrence and field. Every column, including an empty one, needs its
+explicit native unit and original PyUnitWizard record. The reader checks
+the seal, field identity and expected dimension. When the units coincide,
+it compares the original values as well. It then extracts both columns
+through `puw.get_value(..., to_unit=...)` with the same explicit target
+and requires exact equality. Saved values and units remain unchanged.
+
+The [received method profiles](INTERACTION_TOPOLOGY_PROFILE.md) supply
+the physical meaning. The following checks apply after conversion.
+
+| Measured field | Accepted domain |
+| --- | --- |
+| Distances, offsets, heights and deviations | Nonnegative in nm |
+| Positive center and cation charges | Greater than zero in e |
+| Negative center charge | Less than zero in e |
+| D–H–A and H–D–A angles, including every water bridge leg | 0 through π radians |
+| Ring plane and normal angles for the supported least-squares profiles | 0 through π/2 radians |
+| Potential energy | Either sign or zero in kJ/mol |
+
+Pint admits conversion of dimensionless ratios to radians. The host
+therefore checks both original angular units with PyUnitWizard. It accepts
+radians and degrees, including aliases recognized by Pint. A percent or
+bare ratio fails even if the values agree after conversion. The host
+does not calculate geometry, apply detection cutoffs or identify the
+author of a file. A value in range can still belong to the wrong source.
+See the [cross-structure checks](#check-the-original-occurrence-and-relation-indices)
+and the [measurement controls](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-of-measurements).

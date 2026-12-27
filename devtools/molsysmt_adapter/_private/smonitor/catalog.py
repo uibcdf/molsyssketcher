@@ -19,6 +19,10 @@ CATALOG = {
         "draft": "argument",
         "draft-topology": "identity",
         "quantity": "unit",
+        "negative-length": "measurement",
+        "charge-sign": "measurement",
+        "angle-unit": "unit",
+        "angle-range": "measurement",
         "execution": "provider",
     }.items()
 }
@@ -50,6 +54,22 @@ CODES = {
     "MSS-MSM-QUANTITY": {
         "message": "Native physical columns failed the declared unit/record handshake.",
         "hint": "Preserve field names, native units and sealed records; no default unit is assumed.",
+    },
+    "MSS-MSM-NEGATIVE-LENGTH": {
+        "message": "A geometric length is negative.",
+        "hint": "Check distances, offsets, heights and deviations against the original analysis.",
+    },
+    "MSS-MSM-CHARGE-SIGN": {
+        "message": "A charge conflicts with its participant role.",
+        "hint": "Check the positive and negative centers in the prepared chemical state.",
+    },
+    "MSS-MSM-ANGLE-UNIT": {
+        "message": "An angle lacks a supported angular unit.",
+        "hint": "Supply radians or degrees in both the native column and the quantity record.",
+    },
+    "MSS-MSM-ANGLE-RANGE": {
+        "message": "An angle is outside the range of its declared method.",
+        "hint": "Check the original angle and its unit before reopening.",
     },
     "MSS-MSM-EXECUTION": {
         "message": "The native page operation failed.",

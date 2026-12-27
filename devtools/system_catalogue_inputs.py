@@ -19,7 +19,7 @@ REFERENCES = {
 }
 
 
-def _synthetic_pages(path, *, relations=False):
+def _synthetic_pages(path, *, relations=False, invalid_last=False):
     """Exercise paging or sparse native relation IDs on analytical controls."""
     # The second frame sees only the second directed relation. Selecting it
     # alone must preserve that catalogue index and original occurrence.
@@ -32,7 +32,7 @@ def _synthetic_pages(path, *, relations=False):
                 {"role": role, "atom_indices": [i]}
                 for role, i in (("donor", donor), ("hydrogen", 1), ("acceptor", acceptor))
             ],
-            measurements={"hydrogen_acceptor_distance": 0.19},
+            measurements={"hydrogen_acceptor_distance": -0.19 if invalid_last and i == 8 else 0.19},
             evidence=f"synthetic_{i}",
         )
         for i, (frame, donor, acceptor) in enumerate(cases)
@@ -245,6 +245,7 @@ def stage(destination, *, linked=False, interface=False):
             shared / "molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm",
         )
     _synthetic_pages(destination / "synthetic-pages.h5msm")
+    _synthetic_pages(destination / "negative-distance.h5msm", invalid_last=True)
     if linked:
         _linked_frames(destination / "synthetic-linked.h5msm")
         _synthetic_pages(destination / "synthetic-relations.h5msm", relations=True)

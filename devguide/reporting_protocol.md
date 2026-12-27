@@ -129,6 +129,10 @@ python -m devtools.check_system_structures "$work/inputs" \
 
 The receivers check both directions, a direct jump, late delivery,
 cancellation, a stale pick, an altered record and a missing attachment.
+Generate fresh catalogue inputs to include `negative-distance.h5msm`.
+This synthetic file places a negative distance in occurrence 8. The
+first page must open. The second must leave the first selection, the
+other view and its modified draft in place.
 The separate nine-observation control uses synthetic data and two states.
 Compare native pages with the original files and verify the saved JSON
 and SVG records under Pint in nm/ps and pm/fs. S12 exercises the larger
@@ -211,6 +215,10 @@ the original legacy file hash and compares the two saved windows,
 coordinates, edges, bond types and preparation history after reopening.
 Retain one generated copy for both receivers and readback. A new H5MSM
 write can have a different digest even when both native pages agree.
+Select an occurrence or participant to inspect the native measurements.
+The receiver compares each displayed value and unit to its page, checks
+both 4G0C leg highlights and reopens a saved diagram without verification.
+The Chromium run saves `measurements.png` with the second leg selected.
 
 ```bash
 export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
@@ -847,6 +855,48 @@ python -m devtools.check_system_presence "$work/inputs" \
 
 The default runs stay headless in Chromium and offscreen in Qt.
 Automated input on a physical display does not complete S16 or W14.
+
+### Measurement verification on both hosts
+
+Run [S09, S10 and S12](#executable-selectors) with the display arguments
+above and a single input directory generated with `--linked --interface`.
+Run the two strict hosts separately with the same Python environment.
+The strict test changes only the D–H–A angle unit on the 1IEP page to a
+bare ratio. The expected refusal keeps both 1BRS selections and explains
+the required angular units. Both a diagram and a workspace must fail.
+
+```bash
+python -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_measurements.py \
+  devtools/molsysmt_adapter/tests/test_participants.py \
+  devtools/molsysmt_adapter/tests/test_projection.py \
+  devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py \
+  devtools/molsysmt_adapter/tests/test_real_interface.py \
+  devtools/molsysmt_adapter/tests/test_investigation.py
+python desktop/build.py "$work/strict" --stage-only --verify-quantities
+site="$work/strict/molsyssketcher_desktop/site"
+python -m devtools.check_workspace_cycle "$site/samples.json" "$work/incompatible.json" --incompatible
+node devtools/receive-workspace-providers.mjs chromium "$site" "$work/browser-verify" \
+  "$SABUESO" "$work/incompatible.json" --desktop --single-process
+node devtools/receive-desktop-draft.mjs "$work/strict" "$work/qt-verify" "$SABUESO" \
+  verify "$work/incompatible.json" --staged --desktop
+cmp "$work/browser-verify/verified.workspace.json" "$work/qt-verify/verified.workspace.json"
+python - "$site/samples.json" "$work" <<'PY'
+import sys
+from pathlib import Path
+import pyunitwizard as puw
+from devtools.check_owner_exports import _page, _read
+
+samples, work = map(Path, sys.argv[1:])
+original = _read(samples)["1brs-bts"]["interaction"]["document"]
+for units in (["nm", "ps"], ["pm", "fs"]):
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        for host in ("browser-verify", "qt-verify"):
+            _page(_read(work / host / "verified.workspace.json")["interaction"], original)
+        _page(_read(work / "qt-verify/verified.svg"), original)
+PY
+```
 
 ## Local Node guard profile
 

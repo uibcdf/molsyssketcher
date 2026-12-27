@@ -91,6 +91,9 @@ checks the original quantity records and the native columns before
 committing the page. Missing records, altered seals, incompatible units,
 different values or a failed verifier leave the accepted views in place.
 Older examples without the original text cannot open in this profile.
+The reader also [checks the measurement ranges and charge signs](../devguide/INTERACTION_INVESTIGATION_PROFILE.md#physical-domains-and-original-units).
+Select a role or observation and expand **Measurements** in the interaction
+inspector to see which values belong to it.
 The badge applies to the current page only. Saving a JSON file does
 not transfer verification to another session.
 

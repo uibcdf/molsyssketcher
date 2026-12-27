@@ -84,6 +84,18 @@ export async function receiveLinks({
           document.querySelectorAll("#system-relations button"),
           (b) => b.dataset.occurrence,
         ),
+        readings: Array.from(
+          document.querySelectorAll("#system-relations .comparison-reading"),
+          (entry) => {
+            const { structure, occurrence } =
+              entry.querySelector("button").dataset;
+            return [
+              structure,
+              occurrence,
+              entry.querySelector("[data-measurements]")?.innerText,
+            ];
+          },
+        ),
         detail: text("#system-observation"),
         selected: document.querySelector("#system-relations [data-current]")
           ?.dataset.occurrence,
@@ -145,6 +157,13 @@ export async function receiveLinks({
       s.groups[0].includes("Structure 1 · Absent") &&
       s.status.includes("0 (source 4) vs Structure 1 (source 9)") &&
       s.observations.join() === "0,1",
+  );
+  check(
+    "equal_distances_stay_separate_with_no_value_on_the_absent_side",
+    isDeepStrictEqual(s.readings, [
+      ["0", "0", "hydrogen acceptor distance 0.19 nm"],
+      ["0", "1", "hydrogen acceptor distance 0.19 nm"],
+    ]),
   );
   await page.evaluate(intercept, "corrupt");
   await click('#system-relations [data-occurrence="0"]');
@@ -271,8 +290,21 @@ export async function receiveLinks({
       s.groups[0].includes("Present in both") &&
       s.observations.join() === "0,1,2",
   );
+  const readings = [
+    ["0", "0", "hydrogen acceptor distance 0.19 nm"],
+    ["0", "1", "hydrogen acceptor distance 0.2 nm"],
+    ["1", "2", "hydrogen acceptor distance 0.21 nm"],
+  ];
+  check(
+    "both_sides_show_native_values_before_selecting",
+    isDeepStrictEqual(s.readings, readings),
+  );
   await inspect(2, 1, 0.21);
   await inspect(1, 0, 0.2);
+  check(
+    "changing_the_active_side_keeps_the_readings",
+    isDeepStrictEqual((await state()).readings, readings),
+  );
   await action("#system-comparison-status button");
   await click("[data-match-role=donor]");
   check(

@@ -102,6 +102,30 @@ def test_compound_ring_geometry_and_evaluated_empty_have_analytical_meaning(case
     assert empty["total_count"] == 0 and empty["evaluated_structure_indices"] == [2]
 
 
+@pytest.mark.parametrize(
+    "field,value,code",
+    [
+        ("cation_charge", -1.0, "MSS-MSM-CHARGE-SIGN"),
+        ("normal_angle", np.pi, "MSS-MSM-ANGLE-RANGE"),
+        ("height", -0.35, "MSS-MSM-NEGATIVE-LENGTH"),
+        ("ring_rms_deviation", -0.01, "MSS-MSM-NEGATIVE-LENGTH"),
+    ],
+)
+def test_cation_measurements_cannot_contradict_the_declared_roles_and_geometry(
+    cases, field, value, code
+):
+    native = project_interactions(*cases["cation-pi-contact"])["native"]
+    page = native["page"]
+    page["measurements"][field] = [value]
+    native["quantityRecords"][field] = puw.QuantityRecord.from_quantity(
+        puw.quantity([value], page["measure_units"][field], form="pint", parser="pint"),
+        field=field,
+    ).to_dict()
+    with pytest.raises(QuantityError) as caught:
+        verify_quantity_records(page, native["quantityRecords"])
+    assert caught.value.code == code
+
+
 def test_two_actual_directed_contacts_keep_distinct_donors_and_shared_acceptor(cases):
     page = project_interactions(*cases["hydrogen-bonds"])["native"]["page"]
     assert page["total_count"] == 2

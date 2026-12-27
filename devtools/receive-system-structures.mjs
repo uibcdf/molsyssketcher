@@ -421,6 +421,29 @@ export async function receiveStructures({
       water.participant_roles.length === 6 &&
       Object.keys(water.measurements).length === 10,
   );
+  // The ninth observation carries a negative distance in the synthetic
+  // H5MSM itself. Only the second page sees it. No reply is intercepted.
+  await catalogue("negative-distance");
+  const good = await show("open");
+  await page.evaluate(() => {
+    const v = workspaceExample.workspace.views.interaction;
+    const { scene } = v.state.accepted;
+    v.setSelection(scene.incidences[0].id, scene.generation);
+    const { accepted, selection } = v.state;
+    window.sameFirst = () =>
+      v.state.accepted === accepted && v.state.selection === selection;
+  });
+  const invalid = await show("later");
+  check(
+    "negative_length_in_file_keeps_first_page_selection_and_draft",
+    good.verified &&
+      good.observations === 8 &&
+      invalid.message.includes("A length is negative") &&
+      invalid.message.includes("unchanged") &&
+      invalid.selected &&
+      invalid.position === good.position &&
+      (await page.evaluate(() => window.sameFirst() && window.keptMolecule())),
+  );
   await catalogue("synthetic-pages");
   const start = await show("open");
   check(

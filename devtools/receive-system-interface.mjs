@@ -104,6 +104,47 @@ export async function receiveInterface(ctx) {
     await save("#interaction-svg", name + ".svg");
   };
   const pick = (...args) => inspectRole(ctx, ...args);
+  const table =
+    "[data-workspace-panel=interaction] fieldset details[data-measurements]";
+  async function readings(key, native, occurrence, leg = null) {
+    if (!(await page.evaluate((s) => document.querySelector(s)?.open, table)))
+      await click(table + " summary");
+    const shown = await page.evaluate((s) => {
+      const details = document.querySelector(s);
+      const caption = details.querySelector("caption");
+      return {
+        title: details.querySelector("summary").innerText,
+        caption: caption.innerText,
+        rows: Array.from(details.querySelectorAll("tr"), (row) => [
+          row.dataset.field,
+          row.cells[1].innerText,
+          row.dataset.selectedLeg ?? null,
+        ]),
+        fits:
+          details.scrollWidth <= details.clientWidth + 1 &&
+          caption.clientHeight > 0,
+      };
+    }, table);
+    const index = native.occurrence_indices.indexOf(occurrence);
+    check(
+      key + "_measurement_table",
+      index >= 0 &&
+        shown.fits &&
+        shown.title.endsWith("Structure 0 · Occurrence " + occurrence) &&
+        shown.caption.includes("Host verified") &&
+        (!leg ||
+          (shown.caption.includes("Selected role on leg " + leg) &&
+            shown.rows.filter((row) => row[2] === leg).length === 5)) &&
+        isDeepStrictEqual(
+          shown.rows,
+          Object.entries(native.measurements).map(([field, values]) => [
+            field,
+            values[index] + " " + native.measure_units[field],
+            leg && field.startsWith("leg_" + leg + "_") ? leg : null,
+          ]),
+        ),
+    );
+  }
   const first = await open("temporal-presence");
   await archive("temporal");
   const empty = await step("temporal_empty", "next");
@@ -129,6 +170,7 @@ export async function receiveInterface(ctx) {
 
   const ionic = await open("1brs-ionic");
   const oxygen = await pick("OD1", "negative");
+  await readings("ionic", ionic.native, 0);
   check(
     "ionic_residue_map",
     ionic.roles === 2 &&
@@ -141,8 +183,21 @@ export async function receiveInterface(ctx) {
   await archive("ionic");
 
   const water = await open("4g0c-water-bridge");
+  check(
+    "page_change_retires_previous_readings",
+    await page.evaluate((s) => !document.querySelector(s), table),
+  );
   const one = await pick("isotope 2", "leg 1 hydrogen");
+  await readings("water_leg_1", water.native, 0, "1");
   const two = await pick("isotope 2", "leg 2 hydrogen");
+  check(
+    "switching_roles_keeps_the_table_open",
+    await page.evaluate((s) => document.querySelector(s).open, table),
+  );
+  await readings("water_leg_2", water.native, 0, "2");
+  await page
+    .locator(table)
+    .screenshot?.({ path: join(output, "measurements.png") });
   check(
     "two_deuteriums",
     water.roles === 6 &&
@@ -154,6 +209,7 @@ export async function receiveInterface(ctx) {
 
   const start = await open("1brs-historical");
   const donor = await pick("atom:431", "donor");
+  await readings("first", start.native, 0);
   check(
     "historical_first",
     start.context.includes("barnase-barstar-legacy-covalent-control@1") &&
@@ -187,8 +243,10 @@ export async function receiveInterface(ctx) {
       mode === "alter" ? "measurements" : "does not match",
     );
   }
+  await readings("kept_on_failure", start.native, 0);
   const end = await step("historical_retry", "later");
   const acceptor = await pick("atom:896", "acceptor", 15);
+  await readings("last", end.native, 15);
   check(
     "historical_last",
     end.position.endsWith("Showing 9–16") &&
@@ -207,6 +265,33 @@ export async function receiveInterface(ctx) {
     "exact_first_page_on_return",
     isDeepStrictEqual(start.native, returned.native) &&
       start.position === returned.position,
+  );
+  await ctx.load("#open-file", join(output, "first.json"));
+  await page.waitForFunction(() => {
+    const v = workspaceExample.workspace.views.interaction;
+    return (
+      document.querySelector("#status").textContent === "Diagram opened." &&
+      !v.state.accepted?.pageVerifiedByHost
+    );
+  });
+  await pick("atom:431", "donor");
+  await click(table + " summary");
+  check(
+    "ordinary_json_table_keeps_unverified_warning",
+    await page.evaluate(
+      (s) =>
+        document
+          .querySelector(s + " caption")
+          .innerText.includes("Unverified page measurements"),
+      table,
+    ),
+  );
+  await click(
+    "[data-workspace-panel=interaction] > fieldset > button:last-of-type",
+  );
+  check(
+    "clear_selection_retires_measurements",
+    await page.evaluate((s) => !document.querySelector(s), table),
   );
   writeFileSync(join(output, "elapsed-ms.json"), JSON.stringify(elapsedMs));
 }

@@ -3,6 +3,7 @@
 import json
 import sys
 
+from ._private.smonitor import MeasurementError
 from .projection import verify_quantity_records
 
 MAX_BYTES = 1_000_000
@@ -27,6 +28,9 @@ def main():
         if len(raw) > MAX_BYTES:
             raise ValueError("Verification input exceeds its limit.")
         verify_request(json.loads(raw))
+    except MeasurementError as error:
+        print(json.dumps({"status": "failed", "code": error.code}))
+        return 2
     except Exception:
         print(json.dumps({"status": "failed", "code": "quantity-verification-failed"}))
         return 2

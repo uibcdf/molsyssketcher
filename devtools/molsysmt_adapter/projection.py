@@ -9,7 +9,7 @@ from smonitor import METADATA_ONLY, signal
 from devtools._owner_json import owner_json_text
 
 from ._private.arguments import NATIVE_ATOM_LIMIT
-from ._private.profiles import physical_fields
+from ._private.profiles import check_measurement_domain, physical_fields
 from ._private.smonitor import (
     CorrespondenceError,
     MissingProviderError,
@@ -38,7 +38,7 @@ def _json(value, np):
 @signal(tags=["molsyssketcher", "molsysmt", "quantities"], capture_policy=METADATA_ONLY)
 @arg_digest(config="devtools.molsysmt_adapter._argdigest", capture_policy=METADATA_ONLY)
 def verify_quantity_records(page, records):
-    """Read sealed records with explicit receiver field/unit contracts, preserving native units."""
+    """Check one sealed scalar per occurrence, its units and the method's physical domain."""
     import numpy as np
     import pyunitwizard as puw
 
@@ -51,22 +51,34 @@ def verify_quantity_records(page, records):
         ):
             raise ValueError("physical column contract")
         for name, unit in units.items():
+            values = page["measurements"][name]
+            if isinstance(values, (list, tuple)) and any(
+                type(v) not in (int, float) for v in values
+            ):
+                raise ValueError("physical column type")
             record = puw.QuantityRecord.from_dict(records[name])
             dimensionality = puw.get_dimensionality(puw.unit(unit, form="pint", parser="pint"))
-            verified = record.to_quantity(
-                field=name, dimensionality=dimensionality, unit=unit, form="pint"
-            )
-            native = puw.quantity(
-                page["measurements"][name], page["measure_units"][name], form="pint"
-            )
+            # Verify field and dimension in the sealed unit. Convert both
+            # columns through the same PyUnitWizard path: converting only
+            # the record via Pint can round 1 pm differently from the page.
+            verified = record.to_quantity(field=name, dimensionality=dimensionality, form="pint")
+            native = puw.quantity(values, page["measure_units"][name], form="pint", parser="pint")
+            if puw.has_unit(native, record.unit) and not np.array_equal(values, record.values):
+                raise ValueError("original physical column correspondence")
             expected = np.asarray(puw.get_value(native, to_unit=unit))
             observed = np.asarray(puw.get_value(verified, to_unit=unit))
             if (
-                expected.shape != observed.shape
+                expected.shape != (len(page["occurrence_indices"]),)
+                or expected.shape != observed.shape
+                or expected.dtype.kind not in "iuf"
+                or observed.dtype.kind not in "iuf"
                 or not np.array_equal(expected, observed)
                 or not np.all(np.isfinite(observed))
             ):
                 raise ValueError("physical column correspondence")
+            check_measurement_domain(name, unit, observed, native, verified)
+    except QuantityError:
+        raise
     except Exception as error:
         raise QuantityError() from error
 

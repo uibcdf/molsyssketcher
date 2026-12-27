@@ -38,5 +38,25 @@ class QuantityError(AdapterError, ValueError):
     catalog_key = "quantity"
 
 
+class MeasurementError(QuantityError):
+    """A named physical field violates its receiving profile."""
+
+
+class NegativeLengthError(MeasurementError):
+    catalog_key = "negative-length"
+
+
+class ChargeSignError(MeasurementError):
+    catalog_key = "charge-sign"
+
+
+class AngleUnitError(MeasurementError):
+    catalog_key = "angle-unit"
+
+
+class AngleRangeError(MeasurementError):
+    catalog_key = "angle-range"
+
+
 class ProviderError(AdapterError):
     catalog_key = "execution"

@@ -36,6 +36,9 @@ and detecting inconsistent mappings across requests.
 The [record identity check](evidence/native_records_20261227.json)
 covers occurrence reuse and changed participants across structures,
 including summaries outside the displayed page and retry after refusal.
+The [measurement check](evidence/measurement_domains_20261227.json)
+covers valid records with incorrect physical meaning, roundoff during
+verification, precise refusal messages and the table for the selected role.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.

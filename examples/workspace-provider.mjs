@@ -1,3 +1,17 @@
+// Only known host codes become guidance. Never display raw worker output.
+export function measurementProblem(code) {
+  switch (code) {
+    case "MSS-MSM-NEGATIVE-LENGTH":
+      return "A length is negative. Check the distances, offsets, heights and deviations in the original analysis.";
+    case "MSS-MSM-CHARGE-SIGN":
+      return "A charge has the wrong sign for its role. Check the positive and negative centers in the prepared structure.";
+    case "MSS-MSM-ANGLE-UNIT":
+      return "Check the angle units. Both the page and the original record must use radians or degrees.";
+    case "MSS-MSM-ANGLE-RANGE":
+      return "Check the angle and its unit. Hydrogen bond angles must be within 0–180° and ring plane or normal angles within 0–90°.";
+  }
+}
+
 // Each Qt request owns its signal subscription until completion or cancellation.
 export function requestQt(channel, method, key, body, deadline) {
   return new Promise((resolve, reject) => {

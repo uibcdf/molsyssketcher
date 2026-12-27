@@ -394,6 +394,48 @@
     #system-relations li {
       margin-top: 8px;
     }
+    .comparison-reading {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-inline-end: 12px;
+      max-width: 100%;
+    }
+    [data-measurements] {
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    [data-measurements] summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #0b5d51;
+    }
+    [data-measurements] table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+    [data-measurements] caption {
+      text-align: left;
+      color: #35525d;
+      padding-block: 4px;
+    }
+    [data-measurements] :is(th, td) {
+      border-top: 1px solid #cbdcdd;
+      text-align: left;
+      padding: 4px;
+    }
+    [data-measurements] th {
+      font-weight: 500;
+      width: 43%;
+    }
+    [data-selected-leg] {
+      background: #dcefeb;
+      box-shadow: inset 3px 0 #12665b;
+    }
     #system-position:not(:empty) {
       font-weight: 600;
       color: #105840;

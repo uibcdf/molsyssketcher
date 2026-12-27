@@ -58,6 +58,10 @@ protects the common analysis axes when navigating or reopening a session.
 The [record identity checks](TESTS_AND_VALIDATION.md#native-records-across-structures)
 also cover shared occurrence and relation indices when comparing structures,
 changing samples and reopening a session.
+The [measurement checks](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-of-measurements)
+cover S09, S10 and S12. They distinguish a wrong physical value from an
+invalid record and keep repeated observations separate in the inspector
+and comparison.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer
