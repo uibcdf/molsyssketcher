@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { isDeepStrictEqual } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { receiveStructures } from "./receive-system-structures.mjs";
 import { receiveMolecules } from "./receive-system-molecules.mjs";
 import { receiveLinks } from "./receive-system-links.mjs";
@@ -352,13 +352,29 @@ export const systemJourneys = new Map([
 ]);
 
 if (import.meta.main) {
-  const [site, output, previous] = process.argv
-    .slice(2, 5)
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      desktop: { type: "boolean" },
+      "single-process": { type: "boolean" },
+    },
+  });
+  const [site, output, previous] = positionals
+    .slice(0, 3)
     .map((s) => resolve(s));
-  const journey = systemJourneys.get(process.argv[5] ?? "systems");
+  const journey = systemJourneys.get(positionals[3] ?? "systems");
   if (!journey) throw Error("Unknown system journey.");
+  if (values.desktop && !(process.env.DISPLAY || process.env.WAYLAND_DISPLAY))
+    throw Error("Desktop receiving needs a graphical session.");
+  if (values["single-process"] && !values.desktop)
+    throw Error("Use --single-process with --desktop and trusted test files.");
+  const display = {
+    desktop: values.desktop,
+    singleProcess: values["single-process"],
+  };
   if (!previous) {
     await receiveBrowserExample({
+      ...display,
       site,
       output,
       kind: "workspace-example",
@@ -387,6 +403,7 @@ if (import.meta.main) {
   } else
     await withLoopbackExample(site, (loopbackUrl) =>
       receiveBrowserExample({
+        ...display,
         site,
         output,
         kind: "workspace-example",

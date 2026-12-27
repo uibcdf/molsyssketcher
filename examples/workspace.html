@@ -283,6 +283,14 @@
       font-weight: 600;
       padding-block: 6px;
     }
+    #system-sample-position:not(:empty) {
+      display: inline-block;
+      padding: 3px 8px;
+      background: #e0eef4;
+      color: #183949;
+      border-radius: 4px;
+      font-weight: 500;
+    }
     #system-temporal[open] {
       padding: 6px 14px 12px;
       background: #f1f7f7;
@@ -1038,7 +1046,10 @@
     <button type="button" id="system-cancel" disabled>Cancel reading</button>
   </div>
   <details id="system-temporal" hidden>
-    <summary id="system-temporal-title">Temporal presence</summary>
+    <summary id="system-temporal-title">
+      <span id="system-sample-coverage">Temporal presence</span>
+      <span id="system-sample-position"></span>
+    </summary>
     <form id="system-sampling">
       <label
         >Structure indices
@@ -1060,6 +1071,9 @@
         />
       </label>
       <button id="system-summarize">Summarize with MolSysMT</button>
+      <button id="system-restore-sample" type="button" hidden>
+        Restore sample and weights
+      </button>
     </form>
     <p id="system-sample-help">
       Separate values with commas. Choose up to 64 distinct structures. Supply

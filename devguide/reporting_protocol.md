@@ -181,7 +181,8 @@ the original quantity records and SVG metadata under both unit policies.
 python -m pytest --receptor=llm -p no:cacheprovider \
   devtools/molsysmt_adapter/tests/test_system_inventory.py \
   devtools/molsysmt_adapter/tests/test_system_worker.py
-node --test --test-isolation=none tests/interaction-temporal-summary.test.mjs tests/system-presence.test.mjs
+node --test --test-isolation=none tests/interaction-temporal-summary.test.mjs \
+  tests/system-presence.test.mjs tests/system-catalogue.test.mjs
 node devtools/receive-system-catalogue.mjs "$work/structure-site" \
   "$work/browser-presence" "$work/inputs" presence
 node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-presence" \
@@ -189,6 +190,14 @@ node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-presence" \
 python -m devtools.check_system_presence "$work/inputs" \
   "$work/browser-presence" "$work/qt-presence"
 ```
+
+The current S11 receiver also writes `outside-sample.json`. It opens
+structure 0, samples only structure 1, edits the inputs without submitting
+them and saves with the result folded. After a catalogue change it
+reopens the session and checks the visible scope and accepted inputs.
+The readback compares ten summaries, nine visits, the saved session
+and the original exports. Run the S10 and S11 selectors with the same
+input directory to check the source axes across both workflows.
 
 For [S12](evidence/system_interface_20261226.json), reuse the S09 stage
 and generate a fresh directory with `--interface`. The generator checks
@@ -804,6 +813,34 @@ received by `python -m devtools.check_interaction_svg <path>/drawings.json`,
 reusing the established RDKit primitive oracle. CI runs both stored diagrams and
 fresh diagrams generated after the exact native provider build. See the
 [SVG profile](INTERACTION_SVG_PROFILE.md) for their independent finite scopes.
+
+## Running the system checks on a connected display
+
+Use an available graphical session dedicated to the test. The receivers
+drive their own window and file dialogs. They leave the display service
+under the operator's control. Append `--desktop` to either
+[S11 receiver](#executable-selectors). The Qt receiver uses X11 with
+the same rendering settings as its offscreen checks. The Chromium
+receiver uses the existing desktop and the browser window's viewport.
+
+For a task-limited machine, Chromium also accepts `--single-process`
+with `--desktop`. Use this diagnostic only with trusted local test
+files. Its receipt records `singleProcess: true` for the requested
+mode. Include any helper processes in resource accounting. Keep its
+measurements separate from ordinary browser timings. Repeat the S11
+checks one at a time in fresh bounded units with these arguments.
+
+```bash
+node devtools/receive-system-catalogue.mjs "$work/structure-site" \
+  "$work/chrome-display" "$work/inputs" presence --desktop --single-process
+node devtools/receive-desktop-draft.mjs "$work/current" "$work/qt-display" \
+  "$SABUESO" presence "$work/inputs" --staged --desktop
+python -m devtools.check_system_presence "$work/inputs" \
+  "$work/chrome-display" "$work/qt-display"
+```
+
+The default runs stay headless in Chromium and offscreen in Qt.
+Automated input on a physical display does not complete S16 or W14.
 
 ## Local Node guard profile
 

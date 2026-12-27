@@ -30,6 +30,7 @@ PAGES = {
     "parallel_second": ("temporal-presence", 0, 0),
     "evaluated_empty": ("temporal-presence", 1, 0),
     "not_evaluated": ("temporal-presence", 2, 0),
+    "zero_weight_source": ("temporal-presence", 0, 0),
     "ninth": ("synthetic-pages", 0, 8),
     "second_relation": ("synthetic-relations", 0, 0),
     "sparse": ("synthetic-relations", 1, 0),
@@ -92,7 +93,7 @@ def _check_summary(window, native, requested, vector):
 
 
 def verify(inputs, outputs):
-    for local in ("presence.json", "interaction.json"):
+    for local in ("presence.json", "interaction.json", "outside-sample.json"):
         original = (outputs[0] / local).read_bytes()
         assert all((path / local).read_bytes() == original for path in outputs)
     received = _read(outputs[0] / "presence.json")
@@ -110,6 +111,16 @@ def verify(inputs, outputs):
         _check_summary(window, analyses[name], requested, vector)
     expected = _read(Path(__file__).resolve().parents[1] / "tests/data/temporal-presence.json")
     assert received["summaries"]["reference"]["presence"]["summary"] == expected
+    session = _read(outputs[0] / "outside-sample.json")
+    assert session["source"]["sha256"] == expected["source"]["generation"]
+    assert session["interaction"]["document"]["page"]["analysis"] == expected["source"]
+    assert session["frame"]["analysisIndex"] == 0
+    assert session["summary"] == {"indices": [1], "weights": [2, 1, 50]}
+    assert session["presentation"]["summaryOpen"] is False
+    assert (
+        session["interaction"]["document"]["page"]["native"]
+        == received["pages"]["zero_weight_source"]
+    )
     for label, (name, frame, offset) in PAGES.items():
         _verify_page(received["pages"][label], analyses[name], frame, offset)
     for path in outputs:

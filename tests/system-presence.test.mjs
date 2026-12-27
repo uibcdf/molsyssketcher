@@ -5,6 +5,7 @@ import { inspectInteractionTemporalSummary as inspect } from "../dist/index.js";
 import {
   checkPresence,
   checkSourcePage,
+  samplePosition,
   sampleRequest,
 } from "../examples/system-presence.mjs";
 
@@ -12,6 +13,17 @@ const supplied = JSON.parse(
   readFileSync(new URL("./data/temporal-presence.json", import.meta.url)),
 );
 const sample = { indices: [2, 0, 1, 0], weights: [2, 1, 50] };
+
+test("denominator membership distinguishes empty, zero weight, unevaluated and unsampled structures", () => {
+  const report = structuredClone(supplied.report);
+  assert.match(samplePosition(report, 0), /both denominators \(weight 2\)/);
+  assert.match(samplePosition(report, 1), /both denominators \(weight 1\)/);
+  assert.match(samplePosition(report, 2), /excluded.*not evaluated/);
+  report.structures[2].weight = 0;
+  assert.match(samplePosition(report, 1), /only in the uniform denominator/);
+  report.structures.shift();
+  assert.match(samplePosition(report, 2), /outside the sample/);
+});
 
 test("a temporal request preserves order, duplicates and local weight indexing", () => {
   assert.deepEqual(sampleRequest("2, 0, 1, 0", "2.0, 1, 5e1", 3), sample);
@@ -172,6 +184,36 @@ test("revisiting a summary checks original occurrence identity, preparation and 
   );
   checkSourcePage(w, data, atoms, frames[1]);
   assert.throws(() => checkSourcePage(w, data, atoms, frames[2]));
+  // Sample only the empty frame. Frame 0 still belongs to the same
+  // analysis, but its own occurrences and chemical state are independent.
+  const subset = structuredClone(w);
+  subset.structures = [subset.structures[2]];
+  subset.attachment.frames = [subset.attachment.frames[2]];
+  const report = subset.presence.summary.report;
+  report.structures = [report.structures[2]];
+  report.relations = [];
+  report.requested_structure_indices = report.evaluated_structure_indices = [1];
+  subset.presence.uniformDenominator = subset.presence.weightedDenominator = 1;
+  checkPresence(subset, { ...sample, indices: [1] }, inspect);
+  const outside = { ...frames[1], chemicalStateIndex: 1 };
+  checkSourcePage(subset, data, atoms, outside);
+  for (const edit of [
+    (d) => d.native.page.structure_source_indices[1]++,
+    (d) => (d.analysis.id = "other"),
+    (d) => (d.native.page.method = "different"),
+    (d) => d.native.evaluationScope.atom_indices.reverse(),
+  ]) {
+    const incoming = structuredClone(data);
+    edit(incoming.page);
+    assert.throws(
+      () => checkSourcePage(subset, incoming, atoms, outside),
+      /invalid-presence/,
+    );
+  }
+  assert.throws(
+    () => checkSourcePage(subset, data, { sourceIndices: [8, 7, 12] }, outside),
+    /invalid-presence/,
+  );
   for (const edit of [
     (p) => p.occurrence_indices.reverse(),
     (p) => (p.relation_indices[1] = 1),

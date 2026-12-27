@@ -135,21 +135,14 @@ export function checkPresence(window, sample, inspect) {
   return summary;
 }
 
-// A summary may outlive a diagram. Recheck the association before publishing
-// each sampled page, including the offset of a later parallel observation.
+// A page outside the sample still belongs to the same analysis. Check its
+// common axes and criteria in both directions before comparing any frame.
 export function checkSourcePage(window, diagram, atoms, frame) {
   const { page } = diagram;
   const raw = page.native.page;
-  const pos = window.structures.findIndex(
-    (s) => s.index === page.structureIndex,
-  );
-  if (pos < 0) return;
-  const row = window.structures[pos],
-    { report } = window.presence.summary;
-  const end = Math.min(raw.offset + pageSize, row.occurrenceCount);
+  const { report } = window.presence.summary;
   requireMatch(
     same(window.analysis, page.analysis) &&
-      same(window.attachment.frames[pos], frame) &&
       same(window.attachment.atoms, atoms) &&
       same(window.evaluationScope, page.native.evaluationScope) &&
       raw.method === report.method &&
@@ -159,7 +152,16 @@ export function checkSourcePage(window, diagram, atoms, frame) {
       same(raw.measure_units, report.units) &&
       window.structures.every(
         (s) => raw.structure_source_indices[s.index] === s.sourceIndex,
-      ) &&
+      ),
+  );
+  const pos = window.structures.findIndex(
+    (s) => s.index === page.structureIndex,
+  );
+  if (pos < 0) return;
+  const row = window.structures[pos];
+  const end = Math.min(raw.offset + pageSize, row.occurrenceCount);
+  requireMatch(
+    same(window.attachment.frames[pos], frame) &&
       same(
         raw.evaluated_structure_indices,
         row.coverage === "unevaluated" ? [] : [row.index],
@@ -195,23 +197,42 @@ export function checkSourcePage(window, diagram, atoms, frame) {
   }
 }
 
+// Describe only denominator membership. A displayed occurrence or filter
+// cannot determine which relations were present in the complete query.
+export function samplePosition(report, index) {
+  const row = report.structures.find((s) => s.structure_index === index);
+  const label = "Structure " + index;
+  if (!row) return label + " is outside the sample";
+  if (row.status === "unevaluated")
+    return label + " is excluded from both denominators (not evaluated)";
+  if (row.weight === 0)
+    return label + " counts only in the uniform denominator (weight 0)";
+  return label + " counts in both denominators (weight " + row.weight + ")";
+}
+
 export function mountPresence(field, inspect, render, read, visit, cancel) {
   const panel = field("temporal"),
-    title = field("temporal-title");
+    title = field("temporal-title"),
+    coverage = field("sample-coverage"),
+    position = field("sample-position");
   const form = field("sampling"),
     sample = field("sample"),
-    vector = field("weights");
+    vector = field("weights"),
+    restoreInputs = field("restore-sample");
   const output = field("summary"),
     notice = field("sample-notice");
   const heading = "Temporal presence";
-  let entry, accepted, acceptedRequest;
+  let entry, accepted, acceptedRequest, acceptedInputs;
 
   function reset(row) {
     entry = row;
     accepted = undefined;
     acceptedRequest = null;
+    acceptedInputs = null;
+    restoreInputs.hidden = true;
     form.reset();
-    title.textContent = heading;
+    coverage.textContent = heading;
+    position.textContent = "";
     output.replaceChildren();
     notice.textContent = "";
     panel.open = false;
@@ -244,9 +265,22 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
   }
   form.oninput = () => {
     cancel();
-    notice.textContent = accepted
-      ? "Inputs changed. The last accepted result is still shown."
+    restoreInputs.hidden =
+      !acceptedInputs ||
+      (acceptedInputs.sample === sample.value &&
+        acceptedInputs.vector === vector.value);
+    notice.textContent = !restoreInputs.hidden
+      ? "Inputs changed. The result still uses the last accepted sample and weights."
       : "";
+  };
+  restoreInputs.onclick = () => {
+    if (!acceptedInputs) return;
+    cancel();
+    sample.value = acceptedInputs.sample;
+    vector.value = acceptedInputs.vector;
+    restoreInputs.hidden = true;
+    notice.textContent = "";
+    sample.focus();
   };
   form.onsubmit = (event) => {
     event.preventDefault();
@@ -266,6 +300,10 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
   };
   function showFrame(i, collapse) {
     if (!accepted) return;
+    position.textContent =
+      i === undefined
+        ? ""
+        : samplePosition(accepted.presence.summary.report, i);
     for (const button of output.querySelectorAll("[data-view-structure]")) {
       const current = Number(button.dataset.viewStructure) === i;
       button.closest("tr").toggleAttribute("data-current", current);
@@ -302,7 +340,7 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
           (excluded.length === 1 ? "structure " : "structures ") +
           excluded.join(", ") +
           " (not evaluated)"
-        : " · No structures excluded");
+        : " · All sampled structures evaluated");
     const explanation = document.createElement("p");
     explanation.textContent = !uniformDenominator
       ? "No sampled structures were evaluated. Presence is undefined."
@@ -374,19 +412,26 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
     return (restore = false) => {
       output.replaceChildren(section);
       notice.textContent = "";
-      title.textContent =
+      const n = structures.length;
+      coverage.textContent =
         heading +
         " · " +
-        uniformDenominator +
-        " of " +
-        structures.length +
-        " evaluated";
+        (n === entry.nStructures
+          ? uniformDenominator + " of " + n + " evaluated"
+          : n +
+            " of " +
+            entry.nStructures +
+            " sampled · " +
+            uniformDenominator +
+            " evaluated");
       accepted = candidate;
       acceptedRequest = request;
       if (restore) {
         sample.value = request.indices.join(", ");
         vector.value = request.weights?.join(", ") ?? "";
       }
+      acceptedInputs = { sample: sample.value, vector: vector.value };
+      restoreInputs.hidden = true;
       showFrame(current?.index);
     };
   }

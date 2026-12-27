@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { intercept } from "./receive-system-structures.mjs";
+import { sessionReader } from "./receive-system-session.mjs";
 
 export async function receivePresence({
   page,
@@ -50,6 +51,7 @@ export async function receivePresence({
       );
       return {
         title: find("temporal-title").textContent,
+        membership: find("sample-position").textContent,
         text: find("summary").textContent,
         rows: Array.from(find("summary").querySelectorAll("tbody tr"), (tr) =>
           Array.from(tr.cells, (c) => c.textContent),
@@ -67,6 +69,12 @@ export async function receivePresence({
     page.evaluate(
       () => document.querySelector("#system-sample-notice").textContent,
     );
+  const inputs = () =>
+    page.evaluate(() => [
+      document.querySelector("#system-sample").value,
+      document.querySelector("#system-weights").value,
+      document.querySelector("#system-restore-sample").hidden,
+    ]);
   const edit = async (indices, weights) => {
     await expand();
     await page.evaluate(
@@ -126,6 +134,7 @@ export async function receivePresence({
   check(
     "default_entire_axis_uniform",
     s.title.includes("2 of 3 evaluated") &&
+      !s.membership &&
       s.rows[0].slice(-2).join() === "1 / 2,1 / 2" &&
       s.index === undefined,
   );
@@ -159,7 +168,8 @@ export async function receivePresence({
   await save("#interaction-svg", "interaction.svg");
   check(
     "parallel_pages_identical",
-    isDeepStrictEqual(pages.parallel_first, pages.parallel_second),
+    isDeepStrictEqual(pages.parallel_first, pages.parallel_second) &&
+      s.membership.includes("both denominators (weight 2)"),
   );
   await expand();
   for (const mode of ["corrupt", "occurrence"]) {
@@ -179,12 +189,16 @@ export async function receivePresence({
   s = await go(1, null, "evaluated_empty");
   check(
     "empty_enters_denominator",
-    s.position.includes("Evaluated · no observations") && s.text === reference,
+    s.position.includes("Evaluated · no observations") &&
+      s.membership.includes("both denominators (weight 1)") &&
+      s.text === reference,
   );
   s = await go(2, null, "not_evaluated");
   check(
     "excluded_page_remains_available",
-    s.position.includes("Not evaluated") && s.text === reference,
+    s.position.includes("Not evaluated") &&
+      s.membership.includes("excluded from both denominators") &&
+      s.text === reference,
   );
   const alternate = await request("alternate", "1,2,0", "2,1,50");
   check(
@@ -207,6 +221,17 @@ export async function receivePresence({
         (await notice()).includes("unchanged"),
     );
   }
+  check(
+    "refused_edits_can_be_restored",
+    isDeepStrictEqual(await inputs(), ["0,1,2", "0,-1,1", false]),
+  );
+  await click("#system-restore-sample");
+  check(
+    "restore_order_and_weights_without_replacing_the_diagram",
+    isDeepStrictEqual(await inputs(), ["1,2,0", "2,1,50", true]) &&
+      !(await notice()) &&
+      isDeepStrictEqual(await state(), alternate),
+  );
   await edit("0", "2,1,50");
   await page.evaluate(intercept, "delay");
   await click("#system-summarize");
@@ -226,6 +251,11 @@ export async function receivePresence({
     await new Promise((resolve) => setTimeout(resolve, 100));
   });
   check("canceled_late_summary_retired", isDeepStrictEqual(s, await state()));
+  s = await go(0, 1, "zero_weight_source");
+  check(
+    "zero_weight_still_counts_in_uniform_sample",
+    s.membership.includes("only in the uniform denominator (weight 0)"),
+  );
   s = await request("excluded", "2", "2,1,50");
   check(
     "no_evaluated_frames",
@@ -240,8 +270,70 @@ export async function receivePresence({
       s.text.includes("No relations were observed") &&
       s.text.includes("Uniform denominator 1 · Weighted denominator 1"),
   );
+  check(
+    "visible_structure_outside_the_evaluated_sample",
+    s.title.includes("1 of 3 sampled · 1 evaluated") &&
+      s.membership === "Structure 0 is outside the sample" &&
+      s.occurrence === 1 &&
+      !s.active &&
+      !s.text.includes("No structures excluded"),
+  );
+  const refused = await request(null, "1", "2,1,50", "other-source");
+  check(
+    "conflicting_sample_source_rejected_with_current_page_outside",
+    isDeepStrictEqual(refused, s) && (await notice()).includes("disagree"),
+  );
+  // Save with unsubmitted edits and a collapsed summary. Reopening must
+  // preserve the accepted subset independently of the displayed page.
+  await edit("0,1,2", "0,0,0");
+  await click("#system-temporal-title");
+  await save("#save-session", "outside-sample.json");
   await open("synthetic-pages");
-  check("catalogue_retires_summary", !(await state()).text);
+  check(
+    "catalogue_retires_summary",
+    !(await state()).text &&
+      !(await state()).membership &&
+      isDeepStrictEqual(await inputs(), ["", "", true]),
+  );
+  const reader = await sessionReader({ page, click, load, previous: output });
+  await reader.prompt("outside-sample");
+  await load("#session-source", join(previous, "temporal-presence.h5msm"));
+  const result = await reader.finish();
+  if (result !== reader.opened) throw Error(result);
+  const reopened = await state();
+  check(
+    "reopened_subset_explains_scope_while_collapsed",
+    reopened.verified &&
+      reopened.index === 0 &&
+      !reopened.active &&
+      reopened.title === s.title &&
+      reopened.text === s.text &&
+      isDeepStrictEqual(await inputs(), ["1", "2, 1, 50", true]) &&
+      (await page.evaluate(
+        () =>
+          !document.querySelector("#system-temporal").open &&
+          document.querySelector("#system-sample-position").getClientRects()
+            .length > 0,
+      )),
+  );
+  await open("synthetic-pages");
+  await click("#system-open");
+  await wait();
+  const first = await state();
+  await page.evaluate(intercept, "other-axis");
+  await click("#system-next");
+  await wait();
+  check(
+    "changed_atom_axis_refused_between_structures_without_a_summary",
+    first.verified &&
+      first.index === 0 &&
+      isDeepStrictEqual(first, await state()) &&
+      (await page.evaluate(() =>
+        document
+          .querySelector("#system-status")
+          .textContent.includes("unchanged"),
+      )),
+  );
   s = await request("paged", "0");
   check(
     "complete_nine_observation_sample",
@@ -278,6 +370,38 @@ export async function receivePresence({
   check(
     "reordered_axes_and_two_present_frames",
     s.rows[0][2] === "1, 0" && s.rows[0][4] === "7 / 7",
+  );
+  // No page is bound to this catalogue yet. The summary alone must
+  // protect its immutable axes, including on a visit outside the sample.
+  const openOutside = async () => {
+    await page.evaluate(() => {
+      const index = document.querySelector("#system-index");
+      index.value = "2";
+      index.dispatchEvent(new Event("input"));
+    });
+    await click("#system-open");
+    await wait();
+    return state();
+  };
+  await page.evaluate(intercept, "other-axis");
+  check(
+    "summary_rejects_an_outside_page_on_a_different_axis",
+    isDeepStrictEqual(s, await openOutside()) &&
+      (await page.evaluate(() =>
+        document
+          .querySelector("#system-status")
+          .textContent.includes("disagree"),
+      )),
+  );
+  const different = await openOutside();
+  check(
+    "outside_structure_can_have_its_own_chemical_state",
+    different.verified &&
+      different.index === 2 &&
+      different.position.includes("Chemical state 1") &&
+      different.text === s.text &&
+      !different.active &&
+      different.membership === "Structure 2 is outside the sample",
   );
   await go(1, 2, "permuted");
   const before = await state();

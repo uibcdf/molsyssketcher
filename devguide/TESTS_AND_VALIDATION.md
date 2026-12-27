@@ -138,6 +138,40 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Visiting structures outside the sample
+
+At `6cda639`, the standalone Qt client showed **No structures
+excluded** when the researcher requested only structure 1 of three
+while viewing structure 0. A diagnostic changed source index 9 to 10
+in every copy of the sampled row in the worker reply. The page already
+held the original source axis, but the client accepted 10. A separate
+response with a reversed chemical atom map was accepted when changing
+structures without a summary. The input files remained unchanged.
+
+The [sample scope receipt](evidence/sample_scope_20261227.json)
+records both directions of the check. When the page is already open,
+a conflicting summary must leave the selected occurrence and last
+accepted result intact. When the summary comes first, even a page
+outside its sample must match the common atom maps. A valid page can
+have a different chemical state. Its observations do not enter the
+accepted sample.
+
+The [S11 receiver](reporting_protocol.md#executable-selectors) exercises
+zero weights, an evaluated empty structure, missing evaluation and
+navigation outside a subset. After a rejected edit it restores the
+last accepted inputs. It checks the membership label after reopening
+a session with the panel folded.
+The Python reader compares the saved scope, page and original measurement
+records with the ten owner queries and nine source visits under both
+unit policies. [Interpret the heading](SYSTEMS_PROFILE.md#check-whether-the-displayed-structure-contributes)
+
+On Ixtlilton's [connected display](reporting_protocol.md#running-the-system-checks-on-a-connected-display),
+Chrome and Qt passed 41 and 43 checks for S11, then 26 and 28 for S10
+including 1BRS. The first multiprocess Chrome launch reached the
+128-task limit before the workspace was ready. The completed Chrome
+runs requested the diagnostic single-process mode and kept that limit.
+These automatic checks leave the human reviews open.
+
 ## Reopening sessions with reordered JSON keys
 
 At `29ef33a`, sorting the keys in the two [review sessions](RESUMING.md#prepare-the-system-session-review)

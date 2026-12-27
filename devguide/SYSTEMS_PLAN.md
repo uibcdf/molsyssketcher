@@ -52,6 +52,9 @@ selected source independently of the active diagram.
 roles and compares two verified pages within the same analysis.
 [S11](evidence/system_temporal_presence_20261226.json) requests the live
 MolSysMT aggregate and preserves the original occurrence links.
+The [sample scope check](TESTS_AND_VALIDATION.md#visiting-structures-outside-the-sample)
+also checks the displayed structure against the accepted sample and
+protects the common analysis axes when navigating or reopening a session.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer

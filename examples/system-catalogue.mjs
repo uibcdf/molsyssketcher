@@ -33,7 +33,7 @@ const failures = new Map([
   ],
   [
     "invalid-presence",
-    "The returned page disagrees with the accepted temporal summary.",
+    "The structure and temporal summary disagree about their source or observations.",
   ],
   [
     "unsupported-structure",
@@ -284,40 +284,45 @@ export function checkStructure(result, entry, request) {
   return { diagram, row, frame, atoms: attachment.atoms };
 }
 
-// A different observation window may summarize other participants. The
-// prepared axes, query and any recurring atoms must keep their identities.
+// The file and analysis fix the axes and criteria across all structures.
+// Preparation and evaluated coverage can change from one frame to the next.
 export function checkPageTurn(current, { diagram, atoms, frame }) {
-  if (!current || current.index !== diagram.page.structureIndex) return;
+  if (!current) return;
   const before = current.diagram.page.native.page;
   const after = diagram.page.native.page;
-  const scope = (d, axes, f) => {
-    const { page: raw, evaluationScope } = d.page.native;
-    return [
-      axes,
-      f,
-      d.parents[0].summary.provenance.preparationNote,
-      d.parents[0].summary.provenance.depositedSource,
-      d.page.analysis,
-      evaluationScope,
-      raw.total_count,
-      raw.structure_source_indices,
-      raw.source_id,
-      raw.source_n_atoms,
-      raw.source_n_structures,
-      raw.evaluated_structure_indices,
-      raw.method,
-      raw.parameters,
-      raw.measure_units,
-      raw.software,
-    ];
-  };
-  const incoming = scope(diagram, atoms, frame);
+  const changed = (key) => !sameField(before[key], after[key]);
   if (
-    scope(current.diagram, current.atoms, current.frame).some(
-      (value, i) => !sameField(value, incoming[i]),
+    !sameField(current.atoms, atoms) ||
+    !sameField(current.diagram.page.analysis, diagram.page.analysis) ||
+    !sameField(
+      current.diagram.page.native.evaluationScope,
+      diagram.page.native.evaluationScope,
     ) ||
+    [
+      "structure_source_indices",
+      "source_id",
+      "source_n_atoms",
+      "source_n_structures",
+      "method",
+      "parameters",
+      "measure_units",
+      "software",
+    ].some(changed)
+  )
+    throw Error("invalid-structure");
+  if (current.index !== diagram.page.structureIndex) return;
+
+  // Windows of one structure can display different participants.
+  const origin = current.diagram.parents[0].summary.provenance;
+  const incoming = diagram.parents[0].summary.provenance;
+  if (
+    !sameField(current.frame, frame) ||
+    !sameField(origin.preparationNote, incoming.preparationNote) ||
+    !sameField(origin.depositedSource, incoming.depositedSource) ||
+    changed("total_count") ||
+    changed("evaluated_structure_indices") ||
     (before.offset === after.offset
-      ? !sameField(before.occurrence_indices, after.occurrence_indices)
+      ? changed("occurrence_indices")
       : after.occurrence_indices.some((i) =>
           before.occurrence_indices.includes(i),
         ))

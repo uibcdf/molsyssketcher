@@ -12,15 +12,24 @@ import { createServer } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 import { receiveWorkspaceDraft } from "./receive-workspace-draft.mjs";
 import { receiveCycle } from "./receive-workspace-cycle.mjs";
 import { receiveStart } from "./receive-workspace-start.mjs";
 import { systemJourneys } from "./receive-system-catalogue.mjs";
 import { verify } from "./receive-workspace-providers.mjs";
 
-const staged = process.argv.at(-1) === "--staged";
-const [installedArg, outputArg, sabuesoArg, cycle, previous] =
-  process.argv.slice(2, staged ? -1 : undefined);
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: {
+    staged: { type: "boolean" },
+    desktop: { type: "boolean" },
+  },
+});
+const { staged, desktop: onDisplay } = values;
+const [installedArg, outputArg, sabuesoArg, cycle, previous] = positionals;
+if (onDisplay && !process.env.DISPLAY)
+  throw Error("Desktop receiving needs an X11 display.");
 if (
   cycle &&
   !systemJourneys.has(cycle) &&
@@ -49,7 +58,7 @@ const sha = (file) =>
     .digest("hex");
 const receipt = {
   state: "failed",
-  displayProfile: "qt-offscreen",
+  displayProfile: onDisplay ? "qt-xcb-display" : "qt-offscreen",
   application: staged ? "staged-source" : "installed",
   manifestSha256: sha("site/handoff-manifest.json"),
   workerSha256: sha(
@@ -231,7 +240,7 @@ const { child, assertRunning, closeLog } = launchOwned(
     env: {
       ...process.env,
       PYTHONPATH: installed,
-      QT_QPA_PLATFORM: "offscreen",
+      QT_QPA_PLATFORM: onDisplay ? "xcb" : "offscreen",
       LIBGL_ALWAYS_SOFTWARE: "1",
       LIBGL_DRIVERS_PATH: "/usr/lib/x86_64-linux-gnu/dri",
       QTWEBENGINE_REMOTE_DEBUGGING: `127.0.0.1:${port}`,

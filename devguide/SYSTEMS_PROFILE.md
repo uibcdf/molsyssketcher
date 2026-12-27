@@ -436,6 +436,31 @@ controls. You can start here with both views empty.
    only `1` with equal weights gives an evaluated denominator of one
    with no observed relations. The table lists observed relations only.
 
+### Check whether the displayed structure contributes
+
+The **Temporal presence** heading follows the diagram even when the
+table is folded. For a subset it reports how many distinct structures
+were sampled out of the whole analysis and how many of those were
+evaluated. The message beside it refers to the displayed structure.
+
+| Displayed structure | Uniform denominator | Weighted denominator |
+| --- | --- | --- |
+| Outside the sample | No contribution | No contribution |
+| Sampled but never evaluated | No contribution | No contribution |
+| Evaluated with zero weight | Counts once | Adds zero |
+| Evaluated with positive weight, including an empty result | Counts once | Adds its weight once |
+
+For example, keep structure 0 open and request just `1`. The heading
+reads **1 of 3 sampled · 1 evaluated** and **Structure 0 is outside the
+sample**. The two observations in the drawing belong to structure 0.
+They do not contribute to this result. Filtering a drawing leaves the
+summary unchanged.
+
+If you edit the fields, **Restore sample and weights** brings back the
+last accepted inputs without running a new query. **Save session**
+records that accepted request even when you are looking at a structure
+outside it. Reopening verifies the diagram and repeats the saved query.
+
 This is a summary over a sample of structures. It establishes neither
 simultaneous contacts nor physical time, lifetime or binding probability.
 The original pages retain the measured distances and angles. Saving or
@@ -463,8 +488,13 @@ The host calls `Interactions.temporal_presence` and joins the
 original relation and occurrence indices from complete native queries.
 Weights are finite, nonnegative and dimensionless. The browser checks
 the requested order, both denominators, coverage, scope and atom maps.
-Following a link checks the page against the retained sample and
-repeats host quantity verification before replacing the diagram.
+Pages and summaries must agree on analysis identity, the four atom
+maps, sampled source indices, evaluation scope, method, parameters,
+software and units. These checks also apply outside the sample. The
+displayed structure keeps its own preparation and observations.
+Following a link to a sampled structure checks its frame, occurrences
+and ordered participants. The host verifies the quantities again
+before the diagram is replaced.
 The existing 25-second client deadline, cancellation and stale-response
 guards also apply to the summary request.
 

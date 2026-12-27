@@ -40,6 +40,7 @@ export async function receiveBrowserExample({
   loopbackUrl,
   nativeAccessibility = false,
   desktop = false,
+  singleProcess = false,
   backForwardCache = false,
   softwareCompositing = false,
   forwardedLoopback = false,
@@ -74,6 +75,17 @@ export async function receiveBrowserExample({
         ? []
         : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
       ...(softwareCompositing ? ["--disable-gpu-compositing"] : []),
+      // Opt in only for trusted local fixtures on task-limited hosts.
+      // Keep this diagnostic separate from ordinary multiprocess results.
+      ...(singleProcess
+        ? [
+            "--single-process",
+            "--in-process-gpu",
+            "--enable-features=NetworkServiceInProcess",
+            "--disable-threaded-animation",
+            "--disable-threaded-scrolling",
+          ]
+        : []),
       "--num-raster-threads=1",
       ...(desktop && !nativeAccessibility ? ["--window-size=1280,900"] : []),
       ...(nativeAccessibility
@@ -91,6 +103,7 @@ export async function receiveBrowserExample({
     state: "failed",
     manifestSha256: hash(raw),
     ...(desktop && { displayProfile: "existing-desktop" }),
+    ...(singleProcess && { singleProcess: true }),
     checks: {},
     errors: [],
   };

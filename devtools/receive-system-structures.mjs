@@ -22,6 +22,19 @@ export async function intercept(mode) {
       send(text);
       return;
     }
+    if (mode === "other-source") {
+      const w = result.window;
+      w.structures[0].sourceIndex++;
+      w.attachment.frames[0].sourceIndex++;
+      w.presence.summary.report.structures[0].source_structure_index++;
+      send(JSON.stringify(result));
+      return;
+    }
+    if (mode === "other-axis") {
+      result.window.attachment.atoms.chemicalAtomIndices.reverse();
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "denominator") {
       result.window.presence.weightedDenominator += 50;
       send(JSON.stringify(result));

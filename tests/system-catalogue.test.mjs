@@ -193,6 +193,46 @@ test("a structure must match the requested analysis, window, axes and state befo
   }
 });
 
+test("moving between structures keeps the analysis axes and criteria fixed", () => {
+  const page = (i) => ({
+    index: i,
+    frame: { analysisIndex: i, chemicalStateIndex: i },
+    atoms: { sourceIndices: [5, 12, 19], topologyIndices: [2, 0, 1] },
+    diagram: {
+      page: {
+        analysis: row.analysis,
+        structureIndex: i,
+        native: {
+          evaluationScope: { mode: "internal", atom_indices: [0, 1, 2] },
+          page: {
+            structure_source_indices: [4, 9],
+            evaluated_structure_indices: i ? [] : [0],
+            total_count: i ? 0 : 1,
+            occurrence_indices: i ? [] : [6],
+            offset: 0,
+            method: "test",
+            parameters: { cutoff: 3 },
+            measure_units: { distance: "nm" },
+          },
+        },
+      },
+    },
+  });
+  const current = page(0);
+  checkPageTurn(current, page(1));
+  for (const change of [
+    (n) => n.atoms.topologyIndices.reverse(),
+    (n) => n.diagram.page.native.page.structure_source_indices[0]++,
+    (n) => n.diagram.page.native.page.parameters.cutoff++,
+    (n) => (n.diagram.page.native.page.measure_units.distance = "pm"),
+    (n) => n.diagram.page.native.evaluationScope.atom_indices.pop(),
+  ]) {
+    const candidate = page(1);
+    change(candidate);
+    assert.throws(() => checkPageTurn(current, candidate), /invalid-structure/);
+  }
+});
+
 test("a canceled Qt job disconnects and a delayed channel cannot launch a retired job", async () => {
   const calls = [];
   const subscribers = new Set();

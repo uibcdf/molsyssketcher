@@ -43,6 +43,10 @@ samples and eight source visits in Chromium and staged Qt. The MolSysMT
 reference retains both observations, a uniform fraction of 1/2 and a
 weighted fraction of 2/3. Reordered samples, undefined fractions and
 the original relation indices are covered under both unit policies.
+The [sample scope check](TESTS_AND_VALIDATION.md#visiting-structures-outside-the-sample)
+covers navigation outside the accepted subset and a folded summary
+after reopening. The heading explains the displayed structure's
+contribution to the denominators. Edited inputs can be restored.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)
