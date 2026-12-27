@@ -138,6 +138,41 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Embedded 3D panels on Ixtlilton
+
+The [display receipt](evidence/viewer_panels_20261226.json) follows the
+[initial X11 observation](https://git.uibcdf.org/MolI/molsyssketcher/issues/67#issuecomment-17181).
+The closed Add-ons panel extended the 3D frame's scrollable document
+by 560 CSS pixels. After clipping translated panels at the viewer
+boundary, the document fits the frame. Studio still scrolls internally.
+
+| Client | Frame width | Previous scroll width | Current scroll width |
+| --- | ---: | ---: | ---: |
+| Chrome 159 | 1211 | 1771 | 1211 |
+| Qt WebEngine 6.11.2 | 1291 | 1851 | 1291 |
+
+The [viewer journey](reporting_protocol.md#executable-selectors) opens
+and closes both panels using pointer input. At 480 pixels, an open
+panel can scroll horizontally to expose the 560-pixel panel and its
+two 26-pixel handles. Closing it restores the 480-pixel viewport at
+scroll position zero. OD1 and the three atoms of the negative role
+stay selected. The host checks the active panel after a click because
+the owner can omit the close notification
+([MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)).
+
+A real HTTP 504 exposed a misleading WebGL warning when the Python
+worker reached its ten-second deadline. The new checks inject that
+failure at first open and during reload on both transports. They check
+the available exports, the prior water group and chosen donor role,
+then retry against the real host. The worker deadline is unchanged.
+
+The X11 run used temporary launchers on the [dedicated Xorg service](https://git.uibcdf.org/MolI/MolI-Infraestructura/pulls/18)
+with Chrome's desktop window and Qt's xcb backend. A separate run used
+the [review files](RESUMING.md#prepare-the-system-session-review) and
+checked the WebGL renderer and pixels on the X display. Both runs used
+the local source stage. The packaged Sabueso handoff remains unchanged.
+Human interpretation for S16 and the W14 walkthrough remain separate.
+
 ## Keyboard focus accessibility
 
 The browser selectors in `tests/browser/svg.browser.mjs` and

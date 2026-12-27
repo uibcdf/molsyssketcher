@@ -60,7 +60,9 @@ model to an exact preparation while preserving the independent 2D workflows.
 sessions across Chromium and standalone Qt with fresh source checks.
 [S15](evidence/system_lifetime_20261226.json) checks independent runs,
 native readback and disposal with a pending reply, including separate
-Sabueso Qt checks. Continue with [S16 maintainer review](RESUMING.md#prepare-the-system-session-review).
+Sabueso Qt checks. A separate [automated display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)
+covers the embedded 3D panels, resizing and recovery after a host timeout.
+Continue with [S16 maintainer review](RESUMING.md#prepare-the-system-session-review).
 Keep the pending W14 candidate reproducible while these changes proceed.
 The independent view, editor, file and provider tests remain regression controls.
 

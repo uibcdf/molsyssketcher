@@ -3,62 +3,130 @@ import { inspectRole } from "./receive-system-interface.mjs";
 
 const frameSelector = "#system-model iframe:not([data-pending])";
 
-async function clickGroup(page, name) {
-  const expanded = await page.evaluate(() =>
-    window.model3d.groupPanel.isExpanded(),
+const groupToggle = '[data-molsysviewer-group-panel-toggle="true"]';
+const addonsToggle = "[data-molsysviewer-addons-panel] > button";
+
+async function clickInFrame(page, selector) {
+  const target = { frameSelector, selector };
+  await page.waitForFunction(({ frameSelector, selector }) => {
+    const frame = document.querySelector(frameSelector);
+    const doc = frame.contentDocument;
+    const el = doc.querySelector(selector);
+    if (!el) return false;
+    el.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const box = el.getBoundingClientRect();
+    return el.contains(
+      doc.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+    );
+  }, target);
+  if (page.mouse) {
+    await page.frameLocator(frameSelector).locator(selector).click();
+    return;
+  }
+  const point = await page.evaluate(({ frameSelector, selector }) => {
+    const frame = document.querySelector(frameSelector);
+    frame.scrollIntoView({ block: "center" });
+    const box = frame.contentDocument
+      .querySelector(selector)
+      .getBoundingClientRect();
+    const parent = frame.getBoundingClientRect();
+    return {
+      x: parent.x + frame.clientLeft + box.x + box.width / 2,
+      y: parent.y + frame.clientTop + box.y + box.height / 2,
+    };
+  }, target);
+  for (const type of ["mousePressed", "mouseReleased"])
+    await page.send("Input.dispatchMouseEvent", {
+      ...point,
+      type,
+      button: "left",
+      buttons: type === "mousePressed" ? 1 : 0,
+      clickCount: 1,
+    });
+}
+
+async function togglePanel(page, button, panel) {
+  await clickInFrame(page, button);
+  await page.evaluate(
+    async ({ frameSelector, button, panel }) => {
+      const doc = document.querySelector(frameSelector).contentDocument;
+      const viewer = await doc.defaultView.structureHost.ready;
+      const drawer = doc.querySelector(button).parentElement;
+      // The controller changes first. Allow the child frame to lay out
+      // the handles and finish their slide before measuring or clicking.
+      await new Promise((done) => doc.defaultView.requestAnimationFrame(done));
+      await Promise.all(drawer.getAnimations().map((a) => a.finished));
+      if (viewer.getActivePanel() !== panel)
+        throw Error("The viewer did not switch panels after " + button);
+    },
+    { frameSelector, button, panel },
   );
-  const selectors = expanded
-    ? []
-    : ['[data-molsysviewer-group-panel-toggle="true"]'];
-  selectors.push(
+}
+
+async function clickGroup(page, name) {
+  if (!(await page.evaluate(() => window.model3d.groupPanel.isExpanded()))) {
+    await togglePanel(page, groupToggle, "navigate");
+  }
+  await clickInFrame(
+    page,
     '[data-molsysviewer-group-item][data-group-name^="' + name + '"]',
   );
-  for (const selector of selectors) {
-    await page.waitForFunction(
-      ({ frameSelector, selector }) => {
+}
+
+// Test the document scroll range. A hidden scrollbar can still allow
+// focus or scrolling to displace the entire model.
+export async function checkViewerPanels({ page, check }) {
+  const fits = (width) =>
+    page.evaluate(
+      ({ frameSelector, width }) => {
         const frame = document.querySelector(frameSelector);
-        const doc = frame.contentDocument;
-        const el = doc.querySelector(selector);
-        if (!el) return false;
-        el.scrollIntoView({ block: "nearest", inline: "nearest" });
-        const box = el.getBoundingClientRect();
-        return el.contains(
-          doc.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+        const root = frame.contentDocument.scrollingElement;
+        return (
+          (width === undefined || frame.clientWidth === width) &&
+          root.clientWidth === frame.clientWidth &&
+          root.clientHeight === frame.clientHeight &&
+          root.scrollWidth === root.clientWidth &&
+          root.scrollHeight === root.clientHeight &&
+          root.scrollLeft === 0
         );
       },
-      { frameSelector, selector },
+      { frameSelector, width },
     );
-    if (page.mouse) {
-      await page.frameLocator(frameSelector).locator(selector).click();
-      continue;
-    }
-    const point = await page.evaluate(
-      ({ frameSelector, selector }) => {
-        const frame = document.querySelector(frameSelector);
-        frame.scrollIntoView({ block: "center" });
-        const doc = frame.contentDocument;
-        const el = doc.querySelector(selector);
-        el.scrollIntoView({ block: "nearest", inline: "nearest" });
-        const box = el.getBoundingClientRect();
-        const parent = frame.getBoundingClientRect();
-        return {
-          x: parent.x + frame.clientLeft + box.x + box.width / 2,
-          y: parent.y + frame.clientTop + box.y + box.height / 2,
-        };
+  const resize = (width) =>
+    page.evaluate(
+      (args) => {
+        const frame = document.querySelector(args.frameSelector);
+        frame.style.width = args.width;
       },
-      { frameSelector, selector },
+      { frameSelector, width },
     );
-    for (const type of ["mousePressed", "mouseReleased"])
-      await page.send("Input.dispatchMouseEvent", {
-        ...point,
-        type,
-        button: "left",
-        buttons: type === "mousePressed" ? 1 : 0,
-        clickCount: 1,
-      });
-    if (selector !== selectors.at(-1))
-      await page.waitForFunction(() => window.model3d.groupPanel.isExpanded());
-  }
+  check("closed_panels_fit_viewer", await fits());
+  await togglePanel(page, groupToggle, "navigate");
+  check(
+    "studio_scrolls_inside_viewer",
+    (await page.evaluate((selector) => {
+      const doc = document.querySelector(selector).contentDocument;
+      const tabs = doc.querySelector(
+        "[data-molsysviewer-group-panel-left]",
+      ).firstElementChild;
+      const top = tabs.scrollTop;
+      tabs.scrollTop = tabs.scrollHeight;
+      const scrolled = tabs.scrollTop > top;
+      tabs.scrollTop = top;
+      return scrolled && doc.scrollingElement.scrollTop === 0;
+    }, frameSelector)) && (await fits()),
+  );
+  await resize("480px");
+  await togglePanel(page, groupToggle, null);
+  check("studio_closes_after_resize", await fits(480));
+  await togglePanel(page, addonsToggle, "addons");
+  await togglePanel(page, addonsToggle, null);
+  check("narrow_addons_close_restores_model_width", await fits(480));
+  await resize("");
+  await togglePanel(page, addonsToggle, "addons");
+  check("addons_fit_viewer", await fits());
+  await togglePanel(page, addonsToggle, null);
+  check("both_panels_retract", await fits());
 }
 
 export async function receiveViewer(ctx) {
@@ -143,6 +211,21 @@ export async function receiveViewer(ctx) {
   await page.waitForFunction(
     () => document.querySelector("#status").textContent === "Molecule opened.",
   );
+  await page.evaluate(intercept, "viewer-timeout");
+  await request();
+  check(
+    "host_timeout_allows_first_open_retry",
+    await page.evaluate(() => {
+      const status = document.querySelector("#model-status").textContent;
+      return (
+        status.includes("Python host timed out") &&
+        status.includes("Open in 3D") &&
+        !document.querySelector("#system-model iframe") &&
+        !document.querySelector("#molecular-svg").disabled &&
+        !document.querySelector("#interaction-svg").disabled
+      );
+    }),
+  );
   check("ionic_model", (await show()) === 19);
   await inspectRole(ctx, "OD1", "negative");
   await waitForSelection();
@@ -162,6 +245,17 @@ export async function receiveViewer(ctx) {
   await click("#model-focus");
   await page.waitForFunction(() =>
     document.querySelector("#model-status").textContent.startsWith("Focused"),
+  );
+  await checkViewerPanels(ctx);
+  check(
+    "panels_preserve_mapped_selection",
+    await page.evaluate(
+      () =>
+        workspaceExample.workspace.views.molecular.state.selection
+          ?.semanticId === "OD1" &&
+        window.model3d.currentActiveSelection.atom_indices.join() ===
+          "16,17,18",
+    ),
   );
   await clickGroup(page, "ARG");
   await page.waitForFunction(() => window.events3d.length > 0);
@@ -237,6 +331,22 @@ export async function receiveViewer(ctx) {
   check(
     "choice_keeps_native_group",
     s.role === "leg_1_donor" && s.atoms.length === 3 && s.events.length === 1,
+  );
+  await page.evaluate(intercept, "viewer-timeout");
+  await request();
+  s = await state();
+  check(
+    "host_timeout_preserves_water_and_role_for_reload",
+    s.status.includes("Python host timed out") &&
+      s.status.includes("Reload 3D") &&
+      s.role === "leg_1_donor" &&
+      s.atoms.length === 3 &&
+      s.events.length === 1 &&
+      (await page.evaluate(async (selector) => {
+        const owner =
+          document.querySelector(selector).contentWindow.structureHost;
+        return (await owner.ready) === window.model3d;
+      }, frameSelector)),
   );
   await page.evaluate((selector) => {
     const frame = document.querySelector(selector);

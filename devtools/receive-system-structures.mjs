@@ -2,10 +2,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-// Intercept exactly one response after the real worker returns. A delayed
-// delivery deliberately ignores cancellation in both transports.
+// Intercept one response. Simulate a worker timeout at the transport
+// boundary. Other controls use the real worker and can delay its reply
+// past cancellation in either transport.
 export async function intercept(mode) {
   delete window.releaseStructure;
+  const timeout = JSON.stringify({
+    status: "failed",
+    code: "provider-timeout",
+  });
   const deliver = (text, send) => {
     const result = JSON.parse(text);
     if (mode === "delay") {
@@ -72,6 +77,8 @@ export async function intercept(mode) {
       },
       inspectStructure(key, body) {
         window.molsyssketcherProvider = channel;
+        if (mode === "viewer-timeout")
+          return queueMicrotask(() => receive(key, timeout));
         function capture(id, text) {
           if (id !== key) return;
           bridge.prepared.disconnect(capture);
@@ -86,7 +93,10 @@ export async function intercept(mode) {
     const original = window.fetch;
     window.fetch = async (...args) => {
       window.fetch = original;
+      if (mode === "viewer-timeout")
+        return new Response(timeout, { status: 504 });
       const response = await original(...args);
+      if (!response.ok) return response;
       const text = await response.text();
       return new Promise((resolve) =>
         deliver(text, (value) => resolve(new Response(value))),

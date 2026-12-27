@@ -345,8 +345,14 @@ alone.
    distinguish its donor, hydrogen and acceptor roles by occurrence and
    participant index. Choosing a role leaves the original group selected.
 
+Studio and Add-ons open inside the 3D frame. Scroll within Studio to
+reach the rest of its controls. Below 612 CSS pixels of frame width,
+an open panel needs horizontal scrolling to reach both handles. Closing
+the panel restores the model to the available width and keeps the selection.
+
 **Reload 3D** prepares a fresh model. A failed request leaves the previous
-model available. **Close 3D** also cancels an opening in progress. A new
+model available. If the Python host times out, retry with **Open in 3D**
+or **Reload 3D**. **Close 3D** also cancels an opening in progress. A new
 catalogue or diagram retires the link. If you move to another frame
 inside MolSysViewer, use **Next structure** or **Previous structure** in
 the workspace and reopen 3D for the intended diagram. The workspace

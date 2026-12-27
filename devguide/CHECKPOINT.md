@@ -65,6 +65,13 @@ Qt and the Sabueso Qt window. All three dispose both previous views
 and reopen the verified pair. The participant gallery also preserves
 the interaction drawing's position across a visit and a refused file.
 
+The [Ixtlilton display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)
+uses automated input on the connected GPU display. Closing Studio or
+Add-ons releases the extra horizontal space in the 3D frame. The viewer
+now identifies a Python preparation timeout and offers the applicable
+retry action. [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
+tracks missing panel-close notifications upstream.
+
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact
 analysis names and separate save recovery. The current gallery has an
@@ -78,8 +85,8 @@ measurements from ordinary JSON files in the workspace and complete figures.
   from the shared pins, record the [observations](reporting_protocol.md#executable-selectors)
   and agree the accepted scope in #67. The browser may run remotely.
 - For W14 use the [Nauta walkthrough](WORKSPACE_DESIGN.md#review-on-nauta)
-  and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. No physical
-  display review was performed during S01–S15.
+  and candidate `d1075f998e3ffa2b4daec2f7cd69a82553a7bdbb`. The human
+  review on a physical display remains pending.
 
 ## Earlier milestones
 

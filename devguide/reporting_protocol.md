@@ -234,6 +234,14 @@ cmp "$work/browser-links/ionic.json" "$work/browser-viewer/ionic.json"
 cmp "$work/qt-links/ionic.json" "$work/qt-viewer/ionic.json"
 ```
 
+The `viewer` journey also checks Studio scrolling, panel closure after
+a resize to 480 CSS pixels, and the active OD1 mapping after both panels
+retract. The receiver waits for the panel slide to finish. Its two
+`host_timeout_` checks inject an HTTP 504 or the matching Qt failure
+before the first 1BRS model and before replacing 4G0C. Each retry uses
+the real host. The [Ixtlilton display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)
+records the separate hardware run and the observed worker timeout.
+
 For [S14](evidence/system_session_20261226.json), use the S10 inputs
 generated with `--linked`. Stage once with the editor and the systems
 reader. Run each writer and reader separately. Give each reader the

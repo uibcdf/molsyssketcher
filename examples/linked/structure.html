@@ -11,6 +11,13 @@
     #viewer {
       position: relative;
       height: 100%;
+      /* Closed drawers sit outside the model. Only their handles belong
+         in the viewport. Keep scrolling inside the open panel intact. */
+      overflow: clip;
+    }
+    #viewer[data-panel-open] {
+      /* Leave room for the native panel and both handles in a narrow frame. */
+      min-width: 612px;
     }
   </style>
   <div id="viewer"></div>

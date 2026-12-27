@@ -1,10 +1,24 @@
 import { MolSysViewerController } from "./viewer.js";
 
+const container = document.querySelector("#viewer");
 let viewer;
 let retired = false;
+function syncPanel() {
+  if (viewer)
+    container.toggleAttribute("data-panel-open", !!viewer.getActivePanel());
+}
+
+// The native handle stops click propagation and can close a panel without
+// emitting panel_mode_state. Read the controller after it handles the click.
+function afterPanelClick() {
+  if (container.hasAttribute("data-panel-open"))
+    requestAnimationFrame(syncPanel);
+}
+
 function dispose() {
   if (retired) return;
   retired = true;
+  container.removeEventListener("click", afterPanelClick, true);
   host.receive = null;
   host.ready = null;
   const retiredViewer = viewer;
@@ -20,8 +34,11 @@ const host = {
 window.structureHost = host;
 window.addEventListener("pagehide", dispose, { once: true });
 host.ready = MolSysViewerController.create(
-  document.querySelector("#viewer"),
-  (event) => host.receive?.(event),
+  container,
+  (event) => {
+    if (event.event === "panel_mode_state") syncPanel();
+    host.receive?.(event);
+  },
   undefined,
   { hasInitialStructures: true },
 ).then(
@@ -31,6 +48,8 @@ host.ready = MolSysViewerController.create(
       return null;
     }
     viewer = created;
+    container.addEventListener("click", afterPanelClick, true);
+    syncPanel();
     return viewer;
   },
   (error) => {

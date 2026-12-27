@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "upstream": "https://git.uibcdf.org/MolI/molsysviewer/issues/415",
+  "scope": "Automated 3D frame geometry and 3D preparation recovery on the connected display. The two human reviews remain pending.",
+  "sourceBase": "9f9b80efb950882095d977c994cbf45c5e12c791",
+  "sourceSha256": {
+    "devtools/receive-system-structures.mjs": "2b26b96c766b4ca9c5772ec9387069777e1046407d84e77c3e486595e4d480da",
+    "devtools/receive-system-viewer.mjs": "5201b592813a1bf454c92b3b41a15efdd36313318d74323e8320251405d0e6b9",
+    "examples/linked/structure.html": "360a5240dadd0f1252d997a15be3834b6ee33771e7b6ec70f5a64ea2edcb4de9",
+    "examples/linked/structure.mjs": "3ad60dbdb79a07e9312e9815b44d4069bea6a031d7558b444132fc4c2a65713d",
+    "examples/system-viewer.mjs": "990d994d74554bed178fe269b340658f204de576c7ee15850367a604e30df332"
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86_64, MolI_dev@3.14, Python 3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "display": "On-demand Xorg on HDMI-0, 1920 x 1080 at 60 Hz, NVIDIA RTX 2080 Ti on PCI 03:00.0",
+    "chrome": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "viewerArchive": "b31a29ca4b376d240e2b5229327067fbcfe58284",
+    "viewerJsSha256": "82fa9bfa62f9ef5f3c5e0404920def48dd47c7163653bf21122801ff785b0be0",
+    "otherCheckoutHeadsAtReadback": {
+      "molsysmt": "4519a89f445d1e0a8774ef5dd3fc161707b003b6",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "d0f0b82b216acf2ac2ef85b9d6d8d43895046d3a"
+    }
+  },
+  "inputSha256": {
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "inputs/synthetic-linked.h5msm": "fab625a74be18aa51e9db03fdec8f7e698fa6611b272da01145e1d405ce4806c",
+    "system-review.zip": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+    "review/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "review/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713"
+  },
+  "manifestSha256": {
+    "baseline": "8c16e258e0292adb60c200ba0129dcb0adad0949a2056cb09b48ba6e7e5ab441",
+    "panelFix": "146f0cff6a454067b8677c4f0b394bb8ee599095f26bd8d2a045e1fb552b4640",
+    "panelFixAndTimeoutMessage": "ff39522d87082dd5690b94e28f3d5001816e6dab008b791fc6b980bd90d758b6"
+  },
+  "procedure": [
+    "Prepare linked inputs and stage with --systems --editor --viewer. Use the same private MolSysViewer archive for both hosts.",
+    "Run the viewer journey with temporary desktop launchers, Playwright on visible Chrome and CDP on staged xcb Qt. Only the final stage adds the timeout message.",
+    "Use the panel stage for the separate sessionReader walkthrough and the WebGL and X11 comparison. Restore the interaction inspector before comparing ionic sessions."
+  ],
+  "limits": {
+    "perUnit": "One CPU quota, 2 GiB, no swap, 128 tasks. Serial client processes.",
+    "chrome": "Private browser profile with detached D-Bus, one CPU affinity, one raster thread and reduced process and thread flags.",
+    "qt": "One raster thread in Qt WebEngine.",
+    "interpretation": "Development source stages. No performance threshold, packaged Sabueso admission or human assessment."
+  },
+  "displayCheck": {
+    "manifest": "panelFix",
+    "baseline": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67#issuecomment-17181",
+    "readback": "Compare X11 and the client capture within the central half width and central 60 percent height of the 1BRS canvas. Count pixels with channel spread above 15. Allow an absolute difference of 8 per channel.",
+    "hosts": {
+      "browser": {
+        "passed": 21,
+        "webGL": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 2080 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+        "matchedColorPixels": 2921,
+        "previousScrollWidth": 1771,
+        "frameWidth": 1211,
+        "scrollWidth": 1211,
+        "afterClosingAtNarrowWidth": 480,
+        "selectedIndices": [
+          16,
+          17,
+          18
+        ],
+        "panelEventsForThreeOpensAndThreeCloses": [
+          [
+            "navigate",
+            true
+          ],
+          [
+            "addons",
+            true
+          ],
+          [
+            "addons",
+            true
+          ]
+        ],
+        "savedWithOriginalInspectorSha256": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc"
+      },
+      "qt": {
+        "passed": 23,
+        "webGL": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 2080 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+        "matchedColorPixels": 3399,
+        "previousScrollWidth": 1851,
+        "frameWidth": 1291,
+        "scrollWidth": 1291,
+        "afterClosingAtNarrowWidth": 480,
+        "selectedIndices": [
+          16,
+          17,
+          18
+        ],
+        "panelEventsForThreeOpensAndThreeCloses": [
+          [
+            "navigate",
+            true
+          ],
+          [
+            "addons",
+            true
+          ],
+          [
+            "addons",
+            true
+          ]
+        ],
+        "savedWithOriginalInspectorSha256": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc"
+      }
+    }
+  },
+  "viewerJourney": {
+    "manifest": "panelFixAndTimeoutMessage",
+    "injectedTimeout": "HTTP 504 in the browser and provider-timeout on the Qt channel before initial 1BRS opening and 4G0C reload. The subsequent model loads use real workers.",
+    "hosts": {
+      "browser": {
+        "passed": 27,
+        "errors": [],
+        "wallSeconds": 92.1,
+        "unitMemoryPeakBytes": 813645824,
+        "unitTasksPeak": 111,
+        "taskLimitEvents": 0,
+        "ionicWorkspaceSha256": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+      },
+      "qt": {
+        "passed": 29,
+        "errors": [],
+        "wallSeconds": 99.0,
+        "unitMemoryPeakBytes": 1076699136,
+        "unitTasksPeak": 59,
+        "taskLimitEvents": 0,
+        "ionicWorkspaceSha256": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+      }
+    },
+    "commonChecks": [
+      "host_timeout_allows_first_open_retry",
+      "ionic_model",
+      "whole_asp_role",
+      "closed_panels_fit_viewer",
+      "studio_scrolls_inside_viewer",
+      "studio_closes_after_resize",
+      "narrow_addons_close_restores_model_width",
+      "addons_fit_viewer",
+      "both_panels_retract",
+      "panels_preserve_mapped_selection",
+      "group_to_positive_no_echo",
+      "missing_constituent_retains_both_views_and_model",
+      "partial_role_not_promoted",
+      "catalogue_change_retires_model",
+      "bridge_model",
+      "deuterium_source_4394_to_model_34",
+      "water_group_choices",
+      "choice_keeps_native_group",
+      "host_timeout_preserves_water_and_role_for_reload",
+      "reopened_model",
+      "retired_host_and_choice_are_inert",
+      "same_size_model_is_stale",
+      "three_frame_model",
+      "trajectory_change_is_stale",
+      "stored_frame_one",
+      "close_discards_late_model",
+      "mixed_states_refused_with_both_exports_available"
+    ],
+    "qtAdditionalChecks": [
+      "qt_open_and_save_dialogs",
+      "normal_window_close"
+    ]
+  },
+  "observations": [
+    "An early headless probe reached the task limit. A reduced probe timed out during a panel click. Clipping alone made a handle unreachable at 480 px.",
+    "An early Chrome run sampled Studio closure too soon. A Qt run missed the water group choice. The driver now waits for frame layout and the panel transition.",
+    "The panel stage passed 25 Chrome and 27 Qt checks with diagnostics. A later Chrome run failed to open 4G0C. A separate repeat measured HTTP 504 after 10128 ms on the first 1BRS model. Only that repeat recorded HTTP status.",
+    "The final runs retained the ten-second worker deadline and used less busy CPUs within the same quota. The synthetic mixed-state control was regenerated. The three owner H5MSM inputs match the S13 receipt.",
+    "The two clients saved identical 1BRS workspaces matching the S13 receipt with and without the 3D runtime. The separate session save matched the review file after restoring the active inspector."
+  ]
+}

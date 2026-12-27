@@ -379,6 +379,11 @@ export function mountSystemViewer({ runtime, interaction, forward, reverse }) {
             "MolSysViewer or MolSysMT is missing from the Python host.",
           "provider-busy":
             "Finish the current file operation before opening 3D.",
+          "provider-timeout":
+            "The Python host timed out preparing the 3D model. " +
+            (live
+              ? "The previous model is still available. Choose Reload 3D to retry."
+              : "The diagram is still available. Choose Open in 3D to retry."),
           "invalid-structure":
             "Could not verify the new 3D model against this structure." +
             (live ? " The previous model is still available." : ""),
