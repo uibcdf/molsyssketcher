@@ -1,0 +1,524 @@
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { prepareSystemSessionSnapshot } from "../dist/index.js";
+import { inspectRole } from "./receive-system-interface.mjs";
+import { intercept, openSystem } from "./receive-system-structures.mjs";
+
+const json = (dir, name) => JSON.parse(readFileSync(join(dir, name + ".json")));
+const status = (page, text) =>
+  page.waitForFunction(
+    (s) => document.querySelector("#status").textContent === s,
+    text,
+  );
+async function action({ page, click }, selector) {
+  await click(selector);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#system-cancel").disabled &&
+      document.querySelector("#cancel").disabled,
+  );
+  const message = await page.evaluate(
+    () => document.querySelector("#system-status").textContent,
+  );
+  if (message) throw Error(selector + " " + message);
+}
+
+export async function writeSession(ctx) {
+  const { page, click, check, save, output, previous } = ctx;
+  await page.waitForFunction(() => !!window.workspaceExample);
+  const moved = join(output, "moved");
+  mkdirSync(moved);
+  async function open(name, key) {
+    copyFileSync(join(previous, name + ".h5msm"), join(moved, key + ".h5msm"));
+    await openSystem(ctx, name);
+    await action(ctx, "#system-open");
+  }
+  async function snapshot(name) {
+    await save("#save-session", name + ".json");
+    const saved = json(output, name);
+    const file = prepareSystemSessionSnapshot(saved);
+    if (!isDeepStrictEqual(saved, file))
+      throw Error("Session changed during preparation.");
+    return file;
+  }
+  await open("temporal-presence", "temporal");
+  await click("#system-temporal-title");
+  await page.evaluate(() => {
+    for (const [key, value] of [
+      ["sample", "2,0,1,0"],
+      ["weights", "2,1,50"],
+    ]) {
+      const node = document.querySelector("#system-" + key);
+      node.value = value;
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  await action(ctx, "#system-summarize");
+  await page.evaluate(() => {
+    const weights = document.querySelector("#system-weights");
+    weights.value = "0,0,0";
+    weights.dispatchEvent(new Event("input", { bubbles: true }));
+    const v = workspaceExample.workspace.views.interaction;
+    v.setFilter({ occurrenceIndices: [1] }, v.state.accepted.scene.generation);
+  });
+  const temporal = await snapshot("temporal");
+  check(
+    "session_records_only_accepted_temporal_scope_and_filter",
+    isDeepStrictEqual(temporal.interaction.filter.occurrenceIndices, [1]) &&
+      temporal.molecular === null &&
+      temporal.presentation.summaryOpen &&
+      isDeepStrictEqual(temporal.summary, {
+        indices: [2, 0, 1, 0],
+        weights: [2, 1, 50],
+      }) &&
+      temporal.frame.analysisIndex === 0,
+  );
+  await action(ctx, "#system-next");
+  const empty = await snapshot("empty");
+  check(
+    "session_retains_scope_on_empty_structure",
+    empty.frame.analysisIndex === 1 &&
+      isDeepStrictEqual(empty.summary, temporal.summary),
+  );
+  await open("synthetic-pages", "paged");
+  await action(ctx, "#system-later");
+  const paged = await snapshot("paged");
+  check(
+    "session_retains_native_page_query",
+    paged.interaction.document.page.native.page.offset === 8 &&
+      paged.summary === null,
+  );
+  async function draw(query) {
+    await action(ctx, "#system-browse");
+    await page.evaluate((query) => {
+      document.querySelector("#status").textContent = "";
+      const s = document.querySelector("#system-search");
+      s.value = query;
+      s.dispatchEvent(new Event("input"));
+    }, query);
+    await action(ctx, "#system-draw");
+    await status(page, "Molecule opened.");
+  }
+  await open("synthetic-linked", "changed-state");
+  await draw("molecule 0");
+  await action(ctx, "#system-next");
+  await action(ctx, "#system-next");
+  const changed = await snapshot("changed-state");
+  const original = changed.molecular.document.provider.options.h5msm.frame;
+  check(
+    "session_keeps_two_distinct_preparations",
+    changed.systemDrawing &&
+      original.analysisIndex === 0 &&
+      changed.frame.analysisIndex === 2 &&
+      original.chemicalStateIndex !== changed.frame.chemicalStateIndex,
+  );
+  await open("1brs-ionic", "ionic");
+  await draw("ASP D39");
+  await inspectRole(ctx, "OD1", "negative");
+  await click('[data-role-atom="OD1"]');
+  await page.evaluate(() => {
+    for (const [id, value] of [
+      ["layout", "split"],
+      ["split", "57"],
+      ["compact", true],
+      ["active-pane", "interaction"],
+    ]) {
+      const node = document.getElementById(id);
+      if (id === "compact") node.checked = value;
+      else node.value = value;
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  const ionic = await snapshot("ionic");
+  await save("#save", "workspace.json");
+  const pair = json(output, "workspace");
+  check(
+    "session_keeps_exact_pair_and_layout",
+    ionic.systemDrawing &&
+      ionic.source.name === "1brs-ionic.h5msm" &&
+      isDeepStrictEqual(pair.interaction, ionic.interaction) &&
+      isDeepStrictEqual(pair.molecular, ionic.molecular) &&
+      isDeepStrictEqual(ionic.presentation, {
+        layout: "split",
+        split: 57,
+        compact: true,
+        active: "interaction",
+        summaryOpen: false,
+      }),
+  );
+  const different = readFileSync(join(moved, "ionic.h5msm"));
+  different[different.length - 1] ^= 1;
+  writeFileSync(join(output, ionic.source.name), different);
+  for (const [name, source, mutate] of [
+    ["future", ionic, (f) => f.schemaVersion++],
+    ["frame", ionic, (f) => f.frame.structureIndex++],
+    ["path", ionic, (f) => (f.source.name = "../file.h5msm")],
+    ["trust", ionic, (f) => (f.pageVerifiedByHost = true)],
+    ["scope", temporal, (f) => f.summary.indices.push(3)],
+    ["layout", ionic, (f) => (f.presentation.split = 70)],
+    ["weights", temporal, (f) => f.summary.weights.pop()],
+    ["draft", ionic, (f) => (f.draft = {})],
+  ]) {
+    const f = structuredClone(source);
+    mutate(f);
+    let code;
+    try {
+      prepareSystemSessionSnapshot(f, {
+        frame: source.frame,
+        diagram: source.interaction.document,
+        drawing: source.molecular?.document ?? null,
+      });
+    } catch (e) {
+      code = e.code;
+    }
+    check(
+      "session_rejects_" + name,
+      code === (name === "future" ? "unsupported-schema" : "invalid-input"),
+    );
+    if (name === "future" || name === "frame")
+      writeFileSync(join(output, name + ".json"), JSON.stringify(f));
+  }
+}
+
+// A second application process receives only the writer's files.
+export async function openSession(ctx) {
+  const { page, click, check, save, load, previous, output } = ctx;
+  const opened = "System session opened. Source and page verified.";
+  const canceled = "Opening canceled.";
+  const refused = "The workspace could not be opened.";
+  await page.waitForFunction(() => !!window.workspaceExample);
+  const file = async (name) => {
+    await page.evaluate(
+      () => (document.querySelector("#status").textContent = ""),
+    );
+    await load("#open-file", join(previous, name + ".json"));
+  };
+  const prompt = async (name) => {
+    await file(name);
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#session-picker").open ||
+        document.querySelector("#status").textContent ===
+          "The workspace could not be opened.",
+    );
+    const found = await page.evaluate(() => [
+      document.querySelector("#session-picker").open,
+      document.querySelector("#session-name").textContent,
+      document.querySelector("#session-digest").textContent,
+    ]);
+    const { source } = json(previous, name);
+    if (!isDeepStrictEqual(found, [true, source.name, source.sha256]))
+      throw Error("Missing source prompt for " + name);
+  };
+  const source = (name) =>
+    load("#session-source", join(previous, "moved", name + ".h5msm"));
+  const finish = async () => {
+    await page.waitForFunction(() => {
+      const get = (id) => document.getElementById(id);
+      return (
+        get("cancel").disabled ||
+        get("draft-guard").open ||
+        (get("session-picker").open &&
+          !get("session-source").disabled &&
+          !get("session-message").textContent.startsWith("Your current"))
+      );
+    });
+    return page.evaluate(() => {
+      const get = (id) => document.getElementById(id);
+      return get("session-picker").open
+        ? get("session-message").textContent
+        : get("draft-guard").open
+          ? "guard"
+          : get("status").textContent;
+    });
+  };
+  const restore = async (name, key = name) => {
+    await prompt(name);
+    await source(key);
+    const result = await finish();
+    if (result !== opened) throw Error(name + " " + result);
+  };
+  const cancel = async () => {
+    await click("#session-cancel");
+    await status(page, canceled);
+  };
+  const state = () =>
+    page.evaluate(() => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      const { accepted } = interaction.state;
+      const get = (id) => document.getElementById(id);
+      return {
+        index: accepted.document.page.structureIndex,
+        verified: !!accepted.pageVerifiedByHost,
+        filter: accepted.scene.filter.occurrenceIndices,
+        offset: accepted.document.page.native.page.offset,
+        name: get("system-name").textContent,
+        position: get("system-position").textContent,
+        summary: get("system-summary").textContent,
+        open: get("system-temporal").open,
+        sample: get("system-sample").value,
+        weights: get("system-weights").value,
+        active:
+          get("system-summary").querySelector("[aria-current]")?.dataset
+            .viewStructure,
+        draft:
+          get("draft-tools")?.hidden === false &&
+          !get("draft-atom").querySelector('option[value="atom:0"]'),
+        system: !get("save-session").hidden,
+        layout: [
+          get("layout").value,
+          get("split").value,
+          get("compact").checked,
+          get("active-pane").value,
+        ],
+        atom: molecular.state.selection?.semanticId,
+        link: document.querySelector("[data-workspace-relationship]").dataset
+          .workspaceRelationship,
+        members: Array.from(
+          document.querySelectorAll("[data-role-atom]"),
+          (node) => node.dataset.roleAtom,
+        ),
+      };
+    });
+  await page.evaluate(() => {
+    document.querySelector("#import-tools").open = true;
+    document.querySelector("#source-text").value = "CCO";
+  });
+  await click("#import-submit");
+  await status(page, "Molecule prepared.");
+  async function edit() {
+    await click("#draft-start");
+    await page.waitForFunction(
+      () => !!document.querySelector('#draft-atom option[value="atom:0"]'),
+    );
+    await page.evaluate(() => {
+      const a = document.querySelector("#draft-atom");
+      a.value = "atom:0";
+      a.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click("#draft-remove-atom");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-undo").disabled,
+    );
+  }
+  await edit();
+  await save("#save-active-draft", "molecular-draft.json");
+  await restore("temporal");
+  let s = await state();
+  check(
+    "relocated_filtered_page_and_recomputed_presence",
+    s.index === 0 &&
+      s.verified &&
+      s.name === "temporal.h5msm" &&
+      s.system &&
+      s.open &&
+      s.active === "0" &&
+      s.sample === "2, 0, 1, 0" &&
+      s.weights === "2, 1, 50" &&
+      s.summary.includes("Uniform denominator 2 · Weighted denominator 3") &&
+      s.summary.includes("1 / 2") &&
+      s.summary.includes("2 / 3") &&
+      isDeepStrictEqual(s.filter, [1]),
+  );
+  check(
+    "diagram_only_preserves_draft",
+    s.draft && json(output, "molecular-draft").kind === "molecular-view-draft",
+  );
+  await save("#save-session", "with-draft.json");
+  const withDraft = json(output, "with-draft");
+  check(
+    "session_saves_original_without_edits",
+    withDraft.molecular.document.original.data === "CCO" &&
+      !withDraft.systemDrawing &&
+      !Object.hasOwn(withDraft, "draft"),
+  );
+  await click("#draft-discard");
+  await load("#open-draft-file", join(output, "molecular-draft.json"));
+  await status(page, "Draft opened.");
+  s = await state();
+  check(
+    "independent_draft_recovery",
+    s.draft && s.verified && s.summary.includes("2 / 3") && s.system,
+  );
+  await click("#draft-discard");
+  await action(ctx, '[data-view-structure="2"]');
+  s = await state();
+  check(
+    "reopened_summary_revisits_unevaluated_page",
+    s.index === 2 && s.verified && s.position.includes("Not evaluated"),
+  );
+  await restore("empty", "temporal");
+  s = await state();
+  check(
+    "same_scope_distinguishes_empty",
+    s.index === 1 &&
+      s.verified &&
+      s.summary.includes("2 / 3") &&
+      s.active === "1" &&
+      s.position.includes("Evaluated · no observations"),
+  );
+  await restore("paged");
+  s = await state();
+  check(
+    "restored_last_window",
+    s.verified &&
+      s.offset === 8 &&
+      s.position.includes("Showing 9–9") &&
+      !s.summary,
+  );
+  await action(ctx, "#system-earlier");
+  check("page_navigation_after_relocation", (await state()).offset === 0);
+  await edit();
+  await prompt("changed-state");
+  await source("changed-state");
+  check("modified_draft_requires_confirmation", (await finish()) === "guard");
+  await click("#draft-guard-cancel");
+  await status(page, canceled);
+  s = await state();
+  check(
+    "guard_cancellation_preserves_draft_and_page",
+    s.draft && s.name === "paged.h5msm" && s.verified && s.offset === 0,
+  );
+  await click("#draft-discard");
+  await restore("changed-state");
+  s = await state();
+  check(
+    "drawing_prepared_on_original_structure_stays_unlinked",
+    s.verified &&
+      s.index === 2 &&
+      s.link === "different-context" &&
+      !s.members.length,
+  );
+  await action(ctx, "#system-previous");
+  s = await state();
+  check(
+    "compatible_preparation_restores_links",
+    s.verified && s.index === 1 && s.link === "mapped",
+  );
+  await restore("ionic");
+  s = await state();
+  check(
+    "verified_replay_of_linked_drawing_and_layout",
+    s.verified &&
+      s.name === "ionic.h5msm" &&
+      s.link === "mapped" &&
+      isDeepStrictEqual(s.layout, ["split", "57", true, "interaction"]),
+  );
+  await inspectRole(ctx, "OD1", "negative");
+  await click('[data-role-atom="OD1"]');
+  s = await state();
+  check(
+    "restored_role_to_deposited_atom",
+    s.atom === "OD1" && s.members.join() === "CG,OD1,OD2",
+  );
+  await save("#save", "ionic.json");
+  await save("#molecular-svg", "molecular.svg");
+  await save("#interaction-svg", "interaction.svg");
+  check(
+    "same_pair_after_replay",
+    isDeepStrictEqual(json(previous, "workspace"), json(output, "ionic")),
+  );
+  await page.evaluate(() => {
+    const { interaction: i, molecular: m } = workspaceExample.workspace.views;
+    const a = i.state.accepted,
+      b = m.state.accepted,
+      x = i.state.selection,
+      y = m.state.selection;
+    window.kept = () =>
+      workspaceExample.workspace.views.interaction === i &&
+      i.state.accepted === a &&
+      m.state.accepted === b &&
+      i.state.selection === x &&
+      m.state.selection === y;
+  });
+  const intact = async () =>
+    isDeepStrictEqual(s, await state()) &&
+    (await page.evaluate(() => window.kept()));
+  await file("future");
+  await status(page, refused);
+  check("unsupported_session_retains_pair", await intact());
+  await prompt("ionic");
+  await cancel();
+  check("missing_source_retains_pair", await intact());
+  await prompt("ionic");
+  await load("#session-source", join(previous, "1brs-ionic.h5msm"));
+  check(
+    "changed_bytes_retained_name_refused",
+    (await finish()).startsWith("Different file contents.") && (await intact()),
+  );
+  await cancel();
+  await prompt("frame");
+  await source("ionic");
+  check(
+    "changed_frame_refused_before_publication",
+    (await finish()).includes("does not match") && (await intact()),
+  );
+  await cancel();
+  await prompt("temporal");
+  await page.evaluate(intercept, "alter");
+  await source("temporal");
+  check(
+    "altered_measurement_refused_before_publication",
+    (await finish()).includes("does not match") && (await intact()),
+  );
+  await cancel();
+  await prompt("temporal");
+  await page.evaluate(intercept, "delay");
+  await source("temporal");
+  await page.waitForFunction(() => !!window.releaseStructure);
+  await cancel();
+  await page.evaluate(() => window.releaseStructure());
+  check("canceled_late_source_retains_pair", await intact());
+  await prompt("ionic");
+  // Alter only the seal on the way to the actual Python verifier. At this
+  // point the saved and freshly prepared documents match byte for byte.
+  await page.evaluate(async () => {
+    const change = (body) => {
+      const req = JSON.parse(body);
+      const record = Object.values(JSON.parse(req.quantityRecordsText))[0];
+      const d = record.digest;
+      req.quantityRecordsText = req.quantityRecordsText.replace(
+        d,
+        d.slice(0, -1) + (d.endsWith("0") ? "1" : "0"),
+      );
+      window.changedVerifierRequest = true;
+      return JSON.stringify(req);
+    };
+    const channel = window.molsyssketcherProvider;
+    if (channel) {
+      const bridge = await channel;
+      window.molsyssketcherProvider = Promise.resolve({
+        prepared: bridge.prepared,
+        inspectStructure: (...args) => bridge.inspectStructure(...args),
+        cancel: (key) => bridge.cancel(key),
+        verifyPage(key, body) {
+          window.molsyssketcherProvider = channel;
+          bridge.verifyPage(key, change(body));
+        },
+      });
+    } else {
+      const original = window.fetch;
+      window.fetch = (url, options) => {
+        if (!String(url).endsWith("verify-quantities"))
+          return original(url, options);
+        window.fetch = original;
+        return original(url, { ...options, body: change(options.body) });
+      };
+    }
+  });
+  await source("ionic");
+  check(
+    "fresh_verifier_refusal_preserves_both_picks",
+    (await finish()) === refused &&
+      (await page.evaluate(() => window.changedVerifierRequest === true)) &&
+      (await intact()),
+  );
+  await file("workspace");
+  await status(page, "Workspace opened.");
+  s = await state();
+  check(
+    "ordinary_file_does_not_inherit_verification_or_link",
+    !s.verified && !s.system && s.link !== "mapped",
+  );
+}

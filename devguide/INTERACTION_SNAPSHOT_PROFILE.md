@@ -158,6 +158,13 @@ pane. No verification state is serialized. Both default hosts report
 schema checks even after opening a workspace previously accepted by a
 strict host. The complete figure flags unverified measurements in the SVG.
 
+For [system sessions](SYSTEMS_PROFILE.md#resume-a-system-session),
+`workspace.replace(snapshot, { verifyPage })` requests verification on
+this opening only. A verifier installed when creating the workspace takes
+precedence. A refused candidate leaves both accepted views in place.
+Cancellation retires the candidate while its pending verifier drains.
+Subsequent ordinary openings and undo use the workspace's original policy.
+
 Both profiles check the full native relation catalogue against MolSysMT's
 declared evaluation scope. Known source atom indices must be distinct.
 Unknown positions may repeat as `-1`. An internal relation must stay in the

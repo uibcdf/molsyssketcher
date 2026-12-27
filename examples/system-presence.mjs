@@ -203,11 +203,12 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
   const output = field("summary"),
     notice = field("sample-notice");
   const heading = "Temporal presence";
-  let entry, accepted;
+  let entry, accepted, acceptedRequest;
 
   function reset(row) {
     entry = row;
     accepted = undefined;
+    acceptedRequest = null;
     form.reset();
     title.textContent = heading;
     output.replaceChildren();
@@ -277,7 +278,8 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
     }
   }
 
-  function accept(candidate, request, current) {
+  // Build and check the complete result before replacing any live controls.
+  function stage(candidate, request, current) {
     const summary = checkPresence(candidate, request, inspect);
     if (current)
       checkSourcePage(candidate, current.diagram, current.atoms, current.frame);
@@ -368,21 +370,34 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
       table.replaceWith(scroller);
       scroller.append(table);
     }
-    output.replaceChildren(section);
-    notice.textContent = "";
-    title.textContent =
-      heading +
-      " · " +
-      uniformDenominator +
-      " of " +
-      structures.length +
-      " evaluated";
-    accepted = candidate;
-    showFrame(current?.index);
+    return (restore = false) => {
+      output.replaceChildren(section);
+      notice.textContent = "";
+      title.textContent =
+        heading +
+        " · " +
+        uniformDenominator +
+        " of " +
+        structures.length +
+        " evaluated";
+      accepted = candidate;
+      acceptedRequest = request;
+      if (restore) {
+        sample.value = request.indices.join(", ");
+        vector.value = request.weights?.join(", ") ?? "";
+      }
+      showFrame(current?.index);
+    };
   }
   return {
     reset,
-    accept,
+    stage,
+    accept(candidate, request, current) {
+      stage(candidate, request, current)();
+    },
+    get request() {
+      return acceptedRequest;
+    },
     refuse,
     showFrame,
     checkPage(diagram, atoms, frame) {

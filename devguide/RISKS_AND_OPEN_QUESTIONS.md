@@ -10,8 +10,10 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
   [S07](evidence/system_molecular_selection_20261226.json) retains each
   drawing's selected row and verifies the specific 1BRS deposited map.
   [S10](evidence/system_frame_comparison_20261226.json) checks all four
-  atom maps and the preparation before rebinding a live selection. S14
-  must recheck the source before restoring these links from a saved session.
+  atom maps and the preparation before rebinding a live selection.
+  [S14](evidence/system_session_20261226.json) rechecks the file bytes,
+  frame and documents before restoring live links. A provider upgrade
+  that changes a prepared drawing can prevent session replay.
 - A small H5MSM file may require substantially more memory when decoded.
   [S08](evidence/system_catalogue_20261214.json) limits the catalogue
   worker and tests cleanup. S07 and S09–S12 share the same worker limits
@@ -22,8 +24,9 @@ The [0.4.0 proposal](SYSTEMS_PLAN.md) has three early boundaries to test.
 - Two observations can represent one presence. S03 checks the owner's
   reduction. [S11](evidence/system_temporal_presence_20261226.json)
   verifies the denominator, reordered samples and links to observations.
-  S14 must restore the requested sample and its local weight axis only
-  after verifying the original source and repeating the query.
+  S14 restores the accepted sample and its local weight axis after
+  verifying the original source and repeating the query. Unsaved changes
+  to the form do not replace the scope of the visible result.
 
 ## Scientific workspace review
 

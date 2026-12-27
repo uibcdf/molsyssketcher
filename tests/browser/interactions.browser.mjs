@@ -241,6 +241,81 @@ test("workspace structure verification follows only the requested candidate and 
     );
   }));
 
+test("workspace session verifier is atomic, cancellable and confined to one opening", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const mount = document.querySelector("#a");
+      const w = api.createSketcherWorkspace(mount, { instanceId: "session" });
+      const entered = Promise.withResolvers(),
+        held = Promise.withResolvers();
+      let snapshot;
+      const results = [];
+      try {
+        const before = w.views;
+        await before.molecular.replace(corpus[0].document);
+        await before.interaction.replace(diagrams[0].input);
+        snapshot = w.exportSnapshot();
+        const denied = await w.replace(snapshot, {
+          verifyPage: async () => false,
+        });
+        results.push(denied.status, before === w.views);
+        const pending = w.replace(snapshot, {
+          verifyPage: async (_page, { signal }) => {
+            entered.resolve(signal);
+            await held.promise;
+            return true;
+          },
+        });
+        const signal = await entered.promise;
+        w.cancel();
+        results.push(
+          (await pending).status,
+          signal.aborted,
+          before === w.views,
+        );
+        const fresh = w.replace(snapshot, { verifyPage: async () => true });
+        held.resolve();
+        results.push(
+          (await fresh).status,
+          w.views.interaction.state.accepted.pageVerifiedByHost,
+        );
+        results.push(
+          (await w.replace(snapshot)).status,
+          !!w.views.interaction.state.accepted.pageVerifiedByHost,
+        );
+      } finally {
+        held.resolve();
+        w.dispose();
+      }
+      const strict = api.createSketcherWorkspace(
+        mount,
+        { instanceId: "always-check" },
+        async () => false,
+      );
+      try {
+        results.push(
+          (await strict.replace(snapshot, { verifyPage: async () => true }))
+            .status,
+        );
+        return results;
+      } finally {
+        strict.dispose();
+      }
+    });
+    assert.deepEqual(result, [
+      "failed",
+      true,
+      "superseded",
+      true,
+      true,
+      "accepted",
+      true,
+      "accepted",
+      false,
+      "failed",
+    ]);
+  }));
+
 test("workspace cancellation settles before a held page verifier and preserves its slot", async () =>
   withPage(async (page) => {
     for (const deadline of [null, 10_000]) {

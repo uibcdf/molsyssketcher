@@ -499,6 +499,7 @@
       gap: 12px;
       margin-block: 12px;
     }
+    #session-picker,
     #draft-guard {
       box-sizing: border-box;
       max-width: min(30rem, 92vw);
@@ -507,9 +508,11 @@
       border: 1px solid #b9cccc;
       border-radius: 8px;
     }
+    #session-picker::backdrop,
     #draft-guard::backdrop {
       background: #17323b66;
     }
+    #session-picker h2,
     #draft-guard h2 {
       margin: 0;
       font-size: 1.15rem;
@@ -517,6 +520,17 @@
     #draft-guard button {
       padding: 0.4rem 0.6rem;
       margin-block: 0.2rem;
+    }
+    #session-picker strong,
+    #session-picker code {
+      overflow-wrap: anywhere;
+    }
+    #session-picker .file-action {
+      display: inline-block;
+      color: white;
+    }
+    #session-picker .file-action:hover {
+      color: #124d42;
     }
     #draft-guard-save:enabled {
       background: #185744;
@@ -957,6 +971,13 @@
     <div class="exports" id="exports" hidden>
       <button id="undo" disabled>Undo opening</button>
       <button id="save" disabled>Save workspace</button>
+      <button
+        id="save-session"
+        hidden
+        title="Save the current analysis, accepted sample and views. Keep the H5MSM file and any draft separately."
+      >
+        Save session
+      </button>
       <button id="save-active-draft" hidden>Save draft</button>
       <button id="molecular-svg" disabled>Export molecular SVG</button>
       <button id="interaction-svg" disabled>Export interaction SVG</button>
@@ -1135,6 +1156,24 @@
     </div>
     <div class="reference-tools" data-role-target hidden></div>
   </template>
+  <dialog id="session-picker" aria-labelledby="session-title">
+    <h2 id="session-title">Locate the session's H5MSM file</h2>
+    <p>
+      Choose <strong id="session-name"></strong> or an identical copy. The name
+      and folder can change.
+    </p>
+    <p>Expected SHA-256 <code id="session-digest"></code></p>
+    <p id="session-message" role="status">
+      Your current work stays open until verification succeeds.
+    </p>
+    <div class="exports">
+      <label class="file-action"
+        >Choose H5MSM
+        <input id="session-source" type="file" accept=".h5msm" />
+      </label>
+      <button type="button" id="session-cancel">Cancel</button>
+    </div>
+  </dialog>
   <dialog
     id="draft-guard"
     aria-labelledby="draft-guard-title"

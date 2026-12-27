@@ -36,6 +36,9 @@ changes and whole-run memory measurements on Ixtlilton.
 [S13](evidence/system_viewer_20261226.json) covers the optional
 MolSysViewer link for a verified H5MSM page, including partial picks,
 ambiguous roles and retirement of a stale model or structure.
+[S14](evidence/system_session_20261226.json) checks versioned sessions
+across both clients, including source relocation, replay, fresh quantity
+verification, independent draft recovery and native readback of the figures.
 The separate acceptance record for the previous workspace stays in #66.
 
 ## Integrity and usability review — 2026-12-26

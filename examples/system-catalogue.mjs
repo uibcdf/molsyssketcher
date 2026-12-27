@@ -1,7 +1,12 @@
 import { requestQt } from "./workspace-provider.mjs";
-import { mountSystemMolecules } from "./system-molecules.mjs";
+import {
+  checkDrawing,
+  checkTargets,
+  mountSystemMolecules,
+} from "./system-molecules.mjs";
 import { checkAxes, linkDrawing, mountComparison } from "./system-links.mjs";
 import { mountPresence, pageSize } from "./system-presence.mjs";
+import { chooseSessionSource } from "./system-session.mjs";
 
 const limit = 8 * 1024 ** 2;
 const failures = new Map([
@@ -84,6 +89,18 @@ async function readCatalogue(buffer, signal, request) {
   const result = await response.json();
   if (!response.ok) throw Error(result?.code);
   return result;
+}
+
+async function sourceBytes(file, signal) {
+  if (!file.size || file.size > limit) throw Error("input-limit");
+  const buffer = await file.arrayBuffer();
+  signal.throwIfAborted();
+  const hash = await crypto.subtle.digest("SHA-256", buffer);
+  const digest = Array.from(new Uint8Array(hash), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+  signal.throwIfAborted();
+  return { buffer, digest };
 }
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0;
@@ -318,6 +335,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
 
 export function mountCatalogue({
   publish,
+  prepareSession,
   viewer,
   openMolecule,
   compare,
@@ -333,9 +351,11 @@ export function mountCatalogue({
   const status = field("status");
   const select = field("analysis");
   const panel = field("catalogue");
+  const saveSession = document.getElementById("save-session");
   let active;
   let accepted;
   let source;
+  let sourceName;
   let readingPage = false;
   let readingMolecule = false;
   let readingPresence = false;
@@ -354,6 +374,7 @@ export function mountCatalogue({
     },
   );
   function resetFrame() {
+    saveSession.hidden = true;
     viewer?.bind(null);
     current = undefined;
     comparison.show();
@@ -547,6 +568,39 @@ export function mountCatalogue({
     showCounts();
   };
 
+  function showPage(result, atoms, frame, row, revisit) {
+    const i = frame.analysisIndex;
+    saveSession.hidden = false;
+    const raw = result.page.native.page;
+    current = {
+      diagram: result,
+      atoms,
+      frame,
+      index: i,
+      offset: raw.offset,
+      limit: raw.limit,
+      total: raw.total_count,
+      next: raw.next_offset,
+    };
+    viewer?.bind(current, loadModel);
+    const coverage =
+      row.coverage === "unevaluated"
+        ? "Not evaluated"
+        : row.coverage === "evaluated-empty"
+          ? "Evaluated · no observations"
+          : `Evaluated · ${raw.total_count} observation${raw.total_count === 1 ? "" : "s"}`;
+    position.textContent = `Structure ${i} · Source ${row.sourceIndex} · Stored structure ${frame.structureIndex} · Chemical state ${frame.chemicalStateIndex} · ${coverage}`;
+    if (raw.total_count > raw.limit)
+      position.textContent += ` · Showing ${raw.offset + 1}–${raw.offset + raw.occurrence_indices.length}`;
+    document.getElementById("systems").open = false;
+    status.textContent = "";
+    comparison.show(current);
+    presence.showFrame(i, revisit?.fromSummary);
+    refresh();
+    if (revisit?.occurrence !== undefined)
+      inspect(current.diagram, revisit.occurrence);
+  }
+
   async function navigate(i, pageOffset = 0, revisit) {
     const entry = selected();
     if (!entry || !count(i) || i >= entry.nStructures || !count(pageOffset))
@@ -583,34 +637,7 @@ export function mountCatalogue({
       const result = await publish(diagram, job.signal);
       if (active !== job) return;
       if (!result) throw Error("provider-busy");
-      const raw = diagram.page.native.page;
-      current = {
-        diagram: result,
-        atoms,
-        frame,
-        index: i,
-        offset: raw.offset,
-        limit: raw.limit,
-        total: raw.total_count,
-        next: raw.next_offset,
-      };
-      viewer?.bind(current, loadModel);
-      const coverage =
-        row.coverage === "unevaluated"
-          ? "Not evaluated"
-          : row.coverage === "evaluated-empty"
-            ? "Evaluated · no observations"
-            : `Evaluated · ${raw.total_count} observation${raw.total_count === 1 ? "" : "s"}`;
-      position.textContent = `Structure ${i} · Source ${row.sourceIndex} · Stored structure ${frame.structureIndex} · Chemical state ${frame.chemicalStateIndex} · ${coverage}`;
-      if (raw.total_count > raw.limit)
-        position.textContent += ` · Showing ${raw.offset + 1}–${raw.offset + raw.occurrence_indices.length}`;
-      document.getElementById("systems").open = false;
-      status.textContent = "";
-      comparison.show(current);
-      presence.showFrame(i, revisit?.fromSummary);
-      refresh();
-      if (revisit?.occurrence !== undefined)
-        inspect(current.diagram, revisit.occurrence);
+      showPage(result, atoms, frame, row, revisit);
     } catch (error) {
       if (active === job)
         status.textContent =
@@ -660,6 +687,7 @@ export function mountCatalogue({
     panel.hidden = true;
     accepted = null;
     source = null;
+    sourceName = undefined;
     drawing = undefined;
     resetFrame();
     field("navigation").hidden = true;
@@ -677,6 +705,30 @@ export function mountCatalogue({
       field(item).textContent = "";
   };
 
+  function install(result, buffer, name, selectedIndex = 0) {
+    const options = result.analyses.map(
+      ({ analysis }, index) =>
+        new Option(
+          result.analyses.length > 1
+            ? `${index + 1} · ${analysis.id}`
+            : analysis.id,
+          analysis.id,
+        ),
+    );
+    accepted = result;
+    source = buffer;
+    sourceName = name;
+    field("name").textContent = name;
+    field("active-file").textContent = " · " + name;
+    field("reader").textContent = "MolSysMT " + result.reader.version;
+    field("sha").textContent = "SHA-256 " + result.fileSha256;
+    select.replaceChildren(...options);
+    select.selectedIndex = selectedIndex;
+    field("choice").hidden = !options.length;
+    showCounts();
+    panel.hidden = false;
+  }
+
   input.onchange = async () => {
     const file = input.files[0];
     input.value = "";
@@ -690,36 +742,11 @@ export function mountCatalogue({
       if (active === job) cancel(failures.get("provider-timeout"));
     }, 15_000);
     try {
-      if (!file.size || file.size > limit) throw Error("input-limit");
-      const buffer = await file.arrayBuffer();
-      job.signal.throwIfAborted();
-      const hash = await crypto.subtle.digest("SHA-256", buffer);
-      const digest = Array.from(new Uint8Array(hash), (b) =>
-        b.toString(16).padStart(2, "0"),
-      ).join("");
-      job.signal.throwIfAborted();
+      const { buffer, digest } = await sourceBytes(file, job.signal);
       const result = await readCatalogue(buffer, job.signal);
       if (active !== job) return;
       checkCatalogue(result, digest);
-      const options = result.analyses.map(
-        ({ analysis }, index) =>
-          new Option(
-            result.analyses.length > 1
-              ? `${index + 1} · ${analysis.id}`
-              : analysis.id,
-            analysis.id,
-          ),
-      );
-      accepted = result;
-      source = buffer;
-      field("name").textContent = file.name;
-      field("active-file").textContent = " · " + file.name;
-      field("reader").textContent = "MolSysMT " + result.reader.version;
-      field("sha").textContent = "SHA-256 " + digest;
-      select.replaceChildren(...options);
-      field("choice").hidden = !options.length;
-      showCounts();
-      panel.hidden = false;
+      install(result, buffer, file.name);
       status.textContent = "Catalogue opened.";
     } catch (error) {
       if (active === job)
@@ -733,8 +760,126 @@ export function mountCatalogue({
       }
     }
   };
+  // A session can refer to a drawing prepared at a different structure.
+  // Resolve its own original frame and exact membership before linking it.
+  async function replayDrawing(info, entry, read) {
+    const request = {
+      analysis: entry.analysis,
+      offset: info.frame.analysisIndex,
+    };
+    const targets = { ...request, targets: true };
+    const {
+      window: inventory,
+      frame,
+      attachment,
+    } = checkFrame(await read(targets), entry, targets);
+    checkTargets(inventory.targets);
+    const target = inventory.targets.find(
+      (row) => row.kind === info.kind && row.index === info.index,
+    );
+    if (!target) throw Error("invalid-target");
+    const draw = {
+      ...request,
+      target: { kind: target.kind, index: target.index },
+      preparation: frame.preparation,
+    };
+    const { window: prepared } = checkFrame(await read(draw), entry, draw);
+    return checkDrawing(prepared, { target, frame, axes: attachment.atoms });
+  }
+
+  // This path does not touch the accepted catalogue, page or summary until
+  // the workspace has also prepared, verified and published its candidate.
+  async function stageSession(snapshot, file, signal) {
+    const { buffer, digest } = await sourceBytes(file, signal);
+    if (digest !== snapshot.source.sha256) throw Error("wrong-file");
+    const { page } = snapshot.interaction.document;
+    const read = async (request) => {
+      signal.throwIfAborted();
+      const result = await readCatalogue(buffer, signal, request);
+      signal.throwIfAborted();
+      return result;
+    };
+    const request = {
+      analysis: page.analysis,
+      offset: page.structureIndex,
+      pageOffset: page.native.page.offset,
+    };
+    const result = await read(request);
+    checkCatalogue(result, digest);
+    const selectedIndex = result.analyses.findIndex(
+      (row) => row.analysis.id === page.analysis.id,
+    );
+    const entry = result.analyses[selectedIndex];
+    if (!entry) throw Error("invalid-structure");
+    const { diagram, atoms, frame, row } = checkStructure(
+      result,
+      entry,
+      request,
+    );
+    const fresh = snapshot.systemDrawing
+      ? await replayDrawing(
+          snapshot.molecular.document.provider.options.h5msm,
+          entry,
+          read,
+        )
+      : null;
+    prepareSession(snapshot, { diagram, drawing: fresh, frame });
+    let restoreSummary;
+    if (snapshot.summary) {
+      const summary = { analysis: entry.analysis, presence: snapshot.summary };
+      const { window } = checkWindow(await read(summary), entry, summary);
+      restoreSummary = presence.stage(window, snapshot.summary, {
+        diagram,
+        atoms,
+        frame,
+        index: page.structureIndex,
+      });
+    }
+    const { window: unused, ...inventory } = result;
+    return (views) => {
+      install(inventory, buffer, file.name, selectedIndex);
+      if (snapshot.systemDrawing)
+        drawing = views.molecular.state.accepted.document;
+      showPage(views.interaction.state.accepted.document, atoms, frame, row);
+      resetIndex();
+      restoreSummary?.(true);
+      field("temporal").open = snapshot.presentation.summaryOpen;
+    };
+  }
   return {
     cancel,
+    saveSession(views, presentation) {
+      const { molecular, interaction } = views;
+      const page = interaction.state.accepted;
+      if (
+        !current ||
+        current.diagram !== page?.document ||
+        !page.pageVerifiedByHost
+      )
+        throw Error("invalid-structure");
+      return prepareSession({
+        kind: "sketcher-system-session",
+        schemaVersion: 1,
+        source: {
+          name: sourceName,
+          sha256: accepted.fileSha256,
+        },
+        frame: current.frame,
+        molecular: molecular.state.accepted ? molecular.exportSnapshot() : null,
+        systemDrawing:
+          !!drawing && drawing === molecular.state.accepted?.document,
+        interaction: interaction.exportSnapshot(),
+        summary: presence.request,
+        presentation: {
+          ...presentation,
+          summaryOpen: !field("temporal").hidden && field("temporal").open,
+        },
+      });
+    },
+    async openSession(snapshot, signal) {
+      cancel("");
+      return chooseSessionSource(snapshot, signal, stageSession, failures);
+    },
     selection: comparison.selection,
     binding(molecule, diagram) {
       if (

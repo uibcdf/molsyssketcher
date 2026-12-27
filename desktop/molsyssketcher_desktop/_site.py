@@ -78,6 +78,7 @@ def _read_site(root):
             "system-molecules.mjs",
             "system-links.mjs",
             "system-presence.mjs",
+            "system-session.mjs",
             "workspace-provider.mjs",
         ):
             mime = b"application/javascript"
@@ -99,7 +100,12 @@ def _read_site(root):
         digest = sha256(site["viewer.js"][1]).hexdigest()
         if f'name="system-viewer" content="{digest}"'.encode() not in site["index.html"][1]:
             raise ValueError("The staged MolSysViewer revision has changed.")
-    for module in ("system-molecules.mjs", "system-links.mjs", "system-presence.mjs"):
+    for module in (
+        "system-molecules.mjs",
+        "system-links.mjs",
+        "system-presence.mjs",
+        "system-session.mjs",
+    ):
         if (SYSTEM_CATALOGUE in site) != (module in site):
             raise ValueError("The workspace system tools are incomplete.")
     return site

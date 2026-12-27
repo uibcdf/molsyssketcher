@@ -193,6 +193,7 @@ export class SketcherWorkspace {
   #current: MountedViews;
   #candidate: MountedViews | null = null;
   #stagedVerification: Promise<void> | null = null;
+  #requestedVerifier: InteractionPageVerifier | undefined;
   #previous: SketcherWorkspaceSnapshot | null = null;
   #intent = 0;
   #disposed = false;
@@ -348,10 +349,23 @@ export class SketcherWorkspace {
     );
   }
 
+  /** A verifier requested here applies only to this opening. A verifier
+   * installed at construction still takes precedence. */
   replace(
     input: unknown,
+    options?: { verifyPage: InteractionPageVerifier },
   ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
-    return this.#replace(input, this.#options.rememberPrevious === true);
+    const verify = options?.verifyPage;
+    if (options !== undefined && typeof verify !== "function")
+      throw new SketcherError(
+        "invalid-input",
+        "Supply a callable workspace page verifier.",
+      );
+    return this.#replace(
+      input,
+      this.#options.rememberPrevious === true,
+      verify,
+    );
   }
 
   /** Reopen the prior accepted snapshot with new view identities. */
@@ -368,13 +382,16 @@ export class SketcherWorkspace {
   async #replace(
     input: unknown,
     remember: boolean,
+    verify?: InteractionPageVerifier,
   ): Promise<ReplacementResult<SketcherWorkspaceSnapshot>> {
     const intent = ++this.#intent;
     // Publish the newer request before removing DOM that can reenter the host.
     const retired = this.#takeCandidate();
+    this.#requestedVerifier = verify;
     const pending = this.#controller.replace(input);
     retired?.dispose();
     const result = await pending;
+    if (intent === this.#intent) this.#requestedVerifier = undefined;
     if (intent !== this.#intent || this.#disposed)
       return Object.freeze({
         status: this.#disposed ? "disposed" : "superseded",
@@ -437,6 +454,7 @@ export class SketcherWorkspace {
   cancel(): void {
     if (this.#disposed) return;
     ++this.#intent;
+    this.#requestedVerifier = undefined;
     const retired = this.#takeCandidate();
     this.#controller.retire();
     retired?.dispose();
@@ -465,6 +483,7 @@ export class SketcherWorkspace {
   dispose(): void {
     if (this.#disposed) return;
     this.#disposed = true;
+    this.#requestedVerifier = undefined;
     this.#controller.dispose();
     this.#takeCandidate()?.dispose();
     this.#current.dispose();
@@ -541,8 +560,8 @@ export class SketcherWorkspace {
   #verifierFor(
     element: HTMLElement,
     staged: boolean,
+    verify = this.#verifyPage,
   ): InteractionPageVerifier | undefined {
-    const verify = this.#verifyPage;
     if (!verify || !staged) return verify;
     return (page, context) => {
       if (this.#current.element === element) return verify(page, context);
@@ -562,6 +581,8 @@ export class SketcherWorkspace {
     requestId: number,
     signal: AbortSignal,
   ): Promise<SketcherWorkspaceSnapshot> {
+    // Capture the running request before waiting for any retired verifier.
+    const requested = this.#requestedVerifier;
     // A pane can report cancellation or timeout before its host verifier exits.
     if (this.#stagedVerification) {
       await this.#stagedVerification;
@@ -585,6 +606,15 @@ export class SketcherWorkspace {
             );
       const diagram = await candidate.views.interaction.replace(
         snapshot.interaction,
+        requested && !this.#verifyPage
+          ? {
+              verifyPage: this.#verifierFor(
+                candidate.element,
+                true,
+                requested,
+              )!,
+            }
+          : undefined,
       );
       signal.throwIfAborted();
       if (diagram.status !== "accepted")

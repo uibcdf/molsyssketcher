@@ -5,7 +5,8 @@
 ## Start with one view
 
 The browser workspace and local Qt app open empty. Use **Open workspace
-or view** with a saved JSON file. To explore a prepared case, choose
+or view** with a saved JSON file. With `--systems` the same control reads
+**Open workspace, view or session**. To explore a prepared case, choose
 **Molecular View**, **Interaction View** or **Both views** beside the example
 name, then press **Open example**. With RDKit enabled, you can also
 start by importing a SMILES, MOL or single-record SDF.
@@ -192,11 +193,68 @@ operation. **Cancel reading**, refusal and a late reply preserve the last
 accepted view. Open a smaller supported analysis if the page exceeds the
 limits below.
 
-Saving preserves the current diagram and its source references. The
-catalogue and H5MSM bytes live only in this session. To browse again, open
-the original file. To verify a saved JSON page again, start a host with
+Ordinary view and workspace files preserve the diagram and its source
+references. To verify these saved JSON pages again, start a host with
 `--verify-quantities`. The default JSON reader checks the schema and
 marks the page measurements as unverified. [Navigation checks](evidence/system_structure_navigation_20261226.json)
+
+## Resume a system session
+
+Use a browser workspace with the local Python service or a standalone
+Qt app built with `--systems`. Start with a trusted H5MSM file.
+
+1. Open a structure. Choose the observation page and filter. If you
+   want a temporal summary, run **Summarize with MolSysMT**. The last
+   successful request determines the sample, even if you have since
+   typed different weights into the form.
+2. Choose **Save session** before closing the catalogue. Keep
+   `system-session.json` and the original H5MSM file. Use **Save draft**
+   separately for edits. The session contains the original molecule.
+3. In either host choose **Open workspace, view or session**, select
+   the JSON file and use **Choose H5MSM**. The prompt shows the expected
+   name and SHA-256. You can move or rename the H5MSM file. If its
+   contents differ, choose another copy or cancel. A missing source
+   leaves the current views available.
+4. Check the selected structure, coverage and page. Expand **Temporal
+   presence** if needed. For the reference sample `2,0,1,0` with weights
+   `2,1,50`, the uniform result is 1/2 and the weighted result is 2/3.
+   Follow structures 1 and 2 to distinguish zero observations from
+   missing evaluation.
+5. **Open draft** recovers edits separately. A single-molecule draft
+   leaves the open diagram in place. A workspace draft reopens the pair
+   saved in that draft and ends live navigation. Revalidate edits with
+   RDKit before export. Use the two SVG buttons for separate figures.
+
+The session format is `sketcher-system-session` version 1.
+`prepareSystemSessionSnapshot` validates the saved intent. The H5MSM
+filename is a hint. The host reads only a file explicitly chosen by the
+user and checks its bytes against the stored digest. The digest identifies
+the source and provides no guarantee about the author of either file.
+The JSON limit is 6,500,000 bytes and the H5MSM limit is 8 MiB.
+
+The interaction snapshot carries the exact analysis reference and native
+query for one local structure, including the eight-observation window,
+filter, pins and presentation. The frame retains its source index, stored
+structure, chemical state and preparation. A molecular snapshot is optional.
+The host prepares a catalogue drawing again at its own original structure
+and checks the full result. An independent molecule stays independent.
+A diagram-only session leaves an existing molecular view and draft in place.
+The saved layout includes the pane mode, split, compact inspectors, active
+pane and whether the temporal panel was expanded.
+
+The summary stores the accepted local index list in order with repetitions
+and the optional full weight vector. The host queries MolSysMT again and
+checks the result against the reopened page. It compares the fresh frame
+and prepared documents with the saved ones and requires PyUnitWizard to
+verify the page measurements before publishing. A provider change that
+alters these documents can prevent replay. Each file check has a 60-second
+deadline before the draft prompt and final page verification. Canceling,
+refusing or retiring a request preserves the previous pair and selections.
+
+The file excludes H5MSM bytes, live handles, verification status, transient
+selections, camera state, comparison history and edits. For a compatible
+source choose **Open in 3D** again to create a new model and binding.
+See the [cross-host controls](evidence/system_session_20261226.json).
 
 ## Find a participant in a prepared system
 
@@ -263,8 +321,8 @@ Changing structure keeps the original drawing and selection. The
 workspace checks the new page before offering matches. A different
 chemical state leaves the drawing independent. A modified draft keeps
 the diagram in its original molecular context. Closing the catalogue or
-reopening a saved workspace ends the live link. To restore it, open the
-source file and both selections again.
+reopening an ordinary workspace ends the live link. To restore it, open
+the source file and both selections again or [resume a system session](#resume-a-system-session).
 
 ## Inspect a role in 3D
 

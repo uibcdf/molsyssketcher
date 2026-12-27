@@ -65,6 +65,8 @@ export {
   createInteractionInspector,
 } from "./inspectors.js";
 export type { ViewInspector, ViewInspectorOptions } from "./inspectors.js";
+export { prepareSystemSessionSnapshot } from "./system-session.js";
+export type { SystemSessionSnapshot } from "./system-session.js";
 export {
   SketcherWorkspace,
   createSketcherWorkspace,

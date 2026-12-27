@@ -133,9 +133,16 @@ the full axis with equal weights (up to 64 structures). See the
 [worked example](../devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
 for custom weights and links to the verified pages.
 
+Before closing the catalogue, use **Save session** to resume navigation
+later. In a new `--systems` window, choose **Open workspace, view or session**,
+select `system-session.json`, then use **Choose H5MSM** to locate the same
+bytes. Both steps use the native file dialog. A different filename is fine.
+The [session guide](../devguide/SYSTEMS_PROFILE.md#resume-a-system-session)
+explains the checks, summary scope and separate draft recovery.
+
 **Close catalogue** releases the file and keeps both views and any draft.
-Saved JSON contains the current views. Open the H5MSM file again to
-continue navigation. Add `--verify-quantities` to check JSON imports too.
+Ordinary workspace and view snapshots contain the current views. Add
+`--verify-quantities` to check those imports too.
 See the [navigation guide](../devguide/SYSTEMS_PROFILE.md#navigate-a-structure)
 for coverage, source indices and limits.
 

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   prepareInteractionDiagramSnapshot,
+  prepareSystemSessionSnapshot,
   buildInteractionDiagramScene,
   inspectDiagramTarget,
 } from "../dist/index.js";
@@ -31,6 +32,93 @@ const baseline = () =>
     instanceId: "snapshot-writer",
     generation: 1,
   });
+
+// Synthetic shape only. The separate cross-host receivers use actual
+// H5MSM bytes and require freshly prepared documents and quantity checks.
+function session() {
+  const interaction = structuredClone(snapshot(baseline()));
+  const { page } = interaction.document;
+  const sha256 = "a".repeat(64);
+  page.analysis = { owner: "MolSysMT", id: "sample", generation: sha256 };
+  page.document.analyses[0].result = page.analysis;
+  page.native.page.limit = 8;
+  page.native.quantityRecordsText = JSON.stringify(page.native.quantityRecords);
+  return {
+    schemaVersion: 1,
+    kind: "sketcher-system-session",
+    source: { name: "session.h5msm", sha256 },
+    frame: {
+      analysisIndex: 0,
+      sourceIndex: 0,
+      structureIndex: 1,
+      chemicalStateIndex: 0,
+      preparation: {
+        owner: "MolSysMT",
+        id: "chemical_states/0",
+        generation: sha256,
+      },
+    },
+    molecular: null,
+    systemDrawing: false,
+    interaction,
+    summary: { indices: [2, 0, 0], weights: [2, 1, 50] },
+    presentation: {
+      layout: "auto",
+      split: 45,
+      active: "interaction",
+      compact: false,
+      summaryOpen: true,
+    },
+  };
+}
+
+test("system sessions retain an immutable sampling request and compare the exact fresh documents", () => {
+  const file = session();
+  const original = structuredClone(file);
+  const replay = {
+    frame: file.frame,
+    diagram: file.interaction.document,
+    drawing: null,
+  };
+  const prepared = prepareSystemSessionSnapshot(file, replay);
+  file.summary.indices.pop();
+  assert.deepEqual(prepared, original);
+  assert(Object.isFrozen(prepared.summary.weights));
+  replay.frame.structureIndex++;
+  assert.throws(() => prepareSystemSessionSnapshot(original, replay), {
+    path: "$.replay",
+  });
+  replay.frame = original.frame;
+  replay.diagram.id = "other";
+  assert.throws(() => prepareSystemSessionSnapshot(original, replay), {
+    path: "$.replay",
+  });
+});
+
+test("system sessions reject stale axes, unsafe names, unverifiable pages and unsupported presentation", () => {
+  const original = session();
+  for (const mutate of [
+    (f) => f.schemaVersion++,
+    (f) => (f.source.name = "../other.h5msm"),
+    (f) => (f.source.sha256 = "b".repeat(64)),
+    (f) => f.frame.sourceIndex++,
+    (f) => f.frame.chemicalStateIndex++,
+    (f) => (f.systemDrawing = true),
+    (f) => f.summary.indices.push(3),
+    (f) => (f.summary.weights[0] = -1),
+    (f) => (f.presentation.split = 12),
+    (f) => (f.pageVerifiedByHost = true),
+    (f) => delete f.interaction.document.page.native.quantityRecordsText,
+    (f) => (f.interaction.document.page.native.page.limit = 50),
+  ]) {
+    const file = structuredClone(original);
+    mutate(file);
+    assert.throws(
+      () => prepareSystemSessionSnapshot(file),
+      (error) => ["invalid-input", "unsupported-schema"].includes(error.code),
+    );
+  }
+});
 
 test("all native diagram snapshots reopen both modes with exact scientific inputs, pins and reversible chemical detail", () => {
   for (const c of cases) {

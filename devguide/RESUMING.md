@@ -250,7 +250,9 @@ with [prepared associations](SYSTEMS_PROFILE.md#resolve-a-prepared-system),
 [live temporal presence](SYSTEMS_PROFILE.md#summarize-temporal-presence),
 [indexed role search](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and [optional MolSysViewer selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
-Continue with S14 on saving a versioned session and rechecking its source.
+Use the [S14 session files](SYSTEMS_PROFILE.md#resume-a-system-session)
+to repeat cross-host reopening and native readback. Continue S15 with
+independent processes, disposal and separate embedded Sabueso checks.
 The current build [starts empty](SYSTEMS_PROFILE.md#start-with-one-view).
 Reuse the [integrity controls](evidence/workspace_integrity_20261226.json)
 when checking the four sources and larger paged interface. Recheck the

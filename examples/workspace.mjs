@@ -16,6 +16,7 @@ import {
   prepareMolecularViewSnapshot,
   prepareSketcherWorkspaceDraftSnapshot,
   prepareSketcherWorkspaceSnapshot,
+  prepareSystemSessionSnapshot,
   renderInteractionTemporalSummary,
   sameMolecularContext,
   SketcherError,
@@ -81,10 +82,19 @@ for (const type of ["focusin", "pointerdown"])
 const status = element("status");
 const openProblem = element("open-problem");
 function explainRefusal(error) {
+  if (error.message === "session-host")
+    return "Open this session in a workspace with H5MSM support.";
   if (error instanceof SyntaxError)
     return "Choose a complete JSON file saved by MolSysSketcher.";
   if (error instanceof SketcherError) {
     switch (error.path) {
+      case "$.summary":
+        return "Check the saved structure sample and its weights.";
+      case "$.frame":
+      case "$.systemDrawing":
+      case "$.source":
+      case "$.presentation":
+        return "Check the file identity, selected structure and presentation in the saved session.";
       case "$.native.evaluationScope":
         return "The contact and the evaluated atom sets disagree. Check the original analysis and its selection.";
       case "$.native.page.atom_source_indices":
@@ -113,6 +123,7 @@ const viewer = runtime
 const catalogue = document.querySelector('meta[name="system-inventory"]')
   ? (await import("./system-catalogue.mjs")).mountCatalogue({
       publish: openStructure,
+      prepareSession: prepareSystemSessionSnapshot,
       viewer,
       openMolecule: openSystemMolecule,
       compare: compareInteractionDiagrams,
@@ -214,6 +225,7 @@ for (const [key, title, hint] of [
 }
 let controls = [];
 let intent = 0;
+let sessionOpening;
 let draftInteractionContext;
 let mountedDraft;
 let session;
@@ -237,6 +249,9 @@ function updateSaveLabel() {
   element("save").textContent = element("save-active-draft").hidden
     ? name
     : name + " (sources only)";
+  element("save-session").textContent = element("save-active-draft").hidden
+    ? "Save session"
+    : "Save session (sources only)";
 }
 
 function updateDraftActions(active, state) {
@@ -1138,7 +1153,17 @@ async function openStructure(diagram, signal) {
     signal.removeEventListener("abort", cancel);
   }
 }
+function releaseSession() {
+  if (!sessionOpening) return;
+  sessionOpening.abort();
+  sessionOpening = undefined;
+  for (const node of document.querySelectorAll("[data-session-locked]")) {
+    node.inert = false;
+    delete node.dataset.sessionLocked;
+  }
+}
 function cancelOpening() {
+  releaseSession();
   catalogue?.cancelStructure();
   workspace.cancel();
   workspace.views.molecular.cancelPending();
@@ -1164,7 +1189,55 @@ async function open(input, kind = "workspace") {
         : supplied?.kind === "molecular-view-draft"
           ? prepareMolecularViewDraftSnapshot(supplied)
           : prepareSketcherWorkspaceDraftSnapshot(supplied);
-    const file = draftFile?.molecular ?? draftFile?.workspace ?? supplied;
+    let file = draftFile?.molecular ?? draftFile?.workspace ?? supplied;
+    let restore;
+    if (kind === "workspace" && file?.kind === "sketcher-system-session") {
+      if (!catalogue) throw Error("session-host");
+      const snapshot = prepareSystemSessionSnapshot(file);
+      sessionOpening = new AbortController();
+      status.textContent = "Opening system session…";
+      const commit = await catalogue.openSession(
+        snapshot,
+        sessionOpening.signal,
+      );
+      if (request !== intent) return;
+      if (!commit) {
+        status.textContent = "Opening canceled.";
+        return;
+      }
+      for (const id of [
+        "systems",
+        "system-navigation",
+        "system-temporal",
+        "system-comparison",
+        "system-targets",
+      ]) {
+        const node = element(id);
+        if (!node.inert) {
+          node.inert = true;
+          node.dataset.sessionLocked = "";
+        }
+      }
+      const { molecular, interaction, presentation } = snapshot;
+      file = molecular
+        ? {
+            kind: "sketcher-workspace-snapshot",
+            schemaVersion: 1,
+            molecular,
+            interaction,
+          }
+        : interaction;
+      restore = () => {
+        commit(workspace.views);
+        layout.value = presentation.layout;
+        element("split").value = String(presentation.split);
+        compact.checked = presentation.compact;
+        activePane.value = presentation.active;
+        applyLayout();
+        status.textContent = "System session opened. Source and page verified.";
+      };
+    }
+    const policy = restore ? { verifyPage } : undefined;
     const single =
       file?.kind === "interaction-diagram-snapshot"
         ? "interaction"
@@ -1184,10 +1257,14 @@ async function open(input, kind = "workspace") {
       }
     }
     if (single) {
-      const result = await workspace.views[single].replace(file);
+      const result = await workspace.views[single].replace(file, policy);
       if (request !== intent) return;
       if (result.status === "failed") throw result.error;
       if (result.status !== "accepted") throw Error("The view was refused.");
+      if (restore) {
+        restore();
+        return result.accepted.document;
+      }
       if (single === "interaction") catalogue?.resetPosition();
       if (draftFile) session.restoreDraft(draftFile);
       activatePanel(
@@ -1204,7 +1281,9 @@ async function open(input, kind = "workspace") {
     // Keep the current editor intact until both replacement panes commit.
     const previous = mountedDraft?.snapshot();
     const previousBaseline = mountedDraft?.baseline;
-    const result = await (input ? workspace.replace(file) : workspace.undo());
+    const result = await (input
+      ? workspace.replace(file, policy)
+      : workspace.undo());
     if (request !== intent) return;
     if (result.status === "failed") throw result.error;
     if (result.status !== "accepted") throw Error("The workspace was refused.");
@@ -1213,8 +1292,10 @@ async function open(input, kind = "workspace") {
         ? { draft: previous, baseline: previousBaseline }
         : undefined;
     mountViews(restoredDraft);
-    catalogue?.resetPosition();
+    if (restore) restore();
+    else catalogue?.resetPosition();
     window.workspaceExample.initialReadyAt ??= performance.now();
+    if (restore) return;
     status.textContent = draftFile
       ? "Draft opened."
       : input
@@ -1232,6 +1313,7 @@ async function open(input, kind = "workspace") {
     }
   } finally {
     if (request === intent) {
+      releaseSession();
       mountedDraft?.setOpening?.(false);
       element("cancel").disabled = true;
       element("undo").disabled = !workspace.canUndo;
@@ -1373,6 +1455,30 @@ function saveSources(pane) {
   }
 }
 element("save").onclick = () => saveSources(onlyPane);
+element("save-session").onclick = () => {
+  if (!catalogue) return;
+  try {
+    const snapshot = catalogue.saveSession(workspace.views, {
+      layout: layout.value,
+      split: element("split").valueAsNumber,
+      compact: compact.checked,
+      active: activePane.value,
+    });
+    const text = JSON.stringify(snapshot) + "\n";
+    if (new TextEncoder().encode(text).length > 6_500_000)
+      throw new SketcherError("input-limit", "Session exceeds the size limit.");
+    download(text, "system-session.json", "application/json");
+    status.textContent =
+      "Session download requested. Keep the H5MSM file and save any edits with Save draft.";
+    openProblem.textContent = "";
+    recovery.hidden = true;
+  } catch (error) {
+    if (error.code === "input-limit") showSaveProblem(error, !onlyPane);
+    else
+      openProblem.textContent =
+        "Open a verified H5MSM structure before saving a session.";
+  }
+};
 element("save-molecule-only").onclick = () => saveSources("molecular");
 element("save-diagram-only").onclick = () => saveSources("interaction");
 element("molecular-svg").onclick = () =>
@@ -1395,6 +1501,7 @@ window.workspaceExample = {
   samples,
 };
 window.addEventListener("pagehide", (event) => {
+  releaseSession();
   viewer?.close();
   catalogue?.cancel();
   if (event.persisted) return;

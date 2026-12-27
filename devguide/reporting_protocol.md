@@ -59,7 +59,7 @@ For [#67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67), follow
 the [system inventory profile](SYSTEMS_PROFILE.md). Set the shared root
 explicitly when receiving the owner references. A missing archive then
 fails the run. Without a configured mount these optional controls can
-skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S13.
+skip and provide no owner-file evidence for S01, S03, S06, S07 or S09–S14.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -234,10 +234,34 @@ cmp "$work/browser-links/ionic.json" "$work/browser-viewer/ionic.json"
 cmp "$work/qt-links/ionic.json" "$work/qt-viewer/ionic.json"
 ```
 
+For [S14](evidence/system_session_20261226.json), use the S10 inputs
+generated with `--linked`. Stage once with the editor and the systems
+reader. Run each writer and reader separately. Give each reader the
+other host's output folder. The writers include copies with new names
+and an altered copy with the old name. The readers exercise the file
+picker, cancellation, independent draft recovery and both SVG exports.
+
+```bash
+node --test --test-isolation=none tests/interaction-snapshot.test.mjs
+node --test --test-isolation=none --test-name-pattern="workspace session verifier" tests/browser/interactions.browser.mjs
+python desktop/build.py "$work/sessions" --stage-only --systems --editor
+cp -R "$work/sessions/molsyssketcher_desktop/site" "$work/session-site"
+node devtools/receive-system-catalogue.mjs "$work/session-site" \
+  "$work/browser-write" "$work/inputs" session
+node devtools/receive-desktop-draft.mjs "$work/sessions" "$work/qt-write" \
+  "$SABUESO" session "$work/inputs" --staged
+node devtools/receive-system-catalogue.mjs "$work/session-site" \
+  "$work/browser-open" "$work/qt-write" session-open
+node devtools/receive-desktop-draft.mjs "$work/sessions" "$work/qt-open" \
+  "$SABUESO" session-open "$work/browser-write" --staged
+python -m devtools.check_system_session "$work/inputs" \
+  "$work/browser-write" "$work/qt-write" "$work/browser-open" "$work/qt-open"
+```
+
 Run each receiver in a fresh bounded Linux cgroup on Ixtlilton. Record
 `memory.peak`, `pids.peak` and `pids.events` from that unit before it
 exits. Include the launcher, driver, host and workers. Exclude staging
-and readback from those units. Each receiver writes `elapsed-ms.json`
+and readback from those units. Each S12 receiver writes `elapsed-ms.json`
 with driver wall times from the start of each file or page action until
 the UI settles and two animation frames pass. The receiver changes three
 real replies after the worker returns. Check the selected donor and the

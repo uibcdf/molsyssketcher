@@ -37,8 +37,11 @@ def verify_links(inputs, outputs):
         for i in (0, 1):
             _verify_page(received[name + str(i)], analysis, i)
 
-    path = inputs / "1brs-ionic.h5msm"
-    saved = _read(first / "ionic.json")
+    _verify_ionic(inputs / "1brs-ionic.h5msm", _read(first / "ionic.json"))
+    return len(received) + 1
+
+
+def _verify_ionic(path, saved):
     molecule = saved["molecular"]["document"]
     origin = molecule["provider"]["options"]["h5msm"]
     page = saved["interaction"]["document"]["page"]
@@ -58,7 +61,6 @@ def verify_links(inputs, outputs):
         (atoms[j]["atomId"], j, deposited[atoms[j]["atomId"]])
         for j in native["participant_atoms"][start:stop]
     ] == [("CG", 16, 2895), ("OD1", 17, 2896), ("OD2", 18, 2897)]
-    return len(received) + 1
 
 
 def verify(inputs, outputs):

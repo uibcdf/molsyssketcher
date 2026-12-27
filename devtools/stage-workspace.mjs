@@ -230,10 +230,12 @@ if (viewer) {
   );
 }
 if (systems)
-  html = html.replace(
-    "<title>",
-    '<meta name="system-inventory" content="molsysmt" /><title>',
-  );
+  html = html
+    .replace(
+      "<title>",
+      '<meta name="system-inventory" content="molsysmt" /><title>',
+    )
+    .replace("Open workspace or view", "Open workspace, view or session");
 if (verify)
   html = html.replace(
     "<title>",
@@ -269,6 +271,9 @@ stageExample(site, {
       ),
     }),
     ...(systems && {
+      "system-session.mjs": readFileSync(
+        new URL("../examples/system-session.mjs", import.meta.url),
+      ),
       "system-presence.mjs": readFileSync(
         new URL("../examples/system-presence.mjs", import.meta.url),
       ),

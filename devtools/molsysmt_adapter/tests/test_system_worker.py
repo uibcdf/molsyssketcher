@@ -55,6 +55,7 @@ def test_desktop_admits_the_optional_viewer_only_as_a_complete_matching_set(tmp_
         "system-molecules.mjs",
         "system-links.mjs",
         "system-presence.mjs",
+        "system-session.mjs",
     }
     assets = {name: b"test" for name in names}
     assets["index.html"] = b'<meta name="system-inventory">'

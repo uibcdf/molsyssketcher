@@ -40,6 +40,11 @@ matching roles when more than one fits.
 For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
 to request uniform and weighted results from MolSysMT. Check which structures
 contributed to the denominator and open any original occurrence from the table.
+To resume navigation later, choose [Save session](devguide/SYSTEMS_PROFILE.md#resume-a-system-session).
+Keep the H5MSM file and any molecular draft separately. Choose **Open
+workspace, view or session** and locate the original file or a renamed
+copy. The host verifies the source and measurements and recomputes the
+accepted sample before showing the session.
 
 An extensible scientific 2D component for molecular exploration and
 molecular interaction diagrams. The workspace also provides a chemical

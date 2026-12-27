@@ -80,6 +80,25 @@ of the ionic workspace matched byte for byte, including the original
 measurement records and the OD1 mapping. Only the development hosts
 with software rendering were tested here.
 
+The [S14 receipt](evidence/system_session_20261226.json) records 13
+writer and 23 reader checks in Chromium, and 15 writer and 25 reader
+checks in staged Qt. Each client reopened the other client's five
+sessions in a fresh process. The writers produced byte-identical files.
+The two clients reread a relocated source, distinguished missing
+evaluation from an evaluated absence and repeated the weighted query.
+A synthetic drawing from structure 0 stayed independent at structure 2
+and linked again at structure 1. The altered seal in the final verifier
+request was injected after matching the two prepared documents. The
+rejection preserved both selections and the live 1BRS pair.
+
+The [readback](reporting_protocol.md#executable-selectors) checked
+five native pages in both directions with Pint in nm/ps and pm/fs.
+The 1BRS workspace retained its exact bytes. SVG metadata differences
+were confined to drawing bounds, route lengths and route scores. Each
+independent ethanol import had a fresh generation. The edited molecule
+was recovered from a separate draft. Embedded Sabueso and maintainer
+acceptance have their own steps.
+
 The pre-pause implementation receipts record 65 core Node tests plus 6 internal
 experiment controls, 41 native MolSysMT-adapter Python tests and 28 browser tests.
 Native RDKit receives 52 interaction DOM drawings (26 prepared fragments in
