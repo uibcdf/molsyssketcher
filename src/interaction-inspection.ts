@@ -24,15 +24,29 @@ import {
   describeUnknownTetrahedralStereo,
 } from "./scene.js";
 
-export function describeInteractionAtomSource(
+/** Read the structured source once for both the inspector and its search. */
+export function interactionAtomSource(
   scene: InteractionDiagramScene,
   nativeIndex: number,
-): string | undefined {
+):
+  | {
+      description: string;
+      topology?: number;
+      deposited?: number;
+      depositedId?: string;
+      isotope?: number;
+      name?: string;
+    }
+  | undefined {
   const deposited = scene.document.covalentSourceMap?.atoms.find(
     (row) => row.nativeIndex === nativeIndex,
   );
   if (deposited)
-    return `carrier atom ${nativeIndex} → deposited atom ${deposited.sourceIndex}, ID ${deposited.sourceAtomId}`;
+    return {
+      description: `carrier atom ${nativeIndex} → deposited atom ${deposited.sourceIndex}, ID ${deposited.sourceAtomId}`,
+      deposited: deposited.sourceIndex,
+      depositedId: deposited.sourceAtomId,
+    };
   for (const parent of scene.document.parents) {
     if (!("summary" in parent)) continue;
     const rows = parent.summary.provenance.h5msmAtoms;
@@ -45,7 +59,13 @@ export function describeInteractionAtomSource(
     if (row.isotope !== null) details.push(`isotope ${row.isotope}`);
     if (row.depositedIndex !== null)
       details.push(`deposited atom ${row.depositedIndex}`);
-    return details.join(", ");
+    return {
+      description: details.join(", "),
+      topology: row.topologyIndex,
+      ...(row.name && { name: row.name }),
+      ...(row.isotope !== null && { isotope: row.isotope }),
+      ...(row.depositedIndex !== null && { deposited: row.depositedIndex }),
+    };
   }
   return undefined;
 }
@@ -106,7 +126,10 @@ export function describeInteractionTarget(
           atomId === pick.molecular.semanticId,
       );
       if (binding) {
-        const mapping = describeInteractionAtomSource(scene, binding.index);
+        const mapping = interactionAtomSource(
+          scene,
+          binding.index,
+        )?.description;
         if (mapping) label += `. ${mapping}`;
       }
     }
@@ -150,7 +173,7 @@ export function describeInteractionTarget(
       let label = `${fragment.label} ${atomId}`;
       if (atom && atom.isotope !== null)
         label += `, element ${atom.element}, isotope ${atom.isotope}`;
-      const mapping = describeInteractionAtomSource(scene, index);
+      const mapping = interactionAtomSource(scene, index)?.description;
       return mapping ? `${label} (${mapping})` : label;
     });
     return `${role.replaceAll("_", " ")}, occurrence ${occurrenceIndex}, ${labels.join(", ")}`;

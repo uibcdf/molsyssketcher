@@ -101,6 +101,11 @@ adds [reversible selection navigation](WORKSPACE_DESIGN.md#locate-a-selection)
 in both inspectors. The [receipt](evidence/selection_locator_20261227.json)
 covers mapped oxygen atoms, the two bridge hydrogens and historical 1BRS.
 
+[Forgejo #76](https://git.uibcdf.org/MolI/molsyssketcher/issues/76)
+distinguishes [atom indices and IDs](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
+and prevents mixed matches across different atoms in one role.
+The [receipt](evidence/atom_search_20261227.json) covers both inspectors.
+
 ## Workspace review — 2026-12-11
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)

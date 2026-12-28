@@ -870,6 +870,59 @@ test("revisited route geometry keeps fresh native scope, pins, focus and figure 
     });
   }));
 
+test("inspector search binds all atom terms to one ring member and selects the full role", async () =>
+  withPage(async (page) => {
+    await page.evaluate(async () => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "ring-search",
+      });
+      await view.replace(
+        diagrams.find((c) => c.id === "rings-parallel-ligand-centered").input,
+      );
+      api.createInteractionInspector(document.querySelector("#b"), view, {
+        search: true,
+      });
+      window.ringView = view;
+    });
+    const field = page.locator("#b input");
+    const list = page.locator("#b select");
+    const apply = page.locator("#b button").first();
+    for (const q of [
+      "atom:0 source 1",
+      "source 0 analysis 1",
+      "topology 0",
+      "deposited 0",
+    ]) {
+      await field.fill(q);
+      assert.equal(await list.locator("option").count(), 0, q);
+      assert.ok(await apply.isDisabled());
+    }
+    await field.fill("ring a atom:0 SOURCE 0 analysis 0");
+    assert.equal(await list.locator("option").count(), 1);
+    assert.match(
+      await page.locator("#b [data-inspector-atom]").textContent(),
+      /Matching atom · atom:0/,
+    );
+    await apply.click();
+    await field.fill("source 0 source 1");
+    assert.ok(await list.isDisabled());
+    assert.equal(
+      await page.locator("#b [data-inspector-atom]").textContent(),
+      "",
+    );
+    assert.deepEqual(
+      await page.evaluate(() =>
+        ringView.state.selection.member.atoms.map((a) => a.index),
+      ),
+      [0, 1, 2, 3, 4, 5],
+    );
+    await field.fill("ring a");
+    assert.equal(
+      await page.locator("#b [data-inspector-atom]").textContent(),
+      "",
+    );
+  }));
+
 test("locating diagram targets frames each card, group, summary or fragment and expires with its scene", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {

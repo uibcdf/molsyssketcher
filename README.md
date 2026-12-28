@@ -33,6 +33,9 @@ and inspect each occurrence with its original measurements.
 In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
 the analysis source from the prepared topology and any deposited map.
+In the ASP D39 drawing, [search by index or ID](devguide/SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
+to distinguish OD1 from O. `deposited 2896` finds OD1, while
+`deposited ID 2896` finds O. Entering just `2896` lets you choose.
 If the mark is hard to find, press **Select target** and then
 [Locate selection](devguide/WORKSPACE_DESIGN.md#locate-a-selection).
 The drawing brings the atom or observation card into view and outlines

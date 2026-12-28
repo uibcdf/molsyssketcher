@@ -660,7 +660,7 @@ Point `$SABUESO` at the local checkout providing the Qt driver.
 npm run build
 MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR="$work/molecule-browser" \
 MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/diagram-browser" \
-node --test --test-concurrency=1 --test-name-pattern='locating|crowded native' \
+node --test --test-concurrency=1 --test-name-pattern='inspector search|locating|crowded native' \
   tests/browser/svg.browser.mjs tests/browser/interactions.browser.mjs
 python desktop/build.py "$work/locator" --stage-only --systems --editor
 site="$work/locator/molsyssketcher_desktop/site"
@@ -682,6 +682,27 @@ The last command checks each pair against the original map declarations
 and an independently verified first page of historical 1BRS.
 Check the [executed profile](TESTS_AND_VALIDATION.md#locating-a-selection-in-either-view)
 separately from human review.
+
+### Searching by atom index or ID
+
+For [#76](https://git.uibcdf.org/MolI/molsyssketcher/issues/76), use
+the same stage, controls and checks above. Add the molecular selections
+with their own output directories.
+
+```bash
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-molecules" "$work/controls" molecules
+node devtools/receive-desktop-draft.mjs "$work/locator" "$work/qt-molecules" \
+  "$SABUESO" molecules "$work/controls" --staged
+python -m devtools.check_system_molecules "$work/controls" \
+  "$work/browser-molecules" "$work/qt-molecules"
+```
+
+The molecular receiver checks both meanings of 2896 before and after
+reopening ASP D39. The interface receiver checks one member against the
+entire role. For a narrow layout, open the two snapshots from the pinned
+ionic review session in a 390 × 844 browser viewport. Use the
+[keyboard steps](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id).
+Repeat at 1366 × 850 and verify that the same atom is selected.
 
 ### Molecular import and directed bonds
 

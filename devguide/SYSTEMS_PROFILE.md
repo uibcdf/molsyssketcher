@@ -142,7 +142,8 @@ work. [Host checks](evidence/system_catalogue_20261214.json)
    The diagram and its selection stay independent.
 4. Select an atom in the drawing or its inspector. Read the topology,
    analysis and analysis-source indices. A separate **deposited atom**
-   value appears when a verified preparation report supplies that map.
+   value and **deposited ID** appear when the preparation report supplies
+   that map. [Find an atom by index or ID](#find-an-atom-by-index-or-id)
 
 | File | Search | What to check |
 | --- | --- | --- |
@@ -324,6 +325,46 @@ The previous workspace remains open. Retry **Choose H5MSM** with the
 original file after checking the source and reader. If the problem
 persists, cancel and report the analysis name, file digest and index
 shown in the warning.
+
+## Find an atom by index or ID
+
+In **Molecular View**, open ASP D39 from the ionic 1BRS file. Type
+`2896` in **Search targets**. The file uses that number twice.
+
+| Search | Atom | Prepared topology index | Deposited index | Deposited ID |
+| --- | --- | ---: | ---: | --- |
+| `deposited 2896` | OD1 | 17 | 2896 | `2899` |
+| `deposited ID 2896` | O | 14 | 2893 | `2896` |
+
+The indices identify rows starting at zero. The ID is the original
+identifier from the deposited file. Use its exact spelling. For a
+numeric search with multiple results, choose a row in **Inspect target**
+before pressing **Select target**. With the keyboard, press Tab from
+the search field, use the arrow keys to choose, then Tab and Enter.
+The active pick stays in place as you type. [Locate selection](WORKSPACE_DESIGN.md#locate-a-selection)
+follows that pick.
+
+![The two meanings of 2896 in the ASP D39 drawing](evidence/atom_search_oxygen_20261227.png)
+
+Use the fields that the active view supplies.
+
+| Search | Meaning |
+| --- | --- |
+| `topology 4416` or `prepared 4416` | Row 4416 of the prepared topology, shown as `atom:4` in the 1IEP STI drawing |
+| `analysis 17` | Atom 17 on the analysis axis |
+| `source 4076` | Source atom 4076 of the analysis, DN4 at prepared row 31 in 4G0C |
+| `deposited 2896` | Atom at index 2896 of the deposited source |
+| `deposited ID 2896` | Atom whose deposited identifier is exactly `2896` |
+| `map 7` | Atoms carrying map number 7 in the molecular drawing. Numbers may repeat. |
+| `isotope 2` | Atoms with declared mass number 2 |
+
+In **Interaction View**, try `OD1 deposited 2896`. The inspector identifies
+OD1 and **Select target** highlights the entire negative role. The search
+`OD1 deposited 2897` returns no result because 2897 belongs to OD2. All
+atom terms must match one member. The 1BRS system summary records deposited
+indices only, so a search by deposited ID here returns no matches.
+
+![OD1 matches in the three-atom negative role](evidence/atom_search_role_20261227.png)
 
 ## Find a participant in a prepared system
 

@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "4656fb1e2ec9ca72fecde678ffa9db372dc91f7f",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/76",
+  "scope": "Exact atom search, disambiguation and complete role selection in the two workspace inspectors. Automated Linux checks on staged development sources. No installed artifact or human review.",
+  "sourceSha256": {
+    "devtools/receive-system-interface.mjs": "12d135f0b01a1f0843f22a65d616bf814ce26176394df0a2443d1ce8c3bce3a9",
+    "devtools/receive-system-molecules.mjs": "31ccb096a738c5cf4bd15dee949f5fb0df30276c0213bc49bfb21c8a857155e3",
+    "devtools/receive-workspace-locator.mjs": "bc3c8b4d7540fef8886e9bf770b4b629561186fdcaaac1b5e7446c527245cd76",
+    "examples/workspace.html": "4f0f129ed16236c7ec06e7f92fa4a5a1aa6db1fcb2fb1aeed62762e11df7d646",
+    "src/inspector-search.ts": "e6546d2c15c504d6deac6a5b2efc967a8e3f43be23d1f60fad1c1152def0a5fc",
+    "src/inspectors.ts": "3fbd9444a8bac11144fd2a240e81ad1b6ce16b736d970ed04841f34b8c581240",
+    "src/interaction-inspection.ts": "63d825400bfaa620b51acf576563187090d5695db5f2676096fe04bf9c1219bb",
+    "src/view.ts": "6179f6d3713b9ad7df8a43ea299f1e283753d46f43fcb7fbbac16a737ca1f857",
+    "tests/browser/interactions.browser.mjs": "aef500ca6c3e39b245bed1640c401a653d416cd86bff4f8f34f40a3453c0338c",
+    "tests/browser/svg.browser.mjs": "105ab750245024b9e4b06d094cacdda1d3780574dccf029301aba6c37d98fa66"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "pythonMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0"
+    },
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "pyunitwizardTree": "3a1a567ddd8fb90268c2d8cadb5a313334c2aa3b",
+    "molsysmt": "Editable source under concurrent development. Record the H5MSM and interaction readers used for the final comparison. Ongoing work on other formats, structure and argument validation. The full shared checkout was not frozen.",
+    "molsysmtReference": "565e1b08d0770f8f766c68dd5599190052f2c94b",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "molsysmtNativeSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "display": [
+      "Headless Chromium",
+      "qt-offscreen"
+    ],
+    "limits": "Serial transient units, 100% CPU quota, 2 GiB memory, no swap allowance, 128 tasks."
+  },
+  "registeredInputsSha256": {
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "usedH5msmSha256": {
+    "1brs-historical.h5msm": "277749d699b43b12eea977ba3351d112b38c574f21d8ae7c1779287819c8c1c2",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "historicalInput": "Regenerated from the pinned legacy barnase_barstar.h5msm through system_catalogue_inputs --linked --interface. Retain the native generation of this run.",
+  "stageSha256": {
+    "site/handoff-manifest.json": "14bcb07e4b97eea5519bf29479301a8de6b36e3d385bd8ad7820e414a3214b8e",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "system-inventory.pyz": "2fd89c3dbe47796e87afe2d3818cc04140a37ee7c7e005f5214649c30a77b747",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+  },
+  "capturesSha256": {
+    "atom_search_before_20261227.png": "29a48e9b735f945cb8f41928a40ec234526dd4d61b59f674529cba7d38a7c48d",
+    "atom_search_oxygen_20261227.png": "03b8ce7eb6a06d8b7692872be01dbd7e6bade9f00692ba60b9ec47c6eaf9e297",
+    "atom_search_role_20261227.png": "f49c162c6bc5258df70fc68b07a0d52074a915383ca39b05b0b5c18ddc881f32"
+  },
+  "baseline": {
+    "revision": "4656fb1e2ec9ca72fecde678ffa9db372dc91f7f",
+    "manifestSha256": "c1d471575ae3ae885ef32b0b58c62163d3aa787be32deda19581c7c7c109df2d",
+    "molecular2896": {
+      "options": [
+        "Atom O, O",
+        "Atom OD1, O"
+      ],
+      "detail": "atom O, O, 0 attached hydrogens, topology atom 14, analysis atom 14, source atom 14, deposited atom 2893"
+    },
+    "appliedWithoutChangingRows": "O",
+    "interactionOD1_2897": [
+      "negative, occurrence 0, participant 1"
+    ]
+  },
+  "observations": {
+    "aspD39": [
+      {
+        "atomId": "O",
+        "topologyIndex": 14,
+        "analysisIndex": 14,
+        "sourceIndex": 14,
+        "chemicalAtomIndex": 14,
+        "structureAtomIndex": 14,
+        "depositedIndex": 2893,
+        "depositedId": "2896"
+      },
+      {
+        "atomId": "OD1",
+        "topologyIndex": 17,
+        "analysisIndex": 17,
+        "sourceIndex": 17,
+        "chemicalAtomIndex": 17,
+        "structureAtomIndex": 17,
+        "depositedIndex": 2896,
+        "depositedId": "2899"
+      },
+      {
+        "atomId": "OD2",
+        "topologyIndex": 18,
+        "analysisIndex": 18,
+        "sourceIndex": 18,
+        "chemicalAtomIndex": 18,
+        "structureAtomIndex": 18,
+        "depositedIndex": 2897,
+        "depositedId": "2900"
+      }
+    ],
+    "negativeRoleAtoms": [
+      16,
+      17,
+      18
+    ],
+    "molecular": {
+      "2896": {
+        "options": [
+          "O · deposited ID 2896",
+          "OD1 · deposited index 2896"
+        ],
+        "value": "",
+        "disabled": true
+      },
+      "deposited 2896": {
+        "options": [
+          "OD1 · deposited index 2896"
+        ],
+        "value": "atom:OD1",
+        "disabled": false
+      },
+      "deposited ID 2896": {
+        "options": [
+          "O · deposited ID 2896"
+        ],
+        "value": "atom:O",
+        "disabled": false
+      },
+      "deposited 289": {
+        "options": [],
+        "value": "",
+        "disabled": true
+      },
+      "OD1 2897": {
+        "options": [],
+        "value": "",
+        "disabled": true
+      }
+    },
+    "interactionRows": {
+      "OD1 2896": [
+        "negative, occurrence 0, participant 1"
+      ],
+      "OD1 2897": [],
+      "OD1 deposited 2897": [],
+      "deposited ID 2896": []
+    },
+    "interactionScope": "A matching member identifies the entire role. The ionic interaction summary supplies deposited indices only.",
+    "intermediateFailure": "The order of prepared and deposited qualifiers changed the explanation. The first interface run stopped at one_matching_atom_preserves_the_entire_role.",
+    "beforeOrderFix": [
+      {
+        "q": "negative OD1 prepared 17 deposited 2896",
+        "match": "Matching atom · OD1. Select target highlights the whole role. ",
+        "options": 1
+      },
+      {
+        "q": "negative OD1 deposited 2896 prepared 17",
+        "match": "Matching atom · OD1 · deposited index 2896. Select target highlights the whole role. ",
+        "options": 1
+      }
+    ],
+    "afterOrderFix": [
+      {
+        "q": "negative OD1 prepared 17 deposited 2896",
+        "match": "Matching atom · OD1 · deposited index 2896. Select target highlights the whole role. ",
+        "options": 1
+      },
+      {
+        "q": "negative OD1 deposited 2896 prepared 17",
+        "match": "Matching atom · OD1 · deposited index 2896. Select target highlights the whole role. ",
+        "options": 1
+      }
+    ]
+  },
+  "keyboard": {
+    "profile": "Chromium. Both snapshots from the pinned ionic session at 390 × 844 and 1366 × 850.",
+    "checks": {
+      "molecular1366_fits": true,
+      "molecular1366_single": true,
+      "molecular1366_combined": true,
+      "molecular1366_choice": true,
+      "molecular1366_applied": true,
+      "interaction1366_fits": true,
+      "interaction1366_single": true,
+      "interaction1366_combined": true,
+      "molecular390_fits": true,
+      "molecular390_single": true,
+      "molecular390_combined": true,
+      "molecular390_choice": true,
+      "molecular390_applied": true,
+      "interaction390_fits": true,
+      "interaction390_single": true,
+      "interaction390_combined": true
+    },
+    "receiptSha256": "940edba0c66c35839df893ff4ee33997c0e7a17917e899df09bb83d9d4fb1276",
+    "rowValuesAtBothWidths": [
+      "",
+      "atom:O",
+      "atom:OD1",
+      "atom:OD1"
+    ],
+    "appliedAtom": "OD1"
+  },
+  "focusedBrowserTests": {
+    "files": [
+      "tests/browser/svg.browser.mjs",
+      "tests/browser/interactions.browser.mjs"
+    ],
+    "testNamePattern": "inspector search|native roles, repeated mediators|keyboard and generation|locating|crowded native|summary presentation|diagram cameras|current molecular selections|selection, focus and hover|host selection uses|native chemical ligand|retiring a focused|workspace session verifier|missing or foreign page|light/dark two-mode|layout selection clearing",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "syntheticCases": [
+      "Mapped benzene with maps 7, 70, 17 and 7",
+      "Six atoms of a ring role with no deposited or topology mapping"
+    ]
+  },
+  "hostChecks": {
+    "locate": {
+      "checksInBoth": [
+        "map_search_preserves_atom_identity",
+        "both_atoms_with_map_seven_remain_distinct",
+        "changing_search_keeps_selected_oxygen",
+        "repeated_map_requires_explicit_choice"
+      ],
+      "browser": {
+        "passed": 25,
+        "receiptSha256": "86c28bd594e7c1d73ad1e51757f2e2322f1de15f0044b1160ed266b259d789b2"
+      },
+      "qt": {
+        "passed": 27,
+        "receiptSha256": "1a3c44a8d18cc9c565b050b8753b26223156acc7f4d3aa805aa7af940eb3af2d"
+      }
+    },
+    "interface": {
+      "checksInBoth": [
+        "atom_terms_cannot_mix_two_members_of_the_same_role",
+        "one_matching_atom_preserves_the_entire_role",
+        "bridge_atom_axes_are_not_interchangeable",
+        "ionic_residue_map"
+      ],
+      "browser": {
+        "passed": 52,
+        "receiptSha256": "b6d8714ad5b7c48ae7c17404e0ae357b08c37f22ea002ca32903727db6c1e740"
+      },
+      "qt": {
+        "passed": 54,
+        "receiptSha256": "8a9dcf54688a20cbae7b677eca424cf51d4e6c23590e0853565e4613d3a97b7f"
+      }
+    },
+    "molecules": {
+      "checksInBoth": [
+        "topology_search_uses_declared_map_instead_of_display_number",
+        "deposited_id_and_index_require_a_choice_even_with_an_active_pick",
+        "deposited_id_resolves_the_other_oxygen",
+        "deposited_index_resolves_od1_without_moving_the_pick",
+        "applied_matching_atom",
+        "independent_reopen_with_both_indices",
+        "reopened_drawing_retains_both_search_axes"
+      ],
+      "browser": {
+        "passed": 27,
+        "receiptSha256": "d3526da53e49aaa45d0fd650b6ccbeb64cf800f116bbfe5638a040231dbceffd"
+      },
+      "qt": {
+        "passed": 29,
+        "receiptSha256": "cfe52894c8bd3694d49c7e79062376e0d81a67bd55a107c664e75d17bb444424"
+      }
+    }
+  },
+  "matchingJsonSha256": {
+    "temporal": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "charge": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "ionic": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "bridge": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "first": "1207089d38af2117512479b89db434ee0f4c1470d3e22e96c7089878985721d0",
+    "last": "3065db7402fefa2c8272b0c750826df35b36c40b7c0035e9a06cad1b87577485",
+    "sti": "15481e9502ab6de74b44dc1d050a0cb65ccc05949f7550f7f08d8020c6dd37f9",
+    "arg": "bc44cd5d2b699160227385f1a19b3192292b2c29a3539a24d212dc2dcb0303f6",
+    "asp": "2ceb15fe10ea06793aaabe61a65010f0e8937d8477706d7def4a1d24d6d967ec",
+    "chain": "9dfef4afd16644039befd4b371ce9cddca99137d072404a2fb76ef2411f650cf"
+  },
+  "readback": {
+    "units": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "devtools.check_system_interface": "Six original pages, measurements and exported figures checked against H5MSM in both hosts. The locator figures were also checked before and after moving the camera.",
+    "devtools.check_system_molecules": "Four saved molecular documents and SVG sources and boundaries checked against fresh selections per host. The ASP D39 document matches the pinned review session."
+  },
+  "remaining": "Automated development checks only. W14 and S16 remain separate human reviews."
+}

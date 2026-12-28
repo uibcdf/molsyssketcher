@@ -456,7 +456,8 @@ export class MolecularSvgView {
         document.depiction.covalentContinuations?.retainedAtoms.find(
           (row) => row.atomId === atom.id,
         );
-      if (retained) label += `, deposited atom ${retained.sourceIndex}`;
+      if (retained)
+        label += `, deposited atom ${retained.sourceIndex}, deposited ID ${retained.sourceAtomId}`;
     }
     if (info.measurement) {
       const { label: quantity, row, unit } = info.measurement;

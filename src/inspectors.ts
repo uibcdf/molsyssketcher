@@ -1,7 +1,10 @@
 import { SketcherError } from "./diagnostics.js";
+import { systemAtom } from "./documents.js";
+import { inspectorSearch, normalizeSearch } from "./inspector-search.js";
+import type { SearchAtom } from "./inspector-search.js";
 import { inspectDiagramTarget } from "./interaction-scene.js";
 import {
-  describeInteractionAtomSource,
+  interactionAtomSource,
   describeInteractionTarget,
 } from "./interaction-inspection.js";
 import {
@@ -27,6 +30,8 @@ interface Target {
   readonly key: string;
   readonly label: string;
   readonly searchText?: string;
+  readonly searchAtoms?: readonly SearchAtom[];
+  readonly molecularAtom?: boolean;
   describe(): string;
   select(generation: number): void;
 }
@@ -83,6 +88,10 @@ function mountInspector(
   label.append(picker);
   const detail = doc.createElement("p");
   detail.id = `${prefix}-target`;
+  const member = doc.createElement("strong");
+  member.dataset.inspectorAtom = "";
+  const description = doc.createElement("span");
+  detail.append(member, description);
   picker.setAttribute("aria-describedby", `${scope.id} ${detail.id}`);
   const select = doc.createElement("button");
   select.type = "button";
@@ -119,10 +128,10 @@ function mountInspector(
   let generation: number | null | undefined;
   let selectionKey: string | null | undefined;
   let query = "";
+  let prompt = "";
   let groups: readonly TargetGroup[] = [];
   const indexedText = new Map<string, string>();
-  const visibleTargets = new Map<string, Target>();
-  const normalize = (value: string) => value.normalize("NFKC").toLowerCase();
+  const visibleTargets = new Map<string, { target: Target; matched: string }>();
   function showText(element: HTMLElement, text: string): void {
     if (element.textContent !== text) element.textContent = text;
   }
@@ -131,9 +140,8 @@ function mountInspector(
     const current = source.read();
     const changed = generation !== current.generation;
     const key = current.selection?.key;
-    const nextQuery = (search ? normalize(search.value.slice(0, 128)) : "")
-      .trim()
-      .replace(/\s+/g, " ");
+    const nextQuery =
+      search?.value.slice(0, 128).trim().replace(/\s+/g, " ") ?? "";
     if (changed) {
       generation = current.generation;
       groups = source.groups();
@@ -143,40 +151,56 @@ function mountInspector(
           for (const target of targets)
             indexedText.set(
               target.key,
-              normalize(`${label} ${target.label} ${target.searchText ?? ""}`),
+              normalizeSearch(
+                `${label} ${target.label} ${target.searchText ?? ""}`,
+              ),
             );
     }
     if (changed || query !== nextQuery) {
       const previous = changed ? "" : picker.value;
       query = nextQuery;
-      const terms = query ? query.split(" ") : [];
+      const filter = inspectorSearch(query);
+      let byId = false;
+      let byIndex = false;
       visibleTargets.clear();
       const rendered = [];
       for (const group of groups) {
         const options = doc.createElement("optgroup");
         options.label = group.label;
         for (const target of group.targets) {
-          if (
-            !terms.every((term) => indexedText.get(target.key)!.includes(term))
-          )
-            continue;
-          visibleTargets.set(target.key, target);
+          const hit = filter.match(
+            indexedText.get(target.key) ?? "",
+            target.searchAtoms,
+          );
+          if (!hit) continue;
+          const matched = hit.label ?? "";
+          byId ||= !!hit.byId;
+          byIndex ||= !!hit.byIndex;
+          visibleTargets.set(target.key, { target, matched });
           const option = doc.createElement("option");
           option.value = target.key;
-          option.textContent = target.label;
+          option.textContent =
+            matched && target.molecularAtom ? matched : target.label;
           options.append(option);
         }
         if (options.childElementCount) rendered.push(options);
       }
       picker.replaceChildren(...rendered);
-      if (key && visibleTargets.has(key)) picker.value = key;
+      prompt =
+        byId && byIndex && /^\d+$/.test(query)
+          ? `Choose a row or search for “deposited ${query}” or “deposited ID ${query}”.`
+          : "Several targets match. Choose a row before selecting.";
+      if (filter.needsChoice && visibleTargets.size > 1)
+        picker.selectedIndex = -1;
+      else if (key && visibleTargets.has(key)) picker.value = key;
       else if (visibleTargets.has(previous)) picker.value = previous;
       else picker.selectedIndex = visibleTargets.size ? 0 : -1;
     }
     if (key && key !== selectionKey && visibleTargets.has(key))
       picker.value = key;
     selectionKey = key;
-    picker.disabled = select.disabled = !visibleTargets.size;
+    picker.disabled = !visibleTargets.size;
+    select.disabled = !visibleTargets.has(picker.value);
     if (locate) locate.disabled = !current.selection;
     clear.disabled = current.generation === null;
     if (search && matches) {
@@ -187,12 +211,23 @@ function mountInspector(
       );
     }
     showText(scope, current.scope);
+    const result = visibleTargets.get(picker.value);
+    const oneMember =
+      result?.matched && (result.target.searchAtoms?.length ?? 0) > 1;
     showText(
-      detail,
-      visibleTargets.get(picker.value)?.describe() ??
-        (query && indexedText.size
-          ? "No targets match this search."
-          : "No inspectable targets."),
+      member,
+      oneMember
+        ? `Matching atom · ${result.matched}. Select target highlights the whole role. `
+        : "",
+    );
+    showText(
+      description,
+      result?.target.describe() ??
+        (visibleTargets.size
+          ? prompt
+          : query && indexedText.size
+            ? "No targets match this search."
+            : "No inspectable targets."),
     );
     showText(status, selectionStatus(current));
   }
@@ -214,7 +249,8 @@ function mountInspector(
   }
   select.onclick = () => {
     const current = currentGeneration();
-    if (current !== null) visibleTargets.get(picker.value)?.select(current);
+    if (current !== null)
+      visibleTargets.get(picker.value)?.target.select(current);
   };
   clear.onclick = () => {
     const current = currentGeneration();
@@ -288,6 +324,7 @@ export function createMolecularInspector(
         object: { semanticId: string; displayId: string },
         label: string,
         searchText?: string,
+        searchAtoms?: readonly SearchAtom[],
       ): Target {
         const pick: ScenePick = {
           kind,
@@ -301,8 +338,10 @@ export function createMolecularInspector(
         };
         return {
           key: moleculeKey(pick),
+          molecularAtom: kind === "atom",
           label,
           ...(searchText && { searchText }),
+          ...(searchAtoms && { searchAtoms }),
           describe: () => view.describeSelection(pick),
           select: (generation) =>
             view.setSelection(
@@ -315,6 +354,7 @@ export function createMolecularInspector(
         {
           label: "Atoms",
           targets: scene.atoms.map((atom) => {
+            const mapped = searchable && systemAtom(document, atom.semanticId);
             const retained = continuation?.retainedAtoms.find(
               ({ atomId }) => atomId === atom.semanticId,
             );
@@ -329,10 +369,35 @@ export function createMolecularInspector(
               searchable
                 ? [
                     atom.displayId,
-                    retained?.sourceAtomId,
-                    retained?.sourceIndex,
                     ...(cuts?.map(({ external }) => external.label) ?? []),
                   ].join(" ")
+                : undefined,
+              searchable
+                ? [
+                    {
+                      name: atom.semanticId,
+                      text: normalizeSearch(
+                        [
+                          mapped &&
+                            `topology ${mapped.topologyIndex} analysis ${mapped.analysisIndex} source ${mapped.sourceIndex}`,
+                          retained?.sourceIndex,
+                          retained?.sourceAtomId,
+                          atom.isotope && `isotope ${atom.isotope}`,
+                        ].join(" "),
+                      ),
+                      ...(mapped && {
+                        topology: mapped.topologyIndex,
+                        analysis: mapped.analysisIndex,
+                        source: mapped.sourceIndex,
+                        ...(retained && {
+                          deposited: retained.sourceIndex,
+                          depositedId: retained.sourceAtomId,
+                        }),
+                      }),
+                      ...(atom.isotope && { isotope: atom.isotope }),
+                      ...(atom.atomMapNumber && { map: atom.atomMapNumber }),
+                    },
+                  ]
                 : undefined,
             );
           }),
@@ -409,10 +474,12 @@ export function createInteractionInspector(
         id: string,
         label: string,
         searchText?: string,
+        searchAtoms?: readonly SearchAtom[],
       ): Target => ({
         key: id,
         label,
         ...(searchText && { searchText }),
+        ...(searchAtoms && { searchAtoms }),
         describe: () =>
           describeInteractionTarget(
             scene,
@@ -434,13 +501,25 @@ export function createInteractionInspector(
             target(
               id,
               `${member.role.replaceAll("_", " ")}, occurrence ${member.occurrenceIndex}, participant ${member.participantIndex}`,
+              undefined,
               searchable
-                ? member.atoms
-                    .map(
-                      ({ parentIndex, atomId, sourceIndex, index }) =>
-                        `${scene.document.parents.find((parent) => parent.parentIndex === parentIndex)!.label} ${atomId} source ${sourceIndex} ${describeInteractionAtomSource(scene, index) ?? ""}`,
-                    )
-                    .join(" ")
+                ? member.atoms.map(
+                    ({ parentIndex, atomId, sourceIndex, index }) => {
+                      const parent = scene.document.parents.find(
+                        (p) => p.parentIndex === parentIndex,
+                      )!;
+                      const source = interactionAtomSource(scene, index);
+                      return {
+                        ...source,
+                        name: source?.name ?? atomId,
+                        source: sourceIndex,
+                        analysis: index,
+                        text: normalizeSearch(
+                          `${parent.label} ${atomId} source ${sourceIndex} ${source?.description ?? ""}`,
+                        ),
+                      };
+                    },
+                  )
                 : undefined,
             ),
           ),

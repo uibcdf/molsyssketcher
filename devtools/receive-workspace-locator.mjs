@@ -234,6 +234,24 @@ export async function receiveLocator(ctx) {
     "changing_search_keeps_selected_oxygen",
     "Atom map 1234",
   );
+  check(
+    "repeated_map_requires_explicit_choice",
+    await page.evaluate(
+      (selector) => {
+        const field = document.querySelector(selector);
+        const picker = field.querySelector("select");
+        if (
+          picker.selectedIndex !== -1 ||
+          !field.querySelector("button").disabled
+        )
+          return false;
+        picker.value = "atom:atom:2";
+        picker.dispatchEvent(new Event("change"));
+        return !field.querySelector("button").disabled;
+      },
+      panel(molecule) + " > fieldset",
+    ),
+  );
   await click(select);
   await locate(molecule, "other_oxygen_visible", "O · atom:2");
   await restore(

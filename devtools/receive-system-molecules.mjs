@@ -81,6 +81,25 @@ export async function receiveMolecules({
         label: v.describeSelection(selection),
       };
     }, id);
+  const find = (query) =>
+    page.evaluate((q) => {
+      const field = document.querySelector(
+        '[data-workspace-panel="molecular"] > fieldset',
+      );
+      const input = field.querySelector('input[type="search"]');
+      input.value = q;
+      input.dispatchEvent(new Event("input"));
+      const picker = field.querySelector("select");
+      return {
+        rows: Array.from(picker.options, (o) => o.textContent),
+        key: picker.value,
+        disabled: field.querySelector("button").disabled,
+        detail: picker.parentElement.nextElementSibling.textContent,
+        selected:
+          workspaceExample.workspace.views.molecular.state.selection
+            ?.semanticId,
+      };
+    }, query);
   const draw = async (query, key) => {
     check(key + "_unique_choice", (await search(query)) === key);
     await reset();
@@ -121,6 +140,13 @@ export async function receiveMolecules({
   await draw("sti", "molecule:1");
   const sti = await inspect("atom:4");
   check(
+    "topology_search_uses_declared_map_instead_of_display_number",
+    (await find("topology 4416")).key === "atom:atom:4" &&
+      (await find("topology 4")).rows.length === 0 &&
+      (await find("deposited 4416")).rows.length === 0 &&
+      (await find("")).selected === "atom:4",
+  );
+  check(
     "ligand_through_atom_axis",
     sti.name === "STI · molecule 1" &&
       sti.n === 69 &&
@@ -160,6 +186,43 @@ export async function receiveMolecules({
   await download("arg");
   await draw("ASP D39", "group:1");
   const asp = await inspect("OD1");
+  const conflict = await find("2896");
+  check(
+    "deposited_id_and_index_require_a_choice_even_with_an_active_pick",
+    isDeepStrictEqual(conflict.rows, [
+      "O · deposited ID 2896",
+      "OD1 · deposited index 2896",
+    ]) &&
+      !conflict.key &&
+      conflict.disabled &&
+      conflict.selected === "OD1" &&
+      conflict.detail.includes("deposited ID 2896"),
+  );
+  const lookup = await find("deposited ID 2896");
+  check(
+    "deposited_id_resolves_the_other_oxygen",
+    lookup.key === "atom:O" &&
+      !lookup.disabled &&
+      lookup.selected === "OD1" &&
+      lookup.detail.includes("deposited atom 2893, deposited ID 2896"),
+  );
+  await click(
+    '[data-workspace-panel="molecular"] > fieldset > button:first-of-type',
+  );
+  const exact = await find("deposited 2896");
+  check(
+    "deposited_index_resolves_od1_without_moving_the_pick",
+    exact.key === "atom:OD1" &&
+      exact.selected === "O" &&
+      exact.detail.includes("deposited atom 2896") &&
+      (await find("deposited 289")).rows.length === 0 &&
+      (await find("topology 17 analysis 17 source 17 deposited index 2896"))
+        .key === "atom:OD1",
+  );
+  await click(
+    '[data-workspace-panel="molecular"] > fieldset > button:first-of-type',
+  );
+  check("applied_matching_atom", (await find("")).selected === "OD1");
   check(
     "aspartate_continuations_and_deposition",
     asp.name === "ASP D39 · group 1" &&
@@ -187,6 +250,12 @@ export async function receiveMolecules({
   check(
     "independent_reopen_with_both_indices",
     isDeepStrictEqual(asp, await inspect("OD1")),
+  );
+  check(
+    "reopened_drawing_retains_both_search_axes",
+    (await find("deposited atom 2896")).key === "atom:OD1" &&
+      (await find("deposited ID 2896")).key === "atom:O" &&
+      (await find("")).selected === "OD1",
   );
   await browse("1brs-ionic", 6);
   await click("#system-open");

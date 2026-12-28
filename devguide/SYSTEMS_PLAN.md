@@ -14,6 +14,9 @@ The [S12 and S14 follow-up](TESTS_AND_VALIDATION.md#checking-the-saved-structure
 checks that opening a saved diagram and exporting it retain the same structure
 and query range. [Forgejo #74](https://git.uibcdf.org/MolI/molsyssketcher/issues/74)
 covers the automated checks. S16 still needs a reader to interpret the files.
+The [S07 and S12 search follow-up](TESTS_AND_VALIDATION.md#searching-by-atom-index-or-id)
+checks the difference between the deposited index and ID on a reopened
+residue and the exact atom behind a role match.
 
 ## What counts as done
 

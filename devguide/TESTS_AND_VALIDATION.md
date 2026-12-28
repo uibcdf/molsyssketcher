@@ -389,6 +389,47 @@ kept the page within its width.
 [Repeat the host checks](reporting_protocol.md#locating-a-selection-in-either-view).
 These automated results leave W14 and S16 open.
 
+## Searching by atom index or ID
+
+At `4656fb1`, typing `2896` in the ASP D39 drawing returned two oxygens.
+Pressing **Select target** without changing rows picked O. The deposited
+ID of O and the deposited index of OD1 both equal 2896. In the interaction
+inspector, `OD1 2897` matched the negative role by taking the name from OD1
+and the index from OD2.
+
+![Before the change, the list offered O first without explaining why it matched 2896](evidence/atom_search_before_20261227.png)
+
+[#76](https://git.uibcdf.org/MolI/molsyssketcher/issues/76) shows the
+[two meanings of 2896](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
+and waits for an explicit choice. Filtering leaves the current selection
+intact. Searching for `OD1 2897` yields no matches. With `OD1 2896`,
+the inspector names OD1 and selects all three atoms of the negative role
+when requested. An intermediate build omitted the deposited index from
+the explanation when the prepared index came first. The regression
+compares the row, explanation and selected atoms in two query orders.
+
+The [Ixtlilton receipt](evidence/atom_search_20261227.json) includes 18
+focused Chromium tests and 16 checks across 390 × 844 and 1366 × 850
+viewports. The narrow layout keeps both labels inside the list. Tab,
+arrow keys and Enter select OD1 at both widths. A separate synthetic
+drawing tests repeated map 7 alongside maps 17 and 70.
+
+Chrome 159 and staged Qt WebEngine 6.11.2 used the same workspace.
+The locator passed 25 and 27 checks respectively. The interface passed
+52 and 54. Six pages from five H5MSM files matched fresh queries under
+Pint nm/ps and pm/fs. The figure checks include the measurements on the
+first historical 1BRS page before and after locating the donor.
+
+Molecular selection passed 27 checks in Chrome and 29 in Qt. Fresh
+selections under both unit policies confirmed the four saved documents
+and their SVG provenance for STI, ARG A83, ASP D39 and chain D. The
+reopened ASP D39 drawing resolved both searches. Its document matched
+the pinned ionic session. Across both suites the ten saved JSON files
+were byte-identical between hosts.
+
+[Repeat the host checks](reporting_protocol.md#searching-by-atom-index-or-id).
+These automated checks leave W14 and S16 open.
+
 ## Checking the saved structure in a figure
 
 At `59e3f54`, change the source index from 4 to 9 in all three summary
@@ -567,21 +608,23 @@ were unavailable for these local runs.
 
 Mount the public `createMolecularInspector` and
 `createInteractionInspector` factories in connected HTML containers beside
-their respective SVG views. The native list reads target details before
+their respective SVG views. The native list shows target details before
 applying selection. Tab moves among the list, selection and clearing buttons
-and adjacent host controls. The selection status uses a polite, atomic live
-region. The list retains its DOM identity through selection or layer changes
-and rebuilds against the next accepted scene generation. Call `dispose()`
-to remove the owned fieldset and end its subscription.
+and adjacent host controls. The list retains its DOM identity through
+selection or layer changes and rebuilds against the next accepted scene
+generation. Call `dispose()` to remove the owned fieldset and end its
+subscription.
 
 ### Searching the inspector list
 
 Pass `{ search: true }` as the third argument to either factory. The optional
-native search field matches all entered terms, ignoring case and repeated
-whitespace. It searches target labels, mapped molecular display IDs and bond
+native search field matches all free-text terms, ignoring case and repeated
+whitespace. A deposited ID uses the exact token, including case and any
+leading zeros. See [search by index or ID](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id).
+The field searches target labels, mapped molecular display IDs and bond
 endpoints, declared covalent continuation labels and source IDs, and visible
-native role names, atom IDs and source indices. The result count uses a polite
-live region. A zero-match query disables the list and Select target action.
+native role names, atom IDs and source indices.
+A zero-match query disables the list and Select target action.
 Clearing the query restores the full list and the current selection when it is
 an inspectable target. Search remains local to its inspector. It preserves the
 accepted diagram, scientific filter, native record and current selection. The
@@ -592,8 +635,8 @@ queries through Chromium and Sabueso Qt. The open-fragment selector also
 finds the retained atom by its declared `LYS A39 C` continuation, applies
 selection with Tab and Space, and verifies that a real diagram filter retires
 old roles even with a matching search. The saved workspace and complete figures
-remain reproducible with their original scientific records. Spoken screen-reader
-review remains open. [Forgejo #22](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
+remain reproducible with their original scientific records.
+[Keyboard scope](https://git.uibcdf.org/MolI/molsyssketcher/issues/22)
 
 ### Workspace keyboard and pointer controls
 

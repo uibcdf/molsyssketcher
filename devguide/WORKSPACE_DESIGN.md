@@ -93,7 +93,9 @@ Try these examples in the current workspace.
   SMILES. In **Molecular View**, search for `map 1234`, select the oxygen
   and locate it. The mark surrounds OH. Search for `map 7` to see the
   other oxygen and a carbon. They share a map number and have distinct
-  atom IDs.
+  atom IDs. Choose one of the two rows to enable **Select target**.
+  The [index and ID examples](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
+  cover the prepared systems.
 - In the first historical 1BRS page, select the donor for occurrence 0.
   **Interaction View** frames the observation card and outlines the donor
   row. The caption identifies BARNASE, NZ and `atom:431`. The connector

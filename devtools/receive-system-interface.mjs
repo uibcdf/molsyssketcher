@@ -104,6 +104,26 @@ export async function receiveInterface(ctx) {
     await save("#interaction-svg", name + ".svg");
   };
   const pick = (...args) => inspectRole(ctx, ...args);
+  const find = (query) =>
+    page.evaluate((q) => {
+      const field = document.querySelector(
+        '[data-workspace-panel="interaction"] > fieldset',
+      );
+      const search = field.querySelector('input[type="search"]');
+      search.value = q;
+      search.dispatchEvent(new Event("input"));
+      return {
+        options: Array.from(
+          field.querySelector("select").options,
+          (item) => item.textContent,
+        ),
+        member: field.querySelector("[data-inspector-atom]").textContent,
+        selected:
+          workspaceExample.workspace.views.interaction.state.selection?.member?.atoms.map(
+            (a) => a.index,
+          ),
+      };
+    }, query);
   const table =
     "[data-workspace-panel=interaction] fieldset details[data-measurements]";
   async function readings(key, native, occurrence, leg = null) {
@@ -209,6 +229,26 @@ export async function receiveInterface(ctx) {
 
   const ionic = await open("1brs-ionic");
   const oxygen = await pick("OD1", "negative");
+  const mixed = await find("OD1 2897");
+  check(
+    "atom_terms_cannot_mix_two_members_of_the_same_role",
+    mixed.options.length === 0 &&
+      !mixed.member &&
+      isDeepStrictEqual(mixed.selected, [16, 17, 18]) &&
+      !(await find("OD1 deposited 2897")).options.length &&
+      !(await find("deposited ID 2896")).options.length,
+  );
+  const member = await find("negative OD1 prepared 17 deposited 2896");
+  check(
+    "one_matching_atom_preserves_the_entire_role",
+    member.options.length === 1 &&
+      member.member.includes("OD1 · deposited index 2896") &&
+      isDeepStrictEqual(
+        member,
+        await find("deposited 2896 negative prepared 17 OD1"),
+      ) &&
+      isDeepStrictEqual(member.selected, [16, 17, 18]),
+  );
   await readings("ionic", ionic.native, 0);
   check(
     "minimum_uses_charge_center_reference_atoms",
@@ -281,6 +321,16 @@ export async function receiveInterface(ctx) {
   const one = await pick("isotope 2", "leg 1 hydrogen");
   await readings("water_leg_1", water.native, 0, "1");
   const two = await pick("isotope 2", "leg 2 hydrogen");
+  check(
+    "bridge_atom_axes_are_not_interchangeable",
+    !(await find("prepared 4076")).options.length &&
+      !(await find("source 31")).options.length &&
+      !(await find("source 4076 prepared 34")).options.length &&
+      !(await find("source 407")).options.length &&
+      (await find("source 4076 prepared 31 isotope 2")).options[0]?.startsWith(
+        "leg 2 hydrogen,",
+      ),
+  );
   check(
     "switching_roles_keeps_the_table_open",
     await page.evaluate((s) => document.querySelector(s).open, table),

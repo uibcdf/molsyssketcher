@@ -1027,6 +1027,58 @@ test("hover callback reentry cannot deliver a retired pick or keep resources aft
     );
   }));
 
+test("inspector search keeps repeated atom maps separate and requires an explicit keyboard choice", async () =>
+  withPage(async (page) => {
+    await page.evaluate(async () => {
+      const view = api.createMolecularSvgView(document.querySelector("#a"), {
+        instanceId: "repeated-map",
+      });
+      const input = structuredClone(
+        corpus.find((c) => c.id === "benzene").document,
+      );
+      for (const [i, number] of [7, 70, 17, 7].entries())
+        input.atoms[i].atomMapNumber = number;
+      await view.replace(input);
+      view.setSelection(
+        { kind: "atom", semanticId: "atom:1" },
+        view.state.accepted.scene.generation,
+      );
+      api.createMolecularInspector(document.querySelector("#b"), view, {
+        search: true,
+      });
+      window.mapView = view;
+    });
+    const field = page.locator("#b input");
+    const list = page.locator("#b select");
+    const apply = page.locator("#b button").first();
+    const selected = () =>
+      page.evaluate(() => mapView.state.selection.semanticId);
+    await field.fill("  MaP   7 ");
+    assert.deepEqual(await list.locator("option").allTextContents(), [
+      "Atom atom:0, C, atom map 7",
+      "Atom atom:3, C, atom map 7",
+    ]);
+    assert.equal(await list.inputValue(), "");
+    assert.ok(await apply.isDisabled());
+    await field.press("Tab");
+    await page.keyboard.press("End");
+    assert.equal(await selected(), "atom:1");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    assert.equal(await selected(), "atom:3");
+    await field.fill("map 1");
+    assert.ok(await list.isDisabled());
+    await field.fill("map 17");
+    assert.equal(await list.inputValue(), "atom:atom:2");
+    await field.fill("");
+    assert.equal(await list.inputValue(), "atom:atom:3");
+    await page.evaluate(async () => {
+      await mapView.replace(corpus.find((c) => c.id === "methanol").document);
+    });
+    await field.fill("map 7");
+    assert.equal(await list.locator("option").count(), 0);
+  }));
+
 test("locating a bond frames both endpoints and restores the original camera only on its own drawing", async () =>
   withPage(async (page) => {
     await mountNavigation(page);

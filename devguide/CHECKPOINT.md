@@ -120,6 +120,9 @@ and a return to the previous camera. The [automated checks](TESTS_AND_VALIDATION
 exercise repeated atom maps, the two hydrogens in 4G0C and crowded 1BRS
 pages. The selected row and framing are temporary. The pinned W14 review
 still uses the earlier candidate.
+The [atom search checks](TESTS_AND_VALIDATION.md#searching-by-atom-index-or-id)
+distinguish deposited ID from index in ASP D39, keep repeated atom maps
+separate and bind all search terms to a single member of a role.
 
 - S16 needs the maintainer's review of two reopened sessions. Prepare
   the [four review files](RESUMING.md#prepare-the-system-session-review)
