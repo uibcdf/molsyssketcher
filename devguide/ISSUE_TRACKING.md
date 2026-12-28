@@ -45,6 +45,11 @@ ionic reference atoms and fresh verification after reopening.
 The [declared limits](evidence/declared_limits_20261227.json) cover
 observations that agree with their coordinates but violate a stored
 threshold, including the second water bridge leg in 4G0C.
+The [provider follow-up](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-proposed-to-the-providers)
+links [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787)
+for declared limits, [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788)
+for geometry on the linked model and [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95)
+for length conversions on integer arrays.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.

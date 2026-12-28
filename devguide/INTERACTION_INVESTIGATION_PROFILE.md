@@ -321,3 +321,31 @@ or check periodic images. Ring geometry, energies and the synthetic
 presence examples keep their existing field and record checks. Session
 files contain no coordinate verdict. The host reads the source again
 on replay. [Executed controls](TESTS_AND_VALIDATION.md#matching-participants-to-stored-coordinates)
+
+### Reusable checks proposed to the providers
+
+The [workspace host](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)
+uses MolSysMT for detection, distances, angles, charge centers and temporal
+presence. PyUnitWizard handles quantities and conversion. Three operations
+still require consumer code. The following proposals are open for review
+as of 2026-12-27.
+
+| Provider proposal | Current consumer work and condition for removal |
+| --- | --- |
+| [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787) | [Compare saved measurements with the declared method](../devtools/molsysmt_adapter/_private/profiles.py). Replace the local comparisons when the provider can check bounded pages without coordinates and distinguish the four valid controls from the eight contradictions in the [limit checks](evidence/declared_limits_20261227.json). |
+| [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788) | [Assemble geometry queries by role](../devtools/molsysmt_adapter/_private/system_geometry.py). Delegate this step when an occurrence can be measured on the linked model with its original indices, chemical state and reference atoms. Repeat the [coordinate checks](evidence/stored_geometry_20261227.json), including changed coordinates and permuted axes. |
+| [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95) | [Promote checked integer columns to binary64](../devtools/molsysmt_adapter/projection.py) before converting. Retire the promotion when integer lists and arrays preserve the same cutoff as scalars and float64 arrays. Keep the original record and range checks. |
+
+The first two questions are independent. For a 0.30 nm ionic observation
+with a maximum of 0.40 nm, lowering the maximum to 0.20 nm creates a
+contradiction even without coordinates. Linking the original observation
+to atoms 0.32 nm apart passes the cutoff but fails the coordinate check.
+For the unit case, the strict comparison must reject 250 pm at 0.25 nm.
+Run the [measurement controls](../devtools/molsysmt_adapter/tests/test_measurements.py)
+under both Pint policies before switching paths.
+
+The MolSysSketcher maintainers own the temporary paths. The proposed
+review date is 2027-01-27, or earlier if a provider offers a supported
+operation. The host keeps source selection, verification of the original
+records, display and recovery after refusal. Independent numerical
+checks in test fixtures remain separate from application calculations.
