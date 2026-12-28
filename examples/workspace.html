@@ -690,6 +690,31 @@
     [data-workspace-panel] > fieldset select {
       width: 100%;
     }
+    [data-workspace-panel] > fieldset > button {
+      margin-top: 4px;
+    }
+    [data-locate-selection]:enabled {
+      color: #125446;
+      border-color: #639a8f;
+      background: #e5f4ef;
+    }
+    .selection-location:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 6px 10px;
+      border-left: 3px solid #1261b2;
+      background: #eff6fc;
+      color: #15486c;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .selection-location strong {
+      white-space: pre-line;
+      font-weight: 600;
+    }
     :focus-visible {
       outline: 3px solid #1668ac;
       outline-offset: 2px;

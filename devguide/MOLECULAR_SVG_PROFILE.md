@@ -65,6 +65,11 @@ not coordinates relative to the container). Without an anchor it zooms around
 the camera center. `view.panBy(dx, dy)` moves the drawing by client CSS pixels;
 each component is bounded to absolute 16,384 per call.
 
+With a selected atom or bond, [`view.locateSelection()`](INTERACTION_NAVIGATION_PROFILE.md#locate-the-active-selection)
+frames the rendered atom outline or both bond endpoints. The molecular
+inspector includes an owner-supplied atom map number in the searchable
+label. Matching map numbers retain their individual atom IDs.
+
 The reusable pure tools `fitViewport`, `panViewport`, `zoomViewport` and
 `viewportBounds` operate on a nonphysical `Rect` and frozen `ViewportState`
 (`zoom`, `center`). Pure `panViewport` changes the camera center in scene units;

@@ -499,6 +499,36 @@ export class InteractionSvgView {
   fit(): void {
     this.#liveNavigation().fit();
   }
+  /** Locate the selected card, group, summary or molecular mark. The one-use
+   * return action expires with this scene. No visible selection returns null. */
+  locateSelection(): (() => boolean) | null {
+    const navigation = this.#liveNavigation();
+    const pick = this.#selection;
+    if (!pick) return null;
+    const scene = this.#accepted!.scene;
+    // Keep the observation title and sibling roles in view, even when
+    // the selected connector crosses the whole drawing.
+    if (pick.kind === "participant" || pick.kind === "observation") {
+      const card = scene.observations.find((row) =>
+        pick.kind === "participant"
+          ? row.occurrenceIndex === pick.member!.occurrenceIndex
+          : row.id === pick.visualId,
+      );
+      return card ? navigation.locate(card.box) : null;
+    }
+    if (pick.kind === "group")
+      return navigation.locate(
+        scene.groups.find((g) => g.id === pick.visualId)!.box,
+      );
+    if (pick.kind === "parent-summary")
+      return navigation.locate(
+        scene.fragments.find((f) => f.parentIndex === pick.parentIndex)!.box,
+      );
+    const marks = this.#svg!.querySelector<SVGGElement>(
+      ':scope > [data-layer="diagram-selection"]',
+    )!;
+    return navigation.locate(marks.getBBox());
+  }
   /** Positive zoom, optionally anchored at a client CSS-pixel position. */
   zoomBy(factor: number, clientPoint?: Point): void {
     this.#liveNavigation().zoomBy(factor, clientPoint);

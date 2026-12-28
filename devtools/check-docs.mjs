@@ -36,7 +36,10 @@ const files = [
 for (const file of files) {
   const content = readFileSync(file, "utf8");
   assert.doesNotMatch(content, /[\t ]+$/m, `Trailing whitespace: ${file}`);
-  for (const [, target] of content.matchAll(/\[[^\]\n]+\]\(([^\s)]+)\)/g)) {
+  // Inline SMILES can contain a bracket atom followed by a branch, which
+  // resembles a link. Keep a nonempty label for links with inline code.
+  const prose = content.replace(/`[^`\n]+`/g, "code");
+  for (const [, target] of prose.matchAll(/\[[^\]\n]+\]\(([^\s)]+)\)/g)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
     const [path, anchor] = target.split("#");
     const destination = path

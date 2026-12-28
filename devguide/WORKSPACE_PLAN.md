@@ -9,6 +9,9 @@ the maintainer's physical screen review on Nauta.
 The [2026-12-26 workspace controls](evidence/workspace_integrity_20261226.json)
 cover later changes to layout, save recovery and verification. W14 remains
 scoped to the [pinned candidate](WORKSPACE_DESIGN.md#review-on-nauta).
+The [selection follow-up](TESTS_AND_VALIDATION.md#locating-a-selection-in-either-view)
+to W06 and W08 checks both inspectors on current development sources.
+It preserves the earlier review scope.
 The [completed 0.2.0 ledger](IMPLEMENTATION_PLAN.md) retains its
 own 69 steps. Neither ledger measures readiness for public distribution.
 

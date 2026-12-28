@@ -96,6 +96,11 @@ checks H5MSM frame identity on opening and records the structure and retained
 query rows on export. The [receipt](evidence/frame_scope_20261227.json)
 compares the printed labels and embedded records with the original H5MSM files.
 
+[Forgejo #75](https://git.uibcdf.org/MolI/molsyssketcher/issues/75)
+adds [reversible selection navigation](WORKSPACE_DESIGN.md#locate-a-selection)
+in both inspectors. The [receipt](evidence/selection_locator_20261227.json)
+covers mapped oxygen atoms, the two bridge hydrogens and historical 1BRS.
+
 ## Workspace review — 2026-12-11
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)

@@ -25,6 +25,28 @@ uses the actual SVG screen transform; pan converts CSS displacement through its
 inverse. The existing immutable pure `ViewportState` and `VIEWPORT_LIMITS` own
 these rules.
 
+## Locate the active selection
+
+On an accepted view, `view.locateSelection()` brings the current target into
+view. A legible small drawing stays fully visible. Larger drawings center
+on the target within the zoom limits. A participant uses the observation
+card so the title and adjacent roles remain together. The solid outline
+identifies its exact row. Groups and source summaries use their own boxes.
+For a molecular pick the camera frames the rendered atom marks. An empty
+selection or hidden drawing returns `null`.
+
+The method returns a one-use function that restores the original camera.
+It returns `false` after use, scene replacement or disposal. A host can keep
+the first return action across several locate calls. Drop the reference
+when the scene changes. Neither operation changes the selection or filter.
+The complete figure uses the full drawing. A viewport export continues to
+honor the current camera.
+
+Both HTML inspectors accept an optional `onLocate` callback. The
+[workspace](WORKSPACE_DESIGN.md#locate-a-selection) uses it to show the
+selected identity and manage the return button. The inspector enables
+**Locate selection** for an active pick, independently of the search results.
+
 ## Input and ownership
 
 A primary unmodified pointer drags after four CSS pixels. Pointer capture keeps

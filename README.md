@@ -33,6 +33,10 @@ and inspect each occurrence with its original measurements.
 In the interaction inspector, try [searching the indexed roles](devguide/SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 for `OD1` in ionic 1BRS or `isotope 2` in 4G0C. The details distinguish
 the analysis source from the prepared topology and any deposited map.
+If the mark is hard to find, press **Select target** and then
+[Locate selection](devguide/WORKSPACE_DESIGN.md#locate-a-selection).
+The drawing brings the atom or observation card into view and outlines
+the chosen role. **Restore view** returns to your previous zoom and position.
 Select a role or an observation and expand [Measurements](devguide/SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
 to see the original values and units. Choosing a hydrogen in 4G0C
 highlights its leg of the bridge while keeping both legs visible.

@@ -980,6 +980,33 @@ export function drawDiagramIndicator(
   let bindings: DiagramAtomBinding[] = incidences.flatMap(
     ({ member }) => member.atoms,
   );
+  // A highlighted route can overlap other routes. Mark its exact row even
+  // on cards with repeated roles, and the whole card for an observation.
+  const box =
+    pick.kind === "participant"
+      ? incidences[0]?.row
+      : pick.kind === "observation"
+        ? scene.observations.find((o) => o.id === pick.visualId)?.box
+        : pick.kind === "group"
+          ? scene.groups.find((g) => g.id === pick.visualId)?.box
+          : null;
+  if (box && "visualId" in pick) {
+    const outline = root.ownerDocument.createElementNS(NS, "rect");
+    const color = SVG_COLORS[scene.theme].selection;
+    const row = pick.kind === "participant";
+    for (const [key, value] of Object.entries({
+      ...box,
+      rx: row ? 4 : 9,
+      stroke: color,
+      "stroke-width": row ? 2 : 3,
+      "stroke-dasharray": role === "focus" ? "3 2" : "none",
+      fill: color,
+      "fill-opacity": row && role === "selection" ? 0.09 : 0,
+      "data-target-outline": pick.visualId,
+    }))
+      outline.setAttribute(key, String(value));
+    layer.append(outline);
+  }
   if (pick.kind === "molecular") {
     const { parentIndex, molecular } = pick;
     if (molecular.kind === "atom")

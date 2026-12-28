@@ -552,6 +552,64 @@ function mountSourceLabels(
   };
 }
 
+function selectionCaption(view) {
+  const { accepted, selection } = view.state;
+  if (!selection) return "Selection cleared";
+  const { scene } = accepted;
+  switch (selection.kind) {
+    case "atom": {
+      const atom = view.inspectSelection(selection).semantic;
+      return [
+        atom.element,
+        atom.id,
+        ...(atom.atomMapNumber ? ["Atom map " + atom.atomMapNumber] : []),
+      ].join(" · ");
+    }
+    case "bond":
+      return [
+        selection.semanticId,
+        ...view.inspectSelection(selection).semantic.atoms,
+      ].join(" · ");
+    case "participant": {
+      const { occurrenceIndex, participantIndex, atoms } = selection.member;
+      const row = scene.incidences.find(
+        (item) => item.id === selection.visualId,
+      );
+      const label = `${row.label.text} · Occurrence ${occurrenceIndex} · Participant ${participantIndex}`;
+      const [atom] = atoms;
+      if (!atom || !atoms.every((a) => a.parentIndex === atom.parentIndex))
+        return label;
+      const parent = scene.document.parents.find(
+        (p) => p.parentIndex === atom.parentIndex,
+      );
+      const details = [parent.label];
+      if (atoms.length === 1) {
+        const source = parent.summary?.provenance.h5msmAtoms?.find(
+          (a) => a.index === atom.index,
+        );
+        if (source?.name) details.push(source.name);
+        details.push(atom.atomId);
+      }
+      return label + "\n" + details.join(" · ");
+    }
+    case "observation":
+      return scene.observations.find((item) => item.id === selection.visualId)
+        .title.text;
+    case "group":
+      return scene.groups.find((item) => item.id === selection.visualId).title
+        .text;
+    case "parent-summary":
+    case "molecular": {
+      const parent = scene.fragments.find(
+        (item) => item.parentIndex === selection.parentIndex,
+      );
+      return selection.kind === "molecular"
+        ? parent.title.text + " · " + selection.molecular.semanticId
+        : parent.title.text;
+    }
+  }
+}
+
 function mountDrawingNavigation(panel, view, viewName) {
   const button = document.createElement("button");
   button.type = "button";
@@ -589,6 +647,61 @@ function mountDrawingNavigation(panel, view, viewName) {
   const key = panel.querySelector(".diagram-key");
   if (key) svg.after(key);
   applyLayout();
+
+  // Repeated visits share the camera from before the first Locate. A new
+  // drawing retires it even if the same source and target IDs recur.
+  const location = document.createElement("div");
+  location.className = "selection-location";
+  location.hidden = true;
+  const caption = document.createElement("strong");
+  const back = document.createElement("button");
+  back.type = "button";
+  back.textContent = "Restore view";
+  back.title = "Return to the zoom and position before locating the selection.";
+  location.append(caption, back);
+  svg.after(location);
+  let scene, restore;
+  function refresh() {
+    if (scene !== view.state.accepted?.scene) {
+      scene = undefined;
+      restore = undefined;
+      location.hidden = true;
+    }
+    if (restore) caption.textContent = selectionCaption(view);
+  }
+  const unsubscribe = view.subscribeInspection(refresh);
+  back.onclick = () => {
+    if (!restore?.()) return;
+    restore = undefined;
+    location.hidden = true;
+    const drawing = panel.querySelector(":scope > svg");
+    drawing.focus({ preventScroll: true });
+    drawing.scrollIntoView({ block: "nearest" });
+  };
+  return {
+    onLocate() {
+      refresh();
+      const undo = view.locateSelection();
+      if (!undo) return;
+      scene = view.state.accepted.scene;
+      restore ??= undo;
+      // The editor and the role tools can mount after the original SVG.
+      const drawing = panel.querySelector(":scope > svg");
+      if (drawing.nextElementSibling !== location) drawing.after(location);
+      refresh();
+      location.hidden = false;
+      back.focus({ preventScroll: true });
+      drawing.scrollIntoView({ block: "center" });
+      back.scrollIntoView({ block: "nearest" });
+    },
+    dispose() {
+      unsubscribe();
+      restore = scene = undefined;
+      button.onclick = expand.onclick = back.onclick = null;
+      location.remove();
+      tools.remove();
+    },
+  };
 }
 
 // A single session owns the temporary reference and editor for this pair.
@@ -1139,7 +1252,6 @@ function mountViews(restoredDraft) {
   const interactionPanel = host.querySelector(
     '[data-workspace-panel="interaction"]',
   );
-  const inspectorOptions = { search: true };
   let molecularMounted = false;
   let interactionMounted = false;
 
@@ -1169,14 +1281,26 @@ function mountViews(restoredDraft) {
     applyLayout();
     if (source && !molecularMounted) {
       molecularMounted = true;
-      mountDrawingNavigation(molecularPanel, molecular, "Molecular View");
+      const navigation = mountDrawingNavigation(
+        molecularPanel,
+        molecular,
+        "Molecular View",
+      );
       controls.push(
-        createMolecularInspector(molecularPanel, molecular, inspectorOptions),
+        navigation,
+        createMolecularInspector(molecularPanel, molecular, {
+          search: true,
+          onLocate: navigation.onLocate,
+        }),
       );
     }
     if (diagram && !interactionMounted) {
       interactionMounted = true;
-      mountDrawingNavigation(interactionPanel, interaction, "Interaction View");
+      const navigation = mountDrawingNavigation(
+        interactionPanel,
+        interaction,
+        "Interaction View",
+      );
       const boundaries = document.createElement("section");
       boundaries.dataset.depositedBoundaries = "";
       const heading = document.createElement("h2");
@@ -1187,12 +1311,12 @@ function mountViews(restoredDraft) {
       const list = document.createElement("ul");
       boundaries.append(heading, hint, list);
       controls.push(
+        navigation,
         mountDepositedBoundaries(boundaries, list, interaction),
-        createInteractionInspector(
-          interactionPanel,
-          interaction,
-          inspectorOptions,
-        ),
+        createInteractionInspector(interactionPanel, interaction, {
+          search: true,
+          onLocate: navigation.onLocate,
+        }),
       );
       interactionPanel.append(boundaries);
     }

@@ -92,7 +92,7 @@ def _identities(document, layers, case):
             assert native["participant_atoms"][-3:] == [2267, 2268, 896]
 
 
-def verify(inputs, outputs):
+def verify(inputs, outputs, locate=()):
     for case, name, offset in CASES:
         path = inputs / (name + ".h5msm")
         layers = msm.h5msm.read_layers(path, layers=["topology", "chemical_states", "interactions"])
@@ -123,16 +123,32 @@ def verify(inputs, outputs):
                 assert "D–H–A > 2.0943951023931953 rad" in text
                 assert ("on each bridge leg" in text) == (case == "bridge")
             assert interaction["filter"]["occurrenceIndices"] is None
+        if case == "first" and locate:
+            # Compare both figures to the independently checked first page.
+            # Two identical exports could carry the same wrong source.
+            reference = _read(first)
+            for directory in locate:
+                for step in ("before", "located"):
+                    _verify_system_figure(path, reference, directory / f"interaction-{step}.svg")
+                    molecule = _read(directory / f"molecular-{step}.svg")
+                    assert molecule["figure"]["scope"] == "complete-molecule"
+                    assert molecule["atomMapNumbers"] == [
+                        {"atomId": f"atom:{index}", "atomMapNumber": number}
+                        for index, number in enumerate((1234, 999, 7, 7))
+                    ]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("outputs", type=Path, nargs="+")
+    parser.add_argument("--locate", type=Path, nargs="+", help="Additional locator output folders")
     args = parser.parse_args()
     for units in (["nm", "ps"], ["pm", "fs"]):
         with puw.context(default_form="pint", default_parser="pint", standard_units=units):
-            verify(args.inputs, args.outputs)
+            verify(args.inputs, args.outputs, args.locate)
             print(
                 f"Verified {len(CASES)} native pages and JSON/SVG pairs from {len(args.outputs)} hosts under {'/'.join(units)}."
             )
+            if args.locate:
+                print(f"Verified locator figures from {len(args.locate)} hosts before and after.")

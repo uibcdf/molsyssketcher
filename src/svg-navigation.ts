@@ -82,6 +82,46 @@ export class SvgNavigation {
     this.#cancelGesture();
     this.#apply(fitViewport(this.#bounds));
   }
+  /** Frame a scene-space target in a visible pane. The return action belongs
+   * to this mounted drawing only, even if its replacement has the same IDs. */
+  locate(box: Rect): (() => boolean) | null {
+    this.#live();
+    const { clientWidth: width, clientHeight: height } = this.#svg;
+    if (!width || !height || !box.width || !box.height) return null;
+    const previous = this.#state;
+    const fit = fitViewport(this.#bounds);
+    const scale = Math.min(
+      width / this.#bounds.width,
+      height / this.#bounds.height,
+    );
+    // Allow context around a card or both ends of a bond. Aim for an 18 px
+    // role label without enlarging an already legible, fitted small drawing.
+    const desired = Math.min(
+      width / (box.width + 48),
+      height / (box.height + 48),
+      1.5,
+    );
+    const centered = panViewport(this.#bounds, fit, {
+      x: box.x + box.width / 2 - fit.center.x,
+      y: box.y + box.height / 2 - fit.center.y,
+    });
+    this.#cancelGesture();
+    // Translating at fit would cut off a perfectly legible small molecule.
+    this.#apply(
+      scale >= desired
+        ? fit
+        : zoomViewport(this.#bounds, centered, desired / scale),
+    );
+    if (this.#disposed) return null;
+    let used = false;
+    return () => {
+      if (used || this.#disposed) return false;
+      used = true;
+      this.#cancelGesture();
+      this.#apply(previous);
+      return true;
+    };
+  }
   zoomBy(factor: number, clientPoint?: Point): void {
     this.#live();
     const anchor = clientPoint

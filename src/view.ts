@@ -727,6 +727,17 @@ export class MolecularSvgView {
     this.#liveNavigation().fit();
   }
 
+  /** Frame the selected atom or both bond endpoints. The one-use return
+   * action expires with this scene. No visible selection returns null. */
+  locateSelection(): (() => boolean) | null {
+    const navigation = this.#liveNavigation();
+    if (!this.#selection) return null;
+    const marks = this.#svg!.querySelector<SVGGElement>(
+      ':scope > [data-layer="selection"]',
+    )!;
+    return navigation.locate(marks.getBBox());
+  }
+
   /** Positive zoom, optionally anchored at a client CSS-pixel position. */
   zoomBy(factor: number, clientPoint?: Point): void {
     this.#liveNavigation().zoomBy(factor, clientPoint);

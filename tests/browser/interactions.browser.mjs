@@ -870,6 +870,89 @@ test("revisited route geometry keeps fresh native scope, pins, focus and figure 
     });
   }));
 
+test("locating diagram targets frames each card, group, summary or fragment and expires with its scene", async () =>
+  withPage(async (page) => {
+    const result = await page.evaluate(async () => {
+      const host = document.querySelector("#a");
+      const view = api.createInteractionSvgView(host, {
+        instanceId: "locator",
+      });
+      await view.replace(
+        diagrams.find((c) => c.id === "two-water-interface-centered").input,
+      );
+      view.resize(330, 310);
+      const empty = view.locateSelection() === null;
+      function frame(target) {
+        const { accepted } = view.state;
+        view.panBy(1400, 170);
+        view.setSelection(target, accepted.scene.generation);
+        const { selection, viewport } = view.state;
+        const saved = JSON.stringify(view.exportSnapshot());
+        const svg = host.querySelector(":scope > svg");
+        const back = view.locateSelection();
+        const layer = svg.querySelector(
+          ':scope > [data-layer="diagram-selection"]',
+        );
+        const mark = layer.querySelector(
+          "[data-target-outline], [data-summary-parent-index], [data-atom-outline]",
+        );
+        const r = mark.getBoundingClientRect(),
+          bounds = svg.getBoundingClientRect();
+        const visible =
+          r.width > 0 &&
+          r.height > 0 &&
+          r.left >= bounds.left &&
+          r.top >= bounds.top &&
+          r.right <= bounds.right &&
+          r.bottom <= bounds.bottom;
+        return (
+          visible &&
+          selection === view.state.selection &&
+          saved === JSON.stringify(view.exportSnapshot()) &&
+          back() &&
+          view.state.viewport === viewport &&
+          !back()
+        );
+      }
+      const scene = view.state.accepted.scene;
+      const observation = frame(scene.observations[0].id);
+      const group = frame(scene.groups[0].id);
+      const f = scene.fragments.find((item) => item.scene);
+      const atom = frame({
+        parentIndex: f.parentIndex,
+        atomId: f.scene.atoms[0].semanticId,
+      });
+      const stale = view.locateSelection();
+      const real = await (
+        await fetch("/tests/data/real-interface.json")
+      ).json();
+      await view.replace(real.cases[0].input);
+      const current = view.state.viewport;
+      const retired = !stale() && view.state.viewport === current;
+      const summary = frame(view.state.accepted.scene.fragments[0].summary.id);
+      const close = view.locateSelection();
+      view.dispose();
+      return {
+        empty,
+        observation,
+        group,
+        atom,
+        retired,
+        summary,
+        disposed: !close(),
+      };
+    });
+    assert.deepEqual(result, {
+      empty: true,
+      observation: true,
+      group: true,
+      atom: true,
+      retired: true,
+      summary: true,
+      disposed: true,
+    });
+  }));
+
 test("crowded native connections expose masked complete selection/focus traces and clean exports", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {
@@ -891,8 +974,15 @@ test("crowded native connections expose masked complete selection/focus traces a
         const traces = root.querySelectorAll(
           '[data-layer="diagram-selection"] polyline',
         );
+        const outline = root.querySelector(
+          '[data-layer="diagram-selection"] [data-target-outline]',
+        );
         received.push(
-          traces.length === 1 &&
+          outline?.dataset.targetOutline === incidence.id &&
+            ["x", "y", "width", "height"].every(
+              (key) => Number(outline.getAttribute(key)) === incidence.row[key],
+            ) &&
+            traces.length === 1 &&
             traces[0].dataset.incidenceId === incidence.id &&
             traces[0].getAttribute("points") ===
               [...edges.querySelectorAll("polyline")]

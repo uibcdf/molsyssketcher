@@ -78,6 +78,43 @@ in Molecular View** changes the displayed molecule without keeping a return
 point. A successful new workspace replaces that session. Saved files contain
 the displayed source pair.
 
+## Locate a selection
+
+Use **Select target** to highlight a row without moving the drawing.
+If the mark is outside the pane or hard to distinguish, press **Locate
+selection**. You can also select directly in the drawing and use the same
+button. The button follows the active selection even if you change the
+search or move to a different list entry. Press **Select target** again
+to switch to the new entry.
+
+Try these examples in the current workspace.
+
+- With RDKit available, import `[OH:1234][C:999](=[O:7])[CH2:7]N` as
+  SMILES. In **Molecular View**, search for `map 1234`, select the oxygen
+  and locate it. The mark surrounds OH. Search for `map 7` to see the
+  other oxygen and a carbon. They share a map number and have distinct
+  atom IDs.
+- In the first historical 1BRS page, select the donor for occurrence 0.
+  **Interaction View** frames the observation card and outlines the donor
+  row. The caption identifies BARNASE, NZ and `atom:431`. The connector
+  can extend outside the enlarged pane.
+- In 4G0C, search for `isotope 2`. Follow each hydrogen in turn. The card
+  keeps both legs visible. The caption uses source atom IDs. The first
+  hydrogen is D2 (`atom:4394`) and the second is DN4 (`atom:4076`).
+  Their prepared atom indices in the inspector are 34 and 31 respectively.
+
+![The six 4G0C roles with the second hydrogen selected and DN4 identified below the drawing](evidence/selection_bridge_20261227.png)
+
+**Restore view** below the drawing returns to the zoom and position before
+the first locate action. With the keyboard, press Enter on **Locate
+selection** and then Enter again to restore. You can locate several targets
+before returning. Clearing a selection leaves the return action available.
+Replacing the drawing retires it. A refused replacement keeps it.
+
+Each pane keeps its own camera and wheel lock. A saved workspace or complete
+figure omits this temporary framing and the selection marks. See the
+[host checks and examples](TESTS_AND_VALIDATION.md#locating-a-selection-in-either-view).
+
 ## Scientific identity and interaction
 
 Compute the relationship from the accepted documents on each open, replacement

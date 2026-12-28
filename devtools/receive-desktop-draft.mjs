@@ -36,7 +36,7 @@ if (
   !["write", "reopen", "start", "verify"].includes(cycle)
 )
   throw Error(
-    "Use write, reopen, start, systems, structures, molecules, links, presence, interface, viewer, session, session-open, session-order, session-lifetime or verify.",
+    "Use write, reopen, start, systems, structures, molecules, links, presence, interface, locate, viewer, session, session-open, session-order, session-lifetime or verify.",
   );
 if (!installedArg || !outputArg || !sabuesoArg)
   throw Error(

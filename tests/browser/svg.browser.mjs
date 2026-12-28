@@ -1027,6 +1027,64 @@ test("hover callback reentry cannot deliver a retired pick or keep resources aft
     );
   }));
 
+test("locating a bond frames both endpoints and restores the original camera only on its own drawing", async () =>
+  withPage(async (page) => {
+    await mountNavigation(page);
+    const result = await page.evaluate(async () => {
+      const root = document.querySelector("#a > svg");
+      const empty = view.locateSelection() === null;
+      view.zoomBy(6);
+      view.panBy(1500, 400);
+      const { accepted, viewport } = view.state;
+      view.setSelection(
+        { kind: "bond", semanticId: "bond:0" },
+        accepted.scene.generation,
+      );
+      const pick = view.state.selection;
+      const saved = JSON.stringify(view.exportSnapshot());
+      root.style.display = "none";
+      const hidden =
+        view.locateSelection() === null && view.state.viewport === viewport;
+      root.style.display = "";
+      const restore = view.locateSelection();
+      const bounds = root.getBoundingClientRect();
+      const marks = Array.from(
+        root.querySelectorAll('[data-layer="selection"] [data-atom-outline]'),
+      );
+      const located =
+        marks.length === 2 &&
+        marks.every((node) => {
+          const r = node.getBoundingClientRect();
+          return (
+            r.left >= bounds.left &&
+            r.right <= bounds.right &&
+            r.top >= bounds.top &&
+            r.bottom <= bounds.bottom
+          );
+        });
+      const unchanged =
+        JSON.stringify(view.exportSnapshot()) === saved &&
+        view.state.selection === pick &&
+        view.state.accepted === accepted;
+      const restored =
+        restore() && view.state.viewport === viewport && !restore();
+      const stale = view.locateSelection();
+      await view.replace(accepted.document);
+      const replacement = view.state.viewport;
+      const retired = !stale() && view.state.viewport === replacement;
+      view.dispose();
+      return { empty, hidden, located, unchanged, restored, retired };
+    });
+    assert.deepEqual(result, {
+      empty: true,
+      hidden: true,
+      located: true,
+      unchanged: true,
+      restored: true,
+      retired: true,
+    });
+  }));
+
 test("host selection uses exact current scene generation and rejects retired or executable targets", async () =>
   withPage(async (page) => {
     await mountNavigation(page);

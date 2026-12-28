@@ -649,6 +649,42 @@ They cover native typed input, exact selection, empty matches, reactivation
 after clearing, filtering by the real diagram and disposal of the search field.
 [HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
 
+### Locating a selection in either view
+
+For [#75](https://git.uibcdf.org/MolI/molsyssketcher/issues/75), reuse the
+S12 inputs generated with `--interface --linked` in `$work/controls`.
+Use a fresh staging directory with both RDKit and the H5MSM reader.
+Point `$SABUESO` at the local checkout providing the Qt driver.
+
+```bash
+npm run build
+MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR="$work/molecule-browser" \
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/diagram-browser" \
+node --test --test-concurrency=1 --test-name-pattern='locating|crowded native' \
+  tests/browser/svg.browser.mjs tests/browser/interactions.browser.mjs
+python desktop/build.py "$work/locator" --stage-only --systems --editor
+site="$work/locator/molsyssketcher_desktop/site"
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-locate" "$work/controls" locate
+node devtools/receive-desktop-draft.mjs "$work/locator" "$work/qt-locate" \
+  "$SABUESO" locate "$work/controls" --staged
+node devtools/receive-system-catalogue.mjs "$site" "$work/browser-interface" "$work/controls" interface
+node devtools/receive-desktop-draft.mjs "$work/locator" "$work/qt-interface" \
+  "$SABUESO" interface "$work/controls" --staged
+python -m devtools.check_system_interface "$work/controls" \
+  "$work/browser-interface" "$work/qt-interface" --locate "$work/browser-locate" "$work/qt-locate"
+```
+
+The receivers retain original downloads in their own output directories.
+Within each host compare each complete figure before and after locating.
+Normalize the fresh SVG ID prefixes and their references together. Preserve
+all source IDs, measurements, leg identities, visible labels and paths.
+The last command checks each pair against the original map declarations
+and an independently verified first page of historical 1BRS.
+Check the [executed profile](TESTS_AND_VALIDATION.md#locating-a-selection-in-either-view)
+separately from human review.
+
+### Molecular import and directed bonds
+
 For directed dative receiving use `tests/documents.test.mjs`,
 `tests/scene.test.mjs` and `tests/interaction-diagram.test.mjs`.
 The source boundary uses `devtools/tests/test_molecular_import.py`

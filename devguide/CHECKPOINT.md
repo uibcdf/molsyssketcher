@@ -115,6 +115,12 @@ The [strict Qt profile](../desktop/README.md#verify-interaction-measurements)
 checks page measurements with PyUnitWizard. Default builds label unverified
 measurements from ordinary JSON files in the workspace and complete figures.
 
+Both workspace inspectors now offer [Locate selection](WORKSPACE_DESIGN.md#locate-a-selection)
+and a return to the previous camera. The [automated checks](TESTS_AND_VALIDATION.md#locating-a-selection-in-either-view)
+exercise repeated atom maps, the two hydrogens in 4G0C and crowded 1BRS
+pages. The selected row and framing are temporary. The pinned W14 review
+still uses the earlier candidate.
+
 - S16 needs the maintainer's review of two reopened sessions. Prepare
   the [four review files](RESUMING.md#prepare-the-system-session-review)
   from the shared pins, record the [observations](reporting_protocol.md#executable-selectors)

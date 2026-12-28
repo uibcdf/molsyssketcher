@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "c31335ae0e197d5bda648033a37f181003358b06",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/75",
+  "scope": "Reversible selection navigation in both workspace panes. Automated Linux checks on staged development sources. No installed artifact or human review.",
+  "sourceSha256": {
+    "devtools/check-docs.mjs": "807e0ed24d0b8026aed115057cce239b4008fab316e56e37ec1b27583cd27055",
+    "devtools/check_system_interface.py": "3056f3a90b5ffe27d876822ab0589cf7bd931d39d66c3436d5d5e5dacfe64171",
+    "devtools/receive-desktop-draft.mjs": "a29edf8bdc0706b27bad0d734024aead70bdcf1828fb82b6b66cb16d087c2e5f",
+    "devtools/receive-system-catalogue.mjs": "a89a2df76fdebe9e7d0ab61bcd838d690060bf2946ee83ad0c2cc114858e220d",
+    "devtools/receive-workspace-locator.mjs": "88015a2acafd797389315176ec2a65d2dced30d44a028a805451623feaf023e8",
+    "examples/workspace.html": "56d9873c41c85f229a26e2cafe62b6e332c23ce8400f4ec9bb38daa9efe28254",
+    "examples/workspace.mjs": "018dabaf9326b223fc1876613194b65ef7767ecbe89032f237de3ce47df60476",
+    "src/inspectors.ts": "2c26e8f3eb0c271053053686bb735fcd97bce5d3e54f8de31b4a8a0ed290e88e",
+    "src/interaction-svg.ts": "bd18f6ebdf203a56f7a0b5a6e6f5ea61fcae34391d9a074e9f429172645d9b34",
+    "src/interaction-view.ts": "486759da2913c3d0fea769303d84ef7e1e3d63e8e5ae0f8387d576fc7b9f5e9f",
+    "src/svg-navigation.ts": "11a996abeb64267da1cfba756fa664c45891fe91e87eab427b2344f1b45a5d73",
+    "src/view.ts": "d8caf0d2442373b7558e09764df405a3954cd2554aa092091d9951a04e7abb01",
+    "tests/browser/interactions.browser.mjs": "1cd31aa934f96439c7e388e2d3e9e759391b5226afaf4cbe51c4717aacb491e5",
+    "tests/browser/svg.browser.mjs": "6be69c65a6bdb79af6b2b19bc8102a0bec303202d6f356ac1e8c0da28d1d7b80"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "pythonMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0"
+    },
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "pyunitwizardTree": "3a1a567ddd8fb90268c2d8cadb5a313334c2aa3b",
+    "molsysmt": "Editable source under concurrent development. Record the H5MSM and interaction readers used for the final comparison. Unrelated local changes in structure and argument validation.",
+    "molsysmtReference": "8fead3756059bd212283ee652a9dd43bde17d86b",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "molsysmtNativeSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "display": [
+      "Headless Chromium",
+      "qt-offscreen"
+    ],
+    "limits": "Serial transient units, 100% CPU quota, 2 GiB memory, no swap allowance, 128 tasks."
+  },
+  "registeredInputsSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "usedH5msmSha256": {
+    "1brs-historical.h5msm": "f4bd9695c3e14eaaab51ed47a1ae3af03d1eb6b23448aa0a08e1c6f808558b74",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "historicalInput": "Regenerated from the pinned legacy barnase_barstar.h5msm through system_catalogue_inputs --linked --interface. Retain the native generation of this run.",
+  "baseline": {
+    "manifestSha256": "b9a385c35313899598d9fa61d31453b4940b499616e2e199e2d9ca08e2849bbe",
+    "viewportPx": [
+      1366,
+      850
+    ],
+    "zoom": 4,
+    "selections": [
+      {
+        "pane": "molecular",
+        "panPx": [
+          1100,
+          0
+        ],
+        "selected": "atom:0",
+        "paneSizePx": [
+          529.234375,
+          442
+        ],
+        "targetCenterPx": [
+          2340.9997673141443,
+          239.36035047386767
+        ],
+        "visible": false
+      },
+      {
+        "pane": "interaction",
+        "panPx": [
+          -1250,
+          -400
+        ],
+        "selected": "[\"review-workspace/2/interaction\",2,\"MolSysMT\",\"barnase-barstar-legacy-covalent-control@1\",\"f4bd9695c3e14eaaab51ed47a1ae3af03d1eb6b23448aa0a08e1c6f808558b74\",0,\"observation\",0]:participant:0",
+        "paneSizePx": [
+          740.765625,
+          442
+        ],
+        "targetCenterPx": [
+          -2155.680632405286,
+          5.612089985478519
+        ],
+        "visible": false
+      }
+    ]
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "12bdcb473a5e28f0f71757c0fbc0243f2b5c8a3e1688995abfdf2c091472aa34",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "system-inventory.pyz": "2fd89c3dbe47796e87afe2d3818cc04140a37ee7c7e005f5214649c30a77b747",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+  },
+  "capturesSha256": {
+    "selection_oxygen_20261227.png": "e4ba0f8be42abb60676dd0ead4e6d28c8b91c644fbebdfe94d8a4594ea317426",
+    "selection_donor_20261227.png": "4c08b38d0a96294080a6a9ceeeac37a3e08b08a94962e22140a7bb46c16c8e9e",
+    "selection_bridge_20261227.png": "2502270cd11df5a8fbf4284caac9ac6bdb5aabadc556de91b0e6efc6e6ccc74e"
+  },
+  "observations": {
+    "smiles": "[OH:1234][C:999](=[O:7])[CH2:7]N",
+    "atomMapsInOrder": [
+      1234,
+      999,
+      7,
+      7
+    ],
+    "4G0C": [
+      {
+        "index": 34,
+        "sourceIndex": 4394,
+        "topologyIndex": 34,
+        "name": "D2",
+        "element": "H",
+        "isotope": 2,
+        "depositedIndex": null
+      },
+      {
+        "index": 31,
+        "sourceIndex": 4076,
+        "topologyIndex": 31,
+        "name": "DN4",
+        "element": "H",
+        "isotope": 2,
+        "depositedIndex": null
+      }
+    ],
+    "1BRS": {
+      "firstDonor": {
+        "index": 431,
+        "sourceIndex": 431,
+        "topologyIndex": 431,
+        "name": "NZ",
+        "element": "N",
+        "isotope": null,
+        "depositedIndex": null
+      },
+      "lastAcceptor": {
+        "index": 896,
+        "sourceIndex": 896,
+        "topologyIndex": 896,
+        "name": "OE2",
+        "element": "O",
+        "isotope": null,
+        "depositedIndex": null
+      }
+    }
+  },
+  "hostChecks": {
+    "browser-locate": {
+      "count": 24,
+      "receiptSha256": "63ab38535855080c4dedcfd83ef9c8ebeae72a0ca5b92652b5115156c3ad3c8d",
+      "checks": [
+        "map_search_preserves_atom_identity",
+        "select_does_not_move_the_molecule",
+        "mapped_oxygen_visible",
+        "small_molecule_keeps_all_labels_visible",
+        "locating_keeps_molecular_figure",
+        "both_atoms_with_map_seven_remain_distinct",
+        "changing_search_keeps_selected_oxygen",
+        "other_oxygen_visible",
+        "repeat_locate_restores_original_camera",
+        "4g0c-water-bridge",
+        "bridge_leg_1",
+        "bridge_leg_2",
+        "1brs-historical",
+        "replacement_retires_previous_camera",
+        "donor_selected_outside_camera",
+        "donor_row_visible",
+        "locating_keeps_full_diagram_and_omits_row_outline",
+        "refusal_keeps_donor_and_camera",
+        "restore_after_refusal",
+        "donor_located_again",
+        "next_page_retires_first_camera",
+        "last_acceptor_visible",
+        "clear_disables_locate",
+        "diagram_visits_leave_molecular_view_untouched"
+      ],
+      "figuresSha256": {
+        "interaction-before.svg": "3c1d3909d00a1a164a9d76f2e2f56a2515424526bf890d0dc60d6e53ed8b7810",
+        "interaction-located.svg": "7c042b8cb19bb3271a2334da68dd3fd8732bf910ec3dc2a5c147f1586a09eaff",
+        "molecular-before.svg": "38c146ba9fb12089ce79b97335ab6b88af4a42bf87524eee3958c37c458e8b2b",
+        "molecular-located.svg": "fa7f6be63d942b7cabf84d54a5b459e35337448eba27f69c97a01a9707c33d37"
+      }
+    },
+    "qt-locate": {
+      "count": 26,
+      "receiptSha256": "9ed4263c8a4f415d6780c160c02fcc0b4eba8a8315696611667c7c0bf687b876",
+      "figuresSha256": {
+        "interaction-before.svg": "ceb4e531c1d64d56535f3ecfd136b1fb90ad3bb43cc350d105679e0ec001e529",
+        "interaction-located.svg": "4f6b7decf25a40bd828c2b782f333fab3b26989b8d4eb078a35a51aed35d39e3",
+        "molecular-before.svg": "8dabe961ffa2e1fe6c5ec4d9be2e5e4062d83df1e69359bd83283334ece9d946",
+        "molecular-located.svg": "45bb3a317fd2ee026c32496b50cbee23df7c5f56420c59f70e8c692905fe0426"
+      },
+      "additionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "responsive": {
+      "count": 18,
+      "receiptSha256": "d34727d56476082a2e62f9e9976347f6a878a02c37fa7e113d15b335d7268475"
+    },
+    "browser-interface": {
+      "count": 49,
+      "receiptSha256": "fcbedaf7b723bc54f76b6f149b973c2588c7e439e74ee59e3d9bd1cba413147d"
+    },
+    "qt-interface": {
+      "count": 51,
+      "receiptSha256": "28b69dd02ac0a2c29604c10a02cca8073af9586d5b66ecf129857ddaa1728002",
+      "additionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    }
+  },
+  "keyboard": {
+    "example": "historical",
+    "viewportPx": [
+      [
+        390,
+        844
+      ],
+      [
+        740,
+        560
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "setup": "Each view separately. Fit, zoom by 2.5, pan by 860 and 19 CSS pixels. Focus Select target, press Enter, Tab, Enter, Enter.",
+    "assertions": [
+      "Tab reaches Locate selection",
+      "Visible mark, focused return button and no horizontal overflow",
+      "Exact previous camera"
+    ]
+  },
+  "markdownChecks": "An inline SMILES branch was misread as a link in the original check. The updated check accepted the example and rejected missing destinations for plain, inline code and SMILES link labels.",
+  "browserRegression": {
+    "files": [
+      "tests/browser/svg.browser.mjs",
+      "tests/browser/interactions.browser.mjs"
+    ],
+    "namePattern": "locating|crowded native|summary presentation|diagram cameras|current molecular selections|selection, focus and hover|host selection uses|native chemical ligand|retiring a focused|workspace session verifier|missing or foreign page|light/dark two-mode|layout selection clearing",
+    "passed": 14
+  },
+  "comparison": {
+    "figures": "Compared complete figures within each host. Normalized only generated SVG ID prefixes and their corresponding references. Raw downloads hashed separately.",
+    "command": "python -m devtools.check_system_interface controls browser-interface qt-interface --locate browser-locate qt-locate",
+    "pintStandards": [
+      "nm/ps",
+      "pm/fs"
+    ],
+    "caseNames": [
+      "temporal",
+      "charge",
+      "ionic",
+      "bridge",
+      "first",
+      "last"
+    ],
+    "result": "Six JSON pages identical between hosts. Source identity, native quantities, visible legends and source atom indices checked against MolSysMT. Both before and after exports checked against the declared atom maps and the independently verified historical first page.",
+    "negativeControls": [
+      "Replacing 1234 with 1235 in both molecular atom maps failed the map check.",
+      "Adding a leading space to both interaction recordsText strings failed the check against the original record text."
+    ]
+  }
+}

@@ -19,6 +19,8 @@ export interface ViewInspector {
 export interface ViewInspectorOptions {
   /** Add a search field that filters the inspector's native list. */
   readonly search?: boolean;
+  /** Optional host action for the active selection, independent of the list cursor. */
+  readonly onLocate?: () => void;
 }
 
 interface Target {
@@ -102,7 +104,17 @@ function mountInspector(
     matches.setAttribute("data-inspector-matches", "");
     fieldset.append(searchLabel, matches);
   }
-  fieldset.append(label, detail, select, " ", clear, status);
+  fieldset.append(label, detail, select, " ");
+  const locate = options.onLocate ? doc.createElement("button") : null;
+  if (locate) {
+    locate.type = "button";
+    locate.textContent = "Locate selection";
+    locate.dataset.locateSelection = "";
+    status.id = `${prefix}-status`;
+    locate.setAttribute("aria-describedby", status.id);
+    fieldset.append(locate, " ");
+  }
+  fieldset.append(clear, status);
 
   let generation: number | null | undefined;
   let selectionKey: string | null | undefined;
@@ -165,6 +177,7 @@ function mountInspector(
       picker.value = key;
     selectionKey = key;
     picker.disabled = select.disabled = !visibleTargets.size;
+    if (locate) locate.disabled = !current.selection;
     clear.disabled = current.generation === null;
     if (search && matches) {
       search.disabled = !indexedText.size;
@@ -207,6 +220,11 @@ function mountInspector(
     const current = currentGeneration();
     if (current !== null && source.read().selection) source.clear(current);
   };
+  if (locate)
+    locate.onclick = () => {
+      if (currentGeneration() !== null && source.read().selection)
+        options.onLocate?.();
+    };
   refresh();
   container.append(fieldset);
   return {
@@ -214,6 +232,7 @@ function mountInspector(
       unsubscribe?.();
       unsubscribe = null;
       picker.onchange = select.onclick = clear.onclick = null;
+      if (locate) locate.onclick = null;
       if (search) {
         search.oninput = null;
         search.removeEventListener("compositionend", refresh);
@@ -305,7 +324,8 @@ export function createMolecularInspector(
             return target(
               "atom",
               atom,
-              `Atom ${atom.semanticId}, ${elements.get(atom.semanticId)}`,
+              `Atom ${atom.semanticId}, ${elements.get(atom.semanticId)}` +
+                (atom.atomMapNumber ? `, atom map ${atom.atomMapNumber}` : ""),
               searchable
                 ? [
                     atom.displayId,

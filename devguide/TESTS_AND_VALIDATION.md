@@ -339,6 +339,56 @@ including 1BRS. The first multiprocess Chrome launch reached the
 runs requested the diagnostic single-process mode and kept that limit.
 These automatic checks leave the human reviews open.
 
+## Locating a selection in either view
+
+At `c31335a`, panning at 4× and selecting from the inspector left the
+selected atom at x = 2341 in a 529 px pane. The first historical 1BRS
+donor was at x = −2156 in a 741 px pane. Both inspectors reported a
+selection. Neither pane showed the chosen mark.
+
+[#75](https://git.uibcdf.org/MolI/molsyssketcher/issues/75) keeps **Select
+target** stationary. [Locate selection](WORKSPACE_DESIGN.md#locate-a-selection)
+brings the mark and its identity into view on demand. In the RDKit
+example, atom map 1234 belongs to the OH oxygen. Both atoms with map 7
+keep their own IDs. An early zoom cropped the amine, so the regression
+also requires every label of this small molecule to fit.
+
+![The OH oxygen with map 1234 selected alongside the other oxygen and the amine](evidence/selection_oxygen_20261227.png)
+
+The historical page has eight of the original sixteen observations.
+The selected donor row, its hydrogen and acceptor fit together even when
+the entire connector would take the label out of view. The caption
+identifies NZ in BARNASE. A rejected next page preserves the selected
+donor and the return action. Accepting the next page retires that action.
+
+![The first hydrogen bond with the donor row selected and atom 431 identified](evidence/selection_donor_20261227.png)
+
+The [Ixtlilton receipt](evidence/selection_locator_20261227.json) records
+24 Chromium and 26 staged Qt checks, including native file dialogs and
+normal close in Qt. Within each host, complete molecular and interaction
+figures matched before and after locating once fresh SVG ID prefixes and
+their references were normalized. The comparison kept the scientific
+metadata, labels and paths intact.
+
+The interface run passed 49 Chromium and 51 Qt checks. The verifier
+read six pages from five H5MSM files under Pint nm/ps and pm/fs. It
+checked both hosts' exported first pages against the original records
+and the molecular figures against the four declared atom maps. Two
+negative controls changed both the before and after files in disposable
+copies. Changing 1234 to 1235 in the map and adding a space to the
+quantity record text each failed the corresponding source comparison.
+
+Fourteen focused Chromium tests covered both drawing APIs and related
+selection, camera and export behavior. A separate keyboard check used
+the historical example at 390 × 844, 740 × 560 and 1366 × 768. In each
+pane, press Enter on **Select target**, Tab to **Locate selection**,
+then Enter twice. The first Enter shows the mark and focuses **Restore
+view**. The second restores the exact previous camera. All six visits
+kept the page within its width.
+
+[Repeat the host checks](reporting_protocol.md#locating-a-selection-in-either-view).
+These automated results leave W14 and S16 open.
+
 ## Checking the saved structure in a figure
 
 At `59e3f54`, change the source index from 4 to 9 in all three summary
