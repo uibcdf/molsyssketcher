@@ -1,5 +1,6 @@
 import { intercept, openSystem } from "./receive-system-structures.mjs";
 import { inspectRole } from "./receive-system-interface.mjs";
+import { saveFigure } from "./receive-workspace-locator.mjs";
 
 const frameSelector = "#system-model iframe:not([data-pending])";
 
@@ -45,8 +46,27 @@ async function clickInFrame(page, selector) {
     });
 }
 
-async function togglePanel(page, button, panel) {
-  await clickInFrame(page, button);
+async function togglePanel(page, button, panel, key) {
+  if (key) {
+    await page.evaluate(
+      ({ frameSelector, button }) => {
+        const doc = document.querySelector(frameSelector).contentDocument;
+        doc.querySelector(button).focus();
+      },
+      { frameSelector, button },
+    );
+    if (page.mouse) await page.keyboard.press(key);
+    else {
+      // The standalone Qt driver exposes native key input through CDP.
+      for (const type of ["keyDown", "keyUp"])
+        await page.send("Input.dispatchKeyEvent", {
+          type,
+          key,
+          code: "Key" + key.toUpperCase(),
+          windowsVirtualKeyCode: key.toUpperCase().charCodeAt(0),
+        });
+    }
+  } else await clickInFrame(page, button);
   await page.evaluate(
     async ({ frameSelector, button, panel }) => {
       const doc = document.querySelector(frameSelector).contentDocument;
@@ -58,6 +78,19 @@ async function togglePanel(page, button, panel) {
       await Promise.all(drawer.getAnimations().map((a) => a.finished));
       if (viewer.getActivePanel() !== panel)
         throw Error("The viewer did not switch panels after " + button);
+      const events = window.panelEvents.splice(0);
+      if (
+        events.length !== 1 ||
+        events[0].panel !== panel ||
+        events[0].expanded !== !!panel ||
+        doc.querySelector("#viewer").hasAttribute("data-panel-open") !== !!panel
+      )
+        throw Error(
+          "Unexpected panel event after " +
+            (key ?? button) +
+            " " +
+            JSON.stringify(events),
+        );
     },
     { frameSelector, button, panel },
   );
@@ -120,8 +153,14 @@ export async function checkViewerPanels({ page, check }) {
   await togglePanel(page, groupToggle, null);
   check("studio_closes_after_resize", await fits(480));
   await togglePanel(page, addonsToggle, "addons");
+  await togglePanel(page, groupToggle, "navigate");
+  await togglePanel(page, addonsToggle, "addons");
   await togglePanel(page, addonsToggle, null);
   check("narrow_addons_close_restores_model_width", await fits(480));
+  await togglePanel(page, groupToggle, "navigate", "n");
+  await togglePanel(page, addonsToggle, "addons", "w");
+  await togglePanel(page, addonsToggle, null, "w");
+  check("keyboard_switch_and_close_restore_model_width", await fits(480));
   await resize("");
   await togglePanel(page, addonsToggle, "addons");
   check("addons_fit_viewer", await fits());
@@ -164,7 +203,10 @@ export async function receiveViewer(ctx) {
       const viewer = (window.model3d = await owner.ready);
       const receive = owner.receive;
       window.events3d = [];
+      window.panelEvents = [];
       owner.receive = (e) => {
+        if (e.event === "panel_mode_state")
+          window.panelEvents.push({ panel: e.panel, expanded: e.expanded });
         if (e.event === "interaction_active_selection_changed")
           window.events3d.push(e.atom_indices);
         receive(e);
@@ -211,6 +253,8 @@ export async function receiveViewer(ctx) {
   await page.waitForFunction(
     () => document.querySelector("#status").textContent === "Molecule opened.",
   );
+  const drawing = await saveFigure(ctx, "molecular", "before");
+  const diagram = await saveFigure(ctx, "interaction", "before");
   await page.evaluate(intercept, "viewer-timeout");
   await request();
   check(
@@ -227,7 +271,42 @@ export async function receiveViewer(ctx) {
     }),
   );
   check("ionic_model", (await show()) === 19);
-  await inspectRole(ctx, "OD1", "negative");
+  check(
+    "complete_ionic_atom_labels",
+    await page.evaluate(() => document.querySelector("#model-identity").hidden),
+  );
+  const pickOxygen = async (query) => {
+    const panel = '[data-workspace-panel="molecular"] > fieldset';
+    await page.evaluate(
+      ({ panel, query }) => {
+        const search = document.querySelector(panel + ' input[type="search"]');
+        search.value = query;
+        search.dispatchEvent(new Event("input"));
+      },
+      { panel, query },
+    );
+    await click(panel + " > button:first-of-type");
+    return page.evaluate(() => ({
+      atom: workspaceExample.workspace.views.molecular.state.selection
+        ?.semanticId,
+      matches: Array.from(
+        document.querySelectorAll("[data-match-role]"),
+        (b) => b.dataset.matchRole,
+      ),
+      picked: !!workspaceExample.workspace.views.interaction.state.selection,
+    }));
+  };
+  const oxygen = await pickOxygen("deposited ID 2896");
+  check(
+    "backbone_oxygen_has_no_ionic_role",
+    oxygen.atom === "O" && !oxygen.matches.length && !oxygen.picked,
+  );
+  const od1 = await pickOxygen("deposited 2896");
+  check(
+    "only_od1_offers_the_negative_role",
+    od1.atom === "OD1" && od1.matches.join() === "negative" && !od1.picked,
+  );
+  await click("[data-match-role=negative]");
   await waitForSelection();
   await click('[data-role-atom="OD1"]');
   let s = await state();
@@ -247,12 +326,27 @@ export async function receiveViewer(ctx) {
     document.querySelector("#model-status").textContent.startsWith("Focused"),
   );
   await checkViewerPanels(ctx);
+  await page.evaluate(intercept, "viewer-oxygen-names");
+  await request();
   check(
-    "panels_preserve_mapped_selection",
+    "swapping_oxygen_labels_keeps_the_verified_model",
+    (await state()).status.includes("Could not verify the 3D atoms") &&
+      (await page.evaluate(
+        async (selector) =>
+          (await document.querySelector(selector).contentWindow.structureHost
+            .ready) === window.model3d,
+        frameSelector,
+      )),
+  );
+  check(
+    "panels_and_refused_reply_preserve_mapped_selection",
     await page.evaluate(
       () =>
         workspaceExample.workspace.views.molecular.state.selection
           ?.semanticId === "OD1" &&
+        workspaceExample.workspace.views.interaction.state.selection?.member
+          ?.role === "negative" &&
+        !window.events3d.length &&
         window.model3d.currentActiveSelection.atom_indices.join() ===
           "16,17,18",
     ),
@@ -285,6 +379,14 @@ export async function receiveViewer(ctx) {
       }, frameSelector)),
   );
   await save("#save", "ionic.json");
+  check(
+    "unchanged_molecular_figure_after_3d",
+    drawing === (await saveFigure(ctx, "molecular", "after")),
+  );
+  check(
+    "unchanged_interaction_figure_after_3d",
+    diagram === (await saveFigure(ctx, "interaction", "after")),
+  );
   // A controlled partial event cannot select the whole negative role.
   await page.evaluate(
     (selector) =>
@@ -412,6 +514,23 @@ export async function receiveViewer(ctx) {
   check("same_size_model_is_stale", await stale());
   await open("temporal-presence");
   check("three_frame_model", (await show()) === 3);
+  check(
+    "unknown_atom_labels_remain_unknown",
+    await page.evaluate(() => {
+      const notice = document.querySelector("#model-identity");
+      const { document: diagram } =
+        workspaceExample.workspace.views.interaction.state.accepted;
+      const atoms = diagram.parents.flatMap(
+        (p) => p.summary.provenance.h5msmAtoms,
+      );
+      return (
+        !notice.hidden &&
+        notice.innerText.includes("prepared indices") &&
+        atoms.length === 3 &&
+        atoms.every((atom) => atom.name === null && atom.element === null)
+      );
+    }),
+  );
   await page.evaluate(async () => {
     if (!(await window.model3d.setTrajectoryFrame(1)))
       throw Error("Cannot change frame");
@@ -449,6 +568,7 @@ export async function receiveViewer(ctx) {
       () =>
         document.querySelector("#system-model").hidden &&
         !document.querySelector("#system-model iframe") &&
+        document.querySelector("#model-identity").hidden &&
         !document.querySelector("#system-viewer").disabled &&
         workspaceExample.workspace.views.interaction.state.accepted.document
           .page.structureIndex === 1,

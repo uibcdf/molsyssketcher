@@ -65,6 +65,14 @@ export async function intercept(mode) {
       send(JSON.stringify(result));
       return;
     }
+    if (mode === "viewer-oxygen-names") {
+      const names = result.window.viewer.payload.atoms.atom_name;
+      if (names[17] !== "OD1" || names[18] !== "OD2")
+        throw Error("Expected the original ASP D39 oxygen labels");
+      [names[17], names[18]] = [names[18], names[17]];
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "viewer-capture") {
       window.testViewerPayload = result.window.viewer.payload;
       send(text);

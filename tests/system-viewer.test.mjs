@@ -33,9 +33,18 @@ function fixture() {
       },
     },
   };
-  const current = { frame, atoms, diagram: { page } };
+  const h5msmAtoms = [
+    { index: 0, topologyIndex: 2, name: "OD1", element: "O" },
+    { index: 1, topologyIndex: 0, name: "OD2", element: "O" },
+  ];
+  const parents = [{ summary: { provenance: { h5msmAtoms } } }];
+  const current = { frame, atoms, diagram: { page, parents } };
   const payload = {
-    atoms: { atom_id: [1000, 1001, 1002] },
+    atoms: {
+      atom_id: [1000, 1001, 1002],
+      atom_name: ["OD2", "CG", "OD1"],
+      element_symbol: ["O", "C", "O"],
+    },
     structures: [0, 1].map((i) => ({
       coordinates: [
         [i, 1, 2],
@@ -81,6 +90,10 @@ test("a stale or incomplete viewer reply cannot replace an accepted model", () =
     (r) => (r.model.structureCount = 1),
     (r) => (r.model.atomCount = 2),
     (r) => (r.model.runtimeSha256 = "2".repeat(64)),
+    (r) => r.model.payload.atoms.atom_name.pop(),
+    (r) => r.model.payload.atoms.atom_name.reverse(),
+    (r) => (r.model.payload.atoms.element_symbol[0] = "S"),
+    (r) => (r.model.payload.atoms.atom_name = "OD1"),
     (r) => r.model.payload.structures[1].coordinates[1].pop(),
     (r) => (r.model.payload.structures[0].coordinates[0][1] = Infinity),
   ]) {
@@ -91,6 +104,21 @@ test("a stale or incomplete viewer reply cannot replace an accepted model", () =
       String(alter),
     );
   }
+});
+
+test("3D rendering defaults cannot supply missing summary identities", () => {
+  const [current, reply] = fixture();
+  const row = current.diagram.parents[0].summary.provenance.h5msmAtoms[0];
+  row.name = row.element = null;
+  const binding = viewerBinding(current, reply, runtime, "live");
+  assert.equal(binding.atoms[0].viewerIndex, 2);
+  assert.equal(row.name, null);
+  assert.equal(row.element, null);
+  row.topologyIndex = 0;
+  assert.throws(
+    () => viewerBinding(current, reply, runtime, "bad"),
+    /CORRESPONDENCE/,
+  );
 });
 
 test("a reordered session can bind the original model but cannot permute an atom axis", () => {

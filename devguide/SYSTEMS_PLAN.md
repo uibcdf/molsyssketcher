@@ -83,6 +83,9 @@ track reuse of the current checks independently of S16.
 details and both pages of the historical interface in Chromium and Qt.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer
 model to an exact preparation while preserving the independent 2D workflows.
+The [S13 follow-up](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
+compares exported atom identities with the prepared topology, exercises
+native panel notifications and checks both 2D figures across a 3D visit.
 [S14](evidence/system_session_20261226.json) reopens five versioned
 sessions across Chromium and standalone Qt with fresh source checks.
 The [JSON order regression](TESTS_AND_VALIDATION.md#reopening-sessions-with-reordered-json-keys)

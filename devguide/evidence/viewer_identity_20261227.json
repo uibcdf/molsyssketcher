@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "be06e8580e66a1c99d2913c69b2c8dc4ba78ed5e",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/77",
+  "scope": "Embedded panel notifications, prepared atom identity and 2D figure stability during a 3D visit. Automated Linux checks on staged development sources. No installed artifact or human review.",
+  "sourceSha256": {
+    "devtools/check_system_viewer.py": "e122e941186542d6a43083faf7bf4d6462c8124f9b9d6eb33b3632545562b476",
+    "devtools/molsysmt_adapter/_private/system_viewer.py": "34270bd2a55cb72c6bf737e31e6a069b45f5d19769c0d59a57f5b69a0fee27b1",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "d7a57812eb1701759a6002f08dc2d0e8dc796fea2823c9e45d5e80002be02119",
+    "devtools/receive-system-structures.mjs": "322ce3aea351a56dbc3b7364218ffc9b209222b69f073273ce089035c8f60de0",
+    "devtools/receive-system-viewer.mjs": "c30d7d2d05b91c658ad0ee86a94416ff38dc61cba2146053e03cf96fd2808131",
+    "devtools/receive-workspace-locator.mjs": "9dfa01b5bb0648b804cedb8b454584e3020dc42cc67c394107ffe0687f032145",
+    "examples/linked/structure.mjs": "5fb47c246f014da6128d2ff0fb421f330eeedfe02f243048253a5f6cef2fd852",
+    "examples/system-viewer.mjs": "16863477456d2a3f865019dbc80f602ac568bf5dcd263b5242d32a830cf0195c",
+    "examples/workspace.html": "631803e8c3c897f2a489531b0b0daabfc3520caa89f42cc81a6ccf9232c93f7b",
+    "tests/system-viewer.test.mjs": "92cb276f0e4b17d6485684f305a5afe302f1a51e3fd1e77b1fc9eedaefc4bff8"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "python": "3.14.10",
+    "pythonMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0"
+    },
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewer": {
+      "prior": {
+        "revision": "b31a29ca4b376d240e2b5229327067fbcfe58284",
+        "runtimeSha256": "82fa9bfa62f9ef5f3c5e0404920def48dd47c7163653bf21122801ff785b0be0"
+      },
+      "fixed": {
+        "revision": "8d3bba53981e4c284ff6c19cf89203966e2a4a9d",
+        "runtimeSha256": "5700650e34d049644b0a7c867f26e0391e005ae87161367600c21f235305c1c5"
+      }
+    },
+    "pyunitwizardTree": "3a1a567ddd8fb90268c2d8cadb5a313334c2aa3b",
+    "molsysmt": "Editable source under concurrent development. The full shared checkout was not frozen. The recorded reader paths matched the reference at readback.",
+    "molsysmtReference": "a55951533de1b6beeec86fb2fad91ad1e18c829c",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "molsysmtNativeSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "display": [
+      "Headless Chromium",
+      "qt-offscreen"
+    ],
+    "limits": "Serial transient units, 100% CPU quota, 2 GiB memory, no swap allowance, 128 tasks."
+  },
+  "registeredInputsSha256": {
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "benchmark/system-session-20261226/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "usedH5msmSha256": {
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "synthetic-linked.h5msm": "df369a395a3f7455545f4dfc5bf01e045f945082c22efc85bcc966efd8a9f776"
+  },
+  "upstream": {
+    "panelMode": "https://git.uibcdf.org/MolI/molsysviewer/issues/415",
+    "missingNames": "https://git.uibcdf.org/MolI/molsysviewer/issues/423"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "a69f4abb7bdb4db0fca95381db6db574c21849f241849da44fa92fb61ddaf6d4",
+    "site/viewer.js": "5700650e34d049644b0a7c867f26e0391e005ae87161367600c21f235305c1c5",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "system-inventory.pyz": "ce675dc3d6ff716faf1b07113e4ff0e127ca99e608df3cd15305576a20db7229",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+  },
+  "panelProbe": {
+    "profile": "Before removing the click listener, use ionic 1BRS with OD1 selected in a 480 px frame. Compare the previous and fixed committed viewers on the same Sketcher source. The repeated Qt probe used direct CDP keyboard input.",
+    "actions": [
+      "studio",
+      "studio",
+      "addons",
+      "addons",
+      "studio",
+      "addons",
+      "studio",
+      "studio",
+      "n",
+      "w",
+      "w"
+    ],
+    "panelAfterEachAction": [
+      "navigate",
+      null,
+      "addons",
+      null,
+      "navigate",
+      "addons",
+      "navigate",
+      null,
+      "navigate",
+      "addons",
+      null
+    ],
+    "previousEventsPerActionChromium": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      1
+    ],
+    "previousEventPayloads": [
+      [
+        [
+          "navigate",
+          true
+        ]
+      ],
+      [],
+      [
+        [
+          "addons",
+          true
+        ]
+      ],
+      [],
+      [
+        [
+          "navigate",
+          true
+        ]
+      ],
+      [
+        [
+          "addons",
+          true
+        ]
+      ],
+      [
+        [
+          "navigate",
+          true
+        ]
+      ],
+      [],
+      [
+        [
+          null,
+          false
+        ],
+        [
+          "navigate",
+          true
+        ]
+      ],
+      [
+        [
+          null,
+          false
+        ],
+        [
+          "addons",
+          true
+        ]
+      ],
+      [
+        [
+          null,
+          false
+        ]
+      ]
+    ],
+    "fixedEventsEachHost": [
+      [
+        "navigate",
+        true
+      ],
+      [
+        null,
+        false
+      ],
+      [
+        "addons",
+        true
+      ],
+      [
+        null,
+        false
+      ],
+      [
+        "navigate",
+        true
+      ],
+      [
+        "addons",
+        true
+      ],
+      [
+        "navigate",
+        true
+      ],
+      [
+        null,
+        false
+      ],
+      [
+        "navigate",
+        true
+      ],
+      [
+        "addons",
+        true
+      ],
+      [
+        null,
+        false
+      ]
+    ],
+    "fixedEventsPerActionEachHost": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "fixedScrollWidthEachHost": [
+      612,
+      480,
+      612,
+      480,
+      612,
+      612,
+      612,
+      480,
+      612,
+      612,
+      480
+    ],
+    "fixedScrollLeftEachHost": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      132,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "selectedThroughout": [
+      16,
+      17,
+      18
+    ],
+    "firstQtAttempt": "The Enter-only keyboard helper rejected N. The direct CDP input path completed the same actions.",
+    "finalGuard": "The viewer journey repeats clicks, switches and N/W shortcuts with the click listener removed. Each step checks one event, the controller state and frame attribute."
+  },
+  "ionic": {
+    "molecularTarget": "Group 1, ASP D39",
+    "backboneOxygen": {
+      "name": "O",
+      "preparedIndex": 14,
+      "depositedIndex": 2893,
+      "depositedId": "2896",
+      "visibleRoles": []
+    },
+    "sideChainOxygen": {
+      "name": "OD1",
+      "preparedIndex": 17,
+      "depositedIndex": 2896,
+      "depositedId": "2899",
+      "visibleRoles": [
+        "negative"
+      ]
+    },
+    "negativeRoleModelIndices": [
+      16,
+      17,
+      18
+    ],
+    "baselineFailure": "Swapping only atom names on prepared rows 17 and 18 in a controlled model export preserved all coordinates and counts. The old worker accepted OD2 on row 17. The original MolSysViewer export was correct.",
+    "exportGuard": "Check exact declared names, elements, atom IDs, group and chain membership and coordinates before returning a model.",
+    "clientGuard": "Swapping OD1 and OD2 on the way to each client failed the retained atom check. Both hosts kept the model, the role and the independent molecular pick.",
+    "savedPairSha256": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "previousReference": "devguide/evidence/viewer_panels_20261226.json"
+  },
+  "labelScope": {
+    "temporalControl": "The source omits all three atom names and elements. The owner export contained literal nan strings in both columns. The diagram retained null and the model panel pointed to prepared indices.",
+    "isotopes": "Isotopes come from H5MSM. The 4G0C check links source deuterium 4394 to model atom 34. The portable viewer element alone does not encode mass number."
+  },
+  "adapterTests": {
+    "command": "python -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_system_inventory.py devtools/molsysmt_adapter/tests/test_system_worker.py -k viewer",
+    "passed": 12,
+    "deselected": 67
+  },
+  "adapterModules": {
+    "command": "python -m pytest --receptor=llm -p no:cacheprovider devtools/molsysmt_adapter/tests/test_system_inventory.py devtools/molsysmt_adapter/tests/test_system_worker.py",
+    "passed": 79,
+    "includesFocusedTests": true
+  },
+  "bindingTests": {
+    "command": "node --test --test-isolation=none tests/interaction-link.test.mjs tests/system-viewer.test.mjs",
+    "passed": 10
+  },
+  "viewerJourney": {
+    "browser": {
+      "passed": 35,
+      "filesSha256": {
+        "interaction-after.svg": "882464845c5cfd35e0f9fd27bd2c3e4afe98b732b734647ecef9800c4fc21ea4",
+        "interaction-before.svg": "fb4fe48f7214443eaa56747613ffbccde115954129442ddbdf706318c1978448",
+        "molecular-after.svg": "000f0cf1162d909f002f433437886bbd9b7b7810578cde02520db529ae51c82c",
+        "molecular-before.svg": "f2358fc223eef06e7f7ace2eb61769c5cfbdd959bc9698bd1a0a8418fb97c152",
+        "receipt.json": "ee4f5b117c0dd46584f784ebbebc54ae118c5a511f174890969d1ae2d9d016fa"
+      }
+    },
+    "qt": {
+      "passed": 37,
+      "filesSha256": {
+        "interaction-after.svg": "cac19b7e17711c70de2e4b6e6813b7653caba085f01f6829af07940eee7ec04b",
+        "interaction-before.svg": "fa0243b85b3274176aa142062f8cb4a5859ae41de3c85ad4227385433d7ed96e",
+        "molecular-after.svg": "09f8b4325672418b22a643e492672d76d5fa51442eb727f4cc298b95b21acfbe",
+        "molecular-before.svg": "32ca2847766c6326ef8a99151572ba1dd78a15836128e732a89285dd84aa02ce",
+        "receipt.json": "0a8d817ee9511b41677cb3e557cc85d2f0d7858826ee2c2f36d2735c679c559c"
+      }
+    },
+    "checksInBoth": [
+      "host_timeout_allows_first_open_retry",
+      "ionic_model",
+      "complete_ionic_atom_labels",
+      "backbone_oxygen_has_no_ionic_role",
+      "only_od1_offers_the_negative_role",
+      "whole_asp_role",
+      "closed_panels_fit_viewer",
+      "studio_scrolls_inside_viewer",
+      "studio_closes_after_resize",
+      "narrow_addons_close_restores_model_width",
+      "keyboard_switch_and_close_restore_model_width",
+      "addons_fit_viewer",
+      "both_panels_retract",
+      "swapping_oxygen_labels_keeps_the_verified_model",
+      "panels_and_refused_reply_preserve_mapped_selection",
+      "group_to_positive_no_echo",
+      "missing_constituent_retains_both_views_and_model",
+      "unchanged_molecular_figure_after_3d",
+      "unchanged_interaction_figure_after_3d",
+      "partial_role_not_promoted",
+      "catalogue_change_retires_model",
+      "bridge_model",
+      "deuterium_source_4394_to_model_34",
+      "water_group_choices",
+      "choice_keeps_native_group",
+      "host_timeout_preserves_water_and_role_for_reload",
+      "reopened_model",
+      "retired_host_and_choice_are_inert",
+      "same_size_model_is_stale",
+      "three_frame_model",
+      "unknown_atom_labels_remain_unknown",
+      "trajectory_change_is_stale",
+      "stored_frame_one",
+      "close_discards_late_model",
+      "mixed_states_refused_with_both_exports_available"
+    ],
+    "qtOnly": [
+      "qt_open_and_save_dialogs",
+      "normal_window_close"
+    ]
+  },
+  "sessionOrder": {
+    "browser": {
+      "passed": 10,
+      "filesSha256": {
+        "ionic-saved.json": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+        "receipt.json": "c7bfc0ba22792250a9d96b996f3b5b2c351032647a05985d71d78a4a38bf45ce",
+        "temporal-saved.json": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49"
+      }
+    },
+    "qt": {
+      "passed": 12,
+      "filesSha256": {
+        "ionic-saved.json": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+        "receipt.json": "6d9c11907b2aaf0e1bfd68bf6c16ba5f03507c55f8c99399a8e51b343d704521",
+        "temporal-saved.json": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49"
+      }
+    },
+    "checksInBoth": [
+      "temporal_only_object_order_changed",
+      "temporal_verified_and_saved_without_data_changes",
+      "recomputed_with_saved_weights_and_filter",
+      "revisit_same_page_and_occurrence",
+      "ionic_only_object_order_changed",
+      "ionic_verified_and_saved_without_data_changes",
+      "original_ionic_relationship",
+      "prepared_deposited_and_live_indices",
+      "repeated_source_refused_before_prompt_and_live_link_kept",
+      "changed_measurement_refused_without_losing_the_link"
+    ],
+    "qtOnly": [
+      "qt_open_and_save_dialogs",
+      "normal_window_close"
+    ]
+  },
+  "figureReadback": {
+    "command": "python -m devtools.check_system_viewer INPUTS BROWSER QT",
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "withinHost": "Complete molecular and interaction SVGs matched before and after 3D use after normalizing generated ID prefixes and references.",
+    "crossHost": "Each pair matched the original selected drawing and interaction page. The comparison of figure metadata excludes layout bounds and route length and score.",
+    "negativeControls": "In both copies of one pair, replace the deposited ID of O with 2898. In a separate pair, replace the deposited index of OD1 with 2897. Both changed pairs were refused."
+  },
+  "limits": "Software WebGL with Chromium headless and standalone Qt offscreen. No new hardware or installed application qualification. The Sabueso handoff is unchanged. Human reviews W14 and S16 remain open."
+}

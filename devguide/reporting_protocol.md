@@ -269,11 +269,28 @@ node devtools/receive-desktop-draft.mjs "$work/viewer" "$work/qt-viewer" \
 cmp "$work/browser-viewer/ionic.json" "$work/qt-viewer/ionic.json"
 cmp "$work/browser-links/ionic.json" "$work/browser-viewer/ionic.json"
 cmp "$work/qt-links/ionic.json" "$work/qt-viewer/ionic.json"
+python -m devtools.check_system_viewer "$work/inputs" \
+  "$work/browser-viewer" "$work/qt-viewer"
 ```
 
-The `viewer` journey also checks Studio scrolling, panel closure after
-a resize to 480 CSS pixels, and the active OD1 mapping after both panels
-retract. The receiver waits for the panel slide to finish. Its two
+For [#77](https://git.uibcdf.org/MolI/molsyssketcher/issues/77), use
+[8d3bba53](https://git.uibcdf.org/MolI/molsysviewer/commit/8d3bba53981e4c284ff6c19cf89203966e2a4a9d)
+or repeat the checks on a named candidate. The two clients must load
+the same committed `viewer.js` as the worker. For a moving checkout,
+use the isolated prefix procedure under S15 below. Add `-k viewer`
+to the pytest command for a focused adapter run.
+
+The `viewer` journey compares every handle and keyboard event with the
+active panel, checks Studio scrolling and restores a 480 CSS pixel
+frame after closing. It follows OD1 from the drawing through the
+negative role, then swaps the two oxygen labels in one worker reply.
+The old model and picks must survive. Each client compares complete
+SVGs across the visit after normalizing generated IDs. The Python
+command compares the four figures per client with the original H5MSM
+and checks cross-host provenance under both Pint policies.
+[Executed controls](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
+
+The receiver waits for the panel slide to finish. Its two
 `host_timeout_` checks inject an HTTP 504 or the matching Qt failure
 before the first 1BRS model and before replacing 4G0C. Each retry uses
 the real host. The [Ixtlilton display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)

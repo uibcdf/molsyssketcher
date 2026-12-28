@@ -48,24 +48,26 @@ function measure(name) {
   };
 }
 
+export async function saveFigure({ save, output }, name, step) {
+  const file = name + "-" + step + ".svg";
+  await save("#" + name + "-svg", file);
+  // Each render allocates fresh SVG IDs. Keep references to each distinct
+  // prefix together and leave the scientific metadata and labels intact.
+  const prefixes = new Map();
+  return readFileSync(join(output, file), "utf8").replace(
+    /((?:id|aria-labelledby|aria-describedby|mask)="(?:url\(#)?)(mss-(?:svg|interactions)-\d+)(?=-)/g,
+    (_, attribute, id) => {
+      if (!prefixes.has(id)) prefixes.set(id, prefixes.size);
+      return attribute + id.replace(/\d+$/, prefixes.get(id));
+    },
+  );
+}
+
 export async function receiveLocator(ctx) {
   const { page, check, click, output } = ctx;
   await page.waitForFunction(() => !!window.workspaceExample);
   const read = (name) => page.evaluate(measure, name);
-  const figure = async (name, step) => {
-    const file = name + "-" + step + ".svg";
-    await ctx.save("#" + name + "-svg", file);
-    // Each render allocates fresh SVG IDs. Keep references to each distinct
-    // prefix together and leave the scientific metadata and labels intact.
-    const prefixes = new Map();
-    return readFileSync(join(output, file), "utf8").replace(
-      /((?:id|aria-labelledby|aria-describedby|mask)="(?:url\(#)?)(mss-(?:svg|interactions)-\d+)(?=-)/g,
-      (_, attribute, id) => {
-        if (!prefixes.has(id)) prefixes.set(id, prefixes.size);
-        return attribute + id.replace(/\d+$/, prefixes.get(id));
-      },
-    );
-  };
+  const figure = (name, step) => saveFigure(ctx, name, step);
   const pan = async (name) => {
     await page.evaluate((name) => {
       const view = workspaceExample.workspace.views[name];

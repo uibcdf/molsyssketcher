@@ -10,6 +10,15 @@ the runtime by SHA-256. The Qt scheme admits only the dedicated local
 structure page as a child frame. The browser stage allows same-origin
 frames on the workspace entry page only when this option is enabled.
 
+Use a runtime with [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415).
+The frame reads the initial state from `getActivePanel()`. On each handle
+click or N/W shortcut the controller sends one `panel_mode_state` with
+the final panel and expansion flag. The frame releases its minimum width
+on close. Older builds that omit this event can leave unused horizontal
+space. The [receiving checks](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
+used the committed Python package and runtime from
+[8d3bba53](https://git.uibcdf.org/MolI/molsysviewer/commit/8d3bba53981e4c284ff6c19cf89203966e2a4a9d).
+
 Each request uses the original H5MSM bytes. MolSysMT resolves the selected
 analysis, preparation and stored structure. The adapter requires a single
 MolSys with one chemical state and common topology, chemical and structure
@@ -20,6 +29,22 @@ worker's temporary directory. Only the payload from a single
 its own actions. The adapter checks every coordinate against MolSysMT via
 PyUnitWizard in angstroms, with zero absolute tolerance and relative
 tolerance of four times binary64 machine epsilon.
+
+The adapter compares each exported atom row with a copy of the prepared
+topology taken before export. It checks declared IDs, names, elements,
+residue and chain indices, and which atoms lack either membership. The
+current viewer carries atom IDs as integers. An ID must survive that
+representation exactly, including a round trip through a JavaScript safe
+integer. An opaque or zero-padded ID changed by conversion prevents this
+optional 3D load. The 2D views retain the source identifiers.
+
+The interaction summary also gives the client an independent check on
+the names and elements of retained atoms at their prepared indices.
+If the source omits a label, the workspace shows a notice and keeps the
+missing value. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
+tracks the temporary rendering values in the exported model. The 3D
+profile checks element identity. Isotope information such as deuterium
+in 4G0C comes from the original H5MSM summary.
 
 The client checks the runtime digest, file generation, selected analysis,
 original atom and frame axes, counts and active frame before connecting.

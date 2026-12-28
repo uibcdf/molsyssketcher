@@ -63,8 +63,11 @@ MolSysViewer link for a verified H5MSM page, including partial picks,
 ambiguous roles and retirement of a stale model or structure.
 The [Ixtlilton display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtlilton)
 covers panel geometry and model preparation timeouts.
-[MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
-tracks a missing close notification from the native handles.
+[Forgejo #77](https://git.uibcdf.org/MolI/molsyssketcher/issues/77)
+receives [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
+and checks the [atom mapping and figures](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity).
+[MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
+tracks missing names and elements serialized as text.
 [S14](evidence/system_session_20261226.json) checks versioned sessions
 across both clients, including source relocation, replay, fresh quantity
 verification, independent draft recovery and native readback of the figures.

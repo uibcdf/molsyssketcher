@@ -545,6 +545,62 @@ were refused before replacement. Both hosts returned to the original
 page. Readback verified the JSON and SVG provenance under both unit
 policies. These checks used a local source stage and automated input.
 
+## Checking 3D panels and atom identity
+
+In [#77](https://git.uibcdf.org/MolI/molsyssketcher/issues/77), opening
+ionic 1BRS at `be06e85` exposed two independent problems.
+
+- With MolSysViewer `b31a29ca`, three clicks closed a panel without sending
+  a state event. N and W each produced an extra close event while opening
+  or switching. A click listener in the embedded frame masked the missing
+  events by reading the controller again on the next animation frame.
+- Swapping only OD1 and OD2 in the model export's name column left every
+  coordinate and the atom count unchanged. The reader accepted OD2 for
+  prepared row 17. The unmodified export correctly names OD1.
+
+After [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415),
+the same eight handle clicks and three shortcuts delivered one event each
+in Chromium and Qt. The event carried the final panel and expansion flag,
+including direct switches in both directions. A closed frame returned to
+480 CSS pixels with scroll offset zero. The current frame uses those events
+directly. The earlier Sabueso handoff keeps its admitted files.
+
+The adapter now checks the exported atom rows before returning a model.
+The client also compares the names and elements of retained atoms with
+the accepted interaction page. A controlled label swap after the worker
+returned triggered refusal in both hosts. The original 19-atom model,
+OD1 in the molecular drawing, the negative role and the 3D selection of
+atoms 16, 17 and 18 stayed active. Selecting ARG A83 in Studio then
+selected the positive role and kept OD1 in its independent drawing.
+
+The analytical three-structure control has no atom names or elements.
+Both clients show a note about prepared indices for this source and hide
+it for 1BRS. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
+tracks the missing values rendered as text in the portable export.
+
+Chrome 159 passed 35 checks and staged Qt WebEngine 6.11.2 passed 37
+on Linux with software WebGL. The 1BRS workspace matched the earlier
+reference byte for byte. Within each host both complete figures matched
+before opening 3D and after the changes of selection and refused reloads.
+The comparison normalized generated SVG IDs and their references.
+Independent readback under Pint nm/ps and pm/fs checked each figure
+against the H5MSM file. The verifier rejected two controls in disposable
+copies. Changing deposited ID `2896` to `2898` on O failed the molecular
+source map check. Changing the deposited index from 2896 to 2897 on OD1
+failed the interaction provenance check. Each change affected both
+exports in its pair, so comparing the pair alone would miss it.
+
+The session replay added 10 Chromium and 12 Qt checks on this stage.
+Each host reopened the two pinned sessions with reordered JSON keys,
+retained the original temporal weights and filter, and refused a changed
+measurement without losing the live 1BRS selection. The two re-saved
+sessions matched across hosts byte for byte and retained the original
+parsed values. W14 and S16 still need human review.
+
+[Reproduce the S13 checks](reporting_protocol.md#executable-selectors)
+with the same MolSysViewer revision in the worker and site.
+[Ixtlilton receipt](evidence/viewer_identity_20261227.json)
+
 ## Embedded 3D panels on Ixtlilton
 
 The [display receipt](evidence/viewer_panels_20261226.json) follows the
@@ -563,9 +619,9 @@ and closes both panels using pointer input. At 480 pixels, an open
 panel can scroll horizontally to expose the 560-pixel panel and its
 two 26-pixel handles. Closing it restores the 480-pixel viewport at
 scroll position zero. OD1 and the three atoms of the negative role
-stay selected. The host checks the active panel after a click because
-the owner can omit the close notification
-([MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)).
+stay selected. This run used the click listener for missing close
+notifications. The [later integration check](#checking-3d-panels-and-atom-identity)
+covers the corrected runtime.
 
 A real HTTP 504 exposed a misleading WebGL warning when the Python
 worker reached its ten-second deadline. The new checks inject that

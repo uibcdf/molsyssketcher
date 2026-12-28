@@ -57,7 +57,9 @@ identifies NH2 and OD1 within their two charged groups.
 To inspect the same structure in MolSysViewer, stage with `--systems --viewer`
 and choose [Open in 3D](devguide/SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
 Choosing a role selects all its atoms. Picking a group in 3D lists the
-matching roles when more than one fits.
+matching roles when more than one fits. The workspace checks atom
+identities before replacing a model. If a name or element is missing
+in the source, follow the prepared indices in the interaction inspector.
 For a multi-structure file, expand [Temporal presence](devguide/SYSTEMS_PROFILE.md#summarize-temporal-presence)
 to request uniform and weighted results from MolSysMT. Check which structures
 contributed to the denominator and open any original occurrence from the table.

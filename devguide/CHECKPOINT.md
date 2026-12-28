@@ -104,8 +104,12 @@ The [Ixtlilton display check](TESTS_AND_VALIDATION.md#embedded-3d-panels-on-ixtl
 uses automated input on the connected GPU display. Closing Studio or
 Add-ons releases the extra horizontal space in the 3D frame. The viewer
 now identifies a Python preparation timeout and offers the applicable
-retry action. [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
-tracks missing panel-close notifications upstream.
+retry action. The [3D integration checks](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
+receive the fix for [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415).
+They cover keyboard and pointer input, atom identities, a rejected
+oxygen label swap and both figures. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
+tracks missing labels in the portable viewer payload. The workspace
+keeps the source's missing values and points to the prepared indices.
 
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact

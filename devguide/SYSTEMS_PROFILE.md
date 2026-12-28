@@ -529,10 +529,13 @@ workspace. Use the same Python environment for staging and serving. The
 3D panel needs WebGL. The two 2D views work independently with `--systems`
 alone.
 
-1. Open the ionic 1BRS file and choose **Open structure**, then
-   **Open in 3D**. In the interaction inspector, search for `OD1` and
-   select the negative role. All three prepared atoms (16, 17 and 18)
-   are selected together. **Focus role in 3D** moves the camera on request.
+1. Open the ionic 1BRS file and choose **Open structure**. Draw ASP D39
+   using **Browse molecules**, then choose **Open in 3D**. In the molecular
+   inspector, [search by deposited ID and index](#find-an-atom-by-index-or-id).
+   Selecting O with `deposited ID 2896` offers no ionic role. Selecting
+   OD1 with `deposited 2896` offers **negative**. Choose that role to
+   highlight CG, OD1 and OD2 (prepared indices 16, 17 and 18) in 3D.
+   **Focus role in 3D** moves the camera on request.
 2. Open the group list inside MolSysViewer and select ARG A83. The diagram
    selects the positive role. The 3D selection keeps all 11 residue atoms.
    Picking only part of a role cannot select that role.
@@ -541,10 +544,18 @@ alone.
    distinguish its donor, hydrogen and acceptor roles by occurrence and
    participant index. Choosing a role leaves the original group selected.
 
-Studio and Add-ons open inside the 3D frame. Scroll within Studio to
-reach the rest of its controls. Below 612 CSS pixels of frame width,
+Studio and Add-ons open inside the 3D frame. With focus on a panel handle,
+press **N** for Studio or **W** for Add-ons. Press the same key again
+to close the panel. Scroll within Studio to reach the rest of its
+controls. Below 612 CSS pixels of frame width,
 an open panel needs horizontal scrolling to reach both handles. Closing
 the panel restores the model to the available width and keeps the selection.
+This requires the [panel notifications from MolSysViewer](LINKED_VIEW_PROFILE.md#prepared-system-workspace).
+
+The three-structure temporal example has no recorded atom names or elements.
+The 3D panel flags missing labels. Use the prepared atom indices in the
+interaction inspector. Renderer labels such as `nan` carry no chemical
+identity for those rows.
 
 **Reload 3D** prepares a fresh model. A failed request leaves the previous
 model available. If the Python host times out, retry with **Open in 3D**

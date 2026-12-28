@@ -7,7 +7,6 @@ import sys
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-from types import SimpleNamespace
 from zipfile import ZipFile
 
 import molsysmt as msm
@@ -746,7 +745,11 @@ def test_viewer_matches_the_exact_preparation_and_angstrom_coordinates(reference
     assert "messages" not in model and "diagram" not in result
 
 
-def test_viewer_rejects_a_changed_coordinate_in_the_owner_export(references, monkeypatch):
+@pytest.mark.parametrize(
+    "field",
+    ["coordinates", "atom_name", "atom_id", "element_symbol", "residue_index", "chain_index"],
+)
+def test_viewer_rejects_an_inconsistent_owner_export(references, monkeypatch, field):
     pytest.importorskip("molsysviewer")
     raw = references["1brs-ionic.h5msm"]
     _, request = _browse(raw)
@@ -754,12 +757,45 @@ def test_viewer_rejects_a_changed_coordinate_in_the_owner_export(references, mon
     def altered_export(text):
         export = json.loads(text)
         load = next(row for row in export["messages"] if row["op"] == "load_molsys_payload")
-        load["payload"]["structures"][0]["coordinates"][17][0] += 1e-7
+        payload = load["payload"]
+        if field == "coordinates":
+            payload["structures"][0]["coordinates"][17][0] += 1e-7
+        else:
+            # Keep coordinates and counts unchanged. Exchange the two
+            # aspartate oxygens, or swap with an atom in ARG A83.
+            values = payload["atoms"][field]
+            j = 18 if field in ("atom_name", "atom_id") else 0
+            assert values[17] != values[j]
+            values[17], values[j] = values[j], values[17]
         return export
 
-    monkeypatch.setattr(system_viewer, "json", SimpleNamespace(loads=altered_export))
+    monkeypatch.setattr(system_viewer, "read_owner_json", altered_export)
     with pytest.raises(CorrespondenceError):
         inspect_h5msm(raw, request | {"viewer": True})
+
+
+def test_viewer_defaults_do_not_create_membership_or_rewrite_atom_ids():
+    table = MolSys(n_atoms=2).topology.atoms
+    table["atom_id"] = ["1", "2"]
+    atoms = {
+        "atom_id": [1, 2],
+        "atom_name": ["A1", "A2"],
+        "element_symbol": ["C", "C"],
+        "residue_index": [0, 0],
+        "chain_index": [0, 0],
+        "unassigned_scope_atoms": {"group": "all", "chain": "all"},
+    }
+    system_viewer._verify_atom_rows(table, atoms)
+    assert table["atom_name"].isna().all() and table["atom_type"].isna().all()
+    with pytest.raises(CorrespondenceError):
+        system_viewer._verify_atom_rows(table, atoms | {"atom_id": [True, 2]})
+    with pytest.raises(CorrespondenceError):
+        system_viewer._verify_atom_rows(
+            table, atoms | {"unassigned_scope_atoms": {"group": [], "chain": "all"}}
+        )
+    table["atom_id"] = ["001", "2"]
+    with pytest.raises(CorrespondenceError):
+        system_viewer._verify_atom_rows(table, atoms)
 
 
 def test_missing_viewer_does_not_prevent_reading_the_original_page(references, monkeypatch):

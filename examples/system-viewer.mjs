@@ -2,6 +2,25 @@
 // Only selections with complete current correspondence cross between views.
 import { checkAxes, sameField as same } from "./system-links.mjs";
 
+// The host checks the full topology. Independently compare the atoms visible
+// on this page with the model that will actually reach the embedded viewer.
+function checkViewerAtoms(diagram, columns, indices) {
+  const matches = (declared, value) =>
+    declared === null ||
+    (typeof value === "string" && value.trim() === declared);
+  for (const parent of diagram.parents) {
+    for (const row of parent.summary.provenance.h5msmAtoms) {
+      const index = indices[row.index];
+      if (
+        index !== row.topologyIndex ||
+        !matches(row.name, columns.atom_name[index]) ||
+        !matches(row.element, columns.element_symbol[index])
+      )
+        throw Error("MSS-MSM-CORRESPONDENCE");
+    }
+  }
+}
+
 export function viewerBinding(current, reply, runtime, generation) {
   const { model, frame, analysis, atoms } = reply;
   const page = current.diagram.page;
@@ -26,7 +45,10 @@ export function viewerBinding(current, reply, runtime, generation) {
     !Number.isSafeInteger(count) ||
     count <= frame.structureIndex ||
     n * count > 8192 ||
-    model.payload?.atoms?.atom_id?.length !== n ||
+    !["atom_id", "atom_name", "element_symbol"].every((key) => {
+      const values = model.payload?.atoms?.[key];
+      return Array.isArray(values) && values.length === n;
+    }) ||
     model.payload.structures?.length !== count ||
     !model.payload.structures.every(
       (s) =>
@@ -45,6 +67,7 @@ export function viewerBinding(current, reply, runtime, generation) {
     throw Error(
       "The 3D model, runtime or atom map differs from the accepted structure.",
     );
+  checkViewerAtoms(current.diagram, model.payload.atoms, atoms.topologyIndices);
   return {
     analysis,
     sourceStructureIndex: frame.sourceIndex,
@@ -75,6 +98,7 @@ export function mountSystemViewer({ runtime, interaction, forward, reverse }) {
   const button = document.querySelector("#system-viewer");
   const panel = document.querySelector("#system-model");
   const status = document.querySelector("#model-status");
+  const identity = document.querySelector("#model-identity");
   const choices = document.querySelector("#model-choices");
   const focus = document.querySelector("#model-focus");
   let current, read, pending, live;
@@ -86,6 +110,7 @@ export function mountSystemViewer({ runtime, interaction, forward, reverse }) {
     button.textContent = live ? "Reload 3D" : "Open in 3D";
     button.setAttribute("aria-expanded", String(!panel.hidden));
     focus.disabled = live?.selection()?.status !== "mapped";
+    identity.hidden = !live?.missingLabels;
   }
   function retire(link) {
     if (!link) return;
@@ -361,6 +386,11 @@ export function mountSystemViewer({ runtime, interaction, forward, reverse }) {
       )
         throw Error("invalid-structure");
       connect(link, host, viewer, binding, diagram);
+      link.missingLabels = current.diagram.parents.some((parent) =>
+        parent.summary.provenance.h5msmAtoms.some(
+          (atom) => atom.name === null || atom.element === null,
+        ),
+      );
       const old = live;
       live = link;
       retire(old);
@@ -376,6 +406,11 @@ export function mountSystemViewer({ runtime, interaction, forward, reverse }) {
             "This 3D profile needs a bounded model with shared axes and one chemical state.",
           "MSS-MSM-MISSING":
             "MolSysViewer or MolSysMT is missing from the Python host.",
+          "MSS-MSM-CORRESPONDENCE":
+            "Could not verify the 3D atoms against the prepared structure." +
+            (live
+              ? " The previous model is still available."
+              : " Both 2D views remain available."),
           "provider-busy":
             "Finish the current file operation before opening 3D.",
           "provider-timeout":
