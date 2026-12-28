@@ -17,6 +17,12 @@ ENERGY_PROFILE = (
     "molsyssketcher.openmm_nonbonded.partition@1",
 )
 
+HBOND_METHOD = "molsysmt.interactions.hbonds.get_hbonds"
+WATER_METHOD = "molsysmt.interactions.water_bridges.get_water_bridges"
+IONIC_METHOD = "molsysmt.interactions.ionic.get_ionic_interactions"
+CONTACT_METHOD = "molsysmt.structure.get_contacts"
+INTERFACE_METHOD = "bindingmt.calculate_interface_contacts"
+
 HBOND_UNITS = {
     "donor_hydrogen_distance": "nm",
     "donor_acceptor_distance": "nm",
@@ -26,19 +32,19 @@ HBOND_UNITS = {
 }
 PROFILES = {
     ENERGY_METHOD: (*ENERGY_PROFILE, {"potential_energy": "kJ/mol"}),
-    "bindingmt.calculate_interface_contacts": (
+    INTERFACE_METHOD: (
         "distance_cutoff",
         "fixed_side_atoms",
         "bindingmt.cartesian_atomic_contacts@1",
         {"distance": "nm"},
     ),
-    "molsysmt.structure.get_contacts": (
+    CONTACT_METHOD: (
         "distance_cutoff",
         "paired_heavy_atoms",
         "molsyssketcher.geometric_contact.paired_heavy_atoms@1",
         {"distance": "nm"},
     ),
-    "molsysmt.interactions.ionic.get_ionic_interactions": (
+    IONIC_METHOD: (
         "minimum_distance",
         "native",
         "molsysmt.ionic.minimum_distance.native@1",
@@ -73,7 +79,7 @@ PROFILES = {
             "cation_charge": "e",
         },
     ),
-    "molsysmt.interactions.hbonds.get_hbonds": (
+    HBOND_METHOD: (
         "baker_hubbard",
         "nitrogen_oxygen",
         "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1",
@@ -86,7 +92,7 @@ def physical_fields(method, parameters):
     if method == "three_structure_synthetic_reference" and parameters == {"pbc": False}:
         return {"hydrogen_acceptor_distance": "nm"}
     expected = PROFILES.get(method)
-    if expected is None and method == "molsysmt.interactions.water_bridges.get_water_bridges":
+    if expected is None and method == WATER_METHOD:
         order = parameters.get("mediator_order")
         legs = parameters.get("hbond_parameters", {})
         if type(order) is not int or order not in (1, 2):
@@ -95,7 +101,7 @@ def physical_fields(method, parameters):
             legs.get(key) != value
             for key, value in zip(
                 ("method", "profile", "method_definition"),
-                PROFILES["molsysmt.interactions.hbonds.get_hbonds"][:3],
+                PROFILES[HBOND_METHOD][:3],
             )
         ):
             raise UnsupportedProfileError(reason="the received Baker-Hubbard water-leg definition")

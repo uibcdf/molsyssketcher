@@ -1,6 +1,10 @@
 // Only known host codes become guidance. Never display raw worker output.
 export function measurementProblem(code) {
   switch (code) {
+    case "MSS-MSM-GEOMETRY":
+      return "The measurements disagree with the stored coordinates or participants. Check the atom mapping and chemical state for this analysis.";
+    case "MSS-MSM-GEOMETRY-UNAVAILABLE":
+      return "Could not check this page against its stored structure. Check the coordinate layer, its size and the links to the chemical state.";
     case "MSS-MSM-NEGATIVE-LENGTH":
       return "A length is negative. Check the distances, offsets, heights and deviations in the original analysis.";
     case "MSS-MSM-CHARGE-SIGN":

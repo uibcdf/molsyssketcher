@@ -9,7 +9,13 @@ import pyunitwizard as puw
 from molsysmt.native import Structures, Topology
 
 from devtools.molsysmt_adapter import system_inventory
-from devtools.molsysmt_adapter._private.smonitor import ArgumentError, CorrespondenceError
+from devtools.molsysmt_adapter._private import system_geometry
+from devtools.molsysmt_adapter._private.smonitor import (
+    ArgumentError,
+    CorrespondenceError,
+    GeometryMismatchError,
+    GeometryUnavailableError,
+)
 from devtools.molsysmt_adapter.system_inventory import inspect_h5msm
 
 
@@ -71,6 +77,93 @@ def _write(tmp_path, links, *, states=2, parameters=None, full=False, other=Fals
 def _request(raw, **kwargs):
     analysis = {"owner": "MolSysMT", "id": "sample", "generation": sha256(raw).hexdigest()}
     return {"analysis": analysis, "offset": 0, "limit": 2, "resolve": True, **kwargs}
+
+
+def _contact(tmp_path, *, distance=3.0, pbc=False):
+    # Analysis atoms 0, 1 have source indices 7, 11 and refer to stored
+    # atoms 2, 0. Analysis frame 0 identifies source 4 and stored frame 2.
+    links = _maps()
+    links[1] = _link("atom", "structures", "topology", [0, 1, 2])
+    chemistry = msm.ChemicalStates(n_atoms=3)
+    for _ in range(2):
+        chemistry.append_state()
+    coords = np.zeros((3, 3, 3))
+    coords[:, 1, 0] = 0.11
+    coords[:, 2, 0] = [0.16, 0.24, 0.30]
+    analysis = msm.Interactions.from_records(
+        [
+            dict(
+                structure_index=0,
+                interaction_type="geometric_contact",
+                participants=[
+                    dict(role="left_atom", atom_indices=[0]),
+                    dict(role="right_atom", atom_indices=[1]),
+                ],
+                measurements={"distance": distance},
+            )
+        ],
+        n_atoms=2,
+        n_structures=2,
+        evaluated_structure_indices=[0],
+        method="molsysmt.structure.get_contacts",
+        parameters={
+            "method": "distance_cutoff",
+            "profile": "paired_heavy_atoms",
+            "method_definition": "molsyssketcher.geometric_contact.paired_heavy_atoms@1",
+            "pbc": pbc,
+        },
+        measure_units={"distance": "angstrom"},
+        source_id="nonidentity-control",
+        atom_source_indices=[7, 11],
+        source_n_atoms=12,
+        structure_source_indices=[4, 9],
+        source_n_structures=10,
+    )
+    path = tmp_path / "permuted.h5msm"
+    msm.h5msm.write_layers(
+        path,
+        topology=Topology(n_atoms=3),
+        chemical_states=chemistry,
+        structures=Structures(coordinates=puw.quantity(coords, "nm")),
+        interactions={"sample": analysis},
+        associations=links,
+        format_version="1.0",
+    )
+    raw = path.read_bytes()
+    return inspect_h5msm(raw, _request(raw, limit=1, pageOffset=0))["window"]
+
+
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_measurement_uses_the_stored_atom_and_frame_axes_without_changing_units(tmp_path, units):
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        window = _contact(tmp_path)
+        check = window["coordinateCheck"]
+        assert check["frame"]["structureIndex"] == 2 and check["frame"]["sourceIndex"] == 4
+        assert check["observations"][0]["roles"] == {"left_atom": [2], "right_atom": [0]}
+        assert check["measurements"] == {"distance": [3.0]} and check["measureUnits"] == {
+            "distance": "angstrom"
+        }
+
+
+@pytest.mark.parametrize("distance", [1.1, 1.6, 3.00000001])
+def test_plausible_distance_for_wrong_atoms_or_frame_is_refused(tmp_path, distance):
+    with pytest.raises(GeometryMismatchError):
+        _contact(tmp_path, distance=distance)
+
+
+def test_periodic_page_retains_records_without_a_nonperiodic_check(tmp_path):
+    assert _contact(tmp_path, pbc=True)["coordinateCheck"] is None
+
+
+def test_structure_size_guard_precedes_coordinate_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(system_geometry, "MAX_COORDINATE_ROWS", 8)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Oversized coordinate layer reached the geometry provider")
+
+    monkeypatch.setattr(msm.structure, "get_distances", unexpected)
+    with pytest.raises(GeometryUnavailableError):
+        _contact(tmp_path)
 
 
 def test_duplicate_labels_resolve_distinct_membership_before_any_conversion(tmp_path):

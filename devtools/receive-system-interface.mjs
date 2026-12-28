@@ -131,7 +131,9 @@ export async function receiveInterface(ctx) {
       index >= 0 &&
         shown.fits &&
         shown.title.endsWith("Structure 0 · Occurrence " + occurrence) &&
-        shown.caption.includes("Host verified") &&
+        shown.caption.includes(
+          "Host verified · Coordinates checked · Stored structure 0",
+        ) &&
         (!leg ||
           (shown.caption.includes("Selected role on leg " + leg) &&
             shown.rows.filter((row) => row[2] === leg).length === 5)) &&
@@ -146,6 +148,18 @@ export async function receiveInterface(ctx) {
     );
   }
   const first = await open("temporal-presence");
+  await pick("atom:7", "donor");
+  await click(table + " summary");
+  check(
+    "synthetic_reference_verifies_records_only",
+    await page.evaluate(
+      (s) =>
+        document
+          .querySelector(s + " caption")
+          .innerText.includes("Records only · Coordinates not checked"),
+      table,
+    ),
+  );
   await archive("temporal");
   const empty = await step("temporal_empty", "next");
   const missing = await step("temporal_unevaluated", "next");
@@ -172,6 +186,19 @@ export async function receiveInterface(ctx) {
   const oxygen = await pick("OD1", "negative");
   await readings("ionic", ionic.native, 0);
   check(
+    "minimum_uses_charge_center_reference_atoms",
+    await page.evaluate(
+      (s) =>
+        document
+          .querySelector(s + " caption")
+          .innerText.includes("NH2 (10) – OD1 (17)"),
+      table,
+    ),
+  );
+  await page
+    .locator(table)
+    .screenshot?.({ path: join(output, "ionic-measurements.png") });
+  check(
     "ionic_residue_map",
     ionic.roles === 2 &&
       ionic.context.includes("four peptide boundaries") &&
@@ -181,6 +208,36 @@ export async function receiveInterface(ctx) {
       oxygen.includes("prepared atom 17, OD1, element O, deposited atom 2896"),
   );
   await archive("ionic");
+
+  // Only D2 in the real H5MSM coordinate layer changed. The saved records
+  // still have physically plausible values and all their original units.
+  await page.evaluate(() => {
+    const { interaction, molecular } = workspaceExample.workspace.views;
+    const { accepted, selection } = interaction.state;
+    const before = molecular.state.accepted;
+    window.keptIonic = () =>
+      interaction.state.accepted === accepted &&
+      interaction.state.selection === selection &&
+      molecular.state.accepted === before;
+  });
+  await openSystem(ctx, "4g0c-moved");
+  await click("#system-open");
+  await page.waitForFunction(
+    () => document.querySelector("#system-cancel").disabled,
+  );
+  check(
+    "moved_deuterium_refused_and_ionic_selection_kept",
+    await page.evaluate(() => {
+      const message = document.querySelector("#system-status").textContent;
+      return (
+        message.includes("disagree with the stored coordinates") &&
+        message.includes("unchanged") &&
+        window.keptIonic()
+      );
+    }),
+  );
+  await readings("ionic_after_refusal", ionic.native, 0);
+  await page.evaluate(() => delete window.keptIonic);
 
   const water = await open("4g0c-water-bridge");
   check(
@@ -235,7 +292,7 @@ export async function receiveInterface(ctx) {
       position === document.querySelector("#system-position").textContent &&
       !document.querySelector("#system-later").disabled;
   });
-  for (const mode of ["overlap", "renamed", "alter"]) {
+  for (const mode of ["overlap", "renamed", "alter", "geometry-role"]) {
     await page.evaluate(intercept, mode);
     await step(
       "reject_" + mode,
@@ -278,13 +335,13 @@ export async function receiveInterface(ctx) {
   await click(table + " summary");
   check(
     "ordinary_json_table_keeps_unverified_warning",
-    await page.evaluate(
-      (s) =>
-        document
-          .querySelector(s + " caption")
-          .innerText.includes("Unverified page measurements"),
-      table,
-    ),
+    await page.evaluate((s) => {
+      const text = document.querySelector(s + " caption").innerText;
+      return (
+        text.includes("Unverified page measurements") &&
+        !text.includes("Coordinates checked")
+      );
+    }, table),
   );
   await click(
     "[data-workspace-panel=interaction] > fieldset > button:last-of-type",

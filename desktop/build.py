@@ -42,6 +42,7 @@ def build_inventory_worker(destination, *, verify=False):
                     else (
                         "_private/system_attachment.py",
                         "_private/system_diagram.py",
+                        "_private/system_geometry.py",
                         "_private/system_molecules.py",
                         "_private/system_presence.py",
                         "_private/system_viewer.py",

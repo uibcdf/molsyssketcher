@@ -238,8 +238,52 @@ the physical meaning. The following checks apply after conversion.
 Pint admits conversion of dimensionless ratios to radians. The host
 therefore checks both original angular units with PyUnitWizard. It accepts
 radians and degrees, including aliases recognized by Pint. A percent or
-bare ratio fails even if the values agree after conversion. The host
-does not calculate geometry, apply detection cutoffs or identify the
-author of a file. A value in range can still belong to the wrong source.
+bare ratio fails even if the values agree after conversion. The record
+check alone cannot establish agreement with coordinates, apply detection
+cutoffs or identify the author of a file. A value in range can still
+belong to the wrong source.
 See the [cross-structure checks](#check-the-original-occurrence-and-relation-indices)
 and the [measurement controls](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-of-measurements).
+
+### Coordinate checks on a live H5MSM page
+
+Once the native page, record text and preparation agree, the inventory
+worker takes the stored frame from the structure link and resolves each
+native occurrence through its relation. It maps that relation's analysis
+atoms onto the structure axis. Source IDs and deposited row numbers remain
+available to the inspector. Only stored indices enter coordinate queries.
+The geometry comes from the prepared H5MSM layer, which may differ from
+the deposited structure. The reader never uses diagram positions.
+
+For an observed page with explicit `pbc=False`, these profiles use public
+MolSysMT operations on the stored frame.
+
+| Received observation | Checks |
+| --- | --- |
+| Paired geometric contact or BindingMT Cartesian contact | Two single-atom roles and their paired distance via `structure.get_distances`. |
+| Baker–Hubbard nitrogen/oxygen hydrogen bond | Three distinct atoms with the declared elements. Three paired distances and two ordered triplets via `structure.get_angles`, with H and D respectively at the vertex of D–H–A and H–D–A. |
+| Water bridge with one or two mediators | Each directed leg as above. Consecutive legs must share one oxygen. A second mediator uses a distinct oxygen. The nested hydrogen-bond parameters must agree on state and periodicity. |
+| Ionic contact from formal charges | `physchem.get_charge_centers` on the exact state supplies complete memberships, charges and geometry-reference atoms. `structure.get_minimum_distances` returns list positions that the reader maps back to stored atom indices. |
+
+The owner operations standardize their output. A local Pint context
+supplies nm, radians and elementary charges even when the caller only
+configured length and time. The reader requests explicit target units,
+leaves the original columns intact and restores the caller's policy.
+The absolute tolerance for a fresh calculation is 10⁻¹² nm or 10⁻¹² rad
+with zero relative tolerance. It covers floating-point roundoff. Charge
+values and the original quantity record checks require exact agreement.
+The reader refuses a mismatch before publishing the candidate.
+
+The worker limits the materialized structure layer to 262,144 atom and
+frame combinations. The ionic route also requires MolSysMT to load the
+common topology, chemical state and coordinates as one aligned model.
+Exceeding these limits prevents the check and the replacement. The
+client matches the live result to its frame, method, native occurrence
+and relation indices, roles, values and units before showing it.
+
+This check covers the selected observations. It does not repeat the
+interaction search, establish its completeness, infer missing chemistry
+or check periodic images. Ring geometry, energies and the synthetic
+presence examples keep their existing field and record checks. Session
+files contain no coordinate verdict. The host reads the source again
+on replay. [Executed controls](TESTS_AND_VALIDATION.md#matching-participants-to-stored-coordinates)

@@ -134,6 +134,15 @@ export async function writeSession(ctx) {
   await save("#save", "workspace.json");
   const pair = json(output, "workspace");
   check(
+    "live_coordinate_check_is_not_a_portable_claim",
+    [ionic, pair].every(
+      (saved) =>
+        !/coordinateCheck|minimumPair|Coordinates checked/.test(
+          JSON.stringify(saved),
+        ),
+    ),
+  );
+  check(
     "session_keeps_exact_pair_and_layout",
     ionic.systemDrawing &&
       ionic.source.name === "1brs-ionic.h5msm" &&
@@ -560,6 +569,18 @@ export async function openSession(ctx) {
       isDeepStrictEqual(s.layout, ["split", "57", true, "interaction"]),
   );
   await inspectRole(ctx, "OD1", "negative");
+  check(
+    "reopened_source_supplies_fresh_ionic_geometry",
+    await page.evaluate(() => {
+      const caption = document.querySelector(
+        "[data-workspace-panel=interaction] fieldset [data-measurements] caption",
+      )?.textContent;
+      return (
+        caption?.includes("Coordinates checked · Stored structure 0") &&
+        caption.includes("NH2 (10) – OD1 (17)")
+      );
+    }),
+  );
   await click('[data-role-atom="OD1"]');
   s = await state();
   check(

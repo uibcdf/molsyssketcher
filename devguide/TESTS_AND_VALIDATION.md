@@ -138,6 +138,58 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Matching participants to stored coordinates
+
+At `b935f22`, a copied H5MSM file with D2 moved by 0.02 nm still
+opened with the old 4G0C measurements. So did a file that exchanged
+the two hydrogen roles. Two displaced atoms, exchanged roles, a
+changed angle, a changed ionic distance and a changed positive charge
+gave six accepted inputs with plausible values. The [new reader](INTERACTION_INVESTIGATION_PROFILE.md#coordinate-checks-on-a-live-h5msm-page)
+refused all six files. Two controls rewritten without changing the
+data opened successfully. The source archives remained untouched.
+
+The [receipt](evidence/stored_geometry_20261227.json) includes the
+individual file hashes, observations and differences by unit. Under
+Pint nm/ps and pm/fs, all 93 values agreed within the declared limits.
+
+| Observation set | Values | Largest absolute difference |
+| --- | ---: | --- |
+| 4G0C, two legs of one water bridge | 10 | 0 nm and 8.89 × 10⁻¹⁶ rad or less |
+| 1BRS, ionic contact | 3 | 0 nm and 0 e |
+| 1BRS, 16 historical hydrogen bonds in two pages | 80 | 0 nm and 0 rad |
+
+The permuted contact control uses frame 0 of the analysis, source
+index 4 and stored frame 2. The original 3 Å was retained. Values
+matching another frame or another atom pair failed. In the ionic
+control, removing CG from the negative center failed even though
+the two [closest atoms](SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
+still belonged to the supplied groups. The eight Python selectors
+passed 176 tests with three warnings for the historical H5MSM 0.4 input.
+
+| Automated controls on Ixtlilton | Chrome 159 | Qt WebEngine 6.11.2 |
+| --- | ---: | ---: |
+| S12 interaction inspector, page changes and refusal | 34 | 36 |
+| S14 session writing | 14 | 16 |
+| S14 reopening the other host's files | 24 | 26 |
+
+Both hosts kept the ionic selection and table when the altered 4G0C
+failed. A changed role in the geometry reply for the second historical
+page preserved the first page. The plain JSON control lost its live
+coordinate status. Reopening with the required source restored the pair
+NH2 (10) and OD1 (17). Python checked six native interface pages, five
+sessions in both directions and the exported figures under both policies.
+
+Chrome used the single-process diagnostic. Qt used the local staged
+application. Three Xorg starts failed before the receivers ran.
+[Infrastructure #19](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/19#issuecomment-17669)
+records the available diagnostics. All six receivers ran on the dedicated
+display. Ruff subsequently reordered two imports in the Python inventory
+reader. Only that file changed in the worker archive. The initial and
+rebuilt workers returned identical output bytes and exit status on nine
+isolated queries, including the three intended refusals. Both digests
+are recorded separately. W14 and S16 still require human review.
+[Repeat the checks](reporting_protocol.md#running-the-system-checks-on-a-connected-display)
+
 ## Checking the physical meaning of measurements
 
 At `a99c42f`, the Python host accepted eight controlled changes to test

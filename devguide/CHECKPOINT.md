@@ -56,6 +56,10 @@ cover physical ranges, signs, units and exact comparison in the Python
 host. Each side of a comparison keeps its original measurements.
 Select a role or occurrence and expand [Measurements](SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
 to see its native values, units and verification status.
+The host now asks MolSysMT to [check the geometry of supported H5MSM pages](SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates).
+The [coordinate controls](TESTS_AND_VALIDATION.md#matching-participants-to-stored-coordinates)
+cover 4G0C, the two separate 1BRS preparations, perturbed inputs and
+permuted structure and atom axes. Session replay repeats the check.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

@@ -218,13 +218,20 @@ write can have a different digest even when both native pages agree.
 Select an occurrence or participant to inspect the native measurements.
 The receiver compares each displayed value and unit to its page, checks
 both 4G0C leg highlights and reopens a saved diagram without verification.
-The Chromium run saves `measurements.png` with the second leg selected.
+The Chromium run saves `measurements.png` with the second leg selected
+and `ionic-measurements.png` with the closest pair in ionic 1BRS.
+The generator moves D2 (stored row 34) by 0.02 nm along x in a separate
+`4g0c-moved.h5msm`. Both hosts must refuse this file and keep the accepted
+ionic selection and table. A separate control changes the stored roles in
+a reply from the historical second page. Use the same inputs in S14 to
+check that the reopened session gets its geometry from the source.
 
 ```bash
 export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
 python -m devtools.system_catalogue_inputs "$work/controls" --interface --linked
 python -m pytest --receptor=llm -p no:cacheprovider \
   devtools/molsysmt_adapter/tests/test_real_interface.py \
+  devtools/molsysmt_adapter/tests/test_system_attachment.py \
   devtools/molsysmt_adapter/tests/test_system_inventory.py
 node --test --test-isolation=none tests/interaction-source-summary.test.mjs tests/system-catalogue.test.mjs
 node devtools/receive-system-catalogue.mjs "$work/structure-site" \

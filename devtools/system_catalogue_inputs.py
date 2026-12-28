@@ -153,6 +153,18 @@ def _linked_frames(path):
     )
 
 
+def _displaced(source, destination, atom):
+    """Move one stored atom by 0.02 nm while retaining the original interaction table."""
+    layers = msm.h5msm.read_layers(
+        source, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    structures = layers["structures"]
+    xyz = puw.get_value(structures.get_coordinates(), to_unit="nm").copy()
+    xyz[0, atom, 0] += 0.02
+    structures.set_coordinates(value=puw.quantity(xyz, "nm", form="pint"))
+    msm.h5msm.write_layers(destination, **layers, format_version="1.0")
+
+
 def _interface(path, source):
     """Store the declared historical control separately from the ionic reference."""
     from .molsysmt_adapter.complex_corpus import _prepare_control
@@ -240,6 +252,7 @@ def stage(destination, *, linked=False, interface=False):
         )
 
     if interface:
+        _displaced(destination / "4g0c-water-bridge.h5msm", destination / "4g0c-moved.h5msm", 34)
         _interface(
             destination / "1brs-historical.h5msm",
             shared / "molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm",

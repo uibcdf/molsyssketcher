@@ -22,6 +22,7 @@ from devtools.molsysmt_adapter._private.arguments import H5MSM_FILE_LIMIT
 from devtools.molsysmt_adapter._private.smonitor import (
     ArgumentError,
     CorrespondenceError,
+    GeometryMismatchError,
     MissingProviderError,
     ProviderError,
     UnsupportedProfileError,
@@ -272,6 +273,24 @@ def test_structure_navigation_preserves_the_complete_owner_page(references, tmp_
             diagram = window["diagram"]
             page = diagram["page"]
             native = page["native"]
+            check = window["coordinateCheck"]
+            if case in ("1brs-ionic", "4g0c-water-bridge"):
+                assert check["frame"] == frame
+                assert check["measurements"] == native["page"]["measurements"]
+                assert check["measureUnits"] == native["page"]["measure_units"]
+                (observation,) = check["observations"]
+                assert observation["occurrenceIndex"] == 0
+                assert observation["relationIndex"] == 0
+                if case == "1brs-ionic":
+                    assert observation["minimumPair"] == [10, 17]
+                    assert observation["roles"]["negative"] == [16, 17, 18]
+                else:
+                    assert observation["roles"]["leg_1_hydrogen"] == [34]
+                    assert observation["roles"]["leg_2_hydrogen"] == [31]
+            else:
+                assert check is None
+            assert "coordinateCheck" not in diagram
+            assert puw.has_unit(puw.standardize(puw.quantity(1, "nm")), units[0])
             expected = owner.query(structure_indices=[index]).to_page(
                 offset=0, limit=8, max_participant_atoms=2048
             )
@@ -311,6 +330,89 @@ def test_structure_navigation_preserves_the_complete_owner_page(references, tmp_
                 assert all(
                     a["depositedIndex"] is None and a["isotope"] is None for a in atoms.values()
                 )
+
+
+def _geometry_page(path):
+    raw = path.read_bytes()
+    (entry,) = inspect_h5msm(raw, {})["analyses"]
+    request = dict(analysis=entry["analysis"], offset=0, limit=1, resolve=True, pageOffset=0)
+    return inspect_h5msm(raw, request)["window"]
+
+
+@pytest.mark.parametrize("case,atom", [("4g0c-water-bridge", 34), ("1brs-ionic", 17)])
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_coordinate_layer_change_refuses_unchanged_measurements(
+    references, tmp_path, case, atom, units
+):
+    from devtools.system_catalogue_inputs import _displaced
+
+    source, changed = tmp_path / "input.h5msm", tmp_path / "moved.h5msm"
+    source.write_bytes(references[case + ".h5msm"])
+    _displaced(source, changed, atom)
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        with pytest.raises(GeometryMismatchError):
+            _geometry_page(changed)
+        assert puw.has_unit(puw.standardize(puw.quantity(1, "nm")), units[0])
+        assert _geometry_page(source)["coordinateCheck"]
+
+
+@pytest.mark.parametrize(
+    "case,change",
+    [
+        ("4g0c-water-bridge", "control"),
+        ("4g0c-water-bridge", "exchange-hydrogens"),
+        ("4g0c-water-bridge", "leg_1_dha_angle"),
+        ("4g0c-water-bridge", "leg_2_hda_angle"),
+        ("4g0c-water-bridge", "element"),
+        ("1brs-ionic", "control"),
+        ("1brs-ionic", "distance"),
+        ("1brs-ionic", "positive_charge"),
+        ("1brs-ionic", "cut-center"),
+    ],
+)
+def test_rewritten_reference_checks_participants_and_values(references, tmp_path, case, change):
+    source, copy = tmp_path / "original.h5msm", tmp_path / "copy.h5msm"
+    source.write_bytes(references[case + ".h5msm"])
+    layers = msm.h5msm.read_layers(
+        source, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    ((name, analysis),) = layers["interactions"].items()
+    record = analysis.relation(0)
+    record["structure_index"] = 0
+    fields = {k: float(v[0]) for k, v in analysis.measurements.items()}
+    record["measurements"] = fields
+    parts = record["participants"]
+    if change == "exchange-hydrogens":
+        parts[1]["atom_indices"], parts[4]["atom_indices"] = (
+            parts[4]["atom_indices"],
+            parts[1]["atom_indices"],
+        )
+    elif change == "cut-center":
+        # OD1 still defines the minimum. Losing CG must invalidate the whole-center match.
+        parts[1]["atom_indices"] = [17, 18]
+    elif change == "element":
+        layers["topology"].atoms.loc[34, "atom_type"] = "C"
+    elif change != "control":
+        fields[change] += 0.01
+    layers["interactions"][name] = msm.Interactions.from_records(
+        [record],
+        n_atoms=analysis.n_atoms,
+        n_structures=1,
+        evaluated_structure_indices=[0],
+        method=analysis.method,
+        parameters=analysis.parameters,
+        measure_units=analysis.measure_units,
+        software=analysis.software,
+        source_id=analysis.source_id,
+        atom_source_indices=analysis.atom_source_indices,
+        source_n_atoms=analysis.source_n_atoms,
+    )
+    msm.h5msm.write_layers(copy, **layers, format_version="1.0")
+    if change == "control":
+        assert _geometry_page(copy)["coordinateCheck"]
+    else:
+        with pytest.raises(GeometryMismatchError):
+            _geometry_page(copy)
 
 
 def test_summary_identity_follows_the_atoms_while_the_diagram_identifies_the_frame(references):

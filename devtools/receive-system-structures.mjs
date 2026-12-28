@@ -71,6 +71,12 @@ export async function intercept(mode) {
       return;
     }
     const native = result.window.diagram.page.native;
+    if (mode === "geometry-role") {
+      const roles = result.window.coordinateCheck.observations[0].roles;
+      [roles.donor, roles.acceptor] = [roles.acceptor, roles.donor];
+      send(JSON.stringify(result));
+      return;
+    }
     if (mode === "reused-occurrence") {
       native.page.occurrence_indices[0] = 0;
       send(JSON.stringify(result));

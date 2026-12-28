@@ -318,7 +318,11 @@ function confirmReplacement(editor) {
 
 // Resolve the native row by occurrence ID on its own page, including
 // repeated contacts and later pages whose first occurrence is not zero.
-function renderMeasurements(page, occurrence, { compact, verified, role }) {
+function renderMeasurements(
+  page,
+  occurrence,
+  { compact, verified, role, coordinates },
+) {
   const values = getInteractionObservationMeasurements(page, occurrence);
   if (!values?.length) return null;
   const label = (field) =>
@@ -346,7 +350,8 @@ function renderMeasurements(page, occurrence, { compact, verified, role }) {
   const leg = role?.match(/^leg_([1-3])_/u)?.[1];
   const caption = table.createCaption();
   caption.textContent = verified
-    ? "Host verified"
+    ? "Host verified · " +
+      (coordinates ?? "Records only · Coordinates not checked")
     : "Unverified page measurements";
   if (leg) caption.textContent += " · Selected role on leg " + leg;
   if (values.some(({ field }) => /(^|_)(dha|hda)_angle$/.test(field)))
@@ -379,6 +384,10 @@ function showSelectedMeasurements(panel, accepted, pick) {
     accepted && occurrence !== undefined
       ? renderMeasurements(accepted.document.page, occurrence, {
           verified: accepted.pageVerifiedByHost,
+          coordinates: catalogue?.coordinates(
+            accepted.document.page,
+            occurrence,
+          ),
           role: pick.member?.role,
         })
       : null;

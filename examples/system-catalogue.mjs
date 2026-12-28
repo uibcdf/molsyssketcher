@@ -221,6 +221,82 @@ function checkFrame(result, entry, request) {
   };
 }
 
+// A live check belongs to the returned page only. Resolve native relation
+// indices through the compact catalogue before comparing stored atom indices.
+function coordinateReadings(check, diagram, frame, atoms) {
+  if (check == null) return;
+  const raw = diagram.page.native.page;
+  if (
+    !sameField(check.frame, frame) ||
+    check.method !== raw.method ||
+    raw.parameters?.pbc !== false ||
+    !sameField(check.measurements, raw.measurements) ||
+    !sameField(check.measureUnits, raw.measure_units) ||
+    !Array.isArray(check.observations) ||
+    !check.observations.length ||
+    check.observations.length > pageSize ||
+    check.observations.length !== raw.occurrence_indices.length
+  )
+    throw Error("invalid-structure");
+  const names = new Map(
+    diagram.parents.flatMap((parent) =>
+      parent.summary.provenance.h5msmAtoms.map((atom) => [
+        atoms.structureAtomIndices[atom.index],
+        atom.name,
+      ]),
+    ),
+  );
+  const readings = new Map();
+  for (const [i, row] of check.observations.entries()) {
+    const relation = raw.relation_catalog_indices.indexOf(
+      raw.relation_indices[i],
+    );
+    if (
+      relation < 0 ||
+      row?.occurrenceIndex !== raw.occurrence_indices[i] ||
+      row.relationIndex !== raw.relation_indices[i]
+    )
+      throw Error("invalid-structure");
+    const [start, stop] = raw.relation_participant_offsets.slice(
+      relation,
+      relation + 2,
+    );
+    if (
+      !count(start) ||
+      !count(stop) ||
+      start >= stop ||
+      stop > raw.participant_roles.length
+    )
+      throw Error("invalid-structure");
+    const roles = Object.create(null);
+    for (let j = start; j < stop; j++) {
+      const [a, b] = raw.participant_atom_offsets.slice(j, j + 2);
+      roles[raw.participant_roles[j]] = raw.participant_atoms
+        .slice(a, b)
+        .map((index) => atoms.structureAtomIndices[index]);
+    }
+    if (!sameField(row.roles, roles)) throw Error("invalid-structure");
+    let description =
+      "Coordinates checked · Stored structure " + frame.structureIndex;
+    if (raw.relation_types[relation] === "ionic_contact") {
+      const pair = row.minimumPair;
+      if (
+        !Array.isArray(pair) ||
+        pair.length !== 2 ||
+        !roles.positive?.includes(pair[0]) ||
+        !roles.negative?.includes(pair[1])
+      )
+        throw Error("invalid-structure");
+      const label = (index) =>
+        (names.get(index) || "Atom") + " (" + index + ")";
+      description +=
+        " · Closest pair (stored indices) · " + pair.map(label).join(" – ");
+    }
+    readings.set(row.occurrenceIndex, description);
+  }
+  return readings;
+}
+
 export function checkStructure(result, entry, request) {
   const { window, frame, row, attachment, matches, matchesPreparation } =
     checkFrame(result, entry, request);
@@ -294,7 +370,13 @@ export function checkStructure(result, entry, request) {
       : "evaluated-empty"
     : "unevaluated";
   if (row.coverage !== coverage) throw Error("invalid-structure");
-  return { diagram, row, frame, atoms: attachment.atoms };
+  const readings = coordinateReadings(
+    window.coordinateCheck,
+    diagram,
+    frame,
+    attachment.atoms,
+  );
+  return { diagram, row, frame, atoms: attachment.atoms, readings };
 }
 
 // The file and analysis fix the axes and criteria across all structures.
@@ -391,12 +473,19 @@ export function mountCatalogue({
   let readingPresence = false;
   let current;
   let drawing;
+  // Portable JSON, including a copy of the same diagram, has no live
+  // coordinate evidence. Keep the result for the accepted object only.
+  const coordinateChecks = new WeakMap();
   const comparison = mountComparison(
     field,
     compare,
     typeLabel,
     visit,
-    renderMeasurements,
+    (page, id, options) =>
+      renderMeasurements(page, id, {
+        ...options,
+        coordinates: coordinateChecks.get(page)?.get(id),
+      }),
   );
   const presence = mountPresence(
     field,
@@ -604,7 +693,8 @@ export function mountCatalogue({
     showCounts();
   };
 
-  function showPage(result, atoms, frame, row, revisit) {
+  function showPage(result, atoms, frame, row, readings, revisit) {
+    if (readings) coordinateChecks.set(result.page, readings);
     const i = frame.analysisIndex;
     saveSession.hidden = false;
     const raw = result.page.native.page;
@@ -657,7 +747,7 @@ export function mountCatalogue({
       const request = { analysis: entry.analysis, offset: i, pageOffset };
       const response = await readCatalogue(source, job.signal, request);
       if (active !== job) return;
-      const { diagram, row, frame, atoms } = checkStructure(
+      const { diagram, row, frame, atoms, readings } = checkStructure(
         response,
         entry,
         request,
@@ -675,7 +765,7 @@ export function mountCatalogue({
       const result = await publish(diagram, job.signal);
       if (active !== job) return;
       if (!result) throw Error("provider-busy");
-      showPage(result, atoms, frame, row, revisit);
+      showPage(result, atoms, frame, row, readings, revisit);
     } catch (error) {
       if (active === job)
         status.textContent =
@@ -847,7 +937,7 @@ export function mountCatalogue({
     );
     const entry = result.analyses[selectedIndex];
     if (!entry) throw Error("invalid-structure");
-    const { diagram, atoms, frame, row } = checkStructure(
+    const { diagram, atoms, frame, row, readings } = checkStructure(
       result,
       entry,
       request,
@@ -876,7 +966,13 @@ export function mountCatalogue({
       install(inventory, buffer, file.name, selectedIndex);
       if (snapshot.systemDrawing)
         drawing = views.molecular.state.accepted.document;
-      showPage(views.interaction.state.accepted.document, atoms, frame, row);
+      showPage(
+        views.interaction.state.accepted.document,
+        atoms,
+        frame,
+        row,
+        readings,
+      );
       resetIndex();
       restoreSummary?.(true);
       field("temporal").open = snapshot.presentation.summaryOpen;
@@ -917,6 +1013,9 @@ export function mountCatalogue({
       return chooseSessionSource(snapshot, signal, stageSession, explain);
     },
     selection: comparison.selection,
+    coordinates(page, id) {
+      return coordinateChecks.get(page)?.get(id);
+    },
     binding(molecule, diagram) {
       if (
         !current ||

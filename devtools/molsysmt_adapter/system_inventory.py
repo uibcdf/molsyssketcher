@@ -27,6 +27,7 @@ from ._private.smonitor import (
 )
 from ._private.system_attachment import resolve_attachment
 from ._private.system_diagram import project_structure
+from ._private.system_geometry import check_coordinates
 from ._private.system_presence import OCCURRENCE_LIMIT, read_presence
 from .projection import _json
 
@@ -132,6 +133,7 @@ def _window(msm, path, entries, request, sizes):
         window["presence"] = read_presence(native, window, request["presence"])
     if "pageOffset" in request and window["attachment"]["status"] == "attached":
         window["diagram"] = project_structure(msm, path, native, window, request["pageOffset"])
+        window["coordinateCheck"] = check_coordinates(msm, path, sizes, native, window)
     if "viewer" in request and window["attachment"]["status"] == "attached":
         from ._private.system_viewer import prepare_viewer
 

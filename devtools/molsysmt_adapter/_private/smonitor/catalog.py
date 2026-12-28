@@ -23,6 +23,8 @@ CATALOG = {
         "charge-sign": "measurement",
         "angle-unit": "unit",
         "angle-range": "measurement",
+        "geometry": "measurement",
+        "geometry-unavailable": "capability",
         "execution": "provider",
     }.items()
 }
@@ -70,6 +72,14 @@ CODES = {
     "MSS-MSM-ANGLE-RANGE": {
         "message": "An angle is outside the range of its declared method.",
         "hint": "Check the original angle and its unit before reopening.",
+    },
+    "MSS-MSM-GEOMETRY": {
+        "message": "Measurements disagree with the stored structure or participant roles.",
+        "hint": "Check the stored coordinates, chemical state and atom mapping for this analysis.",
+    },
+    "MSS-MSM-GEOMETRY-UNAVAILABLE": {
+        "message": "The stored structure could not be checked for this observation page.",
+        "hint": "Check the coordinate layer, its size and the links to the chemical state.",
     },
     "MSS-MSM-EXECUTION": {
         "message": "The native page operation failed.",

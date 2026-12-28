@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "b935f225e435373e6b0529c05770ff4fc753ff85",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "H5MSM observations on linked atoms and stored frames in the local development profile.",
+  "sourceSha256": {
+    "desktop/build.py": "578d8accd3422d09b9ea5319d7558822f2dfa8f94b15b8c9a2fa887cba746eb1",
+    "devtools/molsysmt_adapter/_private/profiles.py": "725ef58a6a5f1a975f7c5b016220f4819eae8d68f8804f338474f94a52f35136",
+    "devtools/molsysmt_adapter/_private/smonitor/__init__.py": "9eaec9ab8fb370fe23786acf68e463345891589c7501e9ef04fd1e87eaca2346",
+    "devtools/molsysmt_adapter/_private/smonitor/catalog.py": "93b7c594029b1500be4942fdccd4edc15a1039be870ef9bea473b0371138a457",
+    "devtools/molsysmt_adapter/_private/system_geometry.py": "c62a0067e79a7f0680bde5b8f5e5b06d320f1adf194df04bec11a4bb5fee55cf",
+    "devtools/molsysmt_adapter/system_inventory.py": "5879a10a97b828316d7bb61be4ee285c0f7dca56b79093fe0d8f0e6169e62d46",
+    "devtools/molsysmt_adapter/tests/test_system_attachment.py": "91bf143c0ae607249e06484269030da99466628371668ac400d5c5cf74589dfd",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "f26481edded1dc29096b21330671854f865b68cc169de656a64056194cdd8def",
+    "devtools/receive-system-interface.mjs": "322e0f8f27b4bbe9f6f181c94034eaa8095d8b3095af46ad7792670f45ad57f9",
+    "devtools/receive-system-session.mjs": "4e6670bcd4c0a3a07b067b9e669121e7134eb7421391f73d18ad2e0b2a10fc2e",
+    "devtools/receive-system-structures.mjs": "8b854464afa07a541ba6e46328643aefd138de344692795e64042c62cef1dc3d",
+    "devtools/source-preparation-route.mjs": "5b6bb0877b787c471d2ccd375161efe9e773d4183487847bd32432246ae28d34",
+    "devtools/system_catalogue_inputs.py": "d0948c8ec7a07c3a6d37d91f55065c1b9868c629d88de2542f0ac88f4c0d33ff",
+    "examples/system-catalogue.mjs": "1711895b8ba245144e0dfc1754eb767f3fd357390cfcae39f9c90bb6dbae834d",
+    "examples/workspace-provider.mjs": "4b1fd9ec5be5cb57a7c5494630062392acfd94cbd5a7e1b44c8ea4b1b6de1610",
+    "examples/workspace.mjs": "2db8988c1d17ff4196bc95a13ea2e66f2fb3fccf94bd0fa05b2f7f817395612d",
+    "tests/system-catalogue.test.mjs": "29e4a7224064447d0971d89b1c0ae47b964fe32250e1c02f971f8cfea797bd2f"
+  },
+  "stage": {
+    "options": [
+      "--stage-only",
+      "--systems",
+      "--editor"
+    ],
+    "manifestSha256": "d0d6083fd3a9cc3176d833e69f2df4ed0933cc6cdec58e486219923fbdc175a1",
+    "inventoryWorkerSha256": "712bad21249560138caeee5551470824c173aa8fe78b5286a56eb31a951c69ae",
+    "verifierSha256": "9d17e73c392e5bf964758e1723d876246f9104ab67627742e5697f64c05fe1ef",
+    "afterImportSort": {
+      "scope": "Ruff reordered two imports in system_inventory.py after desktop receiving. No other archive entry changed. Rebuilt the worker and compared stdout byte for byte and exit status for the nine source queries below, with isolated Python. The six display runs used the previous archive above. The Python tests also ran on the final source.",
+      "module": "devtools/molsysmt_adapter/system_inventory.py",
+      "testedSourceSha256": "8acd3e9ec146d3d99fbc24c5cfce606c6a26033aa27fa2e8bbc8ffe033636c60",
+      "finalSourceSha256": "5879a10a97b828316d7bb61be4ee285c0f7dca56b79093fe0d8f0e6169e62d46",
+      "finalWorkerSha256": "a2034d67f3acf142e2f24f9b3e2f2bc7071993e1a292954a1cdc763c26d3c093",
+      "replies": {
+        "1brs-ionic pageOffset 0": {
+          "exitCode": 0,
+          "identicalSha256": "2d25dea604c707bc31a9b231df18b47c687ad4314610333ad6a8be3103b644e7"
+        },
+        "4g0c-water-bridge pageOffset 0": {
+          "exitCode": 0,
+          "identicalSha256": "9cd6308748405949d354dbabdecfae0efcfab8842f951e7c835aa165ccbf8a26"
+        },
+        "4g0c-moved pageOffset 0": {
+          "exitCode": 2,
+          "identicalSha256": "f6cceabefaa648b7a82f1cade11fe93f6f8389dd39410e61cddb412bb4e9acfc"
+        },
+        "1brs-historical pageOffset 0": {
+          "exitCode": 0,
+          "identicalSha256": "9b6ea8de98fc3b1e5892d7997647cd940d8cc36c032c3fb8452e15168d60bce2"
+        },
+        "1brs-historical pageOffset 8": {
+          "exitCode": 0,
+          "identicalSha256": "9a643115a5ec8c63359fd8f0a565dd33feda8ee6ae7567070c7465e2308f0692"
+        },
+        "temporal-presence pageOffset 0": {
+          "exitCode": 0,
+          "identicalSha256": "6da5dee6117de2ae989f2e9ab64766a81e6792784eaba06b01b9c394963a1357"
+        },
+        "1iep-cation-pi pageOffset 0": {
+          "exitCode": 0,
+          "identicalSha256": "345c5e9dde21a4759747adf2dae88e696a2a599bb9905d339272a554f7481895"
+        },
+        "1brs-ionic-positive_charge pageOffset 0": {
+          "exitCode": 2,
+          "identicalSha256": "f6cceabefaa648b7a82f1cade11fe93f6f8389dd39410e61cddb412bb4e9acfc"
+        },
+        "4g0c-water-bridge-roles pageOffset 0": {
+          "exitCode": 2,
+          "identicalSha256": "f6cceabefaa648b7a82f1cade11fe93f6f8389dd39410e61cddb412bb4e9acfc"
+        }
+      }
+    }
+  },
+  "inputSha256": {
+    "MolSysMT/Barnase-Barstar/1brs.bcif.gz": "aed172bd303f4de89f9458494985064d9ff878279726b2b01b46bb24a4791e82",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "inputs/synthetic-pages.h5msm": "66f2d2d5c72c62531f9b6485c9320ea1cb37f516e300150e29bd5b8c524fa154",
+    "inputs/synthetic-linked.h5msm": "b561055d232dc671474b3053d3e025f457383b21e4707fb7049861b44d05d7c5",
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/1brs-historical.h5msm": "50ac9724ba70d6b5f42b71b5da66bb517ac62e16a3af45a5b37f72ecb477dd6e",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/4g0c-moved.h5msm": "300d71b2e83dbede760fb97ea71ae22d5cc8f285b55b86d0766f5c86a9ae1e62",
+    "inputs/4g0c-water-bridge-rewrite.h5msm": "8e67e2031d5351eed03e82b7c7df7c35145a5a82258687aaf24b52301164c051",
+    "inputs/4g0c-water-bridge-move.h5msm": "5d671fde7ce48fa3da5c61c8a00471032e0c69e6839b46cbee2f08e7411629eb",
+    "inputs/4g0c-water-bridge-roles.h5msm": "499abcc753e1f18a1adbeda336910bb7d8e218a6fecb09bf9cea3d2bf0e23aca",
+    "inputs/4g0c-water-bridge-leg_1_dha_angle.h5msm": "013188a7d6549524f271cb096f92f622f9484c1a76e20cdf771ea6845af90c1a",
+    "inputs/1brs-ionic-rewrite.h5msm": "8644c1aa4b5812e12fbf8a6bbddaa9af9e184994d0efcf9324b51cf0d5319e6d",
+    "inputs/1brs-ionic-move.h5msm": "07c41327c093dab94c4fbffb5c2e4a5112b885f85e6ec1a4088037e899058b13",
+    "inputs/1brs-ionic-distance.h5msm": "e00f631faa7e28a86de3a6675357f763a4e94a3654659eede7fa397302ed6afb",
+    "inputs/1brs-ionic-positive_charge.h5msm": "a3156d5c2db74c83f2e46135e6edb42c82cc676a73d18db558e3d6c18e663ff1"
+  },
+  "journeys": {
+    "interface": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 34,
+          "elapsedSeconds": 58.2,
+          "unitPeakBytes": 540299264,
+          "unitPeakTasks": 125,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "temporal.svg": "2ec7184f0dca1dbd68f60665377664ff1812f95ec533f5cbd25b785d83871c60",
+            "charge.svg": "1363c27ff60f655fdee5a2f364055cc90093e005e8a01a283550393ca02046ce",
+            "ionic.svg": "9a47256f91ffb21cb06c73534e1a9bb44b187deba23f72b98c5d6080e814613f",
+            "bridge.svg": "42298fc4f653b2176d512e253d7f37a0f2e1fb637a860b5dfd75f1518eff5eb2",
+            "first.svg": "9cce2d91d5e8a2d131437ff1d2d61322b2b4c75291af9c0ff1e0a5e2458835a6",
+            "last.svg": "1cb5d0f7933fa2235d224f43f47682a2db794d9033e9c3ff4ed6fe64cecc9101"
+          },
+          "screenshotsSha256": {
+            "devguide/evidence/1brs_coordinates_20261227.png": "b8c81cf92f76fa29de03858164444def945cc41ce8ff6d796fc1104da309723a",
+            "devguide/evidence/4g0c_coordinates_20261227.png": "1350de13ce1f7118d496b43102a1aaad35d3fbc1ec1fde33d4c4ce13591f9507"
+          }
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 36,
+          "elapsedSeconds": 70.0,
+          "unitPeakBytes": 927318016,
+          "unitPeakTasks": 49,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "temporal.svg": "9b1de8fd9ffaca8a6ad655bbe4f0ae339989a73ac59d407e2cda63fdc19fb5b8",
+            "charge.svg": "cb217043032f6984cc9a6bd89e41fa33ab86887521d56f6140975de9a8470fa3",
+            "ionic.svg": "3c4762e51118cd83946c124501cd00551149f00ec94b81573e3e3dbafe36ef67",
+            "bridge.svg": "f560014c6d03068fc10f32d04345dd227d15e731a54e70b874a5adc06bc83a6d",
+            "first.svg": "f508b04d2a6acdcd783be1d24d3e8d62006c40f8bd1c16b776ddb2ff52a37570",
+            "last.svg": "637769b116a1da942b021cee096257f71a895cc050c943cb2b688b043870322e"
+          }
+        }
+      },
+      "jsonSha256": {
+        "temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+        "charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+        "ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+        "bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+        "first.json": "e7227d7651ee455c6f48c0be3ed0c9e2f678f818a0f425d94977877b4a804c9b",
+        "last.json": "d28252d694140a3ff4bb18af83e6c2ee16a9824f53457435d28d1584bbccccd1"
+      },
+      "commonChecks": [
+        "temporal-presence_first_verified",
+        "synthetic_reference_verifies_records_only",
+        "temporal_empty_verified",
+        "temporal_unevaluated_verified",
+        "coverage",
+        "1iep-cation-pi_first_verified",
+        "evaluated_absence_with_charge_model",
+        "1brs-ionic_first_verified",
+        "ionic_measurement_table",
+        "minimum_uses_charge_center_reference_atoms",
+        "ionic_residue_map",
+        "moved_deuterium_refused_and_ionic_selection_kept",
+        "ionic_after_refusal_measurement_table",
+        "4g0c-water-bridge_first_verified",
+        "page_change_retires_previous_readings",
+        "water_leg_1_measurement_table",
+        "switching_roles_keeps_the_table_open",
+        "water_leg_2_measurement_table",
+        "two_deuteriums",
+        "1brs-historical_first_verified",
+        "first_measurement_table",
+        "historical_first",
+        "reject_overlap_retained",
+        "reject_renamed_retained",
+        "reject_alter_retained",
+        "reject_geometry-role_retained",
+        "kept_on_failure_measurement_table",
+        "historical_retry_verified",
+        "last_measurement_table",
+        "historical_last",
+        "historical_back_verified",
+        "exact_first_page_on_return",
+        "ordinary_json_table_keeps_unverified_warning",
+        "clear_selection_retires_measurements"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "session": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 14,
+          "elapsedSeconds": 45.7,
+          "unitPeakBytes": 524947456,
+          "unitPeakTasks": 123,
+          "taskLimitEvents": 0
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 16,
+          "elapsedSeconds": 54.9,
+          "unitPeakBytes": 590041088,
+          "unitPeakTasks": 50,
+          "taskLimitEvents": 0
+        }
+      },
+      "jsonSha256": {
+        "temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+        "empty.json": "f7c7b245cd7d9200acb91a88207600e7f8f4a99b8ebf1f30f1f2d30117aae247",
+        "paged.json": "69d509e700c624cb00291633ba007d6101841d180e7e142f7b8db78884d14335",
+        "changed-state.json": "ab96e1ed70876a057bc3fdccfc5291e6ff7e62e1192795127118c4187a6cc775",
+        "ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+        "workspace.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+      },
+      "commonChecks": [
+        "session_records_only_accepted_temporal_scope_and_filter",
+        "session_retains_scope_on_empty_structure",
+        "session_retains_native_page_query",
+        "session_keeps_two_distinct_preparations",
+        "live_coordinate_check_is_not_a_portable_claim",
+        "session_keeps_exact_pair_and_layout",
+        "session_rejects_future",
+        "session_rejects_frame",
+        "session_rejects_path",
+        "session_rejects_trust",
+        "session_rejects_scope",
+        "session_rejects_layout",
+        "session_rejects_weights",
+        "session_rejects_draft"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    },
+    "session-open": {
+      "hosts": {
+        "Chrome": {
+          "profile": "existing-desktop",
+          "passed": 24,
+          "elapsedSeconds": 70.5,
+          "unitPeakBytes": 543797248,
+          "unitPeakTasks": 125,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "287ed8a59f8b2e1fc5fe47f7da7303cd6fcc7f7b69a373d9369a8b3abed92761",
+            "molecular.svg": "287d77414110bedc50aa612612a2b81e83c57d86d20724fa4a697a03904e0418"
+          }
+        },
+        "Qt": {
+          "profile": "qt-xcb-display",
+          "passed": 26,
+          "elapsedSeconds": 82.9,
+          "unitPeakBytes": 704557056,
+          "unitPeakTasks": 50,
+          "taskLimitEvents": 0,
+          "figureSha256": {
+            "interaction.svg": "af8c94152625db0921b814ada7f8e911ab9019fac84a10e872857fc0b73c3c35",
+            "molecular.svg": "fe87f3443064ff831c669232fcd806e575a0dc8c5ea0be7adf430fe1f9f2fedd"
+          }
+        }
+      },
+      "jsonSha256": {
+        "ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+      },
+      "commonChecks": [
+        "relocated_filtered_page_and_recomputed_presence",
+        "diagram_only_preserves_draft",
+        "session_saves_original_without_edits",
+        "independent_draft_recovery",
+        "reopened_summary_revisits_unevaluated_page",
+        "same_scope_distinguishes_empty",
+        "restored_last_window",
+        "page_navigation_after_relocation",
+        "modified_draft_requires_confirmation",
+        "guard_cancellation_preserves_draft_and_page",
+        "drawing_prepared_on_original_structure_stays_unlinked",
+        "compatible_preparation_restores_links",
+        "verified_replay_of_linked_drawing_and_layout",
+        "reopened_source_supplies_fresh_ionic_geometry",
+        "restored_role_to_deposited_atom",
+        "same_pair_after_replay",
+        "unsupported_session_retains_pair",
+        "missing_source_retains_pair",
+        "changed_bytes_retained_name_refused",
+        "changed_frame_refused_before_publication",
+        "altered_measurement_refused_before_publication",
+        "canceled_late_source_retains_pair",
+        "fresh_verifier_refusal_preserves_both_picks",
+        "ordinary_file_does_not_inherit_verification_or_link"
+      ],
+      "qtAdditionalChecks": [
+        "qt_open_and_save_dialogs",
+        "normal_window_close"
+      ]
+    }
+  },
+  "probe": {
+    "method": "Read each file as a new catalogue, then resolve the first structure and first page. Keep one copy of each H5MSM for both the baseline and the changed adapter.",
+    "changes": "Rewrote the 4G0C and ionic 1BRS controls with MolSysMT. The move cases changed only x of stored atom 34 or 17 by +0.02 nm. The roles case exchanged hydrogen rows 34 and 31 on the two legs. Other changed cases added 0.01 in the original unit to the named field. All changes were applied to disposable copies.",
+    "inputs": {
+      "4g0c-water-bridge-rewrite": {
+        "fileSha256": "8e67e2031d5351eed03e82b7c7df7c35145a5a82258687aaf24b52301164c051",
+        "before": "accepted",
+        "after": "accepted"
+      },
+      "4g0c-water-bridge-move": {
+        "fileSha256": "5d671fde7ce48fa3da5c61c8a00471032e0c69e6839b46cbee2f08e7411629eb",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      },
+      "4g0c-water-bridge-roles": {
+        "fileSha256": "499abcc753e1f18a1adbeda336910bb7d8e218a6fecb09bf9cea3d2bf0e23aca",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      },
+      "4g0c-water-bridge-leg_1_dha_angle": {
+        "fileSha256": "013188a7d6549524f271cb096f92f622f9484c1a76e20cdf771ea6845af90c1a",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      },
+      "1brs-ionic-rewrite": {
+        "fileSha256": "8644c1aa4b5812e12fbf8a6bbddaa9af9e184994d0efcf9324b51cf0d5319e6d",
+        "before": "accepted",
+        "after": "accepted"
+      },
+      "1brs-ionic-move": {
+        "fileSha256": "07c41327c093dab94c4fbffb5c2e4a5112b885f85e6ec1a4088037e899058b13",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      },
+      "1brs-ionic-distance": {
+        "fileSha256": "e00f631faa7e28a86de3a6675357f763a4e94a3654659eede7fa397302ed6afb",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      },
+      "1brs-ionic-positive_charge": {
+        "fileSha256": "a3156d5c2db74c83f2e46135e6edb42c82cc676a73d18db558e3d6c18e663ff1",
+        "before": "accepted",
+        "after": "MSS-MSM-GEOMETRY"
+      }
+    }
+  },
+  "adapter": {
+    "files": [
+      "test_measurements",
+      "test_participants",
+      "test_projection",
+      "test_system_inventory",
+      "test_system_attachment",
+      "test_system_worker",
+      "test_real_interface",
+      "test_investigation"
+    ],
+    "passed": 176,
+    "warnings": "Three LegacyH5MSMWarning messages for H5MSM 0.4."
+  },
+  "environment": {
+    "host": "Ixtlilton Linux x86-64, MolI_dev@3.14",
+    "display": "Dedicated Xorg on HDMI-0 at 1920 by 1080, 60 Hz. Automated input.",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "numpy": "2.5.5",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "checkoutHeadsBeforeRepeat": {
+      "molsysmt": "145e7d3e897d9f5e010e5c10b468cbcda6c8a39a",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "3f781578a0e76b009721d7895d83a8a981d77537"
+    },
+    "checkoutHeadsAtReadback": {
+      "molsysmt": "5b152997120cfa21181a5c2bfcb444c918447b88",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "d09b34058f05515103a65b250f387cfe913ce2bf"
+    },
+    "notes": "Shared editable development checkouts. Sabueso supplied the standalone test driver. Digests below identify the local files at readback. The checkout heads do not attest to clean trees.",
+    "molSysMTQuerySha256": {
+      "_temporal_presence.py": "1466a1c6bdc7f54ea7b9e0c9e63c53fcefcbd3eda0225e6a65ca88644e09ed5c",
+      "result.py": "3e88822d8c26eec9e155046493968e0e19d50d483034aa4a962982e35e144dd4",
+      "_pages.py": "70aff11aa37224269d233b1d65542737363bff89eb22a7ed33587e243697ca07"
+    },
+    "sabuesoDriverSha256": {
+      "cdp_driver.mjs": "c7be8ee8287e0dde73931c2f01d28392b1424b34b640df7b8e6a690265e31995",
+      "owned_process.mjs": "bdba473d91fb8776dba40a6fe3418f2bac8d99c77ddc9ff0b3636c749821a9d6"
+    },
+    "policySha256": {
+      "ixtlilton-local-ci.md": "45231302dee94e758f4437be91cf1692f9b8b65b8969b846b841f7ca1346cf3d",
+      "resource_aware_execution.md": "185ab7b08583e4342dcb8f3450e03c01e41c9f36bb93cb2040372945add23939"
+    },
+    "pyunitwizardRecordSha256": "d9206185f08f0897ca377c6ba69bdd4dbdca8d62d686637009a1a1a6372cfc61",
+    "molSysMTGeometrySha256": {
+      "h5msm.py": "c0fa8d3d8617aac089d97e6d80f19141a871250fb74507e134e03ffe9f59b39c",
+      "physchem/get_charge_centers.py": "ce255bfd45adccfe3e51dfca2a80095177a2f72982adc16dc1690c2755536237",
+      "structure/get_minimum_distances.py": "3394d1c5c25a37ea5b17dbd787b97cefb9831f0f3ea5281350380e03ed467536",
+      "structure/get_distances.py": "0df5859d288d87f32577d2d00fefc4fb5fd77664dd815478bc1c6cace9192830",
+      "structure/get_angles.py": "86e82e04340071d5063639935bf91e836ce42aacd511445a8ce75dd77268da7f",
+      "structure/_angular_geometry.py": "a252df21390210e29590106f22fd296ce881a6f50393806a621385d78845d6e2"
+    },
+    "chrome": "159.0.8154.58",
+    "qtWebEngine": "6.11.2"
+  },
+  "execution": {
+    "limits": "Serial Linux user units with 1 CPU quota, 2 GiB, no swap, 128 tasks and at most 259 s per receiver. Timings describe these runs only.",
+    "inputs": "devtools.system_catalogue_inputs --linked --interface with _displaced for the altered 4G0C. Reused one copy per file on both hosts.",
+    "receivers": [
+      "receive-system-catalogue.mjs with --desktop --single-process",
+      "receive-desktop-draft.mjs with --staged --desktop"
+    ],
+    "recipe": "devguide/reporting_protocol.md#running-the-system-checks-on-a-connected-display",
+    "coordinateComparison": "Captured the two scalar operands of the adapter comparison while reading both 1BRS preparations and 4G0C. Each profile was read separately under Pint nm/ps and pm/fs. Inner computation used explicit nm, radians and elementary charges. No page values were changed.",
+    "displayStartup": {
+      "initial": "Three Xorg starts exited before an application ran. Two temporary logs recorded an NVIDIA software rendering cache allocation failure. Cause undetermined.",
+      "recovery": "The dedicated service started on retry. The successful session-open run started with no reported compute process on the display GPU. After each pair the service returned to inactive, tty1 and no temporary X socket or authority.",
+      "issue": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/19#issuecomment-17669"
+    }
+  },
+  "storedMeasurements": {
+    "nm/ps": {
+      "4g0c-water-bridge": {
+        "occurrenceIndices": [
+          0
+        ],
+        "checkedValues": 10,
+        "maxAbsoluteDifferenceByUnit": {
+          "nm": 0.0,
+          "radians": 8.881784197001252e-16
+        }
+      },
+      "1brs-ionic": {
+        "occurrenceIndices": [
+          0
+        ],
+        "checkedValues": 3,
+        "maxAbsoluteDifferenceByUnit": {
+          "e": 0.0,
+          "nm": 0.0
+        },
+        "closestStoredPair": [
+          10,
+          17
+        ],
+        "exactFormalCharges": 2
+      },
+      "1brs-historical": {
+        "occurrenceIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "checkedValues": 80,
+        "maxAbsoluteDifferenceByUnit": {
+          "nm": 0.0,
+          "radians": 0.0
+        }
+      }
+    },
+    "pm/fs": {
+      "4g0c-water-bridge": {
+        "occurrenceIndices": [
+          0
+        ],
+        "checkedValues": 10,
+        "maxAbsoluteDifferenceByUnit": {
+          "nm": 0.0,
+          "radians": 8.881784197001252e-16
+        }
+      },
+      "1brs-ionic": {
+        "occurrenceIndices": [
+          0
+        ],
+        "checkedValues": 3,
+        "maxAbsoluteDifferenceByUnit": {
+          "e": 0.0,
+          "nm": 0.0
+        },
+        "closestStoredPair": [
+          10,
+          17
+        ],
+        "exactFormalCharges": 2
+      },
+      "1brs-historical": {
+        "occurrenceIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "checkedValues": 80,
+        "maxAbsoluteDifferenceByUnit": {
+          "nm": 0.0,
+          "radians": 0.0
+        }
+      }
+    }
+  },
+  "readback": {
+    "session": [
+      "Verified 5 sessions in both directions, temporal presence, both SVGs and independent draft under nm/ps.",
+      "Verified 5 sessions in both directions, temporal presence, both SVGs and independent draft under pm/fs."
+    ],
+    "interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+    ]
+  },
+  "totals": {
+    "Chrome": 72,
+    "Qt": 78,
+    "jsonPairs": 13,
+    "figures": 16
+  },
+  "limits": [
+    "The live geometry comparison applies to selected nonperiodic paired contacts, Baker–Hubbard hydrogen bonds, their water bridges and ionic contacts on a shared model. These controls exercise paired atoms, the single-water case, ionic 1BRS and the separate historical hydrogen bonds.",
+    "Periodic images, ring geometry, energies, synthetic presence values and ordinary JSON have no coordinate verdict. Previously accepted quantity and identity checks still apply. The comparison neither repeats the detection search nor verifies the identity of the depositor.",
+    "The whole structure layer must fit within 262144 atom-frame rows. Maximum geometric differences of 1e-12 nm or radians, no relative tolerance. Charges and sealed quantities retain exact comparison.",
+    "Local functional diagnostics using Chrome --single-process with trusted inputs and staged Qt. No human acceptance, package qualification, speed or rendering-backend claim. S16 and W14 remain open."
+  ]
+}

@@ -62,6 +62,10 @@ The [measurement checks](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-o
 cover S09, S10 and S12. They distinguish a wrong physical value from an
 invalid record and keep repeated observations separate in the inspector
 and comparison.
+The [stored coordinate checks](TESTS_AND_VALIDATION.md#matching-participants-to-stored-coordinates)
+extend S09, S12 and S14. Each supported page is checked against its
+linked frame and participants. Only a live check identifies the closest
+pair in ionic 1BRS.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer

@@ -71,7 +71,7 @@ test("a catalogue belongs to one file and gives each analysis its own exact name
     checkCatalogue({ ...result, interactionLayer, analyses: [] }, digest);
 });
 
-test("a structure must match the requested analysis, window, axes and state before view preparation", () => {
+function structureReply() {
   const request = { analysis: row.analysis, offset: 1, pageOffset: 0 };
   const preparation = { ...row.analysis, id: "chemical_states/1" };
   const frame = {
@@ -148,6 +148,11 @@ test("a structure must match the requested analysis, window, axes and state befo
       },
     },
   };
+  return { request, response, raw, frame };
+}
+
+test("a structure must match the requested analysis, window, axes and state before view preparation", () => {
+  const { request, response } = structureReply();
   assert.equal(
     checkStructure(response, row, request).diagram,
     response.window.diagram,
@@ -196,6 +201,83 @@ test("a structure must match the requested analysis, window, axes and state befo
       () => checkStructure(input, row, request),
       /invalid-structure/,
     );
+  }
+});
+
+test("coordinate evidence follows the occurrence, relation and stored atom axes", () => {
+  const { request, response, raw, frame } = structureReply();
+  const w = response.window;
+  const method = "molsysmt.interactions.ionic.get_ionic_interactions";
+  const parameters = { pbc: false };
+  const measureUnits = {
+    distance: "nm",
+    negative_charge: "e",
+    positive_charge: "e",
+  };
+  const measurements = {
+    distance: [0.25],
+    negative_charge: [-1],
+    positive_charge: [1],
+  };
+  Object.assign(w.structures[0], { coverage: "evaluated", occurrenceCount: 1 });
+  Object.assign(w, { method, parameters, measureUnits });
+  Object.assign(raw, {
+    method,
+    parameters,
+    measure_units: measureUnits,
+    measurements,
+    total_count: 1,
+    occurrence_indices: [12],
+    relation_indices: [19],
+    relation_catalog_indices: [19],
+    relation_participant_offsets: [0, 2],
+    relation_types: ["ionic_contact"],
+    participant_roles: ["positive", "negative"],
+    participant_atom_offsets: [0, 1, 2],
+    participant_atoms: [0, 1],
+  });
+  const { page, parents } = w.diagram;
+  page.correspondence.atoms.push({ index: 1, parentIndex: 0 });
+  const origin = parents[0].summary.provenance;
+  origin.topologyIndices.push(0);
+  origin.h5msmAtoms[0].name = "N";
+  origin.h5msmAtoms.push({
+    index: 1,
+    sourceIndex: 12,
+    topologyIndex: 0,
+    name: "O",
+  });
+  const receive = (input) => checkStructure(input, row, request).readings;
+  assert.equal(receive(response), undefined);
+  w.coordinateCheck = structuredClone({
+    frame,
+    method,
+    measureUnits,
+    measurements,
+    observations: [
+      {
+        occurrenceIndex: 12,
+        relationIndex: 19,
+        roles: { positive: [1], negative: [2] },
+        minimumPair: [1, 2],
+      },
+    ],
+  });
+  assert.match(receive(response).get(12), /N \(1\) – O \(2\)/);
+  for (const change of [
+    (receipt) => receipt.frame.structureIndex++,
+    (receipt) => (receipt.method = "other"),
+    (receipt) => (receipt.measurements.distance[0] += 0.02),
+    (receipt) => (receipt.measureUnits.distance = "pm"),
+    (receipt) => receipt.observations[0].occurrenceIndex++,
+    (receipt) => receipt.observations[0].relationIndex++,
+    (receipt) => (receipt.observations[0].roles.negative = [1]),
+    (receipt) => receipt.observations[0].minimumPair.reverse(),
+    (receipt) => (receipt.observations.length = 0),
+  ]) {
+    const altered = structuredClone(response);
+    change(altered.window.coordinateCheck);
+    assert.throws(() => receive(altered), /invalid-structure/);
   }
 });
 

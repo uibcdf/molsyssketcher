@@ -112,6 +112,13 @@ page and measurements before showing indexed source summaries in the
 Interaction View. Use **Previous structure** and **Next structure** to
 browse the same analysis. A failed read keeps the current diagram.
 
+Select a role and expand **Measurements**. For supported nonperiodic
+contacts, **Coordinates checked** identifies the stored structure used
+to check the distances and angles. **Records only** means the host
+checked the quantity records without a coordinate comparison.
+The [coordinate check](../devguide/SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
+works with the 3D panel disabled. Reopen the original H5MSM to repeat it.
+
 For an optional 3D panel add `--viewer` alongside `--systems` when
 staging. Use the same Python environment with MolSysViewer at build
 and launch. **Open in 3D** loads the verified structure on request.

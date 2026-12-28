@@ -36,6 +36,10 @@ the analysis source from the prepared topology and any deposited map.
 Select a role or an observation and expand [Measurements](devguide/SYSTEMS_PROFILE.md#read-the-measurements-of-an-observation)
 to see the original values and units. Choosing a hydrogen in 4G0C
 highlights its leg of the bridge while keeping both legs visible.
+For supported H5MSM pages, **Coordinates checked** means that MolSysMT
+reproduced the measurements from the linked structure. In ionic 1BRS,
+the [closest pair](devguide/SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
+identifies NH2 and OD1 within their two charged groups.
 To inspect the same structure in MolSysViewer, stage with `--systems --viewer`
 and choose [Open in 3D](devguide/SYSTEMS_PROFILE.md#inspect-a-role-in-3d).
 Choosing a role selects all its atoms. Picking a group in 3D lists the

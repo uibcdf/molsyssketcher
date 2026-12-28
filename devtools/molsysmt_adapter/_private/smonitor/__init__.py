@@ -58,5 +58,13 @@ class AngleRangeError(MeasurementError):
     catalog_key = "angle-range"
 
 
+class GeometryMismatchError(MeasurementError):
+    catalog_key = "geometry"
+
+
+class GeometryUnavailableError(AdapterError):
+    catalog_key = "geometry-unavailable"
+
+
 class ProviderError(AdapterError):
     catalog_key = "execution"

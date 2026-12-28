@@ -308,14 +308,14 @@ The highlight moves to the other five rows. D, H and A in the angle
 labels refer to the donor, hydrogen and acceptor. The middle letter is
 the vertex. The hydrogen's isotope appears in the participant details.
 
-![The 4G0C inspector shows ten measurements and highlights the five rows of leg 2](evidence/4g0c_measurements_20261227.png)
+![The 4G0C inspector shows ten measurements and highlights the five rows of leg 2](evidence/4g0c_coordinates_20261227.png)
 
 **Clear selection** removes the table. If a new page fails verification,
 the previous selection and readings remain available. **Host verified**
 applies to that page. An ordinary JSON open without verification shows
-**Unverified page measurements**. Reopen the original H5MSM or use a
-[strict host](../desktop/README.md#verify-interaction-measurements) for
-the physical checks.
+**Unverified page measurements**. A [strict host](../desktop/README.md#verify-interaction-measurements)
+can check the records, units and ranges in a saved JSON file. The original
+H5MSM supplies the coordinates for the additional check below.
 
 If the host rejects a measurement, check the original analysis before
 retrying. A geometric length cannot be negative. Positive and negative
@@ -323,6 +323,36 @@ centers must have the indicated charge signs. Check that both the
 column and its record declare radians or degrees. A hydrogen bond angle
 can reach 180°, while the supported ring plane and normal angles can
 reach 90°. [Receiving rules](INTERACTION_INVESTIGATION_PROFILE.md#physical-domains-and-original-units)
+
+### Check a measurement against stored coordinates
+
+Open `1brs-ionic.h5msm`, choose structure 0 and select the negative
+participant of ASP D39. In **Measurements**, the closest pair is
+**NH2 (10) – OD1 (17)** and the distance is 0.24972514891376116 nm.
+These are the stored atom indices. The deposited index of OD1 is 2896.
+MolSysMT uses three nitrogen atoms from the positive center and two
+oxygen atoms from the negative center to find the closest pair. The
+inspector retains all seven atoms of the two groups.
+
+![The measured ionic contact in 1BRS with the closest pair and both charges](evidence/1brs_coordinates_20261227.png)
+
+**Coordinates checked** means MolSysMT reproduced this page's geometry
+from the linked structure. For the ionic profile it also checked the
+membership and formal charge of each center. On a water bridge each
+leg retains its own donor, hydrogen, acceptor, three distances and two
+angles. The host leaves the original readings unchanged.
+
+**Records only** covers the synthetic examples, periodic observations
+and methods outside the [coordinate profile](INTERACTION_INVESTIGATION_PROFILE.md#coordinate-checks-on-a-live-h5msm-page).
+An empty page has no observation to check. The check applies to the
+open page. Moving to another page or reopening a system session reads
+the source again. The check does not travel with the saved JSON.
+
+If a measurement disagrees, check which stored structure and chemical
+state produced the analysis. A changed coordinate, an exchanged
+hydrogen or an incomplete charged group can explain the refusal. A
+separate message identifies unavailable coordinate or state data.
+Keep the original analysis and coordinates together for comparison.
 
 ### Page through the historical 1BRS control
 
