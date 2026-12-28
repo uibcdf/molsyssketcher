@@ -5,8 +5,10 @@ import {
   createSketcherWorkspace,
   describeInteractionLimits,
   describeInteractionTarget,
+  describeSystemFrame,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
+  getInteractionSystemFrame,
   inspectInteractionTemporalSummary,
   inspectWorkspaceRelationship,
   interactionTypeLabel,
@@ -95,7 +97,9 @@ function explainRefusal(error) {
         return error.message;
       case "$.summary":
         return "Check the saved structure sample and its weights.";
+      case "$.systemFrame":
       case "$.frame":
+        return "The structure or chemical state does not match the saved analysis. Check the source and stored structure indices in the original H5MSM file.";
       case "$.systemDrawing":
       case "$.source":
       case "$.presentation":
@@ -131,6 +135,7 @@ const catalogue = document.querySelector('meta[name="system-inventory"]')
   ? (await import("./system-catalogue.mjs")).mountCatalogue({
       publish: openStructure,
       prepareSession: prepareSystemSessionSnapshot,
+      describeSystemFrame,
       viewer,
       openMolecule: openSystemMolecule,
       compare: compareInteractionDiagrams,
@@ -476,7 +481,7 @@ function mountSourceLabels(
     source.hidden = !system;
     const cuts = molecule?.depiction.covalentContinuations?.cuts.length;
     source.textContent = system
-      ? `${system.analysis.id} · Structure ${system.frame.analysisIndex} · Chemical state ${system.frame.chemicalStateIndex}` +
+      ? `${system.analysis.id} · ${describeSystemFrame(system.frame)}` +
         (cuts ? ` · ${cuts} covalent continuations` : "")
       : "";
     const page = diagram?.page;
@@ -504,14 +509,9 @@ function mountSourceLabels(
     analysis.textContent = page
       ? `${page.analysis.id} · Structure ${page.structureIndex}`
       : "No current diagram";
-    if (page && diagram.parents.every((p) => p.summary?.provenance?.frame)) {
-      const source =
-        page.native.page.structure_source_indices[page.structureIndex];
-      const state = page.document.parents[0].chemicalState.replace(
-        /^chemical_states\/(\d+)$/,
-        "Chemical state $1",
-      );
-      analysis.textContent += ` · Source ${source} · ${state} · Indexed source summaries`;
+    const frame = diagram && getInteractionSystemFrame(diagram);
+    if (frame) {
+      analysis.textContent = `${page.analysis.id} · ${describeSystemFrame(frame)} · Indexed source summaries`;
       const { h5msmAtoms, preparationNote } =
         diagram.parents[0].summary.provenance;
       if (h5msmAtoms && preparationNote)

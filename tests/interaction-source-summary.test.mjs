@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   buildInteractionDiagramScene,
   describeInteractionTarget,
+  describeSystemFrame,
+  getInteractionSystemFrame,
   prepareInteractionDiagram,
   prepareInteractionDiagramSnapshot,
   inspectInteractionDiagram,
@@ -65,6 +67,14 @@ test("real interface source summaries retain exact native membership without inv
       );
     }
     const info = inspectInteractionDiagram(scene);
+    assert.equal(info.systemFrame, null);
+    assert.equal(info.sourceStructureIndex, 0);
+    const { offset, total } = info.pagination;
+    assert.ok(
+      info.legend.includes(
+        `Retained query rows ${offset + 1}–${offset + 2} of ${total}`,
+      ),
+    );
     assert.ok(
       info.depictions.every(
         (d) =>
@@ -153,6 +163,100 @@ test("indexed summary details follow exact bindings in the inspector and on JSON
       code: "invalid-input",
     });
   }
+});
+
+// Synthetic S09-style summaries predate the optional indexed atom details.
+function systemSummary() {
+  const diagram = structuredClone(corpus.cases[0].input);
+  const { page } = diagram;
+  const generation = "a".repeat(64);
+  const preparation = {
+    owner: "MolSysMT",
+    id: "chemical_states/0",
+    generation,
+  };
+  page.analysis = { owner: "MolSysMT", id: "synthetic", generation };
+  page.native.page.source_n_structures = 10;
+  page.native.page.structure_source_indices = [4];
+  for (const { parentIndex, summary } of diagram.parents) {
+    const context = page.document.parents[parentIndex];
+    context.molecule = {
+      owner: "MolSysSketcher",
+      id: "h5msm/test/summary/" + parentIndex,
+      generation,
+    };
+    context.structure = "structure 0 · source 4 · stored 2";
+    context.preparation = preparation;
+    context.chemicalState = preparation.id;
+    Object.assign(page.correspondence.frames[parentIndex], {
+      sourceIndex: 4,
+      structure: context.structure,
+    });
+    summary.provenance = {
+      frame: {
+        analysisIndex: 0,
+        sourceIndex: 4,
+        structureIndex: 2,
+        chemicalStateIndex: 0,
+        preparation: structuredClone(preparation),
+      },
+      stateEvidence: "explicit",
+    };
+  }
+  page.document.analyses[0] = {
+    result: page.analysis,
+    parents: page.document.parents,
+  };
+  return diagram;
+}
+
+test("a filtered page keeps a separate analysis, source and stored structure without an attached host", () => {
+  const input = systemSummary();
+  const frame = getInteractionSystemFrame(input);
+  const scene = build(input, { occurrenceIndices: [] });
+  const info = inspectInteractionDiagram(scene);
+  const text = "Structure 0 · Source 4 · Stored structure 2 · Chemical state 0";
+  assert.equal(describeSystemFrame(frame), text);
+  assert.ok(info.legend.includes(text));
+  assert.ok(info.legend.includes("Retained query rows 1–2 of 16"));
+  assert.equal(info.display.visibleCount, 0);
+  assert.equal(info.sourceStructureIndex, 4);
+  assert.deepEqual(info.systemFrame, frame);
+  input.parents[0].summary.provenance.frame.sourceIndex = 9;
+  assert.equal(frame.sourceIndex, 4);
+  assert.ok(Object.isFrozen(frame.preparation));
+  assert.equal(getInteractionSystemFrame(corpus.cases[0].input), null);
+});
+
+test("agreement between all summaries cannot override the native frame or its preparation", () => {
+  for (const change of [
+    (p) => p.frame.analysisIndex++,
+    (p) => p.frame.sourceIndex++,
+    (p) => p.frame.structureIndex++,
+    (p) => p.frame.chemicalStateIndex++,
+    (p) => (p.frame.preparation.generation = "b".repeat(64)),
+    (p) => delete p.frame,
+    (p) => (p.stateEvidence = "unknown"),
+    (p) => delete p.stateEvidence,
+    (p) => (p.frame.extra = true),
+  ]) {
+    const input = systemSummary();
+    for (const p of input.parents) change(p.summary.provenance);
+    assert.throws(() => prepareInteractionDiagram(input), {
+      code: "invalid-input",
+      path: "$.systemFrame",
+    });
+  }
+  const state = systemSummary();
+  state.page.native.page.parameters.chemical_state_index = 1;
+  assert.throws(() => prepareInteractionDiagram(state), {
+    path: "$.systemFrame",
+  });
+  const mixed = systemSummary();
+  mixed.parents[0].summary.provenance.stateEvidence = "implicit-single-state";
+  assert.throws(() => prepareInteractionDiagram(mixed), {
+    path: "$.systemFrame",
+  });
 });
 
 test("schema-3 source-summary snapshots preserve pages, filters, pins and refusal compatibility with older documents", () => {

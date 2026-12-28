@@ -339,6 +339,57 @@ including 1BRS. The first multiprocess Chrome launch reached the
 runs requested the diagnostic single-process mode and kept that limit.
 These automatic checks leave the human reviews open.
 
+## Checking the saved structure in a figure
+
+At `59e3f54`, change the source index from 4 to 9 in all three summary
+frames of the temporal review diagram. The native page still maps analysis
+row 0 to source 4. Chromium accepted the diagram in the strict profile and
+showed source 4 while the exported metadata said 9. The original quantities
+passed verification in both copies.
+
+[#74](https://git.uibcdf.org/MolI/molsyssketcher/issues/74) checks the
+summaries against the analysis row, native source map, parent contexts and
+preparation. All 26 inconsistent copies previously accepted by the public
+readers now fail. Both original sessions still open. The strict Chromium
+replay retains the verified page and source 4 on refusal.
+
+![Opening stops at a conflicting declaration and keeps the accepted work](evidence/frame_refusal_20261227.png)
+
+The [Ixtlilton receipt](evidence/frame_scope_20261227.json) records Chrome
+159 and staged Qt WebEngine 6.11.2 on Linux, both automated.
+
+| Journey | Chromium checks | Qt checks |
+| --- | ---: | ---: |
+| Save five sessions | 14 | 16 |
+| Open the other host's files | 27 | 29 |
+| Inspect six reference pages | 49 | 51 |
+| Strict quantity verification controls | 31 | 34 |
+
+Both readers kept the modified draft and the selected pair on separate
+refusals. An inconsistent session stopped before source selection. Changing
+the stored row everywhere it appeared produced an internally consistent file.
+Only fresh replay against the relocated H5MSM exposed that change.
+
+The five sessions and the ionic workspace matched byte for byte across
+writers. Under Pint nm/ps and pm/fs the check compared each host's seven
+interaction and two molecular session figures, plus six interface figures,
+with the original files. It checked printed lines separately from the
+metadata. An earlier drawing kept state 0 while the diagram visited state 1.
+The temporal pages distinguished evaluated absence from an unevaluated
+structure. The two historical 1BRS pages retained rows 1–8 and 9–16 of 16.
+
+![The second historical 1BRS page identifies the analysis and retained rows](evidence/frame_scope_20261227.png)
+
+Changing just the printed source, range or embedded source index broke
+readback. A duplicate index also failed. The synthetic eight-observation
+page used different connector routes in each renderer. Both reported
+crowding and improved on their own initial route scores. Cross-host checks
+compare the scientific records and route status separately from drawing
+dimensions and routing costs.
+
+Repeat the [S12 and S14 journeys](reporting_protocol.md#executable-selectors)
+with fresh exports. These checks leave the human reviews W14 and S16 open.
+
 ## Opening files with repeated fields
 
 At `8619025` the strict Chromium workspace opened four altered copies of

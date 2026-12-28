@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 import pyunitwizard as puw
 
+from ._owner_json import read_owner_json
 from .molsysmt_adapter import verify_quantity_records
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -16,13 +17,13 @@ SVG = "{http://www.w3.org/2000/svg}"
 
 def _read(path):
     if path.suffix == ".svg":
-        return json.loads(ElementTree.parse(path).find(f".//{SVG}metadata").text)
-    return json.loads(path.read_text(encoding="utf-8"))
+        return read_owner_json(ElementTree.parse(path).find(f".//{SVG}metadata").text)
+    return read_owner_json(path.read_text(encoding="utf-8"))
 
 
 def _record(candidate, original, key):
     assert candidate[key] == original[key]
-    return json.loads(candidate[key])
+    return read_owner_json(candidate[key])
 
 
 def _quantity(record, field, unit):
@@ -48,7 +49,7 @@ def _page(artifact, original):
     else:
         quantities = artifact["inspection"]["quantities"]
         assert quantities["recordsText"] == original_native["quantityRecordsText"]
-        records = json.loads(quantities["recordsText"])
+        records = read_owner_json(quantities["recordsText"])
         assert records == quantities["records"]
     verify_quantity_records(original_native["page"], records)
 
@@ -75,7 +76,7 @@ def _surface(directory, inputs):
                 else artifact["cartesianProjection"]
             )
             assert exported_projection == projection
-            records = json.loads(exported_projection["recordsText"])
+            records = read_owner_json(exported_projection["recordsText"])
             for field, unit in (
                 ("source_coordinates", "nm"),
                 ("origin", "nm"),
@@ -291,7 +292,7 @@ def _stereo_interface(directory, inputs):
         _page(received["interfaceSnapshot"], original)
         for figure in ("molecularSvg", "interfaceSvg"):
             root = ElementTree.fromstring(received[figure])
-            metadata = [json.loads(item.text) for item in root.iter(f"{SVG}metadata")]
+            metadata = [read_owner_json(item.text) for item in root.iter(f"{SVG}metadata")]
             (marker,) = [item for item in metadata if key in item]
             assert marker[key] == value
             assert marker["source"] == expected_molecule["original"]["source"]
@@ -331,7 +332,7 @@ def _stereo_interface(directory, inputs):
         _page(diagram["snapshot"], original)
         for received in (molecular, diagram):
             figure = ElementTree.fromstring(received["figure"])
-            metadata = [json.loads(item.text) for item in figure.iter(f"{SVG}metadata")]
+            metadata = [read_owner_json(item.text) for item in figure.iter(f"{SVG}metadata")]
             (marker,) = [item for item in metadata if "assignedTetrahedralAtoms" in item]
             assert marker["source"] == molecule["original"]["source"]
             assert marker["assignedTetrahedralAtoms"] == [{"atomId": "atom:1", "assignment": "R"}]
@@ -352,7 +353,7 @@ def _stereo_interface(directory, inputs):
         assert received["snapshot"]["document"] == original
         _page(received["snapshot"], original)
         figure = ElementTree.fromstring(received["figure"])
-        metadata = [json.loads(item.text) for item in figure.iter(f"{SVG}metadata")]
+        metadata = [read_owner_json(item.text) for item in figure.iter(f"{SVG}metadata")]
         _page(next(item for item in metadata if "inspection" in item), original)
         (marker,) = [item for item in metadata if "radicalAtoms" in item]
         assert marker["radicalAtoms"] == [{"atomId": "atom:0", "radicalElectrons": 1}]
@@ -372,7 +373,7 @@ def _stereo_interface(directory, inputs):
 def _enhanced_stereo_exports(directory, inputs, Chem):
     def figure_groups(svg, expected):
         figure = ElementTree.fromstring(svg)
-        metadata = [json.loads(node.text) for node in figure.iter(f"{SVG}metadata")]
+        metadata = [read_owner_json(node.text) for node in figure.iter(f"{SVG}metadata")]
         (molecule,) = [
             entry
             for entry in metadata
@@ -433,7 +434,8 @@ def _enhanced_stereo_exports(directory, inputs, Chem):
 def _atom_map_exports(directory, inputs, Chem):
     def figure_maps(svg):
         metadata = [
-            json.loads(node.text) for node in ElementTree.fromstring(svg).iter(f"{SVG}metadata")
+            read_owner_json(node.text)
+            for node in ElementTree.fromstring(svg).iter(f"{SVG}metadata")
         ]
         (mapped,) = [item for item in metadata if "atomMapNumbers" in item]
         return mapped, metadata
@@ -493,7 +495,7 @@ def _topology(directory, inputs):
         original = case["input"]
         assert item["snapshot"]["document"] == original
         figure = ElementTree.fromstring(item["figure"])
-        metadata = json.loads(figure.find(f"./{SVG}metadata").text)
+        metadata = read_owner_json(figure.find(f"./{SVG}metadata").text)
         assert metadata["composition"] == original["composition"]
         _page(item["snapshot"], original)
         _page(metadata, original)
@@ -581,7 +583,7 @@ def _real_interface(directory, inputs):
         assert snapshot["document"] == original
         _page(snapshot, original)
         figure = ElementTree.fromstring(captured["figure"])
-        context = json.loads(figure.find(f".//{SVG}metadata").text)
+        context = read_owner_json(figure.find(f".//{SVG}metadata").text)
         _page(context, original)
         inspection = context["inspection"]
         assert inspection["analysis"] == page["analysis"]
@@ -628,7 +630,7 @@ def _owner_references(directory, inputs):
         assert snapshot["document"] == original and "pageVerifiedByHost" not in snapshot
         _page(snapshot, original)
         svg = ElementTree.fromstring(entry["svg"])
-        metadata = json.loads(svg.find(f".//{SVG}metadata").text)
+        metadata = read_owner_json(svg.find(f".//{SVG}metadata").text)
         assert metadata["analysis"] == original["page"]["analysis"]
         _page(metadata, original)
         if key == "1brs-ionic":
@@ -644,7 +646,7 @@ def _owner_references(directory, inputs):
                 report = molecule["original"]
                 assert sha256(report["data"].encode()).hexdigest() == report["source"]["generation"]
                 assert (
-                    json.loads(report["data"])["source_sha256"]
+                    read_owner_json(report["data"])["source_sha256"]
                     == original["covalentSourceMap"]["source"]["generation"]
                 )
             assert [

@@ -24,6 +24,25 @@ The later [source-summary extension](REAL_INTERFACE_PROFILE.md) adds explicit
 unavailable chemical detail under diagram schema 2/snapshot schema 3. This does
 not change original diagram/snapshot 1/2 or the native filtering contract below.
 
+## Structure identity
+
+`inspectInteractionDiagram(scene)` reports `structureIndex` in the analysis
+and `sourceStructureIndex` from the native structure map. Its `systemFrame`
+and `getInteractionSystemFrame(diagram)` expose the same checked declaration
+for H5MSM summaries. Both return `null` for a diagram without this attachment.
+The exported SVG carries these fields in the root and inspection metadata.
+The inspector and complete figure use the same `scope` lines, including the
+one-based range of a partial query. [Examples and index conventions](SYSTEMS_PROFILE.md#identify-the-structure-in-an-export)
+explain how to read them.
+
+`SystemFrame` contains the zero-based analysis, source, stored structure
+and chemical state indices, plus the exact preparation reference.
+`describeSystemFrame(frame)` formats a checked frame for display. Admission
+compares each summary with its parent, the native page and the other summaries.
+This also applies to earlier H5MSM summaries without indexed atom details.
+Other providers can retain their own provenance. Authentication of the source
+and its state mapping requires the original file and a fresh host read.
+
 ## Display and retained meaning
 
 `InteractionDiagramFilter.occurrenceIndices` is `null` for all retained

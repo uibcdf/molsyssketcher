@@ -221,6 +221,37 @@ references. To verify these saved JSON pages again, start a host with
 `--verify-quantities`. The default JSON reader checks the schema and
 marks the page measurements as unverified. [Navigation checks](evidence/system_structure_navigation_20261226.json)
 
+## Identify the structure in an export
+
+Check the line below the analysis name in **Legend and source scope**.
+For example, `Structure 0 · Source 4 · Stored structure 2 · Chemical state 0`
+describes four zero-based indices in the synthetic paging control.
+
+| Label | What it identifies |
+| --- | --- |
+| Structure 0 | First structure in this analysis |
+| Source 4 | Original structure index reported by the analysis |
+| Stored structure 2 | Row in the attached structure layer of this H5MSM |
+| Chemical state 0 | Prepared chemical state for that row |
+
+Read each view's label separately. Navigating the diagram can leave the
+drawing on an earlier structure or a different chemical state. The workspace
+only links participants across compatible contexts.
+
+On a partial page, **Retained query rows** counts positions starting at one.
+For example, **9–16 of 16** identifies the second page of historical 1BRS.
+Filtering changes the visible count. It leaves the retained range, native
+occurrence IDs and evaluation status intact. An evaluated page with zero
+observations and a structure outside the evaluation can both show zero rows.
+Check **evaluated-empty** or **unevaluated** to distinguish them.
+
+If the saved summaries disagree with the page or their prepared contexts,
+opening stops and the previous view stays available. Locate the original
+H5MSM and open the analysis again. An ordinary diagram can establish internal
+consistency. Even a successful measurement check alone cannot establish which
+stored structure supplied the data. [Reopen the session](#resume-a-system-session)
+with its original H5MSM to repeat that check.
+
 ## Resume a system session
 
 Use a browser workspace with the local Python service or a standalone

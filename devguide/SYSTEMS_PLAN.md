@@ -10,6 +10,11 @@ send a collaborator a session that explains exactly what the figures show.
 The [0.3.0 review on Nauta](WORKSPACE_DESIGN.md#review-on-nauta) remains a
 separate decision about the workspace at `d1075f9`.
 
+The [S12 and S14 follow-up](TESTS_AND_VALIDATION.md#checking-the-saved-structure-in-a-figure)
+checks that opening a saved diagram and exporting it retain the same structure
+and query range. [Forgejo #74](https://git.uibcdf.org/MolI/molsyssketcher/issues/74)
+covers the automated checks. S16 still needs a reader to interpret the files.
+
 ## What counts as done
 
 Each row has an observable result and a check that can disprove it. Record

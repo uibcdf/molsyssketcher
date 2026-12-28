@@ -159,6 +159,24 @@ export async function writeSession(ctx) {
   const different = readFileSync(join(moved, "ionic.h5msm"));
   different[different.length - 1] ^= 1;
   writeFileSync(join(output, ionic.source.name), different);
+  // A coordinated change in every declaration still needs the real H5MSM.
+  const coherent = structuredClone(temporal);
+  coherent.frame.structureIndex = 1;
+  const { page: changedPage, parents } = coherent.interaction.document;
+  for (const parent of parents)
+    parent.summary.provenance.frame.structureIndex = 1;
+  for (const row of [
+    ...changedPage.document.parents,
+    ...changedPage.document.analyses[0].parents,
+    ...changedPage.correspondence.frames,
+  ])
+    row.structure = "structure 0 · source 4 · stored 1";
+  prepareSystemSessionSnapshot(coherent);
+  writeFileSync(join(output, "coherent.json"), JSON.stringify(coherent));
+  const shifted = structuredClone(temporal.interaction);
+  for (const parent of shifted.document.parents)
+    parent.summary.provenance.frame.sourceIndex = 9;
+  writeFileSync(join(output, "shifted.json"), JSON.stringify(shifted));
   for (const [name, source, mutate] of [
     ["future", ionic, (f) => f.schemaVersion++],
     ["frame", ionic, (f) => f.frame.structureIndex++],
@@ -173,11 +191,7 @@ export async function writeSession(ctx) {
     mutate(f);
     let code;
     try {
-      prepareSystemSessionSnapshot(f, {
-        frame: source.frame,
-        diagram: source.interaction.document,
-        drawing: source.molecular?.document ?? null,
-      });
+      prepareSystemSessionSnapshot(f);
     } catch (e) {
       code = e.code;
     }
@@ -521,6 +535,30 @@ export async function openSession(ctx) {
       !withDraft.systemDrawing &&
       !Object.hasOwn(withDraft, "draft"),
   );
+  async function refuseLocal(name) {
+    await file(name);
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#session-picker").open ||
+        document.querySelector("#draft-guard").open ||
+        document.querySelector("#status").textContent ===
+          "The workspace could not be opened." ||
+        document.querySelector("#status").textContent === "Diagram opened.",
+    );
+    return page.evaluate(
+      () =>
+        !document.querySelector("#session-picker").open &&
+        !document.querySelector("#draft-guard").open &&
+        document
+          .querySelector("#open-problem")
+          .innerText.includes("source and stored structure indices"),
+    );
+  }
+  check(
+    "wrong_source_in_all_summaries_keeps_unsaved_draft_and_temporal_scope",
+    (await refuseLocal("shifted")) && isDeepStrictEqual(s, await state()),
+  );
+  await save("#interaction-svg", "temporal.svg");
   await click("#draft-discard");
   await load("#open-draft-file", join(output, "molecular-draft.json"));
   await status(page, "Draft opened.");
@@ -536,6 +574,8 @@ export async function openSession(ctx) {
     "reopened_summary_revisits_unevaluated_page",
     s.index === 2 && s.verified && s.position.includes("Not evaluated"),
   );
+  await save("#save-session", "unevaluated.json");
+  await save("#interaction-svg", "unevaluated.svg");
   await restore("empty", "temporal");
   s = await state();
   check(
@@ -546,6 +586,7 @@ export async function openSession(ctx) {
       s.active === "1" &&
       s.position.includes("Evaluated · no observations"),
   );
+  await save("#interaction-svg", "empty.svg");
   await restore("paged");
   s = await state();
   check(
@@ -555,8 +596,11 @@ export async function openSession(ctx) {
       s.position.includes("Showing 9–9") &&
       !s.summary,
   );
+  await save("#interaction-svg", "paged.svg");
   await action(ctx, "#system-earlier");
   check("page_navigation_after_relocation", (await state()).offset === 0);
+  await save("#save-session", "first.json");
+  await save("#interaction-svg", "first.svg");
   await edit();
   await prompt("changed-state");
   await source("changed-state");
@@ -578,6 +622,8 @@ export async function openSession(ctx) {
       s.link === "different-context" &&
       !s.members.length,
   );
+  await save("#interaction-svg", "changed-state.svg");
+  await save("#molecular-svg", "original-drawing.svg");
   await action(ctx, "#system-previous");
   s = await state();
   check(
@@ -648,10 +694,18 @@ export async function openSession(ctx) {
     (await finish()).startsWith("Different file contents.") && (await intact()),
   );
   await cancel();
-  await prompt("frame");
-  await source("ionic");
   check(
-    "changed_frame_refused_before_publication",
+    "wrong_session_frame_refused_before_source_prompt",
+    (await refuseLocal("frame")) && (await intact()),
+  );
+  check(
+    "wrong_summary_frame_retains_both_picks",
+    (await refuseLocal("shifted")) && (await intact()),
+  );
+  await prompt("coherent");
+  await source("temporal");
+  check(
+    "consistent_but_wrong_stored_structure_fails_fresh_replay",
     (await finish()).includes("does not match") && (await intact()),
   );
   await cancel();

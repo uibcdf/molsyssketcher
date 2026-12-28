@@ -50,6 +50,11 @@ links [MolSysMT #787](https://git.uibcdf.org/MolI/molsysmt/issues/787)
 for declared limits, [MolSysMT #788](https://git.uibcdf.org/MolI/molsysmt/issues/788)
 for geometry on the linked model and [PyUnitWizard #95](https://git.uibcdf.org/MolI/pyunitwizard/issues/95)
 for length conversions on integer arrays.
+On 2026-12-27 MolSysMT reproduced the [limit contradiction](https://git.uibcdf.org/MolI/molsysmt/issues/787#issuecomment-18607)
+and the [change in stored geometry](https://git.uibcdf.org/MolI/molsysmt/issues/788#issuecomment-18609).
+Both operations remain proposals. Keep checking declarations on empty
+pages and preserve indexed occurrence identity during replay. A new search
+can return other occurrences.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.
@@ -85,6 +90,11 @@ links the following work to #67.
 [Forgejo #72](https://git.uibcdf.org/MolI/molsyssketcher/issues/72)
 adds [regression checks](evidence/duplicate_fields_20261227.json) for repeated
 JSON names in scientific files, original quantity records and worker requests.
+
+[Forgejo #74](https://git.uibcdf.org/MolI/molsyssketcher/issues/74)
+checks H5MSM frame identity on opening and records the structure and retained
+query rows on export. The [receipt](evidence/frame_scope_20261227.json)
+compares the printed labels and embedded records with the original H5MSM files.
 
 ## Workspace review — 2026-12-11
 

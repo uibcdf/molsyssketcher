@@ -67,6 +67,8 @@ export {
 export type { ViewInspector, ViewInspectorOptions } from "./inspectors.js";
 export { prepareSystemSessionSnapshot } from "./system-session.js";
 export type { SystemSessionSnapshot } from "./system-session.js";
+export type { SystemFrame } from "./system-frame.js";
+export { describeSystemFrame } from "./system-frame.js";
 export {
   SketcherWorkspace,
   createSketcherWorkspace,
@@ -130,6 +132,7 @@ export {
 } from "./interaction-topology.js";
 export {
   prepareInteractionDiagram,
+  getInteractionSystemFrame,
   createInteractionDiagramController,
   INTERACTION_DIAGRAM_LIMITS,
 } from "./interaction-diagram.js";

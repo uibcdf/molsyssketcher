@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "59e3f5433a06712f20ca1dd7f502da9463807afc",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/74",
+  "scope": "Structure identity in H5MSM summaries, session replay, visible legends and exported records.",
+  "sourceSha256": {
+    "devtools/check_owner_exports.py": "cb459abca96da2ffb85764a046e7d64da986f56241e6dc4d87494a0ecc143c27",
+    "devtools/check_system_interface.py": "5a20dba231eb9d6be77dc5c6fc026e17790226de431d9b3995dce0588beccb81",
+    "devtools/check_system_session.py": "6c652b08cac0f1d01a73775c404f408f7eda16d0508b449b49d7b9da89fd9104",
+    "devtools/check_system_structures.py": "36fe48a9370072a1537725a29a2b9dfd5e4419eae9e249fd40da95e52b415344",
+    "devtools/receive-system-session.mjs": "8a9145567f00d02f648f3fd89382244e80ff5f2f0d4d433234448ce606510fcc",
+    "examples/system-catalogue.mjs": "a562d44f1facb0b837e661e737dfc01ba8e9b49cd509a038b1961d461bcfe934",
+    "examples/workspace.mjs": "f2e9da2e7b9edc300963c24040661db716acfc8b518d73617714f72edfdf97cf",
+    "src/documents.ts": "7d5498eb075d01e33084444a69fd92cdd7dad03defc597c178843029f30f8abb",
+    "src/index.ts": "38bb6b9a1a048b49a293a2b8d4dee7d0131c0f339a7326378fbc7d6f4cbd12b9",
+    "src/interaction-diagram.ts": "dcf5c7baff6d615a2acba2aea995229af716ec52360c805c77584435439438c1",
+    "src/interaction-inspection.ts": "8122d00348a758cac8846d078618b06b6da9028507d6fd891af9e6afc309a854",
+    "src/interaction-svg.ts": "223de81a7154bef5ad6f226c604de20bacc5f90923fe2a5bf1bb289c0649bf16",
+    "src/system-frame.ts": "0917f53301d483486e95947432f5ac5988882e638237e05762f0a0497ce16e7d",
+    "src/system-session.ts": "d7d477fecf4e4bcf9035a7f5401da576a05845687d258d169c616925e8c19589",
+    "tests/interaction-source-summary.test.mjs": "40bac8f06a1b56353ebef3a8dcbf9d6919bdbae49b8168f022d054b8a90adb9a"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14, Linux, staged source, no physical review",
+    "python": "3.14.10",
+    "pythonMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "rdkit": "2026.9.2",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0"
+    },
+    "editablePackageTrees": {
+      "molsysmt": "8c235964c298a20222f17ac686881086943602ef",
+      "pyunitwizard": "3a1a567ddd8fb90268c2d8cadb5a313334c2aa3b"
+    },
+    "molsysmtNativeSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "display": [
+      "Chromium headless",
+      "Qt offscreen"
+    ],
+    "limits": "Serial transient units, 100% CPU quota, 2 GiB memory, zero swap allowance, 128 tasks.",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f"
+  },
+  "registeredInputsSha256": {
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "benchmark/system-session-20261226/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "reviewBundleSha256": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+  "usedH5msmSha256": {
+    "1brs-historical.h5msm": "928a07a8d28cf78a559394757148e43c5ddcbaa7d20e02b650c1e542851fc5d3",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "9db29b02e4f3ce88ee516706fae7810d0aea2097562d226b304a84f4d7d7bfcf",
+    "4g0c-threshold.h5msm": "a7b6b09dbe6806adf3f1ecff6d256c2f5e18cdec9299d845b8ae0bd55f8e7702",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "synthetic-linked.h5msm": "917a9a6b8f2700b825013faa8346107861f08e941acca8962ac9397cbc9aa74a",
+    "synthetic-pages.h5msm": "6f17495d6bbe1289b69f18e1c1850e544cf7a1124789ddfdddeeb1b418f981d7",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "stagesSha256": {
+    "strict0": {
+      "site/handoff-manifest.json": "023f42fbf6ff1c836dcf70bb350f5f540a6781f3a619ce887f1eb19783ef5916",
+      "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+    },
+    "strict1": {
+      "site/handoff-manifest.json": "c4da3563694f6d65075653a1af46b4fe7c05d2ce586834282d98e73655708b13",
+      "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+    },
+    "app1": {
+      "site/handoff-manifest.json": "9ff2dca961cd06f39a5f6cde4afb8227ecf92b0beb3d8fb3f1259cceec7fd827",
+      "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+      "system-inventory.pyz": "2fd89c3dbe47796e87afe2d3818cc04140a37ee7c7e005f5214649c30a77b747",
+      "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+    }
+  },
+  "publicReaderProbe": {
+    "unchangedAccepted": [
+      "ionic_original",
+      "temporal_original"
+    ],
+    "previouslyAcceptedNowRefused": [
+      "ionic_diagram_analysisIndex",
+      "ionic_session_analysisIndex",
+      "ionic_diagram_sourceIndex",
+      "ionic_session_sourceIndex",
+      "ionic_diagram_structureIndex",
+      "ionic_session_structureIndex",
+      "ionic_diagram_chemicalStateIndex",
+      "ionic_session_chemicalStateIndex",
+      "ionic_diagram_preparation",
+      "ionic_session_preparation",
+      "ionic_diagram_frame",
+      "ionic_session_frame",
+      "ionic_outer_stored",
+      "temporal_diagram_analysisIndex",
+      "temporal_session_analysisIndex",
+      "temporal_diagram_sourceIndex",
+      "temporal_session_sourceIndex",
+      "temporal_diagram_structureIndex",
+      "temporal_session_structureIndex",
+      "temporal_diagram_chemicalStateIndex",
+      "temporal_session_chemicalStateIndex",
+      "temporal_diagram_preparation",
+      "temporal_session_preparation",
+      "temporal_diagram_frame",
+      "temporal_session_frame",
+      "temporal_outer_stored"
+    ],
+    "alreadyRefused": [
+      "molecule_sourceIndex",
+      "session_draw_sourceIndex"
+    ]
+  },
+  "strictChromium": {
+    "change": "Temporal review, native source 4. Change all three summary source indices to 9. The measurement records stay untouched.",
+    "before": "Opened with verified page and Source 4 caption. SVG provenance contained 9 on all three parents.",
+    "after": "Refused the changed file. Previously verified page and all three exported source indices remained 4."
+  },
+  "runs": {
+    "baseline": {
+      "stage": "strict0",
+      "passed": 2,
+      "receiptSha256": "02f2573b70c8c965164a20ad593d40e02014ca1ccdbc34e66b20a92937fce29e"
+    },
+    "strict-after": {
+      "stage": "strict1",
+      "passed": 2,
+      "receiptSha256": "e17f050d801d95be42a614a732b9abda044aaf14dd4f412ea99ea13163e110a1",
+      "svgSha256": {
+        "altered.svg": "86b06f337892af0f8b41f6258a7a820af69b5c2bd4bb367bcf99e4f03798b243",
+        "valid.svg": "649080731e12da3cf771b2686cfee8240ce754960aa34c06131255753f099e66"
+      }
+    },
+    "browser-verify": {
+      "stage": "strict1",
+      "passed": 31,
+      "receiptSha256": "524f3379b0275ea8a7f3d28d7bde96151257836bdb3a765e812f63a283c87cf1",
+      "svgSha256": {}
+    },
+    "qt-verify": {
+      "stage": "strict1",
+      "passed": 34,
+      "receiptSha256": "c86a135062cdc2aa63521ac9bfa0084b94a8fda514320294586e4beab915a07c",
+      "svgSha256": {
+        "verified.svg": "461a697a5e82df3fcd778cacfa05ad850566d2f33f44962e3b63884ce3e27848"
+      }
+    },
+    "browser-write": {
+      "stage": "app1",
+      "passed": 14,
+      "receiptSha256": "f85d544855e3840c22754458e257b1bf2ebe7f73ee67eb76972f7fb9ceccf5c1"
+    },
+    "qt-write": {
+      "stage": "app1",
+      "passed": 16,
+      "receiptSha256": "92c8c1aa831560c9e9f7f89bcb279d0524a749b513132b25a15085ec49fcc5da"
+    },
+    "browser-open": {
+      "stage": "app1",
+      "passed": 27,
+      "receiptSha256": "a3500b01c84306d05eed952a433dd213a1f31253364c7c1167e93732c4911d4d",
+      "svgSha256": {
+        "changed-state.svg": "e1381c1ef433558f978a79276f1efe945e0c5a82bef0c34ac248216e7291783d",
+        "empty.svg": "4d17eb60d03fea015afd8e4a6f4d1ca40d51960228035da4173b21cf8578b078",
+        "first.svg": "120de5b3082c2d9c9e2a1dbef2d759d59ed327b9362564201ae7ca9ce1fd595d",
+        "interaction.svg": "a230af24233663376e7c584b0ac60e4af9a874e80281c3a4ebf93ce8f52fd803",
+        "molecular.svg": "ccfb4ccb2de0d833304e2f64a0e74625723f0923e27667af5a065f922d596c2b",
+        "original-drawing.svg": "3a40841f72a90acdd91dff746a7d532721414d02803fb52f2e03374acdb94ce0",
+        "paged.svg": "85f204d9abfad45c73584cf9cf0a6f4fa66daf55a6fdc2437e27b8ff1ddf2ea8",
+        "temporal.svg": "649080731e12da3cf771b2686cfee8240ce754960aa34c06131255753f099e66",
+        "unevaluated.svg": "4341629324846d7735f85951fb5abe1c1bda4f10c8bcd95330e8d655f743a392"
+      }
+    },
+    "qt-open": {
+      "stage": "app1",
+      "passed": 29,
+      "receiptSha256": "e6113b997c9d10dc7aeb74e9c6941254cc4812fb010c3195ea508b726e59b449",
+      "svgSha256": {
+        "changed-state.svg": "4982f76b12664a4a98b5b027aafc79ac87a34b74a24f22c6af0f9ef728d8c91a",
+        "empty.svg": "310a18c70a491639ab9979587e86874ea1f4c730947150cd87c0233ee5f51c69",
+        "first.svg": "cfef52425c2b4ea9bcfc87bf68a2b7e45e8d484bd8e8b8e509e635c6b8c6f4f0",
+        "interaction.svg": "4b74b634ebae527c14e4d98762249f3097c7e2a153e779063a7a55cc0df12723",
+        "molecular.svg": "3349ba8388c9e0978d152b8cbf62ba96ff2edd4202d0019a4123e9f3f1a46f46",
+        "original-drawing.svg": "433e8e0f3e12af0eb0c877d6c846a9abcb2c7f3c68dc4e48ece892dc800bd0c1",
+        "paged.svg": "034fe2285efd44cc8e48772a5d44258ff1774085ee297e64e715ce4b2fc5f5ad",
+        "temporal.svg": "ad6a2833a3aada96e667ef0e2f63bdd699bdca68c0c81ccea4ad056b0e145a63",
+        "unevaluated.svg": "6b557aeca0821e0d7d57d47d1bafffab9b9d0313dc8c10dde0bdba3356a6f964"
+      }
+    },
+    "browser-interface": {
+      "stage": "app1",
+      "passed": 49,
+      "receiptSha256": "7df05e3d1a3c0889b5f55282ff9891c76f0fac255a6d784db96f28763e0ee26f",
+      "svgSha256": {
+        "bridge.svg": "716a679a20500adec7178d1f87222db23bac831362141bb1987f44cff2e1a197",
+        "charge.svg": "d12120c84d0a331b030797ed86e06d0c8d14dd7edbb88365257ec20a9dbccf22",
+        "first.svg": "bd08b6cc86e56e694e112ebf3a6326290641c42ed397d8f545ba0b369dc4e478",
+        "ionic.svg": "91b3ecf80966cfb386402457b3bb4a1c14b7f4bb0537553157b5b6aef4f89a63",
+        "last.svg": "54f5524294a13ddaca42ea98ba415b2b03459d634c50aaef46583786c31c2a03",
+        "temporal.svg": "96d629edd3892d790053ff764b55a321ef21165325a437e0f71fe148d9045cb9"
+      }
+    },
+    "qt-interface": {
+      "stage": "app1",
+      "passed": 51,
+      "receiptSha256": "0c0355e13bc049a6b5442be43ef4b66901d5caca7c6908813939b0b4d4a6e378",
+      "svgSha256": {
+        "bridge.svg": "75ce7fa4b5be77f79b12dc7ae1d1161f5fcac1d6bf27f44e9c485e8774489eb9",
+        "charge.svg": "58a36da797a7dd6c17f8d3fe80486aaa59de1ff0022cb75184ff61c03c82f30c",
+        "first.svg": "4f4a2d6de15c5555541d32e9b87a525ef2ca9e562d15ffe9c956381769bae5f4",
+        "ionic.svg": "8eb78769b4f1ff0f06394b99ad4408cc87fbf25853c1a8b42b5db4adc8a4de1a",
+        "last.svg": "1a3a9b003adcf9deeebaef6c7900216701805b04634a0343754fb121091bac05",
+        "temporal.svg": "c5a91a13299ac21d5c572174315d2189401ba4b504bdb3de4b37293f5112c4d7"
+      }
+    }
+  },
+  "identicalJsonSha256": {
+    "write/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "write/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "write/changed-state.json": "e3956b3410a4142b83a46b68dbba0b4b5bb67c16efaaacf2cd1d2c97abaddb57",
+    "write/paged.json": "56df656baf876af329f4d7ce2346d53baf1906b28ebc28777536a55e82d72e98",
+    "write/empty.json": "f7c7b245cd7d9200acb91a88207600e7f8f4a99b8ebf1f30f1f2d30117aae247",
+    "write/workspace.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "interface/ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "interface/charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "interface/temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "interface/bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "interface/first.json": "2d36f3e04da104bd09fb469248e8b05c6151d8d669b91b37d8bc77168f123b16",
+    "interface/last.json": "9a97f2ac9962f51c4b46119a849c2a41ca44295a749d6be85f22373cb9354cd6",
+    "verify/verified.workspace.json": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632"
+  },
+  "nativeReadback": {
+    "session": [
+      "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under nm/ps.",
+      "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under pm/fs."
+    ],
+    "interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+    ],
+    "strict": "Both verified workspaces and the Qt SVG matched the original page under both Pint policies.",
+    "coverage": "Read printed structure and scope lines independently of SVG metadata. Replayed MolSysMT pages and compared the state attachment for each view. Temporal presence remained 1/2 and 2/3.",
+    "negativeCopiesOfHistoricalSecondPage": {
+      "source_label": "AssertionError",
+      "row_label": "AssertionError",
+      "source_index": "AssertionError",
+      "duplicate": "ValueError"
+    },
+    "readerComparison": "Figure bounds and route lengths and scores may differ. In the dense first synthetic window route geometry and accepted refinements also varied. Both hosts reported crowding and improved on their own initial scores.",
+    "bounds": "All printed legend text stayed within the SVG viewBox when opening the seven interaction session exports and six interface figures from Chromium."
+  },
+  "imagesSha256": {
+    "frame_refusal_20261227.png": "6ef9479bc48e04cd24d56ae372870769a96c60c602195a2d2bcd7b5919e73326",
+    "frame_scope_20261227.png": "bbf28cc2ac7b1b4352bd798f94316158ea7bf403932754c94702eb5d6fa9d299"
+  },
+  "limitations": [
+    "An internally consistent declaration can still identify the wrong stored row. Fresh replay with the original H5MSM refused that case in both hosts.",
+    "No human review, package qualification, remote CI or release."
+  ],
+  "localChecks": {
+    "npmCi": "offline",
+    "npmRunCheck": {
+      "library": 202,
+      "editor": 14,
+      "typecheck": true,
+      "formatting": true,
+      "documentation": true,
+      "reports": true
+    },
+    "packCheck": {
+      "cleanConsumerFiles": 95,
+      "integrity": "sha512-WIrZtgmMTfJCkCmybTXgQU62bNbZPIfk/shUocWv1dwSuXrvD0Yznu8RfwmJZJ3uJYShwkDYrqhTugKjWGDgEQ=="
+    },
+    "ruff": "desktop and devtools, lint and formatting",
+    "loopbackLifetime": 1,
+    "browserSessionVerifier": 1
+  }
+}

@@ -3,11 +3,16 @@ import {
   prepareMolecularViewSnapshot,
   prepareSuppliedMolecule,
 } from "./documents.js";
-import { prepareInteractionDiagram } from "./interaction-diagram.js";
+import {
+  getInteractionSystemFrame,
+  prepareInteractionDiagram,
+} from "./interaction-diagram.js";
 import { prepareInteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import type { InteractionDiagramSnapshot } from "./interaction-snapshot.js";
 import { sameJson, snapshotJson } from "./json.js";
-import type { MolecularViewSnapshot, ResourceReference } from "./types.js";
+import type { MolecularViewSnapshot } from "./types.js";
+import { isSystemFrame } from "./system-frame.js";
+import type { SystemFrame } from "./system-frame.js";
 
 /** The accepted page carries the exact analysis, native query, offset and limit.
  * The source name is a hint for a file picker, never a path to open. */
@@ -15,13 +20,7 @@ export interface SystemSessionSnapshot {
   readonly kind: "sketcher-system-session";
   readonly schemaVersion: 1;
   readonly source: { readonly name: string; readonly sha256: string };
-  readonly frame: {
-    readonly analysisIndex: number;
-    readonly sourceIndex: number;
-    readonly structureIndex: number;
-    readonly chemicalStateIndex: number;
-    readonly preparation: ResourceReference;
-  };
+  readonly frame: SystemFrame;
   readonly interaction: InteractionDiagramSnapshot;
   readonly molecular: MolecularViewSnapshot | null;
   /** Re-prepare this drawing from its own H5MSM selection before binding it. */
@@ -112,28 +111,12 @@ export function prepareSystemSessionSnapshot(
       native.offset % native.limit === 0,
     "$.interaction",
   );
-  fields(
-    frame,
-    [
-      "analysisIndex",
-      "sourceIndex",
-      "structureIndex",
-      "chemicalStateIndex",
-      "preparation",
-    ],
-    "$.frame",
-  );
+  const declaredFrame = getInteractionSystemFrame(interaction.document);
   requireSession(
-    frame.analysisIndex === structureIndex &&
+    isSystemFrame(frame, analysis) &&
+      frame.analysisIndex === structureIndex &&
       frame.sourceIndex === native.structure_source_indices[structureIndex] &&
-      index(frame.sourceIndex) &&
-      index(frame.structureIndex) &&
-      index(frame.chemicalStateIndex) &&
-      sameJson(frame.preparation, {
-        owner: "MolSysMT",
-        id: "chemical_states/" + frame.chemicalStateIndex,
-        generation: source.sha256,
-      }),
+      (!declaredFrame || sameJson(frame, declaredFrame)),
     "$.frame",
   );
   const molecular =
@@ -157,11 +140,11 @@ export function prepareSystemSessionSnapshot(
         "index" in info &&
         index(info.index) &&
         "frame" in info &&
-        info.frame &&
-        typeof info.frame === "object" &&
-        "analysisIndex" in info.frame &&
-        index(info.frame.analysisIndex) &&
-        info.frame.analysisIndex < native.n_structures,
+        isSystemFrame(info.frame, analysis) &&
+        info.frame.sourceIndex ===
+          native.structure_source_indices[info.frame.analysisIndex] &&
+        (info.frame.analysisIndex !== structureIndex ||
+          sameJson(info.frame, frame)),
       "$.systemDrawing",
     );
   }

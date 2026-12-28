@@ -3,14 +3,13 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
-from xml.etree import ElementTree
 
 import molsysmt as msm
 import pyunitwizard as puw
 from pandas import isna
 
 from .check_owner_exports import _page, _read
-from .check_system_structures import _verify_page
+from .check_system_structures import _verify_page, _verify_system_figure
 from .molsysmt_adapter.complex_corpus import EXPECTED_SOURCE_SHA256
 
 CASES = (
@@ -112,10 +111,10 @@ def verify(inputs, outputs):
             saved = output / first.name
             assert saved.read_bytes() == first.read_bytes()
             svg = output / (case + ".svg")
-            figure = _read(svg)
-            # Check the visible legend independently of the embedded JSON.
-            legend = ElementTree.parse(svg).find(".//*[@data-layer='figure-legend']")
-            text = " ".join(" ".join(legend.itertext()).split())
+            interaction = _read(saved)
+            _page(interaction, document)
+            _, lines = _verify_system_figure(path, interaction, svg)
+            text = " ".join(" ".join(lines).split())
             if case == "ionic":
                 assert "Minimum distance ≤ 0.35 nm" in text
                 assert "One float64 step" in text
@@ -123,17 +122,7 @@ def verify(inputs, outputs):
                 assert "H–A < 0.25 nm" in text
                 assert "D–H–A > 2.0943951023931953 rad" in text
                 assert ("on each bridge leg" in text) == (case == "bridge")
-            _page(_read(saved), document)
-            _page(figure, document)
-            inspection = figure["inspection"]
-            assert inspection["analysis"] == page["analysis"]
-            assert (
-                inspection["display"]["visibleOccurrenceIndices"]
-                == page["native"]["page"]["occurrence_indices"]
-            )
-            assert [d["provenance"] for d in inspection["depictions"]] == [
-                p["summary"]["provenance"] for p in document["parents"]
-            ]
+            assert interaction["filter"]["occurrenceIndices"] is None
 
 
 if __name__ == "__main__":

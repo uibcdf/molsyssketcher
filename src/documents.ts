@@ -1,4 +1,5 @@
 import { SketcherError } from "./diagnostics.js";
+import { isSystemFrame, matchesSystemContext } from "./system-frame.js";
 import {
   INPUT_LIMITS,
   matchesOwnerJsonText,
@@ -824,15 +825,7 @@ function validateSystemSelection(molecule: PreparedMolecule): void {
     path,
   );
   const analysis = reference(selection.analysis, path + ".analysis");
-  const frame = record(selection.frame, path + ".frame");
-  const keys = [
-    "analysisIndex",
-    "structureIndex",
-    "sourceIndex",
-    "chemicalStateIndex",
-  ];
-  fields(frame, [...keys, "preparation"], [], path + ".frame");
-  for (const key of keys) integer(frame[key], path + ".frame." + key, 0);
+  const frame = selection.frame;
   const name = string(selection.name, path + ".name", true);
   const kind = choice(
     selection.kind,
@@ -840,23 +833,17 @@ function validateSystemSelection(molecule: PreparedMolecule): void {
     path + ".kind",
   );
   const index = integer(selection.index, path + ".index", 0);
-  const state = `chemical_states/${frame.chemicalStateIndex}`;
   const context = molecule.context;
   if (
     selection.schemaVersion !== 1 ||
-    analysis.owner !== "MolSysMT" ||
+    !isSystemFrame(frame, analysis) ||
     (molecule.depiction.covalentContinuations !== undefined &&
       !sameJson(molecule.provider.options.carrier, analysis)) ||
-    !/^[a-f0-9]{64}$/.test(analysis.generation) ||
     !sameJson(context.molecule, {
       ...analysis,
       id: (name ? name + " · " : "") + kind + " " + index,
     }) ||
-    !sameJson(frame.preparation, { ...analysis, id: state }) ||
-    !sameJson(context.preparation, frame.preparation) ||
-    context.chemicalState !== state ||
-    context.structure !==
-      `structure ${frame.analysisIndex} · source ${frame.sourceIndex} · stored ${frame.structureIndex}`
+    !matchesSystemContext(frame, context)
   )
     fail(path, "H5MSM selection and molecular context disagree.");
   const size = molecule.atoms.length;

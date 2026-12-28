@@ -447,6 +447,7 @@ export function checkPageTurn(current, { diagram, atoms, frame }) {
 export function mountCatalogue({
   publish,
   prepareSession,
+  describeSystemFrame,
   viewer,
   openMolecule,
   compare,
@@ -715,7 +716,7 @@ export function mountCatalogue({
         : row.coverage === "evaluated-empty"
           ? "Evaluated · no observations"
           : `Evaluated · ${raw.total_count} observation${raw.total_count === 1 ? "" : "s"}`;
-    position.textContent = `Structure ${i} · Source ${row.sourceIndex} · Stored structure ${frame.structureIndex} · Chemical state ${frame.chemicalStateIndex} · ${coverage}`;
+    position.textContent = `${describeSystemFrame(frame)} · ${coverage}`;
     if (raw.total_count > raw.limit)
       position.textContent += ` · Showing ${raw.offset + 1}–${raw.offset + raw.occurrence_indices.length}`;
     document.getElementById("systems").open = false;

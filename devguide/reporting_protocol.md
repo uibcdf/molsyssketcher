@@ -221,7 +221,9 @@ both 4G0C leg highlights and reopens a saved diagram without verification.
 The Chromium run saves `measurements.png` with the second leg selected
 and `ionic-measurements.png` with the closest pair in ionic 1BRS.
 Both tables show the declared limits. The interface reader checks the
-visible SVG legend independently of the original page metadata.
+visible SVG legend independently of the original page metadata. It resolves
+each structure against the H5MSM attachment and checks the printed analysis,
+indices and both ranges of the historical query.
 The generator also produces `4g0c-threshold.h5msm` by reducing the
 H–A limit to 0.2499 nm without changing either leg. Both hosts must
 refuse this input with the distance warning and retain the ionic pair.
@@ -282,10 +284,17 @@ generated with `--linked`. Stage once with the editor and the systems
 reader. Run each writer and reader separately. Give each reader the
 other host's output folder. The writers include copies with new names
 and an altered copy with the old name. The readers exercise the file
-picker, cancellation, independent draft recovery and both SVG exports.
+picker, cancellation, independent draft recovery and both kinds of SVG.
+For [#74](https://git.uibcdf.org/MolI/molsyssketcher/issues/74), keep the
+altered files from each writer alongside the originals. The readers reject
+an inconsistent diagram and session before any source prompt. A consistent
+but incorrect stored row must reach the prompt and fail on fresh replay.
+Check the seven interaction and two molecular figures per reader against
+the original input files. Include the extra visits to the first page of
+the synthetic query and to the unevaluated structure.
 
 ```bash
-node --test --test-isolation=none tests/interaction-snapshot.test.mjs
+node --test --test-isolation=none tests/interaction-snapshot.test.mjs tests/interaction-source-summary.test.mjs
 node --test --test-isolation=none --test-name-pattern="workspace session verifier" tests/browser/interactions.browser.mjs
 python desktop/build.py "$work/sessions" --stage-only --systems --editor
 cp -R "$work/sessions/molsyssketcher_desktop/site" "$work/session-site"

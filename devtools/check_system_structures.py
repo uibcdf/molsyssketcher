@@ -1,16 +1,18 @@
 """Compare the structure receivers with the named owner pages and exported records."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
+from xml.etree import ElementTree
 
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 
-from .check_owner_exports import _page, _read
+from ._owner_json import read_owner_json
+from .check_owner_exports import SVG, _page, _read
 from .molsysmt_adapter.projection import _json
+from .molsysmt_adapter.system_inventory import inspect_h5msm
 from .molsysmt_adapter.verify_page import verify_request
 from .system_catalogue_inputs import REFERENCES
 
@@ -21,8 +23,72 @@ def _verify_page(native, analysis, index, offset=0):
     )
     assert native["page"] == _json(original, np)
     assert native["evaluationScope"] == _json(analysis.evaluation_scope, np)
-    assert json.loads(native["quantityRecordsText"]) == native["quantityRecords"]
+    assert read_owner_json(native["quantityRecordsText"]) == native["quantityRecords"]
     verify_request({key: native[key] for key in ("page", "quantityRecordsText")})
+
+
+def _legend_lines(path):
+    """Inspect printed lines separately from the metadata and SVG description."""
+    (legend,) = ElementTree.parse(path).findall(".//*[@data-layer='figure-legend']")
+    return ["".join(node.itertext()) for node in legend.findall(SVG + "text")]
+
+
+def _structure_window(source, analysis, index):
+    request = dict(analysis=analysis, offset=index, limit=1, resolve=True)
+    return inspect_h5msm(source.read_bytes(), request)["window"]
+
+
+def _verify_system_figure(source, interaction, path):
+    """Check both the visible scope and the embedded records against the original file."""
+    diagram = interaction["document"]
+    page = diagram["page"]
+    native = page["native"]["page"]
+    index = page["structureIndex"]
+    window = _structure_window(source, page["analysis"], index)
+    (frame,) = window["attachment"]["frames"]
+    (row,) = window["structures"]
+    figure = _read(path)
+    _page(figure, diagram)
+    info = figure["inspection"]
+    for record in (figure, info):
+        assert record["analysis"] == page["analysis"]
+        assert record["structureIndex"] == index == frame["analysisIndex"]
+        assert record["sourceStructureIndex"] == row["sourceIndex"] == frame["sourceIndex"]
+        assert record["systemFrame"] == frame
+        assert record["coverage"] == row["coverage"]
+        assert record["pagination"]["offset"] == native["offset"]
+        assert record["pagination"]["total"] == native["total_count"]
+    for depiction, parent in zip(info["depictions"], diagram["parents"], strict=True):
+        origin = depiction["provenance"]
+        assert origin == parent["summary"]["provenance"]
+        assert origin["frame"] == frame
+        assert origin["stateEvidence"] == window["attachment"]["stateEvidence"]
+    retained = native["occurrence_indices"]
+    shown = interaction["filter"]["occurrenceIndices"]
+    visible = retained if shown is None else [i for i in retained if i in shown]
+    assert info["display"]["visibleOccurrenceIndices"] == visible
+    lines = _legend_lines(path)
+    expected = (
+        f"Structure {index} · Source {row['sourceIndex']} · "
+        f"Stored structure {frame['structureIndex']} · Chemical state {frame['chemicalStateIndex']}"
+    )
+    assert [line for line in lines if line.startswith("Structure ")] == [expected]
+    assert expected in info["legend"]
+    assert [line for line in lines if line.startswith("Analysis · ")] == [
+        "Analysis · " + page["analysis"]["id"]
+    ]
+    assert [line for line in lines if " in native query · " in line] == [
+        f"{len(visible)} shown of {len(retained)} retained · "
+        f"{native['total_count']} in native query · frame {index} · {row['coverage']}"
+    ]
+    ranges = [line for line in lines if line.startswith("Retained query rows")]
+    if len(retained) < native["total_count"]:
+        start = native["offset"] + 1
+        end = native["offset"] + len(retained)
+        assert ranges == [f"Retained query rows {start}–{end} of {native['total_count']}"]
+    else:
+        assert not ranges
+    return frame, lines
 
 
 def verify_links(inputs, outputs):

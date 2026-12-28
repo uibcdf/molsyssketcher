@@ -10,6 +10,8 @@ import type {
 import { buildInteractionTopology } from "./interaction-topology.js";
 import type { InteractionPresentationGroup } from "./interaction-topology.js";
 import { sameJson, snapshotJson } from "./json.js";
+import { isSystemFrame, matchesSystemContext } from "./system-frame.js";
+import type { SystemFrame } from "./system-frame.js";
 import type {
   JsonValue,
   PreparedMolecule,
@@ -269,7 +271,68 @@ function prepareCovalentSourceMap(input: unknown, page: InteractionPage) {
   };
 }
 
-const preparedDiagrams = new WeakSet<object>();
+// The first H5MSM summaries already carried a frame, before indexed atom
+// details were added. Leave unrelated, free-form summary provenance alone.
+function checkSystemFrame(diagram: InteractionDiagram): SystemFrame | null {
+  const { page, parents } = diagram;
+  const contexts = page.document.parents;
+  if (
+    !contexts.some(
+      ({ molecule }) =>
+        molecule.owner === "MolSysSketcher" && molecule.id.startsWith("h5msm/"),
+    ) &&
+    !parents.some((parent) => {
+      if (!("summary" in parent)) return false;
+      const p = parent.summary.provenance;
+      return "h5msmAtoms" in p && ("frame" in p || "stateEvidence" in p);
+    })
+  )
+    return null;
+  const native = page.native.page;
+  const parameters = native.parameters;
+  const declaredState =
+    parameters &&
+    typeof parameters === "object" &&
+    "chemical_state_index" in parameters
+      ? parameters.chemical_state_index
+      : null;
+  let current: SystemFrame | null = null;
+  let evidence: string | undefined;
+  for (const parent of parents) {
+    const origin = "summary" in parent ? parent.summary.provenance : undefined;
+    const frame = origin?.frame;
+    const state = origin?.stateEvidence;
+    if (
+      !isSystemFrame(frame, page.analysis) ||
+      frame.analysisIndex !== page.structureIndex ||
+      frame.sourceIndex !==
+        native.structure_source_indices[page.structureIndex] ||
+      !matchesSystemContext(frame, contexts[parent.parentIndex]!) ||
+      (state !== "explicit" && state !== "implicit-single-state") ||
+      (state === "implicit-single-state" && frame.chemicalStateIndex !== 0) ||
+      (declaredState !== null && declaredState !== frame.chemicalStateIndex) ||
+      (current && (!sameJson(current, frame) || evidence !== state))
+    )
+      throw new SketcherError(
+        "invalid-input",
+        "The saved structure or chemical state conflicts with the interaction page.",
+        "$.systemFrame",
+      );
+    current = frame;
+    evidence = state;
+  }
+  return current;
+}
+
+const preparedDiagrams = new WeakMap<object, SystemFrame | null>();
+
+/** The consistent H5MSM declaration, or null for an independent diagram.
+ * This does not authenticate the original source file. */
+export function getInteractionSystemFrame(
+  diagram: InteractionDiagram,
+): SystemFrame | null {
+  return preparedDiagrams.get(prepareInteractionDiagram(diagram))!;
+}
 
 export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
   const root = object(snapshotJson(input));
@@ -422,12 +485,7 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
       const origin = object(summary.provenance);
       if (Object.hasOwn(origin, "h5msmAtoms")) {
         checkIndexedAtoms(origin, binding, deposited);
-        const context = [
-          origin.frame,
-          origin.stateEvidence,
-          origin.preparationNote,
-          origin.depositedSource,
-        ];
+        const context = [origin.preparationNote, origin.depositedSource];
         if (indexedCount && !sameJson(indexedContext, context))
           fail(
             "Indexed summaries must describe the same frame and preparation.",
@@ -500,7 +558,7 @@ export function prepareInteractionDiagram(input: unknown): InteractionDiagram {
     prepareInteractionCartesianProjection(root.cartesianProjection, diagram);
   if (Object.hasOwn(root, "peptideDetails"))
     validateInteractionPeptideDetails(root.peptideDetails, diagram);
-  preparedDiagrams.add(root);
+  preparedDiagrams.set(root, checkSystemFrame(diagram));
   return diagram;
 }
 

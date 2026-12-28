@@ -3,6 +3,8 @@ import type {
   InteractionDiagramScene,
 } from "./interaction-scene.js";
 import { interactionTypeLabel } from "./interaction-scene.js";
+import { getInteractionSystemFrame } from "./interaction-diagram.js";
+import { describeSystemFrame } from "./system-frame.js";
 import {
   describeInteractionChemicalStates,
   getInteractionObservationMeasurements,
@@ -174,6 +176,22 @@ export function describeInteractionTarget(
 export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
   const page = scene.document.page;
   const native = page.native.page;
+  const systemFrame = getInteractionSystemFrame(scene.document);
+  const sourceStructureIndex =
+    native.structure_source_indices[page.structureIndex]!;
+  const count = native.occurrence_indices.length;
+  const scope = [
+    ...(systemFrame
+      ? [`Analysis · ${page.analysis.id}`, describeSystemFrame(systemFrame)]
+      : [`Structure ${page.structureIndex} · Source ${sourceStructureIndex}`]),
+    ...(scene.topology.partial && native.total_count > 0
+      ? [
+          count
+            ? `Retained query rows ${native.offset + 1}–${native.offset + count} of ${native.total_count}`
+            : `No rows retained at offset ${native.offset} of ${native.total_count}`,
+        ]
+      : []),
+  ];
   const visibleIndices = scene.observations.map((o) => o.occurrenceIndex);
   const context = {
     schemaVersion: 1 as const,
@@ -183,6 +201,9 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     analysis: page.analysis,
     parents: page.document.parents,
     structureIndex: page.structureIndex,
+    sourceStructureIndex,
+    systemFrame,
+    scope,
     composition: scene.document.composition,
     groups: scene.document.groups,
     ...(scene.document.peptideDetails && {
@@ -274,6 +295,7 @@ export function inspectInteractionDiagram(scene: InteractionDiagramScene) {
     legend: [
       `Showing ${visibleIndices.length} of ${scene.topology.observations.length} retained native observations; display filtering does not change source coverage.`,
       `Source: ${scene.topology.coverage}${scene.topology.partial ? "; partial page" : ""}; frame ${page.structureIndex}; method ${native.method}.`,
+      ...scope,
       describeInteractionChemicalStates(page),
       "Each observation retains its complete ordered native participants; rows identify roles and constituent atom counts.",
       "Fragment summaries and participant groups are visual presentations; original atom bindings remain retained. Source summaries declare unavailable chemical detail and cannot be expanded without an actual prepared depiction.",

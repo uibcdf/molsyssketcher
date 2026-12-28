@@ -320,6 +320,8 @@ export function renderInteractionDiagramSvg(
     producer: scene.document.page.native.page.software,
     reader: scene.document.page.reader,
     structureIndex: scene.document.page.structureIndex,
+    sourceStructureIndex: inspection.sourceStructureIndex,
+    systemFrame: inspection.systemFrame,
     coverage: scene.topology.coverage,
     evaluationScope: scene.document.page.native.evaluationScope,
     partial: scene.topology.partial,
@@ -711,6 +713,7 @@ export function renderInteractionFigure(
   const details = [
     `${display.visibleCount} shown of ${display.retainedCount} retained · ${pagination.total} in native query · frame ${structureIndex} · ${coverage}`,
     `Method: ${method}`,
+    ...figures.scope,
     describeInteractionChemicalStates(scene.document.page),
     "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
     ...describeInteractionPeptides(scene.document),

@@ -88,6 +88,11 @@ measurement records remain significant.
 The [duplicate field checks](TESTS_AND_VALIDATION.md#opening-files-with-repeated-fields)
 cover both file readers and original quantity text. Chromium and staged
 Qt retain an unsaved draft and the live 1BRS model on refusal.
+The [structure checks](TESTS_AND_VALIDATION.md#checking-the-saved-structure-in-a-figure)
+bind H5MSM summaries to their native page and prepared contexts. In both hosts
+the printed labels and metadata agree with the original structures, including
+the two historical 1BRS pages. A coherent change to the stored row still
+requires the original file to detect. S16 and W14 remain open.
 S15 repeats session, interface and 3D checks in fresh processes.
 The [lifetime receipt](evidence/system_lifetime_20261226.json)
 includes a real reload during an outstanding read in Chromium, standalone
