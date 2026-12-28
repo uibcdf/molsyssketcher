@@ -410,6 +410,12 @@ In **Molecular View**, open ASP D39 from the ionic 1BRS file. Type
 | `deposited 2896` | OD1 | 17 | 2896 | `2899` |
 | `deposited ID 2896` | O | 14 | 2893 | `2896` |
 
+These two deposited searches also work on the [ionic gallery drawing](WORKSPACE_DESIGN.md#read-a-contact)
+and its saved molecular JSON. The retained atom map supplies the
+deposited index and ID. A gallery carrier index does not establish a
+prepared topology index. Search by topology only when the drawing
+provides that separate map.
+
 The indices identify rows starting at zero. The ID is the original
 identifier from the deposited file. Use its exact spelling. For a
 numeric search with multiple results, choose a row in **Inspect target**

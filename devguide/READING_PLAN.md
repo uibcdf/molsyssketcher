@@ -1,22 +1,22 @@
 # Reading molecules and interactions
 
-Proposed development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
+Development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
 
-**Start with R1 in the live workspace.** Give a researcher one place to
-see the selected role, how it relates to the open molecule, its measurement
-and the scope of that measurement. Use the existing 1IEP pair as the
-first comparison. Keep the editor at its [accepted scope](EDITOR.md)
-while we test this change.
+**1 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
+shows the selected contact beside the existing drawings. Next, R2 should
+make the relevant controls easier to find while keeping the measurements,
+verification state, both cameras and unsaved work in place.
+Keep the editor at its [accepted scope](EDITOR.md).
 
 [Visual study and alternatives](pending_proposals/reading_workspace.md) ·
 [Downloadable HTML](evidence/reading_20261228/study.html) ·
 [Measured limits](evidence/reading_20261228/receipt.json)
 
-![STI in context, with its selected acceptor and the other roles visible](evidence/reading_20261228/ligand.png)
+![The live 1IEP workspace with occurrence 3 and its acceptor selected](evidence/contact_20261228/1iep.png)
 
 The study answers a layout question with fixed examples. The six steps
-below concern the application and library. **All six remain proposed.**
-They have no assigned version. W14 on the [earlier candidate](WORKSPACE_DESIGN.md#review-on-nauta)
+below concern the application and library. They have no assigned version.
+W14 on the [earlier candidate](WORKSPACE_DESIGN.md#review-on-nauta)
 and S16 on [reopened sessions](RESUMING.md#prepare-the-system-session-review)
 remain separate maintainer decisions.
 
@@ -24,7 +24,7 @@ remain separate maintainer decisions.
 
 | Step | State | Change | Evidence needed |
 | --- | --- | --- | --- |
-| R1 | todo | Show the selected contact beside the existing drawing. Start with the live 1IEP gallery, then exercise ionic 1BRS. | Switch 3 → 4 → 3 by pointer and keyboard. See the selected acceptor, its parent, H ··· A distance, units and verification state together. Compare BTS and return. Check OD1 by index and ID. Refuse a file and keep both views. |
+| R1 | done | Show the selected contact beside the existing drawing. | [Chromium and staged Qt](#r1-in-the-live-workspace) switched 3 → 4 → 3 by pointer and keyboard, displayed the acceptor, parent, H ··· A distance, unit and verification state, visited STI from BTS, resolved OD1 by index and ID and refused a replacement with both views intact. |
 | R2 | todo | Reorganize the host around the drawings. Move controls into the task that uses them. | Repeat R1 with all real controls available in Chromium and standalone Qt. Save and reopen an unsaved draft through its own actions. Check navigation lock, both cameras, focus, error recovery and each view on its own. |
 | R3 | todo | Improve molecular reading at fit. Try the local crop and collision-aware placement for labels and occurrence marks. | Inspect charged, isotopic, mapped and stereo labels, BTS mass and anchored marks, 69-atom STI and both open fragments. Compare the original chemical geometry, masks, mark anchors and picks. Check a crowded example outside the study. |
 | R4 | todo | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | Inspect all 16 historical occurrences, including reversed donors. Change pages and filters. Check all six water roles and ten values, the shared oxygen and the two isotope labels. Keep both legs visible. Locate and restore the full diagram with the same pins and filter. |
@@ -35,6 +35,41 @@ R3 and R4 can proceed independently once R1 establishes the shared
 selection behavior. Run the relevant R5 controls with each increment.
 R6 is the human review of this proposal. Technical work can proceed
 while screen reviews are deferred.
+
+## R1 in the live workspace
+
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·
+[Linux receipt](evidence/contact_20261228/receipt.json) ·
+[Ionic 1BRS at 1024](evidence/contact_20261228/1brs.png)
+
+The host now presents one active role from the visible scene. The
+selector, diagram and searchable inspector agree on the visual ID.
+Following a role remains explicit. The contact and inspector table use
+the same visible observation from `view.inspect()`, including the full
+value and unit. Changing a filter or replacing a scene retires the
+old options and member actions. The helper in
+[`workspace-contact.mjs`](../examples/workspace-contact.mjs) owns no
+scientific document or independent subscription.
+
+At 768 CSS pixels high, these are the vertical bounds of the reading
+including coverage and verification, measured from the top of the page
+with both views visible. Each role selector uses 14 CSS px and the
+primary value uses 14.4 CSS px at the default font size.
+
+| Width | STI acceptor in Chromium and Qt | ASP group in Chromium | ASP group in Qt |
+| ---: | ---: | ---: | ---: |
+| 1366 | 267–370 | 267–408 | 267–408 |
+| 1140 | 275–377 | 275–436 | 275–436 |
+| 1139 | 275–377 | 275–436 | 275–436 |
+| 1024 | 290–429 | 290–451 | 275–436 |
+
+The molecular drawing and selected interaction outline fit in these
+viewports. At 390 the views stack. Scrolling to the interaction pane
+brings the whole reading into view even with the root font enlarged
+to 150%. At that size the ionic outline is further down the page.
+The fitted diagram still has small embedded labels. The larger text
+is in the host, outside the SVG. Molecular cropping, placement, dense
+comparisons and unguided evaluation remain open.
 
 ## What belongs on screen
 
@@ -55,9 +90,9 @@ analysis. Preserve the independent diagram if there is no matching molecule.
 
 ## Keep the library reusable
 
-For R1, extract the existing selection presentation from
-[`examples/workspace.mjs`](../examples/workspace.mjs) into a small host
-module. Reuse the accepted view, exact scene generation,
+Use the selection presentation extracted from
+[`examples/workspace.mjs`](../examples/workspace.mjs) in R1.
+Reuse the accepted view, exact scene generation,
 [`view.inspect()` and atom sources](../src/interaction-inspection.ts),
 the [existing inspectors](../src/inspectors.ts) and
 [workspace relationships](INTERACTION_SNAPSHOT_PROFILE.md#reading-the-two-sources).

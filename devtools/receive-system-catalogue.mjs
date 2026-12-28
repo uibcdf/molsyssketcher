@@ -8,6 +8,7 @@ import { receiveLinks } from "./receive-system-links.mjs";
 import { receivePresence } from "./receive-system-presence.mjs";
 import { receiveInterface } from "./receive-system-interface.mjs";
 import { receiveLocator } from "./receive-workspace-locator.mjs";
+import { receiveContact } from "./receive-workspace-contact.mjs";
 import { receiveViewer } from "./receive-system-viewer.mjs";
 import {
   writeSession,
@@ -347,6 +348,7 @@ export const systemJourneys = new Map([
   ["presence", receivePresence],
   ["interface", receiveInterface],
   ["locate", receiveLocator],
+  ["contact", receiveContact],
   ["viewer", receiveViewer],
   ["session", writeSession],
   ["session-open", openSession],

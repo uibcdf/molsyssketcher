@@ -40,10 +40,49 @@ remains open.
    A collaborator must be able to identify each source, the preparation,
    the measured distance and the meaning of the boundary marks.
 
+## Read a contact
+
+Open **1IEP · Hydrogen bonds** from the starting page or choose
+**1IEP · ligand STI** under **Example**. The two drawings start with
+no selection. Above the diagram, read the analysis name, structure,
+visible count, retained count and original query total.
+
+1. In **Choose a role**, select **Occurrence 3 · Acceptor**. The donor
+   is MET 318 on chain A. The acceptor is N `atom:4` of STI. Read the
+   hydrogen–acceptor distance of 0.19556027203908244 nm.
+2. Press Tab and Enter on **Select atom in Molecular View** to mark the
+   nitrogen. Change the role to **Occurrence 4 · Acceptor**. ASP 381
+   on chain A donates to O `atom:35`, with a distance of
+   0.19644004174302146 nm. The molecular selection stays on the
+   nitrogen until you explicitly follow the oxygen. A blue action
+   indicates the member currently selected in the matching drawing.
+3. Click a role row in the diagram or use **Select target** in the
+   inspector. All three paths share the same selection. Expand
+   **Measurements** in the inspector for all values and declared limits.
+   **Clear selection** retires the reading. Filtering a contact out
+   removes its role choices.
+
+![Occurrence 3 on STI with its donor, hydrogen–acceptor distance and the nitrogen selected in both views](evidence/contact_20261228/1iep.png)
+
+For a comparison, open **1IEP · independent BTS** and pin the reference.
+Select the same acceptor. **Inspect temporarily** opens STI and selects
+its nitrogen. **Return to BTS** restores the independent drawing. Even
+if BTS also has an `atom:4`, that number alone cannot connect it to STI.
+
+In **1BRS · barstar ASP D39**, choose **Occurrence 0 · Negative**.
+The listed members are CG, OD1 and OD2. Select OD1, then OD2. The
+reported minimum distance of 0.24972514891376116 nm belongs to the
+two charged groups and stays fixed. A checked H5MSM structure can
+also identify the closest pair by stored index. The ordinary gallery
+JSON leaves the quantities unverified. The [index and ID guide](SYSTEMS_PROFILE.md#find-an-atom-by-index-or-id)
+explains why searching for `2896` finds two different oxygens.
+
+![Ionic 1BRS with OD1 selected, the three group members and the group minimum distance](evidence/contact_20261228/1brs.png)
+
 ## Screen and controls
 
 The current workspace starts with example shortcuts for the available
-sources. **Automatic** shows two drawings side by side from 1140 CSS
+sources. **Automatic** shows two drawings side by side from 1024 CSS
 pixels and stacks them below that width. **Layout** also offers **Split**,
 **Stacked**, **Molecular only** and **Interaction only**. Split width ranges
 from 32 to 68 percent for the molecular pane. At 740 CSS pixels or less a

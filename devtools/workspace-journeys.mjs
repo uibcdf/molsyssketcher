@@ -52,7 +52,9 @@ export async function receiveWorkspaceLinks({ page, check, click }) {
               row.innerText.includes("deposited"),
           ) &&
           (!ids.includes("OD1") ||
-            rows[1].innerText.includes("OD1 · carrier 17 → deposited 2896"))
+            rows[1].innerText.includes(
+              "OD1 · carrier 17 → deposited index 2896 · ID 2899",
+            ))
         );
       }, ids),
     );

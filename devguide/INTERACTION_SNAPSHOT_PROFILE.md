@@ -107,15 +107,16 @@ including its occurrence, participant index, role and atom bindings.
 | `summary` | The supplied parent label, atom IDs, reason and provenance. No prepared molecule is available for this parent. |
 | `multiple-parents` | The bindings span sources. There is no single molecule to show. |
 
-Click a role row in the diagram or use **Select target** in the interaction
-inspector. This leaves the other pane unchanged. For a single prepared atom,
-the action below the inspector opens the parent and selects the atom in
+Use **Choose a role** above the diagram, click a role row in the drawing
+or use **Select target** in the interaction inspector. This leaves the
+other pane unchanged. For a single prepared atom, the action beside the
+[contact reading](WORKSPACE_DESIGN.md#read-a-contact) opens the parent and selects the atom in
 that drawing. **Inspect temporarily** respects the pinned reference and
 the draft prompt. If the role changes during that prompt, the prior decision
 expires. A conflicting document disables the action. For a multi-atom
 role, each button follows one member while retaining the complete
 group. The carrier index comes from the native binding. If an exact
-covalent source map exists, the button also shows the deposited index.
+covalent source map exists, the button also shows the deposited index and ID.
 
 **Select atom in Molecular View** reuses an exact current drawing and its
 camera. If the atom is outside the viewport, the drawing fits again.

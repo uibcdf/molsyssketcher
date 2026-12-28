@@ -703,6 +703,55 @@ They cover native typed input, exact selection, empty matches, reactivation
 after clearing, filtering by the real diagram and disposal of the search field.
 [HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
 
+### Reading a contact in the live workspace
+
+For [R1](READING_PLAN.md#r1-in-the-live-workspace) under
+[#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80), use a fresh
+`$work` directory, the pinned Node and npm, the S13 Python profile with
+[MolSysViewer 0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
+and the Sabueso driver at `$SABUESO`. Use one build for all checks.
+The contact journey reads the staged gallery. The generated inputs are
+for the linked and coordinate checks below.
+
+```bash
+export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
+export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
+export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
+npm run build:experiment
+python -m devtools.system_catalogue_inputs "$work/inputs" --linked --interface
+python desktop/build.py "$work/app" --stage-only --editor --systems --viewer
+cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
+for journey in contact links interface locate
+do
+  node devtools/receive-system-catalogue.mjs "$work/site" \
+    "$work/browser-$journey" "$work/inputs" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-$journey" \
+    "$SABUESO" "$journey" "$work/inputs" --staged
+done
+cmp "$work/browser-contact/workspace.json" "$work/qt-contact/workspace.json"
+cmp "$work/browser-links/ionic.json" "$work/qt-links/ionic.json"
+python -m devtools.check_system_structures --links "$work/inputs" \
+  "$work/browser-links" "$work/qt-links"
+python -m devtools.check_system_interface "$work/inputs" \
+  "$work/browser-interface" "$work/qt-interface" --locate "$work/browser-locate" "$work/qt-locate"
+node devtools/receive-workspace-navigation.mjs "$work/site" "$work/navigation"
+node devtools/receive-workspace.mjs chromium "$work/site" "$work/browser-part" --participant-review
+node devtools/receive-workspace.mjs qt "$work/site" "$work/qt-part" "$SABUESO" --participant-review
+node devtools/receive-workspace-start.mjs "$work/site" "$work/browser-start"
+node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-start" "$SABUESO" start --staged
+```
+
+Compare the two `contact.json` files with the
+[Linux receipt](evidence/contact_20261228/receipt.json). Check the
+reading and the transformed selection outline separately. On narrow
+screens the receiver scrolls to the interaction pane. At 390 CSS px
+it also repeats the measurement at 150% root font size. The Qt runs
+use emulated viewport sizes. The participant review uses Sabueso Qt
+and the other Qt journeys use the staged standalone application.
+Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
+for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
+is available independently of these automated checks.
+
 ### Locating a selection in either view
 
 For [#75](https://git.uibcdf.org/MolI/molsyssketcher/issues/75), reuse the

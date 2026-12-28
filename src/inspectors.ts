@@ -389,10 +389,10 @@ export function createMolecularInspector(
                         topology: mapped.topologyIndex,
                         analysis: mapped.analysisIndex,
                         source: mapped.sourceIndex,
-                        ...(retained && {
-                          deposited: retained.sourceIndex,
-                          depositedId: retained.sourceAtomId,
-                        }),
+                      }),
+                      ...(retained && {
+                        deposited: retained.sourceIndex,
+                        depositedId: retained.sourceAtomId,
                       }),
                       ...(atom.isotope && { isotope: atom.isotope }),
                       ...(atom.atomMapNumber && { map: atom.atomMapNumber }),

@@ -20,9 +20,16 @@ supersedes: []
 
 In 1IEP, which ligand atom accepts the hydrogen bond from MET A318? A
 scientist should be able to point to N on STI, read the hydrogen–acceptor
-distance, and tell how much of the query is on screen. Today the diagram
-repeats a smaller STI beside the molecular drawing. The measurements can
-be a page away. Locating a role can take the ligand out of the frame.
+distance, and tell how much of the query is on screen. In the baseline
+the diagram repeats a smaller STI beside the molecular drawing. The
+measurements can be a page away. Locating a role can take the ligand
+out of the frame.
+
+**Live follow-up, 2026-12-28.** [R1](../READING_PLAN.md#r1-in-the-live-workspace)
+now shows the contact above the existing diagram and keeps the full
+precision in view. See the [application walkthrough](../WORKSPACE_DESIGN.md#read-a-contact)
+and [host checks](../evidence/contact_20261228/receipt.json).
+The crop, numbered marks and alternative diagrams below remain proposals.
 
 **Try the proposal.** Download the [single HTML file](../evidence/reading_20261228/study.html)
 and open it locally. It needs no server or network. Choose occurrence 4,
@@ -70,7 +77,7 @@ on [ba58b53](https://git.uibcdf.org/MolI/molsyssketcher/commit/ba58b538e2a6d9946
 At 1366 × 768, the 1BRS ASP page has 46 controls including disabled
 ones, a document height of 1635 CSS pixels and an interaction inspector
 starting at y = 861. Reducing width from 1140 to 1139 moves the second
-drawing from y = 368 to y = 1346. In the current 1IEP example the
+drawing from y = 368 to y = 1346. In the baseline 1IEP example the
 interaction inspector starts at y = 841.
 
 The read-only study makes room by omitting other tasks. In the following

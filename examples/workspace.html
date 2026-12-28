@@ -655,12 +655,7 @@
     #workspace[data-layout="interaction"] [data-workspace-panel="molecular"],
     #workspace[data-compact]
       [data-workspace-panel]:not([data-active])
-      > :is(
-        fieldset,
-        [data-role-target],
-        [data-role-matches],
-        [data-deposited-boundaries]
-      ) {
+      > :is(fieldset, [data-role-matches], [data-deposited-boundaries]) {
       display: none;
     }
     #workspace[data-compact] [data-active] {
@@ -732,6 +727,7 @@
       outline-offset: 2px;
     }
     [data-workspace-panel] {
+      container-type: inline-size;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-content: start;
@@ -748,6 +744,9 @@
     [data-workspace-panel] > svg {
       width: 100%;
       height: clamp(340px, 52vh, 720px);
+    }
+    #workspace[data-layout="split"] [data-workspace-panel="interaction"] > svg {
+      height: clamp(330px, min(52vh, 100vh - 435px), 720px);
     }
     .drawing-tools {
       grid-column: 2;
@@ -808,20 +807,88 @@
       grid-row: 1;
       align-self: center;
     }
-    .diagram-key {
+    .diagram-legend {
       padding-block: 6px;
       color: #35525d;
       border-top: 1px solid #d6e3e5;
       overflow-wrap: anywhere;
       font-size: 14px;
     }
-    .diagram-key strong {
+    .diagram-legend strong {
       display: block;
       color: #17323b;
       font-size: 15px;
     }
-    .diagram-key span:last-of-type {
+    .diagram-key {
+      font-size: max(14px, 0.9rem);
+      overflow-wrap: anywhere;
+    }
+    .contact-scope,
+    [data-contact-reading]:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+    }
+    .contact-scope select {
+      color: #124d42;
+      border-color: #64998c;
+      font-weight: 600;
+      padding-inline: 0.35em;
+      text-overflow: ellipsis;
+    }
+    .contact-scope {
+      font-size: max(14px, 0.875rem);
+      column-gap: 5px;
+    }
+    [data-quantity-scope] {
       color: #87470b;
+    }
+    [data-quantity-scope][data-verified] {
+      color: #135843;
+    }
+    [data-contact-reading]:not([hidden]),
+    [data-role-target]:not([hidden]) {
+      padding: 5px 10px;
+      color: #144940;
+      background: #edf8f5;
+      border-inline-start: 3px solid #167665;
+    }
+    [data-contact-reading] {
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-contact-reading] strong {
+      font-size: max(14px, 0.9rem);
+    }
+    [data-role-target]:not([hidden]) {
+      padding-top: 0;
+    }
+    [data-role-target] strong {
+      color: #15486c;
+      font-size: 1.125rem;
+    }
+    [data-role-target][data-group]:not([hidden]) {
+      gap: 4px;
+      align-items: stretch;
+    }
+    [data-role-target][data-group]:not([hidden]) span {
+      flex-basis: 100%;
+    }
+    [data-role-target][data-group] button {
+      flex: 1 1 11.5em;
+      font-size: max(14px, 0.875rem);
+      font-weight: 500;
+      padding: 0.25em 0.4em;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+      text-wrap: balance;
+    }
+    [data-role-target] button[data-selected] {
+      background: #15486c;
+      border-color: #15486c;
+      color: white;
     }
     [data-observation-filter] {
       margin-top: 0.5rem;
@@ -944,7 +1011,6 @@
       color: #304e61;
       overflow-wrap: anywhere;
     }
-    [data-role-target],
     [data-role-matches] {
       padding: 0.65em;
       border-inline-start: 3px solid #397568;
@@ -1008,22 +1074,52 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+    @media (min-width: 1024px) and (max-width: 1280px) {
+      #examples {
+        padding-block: 7px;
+        row-gap: 5px;
+      }
+      #actions {
+        padding-block: 6px;
+      }
+      #actions,
+      #exports {
+        gap: 6px;
+      }
+      #exports button {
+        padding-inline: 0.3em;
+      }
+      #view-tools {
+        row-gap: 0;
+        margin-block: 6px;
+      }
+      #workspace[data-layout="split"] [data-workspace-panel] {
+        row-gap: 5px;
+        padding: 9px;
+      }
+      #workspace[data-layout="split"] [data-workspace-panel] > svg {
+        height: clamp(330px, min(52vh, 100vh - 435px), 720px);
+      }
+    }
     @media (max-width: 1140px) {
       .examples-picker {
         margin-inline-start: 0;
       }
     }
-    @media (max-width: 550px) {
-      h1 {
-        width: 100%;
-      }
+    @container (max-width: 29rem) {
       .drawing-tools {
         grid-column: 1/-1;
         grid-row: 2;
         justify-self: start;
+        flex-wrap: wrap;
       }
       [data-workspace-panel] > h2 {
         grid-column: 1/-1;
+      }
+    }
+    @media (max-width: 550px) {
+      h1 {
+        width: 100%;
       }
       #exports {
         margin-inline-start: 0;
@@ -1357,7 +1453,14 @@
       <select data-participants aria-label="Prepared participant"></select>
       <button type="button" data-visit>Show in Molecular View</button>
     </div>
-    <div class="reference-tools" data-role-target hidden></div>
+    <section class="diagram-key" aria-label="Contact and coverage" hidden>
+      <div class="contact-scope">
+        <span data-coverage></span>
+        <span data-quantity-scope></span>
+      </div>
+      <div data-contact-reading hidden></div>
+      <div class="reference-tools" data-role-target hidden></div>
+    </section>
   </template>
   <dialog id="session-picker" aria-labelledby="session-title">
     <h2 id="session-title">Locate the session's H5MSM file</h2>

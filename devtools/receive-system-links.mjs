@@ -377,7 +377,9 @@ export async function receiveLinks({
       (await page.evaluate(() =>
         document
           .querySelector('[data-role-atom="OD1"]')
-          .textContent.includes("analysis 17 → deposited 2896"),
+          .textContent.includes(
+            "analysis 17 · prepared 17 → deposited index 2896 · ID 2899",
+          ),
       )),
   );
   await click('[data-role-atom="OD1"]');

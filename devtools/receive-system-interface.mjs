@@ -162,6 +162,8 @@ export async function receiveInterface(ctx) {
         wholeReadings() && details.scrollWidth <= details.clientWidth + 1;
       details.style.removeProperty("width");
       return {
+        contact: document.querySelector("[data-contact-reading]").innerText,
+        scope: document.querySelector("[data-quantity-scope]").innerText,
         title: details.querySelector("summary").innerText,
         caption: caption.innerText,
         limits: caption.querySelector("[data-limits]")?.innerText,
@@ -177,6 +179,18 @@ export async function receiveInterface(ctx) {
       };
     }, table);
     const index = native.occurrence_indices.indexOf(occurrence);
+    const field = key.startsWith("ionic")
+      ? "distance"
+      : (leg ? "leg_" + leg + "_" : "") + "hydrogen_acceptor_distance";
+    check(
+      key + "_same_reading_by_drawing",
+      shown.scope === "Verified" &&
+        shown.contact.includes("Coordinates checked · Stored structure 0") &&
+        shown.contact.includes(
+          native.measurements[field][index] + " " + native.measure_units[field],
+        ) &&
+        (field !== "distance" || shown.contact.includes("NH2 (10) – OD1 (17)")),
+    );
     check(key + "_unbroken_measurements", shown.whole);
     const hbond = "H–A < 0.25 nm · D–H–A > 2.0943951023931953 rad";
     const expected = key.startsWith("ionic")
@@ -213,6 +227,8 @@ export async function receiveInterface(ctx) {
     "synthetic_reference_verifies_records_only",
     await page.evaluate(
       (s) =>
+        document.querySelector("[data-quantity-scope]").innerText ===
+          "Records only" &&
         document
           .querySelector(s + " caption")
           .innerText.includes("Records only · Coordinates not checked"),
@@ -221,12 +237,26 @@ export async function receiveInterface(ctx) {
   );
   await archive("temporal");
   const empty = await step("temporal_empty", "next");
+  check(
+    "no_contact_on_empty_frame",
+    await page.evaluate(
+      () =>
+        document.querySelector("[data-coverage]").innerText ===
+          "Evaluated · no observations" &&
+        !document.querySelector(".contact-scope select"),
+    ),
+  );
   const missing = await step("temporal_unevaluated", "next");
   check(
     "coverage",
     isDeepStrictEqual(first.visible, [0, 1]) &&
       empty.position.endsWith("Evaluated · no observations") &&
-      missing.position.endsWith("Not evaluated"),
+      missing.position.endsWith("Not evaluated") &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("[data-coverage]").innerText ===
+          "Structure not evaluated",
+      )),
   );
 
   const charge = await open("1iep-cation-pi");
@@ -541,6 +571,11 @@ export async function receiveInterface(ctx) {
       const text = document.querySelector(s + " caption").innerText;
       return (
         text.includes("Unverified page measurements") &&
+        document.querySelector("[data-quantity-scope]").innerText ===
+          "Unverified" &&
+        !document
+          .querySelector("[data-contact-reading]")
+          .innerText.includes("Coordinates checked") &&
         text.includes("Declared limits") &&
         !text.includes("Coordinates checked")
       );
@@ -576,7 +611,13 @@ export async function receiveInterface(ctx) {
   );
   check(
     "clear_selection_retires_measurements",
-    await page.evaluate((s) => !document.querySelector(s), table),
+    await page.evaluate(
+      (s) =>
+        !document.querySelector(s) &&
+        !document.querySelector("[data-contact-reading] strong") &&
+        !document.querySelector(".contact-scope select").value,
+      table,
+    ),
   );
   writeFileSync(join(output, "elapsed-ms.json"), JSON.stringify(elapsedMs));
 }

@@ -21,12 +21,12 @@ async function receive({ page, check }) {
       () =>
         document.querySelector("#status").textContent === "Workspace opened.",
     );
-    for (const width of [1366, 1024, 768, 390]) {
+    for (const width of [1366, 1140, 1139, 1024, 768, 390]) {
       await page.setViewportSize({ width, height: 768 });
       await page.waitForFunction(
         (width) =>
           document.querySelector("#workspace").dataset.layout ===
-          (width >= 1140 ? "split" : "stacked"),
+          (width >= 1024 ? "split" : "stacked"),
         width,
       );
       check(
@@ -36,6 +36,7 @@ async function receive({ page, check }) {
             "[data-workspace-panel=interaction]",
           );
           const key = panel.querySelector(".diagram-key");
+          const legend = panel.querySelector(".diagram-legend");
           const size = (tag) => parseFloat(getComputedStyle(tag).fontSize);
           const drawing = panel
             .querySelector(":scope > svg")
@@ -43,12 +44,16 @@ async function receive({ page, check }) {
           return (
             document.documentElement.scrollWidth <= innerWidth &&
             key.clientWidth > 0 &&
-            key.textContent.includes("Barnase · ARG A:83") &&
-            key.textContent.includes("Barstar · ASP D:39") &&
+            legend.textContent.includes("Barnase · ARG A:83") &&
+            legend.textContent.includes("Barstar · ASP D:39") &&
             key.textContent.includes("1 visible · 1 retained · 1 in query") &&
-            key.textContent.includes("Page quantities unverified") &&
+            key.querySelector("[data-quantity-scope]").innerText ===
+              "Unverified" &&
+            document
+              .querySelector("#verification")
+              .innerText.includes("page quantities unverified") &&
             size(key) >= 14 &&
-            size(key.querySelector("strong")) >= 15 &&
+            size(legend.querySelector("strong")) >= 15 &&
             (innerWidth !== 1366 || drawing.top + scrollY <= 340)
           );
         }),

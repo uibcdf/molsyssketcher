@@ -3,11 +3,8 @@ import {
   createInteractionInspector,
   createMolecularInspector,
   createSketcherWorkspace,
-  describeInteractionLimits,
-  describeInteractionMeasurementField,
   describeInteractionTarget,
   describeSystemFrame,
-  getInteractionObservationMeasurements,
   getInteractionPageStatus,
   getInteractionSystemFrame,
   inspectInteractionTemporalSummary,
@@ -31,6 +28,12 @@ import {
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
+import {
+  mountContact,
+  renderMeasurements,
+  selectedOccurrence,
+  selectionCaption,
+} from "./workspace-contact.mjs";
 import { interactionCsv, temporalFigure } from "./workspace-exports.mjs";
 
 const element = (id) => document.getElementById(id);
@@ -39,7 +42,7 @@ const layout = element("layout");
 const compact = element("compact");
 const activePane = element("active-pane");
 const narrow = matchMedia("(max-width: 740px)");
-const roomForBoth = matchMedia("(min-width: 1140px)");
+const roomForBoth = matchMedia("(min-width: 1024px)");
 let previousLayout = "auto";
 let onlyPane;
 function applyLayout() {
@@ -334,96 +337,6 @@ function confirmReplacement(editor) {
   });
 }
 
-// Resolve the native row by occurrence ID on its own page, including
-// repeated contacts and later pages whose first occurrence is not zero.
-function renderMeasurements(
-  page,
-  occurrence,
-  { compact, verified, role, coordinates },
-) {
-  const values = getInteractionObservationMeasurements(page, occurrence);
-  if (!values?.length) return null;
-  const label = describeInteractionMeasurementField;
-  const reading = ({ value, unit }) => value + " " + unit;
-  if (compact && values.length === 1) {
-    const text = document.createElement("span");
-    text.dataset.measurements = "";
-    text.textContent = label(values[0].field) + " " + reading(values[0]);
-    return text;
-  }
-  const details = document.createElement("details");
-  details.dataset.measurements = "";
-  const summary = document.createElement("summary");
-  summary.textContent = compact
-    ? values.length + " measurements"
-    : "Measurements · Structure " +
-      page.structureIndex +
-      " · Occurrence " +
-      occurrence;
-  const table = document.createElement("table");
-  const leg = role?.match(/^leg_([1-3])_/u)?.[1];
-  const caption = table.createCaption();
-  caption.textContent = verified
-    ? "Host verified · " +
-      (coordinates ?? "Records only · Coordinates not checked")
-    : "Unverified page measurements";
-  if (leg) caption.textContent += " · Selected role on leg " + leg;
-  if (values.some(({ field }) => /(^|_)(dha|hda)_angle$/.test(field)))
-    caption.textContent += " · D = donor, H = hydrogen, A = acceptor";
-  const limits = describeInteractionLimits(page);
-  if (limits) {
-    const note = document.createElement("span");
-    note.dataset.limits = "";
-    note.textContent = "Declared limits · " + limits;
-    caption.append(note);
-  }
-  for (const item of values) {
-    const row = table.insertRow();
-    row.dataset.field = item.field;
-    if (leg && item.field.startsWith("leg_" + leg + "_"))
-      row.dataset.selectedLeg = leg;
-    const field = document.createElement("th");
-    field.scope = "row";
-    field.textContent = label(item.field);
-    row.append(field);
-    row.insertCell().textContent = reading(item);
-  }
-  details.append(summary, table);
-  return details;
-}
-
-function selectedOccurrence(accepted, pick) {
-  return pick?.kind === "observation"
-    ? accepted?.scene.observations.find((row) => row.id === pick.visualId)
-        ?.occurrenceIndex
-    : pick?.member?.occurrenceIndex;
-}
-
-function showSelectedMeasurements(panel, accepted, pick) {
-  const inspector = panel.querySelector(":scope > fieldset");
-  if (!inspector) return;
-  const previous = inspector.querySelector("[data-measurements]");
-  const occurrence = selectedOccurrence(accepted, pick);
-  const next =
-    accepted && occurrence !== undefined
-      ? renderMeasurements(accepted.document.page, occurrence, {
-          verified: accepted.pageVerifiedByHost,
-          coordinates: catalogue?.coordinates(
-            accepted.document.page,
-            occurrence,
-          ),
-          role: pick.member?.role,
-        })
-      : null;
-  if (!next) {
-    previous?.remove();
-    return;
-  }
-  next.open = previous?.open ?? false;
-  if (previous) previous.replaceWith(next);
-  else inspector.append(next);
-}
-
 // The inspector searches targets. This control changes the visible subset
 // for both the diagram and its complete figure, keeping the native page.
 function mountObservationFilter(panel, view, ready) {
@@ -436,7 +349,7 @@ function mountObservationFilter(panel, view, ready) {
   const only = filter.querySelector("[data-only]");
   const all = filter.querySelector("[data-all]");
   const warning = filter.querySelector("[data-warning]");
-  panel.querySelector(".diagram-key").append(filter);
+  panel.querySelector(".diagram-legend").append(filter);
 
   let generation;
   function refresh() {
@@ -597,6 +510,7 @@ function mountSourceLabels(
   { molecular, interaction },
   reference,
   participants,
+  contact,
 ) {
   const moleculeTitle = document.createElement("h2");
   const source = document.createElement("p");
@@ -607,21 +521,15 @@ function mountSourceLabels(
   const relationship = document.createElement("p");
   const analysis = document.createElement("p");
   const key = document.createElement("div");
-  key.className = "diagram-key";
+  key.className = "diagram-legend";
   const names = document.createElement("strong");
-  const coverage = document.createElement("span");
-  const integrity = document.createElement("span");
-  key.append(
-    names,
-    coverage,
-    " · Schematic lengths do not represent distances. ",
-    integrity,
-  );
+  const coverage = contact.querySelector("[data-coverage]");
+  key.append(names, "Schematic lengths do not represent distances.");
   relationship.className = analysis.className = "workspace-source";
   analysis.dataset.workspaceAnalysis = "";
   molecularPanel.prepend(moleculeTitle, source, relationship, reference);
-  interactionPanel.prepend(diagramTitle, analysis, participants);
-  interactionPanel.append(key);
+  interactionPanel.prepend(diagramTitle, analysis, contact);
+  interactionPanel.append(participants, key);
 
   let previousMolecule, previousScene, previousLink, match;
   return function refresh(link) {
@@ -637,9 +545,6 @@ function mountSourceLabels(
       : accepted.pageVerifiedByHost
         ? "Page quantities verified by PyUnitWizard"
         : "Schema checked · page quantities unverified";
-    integrity.textContent = accepted?.pageVerifiedByHost
-      ? ""
-      : "Page quantities unverified.";
     if (
       molecule === previousMolecule &&
       accepted?.scene === previousScene &&
@@ -660,7 +565,7 @@ function mountSourceLabels(
         (cuts ? ` · ${cuts} covalent continuations` : "")
       : "";
     const page = diagram?.page;
-    key.hidden = !page;
+    key.hidden = contact.hidden = !page;
     if (page) {
       const labels = diagram.parents.map((parent) => parent.label);
       names.textContent =
@@ -727,64 +632,6 @@ function mountSourceLabels(
   };
 }
 
-function selectionCaption(view) {
-  const { accepted, selection } = view.state;
-  if (!selection) return "Selection cleared";
-  const { scene } = accepted;
-  switch (selection.kind) {
-    case "atom": {
-      const atom = view.inspectSelection(selection).semantic;
-      return [
-        atom.element,
-        atom.id,
-        ...(atom.atomMapNumber ? ["Atom map " + atom.atomMapNumber] : []),
-      ].join(" · ");
-    }
-    case "bond":
-      return [
-        selection.semanticId,
-        ...view.inspectSelection(selection).semantic.atoms,
-      ].join(" · ");
-    case "participant": {
-      const { occurrenceIndex, participantIndex, atoms } = selection.member;
-      const row = scene.incidences.find(
-        (item) => item.id === selection.visualId,
-      );
-      const label = `${row.label.text} · Occurrence ${occurrenceIndex} · Participant ${participantIndex}`;
-      const [atom] = atoms;
-      if (!atom || !atoms.every((a) => a.parentIndex === atom.parentIndex))
-        return label;
-      const parent = scene.document.parents.find(
-        (p) => p.parentIndex === atom.parentIndex,
-      );
-      const details = [parent.label];
-      if (atoms.length === 1) {
-        const source = parent.summary?.provenance.h5msmAtoms?.find(
-          (a) => a.index === atom.index,
-        );
-        if (source?.name) details.push(source.name);
-        details.push(atom.atomId);
-      }
-      return label + "\n" + details.join(" · ");
-    }
-    case "observation":
-      return scene.observations.find((item) => item.id === selection.visualId)
-        .title.text;
-    case "group":
-      return scene.groups.find((item) => item.id === selection.visualId).title
-        .text;
-    case "parent-summary":
-    case "molecular": {
-      const parent = scene.fragments.find(
-        (item) => item.parentIndex === selection.parentIndex,
-      );
-      return selection.kind === "molecular"
-        ? parent.title.text + " · " + selection.molecular.semanticId
-        : parent.title.text;
-    }
-  }
-}
-
 function mountDrawingNavigation(panel, view, viewName) {
   const button = document.createElement("button");
   button.type = "button";
@@ -819,8 +666,6 @@ function mountDrawingNavigation(panel, view, viewName) {
   tools.append(button, expand);
   const svg = panel.querySelector(":scope > svg");
   svg.before(tools);
-  const key = panel.querySelector(".diagram-key");
-  if (key) svg.after(key);
   applyLayout();
 
   // Repeated visits share the camera from before the first Locate. A new
@@ -890,8 +735,7 @@ function mountMolecularSession(
   const views = workspace.views;
   const { molecular, interaction } = views;
   const ui = element("reference-navigation").content.cloneNode(true);
-  const [reference, participants, roleTools] = ui.children;
-  interactionPanel.append(roleTools);
+  const [reference, participants, contact] = ui.children;
   const matches = document.createElement("div");
   matches.className = "reference-tools";
   matches.dataset.roleMatches = "";
@@ -907,12 +751,21 @@ function mountMolecularSession(
     views,
     reference,
     participants,
+    contact,
   );
   const refreshFilter = mountObservationFilter(
     interactionPanel,
     interaction,
     () => ready(),
   );
+  const reading = mountContact(contact, interactionPanel, workspace, {
+    ready: () => ready(),
+    coordinates: (page, id) => catalogue?.coordinates(page, id),
+    follow(parent, atom, current) {
+      if (current) selectAtom(atom);
+      else void switchMolecule(parent, atom);
+    },
+  });
   let pinned = false;
   let original;
   let source, diagram, match, link, rolePick, pendingRole, atomPick;
@@ -930,7 +783,7 @@ function mountMolecularSession(
       note.setAttribute("role", "status");
       note.textContent = "Historical interactions · original molecular context";
       // A host may retire the diagram while the user is visiting a molecule.
-      participants.after(note);
+      contact.before(note);
       let sourceEdited = false;
       const reviseInteractionScope = () => {
         if (!interaction.state.accepted || !molecular.state.accepted) return;
@@ -1006,10 +859,8 @@ function mountMolecularSession(
     // Keep mapped actions beside the drawings, ahead of the editor.
     if (link) {
       molecularPanel.querySelector(":scope > svg").after(matches);
-      interactionPanel.querySelector(":scope > .diagram-key").after(roleTools);
     } else {
       if (matches.nextElementSibling) molecularPanel.append(matches);
-      if (roleTools.nextElementSibling) interactionPanel.append(roleTools);
     }
     match = refreshLabels(link);
     reviseScope?.();
@@ -1056,6 +907,7 @@ function mountMolecularSession(
 
   function updateMatches() {
     const pick = (atomPick = molecular.state.selection);
+    reading.markAtom(pick);
     matches.replaceChildren();
     matches.hidden = pick?.kind !== "atom" || !diagram;
     if (matches.hidden) return;
@@ -1121,89 +973,10 @@ function mountMolecularSession(
         : "Show in Molecular View";
   }
 
-  // A role selection is passive. Only this explicit action can change the
-  // molecule. Retire the button with its pick, even within the same scene.
   function updateRole() {
     rolePick = interaction.state.selection;
     refreshFilter();
-    showSelectedMeasurements(
-      interactionPanel,
-      interaction.state.accepted,
-      rolePick,
-    );
-    const role = rolePick && workspace.selectedRole;
-    roleTools.replaceChildren();
-    roleTools.hidden = !role;
-    if (!role) return;
-    const label = document.createElement("span");
-    roleTools.append(label);
-    if (role.kind === "multiple-parents") {
-      label.textContent = "This role spans multiple molecular sources.";
-      return;
-    }
-    const { parent, member } = role;
-    const linkedAtoms = role.kind === "summary" && link?.members(member);
-    if (role.kind === "summary" && !linkedAtoms) {
-      label.textContent = `${parent.label} · Source summary only. ${parent.summary.reason}`;
-      return;
-    }
-    if (match?.kind === "conflict") {
-      label.textContent =
-        "The prepared documents disagree. Check the molecular source.";
-      return;
-    }
-    if (
-      !linkedAtoms &&
-      original &&
-      sameMolecularContext(parent.molecule.context, original.context)
-    ) {
-      label.textContent = `Return to ${original.context.molecule.id} before selecting this atom.`;
-      return;
-    }
-    label.textContent = `${member.role.replaceAll("_", " ")} · occurrence ${member.occurrenceIndex} · ${parent.label}`;
-    const current = !!linkedAtoms || match?.parentIndex === parent.parentIndex;
-    const atoms = linkedAtoms || role.atoms;
-    const group = atoms.length > 1;
-    if (group)
-      label.textContent += ` · ${atoms.length} members. Choose one to inspect in Molecular View.`;
-    const pick = rolePick;
-    atoms.forEach((atom, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.followRole = "";
-      button.dataset.roleAtom = atom.id;
-      if (group) {
-        const binding = member.atoms[index];
-        const deposited = linkedAtoms
-          ? source.document.depiction.covalentContinuations?.retainedAtoms.find(
-              (row) => row.atomId === atom.id,
-            )
-          : diagram.document.covalentSourceMap?.atoms.find(
-              (row) => row.nativeIndex === binding.index,
-            );
-        button.textContent =
-          `${atom.element} · ${atom.id} · ${linkedAtoms ? "analysis" : "carrier"} ${binding.index}` +
-          (deposited ? ` → deposited ${deposited.sourceIndex}` : "");
-      } else {
-        label.textContent += ` · ${atom.element} ${atom.id}`;
-        button.textContent = current
-          ? "Select atom in Molecular View"
-          : pinned
-            ? "Inspect temporarily"
-            : "Show in Molecular View";
-      }
-      button.onclick = () => {
-        if (
-          !button.isConnected ||
-          !ready() ||
-          interaction.state.selection !== pick
-        )
-          return;
-        if (current) selectAtom(atom);
-        else void switchMolecule(parent, atom);
-      };
-      roleTools.append(button);
-    });
+    reading.refresh({ link, match, pinned, original, source });
   }
 
   function selectAtom(atom) {
@@ -1415,7 +1188,7 @@ function mountMolecularSession(
       disposeEditor?.();
       original = undefined;
       pin.onclick = picker.onchange = show.onclick = back.onclick = null;
-      roleTools.remove();
+      reading.dispose();
       matches.remove();
       form.onsubmit = cancelImport.onclick = null;
     },

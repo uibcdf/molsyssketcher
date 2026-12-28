@@ -450,15 +450,14 @@ export class MolecularSvgView {
       label += `, ${atom.hydrogenCount} attached hydrogen${atom.hydrogenCount === 1 ? "" : "s"}`;
     const document = this.#accepted!.document;
     const mapped = systemAtom(document, atom.id);
-    if (mapped) {
+    if (mapped)
       label += `, topology atom ${mapped.topologyIndex}, analysis atom ${mapped.analysisIndex}, source atom ${mapped.sourceIndex}`;
-      const retained =
-        document.depiction.covalentContinuations?.retainedAtoms.find(
-          (row) => row.atomId === atom.id,
-        );
-      if (retained)
-        label += `, deposited atom ${retained.sourceIndex}, deposited ID ${retained.sourceAtomId}`;
-    }
+    const retained =
+      document.depiction.covalentContinuations?.retainedAtoms.find(
+        (row) => row.atomId === atom.id,
+      );
+    if (retained)
+      label += `, deposited atom ${retained.sourceIndex}, deposited ID ${retained.sourceAtomId}`;
     if (info.measurement) {
       const { label: quantity, row, unit } = info.measurement;
       label +=

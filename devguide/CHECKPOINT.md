@@ -4,14 +4,19 @@ Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
-**Next development task.** Try [R1 in the live workspace](READING_PLAN.md)
+**Next development task.** R2 in the [reading plan](READING_PLAN.md)
 under [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
-The [visual review](pending_proposals/reading_workspace.md) and
-[offline study](evidence/reading_20261228/study.html) compare five fixed
-examples. The [technical checks](reporting_protocol.md#reading-study)
-cover the design file in Chromium and Qt WebEngine. All six proposed
-implementation steps remain open. The application and the two earlier
-review candidates are unchanged.
+**1 of 6 steps done.** Group the controls by task and repeat the
+[contact checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+with both views and an unsaved draft.
+
+R1 puts the [selected contact](WORKSPACE_DESIGN.md#read-a-contact),
+atom or summary, source, coverage, original reading and verification
+state together. Chromium and staged standalone Qt exercised 1IEP,
+independent BTS and ionic 1BRS. The [receipt](evidence/contact_20261228/receipt.json)
+also covers deposited atom search in a gallery drawing without a
+linked H5MSM file. The [offline study](evidence/reading_20261228/study.html)
+remains a separate comparison. W14 and S16 still await human review.
 
 ## Prepared systems
 

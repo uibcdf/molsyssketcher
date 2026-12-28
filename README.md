@@ -10,6 +10,13 @@ completes both views and the scoped editor for the accepted development
 profiles. GitHub access, mirroring and new package publication remain paused.
 See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
 
+**Try a contact.** Open **1IEP · Hydrogen bonds**. Above the interaction
+drawing, choose **Occurrence 3 · Acceptor** and then **Occurrence 4 · Acceptor**.
+Watch the donor, ligand atom and H ··· A distance change together.
+**Select atom in Molecular View** highlights that atom in the left drawing.
+The [illustrated walkthrough](devguide/WORKSPACE_DESIGN.md#read-a-contact)
+also covers independent molecules and the two charged groups in 1BRS.
+
 The [0.4.0 development plan](devguide/SYSTEMS_PLAN.md) covers prepared
 systems and multiple structures. The [local Python inventory](devguide/SYSTEMS_PROFILE.md)
 lists analyses saved in a trusted H5MSM file and distinguishes evaluated
@@ -222,14 +229,14 @@ The return point lasts for the current session.
 
 To [follow a role to its atom](devguide/INTERACTION_SNAPSHOT_PROFILE.md#following-a-role-to-an-atom),
 search for `acceptor` in the interaction inspector, choose occurrence 3
-and press **Select target**. Use the action below the inspector to highlight
+and press **Select target**. Use the action above the diagram to highlight
 the nitrogen `atom:4` in STI. Repeat with occurrence 4 for the oxygen
 `atom:35`. The donor and hydrogen roles explain why their receptor drawings
 are unavailable.
 
 In **1BRS · independent BTS**, select the negative role and choose OD1.
-The inspector distinguishes index 17 in the prepared model from 2896 in
-the deposited structure. Selecting an atom lists its matching roles, including
+The inspector distinguishes carrier index 17, deposited index 2896 and
+deposited ID 2899. Selecting an atom lists its matching roles, including
 filtered occurrences. Choose a visible match to inspect the whole group.
 **Automatic** stacks the drawings on smaller screens. Use **Expand** to
 work with a drawing and its inspector, then **Both views** to return.

@@ -936,7 +936,19 @@ async function receive({ page, check, output, receipt }, send) {
         else await key("End", 35);
         await key("Tab", 9);
         await key("Enter", 13);
-        await key("Tab", 9);
+        // The visit now follows the same role in the drawing's contact strip.
+        check(
+          "inspector_updates_contact_picker_" + occurrence,
+          await page.evaluate(() => {
+            const picker = document.querySelector(".contact-scope select");
+            picker.focus();
+            return (
+              picker.value ===
+              workspaceExample.workspace.views.interaction.state.selection
+                .visualId
+            );
+          }),
+        );
         await key("Tab", 9);
       } else await clickRole(occurrence, "acceptor");
       const method = keyboard ? "keyboard" : "pointer";
