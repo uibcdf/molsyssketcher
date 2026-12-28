@@ -175,13 +175,16 @@ export async function verify({ page, check, output }, records) {
   );
   const saved = JSON.parse(serialized);
   async function reopen(data) {
-    await page.evaluate((data) => {
-      const picker = document.querySelector("#open-file");
-      const files = new DataTransfer();
-      files.items.add(new File([data], "workspace.json"));
-      picker.files = files.files;
-      picker.dispatchEvent(new Event("change"));
-    }, JSON.stringify(data));
+    await page.evaluate(
+      (data) => {
+        const picker = document.querySelector("#open-file");
+        const files = new DataTransfer();
+        files.items.add(new File([data], "workspace.json"));
+        picker.files = files.files;
+        picker.dispatchEvent(new Event("change"));
+      },
+      typeof data === "string" ? data : JSON.stringify(data),
+    );
     await page.waitForFunction(
       () => document.querySelector("#cancel").disabled,
     );
@@ -236,6 +239,62 @@ export async function verify({ page, check, output }, records) {
     join(output, "verified.workspace.json"),
     JSON.stringify(accepted),
   );
+  // Use raw file text. A round trip through an object would drop the first limit.
+  const repeatedRecord = structuredClone(saved);
+  const record = repeatedRecord.interaction.document.page.native;
+  record.quantityRecordsText = record.quantityRecordsText.replace(
+    /^\s*\{/,
+    '{"distance":null,',
+  );
+  for (const [name, raw, reason] of [
+    [
+      "repeated_cutoff",
+      serialized.replace(
+        '"distance_threshold":',
+        '"distance_threshold":{"value":0.2,"unit":"nm"},\n"distance_threshold":',
+      ),
+      "“distance_threshold” in the file at line 2, column 1",
+    ],
+    [
+      "escaped_cutoff",
+      JSON.stringify(saved.interaction).replace(
+        '"distance_threshold":',
+        '"distance\\u005fthreshold":{"value":0.2,"unit":"nm"},\n"distance_threshold":',
+      ),
+      "“distance_threshold” in the file at line 2, column 1",
+    ],
+    [
+      "repeated_schema",
+      '{"schemaVersion":99,\n' + serialized.slice(1),
+      "“schemaVersion” in the file",
+    ],
+    ["repeated_quantity", repeatedRecord, "“distance” in the embedded record"],
+    [
+      "diagram_quantity",
+      repeatedRecord.interaction,
+      "“distance” in the embedded record",
+    ],
+  ]) {
+    check(
+      "reject_" + name + "_and_keep_verified_pair",
+      (await reopen(raw)) === "The workspace could not be opened." &&
+        (await current()) &&
+        (await page.evaluate((reason) => {
+          const note = document.querySelector("#open-problem");
+          return (
+            preserved() &&
+            note.clientHeight > 0 &&
+            note.innerText.includes(reason) &&
+            note.innerText.includes("First occurrence at line") &&
+            note.innerText.includes("Your current work is still open.")
+          );
+        }, reason)),
+    );
+    if (name === "repeated_cutoff")
+      await page
+        .locator("#workspace-notice")
+        .screenshot?.({ path: join(output, "repeated-field.png") });
+  }
   for (const variant of [
     "seal",
     "unit",

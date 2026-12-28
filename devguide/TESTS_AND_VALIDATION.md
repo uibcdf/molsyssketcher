@@ -339,6 +339,37 @@ including 1BRS. The first multiprocess Chrome launch reached the
 runs requested the diagnostic single-process mode and kept that limit.
 These automatic checks leave the human reviews open.
 
+## Opening files with repeated fields
+
+At `8619025` the strict Chromium workspace opened four altered copies of
+the 1BRS and BTS workspace and showed the verification badge. Each had a
+second cutoff, schema version, escaped cutoff name or distance record.
+The staged Python verifier also accepted the repeated cutoff and the
+repeated distance inside the original quantity text. Both readers kept
+the last value. For the 0.24972515 nm ionic contact the two supplied
+cutoffs of 0.2 and 0.35 nm imply opposite results.
+
+The [regression receipt](evidence/duplicate_fields_20261227.json) for
+[#72](https://git.uibcdf.org/MolI/molsyssketcher/issues/72) separates
+three paths on Ixtlilton. The [selectors](reporting_protocol.md#opening-files-with-repeated-fields)
+use Chromium and staged standalone Qt with software rendering.
+
+- Strict opening rejects the ambiguous files and keeps the verified
+  1BRS diagram, both selections and the original measurements. Both hosts
+  save identical JSON. The 1BRS page and the Qt SVG pass readback in
+  nm/ps and pm/fs. The isolated verifier rejects both ambiguous requests.
+- Ordinary opening rejects repeated fields in individual views, a pair
+  and a draft before asking to discard edits. A separate Chromium test
+  checks the [diagram gallery](INTERACTION_SNAPSHOT_PROFILE.md#capture-and-reopen)
+  with its own 8 MiB limit.
+- A session with two `source` fields fails before the H5MSM picker opens.
+  OD1 remains selected with group 16–18 in the same 3D model. Reordered
+  sessions retain all parsed values. Each saved pair agrees byte for
+  byte across hosts. Key order can differ from the review files.
+
+These checks exercise file admission and retention of current work.
+They leave W14 and S16 for human review.
+
 ## Reopening sessions with reordered JSON keys
 
 At `29ef33a`, sorting the keys in the two [review sessions](RESUMING.md#prepare-the-system-session-review)

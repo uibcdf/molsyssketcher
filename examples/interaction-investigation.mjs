@@ -1,4 +1,5 @@
 import {
+  parseSketcherJson,
   compareInteractionDiagrams,
   createInteractionSvgView,
 } from "./assets/share/molsyssketcher/dist/index.js";
@@ -178,7 +179,7 @@ element("open-left").onchange = async (event) => {
   status.textContent = "Opening diagram…";
   try {
     if (file.size > 1_000_000) throw Error("Diagram file exceeds its limit.");
-    const data = JSON.parse(await file.text());
+    const data = parseSketcherJson(await file.arrayBuffer());
     if (intent !== openIntent) return;
     const result = await views.left.replace(data);
     if (intent !== openIntent) return;

@@ -433,6 +433,7 @@ history cache. The staging server continues to serve its original
 ```javascript
 import {
   createInteractionSvgView,
+  parseSketcherJson,
   prepareInteractionDiagramSnapshot,
 } from "@uibcdf/molsyssketcher";
 
@@ -440,8 +441,8 @@ const view = createInteractionSvgView(mount, { instanceId: "current-diagram" });
 await view.replace(suppliedDiagram);
 const saved = view.exportSnapshot();
 const text = JSON.stringify(saved);
-// The host owns file/storage selection and JSON parsing.
-const received = prepareInteractionDiagramSnapshot(JSON.parse(text));
+// Check the original file before the snapshot schema.
+const received = prepareInteractionDiagramSnapshot(parseSketcherJson(text));
 const result = await view.replace(received);
 ```
 
@@ -498,6 +499,8 @@ Returned records and nested source data are immutable. The original text/native
 records are retained as data; JSON formatting of the enclosing file is host-owned.
 The existing depth/node/text, native-page, diagram, pin and detail limits apply.
 The gallery's file picker additionally caps a file at 8 MiB before reading it.
+It rejects [repeated field names](SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file)
+and invalid UTF-8 before replacing the drawing or its saved presentation.
 
 Version 4 also carries the explicitly versioned BindingMT surface layer.
 New files use atom-layer schema 2 for this profile. The prior nested schema

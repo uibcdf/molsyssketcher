@@ -82,6 +82,10 @@ links the following work to #67.
 - [Forgejo #70](https://git.uibcdf.org/MolI/molsyssketcher/issues/70) recovers both sources and a draft when the pair exceeds the combined limits.
 - [Forgejo #71](https://git.uibcdf.org/MolI/molsyssketcher/issues/71) distinguishes analysis identifiers and preserves their exact spelling.
 
+[Forgejo #72](https://git.uibcdf.org/MolI/molsyssketcher/issues/72)
+adds [regression checks](evidence/duplicate_fields_20261227.json) for repeated
+JSON names in scientific files, original quantity records and worker requests.
+
 ## Workspace review — 2026-12-11
 
 [Forgejo #66](https://git.uibcdf.org/MolI/molsyssketcher/issues/66)

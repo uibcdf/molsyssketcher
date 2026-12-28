@@ -413,6 +413,31 @@ export async function reopenSorted(ctx) {
         );
       })),
   );
+  // A second source declaration can disappear in an ordinary JSON reader.
+  // Stop before asking for another H5MSM or detaching the current Viewer.
+  const saved = readFileSync(join(output, "temporal-sorted.json"), "utf8");
+  const repeated = '{"source":null,\n' + saved.slice(1);
+  if (!isDeepStrictEqual(JSON.parse(repeated), json(previous, "temporal")))
+    throw Error("Missing session source control.");
+  writeFileSync(join(output, "repeated-source.json"), repeated);
+  await reader.file("repeated-source");
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#session-picker").open ||
+      document.querySelector("#status").textContent ===
+        "The workspace could not be opened.",
+  );
+  check(
+    "repeated_source_refused_before_prompt_and_live_link_kept",
+    (await page.evaluate(
+      () =>
+        !document.querySelector("#session-picker").open &&
+        document
+          .querySelector("#open-problem")
+          .innerText.includes("Repeated field “source”") &&
+        window.sameModel(),
+    )) && isDeepStrictEqual(await reader.state(), selected),
+  );
   await reader.prompt("temporal-sorted");
   await page.evaluate(intercept, "alter");
   await load("#session-source", join(previous, "temporal-presence.h5msm"));

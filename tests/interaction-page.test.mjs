@@ -357,6 +357,11 @@ test("preserves the original quantity map text and refuses an inconsistent map",
   input.native.quantityRecordsText = text;
   const restored = prepareInteractionPage(JSON.parse(JSON.stringify(input)));
   assert.equal(restored.native.quantityRecordsText, text);
+  input.native.quantityRecordsText = '{"dista\\u006ece":null,' + text.slice(1);
+  assert.throws(() => prepareInteractionPage(input), {
+    code: "invalid-input",
+    message: /Repeated field “distance” in the embedded record/,
+  });
   input.native.quantityRecordsText = "{}";
   assert.throws(() => prepareInteractionPage(input), { code: "invalid-input" });
   input.native.quantityRecordsText = "[";

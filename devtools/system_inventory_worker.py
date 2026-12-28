@@ -5,6 +5,8 @@ import os
 import resource
 import sys
 
+from devtools._owner_json import read_owner_json
+
 
 def _bound(limit, value):
     soft, hard = resource.getrlimit(limit)
@@ -22,7 +24,7 @@ def _structure_request(stream):
     header = stream.readline(4096)
     if not header.endswith(b"\n"):
         raise ValueError("Missing bounded structure request")
-    request = json.loads(header.decode("utf-8"))
+    request = read_owner_json(header.decode("utf-8"))
     if type(request) is dict and set(request) == {"analysis", "presence"}:
         return request
     if type(request) is not dict or set(request) not in (

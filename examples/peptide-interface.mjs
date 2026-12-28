@@ -1,4 +1,5 @@
 import {
+  parseSketcherJson,
   createInteractionSvgView,
   createMolecularSvgView,
   describeInteractionPeptides,
@@ -112,7 +113,7 @@ element("open").onchange = async (event) => {
     if (file.size > 2_000_000)
       throw Error("Saved peptide diagram exceeds the file limit.");
     const saved = prepareInteractionDiagramSnapshot(
-      JSON.parse(await file.text()),
+      parseSketcherJson(await file.arrayBuffer()),
     );
     const { item, index } = location(saved.document);
     if (JSON.stringify(saved.document) !== JSON.stringify(item.windows[index]))

@@ -100,6 +100,8 @@ an interaction diagram or both. **Open workspace or view** accepts saved
 JSON files. Try the **1BRS** shortcut in the comparison gallery or choose
 an example and the views to open. If a pair exceeds the combined file
 limit, [save each view separately](devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
+If a file contains [two values for the same field](devguide/SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file),
+the workspace points to both locations and keeps your current work open.
 Use the [browser workspace](devguide/RESUMING.md#browser-workspace-for-remote-review)
 for interactive remote reviews.
 

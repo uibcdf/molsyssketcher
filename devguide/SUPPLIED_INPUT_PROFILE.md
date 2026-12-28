@@ -16,7 +16,7 @@ whole repository; see [CHECKPOINT.md](CHECKPOINT.md). The private package's
 ## Public surface and example
 
 The package exports `prepareSuppliedMolecule`,
-`prepareSuppliedInteractionDocument`, `sameMolecularContext`, `sameJsonValue`,
+`prepareSuppliedInteractionDocument`, `sameMolecularContext`, `parseSketcherJson`, `sameJsonValue`,
 `createMolecularController`, `createInteractionController`, `DocumentController`,
 `SketcherError`, `INPUT_LIMITS` and their public TypeScript types. Run
 `npm run example` for a complete synthetic example using the built exports.
@@ -39,6 +39,14 @@ profile, and `inspect` is host behavior. The core loads no provider or network
 transport implicitly. Factories use the supplied validators; the generic
 controller accepts an explicit validator and still snapshots its output.
 Each mounted host instance must supply its own live `instanceId`.
+
+Use `parseSketcherJson(input)` on the original UTF-8 `ArrayBuffer` or a
+JSON string. The input limit is 8 MiB of bytes or 8,388,608 UTF-16 code
+units respectively. Apply any smaller file limit before reading. The
+result is an immutable JSON value subject to the normal traversal limits.
+Pass it to the schema reader for the selected document type.
+[Repeated names](SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file)
+in a single object produce an `invalid-input` error at `$.json`.
 
 Use `sameJsonValue(left, right)` to compare two parsed JSON values.
 It returns a boolean. Object key order is immaterial at every depth.

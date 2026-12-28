@@ -1,4 +1,5 @@
 import {
+  parseSketcherJson,
   createInteractionSvgView,
   describeAromaticContactCriteria,
   describeBakerHubbardCriteria,
@@ -389,7 +390,7 @@ element("open").onchange = async (event) => {
   const ticket = ++intent;
   try {
     if (file.size > 6_500_000) throw Error("File too large");
-    const saved = JSON.parse(await file.text());
+    const saved = parseSketcherJson(await file.arrayBuffer());
     if (saved.kind !== "interaction-diagram-snapshot")
       throw Error("Expected saved diagram");
     const analysis = saved.document?.page?.analysis;

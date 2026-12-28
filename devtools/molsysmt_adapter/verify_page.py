@@ -3,6 +3,8 @@
 import json
 import sys
 
+from devtools._owner_json import read_owner_json
+
 from ._private.smonitor import MeasurementError
 from .projection import verify_quantity_records
 
@@ -16,7 +18,7 @@ def verify_request(request):
     text = request["quantityRecordsText"]
     if type(text) is not str or len(text) > MAX_BYTES:
         raise ValueError("Supply bounded original quantity record text.")
-    records = json.loads(text)
+    records = read_owner_json(text)
     if type(records) is not dict:
         raise ValueError("Supply the named quantity records.")
     verify_quantity_records(request["page"], records)
@@ -27,7 +29,7 @@ def main():
         raw = sys.stdin.buffer.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise ValueError("Verification input exceeds its limit.")
-        verify_request(json.loads(raw))
+        verify_request(read_owner_json(raw.decode("utf-8-sig")))
     except MeasurementError as error:
         print(json.dumps({"status": "failed", "code": error.code}))
         return 2

@@ -1,4 +1,5 @@
 import {
+  parseSketcherJson,
   createInteractionInspector,
   createInteractionSvgView,
   createMolecularInspector,
@@ -78,7 +79,7 @@ element("open").onchange = async (event) => {
   try {
     if (file.size > 1_500_000)
       throw Error("The saved view exceeds the file limit.");
-    const input = JSON.parse(await file.text());
+    const input = parseSketcherJson(await file.arrayBuffer());
     if (ticket !== intent) return;
     if (input.kind === "molecular-view-snapshot") {
       const snap = prepareMolecularViewSnapshot(input);

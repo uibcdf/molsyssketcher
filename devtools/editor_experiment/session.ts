@@ -2,7 +2,9 @@
 import {
   applyMolecularDraftEdit,
   MolecularDraftHistory,
+  parseSketcherJson,
   prepareInteractionPage,
+  prepareMolecularDraftGraph,
   prepareSuppliedMolecule,
   sameMolecularContext,
   SketcherError,
@@ -71,9 +73,19 @@ function owned<T>(input: T): T {
 }
 const key = (graph: DraftGraph) => JSON.stringify(graph);
 
-function admitsSelection(selection: Selection, graph: DraftGraph): boolean {
+function admitsSelection(
+  selection: unknown,
+  graph: DraftGraph,
+): selection is Selection {
   if (selection === null) return true;
-  if (!selection || Object.keys(selection).length !== 2) return false;
+  if (
+    !selection ||
+    typeof selection !== "object" ||
+    Object.keys(selection).length !== 2 ||
+    !("kind" in selection) ||
+    !("id" in selection)
+  )
+    return false;
   if (selection.kind === "atom")
     return graph.atoms.some(({ id }) => id === selection.id);
   if (selection.kind === "bond")
@@ -405,13 +417,13 @@ export class EditExperiment {
       new TextEncoder().encode(text).byteLength > DRAFT_FILE_LIMIT
     )
       throw new SketcherError("input-limit", "The draft file is too large.");
-    let saved;
-    try {
-      saved = JSON.parse(text);
-    } catch {
-      throw new SketcherError("invalid-input", "Expected a JSON draft file.");
-    }
-    if (!saved || saved.kind !== "ethanol-draft-experiment")
+    const saved = parseSketcherJson(text);
+    if (
+      !saved ||
+      typeof saved !== "object" ||
+      !("kind" in saved) ||
+      saved.kind !== "ethanol-draft-experiment"
+    )
       throw new SketcherError(
         "invalid-input",
         "Expected an ethanol draft file.",
@@ -429,14 +441,12 @@ export class EditExperiment {
         "invalid-input",
         "The draft does not match the exact source.",
       );
-    const { graph, selection } = saved;
+    const graph = prepareMolecularDraftGraph(saved.graph);
+    const selection = saved.selection;
     let reference = this.#sourceGraph;
     if (saved.schemaVersion === 2) {
-      if (!Array.isArray(graph?.atoms))
-        throw new SketcherError("invalid-input", "Expected a reduced draft.");
       const removed = reference.atoms.find(
-        ({ id }) =>
-          !graph.atoms.some((atom: { id?: unknown } | null) => atom?.id === id),
+        ({ id }) => !graph.atoms.some((atom) => atom.id === id),
       );
       if (!removed)
         throw new SketcherError("invalid-input", "Expected a reduced draft.");

@@ -1,7 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import type { InteractionDiagram } from "./interaction-diagram.js";
 import { interactionPageTarget } from "./interaction-page.js";
-import { sameJson, snapshotJson } from "./json.js";
+import { parseSketcherJson, sameJson, snapshotJson } from "./json.js";
 
 type Vector = readonly [number, number, number];
 
@@ -125,7 +125,7 @@ export function prepareInteractionCartesianProjection(
   }
   let records: unknown;
   try {
-    records = snapshotJson(JSON.parse(projection.recordsText));
+    records = parseSketcherJson(projection.recordsText);
   } catch {
     return fail();
   }

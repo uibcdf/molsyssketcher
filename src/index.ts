@@ -25,7 +25,7 @@ export {
 } from "./documents.js";
 export { SketcherError } from "./diagnostics.js";
 export type { DiagnosticCode } from "./diagnostics.js";
-export { INPUT_LIMITS, sameJsonValue } from "./json.js";
+export { INPUT_LIMITS, parseSketcherJson, sameJsonValue } from "./json.js";
 export {
   applyMolecularDraftEdit,
   hasDeclaredMolecularStereo,

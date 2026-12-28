@@ -1,4 +1,5 @@
 import {
+  parseSketcherJson,
   createInteractionSvgView,
   createMolecularSvgView,
   getInteractionPageStatus,
@@ -163,7 +164,7 @@ element("open").onchange = async (event) => {
     if (file.size > 2_000_000)
       throw Error("Saved surface is over the file limit");
     const data = prepareInteractionDiagramSnapshot(
-      JSON.parse(await file.text()),
+      parseSketcherJson(await file.arrayBuffer()),
     );
     const native = data.document.page.native.page;
     const source = cases[0].atomLayers.surface.sourceId;

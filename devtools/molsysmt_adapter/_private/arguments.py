@@ -1,9 +1,10 @@
-import json
 import math
 from copy import deepcopy
 from hashlib import sha256
 
 from argdigest import register_pipeline
+
+from devtools._owner_json import read_owner_json
 
 from .smonitor import ArgumentError, DraftSnapshotError
 
@@ -138,19 +139,12 @@ def context(value):
     )
 
 
-def _unique_json_members(pairs):
-    members = dict(pairs)
-    if len(members) != len(pairs):
-        raise ValueError("repeated JSON member")
-    return members
-
-
 @register_pipeline(kind="molsyssketcher_molsysmt", name="validated_draft_file")
 def validate_draft_file(value, ctx):
     if type(value) is not bytes or not 0 < len(value) <= VALIDATED_DRAFT_FILE_LIMIT:
         raise DraftSnapshotError(reason="expected a bounded UTF-8 file")
     try:
-        snapshot = json.loads(value.decode("utf-8"), object_pairs_hook=_unique_json_members)
+        snapshot = read_owner_json(value.decode("utf-8"))
     except (ValueError, RecursionError) as error:
         raise DraftSnapshotError(reason="malformed draft JSON") from error
     if (

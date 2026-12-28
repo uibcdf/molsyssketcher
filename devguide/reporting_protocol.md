@@ -305,6 +305,8 @@ To reproduce the [reordered session check](TESTS_AND_VALIDATION.md#reopening-ses
 use the S13 stage with `--viewer` and the two S16 review pairs. The
 receivers write reformatted copies into their own output directories.
 They exercise the actual source picker, model and temporal query.
+The repeated `source` control must fail before the H5MSM prompt while
+the current 1BRS model and its selected group remain attached.
 The final refusal changes one measurement record after the worker
 returns. Keep the same MolSysViewer revision for both commands.
 
@@ -911,6 +913,33 @@ for units in (["nm", "ps"], ["pm", "fs"]):
             _page(_read(work / host / "verified.workspace.json")["interaction"], original)
         _page(_read(work / "qt-verify/verified.svg"), original)
 PY
+```
+
+### Opening files with repeated fields
+
+For [#72](https://git.uibcdf.org/MolI/molsyssketcher/issues/72) use a fresh
+work directory and the pinned toolchain. Build the public module first.
+Run the [strict checks](#measurement-verification-on-both-hosts) without
+`--desktop` or `--single-process`, then the `session-order` pair under
+[S14](#executable-selectors). The strict receiver writes a screenshot
+of the first refusal in Chromium. Supply raw files, since parsing and
+stringifying them first would remove the repeated names.
+
+```bash
+node --test --test-isolation=none tests/json.test.mjs tests/interaction-page.test.mjs
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/gallery" node --test \
+  --test-isolation=none --test-name-pattern="gallery saves and reopens native diagram files" \
+  tests/browser/interactions.browser.mjs
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+  devtools/molsysmt_adapter/tests/test_measurements.py \
+  devtools/molsysmt_adapter/tests/test_projection.py \
+  devtools/molsysmt_adapter/tests/test_system_worker.py \
+  devtools/molsysmt_adapter/tests/test_validated_draft.py \
+  devtools/molsysmt_adapter/tests/test_workspace_draft_handoff.py
+python desktop/build.py "$work/start" --stage-only --editor --systems
+node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/site" \
+  "$work/browser-start"
+node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
 ## Local Node guard profile

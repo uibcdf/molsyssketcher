@@ -13,6 +13,7 @@ import {
   isDraftInteractionHistorical,
   mapInteractionParticipantToViewer,
   mapViewerSelectionToInteractionRoles,
+  parseSketcherJson,
   prepareInteractionDiagramSnapshot,
   prepareMolecularViewDraftSnapshot,
   prepareMolecularViewSnapshot,
@@ -90,6 +91,8 @@ function explainRefusal(error) {
     return "Choose a complete JSON file saved by MolSysSketcher.";
   if (error instanceof SketcherError) {
     switch (error.path) {
+      case "$.json":
+        return error.message;
       case "$.summary":
         return "Check the saved structure sample and its weights.";
       case "$.frame":
@@ -1458,10 +1461,7 @@ function openFile(event, kind, limit) {
   void open(async () => {
     if (file.size > limit)
       throw new SketcherError("input-limit", "File exceeds the size limit.");
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(
-      await file.arrayBuffer(),
-    );
-    return JSON.parse(text);
+    return parseSketcherJson(await file.arrayBuffer());
   }, kind);
 }
 element("open-file").onchange = (event) =>

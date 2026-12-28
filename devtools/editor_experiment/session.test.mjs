@@ -394,6 +394,12 @@ test("corrupt, mismatched or read-only draft intake keeps the accepted state", (
     assert.deepEqual(session.state, before);
   }
   assert.throws(() => session.openDraft("{"));
+  const repeated = '{"selection":null,' + saved.slice(1);
+  assert.deepEqual(JSON.parse(repeated), JSON.parse(saved));
+  assert.throws(
+    () => session.openDraft(repeated),
+    /Repeated field “selection”/,
+  );
   assert.throws(() => session.openDraft("é".repeat(160_000)), {
     code: "input-limit",
   });

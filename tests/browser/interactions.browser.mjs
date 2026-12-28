@@ -2330,7 +2330,10 @@ test("gallery saves and reopens native diagram files while refusing invalid inpu
     const before = await page
       .locator("#diagram > svg")
       .evaluate((node) => node.outerHTML);
+    const repeated = '{"schemaVersion":99,\n' + text.slice(1);
+    assert.deepEqual(JSON.parse(repeated), saved);
     for (const [name, buffer] of [
+      ["repeated.json", Buffer.from(repeated)],
       ["bad.json", Buffer.from("{")],
       [
         "future.json",
@@ -2338,6 +2341,7 @@ test("gallery saves and reopens native diagram files while refusing invalid inpu
       ],
       ["oversized.json", Buffer.alloc(8 * 1024 ** 2 + 1, 32)],
     ]) {
+      await page.locator("#status").evaluate((node) => (node.textContent = ""));
       await page
         .locator("#open-snapshot")
         .setInputFiles({ name, mimeType: "application/json", buffer });
@@ -2346,6 +2350,11 @@ test("gallery saves and reopens native diagram files while refusing invalid inpu
           .querySelector("#status")
           .textContent.startsWith("Unable to open diagram"),
       );
+      if (name === "repeated.json")
+        assert.match(
+          await page.locator("#status").textContent(),
+          /Repeated field “schemaVersion”/,
+        );
       assert.equal(
         await page.locator("#diagram > svg").evaluate((node) => node.outerHTML),
         before,

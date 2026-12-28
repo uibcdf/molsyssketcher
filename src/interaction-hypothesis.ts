@@ -1,5 +1,5 @@
 import { SketcherError } from "./diagnostics.js";
-import { matchesOwnerJsonText, sameJson, snapshotJson } from "./json.js";
+import { matchesOwnerJsonText, parseSketcherJson, sameJson } from "./json.js";
 import type { JsonValue } from "./types.js";
 import type { ObservedInteractionPharmacophore } from "./interaction-pharmacophore.js";
 
@@ -66,7 +66,7 @@ export function requireReferenceHypothesis(
 
   let model: RecordValue | undefined;
   try {
-    model = record(snapshotJson(JSON.parse(hypothesis.nativeText)));
+    model = record(parseSketcherJson(hypothesis.nativeText));
   } catch {
     return fail();
   }

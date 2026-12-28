@@ -40,6 +40,29 @@ chemical contexts match. [Protect a modified draft](EDITOR.md#protect-a-modified
 These entry points accept prepared view data.
 [Chromium and Qt checks](evidence/workspace_start_20261212.json)
 
+## Repeated fields in a saved file
+
+A 1BRS file might contain two values for `distance_threshold`, 0.2 and
+0.35 nm. The saved contact at 0.24972515 nm meets only the larger cutoff.
+Opening that file would make the interpretation depend on which field
+the reader kept. The workspace stops and shows both locations. Keep the
+original file and request a fresh export from the source.
+
+![The workspace reports both locations of distance_threshold and keeps the current views open](evidence/repeated_field_20261227.png)
+
+Line and column numbers start at one. For **the embedded record**, count
+from the start of that decoded record. Separate objects can reuse a name.
+Reordering fields is fine. Repeating a name in one object is ambiguous
+even when one spelling uses an escape or both values agree.
+
+Hosts reading a saved file should enforce the byte limit for the chosen
+format and pass the original UTF-8 bytes to
+`parseSketcherJson(await file.arrayBuffer())` before calling the matching
+snapshot reader. It also accepts JSON text and returns an immutable,
+bounded value. If a host passes a previously parsed object, an earlier
+field can already be lost. The format, source and measurement checks
+still apply to a successfully parsed file.
+
 ## Save a large pair
 
 Two independently accepted views can exceed the combined JSON text or

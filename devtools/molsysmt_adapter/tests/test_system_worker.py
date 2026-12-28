@@ -8,6 +8,7 @@ import tempfile
 import time
 from hashlib import sha256
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 
@@ -45,6 +46,20 @@ def test_structure_header_is_bounded_and_preserves_binary_input():
     ):
         with pytest.raises(ValueError):
             _structure_request(BytesIO(header))
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        b'{"analysis":{},"offset":1,"offset":2,"pageOffset":0}',
+        rb'{"analysis":{},"presence":{"weights":[],"we\u0069ghts":[1]}}',
+    ],
+)
+def test_structure_header_refuses_repeated_fields_before_reading_the_file(header):
+    stream = BytesIO(header + b"\nH5MSM")
+    with pytest.raises(ValueError, match="repeated JSON member"):
+        _structure_request(stream)
+    assert stream.read() == b"H5MSM"
 
 
 def test_desktop_admits_the_optional_viewer_only_as_a_complete_matching_set(tmp_path):
@@ -127,6 +142,49 @@ def test_staged_page_verifier_refuses_an_incomplete_request(tmp_path):
     )
     assert result.returncode == 2
     assert json.loads(result.stdout) == {"status": "failed", "code": "quantity-verification-failed"}
+
+
+def test_staged_verifier_checks_each_json_layer_before_accepting_a_page(tmp_path):
+    data = Path(__file__).resolve().parents[3] / "tests/data/molsysmt-interactions.json"
+    native = next(
+        row["projection"]["native"]
+        for row in json.loads(data.read_text())["cases"]
+        if row["id"] == "observed"
+    )
+    archive = tmp_path / "verify-page.pyz"
+    build_inventory_worker(archive, verify=True)
+    records = json.dumps(native["quantityRecords"])
+
+    def request(text):
+        return json.dumps({"page": native["page"], "quantityRecordsText": text})
+
+    original = request(records)
+    assert original.count('"distance_threshold":') == 1
+    assert "distance" in native["quantityRecords"]
+    for raw in (
+        original,
+        '{"page":null,' + original[1:],
+        original.replace(
+            '"distance_threshold":', r'"distance\u005fthreshold":{},"distance_threshold":', 1
+        ),
+        request('{"distance":null,' + records[1:]),
+    ):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", archive],
+            cwd=tmp_path,
+            input=raw.encode(),
+            capture_output=True,
+            timeout=15,
+        )
+        if raw == original:
+            assert result.returncode == 0
+            assert json.loads(result.stdout) == {"kind": "interaction-page-verification"}
+        else:
+            assert result.returncode == 2
+            assert json.loads(result.stdout) == {
+                "status": "failed",
+                "code": "quantity-verification-failed",
+            }
 
 
 def test_qt_parent_reclaims_private_staging_after_killing_worker(tmp_path, monkeypatch):

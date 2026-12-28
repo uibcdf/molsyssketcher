@@ -1,5 +1,6 @@
 import {
   createMolecularSvgView,
+  parseSketcherJson,
   SketcherError,
 } from "./assets/share/molsyssketcher/dist/index.js";
 
@@ -114,7 +115,7 @@ element("open-view").addEventListener("change", async (event) => {
   let input;
   try {
     if (file.size > 6_500_000) throw Error("file-limit");
-    input = JSON.parse(utf8.decode(await file.arrayBuffer()));
+    input = parseSketcherJson(await file.arrayBuffer());
     if (input?.kind !== "molecular-view-snapshot") throw Error("snapshot-kind");
   } catch {
     if (current === intent)

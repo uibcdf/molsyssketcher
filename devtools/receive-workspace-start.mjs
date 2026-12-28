@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -328,6 +329,47 @@ export async function receiveStart({
     const invalid = await page.evaluate(
       () => workspaceExample.samples["1brs-bts"],
     );
+    if (kind === "text") {
+      // Use the actual saved views and draft. Adding a second member to
+      // the file must fail before the dirty-draft or source dialog opens.
+      for (const [name, original, field] of [
+        ["molecule", molecule, "kind"],
+        ["diagram", pair.interaction, "schemaVersion"],
+        ["workspace", pair, "molecular"],
+        ["draft", draft, "nextAtom"],
+      ]) {
+        const key = JSON.stringify(field) + ":";
+        const text = JSON.stringify(original);
+        const repeated = text.replace(key, key + "null,\n" + key);
+        assert.notEqual(repeated, text);
+        assert.deepEqual(JSON.parse(repeated), original);
+        const filename = "repeated-" + name + ".json";
+        writeFileSync(join(output, filename), repeated);
+        const editing = name === "draft";
+        await open(
+          filename,
+          editing
+            ? "The draft could not be opened."
+            : "The workspace could not be opened.",
+          editing ? "#open-draft-file" : "#open-file",
+        );
+        check(
+          "repeated_" + name + "_keeps_modified_draft_and_both_picks",
+          (await dirty()) &&
+            (await page.evaluate(
+              (field) =>
+                recoveryPicks() &&
+                !document.querySelector("#draft-guard").open &&
+                document
+                  .querySelector("#open-problem")
+                  .innerText.includes(
+                    "“" + field + "” in the file at line 2, column 1",
+                  ),
+              field,
+            )),
+        );
+      }
+    }
     const native = invalid.interaction.document.page.native;
     if (kind === "text") native.evaluationScope.universe_indices = [];
     else {

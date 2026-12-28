@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "8619025f6545dde5173eceb4494888873fc1446c",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/72",
+  "scope": "Reject repeated JSON fields during file opening, original record checks and Python request intake. A 1BRS contact at 0.24972515 nm would meet only one of the two supplied limits of 0.2 and 0.35 nm.",
+  "sourceSha256": {
+    "devtools/_owner_json.py": "5f352b7d054c187a518cd9dba38ded4d3cad2af9ba5886cb10d0db56453ab39b",
+    "devtools/editor_experiment/session.test.mjs": "3c6152fba8c6b30b654145305c4f33a64cccd377ceb5804952767b2d357f8b9f",
+    "devtools/editor_experiment/session.ts": "0503c4c18bdb3c85feaae68322737ca4509ee2d23bf234ee4c1e75170d246700",
+    "devtools/molsysmt_adapter/_private/arguments.py": "597c678a3cbac4f8136aa4c3d303a59c352bb9d39b13da86c08bddd31f9aa0f1",
+    "devtools/molsysmt_adapter/tests/test_system_worker.py": "641b459c7b0885d85ee8e5ca1a8adae59e17a9ee67b6d2022d21c174332ce5e6",
+    "devtools/molsysmt_adapter/verify_page.py": "3c4d0f50b4b50aac743cac5e03c47bc4e46de75ef3c1a09a0bcc795b98547a4a",
+    "devtools/receive-system-session.mjs": "d0b5c67926fc518bfe144c8c797050f4dc239fd093dab6ce771e203a1b68c8bd",
+    "devtools/receive-workspace-providers.mjs": "cc8189551b02b1374c05b79d65e0cbd3efecb2f3cd50ce265e041705c1282ddf",
+    "devtools/receive-workspace-start.mjs": "d7191ddbe6e667fb7d9e7969abc419bdf2919a1ff48d567c3226f1bc7beb21dc",
+    "devtools/system_inventory_worker.py": "7ae226e3417ca07313b0309add7991eb0a2f3f02279f87dc918be950ac960417",
+    "examples/interaction-gallery.html": "2528d0e57b8bb393dcc97d64dbdfd93a137804aedad78c4c0988b7b0792e6e27",
+    "examples/interaction-investigation.mjs": "6bbd7a77d2e2353db11417fefd9c2b3cf016c0316a07a9512811b2cc366e6ba7",
+    "examples/interface-surface.mjs": "829459d6481be32ef30cc99288f185a8b1b00964ceaf0a3927632bb3dd3bf145",
+    "examples/ligand-contact.mjs": "314159781aaca7f2e7c47d644a6d9e2209a0bae8298d583636f6661ecbf728ec",
+    "examples/molecular-import.mjs": "6cf67dff51d8a75d650d92434136e802222f9b4a2b5123ecfe5376bee7809389",
+    "examples/open-fragments.mjs": "6dcf3492301a450df81e0732e5beac87d13caf04b0bd75ce51a6b469cbebbeba",
+    "examples/peptide-interface.mjs": "72329c560e6efde2c0826ce3115c30fd1efd28908898bdf7c411b0ced0996e11",
+    "examples/workspace.mjs": "41a0c836a0c6211c0f99cadcc13e8b0387f93b3b2ca8901e5d041d79b35008a6",
+    "src/index.ts": "c91a9ae7e77a7099bc619e5d101c26a03d3001a1aa462e38a09c7db64eb480bb",
+    "src/interaction-hypothesis.ts": "e86345db4e48b3bf7c0d553e55fe7cd5598db09fd6bd1983e20e2a31d0880613",
+    "src/interaction-projection.ts": "124e9ea38cd930787719dc9761ca07250c2f3be809a244ca9ec992d57a4187b0",
+    "src/json.ts": "08a9c3f36e807a3e461b203c3f101d498129b0a696d2956e2b122fd88bf8c623",
+    "tests/browser/interactions.browser.mjs": "6e4409b939ef9c2634ede722c916d1e635f1d4f3d238f2613890120982670523",
+    "tests/interaction-page.test.mjs": "fdcde9a17fc0dde52a6ec91b8dabbfb630631a25f1d7ba895643738b14e22055",
+    "tests/json.test.mjs": "a22f380e7b15a33cf40ab8dee486f7d66ccf98050eede0701a95ac0cd8b5f9c5"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "versions": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "molsysviewer": "0.26.0+284.g0dd6fac9",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "smonitor": "0.23.0+7.g0319f65",
+      "depdigest": "0.15.2+7.g60179c1",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "pytest-receptor": "1.2.3+6.g4687c72",
+      "rdkit": "2026.9.2"
+    },
+    "checkoutAtReadback": {
+      "molsysmt": "d39313d8516e41d2e7f5225c633f82bd8fab49e1",
+      "molsysviewer": "390d1910ebbbc3a22fdc2d16a76534fa4f1c5de4",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "sabueso": "28a4d9386b1991b929bbd92a2ca22b09b8ef1917"
+    },
+    "molsysmtNativeSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "scope": "Local software rendering. Staged standalone Qt used the Sabueso automation driver. The shared editable checkout heads and installed distribution versions are separate observations."
+  },
+  "sharedInputSha256": {
+    "benchmark/system-session-20261226/ionic.json": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+    "benchmark/system-session-20261226/temporal.json": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "inputSha256": {
+    "review.zip": "3f7ccb7a162f401099a90e3baa6b65ba3fa1a7ffef4914822f6f7f675e4f2320",
+    "incompatible.json": "fd990a9863f92a8380f00df49487ee1bc3e7248f3987d44ed6b3d92efbb45ad9"
+  },
+  "beforeFix": {
+    "options": [
+      "--stage-only",
+      "--verify-quantities"
+    ],
+    "manifestSha256": "4a92fa1b7866e6507199010f2a7a0c4c15bb3380efdae3043b2af1f1edd396ba",
+    "workersSha256": {
+      "verify-page.pyz": "caf97b34140ee8e5f512bed55747a96072afb0dcea68ec5002201dbc2cec997e"
+    },
+    "browser": "159.0.8154.58",
+    "acceptedWithVerification": [
+      "repeated_cutoff",
+      "repeated_schema",
+      "repeated_escaped_name",
+      "repeated_quantity"
+    ],
+    "note": "The initial Chrome run reproduced the defect. Each altered file opened with the verification badge."
+  },
+  "directPythonVerifier": {
+    "before": {
+      "original": {
+        "requestSha256": "bddb2d9c71f9e009b735f2a1f0908784f097b1b27ad4719d817aa2a347a7f25d",
+        "exit": 0,
+        "reply": {
+          "kind": "interaction-page-verification"
+        }
+      },
+      "repeated_cutoff": {
+        "requestSha256": "8478b3372724120b8c60dd26dacaf15c4bec11bdf141076e6f0b871a46f83788",
+        "exit": 0,
+        "reply": {
+          "kind": "interaction-page-verification"
+        }
+      },
+      "repeated_quantity": {
+        "requestSha256": "de5c67ac100a2cfd63ab31f72af6aeb5002d35f58609ced9fdecf86347ace45f",
+        "exit": 0,
+        "reply": {
+          "kind": "interaction-page-verification"
+        }
+      }
+    },
+    "after": {
+      "original": {
+        "requestSha256": "bddb2d9c71f9e009b735f2a1f0908784f097b1b27ad4719d817aa2a347a7f25d",
+        "exit": 0,
+        "reply": {
+          "kind": "interaction-page-verification"
+        }
+      },
+      "repeated_cutoff": {
+        "requestSha256": "8478b3372724120b8c60dd26dacaf15c4bec11bdf141076e6f0b871a46f83788",
+        "exit": 2,
+        "reply": {
+          "status": "failed",
+          "code": "quantity-verification-failed"
+        }
+      },
+      "repeated_quantity": {
+        "requestSha256": "de5c67ac100a2cfd63ab31f72af6aeb5002d35f58609ced9fdecf86347ace45f",
+        "exit": 2,
+        "reply": {
+          "status": "failed",
+          "code": "quantity-verification-failed"
+        }
+      }
+    }
+  },
+  "focusedTests": {
+    "nodeJsonAndInteractionPage": 24,
+    "pytestReceptor": 102,
+    "chromiumGallery": 1
+  },
+  "hostRuns": {
+    "verify": {
+      "options": [
+        "--stage-only",
+        "--verify-quantities"
+      ],
+      "manifestSha256": "023f42fbf6ff1c836dcf70bb350f5f540a6781f3a619ce887f1eb19783ef5916",
+      "workersSha256": {
+        "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+      },
+      "refusalsOnBothHosts": [
+        "reject_repeated_cutoff_and_keep_verified_pair",
+        "reject_escaped_cutoff_and_keep_verified_pair",
+        "reject_repeated_schema_and_keep_verified_pair",
+        "reject_repeated_quantity_and_keep_verified_pair",
+        "reject_diagram_quantity_and_keep_verified_pair"
+      ],
+      "hosts": {
+        "browser": {
+          "profile": "headless Chrome",
+          "browser": "159.0.8154.58",
+          "passed": 31,
+          "receiptSha256": "214d08fded43ab63c548b834f9bc31188d1e0f590ba3d5a3f69bb26937dc2afc"
+        },
+        "qt": {
+          "profile": "qt-offscreen",
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "passed": 34,
+          "receiptSha256": "58863528bb508a8ccaaee3bc317fa814f3e3dd881e54e32880d8b2d3bf4cdd07"
+        }
+      }
+    },
+    "start": {
+      "options": [
+        "--stage-only",
+        "--editor",
+        "--systems"
+      ],
+      "manifestSha256": "9dfe8286aafe07ebe4e1a1ddf27ef75956f061eab8351a22d930a301d5be7e28",
+      "workersSha256": {
+        "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+        "system-inventory.pyz": "2fd89c3dbe47796e87afe2d3818cc04140a37ee7c7e005f5214649c30a77b747",
+        "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+      },
+      "refusalsOnBothHosts": [
+        "repeated_molecule_keeps_modified_draft_and_both_picks",
+        "repeated_diagram_keeps_modified_draft_and_both_picks",
+        "repeated_workspace_keeps_modified_draft_and_both_picks",
+        "repeated_draft_keeps_modified_draft_and_both_picks"
+      ],
+      "hosts": {
+        "browser": {
+          "profile": "headless Chrome",
+          "browser": "159.0.8154.58",
+          "passed": 35,
+          "receiptSha256": "8acf5aa05f1b8be3404c91149db44f676db18230421285380c2e6de11edb1617"
+        },
+        "qt": {
+          "profile": "qt-offscreen",
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "passed": 49,
+          "receiptSha256": "9c62fa8c75b9936391d82b8714103d28e5bdf1a0520eb369434649701dcc926b"
+        }
+      }
+    },
+    "session-order": {
+      "options": [
+        "--stage-only",
+        "--editor",
+        "--systems",
+        "--viewer"
+      ],
+      "manifestSha256": "d9a56195fcaa57b2b9ab32f99307cfeeae1c92523de6a39ec7b08e2c3f54b99a",
+      "workersSha256": {
+        "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+        "system-inventory.pyz": "2fd89c3dbe47796e87afe2d3818cc04140a37ee7c7e005f5214649c30a77b747",
+        "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3"
+      },
+      "viewerSha256": "28fe3b4a81f251437bea97a702e0e0f9fb343e0848ae6ae18df433898bedca1a",
+      "refusalsOnBothHosts": [
+        "repeated_source_refused_before_prompt_and_live_link_kept"
+      ],
+      "hosts": {
+        "browser": {
+          "profile": "headless Chrome",
+          "browser": "159.0.8154.58",
+          "passed": 10,
+          "receiptSha256": "4efa9376ebeddd4f33a314d8c19fbbb98f0d01249b8d609f1d144857a8ab65dc"
+        },
+        "qt": {
+          "profile": "qt-offscreen",
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "passed": 12,
+          "receiptSha256": "8457e1705015e15efc70c01343fb4443c164002d2a4aec861cf423c1217cd9be"
+        }
+      }
+    }
+  },
+  "readback": {
+    "pintStandardUnits": [
+      [
+        "nm",
+        "ps"
+      ],
+      [
+        "pm",
+        "fs"
+      ]
+    ],
+    "identicalVerifiedWorkspaceSha256": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632",
+    "verifiedQtSvgSha256": "dbbf17189d45716a50332c32b47f9b40087495fe3870922df9ebc3e6db5db334",
+    "chromiumNoticeSha256": "4dd015b94a189bc03c2ef43fcd36fc950f583a3976772caa4c4b2ca0ffe6ea4c",
+    "sortedSessions": {
+      "ionic": {
+        "originalSha256": "ff84626e6c9fe5e6acefc93118e1556ae951c974e2a10451402399fc9df387fc",
+        "resavedBothHostsSha256": "d9df17e380e1fabbb6d0f643fb6952349912a03b99ea6724ff641316a42c5118",
+        "parsedValuesEqual": true,
+        "originalOrderPreserved": false,
+        "source": {
+          "name": "1brs-ionic.h5msm",
+          "sha256": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751"
+        }
+      },
+      "temporal": {
+        "originalSha256": "7f36c26289059f2271d24f3907009bfb147dcee675b63721b1a14831e2934713",
+        "resavedBothHostsSha256": "efc4c20b080a4f1fdd3cfa7645e7bdb272b96bbf519e429a0d93fc94c916cb49",
+        "parsedValuesEqual": true,
+        "originalOrderPreserved": false,
+        "source": {
+          "name": "temporal-presence.h5msm",
+          "sha256": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+        }
+      }
+    },
+    "selected1brs": {
+      "atom": "OD1",
+      "prepared": 17,
+      "deposited": 2896,
+      "liveModelIndices": [
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  "limits": [
+    "An object parsed elsewhere may have lost its earlier fields. Pass original file bytes or text to parseSketcherJson.",
+    "No change to owner calculations, native H5MSM content or file schemas.",
+    "Automated Linux checks only. The independent W14 and S16 reviews remain open."
+  ]
+}
