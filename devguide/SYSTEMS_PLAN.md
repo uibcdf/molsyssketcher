@@ -81,6 +81,9 @@ The [provider proposals](INTERACTION_INVESTIGATION_PROFILE.md#reusable-checks-pr
 track reuse of the current checks independently of S16.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
+The [figure checks](TESTS_AND_VALIDATION.md#printed-measurements-and-observation-filters)
+extend S12 to filtering and exporting native measurements on a partial
+page. The stored observations and query counts survive a filter change.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer
 model to an exact preparation while preserving the independent 2D workflows.
 The [S13 follow-up](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)

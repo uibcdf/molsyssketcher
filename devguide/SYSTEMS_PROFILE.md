@@ -253,6 +253,57 @@ consistency. Even a successful measurement check alone cannot establish which
 stored structure supplied the data. [Reopen the session](#resume-a-system-session)
 with its original H5MSM to repeat that check.
 
+## Print the measurements of selected observations
+
+To compare two hydrogen bonds on the second page of historical 1BRS,
+choose **More observations**. The page contains occurrences 8–15.
+The retained query rows are numbered 9–16.
+
+1. Search for `atom:896` in the interaction inspector and select the
+   acceptor of occurrence 15. **Search targets** narrows the inspector list.
+2. Expand **Filter observations** by the diagram. Choose **Show only
+   occurrence 15** and check **Occurrence 9**. Each choice keeps all the
+   participants of that observation together. A selected role remains
+   selected while its occurrence stays visible.
+3. Choose **Export interaction SVG**. Read columns **Occurrence 9** and
+   **Occurrence 15**. Each column identifies its native relation. The
+   figure reports 2 shown, 8 retained and 16 in the native query.
+4. **Show all on page** restores the eight observations. Unchecking
+   every box hides them all. The evaluation status stays the same.
+   Saving a diagram or a session preserves the filter and the retained
+   observations. Reopening ordinary JSON repeats only the checks
+   available in that host.
+
+![The second 1BRS page with occurrences 9 and 15 checked](evidence/1brs_filter_20261228.png)
+
+![The five printed distances and angles for each of those two hydrogen bonds](evidence/1brs_table_20261228.png)
+
+Use Tab to reach **Filter observations**, Enter to expand it and
+Space to toggle a checkbox. The number in an observation card, for
+example `Hydrogen bond · 15`, identifies its column in the table.
+
+The printed table uses each original measurement and unit. The two
+occurrences of the temporal example have separate columns for relation
+0, even though they count as one presence in that structure. In 4G0C
+the ten rows identify the leg of the water bridge. In D–H–A and H–D–A
+the middle letter identifies the angle vertex. D is the donor, H the
+hydrogen and A the acceptor.
+
+![The 4G0C table in the exported SVG shows five readings on each leg](evidence/4g0c_table_20261228.png)
+
+**Page quantities verified by host** applies to the quantity records.
+For a check against the stored coordinates, consult the [live
+inspector](#check-a-measurement-against-stored-coordinates). A figure
+from an unverified page keeps the warning. The original records in
+the SVG metadata include hidden observations on the page. Filtering
+is a display choice and cannot redact those records.
+
+Long tables continue in blocks that repeat the field names and units.
+The figure prints up to 128 values. If the complete table exceeds this
+limit or its labels cannot fit unambiguously, the figure directs you
+to the metadata. Try a smaller subset or inspect a single observation
+in the workspace.
+
 ## Resume a system session
 
 Use a browser workspace with the local Python service or a standalone

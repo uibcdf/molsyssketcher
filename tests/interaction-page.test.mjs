@@ -6,6 +6,7 @@ import {
   describeAromaticContactCriteria,
   describeBakerHubbardCriteria,
   describeInteractionLimits,
+  describeInteractionMeasurementField,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
   getInteractionPageWindow,
@@ -19,6 +20,17 @@ const corpus = JSON.parse(
 );
 const fixture = (id = "observed") =>
   structuredClone(corpus.cases.find((c) => c.id === id).projection);
+
+test("measurement labels retain the bridge leg and distinguish angle vertices", () => {
+  for (const [field, label] of [
+    ["leg_2_dha_angle", "leg 2 D–H–A angle"],
+    ["leg_1_hda_angle", "leg 1 H–D–A angle"],
+    ["dha_angle", "D–H–A angle"],
+    ["plane_angle", "plane angle"],
+    ["other_hda_angle_limit", "other hda angle limit"],
+  ])
+    assert.equal(describeInteractionMeasurementField(field), label);
+});
 
 test("matches each native relation to the owner's evaluation sets independently of the query", () => {
   // The two contacts have members [0,1] and [2,1].

@@ -1,14 +1,16 @@
 """Compare both hosts' indexed summaries with the original H5MSM axes and pages."""
 
 import argparse
+import re
 from hashlib import sha256
 from pathlib import Path
+from xml.etree import ElementTree
 
 import molsysmt as msm
 import pyunitwizard as puw
 from pandas import isna
 
-from .check_owner_exports import _page, _read
+from .check_owner_exports import SVG, _page, _read
 from .check_system_structures import _verify_page, _verify_system_figure
 from .molsysmt_adapter.complex_corpus import EXPECTED_SOURCE_SHA256
 
@@ -92,6 +94,47 @@ def _identities(document, layers, case):
             assert native["participant_atoms"][-3:] == [2267, 2268, 896]
 
 
+def _printed_readings(path, native, visible, *, verified=True):
+    """Read the printed columns independently of tooltips and embedded records."""
+    (legend,) = ElementTree.parse(path).findall(".//*[@data-layer='figure-legend']")
+    lines = ["".join(node.itertext()) for node in legend.findall(SVG + "text")]
+    blocks = legend.findall("./*[@data-layer='measurement-table']")
+    assert bool(blocks) == bool(visible)
+    hidden = not visible and bool(native["occurrence_indices"])
+    assert ("The filter hides all retained observations." in lines) == hidden
+    headings = [line for line in lines if line.startswith("Visible measurements")]
+    if not visible:
+        assert not headings
+        return
+    status = "verified by host" if verified else "unverified"
+    assert headings == ["Visible measurements · Page quantities " + status]
+    assert any("Unverified page measurements" in line for line in lines) != verified
+    position = 0
+    for block in blocks:
+        cells = [node.text for node in block.findall(SVG + "text")]
+        count = cells.index("Measurement (unit)")
+        assert count > 0
+        ids = visible[position : position + count]
+        assert cells[:count] == [f"Occurrence {i}" for i in ids]
+        indices = [native["occurrence_indices"].index(i) for i in ids]
+        assert cells[count + 1 : 2 * count + 1] == [
+            f"Relation {native['relation_indices'][i]}" for i in indices
+        ]
+        start = 2 * count + 1
+        for field, values in native["measurements"].items():
+            name = field.replace("_", " ")
+            name = re.sub(r"\bdha angle$", "D–H–A angle", name)
+            name = re.sub(r"\bhda angle$", "H–D–A angle", name)
+            assert cells[start] == f"{name} ({native['measure_units'][field]})"
+            assert [float(v) for v in cells[start + 1 : start + count + 1]] == [
+                values[i] for i in indices
+            ]
+            start += count + 1
+        assert start == len(cells)
+        position += count
+    assert position == len(visible)
+
+
 def verify(inputs, outputs, locate=()):
     for case, name, offset in CASES:
         path = inputs / (name + ".h5msm")
@@ -114,6 +157,20 @@ def verify(inputs, outputs, locate=()):
             interaction = _read(saved)
             _page(interaction, document)
             _, lines = _verify_system_figure(path, interaction, svg)
+            native = page["native"]["page"]
+            _printed_readings(svg, native, native["occurrence_indices"])
+            if case == "first":
+                _printed_readings(
+                    output / "unverified.svg", native, native["occurrence_indices"], verified=False
+                )
+            if case == "last":
+                for name, ids in (("filtered", [9, 15]), ("hidden", [])):
+                    subset = _read(output / (name + ".json"))
+                    assert subset["document"] == document
+                    assert subset["filter"]["occurrenceIndices"] == ids
+                    figure = output / (name + ".svg")
+                    _verify_system_figure(path, subset, figure)
+                    _printed_readings(figure, native, ids)
             text = " ".join(" ".join(lines).split())
             if case == "ionic":
                 assert "Minimum distance ≤ 0.35 nm" in text

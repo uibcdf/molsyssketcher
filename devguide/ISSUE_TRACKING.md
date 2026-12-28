@@ -58,6 +58,9 @@ can return other occurrences.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.
+[Forgejo #78](https://git.uibcdf.org/MolI/molsyssketcher/issues/78)
+covers [visible measurement columns](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations),
+the current page filter and recovery of the retained observations.
 [S13](evidence/system_viewer_20261226.json) covers the optional
 MolSysViewer link for a verified H5MSM page, including partial picks,
 ambiguous roles and retirement of a stale model or structure.

@@ -820,8 +820,40 @@
       color: #17323b;
       font-size: 15px;
     }
-    .diagram-key span:last-child {
+    .diagram-key span:last-of-type {
       color: #87470b;
+    }
+    [data-observation-filter] {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.7rem;
+      background: #eef6f6;
+      border-radius: 6px;
+    }
+    [data-observation-filter] summary {
+      color: #15554a;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    [data-observation-filter] p {
+      margin: 0.5rem 0;
+    }
+    [data-observation-filter] div {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      margin-bottom: 0.4rem;
+    }
+    [data-observation-filter] label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      padding: 0.3rem 0;
+    }
+    [data-observation-filter] input {
+      accent-color: #15554a;
+    }
+    [data-observation-filter] button {
+      margin-block: 0.2rem;
     }
     [data-deposited-boundaries] {
       font-size: 14px;
@@ -1281,6 +1313,19 @@
     </p>
     <div id="quick-start" class="exports"></div>
   </section>
+  <template id="observation-filter">
+    <details data-observation-filter>
+      <summary>Filter observations</summary>
+      <p>
+        Choose which occurrences appear in the diagram and SVG. The saved page
+        keeps all observations.
+      </p>
+      <div></div>
+      <button type="button" data-only>Show only selected</button>
+      <button type="button" data-all>Show all on page</button>
+      <p data-warning hidden></p>
+    </details>
+  </template>
   <template id="reference-navigation">
     <div class="reference-tools" hidden>
       <button type="button" data-pin aria-pressed="false">Pin reference</button>

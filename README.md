@@ -47,6 +47,10 @@ The [structure labels](devguide/SYSTEMS_PROFILE.md#identify-the-structure-in-an-
 beside each view and in the exported figure distinguish the analysis row,
 source index, stored structure and chemical state. A partial interaction
 figure also identifies the rows it retains from the original query.
+Use [Filter observations](devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+to show one contact or compare several. **Export interaction SVG** prints
+their original occurrence and relation IDs, measured values and units.
+The saved page retains the other observations.
 The inspector and complete SVG show the [declared limits](devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)
 for ionic contacts, Baker–Hubbard hydrogen bonds and each leg of a water
 bridge. The Python host checks those limits against the original readings.

@@ -249,6 +249,27 @@ python -m devtools.check_system_interface "$work/controls" \
   "$work/browser-interface" "$work/qt-interface"
 ```
 
+For [#78](https://git.uibcdf.org/MolI/molsyssketcher/issues/78), use
+the S12 commands above with fresh directories. Retain `filtered` and
+`hidden` alongside the six full pages in both hosts. Also check
+`unverified.svg` after opening the ordinary JSON file. The reader
+checks the text actually printed in the legend against the original
+fields, values, units and occurrence and relation IDs in both unit
+policies. Changing just the second printed occurrence or one distance
+must fail readback even if the embedded records are intact.
+
+Use the following focused controls for field labels, overlapping cells,
+the fallback for wide labels and the difference between hidden and
+evaluated-empty results.
+
+```bash
+node --test --test-isolation=none tests/interaction-page.test.mjs tests/interaction-snapshot.test.mjs
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/figure-checks" \
+  node --test --test-isolation=none \
+    --test-name-pattern="printed measurements|whole-observation filters|revisited route geometry" \
+    tests/browser/interactions.browser.mjs
+```
+
 For [S13](evidence/system_viewer_20261226.json), reuse the S10 inputs
 generated with `--linked`. The optional profile requires MolSysViewer
 in the Python environment for staging and both receivers. Keep that

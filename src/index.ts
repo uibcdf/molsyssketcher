@@ -241,6 +241,7 @@ export {
   getInteractionPageStatus,
   describeBakerHubbardCriteria,
   describeInteractionLimits,
+  describeInteractionMeasurementField,
   describeAromaticContactCriteria,
   getInteractionPageWindow,
   getInteractionObservationMeasurements,

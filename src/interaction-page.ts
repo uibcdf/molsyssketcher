@@ -293,6 +293,14 @@ export function describeAromaticContactCriteria(
   return `π–π · ${modes[geometry as keyof typeof modes]} · centroid distance ≤ ${distance.value} nm · angle tolerance ${angle.value.toPrecision(6)} rad · offset limit ${offset.value} nm · planarity limit ${planarity.value} nm${premise}`;
 }
 
+/** Keep the angle vertex and any bridge leg in the printed and on-screen labels. */
+export function describeInteractionMeasurementField(field: string): string {
+  return field
+    .replaceAll("_", " ")
+    .replace(/\bdha angle$/, "D–H–A angle")
+    .replace(/\bhda angle$/, "H–D–A angle");
+}
+
 /** Values supplied directly in the native page. Sealed records stay opaque. */
 export function getInteractionObservationMeasurements(
   page: InteractionPage,

@@ -401,6 +401,51 @@ export async function receiveInterface(ctx) {
       )),
   );
   await archive("last");
+  const filter = "[data-observation-filter]";
+  await click(filter + " summary");
+  const subset = async (key, visible, selected) => {
+    const state = await page.evaluate((selector) => {
+      const { accepted, selection } =
+        workspaceExample.workspace.views.interaction.state;
+      const root = document.querySelector(selector);
+      return {
+        visible: accepted.scene.observations.map((o) => o.occurrenceIndex),
+        checked: Array.from(root.querySelectorAll("input:checked"), (box) =>
+          Number(box.value),
+        ),
+        pick: selection?.member?.occurrenceIndex ?? null,
+        role: selection?.member?.role,
+        open: !!root
+          .closest("[data-workspace-panel]")
+          .querySelector("fieldset details[data-measurements][open]"),
+        verified: accepted.pageVerifiedByHost,
+        retained: accepted.document.page.native.page,
+      };
+    }, filter);
+    check(
+      key,
+      state.verified &&
+        state.pick === selected &&
+        (selected === null
+          ? !state.open
+          : state.open && state.role === "acceptor") &&
+        isDeepStrictEqual(state.visible, visible) &&
+        isDeepStrictEqual(state.checked, visible) &&
+        isDeepStrictEqual(state.retained, end.native),
+    );
+  };
+  await click(filter + " [data-only]");
+  await subset("isolate_keeps_acceptor", [15], 15);
+  await click(filter + ' input[value="9"]');
+  await subset("restore_another_occurrence", [9, 15], 15);
+  await page.locator(filter).screenshot?.({ path: join(output, "filter.png") });
+  await archive("filtered");
+  await click(filter + ' input[value="15"]');
+  await click(filter + ' input[value="9"]');
+  await subset("filter_hides_selection_but_keeps_page", [], null);
+  await archive("hidden");
+  await click(filter + " [data-all]");
+  await subset("show_whole_page", end.visible, null);
   const returned = await step("historical_back", "earlier");
   check(
     "exact_first_page_on_return",
@@ -428,6 +473,30 @@ export async function receiveInterface(ctx) {
       );
     }, table),
   );
+  await save("#interaction-svg", "unverified.svg");
+  await ctx.load("#open-file", join(output, "filtered.json"));
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-observation-filter] input[value="15"]')
+        ?.checked,
+  );
+  check(
+    "reopened_subset_is_unverified",
+    await page.evaluate((s) => {
+      const { accepted } = workspaceExample.workspace.views.interaction.state;
+      const shown = Array.from(
+        document.querySelector(s).querySelectorAll("input:checked"),
+        (box) => box.value,
+      );
+      return (
+        !accepted.pageVerifiedByHost &&
+        shown.join() === "9,15" &&
+        accepted.scene.observations.map((o) => o.occurrenceIndex).join() ===
+          "9,15"
+      );
+    }, filter),
+  );
+  await pick("atom:896", "acceptor", 15);
   await click(
     "[data-workspace-panel=interaction] > fieldset > button:last-of-type",
   );

@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-27** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -71,6 +71,10 @@ and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)
 records six native pages, saved JSON and SVG metadata under both unit
 policies, page recovery, elapsed time and memory in Chromium and staged Qt.
+The [printed measurement checks](TESTS_AND_VALIDATION.md#printed-measurements-and-observation-filters)
+cover isolating one occurrence, adding another, exporting their values
+and restoring the whole page. The inspector search remains independent
+of the [filter](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
 S13 adds [optional 3D selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d)
 for verified structures with a single chemical state and shared atom axes.
 The [receipt](evidence/system_viewer_20261226.json) records 18 checks

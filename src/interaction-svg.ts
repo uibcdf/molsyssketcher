@@ -21,10 +21,12 @@ import type {
 } from "./interaction-pharmacophore.js";
 
 import { inspectInteractionDiagram } from "./interaction-inspection.js";
+import type { InteractionDiagramInspection } from "./interaction-inspection.js";
 import {
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
   describeInteractionLimits,
+  describeInteractionMeasurementField,
   describeAromaticContactCriteria,
   describeInteractionChemicalStates,
 } from "./interaction-page.js";
@@ -606,6 +608,96 @@ export function renderInteractionDiagramSvg(
   return root;
 }
 
+/** Each column is a native occurrence, even when several share a relation.
+ * Leave room for font substitution when a printed SVG moves to another host.
+ * Never shorten a number, split its digits or print just part of the sample. */
+function appendMeasurementTable(
+  legend: SVGGElement,
+  visible: InteractionDiagramInspection["observations"],
+  measure: TextMeasurer,
+  pageWidth: number,
+  color: string,
+  y: number,
+): number | null {
+  const fields = visible[0]!.measurements;
+  if (fields.length * visible.length > 128) return null;
+  const labels = fields.map(
+    ({ field, unit }) =>
+      `${describeInteractionMeasurementField(field)} (${unit})`,
+  );
+  if (
+    labels.some((s) => s !== figureCaption(s)) ||
+    new Set(labels).size !== labels.length
+  )
+    return null;
+  const columns = visible.map(
+    ({ occurrenceIndex, relationIndex, measurements }) => ({
+      occurrence: "Occurrence " + occurrenceIndex,
+      relation: "Relation " + relationIndex,
+      values: measurements.map(({ value }) => String(value)),
+    }),
+  );
+  const width = (text: string) => {
+    const box = measure(text, 13);
+    return box.width + Math.max(0, box.x);
+  };
+  const fieldWidth = Math.ceil(Math.max(140, ...labels.map(width)) * 1.1) + 24;
+  const numericWidth =
+    Math.ceil(
+      Math.max(
+        ...columns.flatMap(({ occurrence, relation, values }) =>
+          [occurrence, relation, ...values].map(width),
+        ),
+      ) * 1.1,
+    ) + 24;
+  const perBlock = Math.floor((pageWidth - 48 - fieldWidth) / numericWidth);
+  if (perBlock < 1) return null;
+
+  const create = svgElements(legend.ownerDocument);
+  for (let start = 0; start < columns.length; start += perBlock) {
+    const group = create("g", { "data-layer": "measurement-table" });
+    const block = columns.slice(start, start + perBlock);
+    const right = (i: number) => 24 + fieldWidth + (i + 1) * numericWidth - 8;
+    const cell = (label: string, column?: number) => {
+      const node = create("text", {
+        x: String(column === undefined ? 32 : right(column)),
+        y: String(y),
+        fill: color,
+      });
+      textStyle(node, 13);
+      if (column !== undefined)
+        node.style.setProperty("text-anchor", "end", "important");
+      node.textContent = label;
+      group.append(node);
+    };
+    const stripe = (height: number, opacity: string) =>
+      group.append(
+        create("rect", {
+          x: "24",
+          y: String(y - 16),
+          width: String(fieldWidth + block.length * numericWidth),
+          height: String(height),
+          fill: color,
+          opacity,
+        }),
+      );
+    y += 30;
+    stripe(38, "0.1");
+    block.forEach(({ occurrence }, i) => cell(occurrence, i));
+    y += 17;
+    cell("Measurement (unit)");
+    block.forEach(({ relation }, i) => cell(relation, i));
+    labels.forEach((label, row) => {
+      y += 22;
+      if (row % 2) stripe(22, "0.05");
+      cell(label);
+      block.forEach(({ values }, i) => cell(values[row]!, i));
+    });
+    legend.append(group);
+  }
+  return y;
+}
+
 /** Place the whole accepted drawing and a visible source legend on one SVG page. */
 export function renderInteractionFigure(
   scene: InteractionDiagramScene,
@@ -696,9 +788,8 @@ export function renderInteractionFigure(
   }
   y = height + drawingTop + 31 + (projection ? CARTESIAN_PANEL.height + 12 : 0);
   line("Legend and source scope", 24, 16);
-  for (const type of new Set(
-    figures.observations.filter((o) => o.visible).map((o) => o.interactionType),
-  )) {
+  const visible = figures.observations.filter((o) => o.visible);
+  for (const type of new Set(visible.map((o) => o.interactionType))) {
     y += 21;
     print.append(
       interactionGlyph(document, type, 30, y - 4, colors.foreground),
@@ -717,7 +808,6 @@ export function renderInteractionFigure(
     describeInteractionChemicalStates(scene.document.page),
     "Schematic connection lengths are nonphysical. The figure retains the exact source criteria and scope.",
     ...describeInteractionPeptides(scene.document),
-    ...physical,
   ];
   if (
     scene.fragments.some((fragment) =>
@@ -830,6 +920,44 @@ export function renderInteractionFigure(
     y += 21;
     line(text, 24, 13);
   }
+  let tablePrinted = false;
+  if (visible.length && hasMeasurements) {
+    const heading = pageVerifiedByHost
+      ? "Visible measurements · Page quantities verified by host"
+      : "Visible measurements · Page quantities unverified";
+    y += 28;
+    line(heading, 24, 16);
+    details.push(heading);
+    const bottom = appendMeasurementTable(
+      print,
+      visible,
+      measure,
+      pageWidth,
+      colors.foreground,
+      y,
+    );
+    if (bottom === null) {
+      const notice =
+        "The complete table does not fit. Filter the observations or inspect the original measurements in the SVG metadata.";
+      y += 22;
+      line(notice, 24, 13);
+      details.push(notice);
+    } else {
+      y = bottom;
+      tablePrinted = true;
+    }
+  } else if (display.status === "filtered-empty" && display.retainedCount) {
+    const notice = "The filter hides all retained observations.";
+    y += 22;
+    line(notice, 24, 13);
+    details.push(notice);
+  }
+  details.push(...physical);
+  if (!tablePrinted)
+    for (const text of physical) {
+      y += 21;
+      line(text, 24, 13);
+    }
   if (pharmacophore) {
     const { evaluated_families, coverage } = pharmacophore.native.payload;
     const model =

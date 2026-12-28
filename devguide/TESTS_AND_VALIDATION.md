@@ -430,6 +430,38 @@ were byte-identical between hosts.
 [Repeat the host checks](reporting_protocol.md#searching-by-atom-index-or-id).
 These automated checks leave W14 and S16 open.
 
+## Printed measurements and observation filters
+
+At `45a687f`, the visible interaction legend gave the units. The values
+were available in the inspector, tooltips and metadata. [Forgejo #78](https://git.uibcdf.org/MolI/molsyssketcher/issues/78)
+adds [printed columns for visible observations](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
+The page retains its native observation order even if the user checks
+the boxes in another order.
+
+The [Ixtlilton receipt](evidence/printed_measurements_20261228.json)
+records 57 Chromium and 59 standalone Qt checks on staged Linux sources.
+Both clients saved eight byte-identical pairs of JSON documents. The
+[reader](../devtools/check_system_interface.py) checked nine SVGs per host
+under Pint nm/ps and pm/fs. It reads the printed occurrence and relation
+headings, then checks every field, unit and numeric value against the
+original page. Changing one occurrence, relation, distance or unit in
+the printed text alone failed readback for both hosts.
+
+The first isolation test failed because a visual ID from the previous
+scene could not identify the acceptor after relayout. The repeat located
+it by occurrence 15 and participant position on the same page and kept
+the measurement table open. Adding occurrence 9, hiding all observations
+and restoring the eight retained rows preserved the original 16-row query.
+Reopening the filtered JSON restored the subset and the unverified warning.
+The evaluated empty 1IEP result had neither a table nor a filter warning.
+
+The [browser controls](../tests/browser/interactions.browser.mjs)
+also cover a dark theme, very wide labels and a synthetic table with
+136 values. Selecting a single occurrence prints all 17 of its values.
+An additional Chromium run checked keyboard focus and restored a selected
+observation at a viewport width of 390 CSS pixels. These automated checks
+leave W14 and S16 open. [Reproduction](reporting_protocol.md#executable-selectors)
+
 ## Checking the saved structure in a figure
 
 At `59e3f54`, change the source index from 4 to 9 in all three summary

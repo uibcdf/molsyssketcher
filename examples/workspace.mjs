@@ -4,6 +4,7 @@ import {
   createMolecularInspector,
   createSketcherWorkspace,
   describeInteractionLimits,
+  describeInteractionMeasurementField,
   describeInteractionTarget,
   describeSystemFrame,
   getInteractionObservationMeasurements,
@@ -334,11 +335,7 @@ function renderMeasurements(
 ) {
   const values = getInteractionObservationMeasurements(page, occurrence);
   if (!values?.length) return null;
-  const label = (field) =>
-    field
-      .replaceAll("_", " ")
-      .replace(/\bdha angle$/, "D–H–A angle")
-      .replace(/\bhda angle$/, "H–D–A angle");
+  const label = describeInteractionMeasurementField;
   const reading = ({ value, unit }) => value + " " + unit;
   if (compact && values.length === 1) {
     const text = document.createElement("span");
@@ -387,15 +384,18 @@ function renderMeasurements(
   return details;
 }
 
+function selectedOccurrence(accepted, pick) {
+  return pick?.kind === "observation"
+    ? accepted?.scene.observations.find((row) => row.id === pick.visualId)
+        ?.occurrenceIndex
+    : pick?.member?.occurrenceIndex;
+}
+
 function showSelectedMeasurements(panel, accepted, pick) {
   const inspector = panel.querySelector(":scope > fieldset");
   if (!inspector) return;
   const previous = inspector.querySelector("[data-measurements]");
-  const occurrence =
-    pick?.kind === "observation"
-      ? accepted?.scene.observations.find((row) => row.id === pick.visualId)
-          ?.occurrenceIndex
-      : pick?.member?.occurrenceIndex;
+  const occurrence = selectedOccurrence(accepted, pick);
   const next =
     accepted && occurrence !== undefined
       ? renderMeasurements(accepted.document.page, occurrence, {
@@ -414,6 +414,130 @@ function showSelectedMeasurements(panel, accepted, pick) {
   next.open = previous?.open ?? false;
   if (previous) previous.replaceWith(next);
   else inspector.append(next);
+}
+
+// The inspector searches targets. This control changes the visible subset
+// for both the diagram and its complete figure, keeping the native page.
+function mountObservationFilter(panel, view, ready) {
+  const filter =
+    element("observation-filter").content.firstElementChild.cloneNode(true);
+  const heading = filter.querySelector("summary");
+  const items = filter.querySelector("div");
+  const only = filter.querySelector("[data-only]");
+  const all = filter.querySelector("[data-all]");
+  const warning = filter.querySelector("[data-warning]");
+  panel.querySelector(".diagram-key").append(filter);
+
+  let generation;
+  function refresh() {
+    const { accepted, selection } = view.state;
+    const rows = accepted?.scene.topology.observations ?? [];
+    filter.hidden = !rows.length;
+    if (generation !== accepted?.documentGeneration) {
+      generation = accepted?.documentGeneration;
+      items.replaceChildren();
+      warning.hidden = true;
+      for (const row of rows) {
+        const label = document.createElement("label");
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.value = String(row.occurrenceIndex);
+        label.append(
+          check,
+          "Occurrence " +
+            check.value +
+            " · " +
+            interactionTypeLabel(row.interactionType),
+        );
+        items.append(label);
+      }
+    }
+    if (!rows.length) return;
+    const shown = accepted.scene.observations.map((o) => o.occurrenceIndex);
+    heading.textContent = `Filter observations · ${shown.length} of ${rows.length} on page`;
+    for (const box of items.querySelectorAll("input"))
+      box.checked = shown.includes(Number(box.value));
+    const selected = selectedOccurrence(accepted, selection);
+    only.textContent =
+      selected === undefined
+        ? "Show only selected"
+        : "Show only occurrence " + selected;
+    only.disabled = selected === undefined || shown.length < 2;
+    all.disabled = accepted.scene.filter.occurrenceIndices === null;
+  }
+  function apply(indices) {
+    const { accepted, selection } = view.state;
+    if (!filter.isConnected || workspace.views.interaction !== view) return;
+    if (
+      !ready() ||
+      !element("system-cancel").disabled ||
+      !accepted ||
+      generation !== accepted.documentGeneration
+    ) {
+      refresh();
+      warning.textContent =
+        "Wait for the current opening to finish and try again.";
+      warning.hidden = false;
+      return;
+    }
+    const occurrence = selectedOccurrence(accepted, selection);
+    const { scene } = accepted;
+    const tableOpen = panel.querySelector(
+      "fieldset details[data-measurements]",
+    )?.open;
+    warning.hidden = true;
+    let next;
+    try {
+      next = view.setFilter(
+        {
+          occurrenceIndices:
+            indices.length === scene.topology.observations.length
+              ? null
+              : indices,
+        },
+        scene.generation,
+      );
+    } catch (error) {
+      if (!(error instanceof SketcherError)) throw error;
+      refresh();
+      warning.textContent =
+        "Could not display this subset. The previous diagram is still available.";
+      warning.hidden = false;
+      return;
+    }
+    // A relayout retires the old pick. Resolve a still visible role or
+    // observation again, only on the same page and the new scene.
+    if (
+      occurrence === undefined ||
+      !indices.includes(occurrence) ||
+      view.state.accepted !== next
+    )
+      return;
+    const target = selection.member
+      ? next.scene.incidences.find(
+          ({ member }) =>
+            member.occurrenceIndex === occurrence &&
+            member.participantIndex === selection.member.participantIndex,
+        )
+      : next.scene.observations.find(
+          (row) => row.occurrenceIndex === occurrence,
+        );
+    if (target) {
+      view.setSelection(target.id, next.scene.generation);
+      const table = panel.querySelector("fieldset details[data-measurements]");
+      if (table && tableOpen) table.open = true;
+    }
+  }
+  const ids = (selector) =>
+    Array.from(items.querySelectorAll(selector), (box) => Number(box.value));
+  items.onchange = () => apply(ids("input:checked"));
+  only.onclick = () => {
+    const { accepted, selection } = view.state;
+    const index = selectedOccurrence(accepted, selection);
+    if (index !== undefined) apply([index]);
+  };
+  all.onclick = () => apply(ids("input"));
+  return refresh;
 }
 
 function mountSourceLabels(
@@ -733,6 +857,11 @@ function mountMolecularSession(
     reference,
     participants,
   );
+  const refreshFilter = mountObservationFilter(
+    interactionPanel,
+    interaction,
+    () => ready(),
+  );
   let pinned = false;
   let original;
   let source, diagram, match, link, rolePick, pendingRole, atomPick;
@@ -945,6 +1074,7 @@ function mountMolecularSession(
   // molecule. Retire the button with its pick, even within the same scene.
   function updateRole() {
     rolePick = interaction.state.selection;
+    refreshFilter();
     showSelectedMeasurements(
       interactionPanel,
       interaction.state.accepted,

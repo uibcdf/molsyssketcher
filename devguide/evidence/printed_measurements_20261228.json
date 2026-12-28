@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "45a687f3fe7f656c0749707b4bd934690737d5b1",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/78",
+  "scope": "Visible measurements in complete interaction figures, current-page filters and native readback. Linux development sources only. W14 and S16 await human review.",
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceSha256": {
+    "devtools/check_system_interface.py": "2dafba584d1485fa65b2746b9eb10633c04e4c6667e8a72776f451c601ce508f",
+    "devtools/receive-system-interface.mjs": "fff955c7e5ce4ada8463f79afbc6dc81ef6e0d556cdfd068eb7daf6badba0154",
+    "examples/workspace.html": "a882fae8b787c9079af30bab4fa9b34670fae0bedcbfb87f502af44573b2629c",
+    "examples/workspace.mjs": "caa80bedbb0a6bf8ec2444a4916388aeb42edb56f42baf3a95da4394c7b5c5e1",
+    "src/index.ts": "cca7ac7b9c0a78cb1a24f2f4b439df7b18fe687ce543ca83be148369b167f9db",
+    "src/interaction-page.ts": "946eddbcb1ad25c961887e648b18b371120cceca77722baab57238b5b9104d11",
+    "src/interaction-svg.ts": "6c3ce79f96559a7c11415a9252e1391c194e773cde24cb7fce5a967b26f0dd1c",
+    "tests/browser/interactions.browser.mjs": "0c04829d6dc96cb06061a44ddb143ea3fbd636c5a2133b945f675c1662cb315d",
+    "tests/interaction-page.test.mjs": "980d136b58601c730738b453e5d07fdd0c84cfc77dee13b28ff530e1f006616d"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "764046b687c9ae7124a448ce241abd938f4fb54b",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "profileScope": "Shared editable dependencies. References describe reader sources at readback. The entire shared environment was not frozen.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "51347d89a3b325692a7750aa6e9ca5315312fac32bb4c981acc9f69fd3ee22c7",
+    "system-inventory.pyz": "ce675dc3d6ff716faf1b07113e4ff0e127ca99e608df3cd15305576a20db7229",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "ae3c150205bab33f8def30df414375edf9a6a3f507657d6ed4ec531d5c22e9d0",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "4g0c-moved.h5msm": "d66480813f60077f904bda4d94568da72d7b96886dfc7802f4648f0d55c16b67",
+    "4g0c-threshold.h5msm": "0507e373f43880bbaaf97c765b339bed981698b5d1e6df6c252f6bf4bbb37880",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "imagesSha256": {
+    "devguide/evidence/1brs_filter_20261228.png": "71b57c1fdc1b3bef5f430e14817c70a5cabdf74eda32db4a80722a3ac685fba0",
+    "devguide/evidence/1brs_table_20261228.png": "88dba5b0d791fff17ae6c5a72b34891907bbfe58a0f0a12af9ad65806a86766d",
+    "devguide/evidence/4g0c_table_20261228.png": "2d25fc8ec04a9c7c2a5a8d0e846fd8493a477dd319692a3ebc5d0415ecd454e2"
+  },
+  "hostChecks": {
+    "initialFailure": "The first Chromium attempt kept an old visual ID and failed isolate_keeps_acceptor. The successful run reselects by occurrence and participant within the same native page.",
+    "chromium": 57,
+    "qt": 59,
+    "common": [
+      "temporal-presence_first_verified",
+      "synthetic_reference_verifies_records_only",
+      "temporal_empty_verified",
+      "temporal_unevaluated_verified",
+      "coverage",
+      "1iep-cation-pi_first_verified",
+      "evaluated_absence_with_charge_model",
+      "1brs-ionic_first_verified",
+      "atom_terms_cannot_mix_two_members_of_the_same_role",
+      "one_matching_atom_preserves_the_entire_role",
+      "ionic_unbroken_measurements",
+      "ionic_declared_limits",
+      "ionic_measurement_table",
+      "minimum_uses_charge_center_reference_atoms",
+      "ionic_residue_map",
+      "moved_deuterium_refused_and_ionic_selection_kept",
+      "tighter_bridge_limit_refused_and_ionic_selection_kept",
+      "ionic_after_refusal_unbroken_measurements",
+      "ionic_after_refusal_declared_limits",
+      "ionic_after_refusal_measurement_table",
+      "4g0c-water-bridge_first_verified",
+      "page_change_retires_previous_readings",
+      "water_leg_1_unbroken_measurements",
+      "water_leg_1_declared_limits",
+      "water_leg_1_measurement_table",
+      "bridge_atom_axes_are_not_interchangeable",
+      "switching_roles_keeps_the_table_open",
+      "water_leg_2_unbroken_measurements",
+      "water_leg_2_declared_limits",
+      "water_leg_2_measurement_table",
+      "two_deuteriums",
+      "1brs-historical_first_verified",
+      "first_unbroken_measurements",
+      "first_declared_limits",
+      "first_measurement_table",
+      "historical_first",
+      "reject_overlap_retained",
+      "reject_renamed_retained",
+      "reject_alter_retained",
+      "reject_geometry-role_retained",
+      "kept_on_failure_unbroken_measurements",
+      "kept_on_failure_declared_limits",
+      "kept_on_failure_measurement_table",
+      "historical_retry_verified",
+      "last_unbroken_measurements",
+      "last_declared_limits",
+      "last_measurement_table",
+      "historical_last",
+      "isolate_keeps_acceptor",
+      "restore_another_occurrence",
+      "filter_hides_selection_but_keeps_page",
+      "show_whole_page",
+      "historical_back_verified",
+      "exact_first_page_on_return",
+      "ordinary_json_table_keeps_unverified_warning",
+      "reopened_subset_is_unverified",
+      "clear_selection_retires_measurements"
+    ],
+    "qtOnly": [
+      "normal_window_close",
+      "qt_open_and_save_dialogs"
+    ],
+    "chromiumKeyboard": [
+      "space_and_focus",
+      "filter_fits_390",
+      "original_observation_after_filter",
+      "keyboard_restore"
+    ],
+    "keyboardProfile": "At 390 by 805 CSS pixels in Chromium, open last.json. Use Enter on the filter summary, Space on occurrence 9, then select observation 12 by its current ID. Use Enter to isolate and restore. Check focus, fit and observation identity.",
+    "hostReceiptsSha256": {
+      "chromium": "d996983e868174d5b52af08b595ebf2e43e4de086b73dbdb9358b8bf140834ce",
+      "qt": "83bbb2b1051f6b84efed5a46ed4cbb25c83a22005bbd61219feeeae0de4ea473",
+      "keyboard": "6839409cd2e97347d5d14660546051b6401c9be2ef5d0e0c92c657548041c60b"
+    }
+  },
+  "jsonIdenticalAcrossHostsSha256": {
+    "charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+    "ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+    "first.json": "3d11607e7783f703f4ba926f00ff2d6824b0970c72de50007629f9051f84a85f",
+    "last.json": "56d8c3d7dbbf3b99ed100583af68500586e9bcf7bf66a32df521bd9012223dc5",
+    "temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+    "bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+    "filtered.json": "238e6ad439eb33006728d43913efb4037737ebbd1acc2c8528a1ef47b9e95fe8",
+    "hidden.json": "3ea2842081210018810f2dc0eeac7f7c8544754fe712fea32a1cbe3f401627a7"
+  },
+  "svgSha256": {
+    "chromium": {
+      "charge.svg": "a5630029db269004a5c4309638494cab16a53c96998fc5e7e4765f4157f05fb6",
+      "ionic.svg": "b79bd6b7796fdc3a18edb0865f2d3ef4ce4bfa23ca0cba980322f1d28e24e93d",
+      "first.svg": "95c46657de21ba5cb6ad6d6d3c8aaca2773029609cf722cbdca7e7113e5bd0f7",
+      "last.svg": "7aaf17356358c44cb5743dc06bb41531fc47f913a0a369bc47cd3d74f59eabc6",
+      "temporal.svg": "5ff9310ce5f0530c1c3e3d4bc65cab1ebd2ae6a0a12e435df2d0dcabc2de3614",
+      "bridge.svg": "18aa0cfa9c6b36f1b5ab7c54d0983fdf506c1e4d6fd4186f6f1cd44c9f61982a",
+      "filtered.svg": "389ef6d25a6e7bad86286e802e4e0d84c20857f2bb386180d43339105f65f3b0",
+      "hidden.svg": "925d2526969abeb0ef93ff251387eb524a63cf9ddff0c2537f287326aa2e5d4b",
+      "unverified.svg": "6f9f7bd43318f47044dfe599da27854a051de45a8767ba86344ca4c927d9ff7a"
+    },
+    "qt": {
+      "charge.svg": "50b15866a15a3935c62c46ea0ea94a5d22b1d56bbf9a685af8b05ff8930652e9",
+      "ionic.svg": "b0a175b5c1ec177ae8922c12b663476c3c6021e30e1aab0dbddc092e97efe113",
+      "first.svg": "d2f8667281a7adada9e79632b7312131cdeecea33b6bd28f47fcd5ee416d5904",
+      "last.svg": "aa7da773165af1c628fc5b26628b31919f8f307453345b5661174eaa5f4b5983",
+      "temporal.svg": "9d24ca8535647ea93bdc4e3e62e81697bd02ae45e4701e2ac2746a626b0f9be7",
+      "bridge.svg": "9a6f9da9a79b595744c9865021e206906a4c20ec4e4296d9eced1c4bd04dabae",
+      "filtered.svg": "0cd7ca7cb5da845daa888985d8853c2280f02b8c86791ce415e215007338ec72",
+      "hidden.svg": "c9006051b9366f4349f6b5a4c6d4ab2ae4c91d0a221e63a6a3f0763b11583732",
+      "unverified.svg": "b940d2597bada43c63181f9a469ca41458ff2086956a43f6071b0ebec657e718"
+    }
+  },
+  "readback": {
+    "policies": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "result": "Six original pages plus filtered, hidden and unverified exports per host. All native occurrence and relation headings, values, fields, units, coverage and printed verification warnings matched.",
+    "filtered": {
+      "visible": [
+        9,
+        15
+      ],
+      "retained": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "queryTotal": 16
+    },
+    "geometry": "In Chromium, opened both sets of nine saved SVGs and measured every printed table cell. All cells fit inside the page with no overlaps. No physical print test.",
+    "negativeControls": "Changed individual printed cells of filtered.svg with no changes to metadata. Set the second occurrence to 14, first relation to 15, second donor–acceptor distance to 0.35 or first angle unit to degrees.",
+    "rejected": {
+      "chromium": {
+        "occurrence": true,
+        "distance": true,
+        "relation": true,
+        "unit": true
+      },
+      "qt": {
+        "occurrence": true,
+        "distance": true,
+        "relation": true,
+        "unit": true
+      }
+    }
+  },
+  "additionalChecks": {
+    "nodePageAndSnapshot": 25,
+    "chromium": 3,
+    "scope": "Includes synthetic unverified controls for filtered row identity, overlap, empty states, a wide label, the 128-value budget and restoration of a 17-value column."
+  },
+  "resources": {
+    "cpuQuotaPercent": 100,
+    "tasksMax": 128,
+    "memoryMaxMiB": 2048,
+    "memorySwapMaxMiB": 0,
+    "stagingAndChromiumPeakBytes": 388517888,
+    "qtPeakBytes": 879935488,
+    "readbackPeakBytes": 236920832,
+    "maximumHostTasks": 107
+  }
+}

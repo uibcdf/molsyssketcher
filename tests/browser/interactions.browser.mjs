@@ -775,6 +775,141 @@ test("retiring a focused SVG publishes the new state before host blur callbacks"
     }
   }));
 
+test("printed measurements use the original filtered columns and fit in the complete figure", async () =>
+  withPage(async (page) => {
+    const source = await page.evaluate(
+      () => diagrams.find((c) => c.id === "one-water-interface-centered").input,
+    );
+    const result = await page.evaluate(async (extent) => {
+      const view = api.createInteractionSvgView(document.querySelector("#a"), {
+        instanceId: "measurements",
+        theme: "dark",
+      });
+      const input = (id) =>
+        structuredClone(diagrams.find((c) => c.id === id).input);
+      function inspect() {
+        const svg = new DOMParser().parseFromString(
+          view.exportFigureSvg(),
+          "image/svg+xml",
+        ).documentElement;
+        const root = document.body.appendChild(document.importNode(svg, true));
+        try {
+          const tables = [
+            ...root.querySelectorAll('[data-layer="measurement-table"]'),
+          ];
+          const { width, height } = root.viewBox.baseVal;
+          const boxes = tables.flatMap((table) =>
+            [...table.querySelectorAll("text")].map((node) => node.getBBox()),
+          );
+          const fits = boxes.every(
+            (b, i) =>
+              b.x >= 0 &&
+              b.y >= 0 &&
+              b.width > 0 &&
+              b.x + b.width <= width &&
+              b.y + b.height <= height &&
+              boxes
+                .slice(0, i)
+                .every(
+                  (a) =>
+                    a.x + a.width <= b.x ||
+                    b.x + b.width <= a.x ||
+                    a.y + a.height <= b.y ||
+                    b.y + b.height <= a.y,
+                ),
+          );
+          return {
+            fits,
+            cells: tables.flatMap((t) =>
+              Array.from(t.querySelectorAll("text"), (n) => n.textContent),
+            ),
+            legend: root.querySelector('[data-layer="figure-legend"]')
+              .textContent,
+            display: JSON.parse(root.querySelector("metadata").textContent)
+              .inspection.display,
+          };
+        } finally {
+          root.remove();
+        }
+      }
+      try {
+        const bonds = input("hydrogen-bonds-interface-centered");
+        // Distinct synthetic values make a mistaken use of filtered position
+        // as the native row observable. No host verification is requested.
+        bonds.page.native.page.measurements.hydrogen_acceptor_distance = [
+          0.175, 0.227,
+        ];
+        await view.replace(bonds);
+        view.setFilter(
+          { occurrenceIndices: [1] },
+          view.state.accepted.scene.generation,
+        );
+        const subset = inspect();
+        view.setFilter(
+          { occurrenceIndices: [] },
+          view.state.accepted.scene.generation,
+        );
+        const hidden = inspect();
+        await view.replace(input("rings-empty-interface-centered"));
+        const empty = inspect();
+        await view.replace(input("two-water-interface-centered"));
+        const bridge = inspect();
+        bonds.page.native.page.measure_units.hda_angle = "W".repeat(500);
+        await view.replace(bonds);
+        const wide = inspect();
+        // A contract-only extent with 8 occurrences and 17 columns exceeds
+        // the 128-value budget. A smaller selection must print in full.
+        const { page, quantityRecords } = extent.page.native;
+        for (let i = 0; i < 7; i++) {
+          const name = "extra_" + i;
+          page.measure_units[name] = "nm";
+          page.measurements[name] = Array(8).fill(i);
+          const row = structuredClone(
+            quantityRecords.leg_1_donor_hydrogen_distance,
+          );
+          row.manifest.field = name;
+          quantityRecords[name] = row;
+        }
+        await view.replace(extent);
+        const large = inspect();
+        view.setFilter(
+          { occurrenceIndices: [6] },
+          view.state.accepted.scene.generation,
+        );
+        const reduced = inspect();
+        return { subset, hidden, empty, bridge, wide, large, reduced };
+      } finally {
+        view.dispose();
+      }
+    }, createSyntheticInteractionExtent(source));
+    const { subset, hidden, empty, bridge, wide } = result;
+    assert.ok(subset.fits && bridge.fits);
+    assert.deepEqual(subset.display.visibleOccurrenceIndices, [1]);
+    assert.deepEqual(subset.display.hiddenOccurrenceIndices, [0]);
+    assert.deepEqual(subset.cells.slice(0, 3), [
+      "Occurrence 1",
+      "Measurement (unit)",
+      "Relation 1",
+    ]);
+    assert.ok(
+      subset.cells.includes("0.227") && !subset.cells.includes("0.175"),
+    );
+    assert.match(subset.legend, /Unverified page measurements/);
+    assert.deepEqual(hidden.cells, []);
+    assert.match(hidden.legend, /filter hides all retained/);
+    assert.deepEqual(empty.cells, []);
+    assert.doesNotMatch(empty.legend, /filter hides|Visible measurements/);
+    assert.equal(bridge.cells.length, 33);
+    assert.ok(bridge.cells.includes("leg 3 D–H–A angle (radians)"));
+    assert.deepEqual(wide.cells, []);
+    assert.match(wide.legend, /complete table does not fit/);
+    assert.deepEqual(result.large.cells, []);
+    assert.match(result.large.legend, /complete table does not fit/);
+    assert.equal(result.reduced.cells[0], "Occurrence 6");
+    assert.equal(result.reduced.cells.length, 37);
+    assert.ok(result.reduced.fits);
+  }));
+
 test("revisited route geometry keeps fresh native scope, pins, focus and figure metadata", async () =>
   withPage(async (page) => {
     const fixture = JSON.parse(
