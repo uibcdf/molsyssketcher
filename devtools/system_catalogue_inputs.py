@@ -165,6 +165,18 @@ def _displaced(source, destination, atom):
     msm.h5msm.write_layers(destination, **layers, format_version="1.0")
 
 
+def _tighter_bridge(source, destination):
+    """Change only the H–A limit. The second leg is just over 0.2499 nm."""
+    layers = msm.h5msm.read_layers(
+        source, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    (analysis,) = layers["interactions"].values()
+    limit = analysis.parameters["hbond_parameters"]["distance_threshold"]
+    assert limit == {"value": 0.25, "unit": "nm"}
+    limit["value"] = 0.2499
+    msm.h5msm.write_layers(destination, **layers, format_version="1.0")
+
+
 def _interface(path, source):
     """Store the declared historical control separately from the ionic reference."""
     from .molsysmt_adapter.complex_corpus import _prepare_control
@@ -253,6 +265,9 @@ def stage(destination, *, linked=False, interface=False):
 
     if interface:
         _displaced(destination / "4g0c-water-bridge.h5msm", destination / "4g0c-moved.h5msm", 34)
+        _tighter_bridge(
+            destination / "4g0c-water-bridge.h5msm", destination / "4g0c-threshold.h5msm"
+        )
         _interface(
             destination / "1brs-historical.h5msm",
             shared / "molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm",

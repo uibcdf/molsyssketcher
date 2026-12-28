@@ -9,7 +9,7 @@ from smonitor import METADATA_ONLY, signal
 from devtools._owner_json import owner_json_text
 
 from ._private.arguments import NATIVE_ATOM_LIMIT
-from ._private.profiles import check_measurement_domain, physical_fields
+from ._private.profiles import check_declared_limits, check_measurement_domain, physical_fields
 from ._private.smonitor import (
     CorrespondenceError,
     MissingProviderError,
@@ -35,10 +35,26 @@ def _json(value, np):
     raise UnsupportedProfileError(reason="non-JSON native metadata")
 
 
+def _numeric_column(quantity, values):
+    """Use PyUnitWizard's single-rounding length route even for integer JSON arrays."""
+    import numpy as np
+    import pyunitwizard as puw
+
+    array = np.asarray(values)
+    if array.dtype.kind not in "iuf" or array.ndim != 1:
+        raise ValueError("physical column type")
+    if (
+        array.dtype.kind in "iu"
+        and ((array < -9007199254740991) | (array > 9007199254740991)).any()
+    ):
+        raise ValueError("physical column outside exact integer range")
+    return puw.change_value(quantity, array.astype(np.float64, copy=False))
+
+
 @signal(tags=["molsyssketcher", "molsysmt", "quantities"], capture_policy=METADATA_ONLY)
 @arg_digest(config="devtools.molsysmt_adapter._argdigest", capture_policy=METADATA_ONLY)
 def verify_quantity_records(page, records):
-    """Check one sealed scalar per occurrence, its units and the method's physical domain."""
+    """Check each sealed scalar, its physical domain and supported declared limits."""
     import numpy as np
     import pyunitwizard as puw
 
@@ -50,6 +66,7 @@ def verify_quantity_records(page, records):
             or set(records) != set(units)
         ):
             raise ValueError("physical column contract")
+        columns = {}
         for name, unit in units.items():
             values = page["measurements"][name]
             if isinstance(values, (list, tuple)) and any(
@@ -65,6 +82,8 @@ def verify_quantity_records(page, records):
             native = puw.quantity(values, page["measure_units"][name], form="pint", parser="pint")
             if puw.has_unit(native, record.unit) and not np.array_equal(values, record.values):
                 raise ValueError("original physical column correspondence")
+            native = _numeric_column(native, values)
+            verified = _numeric_column(verified, record.values)
             expected = np.asarray(puw.get_value(native, to_unit=unit))
             observed = np.asarray(puw.get_value(verified, to_unit=unit))
             if (
@@ -77,10 +96,32 @@ def verify_quantity_records(page, records):
             ):
                 raise ValueError("physical column correspondence")
             check_measurement_domain(name, unit, observed, native, verified)
+            columns[name] = (observed, native, verified)
+        check_declared_limits(page["method"], page["parameters"], columns)
     except QuantityError:
         raise
     except Exception as error:
         raise QuantityError() from error
+
+
+def _page_records(page, units):
+    """Apply the same record and limit checks to native pages and sampled occurrences."""
+    import pyunitwizard as puw
+
+    records = {}
+    try:
+        if set(page["measurements"]) != set(units) or set(page["measure_units"]) != set(units):
+            raise ValueError("physical columns")
+        for name, values in page["measurements"].items():
+            records[name] = puw.QuantityRecord.from_quantity(
+                puw.quantity(values, page["measure_units"][name], form="pint"), field=name
+            ).to_dict()
+        verify_quantity_records(page, records)
+    except QuantityError:
+        raise
+    except Exception as error:
+        raise QuantityError() from error
+    return records
 
 
 @signal(tags=["molsyssketcher", "molsysmt", "inspection"], capture_policy=METADATA_ONLY)
@@ -106,7 +147,6 @@ def project_interactions(analysis, request):
     )
     import molsysmt as msm
     import numpy as np
-    import pyunitwizard as puw
 
     if not isinstance(analysis, msm.Interactions) or not callable(
         getattr(analysis, "to_page", None)
@@ -149,19 +189,7 @@ def project_interactions(analysis, request):
         raise CorrespondenceError()
     if any(f["sourceIndex"] != int(page["structure_source_indices"][f["index"]]) for f in frames):
         raise CorrespondenceError()
-    records = {}
-    try:
-        if set(page["measurements"]) != set(units) or set(page["measure_units"]) != set(units):
-            raise ValueError("physical columns")
-        for name, values in page["measurements"].items():
-            records[name] = puw.QuantityRecord.from_quantity(
-                puw.quantity(values, page["measure_units"][name], form="pint"), field=name
-            ).to_dict()
-        verify_quantity_records(page, records)
-    except QuantityError:
-        raise
-    except Exception as error:
-        raise QuantityError() from error
+    records = _page_records(page, units)
     result = _json(
         {
             "schemaVersion": 1,

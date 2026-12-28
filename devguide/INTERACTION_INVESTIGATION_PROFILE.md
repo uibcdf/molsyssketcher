@@ -239,11 +239,45 @@ Pint admits conversion of dimensionless ratios to radians. The host
 therefore checks both original angular units with PyUnitWizard. It accepts
 radians and degrees, including aliases recognized by Pint. A percent or
 bare ratio fails even if the values agree after conversion. The record
-check alone cannot establish agreement with coordinates, apply detection
-cutoffs or identify the author of a file. A value in range can still
+check alone cannot establish agreement with coordinates, check the
+declared limits or identify the author of a file. A value in range can still
 belong to the wrong source.
 See the [cross-structure checks](#check-the-original-occurrence-and-relation-indices)
 and the [measurement controls](TESTS_AND_VALIDATION.md#checking-the-physical-meaning-of-measurements).
+
+### Checking declared limits
+
+After the quantity checks, the Python host compares existing measurements
+with the limits in the same native page. The strict JSON verifier and
+the H5MSM reader use this check. For these methods a temporal request also
+checks the complete occurrence set of each sampled structure before
+asking MolSysMT for presence, including structures of zero weight.
+Browsing the inventory alone does not verify the observations.
+
+| MolSysMT profile | Accepted native declaration and comparison |
+| --- | --- |
+| Ionic minimum distance | A positive finite maximum in nm, `less_than_or_equal` and `one_float64_ulp`. Accept up to the next larger binary64 value after the maximum in nm. |
+| Baker–Hubbard, nitrogen/oxygen | `baker_hubbard_hbond@1` with strict comparisons. H–A must be below the positive finite distance threshold in nm. D–H–A must exceed the finite angular threshold in [0, π] radians. |
+| Indexed water bridge | One or two water molecules. The declared leg method and profile must match the nested Baker–Hubbard definition. Apply both comparisons independently to all two or three legs. |
+
+The threshold records have fixed native units, `nm` and `radians`.
+The measurement columns and their seals can use other compatible units.
+After checking the original values in like units, the reader uses
+binary64 arrays for the PyUnitWizard conversions. This selects its
+single-rounding route for Pint nm, Å and pm, including integer input
+such as 250 pm. It also checks the bound in the original units when
+they differ. A conversion that rounds a boundary into the accepted
+range cannot turn equality into a strict inequality. No coordinate
+tolerance is applied to these tests. Empty pages still require valid
+declarations, but have no measured rows to compare.
+
+`describeInteractionLimits(page)` returns the source description for
+these profiles or `null` when the declaration is unavailable or
+unsupported. The inspector and SVG retain the threshold digits and the
+comparison operators. This text does not certify a file. Other methods
+retain their existing checks. Only MolSysMT determines which interactions
+exist. These comparisons cannot establish completeness or recover a
+missing observation.
 
 ### Coordinate checks on a live H5MSM page
 

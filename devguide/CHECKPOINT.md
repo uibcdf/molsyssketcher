@@ -60,6 +60,10 @@ The host now asks MolSysMT to [check the geometry of supported H5MSM pages](SYST
 The [coordinate controls](TESTS_AND_VALIDATION.md#matching-participants-to-stored-coordinates)
 cover 4G0C, the two separate 1BRS preparations, perturbed inputs and
 permuted structure and atom axes. Session replay repeats the check.
+The [declared limit checks](TESTS_AND_VALIDATION.md#checking-the-limits-of-saved-observations)
+compare ionic and Baker–Hubbard readings, including each water bridge leg,
+with the original method parameters. The inspector and SVG show the limits.
+The Python host checks sampled observations before requesting temporal presence.
 S12 adds [indexed participant details](SYSTEMS_PROFILE.md#find-a-participant-in-a-prepared-system)
 and tests the four references plus a separate 3,159-atom historical
 1BRS control. The [receipt](evidence/system_interface_20261226.json)

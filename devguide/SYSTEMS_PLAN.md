@@ -66,6 +66,9 @@ The [stored coordinate checks](TESTS_AND_VALIDATION.md#matching-participants-to-
 extend S09, S12 and S14. Each supported page is checked against its
 linked frame and participants. Only a live check identifies the closest
 pair in ionic 1BRS.
+The [declared limit checks](TESTS_AND_VALIDATION.md#checking-the-limits-of-saved-observations)
+cover S09, S11 and S12. They include strict and inclusive boundaries,
+sampled structures, water bridge legs and the printed criteria.
 [S12](evidence/system_interface_20261226.json) verifies indexed source
 details and both pages of the historical interface in Chromium and Qt.
 [S13](evidence/system_viewer_20261226.json) connects a live MolSysViewer

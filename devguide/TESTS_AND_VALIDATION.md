@@ -138,6 +138,44 @@ and [interaction profile](INTERACTION_SVG_PROFILE.md). Counts inside the earlier
 receipts describe their original increments. Original input controls are tracked
 under `tests/data/`; compressed pause evidence is excluded from distribution.
 
+## Checking the limits of saved observations
+
+At `f7cea61`, an altered maximum of 0.20 nm still allowed the ionic
+1BRS measurement of 0.24972514891376116 nm. Lowering the 4G0C H–A
+limit from 0.25 to 0.2499 nm still allowed the second water bridge
+leg. Neither change affected the coordinates, atom maps, measurements
+or seals. The [controlled copies](evidence/declared_limits_20261227.json)
+cover the H5MSM reader and strict page verification under Pint nm/ps
+and pm/fs. The eight inconsistent declarations now fail. All four
+valid controls pass, including the ionic cutoff and its single permitted
+rounding step.
+
+The first tests exposed an integer conversion issue. A pair of integer
+values in pm reached Pint's ordinary array conversion. 250 pm became
+0.24999999999999994 nm and satisfied a strict 0.25 nm upper bound.
+The [binary64 checks](INTERACTION_INVESTIGATION_PROFILE.md#checking-declared-limits)
+reject equality and retain the adjacent valid measurement. Another
+control checks a two-water path through its third leg. A synthetic
+temporal sample refuses an inconsistent second structure with weight
+zero and still accepts a sample containing only the first structure.
+
+The interface tests exercise invalid H5MSM replacement, both original
+water bridge roles, the first and last historical 1BRS pages and the
+unverified JSON warning. The strict file tests alter just the ionic
+maximum, its unit or the 1IEP minimum angle. The accepted 1BRS pair and
+both selections must survive each single and paired opening.
+
+On Ixtlilton, Chrome 159 passed 49 interface checks and 26 strict
+checks. Qt WebEngine 6.11.2 passed 51 and 29 respectively. A narrow
+inspector had split the last digit of the 1BRS distance onto a second
+line. Both hosts now keep each tested measurement on one line at the
+panel width and at 280 CSS pixels. See [1BRS](evidence/1brs_limits_20261227.png)
+and [4G0C](evidence/4g0c_limits_20261227.png). All seven saved JSON pairs
+matched byte for byte. The Python checks read the 13 SVG exports and
+compared the applicable legend text separately from the embedded records.
+These automated runs used headless Chrome and offscreen Qt. The human
+reviews for W14 and S16 remain open.
+
 ## Matching participants to stored coordinates
 
 At `b935f22`, a copied H5MSM file with D2 moved by 0.02 nm still

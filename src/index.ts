@@ -237,6 +237,7 @@ export type { InteractionDiagramInspection } from "./interaction-inspection.js";
 export {
   getInteractionPageStatus,
   describeBakerHubbardCriteria,
+  describeInteractionLimits,
   describeAromaticContactCriteria,
   getInteractionPageWindow,
   getInteractionObservationMeasurements,

@@ -17,6 +17,7 @@ from ._private.arguments import (
     STRUCTURE_WINDOW_LIMIT,
     identifier,
 )
+from ._private.profiles import LIMIT_METHODS, physical_fields
 from ._private.smonitor import (
     AdapterError,
     ArgumentError,
@@ -29,7 +30,7 @@ from ._private.system_attachment import resolve_attachment
 from ._private.system_diagram import project_structure
 from ._private.system_geometry import check_coordinates
 from ._private.system_presence import OCCURRENCE_LIMIT, read_presence
-from .projection import _json
+from .projection import _json, _page_records
 
 
 def _catalogue(reader, path, generation, sizes):
@@ -114,6 +115,9 @@ def _window(msm, path, entries, request, sizes):
         if "presence" in request:
             if count > OCCURRENCE_LIMIT:
                 raise UnsupportedProfileError(reason="incomplete temporal structure")
+            # Validate the full sample, even if the user never opens this frame.
+            if native.method in LIMIT_METHODS:
+                _page_records(page, physical_fields(native.method, native.parameters))
             structures[-1]["occurrenceIndices"] = page["occurrence_indices"]
             structures[-1]["relationIndices"] = page["relation_indices"]
     window = {

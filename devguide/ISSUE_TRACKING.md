@@ -42,6 +42,9 @@ verification, precise refusal messages and the table for the selected role.
 The [coordinate controls](evidence/stored_geometry_20261227.json) cover
 agreement with the stored H5MSM frame, participant assignments, the
 ionic reference atoms and fresh verification after reopening.
+The [declared limits](evidence/declared_limits_20261227.json) cover
+observations that agree with their coordinates but violate a stored
+threshold, including the second water bridge leg in 4G0C.
 [S12](evidence/system_interface_20261226.json) covers all four references,
 the separate historical 1BRS preparation, recovery after refused page
 changes and whole-run memory measurements on Ixtlilton.

@@ -23,6 +23,10 @@ CATALOG = {
         "charge-sign": "measurement",
         "angle-unit": "unit",
         "angle-range": "measurement",
+        "criteria": "measurement",
+        "ionic-distance": "measurement",
+        "hydrogen-distance": "measurement",
+        "hydrogen-angle": "measurement",
         "geometry": "measurement",
         "geometry-unavailable": "capability",
         "execution": "provider",
@@ -72,6 +76,22 @@ CODES = {
     "MSS-MSM-ANGLE-RANGE": {
         "message": "An angle is outside the range of its declared method.",
         "hint": "Check the original angle and its unit before reopening.",
+    },
+    "MSS-MSM-CRITERIA": {
+        "message": "The declared limits do not match the native method profile.",
+        "hint": "Check the threshold values, units, reference atoms and comparison rules.",
+    },
+    "MSS-MSM-IONIC-DISTANCE": {
+        "message": "An ionic distance exceeds the declared maximum.",
+        "hint": "Check the minimum reference-atom distance and the ionic cutoff.",
+    },
+    "MSS-MSM-HYDROGEN-DISTANCE": {
+        "message": "An H–A distance reaches or exceeds the Baker–Hubbard limit.",
+        "hint": "Check the hydrogen-to-acceptor distance on each hydrogen bond.",
+    },
+    "MSS-MSM-HYDROGEN-ANGLE": {
+        "message": "A D–H–A angle is at or below the Baker–Hubbard limit.",
+        "hint": "Check the angle at the hydrogen on each hydrogen bond.",
     },
     "MSS-MSM-GEOMETRY": {
         "message": "Measurements disagree with the stored structure or participant roles.",

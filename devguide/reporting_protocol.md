@@ -220,6 +220,11 @@ The receiver compares each displayed value and unit to its page, checks
 both 4G0C leg highlights and reopens a saved diagram without verification.
 The Chromium run saves `measurements.png` with the second leg selected
 and `ionic-measurements.png` with the closest pair in ionic 1BRS.
+Both tables show the declared limits. The interface reader checks the
+visible SVG legend independently of the original page metadata.
+The generator also produces `4g0c-threshold.h5msm` by reducing the
+H–A limit to 0.2499 nm without changing either leg. Both hosts must
+refuse this input with the distance warning and retain the ionic pair.
 The generator moves D2 (stored row 34) by 0.02 nm along x in a separate
 `4g0c-moved.h5msm`. Both hosts must refuse this file and keep the accepted
 ionic selection and table. A separate control changes the stored roles in
@@ -868,9 +873,11 @@ Automated input on a physical display does not complete S16 or W14.
 Run [S09, S10 and S12](#executable-selectors) with the display arguments
 above and a single input directory generated with `--linked --interface`.
 Run the two strict hosts separately with the same Python environment.
-The strict test changes only the D–H–A angle unit on the 1IEP page to a
-bare ratio. The expected refusal keeps both 1BRS selections and explains
-the required angular units. Both a diagram and a workspace must fail.
+The strict test changes the D–H–A angle unit on the 1IEP page to a bare
+ratio. Separate controls change only the angular cutoff, the 1BRS ionic
+cutoff or its unit. Both a diagram and a workspace must fail. Check the
+specific advice and both retained selections. The same checks can run
+without the display arguments for local software rendering.
 
 ```bash
 python -m pytest --receptor=llm -p no:cacheprovider \
@@ -878,6 +885,7 @@ python -m pytest --receptor=llm -p no:cacheprovider \
   devtools/molsysmt_adapter/tests/test_participants.py \
   devtools/molsysmt_adapter/tests/test_projection.py \
   devtools/molsysmt_adapter/tests/test_system_inventory.py \
+  devtools/molsysmt_adapter/tests/test_system_attachment.py \
   devtools/molsysmt_adapter/tests/test_system_worker.py \
   devtools/molsysmt_adapter/tests/test_real_interface.py \
   devtools/molsysmt_adapter/tests/test_investigation.py

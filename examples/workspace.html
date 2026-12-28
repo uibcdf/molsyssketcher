@@ -412,6 +412,9 @@
       font-weight: 600;
       color: #0b5d51;
     }
+    fieldset > details[data-measurements] {
+      container-type: inline-size;
+    }
     [data-measurements] table {
       width: 100%;
       table-layout: fixed;
@@ -423,6 +426,15 @@
       color: #35525d;
       padding-block: 4px;
     }
+    [data-measurements] [data-limits] {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #edf3f6;
+      color: #1f4050;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
     [data-measurements] :is(th, td) {
       border-top: 1px solid #cbdcdd;
       text-align: left;
@@ -431,6 +443,23 @@
     [data-measurements] th {
       font-weight: 500;
       width: 43%;
+    }
+    /* A narrow side inspector can split the last digit onto the unit line. */
+    @container (max-width: 460px) {
+      [data-measurements] :is(table, caption, tbody, tr, th, td) {
+        display: block;
+      }
+      [data-measurements] th {
+        width: auto;
+        padding: 5px 8px 0;
+        font-size: 13px;
+        color: #35525d;
+      }
+      [data-measurements] td {
+        border-top: 0;
+        padding: 1px 8px 5px;
+        font-weight: 550;
+      }
     }
     [data-selected-leg] {
       background: #dcefeb;

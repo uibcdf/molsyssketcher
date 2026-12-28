@@ -1,6 +1,14 @@
 // Only known host codes become guidance. Never display raw worker output.
 export function measurementProblem(code) {
   switch (code) {
+    case "MSS-MSM-CRITERIA":
+      return "Check the declared limits, units and comparison rules in the original analysis. They do not match the method.";
+    case "MSS-MSM-IONIC-DISTANCE":
+      return "An ionic distance exceeds the declared maximum. Check the minimum distance between the two charge centers' reference atoms.";
+    case "MSS-MSM-HYDROGEN-DISTANCE":
+      return "A hydrogen–acceptor distance must be below the declared Baker–Hubbard limit. Check H–A on each bond or bridge leg.";
+    case "MSS-MSM-HYDROGEN-ANGLE":
+      return "A D–H–A angle must be above the declared Baker–Hubbard limit. Check the angle at the hydrogen on each bond or bridge leg.";
     case "MSS-MSM-GEOMETRY":
       return "The measurements disagree with the stored coordinates or participants. Check the atom mapping and chemical state for this analysis.";
     case "MSS-MSM-GEOMETRY-UNAVAILABLE":

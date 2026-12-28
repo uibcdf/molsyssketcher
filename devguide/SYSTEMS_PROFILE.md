@@ -308,14 +308,14 @@ The highlight moves to the other five rows. D, H and A in the angle
 labels refer to the donor, hydrogen and acceptor. The middle letter is
 the vertex. The hydrogen's isotope appears in the participant details.
 
-![The 4G0C inspector shows ten measurements and highlights the five rows of leg 2](evidence/4g0c_coordinates_20261227.png)
+![The 4G0C inspector shows the limits for each leg, all ten measurements and the five highlighted rows of leg 2](evidence/4g0c_limits_20261227.png)
 
 **Clear selection** removes the table. If a new page fails verification,
 the previous selection and readings remain available. **Host verified**
 applies to that page. An ordinary JSON open without verification shows
 **Unverified page measurements**. A [strict host](../desktop/README.md#verify-interaction-measurements)
-can check the records, units and ranges in a saved JSON file. The original
-H5MSM supplies the coordinates for the additional check below.
+can check the records, units, ranges and supported limits in a saved JSON
+file. The original H5MSM supplies the coordinates for the additional check below.
 
 If the host rejects a measurement, check the original analysis before
 retrying. A geometric length cannot be negative. Positive and negative
@@ -323,6 +323,31 @@ centers must have the indicated charge signs. Check that both the
 column and its record declare radians or degrees. A hydrogen bond angle
 can reach 180°, while the supported ring plane and normal angles can
 reach 90°. [Receiving rules](INTERACTION_INVESTIGATION_PROFILE.md#physical-domains-and-original-units)
+
+### Compare an observation with its declared limits
+
+Select **leg 2 hydrogen** in the 4G0C bridge and expand **Measurements**.
+Read **Declared limits**, then compare the highlighted rows. In a narrow
+inspector each label sits above its reading to keep the last digit and
+unit together. Wider panels show both columns side by side.
+
+- The hydrogen–acceptor distance is 0.24994569410173886 nm. It falls just
+  below the strict 0.25 nm limit. The 0.3450967110825602 nm distance
+  between the donor and acceptor has different endpoints.
+- The D–H–A angle at the hydrogen is 2.605288168047515 rad. It must
+  exceed 2.0943951023931953 rad. H–D–A has its vertex at the donor.
+- Switch to **leg 1 hydrogen** to compare the other bond with the same
+  limits. Every leg must satisfy both conditions.
+
+For ionic 1BRS, the minimum distance of 0.24972514891376116 nm is within
+the 0.35 nm maximum. Here the method includes equality. The legend also
+reports the producer's allowance for rounding at the boundary.
+
+The complete SVG shows the same limits. They describe the source analysis.
+An unverified JSON can display them too. Check the verification message
+before interpreting the measurements. If the host rejects a page, compare
+the original analysis parameters, units and reference atoms with the
+[supported profiles](INTERACTION_INVESTIGATION_PROFILE.md#checking-declared-limits).
 
 ### Check a measurement against stored coordinates
 
@@ -334,7 +359,7 @@ MolSysMT uses three nitrogen atoms from the positive center and two
 oxygen atoms from the negative center to find the closest pair. The
 inspector retains all seven atoms of the two groups.
 
-![The measured ionic contact in 1BRS with the closest pair and both charges](evidence/1brs_coordinates_20261227.png)
+![The measured ionic contact in 1BRS with the closest pair, the distance limit and both charges](evidence/1brs_limits_20261227.png)
 
 **Coordinates checked** means MolSysMT reproduced this page's geometry
 from the linked structure. For the ionic profile it also checked the

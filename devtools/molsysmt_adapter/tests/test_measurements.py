@@ -30,7 +30,8 @@ def _source(name):
             },
             "quantityRecords": {},
         }
-    file = "molsysmt-interactions" if name == "observed" else "molsysmt-participants"
+    ionic = name in ("observed", "evaluated-empty", "unevaluated")
+    file = "molsysmt-interactions" if ionic else "molsysmt-participants"
     cases = json.loads((DATA / (file + ".json")).read_text())["cases"]
     return next(c["projection"]["native"] for c in cases if c["id"] == name)
 
@@ -98,8 +99,15 @@ def test_an_equal_boolean_is_not_a_numeric_measurement():
 def test_picometers_use_one_conversion_path_without_tolerating_changes(policy):
     with puw.context(default_form="pint", default_parser="pint", standard_units=policy):
         request = _request("observed", "distance", [1.0, 900.0], "pm")
+        # Both seals match, but the original ionic cutoff is only 0.4 nm.
+        with pytest.raises(QuantityError) as caught:
+            verify_request(request)
+        assert caught.value.code == "MSS-MSM-IONIC-DISTANCE"
+        request["page"]["parameters"]["distance_threshold"]["value"] = 0.9
         verify_request(request)
-        verify_request(_request("observed", "distance", [1.0, 900.0], "pm", "nm", [0.001, 0.9]))
+        converted = _request("observed", "distance", [1.0, 900.0], "pm", "nm", [0.001, 0.9])
+        converted["page"]["parameters"]["distance_threshold"]["value"] = 0.9
+        verify_request(converted)
         request["page"]["measurements"]["distance"][0] = nextafter(1.0, 2.0)
         with pytest.raises(QuantityError):
             verify_request(request)
@@ -109,7 +117,8 @@ def test_endpoints_converted_records_empty_pages_and_signed_energy_remain_intact
     with puw.context(default_form="pint", default_parser="pint", standard_units=["pm", "fs"]):
         for request in [
             _request("observed", "distance", [3.0, 3.0], "angstrom"),
-            _request("hydrogen-bonds", "dha_angle", [0, 180], "degrees", "rad", [0.0, pi]),
+            _request("hydrogen-bonds", "hda_angle", [0, 180], "degrees", "rad", [0.0, pi]),
+            _request("hydrogen-bonds", "dha_angle", [180, 180], "degrees", "rad", [pi, pi]),
             _request("rings-edge", "plane_angle", [pi / 2], "radians", "degree", [90.0]),
             _request("rings-empty", "plane_angle", [], "deg"),
             _request("energy", "potential_energy", [-2.5], "kJ/mol"),
@@ -117,3 +126,79 @@ def test_endpoints_converted_records_empty_pages_and_signed_energy_remain_intact
             original = deepcopy(request)
             verify_request(request)
             assert request == original
+
+
+@pytest.mark.parametrize("policy", [["nm", "ps"], ["pm", "fs"]])
+def test_ionic_limit_honors_only_the_declared_single_float64_step(policy):
+    with puw.context(default_form="pint", default_parser="pint", standard_units=policy):
+        cutoff = 0.4
+        near = nextafter(cutoff, 1)
+        verify_request(_request("observed", "distance", [cutoff, near], "nm"))
+        with pytest.raises(QuantityError) as caught:
+            verify_request(_request("observed", "distance", [near, nextafter(near, 1)], "nm"))
+        assert caught.value.code == "MSS-MSM-IONIC-DISTANCE"
+
+
+@pytest.mark.parametrize("policy", [["nm", "ps"], ["pm", "fs"]])
+@pytest.mark.parametrize(
+    "case,field,values,unit,problem",
+    [
+        ("hydrogen-bonds", "hydrogen_acceptor_distance", [200, 250], "pm", "DISTANCE"),
+        ("hydrogen-bonds", "hydrogen_acceptor_distance", [2e-10, 2.5e-10], "m", "DISTANCE"),
+        ("hydrogen-bonds", "dha_angle", [0, 180], "degree", "ANGLE"),
+        ("hydrogen-bonds", "dha_angle", [180, 120], "degree", "ANGLE"),
+        ("one-water", "leg_2_hydrogen_acceptor_distance", [0.25], "nm", "DISTANCE"),
+        ("two-water", "leg_3_dha_angle", [2.0943951023931953], "rad", "ANGLE"),
+        ("two-water-reverse", "leg_2_dha_angle", [110], "degrees", "ANGLE"),
+        ("two-water-periodic", "leg_1_hydrogen_acceptor_distance", [0.26], "nm", "DISTANCE"),
+    ],
+)
+def test_each_baker_hubbard_leg_uses_strict_limits(policy, case, field, values, unit, problem):
+    with puw.context(default_form="pint", default_parser="pint", standard_units=policy):
+        request = _request(case, field, values, unit)
+        with pytest.raises(QuantityError) as caught:
+            verify_request(request)
+        assert caught.value.code == "MSS-MSM-HYDROGEN-" + problem
+
+
+def test_strict_boundaries_use_the_original_columns_and_reference_atoms():
+    near = nextafter(0.25, 0)
+    angle = nextafter(2.0943951023931953, pi)
+    verify_request(_request("hydrogen-bonds", "hydrogen_acceptor_distance", [near, near], "nm"))
+    verify_request(_request("two-water", "leg_3_dha_angle", [angle], "radians"))
+    verify_request(_request("one-water", "leg_2_donor_acceptor_distance", [0.35], "nm"))
+    verify_request(_request("one-water", "leg_1_hda_angle", [30], "degrees"))
+
+
+@pytest.mark.parametrize(
+    "case,field,value",
+    [
+        ("evaluated-empty", "distance_threshold", None),
+        ("unevaluated", "distance_threshold", {"value": 0.4, "unit": "ps"}),
+        ("observed", "distance_threshold", {"value": True, "unit": "nm"}),
+        ("observed", "distance_threshold", {"value": 0, "unit": "nm"}),
+        ("observed", "distance_comparison", "strict"),
+        ("observed", "cutoff_roundoff", "unbounded"),
+        ("hydrogen-bonds", "angle_threshold", {"value": 2, "unit": "dimensionless"}),
+        ("hydrogen-bonds", "angle_threshold", {"value": -0.1, "unit": "radians"}),
+        ("hydrogen-bonds", "angle_threshold", {"value": pi + 0.1, "unit": "radians"}),
+        ("one-water", "geometry_rule_version", "unknown"),
+        ("one-water", "comparisons", "inclusive"),
+        ("one-water", "distance_reference", "donor_acceptor"),
+        ("one-water", "angle_reference", "hydrogen_donor_acceptor"),
+        ("one-water", "hbond_method", "wernet_nilsson"),
+    ],
+)
+def test_criteria_require_the_original_comparisons_and_explicit_units(case, field, value):
+    source = _source(case)
+    parameters = source["page"]["parameters"]
+    if field != "hbond_method":
+        parameters = parameters.get("hbond_parameters", parameters)
+    parameters[field] = value
+    request = {
+        "page": source["page"],
+        "quantityRecordsText": owner_json_text(source["quantityRecords"]),
+    }
+    with pytest.raises(QuantityError) as caught:
+        verify_request(request)
+    assert caught.value.code == "MSS-MSM-CRITERIA"

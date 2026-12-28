@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   createInteractionPageController,
   describeAromaticContactCriteria,
+  describeBakerHubbardCriteria,
+  describeInteractionLimits,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
   getInteractionPageWindow,
@@ -168,6 +170,62 @@ test("admits a sparse native page on a large exact source axis within its separa
   assert.throws(() => prepareInteractionPage(tooLarge), /extent/);
   page.atom_source_indices.pop();
   assert.throws(() => prepareInteractionPage(input), /source-map dimensions/);
+});
+
+test("ionic limits show the original inclusive rule without implying verification", () => {
+  const input = fixture();
+  const describe = () =>
+    describeInteractionLimits(prepareInteractionPage(input));
+  assert.match(describe(), /Minimum distance ≤ 0\.4 nm.*float64/);
+  const { parameters } = input.native.page;
+  parameters.distance_threshold.value = 0.39999999999999997;
+  assert.match(describe(), /0\.39999999999999997 nm/);
+  parameters.distance_threshold.unit = "pm";
+  assert.equal(describe(), null);
+  parameters.distance_threshold.unit = "nm";
+  parameters.distance_comparison = "strict";
+  assert.equal(describe(), null);
+  parameters.distance_comparison = "less_than_or_equal";
+  delete parameters.cutoff_roundoff;
+  assert.equal(describe(), null);
+});
+
+test("the bond and every water leg show the actual strict H–A and D–H–A limits", () => {
+  const { cases } = JSON.parse(
+    readFileSync(new URL("./data/molsysmt-participants.json", import.meta.url)),
+  );
+  for (const name of ["hydrogen-bonds", "one-water", "two-water-reverse"]) {
+    const input = cases.find(({ id }) => id === name).projection;
+    const describe = () =>
+      describeInteractionLimits(prepareInteractionPage(input));
+    const { parameters } = input.native.page;
+    const leg = parameters.hbond_parameters ?? parameters;
+    assert.equal(
+      describe(),
+      describeBakerHubbardCriteria(prepareInteractionPage(input)),
+    );
+    assert.match(
+      describe(),
+      /H–A < 0\.25 nm · D–H–A > 2\.0943951023931953 rad/,
+    );
+    assert.equal(
+      describe().includes("each bridge leg"),
+      name !== "hydrogen-bonds",
+    );
+    leg.angle_reference = "hydrogen_donor_acceptor";
+    assert.equal(describe(), null);
+    leg.angle_reference = "donor_hydrogen_acceptor";
+    leg.comparisons = "inclusive";
+    assert.equal(describe(), null);
+    leg.comparisons = "strict";
+    leg.angle_threshold.unit = "dimensionless";
+    assert.equal(describe(), null);
+    leg.angle_threshold.unit = "radians";
+    leg.distance_threshold.value = 0;
+    assert.equal(describe(), null);
+  }
+  const rings = cases.find(({ id }) => id === "rings-edge").projection;
+  assert.equal(describeInteractionLimits(prepareInteractionPage(rings)), null);
 });
 
 test("prints only the declared least-squares aromatic criteria with their native units", () => {

@@ -24,7 +24,7 @@ import { inspectInteractionDiagram } from "./interaction-inspection.js";
 import {
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
-  describeBakerHubbardCriteria,
+  describeInteractionLimits,
   describeAromaticContactCriteria,
   describeInteractionChemicalStates,
 } from "./interaction-page.js";
@@ -791,7 +791,7 @@ export function renderInteractionFigure(
   details.push(...notes);
   const parameters: unknown = scene.document.page.native.page.parameters;
   const nativeCriteria =
-    describeBakerHubbardCriteria(scene.document.page) ??
+    describeInteractionLimits(scene.document.page) ??
     describeAromaticContactCriteria(scene.document.page);
   if (nativeCriteria) details.splice(2, 0, nativeCriteria);
   if (

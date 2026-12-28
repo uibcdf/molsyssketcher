@@ -3,6 +3,7 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
+from xml.etree import ElementTree
 
 import molsysmt as msm
 import pyunitwizard as puw
@@ -110,7 +111,18 @@ def verify(inputs, outputs):
         for output in outputs:
             saved = output / first.name
             assert saved.read_bytes() == first.read_bytes()
-            figure = _read(output / (case + ".svg"))
+            svg = output / (case + ".svg")
+            figure = _read(svg)
+            # Check the visible legend independently of the embedded JSON.
+            legend = ElementTree.parse(svg).find(".//*[@data-layer='figure-legend']")
+            text = " ".join(" ".join(legend.itertext()).split())
+            if case == "ionic":
+                assert "Minimum distance ≤ 0.35 nm" in text
+                assert "One float64 step" in text
+            if case in ("bridge", "first", "last"):
+                assert "H–A < 0.25 nm" in text
+                assert "D–H–A > 2.0943951023931953 rad" in text
+                assert ("on each bridge leg" in text) == (case == "bridge")
             _page(_read(saved), document)
             _page(figure, document)
             inspection = figure["inspection"]

@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "sourceBase": "f7cea6143303a02f59ca7b21e05728871251206b",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/67",
+  "scope": "Compare saved ionic and Baker–Hubbard observations, including each water bridge leg, with their declared limits. Show these limits beside the reading and in the complete figure.",
+  "sourceSha256": {
+    "devtools/check_system_interface.py": "981d93cfdf8de1dc9c14029eb64f24551e8079c65382a8ce629d9990af9f721f",
+    "devtools/molsysmt_adapter/_private/profiles.py": "2b19498daa14b00ee6e85b3db86632148157586c0d04c0fd2bc63739d45c54e7",
+    "devtools/molsysmt_adapter/_private/smonitor/__init__.py": "261aed3bfcf02fc57352591fdbcb3098534684bc417880251f8c480604bb46fc",
+    "devtools/molsysmt_adapter/_private/smonitor/catalog.py": "f21072885b84dbb5af52ae5c84a4d23a29db65b0aa261a6d785e99936e624ac3",
+    "devtools/molsysmt_adapter/projection.py": "3fc3e1c92c4a9877687d170bc5c30d160a502835876f623e78044d474367ddbf",
+    "devtools/molsysmt_adapter/system_inventory.py": "eab3543047df5a8914fa8141187fae9b2b974d7175c8820062b6a44bbcb60def",
+    "devtools/molsysmt_adapter/tests/test_measurements.py": "38cc39ed43f89ac9c14d250a8c7094ef880f32ada965a2d9826af8c7cdb88d43",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "7b4a2866fa5a67af9262c4102f7836d57221838eead5bf235c2bfcce927d6486",
+    "devtools/receive-system-interface.mjs": "0171c57ddf50f58a6f1c31ba29f29e8c98ec6a90cfda1f4f39224ab46e8d6d5d",
+    "devtools/receive-workspace-providers.mjs": "7a252bf2632efc763c4d4423947435dc67ead1a4e03027fd0c5776ef25441477",
+    "devtools/source-preparation-route.mjs": "1977349fdd97e1461783130515d00422aa30da8f4dfb7a2d663f0639b205fa44",
+    "devtools/system_catalogue_inputs.py": "ceb5179b8f7248fe89e07416d5588d11bf32bd306c59f8edf5e15ea214f255ea",
+    "examples/workspace-provider.mjs": "9b1d69d45dc30ed4fc7bb833c967bfe00fddba10ca05efea37e07511b18da89b",
+    "examples/workspace.html": "053d8ed2abf738d9d7e7c2b11d5dbf60d54c75d8f78f9cf7967deb4cd4c2a1f2",
+    "examples/workspace.mjs": "91531ce391f44ca7ad648af5fe86591a592ee5fe1664e3298db132b808f2a4d7",
+    "src/index.ts": "eb8042cfb6a581bfde8c24e4e2e028783be643005d15e372b8fe6acb8745d622",
+    "src/interaction-page.ts": "95f4689fcb80fa862936e03fa5a8057bf9f0c80e6be419dd0a8156cdc955120d",
+    "src/interaction-svg.ts": "200d54957e64ec045ba4a2357f9ea12e300eab6dd7aa4717423f23b023dfcb89",
+    "tests/interaction-page.test.mjs": "241815c269245630f8b174d7eec06921715760ac777c044758ba4783d893832a"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86_64, MolI_dev@3.14",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "molsysmt": {
+      "sourceHead": "7b447eaf4b4ba68cec9a918e9456e61e68a588fb",
+      "runtimeVersion": "0.25.0+71.g39b27d1fe",
+      "nativeBinarySha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+      "sourceHeadAtReadback": "aceaaaf7260a71414a1dbd285a1a61935e79c2c7",
+      "sourceSha256": {
+        "ionic/get_ionic_interactions.py": "d6c84be09960a9fd892981fa482a3c58b3fbe64da7fa932348d0f3d01a25ddd0",
+        "hbonds/get_hbonds.py": "253ed003ae75e573b40dc1bbe94b4a15110c7a367c7b3491ca5471470b64e2ad",
+        "water_bridges/get_water_bridges.py": "48a3788b442c65320af4d48c3ce864471f1193146583795bf6851dd53c11b6b8"
+      }
+    },
+    "support": {
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1",
+      "smonitor": "0.23.0+7.g0319f65",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "pytest-receptor": "1.2.3+6.g4687c72",
+      "rdkit": "2026.9.2",
+      "numpy": "2.5.5",
+      "pint": "0.25.3",
+      "PySide6": "6.11.2"
+    },
+    "pyunitwizardHead": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoDriverHead": "d09b34058f05515103a65b250f387cfe913ce2bf",
+    "scope": "Shared editable checkouts. MolSysMT advanced during the runs. The interactions, structure and h5msm paths had no diff from the initial HEAD at readback. The source revision, imported package version and native binary identify separate observations."
+  },
+  "sharedInputSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "inputSha256": {
+    "inputs/1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "inputs/4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "inputs/4g0c-moved.h5msm": "f59f6f182e2c8f0533cbaa84c2003561e978770c8febe088c9a0e7f65c69585a",
+    "inputs/4g0c-threshold.h5msm": "ceeaf92a08a1122b04b381482b4796949a764247c7cc8b8bafc11030125f0440",
+    "inputs/1brs-historical.h5msm": "db8e8d8eea0b0154bd4cc6383889a4a50f98073b58257172577ca216db7d0c73",
+    "inputs/1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "inputs/temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "bindingmt/tests/data/vina_torsions/1iep_ligand.sdf": "051b8742c32adc05c07fb486a4e7c9327f84e131cee33ac4e6a568d07553eb38",
+    "bindingmt/tests/data/vina_torsions/1iep_receptorH.pdb": "5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7",
+    "incompatible.json": "fd990a9863f92a8380f00df49487ee1bc3e7248f3987d44ed6b3d92efbb45ad9"
+  },
+  "hostRuns": {
+    "interface": {
+      "options": [
+        "--stage-only",
+        "--systems",
+        "--editor"
+      ],
+      "manifestSha256": "a6792aeb8460c128ac5cd6708ca863058949d44a40c245b6583348a30089b7cb",
+      "workerSha256": {
+        "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+        "system-inventory.pyz": "0db4e930ba6baff526771e65e0a59d648fd564ae4b4ab103a69dbd3788845696",
+        "verify-page.pyz": "caf97b34140ee8e5f512bed55747a96072afb0dcea68ec5002201dbc2cec997e"
+      },
+      "hosts": {
+        "browser": {
+          "profile": "headless Chrome",
+          "browser": "159.0.8154.58",
+          "passed": 49,
+          "receiptSha256": "08595f26e904b3fda71dd11b4c0e4b6416df286feb47a8251c1aac39ca55764a",
+          "svgSha256": {
+            "bridge.svg": "a0679c4837f6fcf9bc8f06beada3d34bfeae6efa4e1ca31594778673e4a0b393",
+            "charge.svg": "1363c27ff60f655fdee5a2f364055cc90093e005e8a01a283550393ca02046ce",
+            "first.svg": "71d2663060913e16646e78bce0d65410e1977249cd5a706f551d858a08a9229c",
+            "ionic.svg": "03fb1381814bc60b1242a463e09daf32ff1e4a76c38bd81dc1875d1c7cb70d2c",
+            "last.svg": "0e209ee6369a5407b3e5bbf90d7e27e8ed89310d5bf820d438e7b6573fb11de3",
+            "temporal.svg": "2ec7184f0dca1dbd68f60665377664ff1812f95ec533f5cbd25b785d83871c60"
+          }
+        },
+        "qt": {
+          "profile": "qt-offscreen",
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "passed": 51,
+          "receiptSha256": "932de0c868da186fab41bb4efc1a2d8698b7d97369c1db90e10d59caaa91035b",
+          "svgSha256": {
+            "bridge.svg": "b7437adea55b61db28df6a23897f4055302bb2b14df2a9a93eb21f2497858455",
+            "charge.svg": "cb217043032f6984cc9a6bd89e41fa33ab86887521d56f6140975de9a8470fa3",
+            "first.svg": "967a8e4b29b0301145fae252025aec0bc2de480e8d1e178f55d1bec615e4bb65",
+            "ionic.svg": "e19a90abe773678c25e1c76622e2ea71879c8e32fa09e430fa44f5c8af16b6b9",
+            "last.svg": "232892315cf0c02623b332de3ed65d82520cf2f3523b6df04ad46931c03d11ae",
+            "temporal.svg": "9b1de8fd9ffaca8a6ad655bbe4f0ae339989a73ac59d407e2cda63fdc19fb5b8"
+          }
+        }
+      },
+      "identicalSavedSha256": {
+        "temporal.json": "e6d586ba509ef955284b727f5b873ca976ee62d610efab269823c9a7055b8c47",
+        "charge.json": "bbae00f8849bad4e1e6817825ac4a784c87bc6f188478485f6f35a07e0ce4e43",
+        "ionic.json": "6dc74746e37ff71d80b36feaa30b9cbda01aee565d5192ffc9889f742ff34fb6",
+        "bridge.json": "6be627e603110ced446acc501acda989b9d858b3b3d79608445c59fb336daf50",
+        "first.json": "6e72059823cc8297cda1dd93dafa3d35ae7e50395e4ffd4cb150cf45b28dfc4f",
+        "last.json": "c9e381d1421349e4e46731a213e44697aaff466436a3f8e3cc1daf9d40479b5b"
+      }
+    },
+    "verify": {
+      "options": [
+        "--stage-only",
+        "--verify-quantities"
+      ],
+      "manifestSha256": "4a92fa1b7866e6507199010f2a7a0c4c15bb3380efdae3043b2af1f1edd396ba",
+      "workerSha256": {
+        "verify-page.pyz": "caf97b34140ee8e5f512bed55747a96072afb0dcea68ec5002201dbc2cec997e"
+      },
+      "hosts": {
+        "browser": {
+          "profile": "headless Chrome",
+          "browser": "159.0.8154.58",
+          "passed": 26,
+          "receiptSha256": "93516e9c7953d16989640d1949d8dcb18d8e0b2ef6ca1aa6b481cb7ff2458579",
+          "svgSha256": {}
+        },
+        "qt": {
+          "profile": "qt-offscreen",
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+          "passed": 29,
+          "receiptSha256": "39ce1811bd9389b9d55877ecbd76c8200c377cb50dd6df6fd61fff43e9db55c8",
+          "svgSha256": {
+            "verified.svg": "cb23d69982a1c48841441e0ed01ed29a7c6e07c2c207da5d95c30220d33bbe2c"
+          }
+        }
+      },
+      "identicalSavedSha256": {
+        "verified.workspace.json": "f4c3cefe7d385193d31de0e714b1063162aa532f1db0a4897e45b0a85e6d2632"
+      }
+    }
+  },
+  "inspectorSha256": {
+    "1brs_limits_20261227.png": "ab4c6b211cfe23c9ed95d26d8857a4306828bfba26cb6b7791411b5beeb47520",
+    "4g0c_limits_20261227.png": "349915e46c202a0ff401ef44bfa858def403b4dd0d8f0dfac623a9cb6b18e0a0"
+  },
+  "hostChecks": [
+    "The seven table checks on each host require a single line per measurement and no cell overflow at the panel width and 280 CSS pixels. The screenshots show the original panel width.",
+    "A 4G0C H–A maximum of 0.2499 nm fails on leg 2. The selected ionic 1BRS occurrence and the molecular view survive the failed replacement.",
+    "Strict JSON verification refuses a lowered ionic maximum, an incompatible threshold unit and a raised 1IEP minimum angle in both single and paired openings. Both previous selections survive. Ordinary JSON retains the warning.",
+    "Read six pairs of saved diagrams and twelve SVG exports using devtools.check_system_interface under Pint nm/ps and pm/fs. Checked native pages, atom identities, seals and visible legend text for 1BRS and 4G0C.",
+    "Compared both strict workspace files and the Qt SVG to the original 1BRS sample with check_owner_exports._page under both policies. The visible Qt legend includes Minimum distance ≤ 0.35 nm."
+  ],
+  "comparison": {
+    "before": "All 12 cases passed both the live H5MSM reader and the strict JSON verifier at the source base.",
+    "after": "Each outcome below was identical for the two readers with Pint nm/ps and pm/fs. Four valid controls passed and eight inconsistent copies failed.",
+    "method": [
+      "Start with the generated ionic 1BRS and 4G0C bridge references. Use MolSysMT h5msm.read_layers for structures, topology, chemical_states, associations and interactions. Edit only the recorded parameters of the single analysis. For 4G0C edit hbond_parameters.",
+      "Use h5msm.write_layers with format_version 1.0. Read back the changed parameters and compare every measurement with the original. Pass the same bytes to inspect_h5msm for the catalogue, then request the first structure and first page with resolve enabled.",
+      "Apply the same edit to the native page from the original file. Keep quantityRecordsText unchanged and call verify_request. A successful call is recorded as accepted. Errors use SMonitor codes."
+    ],
+    "cases": [
+      {
+        "copy": "1brs-ionic-threshold-ok.h5msm",
+        "edit": "Unchanged rewrite",
+        "sha256": "be2c30cb019def0b38de19d85c33325b5ad793d0b411028f0e3af6125b0c4bff",
+        "outcome": "accepted"
+      },
+      {
+        "copy": "1brs-ionic-threshold-small.h5msm",
+        "edit": "Maximum 0.20 nm",
+        "sha256": "d6cca8511459db5a006134af2a93188d010427bcba707e0b96450fea6e2a163c",
+        "outcome": "MSS-MSM-IONIC-DISTANCE"
+      },
+      {
+        "copy": "1brs-ionic-threshold-equal.h5msm",
+        "edit": "Maximum equal to the measurement, 0.24972514891376116 nm",
+        "sha256": "60fb8a48672eeae97c0edad5f40ce6025df85022003ed5d8410ad67872c45f80",
+        "outcome": "accepted"
+      },
+      {
+        "copy": "1brs-ionic-threshold-roundoff.h5msm",
+        "edit": "Maximum one binary64 step below the measurement toward zero",
+        "sha256": "2314ecf006c45a32562b00582f17af2922a8e0337ae5e1b3fcb7e92ad05ce6e0",
+        "outcome": "accepted"
+      },
+      {
+        "copy": "1brs-ionic-threshold-far.h5msm",
+        "edit": "Maximum two binary64 steps below the measurement toward zero",
+        "sha256": "f3ddeb392cc0ec5d7ac593001ec0d1ec0355d7792264b9f3de87c975cd04b603",
+        "outcome": "MSS-MSM-IONIC-DISTANCE"
+      },
+      {
+        "copy": "1brs-ionic-threshold-unit.h5msm",
+        "edit": "Maximum unit ps",
+        "sha256": "a9da6795af9e5afd81baafe75e9b75c98e5ba7e8c4fc4ce7efcc8b610ebaa0eb",
+        "outcome": "MSS-MSM-CRITERIA"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-ok.h5msm",
+        "edit": "Unchanged rewrite",
+        "sha256": "8df9fbcdf753e9cd49efb5860165519e8e3847fda280359a5469a1460da8fa27",
+        "outcome": "accepted"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-distance.h5msm",
+        "edit": "H–A maximum 0.2499 nm",
+        "sha256": "e9fd51be697136c37289b05ec79478ea460f79e6fd5c012055bcf0ba7da93bcd",
+        "outcome": "MSS-MSM-HYDROGEN-DISTANCE"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-angle.h5msm",
+        "edit": "D–H–A minimum 2.61 radians",
+        "sha256": "9abd4c5472ceacd28a2d24ed1091f17c66cc9ddb3cc96964ede3fe87e1a24458",
+        "outcome": "MSS-MSM-HYDROGEN-ANGLE"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-equal.h5msm",
+        "edit": "D–H–A minimum equal to leg 2, 2.605288168047515 radians",
+        "sha256": "c9a20f7a62be266b786c34ce6dabb83b0dfe725662ff83bea35193bfbea9298e",
+        "outcome": "MSS-MSM-HYDROGEN-ANGLE"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-reference.h5msm",
+        "edit": "angle_reference set to hydrogen_donor_acceptor",
+        "sha256": "4f28a61e27de449496612ea5de6e5419cfcd7289f68fdf474a01389c9408d744",
+        "outcome": "MSS-MSM-CRITERIA"
+      },
+      {
+        "copy": "4g0c-water-bridge-threshold-inclusive.h5msm",
+        "edit": "comparisons set to inclusive",
+        "sha256": "5780d15780aa5ec136347832d3e4a2646eddc2e67f5728523a4ec464725a9a5c",
+        "outcome": "MSS-MSM-CRITERIA"
+      }
+    ]
+  },
+  "python": {
+    "passed": 215,
+    "warnings": "3 LegacyH5MSMWarning messages on the H5MSM 0.4 reference",
+    "pytestReceptor": "llm",
+    "selectors": [
+      "test_measurements.py",
+      "test_participants.py",
+      "test_projection.py",
+      "test_system_inventory.py",
+      "test_system_attachment.py",
+      "test_system_worker.py",
+      "test_real_interface.py",
+      "test_investigation.py",
+      "test_ligand_contacts.py::test_1iep_native_hydrogen_bonds_keep_original_explicit_roles_and_criterion"
+    ],
+    "controls": [
+      "The integer measurement 250 pm must fail a strict 0.25 nm maximum. Use PyUnitWizard after promoting the verified numeric column to binary64. The original sealed values stay intact.",
+      "Check all three legs of the two-water control and the full temporal sample before presence, including zero-weight observations."
+    ]
+  },
+  "execution": {
+    "reference": "devguide/reporting_protocol.md",
+    "inputs": "devtools.system_catalogue_inputs --linked --interface",
+    "receivers": [
+      "receive-system-catalogue.mjs interface",
+      "receive-workspace-providers.mjs chromium",
+      "receive-desktop-draft.mjs interface and verify with --staged"
+    ],
+    "protection": "One bounded unit at a time. CPU quota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, no swap, TasksMax 128. Automatic software rendering.",
+    "finalRuns": {
+      "Chrome interface": [
+        396210176,
+        83,
+        0
+      ],
+      "Qt interface": [
+        936120320,
+        46,
+        0
+      ],
+      "Strict hosts and readback": [
+        356700160,
+        58,
+        0
+      ],
+      "Python tests and controlled copies": [
+        501665792,
+        10,
+        0
+      ]
+    },
+    "columns": [
+      "unitPeakBytes",
+      "unitPeakTasks",
+      "taskLimitEvents"
+    ]
+  },
+  "limits": [
+    "Checks cover the admitted methods only. They cannot detect missing observations, authenticate a file or reconstruct the preparation. MolSysMT owns interaction detection.",
+    "Strict JSON verification needs the Python host. Only linked H5MSM supplies coordinates for the separate geometry check. An ordinary JSON page can show declared limits without verification.",
+    "Local staged development runs only. No release, remote CI or human review. W14 and S16 remain pending."
+  ]
+}

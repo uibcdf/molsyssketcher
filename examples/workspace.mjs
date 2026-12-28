@@ -3,6 +3,7 @@ import {
   createInteractionInspector,
   createMolecularInspector,
   createSketcherWorkspace,
+  describeInteractionLimits,
   describeInteractionTarget,
   getInteractionObservationMeasurements,
   getInteractionPageStatus,
@@ -356,6 +357,13 @@ function renderMeasurements(
   if (leg) caption.textContent += " · Selected role on leg " + leg;
   if (values.some(({ field }) => /(^|_)(dha|hda)_angle$/.test(field)))
     caption.textContent += " · D = donor, H = hydrogen, A = acceptor";
+  const limits = describeInteractionLimits(page);
+  if (limits) {
+    const note = document.createElement("span");
+    note.dataset.limits = "";
+    note.textContent = "Declared limits · " + limits;
+    caption.append(note);
+  }
   for (const item of values) {
     const row = table.insertRow();
     row.dataset.field = item.field;

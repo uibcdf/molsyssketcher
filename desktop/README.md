@@ -93,7 +93,10 @@ different values or a failed verifier leave the accepted views in place.
 Older examples without the original text cannot open in this profile.
 The reader also [checks the measurement ranges and charge signs](../devguide/INTERACTION_INVESTIGATION_PROFILE.md#physical-domains-and-original-units).
 Select a role or observation and expand **Measurements** in the interaction
-inspector to see which values belong to it.
+inspector to see which values belong to it. For an ionic contact, a
+Baker–Hubbard hydrogen bond or a water bridge, [compare the values with the declared limits](../devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits).
+The host refuses a conflicting measurement or an invalid limit even if
+the sealed quantity records are intact.
 The badge applies to the current page only. Saving a JSON file does
 not transfer verification to another session.
 

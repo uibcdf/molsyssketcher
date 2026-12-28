@@ -135,35 +135,110 @@ export function describeInteractionChemicalStates(
   return `Declared chemical ${states.size === 1 ? "state" : "states"} · ${[...states].join(" · ")}`;
 }
 
-/** Describe the admitted Baker–Hubbard criterion using its declared field units. */
+type Threshold = { value?: number; unit?: string };
+type HydrogenBondParameters = {
+  method?: string;
+  profile?: string;
+  method_definition?: string;
+  geometry_rule_version?: string;
+  comparisons?: string;
+  distance_reference?: string;
+  angle_reference?: string;
+  distance_threshold?: Threshold;
+  angle_threshold?: Threshold;
+  assume_complete_connectivity?: boolean;
+};
+
+function lengthLimit(distance?: Threshold): number | null {
+  return distance?.unit === "nm" &&
+    typeof distance.value === "number" &&
+    Number.isFinite(distance.value) &&
+    distance.value > 0
+    ? distance.value
+    : null;
+}
+
+/** Describe the declared Baker–Hubbard limits for a bond or each leg of a bridge. */
 export function describeBakerHubbardCriteria(
   page: InteractionPage,
 ): string | null {
   const native = page.native.page;
-  if (native.method !== "molsysmt.interactions.hbonds.get_hbonds") return null;
+  const bridge =
+    native.method === "molsysmt.interactions.water_bridges.get_water_bridges";
+  if (!bridge && native.method !== "molsysmt.interactions.hbonds.get_hbonds")
+    return null;
+  const outer = native.parameters as HydrogenBondParameters & {
+    mediator_order?: number;
+    hbond_method?: string;
+    hbond_profile?: string;
+    hbond_parameters?: HydrogenBondParameters;
+  };
+  if (
+    bridge &&
+    (outer?.method !== "hbond_water_path" ||
+      outer.profile !== "indexed_water" ||
+      outer.method_definition !==
+        "molsysmt.water_bridges.hbond_water_path.indexed_water@1" ||
+      (outer.mediator_order !== 1 && outer.mediator_order !== 2) ||
+      outer.hbond_method !== "baker_hubbard" ||
+      outer.hbond_profile !== "nitrogen_oxygen")
+  )
+    return null;
+  const parameters = bridge ? outer.hbond_parameters : outer;
+  const distance = lengthLimit(parameters?.distance_threshold);
+  const angle = parameters?.angle_threshold;
+  if (
+    parameters?.method !== "baker_hubbard" ||
+    parameters.profile !== "nitrogen_oxygen" ||
+    parameters.method_definition !==
+      "molsysmt.hbonds.baker_hubbard.nitrogen_oxygen@1" ||
+    parameters.geometry_rule_version !== "baker_hubbard_hbond@1" ||
+    parameters.distance_reference !== "hydrogen_acceptor" ||
+    parameters.angle_reference !== "donor_hydrogen_acceptor" ||
+    parameters.comparisons !== "strict" ||
+    distance === null ||
+    angle?.unit !== "radians" ||
+    typeof angle.value !== "number" ||
+    !Number.isFinite(angle.value) ||
+    angle.value < 0 ||
+    angle.value > Math.PI
+  )
+    return null;
+  const premise =
+    parameters.assume_complete_connectivity === true
+      ? " · supplied connectivity assumed complete"
+      : "";
+  const scope = bridge ? " on each bridge leg" : "";
+  return `Baker–Hubbard${scope} · H–A < ${distance} nm · D–H–A > ${angle.value} rad${premise}`;
+}
+
+/** Describe the thresholds printed in the inspector and figure. No verification is implied. */
+export function describeInteractionLimits(
+  page: InteractionPage,
+): string | null {
+  const native = page.native.page;
+  if (native.method !== "molsysmt.interactions.ionic.get_ionic_interactions")
+    return describeBakerHubbardCriteria(page);
   const parameters = native.parameters as {
     method?: string;
     profile?: string;
-    comparisons?: string;
-    distance_threshold?: { value?: number; unit?: string };
-    angle_threshold?: { value?: number; unit?: string };
-    assume_complete_connectivity?: boolean;
+    method_definition?: string;
+    distance_comparison?: string;
+    cutoff_roundoff?: string;
+    distance_threshold?: Threshold;
   };
-  const { distance_threshold: distance, angle_threshold: angle } = parameters;
+  const maximum = lengthLimit(parameters?.distance_threshold);
   if (
-    parameters.method !== "baker_hubbard" ||
-    parameters.profile !== "nitrogen_oxygen" ||
-    parameters.comparisons !== "strict" ||
-    distance?.unit !== "nm" ||
-    angle?.unit !== "radians" ||
-    typeof distance.value !== "number" ||
-    typeof angle.value !== "number"
+    parameters?.method !== "minimum_distance" ||
+    parameters.profile !== "native" ||
+    parameters.method_definition !==
+      "molsysmt.ionic.minimum_distance.native@1" ||
+    parameters.distance_comparison !== "less_than_or_equal" ||
+    parameters.cutoff_roundoff !== "one_float64_ulp" ||
+    maximum === null
   )
     return null;
-  const premise = parameters.assume_complete_connectivity
-    ? " · supplied connectivity assumed complete"
-    : "";
-  return `Baker–Hubbard · H–A < ${distance.value} nm · D–H–A > ${angle.value.toPrecision(6)} rad${premise}`;
+  return `Ionic contact · Minimum distance ≤ ${maximum} nm · One float64 step allowed for rounding`;
 }
 
 /** Describe the native least-squares ring profile and its declared premise. */

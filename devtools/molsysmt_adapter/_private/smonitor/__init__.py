@@ -58,6 +58,22 @@ class AngleRangeError(MeasurementError):
     catalog_key = "angle-range"
 
 
+class CriteriaError(MeasurementError):
+    catalog_key = "criteria"
+
+
+class IonicDistanceError(MeasurementError):
+    catalog_key = "ionic-distance"
+
+
+class HydrogenDistanceError(MeasurementError):
+    catalog_key = "hydrogen-distance"
+
+
+class HydrogenAngleError(MeasurementError):
+    catalog_key = "hydrogen-angle"
+
+
 class GeometryMismatchError(MeasurementError):
     catalog_key = "geometry"
 

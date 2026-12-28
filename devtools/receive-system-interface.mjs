@@ -112,9 +112,26 @@ export async function receiveInterface(ctx) {
     const shown = await page.evaluate((s) => {
       const details = document.querySelector(s);
       const caption = details.querySelector("caption");
+      const wholeReadings = () => {
+        const range = document.createRange();
+        return [...details.querySelectorAll("td")].every((cell) => {
+          range.selectNodeContents(cell);
+          return (
+            range.getClientRects().length === 1 &&
+            cell.scrollWidth <= cell.clientWidth + 1
+          );
+        });
+      };
+      const fits = wholeReadings();
+      details.style.width = "280px";
+      const narrow =
+        wholeReadings() && details.scrollWidth <= details.clientWidth + 1;
+      details.style.removeProperty("width");
       return {
         title: details.querySelector("summary").innerText,
         caption: caption.innerText,
+        limits: caption.querySelector("[data-limits]")?.innerText,
+        whole: fits && narrow,
         rows: Array.from(details.querySelectorAll("tr"), (row) => [
           row.dataset.field,
           row.cells[1].innerText,
@@ -126,6 +143,14 @@ export async function receiveInterface(ctx) {
       };
     }, table);
     const index = native.occurrence_indices.indexOf(occurrence);
+    check(key + "_unbroken_measurements", shown.whole);
+    const hbond = "H–A < 0.25 nm · D–H–A > 2.0943951023931953 rad";
+    const expected = key.startsWith("ionic")
+      ? "Minimum distance ≤ 0.35 nm"
+      : leg
+        ? "on each bridge leg · " + hbond
+        : "Baker–Hubbard · " + hbond;
+    check(key + "_declared_limits", shown.limits?.includes(expected));
     check(
       key + "_measurement_table",
       index >= 0 &&
@@ -220,22 +245,31 @@ export async function receiveInterface(ctx) {
       interaction.state.selection === selection &&
       molecular.state.accepted === before;
   });
-  await openSystem(ctx, "4g0c-moved");
-  await click("#system-open");
-  await page.waitForFunction(
-    () => document.querySelector("#system-cancel").disabled,
-  );
-  check(
-    "moved_deuterium_refused_and_ionic_selection_kept",
-    await page.evaluate(() => {
-      const message = document.querySelector("#system-status").textContent;
-      return (
-        message.includes("disagree with the stored coordinates") &&
-        message.includes("unchanged") &&
-        window.keptIonic()
-      );
-    }),
-  );
+  for (const [name, key, reason] of [
+    ["4g0c-moved", "moved_deuterium", "disagree with the stored coordinates"],
+    [
+      "4g0c-threshold",
+      "tighter_bridge_limit",
+      "hydrogen–acceptor distance must be below",
+    ],
+  ]) {
+    await openSystem(ctx, name);
+    await click("#system-open");
+    await page.waitForFunction(
+      () => document.querySelector("#system-cancel").disabled,
+    );
+    check(
+      key + "_refused_and_ionic_selection_kept",
+      await page.evaluate((reason) => {
+        const message = document.querySelector("#system-status").textContent;
+        return (
+          message.includes(reason) &&
+          message.includes("unchanged") &&
+          window.keptIonic()
+        );
+      }, reason),
+    );
+  }
   await readings("ionic_after_refusal", ionic.native, 0);
   await page.evaluate(() => delete window.keptIonic);
 
@@ -339,6 +373,7 @@ export async function receiveInterface(ctx) {
       const text = document.querySelector(s + " caption").innerText;
       return (
         text.includes("Unverified page measurements") &&
+        text.includes("Declared limits") &&
         !text.includes("Coordinates checked")
       );
     }, table),

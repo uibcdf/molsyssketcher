@@ -1,11 +1,16 @@
 """Received method/definition and physical field contracts, not detection rules."""
 
-from math import pi
+from math import inf, isfinite, nextafter, pi
+from operator import ge, gt, le
 
 from .smonitor import (
     AngleRangeError,
     AngleUnitError,
     ChargeSignError,
+    CriteriaError,
+    HydrogenAngleError,
+    HydrogenDistanceError,
+    IonicDistanceError,
     NegativeLengthError,
     UnsupportedProfileError,
 )
@@ -20,6 +25,7 @@ ENERGY_PROFILE = (
 HBOND_METHOD = "molsysmt.interactions.hbonds.get_hbonds"
 WATER_METHOD = "molsysmt.interactions.water_bridges.get_water_bridges"
 IONIC_METHOD = "molsysmt.interactions.ionic.get_ionic_interactions"
+LIMIT_METHODS = (HBOND_METHOD, WATER_METHOD, IONIC_METHOD)
 CONTACT_METHOD = "molsysmt.structure.get_contacts"
 INTERFACE_METHOD = "bindingmt.calculate_interface_contacts"
 
@@ -150,3 +156,77 @@ def check_measurement_domain(field, unit, values, native, verified):
         upper = pi / 2 if field in ("plane_angle", "normal_angle") else pi
         if ((values < 0) | (values > upper)).any():
             raise AngleRangeError()
+
+
+def _threshold(parameters, field, unit):
+    """Method parameters have fixed native units, independent of the display columns."""
+    record = parameters.get(field)
+    if not isinstance(record, dict) or record.get("unit") != unit:
+        raise CriteriaError()
+    value = record.get("value")
+    if type(value) not in (int, float) or not isfinite(value):
+        raise CriteriaError()
+    if (unit == "nm" and value <= 0) or (unit == "radians" and not 0 <= value <= pi):
+        raise CriteriaError()
+    return value
+
+
+def _outside(column, unit, limit, violates):
+    """Do not admit a boundary solely because a unit conversion rounded inward."""
+    import pyunitwizard as puw
+
+    values, native, verified = column
+    if violates(values, limit).any():
+        return True
+    for original in (native, verified):
+        if not puw.has_unit(original, unit):
+            target = puw.get_unit(original)
+            bound = puw.quantity(limit, unit, form="pint", parser="pint")
+            if violates(
+                puw.get_value(original, to_unit=target), puw.get_value(bound, to_unit=target)
+            ).any():
+                return True
+    return False
+
+
+def check_declared_limits(method, parameters, columns):
+    """Compare existing observations in nm and radians to their own recorded limits.
+
+    The producer owns detection. No default cutoff, coordinate tolerance or
+    inference about missing observations enters these comparisons.
+    """
+    if method not in LIMIT_METHODS:
+        return
+    if method == IONIC_METHOD:
+        if (
+            parameters.get("distance_comparison") != "less_than_or_equal"
+            or parameters.get("cutoff_roundoff") != "one_float64_ulp"
+        ):
+            raise CriteriaError()
+        maximum = _threshold(parameters, "distance_threshold", "nm")
+        if _outside(columns["distance"], "nm", nextafter(maximum, inf), gt):
+            raise IonicDistanceError()
+        return
+
+    prefixes = [""]
+    if method == WATER_METHOD:
+        if (parameters.get("hbond_method"), parameters.get("hbond_profile")) != PROFILES[
+            HBOND_METHOD
+        ][:2]:
+            raise CriteriaError()
+        prefixes = [f"leg_{i}_" for i in range(1, parameters["mediator_order"] + 2)]
+        parameters = parameters["hbond_parameters"]
+    if (
+        parameters.get("geometry_rule_version") != "baker_hubbard_hbond@1"
+        or parameters.get("comparisons") != "strict"
+        or parameters.get("distance_reference") != "hydrogen_acceptor"
+        or parameters.get("angle_reference") != "donor_hydrogen_acceptor"
+    ):
+        raise CriteriaError()
+    length = _threshold(parameters, "distance_threshold", "nm")
+    angle = _threshold(parameters, "angle_threshold", "radians")
+    for prefix in prefixes:
+        if _outside(columns[prefix + "hydrogen_acceptor_distance"], "nm", length, ge):
+            raise HydrogenDistanceError()
+        if _outside(columns[prefix + "dha_angle"], "radians", angle, le):
+            raise HydrogenAngleError()

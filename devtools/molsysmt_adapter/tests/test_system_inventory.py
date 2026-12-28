@@ -23,6 +23,8 @@ from devtools.molsysmt_adapter._private.smonitor import (
     ArgumentError,
     CorrespondenceError,
     GeometryMismatchError,
+    HydrogenDistanceError,
+    IonicDistanceError,
     MissingProviderError,
     ProviderError,
     UnsupportedProfileError,
@@ -339,6 +341,33 @@ def _geometry_page(path):
     return inspect_h5msm(raw, request)["window"]
 
 
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+@pytest.mark.parametrize("case", ["4g0c-water-bridge", "1brs-ionic"])
+def test_smaller_cutoff_refuses_unchanged_coordinates_and_observations(
+    references, tmp_path, case, units
+):
+    from devtools.system_catalogue_inputs import _tighter_bridge
+
+    source, changed = tmp_path / "original.h5msm", tmp_path / "tighter.h5msm"
+    source.write_bytes(references[case + ".h5msm"])
+    if case == "4g0c-water-bridge":
+        _tighter_bridge(source, changed)
+        expected = HydrogenDistanceError
+    else:
+        layers = msm.h5msm.read_layers(
+            source,
+            layers=["structures", "topology", "chemical_states", "associations", "interactions"],
+        )
+        (analysis,) = layers["interactions"].values()
+        analysis.parameters["distance_threshold"]["value"] = 0.2
+        msm.h5msm.write_layers(changed, **layers, format_version="1.0")
+        expected = IonicDistanceError
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        with pytest.raises(expected):
+            _geometry_page(changed)
+        assert _geometry_page(source)["coordinateCheck"]
+
+
 @pytest.mark.parametrize("case,atom", [("4g0c-water-bridge", 34), ("1brs-ionic", 17)])
 @pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
 def test_coordinate_layer_change_refuses_unchanged_measurements(
@@ -611,6 +640,51 @@ def test_live_presence_never_truncates_a_structure_or_pools_preparations(monkeyp
     monkeypatch.setattr(system_inventory, "OCCURRENCE_LIMIT", 8)
     with pytest.raises(UnsupportedProfileError):
         _presence(raw, [0])
+
+
+def test_presence_checks_limits_in_the_sample_even_without_opening_the_bad_frame(tmp_path):
+    from devtools.system_catalogue_inputs import _synthetic_pages
+
+    path = tmp_path / "source.h5msm"
+    _synthetic_pages(path, relations=True)
+    layers = msm.h5msm.read_layers(
+        path, layers=["structures", "topology", "chemical_states", "associations", "interactions"]
+    )
+    cases = json.loads((ROOT / "tests/data/molsysmt-interactions.json").read_text())["cases"]
+    page = next(c["projection"]["native"]["page"] for c in cases if c["id"] == "observed")
+    # The declared state applies to the full axis, including the unevaluated frame.
+    link = next(item for item in layers["associations"] if item["axis"] == "structure_state")
+    link["indices"] = [0, 0, 0]
+    # Only the second observation exceeds 0.4 nm.
+    layers["interactions"]["synthetic"] = msm.Interactions.from_records(
+        [
+            dict(
+                structure_index=i,
+                interaction_type="ionic_contact",
+                participants=[
+                    dict(role="positive", atom_indices=[0]),
+                    dict(role="negative", atom_indices=[1]),
+                ],
+                measurements=dict(distance=d, positive_charge=1.0, negative_charge=-1.0),
+            )
+            for i, d in enumerate((0.3, 0.5))
+        ],
+        n_atoms=3,
+        n_structures=3,
+        evaluated_structure_indices=[0, 1],
+        method=page["method"],
+        parameters=page["parameters"],
+        measure_units=page["measure_units"],
+        source_id="synthetic_cutoffs",
+        evaluation_mode="internal",
+        evaluation_atom_indices=[0, 1, 2],
+    )
+    dest = tmp_path / "sample.h5msm"
+    msm.h5msm.write_layers(dest, **layers, format_version="1.0")
+    raw = dest.read_bytes()
+    assert _presence(raw, [0])["presence"]["uniformDenominator"] == 1
+    with pytest.raises(IonicDistanceError):
+        _presence(raw, [0, 1], [1, 0, 0])
 
 
 def test_presence_subset_keeps_native_relation_indices_and_directed_roles(tmp_path):

@@ -240,13 +240,16 @@ export async function verify({ page, check, output }, records) {
     "seal",
     "unit",
     "angle",
+    "ionic_limit",
+    "angle_limit",
+    "limit_unit",
     "missing",
     "distance",
     "scope",
     "source_map",
   ]) {
     const candidate =
-      variant === "angle"
+      variant === "angle" || variant === "angle_limit"
         ? await page.evaluate(() =>
             JSON.parse(JSON.stringify(workspaceExample.samples["1iep-bts"])),
           )
@@ -266,6 +269,13 @@ export async function verify({ page, check, output }, records) {
     // The original qrec is intact. Pint can convert a ratio to radians
     // without changing the number, but this column no longer names an angle.
     if (variant === "angle") n.page.measure_units.dha_angle = "dimensionless";
+    // These alterations leave all measured values and sealed records intact.
+    if (variant === "ionic_limit")
+      n.page.parameters.distance_threshold.value = 0.2;
+    if (variant === "angle_limit")
+      n.page.parameters.angle_threshold.value = Math.PI;
+    if (variant === "limit_unit")
+      n.page.parameters.distance_threshold.unit = "ps";
     if (variant === "unit")
       n.quantityRecordsText = readFileSync(records, "utf8");
     if (variant === "seal") {
@@ -282,6 +292,9 @@ export async function verify({ page, check, output }, records) {
         scope: "evaluated atom sets",
         source_map: "same source index",
         angle: "radians or degrees",
+        ionic_limit: "ionic distance exceeds",
+        angle_limit: "D–H–A angle must be above",
+        limit_unit: "declared limits, units and comparison rules",
       }[variant] ?? "page measurements";
     const kept = () =>
       page.evaluate((reason) => {
