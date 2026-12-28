@@ -75,6 +75,13 @@ The [printed measurement checks](TESTS_AND_VALIDATION.md#printed-measurements-an
 cover isolating one occurrence, adding another, exporting their values
 and restoring the whole page. The inspector search remains independent
 of the [filter](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
+The [#79 follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
+adds **Measurements CSV** and **Participants CSV** under **Filter and export**.
+Revisiting a hidden occurrence on the same page keeps other visible rows.
+The [temporal SVG](SYSTEMS_PROFILE.md#export-a-temporal-summary) uses the
+accepted sample independently of page filters and pending edits.
+The [readback checks](TESTS_AND_VALIDATION.md#temporal-figures-and-visible-tables)
+compare the printed frequencies and the rows of both tables with MolSysMT.
 S13 adds [optional 3D selection](SYSTEMS_PROFILE.md#inspect-a-role-in-3d)
 for verified structures with a single chemical state and shared atom axes.
 The [receipt](evidence/system_viewer_20261226.json) records 18 checks
@@ -112,8 +119,8 @@ retry action. The [3D integration checks](TESTS_AND_VALIDATION.md#checking-3d-pa
 receive the fix for [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415).
 They cover keyboard and pointer input, atom identities, a rejected
 oxygen label swap and both figures. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
-tracks missing labels in the portable viewer payload. The workspace
-keeps the source's missing values and points to the prepared indices.
+preserves missing names and elements as JSON `null` in fresh exports.
+The adapter checks the original text before the workspace opens a model.
 
 The [integrity and usability review](evidence/workspace_integrity_20261226.json)
 covers native scope and atom maps, weighted temporal presence, exact

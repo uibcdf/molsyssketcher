@@ -837,7 +837,7 @@
     [data-observation-filter] p {
       margin: 0.5rem 0;
     }
-    [data-observation-filter] div {
+    [data-observation-filter] [data-choices] {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
       margin-bottom: 0.4rem;
@@ -854,6 +854,17 @@
     }
     [data-observation-filter] button {
       margin-block: 0.2rem;
+    }
+    [data-observation-filter] [role="group"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.15rem 0.5rem;
+    }
+    [data-observation-filter] [data-tables] {
+      border-top: 1px solid #bbd4d6;
+      padding-top: 0.35rem;
+      margin-top: 0.35rem;
     }
     [data-deposited-boundaries] {
       font-size: 14px;
@@ -1218,6 +1229,9 @@
       <button id="system-restore-sample" type="button" hidden>
         Restore sample and weights
       </button>
+      <button id="system-presence-svg" type="button" hidden>
+        Export accepted summary SVG
+      </button>
     </form>
     <p id="system-sample-help">
       Separate values with commas. Choose up to 64 distinct structures. Supply
@@ -1315,14 +1329,21 @@
   </section>
   <template id="observation-filter">
     <details data-observation-filter>
-      <summary>Filter observations</summary>
+      <summary>Filter and export</summary>
       <p>
-        Choose which occurrences appear in the diagram and SVG. The saved page
-        keeps all observations.
+        Filters apply to this diagram, its SVG and both tables. Saved JSON keeps
+        the complete page.
       </p>
-      <div></div>
-      <button type="button" data-only>Show only selected</button>
-      <button type="button" data-all>Show all on page</button>
+      <div role="group" aria-label="Page filter">
+        <button type="button" data-only>Show only selected</button>
+        <button type="button" data-all>Show all on page</button>
+      </div>
+      <div data-choices></div>
+      <div role="group" aria-label="Export visible observations" data-tables>
+        <strong>Export visible data</strong>
+        <button type="button" data-csv="measurements">Measurements CSV</button>
+        <button type="button" data-csv="participants">Participants CSV</button>
+      </div>
       <p data-warning hidden></p>
     </details>
   </template>

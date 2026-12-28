@@ -223,7 +223,15 @@ export function samplePosition(report, index) {
   return label + " counts in both denominators (weight " + row.weight + ")";
 }
 
-export function mountPresence(field, inspect, render, read, visit, cancel) {
+export function mountPresence(
+  field,
+  inspect,
+  render,
+  read,
+  visit,
+  cancel,
+  exportSummary,
+) {
   const panel = field("temporal"),
     title = field("temporal-title"),
     coverage = field("sample-coverage"),
@@ -236,11 +244,16 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
     notice = field("sample-notice");
   const heading = "Temporal presence";
   let entry, accepted, acceptedRequest, acceptedInputs;
+  const save = field("presence-svg");
+  save.onclick = () => {
+    if (accepted && acceptedRequest) exportSummary(accepted, acceptedRequest);
+  };
 
   function reset(row) {
     entry = row;
     accepted = undefined;
     acceptedRequest = null;
+    save.hidden = true;
     acceptedInputs = null;
     restoreInputs.hidden = true;
     form.reset();
@@ -441,6 +454,7 @@ export function mountPresence(field, inspect, render, read, visit, cancel) {
             " evaluated");
       accepted = candidate;
       acceptedRequest = request;
+      save.hidden = false;
       if (restore) {
         sample.value = request.indices.join(", ");
         vector.value = request.weights?.join(", ") ?? "";

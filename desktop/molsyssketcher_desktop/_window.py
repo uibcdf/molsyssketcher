@@ -22,6 +22,9 @@ OUTPUTS = {
     "molecular-source.sdf": ("Export original SDF", "SDF (*.sdf)"),
     "molecular.svg": ("Export molecular SVG", "SVG figure (*.svg)"),
     "interaction.svg": ("Export interaction SVG", "SVG figure (*.svg)"),
+    "temporal-presence.svg": ("Export temporal presence", "SVG figure (*.svg)"),
+    "interaction-measurements.csv": ("Export visible measurements", "CSV table (*.csv)"),
+    "interaction-participants.csv": ("Export visible participants", "CSV table (*.csv)"),
 }
 
 

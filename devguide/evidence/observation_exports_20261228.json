@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "20e84c50ad010338afbcd1357c70200740ca95e0",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/79",
+  "scope": "Revisiting hidden occurrences, temporal SVG, visible CSV tables, keyboard and narrow layout, and fresh exports after MolSysViewer #423. Linux development sources only. W14 and S16 await human review.",
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceSha256": {
+    "desktop/molsyssketcher_desktop/_site.py": "daaed9e9d9a9000fbe3d25e052f92f0c60f7740964f83812e1522757fc67e30f",
+    "desktop/molsyssketcher_desktop/_window.py": "dd0c461a0d541cbc0b8d3e178aef8c75401aaeaef7ce02ec767ef8e4e04b7c6b",
+    "devtools/check_system_interface.py": "61e5080c8218187133554f7b1f37a9f622581d81e2a2f8bb544c992ffc3ff5bc",
+    "devtools/check_system_presence.py": "e8b9f052a71742dfebb7f28b825da95753b57a1954391707b1eb7811b7124b45",
+    "devtools/molsysmt_adapter/_private/system_viewer.py": "7cf1398e168853d47375428f420857e2b42c0f4b7e7c7b4f19ab870fe0fa3311",
+    "devtools/molsysmt_adapter/tests/test_system_inventory.py": "b874a2697182ecfa84d991543c293aa8f0674be1393dd50aef52ecded6606269",
+    "devtools/receive-system-interface.mjs": "78e8c7273f481e3c89f088088b19343eb6cee37a19667f346af4be7dcdb46cf6",
+    "devtools/receive-system-links.mjs": "98ca190725d8dafece727e3465c001b32e4f9a14696ccf4868ff3b4e34c42f99",
+    "devtools/receive-system-presence.mjs": "545cda1464547761bcbfc6230a9b54c73e28f1c36429e99a7890413341fc2da4",
+    "devtools/stage-workspace.mjs": "8654f75e20d69ee5b8e43ae64292178889690c0f9dc8fb9c4d9ea98a29116d1f",
+    "examples/system-catalogue.mjs": "f237ffab3a45c8a5a1c74a59be2f7259ec63648f90df56098b006a0e127c0d66",
+    "examples/system-presence.mjs": "784cc40cc255c4265bc4d16c15fc74d69560104df12c294e6060a3f72b8768fa",
+    "examples/system-viewer.mjs": "c2dca0617c8f95e4fdd079688dd83bfad5b7cb141a93caf9ba0a90ae519c16b4",
+    "examples/workspace-exports.mjs": "b712a76b5d240c1e12d77563cac2cc2dd3d940a0f663fc63c3302f8af36a2930",
+    "examples/workspace.html": "c6bb4e8616ea13daad66db8314b80173844acaf44436330aa0c9a34af08d9cc7",
+    "examples/workspace.mjs": "e97e16934d76e49e5d41ed07a97d74637ba000a01113eb46114a6cb3e83525c0",
+    "src/index.ts": "a58d45163debd263b1e98c78731eb0c5571d7941832b0a4a6f052a5ebf74252a",
+    "src/interaction-inspection.ts": "feb03c8f3f0afe2668604a556440238780e2ee0462bde0a24887f4831d39e9ac",
+    "tests/system-viewer.test.mjs": "cfa243b9b7259dcbb3748dfe365563c28bff7c24da6a488f4c12270abe3ceca9",
+    "tests/workspace-exports.test.mjs": "d1e0e70904e12c408b54ad97c2803f0284082105a975d01e177fe36d1ccfd98c"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "01588445aa783aa890cad0586b8a9c7b58dcb094",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "profileScope": "Shared editable dependencies at readback with the archived MolSysViewer package first in a disposable Python prefix. Build and both hosts used the same viewer.js. No change to shared installations.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "985e8b06c4795be3cb2ad691b7b8f20e4f7db2ee232cc7d03c23b237fd0511d5",
+    "site/viewer.js": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "system-inventory.pyz": "774b0970f7344280fb0d8d8c00463d63c49cf76912a8488bbfbaf5c1d8a29ae8",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "9bbea1650aedcf87ee3907114a2f4d2210a7c2c806c8c78df1c58b39f0d44311",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "43d8c32242945afab9b4caf83c77cac6dd2f2dfc4e7d2c524aece15043c0c906",
+    "4g0c-threshold.h5msm": "8c192ac2b3845fb5914861efefd054c39a3620af8ea4405228b66881aa037931",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "synthetic-linked.h5msm": "7c010035236be1dbd0e5ba3172862a26f2e08299d742423205dd0625b80dce07",
+    "synthetic-pages.h5msm": "7812f94e842e3f7a7927ad30670ca7623a3d88f4e32a0b1f4c1e19104cbcfdae",
+    "synthetic-relations.h5msm": "5bc642a78fdf83f895ed948605f302e3fa0e022c53f7348cf7cb68e02a3f6e6e",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "imagesSha256": {
+    "devguide/evidence/export_filter_narrow_20261228.png": "80c5168124c30bfe317e79067eadc024bd5e9ee86a68112c02909d68ebf8b294",
+    "devguide/evidence/temporal_summary_20261228.svg": "47dac28b410f47e02a9c98549c1f3b158ef8ff55874b51f0022db87008e6cfab"
+  },
+  "hostChecks": {
+    "links": {
+      "browser": 33,
+      "qt": 35
+    },
+    "presence": {
+      "browser": 56,
+      "qt": 57
+    },
+    "interface": {
+      "browser": 61,
+      "qt": 61
+    },
+    "viewer": {
+      "browser": 35,
+      "qt": 37
+    }
+  },
+  "identicalDownloadSha256": {
+    "after-refusal.svg": "0d9b538ab437ce3d9a6abc62a21d59663e12a79b00284d764468f4674da45a96",
+    "all.svg": "14020f221944bc4dc10c6d782b247e9ced8924a4c41fd2f83dbd03374306e048",
+    "alternate.svg": "0d9b538ab437ce3d9a6abc62a21d59663e12a79b00284d764468f4674da45a96",
+    "directed.svg": "ed192faa2d237e332e773de40663ed4b483a44362819264a02e27b13c400d87e",
+    "empty.svg": "a7fd51a3aa0db0e735bb329d0810f0640327c404035e4421bb3de89d3b64dc02",
+    "excluded.svg": "42189d1a007b725e33f4e97c441089ce06b8daf1019ebb102afadd65c0daedb6",
+    "paged.svg": "7d14e1862a3024bd27955a072b1bd433b36036611a9c096673357ff1d87f3d2e",
+    "permuted.svg": "73a75da0e1d9a20d046cdb31da9c248afcb34c1c09e7184e5ae50297c7ee6ed9",
+    "reference.svg": "47dac28b410f47e02a9c98549c1f3b158ef8ff55874b51f0022db87008e6cfab",
+    "reopened.svg": "a7fd51a3aa0db0e735bb329d0810f0640327c404035e4421bb3de89d3b64dc02",
+    "sparse.svg": "0032baa6ca312ae5c5914f5059a66444f8b48dcd14f496b128f236a10af8e361",
+    "zero.svg": "7ea18b9268f0dc461f715e084a638f20e6acce78763aebbecf90eef0c2b3e11a",
+    "bridge-measurements.csv": "c08a08638f19ea8e4a2598548e361347c459f13ea18233f32f8ecdddc2f83b83",
+    "bridge-participants.csv": "1890514943d3ea2938cc87f3394a5f58b53afb7f11fd53ea47b19b2e149ea106",
+    "filtered-measurements.csv": "6f6279abfebec612495384b01d4246a0e875cb45a58bbe11b560a70458ee57fd",
+    "filtered-participants.csv": "429a6fa69d3b8883a60f069cc4d5d7248b7ce21d273388c627b55f40c45df9cb",
+    "ionic-measurements.csv": "53ddde1554d07d1ceeda08b246572515417051be902c1560ff173cc2fe1f4fe4",
+    "ionic-participants.csv": "e1f3b4228eb071b5c52fd027b99cf792f6ecd81b8f6484e92a2d03a5ef0172e8",
+    "unverified-measurements.csv": "993cd52d215f83c53bdef44ba75e0767be83fa4b9974e53fe8833ca944fc8ae3",
+    "unverified-participants.csv": "056cef098552c93b34be5a98c8021164f1461627703612dcda03f53070e7bfd8"
+  },
+  "csvRows": {
+    "bridge-measurements.csv": 10,
+    "bridge-participants.csv": 6,
+    "filtered-measurements.csv": 10,
+    "filtered-participants.csv": 6,
+    "ionic-measurements.csv": 3,
+    "ionic-participants.csv": 7,
+    "unverified-measurements.csv": 40,
+    "unverified-participants.csv": 24
+  },
+  "readback": {
+    "units": [
+      "Pint nm/ps",
+      "Pint pm/fs"
+    ],
+    "pages": "Five linked pages and the ionic workspace. Six interface pages including historical windows at offsets 0 and 8. 1BRS before and after 3D, with previous selection retained on a swapped oxygen label.",
+    "presence": "Ten independent MolSysMT queries for each weighting policy and twelve original page visits. Both hosts exported byte-identical temporal figures, including the repeat after refused inputs and the reopened session.",
+    "filter": "In the comparison only occurrence 1 was revealed. Temporal visits expanded [2, 4] to [2, 4, 6], kept all three when revisiting 4 and opened occurrence 8 on the next page.",
+    "tables": "Original measurement fields, numeric values, units, ordered role atoms, source maps, isotopes, counts and verification flags. Identical downloads for the same visible observations on both hosts.",
+    "negativeControlsPerHost": [
+      "printed uniform ratio",
+      "printed weight vector",
+      "excluded coverage label",
+      "bar width",
+      "bridge isotope",
+      "historical occurrence index",
+      "ionic unit",
+      "JSON verification status"
+    ],
+    "layout": "Chromium at 360 CSS pixels, keyboard focus on summary export and both CSV buttons. Enter to expand the filter in Chromium and Qt.",
+    "viewer": "Reproduced refusal with 20e84c5. The fixed adapter and fresh MolSysViewer export keep undeclared names and elements null in the three-structure model. Old exports with placeholder strings cannot establish those identities."
+  },
+  "localSelectors": {
+    "python": "pytest-receptor, test_system_inventory.py -k viewer, 13 passed and 60 deselected",
+    "node": "18 targeted tests for presence, links, viewer and CSV",
+    "additional": "npm ci --offline, npm run check, npm run pack:check, ruff check and format check on desktop and devtools, and the system inventory route controls"
+  },
+  "resources": {
+    "profile": "Task-owned transient Linux checks, sequential runs. CPUQuota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, TasksMax 128, swap disabled. No remote CI or package release.",
+    "peakBytesByUnit": {
+      "interface": 929845248,
+      "links_and_viewer_readback": 695939072,
+      "presence": 743424000,
+      "viewer_and_negative_checks": 1186607104
+    },
+    "peakTasksByUnit": {
+      "interface": 91,
+      "links_and_viewer_readback": 73,
+      "presence": 84,
+      "viewer_and_negative_checks": 106
+    },
+    "budgetEvents": "No tasks limit hits in the recorded runs."
+  },
+  "limits": [
+    "Staged Linux source. No installed package qualification or platform matrix.",
+    "The CSV files are display extracts. Keep exact JSON, quantity records and H5MSM for provenance.",
+    "The temporal figure describes sampled structures. It cannot establish a lifetime or simultaneous contacts."
+  ]
+}

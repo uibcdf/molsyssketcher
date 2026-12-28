@@ -5,9 +5,12 @@ import { checkAxes, sameField as same } from "./system-links.mjs";
 // The host checks the full topology. Independently compare the atoms visible
 // on this page with the model that will actually reach the embedded viewer.
 function checkViewerAtoms(diagram, columns, indices) {
+  // The compact page trims labels, while the Python host checks the exact
+  // original text, including blanks, before allowing a model through.
   const matches = (declared, value) =>
-    declared === null ||
-    (typeof value === "string" && value.trim() === declared);
+    value === null
+      ? declared === null
+      : typeof value === "string" && (value.trim() || null) === declared;
   for (const parent of diagram.parents) {
     for (const row of parent.summary.provenance.h5msmAtoms) {
       const index = indices[row.index];

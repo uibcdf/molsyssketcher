@@ -122,6 +122,11 @@ checked the quantity records without a coordinate comparison.
 The [coordinate check](../devguide/SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
 works with the 3D panel disabled. Reopen the original H5MSM to repeat it.
 
+Expand [Filter and export](../devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+below the diagram to save visible measurements or participants as CSV.
+In **Temporal presence**, use [Export accepted summary SVG](../devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
+for the most recent accepted sample. Each export opens a native save dialog.
+
 For an optional 3D panel add `--viewer` alongside `--systems` when
 staging. Use the same Python environment with MolSysViewer at build
 and launch. **Open in 3D** loads the verified structure on request.

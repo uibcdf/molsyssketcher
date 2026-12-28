@@ -69,8 +69,11 @@ covers panel geometry and model preparation timeouts.
 [Forgejo #77](https://git.uibcdf.org/MolI/molsyssketcher/issues/77)
 receives [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
 and checks the [atom mapping and figures](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity).
-[MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
-tracks missing names and elements serialized as text.
+[Forgejo #79](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
+receives [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
+for missing atom labels. It covers returning to filtered occurrences
+from comparisons and temporal summaries, exporting the accepted summary
+as SVG and checking both visible CSV tables against the original pages.
 [S14](evidence/system_session_20261226.json) checks versioned sessions
 across both clients, including source relocation, replay, fresh quantity
 verification, independent draft recovery and native readback of the figures.

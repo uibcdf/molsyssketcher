@@ -17,6 +17,10 @@ covers the automated checks. S16 still needs a reader to interpret the files.
 The [S07 and S12 search follow-up](TESTS_AND_VALIDATION.md#searching-by-atom-index-or-id)
 checks the difference between the deposited index and ID on a reopened
 residue and the exact atom behind a role match.
+The [S10–S13 follow-up](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
+adds [accepted sample figures](SYSTEMS_PROFILE.md#export-a-temporal-summary),
+visible CSV tables and direct visits to filtered occurrences. The optional
+viewer now accepts original missing labels from MolSysViewer #423.
 
 ## What counts as done
 

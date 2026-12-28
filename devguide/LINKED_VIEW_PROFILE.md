@@ -10,12 +10,16 @@ the runtime by SHA-256. The Qt scheme admits only the dedicated local
 structure page as a child frame. The browser stage allows same-origin
 frames on the workspace entry page only when this option is enabled.
 
-Use a runtime with [MolSysViewer #415](https://git.uibcdf.org/MolI/molsysviewer/issues/415).
+For fresh exports use the MolSysViewer package and runtime together.
+The [current checks](TESTS_AND_VALIDATION.md#temporal-figures-and-visible-tables)
+use [0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
+with both [panel events](https://git.uibcdf.org/MolI/molsysviewer/issues/415)
+and [missing label preservation](https://git.uibcdf.org/MolI/molsysviewer/issues/423).
 The frame reads the initial state from `getActivePanel()`. On each handle
 click or N/W shortcut the controller sends one `panel_mode_state` with
 the final panel and expansion flag. The frame releases its minimum width
 on close. Older builds that omit this event can leave unused horizontal
-space. The [receiving checks](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
+space. The [earlier checks](TESTS_AND_VALIDATION.md#checking-3d-panels-and-atom-identity)
 used the committed Python package and runtime from
 [8d3bba53](https://git.uibcdf.org/MolI/molsysviewer/commit/8d3bba53981e4c284ff6c19cf89203966e2a4a9d).
 
@@ -41,8 +45,11 @@ optional 3D load. The 2D views retain the source identifiers.
 The interaction summary also gives the client an independent check on
 the names and elements of retained atoms at their prepared indices.
 If the source omits a label, the workspace shows a notice and keeps the
-missing value. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
-tracks the temporary rendering values in the exported model. The 3D
+missing value. After [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423),
+the adapter requires JSON `null` for a missing atom name or element
+and exact text for declared strings, including blanks and literal `nan`.
+The diagram can omit a blank display label. An inconsistent export is
+refused before the previous model is retired. The 3D
 profile checks element identity. Isotope information such as deuterium
 in 4G0C comes from the original H5MSM summary.
 

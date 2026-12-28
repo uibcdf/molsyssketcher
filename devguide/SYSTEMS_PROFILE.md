@@ -261,7 +261,7 @@ The retained query rows are numbered 9–16.
 
 1. Search for `atom:896` in the interaction inspector and select the
    acceptor of occurrence 15. **Search targets** narrows the inspector list.
-2. Expand **Filter observations** by the diagram. Choose **Show only
+2. Expand **Filter and export** by the diagram. Choose **Show only
    occurrence 15** and check **Occurrence 9**. Each choice keeps all the
    participants of that observation together. A selected role remains
    selected while its occurrence stays visible.
@@ -274,13 +274,36 @@ The retained query rows are numbered 9–16.
    observations. Reopening ordinary JSON repeats only the checks
    available in that host.
 
-![The second 1BRS page with occurrences 9 and 15 checked](evidence/1brs_filter_20261228.png)
+![The second 1BRS page with occurrences 9 and 15 checked and keyboard focus on Participants CSV](evidence/export_filter_narrow_20261228.png)
 
 ![The five printed distances and angles for each of those two hydrogen bonds](evidence/1brs_table_20261228.png)
 
-Use Tab to reach **Filter observations**, Enter to expand it and
+Use Tab to reach **Filter and export**, Enter to expand it and
 Space to toggle a checkbox. The number in an observation card, for
 example `Hydrogen bond · 15`, identifies its column in the table.
+
+**Measurements CSV** writes one row per visible occurrence and native
+field, including the original value and unit. **Participants CSV** writes
+one row per atom of each ordered role. A shared atom can appear several
+times. Keep the participant index and atom position when joining rows.
+Each table carries the analysis owner, identifier and generation, local
+and source structure indices, query offset, counts, occurrence, relation
+and page quantity verification status. A historical draft context stays
+marked as historical. Prepared summaries also supply the stored structure,
+chemical state and available atom labels, indices and isotopes. An empty
+cell means no value was supplied. Hiding all observations disables both
+downloads. With no measurement fields only participants are available.
+
+The files use UTF-8, comma separators and CRLF record endings. Import IDs
+as text. To reduce spreadsheet formula interpretation, text starting with
+a tab or line break, or with `=`, `+`, `-` or `@` after optional whitespace,
+gets a leading apostrophe. Numeric values retain their sign. Keep the
+original JSON and H5MSM for exact declarations and quantity records.
+
+In a comparison or temporal summary, choosing a hidden occurrence adds
+it to the current subset on the same verified page. Choosing a visible
+occurrence keeps the subset. Visiting a different page uses that page's
+own occurrences. A refused reread preserves the previous selection.
 
 The printed table uses each original measurement and unit. The two
 occurrences of the temporal example have separate columns for relation
@@ -605,8 +628,9 @@ This requires the [panel notifications from MolSysViewer](LINKED_VIEW_PROFILE.md
 
 The three-structure temporal example has no recorded atom names or elements.
 The 3D panel flags missing labels. Use the prepared atom indices in the
-interaction inspector. Renderer labels such as `nan` carry no chemical
-identity for those rows.
+interaction inspector. A fresh MolSysViewer export must keep a missing
+name or element as JSON `null`. An older exporter that substitutes text
+for missing values cannot open that model. The 2D work remains available.
 
 **Reload 3D** prepares a fresh model. A failed request leaves the previous
 model available. If the Python host times out, retry with **Open in 3D**
@@ -688,6 +712,26 @@ controls. You can start here with both views empty.
    zero. Sampling only `2` leaves both denominators at zero. Sampling
    only `1` with equal weights gives an evaluated denominator of one
    with no observed relations. The table lists observed relations only.
+
+### Export a temporal summary
+
+Choose **Export accepted summary SVG** beside the sampling controls.
+This works before opening any diagram. The figure describes the last
+accepted sample, including its requested order and weights. Unsaved input
+changes, refused requests and the current diagram filter leave it intact.
+Changing the analysis retires the export.
+
+![Reference sample with two occurrences in one structure, an evaluated empty structure and one excluded structure](evidence/temporal_summary_20261228.svg)
+
+Read each pair of bars against its printed numerator and denominator.
+An undefined frequency has no filled bar and is labelled **undefined**.
+The coverage table records excluded and evaluated empty structures
+separately. It lists source and stored indices, chemical states and the
+original occurrence indices. The SVG metadata carries the complete
+MolSysMT summary, request, evaluation scope, frames and relation indices
+in occurrence order. Use the printed H5MSM digest to identify the file.
+To inspect individual measurements, open the occurrence and use the
+[page exports](#print-the-measurements-of-selected-observations).
 
 ### Check whether the displayed structure contributes
 

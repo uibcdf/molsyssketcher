@@ -179,7 +179,24 @@ export async function receiveLinks({
   );
   await inspect(0, 0, 0.19);
   await retain("temporal-presence0");
+  const filter = "[data-observation-filter]";
+  await click(filter + " summary");
+  await click(filter + ' input[value="1"]');
+  await click(filter + ' input[value="0"]');
   await inspect(1, 0, 0.19);
+  check(
+    "comparison_reveals_only_the_requested_occurrence",
+    await page.evaluate(() => {
+      const { accepted } = workspaceExample.workspace.views.interaction.state;
+      return (
+        accepted.scene.observations.map((o) => o.occurrenceIndex).join() ===
+          "1" &&
+        accepted.document.page.native.page.occurrence_indices.join() === "0,1"
+      );
+    }),
+  );
+  await click(filter + " [data-all]");
+  await click(filter + " summary");
   await action("#system-comparison-status button");
   await action("#system-next");
   s = await state();

@@ -62,6 +62,7 @@ export async function receivePresence({
         index: accepted?.document.page.structureIndex,
         verified: accepted?.pageVerifiedByHost,
         occurrence: occ?.occurrenceIndex,
+        visible: accepted?.scene.observations.map((o) => o.occurrenceIndex),
         position: find("position").textContent,
       };
     });
@@ -100,6 +101,27 @@ export async function receivePresence({
       const message = await notice();
       if (message) throw Error(name + " " + message);
       summaries[name] = await page.evaluate(() => window.receivedSummary);
+      if (name === "reference" && page.setViewportSize && page.viewportSize()) {
+        const original = page.viewportSize();
+        await page.setViewportSize({ width: 360, height: 760 });
+        await page.locator("#system-summarize").focus();
+        await page.keyboard.press("Tab");
+        check(
+          "keyboard_reaches_summary_export_at_360",
+          await page.evaluate(() => {
+            const button = document.getElementById("system-presence-svg");
+            const rect = button.getBoundingClientRect();
+            return (
+              button === document.activeElement &&
+              rect.width > 0 &&
+              rect.left >= 0 &&
+              rect.right <= innerWidth
+            );
+          }),
+        );
+        await page.setViewportSize(original);
+      }
+      await save("#system-presence-svg", name + ".svg");
     }
     return state();
   }
@@ -163,7 +185,12 @@ export async function receivePresence({
   );
   const reference = s.text;
   await go(0, 0, "parallel_first");
+  const filter = "[data-observation-filter]";
+  await click(filter + " summary");
+  await click(filter + ' input[value="1"]');
+  await click(filter + ' input[value="0"]');
   s = await go(0, 1, "parallel_second");
+  check("temporal_visit_reveals_only_target", s.visible.join() === "1");
   await save("#save", "interaction.json");
   await save("#interaction-svg", "interaction.svg");
   check(
@@ -225,6 +252,7 @@ export async function receivePresence({
     "refused_edits_can_be_restored",
     isDeepStrictEqual(await inputs(), ["0,1,2", "0,-1,1", false]),
   );
+  await save("#system-presence-svg", "after-refusal.svg");
   await click("#system-restore-sample");
   check(
     "restore_order_and_weights_without_replacing_the_diagram",
@@ -290,6 +318,12 @@ export async function receivePresence({
   await save("#save-session", "outside-sample.json");
   await open("synthetic-pages");
   check(
+    "catalogue_retires_previous_export",
+    await page.evaluate(
+      () => document.querySelector("#system-presence-svg").hidden,
+    ),
+  );
+  check(
     "catalogue_retires_summary",
     !(await state()).text &&
       !(await state()).membership &&
@@ -316,6 +350,8 @@ export async function receivePresence({
             .length > 0,
       )),
   );
+  await expand();
+  await save("#system-presence-svg", "reopened.svg");
   await open("synthetic-pages");
   await click("#system-open");
   await wait();
@@ -339,10 +375,23 @@ export async function receivePresence({
     "complete_nine_observation_sample",
     s.rows[0][3] === "1 / 1" && s.rows[1][4].includes("Occurrence 8"),
   );
+  await page.evaluate(() => {
+    const view = workspaceExample.workspace.views.interaction;
+    view.setFilter(
+      { occurrenceIndices: [2, 4] },
+      view.state.accepted.scene.generation,
+    );
+  });
+  s = await go(0, 6, "sixth_index");
+  check("reveal_extends_existing_subset", s.visible.join() === "2,4,6");
+  s = await go(0, 4, "already_visible");
+  check("visible_visit_keeps_subset", s.visible.join() === "2,4,6");
   s = await go(0, 8, "ninth");
   check(
     "original_page_offset_for_ninth",
-    s.position.includes("9–9") && pages.ninth.page.offset === 8,
+    s.position.includes("9–9") &&
+      pages.ninth.page.offset === 8 &&
+      s.visible.join() === "8",
   );
   await open("synthetic-relations");
   s = await request("directed", "1,0", "2,3,5");

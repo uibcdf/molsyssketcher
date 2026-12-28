@@ -774,19 +774,43 @@ def test_viewer_rejects_an_inconsistent_owner_export(references, monkeypatch, fi
         inspect_h5msm(raw, request | {"viewer": True})
 
 
+@pytest.mark.parametrize("units", [["nm", "ps"], ["pm", "fs"]])
+def test_viewer_preserves_missing_labels_on_all_three_structures(references, units):
+    pytest.importorskip("molsysviewer")
+    raw = references["temporal-presence.h5msm"]
+    with puw.context(default_form="pint", default_parser="pint", standard_units=units):
+        (entry,) = inspect_h5msm(raw, {})["analyses"]
+        request = dict(analysis=entry["analysis"], offset=0, limit=1, resolve=True)
+        frame = inspect_h5msm(raw, request)["window"]["attachment"]["frames"][0]
+        request.update(viewer=True, preparation=frame["preparation"])
+        model = inspect_h5msm(raw, request)["window"]["viewer"]
+        assert (model["structureCount"], model["atomCount"]) == (3, 3)
+        for column in ("atom_name", "element_symbol"):
+            assert model["payload"]["atoms"][column] == [None] * 3
+
+
 def test_viewer_defaults_do_not_create_membership_or_rewrite_atom_ids():
     table = MolSys(n_atoms=2).topology.atoms
     table["atom_id"] = ["1", "2"]
     atoms = {
         "atom_id": [1, 2],
-        "atom_name": ["A1", "A2"],
-        "element_symbol": ["C", "C"],
+        "atom_name": [None, None],
+        "element_symbol": [None, None],
         "residue_index": [0, 0],
         "chain_index": [0, 0],
         "unassigned_scope_atoms": {"group": "all", "chain": "all"},
     }
     system_viewer._verify_atom_rows(table, atoms)
     assert table["atom_name"].isna().all() and table["atom_type"].isna().all()
+    for key in ("atom_name", "element_symbol"):
+        for value in ("nan", "", "A1", "X", False):
+            with pytest.raises(CorrespondenceError):
+                system_viewer._verify_atom_rows(table, atoms | {key: [value, None]})
+    table["atom_name"] = ["nan", ""]
+    with pytest.raises(CorrespondenceError):
+        system_viewer._verify_atom_rows(table, atoms)
+    atoms["atom_name"] = ["nan", ""]
+    system_viewer._verify_atom_rows(table, atoms)
     with pytest.raises(CorrespondenceError):
         system_viewer._verify_atom_rows(table, atoms | {"atom_id": [True, 2]})
     with pytest.raises(CorrespondenceError):

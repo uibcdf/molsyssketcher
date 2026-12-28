@@ -110,10 +110,28 @@ test("3D rendering defaults cannot supply missing summary identities", () => {
   const [current, reply] = fixture();
   const row = current.diagram.parents[0].summary.provenance.h5msmAtoms[0];
   row.name = row.element = null;
+  const atoms = reply.model.payload.atoms;
+  atoms.atom_name[2] = atoms.element_symbol[2] = null;
   const binding = viewerBinding(current, reply, runtime, "live");
   assert.equal(binding.atoms[0].viewerIndex, 2);
   assert.equal(row.name, null);
   assert.equal(row.element, null);
+  for (const label of ["nan", "X", "A3", false, 0]) {
+    atoms.atom_name[2] = label;
+    assert.throws(
+      () => viewerBinding(current, reply, runtime, "bad"),
+      /CORRESPONDENCE/,
+    );
+  }
+  atoms.atom_name[2] = "";
+  viewerBinding(current, reply, runtime, "blank");
+  row.name = "nan";
+  assert.throws(
+    () => viewerBinding(current, reply, runtime, "bad"),
+    /CORRESPONDENCE/,
+  );
+  atoms.atom_name[2] = "nan";
+  viewerBinding(current, reply, runtime, "literal");
   row.topologyIndex = 0;
   assert.throws(
     () => viewerBinding(current, reply, runtime, "bad"),

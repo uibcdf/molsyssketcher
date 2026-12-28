@@ -205,7 +205,7 @@ structures 1 and 0. On replay the test exchanges the donor and acceptor
 of one relation in the returned summary. It checks refusal, retries
 the original file and selects occurrence 2 again. The test waits for
 the source input's change event before reading the retry outcome in Qt.
-The readback compares ten summaries, ten visits, both sessions and
+The readback compares ten summaries, twelve visits, both sessions and
 the original exports. Run the S10 and S11 selectors with the same
 input directory to check the source axes across both workflows.
 
@@ -300,6 +300,22 @@ or repeat the checks on a named candidate. The two clients must load
 the same committed `viewer.js` as the worker. For a moving checkout,
 use the isolated prefix procedure under S15 below. Add `-k viewer`
 to the pytest command for a focused adapter run.
+
+For [#79](https://git.uibcdf.org/MolI/molsyssketcher/issues/79), repeat the
+S10, S11, S12 and S13 journeys and readbacks above with the same S13
+stage. Generate the inputs once using `--linked --interface` with the
+historical 1BRS path set. Use MolSysViewer
+[`0334ce2d`](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
+in the stage and in both Python hosts. Include
+`node --test --test-isolation=none tests/workspace-exports.test.mjs`.
+
+S10 and S11 revisit hidden observations. S11 also saves each temporal
+figure and repeats an export after a refusal. Compare the complete files,
+printed ratios, accepted requests and metadata. S12 saves both CSV tables
+for 1BRS, 4G0C, a filtered historical page and an unverified JSON reopening.
+Check native row order, units, atom identities, counts and verification
+status with `devtools.check_system_interface`. Run the standard automated
+Chromium viewport to include the 360 CSS pixel layout and Tab checks.
 
 The `viewer` journey compares every handle and keyboard event with the
 active panel, checks Studio scrolling and restores a 480 CSS pixel

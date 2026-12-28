@@ -462,6 +462,46 @@ An additional Chromium run checked keyboard focus and restored a selected
 observation at a viewport width of 390 CSS pixels. These automated checks
 leave W14 and S16 open. [Reproduction](reporting_protocol.md#executable-selectors)
 
+## Temporal figures and visible tables
+
+[Forgejo #79](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)
+connects three different scopes. A comparison refers to the complete
+evaluated pages. The [CSV tables](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+refer to visible observations on one page. The [temporal figure](SYSTEMS_PROFILE.md#export-a-temporal-summary)
+refers to the accepted sample. See the [Linux receipt](evidence/observation_exports_20261228.json)
+and [repeat commands](reporting_protocol.md#executable-selectors).
+
+- In a comparison with both occurrences hidden, visiting 1 shows only 1.
+  A temporal visit from the subset 2 and 4 adds 6. Opening 4 again keeps
+  all three. Opening 8 on the next page leaves only 8. Changed source
+  replies leave the diagram, filter and selection in place.
+- The [temporal reader](../devtools/check_system_presence.py) repeats
+  the owner queries under Pint nm/ps and pm/fs. It compares the accepted
+  requests, original frames, printed ratios, bar widths and coverage
+  with the ten samples. The [reference](evidence/temporal_summary_20261228.svg)
+  retains both original occurrences, a single presence, one evaluated
+  empty row and one excluded row. The two denominators are 2 and 3.
+- The [table reader](../devtools/check_system_interface.py) resolves the
+  original ordered roles and atom rows independently. For each host the
+  eight files contain 63 measurement rows and 43 participant rows.
+  The historical subset has 10 readings for occurrences 9 and 15. The
+  reopened first page marks all 40 readings unverified. The 4G0C rows
+  preserve H with mass number 2 at source indices 4076 and 4394.
+  The [narrow layout](evidence/export_filter_narrow_20261228.png) shows
+  both export buttons and keyboard focus after Tab.
+- The adapter at `20e84c5` refused the new MolSysViewer export of the
+  three-structure file because it expected strings for missing labels.
+  The [corrected check](LINKED_VIEW_PROFILE.md#prepared-system-workspace)
+  accepts the exact missing values. The original 1BRS model survives an
+  inconsistent oxygen label. The earlier Sabueso handoff is unchanged.
+
+The shared MolSysMT checkout advanced from `9afc44f83` to `d62fa88bb`
+during the checks. The H5MSM module, file reader and interactions
+trees matched at both revisions. The receipt identifies all three Git
+objects and the separately pinned MolSysViewer archive. These are
+automated development checks on Ixtlilton. W14 and S16 still need
+separate human reviews.
+
 ## Checking the saved structure in a figure
 
 At `59e3f54`, change the source index from 4 to 9 in all three summary
@@ -608,7 +648,9 @@ selected the positive role and kept OD1 in its independent drawing.
 The analytical three-structure control has no atom names or elements.
 Both clients show a note about prepared indices for this source and hide
 it for 1BRS. [MolSysViewer #423](https://git.uibcdf.org/MolI/molsysviewer/issues/423)
-tracks the missing values rendered as text in the portable export.
+recorded the missing values rendered as text in that portable export.
+The [later adapter check](#temporal-figures-and-visible-tables) uses
+the corrected export.
 
 Chrome 159 passed 35 checks and staged Qt WebEngine 6.11.2 passed 37
 on Linux with software WebGL. The 1BRS workspace matched the earlier

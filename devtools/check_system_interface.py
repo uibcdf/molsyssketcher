@@ -1,6 +1,7 @@
 """Compare both hosts' indexed summaries with the original H5MSM axes and pages."""
 
 import argparse
+import csv
 import re
 from hashlib import sha256
 from pathlib import Path
@@ -135,6 +136,77 @@ def _printed_readings(path, native, visible, *, verified=True):
     assert position == len(visible)
 
 
+def _tables(directory, name, document, ids):
+    page = document["page"]
+    original = page["native"]["page"]
+    bindings = {a["index"]: a for a in page["correspondence"]["atoms"]}
+    origins = [p["summary"]["provenance"] for p in document["parents"]]
+    atoms = {a["index"]: a for source in origins for a in source["h5msmAtoms"]}
+    frame = origins[0]["frame"]
+    tables = {"measurements": [], "participants": []}
+    for i in ids:
+        pos = original["occurrence_indices"].index(i)
+        relation = original["relation_indices"][pos]
+        k = original["relation_catalog_indices"].index(relation)
+        scope = dict(
+            owner=page["analysis"]["owner"],
+            analysis=page["analysis"]["id"],
+            generation=page["analysis"]["generation"],
+            method=original["method"],
+            structure_index=page["structureIndex"],
+            source_structure_index=frame["sourceIndex"],
+            stored_structure_index=frame["structureIndex"],
+            chemical_state_index=frame["chemicalStateIndex"],
+            page_quantities="unverified" if name == "unverified" else "verified",
+            draft_context="",
+            query_offset=original["offset"],
+            query_total=original["total_count"],
+            retained=len(original["occurrence_indices"]),
+            visible=len(ids),
+            occurrence_index=i,
+            relation_index=relation,
+            interaction_type=original["relation_types"][k],
+            evidence=original["evidence"][pos],
+        )
+        for field, values in original["measurements"].items():
+            tables["measurements"].append(
+                dict(scope, field=field, value=values[pos], unit=original["measure_units"][field])
+            )
+        start, end = original["relation_participant_offsets"][k : k + 2]
+        for participant, role in enumerate(range(start, end)):
+            lo, hi = original["participant_atom_offsets"][role : role + 2]
+            for offset, index in enumerate(original["participant_atoms"][lo:hi]):
+                atom = atoms[index]
+                binding = bindings[index]
+                tables["participants"].append(
+                    dict(
+                        scope,
+                        participant_index=participant,
+                        role=original["participant_roles"][role],
+                        atom_position=offset,
+                        atom_index=index,
+                        source_atom_index=original["atom_source_indices"][index],
+                        parent_index=binding["parentIndex"],
+                        atom_id=binding["atomId"],
+                        topology_index=atom["topologyIndex"],
+                        deposited_index=atom["depositedIndex"],
+                        deposited_id="",
+                        name=atom["name"],
+                        element=atom["element"],
+                        isotope=atom["isotope"],
+                        image="",
+                    )
+                )
+    for table, expected in tables.items():
+        path = directory / f"{name}-{table}.csv"
+        with path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        for row, ref in zip(rows, expected, strict=True):
+            if "value" in ref:
+                assert float(row.pop("value")) == ref.pop("value")
+            assert row == {key: "" if value is None else str(value) for key, value in ref.items()}
+
+
 def verify(inputs, outputs, locate=()):
     for case, name, offset in CASES:
         path = inputs / (name + ".h5msm")
@@ -159,11 +231,15 @@ def verify(inputs, outputs, locate=()):
             _, lines = _verify_system_figure(path, interaction, svg)
             native = page["native"]["page"]
             _printed_readings(svg, native, native["occurrence_indices"])
+            if case in ("ionic", "bridge"):
+                _tables(output, case, document, native["occurrence_indices"])
             if case == "first":
+                _tables(output, "unverified", document, native["occurrence_indices"])
                 _printed_readings(
                     output / "unverified.svg", native, native["occurrence_indices"], verified=False
                 )
             if case == "last":
+                _tables(output, "filtered", document, [9, 15])
                 for name, ids in (("filtered", [9, 15]), ("hidden", [])):
                     subset = _read(output / (name + ".json"))
                     assert subset["document"] == document

@@ -454,6 +454,7 @@ export function mountCatalogue({
   renderMeasurements,
   inspectSummary,
   renderSummary,
+  exportSummary,
   typeLabel,
   refresh,
   inspect,
@@ -498,6 +499,7 @@ export function mountCatalogue({
     () => {
       if (readingPresence) cancel("");
     },
+    exportSummary,
   );
   function resetFrame() {
     saveSession.hidden = true;
@@ -757,13 +759,23 @@ export function mountCatalogue({
       checkPageTurn(current, candidate);
       checkPageTurn(comparison.alternate, candidate);
       presence.checkPage(diagram, atoms, frame);
+      const samePage =
+        revisit?.occurrence !== undefined &&
+        current?.index === i &&
+        current.offset === pageOffset;
+      const target = revisit?.target ?? (samePage ? current : undefined);
       if (
-        revisit?.target &&
-        (!sameField(revisit.target.diagram, diagram) ||
-          !sameField(revisit.target.atoms, atoms))
+        target &&
+        (!sameField(target.diagram, diagram) || !sameField(target.atoms, atoms))
       )
         throw Error("invalid-structure");
-      const result = await publish(diagram, job.signal);
+      const result = await publish(
+        diagram,
+        job.signal,
+        samePage
+          ? { previous: current.diagram, occurrence: revisit.occurrence }
+          : undefined,
+      );
       if (active !== job) return;
       if (!result) throw Error("provider-busy");
       showPage(result, atoms, frame, row, readings, revisit);

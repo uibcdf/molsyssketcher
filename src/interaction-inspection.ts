@@ -36,6 +36,7 @@ export function interactionAtomSource(
       depositedId?: string;
       isotope?: number;
       name?: string;
+      element?: string;
     }
   | undefined {
   const deposited = scene.document.covalentSourceMap?.atoms.find(
@@ -63,6 +64,7 @@ export function interactionAtomSource(
       description: details.join(", "),
       topology: row.topologyIndex,
       ...(row.name && { name: row.name }),
+      ...(row.element && { element: row.element }),
       ...(row.isotope !== null && { isotope: row.isotope }),
       ...(row.depositedIndex !== null && { deposited: row.depositedIndex }),
     };

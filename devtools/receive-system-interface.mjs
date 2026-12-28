@@ -103,6 +103,20 @@ export async function receiveInterface(ctx) {
     await save("#save", name + ".json");
     await save("#interaction-svg", name + ".svg");
   };
+  const filter = "[data-observation-filter]";
+  const tables = async (name) => {
+    const restore = !(await page.evaluate(
+      (s) => document.querySelector(s).open,
+      filter,
+    ));
+    if (restore) await click(filter + " summary");
+    for (const kind of ["measurements", "participants"])
+      await save(
+        filter + " [data-csv=" + kind + "]",
+        name + "-" + kind + ".csv",
+      );
+    if (restore) await click(filter + " summary");
+  };
   const pick = (...args) => inspectRole(ctx, ...args);
   const find = (query) =>
     page.evaluate((q) => {
@@ -273,6 +287,7 @@ export async function receiveInterface(ctx) {
       oxygen.includes("prepared atom 17, OD1, element O, deposited atom 2896"),
   );
   await archive("ionic");
+  await tables("ionic");
 
   // Only D2 in the real H5MSM coordinate layer changed. The saved records
   // still have physically plausible values and all their original units.
@@ -347,6 +362,7 @@ export async function receiveInterface(ctx) {
       two.includes("atom:4076 (prepared atom 31, DN4, element H, isotope 2)"),
   );
   await archive("bridge");
+  await tables("bridge");
 
   const start = await open("1brs-historical");
   const donor = await pick("atom:431", "donor");
@@ -401,8 +417,24 @@ export async function receiveInterface(ctx) {
       )),
   );
   await archive("last");
-  const filter = "[data-observation-filter]";
-  await click(filter + " summary");
+  await page.evaluate(
+    (s) => document.querySelector(s + " summary").focus(),
+    filter,
+  );
+  if (page.keyboard) await page.keyboard.press("Enter");
+  else
+    for (const type of ["keyDown", "keyUp"])
+      await page.send("Input.dispatchKeyEvent", {
+        type,
+        key: "Enter",
+        code: "Enter",
+        windowsVirtualKeyCode: 13,
+        text: type === "keyDown" ? "\r" : "",
+      });
+  check(
+    "keyboard_opens_filter_and_tables",
+    await page.evaluate((s) => document.querySelector(s).open, filter),
+  );
   const subset = async (key, visible, selected) => {
     const state = await page.evaluate((selector) => {
       const { accepted, selection } =
@@ -438,11 +470,52 @@ export async function receiveInterface(ctx) {
   await subset("isolate_keeps_acceptor", [15], 15);
   await click(filter + ' input[value="9"]');
   await subset("restore_another_occurrence", [9, 15], 15);
+  if (page.setViewportSize && page.viewportSize()) {
+    const previous = page.viewportSize();
+    await page.setViewportSize({ width: 360, height: 760 });
+    check(
+      "tables_fit_360",
+      await page.evaluate((s) => {
+        const root = document.querySelector(s);
+        return (
+          root.scrollWidth <= root.clientWidth &&
+          [...root.querySelectorAll("[data-csv]")].every((b) => {
+            const rect = b.getBoundingClientRect();
+            return (
+              rect.width > 0 &&
+              rect.left >= 0 &&
+              rect.right <= window.innerWidth
+            );
+          })
+        );
+      }, filter),
+    );
+    await page.locator(filter + " [data-csv=measurements]").focus();
+    await page.keyboard.press("Tab");
+    check(
+      "tab_reaches_participants_csv",
+      await page.evaluate(
+        () => document.activeElement.dataset.csv === "participants",
+      ),
+    );
+    await page
+      .locator(filter)
+      .screenshot({ path: join(output, "filter-narrow.png") });
+    await page.setViewportSize(previous);
+  }
   await page.locator(filter).screenshot?.({ path: join(output, "filter.png") });
   await archive("filtered");
+  await tables("filtered");
   await click(filter + ' input[value="15"]');
   await click(filter + ' input[value="9"]');
   await subset("filter_hides_selection_but_keeps_page", [], null);
+  check(
+    "empty_filter_disables_both_tables",
+    await page.evaluate(
+      (s) => document.querySelectorAll(s + " [data-csv]:disabled").length === 2,
+      filter,
+    ),
+  );
   await archive("hidden");
   await click(filter + " [data-all]");
   await subset("show_whole_page", end.visible, null);
@@ -474,6 +547,7 @@ export async function receiveInterface(ctx) {
     }, table),
   );
   await save("#interaction-svg", "unverified.svg");
+  await tables("unverified");
   await ctx.load("#open-file", join(output, "filtered.json"));
   await page.waitForFunction(
     () =>

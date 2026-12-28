@@ -235,6 +235,7 @@ export type {
 export {
   inspectInteractionDiagram,
   describeInteractionTarget,
+  interactionAtomSource,
 } from "./interaction-inspection.js";
 export type { InteractionDiagramInspection } from "./interaction-inspection.js";
 export {

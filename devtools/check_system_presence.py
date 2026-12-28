@@ -3,12 +3,13 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
+from xml.etree import ElementTree
 
 import molsysmt as msm
 import numpy as np
 import pyunitwizard as puw
 
-from .check_owner_exports import _page, _read
+from .check_owner_exports import SVG, _page, _read
 from .check_system_structures import _verify_page
 from .molsysmt_adapter.projection import _json
 
@@ -31,6 +32,8 @@ PAGES = {
     "evaluated_empty": ("temporal-presence", 1, 0),
     "not_evaluated": ("temporal-presence", 2, 0),
     "zero_weight_source": ("temporal-presence", 0, 0),
+    "sixth_index": ("synthetic-pages", 0, 0),
+    "already_visible": ("synthetic-pages", 0, 0),
     "ninth": ("synthetic-pages", 0, 8),
     "second_relation": ("synthetic-relations", 0, 0),
     "sparse": ("synthetic-relations", 1, 0),
@@ -93,6 +96,75 @@ def _check_summary(window, native, requested, vector):
             }
 
 
+def _figure(path, window, requested, weights):
+    assert _read(path) == {
+        "schemaVersion": 1,
+        "kind": "temporal-presence-figure",
+        "request": {"indices": requested, "weights": weights},
+        "presence": window["presence"],
+        "frames": window["attachment"]["frames"],
+        "evaluationScope": window["evaluationScope"],
+        "relationIndices": [row["relationIndices"] for row in window["structures"]],
+    }
+    root = ElementTree.parse(path).getroot()
+    assert root.tag == SVG + "svg"
+    assert all(
+        child.tag in {SVG + tag for tag in ("title", "desc", "metadata", "text", "rect")}
+        for child in root
+    )
+    lines = [node.text for node in root.iter(SVG + "text")]
+    assert window["analysis"]["generation"] in lines
+    report = window["presence"]["summary"]["report"]
+    assert lines[lines.index("Requested order") + 1] == ", ".join(map(str, requested))
+    assert lines[lines.index("Weights in local order") + 1] == (
+        ", ".join(map(str, weights)) if weights is not None else "Equal weights for every structure"
+    )
+    start = lines.index("Evaluation") + 1
+    for row, frame in zip(report["structures"], window["attachment"]["frames"], strict=True):
+        ids = row["occurrence_indices"]
+        status = {
+            "unevaluated": "Not evaluated · excluded",
+            "evaluated_empty": "Evaluated · empty",
+            "with_occurrences": f"Evaluated · {len(ids)} occurrence"
+            + ("s" if len(ids) != 1 else ""),
+        }
+        assert lines[start : start + 6] == [
+            str(row["structure_index"]),
+            str(row["source_structure_index"]),
+            str(frame["structureIndex"]),
+            str(frame["chemicalStateIndex"]),
+            str(row["weight"]),
+            status[row["status"]],
+        ]
+        start += 6
+        if ids:
+            assert lines[start] == "Occurrence indices · " + ", ".join(map(str, ids))
+            start += 1
+    if not window["presence"]["uniformDenominator"]:
+        assert "No evaluated structures. Both frequencies are undefined." in lines
+    ratios = []
+    bars = []
+    for row in report["relations"]:
+        assert f"Relation {row['relation_index']} · {row['interaction_type']}" in lines
+        for kind in ("uniform", "weighted"):
+            ratio = row[kind]
+            label = (
+                "undefined"
+                if ratio["fraction"] is None
+                else f"{ratio['numerator']} / {ratio['denominator']}"
+            )
+            ratios.append((kind.title(), label))
+            bars.append(160)
+            if ratio["fraction"] is not None:
+                bars.append(160 * ratio["fraction"])
+    assert [
+        (v, lines[i + 1]) for i, v in enumerate(lines) if v in ("Uniform", "Weighted")
+    ] == ratios
+    assert [
+        float(r.get("width")) for r in root.iter(SVG + "rect") if r.get("height") == "12"
+    ] == bars
+
+
 def verify(inputs, outputs):
     for local in (
         "presence.json",
@@ -115,6 +187,14 @@ def verify(inputs, outputs):
         window = received["summaries"][label]
         assert window["analysis"]["generation"] == sha256(path.read_bytes()).hexdigest()
         _check_summary(window, analyses[name], requested, vector)
+        for output in outputs:
+            figure = output / (label + ".svg")
+            _figure(figure, window, requested, vector)
+            assert figure.read_bytes() == (outputs[0] / figure.name).read_bytes()
+            if label == "alternate":
+                assert figure.read_bytes() == (output / "after-refusal.svg").read_bytes()
+            if label == "empty":
+                assert figure.read_bytes() == (output / "reopened.svg").read_bytes()
     expected = _read(Path(__file__).resolve().parents[1] / "tests/data/temporal-presence.json")
     assert received["summaries"]["reference"]["presence"]["summary"] == expected
     session = _read(outputs[0] / "outside-sample.json")
@@ -143,6 +223,7 @@ def verify(inputs, outputs):
         document = saved["document"]
         assert document["page"]["analysis"] == expected["source"]
         assert document["page"]["native"] == received["pages"]["parallel_second"]
+        assert saved["filter"]["occurrenceIndices"] == [1]
         _page(saved, document)
         _page(_read(path / "interaction.svg"), document)
 

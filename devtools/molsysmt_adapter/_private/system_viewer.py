@@ -48,6 +48,12 @@ def _verify_atom_rows(table, atoms):
             elif key in ("residue_index", "chain_index"):
                 if type(value) is not int:
                     raise CorrespondenceError()
+            elif missing:
+                # MolSysViewer #423 preserves absent text as JSON null. A blank
+                # or a literal "nan" must be backed by that exact source text.
+                if value is not None:
+                    raise CorrespondenceError()
+                continue
             elif not isinstance(value, str):
                 raise CorrespondenceError()
             if not missing and value != original:

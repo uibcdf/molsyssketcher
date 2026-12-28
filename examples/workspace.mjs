@@ -12,6 +12,7 @@ import {
   getInteractionSystemFrame,
   inspectInteractionTemporalSummary,
   inspectWorkspaceRelationship,
+  interactionAtomSource,
   interactionTypeLabel,
   isDraftInteractionHistorical,
   mapInteractionParticipantToViewer,
@@ -30,6 +31,7 @@ import {
   WORKSPACE_DRAFT_FILE_LIMIT,
 } from "./assets/share/molsyssketcher/dist/index.js";
 import { mountDepositedBoundaries } from "./deposited-boundaries.mjs";
+import { interactionCsv, temporalFigure } from "./workspace-exports.mjs";
 
 const element = (id) => document.getElementById(id);
 const host = element("workspace");
@@ -143,6 +145,12 @@ const catalogue = document.querySelector('meta[name="system-inventory"]')
       renderMeasurements,
       inspectSummary: inspectInteractionTemporalSummary,
       renderSummary: renderInteractionTemporalSummary,
+      exportSummary: (accepted, request) =>
+        download(
+          temporalFigure(accepted, request, document),
+          "temporal-presence.svg",
+          "image/svg+xml",
+        ),
       typeLabel: interactionTypeLabel,
       refresh: () => session?.refreshSystem(),
       inspect: inspectOccurrence,
@@ -422,7 +430,9 @@ function mountObservationFilter(panel, view, ready) {
   const filter =
     element("observation-filter").content.firstElementChild.cloneNode(true);
   const heading = filter.querySelector("summary");
-  const items = filter.querySelector("div");
+  const items = filter.querySelector("[data-choices]");
+  const measurements = filter.querySelector("[data-csv=measurements]");
+  const participants = filter.querySelector("[data-csv=participants]");
   const only = filter.querySelector("[data-only]");
   const all = filter.querySelector("[data-all]");
   const warning = filter.querySelector("[data-warning]");
@@ -454,7 +464,11 @@ function mountObservationFilter(panel, view, ready) {
     }
     if (!rows.length) return;
     const shown = accepted.scene.observations.map((o) => o.occurrenceIndex);
-    heading.textContent = `Filter observations · ${shown.length} of ${rows.length} on page`;
+    heading.textContent = `Filter and export · ${shown.length} of ${rows.length} on page`;
+    measurements.disabled =
+      !shown.length ||
+      !Object.keys(accepted.document.page.native.page.measurements).length;
+    participants.disabled = !shown.length;
     for (const box of items.querySelectorAll("input"))
       box.checked = shown.includes(Number(box.value));
     const selected = selectedOccurrence(accepted, selection);
@@ -537,6 +551,43 @@ function mountObservationFilter(panel, view, ready) {
     if (index !== undefined) apply([index]);
   };
   all.onclick = () => apply(ids("input"));
+  for (const button of [measurements, participants]) {
+    button.onclick = () => {
+      const { accepted } = view.state;
+      if (
+        !filter.isConnected ||
+        workspace.views.interaction !== view ||
+        !accepted ||
+        generation !== accepted.documentGeneration
+      )
+        return;
+      const table = button.dataset.csv;
+      const csv = interactionCsv(
+        view.inspect(),
+        table,
+        (index, atom) => {
+          const ref = interactionAtomSource(accepted.scene, index);
+          const parent = accepted.document.parents.find(
+            (p) => p.parentIndex === atom.parentIndex,
+          );
+          const declared = parent?.molecule?.atoms.find(
+            (a) => a.id === atom.atomId,
+          );
+          return declared
+            ? { ...ref, element: declared.element, isotope: declared.isotope }
+            : ref;
+        },
+        accepted.pageVerifiedByHost,
+        draftInteractionContext,
+      );
+      if (csv)
+        download(
+          csv,
+          "interaction-" + table + ".csv",
+          "text/csv;charset=utf-8",
+        );
+    };
+  }
   return refresh;
 }
 
@@ -1477,18 +1528,44 @@ async function openSystemMolecule(document) {
   }));
 }
 
-function inspectOccurrence(document, occurrence) {
+// A visit can extend a filter only on the same verified page. Never
+// transfer a choice by visual position across structures or query windows.
+function includeOccurrence(scene, occurrence) {
+  const ids = scene.filter.occurrenceIndices;
+  if (ids === null || ids.includes(occurrence)) return scene.filter;
+  if (
+    !scene.topology.observations.some(
+      (row) => row.occurrenceIndex === occurrence,
+    )
+  )
+    throw Error("invalid-structure");
+  return {
+    occurrenceIndices:
+      ids.length + 1 === scene.topology.observations.length
+        ? null
+        : [...ids, occurrence],
+  };
+}
+
+function inspectOccurrence(diagram, occurrence) {
   const { interaction } = workspace.views;
-  const current = interaction.state.accepted;
-  if (current?.document !== document || !current.pageVerifiedByHost) return;
+  let current = interaction.state.accepted;
+  if (current?.document !== diagram || !current?.pageVerifiedByHost) return;
+  const { scene } = current;
+  try {
+    const filter = includeOccurrence(scene, occurrence);
+    if (filter !== scene.filter)
+      current = interaction.setFilter(filter, scene.generation);
+  } catch {
+    element("system-status").textContent =
+      "This occurrence could not be shown. The previous diagram is unchanged.";
+    return;
+  }
+  if (interaction.state.accepted !== current) return;
   const item = current.scene.observations.find(
     (o) => o.occurrenceIndex === occurrence,
   );
-  if (!item) {
-    element("system-status").textContent =
-      "This occurrence is hidden by the current view filter.";
-    return;
-  }
+  if (!item) return;
   interaction.setSelection(item.id, current.scene.generation);
   const panel = host.querySelector('[data-workspace-panel="interaction"]');
   activatePanel(panel);
@@ -1496,7 +1573,7 @@ function inspectOccurrence(document, occurrence) {
 
 // Structure navigation only replaces the interaction drawing. Always verify
 // this exact candidate, even when ordinary JSON imports use schema checks.
-async function openStructure(diagram, signal) {
+async function openStructure(diagram, signal, revisit) {
   if (guard.open || switchingMolecule || !element("cancel").disabled)
     return false;
   const { interaction } = workspace.views;
@@ -1504,7 +1581,24 @@ async function openStructure(diagram, signal) {
   signal.throwIfAborted();
   signal.addEventListener("abort", cancel, { once: true });
   try {
-    const result = await interaction.replace(diagram, { verifyPage });
+    let candidate = diagram;
+    if (revisit) {
+      const current = interaction.state.accepted;
+      if (
+        current?.document !== revisit.previous ||
+        !current?.pageVerifiedByHost
+      )
+        throw Error("invalid-structure");
+      // Stage the subset with the incoming document. A refused page must
+      // never publish a new filter or transiently show all observations.
+      if (current.scene.filter.occurrenceIndices !== null)
+        candidate = {
+          ...interaction.exportSnapshot(),
+          document: diagram,
+          filter: includeOccurrence(current.scene, revisit.occurrence),
+        };
+    }
+    const result = await interaction.replace(candidate, { verifyPage });
     signal.throwIfAborted();
     if (result.status === "failed") {
       if (result.error.path === "$.native.quantityRecordsText")
