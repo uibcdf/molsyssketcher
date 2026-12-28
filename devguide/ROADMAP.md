@@ -1,6 +1,6 @@
 # Roadmap
 
-**2026-12-12** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
+**2026-12-28** · [Current checkpoint](CHECKPOINT.md#restart-from-here)
 
 ## Accepted source milestone
 
@@ -42,9 +42,20 @@ The initial comparison uses existing owner inputs and both current views.
 The [0.4.0 proposal](SYSTEMS_PLAN.md) builds on these views while the
 0.3.0 physical display review remains open. The [client catalogue](SYSTEMS_PROFILE.md#open-h5msm-in-the-workspace)
 lists H5MSM analyses in Chromium and standalone Qt. The Python reader
-also resolves prepared axes, chemical states and evaluation coverage. The planned
-journey connects prepared sources to structure navigation, larger
-interfaces, weighted summaries, mapped 3D targets and session recovery.
+also resolves prepared axes, chemical states and evaluation coverage.
+The automated journeys cover navigation, larger interfaces, weighted
+summaries, mapped 3D targets and session recovery. S16 awaits interpretation
+of reopened sessions by the maintainer.
+
+## Next proposed priority
+
+Make the existing science easier to read before extending chemical editing.
+The [reading plan](READING_PLAN.md) starts with one selection in the live
+workspace. It tests molecular legibility, dense diagrams and independent
+embedding, with an unguided comparison before choosing the default.
+The [five-case study](pending_proposals/reading_workspace.md) is available
+for design review. This proposal leaves W14 and S16 open and makes no
+version commitment.
 
 ## Future scope
 

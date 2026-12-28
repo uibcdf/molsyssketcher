@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-28",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+  "scope": "Frozen, offline design study. Host checks below describe a file opened in Chromium and QWebEngineView. App, scientific and human acceptance remain separate.",
+  "sourceBase": "ba58b538e2a6d994616ee7ed148ac3e4b6ba206e",
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen",
+    "playwright": "1.57.0",
+    "molSysMTCheckoutAtReview": "21b75e1fef31d2ddece9346ad4d1681064e13849",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "rdkit": "2026.9.2",
+      "PySide6": "6.11.2"
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "capturedInputsSha256": {
+    "handoff-manifest.json": "985e8b06c4795be3cb2ad691b7b8f20e4f7db2ee232cc7d03c23b237fd0511d5",
+    "samples.json": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "1brs-historical.h5msm": "6fa5473892b56242dec2ff12c2ee000eb75aa79f964982f5837756a096656ee7"
+  },
+  "studySha256": {
+    "bts.png": "be046d7928045187e0f1536c125c26710625791c427718b19244356c0b058a7b",
+    "ionic.png": "8cf13ed4eab3e957035e443a48f47a6083ab2d3fca4f31b14addf975a177c39a",
+    "ligand.png": "7018b56e14b445165d2728999745a20e0607eff4af06088b22608ff97a27c134",
+    "reverse.png": "09b604aa554e6972172479bd803a08b5f0014da477615bb17718a176d39b55fe",
+    "study.html": "e51c49c32ce9995b97442a1933a91507c2a80e562358c5fd0bbd3cb20779d9ba",
+    "water.png": "3dc51808107d1bbec657f17e9e87006dade8215ce1c364907ce89fa096ae0767"
+  },
+  "chromium": {
+    "height": 768,
+    "widths": [
+      1440,
+      1366,
+      1280,
+      1140,
+      1139,
+      1024,
+      960,
+      820,
+      801,
+      800,
+      768,
+      420,
+      390,
+      360,
+      320
+    ],
+    "cases": [
+      "bts",
+      "ligand",
+      "ionic",
+      "interface",
+      "water"
+    ],
+    "layouts": 135,
+    "fullPrecisionCases": [
+      "ligand",
+      "ionic",
+      "interface",
+      "water"
+    ],
+    "horizontalOverflow": 0,
+    "verticalOverflowAt1024AndWider": 0,
+    "units": "CSS pixels. Intervals give top and bottom coordinates. The first selected measurement and first role are sampled. The crop uses the source font size and the local SVG scale.",
+    "examples": [
+      {
+        "name": "ligand",
+        "w": 1366,
+        "full": false,
+        "drawing": [
+          186,
+          563
+        ],
+        "activeAtom": [
+          671,
+          691
+        ],
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": 13.7,
+        "cropPx": 23.14,
+        "height": 768
+      },
+      {
+        "name": "ligand",
+        "w": 1140,
+        "full": false,
+        "drawing": [
+          181,
+          563
+        ],
+        "activeAtom": [
+          671,
+          691
+        ],
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": 13.01,
+        "cropPx": 23.14,
+        "height": 768
+      },
+      {
+        "name": "ligand",
+        "w": 1139,
+        "full": false,
+        "drawing": [
+          181,
+          563
+        ],
+        "activeAtom": [
+          671,
+          691
+        ],
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": 13,
+        "cropPx": 23.14,
+        "height": 768
+      },
+      {
+        "name": "ligand",
+        "w": 1024,
+        "full": false,
+        "drawing": [
+          180,
+          563
+        ],
+        "activeAtom": [
+          671,
+          691
+        ],
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": 11.69,
+        "cropPx": 23.14,
+        "height": 768
+      },
+      {
+        "name": "ligand",
+        "w": 390,
+        "full": false,
+        "drawing": [
+          302,
+          505
+        ],
+        "activeAtom": [
+          559,
+          596
+        ],
+        "measure": [
+          1040,
+          1055
+        ],
+        "rolePx": 13,
+        "valuePx": 13,
+        "moleculePx": 7.39,
+        "cropPx": 20.57,
+        "height": 1207
+      },
+      {
+        "name": "ionic",
+        "w": 1366,
+        "full": false,
+        "drawing": [
+          186,
+          578
+        ],
+        "activeAtom": [
+          678,
+          699
+        ],
+        "measure": [
+          573,
+          591
+        ],
+        "rolePx": null,
+        "valuePx": 15,
+        "moleculePx": 49.13,
+        "cropPx": null,
+        "height": 768
+      },
+      {
+        "name": "water",
+        "w": 1366,
+        "full": false,
+        "drawing": [
+          146,
+          399
+        ],
+        "activeAtom": null,
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": null,
+        "cropPx": null,
+        "height": 768
+      },
+      {
+        "name": "interface",
+        "w": 1366,
+        "full": false,
+        "drawing": [
+          186,
+          665
+        ],
+        "activeAtom": null,
+        "measure": [
+          543,
+          561
+        ],
+        "rolePx": 14,
+        "valuePx": 15,
+        "moleculePx": null,
+        "cropPx": null,
+        "height": 768
+      },
+      {
+        "name": "bts",
+        "w": 1366,
+        "full": false,
+        "drawing": [
+          180,
+          578
+        ],
+        "activeAtom": [
+          678,
+          699
+        ],
+        "measure": null,
+        "rolePx": null,
+        "valuePx": null,
+        "moleculePx": 28.36,
+        "cropPx": null,
+        "height": 768
+      }
+    ]
+  },
+  "qtWebEngine": {
+    "height": 768,
+    "widths": [
+      1366,
+      1140,
+      1139,
+      1024,
+      390
+    ],
+    "layouts": 25,
+    "verticalOverflowAt1024AndWider": 0,
+    "notes": "Software rendering. A 390 px window left 375 px after the vertical scrollbar. Offscreen OpenGL and D-Bus diagnostics appeared. No native launcher, file workflow or GPU check."
+  },
+  "limitations": "One prepared nitrogen and one oxygen receive manually placed numbers. The BTS caption was moved in the study. Different historical H5MSM serializations can have different byte hashes. The captured 1IEP JSON quantities remain unverified."
+}

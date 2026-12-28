@@ -6,6 +6,17 @@ GitHub access and mirroring are paused. Cite internal work as
 `uibcdf/molsyssketcher#number` in existing source records. Numbers cited in the
 imported source text retain their GitHub meaning.
 
+## Reading study — 2026-12-28
+
+[Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
+tracks the [visual review](pending_proposals/reading_workspace.md)
+and [proposed implementation](READING_PLAN.md). Start with a single
+selection and its measurement in the live 1IEP workspace. Keep the BTS
+annotation collision and the two-sided historical page as regression
+cases. The [offline study](evidence/reading_20261228/study.html) can be
+reviewed independently of the [workspace](WORKSPACE_PLAN.md) and
+[system](SYSTEMS_PLAN.md) candidates.
+
 ## Prepared systems — 2026-12-12
 
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)

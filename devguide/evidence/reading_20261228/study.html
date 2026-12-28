@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MolSysSketcher · Reading study</title>
+<style>
+:root {
+  --ink: #142e3a;
+  --muted: #526976;
+  --rule: #d8e2e2;
+  --paper: #fff;
+  --teal: #006861;
+  --mint: #e3f4ee;
+  --blue: #315898;
+  --rust: #a24a19;
+  --mono: "Source Code Pro", ui-monospace, monospace;
+  --gap: clamp(18px, 2.25vw, 40px);
+  font:
+    15px/1.45 "Ubuntu",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #edf2f2;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+button,
+select {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  padding: 0;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #de852f;
+  outline-offset: 2px;
+  z-index: 2;
+}
+button:active {
+  transform: translateY(1px);
+}
+button:hover {
+  background: #e6efef;
+}
+button[aria-pressed="true"] {
+  color: var(--teal);
+  background: var(--mint);
+}
+b,
+strong {
+  font-weight: 600;
+}
+small,
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+code {
+  font: 500 14px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: clamp(23px, 2.1vw, 34px);
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 18px;
+}
+.row,
+header,
+nav,
+footer,
+.brand,
+.switch,
+.heading,
+.datum {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spread,
+.heading,
+footer,
+.datum {
+  justify-content: space-between;
+}
+.headline {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  background: #102f39;
+  color: white;
+  padding: 0 var(--gap);
+  gap: clamp(20px, 3vw, 68px);
+}
+.brand {
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  font-size: 20px;
+  gap: 9px;
+}
+.brand svg {
+  width: 31px;
+  height: 32px;
+}
+nav {
+  gap: 2px;
+  align-self: stretch;
+}
+nav button {
+  position: relative;
+  padding: 0 17px;
+  color: #d7e7ea;
+  line-height: 56px;
+  white-space: nowrap;
+  font-size: 14px;
+  border-radius: 0;
+}
+nav b {
+  font-weight: 500;
+  margin-right: 6px;
+}
+header button:hover,
+header button[aria-pressed="true"] {
+  background: #20434b;
+  color: #fff;
+}
+nav button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: #75e4c1;
+}
+.design {
+  margin-left: auto;
+  color: #b9d4d9;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.design i {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-right: 7px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #7ee1bf;
+  border-radius: 50%;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(424px, 1fr);
+  background: var(--paper);
+  max-width: 1920px;
+  width: 100%;
+  margin: auto;
+  align-self: stretch;
+  height: 100%;
+}
+article,
+aside {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(11px, 1.75vh, 24px);
+  padding: clamp(16px, 2.6vh, 36px) var(--gap);
+}
+aside {
+  border-left: 1px solid var(--rule);
+  background: #f7faf9;
+}
+.heading {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.35px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.pill {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--teal);
+  background: var(--mint);
+  font-size: 13px;
+  border-radius: 5px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.warn {
+  color: #854009;
+  background: #fff1db;
+}
+.control,
+select {
+  background: #fff;
+  border: 1px solid #c6d5d6;
+  font-size: 14px;
+  padding: 6px 12px;
+  box-shadow: 0 1px 2px #15353b08;
+}
+.control {
+  font-weight: 500;
+  color: #274950;
+}
+.switch {
+  display: inline-flex;
+  gap: 3px;
+  background: #eaf0f0;
+  padding: 3px;
+  border-radius: 7px;
+  align-self: flex-start;
+}
+.switch button {
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.switch button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #14343821;
+}
+.caption {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.muted {
+  color: var(--muted);
+}
+.teal {
+  color: var(--teal);
+}
+.drawing {
+  flex: 1;
+  position: relative;
+  min-height: 290px;
+  isolation: isolate;
+}
+.drawing > svg {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+:is(.drawing, .lens) text {
+  font-family: sans-serif;
+  text-rendering: geometricPrecision;
+}
+:is(.drawing, .lens) [data-layer="chemical-labels"] text[data-element="N"] {
+  fill: #304faa;
+}
+:is(.drawing, .lens) [data-layer="chemical-labels"] text[data-element="O"] {
+  fill: #b22d39;
+}
+:is(.drawing, .lens) [data-layer="chemical-labels"] text[data-element="H"] {
+  fill: #526976;
+}
+:is(.drawing, .lens) :is(circle, rect)[data-pick] {
+  cursor: pointer;
+  fill: transparent;
+}
+:is(.drawing, .lens) :is(circle, rect)[data-pick]:hover {
+  stroke: #008677;
+  stroke-width: 2;
+}
+.atomline {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.atomline select {
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 5px;
+}
+.atomline .info {
+  flex: 1;
+}
+.lens {
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #9abbb8;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--teal);
+  border-radius: 50%;
+  font-size: 25px;
+  font-weight: 500;
+  border: 2px solid #038375;
+  background: #e4f7f1;
+  flex: none;
+}
+.info .caption {
+  margin-top: 3px;
+}
+.prompt {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.options {
+  display: grid;
+  gap: 7px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: white;
+}
+.option[aria-pressed="true"],
+.bridge[aria-pressed="true"] {
+  border-color: #128475;
+  box-shadow: inset 3px 0 var(--teal);
+  color: var(--ink);
+}
+.option b {
+  font-size: 16px;
+}
+.option .value {
+  margin-left: auto;
+  color: var(--teal);
+  font-size: 15px;
+}
+.index {
+  flex: none;
+  color: var(--muted);
+  font: 500 14px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.option .index {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+}
+.option[aria-pressed="true"] .index {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+.measure {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.measure .heading {
+  margin-bottom: 11px;
+}
+.measure button,
+.text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal);
+  padding: 4px 7px;
+}
+.measure .datum {
+  min-height: 32px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.datum:not(.primary) {
+  padding: 0 9px;
+}
+.datum span {
+  color: #485f68;
+  font-size: 14px;
+}
+.value {
+  font: 500 15px var(--mono);
+  white-space: nowrap;
+}
+
+.datum.primary {
+  background: #e4f3ef;
+  border-radius: 4px;
+  padding: 6px 9px;
+  margin: 0 0 3px;
+}
+.primary span,
+.primary code {
+  font-weight: 600;
+  color: #075c55;
+}
+.path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 4px;
+  isolation: isolate;
+}
+.path::before,
+.path::after {
+  content: "";
+  position: absolute;
+  top: 49px;
+  z-index: -1;
+  left: 16.666%;
+  width: 33.334%;
+  border-top: 2px solid #668088;
+}
+.path::after {
+  left: 50%;
+  border-top: 2px dashed #268c7b;
+}
+.node {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  min-width: 0;
+  text-align: center;
+}
+.node strong {
+  background: white;
+  border: 1.5px solid #9fb7bc;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 1px 0 4px;
+  font: 600 16px var(--mono);
+}
+.node.active strong {
+  border: 2px solid var(--teal);
+  color: var(--teal);
+  box-shadow: 0 0 0 4px #a7dccd77;
+}
+.node.active b {
+  color: var(--teal);
+}
+.node code {
+  font-size: 13px;
+}
+.path .node small {
+  font-size: 14px;
+}
+.path .node b {
+  font-size: 15px;
+}
+.tagline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.charge {
+  padding: 15px;
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: 8px;
+}
+.charge + .charge {
+  margin-top: 10px;
+}
+.plus {
+  color: var(--blue);
+}
+.minus {
+  color: var(--rust);
+}
+.charge .row {
+  margin-top: 10px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.charge button {
+  font: 500 15px var(--mono);
+  padding: 5px 12px;
+  background: #edf3f4;
+}
+.charge button:hover {
+  background: #dce9e9;
+}
+.charge button[aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+}
+.charge b {
+  font-size: 17px;
+}
+.junction {
+  padding: 10px 16px;
+  border-left: 3px solid var(--teal);
+  background: #ecf4f2;
+}
+.ladder {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto repeat(8, minmax(40px, 1fr));
+  gap: 3px;
+}
+.rung {
+  display: grid;
+  grid-template-columns: 34px minmax(90px, 1fr) minmax(108px, 1fr) minmax(90px, 1fr);
+  align-items: center;
+  text-align: center;
+  font-weight: 500;
+  padding: 5px 12px;
+  gap: 6px;
+}
+.rung:not(button) {
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding-bottom: 10px;
+}
+.rung .index {
+  text-align: left;
+}
+.rung[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--teal);
+}
+.rung .track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+  font: 500 14px var(--mono);
+}
+.track::before,
+.track::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px dashed #48a796;
+}
+.rung b {
+  font-size: 16px;
+}
+.bridge {
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  padding: 18px 16px;
+  display: grid;
+  gap: 18px;
+  flex: 1;
+  align-content: center;
+  max-height: 280px;
+  background: #fff;
+  text-align: left;
+}
+.bridge .heading {
+  padding: 0 3%;
+}
+.big {
+  font-size: clamp(26px, 2.3vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.7px;
+}
+.spectrum {
+  background: linear-gradient(to right, #168078, #a74980);
+  height: 7px;
+  border-radius: 2px;
+  margin: 9px 0 4px;
+}
+.masses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.masses button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 8px 11px;
+}
+.masses button[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--teal);
+}
+.masses button:hover {
+  border-color: var(--teal);
+}
+footer {
+  font-size: 14px;
+  background: #edf3f2;
+  border-top: 1px solid var(--rule);
+  padding: 8px var(--gap);
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  color: #405964;
+}
+footer .row {
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+footer .text {
+  border: 1px solid #b3cdcc;
+  padding: 5px 11px;
+}
+dialog {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  width: min(660px, 94vw);
+  padding: 24px;
+  box-shadow: 0 20px 65px #0f35422e;
+  border-radius: 14px;
+}
+dialog::backdrop {
+  background: #0e2d3970;
+}
+dialog p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+dialog .datum {
+  border-top: 1px solid var(--rule);
+  padding: 7px 1px;
+  flex-wrap: wrap;
+}
+dialog code {
+  font-size: 13px;
+}
+@media (min-width: 1500px) {
+  main {
+    grid-template-columns: minmax(0, 1.7fr) minmax(500px, 1fr);
+  }
+}
+@media (max-width: 1180px) {
+  header {
+    gap: 16px;
+  }
+  nav button {
+    padding: 0 10px;
+  }
+  .design {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1.35fr) minmax(398px, 1fr);
+  }
+  .rung {
+    padding: 5px 7px;
+  }
+  .option {
+    padding: 10px;
+    gap: 9px;
+  }
+}
+@media (max-width: 998px) {
+  header {
+    gap: 10px;
+  }
+  .design {
+    display: none;
+  }
+  nav {
+    margin-left: auto;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(352px, 0.94fr);
+  }
+  :root {
+    --gap: 14px;
+  }
+  .rung {
+    padding: 4px;
+    gap: 1px;
+    grid-template-columns: 23px 1fr 102px 1fr;
+  }
+  .rung .track {
+    font-size: 13px;
+  }
+  .atomline .row {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .measure .value {
+    font-size: 14px;
+  }
+  .option b {
+    font-size: 14px;
+  }
+  .option .value {
+    font-size: 13px;
+  }
+  .option {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .atomline {
+    gap: 8px;
+  }
+  .atomline select {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    display: block;
+  }
+  header {
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 10px 13px 0;
+    gap: 8px;
+  }
+  .design {
+    display: inline;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+  nav button {
+    padding: 6px 0;
+    line-height: 1.4;
+  }
+  nav b {
+    display: block;
+    margin: 0;
+  }
+  main {
+    display: block;
+  }
+  article,
+  aside {
+    padding: 16px 18px;
+    gap: 15px;
+  }
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .drawing {
+    min-height: 0;
+    height: clamp(210px, 54vw, 345px);
+    flex: auto;
+  }
+  .measure .value {
+    font-size: 13px;
+  }
+  .symbol {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+  .rung b {
+    font-size: 14px;
+  }
+  .control,
+  .switch button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .rung {
+    padding: 4px;
+    gap: 2px;
+    grid-template-columns: 23px 1fr 99px 1fr;
+  }
+  footer {
+    padding: 13px 18px;
+  }
+  .node small,
+  .path .node small {
+    font-size: 13px;
+  }
+  .node code {
+    font-size: 12px;
+  }
+  .path .node b {
+    font-size: 14px;
+  }
+  .path::before,
+  .path::after {
+    top: 47px;
+  }
+}
+@media (max-width: 420px) {
+  .rung .track::before,
+  .rung .track::after {
+    display: none;
+  }
+  .rung .track {
+    justify-content: center;
+  }
+  .option b {
+    font-size: 14px;
+  }
+  .option .value {
+    font-size: 13px;
+  }
+  .option {
+    padding: 8px 6px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .atomline .symbol {
+    display: none;
+  }
+  .rung b {
+    font-size: 13px;
+  }
+  .node code {
+    font-size: 12px;
+  }
+  .design i {
+    display: none;
+  }
+}
+.narrow {
+  display: none;
+}
+@media (min-width: 801px) and (max-width: 998px) {
+  article,
+  aside {
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .tagline {
+    font-size: 13px;
+  }
+  .ladder {
+    grid-template-rows: auto repeat(8, minmax(35px, 1fr));
+  }
+  .rung b {
+    font-size: 14px;
+  }
+  .charge {
+    padding: 10px 12px;
+  }
+  .option b {
+    font-size: 14px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .datum:not(.primary) {
+    padding: 0;
+  }
+  .datum.primary {
+    padding: 5px 4px;
+  }
+  footer {
+    font-size: 13px;
+    gap: 4px;
+  }
+  footer .row {
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 800px) {
+  .narrow {
+    display: inline;
+  }
+  .lens {
+    width: 64px;
+    height: 64px;
+  }
+  .atomline .row {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  footer b::after {
+    content: " ·";
+  }
+  .wide,
+  .guide {
+    display: none;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    order: 2;
+  }
+  footer {
+    padding: 7px 14px;
+    font-size: 12px;
+    gap: 5px;
+    justify-content: start;
+  }
+  footer .text {
+    font-size: 13px;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+  footer .row {
+    display: contents;
+  }
+  footer .pill {
+    font-size: 12px;
+    padding: 2px 5px;
+  }
+  .atomline {
+    padding-top: 9px;
+  }
+  .drawing {
+    height: clamp(200px, 52vw, 330px);
+  }
+  .bridge {
+    gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .rung {
+    grid-template-columns: 20px 1fr 93px 1fr;
+  }
+  .rung .track {
+    font-size: 13px;
+  }
+  .masses button {
+    padding: 7px;
+  }
+  .masses code {
+    font-size: 13px;
+  }
+  .datum:not(.primary) {
+    padding: 0;
+  }
+  .datum.primary {
+    padding: 5px 4px;
+  }
+  .measure .datum {
+    gap: 3px;
+  }
+  .tagline {
+    font-size: 13px;
+  }
+  .heading .caption {
+    font-size: 13px;
+  }
+  article,
+  aside {
+    padding: 12px 14px;
+    gap: 11px;
+  }
+  .atomline .caption {
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .option b {
+    font-size: 13px;
+  }
+  .option {
+    gap: 5px;
+  }
+  .masses {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .rung b {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 34 36" fill="none" stroke="#86ebc9" stroke-width="2.1" aria-hidden="true">
+ <path d="M17 3 30 10.5V25.5L17 33 4 25.5V10.5Z M4 10.5 17 18 30 10.5 M17 18V33"/><circle cx="17" cy="18" r="4" fill="white" stroke="none"/><circle cx="30" cy="10.5" r="3.2" fill="#86ebc9" stroke="none"/>
+</svg>MolSysSketcher</div>
+<nav aria-label="Review cases">
+<button data-case="bts"><b>BTS</b> Molecule</button>
+<button data-case="ligand"><b>1IEP</b> Ligand</button>
+<button data-case="ionic"><b>1BRS</b> Ionic</button>
+<button data-case="interface"><b>1BRS</b> Interface</button>
+<button data-case="water"><b>4G0C</b> Water</button>
+</nav>
+<span class="design"><i></i>Design study</span>
+</header>
+<main><article></article><aside></aside></main>
+<footer><div class="row" id="status"></div><button class="text" id="record">Source details</button></footer>
+<dialog><div class="heading"><h2>Source details</h2><button class="control" id="close">Close</button></div><div id="details"></div></dialog>
+<!-- Fixed snapshots from ba58b53. The templates retain the measured SVG masks, paths and text positions. -->
+<template id="sti"><svg viewBox="-364.980904094038 -252.84376402060343 777.487949435075 493.9654399895523" aria-hidden="true"><title id="mss-svg-1-title">Molecule 1IEP-STI-explicit-hydrogens: 69 atoms, 73 bonds.</title><defs><mask id="mss-svg-1-labels" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-364.980904094038" y="-252.84376402060343" width="777.487949435075" height="493.9654399895523"><rect x="-364.980904094038" y="-252.84376402060343" width="777.487949435075" height="493.9654399895523" fill="white"></rect><rect x="-329.9120470648956" y="-134.3323179198559" width="17" height="24" fill="black"></rect><rect x="-145.42881083076696" y="-14.541101428066938" width="17" height="24" fill="black"></rect><rect x="-226.1360004332602" y="-34.49979743925992" width="17" height="24" fill="black"></rect><rect x="-203.06714340411784" y="45.37402703014294" width="17" height="24" fill="black"></rect><rect x="-41.65276419913146" y="85.29141905252902" width="17" height="24" fill="black"></rect><rect x="200.44626460867826" y="-27.898952668370057" width="17" height="24" fill="black"></rect><rect x="292.6766127259074" y="-54.53657429971508" width="17" height="24" fill="black"></rect><rect x="306.6766127259074" y="-55.73657429971508" width="11" height="17" fill="black"></rect><rect x="-65.22943372827376" y="5.417594583126075" width="18.015625" height="24" fill="black"></rect><rect x="-260.7505559768085" y="-240.84376402060343" width="17" height="24" fill="black"></rect><rect x="-191.56652488905155" y="-174.28875036687276" width="17" height="24" fill="black"></rect><rect x="-306.84319003575337" y="-54.458493450453055" width="17" height="24" fill="black"></rect><rect x="-352.980904094038" y="-214.20614238925896" width="17" height="24" fill="black"></rect><rect x="-156.97450934517306" y="-141.01124354000748" width="17" height="24" fill="black"></rect><rect x="-87.79047825741607" y="-74.45622988627684" width="17" height="24" fill="black"></rect><rect x="-249.18231746273253" y="58.69283784581526" width="17" height="24" fill="black"></rect><rect x="-156.92942934583323" y="205.12167596894886" width="17" height="24" fill="black"></rect><rect x="-64.6990812286038" y="178.48405433760422" width="17" height="24" fill="black"></rect><rect x="-110.83679528688839" y="18.736405398798297" width="17" height="24" fill="black"></rect><rect x="-7.060748655252965" y="118.5689258793943" width="17" height="24" fill="black"></rect><rect x="-7.083288654922843" y="-54.497533875083825" width="17" height="24" fill="black"></rect><rect x="85.14705946230661" y="-81.13515550642838" width="17" height="24" fill="black"></rect><rect x="131.28477352059116" y="78.61249343237743" width="17" height="24" fill="black"></rect><rect x="39.05442540336175" y="105.25011506372212" width="17" height="24" fill="black"></rect><rect x="161.92932158714157" y="32.8146562279691" width="17" height="24" fill="black"></rect><rect x="135.4903402533784" y="-58.72791788114518" width="17" height="24" fill="black"></rect><rect x="256.1625642428055" y="48.480347876094044" width="17" height="24" fill="black"></rect><rect x="199.9968569113513" y="38.18249686711931" width="17" height="24" fill="black"></rect><rect x="305.68741996818466" y="-0.9544012130735382" width="17" height="24" fill="black"></rect><rect x="286.2621064252767" y="39.78711151408589" width="17" height="24" fill="black"></rect><rect x="319.4417189889005" y="-94.38163781742936" width="17" height="24" fill="black"></rect><rect x="353.63075202501506" y="-84.41286761573694" width="17" height="24" fill="black"></rect><rect x="335.0338520082396" y="-13.672438010642423" width="17" height="24" fill="black"></rect><rect x="383.507045341037" y="-23.45872831662936" width="17" height="24" fill="black"></rect><rect x="236.9603130917802" y="-130.91587484417926" width="17" height="24" fill="black"></rect><rect x="296.8633843670631" y="-116.10198780872648" width="17" height="24" fill="black"></rect><rect x="164.83413303505037" y="-83.56524430677992" width="17" height="24" fill="black"></rect><rect x="206.86077090930897" y="-122.22263848217109" width="17" height="24" fill="black"></rect><rect x="-212.794649617918" y="184.68183637383288" width="17" height="24" fill="black"></rect><rect x="-239.43227124926258" y="92.45148825660354" width="17" height="24" fill="black"></rect><rect x="-272.22863449220495" y="151.8854731308905" width="17" height="24" fill="black"></rect></mask></defs><g mask="url(#mss-svg-1-labels)" data-layer="chemical-bonds"><g data-bond-id="bond:0" data-bond-style="double"><line x1="-262.04051101097866" y1="-184.04911385430955" x2="-227.44849546710032" y2="-150.77160702744425" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-265.5069179721105" y1="-180.44577890182222" x2="-230.9149024282321" y2="-147.16827207495692" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:1" data-bond-style="single"><line x1="-263.7737144915446" y1="-182.2474463780659" x2="-309.8888885501594" y2="-168.92863556239348" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:2" data-bond-style="single"><line x1="-229.1816989476662" y1="-148.96993955120058" x2="-240.7048574624024" y2="-102.37362190866295" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:3" data-bond-style="double"><line x1="-240.01116939908613" y1="-99.97178992644344" x2="-286.1263434577009" y2="-86.65297911077108" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-241.39854552571867" y1="-104.77545389088247" x2="-287.5137195843334" y2="-91.45664307521012" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:4" data-bond-style="single"><line x1="-240.7048574624024" y1="-102.37362190866295" x2="-206.11284191852397" y2="-69.09611508179755" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:5" data-bond-style="single"><line x1="-286.82003152101714" y1="-89.0548110929906" x2="-321.4120470648956" y2="-122.33231791985591" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:6" data-bond-style="double"><line x1="-323.83893860877777" y1="-122.93248242583175" x2="-312.31578009404154" y2="-169.52880006836932" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-318.98515552101344" y1="-121.73215341388007" x2="-307.4619970062772" y2="-168.32847105641764" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:7" data-bond-style="single"><line x1="-206.11284191852397" y1="-69.09611508179755" x2="-159.99766785990926" y2="-82.41492589746986" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:8" data-bond-style="double"><line x1="-203.6859503746418" y1="-68.49595057582171" x2="-215.20910888937803" y2="-21.899632933284074" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-208.53973346240613" y1="-69.69627958777339" x2="-220.06289197714236" y2="-23.099961945235762" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:9" data-bond-style="double"><line x1="-158.26446437934337" y1="-84.21659337371352" x2="-123.67244883546486" y2="-50.93908654684822" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-161.73087134047515" y1="-80.61325842122619" x2="-127.13885579659667" y2="-47.33575159436088" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:10" data-bond-style="single"><line x1="-125.40565231603077" y1="-49.13741907060455" x2="-136.92881083076696" y2="-2.5411014280669373" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:11" data-bond-style="double"><line x1="-136.2351227674507" y1="-0.1392694458474213" x2="-182.35029682606537" y2="13.179541369824841" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-137.62249889408324" y1="-4.942933410286454" x2="-183.73767295269792" y2="8.37587740538581" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:12" data-bond-style="single"><line x1="-183.04398488938165" y1="10.777709387605325" x2="-217.6360004332602" y2="-22.49979743925992" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:13" data-bond-style="single"><line x1="-183.04398488938165" y1="10.777709387605325" x2="-194.56714340411784" y2="57.37402703014293" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:14" data-bond-style="single"><line x1="-194.56714340411784" y1="57.37402703014293" x2="-159.97512786023935" y2="90.65153385700826" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:15" data-bond-style="double"><line x1="-157.5482363163572" y1="91.2516983629841" x2="-169.0713948310934" y2="137.8480160055217" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-162.40201940412152" y1="90.05136935103242" x2="-173.9251779188577" y2="136.64768699357003" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:16" data-bond-style="single"><line x1="-159.97512786023935" y1="90.65153385700826" x2="-113.8599538016246" y2="77.33272304133595" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:17" data-bond-style="single"><line x1="-171.49828637497555" y1="137.24785149954587" x2="-136.90627083109706" y2="170.5253583264112" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:18" data-bond-style="single"><line x1="-171.49828637497555" y1="137.24785149954587" x2="-217.61346043359026" y2="150.56666231521817" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:19" data-bond-style="double"><line x1="-137.59995889441333" y1="168.1235263441917" x2="-91.48478483579864" y2="154.80471552851938" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-136.2125827677808" y1="172.9271903086307" x2="-90.09740870916609" y2="159.6083794929584" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:20" data-bond-style="single"><line x1="-90.79109677248236" y1="157.2065475107389" x2="-79.26793825774617" y2="110.6102298682013" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:21" data-bond-style="double"><line x1="-81.00114173831207" y1="112.41189734444497" x2="-115.5931572821905" y2="79.13439051757962" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-77.53473477718026" y1="108.80856239195764" x2="-112.1267503210587" y2="75.53105556509229" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:22" data-bond-style="single"><line x1="-79.26793825774617" y1="110.6102298682013" x2="-33.15276419913146" y2="97.29141905252902" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:23" data-bond-style="single"><line x1="-33.15276419913146" y1="97.29141905252902" x2="-21.62960568439526" y2="50.6951014099914" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:24" data-bond-style="single"><line x1="-21.62960568439526" y1="50.6951014099914" x2="24.485568374219444" y2="37.37629059431911" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:25" data-bond-style="double"><line x1="-23.36280916496116" y1="52.496768886235074" x2="-57.95482470883966" y2="19.21926205936975" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-19.896402203829357" y1="48.89343393374773" x2="-54.48841774770785" y2="15.615927106882406" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:26" data-bond-style="single"><line x1="24.485568374219444" y1="37.37629059431911" x2="36.00872688895565" y2="-9.220027048218505" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:27" data-bond-style="double"><line x1="26.218771854785345" y1="35.574623118075436" x2="60.81078739866384" y2="68.85212994494076" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="22.752364893653542" y1="39.17795807056278" x2="57.34438043753203" y2="72.45546489742809" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:28" data-bond-style="double"><line x1="35.315038825639384" y1="-11.62185903043802" x2="81.43021288425409" y2="-24.940669846110307" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="36.702414952271916" y1="-6.818195065998989" x2="82.8175890108866" y2="-20.137005881671275" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:29" data-bond-style="single"><line x1="82.12390094757035" y1="-22.53883786389079" x2="116.71591649144882" y2="10.738668962974542" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:30" data-bond-style="double"><line x1="119.14280803533099" y1="11.338833468950385" x2="107.6196495205948" y2="57.93515111148798" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="114.28902494756666" y1="10.138504456998698" x2="102.76586643283048" y2="56.7348220995363" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:31" data-bond-style="single"><line x1="116.71591649144882" y1="10.738668962974542" x2="162.83109055006355" y2="-2.5801418526977637" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:32" data-bond-style="single"><line x1="105.19275797671264" y1="57.33498660551214" x2="59.077583918097936" y2="70.65379742118442" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:33" data-bond-style="single"><line x1="162.83109055006355" y1="-2.5801418526977637" x2="208.94626460867826" y2="-15.898952668370056" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:34" data-bond-style="single"><line x1="208.94626460867826" y1="-15.898952668370056" x2="243.5382801525566" y2="17.378554158495103" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:35" data-bond-style="single"><line x1="208.94626460867826" y1="-15.898952668370056" x2="220.46942312341426" y2="-62.49527031090788" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:36" data-bond-style="single"><line x1="243.5382801525566" y1="17.378554158495103" x2="289.65345421117115" y2="4.059743342822627" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:37" data-bond-style="single"><line x1="289.65345421117115" y1="4.059743342822627" x2="301.1766127259074" y2="-42.53657429971508" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:38" data-bond-style="single"><line x1="301.1766127259074" y1="-42.53657429971508" x2="346.59182903347227" y2="-26.99765130817209" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:39" data-bond-style="single"><line x1="301.1766127259074" y1="-42.53657429971508" x2="266.584597182029" y2="-75.81408112658015" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:40" data-bond-style="single"><line x1="266.584597182029" y1="-75.81408112658015" x2="220.46942312341426" y2="-62.49527031090788" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:41" data-bond-style="single"><line x1="-263.7737144915446" y1="-182.2474463780659" x2="-252.25055597680856" y2="-228.84376402060343" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:42" data-bond-style="single"><line x1="-229.1816989476662" y1="-148.96993955120058" x2="-183.06652488905155" y2="-162.28875036687276" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:43" data-bond-style="single"><line x1="-286.82003152101714" y1="-89.0548110929906" x2="-298.34319003575337" y2="-42.458493450453055" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:44" data-bond-style="single"><line x1="-309.8888885501594" y1="-168.92863556239348" x2="-344.480904094038" y2="-202.20614238925896" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:45" data-bond-style="single"><line x1="-159.99766785990926" y1="-82.41492589746986" x2="-148.47450934517306" y2="-129.01124354000748" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:46" data-bond-style="single"><line x1="-125.40565231603077" y1="-49.13741907060455" x2="-79.29047825741607" y2="-62.456229886276844" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:47" data-bond-style="single"><line x1="-194.56714340411784" y1="57.37402703014293" x2="-240.68231746273253" y2="70.69283784581526" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:48" data-bond-style="single"><line x1="-136.90627083109706" y1="170.5253583264112" x2="-148.42942934583323" y2="217.12167596894886" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:49" data-bond-style="single"><line x1="-90.79109677248236" y1="157.2065475107389" x2="-56.199081228603795" y2="190.48405433760422" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:50" data-bond-style="single"><line x1="-113.8599538016246" y1="77.33272304133595" x2="-102.33679528688839" y2="30.7364053987983" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:51" data-bond-style="single"><line x1="-33.15276419913146" y1="97.29141905252902" x2="1.4392513447470348" y2="130.5689258793943" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:52" data-bond-style="single"><line x1="36.00872688895565" y1="-9.220027048218505" x2="1.4167113450771571" y2="-42.497533875083825" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:53" data-bond-style="single"><line x1="82.12390094757035" y1="-22.53883786389079" x2="93.64705946230661" y2="-69.13515550642838" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:54" data-bond-style="single"><line x1="105.19275797671264" y1="57.33498660551214" x2="139.78477352059116" y2="90.61249343237743" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:55" data-bond-style="single"><line x1="59.077583918097936" y1="70.65379742118442" x2="47.55442540336175" y2="117.25011506372212" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:56" data-bond-style="single"><line x1="162.83109055006355" y1="-2.5801418526977637" x2="170.42932158714157" y2="44.8146562279691" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:57" data-bond-style="single"><line x1="162.83109055006355" y1="-2.5801418526977637" x2="143.9903402533784" y2="-46.72791788114518" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:58" data-bond-style="single"><line x1="243.5382801525566" y1="17.378554158495103" x2="264.6625642428055" y2="60.48034787609405" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:59" data-bond-style="single"><line x1="243.5382801525566" y1="17.378554158495103" x2="208.4968569113513" y2="50.182496867119305" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:60" data-bond-style="single"><line x1="289.65345421117115" y1="4.059743342822627" x2="314.18741996818466" y2="11.04559878692646" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:61" data-bond-style="single"><line x1="289.65345421117115" y1="4.059743342822627" x2="294.7621064252767" y2="51.7871115140859" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:62" data-bond-style="single"><line x1="301.1766127259074" y1="-42.53657429971508" x2="327.9417189889005" y2="-82.38163781742936" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:63" data-bond-style="single"><line x1="346.59182903347227" y1="-26.99765130817209" x2="362.13075202501506" y2="-72.41286761573694" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:64" data-bond-style="single"><line x1="346.59182903347227" y1="-26.99765130817209" x2="343.5338520082396" y2="-1.6724380106424233" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:65" data-bond-style="single"><line x1="346.59182903347227" y1="-26.99765130817209" x2="392.007045341037" y2="-11.45872831662936" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:66" data-bond-style="single"><line x1="266.584597182029" y1="-75.81408112658015" x2="245.4603130917802" y2="-118.91587484417927" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:67" data-bond-style="single"><line x1="266.584597182029" y1="-75.81408112658015" x2="305.3633843670631" y2="-104.10198780872648" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:68" data-bond-style="single"><line x1="220.46942312341426" y1="-62.49527031090788" x2="173.33413303505037" y2="-71.56524430677992" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:69" data-bond-style="single"><line x1="220.46942312341426" y1="-62.49527031090788" x2="215.36077090930897" y2="-110.22263848217109" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:70" data-bond-style="single"><line x1="-217.61346043359026" y1="150.56666231521817" x2="-204.294649617918" y2="196.68183637383288" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:71" data-bond-style="single"><line x1="-217.61346043359026" y1="150.56666231521817" x2="-230.93227124926258" y2="104.45148825660354" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:72" data-bond-style="single"><line x1="-217.61346043359026" y1="150.56666231521817" x2="-263.72863449220495" y2="163.8854731308905" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g></g><g data-layer="chemical-labels"><text x="-327.9120470648956" y="-116.33231791985591" fill="#17212b" data-atom-id="atom:4" font-size="18">N</text><text x="-143.42881083076696" y="3.4588985719330623" fill="#17212b" data-atom-id="atom:9" font-size="18">N</text><text x="-224.1360004332602" y="-16.49979743925992" fill="#17212b" data-atom-id="atom:11" font-size="18">N</text><text x="-201.06714340411784" y="63.37402703014294" fill="#17212b" data-atom-id="atom:12" font-size="18">N</text><text x="-39.65276419913146" y="103.29141905252902" fill="#17212b" data-atom-id="atom:19" font-size="18">N</text><text x="202.44626460867826" y="-9.898952668370056" fill="#17212b" data-atom-id="atom:28" font-size="18">N</text><text x="294.6766127259074" y="-36.53657429971508" fill="#17212b" data-atom-id="atom:31" font-size="18">N</text><text x="308.6766127259074" y="-43.73657429971508" fill="#17212b" data-atom-id="atom:31" font-size="11.7">+</text><text x="-63.229433728273754" y="23.417594583126075" fill="#17212b" data-atom-id="atom:35" font-size="18">O</text><text x="-258.7505559768085" y="-222.84376402060343" fill="#17212b" data-atom-id="atom:37" font-size="18">H</text><text x="-189.56652488905155" y="-156.28875036687276" fill="#17212b" data-atom-id="atom:38" font-size="18">H</text><text x="-304.84319003575337" y="-36.458493450453055" fill="#17212b" data-atom-id="atom:39" font-size="18">H</text><text x="-350.980904094038" y="-196.20614238925896" fill="#17212b" data-atom-id="atom:40" font-size="18">H</text><text x="-154.97450934517306" y="-123.01124354000748" fill="#17212b" data-atom-id="atom:41" font-size="18">H</text><text x="-85.79047825741607" y="-56.456229886276844" fill="#17212b" data-atom-id="atom:42" font-size="18">H</text><text x="-247.18231746273253" y="76.69283784581526" fill="#17212b" data-atom-id="atom:43" font-size="18">H</text><text x="-154.92942934583323" y="223.12167596894886" fill="#17212b" data-atom-id="atom:44" font-size="18">H</text><text x="-62.699081228603795" y="196.48405433760422" fill="#17212b" data-atom-id="atom:45" font-size="18">H</text><text x="-108.83679528688839" y="36.7364053987983" fill="#17212b" data-atom-id="atom:46" font-size="18">H</text><text x="-5.060748655252965" y="136.5689258793943" fill="#17212b" data-atom-id="atom:47" font-size="18">H</text><text x="-5.083288654922843" y="-36.497533875083825" fill="#17212b" data-atom-id="atom:48" font-size="18">H</text><text x="87.14705946230661" y="-63.135155506428376" fill="#17212b" data-atom-id="atom:49" font-size="18">H</text><text x="133.28477352059116" y="96.61249343237743" fill="#17212b" data-atom-id="atom:50" font-size="18">H</text><text x="41.05442540336175" y="123.25011506372212" fill="#17212b" data-atom-id="atom:51" font-size="18">H</text><text x="163.92932158714157" y="50.8146562279691" fill="#17212b" data-atom-id="atom:52" font-size="18">H</text><text x="137.4903402533784" y="-40.72791788114518" fill="#17212b" data-atom-id="atom:53" font-size="18">H</text><text x="258.1625642428055" y="66.48034787609404" fill="#17212b" data-atom-id="atom:54" font-size="18">H</text><text x="201.9968569113513" y="56.18249686711931" fill="#17212b" data-atom-id="atom:55" font-size="18">H</text><text x="307.68741996818466" y="17.045598786926462" fill="#17212b" data-atom-id="atom:56" font-size="18">H</text><text x="288.2621064252767" y="57.78711151408589" fill="#17212b" data-atom-id="atom:57" font-size="18">H</text><text x="321.4417189889005" y="-76.38163781742936" fill="#17212b" data-atom-id="atom:58" font-size="18">H</text><text x="355.63075202501506" y="-66.41286761573694" fill="#17212b" data-atom-id="atom:59" font-size="18">H</text><text x="337.0338520082396" y="4.3275619893575765" fill="#17212b" data-atom-id="atom:60" font-size="18">H</text><text x="385.507045341037" y="-5.45872831662936" fill="#17212b" data-atom-id="atom:61" font-size="18">H</text><text x="238.9603130917802" y="-112.91587484417927" fill="#17212b" data-atom-id="atom:62" font-size="18">H</text><text x="298.8633843670631" y="-98.10198780872648" fill="#17212b" data-atom-id="atom:63" font-size="18">H</text><text x="166.83413303505037" y="-65.56524430677992" fill="#17212b" data-atom-id="atom:64" font-size="18">H</text><text x="208.86077090930897" y="-104.22263848217109" fill="#17212b" data-atom-id="atom:65" font-size="18">H</text><text x="-210.794649617918" y="202.68183637383288" fill="#17212b" data-atom-id="atom:66" font-size="18">H</text><text x="-237.43227124926258" y="110.45148825660354" fill="#17212b" data-atom-id="atom:67" font-size="18">H</text><text x="-270.22863449220495" y="169.8854731308905" fill="#17212b" data-atom-id="atom:68" font-size="18">H</text></g></svg></template>
+<template id="bts"><svg viewBox="-255.09789267723335 -78.07272925052473 464.20616677882117 153.21605302315137" aria-hidden="true"><title id="mss-svg-3-title">Molecule bts-retained-smiles: 17 atoms, 18 bonds.</title><defs><mask id="mss-svg-3-labels" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-255.09789267723335" y="-78.07272925052473" width="464.20616677882117" height="153.21605302315137"><rect x="-255.09789267723335" y="-78.07272925052473" width="464.20616677882117" height="153.21605302315137" fill="white"></rect><rect x="62.414872592419755" y="39.143323772626644" width="17" height="24" fill="black"></rect><rect x="42.232066967523544" y="-35.71985121591665" width="16.015625" height="24" fill="black"></rect><rect x="-20.89406332402108" y="22.000215632438987" width="16.015625" height="24" fill="black"></rect><rect x="-181.82990602858257" y="-19.804742601873954" width="16.015625" height="24" fill="black"></rect><rect x="-195.60775449693875" y="-66.07272925052473" width="18.015625" height="24" fill="black"></rect><rect x="-170.0520575602264" y="26.4632440467768" width="18.015625" height="24" fill="black"></rect><rect x="-229.09789267723335" y="-7.02689413351775" width="18.015625" height="24" fill="black"></rect><rect x="-243.09789267723335" y="-7.02689413351775" width="17" height="24" fill="black"></rect></mask></defs><g data-layer="scientific-atoms" aria-hidden="true" pointer-events="none"><circle cx="191.10827410158782" cy="2.561390794009086" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="178.33042563323167" cy="-43.70659585464171" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="131.87224957936274" cy="-55.77464779966258" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="98.19192199385003" cy="-21.574713096032646" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="110.96977046220618" cy="24.693273552618145" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="157.42794651607508" cy="36.761325497639035" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="70.91487259241975" cy="51.14332377262664" r="10" fill="rgb(73, 109, 123)" fill-opacity="0.18" stroke="rgb(73, 109, 123)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="33.38173582462967" cy="21.222367164082748" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="50.239879467523544" cy="-23.719851215916652" r="10" fill="rgb(138, 84, 126)" fill-opacity="0.18" stroke="rgb(138, 84, 126)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-12.88625082402108" cy="34.00021563243899" r="10" fill="rgb(138, 84, 126)" fill-opacity="0.18" stroke="rgb(138, 84, 126)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-47.08618552765105" cy="0.3198880469262893" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-93.35417217630182" cy="13.097736515282524" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-127.55410687993177" cy="-20.582591070230176" r="10" fill="rgb(66, 111, 122)" fill-opacity="0.18" stroke="rgb(66, 111, 122)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-173.82209352858257" cy="-7.804742601873956" r="10" fill="rgb(138, 84, 126)" fill-opacity="0.18" stroke="rgb(138, 84, 126)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-186.59994199693875" cy="-54.07272925052474" r="10" fill="rgb(80, 106, 123)" fill-opacity="0.18" stroke="rgb(80, 106, 123)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-161.0442450602264" cy="38.4632440467768" r="10" fill="rgb(80, 106, 123)" fill-opacity="0.18" stroke="rgb(80, 106, 123)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle><circle cx="-220.09008017723335" cy="4.973105866482251" r="10" fill="rgb(80, 106, 123)" fill-opacity="0.18" stroke="rgb(80, 106, 123)" stroke-width="2" stroke-dasharray="none" data-status="present"></circle></g><g mask="url(#mss-svg-3-labels)" data-layer="chemical-bonds"><g data-bond-id="bond:0" data-bond-style="double"><line x1="188.69848313030394" y1="3.2269037350693024" x2="175.9206346619478" y2="-43.0410829135815" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="193.5180650728717" y1="1.8958778529488696" x2="180.74021660451555" y2="-44.37210879570193" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:1" data-bond-style="single"><line x1="178.33042563323167" y1="-43.70659585464171" x2="131.87224957936274" y2="-55.77464779966258" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:2" data-bond-style="double"><line x1="133.65349617851012" y1="-54.02046407125046" x2="99.97316859299742" y2="-19.820529367620527" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="130.09100298021536" y1="-57.528831528074704" x2="96.41067539470264" y2="-23.328896824444765" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:3" data-bond-style="single"><line x1="98.19192199385003" y1="-21.574713096032646" x2="110.96977046220618" y2="24.693273552618145" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:4" data-bond-style="double"><line x1="111.59831483434269" y1="22.273576883145807" x2="158.05649088821158" y2="34.3416288281667" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="110.34122609006968" y1="27.112970222090482" x2="156.79940214393858" y2="39.18102216711137" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:5" data-bond-style="single"><line x1="110.96977046220618" y1="24.693273552618145" x2="70.91487259241975" y2="51.14332377262664" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:6" data-bond-style="double"><line x1="69.35648943572477" y1="53.09817464594904" x2="31.823352667934678" y2="23.177218037405147" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="72.47325574911474" y1="49.18847289930424" x2="34.940118981324666" y2="19.267516290760348" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:7" data-bond-style="single"><line x1="33.38173582462967" y1="21.222367164082748" x2="50.239879467523544" y2="-23.719851215916652" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:8" data-bond-style="single"><line x1="33.38173582462967" y1="21.222367164082748" x2="-12.88625082402108" y2="34.00021563243899" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:9" data-bond-style="single"><line x1="-12.88625082402108" y1="34.00021563243899" x2="-47.08618552765105" y2="0.3198880469262893" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:10" data-bond-style="single"><line x1="-47.08618552765105" y1="0.3198880469262893" x2="-93.35417217630182" y2="13.097736515282524" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:11" data-bond-style="single"><line x1="-93.35417217630182" y1="13.097736515282524" x2="-127.55410687993177" y2="-20.582591070230176" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:12" data-bond-style="single"><line x1="-127.55410687993177" y1="-20.582591070230176" x2="-173.82209352858257" y2="-7.804742601873956" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:13" data-bond-style="double"><line x1="-176.23188449986645" y1="-7.139229660813738" x2="-189.00973296822264" y2="-53.407216309464516" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-171.4123025572987" y1="-8.470255542934174" x2="-184.19015102565487" y2="-54.73824219158496" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:14" data-bond-style="double"><line x1="-171.4123025572987" y1="-8.470255542934174" x2="-158.6344540889425" y2="37.79773110571658" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-176.23188449986645" y1="-7.139229660813737" x2="-163.45403603151027" y2="39.12875698783702" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:15" data-bond-style="single"><line x1="-173.82209352858257" y1="-7.804742601873956" x2="-220.09008017723335" y2="4.973105866482251" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:16" data-bond-style="single"><line x1="157.42794651607508" y1="36.761325497639035" x2="191.10827410158782" y2="2.561390794009086" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:17" data-bond-style="single"><line x1="50.239879467523544" y1="-23.719851215916652" x2="98.19192199385003" y2="-21.574713096032646" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g></g><g data-layer="chemical-labels"><text x="64.41487259241975" y="57.143323772626644" fill="#17212b" data-atom-id="atom:6" font-size="18">N</text><text x="44.232066967523544" y="-17.719851215916652" fill="#17212b" data-atom-id="atom:8" font-size="18">S</text><text x="-18.89406332402108" y="40.00021563243899" fill="#17212b" data-atom-id="atom:9" font-size="18">S</text><text x="-179.82990602858257" y="-1.804742601873956" fill="#17212b" data-atom-id="atom:13" font-size="18">S</text><text x="-193.60775449693875" y="-48.07272925052474" fill="#17212b" data-atom-id="atom:14" font-size="18">O</text><text x="-168.0520575602264" y="44.4632440467768" fill="#17212b" data-atom-id="atom:15" font-size="18">O</text><text x="-227.09789267723335" y="10.97310586648225" fill="#17212b" data-atom-id="atom:16" font-size="18">O</text><text x="-241.09789267723335" y="10.97310586648225" fill="#17212b" data-atom-id="atom:16" font-size="18">H</text></g><g data-layer="molecular-annotations" pointer-events="none"><g data-annotation-id="region-a" data-annotation-kind="region"><rect x="-229.09008017723335" y="-63.07272925052474" width="64.26798664865078" height="77.04583511700699" rx="6" fill="#0868c9" fill-opacity="0.08" stroke="#0868c9" stroke-width="1.5" stroke-dasharray="4 3"></rect></g><g data-annotation-id="label-a" data-annotation-kind="label"><line x1="191.10827410158782" y1="2.561390794009086" x2="162.74108660158782" y2="-14.438609205990915" stroke="#0868c9" stroke-width="1.6"></line><rect x="116.37389910158782" y="-34.438609205990915" width="92.734375" height="20" rx="3" fill="#ffffff" stroke="#0868c9"></rect><text x="120.37389910158782" y="-20.438609205990915" fill="#17212b" font-size="12">Reading anchor</text></g><g data-annotation-id="arrow-a" data-annotation-kind="arrow"><line x1="40.53164498960119" y1="-21.321897229352345" x2="-29.61136346739081" y2="-3.99642912888946" stroke="#0868c9" stroke-width="1.6"></line><polygon points="-37.37795104972869,-2.078065939638016 -30.57054506201653,-7.879722920058402 -28.652181872765087,-0.11313533772051843" fill="#0868c9"></polygon></g></g></svg></template>
+<template id="ASP"><svg viewBox="-110.54198649787521 -70.73294188388627 238.98077844143728 143.5348664364111" aria-hidden="true"><title id="mss-svg-5-title">Molecule 1brs-ionic/ASP-D39: 8 atoms, 7 bonds.</title><defs><mask id="mss-svg-5-labels" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-110.54198649787521" y="-70.73294188388627" width="238.98077844143728" height="143.5348664364111"><rect x="-110.54198649787521" y="-70.73294188388627" width="238.98077844143728" height="143.5348664364111" fill="white"></rect><rect x="-66.54026311860854" y="-58.73294188388626" width="17" height="24" fill="black"></rect><rect x="-80.54026311860854" y="-58.73294188388626" width="17" height="24" fill="black"></rect><rect x="-76.48678818850368" y="36.80192455252484" width="18.015625" height="24" fill="black"></rect><rect x="98.42316694356208" y="-42.38461215478881" width="18.015625" height="24" fill="black"></rect><rect x="49.976321875598046" y="25.179455240245154" width="18.015625" height="24" fill="black"></rect><rect x="64.99194687559805" y="23.97945524024515" width="8" height="17" fill="black"></rect></mask></defs><g mask="url(#mss-svg-5-labels)" data-layer="chemical-bonds"><g data-bond-id="bond:10" data-bond-style="single"><line x1="-58.040263118608536" y1="-46.73294188388626" x2="-19.03213062053967" y2="-18.76214284250912" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:11" data-bond-style="single"><line x1="-19.03213062053967" y1="-18.76214284250912" x2="-23.751486905487255" y2="29.00529037569643" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:12" data-bond-style="single"><line x1="-19.03213062053967" y1="-18.76214284250912" x2="24.69535816247677" y2="-38.55877701933753" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:13" data-bond-style="double"><line x1="-22.72041220877744" y1="31.28276374981187" x2="-66.44790099179387" y2="51.079397926640276" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-24.78256160219707" y1="26.727817001580988" x2="-68.51005038521349" y2="46.5244511784094" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:14" data-bond-style="single"><line x1="24.69535816247677" y1="-38.55877701933753" x2="63.70349066054563" y2="-10.587977977960398" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:15" data-bond-style="double"><line x1="62.67241596383582" y1="-12.865451352075837" x2="106.39990474685227" y2="-32.66208552890425" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="64.73456535725545" y1="-8.310504603844958" x2="108.46205414027189" y2="-28.107138780673367" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:16" data-bond-style="single"><line x1="63.70349066054563" y1="-10.587977977960398" x2="58.984134375598046" y2="37.179455240245154" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g></g><g data-layer="external-covalent-continuations" pointer-events="none" mask="url(#mss-svg-5-labels)" stroke="#0868c9" stroke-width="1.8" stroke-linecap="round"><g data-source-bond-index="2947" data-retained-atom-id="N"><title>Open covalent link from atom N to TRP D:38 C · single · inferred · source bond 2947</title><line x1="-58.040263118608536" y1="-46.73294188388626" x2="-94.47983710445558" y2="-30.23574673652925"></line><line x1="-96.54198649787521" y1="-34.79069348476013" x2="-92.41768771103595" y2="-25.68079998829837"></line></g><g data-source-bond-index="2963" data-retained-atom-id="C"><title>Open covalent link from atom C to ALA D:40 N · single · inferred · source bond 2963</title><line x1="-23.751486905487255" y1="29.00529037569643" x2="8.755290176236805" y2="52.314289576844025"></line><line x1="5.841665276093355" y1="56.377636712059534" x2="11.668915076380255" y2="48.25094244162852"></line></g></g><g data-layer="chemical-labels"><text x="-64.54026311860854" y="-40.73294188388626" fill="#17212b" data-atom-id="N" font-size="18">N</text><text x="-78.54026311860854" y="-40.73294188388626" fill="#17212b" data-atom-id="N" font-size="18">H</text><text x="-74.48678818850368" y="54.80192455252484" fill="#17212b" data-atom-id="O" font-size="18">O</text><text x="100.42316694356208" y="-24.384612154788808" fill="#17212b" data-atom-id="OD1" font-size="18">O</text><text x="51.976321875598046" y="43.179455240245154" fill="#17212b" data-atom-id="OD2" font-size="18">O</text><text x="66.99194687559805" y="35.97945524024515" fill="#17212b" data-atom-id="OD2" font-size="11.7">-</text></g></svg></template>
+<template id="ARG"><svg viewBox="-161.50484057783316 -72.01939371723763 375.50164682334906 147.29161874265588" aria-hidden="true"><title id="mss-svg-6-title">Molecule 1brs-ionic/ARG-A83: 11 atoms, 10 bonds.</title><defs><mask id="mss-svg-6-labels" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-161.50484057783316" y="-72.01939371723763" width="375.50164682334906" height="147.29161874265588"><rect x="-161.50484057783316" y="-72.01939371723763" width="375.50164682334906" height="147.29161874265588" fill="white"></rect><rect x="-116.55374361587081" y="-59.36898186850104" width="17" height="24" fill="black"></rect><rect x="-130.55374361587081" y="-59.36898186850104" width="17" height="24" fill="black"></rect><rect x="-135.40779004914032" y="34.86166972887335" width="18.015625" height="24" fill="black"></rect><rect x="82.875043147029" y="3.9094426558013176" width="17" height="24" fill="black"></rect><rect x="68.875043147029" y="3.9094426558013176" width="17" height="24" fill="black"></rect><rect x="164.4811812455159" y="19.797747305784824" width="17" height="24" fill="black"></rect><rect x="178.4811812455159" y="19.797747305784824" width="17" height="24" fill="black"></rect><rect x="191.4811812455159" y="30.297747305784824" width="10.515625" height="17" fill="black"></rect><rect x="137.43778764622456" y="-58.81939371723763" width="17" height="24" fill="black"></rect><rect x="151.43778764622456" y="-58.81939371723763" width="17" height="24" fill="black"></rect><rect x="164.43778764622456" y="-48.31939371723763" width="10.515625" height="17" fill="black"></rect><rect x="171.95341264622456" y="-60.019393717237634" width="11" height="17" fill="black"></rect></mask></defs><g mask="url(#mss-svg-6-labels)" data-layer="chemical-bonds"><g data-bond-id="bond:0" data-bond-style="single"><line x1="-108.05374361587081" y1="-47.36898186850104" x2="-71.83723304994476" y2="-15.86716664416569" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:1" data-bond-style="single"><line x1="-71.83723304994476" y1="-15.86716664416569" x2="-81.01035001657951" y2="31.248159154521503" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:2" data-bond-style="single"><line x1="-71.83723304994476" y1="-15.86716664416569" x2="-26.44760551738394" y2="-31.48067721851753" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:3" data-bond-style="double"><line x1="-80.19714634083202" y1="33.61220225517571" x2="-125.58677387339283" y2="49.22571282952756" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="-81.823553692327" y1="28.884116053867295" x2="-127.2131812248878" y2="44.497626628219145" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:4" data-bond-style="single"><line x1="-26.44760551738394" y1="-31.48067721851753" x2="9.768905048542123" y2="0.021138005817812555" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:5" data-bond-style="single"><line x1="9.768905048542123" y1="0.021138005817812555" x2="55.15853258110294" y2="-15.592372568534028" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:6" data-bond-style="single"><line x1="55.15853258110294" y1="-15.592372568534028" x2="91.375043147029" y2="15.909442655801318" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:7" data-bond-style="single"><line x1="91.375043147029" y1="15.909442655801318" x2="136.7646706795898" y2="0.29593208144947525" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:8" data-bond-style="single"><line x1="136.7646706795898" y1="0.29593208144947525" x2="172.9811812455159" y2="31.79774730578482" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g><g data-bond-id="bond:9" data-bond-style="double"><line x1="134.31074746090817" y1="-0.18183442722941878" x2="143.48386442754293" y2="-47.29716022591653" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line><line x1="139.21859389827145" y1="0.7736985901283693" x2="148.3917108649062" y2="-46.341627208558734" stroke="#17212b" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></line></g></g><g data-layer="external-covalent-continuations" pointer-events="none" mask="url(#mss-svg-6-labels)" stroke="#0868c9" stroke-width="1.8" stroke-linecap="round"><g data-source-bond-index="621" data-retained-atom-id="N"><title>Open covalent link from atom N to PHE A:82 C · single · inferred · source bond 621</title><line x1="-108.05374361587081" y1="-47.36898186850104" x2="-145.8784332263382" y2="-34.357723056541175"></line><line x1="-147.50484057783316" y1="-39.0858092578496" x2="-144.2520258748432" y2="-29.629636855232754"></line></g><g data-source-bond-index="633" data-retained-atom-id="C"><title>Open covalent link from atom C to ASN A:84 N · single · inferred · source bond 633</title><line x1="-81.01035001657951" y1="31.248159154521503" x2="-50.82992454497445" y2="57.49967184146761"></line><line x1="-54.11136363084272" y1="61.272225025418244" x2="-47.54848545910619" y2="53.727118657516975"></line></g></g><g data-layer="chemical-labels"><text x="-114.55374361587081" y="-41.36898186850104" fill="#17212b" data-atom-id="N" font-size="18">N</text><text x="-128.55374361587081" y="-41.36898186850104" fill="#17212b" data-atom-id="N" font-size="18">H</text><text x="-133.40779004914032" y="52.86166972887335" fill="#17212b" data-atom-id="O" font-size="18">O</text><text x="84.875043147029" y="21.909442655801318" fill="#17212b" data-atom-id="NE" font-size="18">N</text><text x="70.875043147029" y="21.909442655801318" fill="#17212b" data-atom-id="NE" font-size="18">H</text><text x="166.4811812455159" y="37.797747305784824" fill="#17212b" data-atom-id="NH1" font-size="18">N</text><text x="180.4811812455159" y="37.797747305784824" fill="#17212b" data-atom-id="NH1" font-size="18">H</text><text x="193.4811812455159" y="42.297747305784824" fill="#17212b" data-atom-id="NH1" font-size="11.7">2</text><text x="139.43778764622456" y="-40.81939371723763" fill="#17212b" data-atom-id="NH2" font-size="18">N</text><text x="153.43778764622456" y="-40.81939371723763" fill="#17212b" data-atom-id="NH2" font-size="18">H</text><text x="166.43778764622456" y="-36.31939371723763" fill="#17212b" data-atom-id="NH2" font-size="11.7">2</text><text x="173.95341264622456" y="-48.019393717237634" fill="#17212b" data-atom-id="NH2" font-size="11.7">+</text></g></svg></template>
+<script type="application/json" id="records">{"molecules":{"sti":[{"id":"atom:0","x":-263.7737144915446,"y":-182.2474463780659,"element":"C","charge":0},{"id":"atom:1","x":-229.1816989476662,"y":-148.96993955120058,"element":"C","charge":0},{"id":"atom:2","x":-240.7048574624024,"y":-102.37362190866295,"element":"C","charge":0},{"id":"atom:3","x":-286.82003152101714,"y":-89.0548110929906,"element":"C","charge":0},{"id":"atom:4","x":-321.4120470648956,"y":-122.33231791985591,"element":"N","charge":0},{"id":"atom:5","x":-309.8888885501594,"y":-168.92863556239348,"element":"C","charge":0},{"id":"atom:6","x":-206.11284191852397,"y":-69.09611508179755,"element":"C","charge":0},{"id":"atom:7","x":-159.99766785990926,"y":-82.41492589746986,"element":"C","charge":0},{"id":"atom:8","x":-125.40565231603077,"y":-49.13741907060455,"element":"C","charge":0},{"id":"atom:9","x":-136.92881083076696,"y":-2.5411014280669373,"element":"N","charge":0},{"id":"atom:10","x":-183.04398488938165,"y":10.777709387605325,"element":"C","charge":0},{"id":"atom:11","x":-217.6360004332602,"y":-22.49979743925992,"element":"N","charge":0},{"id":"atom:12","x":-194.56714340411784,"y":57.37402703014293,"element":"N","charge":0},{"id":"atom:13","x":-159.97512786023935,"y":90.65153385700826,"element":"C","charge":0},{"id":"atom:14","x":-171.49828637497555,"y":137.24785149954587,"element":"C","charge":0},{"id":"atom:15","x":-136.90627083109706,"y":170.5253583264112,"element":"C","charge":0},{"id":"atom:16","x":-90.79109677248236,"y":157.2065475107389,"element":"C","charge":0},{"id":"atom:17","x":-79.26793825774617,"y":110.6102298682013,"element":"C","charge":0},{"id":"atom:18","x":-113.8599538016246,"y":77.33272304133595,"element":"C","charge":0},{"id":"atom:19","x":-33.15276419913146,"y":97.29141905252902,"element":"N","charge":0},{"id":"atom:20","x":-21.62960568439526,"y":50.6951014099914,"element":"C","charge":0},{"id":"atom:21","x":24.485568374219444,"y":37.37629059431911,"element":"C","charge":0},{"id":"atom:22","x":36.00872688895565,"y":-9.220027048218505,"element":"C","charge":0},{"id":"atom:23","x":82.12390094757035,"y":-22.53883786389079,"element":"C","charge":0},{"id":"atom:24","x":116.71591649144882,"y":10.738668962974542,"element":"C","charge":0},{"id":"atom:25","x":105.19275797671264,"y":57.33498660551214,"element":"C","charge":0},{"id":"atom:26","x":59.077583918097936,"y":70.65379742118442,"element":"C","charge":0},{"id":"atom:27","x":162.83109055006355,"y":-2.5801418526977637,"element":"C","charge":0},{"id":"atom:28","x":208.94626460867826,"y":-15.898952668370056,"element":"N","charge":0},{"id":"atom:29","x":243.5382801525566,"y":17.378554158495103,"element":"C","charge":0},{"id":"atom:30","x":289.65345421117115,"y":4.059743342822627,"element":"C","charge":0},{"id":"atom:31","x":301.1766127259074,"y":-42.53657429971508,"element":"N","charge":1,"bounds":[292.6766127259074,-55.73657429971508,25.0,25.200000000000003]},{"id":"atom:32","x":346.59182903347227,"y":-26.99765130817209,"element":"C","charge":0},{"id":"atom:33","x":266.584597182029,"y":-75.81408112658015,"element":"C","charge":0},{"id":"atom:34","x":220.46942312341426,"y":-62.49527031090788,"element":"C","charge":0},{"id":"atom:35","x":-56.221621228273754,"y":17.41759458312608,"element":"O","charge":0},{"id":"atom:36","x":-217.61346043359026,"y":150.56666231521817,"element":"C","charge":0},{"id":"atom:37","x":-252.25055597680856,"y":-228.84376402060343,"element":"H","charge":0},{"id":"atom:38","x":-183.06652488905155,"y":-162.28875036687276,"element":"H","charge":0},{"id":"atom:39","x":-298.34319003575337,"y":-42.458493450453055,"element":"H","charge":0},{"id":"atom:40","x":-344.480904094038,"y":-202.20614238925896,"element":"H","charge":0},{"id":"atom:41","x":-148.47450934517306,"y":-129.01124354000748,"element":"H","charge":0},{"id":"atom:42","x":-79.29047825741607,"y":-62.456229886276844,"element":"H","charge":0},{"id":"atom:43","x":-240.68231746273253,"y":70.69283784581526,"element":"H","charge":0},{"id":"atom:44","x":-148.42942934583323,"y":217.12167596894886,"element":"H","charge":0},{"id":"atom:45","x":-56.199081228603795,"y":190.48405433760422,"element":"H","charge":0},{"id":"atom:46","x":-102.33679528688839,"y":30.7364053987983,"element":"H","charge":0},{"id":"atom:47","x":1.4392513447470348,"y":130.5689258793943,"element":"H","charge":0},{"id":"atom:48","x":1.4167113450771571,"y":-42.497533875083825,"element":"H","charge":0},{"id":"atom:49","x":93.64705946230661,"y":-69.13515550642838,"element":"H","charge":0},{"id":"atom:50","x":139.78477352059116,"y":90.61249343237743,"element":"H","charge":0},{"id":"atom:51","x":47.55442540336175,"y":117.25011506372212,"element":"H","charge":0},{"id":"atom:52","x":170.42932158714157,"y":44.8146562279691,"element":"H","charge":0},{"id":"atom:53","x":143.9903402533784,"y":-46.72791788114518,"element":"H","charge":0},{"id":"atom:54","x":264.6625642428055,"y":60.48034787609405,"element":"H","charge":0},{"id":"atom:55","x":208.4968569113513,"y":50.182496867119305,"element":"H","charge":0},{"id":"atom:56","x":314.18741996818466,"y":11.04559878692646,"element":"H","charge":0},{"id":"atom:57","x":294.7621064252767,"y":51.7871115140859,"element":"H","charge":0},{"id":"atom:58","x":327.9417189889005,"y":-82.38163781742936,"element":"H","charge":0},{"id":"atom:59","x":362.13075202501506,"y":-72.41286761573694,"element":"H","charge":0},{"id":"atom:60","x":343.5338520082396,"y":-1.6724380106424233,"element":"H","charge":0},{"id":"atom:61","x":392.007045341037,"y":-11.45872831662936,"element":"H","charge":0},{"id":"atom:62","x":245.4603130917802,"y":-118.91587484417927,"element":"H","charge":0},{"id":"atom:63","x":305.3633843670631,"y":-104.10198780872648,"element":"H","charge":0},{"id":"atom:64","x":173.33413303505037,"y":-71.56524430677992,"element":"H","charge":0},{"id":"atom:65","x":215.36077090930897,"y":-110.22263848217109,"element":"H","charge":0},{"id":"atom:66","x":-204.294649617918,"y":196.68183637383288,"element":"H","charge":0},{"id":"atom:67","x":-230.93227124926258,"y":104.45148825660354,"element":"H","charge":0},{"id":"atom:68","x":-263.72863449220495,"y":163.8854731308905,"element":"H","charge":0}],"bts":[{"id":"atom:0","x":191.10827410158782,"y":2.561390794009086,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:1","x":178.33042563323167,"y":-43.70659585464171,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:2","x":131.87224957936274,"y":-55.77464779966258,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:3","x":98.19192199385003,"y":-21.574713096032646,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:4","x":110.96977046220618,"y":24.693273552618145,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:5","x":157.42794651607508,"y":36.761325497639035,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:6","x":70.91487259241975,"y":51.14332377262664,"element":"N","charge":0,"mass":"14.00700 dalton"},{"id":"atom:7","x":33.38173582462967,"y":21.222367164082748,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:8","x":50.239879467523544,"y":-23.719851215916652,"element":"S","charge":0,"mass":"32.06700 dalton"},{"id":"atom:9","x":-12.88625082402108,"y":34.00021563243899,"element":"S","charge":0,"mass":"32.06700 dalton"},{"id":"atom:10","x":-47.08618552765105,"y":0.3198880469262893,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:11","x":-93.35417217630182,"y":13.097736515282524,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:12","x":-127.55410687993177,"y":-20.582591070230176,"element":"C","charge":0,"mass":"12.01100 dalton"},{"id":"atom:13","x":-173.82209352858257,"y":-7.804742601873956,"element":"S","charge":0,"mass":"32.06700 dalton"},{"id":"atom:14","x":-186.59994199693875,"y":-54.07272925052474,"element":"O","charge":0,"mass":"15.99900 dalton"},{"id":"atom:15","x":-161.0442450602264,"y":38.4632440467768,"element":"O","charge":0,"mass":"15.99900 dalton"},{"id":"atom:16","x":-220.09008017723335,"y":4.973105866482251,"element":"O","charge":0,"mass":"15.99900 dalton","bounds":[-243.09789267723335,-7.02689413351775,32.015625,24.0]}],"ASP":[{"id":"N","x":-58.040263118608536,"y":-46.73294188388626,"element":"N","charge":0,"prepared":11,"deposited":2890,"depositedId":"2893","bounds":[-80.54026311860854,-58.73294188388626,31.0,24.0]},{"id":"CA","x":-19.03213062053967,"y":-18.76214284250912,"element":"C","charge":0,"prepared":12,"deposited":2891,"depositedId":"2894"},{"id":"C","x":-23.751486905487255,"y":29.00529037569643,"element":"C","charge":0,"prepared":13,"deposited":2892,"depositedId":"2895"},{"id":"O","x":-67.47897568850368,"y":48.80192455252484,"element":"O","charge":0,"prepared":14,"deposited":2893,"depositedId":"2896"},{"id":"CB","x":24.69535816247677,"y":-38.55877701933753,"element":"C","charge":0,"prepared":15,"deposited":2894,"depositedId":"2897"},{"id":"CG","x":63.70349066054563,"y":-10.587977977960398,"element":"C","charge":0,"prepared":16,"deposited":2895,"depositedId":"2898"},{"id":"OD1","x":107.43097944356208,"y":-30.384612154788808,"element":"O","charge":0,"prepared":17,"deposited":2896,"depositedId":"2899"},{"id":"OD2","x":58.984134375598046,"y":37.179455240245154,"element":"O","charge":-1,"prepared":18,"deposited":2897,"depositedId":"2900","bounds":[49.976321875598046,23.97945524024515,23.015625,25.200000000000003]}],"ARG":[{"id":"N","x":-108.05374361587081,"y":-47.36898186850104,"element":"N","charge":0,"prepared":0,"deposited":614,"depositedId":"615","bounds":[-130.55374361587081,-59.36898186850104,31.0,24.0]},{"id":"CA","x":-71.83723304994476,"y":-15.86716664416569,"element":"C","charge":0,"prepared":1,"deposited":615,"depositedId":"616"},{"id":"C","x":-81.01035001657951,"y":31.248159154521503,"element":"C","charge":0,"prepared":2,"deposited":616,"depositedId":"617"},{"id":"O","x":-126.39997754914032,"y":46.86166972887335,"element":"O","charge":0,"prepared":3,"deposited":617,"depositedId":"618"},{"id":"CB","x":-26.44760551738394,"y":-31.48067721851753,"element":"C","charge":0,"prepared":4,"deposited":618,"depositedId":"619"},{"id":"CG","x":9.768905048542123,"y":0.021138005817812555,"element":"C","charge":0,"prepared":5,"deposited":619,"depositedId":"620"},{"id":"CD","x":55.15853258110294,"y":-15.592372568534028,"element":"C","charge":0,"prepared":6,"deposited":620,"depositedId":"621"},{"id":"NE","x":91.375043147029,"y":15.909442655801318,"element":"N","charge":0,"prepared":7,"deposited":621,"depositedId":"622","bounds":[68.875043147029,3.9094426558013176,31.0,24.0]},{"id":"CZ","x":136.7646706795898,"y":0.29593208144947525,"element":"C","charge":0,"prepared":8,"deposited":622,"depositedId":"623"},{"id":"NH1","x":172.9811812455159,"y":31.79774730578482,"element":"N","charge":0,"prepared":9,"deposited":623,"depositedId":"624","bounds":[164.4811812455159,19.797747305784824,37.515625,27.5]},{"id":"NH2","x":145.93778764622456,"y":-46.81939371723763,"element":"N","charge":1,"prepared":10,"deposited":624,"depositedId":"625","bounds":[137.43778764622456,-60.019393717237634,45.515625,28.700000000000003]}]},"pages":{"ligand":{"analysis":"1IEP/baker-hubbard/0.25nm","generation":"5f6aee6029f9a2a2c2be32d4eb948ae70808690573e1b69a0850cdffd7048ca7","quantityChecked":false,"scope":["Structure 0 · Source 0","Retained query rows 4–5 of 5"],"offset":3,"total":5,"rows":[{"occ":3,"rel":3,"atoms":[{"parent":1,"index":98,"source":1584,"id":"receptor-atom:1515","role":"donor","name":"N","element":"N"},{"parent":1,"index":99,"source":1585,"id":"receptor-atom:1516","role":"hydrogen","name":"HN","element":"H"},{"parent":0,"index":4,"source":4,"id":"atom:4","role":"acceptor","element":"N"}],"values":{"donor_hydrogen_distance":"0.10198048832987604 nm","donor_acceptor_distance":"0.28992702530119513 nm","hydrogen_acceptor_distance":"0.19556027203908244 nm","dha_angle":"2.6634730139930745 radians","hda_angle":"0.3155629328304753 radians"}},{"occ":4,"rel":4,"atoms":[{"parent":2,"index":134,"source":2600,"id":"receptor-atom:2531","role":"donor","name":"N","element":"N"},{"parent":2,"index":135,"source":2601,"id":"receptor-atom:2532","role":"hydrogen","name":"HN","element":"H"},{"parent":0,"index":35,"source":35,"id":"atom:35","role":"acceptor","element":"O"}],"values":{"donor_hydrogen_distance":"0.10204773392878443 nm","donor_acceptor_distance":"0.290070353535138 nm","hydrogen_acceptor_distance":"0.19644004174302146 nm","dha_angle":"2.6391985704790186 radians","hda_angle":"0.3321710256241237 radians"}}]},"ionic":{"analysis":"1BRS_ARG83_ASP39_ionic_interface","generation":"e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751","quantityChecked":true,"scope":["Analysis · 1BRS_ARG83_ASP39_ionic_interface","Structure 0 · Source 0 · Stored structure 0 · Chemical state 0"],"offset":0,"total":1,"rows":[{"occ":0,"rel":0,"atoms":[{"parent":0,"index":7,"source":7,"id":"atom:7","role":"positive","topology":7,"name":"NE","element":"N","deposited":621},{"parent":0,"index":8,"source":8,"id":"atom:8","role":"positive","topology":8,"name":"CZ","element":"C","deposited":622},{"parent":0,"index":9,"source":9,"id":"atom:9","role":"positive","topology":9,"name":"NH1","element":"N","deposited":623},{"parent":0,"index":10,"source":10,"id":"atom:10","role":"positive","topology":10,"name":"NH2","element":"N","deposited":624},{"parent":1,"index":16,"source":16,"id":"atom:16","role":"negative","topology":16,"name":"CG","element":"C","deposited":2895},{"parent":1,"index":17,"source":17,"id":"atom:17","role":"negative","topology":17,"name":"OD1","element":"O","deposited":2896},{"parent":1,"index":18,"source":18,"id":"atom:18","role":"negative","topology":18,"name":"OD2","element":"O","deposited":2897}],"values":{"distance":"0.24972514891376116 nm","negative_charge":"-1 e","positive_charge":"1 e"}}]},"water":{"analysis":"4G0C_deuterated_water_bridge_control","generation":"986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2","quantityChecked":true,"scope":["Analysis · 4G0C_deuterated_water_bridge_control","Structure 0 · Source 0 · Stored structure 0 · Chemical state 0"],"offset":0,"total":1,"rows":[{"occ":0,"rel":0,"atoms":[{"parent":2,"index":32,"source":4392,"id":"atom:4392","role":"leg_1_donor","topology":32,"name":"O","element":"O"},{"parent":2,"index":34,"source":4394,"id":"atom:4394","role":"leg_1_hydrogen","topology":34,"name":"D2","element":"H","isotope":2},{"parent":0,"index":3,"source":3050,"id":"atom:3050","role":"leg_1_acceptor","topology":3,"name":"O","element":"O"},{"parent":1,"index":21,"source":4066,"id":"atom:4066","role":"leg_2_donor","topology":21,"name":"N4","element":"N"},{"parent":1,"index":31,"source":4076,"id":"atom:4076","role":"leg_2_hydrogen","topology":31,"name":"DN4","element":"H","isotope":2},{"parent":2,"index":32,"source":4392,"id":"atom:4392","role":"leg_2_acceptor","topology":32,"name":"O","element":"O"}],"values":{"leg_1_dha_angle":"2.910529684388727 radians","leg_1_donor_acceptor_distance":"0.26831641768628317 nm","leg_1_donor_hydrogen_distance":"0.09562865679282542 nm","leg_1_hda_angle":"0.14935147697163118 radians","leg_1_hydrogen_acceptor_distance":"0.17433398980118595 nm","leg_2_dha_angle":"2.605288168047515 radians","leg_2_donor_acceptor_distance":"0.3450967110825602 nm","leg_2_donor_hydrogen_distance":"0.10574095706016663 nm","leg_2_hda_angle":"0.3790937739655328 radians","leg_2_hydrogen_acceptor_distance":"0.24994569410173886 nm"}}]},"early":{"analysis":"barnase-barstar-legacy-covalent-control@1","generation":"6fa5473892b56242dec2ff12c2ee000eb75aa79f964982f5837756a096656ee7","quantityChecked":true,"scope":["Analysis · barnase-barstar-legacy-covalent-control@1","Structure 0 · Source 0 · Stored structure 0 · Chemical state 0","Retained query rows 1–8 of 16"],"offset":0,"total":16,"rows":[{"occ":0,"rel":0,"atoms":[{"parent":0,"index":431,"source":431,"id":"atom:431","role":"donor","topology":431,"name":"NZ","element":"N"},{"parent":0,"index":432,"source":432,"id":"atom:432","role":"hydrogen","topology":432,"name":"HZ1","element":"H"},{"parent":1,"index":2400,"source":2400,"id":"atom:2400","role":"acceptor","topology":2400,"name":"OG1","element":"O"}],"values":{"dha_angle":"2.9642562930054854 radians","donor_acceptor_distance":"0.2899809981274056 nm","donor_hydrogen_distance":"0.10100012901610979 nm","hda_angle":"0.11585476469171535 radians","hydrogen_acceptor_distance":"0.1900169573029878 nm"}},{"occ":1,"rel":1,"atoms":[{"parent":0,"index":431,"source":431,"id":"atom:431","role":"donor","topology":431,"name":"NZ","element":"N"},{"parent":0,"index":433,"source":433,"id":"atom:433","role":"hydrogen","topology":433,"name":"HZ2","element":"H"},{"parent":1,"index":2361,"source":2361,"id":"atom:2361","role":"acceptor","topology":2361,"name":"OD1","element":"O"}],"values":{"dha_angle":"2.7688308185634134 radians","donor_acceptor_distance":"0.2736385377941639 nm","donor_hydrogen_distance":"0.10100034678187272 nm","hda_angle":"0.23793104734034998 radians","hydrogen_acceptor_distance":"0.17709086449414768 nm"}},{"occ":2,"rel":2,"atoms":[{"parent":0,"index":858,"source":858,"id":"atom:858","role":"donor","topology":858,"name":"N","element":"N"},{"parent":0,"index":859,"source":859,"id":"atom:859","role":"hydrogen","topology":859,"name":"H","element":"H"},{"parent":1,"index":2296,"source":2296,"id":"atom:2296","role":"acceptor","topology":2296,"name":"OD1","element":"O"}],"values":{"dha_angle":"2.9528326247183063 radians","donor_acceptor_distance":"0.2851750127386361 nm","donor_hydrogen_distance":"0.10100048911833455 nm","hda_angle":"0.12225413132649159 radians","hydrogen_acceptor_distance":"0.18533809165292964 nm"}},{"occ":3,"rel":3,"atoms":[{"parent":0,"index":876,"source":876,"id":"atom:876","role":"donor","topology":876,"name":"NH1","element":"N"},{"parent":0,"index":878,"source":878,"id":"atom:878","role":"hydrogen","topology":878,"name":"HH12","element":"H"},{"parent":1,"index":2969,"source":2969,"id":"atom:2969","role":"acceptor","topology":2969,"name":"OE1","element":"O"}],"values":{"dha_angle":"2.6804553369164092 radians","donor_acceptor_distance":"0.26945852279457705 nm","donor_hydrogen_distance":"0.10100066327299681 nm","hda_angle":"0.2935680431089666 radians","hydrogen_acceptor_distance":"0.1752333999014136 nm"}},{"occ":4,"rel":4,"atoms":[{"parent":0,"index":879,"source":879,"id":"atom:879","role":"donor","topology":879,"name":"NH2","element":"N"},{"parent":0,"index":880,"source":880,"id":"atom:880","role":"hydrogen","topology":880,"name":"HH21","element":"H"},{"parent":1,"index":2969,"source":2969,"id":"atom:2969","role":"acceptor","topology":2969,"name":"OE1","element":"O"}],"values":{"dha_angle":"2.638279078049777 radians","donor_acceptor_distance":"0.27168134404464084 nm","donor_hydrogen_distance":"0.10100053408532704 nm","hda_angle":"0.3230267017820011 radians","hydrogen_acceptor_distance":"0.1788026421265211 nm"}},{"occ":5,"rel":5,"atoms":[{"parent":0,"index":882,"source":882,"id":"atom:882","role":"donor","topology":882,"name":"N","element":"N"},{"parent":0,"index":883,"source":883,"id":"atom:883","role":"hydrogen","topology":883,"name":"H","element":"H"},{"parent":1,"index":2297,"source":2297,"id":"atom:2297","role":"acceptor","topology":2297,"name":"OD2","element":"O"}],"values":{"dha_angle":"3.0300290009966795 radians","donor_acceptor_distance":"0.2898604822322152 nm","donor_hydrogen_distance":"0.10100042443160348 nm","hda_angle":"0.07276071329698583 radians","hydrogen_acceptor_distance":"0.1892697649711268 nm"}},{"occ":6,"rel":6,"atoms":[{"parent":0,"index":1253,"source":1253,"id":"atom:1253","role":"donor","topology":1253,"name":"NH1","element":"N"},{"parent":0,"index":1254,"source":1254,"id":"atom:1254","role":"hydrogen","topology":1254,"name":"HH11","element":"H"},{"parent":1,"index":2412,"source":2412,"id":"atom:2412","role":"acceptor","topology":2412,"name":"O","element":"O"}],"values":{"dha_angle":"2.7813495599198625 radians","donor_acceptor_distance":"0.28101640654745424 nm","donor_hydrogen_distance":"0.1009999945811371 nm","hda_angle":"0.23320919119449782 radians","hydrogen_acceptor_distance":"0.1842350651508272 nm"}},{"occ":7,"rel":7,"atoms":[{"parent":0,"index":1253,"source":1253,"id":"atom:1253","role":"donor","topology":1253,"name":"NH1","element":"N"},{"parent":0,"index":1255,"source":1255,"id":"atom:1255","role":"hydrogen","topology":1255,"name":"HH12","element":"H"},{"parent":1,"index":2361,"source":2361,"id":"atom:2361","role":"acceptor","topology":2361,"name":"OD1","element":"O"}],"values":{"dha_angle":"2.711837176850505 radians","donor_acceptor_distance":"0.2767952353164948 nm","donor_hydrogen_distance":"0.10100028052551609 nm","hda_angle":"0.27713204970548294 radians","hydrogen_acceptor_distance":"0.1817615783098038 nm"}}]},"late":{"analysis":"barnase-barstar-legacy-covalent-control@1","generation":"6fa5473892b56242dec2ff12c2ee000eb75aa79f964982f5837756a096656ee7","quantityChecked":true,"scope":["Analysis · barnase-barstar-legacy-covalent-control@1","Structure 0 · Source 0 · Stored structure 0 · Chemical state 0","Retained query rows 9–16 of 16"],"offset":8,"total":16,"rows":[{"occ":8,"rel":8,"atoms":[{"parent":0,"index":1256,"source":1256,"id":"atom:1256","role":"donor","topology":1256,"name":"NH2","element":"N"},{"parent":0,"index":1258,"source":1258,"id":"atom:1258","role":"hydrogen","topology":1258,"name":"HH22","element":"H"},{"parent":1,"index":2361,"source":2361,"id":"atom:2361","role":"acceptor","topology":2361,"name":"OD1","element":"O"}],"values":{"dha_angle":"2.5646192947217226 radians","donor_acceptor_distance":"0.2836314199222016 nm","donor_hydrogen_distance":"0.10100030609177198 nm","hda_angle":"0.3814833002694636 radians","hydrogen_acceptor_distance":"0.19357885451470042 nm"}},{"occ":9,"rel":9,"atoms":[{"parent":0,"index":1256,"source":1256,"id":"atom:1256","role":"donor","topology":1256,"name":"NH2","element":"N"},{"parent":0,"index":1258,"source":1258,"id":"atom:1258","role":"hydrogen","topology":1258,"name":"HH22","element":"H"},{"parent":1,"index":2362,"source":2362,"id":"atom:2362","role":"acceptor","topology":2362,"name":"OD2","element":"O"}],"values":{"dha_angle":"2.2489666256270335 radians","donor_acceptor_distance":"0.29911640989914606 nm","donor_hydrogen_distance":"0.10100030609177198 nm","hda_angle":"0.6265527190954574 radians","hydrogen_acceptor_distance":"0.22522626741299956 nm"}},{"occ":10,"rel":10,"atoms":[{"parent":0,"index":1311,"source":1311,"id":"atom:1311","role":"donor","topology":1311,"name":"NE","element":"N"},{"parent":0,"index":1312,"source":1312,"id":"atom:1312","role":"hydrogen","topology":1312,"name":"HE","element":"H"},{"parent":1,"index":2362,"source":2362,"id":"atom:2362","role":"acceptor","topology":2362,"name":"OD2","element":"O"}],"values":{"dha_angle":"2.456623176026 radians","donor_acceptor_distance":"0.2923544626211424 nm","donor_hydrogen_distance":"0.10100027389916821 nm","hda_angle":"0.46462823370002876 radians","hydrogen_acceptor_distance":"0.20706770004394118 nm"}},{"occ":11,"rel":11,"atoms":[{"parent":0,"index":1317,"source":1317,"id":"atom:1317","role":"donor","topology":1317,"name":"NH2","element":"N"},{"parent":0,"index":1319,"source":1319,"id":"atom:1319","role":"hydrogen","topology":1319,"name":"HH22","element":"H"},{"parent":1,"index":2362,"source":2362,"id":"atom:2362","role":"acceptor","topology":2362,"name":"OD2","element":"O"}],"values":{"dha_angle":"2.6778387758589988 radians","donor_acceptor_distance":"0.270547668140991 nm","donor_hydrogen_distance":"0.10100057858201422 nm","hda_angle":"0.2959790819193924 radians","hydrogen_acceptor_distance":"0.1764159887568708 nm"}},{"occ":12,"rel":12,"atoms":[{"parent":0,"index":1568,"source":1568,"id":"atom:1568","role":"donor","topology":1568,"name":"ND1","element":"N"},{"parent":0,"index":1569,"source":1569,"id":"atom:1569","role":"hydrogen","topology":1569,"name":"HD1","element":"H"},{"parent":1,"index":2194,"source":2194,"id":"atom:2194","role":"acceptor","topology":2194,"name":"O","element":"O"}],"values":{"dha_angle":"2.561904508692929 radians","donor_acceptor_distance":"0.29579918467755006 nm","donor_hydrogen_distance":"0.1010002660983718 nm","hda_angle":"0.39154715053783534 radians","hydrogen_acceptor_distance":"0.20607919470162397 nm"}},{"occ":13,"rel":13,"atoms":[{"parent":0,"index":1610,"source":1610,"id":"atom:1610","role":"donor","topology":1610,"name":"NE2","element":"N"},{"parent":0,"index":1612,"source":1612,"id":"atom:1612","role":"hydrogen","topology":1612,"name":"HE22","element":"H"},{"parent":1,"index":2237,"source":2237,"id":"atom:2237","role":"acceptor","topology":2237,"name":"O","element":"O"}],"values":{"dha_angle":"2.8295752016101563 radians","donor_acceptor_distance":"0.2892575432484903 nm","donor_hydrogen_distance":"0.10100015082859837 nm","hda_angle":"0.2046230682113088 radians","hydrogen_acceptor_distance":"0.19146758333035524 nm"}},{"occ":14,"rel":14,"atoms":[{"parent":1,"index":2264,"source":2264,"id":"atom:2264","role":"donor","topology":2264,"name":"ND2","element":"N"},{"parent":1,"index":2266,"source":2266,"id":"atom:2266","role":"hydrogen","topology":2266,"name":"HD22","element":"H"},{"parent":0,"index":1563,"source":1563,"id":"atom:1563","role":"acceptor","topology":1563,"name":"O","element":"O"}],"values":{"dha_angle":"2.8236763267382385 radians","donor_acceptor_distance":"0.2958173239699823 nm","donor_hydrogen_distance":"0.10100021340373305 nm","hda_angle":"0.21098649084967094 radians","hydrogen_acceptor_distance":"0.19818877602984777 nm"}},{"occ":15,"rel":15,"atoms":[{"parent":1,"index":2267,"source":2267,"id":"atom:2267","role":"donor","topology":2267,"name":"N","element":"N"},{"parent":1,"index":2268,"source":2268,"id":"atom:2268","role":"hydrogen","topology":2268,"name":"H","element":"H"},{"parent":0,"index":896,"source":896,"id":"atom:896","role":"acceptor","topology":896,"name":"OE2","element":"O"}],"values":{"dha_angle":"2.7147890806694006 radians","donor_acceptor_distance":"0.2806979293337143 nm","donor_hydrogen_distance":"0.10100052594003452 nm","hda_angle":"0.277295256566518 radians","hydrogen_acceptor_distance":"0.18562645279120515 nm"}}]}}}</script>
+<script>
+// This is a read-only storyboard. No file reader, plugins, chemistry or network.
+const $ = (s) => document.querySelector(s);
+const { molecules, pages } = JSON.parse($("#records").textContent);
+const cases = ["ligand", "ionic", "interface", "water", "bts"];
+const state = {
+  ligand: 0,
+  independent: false,
+  side: "ASP",
+  page: "early",
+  contact: 0,
+  leg: 0,
+  full: false,
+};
+const picks = { sti: "atom:4", bts: "atom:0", ASP: "OD1", ARG: "NH2" };
+const names = { sti: "STI", bts: "BTS", ASP: "ASP D39", ARG: "ARG A83" };
+const protein = ["Barnase", "Barstar"];
+const residue = ["STI", "MET A318", "ASP A381"];
+const partners = ["PRO", "AZM", "DOD"];
+const pathRoles = ["Donor", "Hydrogen", "Acceptor"];
+const fields = {
+  hydrogen_acceptor_distance: "H ··· A distance",
+  donor_acceptor_distance: "D ··· A distance",
+  donor_hydrogen_distance: "D — H distance",
+  dha_angle: "D–H–A angle",
+  hda_angle: "H–D–A angle",
+};
+const title = (type, text, extra = "") =>
+  `<div class="heading"><div><div class="eyebrow">${type}</div><h1>${text}</h1></div>${extra}</div>`;
+const control = (id, text) => `<button class="control" id="${id}">${text}</button>`;
+const paragraph = (text) => `<p class="caption">${text}</p>`;
+const button = (attribute, value, text, active, cls = "") =>
+  `<button class="${cls}" data-${attribute}="${value}" aria-pressed="${active}">${text}</button>`;
+const pill = (text, warn = false) => `<span class="pill${warn ? " warn" : ""}">${text}</span>`;
+const detail = (key, value) => `<div class="datum"><span>${key}</span><code>${value}</code></div>`;
+const molecule = () =>
+  mode === "ionic" ? state.side : mode === "ligand" && !state.independent ? "sti" : "bts";
+const capture = () => pages[mode === "interface" ? state.page : mode];
+const observation = () =>
+  capture()?.rows[mode === "ligand" ? state.ligand : mode === "interface" ? state.contact : 0];
+const reading = (value, full = false) => {
+  const [n, unit] = value.split(" ");
+  return full || unit === "e" ? value : `${Number(n).toFixed(4)} ${unit}`;
+};
+const ha = (row, prefix = "") => reading(row.values[prefix + "hydrogen_acceptor_distance"]);
+const selected = (key, atom) => picks[key] === atom.id;
+let mode;
+function atomPanel(key) {
+  const rows = molecules[key],
+    atom = rows.find((a) => selected(key, a));
+  let description,
+    note,
+    heading,
+    action = "";
+  if (key === "sti") {
+    heading = "STI · 1IEP ligand";
+    description = `${pill("Diagram participant")} <span>69 atoms · 73 bonds · Explicit H</span>`;
+    action = control("reference", "Compare BTS");
+    const role = pages.ligand.rows.findIndex((o) => o.atoms[2].id === atom.id);
+    note =
+      role < 0
+        ? "No role on this page"
+        : `Acceptor · Occurrence ${pages.ligand.rows[role].occ} <span class="narrow">· H ··· A ≈ <span style="white-space:nowrap">${ha(pages.ligand.rows[role])}</span></span>`;
+  } else if (key === "bts") {
+    heading = "BTS · Reference mass";
+    description = `${mode === "ligand" ? pill("Independent reference", true) + " Outside the 1IEP analysis" : "PDB Chemical Component Dictionary · 17 atoms"}`;
+    if (mode === "ligand") action = control("reference", "Return to STI");
+    note = atom.mass + " · RDKit reference mass";
+  } else {
+    const isAsp = key === "ASP";
+    heading = `${names[key]} · ${isAsp ? "Barstar" : "Barnase"}`;
+    description = pill("Diagram participant") + " Open fragment · Unassigned stereo";
+    action = `<div class="switch">${["ARG", "ASP"].map((k) => button("side", k, names[k], key === k)).join("")}</div>`;
+    note = `Prepared index ${atom.prepared} · Deposited index ${atom.deposited} · ID ${atom.depositedId}<span class="narrow"><br>NH2 ··· OD1 minimum ≈ ${reading(observation().values.distance)}</span>`;
+  }
+  const options = rows
+    .map(
+      (a) =>
+        `<option ${selected(key, a) ? "selected" : ""} value="${a.id}">${a.id} · ${a.element}</option>`,
+    )
+    .join("");
+  const guide =
+    key === "bts"
+      ? "Reference atomic mass · 0 to 40+ dalton · Three annotations"
+      : key === "sti"
+        ? "Numbers identify occurrences. The circle below enlarges the selected atom."
+        : "Blue bars mark the two peptide bonds leaving this fragment.";
+  return (
+    title("Molecular view", heading, action) +
+    `<div class="tagline">${description}</div>
+      <div class="drawing"></div>
+      <p class="caption guide">${guide}</p>
+      <div class="atomline">
+       <span class="symbol">${atom.element}</span>
+       <div class="info"><div class="row"><select id="atom" aria-label="Inspect atom">${options}</select><span class="caption">Formal charge ${atom.charge}</span></div>
+       <p class="caption" id="identity">${note}</p></div>
+      </div>`
+  );
+}
+function paint(key) {
+  const svg = $("#" + key)
+    .content.querySelector("svg")
+    .cloneNode(true);
+  const rows = molecules[key];
+  if (key === "sti") svg.setAttribute("viewBox", "-422 -253 835 494");
+  if (key === "bts") {
+    // Move the caption outside the ring for this study. Preserve its anchor.
+    const group = svg.querySelector('[data-annotation-kind="label"]');
+    group.querySelector("line").setAttribute("y2", "83");
+    group.querySelector("line").setAttribute("x2", "191");
+    for (const el of group.querySelectorAll("text,rect"))
+      el.setAttribute("transform", "translate(0 118)");
+    svg.setAttribute("viewBox", "-259 -118 484 237");
+  }
+  for (const label of svg.querySelectorAll("text[data-atom-id]"))
+    label.dataset.element = rows.find((a) => a.id === label.dataset.atomId).element;
+  const start = svg.querySelector("[data-layer]");
+  for (const a of rows) {
+    const isCurrent = selected(key, a);
+    const role = key === "sti" ? pages.ligand.rows.find((o) => o.atoms[2].id === a.id) : undefined;
+    const group =
+      (key === "ASP" || key === "ARG") &&
+      pages.ionic.rows[0].atoms.some((x) => x.topology === a.prepared);
+    const tag = (name, attrs) => {
+      const el = document.createElementNS(svg.namespaceURI, name);
+      for (const [n, v] of Object.entries(attrs)) el.setAttribute(n, v);
+      return el;
+    };
+    if (isCurrent || role || group) {
+      const box = a.bounds;
+      const shape = box
+        ? { x: box[0] - 4, y: box[1] - 4, width: box[2] + 8, height: box[3] + 8, rx: 10 }
+        : { cx: a.x, cy: a.y, r: key === "bts" ? 16 : 17 };
+      const outline = tag(box ? "rect" : "circle", {
+        ...shape,
+        fill: key === "bts" ? "none" : isCurrent ? "#adf1dc" : "#e1f5ef",
+        stroke: isCurrent ? "#00786d" : "#52a99a",
+        "stroke-width": isCurrent ? 2.6 : 1.5,
+        "stroke-dasharray": isCurrent ? "none" : "4 3",
+      });
+      svg.insertBefore(outline, start);
+    }
+    if (role) {
+      // The two callouts are placed for this retained ligand only.
+      const x = role.occ === 3 ? -394 : -29,
+        y = role.occ === 3 ? -129 : -90;
+      svg.insertBefore(
+        tag("line", {
+          x1: role.occ === 3 ? a.x - 17 : a.x,
+          y1: role.occ === 3 ? a.y : a.y - 17,
+          x2: x,
+          y2: y,
+          stroke: "#168677",
+          "stroke-width": 1.8,
+          "stroke-dasharray": "4 4",
+        }),
+        start,
+      );
+      const pin = tag("g", { "data-pick": a.id, cursor: "pointer" });
+      pin.append(
+        tag("circle", {
+          cx: x,
+          cy: y,
+          r: 16,
+          fill: isCurrent ? "#00675d" : "#fff",
+          stroke: "#00786e",
+          "stroke-width": 2,
+        }),
+      );
+      const number = tag("text", {
+        x,
+        y: y + 6,
+        "text-anchor": "middle",
+        "font-weight": 600,
+        "font-size": 18,
+        fill: isCurrent ? "white" : "#00675d",
+      });
+      number.textContent = role.occ;
+      pin.append(number);
+      svg.append(pin);
+    }
+    const hit = a.bounds
+      ? tag("rect", {
+          x: a.bounds[0] - 4,
+          y: a.bounds[1] - 4,
+          width: a.bounds[2] + 8,
+          height: a.bounds[3] + 8,
+          rx: 10,
+          fill: "transparent",
+          "data-pick": a.id,
+        })
+      : tag("circle", { cx: a.x, cy: a.y, r: 18, fill: "transparent", "data-pick": a.id });
+    const hint = tag("title", {});
+    hint.textContent = `${a.element} · ${a.id}`;
+    hit.append(hint);
+    svg.append(hit);
+  }
+  if (key === "sti") {
+    // A crop of the same scene keeps the selected label legible at fit.
+    const local = document.createElementNS(svg.namespaceURI, "g");
+    local.id = "ligand-art";
+    for (const el of [...svg.children])
+      if (el.tagName !== "defs" && !el.hasAttribute("data-pick")) local.append(el);
+    svg.prepend(local);
+    const { x, y } = rows.find((a) => selected(key, a));
+    $(".symbol").outerHTML =
+      `<svg class="lens" viewBox="${x - 28} ${y - 28} 56 56" aria-label="Selected atom, enlarged crop"><use href="#ligand-art"/></svg>`;
+  }
+  $(".drawing").append(svg);
+}
+function measure(row, prefix = "") {
+  const list =
+    mode === "ionic"
+      ? {
+          distance: "Minimum distance",
+          positive_charge: "Positive group",
+          negative_charge: "Negative group",
+        }
+      : fields;
+  const lines = Object.entries(list)
+    .map(([key, title], i) => {
+      const raw = row.values[prefix + key];
+      return `<div class="datum ${i === 0 ? "primary" : ""}"><span>${title}</span><code data-reading="${prefix + key}" class="value">${reading(raw, state.full)}</code></div>`;
+    })
+    .join("");
+  return `<section class="measure" aria-label="Selected measurements"><div class="heading"><h3>${prefix ? `Leg ${state.leg + 1} · ` : ""}Measurements</h3>
+      <button id="precision">${state.full ? "Round values" : "Full precision"}</button></div>${lines}</section>`;
+}
+function path(atoms, active) {
+  return `<div class="path">${atoms
+    .map((a, i) => {
+      const ligand = mode === "ligand",
+        water = mode === "water";
+      const parent = (ligand ? residue : water ? partners : protein)[a.parent];
+      const id = ligand ? (i === 2 ? a.id : "source " + a.source) : "index " + a.topology;
+      const glyph = a.name ?? a.element;
+      return `<span class="node${active === i ? " active" : ""}"><small>${pathRoles[i]}</small><strong>${glyph}</strong><b>${parent}</b><code>${id}</code></span>`;
+    })
+    .join("")}</div>`;
+}
+function ligand() {
+  const row = observation();
+  const options = pages.ligand.rows.map((r, i) => {
+    const atom = r.atoms[2];
+    return button(
+      "visit",
+      i,
+      `<span class="index">${r.occ}</span><b>${residue[r.atoms[0].parent]} → STI</b><span>${atom.element} · ${atom.id}</span><span class="value">${ha(r)}</span>`,
+      state.ligand === i,
+      "option",
+    );
+  });
+  return (
+    title("Interaction view", "Hydrogen bonds") +
+    `<div class="heading"><span>Baker–Hubbard</span><span class="caption">H ··· A distance</span></div>
+      <div class="options">${options.join("")}</div>
+      ${path(row.atoms, 2)}
+      ${paragraph(state.independent ? "The acceptor belongs to STI. BTS is independent." : `Occurrence ${row.occ} · Receptor source indices`)}
+      ${measure(row)}`
+  );
+}
+function ionic() {
+  const row = observation();
+  const groups = ["ARG", "ASP"]
+    .map(
+      (key, i) => `<div class="charge">
+      <div class="heading"><b>${names[key]}</b><span class="${i ? "minus" : "plus"}">${i ? "− Negative · 3 atoms" : "+ Positive · 4 atoms"}</span></div>
+      <div class="row">${row.atoms
+        .filter((a) => a.parent === i)
+        .map((a) => button("member", a.name, a.name, state.side === key && picks[key] === a.name))
+        .join("")}</div></div>`,
+    )
+    .join("");
+  return (
+    title("Interaction view", "Ionic contact") +
+    `<div>${groups}</div>
+      <div class="junction"><div class="eyebrow">Closest pair · Prepared indices</div>
+      <h2>NH2 (10) ··· OD1 (17)</h2>
+      <p class="prompt">This pair defines the minimum across both groups.</p></div>
+      ${measure(row)}${paragraph("The historical hydrogen bonds use a separate preparation.")}`
+  );
+}
+function historical() {
+  const deck = capture();
+  const paging = ["early", "late"]
+    .map((key, i) => button("page", key, i ? "Rows 9–16" : "Rows 1–8", state.page === key))
+    .join("");
+  const items = deck.rows.map((row, i) => {
+    const [d, h, a] = row.atoms;
+    const pair = `${d.name}–${h.name}`;
+    const line = `<span class="index">${row.occ}</span><b>${d.parent === 0 ? pair : a.name}</b>
+        <span class="track">${d.parent === 0 ? "" : "← "}${ha(row)}${d.parent === 0 ? " →" : ""}</span>
+        <b>${d.parent === 0 ? a.name : pair}</b>`;
+    return button("contact", i, line, state.contact === i, "rung");
+  });
+  return (
+    title("Interaction view · 1BRS", "Barnase and barstar", `<div class="switch">${paging}</div>`) +
+    `<div class="tagline">${pill("Historical preparation", true)} Baker–Hubbard · Assumes complete connectivity</div>
+      <div class="ladder"><div class="rung"><span>#</span><span>Barnase</span><span>H ··· A <span class="wide">distance</span></span><span>Barstar</span></div>
+      ${items.join("")}</div>` +
+    paragraph("Arrows point to the acceptor. # identifies the original occurrence.")
+  );
+}
+function contactDetail() {
+  const row = observation();
+  return (
+    title("Selected hydrogen bond", "Occurrence " + row.occ, pill("Relation " + row.rel)) +
+    path(row.atoms) +
+    paragraph(`Prepared atom indices · ${protein[row.atoms[0].parent]} donates`) +
+    measure(row)
+  );
+}
+function bridge() {
+  const row = observation();
+  const legs = [0, 1].map((i) => {
+    const head = `<span class="heading"><b>Leg ${i + 1}</b><span class="value">H ··· A &nbsp;${ha(row, `leg_${i + 1}_`)}</span></span>`;
+    return button(
+      "leg",
+      i,
+      head + path(row.atoms.slice(i * 3, i * 3 + 3), state.leg === i ? 1 : -1),
+      state.leg === i,
+      "bridge",
+    );
+  });
+  return (
+    title("Interaction view · 4G0C", "Water bridge", pill("One occurrence")) +
+    legs.join("") +
+    paragraph(
+      "Prepared atom 32 is the same water oxygen on both legs. It donates on leg 1 and accepts on leg 2.",
+    )
+  );
+}
+function legDetail() {
+  const row = observation();
+  const a = row.atoms[state.leg * 3 + 1];
+  return (
+    title(
+      "Selected hydrogen",
+      `${partners[a.parent]} · ${a.name}`,
+      pill("Leg " + (state.leg + 1)),
+    ) +
+    `<div class="junction"><div class="big">²H · Deuterium</div>
+      ${paragraph(`Element ${a.element} · Isotope ${a.isotope}`)}</div>
+      <section>${detail("Prepared index", a.topology)}${detail("Source index", a.source)}${detail("Native role", a.role)}</section>` +
+    measure(row, `leg_${state.leg + 1}_`)
+  );
+}
+function mass() {
+  const atoms = molecules.bts;
+  return (
+    title("Molecular inspector", "Reference atomic mass") +
+    `<section><div class="big">${atoms.find((a) => selected("bts", a)).mass}</div>
+      <div class="spectrum"></div><div class="row spread"><small>0</small><small>40 or more · dalton</small></div></section>
+      <div class="masses">${atoms.map((a) => button("pick", a.id, `<code>${a.id}</code> <b>${a.element}</b>`, selected("bts", a))).join("")}</div>
+      ${paragraph("All 17 atoms have a recorded mass. The scale applies to the atom circles. Blue marks are annotations.")}`
+  );
+}
+function draw() {
+  document
+    .querySelectorAll("nav button")
+    .forEach((b) => b.setAttribute("aria-pressed", mode === b.dataset.case));
+  $("article").innerHTML =
+    mode === "interface" ? historical() : mode === "water" ? bridge() : atomPanel(molecule());
+  if ($(".drawing")) paint(molecule());
+  $("aside").innerHTML = { bts: mass, ligand, ionic, interface: contactDetail, water: legDetail }[
+    mode
+  ]();
+  const deck = capture();
+  $("#status").innerHTML = deck
+    ? `<b>Structure 0</b>
+     <span id="coverage">${deck.rows.length} visible · ${deck.rows.length} retained · ${deck.total} in query</span>
+     ${deck.quantityChecked ? pill("Quantities checked at capture") : pill("Unverified measurements", true)}
+     <span>Lengths are schematic</span>`
+    : `<b>Independent molecule</b> ${pill("RDKit · Reference layer")} <span>No interaction analysis</span>`;
+}
+function record() {
+  const row = observation();
+  const deck = capture();
+  const source = deck
+    ? `<p>Analysis &nbsp; <code>${deck.analysis}</code></p><small>${mode === "ligand" ? "Analysis generation" : "File SHA-256"}</small><br><code>${deck.generation}</code>
+     <p>${mode === "ionic" ? "Minimum distance ≤ 0.35 nm. The closest pair comes from the stored coordinate review." : "Baker–Hubbard · H ··· A &lt; 0.25 nm and D–H–A &gt; 2.0943951023931953 radians."}</p><p>${deck.scope.join(" · ")}</p>
+     ${detail("Occurrence / relation", row.occ + " / " + row.rel)}
+     ${row.atoms.map((a) => detail(a.role + " · " + (a.name ?? a.id), "analysis " + a.index + " · source " + a.source + (a.deposited != null ? " · deposited " + a.deposited : ""))).join("")}
+     <p>${deck.quantityChecked ? "Captured after Python host verification of the H5MSM page." : "The gallery JSON passed schema checks only. Its measurements are unverified."}</p>`
+    : "";
+  const bts = mode === "bts" || (mode === "ligand" && state.independent);
+  $("#details").innerHTML =
+    `<p>Design study · MolSysSketcher ba58b53. This offline page shows fixed examples. It cannot verify a file or export a scientific result.</p>
+     ${bts ? "<p>BTS is a separate reference from the PDB Chemical Component Dictionary. Its mass layer comes from RDKit.</p>" : ""}
+     ${source}
+     ${deck ? "<p>Distances and angles are rounded to four decimals. Full precision shows the original values and units in Measurements.</p>" : ""}`;
+  $("dialog").showModal();
+  $("dialog").scrollTop = 0;
+}
+function choose(id) {
+  const key = molecule();
+  picks[key] = id;
+  if (key === "sti") {
+    const i = pages.ligand.rows.findIndex((r) => r.atoms[2].id === id);
+    if (i >= 0) state.ligand = i;
+  }
+}
+function activate() {
+  mode = cases.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ligand";
+  state.independent = false;
+  state.full = false;
+  draw();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", activate);
+document.addEventListener("change", (e) => {
+  if (e.target.id === "atom") {
+    choose(e.target.value);
+    draw();
+    $("#atom").focus({ preventScroll: true });
+  }
+});
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("button,[data-pick]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.case) {
+    if (mode !== d.case) location.hash = d.case;
+    return;
+  }
+  if (el.id === "record") {
+    record();
+    return;
+  }
+  if (el.id === "close") {
+    $("dialog").close();
+    return;
+  }
+  if (el.id === "reference") state.independent = !state.independent;
+  if (el.id === "precision") state.full = !state.full;
+  if (d.pick) choose(d.pick);
+  if (d.side) state.side = d.side;
+  if (d.member) {
+    state.side = observation().atoms.find((a) => a.name === d.member).parent === 0 ? "ARG" : "ASP";
+    choose(d.member);
+  }
+  if (d.visit) {
+    state.ligand = Number(d.visit);
+    picks.sti = observation().atoms[2].id;
+  }
+  if (d.page) {
+    state.page = d.page;
+    state.contact = 0;
+  }
+  if (d.contact) state.contact = Number(d.contact);
+  if (d.leg) state.leg = Number(d.leg);
+  draw();
+  if (el.tagName === "BUTTON") {
+    const attribute = Array.from(el.attributes).find((a) => a.name.startsWith("data-"));
+    const selector = el.id
+      ? "#" + el.id
+      : attribute && `button[${attribute.name}="${attribute.value}"]`;
+    if (selector) $(selector)?.focus({ preventScroll: true });
+  }
+});
+activate();
+</script>
+</body>
+</html>

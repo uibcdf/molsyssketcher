@@ -1062,6 +1062,72 @@ node devtools/receive-workspace-start.mjs "$work/start/molsyssketcher_desktop/si
 node devtools/receive-desktop-draft.mjs "$work/start" "$work/qt-start" "$SABUESO" start --staged
 ```
 
+## Reading study
+
+The [#80 proposal](pending_proposals/reading_workspace.md) is a frozen
+HTML design comparison. Open [study.html](evidence/reading_20261228/study.html)
+locally. [Receipt](evidence/reading_20261228/receipt.json)
+
+To repeat a small geometry check from the repository root after the
+pinned `npm ci`, set `MOLSYSSKETCHER_BROWSER_EXECUTABLE` to the local
+Chrome executable. Use the normal bounded browser environment.
+
+```bash
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+const root = pathToFileURL("devguide/evidence/reading_20261228/study.html");
+const browser = await chromium.launch({
+  executablePath: process.env.MOLSYSSKETCHER_BROWSER_EXECUTABLE,
+  args: ["--disable-gpu"]
+});
+try {
+  const p = await browser.newPage();
+  for (const width of [1366, 1140, 1139, 1024, 390]) {
+    await p.setViewportSize({ width, height: 768 });
+    for (const name of ["ligand", "ionic", "interface", "water", "bts"]) {
+      await p.goto(root.href + "#" + name);
+      await p.waitForSelector('nav [data-case=' + name + '][aria-pressed=true]');
+      const [w, h] = await p.evaluate(() => [
+        document.documentElement.scrollWidth, document.documentElement.scrollHeight
+      ]);
+      assert.equal(w, width);
+      if (width >= 1024) assert.equal(h, 768);
+      if (name === "ligand") {
+        await p.press('[data-visit="1"]', "Enter");
+        assert.equal(await p.inputValue("#atom"), "atom:35");
+        await p.press('[data-visit="0"]', "Enter");
+        assert.equal(await p.inputValue("#atom"), "atom:4");
+      }
+    }
+  }
+} finally {
+  await browser.close();
+}
+JS
+```
+
+On 2026-12-28 the larger Chrome check covered 15 widths at height 768,
+all five examples and the full precision setting for the four interaction
+examples. All 135 layouts fit the document width. At the four target
+laptop widths and 1280 and 1440, the document fit the available height
+as well. The selection checks compared all 17 BTS masses, both ligand
+acceptors, all seven ionic group members, both water legs and all 16
+historical contacts with the captured records. They exercised Enter,
+pointer picks, the independent BTS visit, full readings and direction
+changes. The screen uses CSS pixels at default zoom. For SVG text multiply
+its computed font size by the length of the first column of its screen
+transform. The crop uses a second viewport on the same SVG group.
+
+An offscreen QWebEngineView loaded the same local file at the five widths
+in the example. All 20 laptop layouts fit the window. At 390 px Qt left
+375 px for the page beside the vertical scrollbar. Programmatic clicks
+checked the ligand and independent reference, ionic precision, occurrence
+14 and leg 2. The software-rendered view reported OpenGL and D-Bus startup
+diagnostics. These observations cover neither the native file workflow
+nor the physical screen reviews.
+
 ## Local Node guard profile
 
 This TypeScript starter uses one regular module selector under `tests/`, ending
