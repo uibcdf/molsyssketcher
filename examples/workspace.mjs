@@ -559,6 +559,9 @@ function mountSourceLabels(
   key.className = "diagram-legend";
   const names = document.createElement("strong");
   const coverage = contact.querySelector("[data-coverage]");
+  const figureScope = element("interaction-figure-scope");
+  const counts = figureScope.querySelector("[data-counts]");
+  const hiddenNotice = figureScope.querySelector("[data-hidden]");
   key.append(names, "Schematic lengths do not represent distances.");
   relationship.className = analysis.className = "workspace-source";
   analysis.dataset.workspaceAnalysis = "";
@@ -600,19 +603,29 @@ function mountSourceLabels(
         (cuts ? ` · ${cuts} covalent continuations` : "")
       : "";
     const page = diagram?.page;
-    key.hidden = contact.hidden = !page;
+    key.hidden = contact.hidden = figureScope.hidden = !page;
     if (page) {
       const labels = diagram.parents.map((parent) => parent.label);
       names.textContent =
         labels.slice(0, 4).join("  /  ") +
         (labels.length > 4 ? ` · ${labels.length - 4} more` : "");
       const native = page.native.page;
-      coverage.textContent = {
-        observations: `${accepted.scene.observations.length} visible · ${native.occurrence_indices.length} retained · ${native.total_count} in query`,
+      const visible = accepted.scene.observations.length;
+      const retained = native.occurrence_indices.length;
+      coverage.textContent = counts.textContent = {
+        observations: `${visible} visible · ${retained} retained · ${native.total_count} in query`,
         unevaluated: "Structure not evaluated",
         "evaluated-empty": "Evaluated · no observations",
         "window-empty": "Evaluated · empty page within a nonempty result",
       }[getInteractionPageStatus(page)];
+      const hidden = retained - visible;
+      hiddenNotice.hidden = hidden === 0;
+      hiddenNotice.textContent = hidden
+        ? `SVG metadata includes ${hidden} hidden ${hidden === 1 ? "observation" : "observations"}.` +
+          (visible
+            ? " For visible observations only, use CSV under Filter and export."
+            : "")
+        : "";
     }
     const families = new Set(
       accepted?.scene.topology.observations.map((row) => row.interactionType),

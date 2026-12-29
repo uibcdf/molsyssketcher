@@ -104,6 +104,46 @@ export async function receiveInterface(ctx) {
     await save("#interaction-svg", name + ".svg");
   };
   const filter = "[data-observation-filter]";
+  async function preview(name, expectedCounts, hidden = 0, suggestCsv = false) {
+    await click("#show-figures");
+    const result = await page.evaluate(() => {
+      const panel = document.querySelector("#figure-tools");
+      const scope = panel.querySelector("#interaction-figure-scope");
+      const button = panel.querySelector("#interaction-svg");
+      const rect = panel.getBoundingClientRect();
+      return {
+        fits:
+          panel.matches(":popover-open") &&
+          button.getAttribute("aria-describedby") === scope.id &&
+          scope.getBoundingClientRect().height > 0 &&
+          scope.getBoundingClientRect().bottom <=
+            button.getBoundingClientRect().top &&
+          rect.left >= 0 &&
+          rect.right <= innerWidth &&
+          rect.top >= 0 &&
+          rect.bottom <= innerHeight &&
+          panel.scrollWidth <= panel.clientWidth,
+        counts: scope.querySelector("[data-counts]").innerText,
+        text: scope.innerText,
+      };
+    });
+    check(
+      name + "_export_scope",
+      result.fits &&
+        result.counts === expectedCounts &&
+        (hidden
+          ? result.text.includes(
+              `SVG metadata includes ${hidden} hidden observations`,
+            )
+          : !result.text.includes("hidden")) &&
+        result.text.includes("use CSV") === suggestCsv,
+    );
+    if (name === "narrow")
+      await page
+        .locator("#figure-tools")
+        .screenshot({ path: join(output, "export-narrow.png") });
+    await click("#show-figures");
+  }
   const tables = async (name) => {
     const restore = !(await page.evaluate(
       (s) => document.querySelector(s).open,
@@ -237,6 +277,7 @@ export async function receiveInterface(ctx) {
   );
   await archive("temporal");
   const empty = await step("temporal_empty", "next");
+  await preview("empty", "Evaluated · no observations");
   check(
     "no_contact_on_empty_frame",
     await page.evaluate(
@@ -247,6 +288,7 @@ export async function receiveInterface(ctx) {
     ),
   );
   const missing = await step("temporal_unevaluated", "next");
+  await preview("unevaluated", "Structure not evaluated");
   check(
     "coverage",
     isDeepStrictEqual(first.visible, [0, 1]) &&
@@ -431,6 +473,7 @@ export async function receiveInterface(ctx) {
     );
   }
   await readings("kept_on_failure", start.native, 0);
+  await preview("refused", "8 visible · 8 retained · 16 in query");
   const end = await step("historical_retry", "later");
   const acceptor = await pick("atom:896", "acceptor", 15);
   await readings("last", end.native, 15);
@@ -500,9 +543,12 @@ export async function receiveInterface(ctx) {
   await subset("isolate_keeps_acceptor", [15], 15);
   await click(filter + ' input[value="9"]');
   await subset("restore_another_occurrence", [9, 15], 15);
+  const pair = "2 visible · 8 retained · 16 in query";
+  await preview("filtered", pair, 6, true);
   if (page.setViewportSize && page.viewportSize()) {
     const previous = page.viewportSize();
     await page.setViewportSize({ width: 360, height: 760 });
+    await preview("narrow", pair, 6, true);
     check(
       "tables_fit_360",
       await page.evaluate((s) => {
@@ -598,6 +644,7 @@ export async function receiveInterface(ctx) {
   await click(filter + ' input[value="15"]');
   await click(filter + ' input[value="9"]');
   await subset("filter_hides_selection_but_keeps_page", [], null);
+  await preview("hidden", "0 visible · 8 retained · 16 in query", 8);
   check(
     "empty_filter_disables_both_tables",
     await page.evaluate(
@@ -608,6 +655,7 @@ export async function receiveInterface(ctx) {
   await archive("hidden");
   await click(filter + " [data-all]");
   await subset("show_whole_page", end.visible, null);
+  await preview("restored", "8 visible · 8 retained · 16 in query");
   const returned = await step("historical_back", "earlier");
   check(
     "exact_first_page_on_return",
@@ -665,6 +713,7 @@ export async function receiveInterface(ctx) {
     }, filter),
   );
   await pick("atom:896", "acceptor", 15);
+  await preview("reopened", pair, 6, true);
   await click(
     "[data-workspace-panel=interaction] > fieldset > button:last-of-type",
   );

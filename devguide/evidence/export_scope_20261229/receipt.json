@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "e8304109d1a857a6c97d96dbcb435907704ddc28",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/83",
+  "scope": "Show the retained scope of an interaction figure before download and in its legend. Verify the filtered table separately from the retained observations.",
+  "selectors": "devguide/reporting_protocol.md#executable-selectors",
+  "sourceSha256": {
+    "devtools/check_system_structures.py": "3242b6f0d65c53f3dc979a6473c93b1292e3c3a3348ec30b3c357dfe0eaf1d79",
+    "devtools/receive-system-interface.mjs": "ff5f67a7da321522e7ce32c9266cc1123d2d43ef9e1a848b1d4d717474c60b9d",
+    "devtools/receive-workspace-contact.mjs": "69190f8cfbc39637b5e8a2b0b0acf5d6962dfc22dd6505fedc645fa925ecbedd",
+    "devtools/receive-workspace-start.mjs": "3f9190f759324d00096083554caf56feba564a311412c9cac107c6427dd2dd01",
+    "examples/workspace.html": "04b0d52d8c07ac1803b28924c0d1a7ff5065667e4176fddf8d4e4f967dce01cd",
+    "examples/workspace.mjs": "02589ad1ec371db91e78d2b8705745c2ca5184f89ca4860475cee3b011d26de6",
+    "src/interaction-svg.ts": "c00d8bc9e82cbf6bec0df03c6bbf00c55833be51ef0c86de6ebbf6ea84f877a9",
+    "tests/browser/interactions.browser.mjs": "45a49111422bb5c467172bdfa7b01de41198ce1b4a9fdc2963ddfa1d1b4ed32d"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "pint": "0.25.3",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "manifestSha256": "f075236d2cf2edfbe0bd7f78fdba461643099c5cf6bd622a14f04b25359adfc9",
+    "systemWorkerSha256": "db724d380352f1aefcf189980248a8598ce4470ef86ff787118a8ca7120683f0",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    },
+    "interfaceAndReadbackPeak": {
+      "memoryBytes": 905629696,
+      "tasks": 107
+    },
+    "contactAndStartPeak": {
+      "memoryBytes": 811225088,
+      "tasks": 106
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "h5msmSha256": {
+    "1brs-historical": "12bb835ff04959ad565746eb2b4e2160128a3cb8572b70ed71e38ba845cd8dfd",
+    "temporal-presence": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "1iep-cation-pi": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "1brs-ionic": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "4g0c-water-bridge": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "4g0c-moved": "b937e9e2f1bc8d9607101bcbd3783e683d56b1f07a857f58a4ab4d05fb2278be",
+    "4g0c-threshold": "7877a0d8f11e72e37973c4cb40860fc21ecec0bd4834b3c9344de4aa1cc6ac2e"
+  },
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "interface": 81,
+      "contact": 42,
+      "start": 37
+    },
+    "qtOffscreen": {
+      "interface": 80,
+      "contact": 44,
+      "start": 51
+    }
+  },
+  "browserSuite": {
+    "passed": 68,
+    "rdkit": "2026.09.2",
+    "molecules": 12,
+    "mirrorControls": 4,
+    "interactionFragments": 130
+  },
+  "sourceReadback": {
+    "nativePagesPerHost": 6,
+    "pintPolicies": [
+      "nm/ps",
+      "pm/fs"
+    ],
+    "identicalJsonPairs": 9,
+    "identicalCsvPairs": 10,
+    "svgPairs": 10,
+    "svgDifferences": "Bounds and routing differed. Inspections agreed on the complete observations, measurement records and filters."
+  },
+  "historical1brs": {
+    "queryTotal": 16,
+    "pageOccurrences": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "visible": [
+      9,
+      15
+    ],
+    "hidden": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "csvMeasurementRows": 10,
+    "csvParticipantRows": 6,
+    "filesSha256": {
+      "filtered.json": "53040f645fbb6b92309f86f64d74baff6a18fe31880e296445fb041caa0570d7",
+      "hidden.json": "1001aed2cd7bef69fa9cda13f0f6ab9902a2ba1c462cce40c4ed3020857525d2",
+      "filtered-measurements.csv": "b5f1bfeb991f92ec893b611a09fa2cef19f1cea4b162fc82356f31b364a43395",
+      "filtered-participants.csv": "e0c858f9e44ffe24d6211a1bf5a6ea782269bf17913752367f69401bccd81363"
+    },
+    "filteredSvgSha256": {
+      "chromium": "63f85a02ea62ea5d0f4a7162d2404466d958837ebfa2e07e770c949b6e677e39",
+      "qt": "8608317bf2ee126c8a69bc0bb8143cb442239f333e570fac792ec1fbd6d4efb8"
+    },
+    "allHidden": "The notice reports eight hidden observations. The figure preserves them in metadata and omits the table. Both CSV buttons are disabled.",
+    "negativeCopiesPerHost": {
+      "reserialized": "accepted",
+      "alteredValueOfOccurrence8": "refused",
+      "alteredUnitOfOccurrence8": "refused",
+      "alteredIdOfOccurrence8": "refused",
+      "missingPrintedNotice": "refused"
+    }
+  },
+  "screenshotsSha256": {
+    "export-narrow.png": "417554bc51ff21461ac3ab7abe43b4b029c975f3769a42722fe48877f447f4ef",
+    "filter-narrow.png": "29df3fa5a8426020a15fa9d3b080b29607b0b878d562e747fddc4d60f618c7bf"
+  },
+  "diagnostics": [
+    "The filtered legend guard failed on the base renderer and passed after the change.",
+    "An intermediate readback used the structure variable as a loop index. The corrected check passed on the same downloads.",
+    "Generating the historical input emitted the expected legacy H5MSM 0.4 warning."
+  ],
+  "limits": "Staged Linux sources and a pinned, unstamped MolSysMT archive. No session migration, human review or release qualification."
+}

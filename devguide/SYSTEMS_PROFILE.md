@@ -265,9 +265,12 @@ The retained query rows are numbered 9–16.
    occurrence 15** and check **Occurrence 9**. Each choice keeps all the
    participants of that observation together. A selected role remains
    selected while its occurrence stays visible.
-3. In **Export SVG**, choose **Export interaction SVG**. Read columns **Occurrence 9** and
-   **Occurrence 15**. Each column identifies its native relation. The
-   figure reports 2 shown, 8 retained and 16 in the native query.
+3. Open **Export SVG**. The menu reports 2 visible, 8 retained and
+   16 in the query. The SVG metadata includes the 6 hidden observations.
+   To send the two visible observations alone, use the CSV buttons under
+   **Filter and export**. For the figure, choose **Export interaction SVG**.
+   Read columns **Occurrence 9** and **Occurrence 15**. Each column
+   identifies its native relation.
 4. **Show all on page** restores the eight observations. Unchecking
    every box hides them all. The evaluation status stays the same.
    Saving a diagram or a session preserves the filter and the retained
@@ -318,8 +321,11 @@ hydrogen and A the acceptor.
 For a check against the stored coordinates, consult the [live
 inspector](#check-a-measurement-against-stored-coordinates). A figure
 from an unverified page keeps the warning. The original records in
-the SVG metadata include hidden observations on the page. Filtering
-is a display choice and cannot redact those records.
+the SVG metadata include hidden observations on the page. The figure
+legend flags them even when the filter hides every observation. In the
+historical 1BRS example, hiding all eight observations leaves their
+measurements and roles in the file. Export the other page separately
+to share the remaining eight observations.
 
 Long tables continue in blocks that repeat the field names and units.
 The figure prints up to 128 values. If the complete table exceeds this

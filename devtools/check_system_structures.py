@@ -67,7 +67,21 @@ def _verify_system_figure(source, interaction, path):
     shown = interaction["filter"]["occurrenceIndices"]
     visible = retained if shown is None else [i for i in retained if i in shown]
     assert info["display"]["visibleOccurrenceIndices"] == visible
+    hidden = [i for i in retained if i not in visible]
+    assert info["display"]["hiddenOccurrenceIndices"] == hidden
+    assert [o["occurrenceIndex"] for o in info["observations"]] == retained
+    assert [o["occurrenceIndex"] for o in info["observations"] if o["visible"]] == visible
+    # The visible table cannot reveal a change to a hidden observation.
+    for position, observation in enumerate(info["observations"]):
+        readings = observation["measurements"]
+        assert len(readings) == len(native["measurements"])
+        assert {m["field"]: (m["value"], m["unit"]) for m in readings} == {
+            field: (values[position], native["measure_units"][field])
+            for field, values in native["measurements"].items()
+        }
     lines = _legend_lines(path)
+    notice = "SVG metadata includes observations hidden by the filter."
+    assert (notice in lines) == bool(hidden)
     expected = (
         f"Structure {index} · Source {row['sourceIndex']} · "
         f"Stored structure {frame['structureIndex']} · Chemical state {frame['chemicalStateIndex']}"

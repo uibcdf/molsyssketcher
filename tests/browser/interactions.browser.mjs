@@ -1022,10 +1022,15 @@ test("printed measurements use the original filtered columns and fit in the comp
       subset.cells.includes("0.227") && !subset.cells.includes("0.175"),
     );
     assert.match(subset.legend, /Unverified page measurements/);
+    const retained = /SVG metadata includes observations hidden by the filter/;
+    assert.match(subset.legend, retained);
     assert.deepEqual(hidden.cells, []);
     assert.match(hidden.legend, /filter hides all retained/);
+    assert.match(hidden.legend, retained);
     assert.deepEqual(empty.cells, []);
     assert.doesNotMatch(empty.legend, /filter hides|Visible measurements/);
+    assert.doesNotMatch(empty.legend, retained);
+    assert.doesNotMatch(bridge.legend, retained);
     assert.equal(bridge.cells.length, 33);
     assert.ok(bridge.cells.includes("leg 3 D–H–A angle (radians)"));
     assert.deepEqual(wide.cells, []);

@@ -249,6 +249,21 @@ python -m devtools.check_system_interface "$work/controls" \
   "$work/browser-interface" "$work/qt-interface"
 ```
 
+For [#83](https://git.uibcdf.org/MolI/molsyssketcher/issues/83), run
+the `interface`, `contact` and `start` journeys on the same
+[workspace build](#reading-a-contact-in-the-live-workspace).
+Run the interface readback above on those two output directories.
+The Chromium receiver captures `export-narrow.png` and `filter-narrow.png`
+at 360 CSS pixels. Check the printed legend, embedded observation IDs
+and visibility against the retained page, then compare the two CSV
+tables with just the visible occurrences. The isolated SVG check also
+covers empty results and wide measurement tables.
+
+```bash
+MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/export-check" \
+  node --test --test-name-pattern='printed measurements use' tests/browser/interactions.browser.mjs
+```
+
 For [#78](https://git.uibcdf.org/MolI/molsyssketcher/issues/78), use
 the S12 commands above with fresh directories. Retain `filtered` and
 `hidden` alongside the six full pages in both hosts. Also check

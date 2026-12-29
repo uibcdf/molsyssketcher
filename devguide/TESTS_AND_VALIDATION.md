@@ -505,6 +505,36 @@ An additional Chromium run checked keyboard focus and restored a selected
 observation at a viewport width of 390 CSS pixels. These automated checks
 leave W14 and S16 open. [Reproduction](reporting_protocol.md#executable-selectors)
 
+## What a filtered figure contains
+
+[Forgejo #83](https://git.uibcdf.org/MolI/molsyssketcher/issues/83)
+uses the second page of the historical 1BRS query. The diagram shows
+occurrences 9 and 15. The CSV downloads contain their ten measurements
+and six participant rows. Both the saved diagram and SVG metadata also
+retain the six hidden observations on this page. The menu reports that
+count before download and the printed legend identifies the hidden data.
+
+![Interaction export menu at 360 CSS pixels](evidence/export_scope_20261229/export-narrow.png)
+
+| File or view | After hiding all eight observations |
+| --- | --- |
+| Menu | Zero visible, eight retained, sixteen in the query. No suggestion to download an empty CSV. |
+| CSV | Both downloads disabled. |
+| SVG | The legend explains the filter. The table is absent. All eight observations remain in metadata. |
+| Diagram JSON | All eight observations and an empty visibility list. |
+
+The [Linux receipt](evidence/export_scope_20261229/receipt.json) records
+Chromium and Qt checks of the files under Pint nm/ps and pm/fs. The
+hosts produced identical JSON and CSV pairs. SVG bounds and routing
+varied. The observations and original quantity records agreed. The
+reader accepted a reserialized figure from each host and refused four
+changes per host. These changed a hidden value, unit, occurrence ID
+or printed disclosure independently. The new printed disclosure check
+failed on the original renderer and passed after the change.
+
+[Repeat the checks](reporting_protocol.md#executable-selectors) ·
+[Filter controls at 360 CSS pixels](evidence/export_scope_20261229/filter-narrow.png)
+
 ## Temporal figures and visible tables
 
 [Forgejo #79](https://git.uibcdf.org/MolI/molsyssketcher/issues/79)

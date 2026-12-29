@@ -170,8 +170,20 @@
       margin-top: 4px;
       font-weight: 400;
     }
-    #figure-tools {
+    #figure-tools:has(#interaction-svg:disabled) {
       --width: min(16rem, 100vw - 20px);
+    }
+    #interaction-figure-scope {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    #interaction-figure-scope [data-hidden] {
+      background: #fff5dc;
+      color: #634009;
+      border-inline-start: 3px solid #996012;
+      padding: 6px 9px;
     }
     #figure-tools button:disabled,
     #cancel:disabled,
@@ -1518,7 +1530,18 @@
         aria-label="Export a complete figure"
       >
         <button id="molecular-svg" disabled>Export molecular SVG</button>
-        <button id="interaction-svg" disabled>Export interaction SVG</button>
+        <p id="interaction-figure-scope" hidden>
+          <strong>Interaction diagram</strong>
+          <span data-counts></span>
+          <span data-hidden hidden></span>
+        </p>
+        <button
+          id="interaction-svg"
+          aria-describedby="interaction-figure-scope"
+          disabled
+        >
+          Export interaction SVG
+        </button>
       </div>
       <button type="button" id="show-layout" popovertarget="layout-tools">
         Layout
@@ -1773,8 +1796,8 @@
     <details data-observation-filter>
       <summary>Filter and export</summary>
       <p>
-        Filters apply to this diagram, its SVG and both tables. Saved JSON keeps
-        the complete page.
+        The filter changes the drawing and both CSV tables. SVG metadata and
+        saved JSON keep every observation on this page.
       </p>
       <div role="group" aria-label="Page filter">
         <button type="button" data-only>Show only selected</button>
@@ -1782,7 +1805,7 @@
       </div>
       <div data-choices></div>
       <div role="group" aria-label="Export visible observations" data-tables>
-        <strong>Export visible data</strong>
+        <strong>CSV · visible observations only</strong>
         <button type="button" data-csv="measurements">Measurements CSV</button>
         <button type="button" data-csv="participants">Participants CSV</button>
       </div>

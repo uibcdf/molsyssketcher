@@ -1,6 +1,6 @@
 # Current checkpoint
 
-Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
+Updated **2026-12-29** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
@@ -11,6 +11,13 @@ when readers are available. Use the fixed pair of files and the two
 staged revisions. Record the first answers before offering help.
 The [preflight](reporting_protocol.md#independent-views-and-scientific-output)
 passed on both versions in Chromium and Qt. W14 and S16 remain separate.
+
+**Sharing filtered observations.** [Export SVG](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+shows how many hidden observations the file retains. The exported
+legend also identifies this case. The CSV tables contain just the visible
+observations. [Host checks](TESTS_AND_VALIDATION.md#what-a-filtered-figure-contains)
+and [Forgejo #83](https://git.uibcdf.org/MolI/molsyssketcher/issues/83)
+cover the change after the two R6 builds were fixed.
 
 **Scientific checks after R5.** [Integer lengths](TESTS_AND_VALIDATION.md#integer-lengths-and-the-exact-range-of-measurements)
 now use the corrected PyUnitWizard path when available. The shared

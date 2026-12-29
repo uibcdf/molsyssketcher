@@ -396,6 +396,22 @@ export async function receiveContact({
     }),
   );
 
+  await click("#show-figures");
+  check(
+    "filtered_figure_keeps_scope_beside_independent_molecule",
+    await page.evaluate(() => {
+      const scope = document.querySelector("#interaction-figure-scope");
+      return (
+        scope.innerText.includes("1 visible · 2 retained · 5 in query") &&
+        scope.innerText.includes(
+          "SVG metadata includes 1 hidden observation.",
+        ) &&
+        !document.querySelector("#molecular-svg").disabled
+      );
+    }),
+  );
+  await click("#show-figures");
+
   await open("1brs-asp");
   await page.evaluate((s) => document.querySelector(s).focus(), picker);
   await key("End", 35);

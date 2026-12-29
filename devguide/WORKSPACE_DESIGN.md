@@ -170,6 +170,9 @@ The starting page offers shortcuts to the available sources. Choose
 **Examples** to see the full list and pick which views to open. The
 header stays in reach as you scroll on screens at least 1024 × 640 CSS
 pixels. **Export SVG** offers a complete figure for each open view.
+For a filtered interaction diagram, check the number of hidden
+observations in the SVG metadata before downloading. To send a table
+of visible observations, use [Filter and export](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
 Use Tab to move through a menu and Escape to close it and return to its
 button. The drawings stay in place as you browse the controls.
 

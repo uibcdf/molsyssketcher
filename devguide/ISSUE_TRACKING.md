@@ -27,6 +27,11 @@ still needs first answers from readers. The [offline study](evidence/reading_202
 reviewed independently of the [workspace](WORKSPACE_PLAN.md) and
 [system](SYSTEMS_PLAN.md) candidates.
 
+[Forgejo #83](https://git.uibcdf.org/MolI/molsyssketcher/issues/83)
+clarifies [what a filtered interaction figure contains](TESTS_AND_VALIDATION.md#what-a-filtered-figure-contains).
+The [receipt](evidence/export_scope_20261229/receipt.json) covers the
+current export menu, printed legend and files separately from R6.
+
 ## Prepared systems — 2026-12-12
 
 [Forgejo #67](https://git.uibcdf.org/MolI/molsyssketcher/issues/67)

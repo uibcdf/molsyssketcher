@@ -67,8 +67,11 @@ Use [Filter and export](devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-se
 to show one contact or compare several. Under **Export SVG**, choose
 **Export interaction SVG** to print
 their original occurrence and relation IDs, measured values and units.
-**Measurements CSV** and **Participants CSV** export the visible rows.
-The saved page retains the other observations. Under **Temporal presence**,
+**Export SVG** reports how many observations are visible, how many are
+on the page and how many are in the original query. **The SVG metadata
+and saved JSON include hidden observations on the page.** To share only
+the visible observations, use **Measurements CSV** and **Participants CSV**
+under **Filter and export**. Under **Temporal presence**,
 [export the accepted summary](devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
 to share frequencies and sample coverage in a separate SVG.
 The inspector and complete SVG show the [declared limits](devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)

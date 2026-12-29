@@ -49,6 +49,8 @@ export async function receiveStart({
         shown("show-figures") === !!pane &&
         shown("save") === !!pane &&
         shown("verification") === populated("interaction") &&
+        !document.getElementById("interaction-figure-scope").hidden ===
+          populated("interaction") &&
         [molecular, interaction].every((view, i) => {
           const key = i === 0 ? "molecular" : "interaction";
           const root = document.querySelector(

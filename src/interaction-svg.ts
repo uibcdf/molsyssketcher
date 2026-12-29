@@ -803,6 +803,9 @@ export function renderInteractionFigure(
   );
   const details = [
     `${display.visibleCount} shown of ${display.retainedCount} retained · ${pagination.total} in native query · frame ${structureIndex} · ${coverage}`,
+    ...(display.hiddenOccurrenceIndices.length
+      ? ["SVG metadata includes observations hidden by the filter."]
+      : []),
     `Method: ${method}`,
     ...figures.scope,
     describeInteractionChemicalStates(scene.document.page),
