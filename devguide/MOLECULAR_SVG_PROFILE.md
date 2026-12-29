@@ -371,6 +371,25 @@ expectedSceneGeneration)` replaces this group or clears it with null.
 Layer and annotation toggles preserve the accepted molecule, camera and
 selection. Successful molecule replacement retires both overlays.
 
+Use `placeMolecularLabels(scene, sizes)` for an independent overlay.
+Supply up to 32 entries with a depicted semantic `atomId` and positive
+finite `width` and `height` in drawing units. The result keeps input order.
+A placement gives the `atomId`, `box` and two endpoints `from` and `to`
+for the leader. Keep a null result in a separate key. Recompute with the
+accepted scene after replacement.
+
+The search tries eight directions at five distances, stays inside the
+drawing and reserves earlier successful placements. It protects glyph
+masks, space for the atom halos, bond strokes, filled wedges, arrowheads
+and open-bond caps. The annotation renderer also reserves the bounds of
+authored arrows and regions. The search can miss open space. A label
+that exceeds the entire drawing still raises `input-limit` in
+`setAnnotations`. A valid label without a free slot keeps its anchor and
+text in the SVG group title, the [workspace key](WORKSPACE_DESIGN.md#inspect-an-atom)
+and the visible legend of `exportFigureSvg()`. A host using only the
+drawing must supply its own visible key. The renderer leaves existing
+overlaps among the original chemical labels unchanged.
+
 The optional `scale: {kind: "linear", domain: [lower, upper]}` extends the
 categorical layer. Its two ordered legend entries are the endpoints.
 Present rows supply an owner-calibrated `fraction` between zero and one.

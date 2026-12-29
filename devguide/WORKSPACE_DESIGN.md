@@ -62,7 +62,7 @@ visible count, retained count and original query total.
    **Clear selection** retires the reading. Filtering a contact out
    removes its role choices.
 
-![Occurrence 3 on STI with its donor, hydrogen–acceptor distance and the nitrogen selected in both views](evidence/controls_20261228/1iep.png)
+![Occurrence 3 on STI with its donor, hydrogen–acceptor distance and the nitrogen selected in both views](evidence/detail_20261228/1iep.png)
 
 For a comparison, open **1IEP · independent BTS** and pin the reference.
 Select the same acceptor. **Inspect temporarily** opens STI and selects
@@ -78,6 +78,38 @@ JSON leaves the quantities unverified. The [index and ID guide](SYSTEMS_PROFILE.
 explains why searching for `2896` finds two different oxygens.
 
 ![Ionic 1BRS with OD1 selected, the three group members and the group minimum distance](evidence/controls_20261228/1brs.png)
+
+## Inspect an atom
+
+Select an explicit H in STI. The strip below the molecular drawing
+shows that atom and its immediate surroundings at a second scale.
+The atom ID stays next to the detail. Charge, isotope, atom map,
+assigned tetrahedral descriptor and scientific value appear when
+declared. **Locate atom** changes the main camera. **Restore view**
+returns to its previous zoom and position.
+
+In **Occurrences**, choose **3 N atom:4** or **4 O atom:35**. Each
+button selects the role and its matching atom. The numbers on the
+drawing indicate the native occurrence. Use the buttons below to act
+on them, so clicking a bond or atom still selects the chemistry.
+Filtering hides the excluded numbers and retires their buttons.
+
+The workspace offers this shortcut for up to eight occurrences with a
+unique single-atom role on the displayed molecule. A group measurement,
+a second matching role or an unrelated molecule would make the shortcut
+ambiguous. Use **Choose a role** for those cases. If an annotation is
+already present or a number would cover chemistry, the button still works
+without a mark. The detail and occurrence numbers stay out of saved
+documents and figures.
+
+In **1IEP · independent BTS**, choose the carbon at the
+right tip of the ring, `atom:0`.
+The **Reading anchor** note sits below the ring. The detail shows the
+mass in dalton. For an [annotation](MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
+that cannot fit locally, use the named **Locate** button under the
+drawing. Its text and atom ID also appear in the complete SVG legend.
+
+![BTS with the selected carbon, its reference mass and an unobstructed ring](evidence/detail_20261228/bts.png)
 
 ## Screen and controls
 

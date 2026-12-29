@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   buildMolecularScene,
   hitTestMolecularScene,
+  placeMolecularLabels,
   SketcherError,
 } from "../dist/index.js";
 import { molecule } from "./fixtures.mjs";
@@ -15,6 +17,74 @@ const measure = (text, size) => ({
   height: size,
 });
 const options = { instanceId: "unit-scene", generation: 1 };
+
+function btsScene() {
+  const { document } = JSON.parse(
+    readFileSync(
+      new URL("../examples/data/bts-prepared.json", import.meta.url),
+    ),
+  );
+  return buildMolecularScene(document, measure, options);
+}
+
+test("a standalone scene fits a measured BTS note clear of the ring without changing a pick", () => {
+  const scene = btsScene();
+  const anchor = scene.atoms.find((a) => a.semanticId === "atom:0");
+  const pick = hitTestMolecularScene(scene, anchor.position);
+  const requests = [{ atomId: anchor.semanticId, width: 94, height: 20 }];
+  const [placed] = placeMolecularLabels(scene, requests);
+  assert.equal(placed.atomId, pick.semanticId);
+  assert.ok(
+    placed.box.y >
+      Math.max(...scene.atoms.slice(0, 6).map((a) => a.position.y)) + 11,
+  );
+  assert.ok(
+    placed.box.y + placed.box.height <= scene.bounds.y + scene.bounds.height,
+  );
+  assert.ok(placed.from.y > anchor.position.y && placed.to.y === placed.box.y);
+  assert.deepEqual(placeMolecularLabels(scene, requests), [placed]);
+  assert.deepEqual(hitTestMolecularScene(scene, anchor.position), pick);
+});
+
+test("labels keep input order, reserve previous placements and report exhausted space", () => {
+  const scene = btsScene();
+  const size = { atomId: "atom:0", width: 12, height: 10 };
+  const labels = Array(32).fill(size);
+  labels[1] = { ...size, atomId: "atom:13" };
+  const slots = placeMolecularLabels(scene, labels);
+  assert.equal(slots.length, 32);
+  assert.ok(slots.includes(null));
+  const placed = slots.filter(Boolean);
+  assert.ok(placed.length >= 2);
+  assert.deepEqual(
+    placed.slice(0, 2).map((p) => p.atomId),
+    ["atom:0", "atom:13"],
+  );
+  assert.throws(() => placeMolecularLabels(scene, Array(1)), SketcherError);
+  for (const [i, { box: a }] of placed.entries())
+    for (const { box: b } of placed.slice(i + 1))
+      assert.ok(
+        Math.abs(a.x - b.x) >= a.width || Math.abs(a.y - b.y) >= a.height,
+      );
+  assert.deepEqual(
+    placeMolecularLabels(scene, [{ ...size, width: scene.bounds.width + 1 }]),
+    [null],
+  );
+  for (const invalid of [
+    { atomId: "old" },
+    { height: 0 },
+    { width: NaN },
+    { height: Infinity },
+  ])
+    assert.throws(
+      () => placeMolecularLabels(scene, [{ ...size, ...invalid }]),
+      SketcherError,
+    );
+  assert.throws(
+    () => placeMolecularLabels(scene, [...labels, size]),
+    SketcherError,
+  );
+});
 
 test("scene preserves exact IDs, source context and immutable source/display separation", () => {
   const input = molecule();

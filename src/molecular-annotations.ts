@@ -1,6 +1,7 @@
 import { SketcherError } from "./diagnostics.js";
 import { expandRect, unionRects } from "./geometry.js";
 import type { Point } from "./geometry.js";
+import { placeAroundMarks } from "./molecular-labels.js";
 import type { MolecularScene, TextMeasurer } from "./scene.js";
 import { SVG_COLORS, textStyle } from "./svg.js";
 import type { MolecularAnnotations } from "./types.js";
@@ -12,13 +13,13 @@ export function showMolecularAnnotations(
   scene: MolecularScene,
   annotations: MolecularAnnotations | null,
   measure: TextMeasurer,
-): void {
+): string[] {
   const previous = svg.querySelector(
     ':scope > [data-layer="molecular-annotations"]',
   );
   if (!annotations) {
     previous?.remove();
-    return;
+    return [];
   }
   const element = <K extends keyof SVGElementTagNameMap>(
     tag: K,
@@ -46,22 +47,40 @@ export function showMolecularAnnotations(
       stroke: colors.selection,
       "stroke-width": 1.6,
     });
+  const fontSize = 12;
+  const sizes = annotations.marks
+    .filter((mark) => mark.kind === "label")
+    .map((mark) => {
+      const textBox = measure(mark.text, fontSize);
+      const width = textBox.width + 8,
+        height = textBox.height + 6;
+      if (width > scene.bounds.width || height > scene.bounds.height)
+        throw new SketcherError(
+          "input-limit",
+          "The annotation label does not fit this drawing.",
+        );
+      return { atomId: mark.atomId, width, height, textBox };
+    });
+  const bounds = (ids: readonly string[], padding: number) =>
+    expandRect(
+      unionRects(ids.map((id) => ({ ...atoms.get(id)!, width: 0, height: 0 }))),
+      padding,
+    );
+  const reserved = annotations.marks.flatMap((mark) => {
+    if (mark.kind === "region") return [bounds(mark.atomIds, 9)];
+    if (mark.kind === "arrow") return [bounds([mark.from, mark.to], 4)];
+    return [];
+  });
+  const placements = placeAroundMarks(scene, sizes, reserved);
+  const key: string[] = [];
+  let index = 0;
   for (const mark of annotations.marks) {
     const node = element("g", {
       "data-annotation-id": mark.id,
       "data-annotation-kind": mark.kind,
     });
     if (mark.kind === "region") {
-      const box = expandRect(
-        unionRects(
-          mark.atomIds.map((id) => ({
-            ...atoms.get(id)!,
-            width: 0,
-            height: 0,
-          })),
-        ),
-        9,
-      );
+      const box = bounds(mark.atomIds, 9);
       node.append(
         element("rect", {
           ...box,
@@ -100,23 +119,19 @@ export function showMolecularAnnotations(
       );
       group.append(node);
     } else {
-      const p = atoms.get(mark.atomId)!,
-        fontSize = 12;
-      const textBox = measure(mark.text, fontSize);
-      const width = textBox.width + 8,
-        height = textBox.height + 6;
-      const b = scene.bounds;
-      if (width > b.width || height > b.height)
-        throw new SketcherError(
-          "input-limit",
-          "The annotation label does not fit this drawing.",
-        );
-      const x = Math.max(b.x, Math.min(p.x - width / 2, b.x + b.width - width));
-      const preferredY = p.y - height - 17;
-      const y =
-        preferredY >= b.y
-          ? preferredY
-          : Math.min(p.y + 17, b.y + b.height - height);
+      const { textBox } = sizes[index]!;
+      const slot = placements[index++];
+      node.dataset.annotationAtom = mark.atomId;
+      if (!slot) {
+        const title = element("title", {});
+        title.textContent = `${mark.atomId} · ${mark.text}`;
+        key.push(title.textContent);
+        node.dataset.annotationKey = "";
+        node.append(title);
+        group.append(node);
+        continue;
+      }
+      const { x, y, width, height } = slot.box;
       const text = element("text", {
         x: x + 4 - textBox.x,
         y: y + 3 - textBox.y,
@@ -125,7 +140,7 @@ export function showMolecularAnnotations(
       textStyle(text, fontSize, scene.font.family);
       text.textContent = mark.text;
       node.append(
-        line(p, { x: x + width / 2, y: y < p.y ? y + height : y }),
+        line(slot.from, slot.to),
         element("rect", {
           x,
           y,
@@ -142,4 +157,5 @@ export function showMolecularAnnotations(
   }
   if (previous) previous.replaceWith(group);
   else svg.querySelector(':scope > [data-layer="selection"]')!.before(group);
+  return key;
 }

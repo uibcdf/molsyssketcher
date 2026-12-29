@@ -705,14 +705,15 @@ after clearing, filtering by the real diagram and disposal of the search field.
 
 ### Reading a contact in the live workspace
 
-For [R1](READING_PLAN.md#r1-in-the-live-workspace) and
-[R2](READING_PLAN.md#r2-in-the-live-workspace) under
+For [R1](READING_PLAN.md#r1-in-the-live-workspace),
+[R2](READING_PLAN.md#r2-in-the-live-workspace) and
+[R3](READING_PLAN.md#r3-in-the-live-workspace) under
 [#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80), use a fresh
 `$work` directory, the pinned Node and npm, the S13 Python profile with
 [MolSysViewer 0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
 and the Sabueso driver at `$SABUESO`. Use one build for all checks.
-The contact journey reads the staged gallery. The generated inputs are
-for the linked and coordinate checks below.
+The contact journey reads the staged gallery. The detail journey also
+uses the RDKit reading controls and an imported mapped SMILES.
 
 ```bash
 export MOLI_DEV_DATA_ROOT="${MOLI_DEV_DATA_ROOT:-/fast_data_2/MolI}"
@@ -720,9 +721,10 @@ export MOLSYSSKETCHER_PROVIDER_ROOT="$PWD"
 export MOLSYSSKETCHER_HISTORICAL_1BRS="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data/native/d49-20261203/barnase_barstar.h5msm"
 npm run build:experiment
 python -m devtools.system_catalogue_inputs "$work/inputs" --linked --interface
+python -m devtools.rdkit_adapter.reading "$work/inputs/reading.json"
 python desktop/build.py "$work/app" --stage-only --editor --systems --viewer
 cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
-for journey in contact links interface locate
+for journey in contact detail links interface locate
 do
   node devtools/receive-system-catalogue.mjs "$work/site" \
     "$work/browser-$journey" "$work/inputs" "$journey"
@@ -742,7 +744,31 @@ node devtools/receive-workspace-start.mjs "$work/site" "$work/browser-start"
 node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-start" "$SABUESO" start --staged
 ```
 
-Compare the two `contact.json` files with the
+For the R3 comparison with R2, use the
+[baseline sources](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/2a03dd37eaa9ec9aa0f729dfc83f875fef083079)
+in a second clean stage with the same dependencies. At 1366 × 768 in
+Chromium, open the workspace examples `1iep-bts`, `1iep-sti`, `1brs-arg`
+and `1brs-asp` in this order on each fresh site. Save the molecular
+`state.accepted.scene`, `state.annotations` and fitted SVG dimensions and
+scale after each open. Compare the entire records. For BTS compare the
+`[data-annotation-id="label-a"] rect` with the two line segments of
+`bond:0` in drawing units. Check both strokes for intersection.
+
+Compare the saved `before.json` and `after.json` in each detail
+directory. Inspect the BTS label, its fallback in `key.svg` and the
+presence of the selected atom in the crop. Repeat the independent
+gallery in its own stage to check the shared renderer.
+
+```bash
+node --test tests/scene.test.mjs
+python -m devtools.scientific_layer_example "$work/layers.json"
+node devtools/stage-scientific-layers.mjs "$work/layer-site" "$work/layers.json"
+node devtools/receive-scientific-layers.mjs chromium "$work/layer-site" "$work/layer-chromium"
+node devtools/receive-scientific-layers.mjs qt "$work/layer-site" "$work/layer-qt" "$SABUESO" --offscreen
+```
+
+Compare the [R3 sizes](evidence/detail_20261228/receipt.json) and the
+two `contact.json` files with the
 [R1 baseline](evidence/contact_20261228/receipt.json) and the
 [R2 controls](evidence/controls_20261228/receipt.json). Check the
 reading and the transformed selection outline separately. On narrow

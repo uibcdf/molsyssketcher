@@ -31,7 +31,10 @@ precision in view. See the [application walkthrough](../WORKSPACE_DESIGN.md#read
 and [host checks](../evidence/contact_20261228/receipt.json).
 [R2](../READING_PLAN.md#r2-in-the-live-workspace) groups the live controls
 by task and keeps the draft actions in the workspace header.
-The crop, numbered marks and alternative diagrams below remain proposals.
+[R3](../READING_PLAN.md#r3-in-the-live-workspace) adds a crop and
+numbered marks for unambiguous single-atom matches. In the application
+use the corresponding buttons under the molecule. The alternative
+interaction diagrams below remain proposals.
 
 **Try the proposal.** Download the [single HTML file](../evidence/reading_20261228/study.html)
 and open it locally. It needs no server or network. Choose occurrence 4,

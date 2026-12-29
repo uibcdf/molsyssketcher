@@ -10,9 +10,16 @@ function measure() {
     panel.querySelector(selector).getBoundingClientRect();
   const scope = box(".diagram-key");
   const outline = box("[data-target-outline]");
-  const molecular = document
-    .querySelector("[data-workspace-panel=molecular] > svg")
-    .getBoundingClientRect();
+  const svg = document.querySelector("[data-workspace-panel=molecular] > svg");
+  const molecular = svg.getBoundingClientRect();
+  const crop = document.querySelector("[data-atom-detail]");
+  const { accepted, selection } =
+    workspaceExample.workspace.views.molecular.state;
+  const glyph = accepted.scene.glyphs.find(
+    (g) => g.semanticId === selection.semanticId,
+  );
+  const fontPx = (node) =>
+    Number((glyph.fontSize * node.getScreenCTM().a).toFixed(2));
   const size = (selector) =>
     parseFloat(getComputedStyle(panel.querySelector(selector)).fontSize);
   return {
@@ -32,6 +39,11 @@ function measure() {
     outline: [outline.top, outline.bottom].map(Math.round),
     molecule: [molecular.top, molecular.bottom].map(Math.round),
     diagram: Math.round(box(":scope > svg").height),
+    labelPx: fontPx(svg),
+    detailPx: fontPx(crop),
+    linkedLabel:
+      crop.dataset.atomDetail === selection.semanticId &&
+      crop.querySelector('use[href$="chemical-labels"]').getBBox().width > 0,
     rolePx: size(".contact-scope select"),
     measurementPx: size("[data-contact-reading] strong"),
   };
@@ -114,6 +126,10 @@ export async function receiveContact({
           info.height === 768 &&
           info.panelsClosed &&
           info.overflow === 0 &&
+          info.labelPx > 0 &&
+          info.linkedLabel &&
+          info.detailPx >= 18 &&
+          (name !== "1iep" || info.detailPx > info.labelPx) &&
           info.rolePx >= 14 &&
           info.measurementPx >= 14 &&
           info.contact[0] >= -1 &&

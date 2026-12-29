@@ -2,18 +2,18 @@
 
 Development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
 
-**2 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
-shows the selected contact beside the drawings and groups the controls
-by task. Next, R3 should make fitted molecules easier to read, starting
-with the annotation that obscures part of BTS and the explicit H labels
-on STI. Test a crowded example outside the study too.
+**3 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
+shows the selected contact, groups the controls by task and adds a
+[local view of an atom](WORKSPACE_DESIGN.md#inspect-an-atom) beside its
+identity and properties. Next, R4 should make the two-sided 1BRS
+comparison and the two legs of the 4G0C water bridge easier to follow.
 Keep the editor at its [accepted scope](EDITOR.md).
 
 [Visual study and alternatives](pending_proposals/reading_workspace.md) ·
 [Downloadable HTML](evidence/reading_20261228/study.html) ·
 [Measured limits](evidence/reading_20261228/receipt.json)
 
-![The live 1IEP workspace with occurrence 3 and its acceptor selected](evidence/controls_20261228/1iep.png)
+![The live 1IEP workspace with occurrence 3 and its acceptor selected](evidence/detail_20261228/1iep.png)
 
 The study answers a layout question with fixed examples. The six steps
 below concern the application and library. They have no assigned version.
@@ -27,13 +27,13 @@ remain separate maintainer decisions.
 | --- | --- | --- | --- |
 | R1 | done | Show the selected contact beside the existing drawing. | [Chromium and staged Qt](#r1-in-the-live-workspace) switched 3 → 4 → 3 by pointer and keyboard, displayed the acceptor, parent, H ··· A distance, unit and verification state, visited STI from BTS, resolved OD1 by index and ID and refused a replacement with both views intact. |
 | R2 | done | Reorganize the host around the drawings. Move controls into the task that uses them. | [Chromium and staged Qt](#r2-in-the-live-workspace) repeated R1, opened each view independently, retained the cameras and keyboard focus across layout changes, rejected incorrect files and reopened a draft in fresh processes. |
-| R3 | todo | Improve molecular reading at fit. Try the local crop and collision-aware placement for labels and occurrence marks. | Inspect charged, isotopic, mapped and stereo labels, BTS mass and anchored marks, 69-atom STI and both open fragments. Compare the original chemical geometry, masks, mark anchors and picks. Check a crowded example outside the study. |
+| R3 | done | Improve molecular reading at fit. | [Chromium and staged Qt](#r3-in-the-live-workspace) checked mapped, isotopic, charged and stereo atoms, the BTS note and mass, the explicit H atoms of STI, both open fragments, crowded structures and keyed fallbacks. |
 | R4 | todo | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | Inspect all 16 historical occurrences, including reversed donors. Change pages and filters. Check all six water roles and ten values, the shared oxygen and the two isotope labels. Keep both legs visible. Locate and restore the full diagram with the same pins and filter. |
 | R5 | todo | Exercise embedding and scientific output without requiring the application layout. | Mount either view on its own and together with a second instance. Check retirement, late replies, the Sabueso Card and the existing 3D link. Compare saved documents, figures, tables, verification and temporal scope before and after a change of presentation. |
 | R6 | todo | Compare the current baseline and a named candidate on fresh tasks. | Record each first answer, assistance, misinterpretation and recovery. Include a new owner-backed case selected before tuning. Decide which changes to keep on the evidence of each view separately. |
 
-R3 and R4 can proceed independently once R1 establishes the shared
-selection behavior. Run the relevant R5 controls with each increment.
+R3 and R4 share the selection behavior established in R1. Run the
+relevant R5 controls with each increment.
 R6 is the human review of this proposal. Technical work can proceed
 while screen reviews are deferred.
 
@@ -69,8 +69,8 @@ viewports. At 390 the views stack. Scrolling to the interaction pane
 brings the whole reading into view even with the root font enlarged
 to 150%. At that size the ionic outline is further down the page.
 The fitted diagram still has small embedded labels. The larger text
-is in the host, outside the SVG. Molecular cropping, placement, dense
-comparisons and unguided evaluation remain open.
+is in the host, outside the SVG. [R3](#r3-in-the-live-workspace)
+later added the molecular detail and label placement.
 
 ## R2 in the live workspace
 
@@ -128,6 +128,60 @@ At 390 the header wraps and scrolls away with the page. Reaching the
 whole drawing still requires vertical scrolling with enlarged text.
 These checks cover the working controls. R6 will test whether readers
 can find the answers without guidance.
+
+## R3 in the live workspace
+
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace) ·
+[Linux receipt](evidence/detail_20261228/receipt.json) ·
+[BTS before](evidence/detail_20261228/bts-before.png) ·
+[BTS after](evidence/detail_20261228/bts-after.png) ·
+[STI at 1366](evidence/detail_20261228/1iep.png)
+
+At 1366 × 768 in Chromium the BTS note went from crossing both strokes
+of `bond:0` to clearing the ring. It stayed anchored to `atom:0`.
+The entire accepted scenes, including masks, bonds and coordinates,
+matched R2 for BTS, STI and both ionic 1BRS fragments. The BTS mass
+still reads 12.01100 dalton. The shared [placement function](MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
+reserves space around chemical labels and strokes. When ten notes competed
+for the same carbon, two fit in the drawing. Both hosts gave the other
+eight a Locate button and printed each atom ID and note in the figure
+legend.
+The workspace reuses the live SVG layers for the local view. Selecting a
+number in the key follows one visible occurrence to its exact atom.
+Filtering out occurrence 3 retired its action. The ionic 1BRS group
+retained the member list and both fragments kept their two boundary bars.
+
+The table gives the nominal font size of the selected STI nitrogen
+after the SVG transforms, in CSS pixels. Each viewport was 768 px high.
+The 390 px results also held with the root font enlarged to 150%.
+
+| Width | Chromium fit | Chromium detail | Qt fit | Qt detail |
+| ---: | ---: | ---: | ---: | ---: |
+| 1366 | 12.25 | 28.80 | 12.10 | 28.80 |
+| 1140 | 10.19 | 28.80 | 10.04 | 28.80 |
+| 1139 | 10.18 | 28.80 | 10.03 | 28.80 |
+| 1024 | 9.07 | 28.80 | 8.91 | 28.80 |
+| 390 | 7.69 | 26.29 | 7.33 | 25.03 |
+
+This second scale helps on dense drawings. In the small ASP fragment
+at 1366 the full OD1 label already measured 39.86 px in Chromium and
+39.37 px in Qt, above the 28.80 px in the detail. On narrow displays the
+panels still stack. A reader can scroll between them.
+
+The detail journey passed 46 checks in Chromium and 48 in staged Qt.
+Actual pointer input selected STI hydrogen `atom:37`, its charged
+nitrogen, both oxygens of the mapped SMILES and a carbon sharing map
+7. The independent RDKit controls covered a ring with six hydroxyl
+groups, polyphosphate, charged branches, a salt, carbon-13 and a
+tetrahedral assignment. Selection and presentation changes preserved
+the molecular geometry. The STI pair saved before and after selecting
+both occurrences was byte-identical across selections and hosts.
+
+The full set of workspace journeys passed 656 checks on one staged site,
+including host repeats. Independent readback checked the native pages in
+nm/ps and pm/fs and compared both complete figures before and after
+locating a selection. These are technical checks. R6 still needs
+first answers from readers.
 
 ## What belongs on screen
 

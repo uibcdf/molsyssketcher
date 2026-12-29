@@ -65,7 +65,7 @@ export function renderMolecularFigure(
   const drawingTop = y + 16;
   const drawing = renderMolecularSvg(scene, document);
   showMolecularAtomLayer(drawing, scene, layer);
-  showMolecularAnnotations(drawing, scene, annotations, measure);
+  const key = showMolecularAnnotations(drawing, scene, annotations, measure);
   for (const [key, value] of Object.entries({
     x: (pageWidth - width) / 2,
     y: drawingTop,
@@ -103,6 +103,7 @@ export function renderMolecularFigure(
     );
   if (scene.warnings.includes("overlapping-labels"))
     detail("Some atom labels overlap.");
+  for (const entry of key) detail("Annotation · " + entry);
   if (scene.bonds.some((bond) => bond.dative))
     detail("Dative bond arrows point from donor to acceptor.");
   if (scene.bonds.some(({ assignedDoubleStereo }) => assignedDoubleStereo))

@@ -4,12 +4,18 @@ Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
-**Next development task.** R3 in the [reading plan](READING_PLAN.md)
+**Next development task.** R4 in the [reading plan](READING_PLAN.md)
 under [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
-**2 of 6 steps done.** Improve the legibility of molecular labels and
-annotations at fit. Start with the BTS collision and the explicit
-hydrogens of STI. Preserve the original chemical geometry and picks
-and include a crowded molecule outside the study.
+**3 of 6 steps done.** Compare the 16 two-sided 1BRS observations in
+rows, including donors on either side. Then follow the two legs of one
+4G0C bridge. Preserve the full diagram, role identities, filter and pins.
+
+[R3](READING_PLAN.md#r3-in-the-live-workspace) adds a local drawing
+and properties for the selected atom. The BTS note clears the ring.
+Occurrence buttons link STI to its visible acceptor roles. Chromium
+and staged Qt checked both open fragments, dense molecules, repeated
+maps and the fallback for notes without a free slot. See the
+[Linux receipt](evidence/detail_20261228/receipt.json).
 
 [R2](READING_PLAN.md#r2-in-the-live-workspace) groups examples, figure
 exports and layout settings around the two drawings. The header keeps

@@ -339,6 +339,7 @@ if (host === "chromium") {
   await receiveQtExample({
     site,
     sabueso,
+    offscreen: process.argv.includes("--offscreen"),
     output,
     scope: "Shared scientific layers in the Sabueso Qt development window",
     receive: (transport) =>
@@ -354,5 +355,5 @@ if (host === "chromium") {
   });
 } else
   throw Error(
-    "Use chromium or qt with a staged site and a new evidence directory.",
+    "Use chromium or qt with a staged site and a new evidence directory. Qt also needs the Sabueso checkout and accepts --offscreen.",
   );

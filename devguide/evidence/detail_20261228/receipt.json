@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "2a03dd37eaa9ec9aa0f729dfc83f875fef083079",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+  "scope": "R3 molecular detail, label placement and exact single-atom occurrence keys. Development checks on Linux with the same staged site in Chromium and the standalone Qt application.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "README.md": "9d9e88f0718ad0d74ee87b327f4ae393eb451b4aa15cefb549a7eda13f38641c",
+    "desktop/molsyssketcher_desktop/_site.py": "9805cccda2afed1a3fec494729a735e7f41d489298dc35472fc1aec73d802715",
+    "devtools/rdkit_adapter/reading.py": "f8b98bf90bc84004e76a01863fd30f653bf3e27d2bbacc1275c8d71b0249680c",
+    "devtools/receive-desktop-draft.mjs": "82e17f539f1a9836e0de7cc47a6893c052bc49d69de3aa61b3d62dd536af817a",
+    "devtools/receive-scientific-layers.mjs": "bce62f78992aa57e774499e6c40f1fc7bed121994ab470c2b095054969289faa",
+    "devtools/receive-system-catalogue.mjs": "cb895a8d4f719e8df048944761a19e75fcd7f5d6d4788ea6930f786f69d18639",
+    "devtools/receive-system-interface.mjs": "9fc3ac75aea4fd860e220eebf20e7d23768bb6cde4d97fa174f75c86338b1b3f",
+    "devtools/receive-system-links.mjs": "fff973c8f9da9cc8bc6d78fbb6270b00bc13a6f5d0745693fc0c9af5327dc65e",
+    "devtools/receive-workspace-contact.mjs": "36fab8f91a3d5e217f401be7aa0e47d45bb6fdcf8d70fe674a82e0d9ae953e63",
+    "devtools/receive-workspace-cycle.mjs": "38f44008a26c081e65ad32c7967cc8cfc3e3b217b67e6301436fd863e6411739",
+    "devtools/receive-workspace-detail.mjs": "0f951ec0de0d53bb409b291c423aa2850bcc2713625c6e07b838d65f75a409cc",
+    "devtools/receive-workspace-locator.mjs": "9dfa01b5bb0648b804cedb8b454584e3020dc42cc67c394107ffe0687f032145",
+    "devtools/receive-workspace-navigation.mjs": "7aa75d138b9978c769ca64c5221db51dd59138fba9188928e4cc3e2066dd4e55",
+    "devtools/receive-workspace.mjs": "8172455864fa7085ab37247c5ff17dbfcd4cc97d8e2438afcbc3cd26721078c4",
+    "devtools/stage-workspace.mjs": "d98a68d339780a9a32ab638d88a293b9b32049a51647a1b2f655840adadae8c7",
+    "devtools/workspace-journeys.mjs": "ab449779c82257c3ee832bbd22fdd513a76b604e683ffdd64131c1d8bcf56e40",
+    "examples/workspace-contact.mjs": "a089068b83dbd93d68db96af88a75446305aebac9bae6e1c2f1909a0268963ad",
+    "examples/workspace-detail.mjs": "76ad5ab3cdb0a2bf94c769372bfa171a502257ccd2c5e3024b76ed3add538b62",
+    "examples/workspace.html": "4b50d74947afb6578fff4fa54bb40e29ddafd5d93871edd6db287146788f488a",
+    "examples/workspace.mjs": "b6f688a1fee29f127aed5fd4f7af8a93cf71fce9abb5a0efbf0a6b39285ceb69",
+    "src/geometry.ts": "8eae3e678683df77c03fc4b36be13b50aeedd0b7515c4c7487deaf3c8f159109",
+    "src/index.ts": "fd791705502550e381597c13d9aa5476f0ad2bf37a529d6fd53cdf4436ca9d07",
+    "src/inspectors.ts": "31fc97956dd13e9f6b2cab658daab91231029da9ab3e71533dc339a55de4d211",
+    "src/molecular-annotations.ts": "15eef541a546ae98035c6abd52573ece182953aafca9e93e723f89ec27119897",
+    "src/molecular-figure.ts": "ed1647115280c1da32fcf3a5eff3e77ad4fb7846c90483f45c85f2a30c79494c",
+    "src/molecular-labels.ts": "73995cc7e2a1ba98b997bd2c52b429bb07f01c69e8e7ac9d8c37b62373936a25",
+    "src/scene.ts": "a99581ff65b3e2ab46912b9b8d6197893c5e8650ca2b0808a91ff71ea2313c5f",
+    "src/svg.ts": "9f17c0d472a360442365cf87f47ea5adcdd0c4e120abade2762fe428db7af077",
+    "src/view.ts": "3c40d5226eb0a8515bfa98ac4d7e996e1b0c59627ffe43f32bf06d0a0b526b41",
+    "tests/scene.test.mjs": "fd077e13390b8b596904a2c6bacc8359b3cad8d3baf886142bdcd33ef60d3885"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "950998d1e4703c7ba29ae48ba357726a6b30ad0e",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "profileScope": "Shared editable dependencies with the archived MolSysViewer package first in a disposable Python prefix. The reference commits and reader objects identify the code used independently of installed metadata. Both application hosts used the same staged site.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen",
+    "sabuesoParticipantProbeSha256": "568ff7c2895b6b26cfb186065b1da56f347ab706624b2a8b0247e73aa74c4c91",
+    "sabuesoReference": "bb5b6b0ca24376622836ce9cbbd3490ff011f060"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "7b2af8bd1bc6d5020fbf3b5a9f250954db643450deec97f22bfee873333c70a1",
+    "site/viewer.js": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "system-inventory.pyz": "774b0970f7344280fb0d8d8c00463d63c49cf76912a8488bbfbaf5c1d8a29ae8",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "site/samples.json": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+    "site/index.html": "3376eeadb80b80a64f8b1e8071dbed815397e5ac3aca01ca00b974bce0c62caf"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "398118457c3a2af632a3bd65896f1070ec4e1af2541ef1a94c7bdceb73c0d4c3",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "6c1ed4f56c8b0c5a8d9aec16c817cfa81d21f3bc2406ebf8845bca01522baae9",
+    "4g0c-threshold.h5msm": "ab9f40fe71d372f6dd8bb18939eb4d6796cab26c23c72619c1ecd4660e5b8318",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "absent.h5msm": "39b60531977619ea3123e242ab3fe98f810d7616af398374e5d43e71f0dba2de",
+    "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "empty.h5msm": "9c97f86245e864e7524ab43f19e5aec70a73dbda1c2f3e68d3d2b19d72f75bfb",
+    "independent.h5msm": "d6be7a554e7a98b5dc6e0f4c9146f7b144d3d55913cf57697dff233ff0215662",
+    "names.h5msm": "f8c869edef9b1eeb4097e4eb31fb8ee83720bcf9b6c81f46c120930c852fa4ba",
+    "negative-distance.h5msm": "8156e8b0fe66f4818ba415ab6f429ec09cc5cafda0bf1aa28ac39151afe277cb",
+    "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "synthetic-linked.h5msm": "c0d25327793739a1d8f53fb1d58c05d6baf7baa6f79c1eab492e9f44f453d22a",
+    "synthetic-pages.h5msm": "c89205f3151347bb7ac1ec43c019baf1849b9f6fa355ff16df76fb685cf72be1",
+    "synthetic-relations.h5msm": "a5e043c6743e80895d33fded473f42902256a094e4c74171d9a65366b3d84ef0",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "reading.json": "ea40679ee0a29653d7c9dbcb3b539a4d80f0998b04402d2a8f1bf4f8cf6d4375"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "imagesSha256": {
+    "1iep.png": "6cadd4876955cb25c18701892ab70324e879ac1045b366c37b70910db2f3b3ea",
+    "bts-after.png": "55f2052c2507ca96ddbe754749d365c80d2b66b9fd648772be31a293e9c8f22b",
+    "bts-before.png": "1c23129b75fb7af2015e4074adbe51bfa40887336c9e0cab1133208c94598fe0",
+    "bts.png": "cfb31e317092ee3778c2ca967c9bcf3599d6e6adc22ae6cf4c102daf78cbed7c"
+  },
+  "hostChecks": {
+    "write": {
+      "browser": 33,
+      "qt": 33
+    },
+    "reopen": {
+      "browser": 5,
+      "qt": 7
+    },
+    "navigation": {
+      "browser": 26
+    },
+    "participants": {
+      "browser": 55,
+      "sabuesoQt": 61
+    },
+    "detail": {
+      "browser": 46,
+      "qt": 48
+    },
+    "contact": {
+      "browser": 41,
+      "qt": 43
+    },
+    "links": {
+      "browser": 33,
+      "qt": 35
+    },
+    "locate": {
+      "browser": 25,
+      "qt": 27
+    },
+    "interface": {
+      "browser": 69,
+      "qt": 69
+    }
+  },
+  "checksTotal": 656,
+  "contactChecks": [
+    "empty_pick_with_scope",
+    "pointer_0_3",
+    "pointer_1_4",
+    "pointer_2_3",
+    "keyboard_0_3",
+    "keyboard_1_4",
+    "keyboard_2_3",
+    "tab_reaches_action",
+    "both_highlights",
+    "1iep-1366",
+    "1iep-1140",
+    "1iep-1139",
+    "1iep-1024",
+    "1iep-390",
+    "1iep-390-large",
+    "show-examples_keyboard_1366",
+    "show-examples_escape_1366",
+    "show-figures_keyboard_1366",
+    "show-figures_escape_1366",
+    "show-layout_keyboard_1366",
+    "show-layout_escape_1366",
+    "show-examples_keyboard_390",
+    "show-examples_escape_390",
+    "show-figures_keyboard_390",
+    "show-figures_escape_390",
+    "show-layout_keyboard_390",
+    "show-layout_escape_390",
+    "unrelated_atom_number",
+    "independent_pick",
+    "exact_return",
+    "retired_controls",
+    "deposited_index_and_id",
+    "1brs-1366",
+    "1brs-1140",
+    "1brs-1139",
+    "1brs-1024",
+    "1brs-390",
+    "1brs-390-large",
+    "group_measurement",
+    "same_export",
+    "refusal_preserves_panes"
+  ],
+  "additionalQtContactChecks": [
+    "qt_open_and_save_dialogs",
+    "normal_window_close"
+  ],
+  "participantDiagram": {
+    "browser": {
+      "width": 1240,
+      "layout": "split",
+      "before": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "duringVisit": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ],
+      "afterRefusal": [
+        540.3125,
+        256.9375,
+        673.6875,
+        442
+      ]
+    },
+    "sabuesoQt": {
+      "width": 1280,
+      "layout": "split",
+      "before": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "duringVisit": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ],
+      "afterRefusal": [
+        550.8125,
+        256.9375,
+        688.1875,
+        468
+      ]
+    }
+  },
+  "detailChecks": [
+    "bts_note_clear",
+    "bts_mass",
+    "local_zoom",
+    "original_camera",
+    "figure_keeps_note",
+    "key_for_crowded_notes",
+    "key_locates_anchor",
+    "key_in_figure",
+    "missing_mass",
+    "remove_mass",
+    "sti_mark_geometry",
+    "selection_while_collapsed",
+    "crop_after_expand",
+    "explicit_h",
+    "charged_sti_n",
+    "occurrence_3",
+    "occurrence_4",
+    "sti_unchanged",
+    "filter_retires_keys",
+    "1brs-arg_anchored_notes",
+    "1brs-arg_pick",
+    "1brs-arg_group_scope",
+    "1brs-asp_anchored_notes",
+    "1brs-asp_pick",
+    "1brs-asp_group_scope",
+    "charged-branches_anchored_notes",
+    "charged-branches",
+    "charged-branches_geometry",
+    "hydroxy-ring_anchored_notes",
+    "hydroxy-ring",
+    "hydroxy-ring_geometry",
+    "polyphosphate_anchored_notes",
+    "polyphosphate",
+    "polyphosphate_geometry",
+    "salt_anchored_notes",
+    "salt",
+    "salt_geometry",
+    "isotope_anchored_notes",
+    "isotope",
+    "isotope_geometry",
+    "wedge_anchored_notes",
+    "wedge",
+    "wedge_geometry",
+    "mapped_o",
+    "other_o",
+    "repeated_map"
+  ],
+  "additionalQtDetailChecks": [
+    "qt_open_and_save_dialogs",
+    "normal_window_close"
+  ],
+  "identicalDownloadSha256": {
+    "detail/before.json": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "detail/after.json": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "contact/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "write/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "write/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "reopen/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "links/ionic.json": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a"
+  },
+  "detailFontCssPx": {
+    "browser": {
+      "1iep-1366": {
+        "fit": 12.25,
+        "detail": 28.8
+      },
+      "1iep-1140": {
+        "fit": 10.19,
+        "detail": 28.8
+      },
+      "1iep-1139": {
+        "fit": 10.18,
+        "detail": 28.8
+      },
+      "1iep-1024": {
+        "fit": 9.07,
+        "detail": 28.8
+      },
+      "1iep-390": {
+        "fit": 7.69,
+        "detail": 26.29
+      },
+      "1iep-390-large": {
+        "fit": 7.69,
+        "detail": 26.29
+      },
+      "1brs-1366": {
+        "fit": 39.86,
+        "detail": 28.8
+      },
+      "1brs-1140": {
+        "fit": 33.16,
+        "detail": 28.8
+      },
+      "1brs-1139": {
+        "fit": 33.13,
+        "detail": 28.8
+      },
+      "1brs-1024": {
+        "fit": 29.49,
+        "detail": 28.8
+      },
+      "1brs-390": {
+        "fit": 25.01,
+        "detail": 26.29
+      },
+      "1brs-390-large": {
+        "fit": 25.01,
+        "detail": 26.29
+      }
+    },
+    "qt": {
+      "1iep-1366": {
+        "fit": 12.1,
+        "detail": 28.8
+      },
+      "1iep-1140": {
+        "fit": 10.04,
+        "detail": 28.8
+      },
+      "1iep-1139": {
+        "fit": 10.03,
+        "detail": 28.8
+      },
+      "1iep-1024": {
+        "fit": 8.91,
+        "detail": 28.8
+      },
+      "1iep-390": {
+        "fit": 7.33,
+        "detail": 25.03
+      },
+      "1iep-390-large": {
+        "fit": 7.33,
+        "detail": 25.03
+      },
+      "1brs-1366": {
+        "fit": 39.37,
+        "detail": 28.8
+      },
+      "1brs-1140": {
+        "fit": 32.68,
+        "detail": 28.8
+      },
+      "1brs-1139": {
+        "fit": 32.65,
+        "detail": 28.8
+      },
+      "1brs-1024": {
+        "fit": 29.01,
+        "detail": 28.8
+      },
+      "1brs-390": {
+        "fit": 23.87,
+        "detail": 25.03
+      },
+      "1brs-390-large": {
+        "fit": 23.87,
+        "detail": 25.03
+      }
+    }
+  },
+  "annotations": {
+    "browser": {
+      "btsMarks": 3,
+      "repeatedLabelsOnCarbon": 10,
+      "placed": 2,
+      "listedWithAtomInFigure": 8,
+      "figureSha256": {
+        "key": "cdf0043daee1269a9a861e0fd2db8a2e5e4a0c695e563c54e87ac38796be81dc",
+        "bts": "21e21ba82bb261f1acb049b0798df0ea88db9d99c40a2e507cccf363a31f23cb",
+        "sti": "e64be74e673827442c90ee25b55d5e9b16132ace45b1e1563ab73e79b508dd12"
+      }
+    },
+    "qt": {
+      "btsMarks": 3,
+      "repeatedLabelsOnCarbon": 10,
+      "placed": 2,
+      "listedWithAtomInFigure": 8,
+      "figureSha256": {
+        "key": "b9b6f2da07ebabea2e77751cbcdac195cc3ab6037c0e4f2ae28e2573f4faaaa6",
+        "bts": "d73aec1715dd5bc413c07afcb59d96acc54d647feb608e4adfcdcfd258bbc9ca",
+        "sti": "d22220ceb956053c626df5b6db58ab6abf889c7a718e9df7b8a6ffcbf1c1d090"
+      }
+    }
+  },
+  "geometryComparison": {
+    "baselineSiteSha256": "9f97708701e1ae05cb1adcf5de9cbe4a34f1b857c7fdc0caeef720493cbb6ebf",
+    "browser": "159.0.8154.58",
+    "viewport": [
+      1366,
+      768
+    ],
+    "method": "Open each full pair in the same order on each site. Compare the complete accepted molecular scene, source annotations, fitted SVG size and transform scale. Scene hashes use UTF-8 JSON with sorted keys and compact separators in Python.",
+    "unchanged": {
+      "1iep-bts": {
+        "documentId": "bts-retained-smiles",
+        "atoms": 17,
+        "bonds": 18,
+        "glyphMasks": 8,
+        "continuations": 0,
+        "sceneSha256": "18b9edb36f8c9c53495a0f6721185feafeb699ccc9b6c750e74ca63cf1951e9f"
+      },
+      "1iep-sti": {
+        "documentId": "1IEP-STI-explicit-hydrogens",
+        "atoms": 69,
+        "bonds": 73,
+        "glyphMasks": 41,
+        "continuations": 0,
+        "sceneSha256": "5402dfaa392c95e9f52bbfe28c95c47c83edbe28eb6d96b9e337c6b123da9a8c"
+      },
+      "1brs-arg": {
+        "documentId": "1brs-ionic/ARG-A83",
+        "atoms": 11,
+        "bonds": 10,
+        "glyphMasks": 12,
+        "continuations": 2,
+        "sceneSha256": "1fcb7938f0b20befbcf224267003ad699e46226ad6c9de24885c7a090fb7a3d2"
+      },
+      "1brs-asp": {
+        "documentId": "1brs-ionic/ASP-D39",
+        "atoms": 8,
+        "bonds": 7,
+        "glyphMasks": 6,
+        "continuations": 2,
+        "sceneSha256": "812a1d84e1ab0aab54db9a633239d5873be239bedce55d6f60377819f0373c63"
+      }
+    },
+    "btsLabel": {
+      "atomId": "atom:0",
+      "lineId": "bond:0",
+      "units": "nonphysical drawing coordinates",
+      "before": {
+        "boxXYWidthHeight": [
+          116.37389910158782,
+          -34.438609205990915,
+          92.734375,
+          20.0
+        ],
+        "intersectingDoubleBondStrokes": 2
+      },
+      "after": {
+        "boxXYWidthHeight": [
+          115.37389910158782,
+          53.561390794009085,
+          92.734375,
+          20.0
+        ],
+        "intersectingDoubleBondStrokes": 0
+      }
+    }
+  },
+  "readback": {
+    "check-links": [
+      "Verified 5 native pages and ionic workspace from 2 hosts under nm/ps.",
+      "Verified 5 native pages and ionic workspace from 2 hosts under pm/fs."
+    ],
+    "check-interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified locator figures from 2 hosts before and after.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs.",
+      "Verified locator figures from 2 hosts before and after."
+    ],
+    "brcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ],
+    "qtcycle-check": [
+      "Source pairs, draft, memberships, two verified pages and four SVG figures passed."
+    ]
+  },
+  "independentLayerGallery": {
+    "manifestSha256": "83079e887987aa9ba164a0c4d25dc478fceb339ba97c6374199110057d9b702f",
+    "inputsSha256": "255eedc27b60e6a09eb260b462f39ff4539ff0a573e482d5b79b803ad9dc9325",
+    "chromium": 11,
+    "qt": 17
+  },
+  "otherChecks": {
+    "standaloneSceneNode": 13,
+    "browserSelectors": 6,
+    "desktopSiteAdmissionPytest": 1
+  },
+  "resources": {
+    "profile": "Task-owned transient Linux checks, sequential runs. CPUQuota 100%, MemoryHigh 1536 MiB, MemoryMax 2048 MiB, TasksMax 128, swap disabled. No remote CI or package release.",
+    "sampledPeaksBytesTasks": {
+      "stagingDetailContactNavigationParticipantsAndReopen": [
+        734556160,
+        90
+      ],
+      "linkedStructuresLocateInterfaceAndReadback": [
+        896626688,
+        75
+      ],
+      "independentGalleryAndSceneReplay": [
+        300134400,
+        69
+      ]
+    }
+  },
+  "limits": [
+    "Linux Chromium headless and Qt offscreen. Viewports are CSS pixels. Sizes are nominal SVG font sizes after transforms. Repeats and host-specific checks are counted per journey.",
+    "The detail has a second scale. A small fragment can have larger labels in the main panel. Narrow layouts stack the drawings.",
+    "Only one unambiguous single-atom role per occurrence can anchor a number. Up to eight such buttons appear. Authored annotations suppress drawing the numbers. Group measurements remain on roles.",
+    "The placement search is bounded. A host using only the drawing must expose keyed labels separately. Full figure legends retain their atom IDs and text.",
+    "Standalone Qt used the offscreen profile. Qt WebEngine logged a D-Bus address warning. These journeys exercised local file dialogs through the automated driver.",
+    "Technical evidence only. W14, S16 and the unguided R6 comparison remain open. No package qualification or public release."
+  ]
+}

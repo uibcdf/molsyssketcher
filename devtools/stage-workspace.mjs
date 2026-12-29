@@ -269,6 +269,9 @@ stageExample(site, {
     "workspace-contact.mjs": readFileSync(
       new URL("../examples/workspace-contact.mjs", import.meta.url),
     ),
+    "workspace-detail.mjs": readFileSync(
+      new URL("../examples/workspace-detail.mjs", import.meta.url),
+    ),
     "workspace-exports.mjs": readFileSync(
       new URL("../examples/workspace-exports.mjs", import.meta.url),
     ),

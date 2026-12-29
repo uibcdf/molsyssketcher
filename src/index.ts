@@ -45,6 +45,11 @@ export type {
   MolecularDraftSelection,
 } from "./molecular-draft.js";
 export { buildMolecularScene, hitTestMolecularScene } from "./scene.js";
+export { placeMolecularLabels } from "./molecular-labels.js";
+export type {
+  MolecularLabelSize,
+  MolecularLabelPlacement,
+} from "./molecular-labels.js";
 export type {
   MolecularScene,
   SceneOptions,

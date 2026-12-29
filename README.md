@@ -196,11 +196,21 @@ The bounded RDKit profile also draws one or two unpaired electrons on the
 exact mapped atom. Both views retain the declaration in inspection, saved
 views and complete SVG figures. [Radical atom profile](devguide/RDKIT_PROVIDER.md#mapped-radical-atoms)
 
+Select an atom in the workspace to see its local drawing, identity and
+available properties below the full molecule. In the STI example, the
+**Occurrences** buttons select the acceptor and its interaction together.
+**Locate atom** and **Restore view** give a closer look in the original
+drawing. [Try it with 1IEP](devguide/WORKSPACE_DESIGN.md#inspect-an-atom)
+
 The Molecular View can save and reopen the prepared molecule with its exact
 scientific layer and annotations. Complete SVGs in both views fit the drawing,
 wrap the scientific legend at measured line breaks and retain the original
 records in metadata.
 [Files and figures](devguide/MOLECULAR_SVG_PROFILE.md#molecular-files-and-complete-figures)
+
+For custom labels, `placeMolecularLabels(scene, [{ atomId, width, height }])`
+uses measured sizes in drawing units. Keep a label in a separate key if
+its placement is null. [Anchored annotations](devguide/MOLECULAR_SVG_PROFILE.md#anchored-annotations-and-calibrated-scales)
 
 The built module exports `createMolecularInspector(container, view)` and
 `createInteractionInspector(container, view)`. Mount either beside its view

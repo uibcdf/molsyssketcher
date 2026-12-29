@@ -752,6 +752,71 @@
       border-color: #639a8f;
       background: #e5f4ef;
     }
+    .molecular-detail:not(:has(:is(.atom-detail, .molecular-key):not(:empty))) {
+      display: none;
+    }
+    .molecular-detail {
+      font-size: max(14px, 0.875rem);
+      color: #234552;
+      overflow-wrap: anywhere;
+    }
+    .atom-detail:not(:empty) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 6px 10px 6px 6px;
+      background: #eef5fb;
+      border-left: 3px solid #1668ac;
+      border-radius: 4px;
+    }
+    .atom-detail svg {
+      width: min(144px, 42%);
+      aspect-ratio: 1.5;
+      background: white;
+      border: 1px solid #bdcedb;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .atom-detail > div {
+      flex: 1 1 8em;
+      min-width: 0;
+    }
+    .atom-detail strong {
+      display: block;
+      color: #15486c;
+      font-size: 1.125rem;
+    }
+    .molecular-key:not(:empty) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-block: 5px;
+    }
+    .molecular-key span {
+      display: inline-block;
+      min-width: 1.5em;
+      margin-right: 6px;
+      background: #116858;
+      color: white;
+      border-radius: 4px;
+    }
+    [data-occurrence-mark] {
+      color: #116858;
+    }
+    [data-occurrence-mark][data-selected] {
+      color: #15486c;
+    }
+    .molecular-key button[data-selected] {
+      border-color: #15486c;
+      background: #15486c;
+      color: white;
+    }
+    .molecular-key [data-selected] span {
+      color: #15486c;
+      background: white;
+    }
     .selection-location:not([hidden]) {
       display: flex;
       flex-wrap: wrap;

@@ -35,6 +35,7 @@ import {
   selectionCaption,
 } from "./workspace-contact.mjs";
 import { interactionCsv, temporalFigure } from "./workspace-exports.mjs";
+import { mountMolecularDetail } from "./workspace-detail.mjs";
 
 const element = (id) => document.getElementById(id);
 const host = element("workspace");
@@ -765,9 +766,15 @@ function mountMolecularSession(
   interactionPanel,
   initialDraft,
   syncPanes,
+  locate,
 ) {
   const views = workspace.views;
   const { molecular, interaction } = views;
+  const detail = mountMolecularDetail(molecularPanel, views, {
+    ready: () => ready(),
+    selectAtom,
+    locate,
+  });
   const ui = element("reference-navigation").content.cloneNode(true);
   const [reference, participants, contact] = ui.children;
   const matches = document.createElement("div");
@@ -897,6 +904,7 @@ function mountMolecularSession(
       if (matches.nextElementSibling) molecularPanel.append(matches);
     }
     match = refreshLabels(link);
+    detail.refresh({ match, link });
     reviseScope?.();
     choices =
       !diagram || match?.kind === "conflict"
@@ -941,6 +949,7 @@ function mountMolecularSession(
 
   function updateMatches() {
     const pick = (atomPick = molecular.state.selection);
+    detail.select();
     reading.markAtom(pick);
     matches.replaceChildren();
     matches.hidden = pick?.kind !== "atom" || !diagram;
@@ -1009,6 +1018,7 @@ function mountMolecularSession(
 
   function updateRole() {
     rolePick = interaction.state.selection;
+    detail.mark();
     refreshFilter();
     reading.refresh({ link, match, pinned, original, source });
   }
@@ -1206,6 +1216,15 @@ function mountMolecularSession(
   }
 
   const stopMolecular = molecular.subscribeInspection(refresh);
+  const stopOverlays = molecular.subscribeInteraction(({ kind }) => {
+    if (disposed || switchingMolecule || molecular.state.accepted !== source)
+      return;
+    if (kind === "annotations") {
+      detail.refresh({ match, link });
+      detail.mark();
+    }
+    if (kind === "atom-layer") detail.select();
+  });
   const stopInteraction = interaction.subscribeInspection(refresh);
   mountEditor(initialDraft);
   refresh();
@@ -1218,6 +1237,8 @@ function mountMolecularSession(
     dispose() {
       disposed = true;
       stopMolecular();
+      stopOverlays();
+      detail.dispose();
       stopInteraction();
       disposeEditor?.();
       original = undefined;
@@ -1241,6 +1262,7 @@ function mountViews(restoredDraft) {
     '[data-workspace-panel="interaction"]',
   );
   let molecularMounted = false;
+  let locateAtom;
   let interactionMounted = false;
 
   function syncPanes(source, diagram) {
@@ -1271,6 +1293,7 @@ function mountViews(restoredDraft) {
         molecular,
         "Molecular View",
       );
+      locateAtom = navigation.onLocate;
       controls.push(
         navigation,
         createMolecularInspector(molecularPanel, molecular, {
@@ -1311,6 +1334,7 @@ function mountViews(restoredDraft) {
     interactionPanel,
     restoredDraft,
     syncPanes,
+    () => locateAtom(),
   );
   controls.push(session);
 }

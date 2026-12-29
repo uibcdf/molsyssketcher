@@ -51,9 +51,10 @@ of reopened sessions by the maintainer.
 
 Make the existing science easier to read before extending chemical editing.
 The [reading plan](READING_PLAN.md) has delivered a
-[contact reading](WORKSPACE_DESIGN.md#read-a-contact) and
-[controls grouped by task](WORKSPACE_DESIGN.md#screen-and-controls) in the live
-workspace. It next addresses molecular legibility, dense diagrams and independent
+[contact reading](WORKSPACE_DESIGN.md#read-a-contact),
+[controls grouped by task](WORKSPACE_DESIGN.md#screen-and-controls)
+and [molecular detail](WORKSPACE_DESIGN.md#inspect-an-atom) in the live
+workspace. It next addresses dense diagrams and independent
 embedding, with an unguided comparison before choosing the default.
 The [five-case study](pending_proposals/reading_workspace.md) is available
 for design review. This proposal leaves W14 and S16 open and makes no
