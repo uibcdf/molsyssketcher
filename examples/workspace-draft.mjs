@@ -121,15 +121,24 @@ export function mountMolecularDraftEditor(
   if (!supportsMolecularDraftSource(source))
     return mountStereoNotice(panel, source, download);
 
+  const entry = document.createElement("div");
+  entry.id = "draft-entry";
+  entry.innerHTML = `
+    <button type="button" id="draft-start">Edit molecule</button>
+    <span role="status">You can select an atom or bond before editing.</span>`;
+  const launch = entry.querySelector("button");
+  const hint = entry.querySelector("span");
+  const initialHint = hint.textContent;
   const section = document.createElement("section");
   section.dataset.molecularDraft = "";
+  section.hidden = true;
   section.innerHTML = `
-    <button type="button" id="draft-start">Edit molecule</button>
-    <button type="button" id="draft-discard" hidden>Discard draft</button>
-    <p role="status" id="draft-save-state" hidden></p>
-    <p role="status" id="draft-status" hidden></p>
     <fieldset id="draft-tools" hidden>
       <legend>Molecular draft</legend>
+      <div class="draft-summary">
+        <strong id="draft-counts"></strong>
+        <span role="status" id="draft-save-state" hidden></span>
+      </div>
       <div role="group" aria-label="Draft history and file">
         <button type="button" id="draft-undo">Undo edit</button>
         <button type="button" id="draft-redo">Redo edit</button>
@@ -138,30 +147,45 @@ export function mountMolecularDraftEditor(
       <div role="group" aria-label="Atoms">
         <label>Atom <select id="draft-atom"></select></label>
         <button type="button" id="draft-remove-atom">Remove atom</button>
-        <label>New atom <select id="draft-element">
-          <option>C</option><option>N</option><option>O</option>
-        </select></label>
-        <button type="button" id="draft-add-atom">Add atom</button>
+        <div class="draft-add">
+          <label>New atom <select id="draft-element">
+            <option>C</option><option>N</option><option>O</option>
+          </select></label>
+          <button type="button" id="draft-add-atom">Add atom</button>
+        </div>
       </div>
       <div role="group" aria-label="Bonds">
         <label>Bond <select id="draft-bond"></select></label>
         <label>Bond order <select id="draft-order">
           <option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option>
         </select></label>
-        <button type="button" id="draft-change-bond">Change bond order</button>
+        <button type="button" id="draft-change-bond">Set order</button>
         <button type="button" id="draft-remove-bond">Remove bond</button>
-        <label>Bond partner <select id="draft-partner"></select></label>
-        <button type="button" id="draft-add-bond">Add bond</button>
+        <div class="draft-add">
+          <label>Bond partner <select id="draft-partner"></select></label>
+          <button type="button" id="draft-add-bond">Add bond</button>
+        </div>
       </div>
-      <div role="group" aria-label="Validation and chemical exports">
-        <button type="button" id="draft-validate">Validate with RDKit</button>
-        <button type="button" id="draft-export-smiles">Export draft SMILES</button>
-        <button type="button" id="draft-export-mol">Export draft MOL</button>
-        <button type="button" id="draft-export-owner">Export for MolSysMT</button>
+      <div id="draft-result">
+        <div role="group" aria-label="Draft validation">
+          <button type="button" id="draft-validate">Validate with RDKit</button>
+          <span role="status" id="draft-status" tabindex="-1" hidden></span>
+        </div>
+        <div data-draft-preview aria-label="Draft drawing" hidden></div>
+        <div id="draft-exports" role="group" aria-label="Chemical exports" hidden>
+          <button type="button" id="draft-export-smiles">Export draft SMILES</button>
+          <button type="button" id="draft-export-mol">Export draft MOL</button>
+          <button type="button" id="draft-export-owner">Export for MolSysMT</button>
+        </div>
+        <div role="group" aria-label="Return to original molecule">
+          <button type="button" id="draft-original">Show original</button>
+          <button type="button" id="draft-discard">Discard draft</button>
+        </div>
       </div>
-    </fieldset>
-    <div data-draft-preview aria-label="Validated draft drawing" hidden></div>`;
-  panel.querySelector(":scope > svg").after(section);
+    </fieldset>`;
+  const drawing = panel.querySelector(":scope > svg");
+  drawing.before(entry);
+  drawing.after(section);
 
   const byId = (id) => section.querySelector(`#draft-${id}`);
   const atom = byId("atom");
@@ -256,11 +280,20 @@ export function mountMolecularDraftEditor(
   }
 
   const showStatus = (message) => {
+    hint.textContent = graph
+      ? "Original molecule · edits appear in the draft."
+      : message || initialHint;
     status.textContent = message;
     status.hidden = !message;
   };
 
   function controls() {
+    launch.textContent = graph
+      ? "Go to draft"
+      : active
+        ? "Cancel opening"
+        : "Edit molecule";
+    section.hidden = !graph;
     byId("tools").hidden = !graph;
     byId("remove-atom").disabled = !atom.value;
     byId("change-bond").disabled = !bond.value;
@@ -279,6 +312,7 @@ export function mountMolecularDraftEditor(
           atoms.includes(atom.value) && atoms.includes(partner.value),
       );
     byId("validate").disabled = !graph || !!active;
+    byId("exports").hidden = !validatedSnapshot;
     byId("export-smiles").disabled = !validatedSnapshot;
     byId("export-mol").disabled = !validatedSnapshot;
     byId("export-owner").disabled = !validatedSnapshot;
@@ -288,6 +322,11 @@ export function mountMolecularDraftEditor(
   }
 
   function updateTargets() {
+    const count = (n, label) => n + " " + label + (n === 1 ? "" : "s");
+    byId("counts").textContent =
+      count(graph.atoms.length, "explicit atom") +
+      " · " +
+      count(graph.bonds.length, "bond");
     const atoms = graph.atoms.map(({ id, element }) => [
       id,
       `${element} · ${id}`,
@@ -311,6 +350,13 @@ export function mountMolecularDraftEditor(
     view.setSelection(selection, view.state.accepted.scene.generation);
   }
 
+  function resetTargets() {
+    atom.value = "";
+    bond.value = "";
+    partner.value = "";
+    order.value = "1";
+  }
+
   function reflectTargetSelection() {
     if (selection?.kind === "atom") atom.value = selection.semanticId;
     if (selection?.kind === "bond") {
@@ -319,6 +365,17 @@ export function mountMolecularDraftEditor(
         graph.bonds.find(({ id }) => id === bond.value).order,
       );
     }
+  }
+
+  function showTools() {
+    const field = selection?.kind === "bond" ? bond : atom;
+    field.focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  }
+
+  function showOriginal() {
+    launch.focus({ preventScroll: true });
+    entry.scrollIntoView({ block: "start" });
   }
 
   atom.onchange = () => {
@@ -408,10 +465,7 @@ export function mountMolecularDraftEditor(
     ({ graph, selection, layout } = entry);
     validatedSnapshot = null;
     clearPreview();
-    atom.value = "";
-    bond.value = "";
-    partner.value = "";
-    order.value = "1";
+    resetTargets();
     updateTargets();
     reflectTargetSelection();
     controls();
@@ -443,8 +497,10 @@ export function mountMolecularDraftEditor(
       id,
     );
   };
-  byId("remove-atom").onclick = () =>
+  byId("remove-atom").onclick = () => {
     edit({ kind: "remove-atom", atomId: atom.value });
+    atom.focus({ preventScroll: true });
+  };
   byId("add-bond").onclick = () =>
     edit({
       kind: "add-bond",
@@ -454,8 +510,10 @@ export function mountMolecularDraftEditor(
         order: Number(order.value),
       },
     });
-  byId("remove-bond").onclick = () =>
+  byId("remove-bond").onclick = () => {
     edit({ kind: "remove-bond", bondId: bond.value });
+    bond.focus({ preventScroll: true });
+  };
   byId("change-bond").onclick = () => {
     const selected = graph.bonds.find(({ id }) => id === bond.value);
     const value = Number(order.value);
@@ -463,7 +521,7 @@ export function mountMolecularDraftEditor(
       edit({ kind: "set-bond-order", bondId: bond.value, order: value });
   };
 
-  async function prepare(submitted) {
+  async function prepare(submitted, sourcePick) {
     if (active) return;
     const generation = revision;
     const token = crypto.randomUUID();
@@ -471,10 +529,13 @@ export function mountMolecularDraftEditor(
     active = request;
     validatedSnapshot = null;
     const current = () => active === request && revision === generation;
-    controls();
     showStatus(
       submitted ? "Validating draft…" : "Reading the original source…",
     );
+    // Disabling the focused button would drop keyboard focus on the page.
+    if (submitted && document.activeElement === byId("validate"))
+      status.focus({ preventScroll: true });
+    controls();
     try {
       const result = await requestDraft(
         {
@@ -508,8 +569,18 @@ export function mountMolecularDraftEditor(
         )
           throw Error("Source graph mismatch");
         graph = received;
+        // Only seed a new draft after the complete source graph has matched.
+        // A restored draft and an edited graph own their selections.
+        if (sourcePick?.kind === "atom" || sourcePick?.kind === "bond") {
+          const pick = {
+            kind: sourcePick.kind,
+            semanticId: sourcePick.semanticId,
+          };
+          if (hasMolecularDraftSelection(graph, pick)) selection = pick;
+        }
         saved = JSON.stringify(snapshot());
         updateTargets();
+        reflectTargetSelection();
         showStatus("Draft opened from the original source.");
         return;
       }
@@ -546,15 +617,20 @@ export function mountMolecularDraftEditor(
     } catch {
       if (current())
         showStatus(
-          "Draft preparation failed. The source and draft are available.",
+          submitted
+            ? "Draft preparation failed. The source and draft are available."
+            : "Could not start the draft. The original molecule is still open.",
         );
     } finally {
       if (active === request) {
         active = null;
-        byId("start").hidden = !!graph;
-        byId("start").disabled = false;
-        byId("discard").hidden = !graph;
         controls();
+        if (!submitted && graph && document.activeElement === launch)
+          showTools();
+        if (submitted && document.activeElement === status) {
+          byId("validate").focus({ preventScroll: true });
+          byId("result").scrollIntoView({ block: "nearest" });
+        }
       }
     }
   }
@@ -573,18 +649,22 @@ export function mountMolecularDraftEditor(
     sourceEdited = false;
     nextAtom = 1;
     nextBond = 1;
+    resetTargets();
+    byId("element").selectedIndex = 0;
     onSourceEdited(false);
     clearPreview();
     controls();
-    byId("start").hidden = false;
-    byId("start").disabled = false;
-    byId("discard").hidden = true;
     showStatus("");
   }
-  byId("start").onclick = () => {
-    byId("start").disabled = true;
-    byId("discard").hidden = false;
-    void prepare(null);
+  function start(focus) {
+    if (disposed || active || graph || entry.inert) return;
+    if (focus) launch.focus({ preventScroll: true });
+    void prepare(null, originalView.state.selection);
+  }
+  launch.onclick = () => {
+    if (graph) showTools();
+    else if (active) discard();
+    else start(true);
   };
   byId("validate").onclick = () => void prepare(graph);
   byId("export-smiles").onclick = () => {
@@ -611,15 +691,17 @@ export function mountMolecularDraftEditor(
         "application/json",
       );
   };
-  byId("discard").onclick = discard;
+  byId("original").onclick = showOriginal;
+  byId("discard").onclick = () => {
+    discard();
+    showOriginal();
+  };
   byId("undo").onclick = () =>
     void restoreEdit(history.undo(historyEntry()), "Edit undone.");
   byId("redo").onclick = () =>
     void restoreEdit(history.redo(historyEntry()), "Edit redone.");
   byId("save").onclick = () => void saveCurrent();
   if (restored) {
-    byId("start").hidden = true;
-    byId("discard").hidden = false;
     updateTargets();
     reflectTargetSelection();
     controls();
@@ -627,6 +709,7 @@ export function mountMolecularDraftEditor(
     showStatus("Draft restored. Validate to prepare its drawing.");
   }
   return {
+    start,
     snapshot,
     get baseline() {
       return saved;
@@ -634,11 +717,12 @@ export function mountMolecularDraftEditor(
     fileState,
     save: saveCurrent,
     setOpening(opening) {
-      section.inert = opening;
+      entry.inert = section.inert = opening;
     },
     dispose() {
       disposed = true;
       discard();
+      entry.remove();
       section.remove();
     },
   };

@@ -40,6 +40,8 @@ in the current workspace.
 covers [opening saved files and recovering edits](READING_PLAN.md#one-picker-for-saved-json).
 [Forgejo #88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88)
 covers [choosing a file to save or share](READING_PLAN.md#choosing-a-file-to-save-or-share).
+[Forgejo #89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89)
+covers [entering the editor and comparing the draft with the source](READING_PLAN.md#starting-a-molecular-draft).
 
 ## Prepared systems — 2026-12-12
 

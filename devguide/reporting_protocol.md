@@ -951,6 +951,26 @@ Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
 
+For [#89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89) run
+`focus`, `contact` and `start` in both hosts, then the draft and cycle
+checks below. The focus journey edits ethanol by keyboard, compares
+the validated drawing with the source and selects a bond in the original
+inspector. The draft journey opens a selected oxygen and checks the
+reset after discard. Only the HTTP receiver holds the source reply
+to test cancellation and moving focus before completion.
+
+To repeat the [pointer measurements](READING_PLAN.md#starting-a-molecular-draft),
+stage [8aaec1d0](https://git.uibcdf.org/MolI/molsyssketcher/src/commit/8aaec1d044cf81b8b958b2b69fb708752f32fcd8)
+and the current workspace with the same gallery. Use Chromium at
+1366 × 768, 1024 × 640 and 390 × 700 CSS pixels with default text size.
+Reload the empty page at each size. Click **Edit ethanol** and, on
+8aaec1d0 only, **Edit molecule**. When atom options appear, record the
+viewport bounds of `#draft-atom` and `#draft-validate`. Remove `atom:0`,
+validate and measure `[data-draft-preview] svg` once the MolSysMT export
+is enabled. Use two animation frames to settle each step and round
+`getBoundingClientRect()` to whole pixels. Let clicks scroll their
+own targets into view. Record focus before and after discarding.
+
 For [#88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88) run
 `interface`, `contact` and `start` in both hosts, then the draft and
 cycle journeys below. Run `devtools.check_system_interface` on the

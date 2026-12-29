@@ -703,10 +703,6 @@
       border: 1px solid #185744;
       border-radius: 4px;
     }
-    #draft-save-state {
-      margin-block: 0.5rem;
-      font-size: 0.92rem;
-    }
     [data-molsyssketcher-workspace] {
       display: grid;
       grid-template-columns: minmax(0, var(--left, 42fr)) minmax(
@@ -1385,44 +1381,99 @@
       margin-block: 4px 8px;
       font-size: 0.875em;
     }
-    [data-molecular-draft] fieldset {
-      margin: 8px 0;
+    #draft-entry,
+    .draft-summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 14px;
+      color: #33535d;
+    }
+    #draft-entry span,
+    #draft-status {
+      flex: 1 1 12em;
+    }
+    #draft-entry,
+    [data-molecular-draft],
+    #draft-result {
+      scroll-margin-block: 8px;
+    }
+    #draft-tools {
+      margin: 0;
       padding: 4px 12px;
       font-size: 14px;
-      border: 1px solid #b9cccc;
-      border-radius: 6px;
+      background: #f3f9f7;
+      border: 1px solid #91baae;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
     }
     #draft-tools legend {
+      color: #124d42;
+      font-size: 16px;
       font-weight: 650;
     }
-    #draft-tools [role="group"] {
+    #draft-save-state {
+      margin-inline-start: auto;
+    }
+    #draft-tools [role="group"],
+    .draft-add {
       display: flex;
       align-items: end;
       flex-wrap: wrap;
       gap: 8px;
-      padding-block: 10px;
+      min-width: 0;
     }
-    #draft-tools [role="group"] + [role="group"] {
+    #draft-tools [role="group"] {
+      padding-block: 8px;
+    }
+    #draft-tools > [role="group"] + [role="group"],
+    #draft-result,
+    #draft-result > :last-child {
       border-top: 1px solid #d0dee1;
+    }
+    #draft-result [role="group"] {
+      align-items: center;
+    }
+    #draft-discard {
+      margin-inline-start: auto;
+      color: #823f20;
     }
     #draft-tools label {
       min-width: 0;
       max-width: 100%;
     }
+    #draft-start,
     #draft-validate:enabled {
       background: #136958;
       border-color: #136958;
       color: white;
     }
+    #draft-start:hover,
+    #draft-validate:enabled:hover {
+      background: #0b5448;
+    }
     [data-draft-preview] svg {
+      display: block;
+      background: white;
       width: 100%;
-      height: 240px;
+      height: clamp(150px, 29vh, 240px);
     }
     [data-draft-context="historical"] [data-draft-context-note] {
       margin: 0;
       padding: 8px 12px;
       border-inline-start: 3px solid #9a681c;
       background: #fff5e3;
+    }
+    /* Repeat the source context when the drawings have scrolled away. */
+    [data-workspace-panel]:has(#draft-tools:not([hidden]))
+      > fieldset
+      > legend::after {
+      content: " · Original molecule";
+    }
+    [data-draft-context="historical"] > fieldset > legend::after {
+      content: " · Historical interactions";
+      color: #704613;
     }
     @media (max-width: 740px) {
       [data-molsyssketcher-workspace] {

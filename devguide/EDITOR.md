@@ -311,14 +311,27 @@ single, double and triple bonds with unspecified stereo. It receives up to
 32 atoms and 64 bonds. RDKit checks the source graph before tools become
 available and evaluates the submitted graph when the user asks to validate.
 
-In **Ethanol · chemical editing**, choose **Edit molecule**. The controls add
-or remove atoms and bonds and change bond order. Removing an atom removes
-its incident bonds in the same operation. The draft lists retain the stable
-identifiers of surviving objects. **Validate with RDKit** prepares a separate
-drawing for the current revision. A rejected validation leaves the draft
-available for correction. **Discard draft** returns to exploration of the
-retained source and interaction workspace. Draft persistence and invalidation
-of dependent interaction contexts follow the
+Choose **Edit ethanol** on the starting page to go straight to **Atom**
+with the ethanol–water pair open. To inspect the source first, open
+**Ethanol · chemical editing** in **Examples**. On an eligible source,
+select an atom or bond in the drawing or inspector and choose **Edit
+molecule** above the drawing. Once the source graph matches, the draft
+focuses the corresponding field and shows the current order for a bond.
+With no selection the atom field starts empty. **Cancel opening** leaves
+the original available. A saved draft restores its own selection.
+
+The counts refer to explicit atoms and bonds in the draft. To change a
+bond, choose **Bond order**, then **Set order**. Removing an atom removes
+its incident bonds in the same operation. Surviving objects keep their
+identifiers. Choose **Validate with RDKit** to draw the current revision
+and see which chemical files are available. A rejected validation leaves
+the draft available for correction.
+
+Use **Show original** to inspect the source. **Go to draft** returns to
+the existing edits and selection. **Discard draft** removes the edits and
+returns to the source. See the [editor checks](READING_PLAN.md#starting-a-molecular-draft)
+for both hosts. Draft persistence and invalidation of dependent interaction
+contexts follow the
 [saved draft profile](#saved-workspace-drafts-and-interaction-scope).
 
 Stage the browser workspace with `--editor` and the reviewed

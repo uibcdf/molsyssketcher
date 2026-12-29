@@ -451,6 +451,42 @@ and preserved them after reopening and validating in fresh processes.
 The [reader audit](#repeat-the-usability-audit) still needs first answers
 about what each file contains.
 
+## Starting a molecular draft
+
+[Forgejo #89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89) ·
+[Before](evidence/editor_access_20261229/before.png) ·
+[After](evidence/editor_access_20261229/after.png) ·
+[Validated drawing](evidence/editor_access_20261229/validated.png) ·
+[Linux receipt](evidence/editor_access_20261229/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+On 8aaec1d0, **Edit ethanol** opened the source pair. A second click
+on **Edit molecule** revealed **Discard draft** above the editor. On
+a laptop the fields were below the window. The shortcut now opens the
+[draft](EDITOR.md#basic-molecular-editing-in-the-workspace) directly.
+Opening a molecule through **Examples** still allows inspection first.
+
+The table gives vertical positions from the top of the Chromium viewport
+in CSS pixels, before → after. The first two columns of measurements
+use the newly opened draft. The last uses the validated drawing after
+removing `atom:0`. The gallery and RDKit version were identical.
+
+| Viewport | Atom field, top | Validate, top | Draft drawing, bottom |
+| --- | ---: | ---: | ---: |
+| 1366 × 768 | 839 → 226 | 1058 → 398 | 971 → 624 |
+| 1024 × 640 | 892 → 290 | 1208 → 580 | 687 → 496 |
+| 390 × 700 | 591 → 193 | 926 → 520 | 747 → 517 |
+
+Chromium and staged Qt opened a clean draft on the original oxygen or
+the selected bond. On the keyboard path, removing the terminal carbon
+returned focus to the atom field. After validation, **Show original**
+and **Go to draft** preserved the edited drawing, export actions and
+historical interaction warning. Discarding returned to the original.
+Reopening a saved draft still required validation. In the browser,
+canceling a pending opening ignored the delayed graph and moving focus
+elsewhere kept it there. Whether readers find the controls unaided
+remains part of the next audit.
+
 ## Repeat the usability audit
 
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6
@@ -464,6 +500,7 @@ the controls. Cover the browser on a laptop and the local Qt application.
 | --- | --- |
 | Open one source and locate a specified atom | First file action tried, wrong picks, ability to distinguish the atom and its property at fit |
 | Find a contact and report the evidence | Participant, preparation, original value and unit, interpretation of missing data |
+| Make a molecular edit and compare it with the source | First target, which drawing changed, what the original contact describes, whether the reader can return to the edits |
 | Resume work with a changed file, then with different software | What the reader expects to change, whether the previous selection and draft survive, which version the saved copy represents |
 | Share a filtered result and reopen it | Predicted and actual contents of the chosen file, including observations hidden from the drawing |
 

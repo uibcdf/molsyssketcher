@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "8aaec1d044cf81b8b958b2b69fb708752f32fcd8",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/89",
+  "scope": "Entering the molecular editor, selection on a verified source graph, comparing the original with the draft and keeping the validated drawing visible.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "devtools/receive-workspace-draft.mjs": "2dc7006ddd8c38105abbc5f577a161695013de5a7830cd4d604be4c0768589de",
+    "devtools/receive-workspace-focus.mjs": "6fca8bab9848904ccfe2aa54e6d9f34d32714221fedfb1ca33cee729a1f9fcbd",
+    "examples/workspace-draft.mjs": "195e8628a6c0c137987c53798e43f05d63494cd7c54320d5ea39027c86bb189b",
+    "examples/workspace.html": "881a37107b268b7eb07e64801dabe4931c218c31f194e5a69ec18a768b9a982d",
+    "examples/workspace.mjs": "2d590d68b30c79dbc98f9b35fd87331c37b216ec0f3a80e8bc355143799ea423"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pint": "0.25.3",
+    "rdkit": "2026.09.2",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "gallerySha256": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+  "manifestSha256": "cadee2577a21f123d9ec1e141830c37898f579f3270fc57acc1db14613566445",
+  "baselineManifestSha256": "666495cfc981c106667d27ba4a9b50ac4e5ca2650e3a25f59b274f2772374bfb",
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "focus": 94,
+      "contact": 42,
+      "draft": 56,
+      "start": 41,
+      "write": 37,
+      "reopen": 5,
+      "navigation": 26,
+      "history": 4,
+      "withoutProviders": 6
+    },
+    "qtOffscreen": {
+      "focus": 101,
+      "contact": 44,
+      "draft": 50,
+      "start": 55,
+      "write": 37,
+      "reopen": 7
+    }
+  },
+  "crossHostSha256": {
+    "selectedDraft": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+    "savedPairWithDraft": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "focusWorkspace": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "contactWorkspace": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd"
+  },
+  "pointer": {
+    "host": "Chromium, default text size",
+    "units": "Viewport CSS pixels, rounded to nearest integer",
+    "steps": "Open Edit ethanol. Also choose Edit molecule on the baseline. Remove atom:0 and validate with RDKit. Then discard.",
+    "before": {
+      "1366x768": {
+        "atomTop": 839,
+        "validateTop": 1058,
+        "initialFocus": "body",
+        "drawingTop": 731,
+        "drawingBottom": 971,
+        "validatedFocus": "body",
+        "discardedFocus": "body"
+      },
+      "1024x640": {
+        "atomTop": 892,
+        "validateTop": 1208,
+        "initialFocus": "body",
+        "drawingTop": 447,
+        "drawingBottom": 687,
+        "validatedFocus": "body",
+        "discardedFocus": "body"
+      },
+      "390x700": {
+        "atomTop": 591,
+        "validateTop": 926,
+        "initialFocus": "body",
+        "drawingTop": 507,
+        "drawingBottom": 747,
+        "validatedFocus": "body",
+        "discardedFocus": "body"
+      }
+    },
+    "after": {
+      "1366x768": {
+        "atomTop": 226,
+        "validateTop": 398,
+        "initialFocus": "draft-atom",
+        "drawingTop": 385,
+        "drawingBottom": 624,
+        "validatedFocus": "draft-validate",
+        "discardedFocus": "draft-start"
+      },
+      "1024x640": {
+        "atomTop": 290,
+        "validateTop": 580,
+        "initialFocus": "draft-atom",
+        "drawingTop": 295,
+        "drawingBottom": 496,
+        "validatedFocus": "draft-validate",
+        "discardedFocus": "draft-start"
+      },
+      "390x700": {
+        "atomTop": 193,
+        "validateTop": 520,
+        "initialFocus": "draft-atom",
+        "drawingTop": 298,
+        "drawingBottom": 517,
+        "validatedFocus": "draft-validate",
+        "discardedFocus": "draft-start"
+      }
+    }
+  },
+  "attempts": [
+    "The first Chromium focus run stopped at an ambiguous inspector button selector. The corrected receiver addressed Select target and repeated the full focus journey on both hosts, including two more window sizes."
+  ],
+  "limits": [
+    "Automated Linux checks with staged Qt and headless Chromium. Only the HTTP receiver holds real source replies for the cancellation and focus tests.",
+    "The focus journey also sets the root font to 150% at 390 px. The pointer comparison uses default text size.",
+    "The reader audit and the fixed R6, W14 and S16 reviews remain separate. No new chemical capabilities or distribution qualification."
+  ]
+}

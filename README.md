@@ -144,7 +144,16 @@ an interaction diagram or both. Use **Open JSON** for any file created
 by a **Save** action. A draft needs the editor and a system session
 needs H5MSM support. Try the **1BRS** shortcut in the comparison gallery or
 choose **Examples** and set **Open in** to the views you want.
-Use **Layout** to resize or stack a pair. To resume editing, choose
+Use **Layout** to resize or stack a pair.
+
+With the editor enabled, try **Edit ethanol** from the starting page.
+For a [supported molecule](devguide/EDITOR.md#basic-molecular-editing-in-the-workspace),
+select an atom or bond in the original and choose **Edit molecule** above
+the drawing. The draft opens at that target. After a change, choose
+**Validate with RDKit** to see the new drawing. Use **Show original**
+and **Go to draft** to compare the two.
+
+To resume editing later, choose
 **Save draft with both views** or **Save draft with molecule**. Reopen
 that file with **Open JSON**. **Save workspace (no edits)** keeps the
 original pair. If a pair exceeds the combined file

@@ -186,9 +186,13 @@ over pasted text. This adds molecular preparation to the desktop app.
 The interaction page label still reports schema checks only.
 [Combined walkthrough](../devguide/WORKSPACE_DESIGN.md#review-on-nauta)
 
-Open **Ethanol · chemical editing** and choose **Edit molecule** in the
-Molecular View. Edit the atoms or bonds and choose **Validate with RDKit**
-to update the draft drawing. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
+Choose **Edit ethanol** on the starting page to open a draft directly.
+To start from the original instead, open **Ethanol · chemical editing**
+in **Examples**, select an atom or bond and choose **Edit molecule**
+above the drawing. The editor focuses the matching field. Edit the
+graph and choose **Validate with RDKit** to see its drawing. Use
+**Show original** to compare, then **Go to draft** to resume.
+**Discard draft** removes the edits. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
 
 Use **Save draft with both views** to keep the draft, the selected atom or

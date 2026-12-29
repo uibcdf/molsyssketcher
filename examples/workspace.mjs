@@ -313,16 +313,16 @@ for (const [key, title, hint] of [
     element("sample").value = key;
     element("example-scope").value = "workspace";
     const opened = await open(() => samples[key]);
-    if (
-      !opened ||
-      !keyboard ||
-      (document.activeElement !== button &&
-        document.activeElement !== document.body)
-    )
+    if (!opened) return;
+    const stillHere =
+      document.activeElement === button ||
+      document.activeElement === document.body;
+    if (key === "ethanol-water") {
+      mountedDraft?.start?.(stillHere);
       return;
-    const target = host.querySelector(
-      key === "ethanol-water" ? "#draft-start" : ".contact-scope select",
-    );
+    }
+    if (!keyboard || !stillHere) return;
+    const target = host.querySelector(".contact-scope select");
     if (!target) return;
     target.focus();
     revealReading(target);

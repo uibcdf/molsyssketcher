@@ -14,8 +14,14 @@ passed on both versions in Chromium and Qt. W14 and S16 remain separate.
 
 **After R6.** [Repeat the usability audit](READING_PLAN.md#repeat-the-usability-audit)
 on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
-tracks first opening, reading, recovery after an error and sharing a filtered
-result. Keep the two R6 builds and files fixed.
+tracks first opening, reading, editing, recovery after an error and sharing
+a filtered result. Keep the two R6 builds and files fixed.
+
+**Molecular editing.** [Forgejo #89](https://git.uibcdf.org/MolI/molsyssketcher/issues/89)
+opens the editor directly from **Edit ethanol**. On a supported source,
+select an atom or bond and choose **Edit molecule** to [start at that
+target](READING_PLAN.md#starting-a-molecular-draft). Compare the validated
+drawing with the source using **Show original** and **Go to draft**.
 
 **Saving and sharing.** [Forgejo #88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88)
 names the views that reopen with the draft. The [Export menu](READING_PLAN.md#choosing-a-file-to-save-or-share)

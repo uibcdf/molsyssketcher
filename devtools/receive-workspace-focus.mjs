@@ -54,6 +54,7 @@ function measure() {
 export async function receiveFocus({
   page,
   check,
+  click,
   output,
   save,
   load,
@@ -232,15 +233,41 @@ export async function receiveFocus({
     );
   }
 
-  await resize(1366, 768);
-  for (const [index, target] of [
-    [1, role],
-    [3, "#draft-start"],
-    [2, "#show-examples"],
-  ]) {
+  const reload = async () => {
     if (desktop) await desktop("reload", "clean");
     else await page.reload();
     await page.waitForFunction(() => !!window.workspaceExample);
+  };
+  const waitForDraft = () =>
+    page.waitForFunction(
+      () =>
+        !!document.querySelector(
+          "#draft-tools:not([hidden]) #draft-atom option",
+        ),
+    );
+  const inView = (...selectors) =>
+    page.evaluate(
+      (selectors) =>
+        selectors.every((selector) => {
+          const node = document.querySelector(selector);
+          const { left, top, right, bottom } = node.getBoundingClientRect();
+          return (
+            top >= 0 &&
+            bottom <= innerHeight &&
+            node.contains(
+              document.elementFromPoint((left + right) / 2, (top + bottom) / 2),
+            )
+          );
+        }),
+      selectors,
+    );
+  await resize(1366, 768);
+  for (const [index, target] of [
+    [1, role],
+    [3, "#draft-atom"],
+    [2, "#show-examples"],
+  ]) {
+    await reload();
     await tabTo("#quick-start button:nth-child(" + index + ")");
     if (index === 2) {
       // Move elsewhere while the pair is opening. A late completion must respect it.
@@ -258,7 +285,117 @@ export async function receiveFocus({
     await page.waitForFunction(
       () => document.querySelector("#start-hint").hidden,
     );
+    if (index === 3) await waitForDraft();
     await settled();
     check("shortcut_" + index + "_destination", await focused(target));
+    if (index === 3) await editWithKeyboard();
+  }
+
+  for (const [width, height] of [
+    [1024, 640],
+    [390, 700],
+  ]) {
+    await reload();
+    await resize(width, height);
+    await click("#quick-start button:nth-child(3)");
+    await waitForDraft();
+    await settled();
+    check(
+      "edit_shortcut_" + width,
+      (await focused("#draft-atom")) &&
+        (await inView("#draft-atom", "#draft-validate")),
+    );
+    await click("#draft-validate");
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await settled();
+    check(
+      "draft_drawing_" + width,
+      (await focused("#draft-validate")) &&
+        (await inView("#draft-validate", "[data-draft-preview] svg")),
+    );
+  }
+
+  async function editWithKeyboard() {
+    check(
+      "draft_fields_and_validation_visible",
+      await inView("#draft-atom", "#draft-bond", "#draft-validate"),
+    );
+    await key("ArrowDown", 40);
+    await tabTo("#draft-remove-atom");
+    await key("Enter", 13);
+    check(
+      "removal_returns_to_atom_and_revises_counts",
+      (await focused("#draft-atom")) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-counts").textContent ===
+              "2 explicit atoms · 1 bond" &&
+            document.querySelector("#draft-exports").hidden,
+        )),
+    );
+    await tabTo("#draft-validate");
+    await key("Enter", 13);
+    await page.waitForFunction(
+      () => !document.querySelector("#draft-export-owner").disabled,
+    );
+    await settled();
+    check(
+      "validation_keeps_focus_and_shows_result",
+      (await focused("#draft-validate")) &&
+        (await inView(
+          "#draft-validate",
+          "[data-draft-preview] svg",
+          "#draft-export-owner",
+        )),
+    );
+    await tabTo("#draft-original");
+    await key("Enter", 13);
+    check(
+      "return_to_original_without_discard",
+      (await focused("#draft-start")) &&
+        (await inView(
+          "#draft-start",
+          "[data-workspace-panel=molecular] > svg",
+        )),
+    );
+    await key("Enter", 13);
+    check(
+      "go_back_to_same_validated_draft",
+      (await focused("#draft-atom")) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-counts").textContent ===
+              "2 explicit atoms · 1 bond" &&
+            !document.querySelector("#draft-export-owner").disabled &&
+            !!document.querySelector('[data-draft-context="historical"]'),
+        )),
+    );
+    await click("#draft-discard");
+    const inspector = "[data-workspace-panel=molecular] > fieldset";
+    await page.evaluate((selector) => {
+      const field = document.querySelector(selector);
+      field.selectedIndex = [...field.options].findIndex((row) =>
+        row.textContent.startsWith("Bond bond:1,"),
+      );
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }, inspector + " select");
+    await click(inspector + " > button:first-of-type");
+    await click("#draft-start");
+    await waitForDraft();
+    check(
+      "original_bond_starts_clean_draft_at_its_order",
+      (await focused("#draft-bond")) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-bond").value === "bond:1" &&
+            document.querySelector("#draft-order").value === "1" &&
+            !document.querySelector("#draft-remove-bond").disabled &&
+            !document.querySelector("#draft-atom").value &&
+            document.querySelector("#draft-save-state").textContent ===
+              "No unsaved changes.",
+        )),
+    );
   }
 }

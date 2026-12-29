@@ -128,14 +128,20 @@ export async function receiveWorkspaceDraft(
     page.evaluate(() =>
       JSON.stringify(window.workspaceExample.workspace.exportSnapshot()),
     );
-  async function holdNextDraftReply() {
-    await page.evaluate(() => {
+  const httpProvider = !(await page.evaluate(
+    () => !!window.molsyssketcherDraftChannel,
+  ));
+  async function holdNextDraftReply(submitted = true) {
+    await page.evaluate((submitted) => {
       delete window.releaseDraftReply;
       delete window.heldDraftReply;
       const original = window.fetch.bind(window);
       window.fetch = async (url, options) => {
         const reply = await original(url, options);
-        if (url !== "./prepare-draft" || !JSON.parse(options.body).graph)
+        if (
+          url !== "./prepare-draft" ||
+          !!JSON.parse(options.body).graph !== submitted
+        )
           return reply;
         window.fetch = original;
         const payload = await reply.text();
@@ -145,7 +151,7 @@ export async function receiveWorkspaceDraft(
             done(new Response(payload, { status: reply.status }));
         });
       };
-    });
+    }, submitted);
   }
   const releaseDraftReply = () =>
     page.evaluate(async () => {
@@ -199,8 +205,26 @@ export async function receiveWorkspaceDraft(
         window.workspaceExample.workspace.views.molecular.state.selection
           .semanticId === "atom:2",
     );
+  check(
+    "opening_example_does_not_start_a_draft",
+    await page.evaluate(
+      () =>
+        document.querySelector("#draft-tools").hidden &&
+        document.querySelector("#draft-start").textContent === "Edit molecule",
+    ),
+  );
   await click("#draft-start");
   await status("Draft opened from the original source.");
+  check(
+    "source_oxygen_starts_clean_draft_at_the_same_atom",
+    await page.evaluate(
+      () =>
+        document.activeElement === document.querySelector("#draft-atom") &&
+        document.activeElement.value === "atom:2" &&
+        document.querySelector("#draft-save-state").textContent ===
+          "No unsaved changes.",
+    ),
+  );
   check(
     "source_rdkit_graph_is_available_in_the_workspace",
     await page.evaluate(
@@ -326,6 +350,7 @@ export async function receiveWorkspaceDraft(
     (await selectedOxygen()) &&
       (await page.evaluate(
         (before) =>
+          document.activeElement === document.querySelector("#draft-start") &&
           document.querySelector("#draft-tools").hidden &&
           document.querySelector("[data-draft-preview]").hidden &&
           JSON.stringify(window.workspaceExample.workspace.exportSnapshot()) ===
@@ -334,8 +359,50 @@ export async function receiveWorkspaceDraft(
       )),
   );
 
+  if (httpProvider) {
+    await holdNextDraftReply(false);
+    await click("#draft-start");
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    await click("#draft-start");
+    await releaseDraftReply();
+    check(
+      "cancel_opening_ignores_late_source_graph",
+      (await selectedOxygen()) &&
+        (await page.evaluate(
+          () =>
+            document.querySelector("#draft-tools").hidden &&
+            document.querySelector("#draft-start").textContent ===
+              "Edit molecule",
+        )),
+    );
+    await holdNextDraftReply(false);
+  }
   await click("#draft-start");
+  if (httpProvider) {
+    await page.waitForFunction(() => !!window.releaseDraftReply);
+    await page.evaluate(() => document.querySelector("#show-examples").focus());
+    await releaseDraftReply();
+  }
   await status("Draft opened from the original source.");
+  if (httpProvider)
+    check(
+      "source_reply_respects_moved_focus",
+      await page.evaluate(
+        () =>
+          document.activeElement === document.querySelector("#show-examples"),
+      ),
+    );
+  check(
+    "new_draft_drops_previous_edit_choices",
+    await page.evaluate(
+      () =>
+        document.querySelector("#draft-atom").value === "atom:2" &&
+        !document.querySelector("#draft-bond").value &&
+        !document.querySelector("#draft-partner").value &&
+        document.querySelector("#draft-element").value === "C" &&
+        document.querySelector("#draft-order").value === "1",
+    ),
+  );
   await choose("#draft-atom", "atom:0");
   await click("#draft-remove-atom");
   // Change the selected role while the prompt is open. The earlier
@@ -457,9 +524,6 @@ export async function receiveWorkspaceDraft(
     }, svg),
   );
 
-  const httpProvider = !(await page.evaluate(
-    () => !!window.molsyssketcherDraftChannel,
-  ));
   const unchangedDraft = async () =>
     (await isHistorical()) &&
     (await workspaceText()) === sourceWorkspace &&

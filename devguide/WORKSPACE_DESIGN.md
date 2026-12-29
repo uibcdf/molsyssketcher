@@ -199,8 +199,9 @@ or focus the other pane or use **Inspect** to change it. Layout and
 focus changes preserve both drawings, selections and cameras. At narrow
 widths read long list entries in the text immediately below the list.
 
-Press Enter on a starting page shortcut to focus **Choose a role** or,
-for ethanol, **Edit molecule**. Use the arrow keys in **Choose a role**
+Press Enter on a starting page shortcut to focus **Choose a role**.
+**Edit ethanol** opens a draft and focuses **Atom** instead.
+Use the arrow keys in **Choose a role**
 to inspect a participant. In either inspector, Tab to **Search targets**
 and type to narrow the list. The page scrolls to keep the field, results
 and next action together when they fit. On shorter screens the focused
@@ -317,6 +318,9 @@ coordinates is needed.
   diagram stays open and its source relationship updates. Importing a
   structure creates no observations.
 - **Edit molecule** follows the [accepted editor profile](EDITOR.md).
+  Select an atom or bond on the original before opening the draft to
+  start on that target. Use **Show original** and **Go to draft** to
+  compare the source with the validated drawing without losing edits.
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
   original export. Require renewed validation after reopening a draft.
