@@ -362,6 +362,34 @@ requires investigation even if the task was faster. Recheck the failed
 task after correction. Use results to decide whether this presentation
 should become the default.
 
+## Keyboard navigation before the audit
+
+[Forgejo #86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86) ·
+[Linux receipt](evidence/keyboard_20261229/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+On 50b92633, pressing Enter on the 1IEP shortcut left the document
+focused. Reaching the role picker took ten more Tab presses. The current
+workspace focuses the picker with the role still empty. If the reader
+moves to another control during opening, that control keeps focus.
+
+| Control | Before in Chromium | After in Chromium and staged Qt |
+| --- | --- | --- |
+| [Molecular search at 1366 × 768](evidence/keyboard_20261229/search.png) | The field ended at y=768. The list began at 819. | The list occupies y=562–689. **Select target** ends at 760. |
+| [1IEP at 390 × 768](evidence/keyboard_20261229/acceptor.png) with 150% root text | The first role's reading began at y=866. | The first reading ends at 513. For acceptor 4 the measurement, donor, oxygen and action fit together. |
+
+In the narrow Qt window the native picker also clipped “Acceptor”.
+With the scrollbar it had 317 px available. At the same font size,
+using regular weight in narrow panels reduced the full width of the
+1IEP choices from 332 to 300 px. The receiver checks the width of the
+native control with all its choices.
+
+The automated journey saved and reopened the pair, filtered each
+inspector and checked both drawings and cameras. It also covered the
+sticky header at 1024 × 640, one active inspector at 740 × 640 and a
+short window at 580 × 320. The two frozen builds for R6 remain unchanged.
+The following audit still needs observations from readers.
+
 ## Repeat the usability audit
 
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85) · Planned after R6

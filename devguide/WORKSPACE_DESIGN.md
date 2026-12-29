@@ -198,6 +198,13 @@ or focus the other pane or use **Inspect** to change it. Layout and
 focus changes preserve both drawings, selections and cameras. At narrow
 widths read long list entries in the text immediately below the list.
 
+Press Enter on a starting page shortcut to focus **Choose a role** or,
+for ethanol, **Edit molecule**. Use the arrow keys in **Choose a role**
+to inspect a participant. In either inspector, Tab to **Search targets**
+and type to narrow the list. The page scrolls to keep the field, results
+and next action together when they fit. On shorter screens the focused
+field takes priority. Filtering the list leaves the selection unchanged.
+
 With navigation locked, the wheel scrolls the page and a click selects
 a target. Enlarge a drawing or unlock it to zoom in on the smallest
 labels. Tab to the inspector, choose a target and press Enter on

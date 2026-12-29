@@ -33,6 +33,9 @@ The [receipt](evidence/export_scope_20261229/receipt.json) covers the
 current export menu, printed legend and files separately from R6.
 [Forgejo #85](https://git.uibcdf.org/MolI/molsyssketcher/issues/85)
 tracks the next [usability audit](READING_PLAN.md#repeat-the-usability-audit) after R6.
+[Forgejo #86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86)
+covers [keyboard navigation](READING_PLAN.md#keyboard-navigation-before-the-audit)
+in the current workspace.
 
 ## Prepared systems — 2026-12-12
 

@@ -1,3 +1,4 @@
+import { workspaceKeys } from "./workspace-journeys.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -60,17 +61,7 @@ export async function receiveContact({
   const channel = page.send ? page : await page.context().newCDPSession(page);
   const picker = ".contact-scope select";
   const report = {};
-  const key = async (name, number) => {
-    for (const type of ["keyDown", "keyUp"])
-      await channel.send("Input.dispatchKeyEvent", {
-        type,
-        key: name,
-        code: name,
-        windowsVirtualKeyCode: number,
-        nativeVirtualKeyCode: number,
-        ...(type === "keyDown" && name === "Enter" && { text: "\r" }),
-      });
-  };
+  const key = workspaceKeys(channel);
   const open = async (id, scope = "workspace") => {
     await page.evaluate(
       ({ id, scope }) => {

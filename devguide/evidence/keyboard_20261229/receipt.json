@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "50b92633a79e86511c3c7be1552cb4e56922c48c",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/86",
+  "scope": "Keyboard focus on opening and reading the prepared pair, including search and contact choices after saving and reopening.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "devtools/receive-desktop-draft.mjs": "05bc7199a5bc8149e865b391fda609ac09e67118f409fe1d0181fc59ddd68149",
+    "devtools/receive-system-catalogue.mjs": "e6329c511d5202615ff8a863317b79643b556b4e2cf71e52fb26b03e47141df6",
+    "devtools/receive-workspace-contact.mjs": "2751e162759e3470d11316247acbbf7b89b521ab89c8b6017e1104cb912cd972",
+    "devtools/receive-workspace-focus.mjs": "357955f36227ce90a63b219a55ca35ed0bc86b3bdb0e29ef691265cf3bd641d7",
+    "devtools/receive-workspace-navigation.mjs": "7aa75d138b9978c769ca64c5221db51dd59138fba9188928e4cc3e2066dd4e55",
+    "devtools/workspace-journeys.mjs": "b378b66984f99aa750e6dfa11289e8ce2120a54126cb4861e0286d33cdf9ecd0",
+    "examples/workspace.html": "f5e7dc809ca6854e22d2fcf4286962e100ffb3a4dc35c9d6aa4dc7178c861bef",
+    "examples/workspace.mjs": "173c504a4dc1a99624898c670c5f46a0f6d0a440e4ee8ca6339243b00e2fd820"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pint": "0.25.3",
+    "rdkit": "2026.09.2",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "manifestSha256": "41680f208a3d78a51c8cdb02a247a442003ce9d5ef55fd79967562f8c6543e2f",
+    "systemWorkerSha256": "db724d380352f1aefcf189980248a8598ce4470ef86ff787118a8ca7120683f0",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43"
+  },
+  "gallerySha256": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+  "baselineChromium": {
+    "manifestSha256": "1d615fafbd7bfcd0826284ba4268e467bf169b5497cbf1ea05ff39c22e190842",
+    "failedCheck": "start_focus",
+    "tabsAfterOpeningToRole": 10,
+    "molecularSearch1366x768": {
+      "field": [
+        735,
+        768
+      ],
+      "list": [
+        819,
+        946
+      ],
+      "selectTarget": [
+        983,
+        1017
+      ]
+    },
+    "firstRole390x768Root150Percent": {
+      "field": [
+        723,
+        766
+      ],
+      "reading": [
+        866,
+        967
+      ]
+    }
+  },
+  "beforeNarrowStyleQt": {
+    "manifestSha256": "a223c165a8a2d994ccdb645be0bebd4d05bff00a720c241ece54b32ecf9bc19e",
+    "failedCheck": "start_visible",
+    "availableAndRequiredWidth": [
+      317,
+      332
+    ]
+  },
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "focus": 84,
+      "contact": 42,
+      "navigation": 26
+    },
+    "qtOffscreen": {
+      "focus": 89,
+      "contact": 44
+    }
+  },
+  "savedWorkspaceSha256": {
+    "focus": "31ff1b35370ee77ab694de9b26cd406c63d237a4f38786ed2dc05ccd1f44c4f9",
+    "contact": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd"
+  },
+  "coordinates": "CSS pixels, top and bottom from viewport origin. The role widths are available and required. The 390 px case uses 150% root text. The 740 px case uses only the active inspector.",
+  "hostReadings": {
+    "chromiumHeadless": {
+      "donor": {
+        "field": [
+          269,
+          312
+        ],
+        "result": [
+          412,
+          513
+        ],
+        "roleWidth": [
+          332,
+          300
+        ]
+      },
+      "molecular_1366_matches": {
+        "field": [
+          478,
+          511
+        ],
+        "result": [
+          562,
+          689
+        ],
+        "action": [
+          726,
+          760
+        ]
+      },
+      "acceptor_390": {
+        "field": [
+          269,
+          312
+        ],
+        "result": [
+          412,
+          547
+        ],
+        "action": [
+          627,
+          707
+        ],
+        "roleWidth": [
+          332,
+          300
+        ]
+      },
+      "interaction_580_matches": {
+        "field": [
+          8,
+          42
+        ],
+        "result": [
+          92,
+          219
+        ],
+        "action": [
+          256,
+          290
+        ]
+      }
+    },
+    "qtOffscreen": {
+      "donor": {
+        "field": [
+          269,
+          312
+        ],
+        "result": [
+          413,
+          513
+        ],
+        "roleWidth": [
+          317,
+          300
+        ]
+      },
+      "molecular_1366_matches": {
+        "field": [
+          478,
+          511
+        ],
+        "result": [
+          562,
+          689
+        ],
+        "action": [
+          726,
+          760
+        ]
+      },
+      "acceptor_390": {
+        "field": [
+          269,
+          312
+        ],
+        "result": [
+          413,
+          548
+        ],
+        "action": [
+          628,
+          707
+        ],
+        "roleWidth": [
+          317,
+          300
+        ]
+      },
+      "interaction_580_matches": {
+        "field": [
+          8,
+          41
+        ],
+        "result": [
+          92,
+          218
+        ],
+        "action": [
+          256,
+          290
+        ]
+      }
+    }
+  },
+  "captures": {
+    "search.png": "Chromium 1366 x 768",
+    "acceptor.png": "Qt 390 x 768 with 150% root text"
+  },
+  "limits": [
+    "Automated Chromium headless and Qt offscreen with staged sources. Human reviews R6, W14 and S16 remain open.",
+    "Geometry and option widths cover the tested 1IEP roles and profiles. Other devices, browser zoom and longer role names need separate checks.",
+    "The saved gallery measurements retain the original unverified status. No contact calculations were run."
+  ]
+}

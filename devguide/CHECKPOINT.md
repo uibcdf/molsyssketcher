@@ -17,6 +17,12 @@ on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyss
 tracks first opening, reading, recovery after an error and sharing a filtered
 result. Keep the two R6 builds and files fixed.
 
+**Keyboard navigation.** [Forgejo #86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86)
+keeps the focused field and its results together in the current workspace.
+The [technical checks](READING_PLAN.md#keyboard-navigation-before-the-audit)
+cover both inspectors in Chromium and staged Qt. First answers from
+readers are still outstanding.
+
 **Session recovery.** [Forgejo #84](https://git.uibcdf.org/MolI/molsyssketcher/issues/84)
 adds [Open as new session](SYSTEMS_PROFILE.md#when-software-versions-differ)
 when only the MolSysMT reader or RDKit drawing versions differ.

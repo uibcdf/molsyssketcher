@@ -840,7 +840,7 @@ For [R1](READING_PLAN.md#r1-in-the-live-workspace),
 `$work` directory, the pinned Node and npm, the S13 Python profile with
 [MolSysViewer 0334ce2d](https://git.uibcdf.org/MolI/molsysviewer/commit/0334ce2d6177bc026c064301695519f1e1ed6096)
 and the Sabueso driver at `$SABUESO`. Use one build for all checks.
-The contact journey reads the staged gallery. The detail journey also
+The contact and focus journeys read the staged gallery. The detail journey also
 uses the RDKit reading controls and an imported mapped SMILES.
 
 ```bash
@@ -852,7 +852,7 @@ python -m devtools.system_catalogue_inputs "$work/inputs" --linked --interface
 python -m devtools.rdkit_adapter.reading "$work/inputs/reading.json"
 python desktop/build.py "$work/app" --stage-only --editor --systems --viewer
 cp -R "$work/app/molsyssketcher_desktop/site" "$work/site"
-for journey in contact detail comparison links interface locate
+for journey in contact focus detail comparison links interface locate
 do
   node devtools/receive-system-catalogue.mjs "$work/site" \
     "$work/browser-$journey" "$work/inputs" "$journey"
@@ -860,6 +860,7 @@ do
     "$SABUESO" "$journey" "$work/inputs" --staged
 done
 cmp "$work/browser-contact/workspace.json" "$work/qt-contact/workspace.json"
+cmp "$work/browser-focus/workspace.json" "$work/qt-focus/workspace.json"
 for case in filtered water
 do
   cmp "$work/browser-comparison/$case-before.json" "$work/qt-comparison/$case-before.json"
@@ -880,6 +881,16 @@ node devtools/receive-workspace.mjs qt "$work/site" "$work/qt-part" "$SABUESO" -
 node devtools/receive-workspace-start.mjs "$work/site" "$work/browser-start"
 node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-start" "$SABUESO" start --staged
 ```
+
+For [#86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86), run
+`focus`, `contact` and the browser navigation check. They use the
+staged gallery and need no additional catalogue inputs. Compare each
+host's `focus.json` with its `search.png` and `acceptor.png`. Coordinates
+are CSS pixels from the top of the viewport. At 390 px the receiver
+sets the root font size to 150%. This tests text enlargement separately
+from browser zoom. The two values in `roleWidth` are the available
+width and the natural width of a copy with the same options and style.
+Keep the recorded first answers for R6 independent.
 
 The comparison journey opens historical 1BRS and 4G0C from H5MSM. It
 exercises the 48 hydrogen-bond roles on the two pages and the six roles

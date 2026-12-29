@@ -11,8 +11,10 @@ profiles. GitHub access, mirroring and new package publication remain paused.
 See the [checkpoint](devguide/CHECKPOINT.md) for the current Linux scope.
 
 **Try a contact.** Choose **1IEP · Hydrogen bonds** on the starting page
-or open **1IEP · ligand STI** from **Examples**. Above the interaction
-drawing, choose **Occurrence 3 · Acceptor** and then **Occurrence 4 · Acceptor**.
+or open **1IEP · ligand STI** from **Examples**. Pressing Enter on the
+starting page shortcut takes you straight to **Choose a role** above
+the interaction drawing. Choose **Occurrence 3 · Acceptor** and then
+**Occurrence 4 · Acceptor**.
 Watch the donor, ligand atom and H ··· A distance change together.
 **Select atom in Molecular View** highlights that atom in the left drawing.
 The [illustrated walkthrough](devguide/WORKSPACE_DESIGN.md#read-a-contact)

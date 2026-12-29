@@ -18,6 +18,20 @@ export function workspaceClick(page, activate) {
   };
 }
 
+export function workspaceKeys(channel) {
+  return async (name, number) => {
+    for (const type of ["keyDown", "keyUp"])
+      await channel.send("Input.dispatchKeyEvent", {
+        type,
+        key: name,
+        code: name,
+        windowsVirtualKeyCode: number,
+        nativeVirtualKeyCode: number,
+        ...(type === "keyDown" && name === "Enter" && { text: "\r" }),
+      });
+  };
+}
+
 export async function openInterfaceExample(page) {
   await page.waitForFunction(() => !!window.workspaceExample);
   await page.evaluate(() => {

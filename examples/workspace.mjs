@@ -107,6 +107,38 @@ for (const type of ["focusin", "pointerdown"])
     const panel = event.target.closest("[data-workspace-panel]");
     if (panel && !panel.hasAttribute("data-active")) activatePanel(panel);
   });
+
+// Native Tab scrolling can stop at the input, leaving its result below the
+// fold. Move only the page, keeping the focused control first on short screens.
+function revealReading(target) {
+  if (target !== document.activeElement || !host.contains(target)) return;
+  const inspector = target.closest("[data-workspace-panel] > fieldset");
+  let end;
+  if (target.matches(".contact-scope select"))
+    end = target.closest(".diagram-key");
+  else if (inspector && target.matches('input[type="search"], select'))
+    end = inspector.querySelector(":scope > button");
+  else return;
+  const bar = element("workspace-bar");
+  const top =
+    getComputedStyle(bar).position === "sticky"
+      ? bar.getBoundingClientRect().bottom
+      : 0;
+  const start = target.getBoundingClientRect().top - top - 8;
+  const overflow = end.getBoundingClientRect().bottom + 8 - innerHeight;
+  const delta = Math.min(start, Math.max(0, overflow));
+  if (delta) window.scrollBy(0, delta);
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab")
+    requestAnimationFrame(() => revealReading(document.activeElement));
+});
+host.addEventListener("input", ({ target }) => {
+  if (target.matches('input[type="search"]')) revealReading(target);
+});
+host.addEventListener("change", ({ target }) => {
+  if (target.matches("select:focus-visible")) revealReading(target);
+});
 const status = element("status");
 const openProblem = element("open-problem");
 function explainRefusal(error, action, fileKind) {
@@ -286,10 +318,24 @@ for (const [key, title, hint] of [
   const detail = document.createElement("span");
   detail.textContent = hint;
   button.append(detail);
-  button.onclick = () => {
+  button.onclick = async (event) => {
+    const keyboard = event.detail === 0 && document.activeElement === button;
     element("sample").value = key;
     element("example-scope").value = "workspace";
-    element("examples").requestSubmit();
+    const opened = await open(() => samples[key]);
+    if (
+      !opened ||
+      !keyboard ||
+      (document.activeElement !== button &&
+        document.activeElement !== document.body)
+    )
+      return;
+    const target = host.querySelector(
+      key === "ethanol-water" ? "#draft-start" : ".contact-scope select",
+    );
+    if (!target) return;
+    target.focus();
+    revealReading(target);
   };
   quick.append(button);
   if (quick.childElementCount === 3) break;
@@ -1615,6 +1661,7 @@ async function open(input, kind = "workspace") {
       : input
         ? "Workspace opened."
         : "Previous workspace restored.";
+    return true;
   } catch (error) {
     if (request === intent) {
       status.textContent =
