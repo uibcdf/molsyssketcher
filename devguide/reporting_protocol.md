@@ -951,10 +951,18 @@ Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
 
-For R2, keep the same stage and exercise the draft and source actions,
-including an incorrect file choice in each direction. Reopen in a
-fresh process for each host. Check the exact saved files, the historical
-diagram context and the source-only label during editing.
+For R2 and [#87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87),
+run the `start` checks above and the draft and cycle checks below.
+Use **Open JSON** for sources and both kinds of draft. Reopen in a
+fresh process for each host. Check the saved files, historical diagram
+context and source-only label during editing. The draft journey also
+tries the actual MolSysMT export in the picker after validation.
+The start journey pads otherwise valid JSON with spaces to check the
+two byte limits independently of the graph and text limits.
+Also run the [S14 cross-host session checks](#executable-selectors)
+with each reader using the other writer's directory. The verifier runs
+below use a stage without the editor. The two synthetic draft declarations
+check the unavailable-editor message while the verified pair stays open.
 
 ```bash
 node devtools/receive-workspace-history.mjs "$work/site" "$work/history"
@@ -970,6 +978,15 @@ cmp "$work/browser-cycle/write/molecular-draft.json" "$work/qt-cycle/write/molec
 cmp "$work/browser-cycle/reopen/molecular-draft.json" "$work/qt-cycle/reopen/molecular-draft.json"
 python -m devtools.check_workspace_cycle "$work/site/samples.json" "$work/browser-cycle"
 python -m devtools.check_workspace_cycle "$work/site/samples.json" "$work/qt-cycle"
+node devtools/stage-workspace.mjs "$work/plain" --snapshots "$work/site/samples.json"
+node devtools/receive-system-catalogue.mjs "$work/plain" "$work/no-host"
+python desktop/build.py "$work/verify" --stage-only --verify-quantities
+cp -R "$work/verify/molsyssketcher_desktop/site" "$work/verified"
+python -m devtools.check_workspace_cycle "$work/site/samples.json" "$work/incompatible.json" --incompatible
+node devtools/receive-workspace-providers.mjs chromium "$work/verified" \
+  "$work/browser-verify" "$SABUESO" "$work/incompatible.json"
+node devtools/receive-desktop-draft.mjs "$work/verify" "$work/qt-verify" \
+  "$SABUESO" verify "$work/incompatible.json" --staged
 ```
 
 The above comparisons use shared sources. In `start`, each host imports

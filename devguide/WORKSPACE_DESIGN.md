@@ -299,9 +299,9 @@ coordinates is needed.
 
 ## Opening, editing and saving
 
-- **Open JSON** restores a saved view or source pair. **Open draft** restores
-  edits saved with **Save draft** in the editor profile. Using the wrong
-  button gives directions and keeps the current views. The default
+- **Open JSON** restores a saved view or source pair. The same picker
+  opens edits from **Save draft** in the editor profile and session files
+  in the systems profile. A failed open keeps both views. The default
   browser and desktop stages say **Schema checked · page quantities
   unverified**. A server or local Qt app staged with `--verify-quantities` checks the
   current page's original qrec/0.3 records on each open. PyUnitWizard
@@ -409,7 +409,8 @@ files on the workstation where it runs. Keep the downloads together.
    boundary marks in the diagram.
 3. Open **Ethanol · water hydrogen bond**. Choose **Edit molecule**,
    remove C `atom:0`, then **Save draft**. Reopen the downloaded
-   `molecular-draft.json` with **Open draft** at the top. If asked
+   `molecular-draft.json` with **Open draft** on the pinned W14 build
+   (**Open JSON** in the [current workspace](#opening-editing-and-saving)). If asked
    about unsaved edits, check the downloaded file before discarding
    the in-memory edit. Check the historical warning, validate again
    with RDKit and export the interaction SVG. Explain which molecule

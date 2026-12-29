@@ -140,12 +140,13 @@ The [Linux desktop development app](desktop/README.md) opens the same two-view
 workspace in its own Qt window. [Run it from source](desktop/README.md#try-the-current-source-on-a-linux-desktop)
 or use `molsyssketcher` after installing the local development wheel.
 Start with an empty workspace, then open a molecule,
-an interaction diagram or both. **Open JSON** accepts a saved workspace
-or a single view. Try the **1BRS** shortcut in the comparison gallery or
+an interaction diagram or both. Use **Open JSON** for any file created
+by a **Save** action. A draft needs the editor and a system session
+needs H5MSM support. Try the **1BRS** shortcut in the comparison gallery or
 choose **Examples** and set **Open in** to the views you want.
 Use **Layout** to resize or stack a pair. With editing enabled, keep
-changes with **Save draft** and resume with **Open draft**. **Save workspace**
-keeps the original sources. If a pair exceeds the combined file
+changes with **Save draft** and reopen that file with **Open JSON**.
+**Save workspace** keeps the original sources. If a pair exceeds the combined file
 limit, [save each view separately](devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 If a file contains [two values for the same field](devguide/SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file),
 the workspace points to both locations and keeps your current work open.

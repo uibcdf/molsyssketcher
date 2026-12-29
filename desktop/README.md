@@ -8,8 +8,8 @@ an external browser, Node.js and a running scientific provider.
 
 - The workspace opens empty. In **Examples**, choose an example and set
   **Open in** before pressing **Open example**. Use **Open JSON** for a saved
-  workspace or view. The systems profile also accepts session files here.
-  With the editor enabled, use **Open draft** for edits. A single view
+  workspace or view. The same picker opens drafts with the editor enabled
+  and sessions with the systems profile. A single view
   replaces just that drawing. A refused file keeps the current selection.
 - Use the wheel to scroll the workspace. Select **Explore drawing** in a figure
   to use its wheel zoom and right-button drag. **Expand** puts the inspector
@@ -194,7 +194,7 @@ and leaves pending edits in the editor. If you open another file or example
 with unsaved edits, choose **Save draft**, **Discard and continue** or
 **Cancel**. The app waits for a completed write when you choose to save.
 Canceling the file picker or a write failure lets you retry.
-**Open draft** restores the file from a native file picker.
+Use **Open JSON** to restore the file written by **Save draft**.
 The editor also supports a [draft with only a molecular source](../devguide/SYSTEMS_PROFILE.md#start-with-one-view).
 If you close or reload with unsaved changes, **Cancel** returns to the
 editor. Choose **Save draft** there, wait for **Draft saved**, then close.

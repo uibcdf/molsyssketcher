@@ -81,12 +81,12 @@ later added the molecular detail and label placement.
 [Layout menu](evidence/controls_20261228/layout.png) ·
 [Editing ethanol](evidence/controls_20261228/editing.png)
 
-**Open JSON**, **Open draft** and the applicable save actions stay in
-the header. An edited pair offers **Save workspace (sources only)** and
+The R2 build had **Open JSON** and **Open draft** in the header.
+The [current workspace](#one-picker-for-saved-json) combines these actions.
+An edited pair offers **Save workspace (sources only)** and
 **Save draft**. A browser download request leaves the edits protected.
 A standalone Qt save clears the warning after the write succeeds.
-Opening the wrong kind of file points to the appropriate button and
-keeps the work in place. The editor groups history, atoms, bonds and
+The editor groups history, atoms, bonds and
 validation below the original molecule.
 
 **Examples**, **Export SVG** and **Layout** open over the page. At 1366
@@ -389,6 +389,33 @@ inspector and checked both drawings and cameras. It also covered the
 sticky header at 1024 × 640, one active inspector at 740 × 640 and a
 short window at 580 × 320. The two frozen builds for R6 remain unchanged.
 The following audit still needs observations from readers.
+
+## One picker for saved JSON
+
+[Forgejo #87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87) ·
+[Starting page](evidence/open_json_20261229/start.png) ·
+[Linux receipt](evidence/open_json_20261229/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+On 93b40bb, choosing a draft with **Open JSON** required selecting the
+same file again with **Open draft**. The current browser and Qt workspace
+use **Open JSON** for every saved file. The opening screen lists the
+formats available in that host. Saving still separates original sources
+from edits. **Export for MolSysMT** produces a chemistry file. If you
+choose it by mistake, the message directs you to the **Save draft** file.
+
+Chromium and staged Qt recovered a renamed draft after rejecting an
+unsupported version at the same path. A source named like a draft still
+opened as a source. Both hosts accepted 6,500,000 bytes for a molecular
+view and 6,600,000 for a draft. One extra byte in either file left the
+selected diagram intact. An incomplete draft with a valid embedded
+workspace left unsaved edits in place without a discard prompt.
+
+The two hosts exchanged five system sessions in each direction.
+Independent readback under nm/ps and pm/fs confirmed the temporal
+summary, seven interaction figures, two molecular figures and a separate
+draft. The initial combined run reached its time limit during the Qt
+reader. A fresh Qt process completed all 29 checks on the same inputs.
 
 ## Repeat the usability audit
 

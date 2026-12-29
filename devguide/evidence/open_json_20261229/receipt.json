@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "93b40bb0cfc6c39fc3ca685f1f8fed68fe33947f",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/87",
+  "scope": "One Open JSON action with separate draft and source save actions. Prepared workspace, renamed drafts, live sessions and failure recovery in Linux development hosts.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "devtools/receive-system-session.mjs": "b7ad3623d2279d226562782cf0ead5c7ef8f952df33457d10aff70fdf1d40839",
+    "devtools/receive-workspace-cycle.mjs": "b1e0d742f78f4e710a63977765927f045f7d1dc54e203d3ff539861c30fc0002",
+    "devtools/receive-workspace-draft.mjs": "2c20c592dcae2e4b9cb1cc14803256508e02cdafd9e1baa22b273424f0e2f325",
+    "devtools/receive-workspace-providers.mjs": "0c0c4a4489415357ff47faf5716f5fe2ce3ce270dd35b5dd9876dc9cb342a187",
+    "devtools/receive-workspace-start.mjs": "5a8ee47e247b1f05f2e750a43b304d79f0a6c7d39e55b358016a09129172c1c1",
+    "examples/workspace.html": "c782b9cd8bd56f15dea2cfdd64717cc98c0e8643be36a139b6ffc00f0bd61352",
+    "examples/workspace.mjs": "47956426c0ef0c4d25b89ab14f24f76739ece15fa30466bce1bd700213595774"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pint": "0.25.3",
+    "rdkit": "2026.09.2",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "sessionInputSha256": {
+    "1brs-ionic": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "temporal-presence": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "synthetic-pages": "0f06de9d7ef04425ac74f5ddb27d266d3a6d853f6a6dfb6f093760d1453fccf6",
+    "synthetic-linked": "23bc184e2adbc4dc7926b88aa36ceafcd3b01bcfb417894edbddaba659c7d408"
+  },
+  "manifestSha256": {
+    "baseline": "41680f208a3d78a51c8cdb02a247a442003ce9d5ef55fd79967562f8c6543e2f",
+    "systemsWithEditor": "582462a3808450e076984ecaa36d07d12b398d171c149af00989a18c40e9630c",
+    "withoutEditorOrServices": "4c084ba654c5a7acf0322fe3046a4db118d9edfd0cad0b25980c844e492f5332",
+    "verifyWithoutEditor": "794efc6a1071b52ae446c4540451f797736df9cfef0dc3075a9dd2dec4387439"
+  },
+  "gallerySha256": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+  "sessionReplay": "The combined 255 second service expired during Qt reading after the two writers and Chromium completed. Only the new standalone Qt process with the same Chromium output is counted for Qt reading.",
+  "baseline": {
+    "chromiumStart": 37,
+    "observed": "Open JSON refused a saved molecular draft. Selecting the same path again in Open draft restored it."
+  },
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "start": 41,
+      "draft": 51,
+      "session": 14,
+      "focus": 84,
+      "cycleWrite": 33,
+      "cycleReopen": 5,
+      "sessionOpen": 27,
+      "verification": 35,
+      "navigation": 26,
+      "history": 4,
+      "galleryWithoutHost": 6
+    },
+    "qtOffscreen": {
+      "start": 55,
+      "draft": 47,
+      "session": 16,
+      "focus": 89,
+      "cycleWrite": 33,
+      "cycleReopen": 7,
+      "sessionOpen": 29,
+      "verification": 38
+    }
+  },
+  "recovery": {
+    "filename": "work.json",
+    "firstAttempt": "Unsupported draft version, no view committed.",
+    "retry": "Molecular draft reopened at the same path with two atoms and pending validation.",
+    "misleadingName": "copy-of-draft.json",
+    "fileLimitsBytes": {
+      "snapshot": 6500000,
+      "draft": 6600000
+    },
+    "overLimit": "Each file with one added byte was refused without replacing the selected diagram.",
+    "validatedExport": "The actual MolSysMT export produced a Save draft hint and retained current validation.",
+    "noEditor": "Synthetic draft kind declarations tested the missing-editor message and retention of both verified views before graph validation."
+  },
+  "crossHostSha256": {
+    "cycle-1/write/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "cycle-1/write/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "draft-1/molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963"
+  },
+  "limits": [
+    "Automated Chromium headless and Qt offscreen using staged sources. W14, S16 and R6 still require human review.",
+    "The molecular start inputs were prepared independently and checked against their own sources. Cross-host byte comparisons use the same gallery inputs.",
+    "The session checks include owner pages and synthetic pagination and chemical-state controls. No new chemistry or file schema."
+  ],
+  "sessionReadback": [
+    "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under nm/ps.",
+    "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under pm/fs."
+  ]
+}

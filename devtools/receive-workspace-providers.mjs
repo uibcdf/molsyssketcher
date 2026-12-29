@@ -255,6 +255,22 @@ export async function verify({ page, check, output }, records) {
         parts.every((text) => note.innerText.includes(text))
       );
     }, reasons);
+  // These declarations probe capability routing before any graph is read.
+  if (
+    await page.evaluate(
+      () => !document.querySelector('meta[name="molecular-draft-provider"]'),
+    )
+  ) {
+    for (const kind of ["molecular-view-draft", "sketcher-workspace-draft"]) {
+      check(
+        "needs_editor_" + kind,
+        (await reopen({ schemaVersion: 1, kind })) ===
+          "The draft could not be opened." &&
+          (await current()) &&
+          (await kept("editor enabled")),
+      );
+    }
+  }
   // Use raw file text. A round trip through an object would drop the first limit.
   const repeatedRecord = structuredClone(saved);
   const record = repeatedRecord.interaction.document.page.native;

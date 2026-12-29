@@ -17,6 +17,11 @@ on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyss
 tracks first opening, reading, recovery after an error and sharing a filtered
 result. Keep the two R6 builds and files fixed.
 
+**Opening files.** [Forgejo #87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87)
+combines the JSON pickers in the [current workspace](READING_PLAN.md#one-picker-for-saved-json).
+Use **Open JSON** for the file created by **Save draft**. The older
+W14 candidate still has **Open draft**.
+
 **Keyboard navigation.** [Forgejo #86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86)
 keeps the focused field and its results together in the current workspace.
 The [technical checks](READING_PLAN.md#keyboard-navigation-before-the-audit)

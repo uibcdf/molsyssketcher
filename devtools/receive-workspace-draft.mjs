@@ -106,7 +106,7 @@ export async function receiveWorkspaceDraft(
       message,
     );
   async function openDraft(path, expected = "Draft opened.", discard = false) {
-    await chooseFile("#open-draft-file", path);
+    await chooseFile("#open-file", path);
     if (discard) {
       await guard();
       await click("#draft-guard-discard");
@@ -486,16 +486,26 @@ export async function receiveWorkspaceDraft(
             .textContent.startsWith("Unsaved draft changes."),
       )),
   );
-  await openDraft(originalFile, "The draft could not be opened.");
+  const incomplete = join(output, "incomplete.json");
+  writeFileSync(
+    incomplete,
+    JSON.stringify({
+      schemaVersion: 1,
+      kind: "sketcher-workspace-draft",
+      workspace: JSON.parse(sourceWorkspace),
+      draft: null,
+    }),
+  );
+  await openDraft(incomplete, "The draft could not be opened.");
   check(
-    "refusing_a_source_file_as_a_draft_preserves_unsaved_edits",
+    "invalid_edits_never_load_the_embedded_source_or_prompt_for_discard",
     (await unchangedDraft()) &&
       (await page.evaluate(
         () =>
           !document.querySelector("#draft-guard").open &&
           document
             .querySelector("#open-problem")
-            .innerText.includes("Open JSON") &&
+            .innerText.includes("Your current work is still open.") &&
           document.querySelector("#draft-notice").innerText ===
             "Unsaved draft changes.",
       )),
@@ -832,12 +842,11 @@ export async function receiveWorkspaceDraft(
       draftMol.includes("M  END") &&
       (await workspaceText()) === sourceWorkspace,
   );
-  const ownerDraft = JSON.parse(
-    readFileSync(
-      await download("#draft-export-owner", "validated-molecular-draft.json"),
-      "utf8",
-    ),
+  const ownerFile = await download(
+    "#draft-export-owner",
+    "validated-molecular-draft.json",
   );
+  const ownerDraft = JSON.parse(readFileSync(ownerFile, "utf8"));
   const source = JSON.parse(sourceWorkspace).molecular.document;
   check(
     "the_explicit_owner_file_binds_the_validated_graph_and_original_workspace",
@@ -864,6 +873,25 @@ export async function receiveWorkspaceDraft(
       ownerDraft.exports.mol === draftMol &&
       (await isHistorical()) &&
       (await workspaceText()) === sourceWorkspace,
+  );
+  await chooseFile("#open-file", ownerFile);
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#open-problem")
+      .innerText.includes("export for MolSysMT"),
+  );
+  check(
+    "owner_export_explains_how_to_resume_without_retiring_validation",
+    (await isHistorical()) &&
+      (await workspaceText()) === sourceWorkspace &&
+      (await page.evaluate(
+        () =>
+          document
+            .querySelector("#open-problem")
+            .innerText.includes("Save draft") &&
+          !document.querySelector("#draft-guard").open &&
+          !document.querySelector("#draft-export-owner").disabled,
+      )),
   );
   if (httpProvider) {
     await holdNextDraftReply();

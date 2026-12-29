@@ -29,11 +29,11 @@ export async function receiveStart({
     writeFileSync(path, JSON.stringify(data) + "\n");
     return path;
   };
-  const open = async (name, expected, selector = "#open-file") => {
+  const open = async (name, expected) => {
     await page.evaluate(
       () => (document.querySelector("#status").textContent = ""),
     );
-    await load(selector, join(output, name));
+    await load("#open-file", join(output, name));
     await status(expected);
   };
   const visible = (pane) =>
@@ -103,6 +103,7 @@ export async function receiveStart({
     "empty_has_no_accepted_source_drawing_inspector_or_export",
     await visible(null),
   );
+  await page.screenshot({ path: join(output, "start.png") });
   await prepare("C(");
   check("refused_first_import_stays_empty", await visible(null));
   await prepare("CCO");
@@ -130,13 +131,13 @@ export async function receiveStart({
   );
   await edit();
   check(
-    "molecular_draft_has_separate_actions_and_visible_state",
+    "molecular_draft_has_separate_saves_and_visible_state",
     await page.evaluate(() => {
       const get = (id) => document.getElementById(id);
       return (
         get("draft-notice").innerText === "Unsaved draft changes." &&
         get("save").innerText === "Save molecule (sources only)" &&
-        ["save-active-draft", "open-draft-file", "draft-notice"].every(
+        ["save-active-draft", "open-file", "draft-notice"].every(
           (id) => !!get(id).getClientRects().length,
         )
       );
@@ -209,17 +210,30 @@ export async function receiveStart({
       isDeepStrictEqual(draft.molecular, molecule) &&
       draft.draft.graph.atoms.length === 2,
   );
-  await open("molecular-draft.json", "The workspace could not be opened.");
   check(
-    "draft_in_source_picker_points_to_the_draft_action",
+    "one_json_picker_for_saved_views_and_drafts",
+    await page.evaluate(
+      () =>
+        document.querySelectorAll("#open-tools input[type=file]").length ===
+          1 &&
+        document.querySelector("#start-hint").innerText.includes("drafts"),
+    ),
+  );
+  const refused = "The workspace could not be opened.";
+  // A filename carries no authority. Retry the same path after a refused open.
+  file("work.json", { ...draft, schemaVersion: 99 });
+  await open("work.json", "The draft could not be opened.");
+  check(
+    "unsupported_draft_has_no_source_fallback",
     (await visible(null)) &&
       (await page.evaluate(() =>
         document
           .querySelector("#open-problem")
-          .innerText.includes("Open draft"),
+          .innerText.includes("Unsupported file version"),
       )),
   );
-  await open("molecular-draft.json", "Draft opened.", "#open-draft-file");
+  file("work.json", draft);
+  await open("work.json", "Draft opened.");
   check(
     "recover_single_draft_without_revalidating",
     (await visible("molecular")) &&
@@ -270,11 +284,52 @@ export async function receiveStart({
     (await visible("interaction")) &&
       (await page.evaluate(() => sameDrawing())),
   );
-  await open("molecular.json", "Molecule opened.");
+  // Legal trailing whitespace isolates file byte limits from graph limits.
+  // Reuse a misleading name for both formats and both refusal paths.
+  const padded = async (data, bytes, expected) => {
+    const text = JSON.stringify(data);
+    const name = "copy-of-draft.json";
+    writeFileSync(
+      join(output, name),
+      text + " ".repeat(bytes - Buffer.byteLength(text)),
+    );
+    await open(name, expected);
+  };
+  for (const [data, size] of [
+    [molecule, 6_500_001],
+    [draft, 6_600_001],
+  ]) {
+    await padded(data, size, refused);
+    check(
+      "refuse_above_" + (size - 1) + "_before_replacement",
+      (await visible("interaction")) &&
+        (await page.evaluate(
+          () =>
+            sameDrawing() &&
+            document
+              .querySelector("#open-problem")
+              .innerText.includes("limits"),
+        )),
+    );
+  }
+  await padded(draft, 6_600_000, "Draft opened.");
   check(
-    "add_saved_molecule_retains_live_diagram",
+    "single_draft_at_limit_keeps_selected_diagram",
+    await page.evaluate(
+      () =>
+        sameDrawing() &&
+        !document.querySelector("#draft-tools").hidden &&
+        !document.querySelector('#draft-atom option[value="atom:0"]') &&
+        document.querySelector("#draft-export-owner").disabled,
+    ),
+  );
+  await padded(molecule, 6_500_000, "Molecule opened.");
+  check(
+    "source_named_like_a_draft_at_limit_retains_live_diagram",
     (await visible("both")) &&
-      (await page.evaluate(() => sameDrawing())) &&
+      (await page.evaluate(
+        () => sameDrawing() && document.querySelector("#draft-tools").hidden,
+      )) &&
       isDeepStrictEqual(
         molecule,
         await page.evaluate(() =>
@@ -382,14 +437,7 @@ export async function receiveStart({
         assert.deepEqual(JSON.parse(repeated), original);
         const filename = "repeated-" + name + ".json";
         writeFileSync(join(output, filename), repeated);
-        const editing = name === "draft";
-        await open(
-          filename,
-          editing
-            ? "The draft could not be opened."
-            : "The workspace could not be opened.",
-          editing ? "#open-draft-file" : "#open-file",
-        );
+        await open(filename, refused);
         check(
           "repeated_" + name + "_keeps_modified_draft_and_both_picks",
           (await dirty()) &&
@@ -478,11 +526,7 @@ export async function receiveStart({
     );
     await click("#draft-discard");
     await cleanReload();
-    await open(
-      prefix + "molecular-draft.json",
-      "Draft opened.",
-      "#open-draft-file",
-    );
+    await open(prefix + "molecular-draft.json", "Draft opened.");
     await open(prefix + "interaction.json", "Diagram opened.");
     check(
       kind + "_separate_files_reopen",

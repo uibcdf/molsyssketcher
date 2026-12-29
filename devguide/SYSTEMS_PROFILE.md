@@ -5,7 +5,8 @@
 ## Start with one view
 
 The browser workspace and local Qt app open empty. Use **Open JSON**
-with a saved view, a pair or, with `--systems`, a system session.
+with a saved view or a pair. The same picker accepts a draft with
+`--editor` and a system session with `--systems`.
 To explore a prepared case, choose **Examples**, set **Open in** to
 **Molecular View**, **Interaction View** or **Both views**, then press
 **Open example**. With RDKit enabled, you can also
@@ -30,7 +31,7 @@ With the editor enabled, **Save draft** writes `molecular-draft.json`.
 If only the molecule is present, its kind is `molecular-view-draft`,
 schema version 1, with fields `molecular` and `draft`.
 `prepareMolecularViewDraftSnapshot` checks the source, graph, semantic
-IDs, selection, counters and chemical context. **Open draft** restores
+IDs, selection, counters and chemical context. **Open JSON** restores
 that molecular view, keeping any already open analysis. With both views
 present the existing `sketcher-workspace-draft` format still applies.
 Use **Validate with RDKit** again after reopening. A diagram opened
@@ -74,9 +75,9 @@ and offer individual files. Both drawings and edits stay open.
    the accepted source.
 2. Choose **Save diagram separately**. Check both files on the client
    before leaving. A download request alone cannot confirm a file write.
-3. Restore the molecular file with **Open draft** or **Open JSON**,
-   as appropriate. Then use **Open JSON** for the
-   diagram. The relationship and any historical context are checked again.
+3. Use **Open JSON** twice. Choose the molecular file first, then the
+   diagram. The workspace checks the relationship and any historical
+   context again.
 
 The individual files must each fit their own limits. Splitting the
 files preserves their identities and does not change either input.
@@ -357,7 +358,7 @@ Qt app built with `--systems`. Start with a trusted H5MSM file.
    `2,1,50`, the uniform result is 1/2 and the weighted result is 2/3.
    Follow structures 1 and 2 to distinguish zero observations from
    missing evaluation.
-5. **Open draft** recovers edits separately. A single-molecule draft
+5. Use **Open JSON** again to recover edits from a saved draft. A single-molecule draft
    leaves the open diagram in place. A workspace draft reopens the pair
    saved in that draft and ends live navigation. Revalidate edits with
    RDKit before export. Use the two SVG buttons for separate figures.

@@ -566,7 +566,7 @@ export async function openSession(ctx) {
   );
   await save("#interaction-svg", "temporal.svg");
   await click("#draft-discard");
-  await load("#open-draft-file", join(output, "molecular-draft.json"));
+  await load("#open-file", join(output, "molecular-draft.json"));
   await status(page, "Draft opened.");
   s = await state();
   check(

@@ -141,24 +141,7 @@ host.addEventListener("change", ({ target }) => {
 });
 const status = element("status");
 const openProblem = element("open-problem");
-function explainRefusal(error, action, fileKind) {
-  if (
-    action === "workspace" &&
-    ["molecular-view-draft", "sketcher-workspace-draft"].includes(fileKind)
-  )
-    return draftEditor
-      ? "Choose Open draft to restore the edits in this file."
-      : "Open this draft in a workspace with the editor enabled.";
-  if (
-    action === "draft" &&
-    [
-      "molecular-view-snapshot",
-      "interaction-diagram-snapshot",
-      "sketcher-workspace-snapshot",
-      "sketcher-system-session",
-    ].includes(fileKind)
-  )
-    return "Choose Open JSON for this file. It has no draft.";
+function explainRefusal(error) {
   if (error.message === "session-host")
     return "Open this session in a workspace with H5MSM support.";
   if (error instanceof SyntaxError)
@@ -187,7 +170,8 @@ function explainRefusal(error, action, fileKind) {
     }
     if (error.code === "input-limit")
       return "The file exceeds the supported limits. Try opening the two views separately.";
-    if (error.code === "unsupported-schema") return "Unsupported file version.";
+    if (error.code === "unsupported-schema")
+      return "Unsupported file version. Use a compatible version of MolSysSketcher.";
     if (error.code === "invalid-input")
       return "Check the file type and the saved source references.";
   }
@@ -283,6 +267,13 @@ const response = await fetch("./samples.json");
 if (!response.ok) throw Error("The prepared examples are unavailable.");
 const samples = await response.json();
 const draftEditor = provider?.mountMolecularDraftEditor;
+const extraKinds = [
+  draftEditor && "drafts",
+  catalogue && "system sessions",
+].filter(Boolean);
+if (extraKinds.length)
+  element("open-saved-kinds").textContent =
+    "It also opens " + extraKinds.join(" and ") + ".";
 if (draftEditor) {
   element("import-form").hidden = false;
   element("import-provider").textContent =
@@ -293,7 +284,6 @@ if (draftEditor) {
     new Option("Tetrahedral stereo · source review", "tetra-a"),
     new Option("Alkene stereo · source review", "alkene-a"),
   );
-  element("open-draft-label").hidden = false;
 }
 if (samples["missing-mass"])
   element("sample").append(
@@ -1526,7 +1516,11 @@ function cancelOpening() {
   workspace.views.interaction.cancelPending();
 }
 
-async function open(input, kind = "workspace") {
+function isDraft(kind) {
+  return kind === "molecular-view-draft" || kind === "sketcher-workspace-draft";
+}
+
+async function open(input) {
   if (guard.open || switchingMolecule) return;
   const request = ++intent;
   openProblem.textContent = "";
@@ -1534,22 +1528,29 @@ async function open(input, kind = "workspace") {
   mountedDraft?.setOpening?.(true);
   element("cancel").disabled = false;
   element("undo").disabled = true;
-  status.textContent =
-    kind === "draft" ? "Opening draft…" : "Opening workspace…";
-  let fileKind;
+  status.textContent = "Opening workspace…";
+  let openingDraft = false;
   try {
     const supplied = input && (await input());
     if (request !== intent) return;
-    fileKind = supplied?.kind;
-    const draftFile =
-      kind !== "draft"
-        ? null
-        : supplied?.kind === "molecular-view-draft"
+    openingDraft = isDraft(supplied?.kind);
+    let draftFile;
+    if (openingDraft) {
+      if (!draftEditor)
+        throw new SketcherError(
+          "unsupported-feature",
+          "Open this draft in a workspace with the editor enabled.",
+          "$.json",
+        );
+      status.textContent = "Opening draft…";
+      draftFile =
+        supplied.kind === "molecular-view-draft"
           ? prepareMolecularViewDraftSnapshot(supplied)
           : prepareSketcherWorkspaceDraftSnapshot(supplied);
+    }
     let file = draftFile?.molecular ?? draftFile?.workspace ?? supplied;
     let restore;
-    if (kind === "workspace" && file?.kind === "sketcher-system-session") {
+    if (file?.kind === "sketcher-system-session") {
       if (!catalogue) throw Error("session-host");
       const saved = prepareSystemSessionSnapshot(file);
       sessionOpening = new AbortController();
@@ -1664,12 +1665,11 @@ async function open(input, kind = "workspace") {
     return true;
   } catch (error) {
     if (request === intent) {
-      status.textContent =
-        kind === "draft"
-          ? "The draft could not be opened."
-          : "The workspace could not be opened.";
+      status.textContent = openingDraft
+        ? "The draft could not be opened."
+        : "The workspace could not be opened.";
       openProblem.textContent =
-        explainRefusal(error, kind, fileKind) +
+        explainRefusal(error) +
         (host.hidden ? "" : " Your current work is still open.");
       openProblem.scrollIntoView({ block: "nearest" });
     }
@@ -1699,22 +1699,30 @@ element("cancel").onclick = () => {
   status.textContent = "Opening canceled.";
 };
 element("undo").onclick = () => void open(null);
-function openFile(event, kind, limit) {
+const snapshotFileLimit = 6_500_000;
+element("open-file").onchange = (event) => {
   const input = event.currentTarget;
   const file = input.files[0];
   input.value = "";
   if (!file) return;
   void open(async () => {
-    if (file.size > limit)
+    // Bound the read first. Only a declared draft may use the larger budget.
+    if (
+      file.size > (draftEditor ? WORKSPACE_DRAFT_FILE_LIMIT : snapshotFileLimit)
+    )
       throw new SketcherError("input-limit", "File exceeds the size limit.");
-    return parseSketcherJson(await file.arrayBuffer());
-  }, kind);
-}
-element("open-file").onchange = (event) =>
-  openFile(event, "workspace", 6_500_000);
-if (draftEditor)
-  element("open-draft-file").onchange = (event) =>
-    openFile(event, "draft", WORKSPACE_DRAFT_FILE_LIMIT);
+    const saved = parseSketcherJson(await file.arrayBuffer());
+    if (file.size > snapshotFileLimit && !isDraft(saved?.kind))
+      throw new SketcherError("input-limit", "File exceeds the size limit.");
+    if (saved?.kind === "validated-molecular-draft")
+      throw new SketcherError(
+        "unsupported-feature",
+        "This is an export for MolSysMT. To resume editing, open the file created with Save draft.",
+        "$.json",
+      );
+    return saved;
+  });
+};
 
 function download(text, filename, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -1825,7 +1833,7 @@ element("save-session").onclick = () => {
       active: activePane.value,
     });
     const text = JSON.stringify(snapshot) + "\n";
-    if (new TextEncoder().encode(text).length > 6_500_000)
+    if (new TextEncoder().encode(text).length > snapshotFileLimit)
       throw new SketcherError("input-limit", "Session exceeds the size limit.");
     download(text, catalogue.sessionFilename, "application/json");
     status.textContent =

@@ -111,7 +111,7 @@ export async function receiveCycle({
     await status("Workspace opened.");
     check("missing_mass_source_restored", await same("missing-mass"));
     await figure("molecular", "missing");
-    await load("#open-draft-file", join(previous, "molecular-draft.json"));
+    await load("#open-file", join(previous, "molecular-draft.json"));
     await status("Draft opened.");
     check(
       "new_process_restores_historical_draft_pending_validation",
@@ -354,14 +354,14 @@ export async function receiveCycle({
     () => !!document.querySelector('[data-draft-context="historical"]'),
   );
   check(
-    "editing_keeps_both_draft_actions_above_the_fold",
+    "editing_keeps_open_json_and_save_draft_above_the_fold",
     await page.evaluate(() => {
       const get = (id) => document.getElementById(id);
       get("draft-tools").scrollIntoView({ block: "center" });
       return (
         get("draft-notice").innerText === "Unsaved draft changes." &&
         get("save").innerText === "Save workspace (sources only)" &&
-        ["open-draft-file", "save-active-draft"].every((id) => {
+        ["open-file", "save-active-draft"].every((id) => {
           const el = get(id);
           const { x, y, width, height } = el.getBoundingClientRect();
           return (

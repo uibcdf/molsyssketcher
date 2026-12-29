@@ -1490,17 +1490,9 @@
       MolSysSketcher
     </h1>
     <div id="open-tools">
-      <label class="file-action" title="Open workspace or view"
+      <label class="file-action" title="Open a saved MolSysSketcher file"
         >Open JSON
         <input id="open-file" type="file" accept=".json,application/json" />
-      </label>
-      <label class="file-action" id="open-draft-label" hidden
-        >Open draft
-        <input
-          id="open-draft-file"
-          type="file"
-          accept=".json,application/json"
-        />
       </label>
       <button type="button" id="cancel" disabled>Cancel opening</button>
       <button type="button" id="show-examples" popovertarget="examples">
@@ -1798,8 +1790,9 @@
   <section id="start-hint">
     <h2>Explore a molecule or an interaction</h2>
     <p>
-      Open a JSON file to restore a workspace or a single view. A single view
-      leaves the other drawing in place.
+      Use <strong>Open JSON</strong> to restore a workspace or a single view.
+      <span id="open-saved-kinds"></span>
+      A single view leaves the other drawing in place.
     </p>
     <p>
       Choose <strong>Examples</strong> to open either view on its own, or start

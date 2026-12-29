@@ -351,7 +351,7 @@ bond, and discard the draft. Every host uses RDKit 2026.09.2.
 
 **Save draft** writes a `sketcher-workspace-draft` schema 1 JSON file. It holds
 the exact source workspace, declared graph, semantic selection and identity
-counters. Drafts that fail chemical validation can be saved. **Open draft**
+counters. Drafts that fail chemical validation can be saved. **Open JSON**
 checks the whole file before replacing the workspace and restores the draft at
 a fresh revision. The draft drawing becomes available after explicit RDKit
 validation. **Undo opening** restores the previous workspace and its draft
@@ -387,7 +387,7 @@ draft** retains the molecular source and the edits in one file. Save
 the interaction diagram separately before leaving. Follow the
 [recovery sequence](SYSTEMS_PROFILE.md#save-a-large-pair) to reopen both.
 
-**Open example**, **Open JSON**, **Open draft** and **Undo opening** ask
+**Open example**, **Open JSON** and **Undo opening** ask
 before replacing a modified draft. **Cancel** or Escape keeps the editor,
 selection and edit history. **Discard and continue** releases them only when
 the replacement is ready. Opening an interaction diagram alone leaves the
@@ -435,7 +435,7 @@ an edit remain historical even when Undo restores the original graph.
 **Export draft SMILES** and **Export draft MOL** become available after RDKit
 validates the current draft. Both files come from that preparation. RDKit
 reopens its isomeric SMILES and checks its MOL round trip before the workspace
-receives the files. Edits, Undo, Redo and Open draft require fresh validation
+receives the files. Edits, Undo, Redo and reopening a draft require fresh validation
 for export. The separate workspace file retains the original declaration,
 source references and interaction records.
 
@@ -462,7 +462,8 @@ current RDKit validation. The version 1 file holds the revision, retained
 source declaration and context, the edited graph and its semantic IDs, the
 validation provider, and the native SMILES and MOL. The button becomes
 available again after a successful validation following an edit, Undo, Redo
-or Open draft. The owner file represents that submitted revision.
+or reopening a draft. The owner file represents that submitted revision.
+To resume editing, use **Open JSON** with the file written by **Save draft**.
 
 From the development checkout, use the Linux Python environment with RDKit
 and MolSysMT's H5MSM 1.0 writer. The second argument selects a new local
@@ -557,8 +558,8 @@ Use the editor-enabled workspace with `Ethanol · water hydrogen bond`.
    The right panel displays
    **Historical interactions · original molecular context** with the same
    observation and distance.
-3. Choose **Save draft** and select its JSON file with **Open draft** in
-   the workspace header beside **Open JSON**. If prompted, verify the
+3. Choose **Save draft** and select its file with **Open JSON** in
+   the workspace header. If prompted, verify the
    download and choose **I saved a copy, continue**. Check the two remaining
    atom IDs, retained source, and historical observation.
    **Export for MolSysMT** becomes available after another validation.

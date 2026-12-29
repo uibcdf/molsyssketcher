@@ -36,6 +36,8 @@ tracks the next [usability audit](READING_PLAN.md#repeat-the-usability-audit) af
 [Forgejo #86](https://git.uibcdf.org/MolI/molsyssketcher/issues/86)
 covers [keyboard navigation](READING_PLAN.md#keyboard-navigation-before-the-audit)
 in the current workspace.
+[Forgejo #87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87)
+covers [opening saved files and recovering edits](READING_PLAN.md#one-picker-for-saved-json).
 
 ## Prepared systems — 2026-12-12
 
