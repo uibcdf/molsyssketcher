@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "sourceBase": "295ff3b1f7a966e52201a3eabed1cad0b567f7b4",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/80",
+  "scope": "R5 embedding, output and linked host controls on Linux. R6 file preflight on two revisions. No human results.",
+  "selectors": "devguide/reporting_protocol.md#independent-views-and-scientific-output",
+  "sourceSha256": {
+    "devtools/check_interaction_svg.py": "f611b9159ab19bc713c4f90d4487948489114bb41ea325d1f1ed409d2e8dbe3f",
+    "devtools/check_svg_chemistry.py": "314531a111defff6f06c9df867640338d84b4f20ad40d46624dee05cdb0821aa",
+    "devtools/check_system_interface.py": "2d4e77663670091640c6fabdb06664211128ffd363d9106a8c4458cff93f1d0c",
+    "devtools/check_system_presence.py": "b93c85fd7af0b00bdc3fab4ba547db07b474c899e87255ce74774ff671406df2",
+    "devtools/check_system_viewer.py": "e122e941186542d6a43083faf7bf4d6462c8124f9b9d6eb33b3632545562b476",
+    "devtools/rdkit_adapter/atom_mass.py": "3a07581217bf31c0b759d0e4f800c29d1a84645c37b4cb3b0692344a0b1a8cc5",
+    "devtools/rdkit_adapter/corpus.py": "fed160b070bf25dae11cbd36403d097b7715fddf6aad7a9390b9db7bcc786f20",
+    "devtools/reading_review.py": "bf620e8b47bcd20302c3346e14b2be9fb62d540237f7fb0cfc69c877172dcfd9",
+    "devtools/receive-desktop-draft.mjs": "dcc075d90488909ef79133d2759acfb47fa4b2a083e0e0cbaf301fec7c376121",
+    "devtools/receive-system-catalogue.mjs": "d80863b6ffe7e8e474c5b2bd1c914cf82fd5e85215b9ff64f1a3f1b01f7e6e0b",
+    "devtools/receive-system-interface.mjs": "139d4e30be31b1cc78eaf47e73ed1dae4163e6906aae2a9e87515e093d2e0bfc",
+    "devtools/receive-system-presence.mjs": "45515000b4bc0e2931fd2b4e9f189572b3b17113b5c94a7447d1741f99b6f118",
+    "devtools/receive-system-viewer.mjs": "b9b970ea5b6c6e43dd6981d02780907adad3509a1e8421605c92dbb29742a0b9",
+    "devtools/system_catalogue_inputs.py": "ceb5179b8f7248fe89e07416d5588d11bf32bd306c59f8edf5e15ea214f255ea",
+    "devtools/workspace-journeys.mjs": "ab449779c82257c3ee832bbd22fdd513a76b604e683ffdd64131c1d8bcf56e40",
+    "examples/workspace-comparison.mjs": "d2975fe2fe82d85272bcf632499fbc8eb0c8b9188286c5b7055e2cb27c7ce336",
+    "examples/workspace.mjs": "93d73f72734a039f6f4f101d3a9c4d02f49c6cd70136811811e7a297929976ce",
+    "tests/browser/interactions.browser.mjs": "24c6958d6ff4f586352ba7727af7b1b74c7bd7b3f1238091f0c21d6f4101af7f"
+  },
+  "environment": {
+    "host": "Ixtlilton",
+    "profile": "MolI_dev@3.14",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "python": "3.14.10",
+    "distributionMetadata": {
+      "molsysmt": "0.25.0+71.g39b27d1fe",
+      "pyunitwizard": "0.29.5+5.g4b68ca4",
+      "Pint": "0.25.3",
+      "PySide6": "6.11.2",
+      "numpy": "2.5.5",
+      "h5py": "3.16.0",
+      "rdkit": "2026.9.2",
+      "smonitor": "0.23.0+7.g0319f65",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "depdigest": "0.15.2+7.g60179c1"
+    },
+    "molsysmtReference": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "molsysmtReaderObjects": {
+      "molsysmt/h5msm.py": "ec3e0d510abbc3bc128e03cae2c55b82c5008bc8",
+      "molsysmt/form/file_h5msm": "1f2b250f83479ed77d7bd3bab427809da23d2bb0",
+      "molsysmt/interactions": "6fdc0608ad1dfff60c6c3ec3a5705902badf1d2b"
+    },
+    "pyunitwizardReference": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "sabuesoStandaloneProbeTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "molsysviewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "profileScope": "Shared editable dependencies with the archived MolSysViewer package first in a disposable Python prefix. The reference commits and reader objects identify the code used independently of installed metadata. Both application hosts used the same staged site.",
+    "chromium": "159.0.8154.58",
+    "qt": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "qtDisplay": "qt-offscreen",
+    "sabuesoReference": "583c15719d8466c2aab4b7d4f9362d41b2c99d12"
+  },
+  "stageSha256": {
+    "site/handoff-manifest.json": "131884ec7f8ab0e9f6bc749e854958ea9d62687ca9ebb43dbad6f828deeb97f2",
+    "site/viewer.js": "70e310c952853861ad449dea7f8fa4a9e650cff5d8cbdd2f8280bc60ddf18d6a",
+    "system-inventory.pyz": "774b0970f7344280fb0d8d8c00463d63c49cf76912a8488bbfbaf5c1d8a29ae8",
+    "verify-page.pyz": "0f9513c69fbb42ac5fd45b01c991f6f46d4a6c6c673eaf61ae32800095fd83e3",
+    "draft-preparer.pyz": "ca9701fb381991412ee14bc92c4dec60349609b009d5341b7234ccbea26fb4fe",
+    "site/samples.json": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+    "site/index.html": "a4ec496db0b071789ba7154779b86146637eb463d9b1541a73dd1c5b862613ef"
+  },
+  "inputsSha256": {
+    "1brs-historical.h5msm": "cbf4714bb8bdae42e9960e6702898da02bbe236d048545fd7e30fd4705e055dc",
+    "1brs-ionic.h5msm": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi.h5msm": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-moved.h5msm": "8be4c27e6405788e1994160b2fc11581e0b5b6456459ec8cb910a23cf974b477",
+    "4g0c-threshold.h5msm": "8a54c99a3e406ba6b3ad097258b06f585b6fca0e230d2753da62bd10e8640195",
+    "4g0c-water-bridge.h5msm": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "absent.h5msm": "add0210619e815610e29b0ce2de7ed89e56db85025ecfce0904ed8e2ccfcc984",
+    "broken.h5msm": "61225d9dcea81817e18f108ff297c41ed52dd59ca4c87820e09d2080c7c648da",
+    "empty.h5msm": "70170d4cf7acb62bdb1b743d38f546a03f0201e93d2bdf7cdf40f89bc81b0179",
+    "independent.h5msm": "344a2576c0d78c3c57db72fb4949379ef5a062af4900f59fc480c42e4900f3ec",
+    "names.h5msm": "990afd88f4c32624ad7d7f5ea0d0598b5e9f5aa7afcc31d7b49307c4eef9b2c2",
+    "negative-distance.h5msm": "37bd4c826c035d2a23439264a621dc3c30de1d52720122034b9e6a90da7ac315",
+    "oversize.h5msm": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+    "synthetic-linked.h5msm": "0175301246be9433a376d740e4c70877bf21485ea6b8ee201831abf34c9b9079",
+    "synthetic-pages.h5msm": "84092be64a914ca5b348a3277dc16a0d892d1b8fc73de5219a20208c39883203",
+    "synthetic-relations.h5msm": "2c912384cffac36847efe4f5450a9c130d1a5c8d612f1fae3ba900bda8938ee3",
+    "temporal-presence.h5msm": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "workspaceChecks": {
+    "interface": {
+      "chromium": 73,
+      "qt": 73
+    },
+    "presence": {
+      "chromium": 58,
+      "qt": 59
+    },
+    "viewer": {
+      "chromium": 41,
+      "qt": 43
+    }
+  },
+  "library": {
+    "chromiumTestsPassed": 68,
+    "independentMounts": [
+      "molecular",
+      "interaction"
+    ],
+    "lifetime": "Two synthetic host callbacks deliberately answer after disposal and reuse of the same container. Each sibling kept its selection, snapshot, scene and SVG. Only the original diagram had a verifier.",
+    "rdkit": "2026.09.2",
+    "drawings": 12,
+    "mirrorControls": 4,
+    "fragments": {
+      "scope": "Composed DOM fragment bonds/coordinates received by native RDKit; no interaction detector revalidation",
+      "receivedFragments": 130,
+      "presentations": [
+        "baseline",
+        "pinned",
+        "restored",
+        "reopened",
+        "filtered"
+      ]
+    }
+  },
+  "readback": {
+    "interface": [
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+      "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+    ],
+    "presence": [
+      "Verified 10 summaries, 12 visits and exports under nm/ps.",
+      "Verified 10 summaries, 12 visits and exports under pm/fs."
+    ],
+    "viewer": [
+      "Verified 1BRS and both figure pairs from 2 hosts under nm/ps.",
+      "Verified 1BRS and both figure pairs from 2 hosts under pm/fs."
+    ]
+  },
+  "interface": {
+    "visibleOccurrenceIndices": [
+      9,
+      15
+    ],
+    "reselectedSourceAtom": 896,
+    "change": "The column layout replaced the scene and retired its former control. Saved snapshots differed only in presentation. The SVG layout changed with equal observations and quantities. Both CSV files remained byte-identical across the change.",
+    "sameAcrossHostsSha256": {
+      "first.json": "3bac68f67f6f097e56f9e3f97d0fb0de6f14015e9dbb7d558d662fd93089abec",
+      "last.json": "07380f37fa3795c7416a46d94b83eb6a1c3bed5bf726b8bbe6ec163acf186b15",
+      "filtered.json": "736829439e0f581b39e15fea64dfc398e24938bb7b49e1ffdd4798ec7ca53a12",
+      "column.json": "26f475ab7052f2f1f67241b83bb6639d57aa660125b148c3f1a540d6eefa8f9a",
+      "bridge-measurements.csv": "c08a08638f19ea8e4a2598548e361347c459f13ea18233f32f8ecdddc2f83b83",
+      "bridge-participants.csv": "1890514943d3ea2938cc87f3394a5f58b53afb7f11fd53ea47b19b2e149ea106",
+      "column-measurements.csv": "dcccf81c3eae2824cbf00889239bf8ad5111ce462a1707450ab4dc1d8f764e0a",
+      "column-participants.csv": "ca214d3aea599ca3ec0ec39ea0963b3192fdc9533143352ce6290b2231fdf8b6",
+      "filtered-measurements.csv": "dcccf81c3eae2824cbf00889239bf8ad5111ce462a1707450ab4dc1d8f764e0a",
+      "filtered-participants.csv": "ca214d3aea599ca3ec0ec39ea0963b3192fdc9533143352ce6290b2231fdf8b6",
+      "ionic-measurements.csv": "53ddde1554d07d1ceeda08b246572515417051be902c1560ff173cc2fe1f4fe4",
+      "ionic-participants.csv": "e1f3b4228eb071b5c52fd027b99cf792f6ecd81b8f6484e92a2d03a5ef0172e8",
+      "unverified-measurements.csv": "a63569583f0a497fb3c6aeef5af84d8c9c5c73c9f90201471744c1c88b122280",
+      "unverified-participants.csv": "0aa5a53c418e105f29c768699fd7be94611857b3b61b4a61e3cbf8ce2e24e94a"
+    }
+  },
+  "presence": {
+    "requested": [
+      2,
+      0,
+      1,
+      0
+    ],
+    "weightsOnStructureAxis": [
+      2,
+      1,
+      50
+    ],
+    "visibleOccurrenceIndices": [
+      1
+    ],
+    "retained": 2,
+    "uniform": [
+      1,
+      2
+    ],
+    "weighted": [
+      2,
+      3
+    ],
+    "change": "Locating the selected occurrence preserved the diagram snapshot and SVG metadata. Filtering the page left the full temporal summary SVG unchanged.",
+    "sameAcrossHostsSha256": {
+      "interaction.json": "70ddfc9d68fa44f1a085c25408edc523c6a19c3998088a0dd45c32ece38d67b3",
+      "located.json": "70ddfc9d68fa44f1a085c25408edc523c6a19c3998088a0dd45c32ece38d67b3",
+      "reference.svg": "47dac28b410f47e02a9c98549c1f3b158ef8ff55874b51f0022db87008e6cfab",
+      "filtered-sample.svg": "47dac28b410f47e02a9c98549c1f3b158ef8ff55874b51f0022db87008e6cfab"
+    }
+  },
+  "model": {
+    "ionicSnapshotSha256": "c9bf8d0dd788c403847ae67757f30086042c6aca77bf15d40c8ed72bacce544a",
+    "change": "The host retained both ionic figure records. Each 4G0C comparison button reached the expected 3D atom without echo. The reverse group pick retained three atoms when choosing leg 1 donor.",
+    "roleToSourceAndModel": {
+      "leg_1_donor": [
+        4392,
+        32
+      ],
+      "leg_2_acceptor": [
+        4392,
+        32
+      ],
+      "leg_2_hydrogen": [
+        4076,
+        31
+      ],
+      "leg_2_donor": [
+        4066,
+        21
+      ],
+      "leg_1_acceptor": [
+        3050,
+        3
+      ],
+      "leg_1_hydrogen": [
+        4394,
+        34
+      ]
+    }
+  },
+  "sabueso": {
+    "scope": "Editable Explorer with the original BTS handoff and pinned 1brs-native-controls@1. The current workspace renderer was tested separately.",
+    "gitObjects": {
+      "sabueso/explorer": "41cc7aee5722e58a451e1d4cdcfbb9ec96592a8f",
+      "devtools/deck_explorer_journey.mjs": "8e188fa0f734f4b99154919035e71f23dda5bc3f"
+    },
+    "checks": {
+      "complete": 29,
+      "prepared": 30
+    },
+    "sharedInputs": "sabueso/local_data/explorer/visual-receiving-2026-12-01/inputs",
+    "inputSha256": {
+      "linked-1brs-deck.jsonl": "252b2bf7e564ac2cd07d95e60f036b624134684cf19485e230fabae68303c3d3",
+      "bts_handoff_20261124.zip": "e46a4e106eecb0088b5d7d2ab3ddaf687e63ef495da2bee4b8b16257c790e0a5",
+      "1tcd.pdb": "6a67597ad4d07d36fad72c7059a80b2297dc1218291b06261cae1f072e3c204d",
+      "linked-1brs-native-controls-v1/site/handoff-manifest.json": "52273eff7f7a1f9cdc962453c99a164fd081e876b4e4cdaaf7f10b6322476a6c",
+      "linked-1brs-native-controls-v1/site/sabueso-link.json": "d6a8316f3a808359d4bf5c2bd5c67dcfd3a244603c5f6ca8d738e97d6dd2f7d0",
+      "linked-1brs-native-controls-v1/site/viewer.js": "bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838"
+    },
+    "result": "Native 431 to 29 and reverse pick, Studio, Source and Back, preview closure, exact reopened occurrence with empty 2D and 3D selections, Deck return and repeated occurrence refusal. Prepared reading included independent 1TCD."
+  },
+  "reviewPreflight": {
+    "state": "Files checked. No readers yet.",
+    "baseline": "ba58b538e2a6d994616ee7ed148ac3e4b6ba206e",
+    "baselineManifestSha256": "985e8b06c4795be3cb2ad691b7b8f20e4f7db2ee232cc7d03c23b237fd0511d5",
+    "candidate": "295ff3b1f7a966e52201a3eabed1cad0b567f7b4",
+    "candidateManifestSha256": "131884ec7f8ab0e9f6bc749e854958ea9d62687ca9ebb43dbad6f828deeb97f2",
+    "sharedInputs": "molsyssketcher/local_data/benchmark/reading-review-20261228",
+    "inputSha256": {
+      "a.json": "377c4b20ef9597c55ee12a3d7e7603bf9828c7cbdc51764cc4b5486cbfa6aed1",
+      "b.json": "c42f2ec8363e6a69e53116eb720a172ca1f004851faede0b54c75b68609cef84"
+    },
+    "savedSha256": {
+      "a.json": "d19d89de2c82156c7483bca80a417019a8de7271ca84bce0a856dec3bfa0e715",
+      "b.json": "59b0c174d486605ca88e17899217d82eb32f74f8d03eceedd1ea4b6a5e21b977"
+    },
+    "checks": {
+      "baseline": {
+        "chromium": 6,
+        "qt": 8
+      },
+      "candidate": {
+        "chromium": 6,
+        "qt": 8
+      }
+    },
+    "result": "The preparations from the two host exports were byte-identical. The current generator refused different analysis generations, prefiltered pages and reordered indices. Each host opened both independent pairs with empty selections and no host verification. All saved files matched the input after parsing. Serializations differed from input but matched across both hosts and revisions."
+  },
+  "limits": [
+    "Linux development checks in headless Chromium and Qt offscreen with software graphics. No physical screen measurements, package qualification or human results.",
+    "The new preparations accompany two subsets from an existing 1BRS control. This measures no new interaction chemistry. R6, W14 and S16 remain separate human reviews."
+  ],
+  "execution": {
+    "isolation": "Disposable builds and caches. Sequential task cgroups with a one-CPU quota, 2 GiB memory limit, no swap and 128 tasks.",
+    "notes": [
+      "Initial test corrections used the direct SVG child and native interaction instance ID and removed a duplicate local binding in the presence driver.",
+      "The first 280 s unit expired during the separate 3D Python readback after both host receipts had passed. The readback completed in a new unit on those same files.",
+      "The first review inputs lacked the required empty annotations field. After adding it both revisions accepted the files without application changes."
+    ]
+  }
+}

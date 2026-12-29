@@ -2,12 +2,13 @@
 
 Development sequence · 2026-12-28 · [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80)
 
-**4 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
+**5 of 6 steps done.** The [live workspace](WORKSPACE_DESIGN.md#read-a-contact)
 shows the selected contact, groups the controls by task and adds a
 [local view of an atom](WORKSPACE_DESIGN.md#inspect-an-atom) beside its
 identity and properties. Readers can [compare hydrogen bonds](WORKSPACE_DESIGN.md#compare-hydrogen-bonds)
 and [switch legs on a water bridge](WORKSPACE_DESIGN.md#follow-a-water-bridge).
-R5 checks independent embedding and preservation of scientific output.
+[R5](#r5-in-the-library-and-hosts) checked independent embedding and
+scientific output. [R6](#unguided-review) awaits readers.
 Keep the editor at its [accepted scope](EDITOR.md).
 
 [Visual study and alternatives](pending_proposals/reading_workspace.md) ·
@@ -30,7 +31,7 @@ remain separate maintainer decisions.
 | R2 | done | Reorganize the host around the drawings. Move controls into the task that uses them. | [Chromium and staged Qt](#r2-in-the-live-workspace) repeated R1, opened each view independently, retained the cameras and keyboard focus across layout changes, rejected incorrect files and reopened a draft in fresh processes. |
 | R3 | done | Improve molecular reading at fit. | [Chromium and staged Qt](#r3-in-the-live-workspace) checked mapped, isotopic, charged and stereo atoms, the BTS note and mass, the explicit H atoms of STI, both open fragments, crowded structures and keyed fallbacks. |
 | R4 | done | Offer a row comparison for two-sided source summaries and a leg selector for a water bridge. Keep the full diagram available. | [Chromium and staged Qt](#r4-in-the-live-workspace) checked all 16 historical occurrences, reversed donors, pages and filters, six water roles, ten values, the shared oxygen and both isotope labels. Locating and restoring the original diagram preserved the filter, pins and exports. |
-| R5 | todo | Exercise embedding and scientific output without requiring the application layout. | Mount either view on its own and together with a second instance. Check retirement, late replies, the Sabueso Card and the existing 3D link. Compare saved documents, figures, tables, verification and temporal scope before and after a change of presentation. |
+| R5 | done | Exercise embedding and scientific output without requiring the application layout. | [Independent instances](#r5-in-the-library-and-hosts) survived remount and late replies. The two application hosts preserved the records, table scope and 3D links. Sabueso received its pinned Card again. |
 | R6 | todo | Compare the current baseline and a named candidate on fresh tasks. | Record each first answer, assistance, misinterpretation and recovery. Include a new owner-backed case selected before tuning. Decide which changes to keep on the evidence of each view separately. |
 
 R3 and R4 share the selection behavior established in R1. Run the
@@ -232,6 +233,34 @@ staged Qt. These are included in the 882 checks across the recorded
 workspace journeys, including repeats between hosts. R6 still needs
 readers to interpret the arrows and shared atom without directions.
 
+## R5 in the library and hosts
+
+[Repeat the checks](reporting_protocol.md#independent-views-and-scientific-output) ·
+[Linux receipt](evidence/embedding_20261228/receipt.json) ·
+[Embedding example](INTEGRATION.md#embed-a-drawing-and-its-inspector)
+
+An application can mount a molecule or diagram directly beside its own
+inspector. In Chromium we opened a second instance of each kind, held
+a preparation or verification reply and disposed of the first view.
+Reusing the same slot, clicking an old control and returning the late
+reply left the new drawing and the other instance intact. The two
+diagram instances had different verification states. These controlled
+callbacks exercise lifetime and isolation. Separate RDKit checks read
+the geometry of 12 molecular drawings and 130 fragment presentations.
+
+| Input | Change | Result in Chromium and standalone Qt |
+| --- | --- | --- |
+| 1BRS, historical page 9–16 | Switch the two filtered observations to the central column and back. | The old button stopped working. The new one selected acceptor 896. Only the presentation changed in the snapshot. Both CSV tables remained byte-identical. |
+| Temporal presence | Filter to one occurrence, locate it and return. | The diagram retained both original occurrences. Its saved JSON and SVG scientific metadata survived the camera change. The separate summary SVG stayed byte-identical, with uniform 1/2 and weighted 2/3. |
+| 4G0C | Select all six roles from the comparison and pick the water group in 3D. | Both oxygen roles reached atom 32 from source 4392. The role remained specific to the leg. A reverse pick kept the three-atom group and offered the role choice. |
+| Ionic 1BRS | Follow the model in both directions. | The 2D figures preserved their scientific content through the 3D selections. |
+
+The independent checks reopened the underlying files in nm/ps and
+pm/fs. The [Sabueso Card](SABUESO_HANDOFF.md#bidirectional-consumer-adoption)
+used its admitted assets in complete and prepared reading. That control
+checks the existing integration. The current comparison and 3D controls
+ran in the standalone application and browser.
+
 ## What belongs on screen
 
 | Always visible during inspection | Available on request |
@@ -303,16 +332,32 @@ show its independent consumer and test it outside the workspace first.
 
 ## Unguided review
 
-Use fresh examples before showing the study or instructions. Alternate
-which interface comes first. Record the starting viewport and input
-method. Ask the researcher to explain one atom property, identify the
+Compare [ba58b538](https://git.uibcdf.org/MolI/molsyssketcher/commit/ba58b538e2a6d994616ee7ed148ac3e4b6ba206e)
+with [295ff3b1](https://git.uibcdf.org/MolI/molsyssketcher/commit/295ff3b1f7a966e52201a3eabed1cad0b567f7b4).
+The [two tasks](WORKSPACE.md#shared-development-data-on-ixtlilton)
+were chosen before tuning either interface for them. They pair fresh
+RDKit preparations with different filtered pages from a previously
+checked owner analysis. Both revisions reopened and saved both tasks
+on Linux. The [preflight](reporting_protocol.md#independent-views-and-scientific-output)
+measures compatibility only.
+
+Use one file per interface before showing the study or instructions.
+Assign revision and file order in advance. Alternate which version
+comes first and which file it receives across readers. Keep the
+viewport and input method fixed within each comparison. Record them
+with the host, order and any prior exposure. Use fresh tasks or new
+readers for a second host to avoid treating recall as a first answer.
+
+Ask the researcher to explain one atom property, identify the
 donor and acceptor of a contact, establish which structure supplied the
 reading, and send a reproducible subset to a colleague. Include an
 independent reference and a case where a full answer is unavailable.
 
 Log the answer before providing help. Distinguish misread units, wrong
 participant or preparation, false certainty and incomplete coverage from
-slow navigation. A wrong scientific answer or loss of a saved result
+slow navigation. Record the exported file, what the reader believes
+it contains and what the reopened file actually retains. Evaluate the
+two views separately. A wrong scientific answer or loss of a saved result
 requires investigation even if the task was faster. Recheck the failed
 task after correction. Use results to decide whether this presentation
 should become the default.

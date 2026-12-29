@@ -9,6 +9,14 @@ interfaces and independent researcher receiving remain open.
 [Sabueso #149](https://git.uibcdf.org/MolI/sabueso/issues/149) ·
 [Sabueso continuation #124](https://git.uibcdf.org/MolI/sabueso/issues/124)
 
+On 2026-12-28 [R5](READING_PLAN.md#r5-in-the-library-and-hosts) repeated
+29 complete and 30 prepared Explorer checks on Linux Qt offscreen.
+Sabueso used the original BTS ZIP and the admitted
+`1brs-native-controls@1` site. Reopening bound the same occurrence with
+empty selections. The separate current workspace received all six
+4G0C roles with its own Viewer build. See the [two sets of asset
+identities](evidence/embedding_20261228/receipt.json).
+
 ## Delivered boundary
 
 The retained BTS declaration now has a reproducible preparation input, public

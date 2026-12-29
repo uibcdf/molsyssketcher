@@ -343,6 +343,53 @@ export async function receiveCatalogue({
   }
 }
 
+// Exercise the same files on both revisions without guiding any reader.
+async function receiveReview({ page, check, previous, load, save, output }) {
+  await page.waitForFunction(() => !!window.workspaceExample);
+  for (const name of ["a.json", "b.json"]) {
+    const path = join(previous, name);
+    const pair = JSON.parse(readFileSync(path, "utf8"));
+    await page.evaluate(
+      () => (document.querySelector("#status").textContent = ""),
+    );
+    await load("#open-file", path);
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#status").textContent;
+      if (status === "The workspace could not be opened.") throw Error(status);
+      return status === "Workspace opened.";
+    });
+    const current = await page.evaluate(() => {
+      const { molecular, interaction } = workspaceExample.workspace.views;
+      return {
+        ready:
+          !molecular.state.selection &&
+          !interaction.state.selection &&
+          !interaction.state.accepted.pageVerifiedByHost &&
+          !!document.querySelector(
+            '[data-workspace-relationship="independent"]',
+          ),
+        visible: interaction.inspect().display.visibleOccurrenceIndices,
+      };
+    });
+    check(name + "_independent_unselected_unverified", current.ready);
+    check(
+      name + "_start_filter",
+      isDeepStrictEqual(
+        current.visible,
+        pair.interaction.filter.occurrenceIndices,
+      ),
+    );
+    await save("#save", name);
+    check(
+      name + "_both_sources_preserved",
+      isDeepStrictEqual(
+        JSON.parse(readFileSync(join(output, name), "utf8")),
+        pair,
+      ),
+    );
+  }
+}
+
 export const systemJourneys = new Map([
   ["systems", receiveCatalogue],
   ["structures", receiveStructures],
@@ -353,6 +400,7 @@ export const systemJourneys = new Map([
   ["locate", receiveLocator],
   ["contact", receiveContact],
   ["comparison", receiveComparison],
+  ["review", receiveReview],
   ["detail", receiveDetail],
   ["viewer", receiveViewer],
   ["session", writeSession],

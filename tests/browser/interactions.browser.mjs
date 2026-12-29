@@ -105,6 +105,133 @@ async function withPage(work, options = {}) {
   }
 }
 
+// An embedding can recycle the same DOM slot before a non-cooperative
+// preparer or verifier answers. No workspace controller owns these views.
+for (const kind of ["molecular", "interaction"])
+  test(`independent ${kind} inspectors survive a sibling's late reply and remount`, async () =>
+    withPage(async (page) => {
+      const result = await page.evaluate(async (kind) => {
+        const molecular = kind === "molecular";
+        const makeView = molecular
+          ? api.createMolecularSvgView
+          : api.createInteractionSvgView;
+        const inspect = molecular
+          ? api.createMolecularInspector
+          : api.createInteractionInspector;
+        const input = molecular ? corpus[0].document : diagrams[0].input;
+        const later = corpus[1].document;
+        const held = Promise.withResolvers();
+        const entered = Promise.withResolvers();
+        const host = document.querySelector("#a");
+        const other = document.querySelector("#b");
+        const marker = host.appendChild(document.createElement("span"));
+        const first = makeView(
+          host,
+          { instanceId: "first" },
+          async (_, { signal }) => {
+            if (!molecular && !first.state.accepted) return true;
+            entered.resolve(signal);
+            await held.promise;
+            return molecular
+              ? {
+                  schemaVersion: 1,
+                  kind: "molecular-preparation-result",
+                  document: later,
+                  exports: {
+                    smiles: later.original.data,
+                    mol: "opaque-owner-mol",
+                  },
+                }
+              : true;
+          },
+        );
+        await first.replace(input);
+        const inspector = inspect(host, first);
+        const select = host.querySelector("fieldset button");
+        select.click();
+        const firstPick = first.state.selection;
+        const sibling = makeView(other, { instanceId: "sibling" });
+        await sibling.replace(input);
+        const adjacent = inspect(other, sibling);
+        other.querySelector("fieldset button").click();
+        const before = sibling.state;
+        const snapshot = JSON.stringify(sibling.exportSnapshot());
+        const surface = other.querySelector(":scope > svg");
+        const pending = first.replace(
+          molecular
+            ? {
+                schemaVersion: 1,
+                kind: "molecular-preparation-request",
+                documentId: later.id,
+                original: later.original,
+                context: later.context,
+              }
+            : diagrams[1].input,
+        );
+        const signal = await Promise.race([
+          entered.promise,
+          pending.then(() => {
+            throw Error("Replacement never reached the host");
+          }),
+        ]);
+        const owner = (pick) =>
+          molecular ? pick.instanceId : pick.native.instanceId;
+        const kept =
+          first.state.selection === firstPick &&
+          owner(firstPick) === "first" &&
+          owner(before.selection) === "sibling" &&
+          (molecular ||
+            (first.state.accepted.pageVerifiedByHost &&
+              !before.accepted.pageVerifiedByHost));
+        inspector.dispose();
+        first.dispose();
+        const retired = await Promise.race([
+          pending.then((r) => r.status),
+          new Promise((resolve) =>
+            requestAnimationFrame(() => resolve("still pending")),
+          ),
+        ]);
+        const onlyHost = host.childNodes.length === 1 && marker.isConnected;
+        const fresh = makeView(host, { instanceId: "fresh" });
+        await fresh.replace(input);
+        const replacement = inspect(host, fresh);
+        const scene = fresh.state.accepted;
+        select.click();
+        held.resolve();
+        await pending;
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const report = {
+          kept,
+          retired,
+          aborted: signal.aborted,
+          onlyHost,
+          fresh:
+            fresh.state.accepted === scene &&
+            !fresh.state.selection &&
+            host.querySelectorAll(":scope > svg").length === 1 &&
+            host.querySelectorAll(":scope > fieldset").length === 1,
+          independent:
+            before.selection === sibling.state.selection &&
+            before.accepted === sibling.state.accepted &&
+            surface === other.querySelector(":scope > svg") &&
+            JSON.stringify(sibling.exportSnapshot()) === snapshot,
+        };
+        replacement.dispose();
+        fresh.dispose();
+        adjacent.dispose();
+        sibling.dispose();
+        return report;
+      }, kind);
+      assert.deepEqual(result, {
+        kept: true,
+        retired: "disposed",
+        aborted: true,
+        onlyHost: true,
+        fresh: true,
+        independent: true,
+      });
+    }));
+
 test("canceling a single diagram ignores late verification and keeps the selected role", async () =>
   withPage(async (page) => {
     const result = await page.evaluate(async () => {

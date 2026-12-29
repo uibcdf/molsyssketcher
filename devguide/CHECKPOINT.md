@@ -4,12 +4,19 @@ Updated **2026-12-28** · Forgejo `main` · Linux `MolI_dev@3.14`
 
 ## Restart from here
 
-**Next development task.** R5 in the [reading plan](READING_PLAN.md)
-under [Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
-**4 of 6 steps done.** Exercise independent and concurrent views,
-retirement and late replies, the Sabueso Card and the existing 3D
-link. Compare scientific documents, figures, tables, verification
-and temporal scope across presentation changes. R6 awaits readers.
+**Next task.** R6 in the [reading plan](READING_PLAN.md) under
+[Forgejo #80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80).
+**5 of 6 steps done.** Run the [unguided comparison](READING_PLAN.md#unguided-review)
+when readers are available. Use the fixed pair of files and the two
+staged revisions. Record the first answers before offering help.
+The [preflight](reporting_protocol.md#independent-views-and-scientific-output)
+passed on both versions in Chromium and Qt. W14 and S16 remain separate.
+
+[R5](READING_PLAN.md#r5-in-the-library-and-hosts) checked simultaneous
+independent drawings, late replies, the current workspace with 3D and
+the existing Sabueso Card. The source records survived a change of
+layout, filtering and locating a selection. See the
+[Linux receipt](evidence/embedding_20261228/receipt.json).
 
 [R4](READING_PLAN.md#r4-in-the-live-workspace) compares the 16 historical
 1BRS hydrogen bonds in two pages and follows both legs of one 4G0C

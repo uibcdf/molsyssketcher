@@ -703,6 +703,91 @@ They cover native typed input, exact selection, empty matches, reactivation
 after clearing, filtering by the real diagram and disposal of the search field.
 [HTML inspector selectors](TESTS_AND_VALIDATION.md#html-view-inspectors)
 
+### Independent views and scientific output
+
+For [R5](READING_PLAN.md#r5-in-the-library-and-hosts) under
+[#80](https://git.uibcdf.org/MolI/molsyssketcher/issues/80), use the
+[staging commands below](#reading-a-contact-in-the-live-workspace)
+through the site copy. Choose a new output directory for each run.
+The current selectors include the interface checks. Run them once
+in each host. Keep the Python readbacks separate from the 3D hosts
+on a time-limited machine. The checks use the same scientific files.
+
+```bash
+export MOLSYSSKETCHER_BROWSER_EVIDENCE_DIR="$work/drawings"
+export MOLSYSSKETCHER_INTERACTION_EVIDENCE_DIR="$work/fragments"
+npm run test:browser
+python devtools/check_svg_chemistry.py "$work/drawings/drawings.json"
+python -m devtools.check_interaction_svg "$work/fragments/drawings.json"
+for journey in interface presence viewer
+do
+  node devtools/receive-system-catalogue.mjs "$work/site" \
+    "$work/browser-$journey" "$work/inputs" "$journey"
+  node devtools/receive-desktop-draft.mjs "$work/app" "$work/qt-$journey" \
+    "$SABUESO" "$journey" "$work/inputs" --staged
+  python -m "devtools.check_system_$journey" "$work/inputs" \
+    "$work/browser-$journey" "$work/qt-$journey"
+done
+```
+
+For the independent Card check use Sabueso
+[583c1571](https://git.uibcdf.org/MolI/sabueso/commit/583c15719d8466c2aab4b7d4f9362d41b2c99d12)
+in its editable Python environment. Check the [identities](evidence/embedding_20261228/receipt.json)
+against the [shared inputs](WORKSPACE.md#shared-development-data-on-ixtlilton).
+Run from a scratch copy for each reading mode. This host verifies
+its pinned module and Viewer. The current workspace uses its own build.
+
+```bash
+inputs="$MOLI_DEV_DATA_ROOT/sabueso/local_data/explorer/visual-receiving-2026-12-01/inputs"
+for mode in complete prepared
+do
+  card="$work/inputs-$mode"
+  mkdir "$card"
+  cp -R "$inputs/linked-1brs-deck.jsonl" "$inputs/bts_handoff_20261124.zip" \
+    "$inputs/1tcd.pdb" "$inputs/linked-1brs-native-controls-v1" "$card/"
+  extra=()
+  if [ "$mode" = prepared ]; then
+    extra=(--experimental-scope --model "$card/1tcd.pdb")
+  fi
+  XDG_DATA_HOME="$work/data-$mode" XDG_CONFIG_HOME="$work/config-$mode" \
+    XDG_STATE_HOME="$work/state-$mode" \
+    node "$SABUESO/devtools/deck_explorer_journey.mjs" --offscreen \
+    --output "$work/card-$mode" --deck "$card/linked-1brs-deck.jsonl" \
+    --sketcher-handoff "$card/bts_handoff_20261124.zip" \
+    --linked-sketcher-handoff "$card/linked-1brs-native-controls-v1/site/sabueso-link.json" \
+    --receive-linked-sketcher "${extra[@]}"
+done
+```
+
+For [R6](READING_PLAN.md#unguided-review) stage the two named revisions
+in disposable source directories with the same `--editor --systems --viewer`
+flags and pinned Viewer. Use the current drivers for **both** builds.
+Set `$app` to the staged directory and `$revision` to a unique name for
+each. Verify the manifest against the receipt and copy the frozen
+tasks once before running the following pair of checks per build.
+
+```bash
+shared="$MOLI_DEV_DATA_ROOT/molsyssketcher/local_data"
+tasks=benchmark/reading-review-20261228
+awk -v prefix="$tasks/" 'index($2,prefix)==1' devguide/shared-development-inputs.sha256 |
+  (cd "$shared" && sha256sum --check --strict)
+cp -R "$shared/$tasks" "$work/review"
+```
+
+```bash
+node devtools/receive-system-catalogue.mjs "$app/molsyssketcher_desktop/site" \
+  "$work/browser-review-$revision" "$work/review" review
+node devtools/receive-desktop-draft.mjs "$app" "$work/qt-review-$revision" \
+  "$SABUESO" review "$work/review" --staged
+```
+
+To reproduce the preparation, run
+`python -m devtools.reading_review "$work/browser-interface" "$work/new-review"`
+after the interface readback. The corresponding Qt files gave identical
+results. A regenerated H5MSM can have another identity. Keep the frozen
+files for the blind comparison. Opening JSON retains the original records
+and starts without a host verification. Record human responses separately.
+
 ### Reading a contact in the live workspace
 
 For [R1](READING_PLAN.md#r1-in-the-live-workspace),

@@ -191,6 +191,8 @@ def verify(inputs, outputs):
             figure = output / (label + ".svg")
             _figure(figure, window, requested, vector)
             assert figure.read_bytes() == (outputs[0] / figure.name).read_bytes()
+            if label == "reference":
+                assert figure.read_bytes() == (output / "filtered-sample.svg").read_bytes()
             if label == "alternate":
                 assert figure.read_bytes() == (output / "after-refusal.svg").read_bytes()
             if label == "empty":
@@ -225,7 +227,12 @@ def verify(inputs, outputs):
         assert document["page"]["native"] == received["pages"]["parallel_second"]
         assert saved["filter"]["occurrenceIndices"] == [1]
         _page(saved, document)
-        _page(_read(path / "interaction.svg"), document)
+        assert (path / "interaction.json").read_bytes() == (path / "located.json").read_bytes()
+        figure = _read(path / "interaction.svg")
+        _page(figure, document)
+        assert figure == _read(path / "located.svg")
+        assert figure["inspection"]["display"]["visibleOccurrenceIndices"] == [1]
+        assert figure["inspection"]["display"]["retainedCount"] == 2
 
 
 if __name__ == "__main__":

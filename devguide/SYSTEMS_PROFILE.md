@@ -625,10 +625,13 @@ alone.
 2. Open the group list inside MolSysViewer and select ARG A83. The diagram
    selects the positive role. The 3D selection keeps all 11 residue atoms.
    Picking only part of a role cannot select that role.
-3. In the 4G0C water bridge, select the first hydrogen role to follow source
-   atom 4394 to model atom 34. Pick the DOD group in 3D. Three buttons
-   distinguish its donor, hydrogen and acceptor roles by occurrence and
-   participant index. Choosing a role leaves the original group selected.
+3. In the [4G0C water bridge](WORKSPACE_DESIGN.md#follow-a-water-bridge),
+   select the two hydrogens to follow source atoms 4394 and 4076 to model
+   atoms 34 and 31. Choose **O 32** on the two rows. The same oxygen stays
+   selected in 3D as its role changes from donor to acceptor.
+4. Pick the DOD group in 3D. Three buttons distinguish its donor, hydrogen
+   and acceptor roles by occurrence and participant index. Choosing a role
+   highlights it in the comparison and keeps the group selected in 3D.
 
 Studio and Add-ons open inside the 3D frame. With focus on a panel handle,
 press **N** for Studio or **W** for Add-ons. Press the same key again

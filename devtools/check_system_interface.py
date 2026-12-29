@@ -240,13 +240,31 @@ def verify(inputs, outputs, locate=()):
                 )
             if case == "last":
                 _tables(output, "filtered", document, [9, 15])
-                for name, ids in (("filtered", [9, 15]), ("hidden", [])):
+                filtered = _read(output / "filtered.json")
+                column = _read(output / "column.json")
+                assert filtered["presentation"] == {"collapsedParents": []}
+                assert column == {
+                    **filtered,
+                    "presentation": {
+                        "collapsedParents": [],
+                        "observationLayout": "between-source-summaries",
+                    },
+                }
+                for table in ("measurements", "participants"):
+                    assert (output / f"column-{table}.csv").read_bytes() == (
+                        output / f"filtered-{table}.csv"
+                    ).read_bytes()
+                for name, ids in (("filtered", [9, 15]), ("column", [9, 15]), ("hidden", [])):
                     subset = _read(output / (name + ".json"))
                     assert subset["document"] == document
                     assert subset["filter"]["occurrenceIndices"] == ids
                     figure = output / (name + ".svg")
                     _verify_system_figure(path, subset, figure)
                     _printed_readings(figure, native, ids)
+                before, after = (_read(output / f"{name}.svg") for name in ("filtered", "column"))
+                assert before["layout"] != after["layout"] == "between-source-summaries@1"
+                assert before["inspection"]["observations"] == after["inspection"]["observations"]
+                assert before["inspection"]["quantities"] == after["inspection"]["quantities"]
             text = " ".join(" ".join(lines).split())
             if case == "ionic":
                 assert "Minimum distance ≤ 0.35 nm" in text

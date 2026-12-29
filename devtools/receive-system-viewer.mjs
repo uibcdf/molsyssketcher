@@ -421,6 +421,40 @@ export async function receiveViewer(ctx) {
             .atoms[0].sourceIndex === 4394,
       )),
   );
+  // The two oxygen buttons have different native roles and the same 3D
+  // target. A model index by itself cannot identify the selected leg.
+  for (const [role, source, index] of [
+    ["leg_1_donor", 4392, 32],
+    ["leg_2_acceptor", 4392, 32],
+    ["leg_2_hydrogen", 4076, 31],
+    ["leg_2_donor", 4066, 21],
+    ["leg_1_acceptor", 3050, 3],
+    ["leg_1_hydrogen", 4394, 34],
+  ]) {
+    await click('[data-compare-role="' + role + '"]');
+    await page.waitForFunction(
+      (index) =>
+        window.model3d.currentActiveSelection?.atom_indices?.join() ===
+        String(index),
+      index,
+    );
+    s = await state();
+    check(
+      "comparison_to_model_" + role,
+      s.role === role &&
+        !s.events.length &&
+        (await page.evaluate((source) => {
+          const { accepted, selection } =
+            workspaceExample.workspace.views.interaction.state;
+          return (
+            accepted.pageVerifiedByHost &&
+            selection.member.atoms[0].sourceIndex === source &&
+            document.querySelector('[data-compare-role][aria-pressed="true"]')
+              .dataset.compareRole === selection.member.role
+          );
+        }, source)),
+    );
+  }
   await clickGroup(page, "DOD");
   await page.waitForFunction(() => window.events3d.length > 0);
   s = await state();
@@ -432,7 +466,15 @@ export async function receiveViewer(ctx) {
   s = await state();
   check(
     "choice_keeps_native_group",
-    s.role === "leg_1_donor" && s.atoms.length === 3 && s.events.length === 1,
+    s.role === "leg_1_donor" &&
+      s.atoms.length === 3 &&
+      s.events.length === 1 &&
+      (await page.evaluate(
+        () =>
+          !!document.querySelector(
+            '[data-compare-role="leg_1_donor"][aria-pressed="true"]',
+          ),
+      )),
   );
   await page.evaluate(intercept, "viewer-timeout");
   await request();

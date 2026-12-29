@@ -536,6 +536,65 @@ export async function receiveInterface(ctx) {
   await page.locator(filter).screenshot?.({ path: join(output, "filter.png") });
   await archive("filtered");
   await tables("filtered");
+  // Exercise the public presentation API on the accepted H5MSM page.
+  // A new scene retires role IDs but keeps the exact verified page.
+  const column = async (enabled) => {
+    const changed = await page.evaluate(async (enabled) => {
+      const view = workspaceExample.workspace.views.interaction;
+      const { accepted, selection } = view.state;
+      const old = document.querySelector(
+        '[data-compare-role][aria-pressed="true"]',
+      );
+      const next = view.setPresentation(
+        enabled
+          ? {
+              collapsedParents: [],
+              observationLayout: "between-source-summaries",
+            }
+          : { collapsedParents: [] },
+        accepted.scene.generation,
+      );
+      await Promise.resolve();
+      old.click();
+      return (
+        !old.isConnected &&
+        next.document === accepted.document &&
+        next.documentGeneration === accepted.documentGeneration &&
+        next.scene.generation !== accepted.scene.generation &&
+        next.scene.layout ===
+          (enabled
+            ? "between-source-summaries@1"
+            : "fixed-fragments-lanes@1") &&
+        next.pageVerifiedByHost &&
+        !view.state.selection &&
+        !next.scene.incidences.some((r) => r.id === selection.visualId)
+      );
+    }, enabled);
+    check(
+      enabled ? "column_same_verified_page" : "restore_same_verified_page",
+      changed,
+    );
+    await click('[data-compare-row="15"] [data-compare-role="acceptor"]');
+    check(
+      enabled ? "column_acceptor" : "restored_acceptor",
+      await page.evaluate(() => {
+        const v = workspaceExample.workspace.views.interaction;
+        const { member } = v.state.selection;
+        return (
+          member.occurrenceIndex === 15 &&
+          member.role === "acceptor" &&
+          member.atoms[0].sourceIndex === 896 &&
+          v.inspect().display.visibleOccurrenceIndices.join() === "9,15" &&
+          document.querySelector("[data-quantity-scope]").textContent ===
+            "Verified"
+        );
+      }),
+    );
+  };
+  await column(true);
+  await archive("column");
+  await tables("column");
+  await column(false);
   await click(filter + ' input[value="15"]');
   await click(filter + ' input[value="9"]');
   await subset("filter_hides_selection_but_keeps_page", [], null);

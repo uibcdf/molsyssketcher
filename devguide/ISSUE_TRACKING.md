@@ -19,8 +19,11 @@ independent views and recovery of edits. The
 [R3 receipt](evidence/detail_20261228/receipt.json) covers molecular
 label placement, the local atom detail and occurrence keys. The
 [R4 receipt](evidence/comparison_20261228/receipt.json) covers both
-pages of historical 1BRS and the two legs of 4G0C. R5 checks independent
-embedding and scientific output. The [offline study](evidence/reading_20261228/study.html) can be
+pages of historical 1BRS and the two legs of 4G0C. The
+[R5 receipt](evidence/embedding_20261228/receipt.json) covers independent
+instances, 3D, the pinned Sabueso Card, scientific output and a file
+preflight for both revisions. The [R6 review](READING_PLAN.md#unguided-review)
+still needs first answers from readers. The [offline study](evidence/reading_20261228/study.html) can be
 reviewed independently of the [workspace](WORKSPACE_PLAN.md) and
 [system](SYSTEMS_PLAN.md) candidates.
 

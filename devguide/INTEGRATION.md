@@ -46,6 +46,52 @@ with fresh local scene resources. Capture/reopen never modifies a source Card
 or calculates interactions. The host owns file parsing, storage, permissions,
 application history and any current-model correspondence.
 
+### Embed a drawing and its inspector
+
+Serve the built `dist/` directory with the page. Give the drawing a
+connected element with a width and height. A second element can hold
+the optional inspector wherever the host needs it. For a molecular
+snapshot, the host can open a panel like this.
+
+```js
+import {
+  createMolecularSvgView,
+  createMolecularInspector,
+} from "./dist/index.js";
+
+function openMolecule(panel, controls, instanceId, snapshot) {
+  const view = createMolecularSvgView(panel, { instanceId });
+  const inspector = createMolecularInspector(controls, view, { search: true });
+  return {
+    view,
+    opening: view.replace(snapshot),
+    close() {
+      inspector.dispose();
+      view.dispose();
+    },
+  };
+}
+```
+
+For a diagram use `createInteractionSvgView`, `createInteractionInspector`
+and an interaction snapshot. Each view can mount alone. Give concurrent
+views separate containers and distinct instance IDs even if they show the
+same input. The [browser tests](../tests/browser/interactions.browser.mjs)
+reuse a container while a previous host callback is still waiting.
+
+Keep the handle so the host can call `close()` while `opening` is pending.
+Check the result of `await opening`. On `accepted`, the view can supply
+`exportSnapshot()` and `exportFigureSvg()`. On `failed`, display the
+error and keep the previous drawing. Ignore results marked `superseded`
+or `disposed`. Use a provider's abort signal to stop work promptly.
+
+A verified diagram requires the host to verify the exact page. A
+saved JSON file carries the original quantity records. Opening it in
+another view requires a fresh check to establish verification there.
+After changing diagram presentation, read targets from the new scene.
+The original occurrence and participant identify a role across layouts.
+Its visual ID belongs to one scene.
+
 ## Sabueso
 
 Sabueso is the first concrete consumer. Explorer uses a portable web

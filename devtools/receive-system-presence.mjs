@@ -198,7 +198,30 @@ export async function receivePresence({
     isDeepStrictEqual(pages.parallel_first, pages.parallel_second) &&
       s.membership.includes("both denominators (weight 2)"),
   );
+  // Locating a single occurrence changes the camera. The temporal figure
+  // still describes the accepted sample, including the other occurrence.
+  const camera = () =>
+    page.evaluate(
+      () => workspaceExample.workspace.views.interaction.state.viewport,
+    );
+  const originalCamera = await camera();
+  await click('[data-workspace-panel="interaction"] [data-locate-selection]');
+  check(
+    "located_only_visible_occurrence",
+    !isDeepStrictEqual(originalCamera, await camera()) &&
+      isDeepStrictEqual(s, await state()),
+  );
+  await save("#save", "located.json");
+  await save("#interaction-svg", "located.svg");
+  await click(
+    '[data-workspace-panel="interaction"] .selection-location button',
+  );
+  check(
+    "restored_filtered_view",
+    isDeepStrictEqual(originalCamera, await camera()),
+  );
   await expand();
+  await save("#system-presence-svg", "filtered-sample.svg");
   for (const mode of ["corrupt", "occurrence"]) {
     await page.evaluate(intercept, mode);
     await click('[data-view-occurrence="0"]');

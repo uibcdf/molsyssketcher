@@ -36,8 +36,11 @@ numbered marks for unambiguous single-atom matches. In the application
 use the corresponding buttons under the molecule.
 [R4](../READING_PLAN.md#r4-in-the-live-workspace) adds selectable
 rows above the existing 1BRS and 4G0C diagrams. The live comparisons
-retain the full recorded values. The drawings in the study remain
-proposals.
+retain the full recorded values.
+[R5](../READING_PLAN.md#r5-in-the-library-and-hosts) checked embedding,
+role links and scientific output. Two files are ready for the
+[unguided review](../READING_PLAN.md#unguided-review). The drawings
+in the study remain proposals.
 
 **Try the proposal.** Download the [single HTML file](../evidence/reading_20261228/study.html)
 and open it locally. It needs no server or network. Choose occurrence 4,
