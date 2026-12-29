@@ -349,7 +349,7 @@ bond, and discard the draft. Every host uses RDKit 2026.09.2.
 
 ### Saved workspace drafts and interaction scope
 
-**Save draft** writes a `sketcher-workspace-draft` schema 1 JSON file. It holds
+**Save draft with both views** writes a `sketcher-workspace-draft` schema 1 JSON file. It holds
 the exact source workspace, declared graph, semantic selection and identity
 counters. Drafts that fail chemical validation can be saved. **Open JSON**
 checks the whole file before replacing the workspace and restores the draft at
@@ -374,13 +374,18 @@ save identical draft bytes. [Executed receiving](evidence/workspace_draft_contex
 
 ### Protect a modified draft
 
-With a draft open, the header offers **Save workspace (sources only)** and
-**Save draft** side by side. The first saves the two original views to
-`workspace.json`. The second saves those views and the draft to
-`molecular-draft.json`, even when RDKit cannot validate the graph. The editor
-also offers **Save draft** below the drawing. With only a molecule open,
-**Save molecule (sources only)** and **Save draft** retain just the
-[available source](SYSTEMS_PROFILE.md#start-with-one-view).
+With a draft open, choose the file according to what you need to reopen.
+
+| Open views | Keep the source and edits in `molecular-draft.json` | Keep the source without edits |
+| --- | --- | --- |
+| Molecule | Save draft with molecule | Save original molecule → `molecular.json` |
+| Both | Save draft with both views | Save workspace (no edits) → `workspace.json` |
+
+The same draft action appears below the drawing and before replacing
+unsaved work. It preserves the graph even when RDKit cannot validate it.
+**Export original molecule SVG** draws the molecular source. **Save session
+(no edits)** keeps the system session separately. See the
+[single-view and paired file formats](SYSTEMS_PROFILE.md#start-with-one-view).
 
 If the pair exceeds the combined snapshot limits, **Save molecule with
 draft** retains the molecular source and the edits in one file. Save

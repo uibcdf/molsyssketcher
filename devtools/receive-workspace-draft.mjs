@@ -477,9 +477,8 @@ export async function receiveWorkspaceDraft(
       sourceWorkspace &&
       (await page.evaluate(
         () =>
-          document
-            .querySelector("#save")
-            .textContent.includes("sources only") &&
+          document.querySelector("#save").innerText ===
+            "Save workspace (no edits)" &&
           !document.querySelector("#save-active-draft").hidden &&
           document
             .querySelector("#draft-save-state")

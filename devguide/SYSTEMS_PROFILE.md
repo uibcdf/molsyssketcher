@@ -27,7 +27,8 @@ loaded alongside the diagram. Saved views use the [source comparison](INTERACTIO
 Live H5MSM selections use the [prepared atom maps](#follow-roles-across-structures).
 **Undo opening** applies to joint replacements.
 
-With the editor enabled, **Save draft** writes `molecular-draft.json`.
+With the editor enabled, **Save draft with molecule** and **Save draft
+with both views** write `molecular-draft.json`.
 If only the molecule is present, its kind is `molecular-view-draft`,
 schema version 1, with fields `molecular` and `draft`.
 `prepareMolecularViewDraftSnapshot` checks the source, graph, semantic
@@ -266,10 +267,11 @@ The retained query rows are numbered 9–16.
    occurrence 15** and check **Occurrence 9**. Each choice keeps all the
    participants of that observation together. A selected role remains
    selected while its occurrence stays visible.
-3. Open **Export SVG**. The menu reports 2 visible, 8 retained and
-   16 in the query. The SVG metadata includes the 6 hidden observations.
-   To send the two visible observations alone, use the CSV buttons under
-   **Filter and export**. For the figure, choose **Export interaction SVG**.
+3. Open **Export**. The menu reports 2 visible, 8 retained and
+   16 in the query. The SVG metadata and saved JSON include the 6 hidden
+   observations. For the two visible observations alone, choose
+   **Measurements CSV** or **Participants CSV** here or under **Filter and
+   export**. For the figure, choose **Export interaction SVG**.
    Read columns **Occurrence 9** and **Occurrence 15**. Each column
    identifies its native relation.
 4. **Show all on page** restores the eight observations. Unchecking

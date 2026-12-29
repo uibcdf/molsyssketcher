@@ -515,7 +515,12 @@ and six participant rows. Both the saved diagram and SVG metadata also
 retain the six hidden observations on this page. The menu reports that
 count before download and the printed legend identifies the hidden data.
 
-![Interaction export menu at 360 CSS pixels](evidence/export_scope_20261229/export-narrow.png)
+The [earlier menu](evidence/export_scope_20261229/export-narrow.png)
+sent readers back to the filter for a CSV. The
+[current workspace](READING_PLAN.md#choosing-a-file-to-save-or-share)
+offers the tables in the same menu as the figure.
+
+![Interaction figure and visible CSV tables at 360 CSS pixels](evidence/save_export_20261229/export-narrow.png)
 
 | File or view | After hiding all eight observations |
 | --- | --- |

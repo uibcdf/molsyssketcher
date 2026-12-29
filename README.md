@@ -66,14 +66,14 @@ beside each view and in the exported figure distinguish the analysis row,
 source index, stored structure and chemical state. A partial interaction
 figure also identifies the rows it retains from the original query.
 Use [Filter and export](devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
-to show one contact or compare several. Under **Export SVG**, choose
-**Export interaction SVG** to print
-their original occurrence and relation IDs, measured values and units.
-**Export SVG** reports how many observations are visible, how many are
-on the page and how many are in the original query. **The SVG metadata
-and saved JSON include hidden observations on the page.** To share only
-the visible observations, use **Measurements CSV** and **Participants CSV**
-under **Filter and export**. Under **Temporal presence**,
+to show one contact or compare several. Open **Export** to compare the
+visible count with the page and the original query. For a figure, choose
+**Export interaction SVG**. It prints the visible observations with
+their occurrence and relation IDs, measured values and units.
+**The SVG metadata and saved JSON include hidden observations on the page.**
+To share only the visible rows, choose **Measurements CSV** or
+**Participants CSV** in the same menu or beside the filter.
+Under **Temporal presence**,
 [export the accepted summary](devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
 to share frequencies and sample coverage in a separate SVG.
 The inspector and complete SVG show the [declared limits](devguide/SYSTEMS_PROFILE.md#compare-an-observation-with-its-declared-limits)
@@ -144,9 +144,10 @@ an interaction diagram or both. Use **Open JSON** for any file created
 by a **Save** action. A draft needs the editor and a system session
 needs H5MSM support. Try the **1BRS** shortcut in the comparison gallery or
 choose **Examples** and set **Open in** to the views you want.
-Use **Layout** to resize or stack a pair. With editing enabled, keep
-changes with **Save draft** and reopen that file with **Open JSON**.
-**Save workspace** keeps the original sources. If a pair exceeds the combined file
+Use **Layout** to resize or stack a pair. To resume editing, choose
+**Save draft with both views** or **Save draft with molecule**. Reopen
+that file with **Open JSON**. **Save workspace (no edits)** keeps the
+original pair. If a pair exceeds the combined file
 limit, [save each view separately](devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 If a file contains [two values for the same field](devguide/SYSTEMS_PROFILE.md#repeated-fields-in-a-saved-file),
 the workspace points to both locations and keeps your current work open.

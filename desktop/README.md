@@ -16,7 +16,8 @@ an external browser, Node.js and a running scientific provider.
   beside the drawing on wide screens. **Both views** restores the layout.
 - Use **Save molecule** or **Save diagram** for a single view. With both
   views open, **Save workspace** writes a pair. Use **Save draft** to keep
-  edits. **Export SVG** offers a figure for each open view. Use **Layout**
+  edits. **Export** offers a figure for each open view and tables for
+  visible observations. Use **Layout**
   to adjust the split or focus on one of two drawings.
   For a large pair, follow the [separate save and recovery steps](../devguide/SYSTEMS_PROFILE.md#save-a-large-pair).
 - Use Tab to reach each inspector. Choose a target, then activate
@@ -125,8 +126,10 @@ checked the quantity records without a coordinate comparison.
 The [coordinate check](../devguide/SYSTEMS_PROFILE.md#check-a-measurement-against-stored-coordinates)
 works with the 3D panel disabled. Reopen the original H5MSM to repeat it.
 
-Expand [Filter and export](../devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+Choose **Export** in the header or expand
+[Filter and export](../devguide/SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
 below the diagram to save visible measurements or participants as CSV.
+The SVG metadata and the saved diagram retain the whole page.
 In **Temporal presence**, use [Export accepted summary SVG](../devguide/SYSTEMS_PROFILE.md#export-a-temporal-summary)
 for the most recent accepted sample. Each export opens a native save dialog.
 
@@ -188,8 +191,9 @@ Molecular View. Edit the atoms or bonds and choose **Validate with RDKit**
 to update the draft drawing. The [editing profile](../devguide/EDITOR.md#basic-molecular-editing-in-the-workspace)
 describes the supported chemistry.
 
-Use **Save draft** to keep the draft, the selected atom or bond and its
-source workspace. **Save workspace (sources only)** saves the original pair
+Use **Save draft with both views** to keep the draft, the selected atom or
+bond and its source workspace. With a molecule alone, use **Save draft
+with molecule**. **Save workspace (no edits)** saves the original pair
 and leaves pending edits in the editor. If you open another file or example
 with unsaved edits, choose **Save draft**, **Discard and continue** or
 **Cancel**. The app waits for a completed write when you choose to save.

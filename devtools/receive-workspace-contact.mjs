@@ -395,8 +395,11 @@ export async function receiveContact({
       return (
         scope.innerText.includes("1 visible · 2 retained · 5 in query") &&
         scope.innerText.includes(
-          "SVG metadata includes 1 hidden observation.",
+          "SVG metadata and saved JSON include 1 hidden observation.",
         ) &&
+        document
+          .querySelector("#export-tables")
+          .innerText.includes("Participants CSV") &&
         !document.querySelector("#molecular-svg").disabled
       );
     }),

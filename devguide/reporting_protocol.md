@@ -951,6 +951,20 @@ Repeat the [inspector browser checks](#locating-a-selection-in-either-view)
 for library changes. The [manual example](WORKSPACE_DESIGN.md#read-a-contact)
 is available independently of these automated checks.
 
+For [#88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88) run
+`interface`, `contact` and `start` in both hosts, then the draft and
+cycle journeys below. Run `devtools.check_system_interface` on the
+interface directories as in the [S12 checks](#executable-selectors).
+Compare every CSV across hosts. The interface journey compares
+`toolbar-*.csv` with `filtered-*.csv` on the same page before changing
+layout, follows Tab through the three interaction exports and returns
+with Escape. Check the disabled exports at zero visible and the lack of
+tables on evaluated empty and unevaluated pages. The cycle writer
+visits all four file actions with Tab at 360 × 320 CSS pixels while
+editing ethanol. Inspect `export-narrow.png` and `editing.png`.
+Repeat the S14 exchange to check the save labels when a system page
+joins an existing molecular draft and after discarding the draft.
+
 For R2 and [#87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87),
 run the `start` checks above and the draft and cycle checks below.
 Use **Open JSON** for sources and both kinds of draft. Reopen in a

@@ -83,13 +83,14 @@ later added the molecular detail and label placement.
 
 The R2 build had **Open JSON** and **Open draft** in the header.
 The [current workspace](#one-picker-for-saved-json) combines these actions.
-An edited pair offers **Save workspace (sources only)** and
-**Save draft**. A browser download request leaves the edits protected.
+An edited pair offered **Save workspace (sources only)** and
+**Save draft**. The [current labels](#choosing-a-file-to-save-or-share)
+identify the contents of each draft. A browser download request leaves the edits protected.
 A standalone Qt save clears the warning after the write succeeds.
 The editor groups history, atoms, bonds and
 validation below the original molecule.
 
-**Examples**, **Export SVG** and **Layout** open over the page. At 1366
+**Examples**, **Export SVG** and **Layout** opened over the page. At 1366
 and at 390 with 150% root text, the first Tab reached the appropriate
 control. Escape closed the menu and restored focus to its button.
 The contact position, selection and cameras stayed fixed. A short file
@@ -416,6 +417,39 @@ Independent readback under nm/ps and pm/fs confirmed the temporal
 summary, seven interaction figures, two molecular figures and a separate
 draft. The initial combined run reached its time limit during the Qt
 reader. A fresh Qt process completed all 29 checks on the same inputs.
+
+## Choosing a file to save or share
+
+[Forgejo #88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88) ·
+[Editing ethanol](evidence/save_export_20261229/editing.png) ·
+[Export at 360 CSS pixels](evidence/save_export_20261229/export-narrow.png) ·
+[Linux receipt](evidence/save_export_20261229/receipt.json) ·
+[Repeat the checks](reporting_protocol.md#reading-a-contact-in-the-live-workspace)
+
+With an edited molecule, the [draft action](EDITOR.md#protect-a-modified-draft)
+names the views it saves. The header, editor and replacement prompt use
+the same label. An SVG of the molecular source still shows the original
+molecule. Reopening the draft requires fresh validation to draw the edits.
+
+On b279913, the interaction SVG warning directed the reader to **Filter
+and export** below the drawing. The **Export** menu now offers both
+visible tables beside the figure. It identifies hidden observations
+in saved JSON and SVG metadata before download. The filter shortcuts
+remain available at the end of a long page.
+
+For historical 1BRS, the two routes produced identical tables in each
+host. Occurrences 9 and 15 accounted for ten measurements and six
+participant rows. Both the saved page and the SVG metadata retained all
+eight observations. The original query had sixteen. Reopening the JSON
+restored the filter and marked the page measurements unverified.
+
+With the edited ethanol pair at 360 × 320 CSS pixels, Qt initially
+placed the last CSV action below the window. Bounding the menu against
+the viewport kept all four actions within reach of Tab in Chromium
+and staged Qt. Both wrote the same draft bytes as Chromium on b279913
+and preserved them after reopening and validating in fresh processes.
+The [reader audit](#repeat-the-usability-audit) still needs first answers
+about what each file contains.
 
 ## Repeat the usability audit
 

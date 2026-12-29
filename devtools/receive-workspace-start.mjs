@@ -136,7 +136,12 @@ export async function receiveStart({
       const get = (id) => document.getElementById(id);
       return (
         get("draft-notice").innerText === "Unsaved draft changes." &&
-        get("save").innerText === "Save molecule (sources only)" &&
+        get("save").innerText === "Save original molecule" &&
+        get("molecular-svg").textContent === "Export original molecule SVG" &&
+        get("export-tables").hidden &&
+        ["save-active-draft", "draft-save", "draft-guard-save"].every(
+          (id) => get(id).textContent === "Save draft with molecule",
+        ) &&
         ["save-active-draft", "open-file", "draft-notice"].every(
           (id) => !!get(id).getClientRects().length,
         )

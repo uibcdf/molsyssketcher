@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "sourceBase": "b279913181de8f28d171c91ebce2af526e7eed4f",
+  "issue": "https://git.uibcdf.org/MolI/molsyssketcher/issues/88",
+  "scope": "Draft and source choices, original molecular SVG, and the interaction figure and visible tables in the same Export menu.",
+  "selectors": "devguide/reporting_protocol.md#reading-a-contact-in-the-live-workspace",
+  "sourceSha256": {
+    "devtools/receive-system-interface.mjs": "221ac0ca082ade466276ce000422b6420782c5495ad4053c87e0cc187c7a49c9",
+    "devtools/receive-system-session.mjs": "64a56186f9acfd25026206cf56e1289ff32d8fbb4e48382d6c0f40fdc09503ef",
+    "devtools/receive-workspace-contact.mjs": "305dd432fde56690735a249248ebd0a097be38d7b50ff5c8f4ede5626367509e",
+    "devtools/receive-workspace-cycle.mjs": "9844bd32f38721cf42baf320230b0d01dab6a7e97cd84fd5e2de9a2b35e48dc9",
+    "devtools/receive-workspace-draft.mjs": "3d1455219614e5a6b1453f236ec2a420d3fd5f96b3f3b85c16e6410c8f59d057",
+    "devtools/receive-workspace-start.mjs": "40a5743c4e2cee1a2701ffe85168f2def96a5817394282f80c8a0b8cf8da49f6",
+    "examples/workspace.html": "2d110a199b1b50cd6b099b09f956ce8719d3a1ec65dea06427121e9c8899589a",
+    "examples/workspace.mjs": "068dee9718e4d456315b54da6bdc564a597206d73b779a069b869978ccf2bfff"
+  },
+  "runtime": {
+    "host": "Ixtlilton, Linux x86-64, MolI_dev@3.14 with isolated source overlays",
+    "python": "3.14.10",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "pint": "0.25.3",
+    "rdkit": "2026.09.2",
+    "chromium": "159.0.8154.58",
+    "qtWebEngine": "6.11.2",
+    "molSysMTArchive": "2e5613fb2770b9b229ff7504e7cd22c5862c42f2",
+    "readerVersion": "0+unknown",
+    "rustExtensionSha256": "ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf",
+    "pyUnitWizardArchive": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "molSysViewerArchive": "0334ce2d6177bc026c064301695519f1e1ed6096",
+    "sabuesoDriverTree": "3bfcb55ee577355f642acb4780088b9bb74d549f",
+    "limits": {
+      "cpuQuotaPercent": 100,
+      "memoryHighMiB": 1536,
+      "memoryMaxMiB": 2048,
+      "swapMaxMiB": 0,
+      "tasksMax": 128
+    }
+  },
+  "sharedSha256": {
+    "conda/preflight-20261130/runtime-channel/linux-64/nodejs-24.22.1-h5bd7f29_0.conda": "ed3f3829be7044c55449185d32ac3b6f5c4be7097528ce8c19c9d5ddc56db842",
+    "native/d49-20261203/barnase_barstar.h5msm": "90478b3da6ec8cb15a889571d5a6cfdbfd3d0c7a2c2bd414441261930e82db43",
+    "native/structures-20261212/4g0c-water-bridge.zip": "65013962fc94ed1a775435567e68e57f9019923c7e4eebcb9f42c17fb920f0fc",
+    "native/structures-20261212/three-references.zip": "b1f63c61b0bbc6e88ba27234f9c87b1c2daa9f61f34717146d875d4b24d9b427"
+  },
+  "inputsSha256": {
+    "1brs-historical": "fa984b49a2ecb96378e0871b146f0f7a18eafd876c3a773a67f39abac303ae45",
+    "1brs-ionic": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "1iep-cation-pi": "71787b4917e2c84cf547cf87766daa8ec2bb5eb8b25c9deff6feb0993602e78c",
+    "4g0c-water-bridge": "986d4ed2276c8967ad9ece7ab134baa5e08c53b1c8904c934819d446763b65f2",
+    "temporal-presence": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c"
+  },
+  "sessionInputSha256": {
+    "1brs-ionic": "e7063fca8e15018fe70e2eb3a1423527c924cfd8160c5baf6bf89ce1fdd11751",
+    "temporal-presence": "4659cbaaf14829d37fde9b55c5ccd725679dbae9f16b3550b465f399e3be7a6c",
+    "synthetic-pages": "deb47b6962bb74b622ac92f44c247afdcd8a5226db277759df31f0caf5c35ddd",
+    "synthetic-linked": "39451454cb0e59e5cc1c10091fc3cd3f8d8830c1061fa675c11cdc72db524aa2"
+  },
+  "manifestSha256": {
+    "baseline": "a75ae1d7dfa7987595846bf39550fb91093d3bcfbf93020cc317b5ccf8206a4c",
+    "systemsWithEditor": "666495cfc981c106667d27ba4a9b50ac4e5ca2650e3a25f59b274f2772374bfb"
+  },
+  "gallerySha256": "109eceda5b163584b5d502cc1d17f5afc201497cbb7767cebae8b792ae8ed850",
+  "baseline": {
+    "chromiumInterface": 81,
+    "chromiumCycleWrite": 33,
+    "chromiumCycleReopen": 5,
+    "observed": "The SVG warning referred to CSV under Filter and export. The toolbar showed Save draft without identifying the included views."
+  },
+  "hostChecksPassed": {
+    "chromiumHeadless": {
+      "start": 41,
+      "draft": 51,
+      "contact": 42,
+      "focus": 84,
+      "interface": 92,
+      "session": 14,
+      "session-open": 30,
+      "cycleWrite": 37,
+      "cycleReopen": 5,
+      "navigation": 26,
+      "history": 4
+    },
+    "qtOffscreen": {
+      "start": 55,
+      "draft": 47,
+      "contact": 44,
+      "focus": 89,
+      "interface": 91,
+      "session": 16,
+      "session-open": 32,
+      "cycleWrite": 37,
+      "cycleReopen": 7
+    }
+  },
+  "crossHostSha256": {
+    "cycle-3/write/workspace.json": "541818b0e99b606f58100a228c251f5c1899ab59c1035dd396fb92ff6bdcefbd",
+    "cycle-3/write/molecular-draft.json": "0164f245b3898869d225dbf105ae7bdf0ce34df8400a6cab1422b863ae6ab3fc",
+    "draft-3/molecular-draft.json": "01507f67c7eeb8b186099df46a61f385d8ea0c7e1515bd6f09735071cf822963",
+    "interface-3/filtered.json": "643619d3ce9930d91c8e8aada88fd0bf8907a0ca63ff89df3f6f0e1d0d44087d",
+    "interface-3/toolbar-measurements.csv": "9be6f2d44e35ab70b7b00d25f5d0a1fabc37efcfd0c7bf6cec13151e62e98f24",
+    "interface-3/toolbar-participants.csv": "be8f9f36739145b57986ba025b9985bc478c6ab3f2c6bb9fd1025dc6b60783e4"
+  },
+  "limits": [
+    "Chromium headless and staged Qt offscreen. Human feedback for W14, S16, R6 and the subsequent usability audit is outstanding.",
+    "Independent RDKit imports were checked against their own originals. Cross-host draft hashes refer to shared gallery sources.",
+    "Session tests include synthetic pagination and linked chemical state controls. No change to file formats or owner calculations."
+  ],
+  "historical1brs": {
+    "visible": [
+      9,
+      15
+    ],
+    "retained": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "queryCount": 16,
+    "hidden": 6,
+    "visibleCsvRows": {
+      "measurements": 10,
+      "participants": 6
+    },
+    "sameCsvBytes": [
+      "menu",
+      "filter",
+      "column layout",
+      "before the menu change"
+    ],
+    "unchangedChromiumFiles": [
+      "filtered.json",
+      "filtered.svg",
+      "hidden.json",
+      "hidden.svg"
+    ]
+  },
+  "interfaceReadback": [
+    "Verified 6 native pages and JSON/SVG pairs from 2 hosts under nm/ps.",
+    "Verified 6 native pages and JSON/SVG pairs from 2 hosts under pm/fs."
+  ],
+  "sessionReadback": [
+    "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under nm/ps.",
+    "Verified 5 sessions in both directions, temporal presence, seven interaction figures, two molecular figures and independent draft under pm/fs."
+  ],
+  "attempts": [
+    "The first Qt interface run stopped at Tab because the minimal keyboard helper only accepts Enter. Its incomplete output failed readback and was excluded. The repeated journey uses the existing Qt input channel.",
+    "With CSS fallback positioning the emulated Qt window still clipped the Participants CSV action. The intermediate write check failed before saving. The final build bounds the top edge directly in both hosts."
+  ],
+  "draft": {
+    "source": "Ethanol and water",
+    "withBothViews": "molecular-draft.json",
+    "crossHostAndFreshProcessBytes": "Identical to the original browser draft on the same sample. Requires revalidation to draw the edit.",
+    "session": "Reopening the diagram beside a molecular draft changes the action to Save draft with both views. Saving the session alone excludes the draft."
+  },
+  "keyboard": {
+    "hosts": "The cycle writer checks that Tab reaches the four file actions and their centers are unobstructed at 360 × 320 CSS pixels in Chromium and staged Qt.",
+    "chromiumProbe": "Reopen the initial molecular-draft.json with Open JSON. Scroll to the top, focus Export, press Enter and Tab through all four actions. Check the center of each focused control and the menu bounds.",
+    "chromiumViewports": [
+      [
+        1366,
+        768
+      ],
+      [
+        1240,
+        700
+      ],
+      [
+        1140,
+        640
+      ],
+      [
+        1024,
+        640
+      ],
+      [
+        800,
+        550
+      ],
+      [
+        580,
+        320
+      ],
+      [
+        390,
+        750
+      ],
+      [
+        360,
+        470
+      ],
+      [
+        320,
+        480
+      ],
+      [
+        360,
+        320
+      ]
+    ],
+    "menuBottomPxAt360x320": {
+      "firstCandidate": 392,
+      "final": 312
+    }
+  }
+}

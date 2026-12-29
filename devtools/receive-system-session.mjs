@@ -511,6 +511,12 @@ export async function openSession(ctx) {
   await click("#import-submit");
   await status(page, "Molecule prepared.");
   await editAtom(ctx);
+  const draftLabel = () =>
+    page.evaluate(() => document.querySelector("#save-active-draft").innerText);
+  check(
+    "draft_starts_with_molecule_only",
+    (await draftLabel()) === "Save draft with molecule",
+  );
   await save("#save-active-draft", "molecular-draft.json");
   await restore("temporal");
   let s = await state();
@@ -532,6 +538,15 @@ export async function openSession(ctx) {
   check(
     "diagram_only_preserves_draft",
     s.draft && json(output, "molecular-draft").kind === "molecular-view-draft",
+  );
+  check(
+    "session_and_draft_distinguish_their_contents",
+    (await draftLabel()) === "Save draft with both views" &&
+      (await page.evaluate(
+        () =>
+          document.querySelector("#save-session").innerText ===
+          "Save session (no edits)",
+      )),
   );
   await save("#save-session", "with-draft.json");
   const withDraft = json(output, "with-draft");
@@ -566,6 +581,17 @@ export async function openSession(ctx) {
   );
   await save("#interaction-svg", "temporal.svg");
   await click("#draft-discard");
+  check(
+    "discard_restores_normal_save_actions",
+    await page.evaluate(
+      () =>
+        document.querySelector("#save-active-draft").hidden &&
+        document.querySelector("#save").innerText === "Save workspace" &&
+        document.querySelector("#save-session").innerText === "Save session" &&
+        document.querySelector("#molecular-svg").textContent ===
+          "Export molecular SVG",
+    ),
+  );
   await load("#open-file", join(output, "molecular-draft.json"));
   await status(page, "Draft opened.");
   s = await state();

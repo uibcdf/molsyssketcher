@@ -7,6 +7,7 @@ import {
 } from "./browser-example.mjs";
 import {
   workspaceClick,
+  workspaceKeys,
   receiveWorkspaceLinks,
 } from "./workspace-journeys.mjs";
 import { receiveImports } from "./receive-workspace-providers.mjs";
@@ -360,7 +361,11 @@ export async function receiveCycle({
       get("draft-tools").scrollIntoView({ block: "center" });
       return (
         get("draft-notice").innerText === "Unsaved draft changes." &&
-        get("save").innerText === "Save workspace (sources only)" &&
+        get("save").innerText === "Save workspace (no edits)" &&
+        get("molecular-svg").textContent === "Export original molecule SVG" &&
+        ["save-active-draft", "draft-save", "draft-guard-save"].every(
+          (id) => get(id).textContent === "Save draft with both views",
+        ) &&
         ["open-file", "save-active-draft"].every((id) => {
           const el = get(id);
           const { x, y, width, height } = el.getBoundingClientRect();
@@ -378,6 +383,49 @@ export async function receiveCycle({
   );
   if (page.setViewportSize)
     await page.screenshot({ path: join(output, "editing.png") });
+  // Both long save labels wrap above Export. Tab must scroll the menu
+  // itself when the remaining space cannot hold every file action.
+  const channel = page.send ? page : await page.context().newCDPSession(page);
+  const key = workspaceKeys(channel);
+  await channel.send("Emulation.setDeviceMetricsOverride", {
+    width: 360,
+    height: 320,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await page.evaluate(() => {
+    scrollTo(0, 0);
+    document.querySelector("#show-figures").focus();
+  });
+  await key("Enter", 13);
+  for (const target of [
+    "molecular-svg",
+    "interaction-svg",
+    "measurements",
+    "participants",
+  ]) {
+    await key("Tab", 9);
+    check(
+      "short_menu_keyboard_" + target,
+      await page.evaluate((target) => {
+        const button = document.activeElement;
+        const { x, y, width, height } = button.getBoundingClientRect();
+        const menu = document
+          .querySelector("#figure-tools")
+          .getBoundingClientRect();
+        return (
+          innerWidth === 360 &&
+          innerHeight === 320 &&
+          menu.top >= 0 &&
+          menu.bottom <= innerHeight &&
+          (button.dataset.csv ?? button.id) === target &&
+          document.elementFromPoint(x + width / 2, y + height / 2) === button
+        );
+      }, target),
+    );
+  }
+  await key("Escape", 27);
+  await channel.send("Emulation.clearDeviceMetricsOverride");
   await save("#save-active-draft", "molecular-draft.json");
   check("saved_draft_keeps_historical_context", await same("ethanol-water"));
   check(

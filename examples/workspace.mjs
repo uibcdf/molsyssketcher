@@ -347,18 +347,30 @@ function protectDraft(event) {
 }
 
 function updateSaveLabel() {
-  const name =
-    onlyPane === "molecular"
+  const editing = !element("save-active-draft").hidden;
+  const moleculeOnly = onlyPane === "molecular";
+  element("save-session").textContent = editing
+    ? "Save session (no edits)"
+    : "Save session";
+  element("molecular-svg").textContent = editing
+    ? "Export original molecule SVG"
+    : "Export molecular SVG";
+  if (!editing) {
+    element("save").textContent = moleculeOnly
       ? "Save molecule"
-      : onlyPane === "interaction"
+      : onlyPane
         ? "Save diagram"
         : "Save workspace";
-  element("save").textContent = element("save-active-draft").hidden
-    ? name
-    : name + " (sources only)";
-  element("save-session").textContent = element("save-active-draft").hidden
-    ? "Save session"
-    : "Save session (sources only)";
+    return;
+  }
+  element("save").textContent = moleculeOnly
+    ? "Save original molecule"
+    : "Save workspace (no edits)";
+  const label = moleculeOnly
+    ? "Save draft with molecule"
+    : "Save draft with both views";
+  for (const id of ["save-active-draft", "draft-save", "draft-guard-save"])
+    element(id).textContent = label;
 }
 
 function updateDraftActions(active, state) {
@@ -415,8 +427,15 @@ function mountObservationFilter(panel, view, ready) {
     element("observation-filter").content.firstElementChild.cloneNode(true);
   const heading = filter.querySelector("summary");
   const items = filter.querySelector("[data-choices]");
-  const measurements = filter.querySelector("[data-csv=measurements]");
-  const participants = filter.querySelector("[data-csv=participants]");
+  // Keep the same shortcuts by the filter and in Export. Replace the
+  // toolbar copy on remount so it cannot keep the previous view alive.
+  const tables = filter.querySelector("[data-tables]");
+  const menu = element("export-tables");
+  const shortcuts = [tables, tables.cloneNode(true)];
+  menu.replaceChildren(shortcuts[1]);
+  const buttons = shortcuts.flatMap((group) => [
+    ...group.querySelectorAll("[data-csv]"),
+  ]);
   const only = filter.querySelector("[data-only]");
   const all = filter.querySelector("[data-all]");
   const warning = filter.querySelector("[data-warning]");
@@ -426,7 +445,7 @@ function mountObservationFilter(panel, view, ready) {
   function refresh() {
     const { accepted, selection } = view.state;
     const rows = accepted?.scene.topology.observations ?? [];
-    filter.hidden = !rows.length;
+    menu.hidden = filter.hidden = !rows.length;
     if (generation !== accepted?.documentGeneration) {
       generation = accepted?.documentGeneration;
       items.replaceChildren();
@@ -449,10 +468,15 @@ function mountObservationFilter(panel, view, ready) {
     if (!rows.length) return;
     const shown = accepted.scene.observations.map((o) => o.occurrenceIndex);
     heading.textContent = `Filter and export · ${shown.length} of ${rows.length} on page`;
-    measurements.disabled =
-      !shown.length ||
-      !Object.keys(accepted.document.page.native.page.measurements).length;
-    participants.disabled = !shown.length;
+    const fields = Object.keys(accepted.document.page.native.page.measurements);
+    for (const button of buttons)
+      button.disabled =
+        !shown.length ||
+        (button.dataset.csv === "measurements" && !fields.length);
+    for (const group of shortcuts)
+      group.querySelector("strong").textContent = shown.length
+        ? "CSV · visible observations only"
+        : "Show an observation to export CSV.";
     for (const box of items.querySelectorAll("input"))
       box.checked = shown.includes(Number(box.value));
     const selected = selectedOccurrence(accepted, selection);
@@ -535,7 +559,7 @@ function mountObservationFilter(panel, view, ready) {
     if (index !== undefined) apply([index]);
   };
   all.onclick = () => apply(ids("input"));
-  for (const button of [measurements, participants]) {
+  for (const button of buttons) {
     button.onclick = () => {
       const { accepted } = view.state;
       if (
@@ -564,12 +588,14 @@ function mountObservationFilter(panel, view, ready) {
         accepted.pageVerifiedByHost,
         draftInteractionContext,
       );
-      if (csv)
+      if (csv) {
+        if (menu.contains(button)) element("figure-tools").hidePopover();
         download(
           csv,
           "interaction-" + table + ".csv",
           "text/csv;charset=utf-8",
         );
+      }
     };
   }
   return refresh;
@@ -657,10 +683,7 @@ function mountSourceLabels(
       const hidden = retained - visible;
       hiddenNotice.hidden = hidden === 0;
       hiddenNotice.textContent = hidden
-        ? `SVG metadata includes ${hidden} hidden ${hidden === 1 ? "observation" : "observations"}.` +
-          (visible
-            ? " For visible observations only, use CSV under Filter and export."
-            : "")
+        ? `SVG metadata and saved JSON include ${hidden} hidden ${hidden === 1 ? "observation" : "observations"}.`
         : "";
     }
     const families = new Set(

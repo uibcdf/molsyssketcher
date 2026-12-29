@@ -169,10 +169,11 @@ values with **Unverified** status. Reopen the H5MSM to verify its page.
 The starting page offers shortcuts to the available sources. Choose
 **Examples** to see the full list and pick which views to open. The
 header stays in reach as you scroll on screens at least 1024 × 640 CSS
-pixels. **Export SVG** offers a complete figure for each open view.
+pixels. **Export** offers a complete figure for each open view.
 For a filtered interaction diagram, check the number of hidden
-observations in the SVG metadata before downloading. To send a table
-of visible observations, use [Filter and export](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
+observations in the SVG metadata before downloading. The two CSV
+tables in the same menu include only visible observations. The same
+actions are available under [Filter and export](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations).
 Use Tab to move through a menu and Escape to close it and return to its
 button. The drawings stay in place as you browse the controls.
 
@@ -319,8 +320,8 @@ coordinates is needed.
   Neutral implicit-H C/N/O drafts retain the existing size and chemistry
   guards. Preserve unsupported stereo declarations for inspection and
   original export. Require renewed validation after reopening a draft.
-- **Save workspace (sources only)** keeps the original views.
-  **Save draft** includes the source workspace, draft graph and selection.
+- **Save workspace (no edits)** keeps the original views.
+  **Save draft with both views** includes the source workspace, draft graph and selection.
   Before replacing a modified draft the editor offers save, discard or
   cancel. Cancellation, refusal and failed writes preserve the draft.
   The standalone Qt app can confirm a completed write. A browser user

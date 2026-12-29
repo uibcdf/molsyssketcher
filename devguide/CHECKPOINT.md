@@ -17,6 +17,11 @@ on the then-current workspace. [Forgejo #85](https://git.uibcdf.org/MolI/molsyss
 tracks first opening, reading, recovery after an error and sharing a filtered
 result. Keep the two R6 builds and files fixed.
 
+**Saving and sharing.** [Forgejo #88](https://git.uibcdf.org/MolI/molsyssketcher/issues/88)
+names the views that reopen with the draft. The [Export menu](READING_PLAN.md#choosing-a-file-to-save-or-share)
+offers both visible CSV tables next to the interaction SVG. The filter
+still offers the same downloads.
+
 **Opening files.** [Forgejo #87](https://git.uibcdf.org/MolI/molsyssketcher/issues/87)
 combines the JSON pickers in the [current workspace](READING_PLAN.md#one-picker-for-saved-json).
 Use **Open JSON** for the file created by **Save draft**. The older
@@ -35,7 +40,7 @@ The [host checks](TESTS_AND_VALIDATION.md#recovering-a-session-with-different-so
 use a different MolSysMT source and a controlled RDKit label change.
 Use the original environment for S16.
 
-**Sharing filtered observations.** [Export SVG](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
+**Sharing filtered observations.** [Export](SYSTEMS_PROFILE.md#print-the-measurements-of-selected-observations)
 shows how many hidden observations the file retains. The exported
 legend also identifies this case. The CSV tables contain just the visible
 observations. [Host checks](TESTS_AND_VALIDATION.md#what-a-filtered-figure-contains)

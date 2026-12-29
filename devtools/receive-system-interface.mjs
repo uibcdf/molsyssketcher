@@ -1,7 +1,8 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { intercept, openSystem } from "./receive-system-structures.mjs";
+import { workspaceKeys } from "./workspace-journeys.mjs";
 
 export async function inspectRole(
   { page, click },
@@ -39,6 +40,9 @@ export async function inspectRole(
 // and two animation frames. It is not a measurement of hardware input lag.
 export async function receiveInterface(ctx) {
   const { page, click, check, output, save } = ctx;
+  const key = page.send
+    ? workspaceKeys(page)
+    : (name) => page.keyboard.press(name);
   await page.waitForFunction(() => !!window.workspaceExample);
   const elapsedMs = {};
   const time = async (key, run) => {
@@ -104,12 +108,13 @@ export async function receiveInterface(ctx) {
     await save("#interaction-svg", name + ".svg");
   };
   const filter = "[data-observation-filter]";
-  async function preview(name, expectedCounts, hidden = 0, suggestCsv = false) {
+  async function preview(name, expectedCounts, hidden = 0, tables = "ready") {
     await click("#show-figures");
     const result = await page.evaluate(() => {
       const panel = document.querySelector("#figure-tools");
       const scope = panel.querySelector("#interaction-figure-scope");
       const button = panel.querySelector("#interaction-svg");
+      const csv = panel.querySelector("#export-tables");
       const rect = panel.getBoundingClientRect();
       return {
         fits:
@@ -125,6 +130,10 @@ export async function receiveInterface(ctx) {
           panel.scrollWidth <= panel.clientWidth,
         counts: scope.querySelector("[data-counts]").innerText,
         text: scope.innerText,
+        csv: csv.hidden
+          ? "absent"
+          : csv.querySelectorAll("[data-csv]:enabled").length,
+        heading: csv.querySelector("strong").innerText,
       };
     });
     check(
@@ -133,17 +142,64 @@ export async function receiveInterface(ctx) {
         result.counts === expectedCounts &&
         (hidden
           ? result.text.includes(
-              `SVG metadata includes ${hidden} hidden observations`,
+              `SVG metadata and saved JSON include ${hidden} hidden observations`,
             )
           : !result.text.includes("hidden")) &&
-        result.text.includes("use CSV") === suggestCsv,
+        (tables === "ready"
+          ? result.csv === 2 &&
+            result.heading === "CSV · visible observations only"
+          : tables === "hidden"
+            ? result.csv === 0 && result.heading.includes("Show an observation")
+            : result.csv === "absent"),
     );
     if (name === "narrow")
       await page
         .locator("#figure-tools")
         .screenshot({ path: join(output, "export-narrow.png") });
-    await click("#show-figures");
+    if (name === "filtered") {
+      for (const target of [
+        "interaction-svg",
+        "measurements",
+        "participants",
+      ]) {
+        await key("Tab", 9);
+        check(
+          "export_tab_" + target,
+          await page.evaluate((target) => {
+            const button = document.activeElement;
+            return (
+              button.closest("#figure-tools") &&
+              (button.dataset.csv ?? button.id) === target
+            );
+          }, target),
+        );
+      }
+      await key("Escape", 27);
+      check(
+        "export_escape_returns_to_trigger",
+        await page.evaluate(
+          () =>
+            !document.querySelector("#figure-tools:popover-open") &&
+            document.activeElement.id === "show-figures",
+        ),
+      );
+    } else await click("#show-figures");
   }
+  const exportTables = async (name) => {
+    for (const kind of ["measurements", "participants"]) {
+      await click("#show-figures");
+      await save(
+        `#export-tables [data-csv=${kind}]`,
+        name + "-" + kind + ".csv",
+      );
+      check(
+        name + "_" + kind + "_closes_menu",
+        await page.evaluate(
+          () => !document.querySelector("#figure-tools:popover-open"),
+        ),
+      );
+    }
+  };
   const tables = async (name) => {
     const restore = !(await page.evaluate(
       (s) => document.querySelector(s).open,
@@ -277,7 +333,7 @@ export async function receiveInterface(ctx) {
   );
   await archive("temporal");
   const empty = await step("temporal_empty", "next");
-  await preview("empty", "Evaluated · no observations");
+  await preview("empty", "Evaluated · no observations", 0, "absent");
   check(
     "no_contact_on_empty_frame",
     await page.evaluate(
@@ -288,7 +344,7 @@ export async function receiveInterface(ctx) {
     ),
   );
   const missing = await step("temporal_unevaluated", "next");
-  await preview("unevaluated", "Structure not evaluated");
+  await preview("unevaluated", "Structure not evaluated", 0, "absent");
   check(
     "coverage",
     isDeepStrictEqual(first.visible, [0, 1]) &&
@@ -494,16 +550,7 @@ export async function receiveInterface(ctx) {
     (s) => document.querySelector(s + " summary").focus(),
     filter,
   );
-  if (page.keyboard) await page.keyboard.press("Enter");
-  else
-    for (const type of ["keyDown", "keyUp"])
-      await page.send("Input.dispatchKeyEvent", {
-        type,
-        key: "Enter",
-        code: "Enter",
-        windowsVirtualKeyCode: 13,
-        text: type === "keyDown" ? "\r" : "",
-      });
+  await key("Enter", 13);
   check(
     "keyboard_opens_filter_and_tables",
     await page.evaluate((s) => document.querySelector(s).open, filter),
@@ -544,11 +591,11 @@ export async function receiveInterface(ctx) {
   await click(filter + ' input[value="9"]');
   await subset("restore_another_occurrence", [9, 15], 15);
   const pair = "2 visible · 8 retained · 16 in query";
-  await preview("filtered", pair, 6, true);
+  await preview("filtered", pair, 6);
   if (page.setViewportSize && page.viewportSize()) {
     const previous = page.viewportSize();
     await page.setViewportSize({ width: 360, height: 760 });
-    await preview("narrow", pair, 6, true);
+    await preview("narrow", pair, 6);
     check(
       "tables_fit_360",
       await page.evaluate((s) => {
@@ -582,6 +629,15 @@ export async function receiveInterface(ctx) {
   await page.locator(filter).screenshot?.({ path: join(output, "filter.png") });
   await archive("filtered");
   await tables("filtered");
+  await exportTables("toolbar");
+  for (const kind of ["measurements", "participants"])
+    check(
+      "both_routes_match_" + kind,
+      readFileSync(join(output, "toolbar-" + kind + ".csv")).equals(
+        readFileSync(join(output, "filtered-" + kind + ".csv")),
+      ),
+    );
+  await subset("exports_keep_filter_selection_and_measurements", [9, 15], 15);
   // Exercise the public presentation API on the accepted H5MSM page.
   // A new scene retires role IDs but keeps the exact verified page.
   const column = async (enabled) => {
@@ -644,7 +700,7 @@ export async function receiveInterface(ctx) {
   await click(filter + ' input[value="15"]');
   await click(filter + ' input[value="9"]');
   await subset("filter_hides_selection_but_keeps_page", [], null);
-  await preview("hidden", "0 visible · 8 retained · 16 in query", 8);
+  await preview("hidden", "0 visible · 8 retained · 16 in query", 8, "hidden");
   check(
     "empty_filter_disables_both_tables",
     await page.evaluate(
@@ -689,7 +745,7 @@ export async function receiveInterface(ctx) {
     }, table),
   );
   await save("#interaction-svg", "unverified.svg");
-  await tables("unverified");
+  await exportTables("unverified");
   await ctx.load("#open-file", join(output, "filtered.json"));
   await page.waitForFunction(
     () =>
@@ -713,7 +769,7 @@ export async function receiveInterface(ctx) {
     }, filter),
   );
   await pick("atom:896", "acceptor", 15);
-  await preview("reopened", pair, 6, true);
+  await preview("reopened", pair, 6);
   await click(
     "[data-workspace-panel=interaction] > fieldset > button:last-of-type",
   );

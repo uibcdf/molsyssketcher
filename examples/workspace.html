@@ -136,15 +136,21 @@
     }
     .task-panel {
       --width: min(21rem, 100vw - 20px);
+      --panel-height: 60dvh;
       position: fixed;
       position-anchor: --active-tool;
       inset: auto;
-      top: anchor(bottom, 3.5rem);
+      /* Reserve the panel height, the 6px gap and 8px below a wrapped toolbar. */
+      top: clamp(
+        0px,
+        anchor(bottom, 3.5rem),
+        100dvh - var(--panel-height) - 14px
+      );
       left: clamp(10px, anchor(left, 10px), 100% - var(--width) - 10px);
       margin: 6px 0 0;
       box-sizing: border-box;
       width: var(--width);
-      max-height: 60vh;
+      max-height: var(--panel-height);
       overflow: auto;
       border: 1px solid #afc6ca;
       border-radius: 9px;
@@ -184,6 +190,12 @@
       color: #634009;
       border-inline-start: 3px solid #996012;
       padding: 6px 9px;
+    }
+    #figure-tools [data-tables] {
+      display: grid;
+      gap: 6px;
+      border-top: 1px solid #bbd4d6;
+      padding-top: 10px;
     }
     #figure-tools button:disabled,
     #cancel:disabled,
@@ -1527,14 +1539,14 @@
       <button id="save" disabled>Save workspace</button>
       <button id="save-active-draft" hidden>Save draft</button>
       <button type="button" id="show-figures" popovertarget="figure-tools">
-        Export SVG
+        Export
       </button>
       <div
         id="figure-tools"
         popover
         class="task-panel"
         role="group"
-        aria-label="Export a complete figure"
+        aria-label="Export figures and tables"
       >
         <button id="molecular-svg" disabled>Export molecular SVG</button>
         <p id="interaction-figure-scope" hidden>
@@ -1549,6 +1561,7 @@
         >
           Export interaction SVG
         </button>
+        <div id="export-tables" hidden></div>
       </div>
       <button type="button" id="show-layout" popovertarget="layout-tools">
         Layout
